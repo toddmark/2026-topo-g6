@@ -365,23 +365,7 @@ export default {
       // *无需考虑重复划线。因为基于新建图元的处理
       const allNodes = this.graph.getNodes();
 
-      let edge = {
-        config: {
-          resourceInfo: null,
-          arrow: "topo-line",
-          isVirtualEdge: true,
-        },
-        source: "",
-        target: "",
-        label: "",
-        resourceClass: "",
-        style: { lineDash: [4] },
-        labelCfg: {
-          style: {
-            fill: this.topoConfig.labelColor,
-          },
-        },
-      };
+
 
       if (this.addNewSoftware.length > 0) {
         // 根据 hostId 查找 host（resourceId）并画线
@@ -395,6 +379,23 @@ export default {
           )[0];
 
           if (sourceNode && targetNode) {
+            let edge = {
+              config: {
+                resourceInfo: null,
+                arrow: "topo-line",
+                isVirtualEdge: true,
+              },
+              source: "",
+              target: "",
+              label: "",
+              resourceClass: "",
+              style: { lineDash: [4] },
+              labelCfg: {
+                style: {
+                  fill: this.topoConfig.labelColor,
+                },
+              },
+            };
             const model = targetNode.getModel();
             edge.source = sourceNode.getModel().id;
             edge.target = targetNode.getModel().id;
@@ -407,10 +408,10 @@ export default {
       }
 
       if (this.addNewHost.length > 0) {
-        this.addNewHost.forEach((softwareItem) => {
-          const currentHostId = softwareItem.resourceId;
+        this.addNewHost.forEach((hostItem) => {
+          const currentHostId = hostItem.resourceId;
           const sourceNode = allNodes?.filter(
-            (item) => item.getModel().resourceId === softwareItem.resourceId
+            (item) => item.getModel().resourceId === hostItem.resourceId
           )[0];
           const targetNode = allNodes?.filter(
             (item) => item.getModel().config.hostId === currentHostId
@@ -418,6 +419,12 @@ export default {
 
           if (sourceNode && targetNode.length > 0) {
             targetNode.forEach((targetItem) => {
+              console.info(this.addNewSoftware)
+              if(this.addNewSoftware.some(
+                softwareItem=>softwareItem.resourceId===targetItem.getModel().resourceId)
+              ){
+                return;
+              }
               // !crazy: 这个地方一定要用新对象，因为g6 的 getModel 竟然依赖创建前的新对象
               let edge = {
                 config: {
