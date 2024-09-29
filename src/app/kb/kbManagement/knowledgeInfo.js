@@ -199,28 +199,7 @@ export default {
           const { ifAddMode } = this;
           // 新增、编辑使用不同方法
           const request = ifAddMode ? kbKnowledgeService.add : kbKnowledgeService.edit;
-
-          if (typeof this.form.originalContent === "string") {
-            const { content, ifHasFail } = await uploadBase64Img({
-              content: this.form.originalContent,
-              limitBytes: TEN_MB_BYTES,
-              category: "kb",
-            });
-
-            this.form.originalContent = content;
-
-            if (ifHasFail) {
-              return this.$message.warning(
-                "存在上传失败的图片，图片大小应不超过10M，格式应为png或jpg，已标记为红色"
-              );
-            }
-          }
-
           const form = { ...this.form };
-
-          if (typeof form.originalContent === "string" && form.originalContent.length > 61000) {
-            return this.$message.warning("内容过多，可以尝试将图片在工具栏中“插入-图片-上传”后重试");
-          }
 
           form.tags = form.tags.join(",");
 
