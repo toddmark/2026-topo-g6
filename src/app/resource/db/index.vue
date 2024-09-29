@@ -116,6 +116,7 @@
     <import-dialog
       v-if="importDialogConfig.visible"
       :dialog="importDialogConfig"
+      :resourceClass="current.name"
       @close="closeImportDialog"
     ></import-dialog>
   </div>

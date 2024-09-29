@@ -410,7 +410,10 @@ export default {
       this.importBtnLoading = true;
 
       try {
-        const { ipList, res } = await getByIp(formatedList);
+        const { ipList, res } = await getByIp({
+          list: formatedList,
+          metaClass: this.current.name,
+        });
 
         this.importDialogConfig.list = ipList;
 

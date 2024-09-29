@@ -5,7 +5,7 @@ import UploadExcel from "@/components/element-admin/UploadExcel/index.vue";
 import { getByIp } from "../../utils/request";
 import { getTableConfig } from "./utils/config";
 import { formatList } from "./utils/format";
-import { batchUpdate } from "./utils/request";
+import { importIpUse } from "./utils/request";
 
 export default {
   name: "ImportManagementInfoDialog",
@@ -47,6 +47,7 @@ export default {
         filters: [],
         order: "",
         sort: { column: "updatedTime", order: "desc" },
+        ...this.model,
       };
 
       resourceService.exportIpUse(config).finally(() => {
@@ -59,7 +60,10 @@ export default {
       this.importResourceLoading = true;
 
       try {
-        const { ipList, res } = await getByIp(formatedList);
+        const { ipList, res } = await getByIp({
+          list: formatedList,
+          metaClass: this.resourceClass,
+        });
 
         this.list = ipList;
 
@@ -96,7 +100,10 @@ export default {
       this.cfmBtnLoading = true;
 
       try {
-        const res = await batchUpdate(ipList);
+        const res = await importIpUse({
+          data: ipList,
+          metaClass: this.resourceClass,
+        });
 
         if (res.status === 200) {
           this.$success("导入成功");

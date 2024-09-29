@@ -1,10 +1,13 @@
 import resourceService from "@/api/cmdb/resourceService";
 import { getArray } from "@/utils/index";
 
-export const batchUpdate = async (data) => {
-  const ipList = getArray(data);
+export const importIpUse = async ({ data, metaClass }) => {
+  const ipList = getArray(data).map((item) => {
+    const { bizBusiness, bizDepartment, bizUser, ip, label } = item;
+    return { bizBusiness, bizDepartment, bizUser, ip, label };
+  });
 
-  const res = await resourceService.batchUpdate(ipList);
+  const res = await resourceService.importIpUse({ data: ipList, metaClass });
 
   return res;
 };

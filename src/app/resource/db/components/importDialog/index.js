@@ -8,6 +8,10 @@ export default {
       type: Object,
       default: () => ({}),
     },
+    resourceClass: {
+      type: String,
+      default: "Resource",
+    },
   },
   data() {
     return { updating: false };
@@ -25,7 +29,7 @@ export default {
 
       this.updating = true;
       try {
-        const res = await batchUpdate(list);
+        const res = await batchUpdate({ data: list, metaClass: this.resourceClass });
 
         if (res.status === 200) {
           this.$success("导入成功");
