@@ -395,7 +395,7 @@ export default {
         showCancelButton: false,
         confirmButtonText: "确定",
         width: "550px",
-        top: "15vh",
+        top: "8vh",
       }).catch((res) => {
         console.info("msg cancel", res);
       });

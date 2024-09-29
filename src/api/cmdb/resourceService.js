@@ -173,9 +173,9 @@ const getByIp = (data) => {
   })
 }
 
-const getByMainIp = (data) => {
+const getByMainIp = ({ data, metaClass }) => {
   return cmdbRequest({
-    url: '/api/v1/resource/object/getByMainIp',
+    url: `/api/v1/resource/object/getByMainIp?metaClass=${metaClass}`,
     method: 'post',
     data,
   })
@@ -267,6 +267,16 @@ const downloadResource = (params) => {
   })
 }
 
+
+// 导入IP分配信息
+const importIpUse = ({ data, metaClass }) => {
+  return cmdbRequest({
+    url: `/api/v1/resource/object/importIpUse?metaClass=${metaClass}`,
+    method: 'put',
+    data,
+  })
+}
+
 const exportIpUse = (params) => {
   return new Promise((resolve, reject) => {
     const href = server.getServer().cmdb + '/api/v1/resource/object/exportIpUse?meta=' + params.metaClass
@@ -302,6 +312,14 @@ const exportIpUse = (params) => {
   })
 }
 
+// Excel导入
+const importExcel = ({ data, metaClass }) => {
+  return cmdbRequest({
+    url: `/api/v1/resource/object/importExcel?meta=${metaClass}`,
+    method: 'post',
+    data,
+  })
+}
 
 const securityConfig = (data) => {
   return cmdbRequest({
@@ -333,6 +351,8 @@ export default {
   fastLink,
   updatePort,
   downloadResource,
+  importIpUse,
   exportIpUse,
+  importExcel,
   securityConfig
 }

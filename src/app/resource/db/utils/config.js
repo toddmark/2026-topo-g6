@@ -47,7 +47,7 @@ export const getImportDialogConfig = () => {
   };
 };
 
-export const label2KeyOfImport = {
+export const label2KeyForImport = {
   ["资源类型"]: {
     key: "metaClass",
     getValue: (params = {}) => {
@@ -92,4 +92,30 @@ export const label2KeyOfImport = {
 
 export const getImportManagementInfoDialogConfig = () => {
   return { visible: false };
+};
+
+export const filterLabel2Key = ({ header, label2Key }) => {
+  label2Key = Object.keys(label2Key).reduce((filteredLabel2Key, label) => {
+    if (header.includes(label)) {
+      filteredLabel2Key[label] = label2Key[label];
+    }
+
+    return filteredLabel2Key;
+  }, {});
+
+  return label2Key;
+};
+
+export const filterColumns = ({ columns, label2Key }) => {
+  const filteredColumns = columns.filter((col) => {
+    const name = col.name;
+    const target = Object.keys(label2Key).find((label) => {
+      const { key } = label2Key[label];
+      return key === name;
+    });
+
+    return Boolean(target);
+  });
+
+  return filteredColumns;
 };

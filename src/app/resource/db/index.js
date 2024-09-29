@@ -7,7 +7,13 @@ import metaResource from "@/app/components/meta/resource/index.vue";
 import UploadExcel from '@/components/element-admin/UploadExcel/index.vue'
 import ImportDialog from "./components/importDialog/index.vue";
 import ImportManagementInfoDialog from "./components/importManagementInfoDialog/index.vue";
-import { getImportDialogConfig, getImportManagementInfoDialogConfig } from "./utils/config";
+import {
+  getImportDialogConfig,
+  getImportManagementInfoDialogConfig,
+  label2KeyForImport,
+  filterLabel2Key,
+  filterColumns,
+} from "./utils/config";
 import { formatImportList } from "./utils/format";
 import { getByIp } from "./utils/request";
 
@@ -388,12 +394,26 @@ export default {
       }
     },
     async importSuccess(data) {
+      const label2Key = filterLabel2Key({
+        header: data.header,
+        label2Key: label2KeyForImport,
+      })
       const results = getArray(data.results);
-      const formatedList = formatImportList(results);
+      const { formatedList } = formatImportList({
+        list: results,
+        label2Key,
+      });
+      this.importDialogConfig.tableConfig.columns = filterColumns({
+        columns: this.importDialogConfig.tableConfig.columns,
+        label2Key,
+      });
       this.importBtnLoading = true;
 
       try {
-        const { ipList, res } = await getByIp(formatedList);
+        const { ipList, res } = await getByIp({
+          list: formatedList,
+          metaClass: this.current.name,
+        });
 
         this.importDialogConfig.list = ipList;
 
