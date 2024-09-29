@@ -589,9 +589,11 @@ export default {
       const perfIndicatorLabels = this.perfIndicatorTags.map(
         (tag) => tag.label
       );
-      const keywords = [detectorLabel, ...perfIndicatorLabels]
-        .filter((label) => label)
-        .join(" ");
+      const keywords = Array.from(
+        new Set(
+          [detectorLabel, ...perfIndicatorLabels].filter((label) => label)
+        )
+      ).join(" ");
 
       this.setKeywordInUserbar(keywords);
       this.setSearchOnFirstTime(true);
