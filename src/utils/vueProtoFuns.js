@@ -17,7 +17,7 @@ export default {
   },
   $errorTip(msg) {
     const h = this.$createElement;
-    MessageBox({
+    return MessageBox({
       title: '警告',
       message: h('p', { class: 'message-section' }, [
         h('i', { class: 'iconfont', style: 'color: #147BF4; font-size: 24px;', domProps: { innerHTML: '&#xe696;' } }),
@@ -271,6 +271,14 @@ export default {
 
   __getMetaClass(name, template) {
     let metaClass = meta.getMetaClass(name, template);
+    if (metaClass != null) {
+      return JSON.parse(JSON.stringify(metaClass));
+    } else {
+      return null;
+    }
+  },
+  __getMetaClassByLabel({ label }) {
+    let metaClass = meta.getMetaClassByLabel({ label });
     if (metaClass != null) {
       return JSON.parse(JSON.stringify(metaClass));
     } else {

@@ -2,6 +2,7 @@ import { debounce } from "lodash";
 import { getString } from "@/utils/index";
 import ManualCard from "./ManualCard/index.vue";
 import { queryCategory, search } from "./utils/request";
+import { ALL_KNOWLEDGE, getAllCategoryList } from "./utils/config";
 
 export default {
   components: {
@@ -15,6 +16,10 @@ export default {
     keyword: {
       type: String,
       value: "",
+    },
+    searchOnFirstTime: {
+      type: Boolean,
+      default: false,
     },
   },
   data() {
@@ -41,7 +46,15 @@ export default {
     },
   },
   created() {
-    this.queryCategory();
+    this.queryCategory().then(() => {
+      // 默认选中第一项
+      this.selectedCategory = this.categoryList[0].value;
+
+      // 首次加载自动搜索
+      if (this.searchOnFirstTime) {
+        this.search();
+      }
+    });
   },
   mounted() {
     this.$refs.wordInput.focus();
@@ -51,24 +64,9 @@ export default {
   },
   methods: {
     async queryCategory() {
-      const { categoryList } = await queryCategory({
-        useCache: ({ categoryList }) => {
-          this.categoryList = categoryList;
-
-          // 用缓存时，判断有值，那么先选中第一项
-          if (this.categoryList.length > 0) {
-            this.selectedCategory = this.categoryList[0].value;
-          }
-        },
-      });
+      const { categoryList } = await queryCategory();
 
       this.categoryList = categoryList;
-
-      // 如果当前没有选中项
-      if (this.category == null) {
-        // 默认选中第一项
-        this.selectedCategory = this.categoryList[0].value;
-      }
     },
     search: debounce(async function () {
       this.searchKnowledge({ selectedCategory: this.selectedCategory });
@@ -86,7 +84,15 @@ export default {
         return;
       }
 
-      const { list } = await search({ word, category: selectedCategory });
+      // 全部知识，category传空字符串
+      const categoryList =
+        selectedCategory === ALL_KNOWLEDGE
+          ? getAllCategoryList({ categoryList: this.categoryList })
+          : [selectedCategory];
+      const { list } = await search({
+        word,
+        categoryList,
+      });
 
       targetCategory.list = list;
       this.categoryList.splice(targetCategoryIndex, 1, { ...targetCategory });

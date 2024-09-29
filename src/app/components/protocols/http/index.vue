@@ -48,7 +48,6 @@
                 label="用户名"
                 prop="username"
                 key="username"
-                :required="getUsernameRequired()"
               >
                 <hite-input
                   v-model="config.params.username"
@@ -77,7 +76,7 @@
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
-              <hite-form-item label="数据库" prop="resource" key="resource">
+              <hite-form-item label="资源类型" prop="resource" key="resource">
                 <hite-select
                   v-model="config.params.resource"
                   enum="credential_http_type"
@@ -118,7 +117,6 @@ import ipPicker from "@/app/components/ip-picker/index.vue";
 import { validateIp } from "@/components/hite/ip/rule";
 import { getObject } from "@/utils/index";
 import { getDefaultConfig } from "../utils/config";
-import { isUsernameRequired, checkParamsUsername } from "./utils/validate";
 
 export default {
   components: {
@@ -142,20 +140,14 @@ export default {
             validator: validateIp,
           },
         ],
-        username: [
-          {
-            validator: checkParamsUsername({ form: this.config.params }),
-            trigger: "change",
-          },
-        ],
-        password: [
+        resource: [
           {
             required: true,
             message: "不能为空",
             trigger: "change",
           },
         ],
-        resource: [
+        port: [
           {
             required: true,
             message: "不能为空",
@@ -243,9 +235,6 @@ export default {
     ipPickerResourceChange({ credentials }) {
       const { http: credential } = credentials;
       this.handleCredentialSelect(credential);
-    },
-    getUsernameRequired() {
-      return isUsernameRequired({ form: this.config.params });
     },
   },
 };

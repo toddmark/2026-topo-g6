@@ -15,6 +15,8 @@ const state = {
   showHelpCenterDialog: false,
   // 右上角搜索关键字
   keywordInUserbar: "",
+  // 是否在初始时自动搜索
+  searchOnFirstTime: false,
   dialog: 0,
   // 系统名称
   systemName: "",
@@ -98,6 +100,9 @@ const mutations = {
   SET_KEYWORD_IN_USERBAR: (state, keywordInUserbar) => {
     state.keywordInUserbar = keywordInUserbar;
   },
+  SET_SEARCH_ON_FIRST_TIME: (state, bool) => {
+    state.searchOnFirstTime = bool;
+  },
 }
 
 const actions = {
@@ -172,6 +177,9 @@ const actions = {
   },
   clearKeywordInUserbar({ commit }) {
     commit('SET_KEYWORD_IN_USERBAR', "");
+  },
+  setSearchOnFirstTime({ commit }, bool) {
+    commit('SET_SEARCH_ON_FIRST_TIME', bool);
   },
 }
 

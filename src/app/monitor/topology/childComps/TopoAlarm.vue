@@ -37,7 +37,6 @@
         :page="page"
         @load="loadPage"
         :searchBar="false"
-        style="height: 280px"
       >
         <template v-slot:row="data">
           <alarm-label
@@ -211,6 +210,7 @@ export default {
       changeTab: false,
       tableConfig: {
         selectMode: false,
+        tableHeight: 280,
         refresh: {
           topics: "alarm_change",
         },

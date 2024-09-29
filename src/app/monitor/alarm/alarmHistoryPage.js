@@ -515,7 +515,7 @@ export default {
             const alarmLevelFilter = [
               this.__newFilter({column: 'alarmStatus', comparison: 'EQ', params: 'ALARM', condition: 'AND'})
             ]
-  
+
             if((this.$route.params.resourceId != null && this.$route.params.resourceId != -1) || (this.$route.query.resourceClass != null && this.$route.query.resourceClass !== '')) {
               const resourceFilter = []
               if(this.$route.params.resourceId != null && this.$route.params.resourceId != -1) {
@@ -640,6 +640,9 @@ export default {
           }
           if(this.$route.query.excludeAlarmType != null) {
             this.excludeAlarmType = this.$route.query.excludeAlarmType;
+          }
+          if(this.$route.query.filters) {
+            this.alarmTimeLineConfig.filters = this.__andFilters(JSON.parse(this.$route.query.filters), this.alarmTimeLineConfig.filters, 'AND')
           }
           if (this.config.alarmType) {
             this.targetTypes = [this.config.alarmType];

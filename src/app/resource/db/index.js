@@ -5,9 +5,16 @@ import discoveryMixin from "@/app/resource/db/discoveryMixin.js"
 import { getArray, getObject, getString } from "@/utils/index";
 import metaResource from "@/app/components/meta/resource/index.vue";
 import UploadExcel from '@/components/element-admin/UploadExcel/index.vue'
-import ImportInfoDialog from "./components/importInfoDialog/index.vue";
-import { getImportInfoDialogConfig } from "./utils/config";
-import { formatList } from "./utils/format";
+import ImportDialog from "./components/importDialog/index.vue";
+import ImportManagementInfoDialog from "./components/importManagementInfoDialog/index.vue";
+import {
+  getImportDialogConfig,
+  getImportManagementInfoDialogConfig,
+  label2KeyForImport,
+  filterLabel2Key,
+  filterColumns,
+} from "./utils/config";
+import { formatImportList } from "./utils/format";
 import { getByIp } from "./utils/request";
 
 export default {
@@ -16,13 +23,14 @@ export default {
   components: {
     metaResource,
     UploadExcel,
-    ImportInfoDialog,
+    ImportDialog,
+    ImportManagementInfoDialog,
   },
   computed: {
     notAbstract() {
       return this.current.abstraction == "0";
     },
-    showImportInfoBtn() {
+    showImportManagementInfoBtn() {
       let ifExcludeResourceClass = false;
 
       if (
@@ -35,12 +43,31 @@ export default {
 
       return !ifExcludeResourceClass;
     },
+    showImportBtn() {
+      let ifIncludeResourceClass = false;
+
+      if (
+        ["database", "middleware"].some((resourceClass) =>
+          this.__isMeta(this.current.name, resourceClass)
+        )
+      ) {
+        ifIncludeResourceClass = true;
+      }
+
+      return ifIncludeResourceClass;
+    },
     showExport() {
       if (['network', 'switch', 'ipDevice'].includes(this.current.name)) {
         return true
       } else if (this.currentNode.level == 2 && ['server', 'webcam', 'plc', 'PhysicalLink'].includes(this.current.name)) {
         return true
       } else if (this.currentNode.level == 3 && this.currentNode.parent && ['switch', 'server', 'webcam', 'plc', 'PhysicalLink'].includes(this.currentNode.parent.data.name)) {
+        return true
+      } else if (
+        ["database", "middleware"].some((resourceClass) =>
+          this.__isMeta(this.current.name, resourceClass)
+        )
+      ) {
         return true
       }
       return false
@@ -63,7 +90,9 @@ export default {
   created() {
   },
   mounted() {
-    this.refreshTree();
+    this.cacheHosts().then(() => {
+      this.refreshTree();
+    })
   },
   data() {
     return {
@@ -110,8 +139,11 @@ export default {
       },
       isExport: false,
       exportResourceLoading: false,
-      importInfoDialogConfig: getImportInfoDialogConfig(),
-      fetchingImportedData: false,
+      hosts: {},
+      importBtnLoading: false,
+      importDialogConfig: getImportDialogConfig(),
+      importManagementInfoDialogConfig: getImportManagementInfoDialogConfig(),
+      currentSearchModel: {},
     }
   },
   methods: {
@@ -134,6 +166,11 @@ export default {
           this.$errorTip(res.message)
         }
       }).catch(err => {
+      })
+    },
+    refreshPage() {
+      this.cacheHosts().then(() => {
+        this.$refs.table.reloadData()
       })
     },
     paintTree(data) {
@@ -172,11 +209,21 @@ export default {
       this.currentNode = node
     },
     loadPage(model) {
+      this.currentSearchModel = JSON.parse(JSON.stringify(model));
+
       if (!this.isExport) {
         formDataService.page(this.formName, model, this.current.name).then(res => {
           if (res.status == 200) {
             this.page = getArray(res.data?.rows);
             this.tableConfig.total = res.data.total;
+            this.page.forEach(p => {
+              if(Object.hasOwn(p, 'hostId') && p.hostId != null && p.hostId !== '') {
+                if(Object.hasOwn(this.hosts, p.hostId)) {
+                  this.$set(p, 'hostLabel', this.hosts[p.hostId].label)
+                  this.$set(p, 'hostMetaClass', this.hosts[p.hostId].metaClass)
+                }
+              }
+            })
           } else {
             // this.$message.error("数据读取失败:" + res.message);
             this.$errorTip("数据读取失败:" + res.message);
@@ -346,29 +393,43 @@ export default {
         this.$errorTip("删除失败:" + dRes.message);
       }
     },
-    async importInfoSuccess(data) {
+    async importSuccess(data) {
+      const label2Key = filterLabel2Key({
+        header: data.header,
+        label2Key: label2KeyForImport,
+      })
       const results = getArray(data.results);
-      const formatedList = formatList(results);
-      this.fetchingImportedData = true;
+      const { formatedList } = formatImportList({
+        list: results,
+        label2Key,
+      });
+      this.importDialogConfig.tableConfig.columns = filterColumns({
+        columns: this.importDialogConfig.tableConfig.columns,
+        label2Key,
+      });
+      this.importBtnLoading = true;
 
       try {
-        const { ipList, res } = await getByIp(formatedList);
+        const { ipList, res } = await getByIp({
+          list: formatedList,
+          metaClass: this.current.name,
+        });
 
-        this.importInfoDialogConfig.list = ipList;
+        this.importDialogConfig.list = ipList;
 
         if (res.status === 200) {
-          this.fetchingImportedData = false;
-          this.importInfoDialogConfig.visible = true;
+          this.importDialogConfig.visible = true;
         } else {
           this.$errorTip(res.message || "查询失败");
         }
-
-      } catch(err) {
+      } catch (err) {
         console.error(err);
       }
+      
+      this.importBtnLoading = false;
     },
     closeImportDialog() {
-      this.importInfoDialogConfig = getImportInfoDialogConfig();
+      this.importDialogConfig = getImportDialogConfig();
     },
     exportResource() {
       this.isExport = true
@@ -385,6 +446,38 @@ export default {
       } else {
         return "unknown-color"
       }
+    },
+    cacheHosts() {
+      let model = {
+        ageNum: 1,
+        pageSize: 100000,
+        sort: {
+          column: "updatedTime",
+          order: "desc"
+        },
+        metaClass: "host"
+      }
+      return resourceService.page(model).then(res => {
+        this.hosts = {}
+        if (res.status == 200) {
+          const hosts = getArray(res.data.rows);
+          hosts.forEach(h => {
+            this.hosts[h.id] = {
+              id: h.id,
+              label: h.label,
+              metaClass: h.metaClass
+            }
+          }) 
+        }
+      }).catch(() => {
+        this.hosts = {}
+      })
+    },
+    openImportManagementInfoDialog() {
+      this.importManagementInfoDialogConfig.visible = true;
+    },
+    closeImportManagementInfoDialog() {
+      this.importManagementInfoDialogConfig = getImportManagementInfoDialogConfig();
     },
   },
   watch: {
@@ -441,11 +534,10 @@ export default {
               };
               let tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);
               tableConfig.columns.forEach(col => {
-                if(col.name === 'workingState') {
+                if(col.name === 'workingState' || col.name === 'hostId') {
                   col.type = 'template'
                 }
               })
-              tableConfig.refresh = { topics: "meta_object_resource_change" };
               this.tableConfig = tableConfig;
               this.tableLoaded = true;
             }

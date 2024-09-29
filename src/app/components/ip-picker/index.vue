@@ -11,8 +11,7 @@
     <hite-dialog title="选择资源" width="75%" top="9vh" :visible.sync="resourceFormVisible" @close="closeResourceDialog">
       <div class="dialog-wrapper">
         <div class="dialog-table">
-          <hite-main-table ref="resourceTable" v-if="resourceFormVisible" v-model="resource.config" :page="resource.page"
-            @load="loadResourcePage">
+          <hite-main-table ref="resourceTable" v-if="resourceFormVisible" v-model="resource.config" :page="resource.page" :immediate="false" @load="loadResourcePage">
           </hite-main-table>
         </div>
       </div>
@@ -60,6 +59,10 @@ export default {
     protocols: {
       type: Array,
       default: () => [],
+    },
+    ignore: {
+      type: String,
+      default: "Subnet,Link,hubDevice,macDevice",
     },
   },
   data() {
@@ -113,7 +116,7 @@ export default {
       }
 
       let model = JSON.parse(JSON.stringify(config));
-      let filters = [this.__newFilter({column: "metaClass", comparison: "N_I", params: "Subnet,Link,hubDevice,macDevice"})];
+      let filters = [this.__newFilter({column: "metaClass", comparison: "N_I", params: this.ignore})];
       model.filters = this.__andFilters(model.filters, filters);
 
       formDataService.page(formName, model, meta).then(res => {
@@ -148,7 +151,10 @@ export default {
         if (res.status == 200) {
           this.resource.config = this.__parseTableConfig(res.data.tableConfig, {});
           this.resource.config.selectMode = 'single';
-          this.$refs.resourceTable.reloadData();
+          
+          this.$nextTick(() => {
+            this.$refs.resourceTable.reloadData();
+          })
         } else {
           this.$error("加载表单失败", res);
         }

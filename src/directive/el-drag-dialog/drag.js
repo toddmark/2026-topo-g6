@@ -4,6 +4,7 @@ function addMousedown(el, binding, vnode) {
   //清除选择头部文字效果
   dialogHeaderEl.onselectstart = new Function("return false");
   dialogHeaderEl.style.cssText += ";cursor:move;";
+  dragDom.style.transition = "left 50ms linear, top 50ms linear"; /* 设定过渡效果 */
   // dragDom.style.cssText += ";top:0px;";
 
   // 获取原有属性 ie dom元素.currentStyle 火狐谷歌 window.getComputedStyle(dom元素, null);

@@ -2,6 +2,7 @@ import resourceService from '@/api/cmdb/resourceService.js';
 import formService from '@/api/form/formService.js';
 import formDataService from "@/api/form/formDataService.js";
 import discoveryMixin from "@/app/resource/db/discoveryMixin.js"
+import { getArray } from "@/utils/index";
 
 export default {
   props: {
@@ -14,7 +15,9 @@ export default {
   created() {
   },
   mounted() {
-    this.refreshTree()
+    this.cacheHosts().then(() => {
+      this.refreshTree()
+    })
   },
   data() {
     return {
@@ -27,6 +30,7 @@ export default {
       page: [],
       tableConfig: {},
       btnLoading: false,
+      hosts: {}
     }
   },
   methods: {
@@ -47,6 +51,11 @@ export default {
           this.$errorTip(res.message)
         }
       }).catch(err => {
+      })
+    },
+    refreshPage() {
+      this.cacheHosts().then(() => {
+        this.$refs.table.reloadData()
       })
     },
     paintTree(data){
@@ -85,6 +94,14 @@ export default {
         if (res.status == 200) {
           this.page = res.data.rows;
           this.tableConfig.total = res.data.total;
+          this.page.forEach(p => {
+            if(Object.hasOwn(p, 'hostId') && p.hostId != null && p.hostId !== '') {
+              if(Object.hasOwn(this.hosts, p.hostId)) {
+                this.$set(p, 'hostLabel', this.hosts[p.hostId].label)
+                this.$set(p, 'hostMetaClass', this.hosts[p.hostId].metaClass)
+              }
+            }
+          })
         } else {
           // this.$message.error("数据读取失败:" + res.message);
           this.$errorTip("数据读取失败:" + res.message);
@@ -175,6 +192,32 @@ export default {
         return "unknown-color"
       }
     },
+    cacheHosts() {
+      let model = {
+        ageNum: 1,
+        pageSize: 100000,
+        sort: {
+          column: "updatedTime",
+          order: "desc"
+        },
+        metaClass: "host"
+      }
+      return resourceService.page(model).then(res => {
+        this.hosts = {}
+        if (res.status == 200) {
+          const hosts = getArray(res.data.rows);
+          hosts.forEach(h => {
+            this.hosts[h.id] = {
+              id: h.id,
+              label: h.label,
+              metaClass: h.metaClass
+            }
+          }) 
+        }
+      }).catch(() => {
+        this.hosts = {}
+      })
+    }
   },
   watch: {
     current(val) {
@@ -208,11 +251,8 @@ export default {
               };
               let tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);
               tableConfig.sort =  { column: "label", order: "asc" };
-              tableConfig.refresh = {topics: "meta_object_resource_change"};
               tableConfig.columns.forEach(col => {
-                if(col.name === 'monitorState') {
-                  col.type = 'template'
-                } else if(col.name === 'workingState') {
+                if(col.name === 'monitorState' || col.name === 'workingState' || col.name === 'hostId') {
                   col.type = 'template'
                 }
               })

@@ -18,7 +18,7 @@ export default {
     return {
       form: {
         bizBusiness: "",
-        bizDepartment: "",
+        bizDepartment: null,
         bizUser: "",
       },
       rules: {},
@@ -26,10 +26,13 @@ export default {
     };
   },
   computed: {
+    ifSingle() {
+      return this.list.length === 1;
+    },
     title() {
       let title = "IP分配";
 
-      if (this.list.length === 1) {
+      if (this.ifSingle) {
         const form = JSON.parse(JSON.stringify(getObject(this.list[0])));
         title += `（${form.ip}）`;
       }
@@ -75,6 +78,27 @@ export default {
       this.$refs.form
         .validate()
         .then(async () => {
+          // 如果是同时修改多个，需要判断是否全为空则提示确认是否批量修改
+          if (!this.ifSingle) {
+            const ifAllEmpty = Object.keys(this.form).every((key) => {
+              const value = this.form[key];
+              return value === null || value === "";
+            });
+
+            if (ifAllEmpty) {
+              const result = await this.$hiteConfirm(
+                "请确认是否批量修改为未分配？",
+                "提示",
+                {
+                  type: "warning",
+                }
+              );
+              if (result !== "confirm") {
+                return;
+              }
+            }
+          }
+
           this.cfmBtnLoading = true;
 
           let list = JSON.parse(JSON.stringify(this.list));

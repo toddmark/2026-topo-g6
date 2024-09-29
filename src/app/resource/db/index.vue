@@ -24,8 +24,9 @@
                 <hite-button v-permission="$ifLikeAdministrator() || [`cmdb:resource:${current.name}:add`]" @click="addClick">新增</hite-button>
                 <hite-button v-permission="$ifLikeAdministrator() || [`cmdb:resource:${current.name}:del`]" @click="batchDelete">删除</hite-button>
                 <hite-button v-if="hasDiscovery(current.name,true)" @click="openBatchResourceDiscovery(current.name)">刷新</hite-button>
-                <upload-excel class="import-btn" :onSuccess="importInfoSuccess" btnText="导入管理信息" v-if="showImportInfoBtn">
-                  <hite-button :loading="fetchingImportedData">导入管理信息</hite-button>
+                <hite-button v-if="showImportManagementInfoBtn" @click="openImportManagementInfoDialog">导入管理信息</hite-button>
+                <upload-excel class="import-btn" :onSuccess="importSuccess" btnText="导入" v-if="showImportBtn">
+                  <hite-button :loading="importBtnLoading">导入</hite-button>
                 </upload-excel>
                 <hite-button class="export-btn" @click="exportResource" v-if="showExport" :loading="exportResourceLoading">导出</hite-button>
               </template>
@@ -36,6 +37,12 @@
                   :value="data.row.workingState"
                   :enum="data.column.parameters.enum"
                 ></hite-enum>
+                <template v-if="data.column.name == 'hostId'">
+                  <hite-tooltip effect="dark" :content="data.row.hostLabel" placement="top">
+                    <a @click="$toPage({name: 'performanceDetail', params:{meta: data.row.hostMetaClass, template: 'resource', id: data.row.hostId}})" class="report-name-cell" style="color:#18AFFF;" v-if="data.row.hostLabel != null && data.row.hostLabel !== ''">{{ data.row.hostLabel }}</a>
+                    <span v-else>--</span>
+                  </hite-tooltip>
+                </template>
               </template>
             </hite-main-table>
           </div>
@@ -98,11 +105,20 @@
       </div>
     </hite-dialog>
     <hite-beeper type="websocket" :topics="['meta_object_resource_create','meta_object_resource_delete']" @beep="refreshTree"></hite-beeper>
-    <import-info-dialog
-      v-if="importInfoDialogConfig.visible"
-      :dialog="importInfoDialogConfig"
+    <hite-beeper type="websocket" topics="meta_object_resource_change" @beep="refreshPage"></hite-beeper>
+    <import-management-info-dialog
+      v-if="importManagementInfoDialogConfig.visible"
+      v-model="importManagementInfoDialogConfig.visible"
+      :model="currentSearchModel"
+      :resourceClass="current.name"
+      @close="closeImportManagementInfoDialog"
+    />
+    <import-dialog
+      v-if="importDialogConfig.visible"
+      :dialog="importDialogConfig"
+      :resourceClass="current.name"
       @close="closeImportDialog"
-    ></import-info-dialog>
+    ></import-dialog>
   </div>
 </template>
 
@@ -121,6 +137,14 @@
       height: 100%;
     }
   }
+  .report-name-cell {
+    display: inline-block;
+    white-space: nowrap;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+  } 
 
   ::v-deep {
     .custom-tree-node {

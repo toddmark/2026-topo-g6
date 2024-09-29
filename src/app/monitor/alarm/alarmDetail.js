@@ -219,6 +219,77 @@ export default {
       }],
     }
   },
+  computed: {
+    perfIndicatorTags() {
+      const tags = [];
+      // 如果是性能告警（性能告警中包含离线告警），那么将指标和指标项加到tags里面
+      if (this.form.alarmType === "perf") {
+        const indicatorItemPage = getArray(this.$refs.detail.indicatorItemPage);
+        indicatorItemPage.forEach((item) => {
+          const { indicatorLabel, itemLabel } = item;
+
+          [indicatorLabel, itemLabel].forEach((label) => {
+            if (this.__isNotEmpty(label)) {
+              tags.push({
+                label,
+                value: label,
+              });
+            }
+          });
+        })
+      }
+
+      return tags;
+    },
+    alarmTags() {
+      const alarmTags = [];
+      const form = this.$refs.detail.form;
+      const notTranslateKeys = [
+        "resourceIp",
+        "indicatorLabel",
+        "detectorLabel",
+      ];
+      const metaClass = form.resourceClass;
+      const alarmType = form.alarmType;
+
+      notTranslateKeys.forEach((key) => {
+        if (this.__isNotEmpty(form[key])) {
+          alarmTags.push({
+            label: form[key],
+            value: form[key],
+          });
+        }
+      });
+
+      const resourceLabel = this.__getMetaLabel(metaClass);
+      const alarmTypeLabel = this.__translateByEnum(
+        "monitor_detector_type",
+        alarmType
+      );
+
+      [resourceLabel, alarmTypeLabel].forEach((label) => {
+        if (this.__isNotEmpty(label)) {
+          alarmTags.push({
+            label,
+            value: label,
+          });
+        }
+      });
+
+      // 如果是性能告警（性能告警中包含离线告警），那么将指标和指标项加到tags里面
+      this.perfIndicatorTags.forEach((perfTag) => {
+        const ifExist = alarmTags.find(
+          (alarmTag) => alarmTag.label === perfTag.label
+        );
+
+        if (!ifExist) {
+          alarmTags.push(perfTag);
+        }
+      });
+
+      return alarmTags;
+    },
+  },
   watch: {
     "form.alarmLabel": {
       handler: debounce(function (val) {
@@ -246,6 +317,7 @@ export default {
     ...mapActions({
       openHelpCenterDialog: 'app/openHelpCenterDialog',
       setKeywordInUserbar: 'app/setKeywordInUserbar',
+      setSearchOnFirstTime: 'app/setSearchOnFirstTime',
     }),
     getAlarm() {
       alarmService.getAlarm(this.form.id).then(res => {
@@ -446,48 +518,11 @@ export default {
         }
       })
     },
-    getAlarmTags() {
-      const alarmTags = [];
-      const form = this.$refs.detail.form;
-      const notTranslateKeys = [
-        "resourceIp",
-        "indicatorLabel",
-        "detectorLabel",
-      ];
-      const metaClass = form.resourceClass;
-      const alarmType = form.alarmType;
-
-      notTranslateKeys.forEach((key) => {
-        if (this.__isNotEmpty(form[key])) {
-          alarmTags.push({
-            label: form[key],
-            value: form[key],
-          });
-        }
-      });
-
-      const resourceLabel = this.__getMetaLabel(metaClass);
-      const alarmTypeLabel = this.__translateByEnum(
-        "monitor_detector_type",
-        alarmType
-      );
-
-      [resourceLabel, alarmTypeLabel].forEach((label) => {
-        if (this.__isNotEmpty(label)) {
-          alarmTags.push({
-            label,
-            value: label,
-          });
-        }
-      });
-
-      return alarmTags;
-    },
     async openAddKbDialog() {
       this.addKbData.addkbFormVisible = true;
       this.addKbData.addKbFormLoading = true;
 
-      const alarmTags = this.getAlarmTags();
+      const alarmTags = this.alarmTags;
       const queryTagProm = this.queryTags({ alarmTags });
       const queryCategoryProm = this.queryCategories();
       const PromiseList = [queryTagProm, queryCategoryProm];
@@ -540,8 +575,32 @@ export default {
       this.$refs.addkbForm.resetFields();
     },
     openSearchKbDialog() {
-      // this.setKeywordInUserbar();
+      if (this.form.alarmType === "perf") {
+        this.setPerfKeywords();
+      } else if (this.form.alarmType === "storm") {
+        this.setStormKeyswords();
+      }
+
       this.openHelpCenterDialog();
+    },
+    setPerfKeywords() {
+      const form = this.$refs.detail.form;
+      const detectorLabel = form.detectorLabel;
+      const perfIndicatorLabels = this.perfIndicatorTags.map(
+        (tag) => tag.label
+      );
+      const keywords = Array.from(
+        new Set(
+          [detectorLabel, ...perfIndicatorLabels].filter((label) => label)
+        )
+      ).join(" ");
+
+      this.setKeywordInUserbar(keywords);
+      this.setSearchOnFirstTime(true);
+    },
+    setStormKeyswords() {
+      this.setKeywordInUserbar("广播风暴");
+      this.setSearchOnFirstTime(true);
     },
     tinymceLoadFinish() {
       this.addKbData.tinymceLoading = false;

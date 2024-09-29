@@ -825,6 +825,8 @@ aside {
       .cell {
         padding-left: 12px;
         padding-right: 12px;
+        line-height: 36px;
+        height: 36px;
         .el-checkbox.is-disabled {
           cursor: not-allowed;
           .el-checkbox__input {
@@ -1155,6 +1157,15 @@ div.common-tooltip {
         border-bottom-color: var(--basic-bg-color);
       }
     }
+
+    &[x-placement^=top] .popper__arrow {
+      border-top-color: var(--basic-bg-color) !important;
+      box-shadow: none;
+
+      &::after {
+        border-top-color: var(--basic-bg-color) !important;
+      }
+    }
   }
 }
 
@@ -1224,4 +1235,11 @@ div.tox-tinymce {
 //* tinymce
 div.tox-tinymce-aux {
   z-index: 5000;
+}
+
+// hite organization
+.hite-organization {
+  .el-icon-circle-close {
+    font-size: 14px;
+  }
 }

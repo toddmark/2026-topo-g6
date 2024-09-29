@@ -1,0 +1,812 @@
+<template>
+  <fragment>
+    <hite-dialog
+      class="common-dialog lldpview-dialog"
+      key="downLinkDialog"
+      :visible.sync="topoToolVisible"
+      title="LLDP视图"
+      width="80%"
+      top="7vh"
+      :show-close="true"
+      @close="dialogCloseHandler"
+    >
+      <div class="dialog-wrapper" v-loading="topoToolLoading">
+        <lldpTopoTool
+          ref="topoTool"
+          @lldpToolsClick="lldpToolsClick"
+          v-bind="$attrs"
+          :topoConfig="config"
+          :topologyId="topologyId"
+          :alarmLevel="alarmLevel"
+          :isSubnet="isSubnet"
+          @exportLLDPView="exportLLDPView"
+        />
+        <div
+          class="topo-graph" style="position: relative; width: 100%; height: calc(100% - 40px); overflow: hidden;"
+        >
+          <div class="llpd-topo-tooltip" ref="llpdTopoTooltip"></div>
+          <div ref="mountNode" class="mount-node" :id="mountNodeId"></div>
+          <div
+            id="llpdTopoToolsMinimap"
+            class="llpd-topo-tools-minimap"
+            ref="llpdTopoToolsMinimap"
+          ></div>
+        </div>
+      </div>
+      <err-notice ref="errNotice"></err-notice>
+    </hite-dialog>
+  </fragment>
+</template>
+<script>
+import G6 from "@antv/g6";
+import lldpTopoTool from "@/app/components/lldpView/componnets/lldpTopoTool.vue";
+import resourceService from "@/api/cmdb/resourceService";
+import alarmService from "@/api/monitor/alarmService";
+import errNotice from "@/app/home/components/err-notice/index.vue";
+import {
+  getTopology,
+  alarmStatistic,
+  exportLLDPView
+} from "@/api/topology";
+import tooltip from "@/app/components/lldpView/asserts/tooltip.js";
+import {
+  nodesToG6,
+  nodesToServer,
+  edgesToG6,
+  edgesToServer,
+  combosToServer,
+  combosToG6,
+  isFloatImgById,
+  isVirtualNode,
+  Grid,
+  formatEdgeLabel,
+  isWholeNetTopo,
+  renderHull,
+} from "@/app/components/lldpView/asserts/utils.js";
+// mixins
+import lldpToolEvent from "@/app/components/lldpView/mixins/lldpToolEvent.js";
+import lldpTopoEvent from "@/app/components/lldpView/mixins/lldpTopoEvent.js";
+import lldpContextmenu from "@/app/components/lldpView/mixins/contextmenu/index.js";
+import registryTopoNode from "@/app/components/lldpView/asserts/topoNode";
+import registryTopoNodeCard from "@/app/components/lldpView/asserts/topoNodeCard";
+import registryTopoCombo from "@/app/components/lldpView/asserts/topoCombo";
+import registryTopoEdge from "@/app/components/lldpView/asserts/topoEdge";
+
+const originConfigInit = {
+  canvasX: 0,
+  canvasY: 0,
+  zoom: 1,
+  backgroundSet: {
+    usePureColor: false,
+    color: "#eee",
+    bgImg: "",
+    floatImg: { img: "" },
+    bgStyle: "",
+  },
+  labelColor: "#000000",
+  lineTextColor: "#000000",
+  eagleEye: true,
+  name: "",
+  nodeStyle: "normal" || "card",
+  alarmLevel: 0,
+};
+
+export default {
+  name: "DownLinkDialog",
+  mixins: [lldpToolEvent, lldpTopoEvent, lldpContextmenu],
+  components: { lldpTopoTool, errNotice },
+  props: {
+    topologyId: {
+      type: [Number, String],
+      default: "",
+    },
+    topoRef: {},
+  },
+  created() {
+  },
+  data() {
+    return {
+      graph: null,
+      graphTitle: "LLDP视图",
+      config: { ...originConfigInit },
+      topoData: { edges: [], combos: [], nodes: [] },
+      mountNodeId: this.topologyId
+        ? `mountNode-${this.topologyId}`
+        : "mountNode",
+      deleteElementIds: [],
+      deleteLineIds: [],
+      alarmLevel: this.__getTopoAlarmLevel(),
+      isSubnet: false,
+      topoToolVisible: false,
+      topoToolLoading: false,
+      isHover: false,
+    };
+  },
+  methods: {
+    async init() {
+      this.topoToolVisible = true;
+      this.topoToolLoading = true;
+      this.deletedNodes = [];
+      await this.getTopologyData(this.topologyId)
+      this.topoToolLoading = false;
+    },
+    async getTopologyData(id) {
+      this.graphTitle = "_LLDP视图__" + new Date().toLocaleString();
+      const { data, status, message } = await getTopology(id);
+
+      if (!data) {
+        this.$refs.errNotice.open("拓扑图已被删除");
+        return;
+      } else {
+        this.$refs.errNotice.close();
+      }
+
+      this.config = Object.assign(
+        // 原始数据
+        { ...originConfigInit },
+        // 操作数据
+        data.config
+      );
+
+      if (!data.config) {
+        // 初始化颜色
+        this.config.labelColor =
+          this.$$theme === "dark" ? "#ffffff" : "#000000";
+      }
+
+      const { name } = data;
+      this.config.name = name;
+      if (
+        !this.config.nodeLabelType ||
+        typeof this.config.nodeLabelType === "string"
+      ) {
+        this.config.nodeLabelType = [nodeLabelOptions[1].value];
+      }
+      if (!this.config.linkLabelType) {
+        // none port
+        this.config.linkLabelType = [];
+      }
+
+      this.graphTitle = data.label + this.graphTitle;
+
+      // 通过resourceId 查找对应的名称
+      const nodesResourceIds =
+        data.elements.filter((item) => item.resourceId) || [];
+      const linksResourceIds =
+        data.lines.filter((item) => item.resourceId) || [];
+
+      resourceService
+        .topoPeek([...nodesResourceIds, ...linksResourceIds])
+        .then((res) => {
+          function rewriteObjectForLabelType(object, item) {
+            const currentObj = object.find((obj) => obj.resourceId === item.id);
+            if (!currentObj) {
+              return;
+            }
+
+            if (!currentObj.config) {
+              currentObj.config = {};
+            }
+
+            // !要复写原 currentObj.config,不要产生新的
+            currentObj.config.resourceInfo = {
+              ...item,
+            };
+
+            if (item.workingState) {
+              currentObj.workingState = item.workingState;
+            }
+
+            if (item.stpStatus) {
+              currentObj.stpStatus = item.stpStatus;
+            }
+
+            // 如果是默认图片(非用户自定义)，则需要查询上级的图片资源是否更新
+            if (!currentObj.config.hasImged) {
+              if (item.icon) {
+                currentObj.img = item.icon;
+              }
+            }
+          }
+
+          let list = res.data;
+          list = this.__washResourceIcon(list);
+
+          const existedResourceIds = [];
+
+          list.forEach((item) => {
+            if (item.metaClass === "PhysicalLink") {
+              rewriteObjectForLabelType(data.lines, item);
+            } else {
+              rewriteObjectForLabelType(data.elements, item);
+              existedResourceIds.push(item.id);
+            }
+          });
+
+          // handele delete resource
+          data.elements.forEach((element) => {
+            let deleted = false;
+            if (!isVirtualNode(element)) {
+              if (!existedResourceIds.includes(element.resourceId)) {
+                // 资源被删除
+                if (!element.config) {
+                  element.config = {
+                    hasDeleted: true,
+                  };
+                } else {
+                  element.config.hasDeleted = true;
+                }
+              }
+            }
+          });
+        })
+        .finally(() => {
+          this.topoData.edges = edgesToG6(data.lines, this.config, this.graph, {
+            AlarmLevel: this.__getTopoAlarmLevel(),
+          });
+          this.topoData.combos = combosToG6(data.elements, this.config);
+
+          if (data.elements.length > 300) {
+            data.elements = data.elements.map((item) => ({
+              ...item,
+              type: "lldp-topo-node",
+            }));
+          }
+          this.topoData.nodes = nodesToG6(data.elements, {
+            theme: this.$$theme,
+          });
+
+          if (this.$refs["topoTool"]) {
+            this.$refs["topoTool"].showNodeStyle = data.elements.length < 300;
+          }
+          this.initG6();
+        });
+    },
+    initG6() {
+      registryTopoNode({
+        labelColor: this.config.labelColor,
+        alarmLevel: this.config.alarmLevel,
+        ALARMLEVEL: this.__getTopoAlarmLevel(),
+        ref: this,
+      });
+      registryTopoNodeCard({
+        labelColor: this.config.labelColor,
+        alarmLevel: this.config.alarmLevel,
+        ALARMLEVEL: this.__getTopoAlarmLevel(),
+        theme: this.$$theme,
+        ref: this,
+      });
+      registryTopoCombo({
+        labelColor: this.config.labelColor,
+      });
+      registryTopoEdge({
+        labelColor: this.config.lineTextColor,
+        alarmLevel: this.config.alarmLevel,
+        ALARMLEVEL: this.__getTopoAlarmLevel(),
+        ref: this,
+      });
+
+      const grid = new G6.Grid({
+        img: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIwIDBIMVYxSDIwVjBaIiBmaWxsPSIjREZERkRGIiBmaWxsLW9wYWNpdHk9IjAuNSIvPgo8cGF0aCBkPSJNMSAyMEwxIDBMMi4wMjY1NmUtMDYgMEwyLjAyNjU2ZS0wNiAyMEgxWiIgZmlsbD0iI0RGREZERiIgZmlsbC1vcGFjaXR5PSIwLjUiLz4KPC9zdmc+Cg==",
+      });
+      const minimap = new G6.Minimap({
+        size: [200, 150],
+        container: this.$refs.llpdTopoToolsMinimap,
+      });
+      // 为了辅助线生效，必须的处理
+      // document.getElementsByClassName("app-main")[0].style.background = "none";
+
+      if (this.graph) {
+        this.graph.destroy();
+      }
+
+      const dragNodeUpdate = (e, targetItem, self) => {
+        const nodeModel = e.item.getModel();
+        const combo = this.graph.findById(nodeModel.parentId);
+        if (combo) {
+          const comboModel = combo.getModel();
+          if (comboModel.config.isLock) {
+            return false;
+          }
+        }
+
+        return true;
+      };
+
+      const dragNodeShouldEnd = (e, targetItem, self) => {
+        try {
+          let allowDrop = true;
+          const dragModel = this.nowDrag?.getModel();
+
+          if (dragModel) {
+            const combo = this.graph.findById(dragModel.parentId);
+            if (combo) {
+              const comboModel = combo.getModel();
+              if (comboModel.config.isLock) {
+                return false;
+              }
+            }
+          }
+
+          if (e.item && dragModel) {
+            // 悬浮背景不能拖入分组
+            if (isFloatImgById(dragModel.id) && e.item.getType() === "combo") {
+              this.$message.error("悬浮背景不能拖入分组!");
+              allowDrop = false;
+            }
+
+            if (targetItem) {
+              const { config } = targetItem.getModel();
+              if (config?.isLock || config?.collapsed) {
+                allowDrop = false;
+              }
+            }
+          }
+
+          return allowDrop;
+        } catch (error) {
+          console.error("what happened", error);
+        }
+      };
+
+      const dragComboShouldUpdate = (e, targetItem, self) => {
+        const model = e.item.getModel();
+        const { config } = model;
+        if (config.isLock) {
+          return false;
+        } else {
+          return true;
+        }
+        return true;
+      };
+
+      const dragComboShouldEnd = (e, targetItem, self) => {
+        return false;
+      };
+
+      const adjustSize = {
+        width: this.$refs.mountNode?.clientWidth,
+        height: this.$refs.mountNode?.clientHeight,
+      };
+
+      let plugins = [tooltip({ $$hiteConfig: this.$$hiteConfig }, this), grid];
+      plugins = plugins.concat(minimap);
+
+      this.graph = new G6.Graph({
+        container: this.mountNodeId, // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
+        width: adjustSize.width, // Number，必须，图的宽度
+        height: adjustSize.height, // Number，必须，图的高度
+
+        groupByTypes: false,
+        linkCenter: true,
+        fitView: true,
+        fitViewPadding: 20,
+        layout: {
+          type: "dagre",
+          rankdir: "TB",
+          nodesep: 25,
+          ranksep: 30,
+          nodeSize: 50,
+          workerEnabled: true,
+          workerScriptURL: `${location.origin}/static/js/antv.layout.min.js`,
+        },
+        modes: {
+          default: [
+            {
+              type: "zoom-canvas",
+              enableOptimize: this.topoData.nodes.length > 300,
+            },
+            {
+              type: "drag-canvas",
+              enableOptimize: this.topoData.nodes.length > 300,
+            },
+            "brush-select",
+            {
+              type: "drag-node",
+              shouldUpdate: dragNodeUpdate,
+              shouldEnd: dragNodeShouldEnd,
+            },
+            {
+              type: "click-select",
+              multiple: true,
+              trigger: "ctrl",
+            },
+            // "drag-combo",
+            {
+              type: "drag-combo",
+              shouldUpdate: dragComboShouldUpdate,
+              shouldEnd: dragComboShouldEnd,
+            },
+            // "collapse-expand-combo",
+          ],
+          // layout: {
+          //   type: "Grid",
+          //   unitRadius: 50,
+          //   center: [500, 300],
+          // },
+        },
+        defaultNode: {
+          type: "lldp-topo-node",
+        },
+        defaultEdge: {
+          type: "lldp-topo-line",
+          labelCfg: { refY: 0 },
+          style: {
+            lineAppendWidth: 16,
+            stroke: "#66bc57",
+            //   endArrow: { path: G6.Arrow.triangle(10, 20, 25), d: 0 },
+            //   startArrow: { path: G6.Arrow.triangle(10, 20, 25), d: 0 },
+          },
+        },
+        defaultCombo: {
+          type: "lldp-topo-combo",
+          size: [200, 100], // The minimum size of the Combo
+          padding: [30, 20, 20, 20],
+          style: {
+            stroke: "#548fed",
+            fill: "#548fed",
+            fillOpacity: 0.3,
+          },
+          labelCfg: {
+            refY: 10,
+            refX: 10,
+            style: {
+              fill: "#eee",
+            },
+            position: "bottom",
+          },
+          collapsedSubstituteIcon: {
+            show: true,
+            img: "ops/api/v1/icon/download/topology_group_default",
+            width: 72,
+            height: 72,
+          },
+        },
+        comboStateStyles: {
+          dragenter: {
+            lineWidth: 4,
+            stroke: "#FE9797",
+          },
+          selected: {
+            fill: "rgba(0,179,254,0.6)",
+            lineWidth: 1,
+            radius: 3,
+            // stroke: "#00B5FF",
+            stroke: "#66bc57",
+          },
+        },
+        nodeStateStyles: {
+          selected: {
+            "node-rect-shape": {
+              fill: "rgba(0,179,254,0.6)",
+              lineWidth: 2,
+              radius: 3,
+              stroke: "#00B5FF",
+            },
+            "card-node-rect-key-shape": {
+              fill: "rgba(0,179,254,0.6)",
+              lineWidth: 2,
+              radius: 3,
+              stroke: "#00B5FF",
+            },
+          },
+        },
+        edgeStateStyles: {
+          selected: {
+            lineWidth: 4,
+            // stroke: "#00B5FF",
+            stroke: "#66bc57",
+          },
+        },
+        plugins,
+      });
+
+      const graph = this.graph;
+
+      graph.on("afterrender", () => {
+        setTimeout(() => {
+          this.graph?.getNodes()?.forEach((item) => {
+            item.toFront();
+          });
+          this.graph?.getCombos()?.forEach((item) => {
+            item.toBack();
+          });
+        }, 600);
+      });
+
+      this.aftercreateedge();
+
+      // 数据初始化
+      graph.data(this.topoData); // 读取 Step 2 中的数据源到图上
+      
+
+      // 画布渲染
+      graph.render();
+
+      if (this.config.zoom || this.config.canvasX || this.config.canvasY) {
+        graph.zoom(this.config.zoom);
+        graph.translate(this.config.canvasX, this.config.canvasY);
+      }
+
+      this.renderBackgroundImg(this.config.backgroundSet);
+
+      // floatimg
+      // if (this.config.backgroundSet.floatImg) {
+      //   this.renderFloatImg(this.config.backgroundSet.floatImg);
+      // }
+
+      // minimap
+      if (typeof this.config.eagleEye === "boolean") {
+        const domEagleEye =
+          document.getElementsByClassName("llpd-topo-tools-minimap")[0];
+        if (this.config.eagleEye) {
+          domEagleEye.style.display = "block";
+        } else {
+          domEagleEye.style.display = "none";
+        }
+      }
+
+      const readyToSort = [];
+      const subnetIds = [];
+      this.graph.getNodes()?.forEach((item) => {
+        const model = item.getModel();
+
+        //handle lock
+        if (model.config.isLock) {
+          item.lock();
+        }
+
+        // 示意图元层级排序
+        if (model.config.nodeLayer) {
+          readyToSort.push({ node: item, layer: model.config.nodeLayer });
+        }
+
+        // 子图查询统计
+        if (model.config.isVirtualNode) {
+          const { virtualNode } = model.config;
+          if (virtualNode.id) {
+            subnetIds.push({ id: virtualNode.id, node: item });
+          }
+        }
+      });
+
+      // 子图查询
+
+      if (subnetIds.length > 0) {
+        alarmStatistic(subnetIds.map((item) => item.id)).then((res) => {
+          if (res.data?.length > 0) {
+            res.data.forEach((item) => {
+              if (item.alarmCount?.length > 0) {
+                const maxLevel = Math.max(
+                  ...item.alarmCount.map((item) => item.level)
+                );
+
+                const maxCount = item.alarmCount.filter(
+                  (item) => item.level === maxLevel
+                )[0];
+                const topologyId = item.topologyId;
+                subnetIds.forEach((item) => {
+                  if (item.id === topologyId) {
+                    const model = item.node.getModel();
+                    item.node.update({
+                      alarmCount: maxCount.count,
+                      maxLevel: maxCount.level,
+                    });
+                  }
+                });
+              }
+            });
+          }
+        });
+      }
+
+      readyToSort.sort((a, b) => {
+        return b.layer - a.layer;
+      });
+
+      // render minimap
+      if (this.config.backgroundSet) {
+        const miniMapDom =
+          document.getElementsByClassName("llpd-topo-tools-minimap")[0];
+        const { usePureColor, color } = this.config.backgroundSet;
+        if (usePureColor && miniMapDom) {
+          miniMapDom.style.backgroundColor = color;
+        }
+      }
+
+      // mixins
+      this.initTopoEvent();
+      if (this.changeLoading) {
+        this.changeLoading(false);
+      }
+
+      this.$emit("isBusy", false);
+
+      alarmService.getTopologyAlarm().then((res) => {
+        const combosId = [];
+        const resourceIds = res.data;
+        const nodesIds = this.graph
+          .getNodes()
+          .filter((item) => {
+            const model = item.getModel();
+            if (resourceIds.includes(model.resourceId)) {
+              return true;
+            }
+          })
+          .map((item) => {
+            const model = item.getModel();
+            if (model.parentId > 0) {
+              combosId.push(model.parentId);
+            }
+            return model.id;
+          });
+
+        this.currentHull = renderHull(this.graph, nodesIds, combosId);
+      });
+
+      //! this is a stupid code, but can't find a better solution.
+      setTimeout(() => {
+        readyToSort.forEach((item) => {
+          item.node.toBack();
+        });
+      }, 1000);
+    },
+    dialogCloseHandler() {
+      this.topoToolVisible = false;
+    },
+    renderBackgroundImg(backgroundSet) {
+      // console.log("🚀 ~ renderBackgroundImg ~ backgroundSet:", backgroundSet)
+      // !该方法的渲染层级逻辑较为繁琐，需要参考DOM节点层级实际情况再修改！注意，层级指的是 dom 节点树。
+      // !头都秃了
+      if (!this.graph) {
+        return;
+      }
+      if (!backgroundSet) {
+        backgroundSet = this.config.backgroundSet;
+      } else {
+        backgroundSet = { ...this.config.backgroundSet, ...backgroundSet };
+        this.config.backgroundSet = backgroundSet;
+      }
+      const miniMapDom =
+        document.getElementsByClassName("llpd-topo-tools-minimap")[0];
+      const canvas = this.$refs.mountNode.getElementsByTagName("canvas")[0];
+      let bgWidth = "100%";
+      let bgHeight = "100%";
+      if (canvas) {
+        bgWidth = canvas.width;
+        bgHeight = canvas.height;
+      }
+      if (backgroundSet.usePureColor) {
+        this.$refs.mountNode.style = `background-color: ${backgroundSet.color};`;
+        if (miniMapDom) {
+          miniMapDom.style.backgroundColor = backgroundSet.color;
+        }
+      } else if (backgroundSet.bgImg) {
+        const imgUrl = `background-image: url(ops/api/v1/icon/download/${backgroundSet.bgImg});`;
+        const { bgStyle, bgImg } = backgroundSet;
+        if (bgStyle || bgImg) {
+          this.$refs.mountNode.style = imgUrl + bgStyle;
+          // const minimapStyle = miniMapDom.getAttribute("style");
+          // minimapStyle.style = minimapStyle + imgUrl + bgStyle;
+          this.$refs.mountNode.style.width = bgWidth + "px";
+          this.$refs.mountNode.style.height = bgHeight + "px";
+        }
+      } else {
+        // !to origin
+        const correctDOM = this.$refs.mountNode.firstChild;
+        correctDOM.style.removeProperty("background-image");
+        this.$refs.mountNode.removeAttribute("style");
+      }
+  
+    },
+    exportLLDPView() {
+      this.topoToolLoading = true
+      exportLLDPView(this.topologyId).finally(() => {
+        this.topoToolLoading = false
+      })
+    }
+  },
+};
+</script>
+<style lang="scss" scoped>
+.lldpview-dialog {
+  ::v-deep {
+    .el-dialog {
+      height: 86vh;
+      display: flex;
+      flex-direction: column;
+      .el-dialog__header {
+        min-height: 36px;
+      }
+      .el-dialog__body {
+        flex: 1;
+        .dialog-wrapper {
+          height: 100%;
+          padding: 0;
+        }
+      }
+    }
+  }
+  .mount-node {
+    position: relative;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .llpd-topo-tools-minimap {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    border: 1px solid #e2e2e2;
+    background: var(--basic-bg-color);
+  }
+  .llpd-topo-tooltip {
+    position: relative;
+    left: 0;
+    top: 0;
+  }
+  
+}
+</style>
+<style lang="scss">
+.llpd-g6-tooltip {
+  z-index: 9999;
+  padding: 10px;
+  width: 316px;
+  background-color: var(--basic-bg-color);
+  box-shadow: 2px 2px 10px 0px rgba(0, 0, 0, 0.25);
+  border-radius: 4px 4px 4px 4px;
+  opacity: 0;
+  border: 1px solid #cdcdcd;
+  ul {
+    margin: 0;
+    padding: 0;
+    .tip-item {
+      margin: 0;
+      margin-top: 5px;
+      margin-bottom: 5px;
+      padding: 0;
+      display: flex;
+      // justify-content: space-between;
+      font-size: 14px;
+      // color: #262626;
+      color: var(--basic-font-color);
+      position: relative;
+      height: 20px;
+      justify-content: flex-start;
+      .label {
+        display: inline-block;
+        white-space: pre;
+        text-align: right;
+        width: 110px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .value {
+        margin-left: 10px;
+        width: 150px;
+        text-overflow: ellipsis;
+        white-space: pre;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        .green-value {
+          color: #52bc47;
+        }
+        .red-value {
+          color: #ec3f3f;
+        }
+      }
+      .tooltip-loading {
+        position: absolute;
+        right: 0;
+        top: 0;
+      }
+    }
+    .el-progress-bar__innerText {
+      // color: var(--basic-font-color);
+      color: #000;
+    }
+  }
+}
+</style>

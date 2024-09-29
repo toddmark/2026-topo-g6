@@ -6,7 +6,9 @@
       v-on="$listeners"
       :options="organizationTree"
       :props="compProps"
+      :placeholder="$attrs.disabled || props.disabled ? '' : '请选择'"
       :clearable="clearable"
+      :size="size"
     ></el-cascader>
   </div>
 </template>
@@ -18,7 +20,7 @@ export default {
   name: "HiteOrganization",
   props: {
     value: {
-      type: [String, Number]
+      type: [String, Number],
     },
     clearable: {
       type: Boolean,
@@ -28,15 +30,20 @@ export default {
       type: Object,
       default: () => ({}),
     },
+    size: {
+      type: String,
+      default: "mini",
+    },
   },
   watch: {
     calValue(v) {
-      this.$emit('change', v)
-    }
+      this.$emit("change", v);
+    },
   },
   data() {
     return {
-      calValue: this.value != null && this.value !== ''? parseInt(this.value): null
+      calValue:
+        this.value != null && this.value !== "" ? parseInt(this.value) : null,
     };
   },
   computed: {

@@ -115,9 +115,6 @@ export default {
         'parameters.opcuaMessageSecurityMode': [
           {required: true, message: '不能为空', trigger: 'change'}
         ],
-        'parameters.database': [
-          {required: true, message: '不能为空', trigger: 'change'}
-        ],
         'parameters.resource': [
           {required: true, message: '不能为空', trigger: 'change'}
         ],

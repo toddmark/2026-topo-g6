@@ -1,16 +1,20 @@
+import Vue from "vue";
 import resourceService from "@/api/cmdb/resourceService";
-import { getObject, getArray } from "@/utils/index";
+import { getObject } from "@/utils/index";
 
-export const getByIp = async (list) => {
+export const getByIp = async ({ list, metaClass }) => {
   const reqData = list.reduce((reqData, item) => {
-    if (item.ip) {
-      reqData.push(item.ip);
+    const { ip } = item;
+
+    if (ip && !reqData.includes(ip)) {
+      reqData.push(ip);
     }
 
     return reqData;
   }, []);
 
-  const res = await resourceService.getByMainIp(reqData);
+  const res = await resourceService.getByMainIp({ data: reqData, metaClass });
+  let vueIns = new Vue();
   let ipList = [];
 
   if (res.status === 200) {
@@ -19,32 +23,29 @@ export const getByIp = async (list) => {
     ipList = list.map((item) => {
       let newItem = { ...item, _hasIpData: false };
       const ipData = ipMap[item.ip];
+      const ifTargetMeta = ["database", "middleware"].some((resourceClass) =>
+        vueIns.__isMeta(metaClass, resourceClass)
+      );
 
       if (ipData) {
-        newItem = { ...ipData, ...newItem, _hasIpData: true };
+        if (ifTargetMeta) {
+          const targetData = ipData.find(
+            (subItem) => subItem.servicePort === item.servicePort
+          );
+
+          if (targetData) {
+            newItem = { ...targetData, ...newItem, _hasIpData: true };
+          }
+        } else {
+          newItem = { ...ipData[0], ...newItem, _hasIpData: true };
+        }
       }
 
       return newItem;
     });
   }
 
+  vueIns = null;
+
   return { res, ipList };
-};
-
-export const batchUpdate = async (data) => {
-  data = getArray(data);
-  const ipList = data.reduce((ipList, item) => {
-    if (item._hasIpData) {
-      const { ip } = item;
-      const newItem = { ...item };
-      delete newItem._hasIpData;
-      ipList.push(newItem);
-    }
-
-    return ipList;
-  }, []);
-
-  const res = await resourceService.batchUpdate(ipList);
-
-  return res;
 };

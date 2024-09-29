@@ -1,7 +1,6 @@
 import { getArray, getString } from "@/utils/index";
-import { label2Key } from "./config";
 
-export const formatList = (list) => {
+export const formatImportList = ({ list, label2Key }) => {
   list = getArray(list);
 
   const formatedList = list.map((item) => {
@@ -15,11 +14,12 @@ export const formatList = (list) => {
         typeof getValue === "function"
           ? getValue({ originalValue })
           : originalValue;
+
       newItem[key] = value;
     });
 
     return newItem;
   });
 
-  return formatedList;
+  return { formatedList };
 };

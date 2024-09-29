@@ -1,4 +1,9 @@
+import Vue from "vue";
 import { TOPO_NODE } from "@/app/components/topoBox/utils/constant";
+import store from "@/store/index";
+import { preorderTraversal } from "@/utils/tree";
+
+const BUSSINESS_TYPE = "bussiness_type";
 
 export const getTableConfig = (params = {}) => {
   const { vm } = params;
@@ -33,6 +38,12 @@ export const getTableConfig = (params = {}) => {
       {
         name: "mac",
         label: "MAC地址",
+        width: 156,
+        widthFixed: true,
+      },
+      {
+        name: "macManufacturer",
+        label: "MAC地址厂商",
         width: 156,
         widthFixed: true,
       },
@@ -83,6 +94,13 @@ export const getTableConfig = (params = {}) => {
         label: "使用人",
         width: 100,
       },
+      {
+        name: "updatedTime",
+        label: "更新时间",
+        type: Date,
+        width: 180,
+        widthFixed: true,
+      },
     ],
     operation: {
       width: 130,
@@ -120,10 +138,9 @@ export const getTableConfig = (params = {}) => {
   };
 };
 
-export const getImportDialogConfig = () => {
+export const getImportResInfoDialogConfig = () => {
   return {
     visible: false,
-    list: [],
   };
 };
 
@@ -135,11 +152,53 @@ export const getIpAllocateDialogConfig = () => {
 };
 
 export const label2Key = {
-  ["管理IP"]: {
+  ["IP地址"]: {
     key: "ip",
   },
   ["资源名称"]: {
     key: "label",
+  },
+  ["使用人"]: {
+    key: "bizUser",
+  },
+  ["使用部门"]: {
+    key: "bizDepartment",
+    getValue: (params = {}) => {
+      let value = "";
+      const { originalValue } = params;
+      if (!originalValue) return value;
+
+      preorderTraversal({
+        root: store.state.organization.organizationTree,
+        cb: ({ node, parentList }) => {
+          // excel中的部门名称可以是一个路径，如：总公司/部门1/部门1.1
+          const pathname = parentList.map((node) => node.name).join("/");
+
+          if ([pathname, node.name].includes(originalValue)) {
+            value = node.id;
+            return true;
+          }
+        },
+      });
+
+      return value;
+    },
+  },
+  ["业务分类"]: {
+    key: "bizBusiness",
+    getValue: (params = {}) => {
+      let value = "";
+      const { originalValue } = params;
+      if (!originalValue) return value;
+
+      let vueIns = new Vue();
+      const label = vueIns._getEnumValueByLabel(BUSSINESS_TYPE, originalValue);
+
+      value = label == null ? "" : label;
+
+      vueIns = null;
+      return value;
+    },
   },
 };
 

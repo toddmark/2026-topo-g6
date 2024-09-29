@@ -38,6 +38,12 @@
                   :value="data.row.workingState"
                   :enum="data.column.parameters.enum"
                 ></hite-enum>
+                <template v-if="data.column.name == 'hostId'">
+                  <hite-tooltip effect="dark" :content="data.row.hostLabel" placement="top">
+                    <a @click="$toPage({name: 'performanceDetail', params:{meta: data.row.hostMetaClass, template: 'resource', id: data.row.hostId}})" class="report-name-cell" style="color:#18AFFF;" v-if="data.row.hostLabel != null && data.row.hostLabel !== ''">{{ data.row.hostLabel }}</a>
+                    <span v-else>--</span>
+                  </hite-tooltip>
+                </template>
               </template>
             </hite-main-table>
           </div>
@@ -45,7 +51,8 @@
       </div>
     </left-right-template>
     <discovery-dialog :plan="discovery.plan" :mode="discovery.mode" v-if="discovery.visible" @done="closeDiscovery" :disableItems="discovery.disableItems"></discovery-dialog>
-    <hite-beeper type="websocket" :topics="['meta_object_resource_change']" @beep="refreshTree"></hite-beeper>
+    <hite-beeper type="websocket" :topics="['meta_object_resource_create','meta_object_resource_delete']" @beep="refreshTree"></hite-beeper>
+    <hite-beeper type="websocket" topics="meta_object_resource_change" @beep="refreshPage"></hite-beeper>
   </div>
 </template>
 
@@ -63,6 +70,15 @@
       height: 100%;
     }
   }
+
+  .report-name-cell {
+    display: inline-block;
+    white-space: nowrap;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+  } 
   
   ::v-deep {
     .custom-tree-node {

@@ -1,14 +1,10 @@
 import Vue from "vue";
-import store from "@/store/index";
-import { preorderTraversal } from "@/utils/tree";
 
-const BUSSINESS_TYPE = "bussiness_type";
-
-export const getImportInfoDialogConfig = () => {
+export const getImportDialogConfig = () => {
   return {
     visible: false,
     loading: false,
-    title: "导入管理信息",
+    title: "导入",
     tableConfig: {
       selectMode: false,
       height: "600px",
@@ -18,65 +14,108 @@ export const getImportInfoDialogConfig = () => {
         }
       },
       columns: [
-        { name: "ip", label: "管理IP", width: 130 },
-        { name: "bizUser", label: "使用人", width: 80 },
-        { name: "bizDepartment", label: "使用部门", type: "organization" },
+        {
+          name: "metaClass",
+          label: "资源类型",
+          type: "meta",
+          width: 100,
+        },
+        { name: "label", label: "资源名称", width: 100 },
+        {
+          name: "releaseVersion",
+          label: "发行版本",
+          type: "organization",
+          width: 100,
+        },
+        { name: "ip", label: "管理IP", width: 100 },
+        {
+          name: "servicePort",
+          label: "服务端口",
+          width: 100,
+        },
+        { name: "instanceName", label: "实例名", width: 100 },
+        { name: "serviceName", label: "服务名称", width: 100 },
         {
           name: "bizBusiness",
           label: "业务分类",
-          type: "enum",
-          enum: BUSSINESS_TYPE,
+          width: 100,
         },
+        { name: "host", label: "承载主机", width: 100 },
       ],
     },
     list: [],
   };
 };
 
-export const label2Key = {
-  ["管理IP"]: {
-    key: "ip",
-  },
-  ["使用人"]: {
-    key: "bizUser",
-  },
-  ["使用部门"]: {
-    key: "bizDepartment",
-    getValue: (params = {}) => {
-      let value = "";
-      const { originalValue } = params;
-      if (!originalValue) return value;
-
-      preorderTraversal({
-        root: store.state.organization.organizationTree,
-        cb: ({ node, parentList }) => {
-          // excel中的部门名称可以是一个路径，如：总公司/部门1/部门1.1
-          const pathname = parentList.map((node) => node.name).join("/");
-
-          if ([pathname, node.name].includes(originalValue)) {
-            value = node.id;
-            return true;
-          }
-        },
-      });
-
-      return value;
-    },
-  },
-  ["业务分类"]: {
-    key: "bizBusiness",
+export const label2KeyForImport = {
+  ["资源类型"]: {
+    key: "metaClass",
     getValue: (params = {}) => {
       let value = "";
       const { originalValue } = params;
       if (!originalValue) return value;
 
       let vueIns = new Vue();
-      const label = vueIns._getEnumValueByLabel(BUSSINESS_TYPE, originalValue);
+      const metaClass = vueIns.__getMetaClassByLabel({ label: originalValue });
 
-      value = label == null ? "" : label;
+      value = metaClass == null ? "" : metaClass.name;
 
       vueIns = null;
       return value;
     },
   },
+  ["资源名称"]: {
+    key: "label",
+  },
+  ["发行版本"]: {
+    key: "releaseVersion",
+  },
+  ["管理IP"]: {
+    key: "ip",
+  },
+  ["服务端口"]: {
+    key: "servicePort",
+  },
+  ["实例名"]: {
+    key: "instanceName",
+  },
+  ["服务名称"]: {
+    key: "serviceName",
+  },
+  ["业务分类"]: {
+    key: "bizBusiness",
+  },
+  ["承载主机"]: {
+    key: "host",
+  },
+};
+
+export const getImportManagementInfoDialogConfig = () => {
+  return { visible: false };
+};
+
+export const filterLabel2Key = ({ header, label2Key }) => {
+  label2Key = Object.keys(label2Key).reduce((filteredLabel2Key, label) => {
+    if (header.includes(label)) {
+      filteredLabel2Key[label] = label2Key[label];
+    }
+
+    return filteredLabel2Key;
+  }, {});
+
+  return label2Key;
+};
+
+export const filterColumns = ({ columns, label2Key }) => {
+  const filteredColumns = columns.filter((col) => {
+    const name = col.name;
+    const target = Object.keys(label2Key).find((label) => {
+      const { key } = label2Key[label];
+      return key === name;
+    });
+
+    return Boolean(target);
+  });
+
+  return filteredColumns;
 };

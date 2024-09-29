@@ -1,0 +1,109 @@
+export const getNodes = (mainTopo, item) => {
+  const model = item.getModel();
+  let { config } = model;
+
+  let result = [];
+  const originContextMenu = [
+    { id: 1, label: "当前告警", checked: true },
+    { id: 2, label: "性能详情", checked: true },
+    { id: 3, label: "配置详情", checked: true }];
+  let RIGHT_MENU = [];
+  const overContextMenu = mainTopo.$$hiteConfig.topo.config.edge.overContextMenu;
+  if (overContextMenu) {
+    RIGHT_MENU = overContextMenu.map(item => {
+      return originContextMenu.find(originItem => originItem.id === item);
+    })
+  } else {
+    RIGHT_MENU = originContextMenu
+  }
+
+  if (!overContextMenu) {
+    if (!config.contextMenuInfo || config?.contextMenuInfo.length === 0) {
+      config.contextMenuInfo = RIGHT_MENU;
+    }
+  } else {
+    config.contextMenuInfo = RIGHT_MENU;
+  }
+
+  if (config) {
+    config.contextMenuInfo.forEach(item => {
+      if (item.checked) {
+        result.push({
+          label: item.label,
+          onClick: () => {
+            // id: 1, label: "实时告警", id: 2, label: "性能详情",
+            // id: 3, label: "配置详情", id: 4, label: "Ping",
+            switch (item.id) {
+              case 1:
+                // 实时告警
+                toDetail.call(mainTopo, model.resourceId, null, 1)
+                break;
+              case 2:
+                toDetail.call(mainTopo, model.resourceId, model.resourceClass, 2)
+                break;
+              case 3:
+                toDetail.call(mainTopo, model.resourceId, model.resourceClass, 3)
+
+                break;
+              default:
+                mainTopo.$message.info('click ' + item.label);
+                break;
+            }
+          },
+        })
+      }
+    })
+  }
+
+  setTimeout(() => {
+    const menuContainer = document.getElementsByClassName("custom-topo-context")[0];
+    menuContainer.style.opacity = 1;
+  }, 100)
+
+  return result;
+}
+
+async function toDetail(resourceId, resourceClass, type) {
+  resourceClass = type == 3? (resourceClass || 'PhysicalLink'): (resourceClass || 'Resource')
+  const formName = this.__getMetaForm(resourceClass, "RESOURCE", "config");
+  const { resourceStatus, res } = await this.$isResourceDeleted({
+    form: formName,
+    id: resourceId,
+  });
+
+  if (resourceStatus === "exist") {
+    if(type == 1) {
+      this.$toPage({
+        name: 'alarmHistoryPage',
+        params: {
+          resourceId: resourceId,
+          detectorId: -1,
+        },
+        query: { excludeAlarmType: 'storm', source: 'topo' },
+      })
+    } else if(type == 2) {
+      this.$toPage({
+        name: "performanceDetail",
+        params: {
+          meta: resourceClass,
+          id: resourceId
+        }
+      })
+    } else {
+      this.$toPage({
+        name: "resourceView",
+        params: {
+          meta: resourceClass,
+          template: 'resource',
+          id: resourceId,
+        }
+      });
+    }
+  } else if (resourceStatus === "deleted") {
+    this.$message.warning("该资源已删除");
+  } else if (resourceStatus === "requestFailed") {
+    this.$error("读取资源失败", res);
+  }
+}
+
+export default getNodes;

@@ -5,6 +5,7 @@
       class="check-list"
       v-if="ifEditMode"
       v-model="checkList"
+      @change="checkListChange"
     >
       <el-checkbox
         v-for="(item, index) in options"
@@ -793,7 +794,7 @@ export default {
 
             let message = `${type}连接测试成功`;
 
-            if (this.isSnmpV1OrV2({ value: type })) {
+            if (this.isSnmp({ value: type })) {
               const data = getObject(res.data);
               const { read, write } = data;
 
@@ -879,7 +880,13 @@ export default {
 
       this.$emit("dirty");
     },
-
+    checkListChange(val) {
+      for(const key of Object.keys(this.data)) {
+        if(!val.includes(key)) {
+          this.data[key] = {}
+        }
+      }
+    },
     $afterSave() {
       const paramsData = {};
       this.checkList.forEach((item) => {
@@ -890,18 +897,27 @@ export default {
         .then((res) => {});
     },
 
-    isSnmpV1OrV2({ value }) {
+    isSnmp({ value }) {
       const { data } = this;
       const ifSnmp = data[value].protocol === "snmp";
 
-      return ifSnmp && data[value].parameters.snmpVersion === "2c";
+      return ifSnmp;
+    },
+
+    isSnmpV1OrV2({ value }) {
+      const { data } = this;
+
+      return (
+        this.isSnmp({ value }) && data[value].parameters.snmpVersion === "2c"
+      );
     },
 
     isSnmpV3({ value }) {
       const { data } = this;
-      const ifSnmp = data[value].protocol === "snmp";
 
-      return ifSnmp && data[value].parameters.snmpVersion === "3";
+      return (
+        this.isSnmp({ value }) && data[value].parameters.snmpVersion === "3"
+      );
     },
   },
 };

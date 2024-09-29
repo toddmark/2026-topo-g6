@@ -60,7 +60,7 @@ export default {
           item.children,
           route.meta.navs,
           route.meta.routeNames
-        )
+        );
       }
       routes.push(route);
     }
@@ -102,8 +102,7 @@ const setLevel1Route = ({ route, category }) => {
   route.children = [
     {
       path: "index",
-      component: (resolve) =>
-        require([`@/app/${category.url}`], resolve),
+      component: (resolve) => require([`@/app/${category.url}`], resolve),
       name: category.name,
       alwaysShow: true,
       meta: {
@@ -117,7 +116,7 @@ const setLevel1Route = ({ route, category }) => {
       },
       children: [],
     },
-  ]
+  ];
 
   return route;
 };

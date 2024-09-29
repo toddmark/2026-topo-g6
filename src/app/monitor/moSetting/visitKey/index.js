@@ -1,6 +1,10 @@
+import server from "@/api/server.js";
 import credentialService from "@/api/monitor/credentialService";
+import MessageBox from '@/components/packages/message-box/index.js';
 import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
 import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
+import { getObject, getNumber } from "@/utils/index";
+import { importExcel } from "./utils/request";
 import { protocol2Name, isShowTestBtn } from "./utils/config";
 import adaptList from './adaptList.vue';
 
@@ -16,6 +20,7 @@ export default {
   },
   data() {
     return {
+      monitor: server.getServer().monitor,
       tableConfig: {
         selectMode: "multi",
         refresh: {
@@ -55,6 +60,8 @@ export default {
       },
       act: getDefaultConfig(),
       itemForm: {},
+      importResourceLoading: false,
+      exportResourceLoading: false,
     }
   },
   methods: {
@@ -345,6 +352,81 @@ export default {
         config.visible = true;
         this.act = config;
       }
+    },
+    exportResource() {
+      this.exportResourceLoading = true;
+
+      const config = {
+        pageNum: 1,
+        pageSize: 100000,
+        filters: [],
+        order: "",
+        sort: { column: "updatedTime", order: "desc" },
+      };
+
+      credentialService.download(config).finally(() => {
+        this.exportResourceLoading = false;
+      });
+    },
+    $importResult(msgs) {
+      const h = this.$createElement;
+      MessageBox({
+        title: "导入结果",
+        message: h("p", { class: "message-section" }, [
+          h("i", {
+            class: "iconfont",
+            style: "color: #147BF4; font-size: 24px;",
+            domProps: { innerHTML: "&#xe696;" },
+          }),
+          h(
+            "div",
+            {
+              style:
+                "color: var(--basic-font-color); font-size: 14px; font-weight: 400; margin-left: 10px;",
+            },
+            msgs.map((msg) => {
+              return h("div", {}, msg);
+            })
+          ),
+        ]),
+        dangerouslyUseHTMLString: true,
+        customClass: "hite-error-box",
+        dialogClass: "import-result-dialog_visitKey",
+        showCancelButton: false,
+        confirmButtonText: "确定",
+        width: "550px",
+        top: "8vh",
+      }).catch((res) => {
+        console.info("msg cancel", res);
+      });
+    },
+    handleBeforeUpload(file) {
+      (async () => {
+        const { result, message, res } = await importExcel({ file });
+
+        if (result) {
+          const data = getObject(res.data);
+          const errorMsg = getObject(data.errorMsg);
+          const total = getNumber(data.total);
+          const success = getNumber(data.success);
+
+          if (total === success) {
+            this.$success("导入成功");
+          } else {
+            const errList = Object.keys(errorMsg).reduce((errList, key) => {
+              const message = errorMsg[key];
+              errList.push(`第${key}行导入失败，失败原因：${message}；`);
+
+              return errList;
+            }, []);
+            this.$importResult(errList);
+          }
+        } else {
+          this.$errorTip(message);
+        }
+      })();
+
+      return false;
     },
   },
 };

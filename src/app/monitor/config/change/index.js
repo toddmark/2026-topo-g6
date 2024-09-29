@@ -15,11 +15,16 @@ export default {
       exportData: getExportData(),
       requestQueueIns: new RequestQueue({ concurrency: 6 }), // 使用队列，最多同时6个请求
       // 导出 end
+      query:{}
     };
   },
   methods: {
     async queryList(config) {
-      const { logList, total } = await requestLogList({ config, vm: this });
+      let tempConfig = JSON.parse(JSON.stringify(config))
+      if(this.$route.query && this.$route.query.filters){
+        tempConfig.filters = this.__andFilters(JSON.parse(this.$route.query.filters), tempConfig.filters, 'AND')
+      }
+      const { logList, total } = await requestLogList({ config:tempConfig, vm: this });
       this.page = logList;
       this.tableConfig.total = total;
     },

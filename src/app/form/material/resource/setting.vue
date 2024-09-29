@@ -19,7 +19,6 @@
     <el-form-item label="关联字段">
       <property-select v-model="element.property" :meta-class="metaClass" :meta-template="metaTemplate"
         :type="propertyType" @change="onPropertyChange"></property-select>
-      <meta-resource v-model="element.parameters.meta"></meta-resource>
     </el-form-item>
     <el-form-item label="资源类型">
       <meta-resource v-model="element.parameters.meta"></meta-resource>

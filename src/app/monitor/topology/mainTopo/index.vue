@@ -129,6 +129,12 @@
       :topoRef="this"
       @updateTopoConfig="updateTopoConfig"
     />
+    <LldpViewVue
+      v-if="!loadTopo"
+      ref="lldpView"
+      :topologyId="currentTopoId"
+      :topoRef="this"
+    />
 
     <!-- ↓ 右键菜单组件 ↓ -->
     <PingVue v-if="pingConfig && pingConfig.visible" :config="pingConfig" />
@@ -229,6 +235,7 @@ import DeviceControlVue from "../childComps/DeviceControl.vue";
 import CleanDeletedVue from "../childComps/CleanDeleted.vue";
 import SyncDialog from "../childComps/SyncDialog.vue";
 import GlobalConfigVue from "../childComps/GlobalConfig.vue";
+import LldpViewVue from "@/app/components/lldpView/index.vue";
 import errNotice from "@/app/home/components/err-notice/index.vue";
 
 import PingVue from "@/app/components/protocols/ping/index.vue";
@@ -369,6 +376,7 @@ export default {
     DeviceControlVue,
     SyncDialog,
     GlobalConfigVue,
+    LldpViewVue,
     errNotice,
   },
   computed: {
@@ -1525,6 +1533,14 @@ export default {
     globalConfig() {
       this.$refs["globalConfigDialog"].visible = true;
     },
+    
+    lldpView() {
+      if(!isWholeNetTopo(this.config.name)) {
+        this.$refs.errNotice.open("非全网拓扑图没有LLDP视图");
+        return;
+      }
+      this.$refs["lldpView"].init();
+    },
 
     changeCurrentTopo(id, isSubnet) {
       this.currentTopoId = id;
@@ -2137,9 +2153,9 @@ export default {
       edge.source = source.getModel().id;
       edge.target = target.getModel().id;
       this.graph.addItem("edge", edge);
-      this.save(() => {
-        // this.getTopologyData(this.currentTopoId);
-      });
+      // this.save(() => {
+      //  // this.getTopologyData(this.currentTopoId);
+      // });
     },
 
     updateTopoConfig(name, newVal) {

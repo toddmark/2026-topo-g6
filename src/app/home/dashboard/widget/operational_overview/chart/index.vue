@@ -6,49 +6,57 @@
           近24小时运行概览
         </div>
         <hite-lottie :options="lottieOptions" class="ellipse"/>
-        <div class="ball perf" :style="'left:' + (-15 * ratio) + 'px; top: ' + 30 * ratio + 'px;'">
+        <div class="ball perf clickable" :style="'left:' + (-15 * ratio) + 'px; top: ' + 30 * ratio + 'px;'"
+             @click="onClick('perf')">
           <p class="ball-sum">{{ form.perf }}</p>
           <span class="ball-label">
             性能告警
           </span>
         </div>
-        <div class="ball offline" :style="'left:' + (138 * ratio) + 'px; top: ' + (-26) * ratio + 'px;'">
+        <div class="ball offline clickable" :style="'left:' + (138 * ratio) + 'px; top: ' + (-26) * ratio + 'px;'"
+             @click="onClick('offline')">
           <p class="ball-sum">{{ form.offline }}</p>
           <span class="ball-label">
             离线告警
           </span>
         </div>
-        <div class="ball ip" :style="'left:' + (10 * ratio) + 'px; top: ' + (185) * ratio + 'px;'">
+        <div class="ball ip clickable" :style="'left:' + (10 * ratio) + 'px; top: ' + (185) * ratio + 'px;'"
+             @click="onClick('ip')">
           <p class="ball-sum">{{ form.ip }}</p>
           <span class="ball-label">
             IP告警
           </span>
         </div>
-        <div class="ball storm" :style="'left:' + (315 * ratio) + 'px; top: ' + (-6) * ratio + 'px;'">
+        <div class="ball storm clickable" :style="'left:' + (315 * ratio) + 'px; top: ' + (-6) * ratio + 'px;'"
+             @click="onClick('storm')">
           <p class="ball-sum">{{ form.storm }}</p>
           <span class="ball-label">
             网络风暴告警
           </span>
         </div>
-        <div class="ball config" :style="'left:' + (139 * ratio) + 'px; top: ' + (269) * ratio + 'px;'">
+        <div class="ball config clickable" :style="'left:' + (139 * ratio) + 'px; top: ' + (269) * ratio + 'px;'"
+             @click="onClick('config')">
           <p class="ball-sum">{{ form.configRecentCount }}</p>
           <span class="ball-label">
             配置变更
           </span>
         </div>
-        <div class="ball ringChange" :style="'left:' + (452 * ratio) + 'px; top: ' + (77) * ratio + 'px;'">
+        <div class="ball ringChange clickable" :style="'left:' + (452 * ratio) + 'px; top: ' + (77) * ratio + 'px;'"
+             @click="onClick('ringChange')">
           <p class="ball-sum">{{ form.ringChange }}</p>
           <span class="ball-label">
             环网切换
           </span>
         </div>
-        <div class="ball trap" :style="'left:' + (311 * ratio) + 'px; top: ' + (284) * ratio + 'px;'">
+        <div class="ball trap clickable" :style="'left:' + (311 * ratio) + 'px; top: ' + (284) * ratio + 'px;'"
+             @click="onClick('trap')">
           <p class="ball-sum">{{ form.trap }}</p>
           <span class="ball-label">
             Trap告警
           </span>
         </div>
-        <div class="ball syslog" :style="'left:' + (468 * ratio) + 'px; top: ' + (222) * ratio + 'px;'">
+        <div class="ball syslog clickable" :style="'left:' + (468 * ratio) + 'px; top: ' + (222) * ratio + 'px;'"
+             @click="onClick('syslog')">
           <p class="ball-sum">{{ form.syslog }}</p>
           <span class="ball-label">
             Syslog告警
@@ -66,7 +74,7 @@ import widgetService from '@/api/home/widget/widgetService.js';
 import errNotice from "@/app/home/components/err-notice/index.vue";
 import onSizeChanged from "@/app/home/mixins/onSizeChanged.js"
 import jsonData from "@/app/home/dashboard/widget/operational_overview/imgs/wd_run_overview_ellipse.json";
-
+import moment from 'moment';
 
 export default {
   name: "formChart",
@@ -106,12 +114,12 @@ export default {
       const offsetWidth = this.$refs.overviewContainer.offsetWidth
       const offsetHeight = this.$refs.overviewContainer.offsetHeight
 
-      if(offsetWidth / offsetHeight <= 630 / 420) {
+      if (offsetWidth / offsetHeight <= 630 / 420) {
         this.ratio = offsetWidth / 630
       } else {
         this.ratio = offsetHeight / 420
       }
-      if(this.ratio > 1.6) {
+      if (this.ratio > 1.6) {
         this.ratio = 1.6
       }
     }
@@ -141,13 +149,77 @@ export default {
       const offsetWidth = this.$refs.overviewContainer.offsetWidth
       const offsetHeight = this.$refs.overviewContainer.offsetHeight
 
-      if(offsetWidth / offsetHeight <= 630 / 420) {
+      if (offsetWidth / offsetHeight <= 630 / 420) {
         this.ratio = offsetWidth / 630
       } else {
         this.ratio = offsetHeight / 420
       }
-      if(this.ratio > 1.6) {
+      if (this.ratio > 1.6) {
         this.ratio = 1.6
+      }
+    },
+    onClick(alarmType) {
+      let now = new Date().getTime();
+      let endTime = moment(now).format("YYYY-MM-DD HH:mm:ss");
+      let startTime = moment(now - 24 * 3600 * 1000).format("YYYY-MM-DD HH:mm:ss");
+      let params = {
+        resourceId:-1,
+        detectorId:-1
+      };
+      let query = {
+        alarmType: alarmType,
+      };
+      let filters = [{
+        column: "alarmTime",
+        comparison: "BT",
+        condition: "AND",
+        params: startTime + "," + endTime,
+        type: "Date"
+      }];
+      if (["perf", "storm", "trap", "syslog", "ip"].includes(alarmType)) {
+        query.filters = JSON.stringify(filters);
+        this.$toPage({
+          name: 'alarmHistoryPage',
+          params:params,
+          query: query
+        })
+      } else if (alarmType === 'offline') {
+        query.alarmType = "perf";
+        filters.push({
+          column: "indicatorName",
+          comparison: "EQ",
+          condition: "AND",
+          params: "offOnline"
+        });
+        query.filters = JSON.stringify(filters);
+        this.$toPage({
+          name: 'alarmHistoryPage',
+          params:params,
+          query: query
+        })
+      } else if (alarmType === 'config') {
+        delete query.alarmType;
+        filters = [{
+          column: "updatedTime",
+          comparison: "BT",
+          condition: "AND",
+          params: startTime + "," + endTime,
+          type: "Date",
+        }];
+        query.filters = JSON.stringify(filters);
+
+        this.$toPage({
+          name: 'configChangePage',
+          query: query,
+        })
+      } else if (alarmType === 'ringChange') {
+        delete query.alarmType;
+        query.startTime = startTime;
+        query.endTime = endTime;
+        this.$toPage({
+          name: 'ringChangePage',
+          query: query,
+        })
       }
     }
   },
@@ -162,7 +234,11 @@ export default {
   margin: 0 auto;
   background: var(--dashboard-chart-bg);
   position: relative;
-  
+
+  .clickable {
+    cursor: pointer;
+  }
+
   .operational_overview-wrapper {
     padding-left: 50px;
     padding-right: 20px;
@@ -180,6 +256,7 @@ export default {
   .chart_wrapper {
     margin: 0 auto;
     position: relative;
+
     .earth {
       width: 260px;
       height: 260px;
@@ -194,39 +271,50 @@ export default {
       line-height: 260px;
       text-align: center;
     }
+
     .ellipse {
 
     }
+
     .ball {
       width: 98px;
       height: 98px;
       position: absolute;
       background: url('/static/images/wd_run_overview_ball.svg');
       text-align: center;
+
       &.perf {
 
       }
+
       &.offline {
 
       }
+
       &.ip {
 
       }
+
       &.storm {
 
       }
+
       &.config {
 
       }
+
       &.trap {
 
       }
+
       &.ringChange {
 
       }
+
       &.syslog {
 
       }
+
       .ball-sum {
         font-weight: 400;
         font-size: 24px;
@@ -235,6 +323,7 @@ export default {
         line-height: 30px;
         margin-top: 22px;
       }
+
       .ball-label {
         font-weight: 400;
         font-size: 14px;

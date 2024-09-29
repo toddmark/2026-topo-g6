@@ -126,7 +126,7 @@
             :disabled="!form.timeRange"
             :show-tooltip="false"
             :min="form.timeRange ? +new Date(form.timeRange[0]) : 0"
-            :max="form.timeRange ? +new Date(form.timeRange[1]) : 0"
+            :max="form.timeRange ? +new Date(form.timeRange[1]) : 1"
             :marks="marks"
             @change="sliderChange"
           ></el-slider>
