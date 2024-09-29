@@ -110,7 +110,7 @@ export default {
     },
     extractExpress(reg, regExpression, dataSource) {
       if (reg.test(regExpression)) {
-        regExpression = regExpression.replace(/\+/g, "").replace(/"/g, "").replace(/\\/g, "")
+        regExpression = regExpression.replace(/\+/g, "").replace(/"/g, "").replace(/\\/g, "").replace(/\n/g, "<br/>")
         let ret = null
         reg.lastIndex = 0
         while (ret = reg.exec(regExpression)) {
