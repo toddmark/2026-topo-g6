@@ -1,15 +1,14 @@
 import { getArray, getString } from "@/utils/index";
-import { label2KeyOfImport } from "./config";
 
-export const formatImportList = (list) => {
+export const formatImportList = ({ list, label2Key }) => {
   list = getArray(list);
 
   const formatedList = list.map((item) => {
     const newItem = {};
 
-    const labels = Object.keys(label2KeyOfImport);
+    const labels = Object.keys(label2Key);
     labels.forEach((label) => {
-      const { key, getValue } = label2KeyOfImport[label];
+      const { key, getValue } = label2Key[label];
       const originalValue = getString(item[label]).trim();
       const value =
         typeof getValue === "function"
@@ -22,5 +21,5 @@ export const formatImportList = (list) => {
     return newItem;
   });
 
-  return formatedList;
+  return { formatedList };
 };
