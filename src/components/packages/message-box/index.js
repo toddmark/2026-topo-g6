@@ -13,7 +13,6 @@ const defaults = {
   beforeClose: void 0,
   center: false,
   width: "420px",
-  top: "0",
   //....
 };
 let currentMsg, instance;
