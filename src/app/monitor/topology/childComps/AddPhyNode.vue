@@ -419,7 +419,6 @@ export default {
 
           if (sourceNode && targetNode.length > 0) {
             targetNode.forEach((targetItem) => {
-              console.info(this.addNewSoftware)
               if(this.addNewSoftware.some(
                 softwareItem=>softwareItem.resourceId===targetItem.getModel().resourceId)
               ){
