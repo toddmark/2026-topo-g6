@@ -8,26 +8,54 @@ export default {
       tableConfig: {
         columns: [
           {
-            name: "resourceLabel",
-            label: "资源名称",
-            width: 150,
+            name: "fromClass",
+            label: "起点类型",
+            type: 'meta',
+            sortable: false,
+            width:80
           },
           {
-            name: "ip",
-            label: "管理IP",
-            width: 130,
+            name: "fromIp",
+            label: "起点IP",
+            sortable: false
           },
           {
-            name: "meClassLabel",
-            label: "资源类型",
-            width: 150,
+            name: "fromPortName",
+            label: "起点端口",
+            sortable: false
+          },
+          {
+            name: "toClass",
+            label: "终点类型",
+            type: 'meta',
+            width:80,
+            sortable: false
+          },
+          {
+            name: "toIp",
+            label: "终点IP",
+            sortable: false
+          },
+          {
+            name: "toPortName",
+            label: "终点端口",
+            sortable: false
           },
           {
             name: "status",
-            label: "状态值",
+            label: "环网状态",
             width: 150,
+            type:'enum',
+            options: [{label: '正常', value: '0'}, {label: '终点阻塞', value: 'T'}, {label: '起点阻塞', value: 'F'}],
+            sortable: false
           },
-          { name: "time", type: "Date", width: 170, label: "时间" },
+          {
+            name: "time",
+            type: "Date",
+            width: 170,
+            label: "时间",
+            sortable: false
+          },
         ],
       },
       page: [],
@@ -54,8 +82,10 @@ export default {
         if (res.status === 200) {
           const startIndex = (config.pageNum - 1) * config.pageSize;
           const endIndex = startIndex + config.pageSize;
-          this.page = res.data.slice(startIndex, endIndex);
-          this.tableConfig.total = res.data.size;
+          let all = res.data;
+          all.sort((a,b) => b.time-a.time);
+          this.page = all.slice(startIndex, endIndex);
+          this.tableConfig.total = all.length;
         } else {
           this.$errorTip(res.message);
         }
