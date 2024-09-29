@@ -34,6 +34,7 @@ export const getImportDialogConfig = () => {
           width: 100,
         },
         { name: "instanceName", label: "实例名", width: 100 },
+        { name: "serviceName", label: "服务名称", width: 100 },
         {
           name: "bizBusiness",
           label: "业务分类",
@@ -77,6 +78,9 @@ export const label2KeyOfImport = {
   },
   ["实例名"]: {
     key: "instanceName",
+  },
+  ["服务名称"]: {
+    key: "serviceName",
   },
   ["业务分类"]: {
     key: "bizBusiness",
