@@ -92,6 +92,12 @@
                     </div>
                   </div>
                   <div class="tooltip-form-item">
+                    <div class="tooltip-form-label">MAC地址厂商：</div>
+                    <div class="tooltip-form-value">
+                      <hite-placeholder :value="item.macManufacturer" />
+                    </div>
+                  </div>
+                  <div class="tooltip-form-item">
                     <div class="tooltip-form-label">资源类型：</div>
                     <div class="tooltip-form-value">
                       <hite-placeholder

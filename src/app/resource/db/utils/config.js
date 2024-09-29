@@ -24,7 +24,6 @@ export const getImportDialogConfig = () => {
         {
           name: "releaseVersion",
           label: "发行版本",
-          type: "organization",
           width: 100,
         },
         { name: "ip", label: "管理IP", width: 100 },
