@@ -19,6 +19,7 @@
           :topologyId="topologyId"
           :alarmLevel="alarmLevel"
           :isSubnet="isSubnet"
+          @exportLLDPView="exportLLDPView"
         />
         <div
           class="topo-graph" style="position: relative; width: 100%; height: calc(100% - 40px); overflow: hidden;"
@@ -45,6 +46,7 @@ import errNotice from "@/app/home/components/err-notice/index.vue";
 import {
   getTopology,
   alarmStatistic,
+  exportLLDPView
 } from "@/api/topology";
 import tooltip from "@/app/components/lldpView/asserts/tooltip.js";
 import {
@@ -417,92 +419,6 @@ export default {
             },
             // "collapse-expand-combo",
           ],
-          editNode: [
-            "drag-canvas",
-            "zoom-canvas",
-            "brush-select",
-            {
-              type: "drag-node",
-              shouldUpdate: dragNodeUpdate,
-              shouldEnd: dragNodeShouldEnd,
-            },
-            {
-              type: "click-select",
-              multiple: true,
-              trigger: "ctrl",
-            },
-            // "drag-combo",
-            {
-              type: "drag-combo",
-              shouldUpdate: dragComboShouldUpdate,
-              shouldEnd: dragComboShouldEnd,
-            },
-            // "collapse-expand-combo",
-          ],
-          editEdge: [
-            "drag-canvas",
-            "zoom-canvas",
-            {
-              type: "create-edge",
-              trigger: "drag",
-              edgeConfig: {
-                style: {
-                  stroke: "#5dbc50",
-                },
-              },
-
-              shouldBegin: (e, self) => {
-                const { item, target } = e;
-                const model = item.getModel();
-                const type = item.getType();
-                let allowDrag = true;
-                // console.log("🚀 ~ initG6 ~ id:", model.id);
-                this.createEdgeId = model.id;
-                setTimeout(() => {
-                  this.graph.getEdges().forEach((item) => {
-                    item.toBack();
-                  });
-                }, 1000);
-
-                // const excludeCondition = ["card-node-rect-bg-shape"].some(
-                //   (item) => target?.cfg?.name.includes(item)
-                // );
-                // if (excludeCondition) {
-                //   allowDrop = false;
-                // }
-
-                if (isFloatImgById(model.id) || type === "combo") {
-                  allowDrag = false;
-                }
-
-                return allowDrag;
-              },
-
-              shouldEnd: (e, self) => {
-                const { target, item } = e;
-                const { id } = item.getModel();
-                let allowDrop = true;
-                const condition = [
-                  "combo-",
-                  "circle-shape",
-                  "node-text-shape",
-                ].some((item) => target?.cfg?.name?.includes(item));
-
-                // console.log('item',target?.cfg?.name);
-                if (id === this.createEdgeId) {
-                  return false;
-                }
-
-                if (condition || target?.cfg?.name === undefined) {
-                  allowDrop = false;
-                }
-                if (isFloatImgById(id)) {
-                  allowDrop = false;
-                }
-                return allowDrop;
-              },
-            },
-          ],
           // layout: {
           //   type: "Grid",
           //   unitRadius: 50,
@@ -783,6 +699,12 @@ export default {
       }
   
     },
+    exportLLDPView() {
+      this.topoToolLoading = true
+      exportLLDPView(this.topologyId).finally(() => {
+        this.topoToolLoading = false
+      })
+    }
   },
 };
 </script>

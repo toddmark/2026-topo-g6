@@ -1,4 +1,6 @@
 import { monitorRequest } from "@/api/restful-api"
+import server from '@/api/server.js'
+import { getToken } from '@/utils/auth'
 
 // 监控中心--拓扑图类别 获取树
 export const getCategoryTree = () => {
@@ -181,5 +183,57 @@ export const alarmPlayback = (params) => {
     url: '/api/v1/monitor/topology/alarm/playback',
     method: 'POST',
     data: params
+  })
+}
+
+// 导出LLDP未知设备
+export const exportLLDPView = (id) => {
+  return new Promise((resovle, reject) => {
+    let href = server.getServer().monitor + '/api/v1/monitor/topology/exportLLDPView/' + id
+    let xhr = new XMLHttpRequest()
+    xhr.open('get', href, true)
+    xhr.setRequestHeader("token", getToken())
+    xhr.responseType = 'blob'
+    xhr.timeout = 30000
+    xhr.onload = function (e) {
+      if (this.status == 200) {
+        let fileName = null
+        let contentDisposition = xhr.getResponseHeader('Content-disposition')
+        if (contentDisposition) {
+          fileName = window.decodeURI(contentDisposition.split('=')[1], 'UTF-8')
+          if (fileName.indexOf(';') >= 0)
+            fileName = fileName.substring(0, fileName.indexOf(';'))
+        }
+        let blob = this.response
+        let a = document.createElement('a')
+        let url = URL.createObjectURL(blob)
+        a.href = url
+        a.target = "_blank"
+        fileName && (a.download = fileName)
+        a.click()
+        window.URL.revokeObjectURL(url)
+        resovle()
+      } else {
+        reject()
+      }
+    }
+    //发送请求
+    xhr.send()
+  })
+}
+
+// 子网LLDP视图
+export const getLLDPView = (id) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/topology/LLDPView/' + id,
+    method: 'get',
+  })
+}
+
+// 通过Name查询
+export const queryTopologyByName = (name) => {
+  return monitorRequest({
+    url: 'api/v1/monitor/topology/queryByName/' + name,
+    method: 'get',
   })
 }
