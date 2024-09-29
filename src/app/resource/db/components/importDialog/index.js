@@ -1,5 +1,6 @@
+import MessageBox from '@/components/packages/message-box/index.js';
 import { batchUpdate } from "./utils/request";
-import { getArray } from "@/utils/index";
+import { getArray, getObject, getNumber } from "@/utils/index";
 
 export default {
   name: "ImportDialog",
@@ -29,18 +30,63 @@ export default {
 
       this.updating = true;
       try {
-        const res = await batchUpdate({ data: list, metaClass: this.resourceClass });
+        const res = await batchUpdate({
+          data: list,
+          metaClass: this.resourceClass,
+        });
+        const data = getObject(res.data);
+        const errorMsg = getObject(data.errorMsg);
+        const total = getNumber(data.total);
+        const success = getNumber(data.success);
 
-        if (res.status === 200) {
+        if (total === success) {
           this.$success("导入成功");
           this.close();
         } else {
-          this.$errorTip(res.message || "导入失败");
+          const errList = Object.keys(errorMsg).reduce((errList, key) => {
+            const message = errorMsg[key];
+            errList.push(`第${key}行导入失败，失败原因：${message}；`);
+
+            return errList;
+          }, []);
+          this.$importResult(errList);
         }
       } catch (err) {
         console.error(err);
       }
       this.updating = false;
+    },
+    $importResult(msgs) {
+      const h = this.$createElement;
+      MessageBox({
+        title: "导入结果",
+        message: h("p", { class: "message-section" }, [
+          h("i", {
+            class: "iconfont",
+            style: "color: #147BF4; font-size: 24px;",
+            domProps: { innerHTML: "&#xe696;" },
+          }),
+          h(
+            "div",
+            {
+              style:
+                "color: var(--basic-font-color); font-size: 14px; font-weight: 400; margin-left: 10px;",
+            },
+            msgs.map((msg) => {
+              return h("div", {}, msg);
+            })
+          ),
+        ]),
+        dangerouslyUseHTMLString: true,
+        customClass: "hite-error-box",
+        dialogClass: "import-result-dialog_visitKey",
+        showCancelButton: false,
+        confirmButtonText: "确定",
+        width: "550px",
+        top: "8vh",
+      }).catch((res) => {
+        console.info("msg cancel", res);
+      });
     },
   },
 };

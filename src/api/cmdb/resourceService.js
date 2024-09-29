@@ -316,7 +316,7 @@ const exportIpUse = (params) => {
 const importExcel = ({ data, metaClass }) => {
   return cmdbRequest({
     url: `/api/v1/resource/object/importExcel?meta=${metaClass}`,
-    method: 'put',
+    method: 'post',
     data,
   })
 }
