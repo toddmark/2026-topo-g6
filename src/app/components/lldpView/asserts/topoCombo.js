@@ -3,7 +3,7 @@ import G6 from "@antv/g6";
 const TopoCombo = (options, unregister) => {
 
   if (unregister) {
-    G6.registerCombo('topo-combo', {}, 'rect');
+    G6.registerCombo('lldp-topo-combo', {}, 'rect');
     return;
   }
 
@@ -32,7 +32,7 @@ const TopoCombo = (options, unregister) => {
   };
 
   G6.registerCombo(
-    'topo-combo', {
+    'lldp-topo-combo', {
     drawShape(cfg, group) {
       const self = this;
       // 获取配置中的 Combo 内边距

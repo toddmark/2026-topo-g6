@@ -247,7 +247,7 @@ export default {
           if (data.elements.length > 300) {
             data.elements = data.elements.map((item) => ({
               ...item,
-              type: "topo-node",
+              type: "lldp-topo-node",
             }));
           }
           this.topoData.nodes = nodesToG6(data.elements, {
@@ -510,10 +510,10 @@ export default {
           // },
         },
         defaultNode: {
-          type: "topo-node",
+          type: "lldp-topo-node",
         },
         defaultEdge: {
-          type: "topo-line",
+          type: "lldp-topo-line",
           labelCfg: { refY: 0 },
           style: {
             lineAppendWidth: 16,
@@ -523,7 +523,7 @@ export default {
           },
         },
         defaultCombo: {
-          type: "topo-combo",
+          type: "lldp-topo-combo",
           size: [200, 100], // The minimum size of the Combo
           padding: [30, 20, 20, 20],
           style: {

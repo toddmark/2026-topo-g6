@@ -28,7 +28,7 @@ const nodesToServer = (g6NodesData) => {
       tempItem = { ...tempItem, id };
     }
 
-    if (tempItem.type.includes('topo-node')) {
+    if (tempItem.type.includes('lldp-topo-node')) {
       tempItem.config.nodeType = tempItem.type;
       tempItem.type = "node";
     } else {
@@ -81,7 +81,7 @@ const nodesToG6 = (serverNodesData, options) => {
       if (config && config.nodeType) {
         node.type = config.nodeType;
       } else {
-        node.type = "topo-node";
+        node.type = "lldp-topo-node";
       }
     }
 
@@ -196,8 +196,8 @@ const edgesToServer = (g6EdgesData, clearId = true) => {
       tempLine.shape = type;
     }
 
-    if (type === "topo-quadratic") {
-      tempLine.shape = "topo-quadratic";
+    if (type === "lldp-topo-quadratic") {
+      tempLine.shape = "lldp-topo-quadratic";
     }
 
     if (!tempLine.config) {
@@ -254,17 +254,17 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
     label = resultLabel;
 
     const edgeType = {
-      line: "topo-line",
-      quadratic: "topo-quadratic",
-      polyline: "topo-polyline",
-      cubic: "topo-cubic",
-      arc: "topo-arc",
+      line: "lldp-topo-line",
+      quadratic: "lldp-topo-quadratic",
+      polyline: "lldp-topo-polyline",
+      cubic: "lldp-topo-cubic",
+      arc: "lldp-topo-arc",
     }
 
     let edge = {
       ...item,
       id: tempId,
-      type: edgeType[shape] || shape || "topo-line", // *此写法是为了兼容老数据，一般情况下只会获取 shape
+      type: edgeType[shape] || shape || "lldp-topo-line", // *此写法是为了兼容老数据，一般情况下只会获取 shape
       label,
       source: fromId?.toString() || fromResourceId?.toString() || tempFromId?.toString() || source,
       target: toId?.toString() || toResourceId?.toString() || tempToId?.toString() || target,
@@ -310,7 +310,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
       edge.controlPoints = edge.config.controlPoints;
     }
 
-    if (edge.type !== "topo-polyline") {
+    if (edge.type !== "lldp-topo-polyline") {
       edge.controlPoints = [];
       if (edge.config) {
         edge.config.controlPoints = [];
@@ -337,7 +337,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
     }
 
 
-    if (edge.type === 'topo-polyline') {
+    if (edge.type === 'lldp-topo-polyline') {
       // 折线
       edge.style.startArrow = false;
       edge.style.endArrow = false;
@@ -345,7 +345,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
       if (edge.config?.arrow) {
         // console.log("🚀 ~ edgesToG6 ~ edge.config?.arrow:", edge.config?.arrow)
         // 箭头类型
-        const arrowType = ["topo-line", "left-right", "left", "right"];
+        const arrowType = ["lldp-topo-line", "left-right", "left", "right"];
         const isAll = edge.config.arrow === "left-right";
         const start = edge.config.arrow === "left";
         const end = edge.config.arrow === "right";
@@ -364,7 +364,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
           if (fromNode) {
             const model = fromNode.getModel();
             width = model.width || width;
-            if (model.type === "topo-node-card") {
+            if (model.type === "lldp-topo-node-card") {
               width = width;
             } else {
               width = Math.round(width / 2);
@@ -401,7 +401,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
           if (toNode) {
             const model = toNode.getModel();
             width = model.width || width;
-            if (model.type === "topo-node-card") {
+            if (model.type === "lldp-topo-node-card") {
               width = width;
             } else {
               width = Math.round(width / 2);
@@ -544,7 +544,7 @@ const combosToServer = (g6CombosData) => {
       tempItem = { ...tempItem, id };
     }
 
-    if (type === "topo-combo") {
+    if (type === "lldp-topo-combo") {
       tempItem.type = "group";
     }
 
@@ -602,7 +602,7 @@ const combosToG6 = (serverCombosData, topoConfig) => {
     }
 
     if (combo.type === "group") {
-      combo.type = "topo-combo";
+      combo.type = "lldp-topo-combo";
     }
     if (combo.style.collapsedSubstituteIcon) {
       combo.collapsedSubstituteIcon = combo.style.collapsedSubstituteIcon;
@@ -660,7 +660,7 @@ const executeAnimation = (node, graph, focus = true) => {
     });
   }
 
-  if (type === "topo-node") {
+  if (type === "lldp-topo-node") {
     const hideItems = []
     targetImg.forEach(item => {
       const { width, height, r, x, y, fontSize } = item.attrs;
@@ -720,7 +720,7 @@ const executeAnimation = (node, graph, focus = true) => {
     })
   }
 
-  if (type === 'topo-node-card') {
+  if (type === 'lldp-topo-node-card') {
     const hideItems = []
     targetImg.forEach(item => {
       const { width, height, r, x, y, fontSize } = item.attrs;

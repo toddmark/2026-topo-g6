@@ -6,14 +6,14 @@ import { nodeLabelOptions } from "../config/constant";
 const TopoNode = (options, unregister) => {
 
   if (unregister) {
-    G6.registerNode('topo-node', {}, 'image');
+    G6.registerNode('lldp-topo-node', {}, 'image');
     return;
   }
 
   const { labelColor, alarmLevel, ref, ALARMLEVEL: AlarmLevel } = options;
 
   G6.registerNode(
-    'topo-node',
+    'lldp-topo-node',
     {
       // options: {
       //   style: {

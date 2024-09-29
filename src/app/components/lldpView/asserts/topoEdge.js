@@ -11,10 +11,10 @@ import { formatEdgeColor, getPosIndex } from "./utils";
 const TopoEdge = (options, unregister) => {
 
   if (unregister) {
-    G6.registerEdge('topo-line', {}, 'line');
-    G6.registerEdge('topo-quadratic', {}, 'quadratic');
-    G6.registerEdge('topo-polyline', {}, 'polyline');
-    G6.registerEdge('topo-cubic', {}, 'cubic');
+    G6.registerEdge('lldp-topo-line', {}, 'line');
+    G6.registerEdge('lldp-topo-quadratic', {}, 'quadratic');
+    G6.registerEdge('lldp-topo-polyline', {}, 'polyline');
+    G6.registerEdge('lldp-topo-cubic', {}, 'cubic');
     return;
   }
 
@@ -372,7 +372,7 @@ const TopoEdge = (options, unregister) => {
   }
 
   G6.registerEdge(
-    'topo-line',
+    'lldp-topo-line',
     {
       labelAutoRotate: true,
       /**
@@ -396,28 +396,28 @@ const TopoEdge = (options, unregister) => {
     'line',
   );
 
-  G6.registerEdge('topo-quadratic', {
+  G6.registerEdge('lldp-topo-quadratic', {
     labelAutoRotate: true,
     afterDraw,
     setState,
     update: undefined,
   }, 'quadratic',);
 
-  G6.registerEdge('topo-polyline', {
+  G6.registerEdge('lldp-topo-polyline', {
     labelAutoRotate: true,
     afterDraw,
     setState,
     update: undefined,
   }, 'polyline',);
 
-  G6.registerEdge('topo-cubic', {
+  G6.registerEdge('lldp-topo-cubic', {
     labelAutoRotate: true,
     afterDraw,
     setState,
     update: undefined,
   }, 'cubic',);
 
-  // G6.registerEdge('topo-arc', {
+  // G6.registerEdge('lldp-topo-arc', {
   //   labelAutoRotate: true,
   //   afterDraw,
   //   setState,
