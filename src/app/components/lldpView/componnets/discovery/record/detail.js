@@ -3,7 +3,7 @@ import resourceMeta from '@/app/components/meta/resource/index.vue';
 import discoveryService from "@/api/discovery/discover.js";
 import { filterTree } from "@/utils/tree";
 import { getArray, getObject, getNumber } from "@/utils";
-import planInfo from "@/app/discovery/record/plan.vue";
+import planInfo from "@/app/components/lldpView/componnets/discovery/record/plan.vue";
 import { debounce } from "lodash";
 
 export default {
@@ -26,7 +26,7 @@ export default {
       record: { param: {}},
       ruleVisible:false,
       cost: "",
-      topic: "monitor_discovery_result_" + this.$route.params.id,
+      topic: "monitor_discovery_result_" + this.discoveryDetailId,
       treeProps: { children: 'children', label: (data) => {
         let label = "";
         if(data.metaClass == "Resource"){
@@ -41,6 +41,7 @@ export default {
       formName:"",
       tableLoaded:false,
       tableConfig: {
+        tableHeight: 207,
         columns: [
         { name: "metaClass", label: "资源类型", width: 150, type:"meta", widthFixed: true},
         { name: "label", label: "名称"},
