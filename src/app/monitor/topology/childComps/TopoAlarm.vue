@@ -210,7 +210,7 @@ export default {
       changeTab: false,
       tableConfig: {
         selectMode: false,
-        tableHeight: 280,
+        propHeight: "100%",
         refresh: {
           topics: "alarm_change",
         },
@@ -690,6 +690,9 @@ export default {
     }
     .el-tabs.el-tabs--left .el-tabs__header .el-tabs__item {
       padding: 0 24px;
+    }
+    .el-tabs__content {
+      height: 100%;
     }
   }
 
