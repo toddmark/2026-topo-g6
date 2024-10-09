@@ -15,6 +15,7 @@ const TopoEdge = (options, unregister) => {
     G6.registerEdge('lldp-topo-quadratic', {}, 'quadratic');
     G6.registerEdge('lldp-topo-polyline', {}, 'polyline');
     G6.registerEdge('lldp-topo-cubic', {}, 'cubic');
+    G6.registerEdge('lldp-line', {}, 'line');
     return;
   }
 
@@ -370,6 +371,169 @@ const TopoEdge = (options, unregister) => {
       path.attr('lineWidth', value ? lineWidth + 3 : lineWidth)
     }
   }
+
+  function lldpAfterDraw(cfg, group) {
+    const path = group.getChildren()[0];
+    const text = group.getChildren()[1];
+    const shape = group.get('children')[0];
+    // const length = shape.getTotalLength();
+    const mode = ref.graph?.getCurrentMode() || 'default';
+
+    let { config, labelCfg, showLabel, stpStatus, workingState,
+      style } = cfg;
+
+    /* 链路颜色逻辑处理
+      1 workingState 链路通断
+      2 stpStatus 阻塞状态
+      3 用户自定义状态
+      优先级 为 1 > 2 > 3
+    */
+    path.attrs.fill = "#9A9A9A";
+
+    const middlePoint = shape.getPoint(0.55);
+
+    group.addShape('circle', {
+      attrs: {
+        x: middlePoint.x,
+        y: middlePoint.y,
+        r: 10,
+        stroke: '#9A9A9A',
+        lineWidth: 1
+      },
+      // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+      name: 'circle-shape',
+    })
+
+    group.addShape('image', {
+      attrs: {
+        x: middlePoint.x - 7,
+        y: middlePoint.y - 7,
+        width: 14,
+        height: 14,
+        img: '/static/images/topo/linkPlus.svg',
+      },
+      name: "block-line-shape"
+    })
+
+    if (cfg?.config?.resourceInfo) {
+      const { fromPortName, toPortName, fromPortAbbr, toPortAbbr } = config.resourceInfo;
+      const result = formatEdgeColor(cfg, { AlarmLevel, alarmFilter: alarmLevel });
+
+      let pointValue = 0.3;
+      if (totalLength <= 300) {
+        pointValue = pointValue
+      } else if (totalLength > 300 && totalLength <= 1200) {
+        const ratio = Math.round((totalLength - 200) / 100);
+        pointValue = pointValue - ratio * 0.01
+      } else {
+        const ratio = Math.round((totalLength - 1200) / 500);
+        pointValue = 0.15 - ratio * 0.005
+        if (pointValue < 0.05) {
+          pointValue = 0.05;
+        }
+      }
+
+      const fromPoint = shape.getPoint(pointValue);
+      let showPort = config.linkLabelType?.includes("port") || false;
+
+      if ((fromPortAbbr || fromPortName) && showPort) {
+
+        const fromPortText = group.addShape('text', {
+          zIndex: 99,
+          attrs: {
+            x: fromPoint.x + 2,
+            y: fromPoint.y,
+            textAlign: 'center',
+            textBaseline: 'middle',
+            text: fromPortAbbr || fromPortName,
+            fill: style?.text?.color || labelColor,
+            fontSize: config?.fontSize || 12,
+          },
+          // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+          name: 'fromPortName-text-shape',
+        });
+
+        const fromPortTextSize = fromPortText.getBBox();
+        const textColor = fromPortText.attr('fill');
+        group.addShape('rect', {
+          attrs: {
+            width: fromPortTextSize.width + 4,
+            height: fromPortTextSize.height + 4,
+            x: fromPoint.x - fromPortTextSize.width / 2,
+            y: fromPoint.y - fromPortTextSize.height / 2 - 3,
+            fill: '#ffffff',
+            stroke: result.stroke || '#66bc57',
+            opacity: 0.4
+          },
+          name: "fromPortName-text-rect"
+        })
+      }
+
+      if ((toPortAbbr || toPortName) && showPort) {
+
+        const toPoint = shape.getPoint(1 - pointValue);
+
+        const toPointText = group.addShape('text', {
+          zIndex: 99,
+          attrs: {
+            x: toPoint.x + 2,
+            y: toPoint.y,
+            textAlign: 'center',
+            textBaseline: 'middle',
+            text: toPortAbbr || toPortName,
+            fill: style?.text?.color || labelColor,
+            fontSize: config?.fontSize || 12,
+          },
+          // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+          name: 'toPortName-text-shape',
+        });
+
+        const toPointTextSize = toPointText.getBBox();
+        const textColor = toPointText.attr('fill');
+        group.addShape('rect', {
+          attrs: {
+            width: toPointTextSize.width + 4,
+            height: toPointTextSize.height + 4,
+            x: toPoint.x - toPointTextSize.width / 2,
+            y: toPoint.y - toPointTextSize.height / 2 - 3,
+            fill: '#ffffff',
+            stroke: result.stroke || '#66bc57',
+            opacity: 0.4,
+          },
+          name: "toPortName-text-rect"
+        })
+      }
+    }
+
+    // toBack 非常重要 @antv/g6-pc/es/behavior/create-edge.js 130 行，因为groupByTypes = false,创建边的时候，需要将边放在最底部
+    group.toBack();
+    group.sort();
+  }
+
+  G6.registerEdge(
+    'lldp-line',
+    {
+      labelAutoRotate: true,
+      /**
+       * 绘制后的附加操作，默认没有任何操作
+       * @param  {Object} cfg 边的配置项
+       * @param  {G.Group} group 图形分组，边中的图形对象的容器
+       */
+      afterDraw: lldpAfterDraw,
+      setState,
+      /**
+       * 更新边，包含文本
+       * @override
+       * @param  {Object} cfg 边的配置项
+       * @param  {Edge} edge 边
+       */
+      update: undefined,
+      // update: (e,item) => {
+      //   console.log("🚀 ~ TopoEdge ~ e,item:", e,item)
+      // },
+    },
+    'line',
+  );
 
   G6.registerEdge(
     'lldp-topo-line',

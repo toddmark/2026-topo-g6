@@ -2,8 +2,7 @@
   <div class="header-tools">
     <div
       id="lldp-topo-header-tools-panel"
-      class="tools-panel"
-      :class="showAddList && 'active'"
+      class="lldp-tools-panel"
     >
       <!-- 自动发现 -->
       <el-tooltip
@@ -235,7 +234,7 @@ import {
   nodeLabelOptions,
   linkLabelOptions,
 } from "../config/constant";
-import { executeAnimation, isWholeNetTopo } from "@/app/components/lldpView/asserts/utils.js";
+import { isWholeNetTopo } from "@/app/components/lldpView/asserts/utils.js";
 
 const SPECIAL = "~special~";
 export default {
@@ -261,7 +260,6 @@ export default {
 
     return {
       activeType: false,
-      showAddList: false,
       toolConfig: this.topoConfig,
       alignType: "",
       alignOptions,
@@ -466,36 +464,25 @@ export default {
 .header-tools {
   position: relative;
 
-  .tools {
-    &-panel {
-      display: flex;
-      align-items: center;
-      padding: 2px;
-      padding-left: 10px;
-      padding-top: 4px;
-      padding-bottom: 2px;
-      width: 100%;
-      background: var(--left-menu-bg);
-      // background: #fafafa;
-      border-bottom: 1px solid var(--leftside-body-border-color);
-      height: 40px;
-      transition: all 0.3s;
+  .lldp-tools-panel {
+    width: 100%;
+    height: 40px;
+    background: var(--left-menu-bg);
+    border-bottom: 1px solid var(--leftside-body-border-color);
+    text-align: center;
+    line-height: 40px;
+  }
 
-      &.active {
-        padding-left: 60px;
-      }
-    }
+  .tools {
 
     &-item {
       display: inline-block;
-      margin-top: 3px;
       margin-left: 2px;
       margin-right: 2px;
       width: 26px;
-      height: 26px;
+      height: 100%;
       transition: all 0.2s;
       text-align: center;
-      line-height: 26px;
 
       &:hover {
         cursor: pointer;

@@ -1,56 +1,66 @@
-import { linkLabelOptions, topoNodeData } from "../config/constant";
+import { linkLabelOptions, topoNodeData, lldpNodeData } from "../config/constant";
 import G6 from "@antv/g6";
 
-// 节点对象到表结构
-const nodesToServer = (g6NodesData) => {
+// 表结构到节点对象
+const lldpNodesToG6 = (serverNodesData, options) => {
   const result = [];
-  g6NodesData.forEach((item) => {
-    const notTrueNodeIds = ["floatImgNode"];
-    const { x, y, width, height, img, label, type, id } = item.getModel();
-
-    // 过滤悬浮背景节点
-    if (notTrueNodeIds.includes(id)) {
+  const allX = [];
+  const allY = [];
+  serverNodesData.forEach((item) => {
+    const { x, y, width, height, img, label, id, config, type } = item;
+    if (type === "group") {
+      // combos 类型需要另外处理
       return;
     }
-
-    let tempItem = {
-      ...item.getModel()
+    allX.push(x);
+    allY.push(y);
+    if (!config) {
+      item.config = lldpNodeData.config;
+    }
+    let node = {
+      ...lldpNodeData,
+      ...item,
+      id: id.toString(),
+      label: label || "",
     };
 
-    if (tempItem.config === undefined) {
-      tempItem.config = {};
-    }
-
-    if (id.includes("temp")) {
-      tempItem.tempId = tempItem.id;
-      delete tempItem.id
-    } else {
-      tempItem = { ...tempItem, id };
-    }
-
-    if (tempItem.type.includes('lldp-topo-node')) {
-      tempItem.config.nodeType = tempItem.type;
-      tempItem.type = "node";
-    } else {
-      tempItem.type = "";
-    }
-
-    if (tempItem.config.isVirtualNode) {
-      tempItem.type = "virtualNode";
-    }
-
-    if (tempItem.comboId) {
-      if (tempItem.comboId.includes("temp")) {
-        tempItem.tempParentId = tempItem.comboId;
+    if (['node'].includes(item.type)) {
+      if (config && config.nodeType) {
+        node.type = config.nodeType;
       } else {
-        tempItem.parentId = parseInt(tempItem.comboId);
+        node.type = "lldp-node";
       }
-    } else if (tempItem.comboId === undefined || tempItem.comboId === null) {
-      tempItem.parentId = 0;
     }
 
-    result.push(tempItem);
+    node.img = img || topoNodeData.img;
+    node.originImg = node.img;
+
+    if (node.parentId) {
+      node.comboId = node.parentId.toString();
+    }
+    result.push(node);
   });
+
+  // 处理同步数据中，没有 x y 的情况。暂定没有位置信息的节点，统一放置在左下角，水平对齐
+  const nodesWithoutPos = result.filter(item => !item.isLLDPNode && (item.x === null || item.y === null));
+  if (nodesWithoutPos.length > 0) {
+    const minX = Math.min(...allX);
+    const maxY = Math.max(...allY);
+    const rectSize = Math.ceil(Math.sqrt(result.length));
+
+    result.forEach((item, index) => {
+      const row = Math.floor(index / rectSize);
+      const col = (index % rectSize) + 1;
+      if (!item.isLLDPNode && (item.x === null || item.y === null)) {
+        item.x = 125 * col + minX;
+        item.y = 100 * row + maxY;
+      }
+      // item.width = item.width === null ? 50 : item.width;
+      // item.height = item.height === null ? 50 : item.height;
+    })
+  }
+
+
   return result;
 }
 
@@ -91,21 +101,6 @@ const nodesToG6 = (serverNodesData, options) => {
     if (node.parentId) {
       node.comboId = node.parentId.toString();
     }
-
-    // !http://192.168.7.24:8585/browse/NMS2-4412
-    // if (options) {
-    //   if (options.theme) {
-    //     if (node?.style?.text?.color) {
-    //       if (options.theme === 'dark' && node.style.text.color === '#000000') {
-    //         node.style.text.color = '#ffffff';
-    //       }
-    //       if (options.theme === 'light' && node.style.text.color === '#ffffff') {
-    //         node.style.text.color = '#000000';
-    //       }
-    //     }
-
-    //   }
-    // }
     result.push(node);
   });
 
@@ -132,92 +127,91 @@ const nodesToG6 = (serverNodesData, options) => {
   return result;
 }
 
+// 表结构到链路对象
+const lldpEdgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
+  let AlarmLevel = {};
+  if (options) {
+    AlarmLevel = options.AlarmLevel;
+  }
 
-// 链路对象到表结构
-const edgesToServer = (g6EdgesData, clearId = true) => {
   const result = [];
-  g6EdgesData.forEach(item => {
-    const { id, source, target, type, style } = item.getModel();
-    let tempLine = {
-      ...item.getModel(),
-    }
+  serverEdgesData.forEach(item => {
+    let { label, config, style, id, fromId, toId,
+      fromResourceId, toResourceId, tempFromId, tempToId, type, source, target } = item;
 
-    if (!source || !target) {
-      return;
-    }
-
-    // source
-    if (!isNaN(parseInt(source))) {
-      tempLine.fromId = Number(source);
-    } else if (source?.includes('temp')) {
-      // 新建的节点还未入库
-      tempLine.tempFromId = source;
-      if (clearId) {
-        delete tempLine.fromId;
-      }
-    }
-
-    // target
-    if (!isNaN(parseInt(target))) {
-      tempLine.toId = Number(target);
-    } else if (target?.includes('temp')) {
-      // 新建的节点还未入库
-      tempLine.tempToId = target;
-      if (clearId) {
-        delete tempLine.toId;
-      }
-    }
-
-    // id
-    if (!isNaN(parseInt(id))) {
-      tempLine = {
-        ...tempLine,
-        id: parseInt(id),
-      };
+    let resultLabel = '';
+    if (config && config.resourceInfo) {
+      // 物理链路
+      resultLabel = formatEdgeLabel(item);
     } else {
-      if (clearId) {
-        delete tempLine.id
-      }
+      // 示意链路
+      resultLabel = config?.labelName;
     }
 
-    if (style) {
-      if (style.lineDash instanceof Array) {
-        style.lineDash = style.lineDash[0] || 1;
+    label = resultLabel;
+
+    let edge = {
+      ...item,
+      type: "lldp-line", // *此写法是为了兼容老数据，一般情况下只会获取 shape
+      label,
+      source: fromId?.toString() || fromResourceId?.toString() || tempFromId?.toString() || source,
+      target: toId?.toString() || toResourceId?.toString() || tempToId?.toString() || target,
+      style: {
+        ...style,
+        lineWidth: style?.lineWidth || 2,
+        lineDash: style?.lineDash === 1 ? 1 : [style?.lineDash],
+        fill: "#9A9A9A ",
+        stroke: "#9A9A9A ",
+      },
+      labelCfg: {
+        style: {
+          fill: "#262626",
+          fontSize: config?.fontSize || 12,
+        },
+      },
+    }
+    
+    if (edge.config?.isVirtualEdge) {
+      if (edge.showLabel) {
+        edge.config.linkLabelType = [linkLabelOptions[0].value];
       } else {
-        if (style.lineDash !== 1) {
-          style.lineDash = style.lineDash;
-        } else {
-          style.lineDash = 1;
+        edge.config = {
+          ...edge.config,
+          linkLabelType: [],
+        }
+      }
+    } else {
+      if (edge.config?.linkLabelType) {
+        // console.log('!!',);
+      } else {
+        edge.config = {
+          ...edge.config,
+          linkLabelType: [],
         }
       }
     }
 
-    if (!tempLine.shape) {
-      tempLine.shape = type;
+    edge.label = formatEdgeLabel(edge);
+
+    if (edge.labelCfg) {
+      let length = edge.config?.linkLabelType?.length;
+      if (edge.config?.linkLabelType.includes("port")) {
+        length -= 1;
+      }
+      edge.labelCfg.refY = length * 7 || 0;
+
+    } else {
+      edge.labelCfg = {
+        refY: 0
+      }
     }
 
-    if (type === "lldp-topo-quadratic") {
-      tempLine.shape = "lldp-topo-quadratic";
-    }
-
-    if (!tempLine.config) {
-      tempLine.config = {};
-    }
-
-    if (tempLine.controlPoints?.length >= 0) {
-      tempLine.config.controlPoints = tempLine.controlPoints;
-    }
-    if (tempLine.curveOffset) {
-      tempLine.config.curveOffset = tempLine.curveOffset;
-    }
-
-    result.push(tempLine);
+    result.push(edge);
   })
   return result;
 }
-
 // 表结构到链路对象
-const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
+const edgesToG6 = (serverEdgesData, topoConfig, noDiscoveryTopoLines, graph, options) => {
   let AlarmLevel = {};
   if (options) {
     AlarmLevel = options.AlarmLevel;
@@ -343,7 +337,6 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
       edge.style.endArrow = false;
     } else {
       if (edge.config?.arrow) {
-        // console.log("🚀 ~ edgesToG6 ~ edge.config?.arrow:", edge.config?.arrow)
         // 箭头类型
         const arrowType = ["lldp-topo-line", "left-right", "left", "right"];
         const isAll = edge.config.arrow === "left-right";
@@ -1001,10 +994,18 @@ const renderHull = (graph, nodesIds, combosId = []) => {
   });
 }
 
+const getLldpNodeId = (key, chassisId, ifIndex) => {
+  return key + '_' + chassisId + '_' + ifIndex
+}
+
+const getLldpEdgeId = (fromNodeId, toNodeId) => {
+  return fromNodeId + '-' + toNodeId
+}
+
 export {
-  nodesToServer,
+  lldpNodesToG6,
   nodesToG6,
-  edgesToServer,
+  lldpEdgesToG6,
   edgesToG6,
   combosToServer,
   combosToG6,
@@ -1019,4 +1020,6 @@ export {
   isWholeNetTopo,
   formatBytes,
   renderHull,
+  getLldpNodeId,
+  getLldpEdgeId,
 }

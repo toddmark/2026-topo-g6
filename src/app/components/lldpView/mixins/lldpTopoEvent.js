@@ -1,7 +1,7 @@
 import G6 from "@antv/g6";
 import indicatorService from "@/api/display/indicator.js";
-import { topoNodeData } from "@/app/components/lldpView/config/constant.js";
-import { edgesToServer, formatBytes, getPosIndex, isFloatImgById, isVirtualNode, renderHull } from "@/app/components/lldpView/asserts/utils.js";
+import { topoNodeData, lldpNodeData } from "@/app/components/lldpView/config/constant.js";
+import { formatBytes, getPosIndex, isFloatImgById, isVirtualNode, renderHull } from "@/app/components/lldpView/asserts/utils.js";
 import { getTopology } from "@/api/topology";
 
 export default {
@@ -391,19 +391,6 @@ export default {
         }
       });
 
-      graph.on("canvas:drop", (evt) => {
-        const type = this.$refs["topoTool"]?.dragElementType;
-        switch (type) {
-          case "node":
-          case "virtualNode":
-            this.createNode(evt, type);
-            break;
-          case "combo":
-            this.createCombo(evt);
-            break;
-        }
-      });
-
       graph.on("canvas:dragstart", (evt) => {
         this.isDraging = true;
         this.graph.get('canvas').set('localRefresh', false)
@@ -556,58 +543,6 @@ export default {
         }
       });
 
-      graph.on("node:dblclick", (evt) => {
-        const { item } = evt;
-        const { id, config } = item.getModel();
-        if (config?.hasDeleted && this.graph.getCurrentMode() !== 'default') {
-          this.$confirm('当前资源已删除，是否选择删除图元?', '提示', {
-            confirmButtonText: '确定',
-            cancelButtonText: '取消',
-            type: 'warning'
-          }).then(() => {
-            this.deleteElementIds.push(parseInt(id));
-            this.graph.removeItem(item);
-            this.$message({
-              type: 'success',
-              message: '删除成功!'
-            });
-          }).catch(() => {
-            this.$message({
-              type: 'info',
-              message: '已取消删除'
-            });
-          });
-          return false;
-        }
-
-        if (this.$refs["topoTool"].isEdit) {
-          this.editId = id;
-        } else {
-          if (config?.isVirtualNode) {
-            const leftTree = this.getLeftTree()
-            if (config.virtualNode) {
-              const { id, isLeaf } = config.virtualNode;
-              if (!this.hasSubnetAuth()) {
-                this.$errorTip("没有【子网拓扑】权限!")
-                return;
-              }
-              if (id) {
-                getTopology(id).then(res => {
-                  if (res.status === 200) {
-                    leftTree.nodeClick({
-                      id,
-                      isLeaf,
-                    })
-                  } else {
-                    this.$errorTip(res.message);
-                  }
-                })
-              }
-            }
-          }
-        }
-      });
-
 
       graph.on("edge:click", (evt) => {
         const { item, target } = evt;
@@ -617,72 +552,7 @@ export default {
 
 
       graph.on("edge:dblclick", (evt) => {
-        // evt.target = circle 删除 = path 打开编辑态
-        const { item } = evt;
-        const model = item.getModel();
-        let { controlPoints = [] } = model;
 
-        // get anchor
-        const mode = this.graph.getCurrentMode();
-        const targetName = evt.target.get('name');
-
-        // 双击链路的特殊逻辑
-        if (model.type.includes("polyline") && mode === 'editNode') {
-
-          // 根据实际节点位置更新posindex
-          const group = item.getContainer();
-          const shape = group.get('children')[0];
-          const lineDash = model.style.lineDash === 1 ? 1 : [4];
-
-          controlPoints = controlPoints.map(item => {
-            const posIndex = getPosIndex(item, shape);
-            return {
-              ...item,
-              posIndex,
-            }
-          })
-
-
-          if (targetName === 'edge-shape') {
-
-            const group = item.getContainer();
-            const shape = group.get('children')[0];
-            const posIndex = getPosIndex(evt, shape);
-
-            controlPoints.push({ x: evt.x, y: evt.y, posIndex });
-            controlPoints.sort((a, b) => {
-              return a.posIndex - b.posIndex;
-            })
-            item.update({
-              controlPoints
-            })
-
-
-          } else {
-            //exist anchor and remove. eg: parseInt("0-pointer-anchor")
-            const index = parseInt(evt.target.get('name'))
-            controlPoints.splice(index, 1);
-            item.update({
-              style: {
-                ...model.style,
-                lineDash
-              },
-              controlPoints,
-            })
-          }
-
-        }
-
-        // 双击链路的一般逻辑
-        if (this.$refs["topoTool"].isEdit) {
-          // 编辑态
-          if (model.isComboEdge) {
-            this.$message.warning("分组连线不可编辑");
-            return;
-          }
-          const result = edgesToServer([item], false)[0];
-          this.editId = model.id;
-        }
       });
 
       graph.on("edge:mouseenter", (evt) => {
