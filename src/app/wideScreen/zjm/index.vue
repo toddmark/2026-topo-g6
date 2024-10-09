@@ -240,33 +240,8 @@ export default {
     },
 
     titleCycle() {
-      let time = "";
       const formatStr = "YYYY-MM-DD HH:mm:ss";
-      switch (this.boardInfo.period) {
-        case "DAY":
-          const formatDay = moment().format("YYYY-MM-DD");
-          time = `${formatDay} 00:00:00-${formatDay} 23:59:59`;
-          break;
-        case "WEEK":
-          time =
-            moment().startOf("week").format(formatStr) +
-            "-" +
-            moment().endOf("week").format(formatStr);
-          break;
-        case "MONTH":
-          time =
-            moment().startOf("month").format(formatStr) +
-            "-" +
-            moment().endOf("month").format(formatStr);
-          break;
-        case "CUSTOM":
-          time =
-            moment(this.boardInfo.beginTime).format(formatStr) +
-            "-" +
-            moment(this.boardInfo.endTime).format(formatStr);
-          break;
-      }
-      return time;
+      return moment(this.boardInfo.beginTime).format(formatStr) + " - " + moment(this.boardInfo.endTime).format(formatStr);
     },
   },
 
@@ -352,6 +327,7 @@ export default {
       top: 10px;
       right: 10px;
       cursor: pointer;
+      z-index: 9999;
     }
   }
   .main-content {
