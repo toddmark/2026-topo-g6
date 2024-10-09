@@ -333,20 +333,21 @@ export default {
         ...newVal,
       };
     },
+    "form.lineShape": {
+      handler(val) {
+        // 选择折线，那么line-arrow不允许设置
+        if (val === "topo-polyline") {
+          this.form.lineArrow = "topo-line";
+        }
+      },
+      immediate: true,
+    },
   },
 
   mounted() {},
 
   methods: {
-    updateForm(type) {
-      // 线条形状change
-      if (type === "lineShape") {
-        // 选择折线，那么line-arrow不允许设置
-        if (this.form.lineShape === "topo-polyline") {
-          this.form.lineArrow = "topo-line";
-        }
-      }
-    },
+    updateForm(type) {},
 
     confirmDialog() {
       // 数据回填
