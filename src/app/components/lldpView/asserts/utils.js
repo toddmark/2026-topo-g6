@@ -248,11 +248,11 @@ const edgesToG6 = (serverEdgesData, topoConfig, noDiscoveryTopoLines, graph, opt
     label = resultLabel;
 
     const edgeType = {
-      line: "lldp-topo-line",
-      quadratic: "lldp-topo-quadratic",
-      polyline: "lldp-topo-polyline",
-      cubic: "lldp-topo-cubic",
-      arc: "lldp-topo-arc",
+      "topo-line": "lldp-topo-line",
+      "topo-quadratic": "lldp-topo-quadratic",
+      "topo-polyline": "lldp-topo-polyline",
+      "topo-cubic": "lldp-topo-cubic",
+      "topo-arc": "lldp-topo-arc",
     }
 
     let edge = {

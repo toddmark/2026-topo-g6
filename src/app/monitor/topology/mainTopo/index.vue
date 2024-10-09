@@ -134,6 +134,7 @@
       ref="lldpView"
       :topologyId="currentTopoId"
       :topoRef="this"
+      :topoConfig="config"
     />
 
     <!-- ↓ 右键菜单组件 ↓ -->

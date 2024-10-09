@@ -217,15 +217,15 @@
       <DiscoveryDialog
         :plan="discovery.plan"
         :mode="discovery.mode"
+        :key="discoveryKey"
         v-if="discovery.visible"
-        @done="closeDiscovery"
       ></DiscoveryDialog>
     </div>
   </div>
 </template>
 
 <script lang="ts">
-import DiscoveryDialog from "@/app/discovery/quick/dialog.vue";
+import DiscoveryDialog from "@/app/components/lldpView/componnets/discovery/quick/dialog.vue";
 import metaResource from "@/app/components/meta/resource/index.vue";
 
 import {
@@ -288,7 +288,7 @@ export default {
           metaClasses: [],
           method: "direct",
           meta: "all",
-          mode: "",
+          mode: "res_comp",
         },
       },
       nodeLabelType: [],
@@ -299,6 +299,7 @@ export default {
       addResource: null,
       showAlarmSliderTip: true,
       helpVisible: false,
+      discoveryKey: this.randomName(12),
     };
   },
 
@@ -424,9 +425,7 @@ export default {
 
     closeDiscovery(id) {
       this.discovery.visible = false;
-      if (id != null) {
-        this.$toPage({ name: "discoveryRecordDetail", params: { id: id } });
-      }
+
     },
 
     changeNodeLabelType(val) {

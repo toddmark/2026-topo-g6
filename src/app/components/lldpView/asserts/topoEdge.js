@@ -95,9 +95,9 @@ const TopoEdge = (options, unregister) => {
     const shape = group.get('children')[0];
     // const length = shape.getTotalLength();
     const mode = ref.graph?.getCurrentMode() || 'default';
-
+    
     let { config, labelCfg, showLabel, stpStatus, workingState,
-      alarmCount, maxLevel, style } = cfg;
+      alarmCount, maxLevel, style, id } = cfg;
 
     // alarmCount = 10;
     // maxLevel = 4;
@@ -139,6 +139,32 @@ const TopoEdge = (options, unregister) => {
           name: 'edge-alarm-text-shape',
         });
       }
+    }
+    if(ref.noDiscoveryTopoLines && ref.noDiscoveryTopoLines.findIndex(item => item  + '-edge' === id) >= 0) {
+      const middlePoint = shape.getPoint(0.55);
+
+      group.addShape('circle', {
+        attrs: {
+          x: middlePoint.x,
+          y: middlePoint.y,
+          r: 10,
+          stroke: '#75BA5E',
+          lineWidth: 1
+        },
+        // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+        name: 'circle-shape',
+      })
+
+      group.addShape('image', {
+        attrs: {
+          x: middlePoint.x - 7,
+          y: middlePoint.y - 7,
+          width: 14,
+          height: 14,
+          img: '/static/images/topo/lineHelp.svg',
+        },
+        name: "block-line-shape"
+      })
     }
 
     /* 链路颜色逻辑处理
@@ -414,9 +440,10 @@ const TopoEdge = (options, unregister) => {
       },
       name: "block-line-shape"
     })
-
-    if (cfg?.config?.resourceInfo) {
-      const { fromPortName, toPortName, fromPortAbbr, toPortAbbr } = config.resourceInfo;
+    const totalLength = shape.getTotalLength();
+    if (cfg.fromPortName || cfg.portDesc) {
+      const fromPortName = cfg.fromPortName
+      const toPortName = cfg.portDesc
       const result = formatEdgeColor(cfg, { AlarmLevel, alarmFilter: alarmLevel });
 
       let pointValue = 0.3;
@@ -436,7 +463,7 @@ const TopoEdge = (options, unregister) => {
       const fromPoint = shape.getPoint(pointValue);
       let showPort = config.linkLabelType?.includes("port") || false;
 
-      if ((fromPortAbbr || fromPortName) && showPort) {
+      if ((fromPortName) && showPort) {
 
         const fromPortText = group.addShape('text', {
           zIndex: 99,
@@ -445,7 +472,7 @@ const TopoEdge = (options, unregister) => {
             y: fromPoint.y,
             textAlign: 'center',
             textBaseline: 'middle',
-            text: fromPortAbbr || fromPortName,
+            text: fromPortName,
             fill: style?.text?.color || labelColor,
             fontSize: config?.fontSize || 12,
           },
@@ -469,7 +496,7 @@ const TopoEdge = (options, unregister) => {
         })
       }
 
-      if ((toPortAbbr || toPortName) && showPort) {
+      if ((toPortName) && showPort) {
 
         const toPoint = shape.getPoint(1 - pointValue);
 
@@ -480,7 +507,7 @@ const TopoEdge = (options, unregister) => {
             y: toPoint.y,
             textAlign: 'center',
             textBaseline: 'middle',
-            text: toPortAbbr || toPortName,
+            text: toPortName,
             fill: style?.text?.color || labelColor,
             fontSize: config?.fontSize || 12,
           },
