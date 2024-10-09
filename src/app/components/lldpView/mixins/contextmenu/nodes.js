@@ -13,12 +13,18 @@ function showContextMenu(menuList, model) {
 }
 
 export const getNodes = (lldpTopo, item) => {
+  const ip = item.getModel().ip
+  if(!ip) {
+    return
+  }
   let result = [];
 
   result.push({
     label: "自动发现",
     onClick: () => {
-      lldpTopo.$refs["addPhyLink"].toggleVisible({ fromId: resourceIds[0], toId: resourceIds[1] });
+      lldpTopo.$refs["topoTool"].discovery.plan.ipRanges = [ip]
+      lldpTopo.$refs["topoTool"].discoveryKey = lldpTopo.randomName(12)
+      lldpTopo.$refs["topoTool"].discovery.visible = true
     },
   })
 

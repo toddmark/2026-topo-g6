@@ -102,6 +102,7 @@ export default {
       default: "",
     },
     topoRef: {},
+    topoConfig: {}
   },
   created() {
   },
@@ -109,7 +110,7 @@ export default {
     return {
       graph: null,
       graphTitle: "LLDP视图",
-      config: { ...originConfigInit },
+      config: { ...originConfigInit, ...this.topoConfig },
       topoData: { edges: [], combos: [], nodes: [] },
       // lldpTopoData: { nodesObj: {}, edgesObj: {} },
       lldpTopoData: {},
@@ -145,6 +146,18 @@ export default {
       } else {
         this.$refs.errNotice.close();
       }
+      data.elements && data.elements.forEach(ele => {
+        if(!ele.config) {
+          ele.config = {}
+        }
+        ele.config.nodeLabelType = this.topoConfig.nodeLabelType
+      })
+      data.lines && data.lines.forEach(line => {
+        if(!line.config) {
+          line.config = {}
+        }
+        line.config.linkLabelType = this.topoConfig.linkLabelType
+      })
       // this.lldpTopoData = { nodesObj: {}, edgesObj: {} }
       this.lldpTopoData = {}
       this.noDiscoveryTopoLines = []
@@ -165,14 +178,18 @@ export default {
                     isLLDPNode: true,
                     config: {
                       ...lldpNodeData,
-                      nodeType: "lldp-node"
+                      nodeType: "lldp-node",
+                      nodeLabelType: this.topoConfig.nodeLabelType
                     }
                   }
                   const edge = {...item, type: 'lldp-line', fromResourceId: key, toResourceId: item.resourceId, 
                     isLLDPEdge: true,  
-                    fromId: fromNodeId, toId: toNodeId, id: getLldpEdgeId(fromNodeId, toNodeId), 
+                    fromId: fromNodeId,
+                    toId: toNodeId, 
+                    id: getLldpEdgeId(fromNodeId, toNodeId), 
                     config: {
-                      nodeType: "lldp-line"
+                      nodeType: "lldp-line",
+                      linkLabelType: this.topoConfig.linkLabelType
                     } 
                   }
                   if(!this.lldpTopoData[key]) {
