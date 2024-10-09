@@ -10,7 +10,7 @@
       :show-close="true"
       @close="dialogCloseHandler"
     >
-      <div class="dialog-wrapper" v-loading="topoToolLoading">
+      <div class="dialog-wrapper" ref="lldpContainer" v-loading="topoToolLoading">
         <lldpTopoTool
           ref="topoTool"
           @lldpToolsClick="lldpToolsClick"
@@ -72,6 +72,7 @@ import registryTopoNode from "@/app/components/lldpView/asserts/topoNode";
 import registryTopoNodeCard from "@/app/components/lldpView/asserts/topoNodeCard";
 import registryTopoCombo from "@/app/components/lldpView/asserts/topoCombo";
 import registryTopoEdge from "@/app/components/lldpView/asserts/topoEdge";
+import {debounce} from "lodash";
 
 const originConfigInit = {
   canvasX: 0,
@@ -104,7 +105,24 @@ export default {
     topoRef: {},
     topoConfig: {}
   },
-  created() {
+  mounted() {
+    if (!this.resizeObserver) {
+      this.resizeObserver = new ResizeObserver(items => {
+        items.forEach(() => {
+          this.resizeGraph()
+        })
+      });
+      this.$nextTick(() => {
+        if (!this.$refs.lldpContainer) return;
+        this.resizeObserver.observe(this.$refs.lldpContainer);
+      })
+    }
+  },
+  beforeDestroy() {
+    if (this.resizeObserver) {
+      this.resizeObserver.disconnect();
+      this.resizeObserver = null;
+    }
   },
   data() {
     return {
@@ -122,15 +140,18 @@ export default {
       deleteLineIds: [],
       alarmLevel: this.__getTopoAlarmLevel(),
       isSubnet: false,
-      topoToolVisible: false,
+      topoToolVisible: true,
       topoToolLoading: false,
       isHover: false,
       timer: null,
+      resizeObserver:null
     };
+  },
+  created() {
+    this.init()
   },
   methods: {
     async init() {
-      this.topoToolVisible = true;
       this.topoToolLoading = true;
       this.deletedNodes = [];
       await this.getTopologyData(this.topologyId)
@@ -729,7 +750,7 @@ export default {
       }, 1000);
     },
     dialogCloseHandler() {
-      this.topoToolVisible = false;
+      this.$emit('close')
     },
     renderBackgroundImg(backgroundSet) {
       // console.log("🚀 ~ renderBackgroundImg ~ backgroundSet:", backgroundSet)
@@ -747,12 +768,6 @@ export default {
       const miniMapDom =
         document.getElementsByClassName("llpd-topo-tools-minimap")[0];
       const canvas = this.$refs.mountNode.getElementsByTagName("canvas")[0];
-      let bgWidth = "100%";
-      let bgHeight = "100%";
-      if (canvas) {
-        bgWidth = canvas.width;
-        bgHeight = canvas.height;
-      }
       if (backgroundSet.usePureColor) {
         this.$refs.mountNode.style = `background-color: ${backgroundSet.color};`;
         if (miniMapDom) {
@@ -763,10 +778,6 @@ export default {
         const { bgStyle, bgImg } = backgroundSet;
         if (bgStyle || bgImg) {
           this.$refs.mountNode.style = imgUrl + bgStyle;
-          // const minimapStyle = miniMapDom.getAttribute("style");
-          // minimapStyle.style = minimapStyle + imgUrl + bgStyle;
-          this.$refs.mountNode.style.width = bgWidth + "px";
-          this.$refs.mountNode.style.height = bgHeight + "px";
         }
       } else {
         // !to origin
@@ -860,7 +871,18 @@ export default {
         }, 0)
 
       }
-    }
+    },
+    resizeGraph: debounce(function() {
+      if (!this.graph || this.graph.get('destroyed')) {
+        return;
+      }
+      const container = this.$refs.mountNode;
+      const width = Math.round(container.getBoundingClientRect().width)
+      const height = Math.round(container.getBoundingClientRect().height)
+      if (!container || !width || !height) return;
+      this.graph.changeSize(width, height);
+      this.graph.render()
+    }, 300) 
   },
 };
 </script>
@@ -876,6 +898,7 @@ export default {
       }
       .el-dialog__body {
         flex: 1;
+        overflow: hidden;
         .dialog-wrapper {
           height: 100%;
           padding: 0;
