@@ -62,10 +62,12 @@ export default {
       itemForm: {},
       importResourceLoading: false,
       exportResourceLoading: false,
+      currentPageConfig: {},
     }
   },
   methods: {
     loadPage(config) {
+      this.currentPageConfig = JSON.parse(JSON.stringify(config));
       credentialService.page(config).then(res => {
         if (res.status == 200) {
           this.page = res.data.rows;
@@ -357,11 +359,9 @@ export default {
       this.exportResourceLoading = true;
 
       const config = {
+        ...this.currentPageConfig,
         pageNum: 1,
         pageSize: 100000,
-        filters: [],
-        order: "",
-        sort: { column: "updatedTime", order: "desc" },
       };
 
       credentialService.download(config).finally(() => {
