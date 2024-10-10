@@ -833,9 +833,10 @@ export default {
         this.timer = setTimeout(() => {
           const x = lldpItemData.topoNodeInfo.x
             const y = lldpItemData.topoNodeInfo.y
-            const subgraphLayout = new G6.Layout['force2']({
-              type: "force2",
+            const subgraphLayout = new G6.Layout['concentric']({
+              type: "concentric",
               focusNode: lldpItemData.topoNodeInfo.id+"",
+              equidistant: true,
               linkDistance: 1,
               nodeStrength: 10000,
               factor: 5,
