@@ -43,6 +43,10 @@ export const getByIp = async ({ list, metaClass }) => {
           // 不存在ip数据，相当于新增，那么不划线
           newItem._hasIpData = true;
         }
+      } else {
+        if (ipData) {
+          newItem = { ...ipData[0], ...newItem, _hasIpData: true };
+        }
       }
 
       return newItem;
