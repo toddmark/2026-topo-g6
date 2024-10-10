@@ -21,7 +21,7 @@ export default {
       organizationTree: (state) => state.organization.organizationTree,
     }),
     name() {
-      let name = "";
+      let name = this.value;
 
       preorderTraversal({
         root: this.organizationTree,

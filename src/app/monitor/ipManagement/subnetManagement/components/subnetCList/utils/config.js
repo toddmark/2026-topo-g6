@@ -90,6 +90,7 @@ export const getTableConfig = (params = {}) => {
       {
         name: "bizDepartment",
         label: "使用部门",
+        type: "organization",
         width: 120,
         sortable: false,
       },

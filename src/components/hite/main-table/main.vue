@@ -53,6 +53,20 @@
                   </hite-select>
                 </el-col>
               </div>
+              <div v-else-if="filter.type === 'organization'">
+                <el-col :span="4">
+                  <hite-select
+                    v-model="filter.comparison"
+                    :options="[
+                      { value: 'EQ', label: '等于' },
+                      { value: 'IS_N', label: '不等于' },
+                    ]"
+                    @change="changeCom({ index, filter })"
+                    first
+                  >
+                  </hite-select>
+                </el-col>
+              </div>
 
               <div v-else-if="filter.column && filter.isBoolean" >
                 <el-col :span="4">
@@ -83,6 +97,14 @@
                   <resource-meta
                     v-model="filter.params"
                   ></resource-meta>
+                </el-col>
+              </div>
+              <div v-else-if="filter.column && filter.type === 'organization'" >
+                <el-col :span="10">
+                  <hite-organization
+                    v-model="filter.params"
+                    clearable
+                  ></hite-organization>
                 </el-col>
               </div>
               <div v-else-if="optionMap[filter.column] != undefined && optionMap[filter.column] != ''" >
