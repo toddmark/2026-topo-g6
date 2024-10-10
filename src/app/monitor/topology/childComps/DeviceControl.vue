@@ -523,7 +523,7 @@
               :label="isCurrent('qosControl', 'QOS转发')"
               name="qosControl"
               class="control-tab"
-              v-if="this.model.resourceClass!=='hiscom'"
+              v-if="this.model && this.model.resourceClass!=='hiscom'"
             >
               <el-alert
                 class="control-tip"
@@ -559,7 +559,7 @@
               :label="isCurrent('aclControl', 'ACL控制')"
               name="aclControl"
               class="control-tab"
-              v-if="this.model.resourceClass!=='hiscom'"
+              v-if="this.model && this.model.resourceClass!=='hiscom'"
             >
               <el-alert
                 class="control-tip"

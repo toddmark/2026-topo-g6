@@ -25,7 +25,7 @@ export default {
   },
   watch: {
     filterText(val) {
-      this.$refs.tree.filter(val);
+      this.filterTree(val);
     },
   },
   created() {
@@ -67,6 +67,9 @@ export default {
       const node = { ...row, label: row.subnet };
       this.setCurrentNode(node);
     },
+    filterTree(val) {
+      this.$refs.tree.filter(val);
+    },
     refresh() {
       this.querySubnet().then(() => {
         // 当前选中节点，在新树中是否存在
@@ -101,6 +104,10 @@ export default {
           // 不存在设置第一个节点
           const firstNode = this.tree[0];
           this.setCurrentNode(firstNode);
+        }
+
+        if (this.filterText) {
+          this.filterTree(this.filterText);
         }
       });
     },

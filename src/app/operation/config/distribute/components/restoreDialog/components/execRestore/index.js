@@ -119,7 +119,12 @@ export default {
     },
     refresh() {
       // 触发dom更新，渲染测试结果
-      this.data.resourceList = [...this.data.resourceList];
+      const resourceList = [...this.data.resourceList];
+      this.data.resourceList = [];
+      this.$nextTick(() => {
+        // 触发dom更新，渲染测试结果
+        this.data.resourceList = [...resourceList];
+      });
     },
   },
 };

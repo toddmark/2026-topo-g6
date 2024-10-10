@@ -66,31 +66,6 @@ export const layoutOptions = [
     label: "同心圆",
     icon: '#icon-bujufangshi-tongxinyuan1',
   },
-  // {
-  //   value: "force",
-  //   label: "弹力",
-  //   icon: '#icon-bujufangshi-huanxing1',
-  // },
-  // {
-  //   value: "force2",
-  //   label: "force2",
-  //   icon: { dark: '#icon-bujufangshi-huanxing2', light: '#icon-bujufangshi-huanxing1' },
-  // },
-  // {
-  //   value: "forceAtlas2",
-  //   label: "forceAtlas2",
-  //   icon: { dark: '#icon-bujufangshi-huanxing2', light: '#icon-bujufangshi-huanxing1' },
-  // },
-  // {
-  //   value: "gForce",
-  //   label: "gForce",
-  //   icon: { dark: '#icon-bujufangshi-huanxing2', light: '#icon-bujufangshi-huanxing1' },
-  // },
-  // {
-  //   value: "fruchterman",
-  //   label: "fruchterman",
-  //   icon: { dark: '#icon-bujufangshi-huanxing2', light: '#icon-bujufangshi-huanxing1' },
-  // },
 ];
 
 export const nodeLabelOptions = [{
@@ -135,13 +110,30 @@ export const topoNodeData = {
     nodeLabelType: [nodeLabelOptions[1].value],
     isLock: false,
   },
-  // "name": "string",
-  // "parentId": 0,
-  // "resourceClass": "string",
-  // "resourceId": 0,
-  // "resourceType": "string",
   "showHalo": false,
   "showLabel": true,
-  // "topologyId": 0,
+}
 
+export const lldpNodeData = {
+  type: "lldp-node",
+  width: 80,
+  height: 80,
+  style: {
+    "text": {
+      color: "#eee",
+    },
+  },
+  labelCfg: {},
+  img: "/static/images/topo/lldp-default-node.svg",
+  config: {
+    nodeType: "lldp-node",
+    tipInfo: [],
+    contextMenuInfo: [],
+    performance: {},
+    isVirtualNode: false,
+    virtualNode: {},
+    isLock: false,
+  },
+  "showHalo": false,
+  "showLabel": true,
 }

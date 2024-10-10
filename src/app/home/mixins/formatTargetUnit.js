@@ -65,6 +65,13 @@ export default {
           } else {
             str = (value !== 0? this.__toFixed({ value, fixed }): 0) + (showUnit? unit: '');
           }
+        } else if (unit == '1/100秒') { // 1/100秒转成秒
+          value = Number(value)
+          if (Number.isNaN(value)) {
+            return this.__delNaN(defalutValue, unit)
+          }
+          value = parseInt(value / 100)
+          str =  value + '秒'
         } else {
           value = Number(value)
           if(Number.isNaN(value)) {

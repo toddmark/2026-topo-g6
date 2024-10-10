@@ -245,14 +245,26 @@ export const getNodes = (mainTopo, item) => {
           //   <span  class="menu_item_label"></span>
           //  <div  class="menu_item_expand_icon"></div>
           // </div>
-          originData = res.data.map((item) => {
-            return {
-              id: item.columnValue,
-              label: item.columnLabel,
-              name: item.columnValue,
-              checked: item.selected,
-            };
-          });
+          originData = res.data.reduce((list, item) => {
+            // 数据库、中间件先去掉“性能详情”按钮
+            const ifTargetMeta = ["database", "middleware"].some(
+              (resourceClass) =>
+                mainTopo.__isMeta(model.resourceClass, resourceClass)
+            );
+            // 是否是性能详情
+            const ifIndicatorDetail = item.columnValue === "indicator_detail";
+
+            if (!ifTargetMeta || !ifIndicatorDetail) {
+              list.push({
+                id: item.columnValue,
+                label: item.columnLabel,
+                name: item.columnValue,
+                checked: item.selected,
+              });
+            }
+
+            return list;
+          }, []);
 
           const overContextMenu = mainTopo.$$hiteConfig.topo.config.node.overContextMenu;
           if (overContextMenu) {

@@ -130,10 +130,12 @@
       @updateTopoConfig="updateTopoConfig"
     />
     <LldpViewVue
-      v-if="!loadTopo"
+      v-if="!loadTopo && lldpViewVisible"
       ref="lldpView"
       :topologyId="currentTopoId"
       :topoRef="this"
+      :topoConfig="config"
+      @close="lldpViewClose"
     />
 
     <!-- ↓ 右键菜单组件 ↓ -->
@@ -433,6 +435,7 @@ export default {
       isSubnet: false,
       observerUtil: new ResizeObserverUtil(),
       currentHull: null,
+      lldpViewVisible: false
     };
   },
 
@@ -1539,9 +1542,11 @@ export default {
         this.$refs.errNotice.open("非全网拓扑图没有LLDP视图");
         return;
       }
-      this.$refs["lldpView"].init();
+      this.lldpViewVisible = true
     },
-
+    lldpViewClose() {
+      this.lldpViewVisible = false
+    },
     changeCurrentTopo(id, isSubnet) {
       this.currentTopoId = id;
       // if (this.graph) {

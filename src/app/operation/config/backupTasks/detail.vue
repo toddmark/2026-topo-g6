@@ -44,7 +44,7 @@
                       <hite-input
                         v-model="form.label"
                         :maxlength="50"
-                        :placeholder="ifDetailMode? '': '请输入'"
+                        :placeholder="ifDetailMode ? '' : '请输入'"
                       ></hite-input>
                     </hite-form-item>
                   </hite-col>
@@ -71,7 +71,7 @@
                         type="textarea"
                         :rows="3"
                         maxlength="255"
-                        :placeholder="ifDetailMode? '': '请输入'"
+                        :placeholder="ifDetailMode ? '' : '请输入'"
                       ></hite-input>
                     </hite-form-item>
                   </hite-col>
@@ -95,17 +95,36 @@
                   <hite-col :span="12">
                     <hite-form-item label="范围" prop="time">
                       <div class="time">
-                        <el-time-picker
+                        <template
                           v-if="['day', 'week', 'month'].includes(form.cycle)"
-                          v-model="form.time"
-                          :picker-options="{
-                            selectableRange: '00:00:00-23:59:59',
-                          }"
-                          format="HH:mm"
-                          value-format="HH:mm"
-                          :placeholder="ifDetailMode? '': '请选择时间'"
                         >
-                        </el-time-picker>
+                          <hite-select
+                            v-if="'week' === form.cycle"
+                            class="day-select"
+                            v-model="form.dayOfWeek"
+                            :options="daysOfWeekOptions"
+                            first
+                            key="dayOfWeek"
+                          ></hite-select>
+                          <hite-select
+                            v-else-if="'month' === form.cycle"
+                            class="day-select"
+                            v-model="form.dayOfMonth"
+                            :options="daysOfMonthOptions"
+                            first
+                            key="dayOfMonth"
+                          ></hite-select>
+                          <el-time-picker
+                            v-model="form.time"
+                            :picker-options="{
+                              selectableRange: '00:00:00-23:59:59',
+                            }"
+                            format="HH:mm"
+                            value-format="HH:mm"
+                            :placeholder="ifDetailMode ? '' : '请选择时间'"
+                          >
+                          </el-time-picker>
+                        </template>
                         <el-date-picker
                           v-else
                           v-model="form.time"
@@ -113,7 +132,7 @@
                           type="datetime"
                           format="yyyy-MM-dd HH:mm"
                           value-format="yyyy-MM-dd HH:mm"
-                          :placeholder="ifDetailMode? '': '请选择时间'"
+                          :placeholder="ifDetailMode ? '' : '请选择时间'"
                           class="time-picker"
                         >
                         </el-date-picker>
@@ -155,7 +174,7 @@
                       <hite-select
                         v-model="form.receiver"
                         :options="accountOptions"
-                        :placeholder="ifDetailMode? '': '请选择'"
+                        :placeholder="ifDetailMode ? '' : '请选择'"
                         multiple
                         filterable
                         default-first-option
@@ -280,5 +299,9 @@
       line-height: 32px;
     }
   }
+}
+
+.day-select {
+  margin-right: 10px;
 }
 </style>

@@ -7,7 +7,8 @@
         @toolClick="handleToolClick"
       />
     </div>
-    <div class="topo-container">
+    <!-- loading初始值一定为false，否则取不到初始宽高 -->
+    <div class="topo-container" v-show="!loading">
       <Topo
         ref="topo"
         :data="data"

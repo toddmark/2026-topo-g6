@@ -1,7 +1,7 @@
 import configBackupRuleService from "@/api/operation/configBackupRuleService";
-import { splitString, getString } from "@/utils/index";
+import { getString } from "@/utils/index";
 import ExecDialog from "./components/execDialog/index.vue";
-import { getExecDialog, cycle2CN } from "./utils/config";
+import { getExecDialog, daysOfWeekMap, daysOfMonthMap } from "./utils/config";
 import { queryExecResourceList, getLastTask } from "./utils/request";
 
 export default {
@@ -162,7 +162,6 @@ export default {
         sort: { column: "updatedTime", order: "desc" },
       },
       page: [],
-      cycle2CN,
       execDialog: getExecDialog(),
     };
   },
@@ -389,11 +388,21 @@ export default {
       this.$refs.table.reloadData();
     },
     translateCycle(row) {
-      const { cycle, time } = row;
+      const { cycle, time, dayOfWeek, dayOfMonth } = row;
       const ifShowHHmm = ["day", "week", "month"].includes(cycle);
-      let cycleString = cycle2CN[row.cycle];
+      let cycleString = "";
 
       if (ifShowHHmm) {
+        if ("day" === cycle) {
+          cycleString = "每日";
+        } else if ("week" === cycle) {
+          const target = daysOfWeekMap.get(dayOfWeek);
+          cycleString = target ? `每周${target.label}` : "";
+        } else if ("month" === cycle) {
+          const target = daysOfMonthMap.get(dayOfMonth);
+          cycleString = target ? `每月${target.label}` : "";
+        }
+
         const HHmm = getString(time);
 
         if (HHmm) {

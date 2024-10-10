@@ -18,6 +18,7 @@ export const getTableConfig = (params = {}) => {
       {
         name: "ip",
         label: "IP地址",
+        type: "IP",
         width: 150,
       },
       {
@@ -26,7 +27,9 @@ export const getTableConfig = (params = {}) => {
         type: "template",
         width: 90,
         widthFixed: true,
+        enum: "ip_monitor_status",
         search: false,
+        sortable: false,
       },
       {
         name: "whitelisted",
@@ -87,7 +90,9 @@ export const getTableConfig = (params = {}) => {
       {
         name: "bizDepartment",
         label: "使用部门",
+        type: "organization",
         width: 120,
+        sortable: false,
       },
       {
         name: "bizUser",

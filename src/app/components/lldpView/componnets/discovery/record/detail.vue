@@ -1,0 +1,198 @@
+<template>
+  <div class="container">
+    <div class="main-collapse-wrapper">
+      <div class="main-content">
+        <hite-collapse>
+          <hite-form ref="form" label-width="120px">
+            <hite-collapse-item title="基本信息" name="1" v-if="record.id != null">
+              <main class="content">
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="结果名称">
+                      <hite-input v-model="record.name" disabled />
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="规则名称">
+                      <hite-link :border="true" @click="ruleVisible = true">{{ record.planName }}</hite-link>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="执行人">
+                      <el-input v-model="record.operator" disabled></el-input>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="开始时间">
+                      <hite-show-time v-model="record.startTime"></hite-show-time>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="发现进度" class="el-form-item-progress">
+                      <hite-progress :stroke-width="22" :percentage="record.progress" :showAnimation="false"
+                        :format="format"></hite-progress>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="结束时间">
+                      <hite-show-time v-model="record.endTime" style="float:left"></hite-show-time>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+              </main>
+            </hite-collapse-item>
+            <hite-collapse-item title="发现信息" name="2" class="discover-info">
+              <el-tabs type="card">
+                <el-tab-pane label="执行结果">
+                  <left-right-template :leftWidth="280" style="height: 300px;">
+                    <div class="leftsideBody" slot="leftside">
+                      <div class="left-flexible-wrapper" style="max-height: calc(100vh - 490px);">
+                        <hite-tree class="filter-tree" :data="metaTree" :props="treeProps" :highlight-current="true"
+                          :expand-on-click-node="false" node-key="metaClass" default-expand-all
+                          @current-change="metaChange" ref="tree">
+                        </hite-tree>
+                      </div>
+                    </div>
+                    <div class="rightsideBody" slot="rightside">
+                      <section class="right-flexible-wrapper">
+                        <div class="form-wrapper" v-if="current != null">
+                          <hite-main-table ref="table" v-if="tableLoaded" v-model="tableConfig" :page="page"
+                            @load="loadPage">
+                            <template #headers>
+                              <hite-button
+                                :loading="importProgressData.loading"
+                                @click="batchImport"
+                                >入库</hite-button
+                              >
+                              <div
+                                v-if="importProgressData.showProgress"
+                                class="import-progress"
+                              >
+                                <i v-if="importProgressData.loading" class="el-icon-loading"></i>
+                                <span v-if="importProgressData.total > 0"
+                                  >当前共{{
+                                    importProgressData.total
+                                  }}个资源执行入库，</span
+                                >
+                                <span
+                                  >已成功入库{{
+                                    importProgressData.successCount
+                                  }}个</span
+                                >
+                              </div>
+                            </template>
+                          </hite-main-table>
+                        </div>
+                      </section>
+                    </div>
+                  </left-right-template>
+                </el-tab-pane>
+                <el-tab-pane label="执行日志">
+                  <div style="margin-left:8px;margin-right:8px;"
+                    :style="$$theme == 'dark' ? { height: '300px', 'background-color': '#171717' } : {height: '300px'}">
+                    <div
+                      style="height:  calc(100vh - 480px); width: 100%; margin-left:8px; margin-top:8px; overflow:auto;">
+                      <span style="overflow-wrap: break-word;
+                        font-size: 14px; text-align: left; line-height: 22px;">
+                        <template v-for="(message, index) in messages">
+                          <span :style="$$theme == 'dark' ? { 'color': '#FFFFFF' } : {}" :key="index">{{
+                            __formatTime(message.time) }}: {{ message.message }}<br /></span>
+                        </template>
+                      </span>
+                      <div id="message_end" style="height: 1px;"></div>
+                    </div>
+                  </div>
+                </el-tab-pane>
+              </el-tabs>
+            </hite-collapse-item>
+          </hite-form>
+        </hite-collapse>
+      </div>
+      <hite-dialog :title="'规则参数'" :visible="ruleVisible" width="1000px" height="80%" @close="ruleVisible = false">
+        <div style="padding:2px 12px 2px 12px;">
+          <main class="content" style="padding:12px 1px 1px 1px;">
+            <plan-info :params="record.param"></plan-info>
+          </main>
+        </div>
+        <div slot="footer" class="dialog-footer">
+          <hite-button @click="ruleVisible = false">关闭</hite-button>
+        </div>
+      </hite-dialog>
+    </div>
+    <hite-beeper :id="'discovery_record_' + discoveryDetailId" v-if="this.record.status === 'processing'" :topics="topic"
+      @beep="refresh"></hite-beeper>
+    <hite-beeper :id="'discovery_timmer_' + discoveryDetailId" v-if="this.record.status === 'processing'" :type="'timer'"
+      :timeout="1" @beep="refreshCost"></hite-beeper>
+    <hite-beeper
+      v-if="importProgressData.loading"
+      type="timer"
+      :timeout="5"
+      @beep="getImportProgress"
+    ></hite-beeper>
+  </div>
+</template>
+
+<script src="./detail.js">
+</script>
+
+<style lang="scss" scoped>
+.form-wrapper {
+  height: 100%;
+}
+::v-deep {
+  .hite-progress {
+    .el-progress-bar {
+      .el-progress-bar__outer {
+        height: 22px !important;
+        background-color: var(--discoveryRecord-detail-progress-outer-bg) !important;
+        .el-progress-bar__inner {
+          height: 22px !important;
+        }
+      }
+    }
+    .el-progress__text {
+      top: 50%;
+      transform: translate(-50%, -50%);
+      color: var(--basic-font-color) !important;
+      font-size: 12px;
+    }
+  }
+  .el-form-item-progress {
+    .el-form-item__content {
+      height: 32px;
+      display: flex;
+      align-items: center;
+    }
+  }
+  .discover-info {
+    .el-collapse-item__content {
+      padding-bottom: 0;
+    }
+    .el-tabs__header {
+      margin-top: 8px;
+      padding-left: 8px;
+    }
+  }
+  .import-progress {
+    float: left;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    padding: 5px 10px;
+    margin-left: 4px;
+    background: var(--discoveryRecord-detail-progress-import-tip-bg);
+    color: var(--basic-font-color);
+    border-radius: 4px;
+    .el-icon-loading {
+      font-size: 16px;
+      margin-right: 4px;
+    }
+  }
+}
+</style>

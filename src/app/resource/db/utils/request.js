@@ -27,18 +27,21 @@ export const getByIp = async ({ list, metaClass }) => {
         vueIns.__isMeta(metaClass, resourceClass)
       );
 
-      if (ipData) {
-        if (ifTargetMeta) {
+      // 数据库、中间件
+      if (ifTargetMeta) {
+        // 存在ip数据
+        if (ipData) {
           const targetData = ipData.find(
             (subItem) => subItem.servicePort === item.servicePort
           );
 
           // 如果不存在，才不去划线
           if (!targetData) {
-            newItem = { ...targetData, ...newItem, _hasIpData: true };
+            newItem._hasIpData = true;
           }
         } else {
-          newItem = { ...ipData[0], ...newItem, _hasIpData: true };
+          // 不存在ip数据，相当于新增，那么不划线
+          newItem._hasIpData = true;
         }
       }
 

@@ -292,17 +292,8 @@ export default {
     loadPage(config) {
       config = { ...this.config, ...config }
       const model = JSON.parse(JSON.stringify(config));
-      if(this.source == 'timeline') {
-        model.filters = this.__andFilters(model.filters, this.alarmTimeLineConfig.filters)
-      } else if(this.source == 'topo') {
-        model.filters = this.__andFilters(model.filters, this.alarmTimeLineConfig.filters)
-      } else if(this.source == 'alarmDetail') {
-        model.filters = this.__andFilters(model.filters, this.alarmTimeLineConfig.filters)
-      } else if(this.source == 'offline_alarm') {
-        model.filters = this.__andFilters(model.filters, this.alarmTimeLineConfig.filters)
-      } else if(this.source == 'alarmStatistic') {
-        model.filters = this.__andFilters(model.filters, this.alarmTimeLineConfig.filters)
-      }
+      model.filters = this.__andFilters(model.filters, this.alarmTimeLineConfig.filters)
+
       if(!this.isExport) {
         alarmService.queryAlarmList(model).then((res) => {
           if (res.status == 200) {

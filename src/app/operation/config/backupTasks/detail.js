@@ -9,6 +9,8 @@ import {
   cycleOptions,
   backupNumberOptions,
   getTimePickerOptions,
+  daysOfWeekOptions,
+  daysOfMonthOptions,
 } from "./utils/config";
 
 export default {
@@ -41,6 +43,8 @@ export default {
       cycleOptions,
       backupNumberOptions,
       timePickerOptions,
+      daysOfWeekOptions,
+      daysOfMonthOptions,
       accountOptions: [], // 邮件推送下拉选项
     };
   },

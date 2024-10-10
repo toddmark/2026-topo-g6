@@ -336,12 +336,16 @@ button.el-picker-panel__icon-btn {
     .el-tag {
       background: var(--el-cascader-tag-bg-color);
       border-color: var(--el-cascader-tag-border-color);
+      font-size: 14px;
+      line-height: 22px;
+      height: 24px;
       &.el-tag--info {
         color: var(--basic-font-color);
       }
       .el-icon-close {
         background-color: var(--el-cascader-tag-close-icon-bg-color);
         color: var(--el-cascader-tag-close-icon-font-color);
+        top: 0px;
       }
     }
   }

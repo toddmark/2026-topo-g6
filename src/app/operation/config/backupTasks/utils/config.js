@@ -1,3 +1,5 @@
+import { list2Map } from "@/utils/index";
+
 export const getTaskDetailDefaultForm = () => {
   return {
     label: "",
@@ -107,9 +109,56 @@ export const getExecDialog = () => {
   };
 };
 
-export const cycle2CN = {
-  day: "每日",
-  week: "每周一",
-  month: "每月1号",
-  custom: "",
-};
+export const daysOfWeekOptions = [
+  {
+    label: "星期一",
+    value: 1,
+  },
+  {
+    label: "星期二",
+    value: 2,
+  },
+  {
+    label: "星期三",
+    value: 3,
+  },
+  {
+    label: "星期四",
+    value: 4,
+  },
+  {
+    label: "星期五",
+    value: 5,
+  },
+  {
+    label: "星期六",
+    value: 6,
+  },
+  {
+    label: "星期日",
+    value: 0,
+  },
+];
+
+export const daysOfMonthOptions = (() => {
+  const options = [];
+
+  for (let i = 1; i < 32; i++) {
+    options.push({
+      label: `${i}号`,
+      value: i,
+    });
+  }
+
+  return options;
+})();
+
+export const daysOfWeekMap = list2Map({
+  list: daysOfWeekOptions,
+  key: "value",
+});
+
+export const daysOfMonthMap = list2Map({
+  list: daysOfMonthOptions,
+  key: "value",
+});

@@ -172,6 +172,7 @@
                 >
                   <hite-select
                     v-model="form.lineArrow"
+                    :disabled="form.lineShape === 'topo-polyline'"
                     placeholder="请选择"
                     @change="updateForm('lineArrow')"
                   >
@@ -331,6 +332,15 @@ export default {
         ...this.form,
         ...newVal,
       };
+    },
+    "form.lineShape": {
+      handler(val) {
+        // 选择折线，那么line-arrow不允许设置
+        if (val === "topo-polyline") {
+          this.form.lineArrow = "topo-line";
+        }
+      },
+      immediate: true,
     },
   },
 
