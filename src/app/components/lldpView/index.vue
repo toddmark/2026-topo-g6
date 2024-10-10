@@ -823,7 +823,7 @@ export default {
       }
     },
     updateLayout(keys, index=0) {
-      if(index === keys.length - 1) {
+      if(index === keys.length) {
         clearTimeout(this.timer)
         this.timer = null
       } else {
