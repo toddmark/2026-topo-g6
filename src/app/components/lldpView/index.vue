@@ -43,6 +43,7 @@ import lldpTopoTool from "@/app/components/lldpView/componnets/lldpTopoTool.vue"
 import resourceService from "@/api/cmdb/resourceService";
 import alarmService from "@/api/monitor/alarmService";
 import errNotice from "@/app/home/components/err-notice/index.vue";
+import { linkLabelOptions, nodeLabelOptions } from "@/app/components/lldpView/config/constant.js";
 import {
   getTopology,
   alarmStatistic,
