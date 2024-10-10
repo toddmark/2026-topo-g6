@@ -11,6 +11,7 @@
         v-for="(item, index) in options"
         :label="item.value"
         :key="item.value"
+        @change="(checked) => handleCheckboxChange({ checked, protocol: item.value })"
         >{{ item.value }}</el-checkbox
       >
     </hite-checkbox-group>
@@ -20,12 +21,12 @@
       ref="form"
       class="content-form"
     >
-      <hite-collapse>
+      <hite-collapse v-model="collapseValue">
         <hite-collapse-item
           :key="index"
           v-for="(item, index) in options"
           :title="`${item.value} 访问凭据`"
-          :name="index.toString()"
+          :name="item.value"
           :style="`display: ${showTab(item.value)}`"
         >
           <!-- {{ data[data[item.value].protocol] }} -->
@@ -680,6 +681,7 @@ export default {
       protocolInputType,
       checkList: [],
       finishInitData: false,
+      collapseValue: [],
     };
   },
   watch: {
@@ -727,6 +729,7 @@ export default {
                 this.$set(this.data, key, { ...res.data[key], parameters: {} });
                 if (res.data[key].id) {
                   this.checkList.push(key);
+                  this.collapseValue.push(key);
                 }
                 const credentialObj = res.data[key];
                 credentialService.get(credentialObj.credential).then((res) => {
@@ -895,6 +898,24 @@ export default {
       credentialService
         .setResourceCredential(this.mode.id, paramsData)
         .then((res) => {});
+    },
+
+    handleCheckboxChange({ checked, protocol }) {
+      const findedIndex = this.collapseValue.findIndex((collName) => collName === protocol);
+      const finded = findedIndex > -1;
+      
+      // 选中
+      if (checked) {
+        // 在collapse没找到，那么放入collapse
+        if (!finded) {
+          this.collapseValue.push(protocol);
+        }
+      } else {
+        // 取消选中，从collapseValue中删除对应protocol
+        if (finded) {
+          this.collapseValue.splice(findedIndex, 1);
+        }
+      }
     },
 
     isSnmp({ value }) {
