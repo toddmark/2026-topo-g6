@@ -91,6 +91,7 @@ export const getTableConfig = (params = {}) => {
         name: "bizDepartment",
         label: "使用部门",
         width: 120,
+        sortable: false,
       },
       {
         name: "bizUser",
