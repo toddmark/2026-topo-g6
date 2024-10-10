@@ -283,7 +283,7 @@
         class="common-dialog"
         title="测试"
         :visible.sync="testLoading"
-        width="60%"
+        width="1200px"
         @close="testLoading = false"
       >
         <div class="test-result" v-if="testResult">
@@ -299,13 +299,13 @@
             <hite-form label-position="right" label-width="140px">
               <hite-col :span="12">
                 <hite-form-item label="当前值">
-                  <hite-col :span="4">
+                  <hite-col :span="6">
                     <hite-input
                       :readonly="true"
                       :value="testResultForm.errorRate != null? testResultForm.errorRate: ''"
                     />
                   </hite-col>
-                  <hite-col :span="20">
+                  <hite-col :span="18">
                     <hite-input
                       :readonly="true"
                       :value="testResultForm.errorCount != null && testResultForm.stormCount != null? (testResultForm.errorCount + '/' + testResultForm.stormCount): ''"
@@ -326,13 +326,13 @@
 
               <hite-col v-show="form.inPktEnable" :span="12">
                 <hite-form-item label="最大入广播包(pps)">
-                  <hite-col :span="4">
+                  <hite-col :span="6">
                     <hite-input
                       :readonly="true"
                       v-model="testResultForm.inPkt"
                     />
                   </hite-col>
-                  <hite-col :span="20">
+                  <hite-col :span="18">
                     <hite-input
                       :readonly="true"
                       v-model="testResultForm.inPktLabel"
@@ -343,13 +343,13 @@
 
               <hite-col v-show="form.outPktEnable" :span="12">
                 <hite-form-item label="最大出广播包(pps)">
-                  <hite-col :span="4">
+                  <hite-col :span="6">
                     <hite-input
                       :readonly="true"
                       v-model="testResultForm.outPkt"
                     />
                   </hite-col>
-                  <hite-col :span="20">
+                  <hite-col :span="18">
                     <hite-input
                       :readonly="true"
                       v-model="testResultForm.outPktLabel"
@@ -360,13 +360,13 @@
 
               <hite-col v-show="form.inDiscardEnable" :span="12">
                 <hite-form-item label="最大入丢包数(pps)">
-                  <hite-col :span="4">
+                  <hite-col :span="6">
                     <hite-input
                       :readonly="true"
                       v-model="testResultForm.inDiscard"
                     />
                   </hite-col>
-                  <hite-col :span="20">
+                  <hite-col :span="18">
                     <hite-input
                       :readonly="true"
                       v-model="testResultForm.inDiscardLabel"
@@ -377,13 +377,13 @@
 
               <hite-col v-show="form.outDiscardEnable" :span="12">
                 <hite-form-item label="最大出丢包数(pps)">
-                  <hite-col :span="4">
+                  <hite-col :span="6">
                     <hite-input
                       :readonly="true"
                       v-model="testResultForm.outDiscard"
                     />
                   </hite-col>
-                  <hite-col :span="20">
+                  <hite-col :span="18">
                     <hite-input
                       :readonly="true"
                       v-model="testResultForm.outDiscardLabel"
@@ -394,10 +394,10 @@
 
               <hite-col v-show="form.cpuEnable" :span="12">
                 <hite-form-item label="最大CPU使用率(%)">
-                  <hite-col :span="4">
+                  <hite-col :span="6">
                     <hite-input :readonly="true" v-model="testResultForm.cpu" />
                   </hite-col>
-                  <hite-col :span="20">
+                  <hite-col :span="18">
                     <hite-input
                       :readonly="true"
                       v-model="testResultForm.cpuLabel"
