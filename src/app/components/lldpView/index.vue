@@ -795,35 +795,52 @@ export default {
     },
     lldpNodeLayout() {
       if(this.lldpTopoData && Object.keys(this.lldpTopoData).length > 0) {
-        this.updateLayout(Object.keys(this.lldpTopoData), 0)
-      //   for(let key of Object.keys(this.lldpTopoData)) {
-      //     const lldpItemData = this.lldpTopoData[key]
-      //     const x = lldpItemData.topoNodeInfo.x
-      //     const y = lldpItemData.topoNodeInfo.y
-      //     const subgraphLayout = new G6.Layout['radial']({
-      //       type: "radial",
-      //       center: [x, y],
-      //       nodeSize: 600,
-      //       preventOverlap: true,     // 可选，必须配合 nodeSize
-      //       strictRadial: false,       // 可选
-      //       workerEnabled: true
-      //     });
-      //     const layoutNodes = this.graph.findAll('node', (node) => {
-      //       return node.getModel().linkTopoNodeResourceId == key
-      //     });
-      //     // 初始化布局，灌入子图数据
-      //     subgraphLayout.init({
-      //       nodes: layoutNodes.map(item => item.getModel()),
-      //     });
-      //     // 执行布局
-      //     subgraphLayout.execute();
-      //   }
-      //   // 图实例根据数据更新节点位置
-      //   this.graph.positionsAnimate();
+        // this.updateLayout(Object.keys(this.lldpTopoData), 0)
+        for(let key of Object.keys(this.lldpTopoData)) {
+          const lldpItemData = this.lldpTopoData[key]
+          const x = lldpItemData.topoNodeInfo.x
+          const y = lldpItemData.topoNodeInfo.y
+          const subgraphLayout = new G6.Layout['concentric']({
+            type: "concentric",
+            focusNode: lldpItemData.topoNodeInfo.id+"",
+            equidistant: true,
+            linkDistance: 1,
+            nodeStrength: 10000,
+            factor: 5,
+            gravity: 200,
+            radius: 10,
+            center: [x, y],
+            nodeSize: 100,
+            preventOverlap: true,     // 可选，必须配合 nodeSize
+            nodeSpacing: 20,
+            sortStrength: 1000,
+            strictRadial: false,       // 可选
+            workerEnabled: true,
+            clustering: true,
+            nodeClusterBy: "linkTopoNodeResourceId",
+            clusterNodeStrength: 2000
+          });
+          const layoutNodes = this.graph.findAll('node', (node) => {
+            return node.getModel().linkTopoNodeResourceId == key || node.getModel().resourceId == key
+          });
+          const layoutEdges = this.graph.findAll('edge', (edge) => {
+            return edge.getModel().fromResourceId == key && edge.getModel().isLLDPEdge
+          });
+          // 初始化布局，灌入子图数据
+          subgraphLayout.init({
+            nodes: layoutNodes.map(item => item.getModel()),
+            edges: layoutEdges.map(item => item.getModel()),
+          });
+          // 执行布局
+          subgraphLayout.execute();
+        }
+        // 图实例根据数据更新节点位置
+        this.graph.positionsAnimate();
       }
     },
     updateLayout(keys, index=0) {
-      if(index === keys.length - 1) {
+      if(index === keys.length) {
+        this.graph.positionsAnimate();
         clearTimeout(this.timer)
         this.timer = null
       } else {
@@ -833,9 +850,10 @@ export default {
         this.timer = setTimeout(() => {
           const x = lldpItemData.topoNodeInfo.x
             const y = lldpItemData.topoNodeInfo.y
-            const subgraphLayout = new G6.Layout['force2']({
-              type: "force2",
+            const subgraphLayout = new G6.Layout['concentric']({
+              type: "concentric",
               focusNode: lldpItemData.topoNodeInfo.id+"",
+              equidistant: true,
               linkDistance: 1,
               nodeStrength: 10000,
               factor: 5,
@@ -853,19 +871,18 @@ export default {
               clusterNodeStrength: 2000
             });
             const layoutNodes = this.graph.findAll('node', (node) => {
-              return node.getModel().linkTopoNodeResourceId == key
+              return node.getModel().linkTopoNodeResourceId == key || node.getModel().resourceId == key
             });
-            // const layoutEdges = this.graph.findAll('edge', (edge) => {
-            //   return edge.getModel().fromResourceId == key && edge.getModel().isLLDPEdge
-            // });
+            const layoutEdges = this.graph.findAll('edge', (edge) => {
+              return edge.getModel().fromResourceId == key && edge.getModel().isLLDPEdge
+            });
             // 初始化布局，灌入子图数据
             subgraphLayout.init({
               nodes: layoutNodes.map(item => item.getModel()),
-              // edges: layoutEdges,
+              edges: layoutEdges.map(item => item.getModel()),
             });
             // 执行布局
             subgraphLayout.execute();
-            this.graph.positionsAnimate();
             index++
             this.updateLayout(keys, index)
         }, 0)

@@ -18,7 +18,7 @@
                       <hite-radio-group v-model="params.mode" :enum="'discovery_mode'" />
                     </hite-form-item>
                     <hite-form-item label="入库方式">
-                      <hite-radio-group v-model="params.importMode" :enum="'discovery_import_mode'" />
+                      <hite-radio-group v-model="params.importMode" :enum="'discovery_import_mode'" disabled/>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
