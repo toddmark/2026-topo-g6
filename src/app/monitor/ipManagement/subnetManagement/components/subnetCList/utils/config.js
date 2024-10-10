@@ -26,7 +26,9 @@ export const getTableConfig = (params = {}) => {
         type: "template",
         width: 90,
         widthFixed: true,
+        enum: "ip_monitor_status",
         search: false,
+        sortable: false,
       },
       {
         name: "whitelisted",
