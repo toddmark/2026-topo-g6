@@ -853,15 +853,15 @@ export default {
               clusterNodeStrength: 2000
             });
             const layoutNodes = this.graph.findAll('node', (node) => {
-              return node.getModel().linkTopoNodeResourceId == key
+              return node.getModel().linkTopoNodeResourceId == key || node.getModel().resourceId == key
             });
-            // const layoutEdges = this.graph.findAll('edge', (edge) => {
-            //   return edge.getModel().fromResourceId == key && edge.getModel().isLLDPEdge
-            // });
+            const layoutEdges = this.graph.findAll('edge', (edge) => {
+              return edge.getModel().fromResourceId == key && edge.getModel().isLLDPEdge
+            });
             // 初始化布局，灌入子图数据
             subgraphLayout.init({
               nodes: layoutNodes.map(item => item.getModel()),
-              // edges: layoutEdges,
+              edges: layoutEdges.map(item => item.getModel()),
             });
             // 执行布局
             subgraphLayout.execute();
