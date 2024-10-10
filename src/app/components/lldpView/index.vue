@@ -824,6 +824,7 @@ export default {
     },
     updateLayout(keys, index=0) {
       if(index === keys.length) {
+        this.graph.positionsAnimate();
         clearTimeout(this.timer)
         this.timer = null
       } else {
@@ -866,7 +867,6 @@ export default {
             });
             // 执行布局
             subgraphLayout.execute();
-            this.graph.positionsAnimate();
             index++
             this.updateLayout(keys, index)
         }, 0)
