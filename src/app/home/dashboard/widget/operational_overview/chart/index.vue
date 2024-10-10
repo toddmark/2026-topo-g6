@@ -1,66 +1,68 @@
 <template>
   <div class="operational_overview-container">
     <div class="operational_overview-wrapper" ref="overviewContainer">
-      <div class="chart_wrapper" :style="'width:' + 560 * ratio + 'px; height:' + 360 * ratio + 'px;'">
+      <div class="chart_wrapper" :style="'width:' + 572 * ratio + 'px; height:' + 440 * ratio + 'px;'">
         <div class="earth">
           近24小时运行概览
         </div>
         <hite-lottie :options="lottieOptions" class="ellipse"/>
-        <div class="ball perf clickable" :style="'left:' + (-15 * ratio) + 'px; top: ' + 30 * ratio + 'px;'"
-             @click="onClick('perf')">
-          <p class="ball-sum">{{ form.perf }}</p>
-          <span class="ball-label">
-            性能告警
-          </span>
-        </div>
-        <div class="ball offline clickable" :style="'left:' + (138 * ratio) + 'px; top: ' + (-26) * ratio + 'px;'"
-             @click="onClick('offline')">
-          <p class="ball-sum">{{ form.offline }}</p>
-          <span class="ball-label">
-            离线告警
-          </span>
-        </div>
-        <div class="ball ip clickable" :style="'left:' + (10 * ratio) + 'px; top: ' + (185) * ratio + 'px;'"
-             @click="onClick('ip')">
-          <p class="ball-sum">{{ form.ip }}</p>
-          <span class="ball-label">
-            IP告警
-          </span>
-        </div>
-        <div class="ball storm clickable" :style="'left:' + (315 * ratio) + 'px; top: ' + (-6) * ratio + 'px;'"
-             @click="onClick('storm')">
-          <p class="ball-sum">{{ form.storm }}</p>
-          <span class="ball-label">
-            网络风暴告警
-          </span>
-        </div>
-        <div class="ball config clickable" :style="'left:' + (139 * ratio) + 'px; top: ' + (269) * ratio + 'px;'"
-             @click="onClick('config')">
-          <p class="ball-sum">{{ form.configRecentCount }}</p>
-          <span class="ball-label">
-            配置变更
-          </span>
-        </div>
-        <div class="ball ringChange clickable" :style="'left:' + (452 * ratio) + 'px; top: ' + (77) * ratio + 'px;'"
-             @click="onClick('ringChange')">
-          <p class="ball-sum">{{ form.ringChange }}</p>
-          <span class="ball-label">
-            环网切换
-          </span>
-        </div>
-        <div class="ball trap clickable" :style="'left:' + (311 * ratio) + 'px; top: ' + (284) * ratio + 'px;'"
-             @click="onClick('trap')">
-          <p class="ball-sum">{{ form.trap }}</p>
-          <span class="ball-label">
-            Trap告警
-          </span>
-        </div>
-        <div class="ball syslog clickable" :style="'left:' + (468 * ratio) + 'px; top: ' + (222) * ratio + 'px;'"
-             @click="onClick('syslog')">
-          <p class="ball-sum">{{ form.syslog }}</p>
-          <span class="ball-label">
-            Syslog告警
-          </span>
+        <div class="inner-chart_wrapper">
+          <div class="ball perf clickable" :style="'right:' + (187 * ratio + 49 * (ratio - 1)) + 'px; bottom: ' + (60 * ratio + 49 * (ratio - 1)) + 'px;'"
+               @click="onClick('perf')">
+            <p class="ball-sum">{{ form.perf }}</p>
+            <span class="ball-label">
+              性能告警
+            </span>
+          </div>
+          <div class="ball offline clickable" :style="'right:' + (40 * ratio + 49 * (ratio - 1)) + 'px; bottom: ' + (112 * ratio + 49 * (ratio - 1)) + 'px;'"
+               @click="onClick('offline')">
+            <p class="ball-sum">{{ form.offline }}</p>
+            <span class="ball-label">
+              离线告警
+            </span>
+          </div>
+          <div class="ball ip clickable" :style="'right:' + (170 * ratio + 49 * (ratio - 1)) + 'px; top: ' + (-10 * ratio + 49 * (ratio - 1)) + 'px;'"
+               @click="onClick('ip')">
+            <p class="ball-sum">{{ form.ip }}</p>
+            <span class="ball-label">
+              IP告警
+            </span>
+          </div>
+          <div class="ball storm clickable" :style="'left:' + (40 * ratio + 49 * (ratio - 1)) + 'px; bottom: ' + (82 * ratio + 49 * (ratio - 1)) + 'px;'"
+               @click="onClick('storm')">
+            <p class="ball-sum">{{ form.storm }}</p>
+            <span class="ball-label">
+              网络风暴告警
+            </span>
+          </div>
+          <div class="ball config clickable" :style="'right:' + (45 * ratio + 49 * (ratio - 1)) + 'px; top: ' + (80 * ratio + 49 * (ratio - 1)) + 'px;'"
+               @click="onClick('config')">
+            <p class="ball-sum">{{ form.configRecentCount }}</p>
+            <span class="ball-label">
+              配置变更
+            </span>
+          </div>
+          <div class="ball ringChange clickable" :style="'left:' + (170 * ratio + 49 * (ratio - 1)) + 'px; bottom: ' + (1 * ratio + 49 * (ratio - 1)) + 'px;'"
+               @click="onClick('ringChange')">
+            <p class="ball-sum">{{ form.ringChange }}</p>
+            <span class="ball-label">
+              环网切换
+            </span>
+          </div>
+          <div class="ball trap clickable" :style="'left:' + (35 * ratio + 49 * (ratio - 1)) + 'px; top: ' + (102 * ratio + 49 * (ratio - 1)) + 'px;'"
+               @click="onClick('trap')">
+            <p class="ball-sum">{{ form.trap }}</p>
+            <span class="ball-label">
+              Trap告警
+            </span>
+          </div>
+          <div class="ball syslog clickable" :style="'left:' + (185 * ratio + 49 * (ratio - 1)) + 'px; top: ' + (52 * ratio + 49 * (ratio - 1)) + 'px;'"
+               @click="onClick('syslog')">
+            <p class="ball-sum">{{ form.syslog }}</p>
+            <span class="ball-label">
+              Syslog告警
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -114,10 +116,10 @@ export default {
       const offsetWidth = this.$refs.overviewContainer.offsetWidth
       const offsetHeight = this.$refs.overviewContainer.offsetHeight
 
-      if (offsetWidth / offsetHeight <= 630 / 420) {
-        this.ratio = offsetWidth / 630
+      if (offsetWidth / offsetHeight <= 572 / 440) {
+        this.ratio = offsetWidth / 572
       } else {
-        this.ratio = offsetHeight / 420
+        this.ratio = offsetHeight / 440
       }
       if (this.ratio > 1.6) {
         this.ratio = 1.6
@@ -148,11 +150,10 @@ export default {
     resetSize() {
       const offsetWidth = this.$refs.overviewContainer.offsetWidth
       const offsetHeight = this.$refs.overviewContainer.offsetHeight
-
-      if (offsetWidth / offsetHeight <= 630 / 420) {
-        this.ratio = offsetWidth / 630
+      if (offsetWidth / offsetHeight <= 572 / 440) {
+        this.ratio = offsetWidth / 572
       } else {
-        this.ratio = offsetHeight / 420
+        this.ratio = offsetHeight / 440
       }
       if (this.ratio > 1.6) {
         this.ratio = 1.6
@@ -274,6 +275,13 @@ export default {
 
     .ellipse {
 
+    }
+    .inner-chart_wrapper {
+      position: absolute;
+      width: 0px;
+      height: 0px;
+      top: 50%;
+      left: 50%;
     }
 
     .ball {
