@@ -229,8 +229,7 @@ export default {
               })
             }
           })
-          // this.noDiscoveryTopoLines = lldpData.lines || []
-          this.noDiscoveryTopoLines = [548,201]
+          this.noDiscoveryTopoLines = lldpData.lines || []
         }
       } else {
         this.$errorTip(lldpMessage)
