@@ -103,43 +103,43 @@ const TopoEdge = (options, unregister) => {
     // maxLevel = 4;
 
     // 告警动画处理
-    const alarmCircle = shape.getPoint(0.5);
+    // const alarmCircle = shape.getPoint(0.5);
 
-    if (alarmCount > 0 && mode === 'default') {
+    // if (alarmCount > 0 && mode === 'default') {
 
-      // alarmLevel = 0 气泡
-      if (maxLevel && maxLevel >= alarmLevel) {
-        renderBreathShape(cfg, group);
-      }
+    //   // alarmLevel = 0 气泡
+    //   if (maxLevel && maxLevel >= alarmLevel) {
+    //     renderBreathShape(cfg, group);
+    //   }
 
-      if (maxLevel >= alarmLevel && alarmCount !== null) {
-        group.addShape('marker', {
-          attrs: {
-            x: alarmCircle.x,
-            y: alarmCircle.y,
-            r: 10,
-            fill: AlarmLevel[maxLevel]?.color || "#f00",
-            symbol: 'circle',
-          },
-          // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
-          name: 'edge-alarm-marker-shape',
-        });
+    //   if (maxLevel >= alarmLevel && alarmCount !== null) {
+    //     group.addShape('marker', {
+    //       attrs: {
+    //         x: alarmCircle.x,
+    //         y: alarmCircle.y,
+    //         r: 10,
+    //         fill: AlarmLevel[maxLevel]?.color || "#f00",
+    //         symbol: 'circle',
+    //       },
+    //       // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+    //       name: 'edge-alarm-marker-shape',
+    //     });
 
-        group.addShape('text', {
-          attrs: {
-            x: alarmCircle.x,
-            y: alarmCircle.y + 2,
-            textAlign: 'center',
-            textBaseline: 'middle',
-            text: Number(alarmCount) > 99 ? 99 : alarmCount,
-            fill: 'white',
-            fontSize: 12,
-          },
-          // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
-          name: 'edge-alarm-text-shape',
-        });
-      }
-    }
+    //     group.addShape('text', {
+    //       attrs: {
+    //         x: alarmCircle.x,
+    //         y: alarmCircle.y + 2,
+    //         textAlign: 'center',
+    //         textBaseline: 'middle',
+    //         text: Number(alarmCount) > 99 ? 99 : alarmCount,
+    //         fill: 'white',
+    //         fontSize: 12,
+    //       },
+    //       // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+    //       name: 'edge-alarm-text-shape',
+    //     });
+    //   }
+    // }
     if(ref.noDiscoveryTopoLines && ref.noDiscoveryTopoLines.findIndex(item => item  + '-edge' === id) >= 0) {
       const middlePoint = shape.getPoint(0.55);
 
@@ -335,11 +335,11 @@ const TopoEdge = (options, unregister) => {
         group.addShape('rect', {
           attrs: {
             width: fromPortTextSize.width + 4,
-            height: fromPortTextSize.height + 4,
+            height: fromPortTextSize.height + 8,
             x: fromPoint.x - fromPortTextSize.width / 2,
-            y: fromPoint.y - fromPortTextSize.height / 2 - 3,
-            fill: '#ffffff',
-            stroke: result.stroke || '#66bc57',
+            y: fromPoint.y - fromPortTextSize.height / 2 - 5,
+            fill: '#F8F8F8',
+            stroke: result.stroke || '#75BA5E',
             opacity: 0.4
           },
           name: "fromPortName-text-rect"
@@ -370,11 +370,11 @@ const TopoEdge = (options, unregister) => {
         group.addShape('rect', {
           attrs: {
             width: toPointTextSize.width + 4,
-            height: toPointTextSize.height + 4,
+            height: toPointTextSize.height + 8,
             x: toPoint.x - toPointTextSize.width / 2,
-            y: toPoint.y - toPointTextSize.height / 2 - 3,
-            fill: '#ffffff',
-            stroke: result.stroke || '#66bc57',
+            y: toPoint.y - toPointTextSize.height / 2 - 5,
+            fill: '##F8F8F8',
+            stroke: result.stroke || '#75BA5E',
             opacity: 0.4,
           },
           name: "toPortName-text-rect"
@@ -444,7 +444,6 @@ const TopoEdge = (options, unregister) => {
     if (cfg.fromPortName || cfg.portDesc) {
       const fromPortName = cfg.fromPortName
       const toPortName = cfg.portDesc
-      const result = formatEdgeColor(cfg, { AlarmLevel, alarmFilter: alarmLevel });
 
       let pointValue = 0.3;
       if (totalLength <= 300) {
@@ -485,11 +484,11 @@ const TopoEdge = (options, unregister) => {
         group.addShape('rect', {
           attrs: {
             width: fromPortTextSize.width + 4,
-            height: fromPortTextSize.height + 4,
+            height: fromPortTextSize.height + 8,
             x: fromPoint.x - fromPortTextSize.width / 2,
-            y: fromPoint.y - fromPortTextSize.height / 2 - 3,
-            fill: '#ffffff',
-            stroke: result.stroke || '#66bc57',
+            y: fromPoint.y - fromPortTextSize.height / 2 - 5,
+            fill: '#F8F8F8',
+            stroke: '#9A9A9A',
             opacity: 0.4
           },
           name: "fromPortName-text-rect"
@@ -520,11 +519,11 @@ const TopoEdge = (options, unregister) => {
         group.addShape('rect', {
           attrs: {
             width: toPointTextSize.width + 4,
-            height: toPointTextSize.height + 4,
+            height: toPointTextSize.height + 8,
             x: toPoint.x - toPointTextSize.width / 2,
-            y: toPoint.y - toPointTextSize.height / 2 - 3,
-            fill: '#ffffff',
-            stroke: result.stroke || '#66bc57',
+            y: toPoint.y - toPointTextSize.height / 2 - 5,
+            fill: '#F8F8F8',
+            stroke: '#9A9A9A',
             opacity: 0.4,
           },
           name: "toPortName-text-rect"

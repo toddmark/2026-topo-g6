@@ -202,7 +202,8 @@ export default {
                       ...lldpNodeData,
                       nodeType: "lldp-node",
                       nodeLabelType: this.topoConfig.nodeLabelType
-                    }
+                    },
+                    style: this.topoConfig.style
                   }
                   const edge = {...item, type: 'lldp-line', fromResourceId: key, toResourceId: item.resourceId, 
                     isLLDPEdge: true,  
@@ -212,7 +213,8 @@ export default {
                     config: {
                       nodeType: "lldp-line",
                       linkLabelType: this.topoConfig.linkLabelType
-                    } 
+                    },
+                    style: this.topoConfig.style
                   }
                   if(!this.lldpTopoData[key]) {
                     this.lldpTopoData[key] = {
@@ -329,6 +331,9 @@ export default {
                   element.config.hasDeleted = true;
                 }
               }
+            }
+            if(element.resourceId != null) {
+              element.config.lldpNodeNum = this.lldpTopoData[element.resourceId]?.nodes.length || 0
             }
           });
         })
