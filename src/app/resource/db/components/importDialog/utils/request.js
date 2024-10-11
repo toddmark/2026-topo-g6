@@ -4,7 +4,7 @@ import { getArray } from "@/utils/index";
 export const batchUpdate = async ({ data, metaClass }) => {
   data = getArray(data);
   const ipList = data.reduce((ipList, item) => {
-    if (item._hasIpData) {
+    if (item._lineThrough) {
       const {
         metaClass,
         label,

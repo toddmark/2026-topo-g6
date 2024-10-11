@@ -21,7 +21,7 @@ export const getByIp = async ({ list, metaClass }) => {
     const ipMap = getObject(res.data);
 
     ipList = list.map((item) => {
-      let newItem = { ...item, _hasIpData: false };
+      let newItem = { ...item, _lineThrough: false };
       const ipData = ipMap[item.ip];
       const ifTargetMeta = ["database", "middleware"].some((resourceClass) =>
         vueIns.__isMeta(metaClass, resourceClass)
@@ -37,15 +37,15 @@ export const getByIp = async ({ list, metaClass }) => {
 
           // 如果不存在，才不去划线
           if (!targetData) {
-            newItem._hasIpData = true;
+            newItem._lineThrough = true;
           }
         } else {
           // 不存在ip数据，相当于新增，那么不划线
-          newItem._hasIpData = true;
+          newItem._lineThrough = true;
         }
       } else {
         if (ipData) {
-          newItem = { ...ipData[0], ...newItem, _hasIpData: true };
+          newItem = { ...ipData[0], ...newItem, _lineThrough: true };
         }
       }
 

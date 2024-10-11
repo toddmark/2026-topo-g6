@@ -172,7 +172,7 @@
   }
 }
 ::v-deep {
-  .el-table__row-no-ip-data {
+  .el-table__row-line-through {
     text-decoration: line-through;
   }
 }

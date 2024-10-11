@@ -84,9 +84,9 @@ export default {
       }
 
       const ipList = list.reduce((ipList, item) => {
-        if (item._hasIpData) {
+        if (item._lineThrough) {
           const newItem = { ...item };
-          delete newItem._hasIpData;
+          delete newItem._lineThrough;
           ipList.push(newItem);
         }
 

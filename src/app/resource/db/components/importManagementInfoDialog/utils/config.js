@@ -8,8 +8,8 @@ export const getTableConfig = ({ vm }) => {
   return {
     selectMode: false,
     rowClassName: ({ row }) => {
-      if (!row._hasIpData) {
-        return "el-table__row-no-ip-data";
+      if (!row._lineThrough) {
+        return "el-table__row-line-through";
       }
     },
     columns: [
