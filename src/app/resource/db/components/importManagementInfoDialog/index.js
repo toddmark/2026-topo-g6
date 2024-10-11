@@ -2,10 +2,9 @@ import resourceService from "@/api/cmdb/resourceService.js";
 import { getArray } from "@/utils/index";
 import UploadExcel from "@/components/element-admin/UploadExcel/index.vue";
 
-import { getByIp } from "../../utils/request";
 import { getTableConfig } from "./utils/config";
 import { formatList } from "./utils/format";
-import { importIpUse } from "./utils/request";
+import { importIpUse, getByIp } from "./utils/request";
 
 export default {
   name: "ImportManagementInfoDialog",
@@ -26,7 +25,10 @@ export default {
   },
   data() {
     return {
-      tableConfig: getTableConfig({ vm: this }),
+      tableConfig: getTableConfig({
+        vm: this,
+        resourceClass: this.resourceClass,
+      }),
       list: [],
       exportResourceLoading: false,
       importResourceLoading: false,

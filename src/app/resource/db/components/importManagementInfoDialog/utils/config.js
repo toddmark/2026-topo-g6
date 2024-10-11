@@ -4,7 +4,7 @@ import { preorderTraversal } from "@/utils/tree";
 
 const BUSSINESS_TYPE = "bussiness_type";
 
-export const getTableConfig = ({ vm }) => {
+export const getTableConfig = ({ vm, resourceClass }) => {
   return {
     selectMode: false,
     rowClassName: ({ row }) => {
@@ -13,7 +13,19 @@ export const getTableConfig = ({ vm }) => {
       }
     },
     columns: [
+      { name: "label", label: "资源名称", width: 100 },
       { name: "ip", label: "管理IP", width: 130 },
+      {
+        name: "servicePort",
+        label: "服务端口",
+        width: 100,
+        hidden: () => {
+          const ifTargetMeta = ["database", "middleware"].some((metaClass) =>
+            vm.__isMeta(resourceClass, metaClass)
+          );
+          return !ifTargetMeta;
+        },
+      },
       { name: "bizUser", label: "使用人", width: 80 },
       { name: "bizDepartment", label: "使用部门", type: "organization" },
       {
@@ -29,6 +41,9 @@ export const getTableConfig = ({ vm }) => {
 export const label2Key = {
   ["IP地址"]: {
     key: "ip",
+  },
+  ["服务端口"]: {
+    key: "servicePort",
   },
   ["使用人"]: {
     key: "bizUser",
