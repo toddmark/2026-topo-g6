@@ -89,7 +89,7 @@ const nodesToG6 = (serverNodesData, options) => {
 
     if (['node', 'virtualNode'].includes(item.type)) {
       if (config && config.nodeType) {
-        node.type = config.nodeType;
+        node.type = "lldp-" + config.nodeType;
       } else {
         node.type = "lldp-topo-node";
       }
@@ -906,16 +906,16 @@ const formatEdgeColor = (edgeModel, options) => {
     result.stroke = "#5dbc50"; // green
   }
 
-  if (!alarmFilter) {
-    alarmFilter = 1;
-  }
+  // if (!alarmFilter) {
+  //   alarmFilter = 1;
+  // }
 
-  if (
-    AlarmLevel[maxLevel]?.color
-    && maxLevel >= alarmFilter
-  ) {
-    result.stroke = AlarmLevel[maxLevel]?.color;
-  }
+  // if (
+  //   AlarmLevel[maxLevel]?.color
+  //   && maxLevel >= alarmFilter
+  // ) {
+  //   result.stroke = AlarmLevel[maxLevel]?.color;
+  // }
 
   return result;
 }

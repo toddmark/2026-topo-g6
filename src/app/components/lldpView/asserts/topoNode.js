@@ -542,58 +542,84 @@ const TopoNode = (options, unregister) => {
         const mode = ref.graph?.getCurrentMode();
 
         // alarmCount = 99;
-
-        if (
-          alarmCount > 0 &&
-          !config.hasDeleted &&
-          mode === 'default' &&
-          config.resourceInfo?.workingState?.toUpperCase() !== 'OFFLINE'
-        ) {
-
-          if (alarmLevel) {
-            // alarmLevel > 0 动画闪烁
-            if (maxLevel && maxLevel >= alarmLevel) {
-              this.renderBreathShape(cfg, group);
-            }
-          } else {
-            // alarmLevel = 0 气泡
-
-            if (!width) {
-              width = 50;
-            }
-
-            group.addShape('marker', {
-              attrs: {
-                x: width,
-                y: 0,
-                r: Number(alarmCount) > 99 ? width / 4 : width / 5,
-                fill: AlarmLevel[maxLevel]?.color || "#f00",
-                symbol: 'circle',
-              },
-              // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
-              name: 'alarm-marker-shape',
-            });
-
-            group.addShape('text', {
-              attrs: {
-                x: width,
-                y: Math.round(width * 1 / 50),
-                textAlign: 'center',
-                textBaseline: 'middle',
-                text: Number(alarmCount) > 99 ? 99 : alarmCount,
-                fill: 'white',
-                fontSize: Math.round(width * 12 / 50),
-              },
-              // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
-              name: 'alarm-text-shape',
-            });
-          }
+        if (!config.isVirtualNode && resourceId != null) {
+          const lldpNodeNum = config.lldpNodeNum
+          const lldpNodeNumLen = lldpNodeNum.toString().length
+          const textWidth = lldpNodeNumLen * 9 + 16
+          group.addShape('path', {
+            attrs: {
+              path: 'M ' + (width - textWidth + 10 - 4) + ', 0 L ' + (width - 10) + ', 0 A10, 10 0 0 1 ' + (width - 10) + ', 20 L ' + (width - textWidth + 10 - 4) + ',20 A10,10 0 0 1 ' + (width - textWidth + 10 - 4) + ', 0 Z',
+              fill: '#9650EF',
+            },
+            name: 'lldp-node-count-shape',
+            draggable: true,
+          });
+          group.addShape('text', {
+            attrs: {
+              x: width - textWidth/2 - 2,
+              y: 12,
+              textAlign: 'center',
+              textBaseline: 'middle',
+              text: 'L:' + lldpNodeNum,
+              fill: 'white',
+              fontSize: 12,
+            },
+            // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+            name: 'alarm-text-shape',
+          });
         }
+        
+        // if (
+        //   alarmCount > 0 &&
+        //   !config.hasDeleted &&
+        //   mode === 'default' &&
+        //   config.resourceInfo?.workingState?.toUpperCase() !== 'OFFLINE'
+        // ) {
 
-        // this.afterUpdate(cfg, group);
-        if (cfg.stormAlarmCount > 0 && cfg.detectorSum > 0) {
-          this.renderStormAlarm(cfg, group);
-        }
+        //   if (alarmLevel) {
+        //     // alarmLevel > 0 动画闪烁
+        //     if (maxLevel && maxLevel >= alarmLevel) {
+        //       this.renderBreathShape(cfg, group);
+        //     }
+        //   } else {
+        //     // alarmLevel = 0 气泡
+
+        //     if (!width) {
+        //       width = 50;
+        //     }
+
+        //     group.addShape('marker', {
+        //       attrs: {
+        //         x: width,
+        //         y: 0,
+        //         r: Number(alarmCount) > 99 ? width / 4 : width / 5,
+        //         fill: AlarmLevel[maxLevel]?.color || "#f00",
+        //         symbol: 'circle',
+        //       },
+        //       // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+        //       name: 'alarm-marker-shape',
+        //     });
+
+        //     group.addShape('text', {
+        //       attrs: {
+        //         x: width,
+        //         y: Math.round(width * 1 / 50),
+        //         textAlign: 'center',
+        //         textBaseline: 'middle',
+        //         text: Number(alarmCount) > 99 ? 99 : alarmCount,
+        //         fill: 'white',
+        //         fontSize: Math.round(width * 12 / 50),
+        //       },
+        //       // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+        //       name: 'alarm-text-shape',
+        //     });
+        //   }
+        // }
+
+        // // this.afterUpdate(cfg, group);
+        // if (cfg.stormAlarmCount > 0 && cfg.detectorSum > 0) {
+        //   this.renderStormAlarm(cfg, group);
+        // }
       },
       /**
        * 更新节点，包含文本
