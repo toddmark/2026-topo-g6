@@ -56,10 +56,7 @@ export const getByIp = async ({ list, metaClass }) => {
 };
 
 export const importIpUse = async ({ data, metaClass }) => {
-  const ipList = getArray(data).map((item) => {
-    const { bizBusiness, bizDepartment, bizUser, ip, label } = item;
-    return { bizBusiness, bizDepartment, bizUser, ip, label };
-  });
+  const ipList = getArray(data);
 
   const res = await resourceService.importIpUse({ data: ipList, metaClass });
 
