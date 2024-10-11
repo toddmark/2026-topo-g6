@@ -13,16 +13,22 @@ function showContextMenu(menuList, model) {
 }
 
 export const getNodes = (lldpTopo, item) => {
-  const ip = item.getModel().ip
-  if(!ip) {
+  const model = item.getModel()
+  const ip = model.ip
+  if(!ip || !model.isLLDPNode) {
     return
   }
   let result = [];
-
+  const linkTopoNodeResourceId = model.linkTopoNodeResourceId
+  const siblingNodes = lldpTopo.lldpTopoData[linkTopoNodeResourceId].nodes
+  let ips =siblingNodes.filter(sibling => sibling.ip != null && sibling.ip !== '').map(sibling => sibling.ip)
+  if(!ips || ips.length === 0) {
+    return
+  }
   result.push({
     label: "自动发现",
     onClick: () => {
-      lldpTopo.$refs["topoTool"].discovery.plan.ipRanges = [ip]
+      lldpTopo.$refs["topoTool"].discovery.plan.ipRanges = ips
       lldpTopo.$refs["topoTool"].discoveryKey = lldpTopo.randomName(12)
       lldpTopo.$refs["topoTool"].discovery.visible = true
     },

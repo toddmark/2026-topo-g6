@@ -24,10 +24,9 @@ export default {
             return false;
           }
         }
-
         if (type === 'node') {
           // 图元右键
-          const nodes = getNodes(this, event.item);
+          const nodes = getNodes(this, event.item) || [];
           items = items.concat(nodes)
         }
         if (type === 'edge') {
@@ -36,7 +35,7 @@ export default {
             return;
           }
           // 链路右键
-          const edges = getEdges(this, event.item);
+          const edges = getEdges(this, event.item) || [];
           items = items.concat(edges)
         }
         if (items.length === 0) {

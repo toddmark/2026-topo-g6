@@ -140,15 +140,29 @@ const TopoEdge = (options, unregister) => {
     //     });
     //   }
     // }
+
+    /* 链路颜色逻辑处理
+      1 workingState 链路通断
+      2 stpStatus 阻塞状态
+      3 用户自定义状态
+      优先级 为 1 > 2 > 3
+    */
+    const result = formatEdgeColor(cfg, { AlarmLevel, alarmFilter: alarmLevel });
+    path.attrs.stroke = result.stroke;
+    // 在编辑折线时某些情况会出现 虚线变实线，在最后输出的地方拦截处理
+    if (result.lineDash === 4) {
+      path.attrs.lineDash = [4];
+    }
+
     if(ref.noDiscoveryTopoLines && ref.noDiscoveryTopoLines.findIndex(item => item  + '-edge' === id) >= 0) {
-      const middlePoint = shape.getPoint(0.55);
+      const middlePoint = shape.getPoint(0.5);
 
       group.addShape('circle', {
         attrs: {
           x: middlePoint.x,
           y: middlePoint.y,
           r: 10,
-          stroke: '#75BA5E',
+          fill: result.stroke,
           lineWidth: 1
         },
         // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
@@ -165,19 +179,6 @@ const TopoEdge = (options, unregister) => {
         },
         name: "block-line-shape"
       })
-    }
-
-    /* 链路颜色逻辑处理
-      1 workingState 链路通断
-      2 stpStatus 阻塞状态
-      3 用户自定义状态
-      优先级 为 1 > 2 > 3
-    */
-    const result = formatEdgeColor(cfg, { AlarmLevel, alarmFilter: alarmLevel });
-    path.attrs.stroke = result.stroke;
-    // 在编辑折线时某些情况会出现 虚线变实线，在最后输出的地方拦截处理
-    if (result.lineDash === 4) {
-      path.attrs.lineDash = [4];
     }
 
     let blockPoint = shape.getPoint(0.2);
@@ -282,7 +283,6 @@ const TopoEdge = (options, unregister) => {
                 y: cfg.controlPoints[i].y,
                 cursor: "pointer",
                 posIndex: cfg.controlPoints[i].posIndex,
-                opacity: 1
               },
               name: `${i}-pointer-anchor`
             });
@@ -314,7 +314,6 @@ const TopoEdge = (options, unregister) => {
       let showPort = config.linkLabelType?.includes("port") || false;
 
       if ((fromPortAbbr || fromPortName) && showPort) {
-
         const fromPortText = group.addShape('text', {
           zIndex: 99,
           attrs: {
@@ -340,14 +339,12 @@ const TopoEdge = (options, unregister) => {
             y: fromPoint.y - fromPortTextSize.height / 2 - 5,
             fill: '#F8F8F8',
             stroke: result.stroke || '#75BA5E',
-            opacity: 0.4
           },
           name: "fromPortName-text-rect"
         })
       }
 
       if ((toPortAbbr || toPortName) && showPort) {
-
         const toPoint = shape.getPoint(1 - pointValue);
 
         const toPointText = group.addShape('text', {
@@ -373,9 +370,8 @@ const TopoEdge = (options, unregister) => {
             height: toPointTextSize.height + 8,
             x: toPoint.x - toPointTextSize.width / 2,
             y: toPoint.y - toPointTextSize.height / 2 - 5,
-            fill: '##F8F8F8',
+            fill: '#F8F8F8',
             stroke: result.stroke || '#75BA5E',
-            opacity: 0.4,
           },
           name: "toPortName-text-rect"
         })
@@ -416,14 +412,14 @@ const TopoEdge = (options, unregister) => {
     */
     path.attrs.fill = "#9A9A9A";
 
-    const middlePoint = shape.getPoint(0.55);
+    const middlePoint = shape.getPoint(0.5);
 
     group.addShape('circle', {
       attrs: {
         x: middlePoint.x,
         y: middlePoint.y,
         r: 10,
-        stroke: '#9A9A9A',
+        fill: '#9A9A9A',
         lineWidth: 1
       },
       // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
@@ -489,7 +485,6 @@ const TopoEdge = (options, unregister) => {
             y: fromPoint.y - fromPortTextSize.height / 2 - 5,
             fill: '#F8F8F8',
             stroke: '#9A9A9A',
-            opacity: 0.4
           },
           name: "fromPortName-text-rect"
         })
@@ -524,7 +519,6 @@ const TopoEdge = (options, unregister) => {
             y: toPoint.y - toPointTextSize.height / 2 - 5,
             fill: '#F8F8F8',
             stroke: '#9A9A9A',
-            opacity: 0.4,
           },
           name: "toPortName-text-rect"
         })
