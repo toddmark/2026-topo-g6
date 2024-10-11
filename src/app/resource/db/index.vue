@@ -39,7 +39,7 @@
                 ></hite-enum>
                 <template v-if="data.column.name == 'hostId'">
                   <hite-tooltip effect="dark" :content="data.row.hostLabel" placement="top">
-                    <a @click="$toPage({name: 'performanceDetail', params:{meta: data.row.hostMetaClass, template: 'resource', id: data.row.hostId}})" class="report-name-cell" style="color:#18AFFF;" v-if="data.row.hostLabel != null && data.row.hostLabel !== ''">{{ data.row.hostLabel }}</a>
+                    <a @click="$toPage({name: 'resourceView', params:{meta: data.row.hostMetaClass, template: 'resource', id: data.row.hostId}})" class="report-name-cell" style="color:#18AFFF;" v-if="data.row.hostLabel != null && data.row.hostLabel !== ''">{{ data.row.hostLabel }}</a>
                     <span v-else>--</span>
                   </hite-tooltip>
                 </template>
