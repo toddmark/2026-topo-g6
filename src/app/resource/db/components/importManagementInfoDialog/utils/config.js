@@ -8,7 +8,7 @@ export const getTableConfig = ({ vm }) => {
   return {
     selectMode: false,
     rowClassName: ({ row }) => {
-      if (!row._lineThrough) {
+      if (row._lineThrough) {
         return "el-table__row-line-through";
       }
     },
