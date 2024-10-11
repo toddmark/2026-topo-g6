@@ -761,7 +761,7 @@ export default {
   .help-item-text {
     font-weight: 400;
     font-size: 14px;
-    color: #262626;
+    color: var(--basic-font-color);
     line-height: 22px;
     text-align: left;
   }

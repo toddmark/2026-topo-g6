@@ -227,6 +227,7 @@ export const getLLDPView = (id) => {
   return monitorRequest({
     url: '/api/v1/monitor/topology/LLDPView/' + id,
     method: 'get',
+    timeout: 600000
   })
 }
 

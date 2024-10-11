@@ -36,8 +36,8 @@ const lldpNode = (options, unregister) => {
           config, ip,
           mac
         } = cfg;
-        width = width || 50;
-        height = height || 50;
+        width = width || 80;
+        height = height || 80;
 
         const mode = ref.graph?.getCurrentMode();
 
