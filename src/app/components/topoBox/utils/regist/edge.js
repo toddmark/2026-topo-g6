@@ -28,7 +28,7 @@ export default function registryEdge(options = {}, unregister) {
     // maxLevel = 4;
 
     const centerImage = shape.getPoint(0.5);
-    let { ifShowQuestMark } = cfg;
+    let { ifShowQuestMark, ifShowAdd } = cfg;
     if (ifShowQuestMark) {
       group.addShape('image', {
         attrs: {
@@ -40,6 +40,30 @@ export default function registryEdge(options = {}, unregister) {
         },
         name: "block-port-shape"
       })
+    }
+
+    if (ifShowAdd) {
+      group.addShape("circle", {
+        attrs: {
+          x: centerImage.x,
+          y: centerImage.y,
+          r: 10,
+          fill: "#9A9A9A",
+          lineWidth: 1,
+        },
+        name: "circle-shape",
+      });
+
+      group.addShape("image", {
+        attrs: {
+          x: centerImage.x - 7,
+          y: centerImage.y - 7,
+          width: 14,
+          height: 14,
+          img: "/static/images/topo/linkPlus.svg",
+        },
+        name: "block-line-shape",
+      });
     }
 
 

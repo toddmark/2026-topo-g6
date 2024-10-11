@@ -17,8 +17,13 @@ export const edgesToG6 = (edges, AlarmLevel) => {
 
     edge.style = {
       ...colorStyle,
-      lineWidth: edge.id == null ? 2 : 1,
+      lineWidth: 1,
     };
+
+    if (edge.id == null) {
+      edge.ifShowAdd = true;
+      edge.style.stroke = "#9A9A9A";
+    }
 
     edge._label = edge.label;
     edge.label = "";
