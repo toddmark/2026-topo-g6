@@ -557,7 +557,7 @@ const TopoNode = (options, unregister) => {
           group.addShape('text', {
             attrs: {
               x: width - textWidth/2 - 2,
-              y: 12,
+              y: 11,
               textAlign: 'center',
               textBaseline: 'middle',
               text: 'L:' + lldpNodeNum,
