@@ -571,7 +571,7 @@ export default {
           this.currentTime = this.playNextTime;
         }, 1000);
       } else {
-        this.clearPlayTimer();
+        this.clearPlayTimer({ resetSlider: false });
       }
     },
 
@@ -579,7 +579,7 @@ export default {
       this.operate = type;
       this.play = false;
       if (this.playTimer) {
-        this.clearPlayTimer();
+        this.clearPlayTimer({ resetSlider: false });
       }
 
       if (
@@ -681,8 +681,13 @@ export default {
         }, 1000);
       }
     },
-    clearPlayTimer() {
-      this.slider = 0;
+    clearPlayTimer(params = {}) {
+      const { resetSlider = true } = params;
+      
+      if (resetSlider) {
+        this.slider = 0;
+      }
+
       if (this.playTimer) {
         clearInterval(this.playTimer);
         this.playTimer = null;
