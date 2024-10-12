@@ -26,5 +26,13 @@ export const getValueByLabel = ({ label }) => {
 };
 
 export const getAllCategoryList = ({ categoryList }) => {
-  return categoryList.filter((category) => category.label !== ALL_KNOWLEDGE);
+  return categoryList.reduce((list, category) => {
+    const ifNotAll = category.value !== ALL_KNOWLEDGE;
+
+    if (ifNotAll) {
+      list.push(category.value);
+    }
+
+    return list;
+  }, []);
 };
