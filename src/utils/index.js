@@ -164,11 +164,14 @@ export function getAllSubstrings({ str, sort }) {
   return substrings;
 }
 
-export function tryParse(jsonString, defaultValue = {}) {
+export function tryParse(jsonString, defaultValue = {}, ifShowErr = true) {
   try {
     return JSON.parse(jsonString);
   } catch (err) {
-    console.error(err);
+    if (ifShowErr) {
+      console.error(err);
+    }
+
     return defaultValue;
   }
 }
