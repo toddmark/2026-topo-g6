@@ -777,7 +777,7 @@ export default {
 
       this.graph = new G6.Graph({
         container: "storm-play-topo",
-        width: width - 100,
+        width,
         height: 430,
         linkCenter: true,
         defaultNode: {
