@@ -988,11 +988,11 @@ export default {
     handleSelect(e) {
       let val = "";
       let nodeId = null;
-      if (!e.value) {
-        this.clickToolItem("search");
+      if (!e) {
         return;
       }
-      if (!e) {
+      if (!e.value) {
+        this.clickToolItem("search");
         return;
       }
       this.searchLabel = e.label;
