@@ -311,7 +311,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, noDiscoveryTopoLines, graph, opt
       }
     }
 
-    if (edge.config?.curveOffset) {
+    if (edge.config?.curveOffset != null) {
       edge.curveOffset = edge.config?.curveOffset;
     }
 

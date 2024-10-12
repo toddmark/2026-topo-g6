@@ -104,7 +104,7 @@
         >
           <hite-select
             v-model="form.shape"
-            @change="updateNodeInfo"
+            @change="lineShapeChange"
             placeholder="请选择"
             :disabled="form.config.disableLineShape"
           >
@@ -117,7 +117,6 @@
             >
               <span>
                 <img :src="`/static/images/topo/arrow/${item.value}.svg`" />
-                {{ item.label }}
               </span>
             </el-option>
           </hite-select>
@@ -126,7 +125,7 @@
           </div>
         </hite-form-item>
         <hite-form-item
-          v-if="form.shape === 'topo-quadratic' || form.shape === 'topo-arc'"
+          v-if="form.shape === 'topo-quadratic' || form.shape === 'topo-arc' || form.shape === 'topo-cubic'"
           label="弧度"
           iStyle="."
           class="edge-edit-line-shape"
@@ -422,8 +421,8 @@ export default {
   methods: {
     updateForm(item, topoConfig) {
       this.topoConfig = topoConfig;
-      const { config } = item;
       if (item) {
+        const { config } = item;
         // *1.先组合config
         const tempConfig = {
           ...JSON.parse(JSON.stringify(FormInit.config)),
@@ -494,7 +493,14 @@ export default {
     },
 
     handleChange(val) {},
-
+    lineShapeChange(value) {
+      if(value === 'topo-quadratic' || value === 'topo-arc' || value === 'topo-cubic') {
+        if(Array.isArray(this.form.config.curveOffset)) {
+          this.form.config.curveOffset = 0
+        }
+      }
+      this.updateNodeInfo()
+    },
     updateNodeInfo(type) {
       const result = edgesToG6(
         [this.form],
