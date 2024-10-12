@@ -1,20 +1,36 @@
 
 <template>
   <section>
-    <hite-checkbox-group
-      class="check-list"
+    <hite-form
       v-if="ifEditMode"
-      v-model="checkList"
-      @change="checkListChange"
+      label-position="right"
+      label-width="120px"
+      ref="topForm"
+      class="top-form"
     >
-      <el-checkbox
-        v-for="(item, index) in options"
-        :label="item.value"
-        :key="item.value"
-        @change="(checked) => handleCheckboxChange({ checked, protocol: item.value })"
-        >{{ item.value }}</el-checkbox
-      >
-    </hite-checkbox-group>
+      <hite-row>
+        <hite-col :span="24">
+          <hite-form-item label="协议类型" key="checkList">
+            <hite-checkbox-group
+              class="check-list"
+              v-model="checkList"
+              @change="checkListChange"
+            >
+              <el-checkbox
+                v-for="(item, index) in options"
+                :label="item.value"
+                :key="item.value"
+                @change="
+                  (checked) =>
+                    handleCheckboxChange({ checked, protocol: item.value })
+                "
+                >{{ item.value }}</el-checkbox
+              >
+            </hite-checkbox-group>
+          </hite-form-item>
+        </hite-col>
+      </hite-row>
+    </hite-form>
     <hite-form
       label-position="right"
       label-width="120px"
@@ -954,9 +970,15 @@ export default {
 .test-btn {
   margin-right: 4px;
 }
-.check-list {
+
+.top-form {
   margin-top: 5px;
-  margin-bottom: 10px;
+}
+
+.check-list {
+  line-height: 32px;
+  height: 32px;
+
   ::v-deep .el-checkbox-button.is-focus .el-checkbox-button__inner {
     border-color: var(--basic-border-color);
   }
