@@ -124,7 +124,7 @@ export default {
         if (this.data != null) {
           for (let item of this.data) {
             if (item.name == this.currentValue.name) {
-              if (item.name === "system.upTime") {
+              if (item.name === "system.upTime" || item.name === "database_system.upTime" || item.name === "middleware_system.upTime") {
                 item.config.rangeMin = 0;
                 item.config.rangeMax = 24;
                 this.currentValue.reverse = true;
@@ -218,7 +218,7 @@ export default {
 
     formatTooltip(value) {
       let res = value;
-      if(this.currentValue.name ==='system.upTime') {
+      if(this.currentValue.name ==='system.upTime' || this.currentValue.name === "database_system.upTime" || this.currentValue.name === "middleware_system.upTime") {
         res += 'h';
       } else {
         res += '%';

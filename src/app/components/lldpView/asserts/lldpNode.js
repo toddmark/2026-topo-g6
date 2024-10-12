@@ -240,7 +240,7 @@ const lldpNode = (options, unregister) => {
               colorList = [defaultColors[2], defaultColors[1], defaultColors[0]]
             }
 
-            if (name === "system.upTime") {
+            if (name === "system.upTime" || name === "database_system.upTime" || name === "middleware_system.upTime") {
               if (performanceValue.includes("天")) {
                 color = colorList[2];
               } else if (performanceValue.includes("小时")) {
