@@ -1,0 +1,6 @@
+<svg width="60" height="20" viewBox="0 0 60 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M60 11H0V9H60V11Z" fill="#9A9A9A"/>
+<circle cx="30" cy="10" r="7" fill="#9A9A9A"/>
+<path d="M26.5 10H33.5" stroke="white" stroke-width="0.98" stroke-linecap="round"/>
+<path d="M30 6.5L30 13.5" stroke="white" stroke-width="0.98" stroke-linecap="round"/>
+</svg>

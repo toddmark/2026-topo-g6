@@ -108,7 +108,8 @@
             <div class="help-lldp">
               <div class="help-item">
                 <div class="help-item-img">
-                  <img src="/static/images/topo/lldp-quick-help/add-link.png">
+                  <!-- <img src="/static/images/topo/lldp-quick-help/add-link.png"> -->
+                  <svg-icon icon-class="lldp-add-link" style="width: 60px; height: 20px;" />
                 </div>
                 <div class="help-item-text">
                   待添加链路
@@ -117,7 +118,8 @@
 
               <div class="help-item">
                 <div class="help-item-img">
-                  <img src="/static/images/topo/lldp-quick-help/question-link.png">
+                  <!-- <img src="/static/images/topo/lldp-quick-help/question-link.png"> -->
+                  <svg-icon icon-class="lldp-question-link" style="width: 60px; height: 14px;" />
                 </div>
                 <div class="help-item-text">
                   待变更链路
@@ -126,7 +128,8 @@
 
               <div class="help-item">
                 <div class="help-item-img">
-                  <img src="/static/images/topo/lldp-quick-help/loop-block-link.png">
+                  <!-- <img src="/static/images/topo/lldp-quick-help/loop-block-link.png"> -->
+                  <svg-icon icon-class="lldp-loop-block-link" style="width: 60px; height: 20px;" />
                 </div>
                 <div class="help-item-text">
                   环网阻塞链路
@@ -135,7 +138,8 @@
 
               <div class="help-item">
                 <div class="help-item-img">
-                  <img src="/static/images/topo/lldp-quick-help/loop-block-port.png">
+                  <!-- <img src="/static/images/topo/lldp-quick-help/loop-block-port.png"> -->
+                  <svg-icon icon-class="lldp-loop-block-port" style="width: 60px; height: 20px;" />
                 </div>
                 <div class="help-item-text">
                   环网阻塞端口
@@ -144,7 +148,8 @@
 
               <div class="help-item">
                 <div class="help-item-img" style="height: 40px;">
-                  <img src="/static/images/topo/lldp-quick-help/unknown-equipment.png">
+                  <!-- <img src="/static/images/topo/lldp-quick-help/unknown-equipment.png"> -->
+                  <svg-icon icon-class="lldp-unknown-equipment" style="width: 40px; height: 40px;" />
                 </div>
                 <div class="help-item-text">
                   未监控设备
@@ -153,7 +158,8 @@
 
               <div class="help-item">
                 <div class="help-item-img">
-                  <img src="/static/images/topo/lldp-quick-help/lldp-num.png">
+                  <!-- <img src="/static/images/topo/lldp-quick-help/lldp-num.png"> -->
+                  <svg-icon icon-class="lldp-lldp-num" style="width: 31px; height: 20px;" />
                 </div>
                 <div class="help-item-text">
                   LLDP条目数
