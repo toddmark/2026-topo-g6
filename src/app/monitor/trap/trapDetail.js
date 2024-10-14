@@ -32,6 +32,7 @@ export default {
         selectMode: false,
         columns: [
           { name: "key", label: "OID", width: 120, sortable: false },
+          { name: "label", label: "释义", width: 120, sortable: false},
           { name: "value", label: "值", width: 120, sortable: false },
         ],
         operation: {
@@ -77,14 +78,25 @@ export default {
           this.oids = this.form.oid != null && this.form.oid != ''? this.form.oid.split(','): []
           this.variableList = []
           if(this.form.variable != null && this.form.variable != '') {
-            this.form.variable = JSON.parse(this.form.variable)
-            for (let [k, v] of Object.entries(this.form.variable)) {
-              this.variableList.push({
-                key: k,
-                value: v,
-                description: ''
-              })
-            }
+            const dictionaryCache = this.$store.getters.dictionaryInfo
+            const trapHandlerOptions = dictionaryCache["port_status"].options
+            this.getTrapRecognize().then(recogs => {
+              this.form.variable = JSON.parse(this.form.variable)
+              for (let [k, v] of Object.entries(this.form.variable)) {
+                const findOid = recogs.find(reco => k.startsWith(reco.oid + ".") || k === reco.oid)
+                if(findOid && findOid.eventProperty === "ifOperStatus") { // 运行状态需要翻译
+                  const dictInfo = trapHandlerOptions.find(option => option.value === v)
+                  if(dictInfo) {
+                    v += "(" +dictInfo.label + ")"
+                  }
+                }
+                this.variableList.push({
+                  key: k,
+                  value: v,
+                  label: findOid? findOid.label: ''
+                })
+              }
+            })
             // trapSettingService.getTrapSetting().then(res => {
             //   if(res.status == 200) {
             //     if(res.data.config != null) {
