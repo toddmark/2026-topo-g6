@@ -232,13 +232,13 @@ import AddResource from "../childComps/AddResource.vue";
 import BackgroundSetVue from "../childComps/backgroundSet/index.vue";
 import SizeSetVue from "../childComps/setSize.vue";
 import DownLinkDialog from "../childComps/DownLinkDialog/index.vue";
-import DeviceControlVue from "../childComps/DeviceControl.vue";
 
 import CleanDeletedVue from "../childComps/CleanDeleted.vue";
 import SyncDialog from "../childComps/SyncDialog.vue";
 import GlobalConfigVue from "../childComps/GlobalConfig.vue";
 import LldpViewVue from "@/app/components/lldpView/index.vue";
 import errNotice from "@/app/home/components/err-notice/index.vue";
+import DeviceControlVue from "@/app/components/DeviceControl/index.vue";
 
 import PingVue from "@/app/components/protocols/ping/index.vue";
 import SnmpConnVue from "@/app/components/protocols/snmpConn/index.vue";
