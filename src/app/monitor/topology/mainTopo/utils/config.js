@@ -24,6 +24,7 @@ export const getDefaultLinkDialog = (self) => {
 export const getLinkTableConfig = () => {
   const linkTableConfig = {
     selectMode: "multi",
+    tableHeight: 600,
     columns: [
       { name: "fromIp", label: "起始IP", width: 120 },
       {
