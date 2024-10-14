@@ -97,6 +97,16 @@
                 </hite-form-item>
               </hite-col>
             </hite-row>
+            <hite-row>
+              <hite-col :span="12">
+                <hite-form-item label="主题" prop="theme">
+                  <hite-input
+                    :value="form.alarmValue != null? form.alarmValue.label: ''"
+                    readonly="readonly"
+                  ></hite-input>
+                </hite-form-item>
+              </hite-col>
+            </hite-row>
           </main>
         </hite-collapse-item>
         <hite-collapse-item title="告警值" name="2">
