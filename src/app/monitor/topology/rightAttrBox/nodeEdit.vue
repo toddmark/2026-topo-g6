@@ -682,6 +682,8 @@ export default {
       getCategoryTree().then((res) => {
         if (res.data.length > 0) {
           let existedTreeId = [];
+          let currNodeData = null
+          const { virtualNode } = this.form.config;
           const resortTree = (branch, parentId) => {
             branch.forEach((item, index) => {
               if (item.children && item.children.length > 0) {
@@ -693,9 +695,11 @@ export default {
               // 相等或者不是拓扑图，均不可选择
               item.disabled =
                 !isLeaf ||
-                `${this.currentNode.id}-${this.currentNode.isLeaf}` ===
-                  item.treeId ||
+                `${this.currentNode.id}-${this.currentNode.isLeaf}` === item.treeId ||
                 item.treeId === `${this.$attrs.currentTopoId}-false`;
+              if(item.id === virtualNode.id) {
+                currNodeData = item
+              }  
             });
           };
 
@@ -708,7 +712,6 @@ export default {
             }
           });
           resortTree(res.data, 0);
-          const { virtualNode } = this.form.config;
 
           let isDelete =
             virtualNode &&
@@ -716,6 +719,8 @@ export default {
             !existedTreeId.includes(`${virtualNode.id}-${virtualNode.isLeaf}`);
           if (isDelete) {
             this.form.config.virtualNode.label = "已删除";
+          } else {
+            this.form.config.virtualNode.label = currNodeData?.label || this.form.config.virtualNode.label
           }
           this.virtualNodeTreeData = res.data;
         }
