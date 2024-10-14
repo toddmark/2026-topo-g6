@@ -111,7 +111,8 @@ const TopoNode = (options, unregister) => {
 
         //!频繁改动的需求导致数据类型变化
         if (!config.nodeLabelType) {
-          config.nodeLabelType = [nodeLabelOptions[2].value];
+          // config.nodeLabelType = [nodeLabelOptions[2].value];
+          config.nodeLabelType = ref.config.nodeLabelType;
         }
 
 
