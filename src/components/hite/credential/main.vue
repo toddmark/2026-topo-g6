@@ -1,4 +1,3 @@
-
 <template>
   <section>
     <hite-form
@@ -148,9 +147,20 @@
               <template
                 v-if="
                   isSnmpV3(item) ||
-                  ['ssh', 'jdbc', 'winrm', 'wmic', 'onvif', 'telnet'].includes(
-                    data[item.value].protocol
-                  )
+                  [
+                    'ssh',
+                    'jdbc',
+                    'winrm',
+                    'wmic',
+                    'onvif',
+                    'telnet',
+                    'mongodb',
+                    'http',
+                    'jedis',
+                    'jmx',
+                    'mqtt',
+                    'jdbc',
+                  ].includes(data[item.value].protocol)
                 "
               >
                 <hite-col :span="12">
@@ -175,6 +185,12 @@
                       'wmic',
                       'onvif',
                       'telnet',
+                      'mongodb',
+                      'http',
+                      'jedis',
+                      'jmx',
+                      'mqtt',
+                      'jdbc',
                     ].includes(data[item.value].protocol)
                   "
                 >
@@ -190,6 +206,7 @@
                       "
                       v-model="data[item.value].parameters.password"
                       readonly="readonly"
+                      placeholder=""
                       :ref="`${data[item.value].protocol}-pwd`"
                     ></hite-input-password>
                     <hite-input
@@ -199,6 +216,7 @@
                       "
                       v-model="data[item.value].parameters.password"
                       readonly="readonly"
+                      placeholder=""
                       :ref="`${data[item.value].protocol}-pwd`"
                     ></hite-input>
                   </hite-form-item>
@@ -228,7 +246,17 @@
                 </hite-col>
 
                 <hite-col
-                  v-if="['winrm'].includes(data[item.value].protocol)"
+                  v-if="
+                    [
+                      'winrm',
+                      'mongodb',
+                      'http',
+                      'jedis',
+                      'jmx',
+                      'mqtt',
+                      'jdbc',
+                    ].includes(data[item.value].protocol)
+                  "
                   :span="12"
                 >
                   <hite-form-item
@@ -243,6 +271,60 @@
                   </hite-form-item>
                 </hite-col>
               </template>
+              
+              <hite-col
+                :span="12"
+                v-if="['jdbc', 'mongodb'].includes(data[item.value].protocol)"
+                key="database"
+              >
+                <hite-form-item
+                  label="数据库"
+                  prop="parameters.database"
+                  key="parameters.database"
+                >
+                  <hite-input
+                    v-model="data[item.value].parameters.database"
+                    maxlength="50"
+                    placeholder=""
+                    readonly="readonly"
+                  />
+                </hite-form-item>
+              </hite-col>
+              <hite-col
+                :span="12"
+                v-if="data[item.value].protocol === 'jdbc'"
+                key="jdbcResource"
+              >
+                <hite-form-item
+                  label="数据库类型"
+                  prop="parameters.resource"
+                  key="parameters.resource"
+                >
+                  <hite-select
+                    v-model="data[item.value].parameters.resource"
+                    enum="credential_jdbc_type"
+                    disabled
+                  ></hite-select>
+                </hite-form-item>
+              </hite-col>
+              <hite-col
+                :span="12"
+                v-if="data[item.value].protocol === 'http'"
+                key="httpResource"
+              >
+                <hite-form-item
+                  label="资源类型"
+                  prop="parameters.resource"
+                  key="parameters.resource"
+                >
+                  <hite-select
+                    v-model="data[item.value].parameters.resource"
+                    enum="credential_http_type"
+                    disabled
+                  ></hite-select>
+                </hite-form-item>
+              </hite-col>
+
               <template v-if="isSnmpV3(item)">
                 <hite-col :span="12">
                   <hite-form-item
@@ -503,7 +585,7 @@
                       :min="1"
                       :max="8000"
                       :controls="false"
-                      placeholder="请输入"
+                      placeholder=""
                       disabled
                       style="width: 100%"
                     />
@@ -565,7 +647,7 @@
                   >
                     <hite-input
                       v-model="data[item.value].parameters.username"
-                      placeholder="请输入"
+                      placeholder=""
                       maxlength="50"
                       readonly
                     ></hite-input>
@@ -582,7 +664,7 @@
                   >
                     <hite-input-password
                       v-model="data[item.value].parameters.password"
-                      placeholder="请输入"
+                      placeholder=""
                       maxlength="255"
                       readonly
                     ></hite-input-password>
@@ -657,9 +739,20 @@ export default {
         protocolInputType[`${option.value}PrivPass`] = "password";
         protocolInputType[`${option.value}AuthPass`] = "password";
       } else if (
-        ["ssh", "jdbc", "wmic", "winrm", "onvif", "telnet"].includes(
-          option.value
-        )
+        [
+          "ssh",
+          "jdbc",
+          "wmic",
+          "winrm",
+          "onvif",
+          "telnet",
+          "mongodb",
+          "http",
+          "jedis",
+          "jmx",
+          "mqtt",
+          "jdbc",
+        ].includes(option.value)
       ) {
         protocolInputType[`${option.value}User`] = "password";
         protocolInputType[`${option.value}Pwd`] = "password";
@@ -900,9 +993,9 @@ export default {
       this.$emit("dirty");
     },
     checkListChange(val) {
-      for(const key of Object.keys(this.data)) {
-        if(!val.includes(key)) {
-          this.data[key] = {}
+      for (const key of Object.keys(this.data)) {
+        if (!val.includes(key)) {
+          this.data[key] = {};
         }
       }
     },
@@ -917,9 +1010,11 @@ export default {
     },
 
     handleCheckboxChange({ checked, protocol }) {
-      const findedIndex = this.collapseValue.findIndex((collName) => collName === protocol);
+      const findedIndex = this.collapseValue.findIndex(
+        (collName) => collName === protocol
+      );
       const finded = findedIndex > -1;
-      
+
       // 选中
       if (checked) {
         // 在collapse没找到，那么放入collapse
