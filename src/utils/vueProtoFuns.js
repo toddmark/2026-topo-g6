@@ -10,6 +10,7 @@ import moment from 'moment';
 import formDataService from "@/api/form/formDataService.js";
 import MessageBox from '@/components/packages/message-box/index.js';
 import factorJson from "@/app/monitor/moSetting/metrics/factor_1024.json"
+import trapRecognizeService from '@/api/dev/trapRecognizeService.js'
 
 export default {
   $hiteConfirm(message, title, options) {
@@ -1022,4 +1023,35 @@ export default {
     }
     return enumValue
   },
+  getTrapRecognize() {
+    const dictionaryCache = this.$store.getters.dictionaryInfo
+    const trapIdentifyOptions = dictionaryCache["monitor_trap_identify"].options
+    const config = {
+      pageNum: 1,
+      pageSize: 1000000,
+      filters: [],
+    }
+    return new Promise((resolve, reject) => {
+      trapRecognizeService.queryTrapRecognizeList(config).then(res => {
+        if(res.status == 200) {
+          const page = res.data.rows
+          page.forEach(item => {
+            if(item.status != null && item.status !== '') {
+              let statusObj = JSON.parse(item.status)
+              item.value = Object.keys(statusObj)[0]
+              item.portStatus = Object.values(statusObj)[0]
+              const dictInfo = trapIdentifyOptions.find(option => option.value === item.eventProperty)
+              if(dictInfo) {
+                item.label = dictInfo.label
+              }
+            }
+          })
+          resolve(page)
+        } else {
+          reject(res.message)
+        }
+      })
+
+    })
+  }
 }
