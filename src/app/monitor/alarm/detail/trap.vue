@@ -422,7 +422,7 @@
           const trapHandlerOptions = dictionaryCache["port_status"].options
           this.getTrapRecognize().then(recogs => {
             for (let [k, v] of Object.entries(this.form.alarmValue.variable)) {
-              const findOid = recogs.find(reco => k.startsWith(reco.oid))
+              const findOid = recogs.find(reco => k.startsWith(reco.oid + ".") || k === reco.oid)
               if(findOid && findOid.eventProperty === "ifOperStatus") { // 运行状态需要翻译
                 const dictInfo = trapHandlerOptions.find(option => option.value === v)
                 if(dictInfo) {

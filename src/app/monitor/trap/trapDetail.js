@@ -83,7 +83,7 @@ export default {
             this.getTrapRecognize().then(recogs => {
               this.form.variable = JSON.parse(this.form.variable)
               for (let [k, v] of Object.entries(this.form.variable)) {
-                const findOid = recogs.find(reco => k.startsWith(reco.oid))
+                const findOid = recogs.find(reco => k.startsWith(reco.oid + ".") || k === reco.oid)
                 if(findOid && findOid.eventProperty === "ifOperStatus") { // 运行状态需要翻译
                   const dictInfo = trapHandlerOptions.find(option => option.value === v)
                   if(dictInfo) {
