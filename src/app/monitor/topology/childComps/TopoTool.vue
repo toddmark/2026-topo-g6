@@ -556,7 +556,7 @@
       </el-tooltip> -->
 
       <!-- 告警回放 -->
-      <el-tooltip v-if="!isEdit" content="告警回放" placement="bottom">
+      <el-tooltip v-if="!isEdit" content="故障回溯" placement="bottom">
         <span @click="clickToolItem('alarmRePlay')" class="tools-item">
           <hite-svg-theme icon="#icon-gaojinghuifang" />
         </span>
