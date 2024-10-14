@@ -419,12 +419,19 @@
         this.variableList = []
         if (this.form.alarmValue && this.form.alarmValue.variable != null) {
           const dictionaryCache = this.$store.getters.dictionaryInfo
-          const trapHandlerOptions = dictionaryCache["port_status"].options
+          const portStatusOptions = dictionaryCache["port_status"].options
+          const adminStatusOptions = dictionaryCache["port_admin_status"].options
           this.getTrapRecognize().then(recogs => {
             for (let [k, v] of Object.entries(this.form.alarmValue.variable)) {
               const findOid = recogs.find(reco => k.startsWith(reco.oid + ".") || k === reco.oid)
               if(findOid && findOid.eventProperty === "ifOperStatus") { // 运行状态需要翻译
-                const dictInfo = trapHandlerOptions.find(option => option.value === v)
+                const dictInfo = portStatusOptions.find(option => option.value === v)
+                if(dictInfo) {
+                  v += "(" +dictInfo.label + ")"
+                }
+              }
+              if(findOid && findOid.eventProperty === "ifAdminStatus") { // 管理状态需要翻译
+                const dictInfo = adminStatusOptions.find(option => option.value === v)
                 if(dictInfo) {
                   v += "(" +dictInfo.label + ")"
                 }

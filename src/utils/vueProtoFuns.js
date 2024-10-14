@@ -1035,15 +1035,20 @@ export default {
       trapRecognizeService.queryTrapRecognizeList(config).then(res => {
         if(res.status == 200) {
           const page = res.data.rows
-          page.forEach(item => {
-            if(item.status != null && item.status !== '') {
-              let statusObj = JSON.parse(item.status)
-              item.value = Object.keys(statusObj)[0]
-              item.portStatus = Object.values(statusObj)[0]
-              const dictInfo = trapIdentifyOptions.find(option => option.value === item.eventProperty)
-              if(dictInfo) {
-                item.label = dictInfo.label
-              }
+          page && page.forEach(item => {
+            switch (item.eventProperty) {
+              case "ifIndex":
+                item.label = "端口索引"
+                break
+              case "ifOperStatus":
+                item.label = "运行状态"
+                break
+              case "ifLastChange":
+                item.label = "更新时间"
+                break
+              case "ifAdminStatus":
+                item.label = "管理状态"
+                break    
             }
           })
           resolve(page)
