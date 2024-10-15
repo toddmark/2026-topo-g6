@@ -60,7 +60,7 @@
           </div>
         </div>
       </div>
-      <scan-tip :node="node" :ifOpenAutoScan="ifOpenAutoScan"></scan-tip>
+      <scan-tip :node="node" :ifOpenAutoScan="ifOpenAutoScan" @updateProgress="updateProgress"></scan-tip>
     </div>
     <div class="ip-address-status-list-container" v-if="ipList.length > 0">
       <div class="ip-address-status-list-wrapper">
