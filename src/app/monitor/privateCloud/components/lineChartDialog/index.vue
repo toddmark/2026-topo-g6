@@ -56,4 +56,9 @@
 .line-chart-container {
   height: 500px;
 }
+::v-deep {
+  .hite-form .el-form-item {
+    padding-right: 8px !important;
+  }
+}
 </style>
