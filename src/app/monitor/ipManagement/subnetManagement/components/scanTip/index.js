@@ -59,5 +59,8 @@ export default {
     closeScanDialog() {
       this.scanDialogConfig = getScanDialogConfig();
     },
+    updateProgress() {
+      this.$emit("updateProgress");
+    },
   },
 };

@@ -29,7 +29,7 @@
           >准入授权</hite-button
         >
 
-        <scan-tip :node="node" :ifOpenAutoScan="ifOpenAutoScan"></scan-tip>
+        <scan-tip :node="node" :ifOpenAutoScan="ifOpenAutoScan" @updateProgress="updateProgress"></scan-tip>
       </template>
       <template v-slot:row="data">
         <template v-if="data.column.name == 'ipStatus'">

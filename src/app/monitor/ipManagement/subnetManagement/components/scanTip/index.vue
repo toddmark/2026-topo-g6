@@ -23,6 +23,7 @@
       :visible="scanDialogConfig.visible"
       :topics="scanDialogConfig.topics"
       @close="closeScanDialog"
+      @updateProgress="updateProgress"
     ></scan-dialog>
   </fragment>
 </template>

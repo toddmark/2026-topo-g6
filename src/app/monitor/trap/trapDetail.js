@@ -1,4 +1,5 @@
 import trapSettingService from '@/api/monitor/trapSettingService.js';
+import resourceService from "@/api/cmdb/resourceService.js";
 import utils from '@/utils/utils.js'
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 import resourcePicker from "@/app/components/resource/picker/index.vue";
@@ -78,30 +79,39 @@ export default {
           this.oids = this.form.oid != null && this.form.oid != ''? this.form.oid.split(','): []
           this.variableList = []
           if(this.form.variable != null && this.form.variable != '') {
-            const dictionaryCache = this.$store.getters.dictionaryInfo
-            const portStatusOptions = dictionaryCache["port_status"].options
-            const adminStatusOptions = dictionaryCache["port_admin_status"].options
             this.getTrapRecognize().then(recogs => {
               this.form.variable = JSON.parse(this.form.variable)
               for (let [k, v] of Object.entries(this.form.variable)) {
                 const findOid = recogs.find(reco => k.startsWith(reco.oid + ".") || k === reco.oid)
-                if(findOid && findOid.eventProperty === "ifOperStatus") { // 运行状态需要翻译
-                  const dictInfo = portStatusOptions.find(option => option.value === v)
-                  if(dictInfo) {
-                    v += "(" +dictInfo.label + ")"
+                if(findOid && findOid.eventProperty === "ifIndex") { // 端口索引需要显示描述
+                  resourceService.getResourceById(this.form.resourceId, "ports").then(res => {
+                    if (res.status == 200) {
+                      if(res.data.ports && res.data.ports.length > 0) {
+                        const portInfo = res.data.ports.find(port => port.index == v)
+                        if(portInfo && portInfo.name != null && portInfo.name !== '') {
+                          v += "(" + portInfo.name + ")"
+                        }
+                      }
+                    }
+                    this.variableList.push({
+                      key: k,
+                      value: v,
+                      label: findOid? findOid.label: ''
+                    })
+                  })
+                } else {
+                  if(findOid && findOid.valueEnum) {
+                    const dictInfo = findOid.valueEnum.find(option => option.value == v)
+                    if(dictInfo) {
+                      v += "(" +dictInfo.label + ")"
+                    }
                   }
+                  this.variableList.push({
+                    key: k,
+                    value: v,
+                    label: findOid? findOid.label: ''
+                  })
                 }
-                if(findOid && findOid.eventProperty === "ifAdminStatus") { // 管理状态需要翻译
-                  const dictInfo = adminStatusOptions.find(option => option.value === v)
-                  if(dictInfo) {
-                    v += "(" +dictInfo.label + ")"
-                  }
-                }
-                this.variableList.push({
-                  key: k,
-                  value: v,
-                  label: findOid? findOid.label: ''
-                })
               }
             })
             // trapSettingService.getTrapSetting().then(res => {

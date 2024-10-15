@@ -28,6 +28,9 @@ export default {
     close() {
       this.$emit("close");
     },
+    updateProgress() {
+      this.$emit("updateProgress");
+    },
     handleBeeping(message) {
       console.log(message);
       message = getObject(message);
@@ -41,7 +44,9 @@ export default {
 
       this.status = data.status || this.status;
       this.percentage = data.progress;
-
+      if(this.percentage>0 || this.status === succeed) {
+        this.updateProgress();
+      }
       if (this.status === succeed) {
         window.setTimeout(() => {
           this.close();
