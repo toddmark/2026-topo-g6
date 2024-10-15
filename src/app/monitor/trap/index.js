@@ -37,6 +37,7 @@ export default {
             label: "管理IP",
             type: "template",
             width: 150,
+            dataType:"IP",
             widthFixed: true,
           },
           {name: "resourceClass", label: "资源类型", type: "meta", width: 120, widthFixed: true},

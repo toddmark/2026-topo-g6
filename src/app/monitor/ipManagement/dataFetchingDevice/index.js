@@ -18,7 +18,7 @@ export default {
           {
             name: "ip",
             label: "管理IP",
-            width: 162,
+            width: 160,
             widthFixed: true,
             type: "IP",
           },

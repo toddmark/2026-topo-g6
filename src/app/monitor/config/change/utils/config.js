@@ -16,8 +16,7 @@ export const getManagementTableConfig = (params = {}) => {
       },
       {
         name: "ip",
-        label: "管理IP",
-        width: 130,
+        label: "管理IP", width: 150, type:"IP", widthFixed: true
       },
       {
         name: "recordLabel",

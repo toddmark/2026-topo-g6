@@ -23,7 +23,7 @@ export const getManagementTableConfig = (params = {}) => {
       },
       {
         name: "ip",
-        label: "管理IP",
+        label: "管理IP",type: "IP", width: 150, widthFixed: true,
       },
       {
         name: "quantity",
@@ -78,8 +78,7 @@ export const getHistoryTableConfig = (params = {}) => {
       // },
       {
         name: "ip",
-        label: "管理IP",
-        width: 130,
+        label: "管理IP",type: "IP", width: 150, widthFixed: true,
       },
       {
         name: "quantity",

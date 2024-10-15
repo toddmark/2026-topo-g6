@@ -85,7 +85,7 @@ export default {
       tableConfig: {
         selectMode: "none",
         columns: [
-          { name: "ip", label: "IP地址", width: 120, type: "IP", },
+          { name: "ip", label: "IP地址",  width: 150, type:"IP", widthFixed: true },
           { name: "sources", label: "来源", width: 200, search: false, },
           { name: "state", label: "状态", type: "template", width: 100, search: false, },
           { name: "enabled", label: "启用", type: "enum", options:[{value:true, label: "是"},{value:false, label: "否"}], width: 100, },

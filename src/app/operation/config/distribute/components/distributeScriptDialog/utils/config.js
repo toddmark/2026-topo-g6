@@ -57,8 +57,7 @@ export const getSelectResourceTableConfig = (params = {}) => {
       },
       {
         name: "ip",
-        label: "管理IP",
-        width: 130,
+        label: "管理IP",type: "IP", width: 150, widthFixed: true,
       },
       {
         name: "metaClass",
@@ -132,8 +131,7 @@ export const getUploadScriptTableConfig = (params = {}) => {
       },
       {
         name: "ip",
-        label: "管理IP",
-        width: 130,
+        label: "管理IP",type: "IP", width: 150, widthFixed: true,
       },
       {
         name: "metaClass",
@@ -172,8 +170,7 @@ export const getValidateConfigTableConfig = (params = {}) => {
       },
       {
         name: "ip",
-        label: "管理IP",
-        width: 130,
+        label: "管理IP",type: "IP", width: 150, widthFixed: true,
       },
       {
         name: "metaClass",
@@ -212,8 +209,7 @@ export const getDistributeScriptTableConfig = (params = {}) => {
       },
       {
         name: "ip",
-        label: "管理IP",
-        width: 130,
+        label: "管理IP",type: "IP", width: 150, widthFixed: true,
       },
       {
         name: "metaClass",
@@ -258,8 +254,7 @@ export const getDistributeResultTableConfig = (params = {}) => {
       },
       {
         name: "ip",
-        label: "管理IP",
-        width: 130,
+        label: "管理IP",type: "IP", width: 150, widthFixed: true,
       },
       {
         name: "metaClass",
