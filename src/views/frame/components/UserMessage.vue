@@ -225,7 +225,7 @@ export default {
       if (data) {
         const obj = getObject(data);
         const msgList = getArray(obj[this.topic]);
-        const voiceConfig = tryParse(msgList[0]);
+        const voiceConfig = tryParse(msgList[0], {}, false);
         const { voiceEnable, noticeType } = voiceConfig;
 
         // 播放告警声音

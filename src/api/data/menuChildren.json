@@ -614,7 +614,7 @@
       "name": "topologyAlarmReplay",
       "path": "alarmReplay/:id",
       "url": "monitor/topology/alarmReplay/index.vue",
-      "title": "告警回放"
+      "title": "故障回溯"
     }
   ],
   "netStorm": [

@@ -16,7 +16,7 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="拓扑图">
+                    <hite-form-item label="拓扑图" prop="treeCheck">
                       <el-cascader
                         v-model="form.treeCheck"
                         @change="treeCheck"
@@ -80,7 +80,7 @@ export default {
       },
       rules: {
         label: [{ required: true, message: "不能为空", trigger: "blur" }],
-        resourceId: [
+        treeCheck: [
           { required: true, message: "不能为空", trigger: "change" },
         ],
       },

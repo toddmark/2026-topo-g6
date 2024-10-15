@@ -6,6 +6,27 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "42105454",
+      "name": "设备管控",
+      "font_class": "shebeiguankong",
+      "unicode": "e6e2",
+      "unicode_decimal": 59106
+    },
+    {
+      "icon_id": "41989526",
+      "name": "链路-加号",
+      "font_class": "lianlu-jiahao",
+      "unicode": "e6e0",
+      "unicode_decimal": 59104
+    },
+    {
+      "icon_id": "41989525",
+      "name": "链路-问号",
+      "font_class": "lianlu-wenhao",
+      "unicode": "e6e1",
+      "unicode_decimal": 59105
+    },
+    {
       "icon_id": "41981264",
       "name": "LLDP视图",
       "font_class": "LLDPshitu",

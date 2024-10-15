@@ -29,7 +29,6 @@ export const getTableConfig = (params = {}) => {
         widthFixed: true,
         enum: "ip_monitor_status",
         search: false,
-        sortable: false,
       },
       {
         name: "whitelisted",
@@ -169,7 +168,7 @@ export const label2Key = {
   ["使用部门"]: {
     key: "bizDepartment",
     getValue: (params = {}) => {
-      let value = "";
+      let value = null;
       const { originalValue } = params;
       if (!originalValue) return value;
 
@@ -192,7 +191,7 @@ export const label2Key = {
   ["业务分类"]: {
     key: "bizBusiness",
     getValue: (params = {}) => {
-      let value = "";
+      let value = null;
       const { originalValue } = params;
       if (!originalValue) return value;
 

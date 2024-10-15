@@ -84,9 +84,9 @@ export default {
       if(data.id == 'common') {
         return true;
       }
-      if(data.manufacturerId == 'common') {
-        return true;
-      }
+      // if(data.manufacturerId == 'common') {
+      //   return true;
+      // }
       return data.label != null && data.label != '' && data.label.toUpperCase().indexOf(value.toUpperCase()) !== -1;
     },
     loadNode(node, resolve) {

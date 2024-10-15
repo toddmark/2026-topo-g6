@@ -97,6 +97,16 @@
                 </hite-form-item>
               </hite-col>
             </hite-row>
+            <hite-row>
+              <hite-col :span="12">
+                <hite-form-item label="主题" prop="theme">
+                  <hite-input
+                    :value="form.alarmValue != null? form.alarmValue.label: ''"
+                    readonly="readonly"
+                  ></hite-input>
+                </hite-form-item>
+              </hite-col>
+            </hite-row>
           </main>
         </hite-collapse-item>
         <hite-collapse-item title="告警值" name="2">
@@ -346,6 +356,7 @@
 <script>
   import fileService from "@/api/file/fileService.js";
   import moTemplateService from "@/api/monitor/moTemplateService.js";
+  import resourceService from "@/api/cmdb/resourceService.js";
   import utils from '@/utils/utils.js'
   import AlarmLabel from '@/app/components/alarm/label';
   import FishboneChart from "@/app/monitor/alarm/detail/fishbone-chart.vue";
@@ -368,6 +379,7 @@
           selectMode: false,
           columns: [
             { name: "key", label: "OID", width: 120, sortable: false },
+            { name: "label", label: "释义", width: 120, sortable: false},
             { name: "value", label: "当前值", width: 120, sortable: false },
           ],
           sort: {},
@@ -407,13 +419,40 @@
         
         this.variableList = []
         if (this.form.alarmValue && this.form.alarmValue.variable != null) {
-          for (let [k, v] of Object.entries(this.form.alarmValue.variable)) {
-            this.variableList.push({
-              key: k,
-              value: v,
-              description: ''
-            })
-          }
+          this.getTrapRecognize().then(recogs => {
+            for (let [k, v] of Object.entries(this.form.alarmValue.variable)) {
+              const findOid = recogs.find(reco => k.startsWith(reco.oid + ".") || k === reco.oid)
+              if(findOid && findOid.eventProperty === "ifIndex") { // 端口索引需要显示描述
+                resourceService.getResourceById(this.form.resourceId, "ports").then(res => {
+                  if (res.status == 200) {
+                    if(res.data.ports && res.data.ports.length > 0) {
+                      const portInfo = res.data.ports.find(port => port.index == v)
+                      if(portInfo && portInfo.name != null && portInfo.name !== '') {
+                        v += "(" + portInfo.name + ")"
+                      }
+                    }
+                  }
+                  this.variableList.push({
+                    key: k,
+                    value: v,
+                    label: findOid? findOid.label: ''
+                  })
+                })
+              } else {
+                if(findOid && findOid.valueEnum) {
+                  const dictInfo = findOid.valueEnum.find(option => option.value == v)
+                  if(dictInfo) {
+                    v += "(" +dictInfo.label + ")"
+                  }
+                }
+                this.variableList.push({
+                  key: k,
+                  value: v,
+                  label: findOid? findOid.label: ''
+                })
+              }
+            }
+          })
         }
         
         ensureLineLeftPosition(this.fishboneData)

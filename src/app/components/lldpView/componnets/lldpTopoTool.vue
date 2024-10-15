@@ -20,7 +20,7 @@
       <!-- 导出LLDP数据 -->
       <el-tooltip key="exportLldpData" content="导出LLDP数据" placement="bottom">
         <span @click="clickToolItem('exportLldpData')" class="tools-item">
-          <hite-svg-theme icon="#icon-a-excel1" />
+          <hite-svg-theme icon="#icon-a-excel1" style="padding-left: 2px; padding-right: 2px;" />
         </span>
       </el-tooltip>
       <!-- 整图放大 -->
@@ -102,112 +102,70 @@
       </el-tooltip>
 
       <!-- 快捷帮助 -->
-      <el-tooltip key="help-topo" content="快捷帮助" placement="bottom">
+      <el-tooltip key="help-lldp" content="快捷帮助" placement="bottom">
         <span class="tools-item">
           <el-popover placement="bottom-start" v-model="helpVisible">
-            <div class="help-topo">
-              <div class="two-columns">
-                <div class="card-panel">
-                  <div class="title">图元风格</div>
-                  <div class="item">
-                    <img src="/static/images/topo/help/normal.svg" alt="" />
-                    <span>无边框</span>
-                  </div>
-                  <div class="item">
-                    <img src="/static/images/topo/help/card.svg" alt="" />
-                    <span>有边框</span>
-                  </div>
+            <div class="help-lldp">
+              <div class="help-item">
+                <div class="help-item-img">
+                  <!-- <img src="/static/images/topo/lldp-quick-help/add-link.png"> -->
+                  <svg-icon icon-class="lldp-add-link" style="width: 60px; height: 20px;" />
                 </div>
-
-                <div class="card-panel">
-                  <div class="title">告警效果</div>
-                  <div class="item">
-                    <img src="/static/images/topo/help/bubble.svg" alt="" />
-                    <span>气泡效果</span>
-                  </div>
-                  <div class="item">
-                    <img src="/static/images/topo/help/animation.svg" alt="" />
-                    <span>动画闪烁</span>
-                  </div>
-                </div>
-
-                <div class="card-panel">
-                  <div class="title">特殊标识</div>
-                  <div class="item">
-                    <img src="/static/images/topo/help/offline.svg" alt="" />
-                    <span>资源离线状态</span>
-                  </div>
-                  <div class="item">
-                    <img src="/static/images/topo/help/hasDeleted.svg" alt="" />
-                    <span>资源已被删除</span>
-                  </div>
-                </div>
-
-                <div class="card-panel">
-                  <div class="title">性能光圈</div>
-                  <div class="item">
-                    <img
-                      src="/static/images/topo/help/performance.svg"
-                      alt=""
-                    />
-                    <span>性能光圈</span>
-                  </div>
-                </div>
-
-                <div class="card-panel">
-                  <div class="title">链路状态</div>
-                  <div class="item">
-                    <img src="/static/images/topo/help/normalLink.svg" alt="" />
-                    <span>正常链路</span>
-                  </div>
-                  <div class="item">
-                    <img src="/static/images/topo/help/errorLink.svg" alt="" />
-                    <span>故障链路</span>
-                  </div>
-                </div>
-
-                <div class="card-panel">
-                  <div class="title">环网标识</div>
-                  <div class="item">
-                    <img src="/static/images/topo/help/rm.svg" alt="" />
-                    <span>环网管理设备</span>
-                  </div>
-                  <div class="item">
-                    <img src="/static/images/topo/help/rBlockLink.svg" alt="" />
-                    <span>环网阻塞链路</span>
-                  </div>
-                  <div class="item">
-                    <img src="/static/images/topo/help/rBlockPort.svg" alt="" />
-                    <span>环网阻塞端口</span>
-                  </div>
+                <div class="help-item-text">
+                  待添加链路
                 </div>
               </div>
-              <div class="full-columns">
-                <div class="card-panel">
-                  <div class="title">告警等级颜色</div>
-                  <div class="item">
-                    <span v-for="item in alarmLevelOptions">
-                      <span class="dot" :style="`background: ${item.color};`"
-                        >3</span
-                      >
-                      {{ item.text }}
-                    </span>
-                  </div>
-                </div>
 
-                <div class="card-panel">
-                  <div class="title">告警角标说明</div>
-                  <img
-                    class="special-num"
-                    src="/static/images/topo/help/alarmLevel5.svg"
-                    alt=""
-                  />
-                  <div class="offset-left item">数字：资源实时告警数量</div>
-                  <div class="offset-left item">
-                    颜色：资源实时告警的最高异常等级颜色
-                  </div>
+              <div class="help-item">
+                <div class="help-item-img">
+                  <!-- <img src="/static/images/topo/lldp-quick-help/question-link.png"> -->
+                  <svg-icon icon-class="lldp-question-link" style="width: 60px; height: 14px;" />
+                </div>
+                <div class="help-item-text">
+                  待变更链路
                 </div>
               </div>
+
+              <div class="help-item">
+                <div class="help-item-img">
+                  <!-- <img src="/static/images/topo/lldp-quick-help/loop-block-link.png"> -->
+                  <svg-icon icon-class="lldp-loop-block-link" style="width: 60px; height: 20px;" />
+                </div>
+                <div class="help-item-text">
+                  环网阻塞链路
+                </div>
+              </div>
+
+              <div class="help-item">
+                <div class="help-item-img">
+                  <!-- <img src="/static/images/topo/lldp-quick-help/loop-block-port.png"> -->
+                  <svg-icon icon-class="lldp-loop-block-port" style="width: 60px; height: 20px;" />
+                </div>
+                <div class="help-item-text">
+                  环网阻塞端口
+                </div>
+              </div>
+
+              <div class="help-item">
+                <div class="help-item-img" style="height: 40px;">
+                  <!-- <img src="/static/images/topo/lldp-quick-help/unknown-equipment.png"> -->
+                  <svg-icon icon-class="lldp-unknown-equipment" style="width: 40px; height: 40px;" />
+                </div>
+                <div class="help-item-text">
+                  未监控设备
+                </div>
+              </div>
+
+              <div class="help-item">
+                <div class="help-item-img">
+                  <!-- <img src="/static/images/topo/lldp-quick-help/lldp-num.png"> -->
+                  <svg-icon icon-class="lldp-lldp-num" style="width: 31px; height: 20px;" />
+                </div>
+                <div class="help-item-text">
+                  LLDP条目数
+                </div>
+              </div>
+              
             </div>
             <hite-svg-theme slot="reference" icon="#icon-a-ziyuan1" />
           </el-popover>
@@ -790,62 +748,28 @@ export default {
 .topo-tool-check {
   width: 100%;
 }
-.help-topo {
-  padding: 4px 8px;
-  display: flex;
-  flex-direction: column;
-  .card-panel {
-    position: relative;
-    padding: 4px 12px;
-    background: var(--dashboard-bg);
-    border-radius: 4px;
-    margin-bottom: 4px;
-    .title {
-      color: #8c8c8c;
-    }
-    img {
-      width: 60px;
-      height: 40px;
-    }
-    span {
-      vertical-align: 15px;
-      color: var(--basic-font-color);
-    }
-    .special-num {
-      position: absolute;
-      bottom: 15px;
-    }
-    .offset-left {
-      margin-left: 16px;
-    }
-    .dot {
-      display: inline-block;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      color: #fff;
-      line-height: 1;
-      text-align: center;
-      font-size: 12px;
-    }
-  }
-  .two-columns {
+.help-lldp {
+  padding: 12px 16px 12px 12px;
+  .help-item {
     display: flex;
-    flex-direction: column;
-    flex-wrap: wrap;
-    height: 372px;
-    gap: 4px;
-  }
-  .full-columns {
-    .card-panel {
-      img {
-        width: 14px;
-        height: 14px;
-      }
-      span {
-        vertical-align: 2px;
-      }
+    justify-content: flex-start;
+    align-items: center;
+    &:nth-child(n + 2) {
+      margin-top: 16px;
     }
+  }
+  .help-item-img {
+    width: 60px;
+    height: 20px;
+    text-align: center;
+    margin-right: 8px;
+  }
+  .help-item-text {
+    font-weight: 400;
+    font-size: 14px;
+    color: var(--basic-font-color);
+    line-height: 22px;
+    text-align: left;
   }
 }
 </style>

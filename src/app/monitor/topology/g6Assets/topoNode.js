@@ -111,7 +111,8 @@ const TopoNode = (options, unregister) => {
 
         //!频繁改动的需求导致数据类型变化
         if (!config.nodeLabelType) {
-          config.nodeLabelType = [nodeLabelOptions[2].value];
+          // config.nodeLabelType = [nodeLabelOptions[2].value];
+          config.nodeLabelType = ref.config.nodeLabelType;
         }
 
 
@@ -423,7 +424,7 @@ const TopoNode = (options, unregister) => {
               colorList = [defaultColors[2], defaultColors[1], defaultColors[0]]
             }
 
-            if (name === "system.upTime") {
+            if (name === "system.upTime" || name === "database_system.upTime" || name === "middleware_system.upTime") {
               if (performanceValue.includes("天")) {
                 color = colorList[2];
               } else if (performanceValue.includes("小时")) {

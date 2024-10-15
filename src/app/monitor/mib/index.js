@@ -639,13 +639,15 @@ export default {
       setVisitKey(selectedVisitKey) {
         if (selectedVisitKey) {
           this.visitKeyItems = selectedVisitKey
+          const ifV1OrV2 = this.visitKeyItems?.parameters?.snmpVersion === "2c";
+          const ifV3 = this.visitKeyItems?.parameters?.snmpVersion === "3";
   
-          if(this.visitKeyItems.protocol == 'snmp') {
+          if(ifV1OrV2) {
             this.testForm.version = 2
             this.testForm.port = this.visitKeyItems.parameters.port
             this.testForm.readCommunity = this.visitKeyItems.parameters.communityRead
             this.testForm.writeCommunity = this.visitKeyItems.parameters.communityWrite
-          } else if(this.visitKeyItems.protocol == 'snmpv3') {
+          } else if(ifV3) {
             this.testForm.version = 3
             this.testForm.port = this.visitKeyItems.parameters.port
             this.testForm.snmpV3Param.userName = this.visitKeyItems.parameters.username

@@ -19,7 +19,8 @@ export default {
     ifSubnetC() {
       const data = getObject(this.selectedData);
       const children = getArray(data.children);
-      const ifSubnetC = children.length === 0;
+      const ifSubnetC =
+        this.selectedData && children.length === 0 && data.id !== -1;
       return ifSubnetC;
     },
   },

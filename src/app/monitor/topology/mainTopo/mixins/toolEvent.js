@@ -509,7 +509,8 @@ export default {
             let labels = [];
             for (let i = 0; i < config.nodeLabelType.length; i++) {
               const whichLabel = config.nodeLabelType[i];
-
+              // NMS2-5101，要求不管是否显示IP，都能搜索IP
+              labels.push(ip || "");
               switch (whichLabel) {
                 case nodeLabelOptions[0].value:
                   labels.push(config.customLabel || customLabel || "");
@@ -518,10 +519,10 @@ export default {
                   // resourceName
                   labels.push(config.resourceInfo?.label || "");
                   break;
-                case nodeLabelOptions[2].value:
-                  // ip
-                  labels.push(ip || "");
-                  break;
+                // case nodeLabelOptions[2].value:
+                //   // ip
+                //   labels.push(ip || "");
+                //   break;
                 case nodeLabelOptions[3].value:
                   // mac
                   labels.push(mac || '');

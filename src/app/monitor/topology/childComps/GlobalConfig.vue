@@ -451,15 +451,15 @@ export default {
           ...configNew,
         };
 
-        modelNew.shape = lineShape;
         if (isAll || isSelect) {
           if (!config.disableLineShape) {
             // 平行线不允许修改线形
-            model = {
-              ...model,
-              ...modelNew,
-            };
+            modelNew.shape = lineShape;
           }
+          model = {
+            ...model,
+            ...modelNew,
+          };
 
           const result = edgesToG6([model], this.form, this.graph, {
             AlarmLevel: this.__getTopoAlarmLevel(),

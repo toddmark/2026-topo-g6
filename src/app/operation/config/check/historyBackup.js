@@ -79,7 +79,7 @@ export default {
       configBackupRecordService.deleteRecord(ids).then((res) => {
         if (res.status === 200) {
           this.$deleteInfo(res.data);
-          this.$refs.table.reloadData();
+          this.refresh();
         } else {
           this.$errorTip(`删除失败:${message}`);
         }

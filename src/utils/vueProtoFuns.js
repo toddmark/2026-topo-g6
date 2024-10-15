@@ -10,6 +10,8 @@ import moment from 'moment';
 import formDataService from "@/api/form/formDataService.js";
 import MessageBox from '@/components/packages/message-box/index.js';
 import factorJson from "@/app/monitor/moSetting/metrics/factor_1024.json"
+import trapOidJson from "@/app/monitor/trap/trapOidJson.json"
+import trapRecognizeService from '@/api/dev/trapRecognizeService.js'
 
 export default {
   $hiteConfirm(message, title, options) {
@@ -1022,4 +1024,45 @@ export default {
     }
     return enumValue
   },
+  getTrapRecognize() {
+    const dictionaryCache = this.$store.getters.dictionaryInfo
+    const portStatusOptions = dictionaryCache["port_status"].options
+    const adminStatusOptions = dictionaryCache["port_admin_status"].options
+    const config = {
+      pageNum: 1,
+      pageSize: 1000000,
+      filters: [],
+    }
+    let page = trapOidJson
+    return new Promise((resolve, reject) => {
+      trapRecognizeService.queryTrapRecognizeList(config).then(res => {
+        if(res.status == 200) {
+          const rows = res.data.rows
+          rows && rows.forEach(item => {
+            switch (item.eventProperty) {
+              case "ifIndex":
+                item.label = "端口"
+                break
+              case "ifOperStatus":
+                item.label = "运行状态",
+                item.valueEnum = portStatusOptions
+                break
+              case "ifLastChange":
+                item.label = "更新时间"
+                break
+              case "ifAdminStatus":
+                item.label = "管理状态"
+                item.valueEnum = adminStatusOptions
+                break    
+            }
+          })
+          page = page.concat(rows)
+          resolve(page)
+        } else {
+          reject(res.message)
+        }
+      })
+
+    })
+  }
 }
