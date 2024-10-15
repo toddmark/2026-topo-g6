@@ -356,6 +356,7 @@
 <script>
   import fileService from "@/api/file/fileService.js";
   import moTemplateService from "@/api/monitor/moTemplateService.js";
+  import resourceService from "@/api/cmdb/resourceService.js";
   import utils from '@/utils/utils.js'
   import AlarmLabel from '@/app/components/alarm/label';
   import FishboneChart from "@/app/monitor/alarm/detail/fishbone-chart.vue";
@@ -427,20 +428,37 @@
               if(findOid && findOid.eventProperty === "ifOperStatus") { // 运行状态需要翻译
                 const dictInfo = portStatusOptions.find(option => option.value === v)
                 if(dictInfo) {
-                  v += "(" +dictInfo.label + ")"
+                  v += "(" + dictInfo.label + ")"
                 }
-              }
-              if(findOid && findOid.eventProperty === "ifAdminStatus") { // 管理状态需要翻译
+              } else if(findOid && findOid.eventProperty === "ifAdminStatus") { // 管理状态需要翻译
                 const dictInfo = adminStatusOptions.find(option => option.value === v)
                 if(dictInfo) {
-                  v += "(" +dictInfo.label + ")"
+                  v += "(" + dictInfo.label + ")"
                 }
               }
-              this.variableList.push({
-                key: k,
-                value: v,
-                label: findOid? findOid.label: ''
-              })
+              if(findOid && findOid.eventProperty === "ifIndex") { // 端口索引需要显示描述
+                resourceService.getResourceById(this.form.resourceId, "ports").then(res => {
+                  if (res.status == 200) {
+                    if(res.data.ports && res.data.ports.length > 0) {
+                      const portInfo = res.data.ports.find(port => port.index == v)
+                      if(portInfo && portInfo.name != null && portInfo.name !== '') {
+                        v += "(" + portInfo.name + ")"
+                      }
+                    }
+                  }
+                  this.variableList.push({
+                    key: k,
+                    value: v,
+                    label: findOid? findOid.label: ''
+                  })
+                })
+              } else {
+                this.variableList.push({
+                  key: k,
+                  value: v,
+                  label: findOid? findOid.label: ''
+                })
+              }
             }
           })
         }
