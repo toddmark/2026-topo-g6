@@ -36,10 +36,11 @@ export default {
             name: "manageIp",
             label: "管理IP",
             type: "template",
-            width: 180
+            width: 150,
+            widthFixed: true,
           },
-          {name: "resourceClass", label: "资源类型", type: "meta", width: 180},
-          {name: "collectTime", label: "接收时间", type: Date, width: 180},
+          {name: "resourceClass", label: "资源类型", type: "meta", width: 120, widthFixed: true},
+          {name: "collectTime", label: "接收时间", type: Date, width: 180, widthFixed: true},
         ],
         operation: {
           width: 60,
