@@ -33,8 +33,8 @@ export const getEchartsOptions = ({ vm, data, resourceType, name }) => {
     xAxis: {
       type: "time",
       boundaryGap: false,
-      color: fontColor,
       axisLabel: {
+        color: fontColor,
         formatter: function (value) {
           const date = new Date(value);
           const year = date.getFullYear();
@@ -55,8 +55,8 @@ export const getEchartsOptions = ({ vm, data, resourceType, name }) => {
       nameTextStyle: {
         color: fontColor,
       },
-      color: fontColor,
       axisLabel: {
+        color: fontColor,
         formatter: `{value} ${unit}`, // 这里可以定义格式化
       },
     },
