@@ -23,7 +23,7 @@ export default {
     return {
       form: {
         // 86400000 = 24 * 60 * 60 * 1000
-        dateRange: [new Date(Date.now() - 86400000), new Date()],
+        dateRange: [new Date(Date.now() - 3600000), new Date()],
       },
       rules: {
         dateRange: [

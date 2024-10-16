@@ -38,7 +38,7 @@
 <script src="./index.js"></script>
 <style lang="scss" scoped>
 .line-chart-container {
-  height: 500px;
+  height: 250px;
 }
 ::v-deep {
   .hite-form .el-form-item {
