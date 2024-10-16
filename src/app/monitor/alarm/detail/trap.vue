@@ -99,7 +99,7 @@
               </hite-col>
             </hite-row>
             <hite-row>
-              <hite-col :span="12">
+              <hite-col :span="24">
                 <hite-form-item label="主题" prop="theme">
                   <hite-input
                     :value="form.alarmValue != null? form.alarmValue.label: ''"
