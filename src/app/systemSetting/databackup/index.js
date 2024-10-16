@@ -12,6 +12,7 @@ import {
 export default {
   name: 'databackup',
   created() {
+    this.queryLicense()
   },
   data() {
     return {
@@ -54,7 +55,6 @@ export default {
       },
       dialogRestoreVisible: false,
       restoreForm: {},
-      restoreFormLoading: false
     };
   },
   methods: {
@@ -63,6 +63,15 @@ export default {
         if (res.status == 200) {
           this.page = res.data.rows
           this.tableConfig.total = res.data.total;
+        } else {
+          this.$errorTip(res.message)
+        }
+      })
+    },
+    queryLicense() {
+      aboutService.queryLicense().then(res => {
+        if(res.status == 200){
+          this.restoreForm = res.data
         } else {
           this.$errorTip(res.message)
         }
@@ -165,15 +174,6 @@ export default {
     },
     restoreBackup() {
       this.dialogRestoreVisible = true
-      this.restoreFormLoading = true
-      aboutService.queryLicense().then(res => {
-        if(res.status == 200){
-          this.restoreForm = res.data
-          this.restoreFormLoading = false
-        } else {
-          this.$errorTip(res.message)
-        }
-      })
     },
     closeRestoreDialog() {
       this.dialogRestoreVisible = false

@@ -88,11 +88,11 @@
         <hite-button @click="confirmSetting">保存</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="还原提示" :visible.sync="dialogRestoreVisible" width="600px" @close="closeRestoreDialog">
+    <hite-dialog title="还原提示" :visible.sync="dialogRestoreVisible" width="530px" @close="closeRestoreDialog">
       <div class="dialog-wrapper restore-dialog-wrapper" v-loading="restoreFormLoading">
         <div class="content content-footer">
           <div class="content-left">
-            <div class="content-title">如果需要进行数据恢复，请联系技术人员进行实施！</div>
+            <div class="content-title">如果需要进行数据恢复，请联系技术人员进行操作指导！</div>
             <div class="content-row-wrapper">
               <template v-if="restoreForm.type === 'forever'">
                 <hite-row class="content-row" :gutter="32">
