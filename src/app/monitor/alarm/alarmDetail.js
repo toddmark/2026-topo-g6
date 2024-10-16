@@ -579,6 +579,12 @@ export default {
         this.setPerfKeywords();
       } else if (this.form.alarmType === "storm") {
         this.setStormKeyswords();
+      } else if (this.form.alarmType === "trap") {
+        this.setTrapKeywords();
+      } else if (this.form.alarmType === "syslog") {
+        this.setSyslogKeywords();
+      } else if (this.form.alarmType === "ip") {
+        this.setIpKeywords();
       }
 
       this.openHelpCenterDialog();
@@ -600,6 +606,27 @@ export default {
     },
     setStormKeyswords() {
       this.setKeywordInUserbar("广播风暴");
+      this.setSearchOnFirstTime(true);
+    },
+    setTrapKeywords() {
+      const form = this.$refs.detail.form;
+      const { alarmLabel } = form;
+      const keywords = ["trap", alarmLabel].join(" ");
+      this.setKeywordInUserbar(keywords);
+      this.setSearchOnFirstTime(true);
+    },
+    setSyslogKeywords() {
+      const form = this.$refs.detail.form;
+      const { alarmLabel } = form;
+      const keywords = ["syslog", alarmLabel].join(" ");
+      this.setKeywordInUserbar(keywords);
+      this.setSearchOnFirstTime(true);
+    },
+    setIpKeywords() {
+      const form = this.$refs.detail.form;
+      const { alarmLabel } = form;
+      const keywords = ["ip", alarmLabel].join(" ");
+      this.setKeywordInUserbar(keywords);
       this.setSearchOnFirstTime(true);
     },
     tinymceLoadFinish() {
