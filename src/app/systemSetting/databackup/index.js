@@ -1,0 +1,182 @@
+import backupService from "@/api/systemSetting/database/backupService.js";
+import aboutService from "@/api/systemSetting/about/aboutService.js";
+
+import {
+  getTaskDetailDefaultForm,
+  cycleOptions,
+  timePickerOptions,
+  daysOfWeekOptions,
+  daysOfMonthOptions,
+} from "./config/index.js";
+
+export default {
+  name: 'databackup',
+  created() {
+  },
+  data() {
+    return {
+      tableConfig: {
+        selectMode: "multi",
+        // refresh: {
+        //   topics: "log_change"
+        // },
+        columns: [{ name: "version", label: "版本号", width: 150, widthFixed: true },
+        { name: "time", label: "数据备份时间",type: Date, width: 180, widthFixed: true },
+        { name: "name", label: "文件存放路径", width: 120, sortable: false },
+        { name: "size", label: "占用空间", type: "template",  width: 200, widthFixed: true }],
+        operation:{
+          width: 90,
+          actions: [
+            {label: "还原", icon: "&#xe652;", act: this.restoreBackup},
+            {label: "删除", icon: "delete", act: this.delBackup}
+          ]
+        },
+        sort: { column: 'time', order: 'desc' },
+      },
+      page: [],
+      dialogSettingBackupVisible: false,
+      settingFormLoading: false,
+      settingForm: {
+        cycle: "day",
+        dayOfWeek: null,
+        dayOfMonth: null,
+        time: null,
+        enable: false
+      },
+      cycleOptions,
+      timePickerOptions,
+      daysOfWeekOptions,
+      daysOfMonthOptions,
+      settingRules: {
+        cycle: [{ required: true, message: "不能为空", trigger: "change" }],
+        time: [{ required: true, message: "不能为空", trigger: "change" }],
+        enable: [{ required: true, message: "不能为空", trigger: "change" }],
+      },
+      dialogRestoreVisible: false,
+      restoreForm: {},
+      restoreFormLoading: false
+    };
+  },
+  methods: {
+    loadPage(config) {
+      backupService.queryBackupList(config).then(res => {
+        if (res.status == 200) {
+          this.page = res.data.rows
+          this.tableConfig.total = res.data.total;
+        } else {
+          this.$errorTip(res.message)
+        }
+      })
+    },
+    showCycleDate() {
+      this.settingFormLoading = true
+      this.dialogSettingBackupVisible = true
+      backupService.getBackupSettings().then(res => {
+        if (res.status == 200) {
+          this.settingFormLoading = false
+          this.settingForm = res.data
+        } else {
+          this.$errorTip(res.message)
+        }
+      })
+    },
+    closeSettingDialog() {
+      this.dialogSettingBackupVisible = false
+      this.settingForm = {
+        cycle: "day",
+        dayOfWeek: null,
+        dayOfMonth: null,
+        time: null,
+        enable: false
+      }
+    },
+    confirmSetting() {
+      this.$refs.settingForm.validate(valid => {
+        if(valid) {
+          backupService.editBackupSettings(this.settingForm).then(res => {
+            if (res.status === 200) {
+              this.$message({
+                message: "保存成功",
+                type: 'success'
+              });
+              this.closeSettingDialog()
+            } else {
+              this.$errorTip("保存失败:" + res.message);
+            }
+          })
+        } else {
+          return false
+        }
+      })
+    },
+    cycleChange(val) {
+      this.settingForm.time = "";
+    },
+    batchDelBackup() {
+      let selection = this.$refs.table.getSelection();
+      if (selection.length == 0) {
+        this.$message({
+          message: '请至少选择一条记录，再批量删除',
+          type: 'warning'
+        });
+        return
+      }
+      this.$hiteConfirm('确认删除吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        const ids = selection.map(item => item.id);
+        backupService.deleteBackup(ids).then(res => {
+          if (res.status === 200) {
+            this.$deleteInfo(res.data);
+            this.$refs.table.reloadData();
+          } else {
+            this.$errorTip('删除失败:' + res.message);
+          }
+        })
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消操作'
+        })
+      })
+    },
+    delBackup(row) {
+      this.$hiteConfirm('确认删除吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        backupService.deleteBackup([row.id]).then(res => {
+          if(res.status === 200) {
+            this.$deleteInfo(res.data);
+            this.$refs.table.reloadData();
+          } else {
+            this.$errorTip("删除失败:" + res.message);
+          }
+        })
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消操作'
+        })
+      })
+    },
+    restoreBackup() {
+      this.dialogRestoreVisible = true
+      this.restoreFormLoading = true
+      aboutService.queryLicense().then(res => {
+        if(res.status == 200){
+          this.restoreForm = res.data
+          this.restoreFormLoading = false
+        } else {
+          this.$errorTip(res.message)
+        }
+      })
+    },
+    closeRestoreDialog() {
+      this.dialogRestoreVisible = false
+    }
+  },
+};
