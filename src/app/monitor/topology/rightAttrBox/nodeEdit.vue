@@ -90,7 +90,7 @@
             />
           </hite-form-item>
 
-          <hite-form-item :label="nodeLabelOptions[3].label" iStyle=".">
+          <hite-form-item :label="nodeLabelOptions[3].label" iStyle="." v-if="!__isMeta(form.resourceClass, 'database') && !__isMeta(form.resourceClass, 'middleware')">
             <hite-input
               :maxlength="50"
               @blur="updateNodeInfo"
