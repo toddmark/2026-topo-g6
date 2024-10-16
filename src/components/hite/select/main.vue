@@ -24,7 +24,31 @@ export default {
     collapseTags: {
       type: Boolean,
       default: false,
-    }, 
+    },
+    clearable: {
+      type: Boolean,
+      default: false,
+    },
+    filterable: {
+      type: Boolean,
+      default: false,
+    },
+    remote: {
+      type: Boolean,
+      default: false,
+    },
+    first: {
+      type: Boolean,
+      default: false,
+    },
+    disabled: {
+      type: Boolean,
+      default: false,
+    },
+    placeholder: {
+      type: String,
+      default: "",
+    },
     size: {
       type: String,
       default: "mini",
