@@ -18,9 +18,9 @@ export default {
     return {
       tableConfig: {
         selectMode: "multi",
-        // refresh: {
-        //   topics: "log_change"
-        // },
+        refresh: {
+          topics: "db_backup_record_change"
+        },
         columns: [{ name: "version", label: "版本号", width: 150, widthFixed: true },
         { name: "time", label: "数据备份时间",type: Date, width: 180, widthFixed: true },
         { name: "name", label: "文件存放路径", width: 120, sortable: false },
@@ -177,6 +177,29 @@ export default {
     },
     closeRestoreDialog() {
       this.dialogRestoreVisible = false
+    },
+    manualBackup() {
+      this.$hiteConfirm('确认要手动备份吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        backupService.manualBackup().then(res => {
+          if (res.status === 200) {
+            this.$message({
+              message: "备份成功",
+              type: 'success'
+            });
+          } else {
+            this.$errorTip("备份失败:" + res.message);
+          }
+        })
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消操作'
+        })
+      })
     }
   },
 };

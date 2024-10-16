@@ -37,10 +37,18 @@ const restoreBackup = (id) => {
   })
 }
 
+const manualBackup = () => {
+  return ssoRequest({
+    url: '/api/v1/database/backup/action/backup',
+    method: 'post'
+  })
+}
+
 export default {
   queryBackupList,
   deleteBackup,
   getBackupSettings,
   editBackupSettings,
-  restoreBackup
+  restoreBackup,
+  manualBackup
 }
