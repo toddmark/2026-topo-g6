@@ -23,6 +23,8 @@ import DetailSyslog from '@/app/monitor/alarm/detail/syslog.vue';
 import DetailTrap from '@/app/monitor/alarm/detail/trap.vue';
 import AlarmInput from '@/app/components/alarm/input';
 
+import { getKeywords } from "./utils/index";
+
 export default {
   name: 'alarmDetail',
   components: {
@@ -595,11 +597,9 @@ export default {
       const perfIndicatorLabels = this.perfIndicatorTags.map(
         (tag) => tag.label
       );
-      const keywords = Array.from(
-        new Set(
-          [detectorLabel, ...perfIndicatorLabels].filter((label) => label)
-        )
-      ).join(" ");
+      const keywords = getKeywords({
+        labels: [detectorLabel, ...perfIndicatorLabels],
+      });
 
       this.setKeywordInUserbar(keywords);
       this.setSearchOnFirstTime(true);
@@ -611,21 +611,23 @@ export default {
     setTrapKeywords() {
       const form = this.$refs.detail.form;
       const { alarmLabel } = form;
-      const keywords = ["trap", alarmLabel].join(" ");
+      const keywords = getKeywords({ labels: ["trap", alarmLabel] });
       this.setKeywordInUserbar(keywords);
       this.setSearchOnFirstTime(true);
     },
     setSyslogKeywords() {
       const form = this.$refs.detail.form;
       const { alarmLabel } = form;
-      const keywords = ["syslog", alarmLabel].join(" ");
+      const keywords = getKeywords({ labels: ["syslog", alarmLabel] });
       this.setKeywordInUserbar(keywords);
       this.setSearchOnFirstTime(true);
     },
     setIpKeywords() {
       const form = this.$refs.detail.form;
-      const { alarmLabel } = form;
-      const keywords = ["ip", alarmLabel].join(" ");
+      const { alarmLabel, detectorLabel } = form;
+      const keywords = getKeywords({
+        labels: ["ip", alarmLabel, detectorLabel],
+      });
       this.setKeywordInUserbar(keywords);
       this.setSearchOnFirstTime(true);
     },
