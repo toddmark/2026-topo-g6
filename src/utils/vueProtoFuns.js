@@ -537,7 +537,7 @@ export default {
       time2 = parseInt(new Date().getTime());
     }
     if(time2 <= time1) {
-      return "0秒"
+      return "1秒"
     }
     let now = Math.ceil((time2 - time1) / 1000); // 测试要求秒往上取整
     let d = 0;
