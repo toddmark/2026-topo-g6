@@ -55,6 +55,17 @@
   border: 1px solid var(--dashboard-widget-item-border);
   border-radius: 8px 8px 0 0;
   position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    -webkit-transform: translateY(-50%);
+    transform: translateY(-50%);
+    width: 2px;
+    height: 15px;
+    background: #1890FF;
+  }
   .title {
     font-size: 14px;
     font-weight: 600;
