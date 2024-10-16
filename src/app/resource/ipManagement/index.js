@@ -27,7 +27,10 @@ export default {
           },
           {
             name: "ip",
-            label: "IP地址", width: 150, type:"IP", widthFixed: true
+            label: "IP地址",
+            width: 150,
+            type: "IP",
+            widthFixed: true,
             type: "router",
             dataType: "IP",
             router: {
@@ -141,7 +144,11 @@ export default {
     queryHistoryList(config) {
       console.log("queryHistoryList");
       const model = JSON.parse(JSON.stringify(config));
-      model.filters = this.__andFilter( model.filters, {column: "ip", comparison: "EQ", params: this.ipHistoryDialog.form.ip});
+      model.filters = this.__andFilter(model.filters, {
+        column: "ip",
+        comparison: "EQ",
+        params: this.ipHistoryDialog.form.ip,
+      });
 
       this.ipHistoryDialog.loading = true;
 
