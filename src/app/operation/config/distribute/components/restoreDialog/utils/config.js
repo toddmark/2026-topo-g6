@@ -46,8 +46,7 @@ export const getSelectResourceTableConfig = (params = {}) => {
       },
       {
         name: "ip",
-        label: "管理IP",
-        width: 130,
+        label: "管理IP",type: "IP", width: 150, widthFixed: true,
       },
       {
         name: "metaClass",
@@ -121,8 +120,7 @@ export const getUploadFileTableConfig = (params = {}) => {
       },
       {
         name: "ip",
-        label: "管理IP",
-        width: 130,
+        label: "管理IP",type: "IP", width: 150, widthFixed: true,
       },
       {
         name: "metaClass",
@@ -205,8 +203,7 @@ export const getExecRestoreTableConfig = (params = {}) => {
       },
       {
         name: "ip",
-        label: "管理IP",
-        width: 130,
+        label: "管理IP",type: "IP", width: 150, widthFixed: true,
       },
       {
         name: "metaClass",
@@ -251,8 +248,7 @@ export const getRestoreResultTableConfig = (params = {}) => {
       },
       {
         name: "ip",
-        label: "管理IP",
-        width: 130,
+        label: "管理IP",type: "IP", width: 150, widthFixed: true,
       },
       {
         name: "metaClass",

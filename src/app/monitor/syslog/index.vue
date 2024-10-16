@@ -83,8 +83,7 @@ export default {
           {
             name: "manageIp",
             label: "管理IP",
-            type: "template",
-            width: 120,
+            type: "template", width: 150, dataType:"IP", widthFixed: true,
             hidden: () => {
               return !this.config.resourceClass
             }

@@ -283,7 +283,7 @@
         ipTableConfig: {
           selectMode: false,
           columns: [
-            { name: "ip", label: "IP地址", sortable: false },
+            { name: "ip", label: "IP地址", sortable: false ,  width: 150, type:"IP", widthFixed: true},
             { name: "mac", label: "MAC地址", sortable: false },
             { name: "linkIp", label: "接入设备", sortable: false },
             { name: "linkPort", label: "接入端口", sortable: false }

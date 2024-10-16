@@ -13,9 +13,7 @@ export const getResourceTableConfig = ({ vm }) => {
       },
       {
         name: "resourceIp",
-        label: "管理IP",
-        width: 140,
-        widthFixed: true,
+        label: "管理IP", width: 150, type:"IP", widthFixed: true
       },
       {
         name: "portLabel",

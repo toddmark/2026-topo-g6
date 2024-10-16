@@ -24,7 +24,7 @@ export default {
         selectMode: "multi",
         columns: [{name: "label", label: "资源名称", sortable: false, width: 200},
           {name: "metaClass", label: "资源类型", sortable: false, width: 100, type: "meta"},
-          {name: "ip", label: "IP地址", sortable: false, width: 100, type: "IP"},
+          {name: "ip", label: "IP地址",  width: 150, type:"IP", widthFixed: true},
           {name: "crdt", label: "访问凭据", sortable: false, type: "template", width: 280, widthFixed: false, search: false}],
         sort: {column: 'updatedTime', order: 'desc'},
         operation: {
@@ -67,7 +67,7 @@ export default {
         selectMode: false,
         columns: [{name: "label", label: "资源名称", sortable: false, width: 200},
           {name: "metaClass", label: "资源类型", sortable: false, width: 100, type: "meta"},
-          {name: "ip", label: "IP地址", sortable: false, width: 100, type: "IP"},
+          {name: "ip", label: "IP地址", width: 150, type:"IP", widthFixed: true},
           {name: "crdt", label: "访问凭据", sortable: false, type: "template", width: 280, widthFixed: false}],
         sort: {column: 'updatedTime', order: 'desc'},
         operation: {
