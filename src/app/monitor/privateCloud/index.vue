@@ -35,16 +35,24 @@
             >分
           </h4>
         </div>
+
+        <hite-row class="chart-row" v-if="chartsConfig.length > 0">
+          <hite-col
+            v-for="config in chartsConfig"
+            :key="config.resourceType + config.name"
+            :span="12"
+          >
+            <div class="line-chart-wrapper">
+              <LineChart
+                :resourceType="config.resourceType"
+                :name="config.name"
+                :title="config.title"
+              />
+            </div>
+          </hite-col>
+        </hite-row>
       </div>
     </div>
-    <LineChartDialog
-      v-if="lineChartDialogConfig.visible"
-      v-model="lineChartDialogConfig.visible"
-      :resourceType="lineChartDialogConfig.resourceType"
-      :name="lineChartDialogConfig.name"
-      :title="lineChartDialogConfig.title"
-      @close="closeLineChartDialog"
-    />
   </div>
 </template>
 
@@ -52,6 +60,11 @@
 
 <style lang="scss">
 .privateCloud-container {
+  .main-wrapper {
+    display: block;
+    overflow: auto;
+    padding-bottom: 8px;
+  }
   .main-content {
     .static-table-container {
       height: fit-content;
@@ -89,5 +102,12 @@
       line-height: 35px;
     }
   }
+}
+.line-chart-wrapper {
+  padding-top: 8px;
+  padding-right: 5px;
+}
+.chart-row {
+  margin-right: -5px;
 }
 </style>

@@ -1,20 +1,11 @@
 import * as echarts from "echarts";
-import onThemeChanged from "@/app/home/mixins/onThemeChanged.js";
+import ResizeObserverUtil from "@/utils/resizeObserverUtil.js";
 import { queryChart } from "./utils/request";
 import { getEchartsOptions } from "./utils/index";
 
 export default {
-  name: "LineChartDialog",
-  mixins: [onThemeChanged],
+  name: "LineChart",
   props: {
-    value: {
-      type: Boolean,
-      default: false,
-    },
-    title: {
-      type: String,
-      default: "",
-    },
     resourceType: {
       type: String,
       default: "",
@@ -23,11 +14,13 @@ export default {
       type: String,
       default: "",
     },
+    title: {
+      type: String,
+      default: "",
+    },
   },
   data() {
     return {
-      dialogLoading: false,
-      data: [],
       form: {
         // 86400000 = 24 * 60 * 60 * 1000
         dateRange: [new Date(Date.now() - 86400000), new Date()],
@@ -62,23 +55,38 @@ export default {
           }
         },
       },
+      observerUtil: new ResizeObserverUtil(),
     };
   },
   mounted() {
     this.$nextTick(() => {
-      this.initChart();
-      this.queryChart();
+      this.refresh();
+
+      this.observerUtil.addResizeListener({
+        dom: this.$refs.chart,
+        handler: () => this.myChart?.resize(),
+      });
+
+      window.addEventListener("themeChange", this.refresh);
     });
   },
   beforeDestroy() {
     this.disposeChart();
+    this.observerUtil.removeResizeListener();
+    window.removeEventListener("themeChange", this.refresh);
   },
   methods: {
+    refresh() {
+      this.disposeChart();
+      this.initChart();
+      this.queryChart();
+    },
     initChart() {
       this.myChart = echarts.init(this.$refs.chart, "hiteTheme");
     },
     disposeChart() {
       if (this.myChart) {
+        this.myChart.clear();
         this.myChart.dispose();
         this.myChart = null;
       }
@@ -116,78 +124,6 @@ export default {
       }
 
       this.dialogLoading = false;
-    },
-    close() {
-      this.$emit("close");
-    },
-    disabledDate(time) {
-      // 禁用当前日期之后的日期
-      return time.getTime() > Date.now().getTime();
-    },
-    disabledTime(date, type) {
-      const currentDate = new Date();
-      if (date.getTime() < currentDate.getTime()) {
-        return {
-          disabledHours: () => [],
-          disabledMinutes: () => [],
-          disabledSeconds: () => [],
-        };
-      }
-
-      if (type === "start") {
-        return {
-          disabledHours: this.getDisabledHours,
-          disabledMinutes: this.getDisabledMinutes,
-          disabledSeconds: this.getDisabledSeconds,
-        };
-      }
-
-      if (type === "end") {
-        const selectedStart = this.selectedDateRange[0];
-        // 如果选择的结束时间比开始时间早，则不禁用
-        if (selectedStart && date.getTime() > selectedStart.getTime()) {
-          return {
-            disabledHours: () => [],
-            disabledMinutes: () => [],
-            disabledSeconds: () => [],
-          };
-        }
-        return {
-          disabledHours: this.getDisabledHours,
-          disabledMinutes: this.getDisabledMinutes,
-          disabledSeconds: this.getDisabledSeconds,
-        };
-      }
-    },
-    getDisabledHours() {
-      const currentHour = Date.now().getHours();
-      return this.range(currentHour + 1, 23);
-    },
-    getDisabledMinutes(selectedHour) {
-      const currentHour = Date.now().getHours();
-      const currentMinute = Date.now().getMinutes();
-
-      if (selectedHour === currentHour) {
-        return this.range(currentMinute + 1, 59);
-      }
-      return [];
-    },
-    getDisabledSeconds(selectedHour, selectedMinute) {
-      const currentHour = Date.now().getHours();
-      const currentMinute = Date.now().getMinutes();
-      const currentSecond = Date.now().getSeconds();
-
-      if (selectedHour === currentHour && selectedMinute === currentMinute) {
-        return this.range(currentSecond + 1, 59);
-      }
-      return [];
-    },
-    range(start, end) {
-      const result = [];
-      for (let i = start; i <= end; i++) {
-        result.push(i);
-      }
-      return result;
     },
   },
 };

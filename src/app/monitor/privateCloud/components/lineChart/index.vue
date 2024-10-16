@@ -1,17 +1,13 @@
 <template>
-  <hite-dialog
-    class="common-dialog line-chart-dialog"
-    :title="title"
-    :visible="value"
-    width="70%"
-    top="10vh"
-    @close="close"
-  >
-    <div class="dialog-wrapper" v-loading="dialogLoading">
-      <hite-form ref="form" :model="form" label-width="120px" :rules="rules">
+  <div>
+    <div class="line-chart-header">
+      <div class="title">{{ title }}</div>
+    </div>
+    <div class="line-chart-body">
+      <hite-form ref="form" :model="form" label-width="110px" :rules="rules">
         <hite-row>
           <hite-col :span="16">
-            <hite-form-item label="时间范围" prop="dateRange">
+            <hite-form-item label="自定义时间段" prop="dateRange">
               <el-date-picker
                 v-model="form.dateRange"
                 type="datetimerange"
@@ -37,22 +33,10 @@
         <div ref="chart" style="width: 100%; height: 100%"></div>
       </div>
     </div>
-    <div
-      slot="footer"
-      class="dialog-footer"
-      v-loading="dialogLoading"
-      element-loading-text=" "
-      element-loading-spinner=" "
-    >
-      <hite-button @click="close">关闭</hite-button>
-    </div>
-  </hite-dialog>
+  </div>
 </template>
 <script src="./index.js"></script>
 <style lang="scss" scoped>
-.dialog-wrapper {
-  padding: 16px 16px 11px;
-}
 .line-chart-container {
   height: 500px;
 }
@@ -60,5 +44,31 @@
   .hite-form .el-form-item {
     padding-right: 8px !important;
   }
+}
+.line-chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 36px;
+  padding: 0 18px 0 16px;
+  background: var(--dashboard-widget-item-header-bg);
+  border: 1px solid var(--dashboard-widget-item-border);
+  border-radius: 8px 8px 0 0;
+  position: relative;
+  .title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--basic-font-color);
+  }
+}
+.line-chart-body {
+  background: var(--basic-bg-color);
+  border: 1px solid var(--dashboard-widget-item-border);
+  border-radius: 0 0 8px 8px;
+  border-top: 0;
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  padding-top: 8px;
 }
 </style>
