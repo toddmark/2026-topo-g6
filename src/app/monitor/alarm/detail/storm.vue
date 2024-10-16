@@ -422,7 +422,7 @@ export default {
             width: 120,
             sortable: false,
           },
-          { name: "ip", label: "管理IP", width: 160, widthFixed: true, sortable: false },
+          { name: "ip", label: "管理IP",  width: 150, type:"IP", widthFixed: true, sortable: false },
           { name: "portName", label: "端口名称", width: 120, sortable: false },
           { name: "indicator", label: "指标名称", width: 120, sortable: false },
           {

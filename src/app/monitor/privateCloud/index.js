@@ -1,10 +1,10 @@
 import cloudService from "@/api/monitor/cloudService.js";
-import LineChartDialog from "./components/lineChartDialog/index.vue";
-import { getLineChartDialogConfig } from "./utils/config";
+import LineChart from "./components/lineChart/index.vue";
+import { getChartsConfig } from "./utils/config";
 
 export default {
   name: "privateCloud",
-  components: { LineChartDialog },
+  components: { LineChart },
   computed: {},
   data() {
     return {
@@ -54,7 +54,7 @@ export default {
       },
       page: [],
       score: "--",
-      lineChartDialogConfig: getLineChartDialogConfig(),
+      chartsConfig: getChartsConfig(),
     };
   },
   created() {
@@ -125,17 +125,6 @@ export default {
           this.$errorTip(res.message);
         }
       });
-    },
-    openLineChartDialog({ row, column }) {
-      const { resourceType } = row;
-
-      this.lineChartDialogConfig.visible = true;
-      this.lineChartDialogConfig.resourceType = resourceType;
-      this.lineChartDialogConfig.name = column.name;
-      this.lineChartDialogConfig.title = `${column.label}（${resourceType}）`;
-    },
-    closeLineChartDialog() {
-      this.lineChartDialogConfig = getLineChartDialogConfig();
     },
   },
 };

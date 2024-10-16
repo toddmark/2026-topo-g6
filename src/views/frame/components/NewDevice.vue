@@ -58,9 +58,7 @@ export default {
           },
           {
             name: "ip",
-            label: "IP地址",
-            width: 150,
-            type: "IP",
+            label: "IP地址", width: 150, type:"IP", widthFixed: true
           },
           {
             name: "discoveryTime",

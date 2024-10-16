@@ -21,8 +21,7 @@ export const getIndexTableConfig = (params = {}) => {
       },
       {
         name: "ip",
-        label: "管理IP",
-        width: 130,
+        label: "管理IP",type: "IP", width: 150, widthFixed: true,
       },
       {
         name: "metaClass",

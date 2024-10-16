@@ -17,9 +17,7 @@ export const getTableConfig = (params = {}) => {
     columns: [
       {
         name: "ip",
-        label: "IP地址",
-        type: "IP",
-        width: 150,
+        label: "IP地址",type: "template", width: 150, dataType:"IP", widthFixed: true,
       },
       {
         name: "ipStatus",

@@ -65,8 +65,7 @@ export default {
           },
           {
             name: "ip",
-            label: "管理IP",
-            width: 120,
+            label: "管理IP",type: "IP", width: 150, widthFixed: true,
           },
           {
             name: "metaClass",

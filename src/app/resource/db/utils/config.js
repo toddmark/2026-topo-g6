@@ -26,7 +26,7 @@ export const getImportDialogConfig = () => {
           label: "发行版本",
           width: 100,
         },
-        { name: "ip", label: "管理IP", width: 100 },
+        { name: "ip", label: "管理IP", type: "IP", width: 150, widthFixed: true,},
         {
           name: "servicePort",
           label: "服务端口",

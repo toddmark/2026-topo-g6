@@ -25,7 +25,7 @@ export default {
             name: "ip",
             label: "IP地址",
             type: "router",
-            dataType: "IP",
+            dataType: "IP", width: 150, widthFixed: true,
             router: {
               name: "ipManagementDetail",
               params: "ip",

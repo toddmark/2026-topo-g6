@@ -12,7 +12,15 @@ export const getEchartsOptions = ({ vm, data, resourceType, name }) => {
     return [item.time, value];
   });
 
+  const fontColor = vm.$$theme == "dark" ? "#FFFFFF" : "#262626";
+
   return {
+    grid: {
+      top: 8,
+      left: 20,
+      right: 20,
+      containLabel: true,
+    },
     tooltip: {
       trigger: "axis", // 鼠标悬停触发的类型，这里使用坐标轴触发
       formatter: function (params) {
@@ -25,8 +33,8 @@ export const getEchartsOptions = ({ vm, data, resourceType, name }) => {
     xAxis: {
       type: "time",
       boundaryGap: false,
-      color: vm.$$theme == "dark" ? "#FFFFFF" : "#262626",
       axisLabel: {
+        color: fontColor,
         formatter: function (value) {
           const date = new Date(value);
           const year = date.getFullYear();
@@ -35,22 +43,22 @@ export const getEchartsOptions = ({ vm, data, resourceType, name }) => {
           const hours = date.getHours().toString().padStart(2, "0");
           const minutes = date.getMinutes().toString().padStart(2, "0");
           const seconds = date.getSeconds().toString().padStart(2, "0");
-          return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+          return `${month}-${day} ${hours}:${minutes}`;
         },
       },
     },
     yAxis: {
       type: "value",
-      name: `单位：${unit}`, // 设置纵坐标的单位
-      nameLocation: "end", // 设置单位显示在纵坐标的上方
-      nameGap: 10, // 单位与坐标轴的距离
+      // name: `单位：${unit}`, // 设置纵坐标的单位
+      // nameLocation: "end", // 设置单位显示在纵坐标的上方
+      // nameGap: 10, // 单位与坐标轴的距离
       nameTextStyle: {
-        color: vm.$$theme == "dark" ? "#FFFFFF" : "#262626",
+        color: fontColor,
       },
-      color: vm.$$theme == "dark" ? "#FFFFFF" : "#262626",
-      // axisLabel: {
-      //   formatter: `{value} ${unit}`, // 这里可以定义格式化
-      // },
+      axisLabel: {
+        color: fontColor,
+        formatter: `{value} ${unit}`, // 这里可以定义格式化
+      },
     },
     series: [
       {

@@ -54,9 +54,7 @@ export default {
         columns: [
           {
             name: "ip",
-            label: "IP地址",
-            width: 140,
-            widthFixed: true,
+            label: "IP地址", width: 150, type:"IP", widthFixed: true
           },
           {
             name: "mac",

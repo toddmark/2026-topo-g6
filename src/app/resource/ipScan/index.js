@@ -114,10 +114,7 @@ export default {
             name: "ip",
             parameters: {},
             search: true,
-            sortable: true,
-            type: "ip",
-            width: 100,
-            widthFixed: false,
+            sortable: true,type: "IP", width: 150, widthFixed: true,
           },
           {
             description: "",

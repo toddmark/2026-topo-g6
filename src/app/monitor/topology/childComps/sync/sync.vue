@@ -68,7 +68,7 @@ export default {
         columns: [
           { name: "label", label: "资源名称", width: 120 },
           { name: "metaClass", label: "资源类型", type: "meta", width: 80 },
-          { name: "ip", label: "IP地址", type: "ip", width: 100 },
+          { name: "ip", label: "IP地址",  width: 150, type:"IP", widthFixed: true},
           { name: "description", label: "描述", width: 120 },
         ],
         sort: { column: "updateTime", order: "desc" },
@@ -81,7 +81,7 @@ export default {
         columns: [
           { name: "label", label: "资源名称", width: 120 },
           { name: "metaClass", label: "资源类型", type: "meta", width: 80 },
-          { name: "ip", label: "IP地址", type: "ip", width: 100 },
+          { name: "ip", label: "IP地址",  width: 150, type:"IP", widthFixed: true},
           { name: "description", label: "描述", width: 120 },
         ],
         sort: { column: "updateTime", order: "desc" },

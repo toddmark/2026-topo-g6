@@ -31,7 +31,8 @@
             <hite-row>
               <hite-col :span="12">
                 <hite-form-item label="资源名称" prop="resourceId">
-                  <hite-input v-model="form.resourceLabel" :readonly="true" :class="{'router-input': form.resourceLabel}" @click.native="toPerformanceDetail"></hite-input>
+                  <hite-input v-model="form.resourceLabel" :readonly="true" :class="{'router-input': form.resourceLabel}" @click.native="toPerformanceDetail" v-if="!__isMeta(form.resourceClass, 'database') && !__isMeta(form.resourceClass, 'middleware')"></hite-input>
+                  <hite-input v-model="form.resourceLabel" :readonly="true" v-else></hite-input>
                 </hite-form-item>
               </hite-col>
               <hite-col :span="12">
@@ -98,7 +99,7 @@
               </hite-col>
             </hite-row>
             <hite-row>
-              <hite-col :span="12">
+              <hite-col :span="24">
                 <hite-form-item label="主题" prop="theme">
                   <hite-input
                     :value="form.alarmValue != null? form.alarmValue.label: ''"
