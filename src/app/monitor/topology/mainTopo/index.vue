@@ -1465,13 +1465,17 @@ export default {
         if (!model.id.includes("temp")) {
           this.deleteLineIds.push(model.id);
         }
-        this.graph.removeItem(item);
+        // this.graph.removeItem(item);
       });
 
       // !先删除线，再删除点
       needToDelete.forEach((item) => {
         this.graph.removeItem(item);
       });
+      // 所有线再移除一遍，防止出现NMS2-5168的问题
+      this.deleteLineIds.forEach(lineId => {
+        this.graph.removeItem(lineId);
+      })
 
       combos.forEach((item) => {
         const model = item.getModel();
@@ -1486,7 +1490,7 @@ export default {
       if (isDelete) {
         this.unSaveChange = true;
         this.$message.success("删除成功,请点击【保存】!");
-        this.aftercreateedge();
+        // this.aftercreateedge();
       }
     },
 
