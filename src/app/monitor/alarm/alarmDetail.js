@@ -610,7 +610,13 @@ export default {
     },
     setTrapKeywords() {
       const form = this.$refs.detail.form;
-      const { alarmLabel } = form;
+      const { alarmValue } = form;
+      let alarmLabel = "";
+
+      if (alarmValue) {
+        alarmLabel = this.__translateByEnum("generic_trap", alarmValue.type);
+      }
+
       const keywords = getKeywords({ labels: ["trap", alarmLabel] });
       this.setKeywordInUserbar(keywords);
       this.setSearchOnFirstTime(true);
@@ -624,9 +630,9 @@ export default {
     },
     setIpKeywords() {
       const form = this.$refs.detail.form;
-      const { alarmLabel, detectorLabel } = form;
+      const { resourceIp, detectorLabel } = form;
       const keywords = getKeywords({
-        labels: ["ip", alarmLabel, detectorLabel],
+        labels: [resourceIp, detectorLabel],
       });
       this.setKeywordInUserbar(keywords);
       this.setSearchOnFirstTime(true);
