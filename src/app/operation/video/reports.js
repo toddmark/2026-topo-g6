@@ -28,6 +28,8 @@ export default {
               { value: 1, label: "成功" },
               { value: 2, label: "失败" },
             ],
+            width: 100,
+            widthFixed: true,
           },
         ],
         operation: {

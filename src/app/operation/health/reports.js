@@ -13,12 +13,14 @@ export default {
           {name: "healthRuleLabel", label: "健康规则",type: "template", router: {name: "healthRuleView", params: "healthRuleId"}, search: false,sortable: false},
           {name: "score", label: "健康度", search: false},
           {name: "duration", label: "耗时(秒)", search: false},
-          {name: "reportTime", label: "生成时间", type: Date},
+          {name: "reportTime", label: "生成时间", type: Date, width: 180, widthFixed: true},
           {
             name: "status",
             label: "执行结果",
             type: "template",
-            options: [{value: '0', label: '失败'}, {value: '1', label: '成功'}, {value: '2', label: '执行中'}]
+            options: [{value: '0', label: '失败'}, {value: '1', label: '成功'}, {value: '2', label: '执行中'}],
+            width: 100,
+            widthFixed: true,
           },
         ],
         operation: {

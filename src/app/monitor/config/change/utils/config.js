@@ -4,7 +4,7 @@ export const getManagementTableConfig = (params = {}) => {
   return {
     selectMode: "multi",
     refresh: {
-      topics: "config_update_log_change"
+      topics: "config_update_log_change",
     },
     columns: [
       {
@@ -16,7 +16,10 @@ export const getManagementTableConfig = (params = {}) => {
       },
       {
         name: "ip",
-        label: "管理IP", width: 150, type:"IP", widthFixed: true
+        label: "管理IP",
+        width: 150,
+        type: "IP",
+        widthFixed: true,
       },
       {
         name: "recordLabel",
@@ -28,7 +31,13 @@ export const getManagementTableConfig = (params = {}) => {
         label: "比对配置名称",
         width: 250,
       },
-      { name: "updatedTime", type: "Date", width: 170, label: "变更监测时间" },
+      {
+        name: "updatedTime",
+        type: "Date",
+        width: 170,
+        label: "变更监测时间",
+        widthFixed: true,
+      },
     ],
     operation: {
       width: 120,

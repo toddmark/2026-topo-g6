@@ -99,8 +99,9 @@ export default {
           {
             name: "resourceClass",
             label: "资源类型",
-            width: 100,
             type: "meta",
+            width: 150,
+            widthFixed: true,
           },
           {
             name: "collectTime",
@@ -115,6 +116,7 @@ export default {
             width: 100,
             type: "enum",
             options: syslogType.map((item, index) => ({ value: index, label: item })),
+            widthFixed: true,
           },
           {
             name: "level",
@@ -122,6 +124,7 @@ export default {
             width: 100,
             type: "enum",
             options: syslogLevel.map((item, index) => ({ value: index, label: item })),
+            widthFixed: true,
           },
         ],
         operation: {

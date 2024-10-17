@@ -21,7 +21,7 @@ export default {
         },
         columns: [{ name: "name", label: "程序标识", width: 100 },
         { name: "label", label: "程序名称", width: 120, type: "router", router: { name: "programDetail", params: "id" } },
-        { name: "type", label: "语言", type: "enum", enum: "monitor_program_type", width: 100 },
+        { name: "type", label: "语言", type: "enum", enum: "monitor_program_type", width: 100, widthFixed: true },
         { name: "description", label: "描述", width: 150, sortable: false },
         { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
         { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true },],

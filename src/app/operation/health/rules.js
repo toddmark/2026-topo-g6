@@ -17,9 +17,11 @@ export default {
             name: "status",
             label: "执行状态",
             type: "template",
-            options:[{ value: '0', label: '执行失败' }, {value:'1', label: '未执行' }, { value: '2', label: '进行中' }]
+            options:[{ value: '0', label: '执行失败' }, {value:'1', label: '未执行' }, { value: '2', label: '进行中' }],
+            width: 120,
+            widthFixed: true,
           },
-          {name: "flag", label: "标记", type: "enum", enum: "system_flag"},
+          {name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true},
           {name: "description", label: "描述"}
         ],
         operation: {

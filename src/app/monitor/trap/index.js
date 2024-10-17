@@ -58,9 +58,10 @@ export default {
           {
             name: "ip",
             label: "IP",
-            width: 180,
+            width: 150,
+            widthFixed: true,
           },
-          {name: "collectTime", label: "接收时间", type: Date, width: 180},
+          {name: "collectTime", label: "接收时间", type: Date, width: 180, widthFixed: true},
         ],
         operation: {
           width: 60,

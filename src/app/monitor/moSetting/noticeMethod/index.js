@@ -34,8 +34,9 @@ export default {
             label: "标记",
             type: "enum",
             enum: "system_flag",
-            width: 120,
             sortable: false,
+            width: 80,
+            widthFixed: true,
           },
           {
             name: "enable",
@@ -52,6 +53,7 @@ export default {
               },
             ],
             width: 120,
+            widthFixed: true,
           },
         ],
         operation: {

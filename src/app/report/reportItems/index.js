@@ -44,18 +44,18 @@ export default {
         },
         columns:[
           { name: "reportName", label: "报表名称", width:120, type:"template"},
-          { name: "category", label: "报表类型", type:"enum", enum: "report_category", width:100, hidden: () => {
+          { name: "category", label: "报表类型", type:"enum", enum: "report_category", width:100, widthFixed: true, hidden: () => {
             return this.currLevel == 2 || this.currLevel == 3
           }},
           { name: "reportRuleName", label: "规则名称", width:120, search: false, hidden: () => {
             return this.currLevel == 3
           }},
-          { name: "createdTime", label: "执行时间", type: Date, width:150},
-          { name: "endTime", label: "结束时间", type: Date, width:150},
-          { name: "duration", label: "总耗时(秒)", width:100},
-          { name: "status", label: "执行状态", type:"template", enum: "report_exec_status", width:100},
-          { name: "mode", label: "执行方式", type:"enum", enum: "report_exec_mode", width:100},
-          { name: "operator", label: "执行人", width:100}],
+          { name: "createdTime", label: "执行时间", type: Date, width: 180, widthFixed: true},
+          { name: "endTime", label: "结束时间", type: Date, width: 180, widthFixed: true},
+          { name: "duration", label: "总耗时(秒)", width:110, widthFixed: true},
+          { name: "status", label: "执行状态", type:"template", enum: "report_exec_status", width:100, widthFixed: true},
+          { name: "mode", label: "执行方式", type:"enum", enum: "report_exec_mode", width:100, widthFixed: true},
+          { name: "operator", label: "执行人", width:100, widthFixed: true}],
         operation:{
           actions: [
             {name: "downloadWord", label: "下载Word",  permission: "report:record:download", icon: "&#xe6a9;", act: this.downloadWord, hide: true, validate:(row, index)=>{

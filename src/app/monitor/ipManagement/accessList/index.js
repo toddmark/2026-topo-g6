@@ -53,7 +53,7 @@ export default {
           {
             name: "ip",
             label: "IP地址",
-            width: 200,
+            width: 160,
             widthFixed: true,
             // type: "IP",
             // router: {
@@ -65,7 +65,7 @@ export default {
           {
             name: "mac",
             label: "MAC地址",
-            width: 270,
+            width: 140,
             widthFixed: true,
           },
           {
@@ -91,7 +91,7 @@ export default {
           {
             name: "linkPort",
             label: "接入端口",
-            width: 298,
+            width: 260,
             sortable: false,
           },
           {
@@ -105,7 +105,7 @@ export default {
             label: "Ping状态",
             type: "template",
             enum: "ip_monitor_status",
-            width: 120,
+            width: 100,
             widthFixed: true,
             search: false,
           },
