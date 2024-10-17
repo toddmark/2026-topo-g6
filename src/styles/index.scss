@@ -870,6 +870,13 @@ aside {
           }
         }
 
+        &.is-disabled {
+          .el-checkbox__inner {
+            background: var(--headerCellClassName-checkbox__inner-bg);
+            border: 1px solid var(--basic-border-color);
+          }
+        }
+
         &.is-indeterminate {
           .el-checkbox__inner {
             background: var(--headerCellClassName-is-checked-checkbox__inner-bg);
