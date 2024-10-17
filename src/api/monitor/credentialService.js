@@ -101,7 +101,8 @@ const setResourceCredential = (resourceId, credentials) => {
         credentialId: credentials[credential].id,
         credential: credentials[credential].name,
         protocol: credentials[credential].protocol,
-        resourceId: Number(resourceId)
+        status: credentials[credential].status,
+        resourceId: Number(resourceId),
       };
     }
   }
