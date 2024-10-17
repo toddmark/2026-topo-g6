@@ -10,7 +10,7 @@
           >
           <template #headers>
             <hite-button @click="showCycleDate">设置</hite-button>
-            <hite-button @click="manualBackup">手动备份</hite-button>
+            <hite-button @click="manualBackup" :loading="manualBackupLoading">手动备份</hite-button>
             <hite-button @click="batchDelBackup">删除</hite-button>
           </template>
           <template v-slot:row="data">

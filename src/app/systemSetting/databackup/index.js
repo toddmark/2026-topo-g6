@@ -55,6 +55,7 @@ export default {
       },
       dialogRestoreVisible: false,
       restoreForm: {},
+      manualBackupLoading: false
     };
   },
   methods: {
@@ -184,6 +185,7 @@ export default {
         cancelButtonText: '取消',
         type: 'warning'
       }).then(() => {
+        this.manualBackupLoading = true
         backupService.manualBackup().then(res => {
           if (res.status === 200) {
             this.$message({
@@ -193,6 +195,8 @@ export default {
           } else {
             this.$errorTip("备份失败:" + res.message);
           }
+        }).finally(() => {
+          this.manualBackupLoading = false
         })
       }).catch(() => {
         this.$message({
