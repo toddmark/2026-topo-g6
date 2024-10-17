@@ -153,6 +153,7 @@
       :id="downLinkConfig.id"
       :model="downLinkConfig.model"
       :topoConfig="config"
+      @refreshTopo="refreshTopo"
       @close="handleDownLinkDialogClose"
     ></DownLinkDialog>
     <DeviceControlVue ref="deviceControl" />
@@ -1374,6 +1375,10 @@ export default {
           this.$errorTip(res.message);
         }
       });
+    },
+
+    refreshTopo() {
+      this.getTopologyData(this.currentTopoId)
     },
 
     addEdge(value) {
