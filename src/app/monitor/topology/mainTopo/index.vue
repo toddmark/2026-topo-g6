@@ -23,6 +23,7 @@
       :visible.sync="isEdit"
       :step-length="50"
       :isHotKey="false"
+      class="no-ruler"
     >
       <div
         class="topo-graph"
@@ -2274,6 +2275,15 @@ export default {
     bottom: 0;
     left: 0;
     z-index: 999;
+  }
+  ::v-deep .no-ruler {
+    .vue-ruler-ref-dot-h, .vue-ruler-ref-dot-v {
+      display: none;
+    }
+    .ruler-container .ruler-scale,
+    .ruler-container .ruler-scale-text {
+      display: none;
+    }
   }
 }
 </style>
