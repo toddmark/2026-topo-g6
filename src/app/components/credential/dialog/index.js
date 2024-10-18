@@ -78,18 +78,29 @@ export default {
         return credentials;
       }, {});
 
-      const { success } = await setResourceCredential({
+      const { success, results } = await setResourceCredential({
         resourceId: this.resourceId,
         credentials,
       });
 
-      if (success) {
-        this.$message.success("设置凭据成功");
-      }
-
       this.cfmBtnLoading = false;
 
-      this.close();
+      if (success) {
+        this.$message.success("设置凭据成功");
+        this.close();
+      } else {
+        const errorMessages = results.reduce((errorMessages, result) => {
+          const { success, protocol, message } = result;
+
+          if (!success) {
+            errorMessages.push(`${protocol}凭据绑定失败，原因: ${message}`);
+          }
+
+          return errorMessages;
+        }, []);
+
+        this.$showResults({ msgs: errorMessages });
+      }
     },
   },
 };

@@ -19,22 +19,54 @@ export const fetchCredentials = async ({ resourceId }) => {
   return result;
 };
 
-export const setResourceCredential = async ({ resourceId, credentials }) => {
+export const protocolToResources = async ({ resourceIds, protocol, id }) => {
   const result = {
     success: false,
     res: null,
+    message: "",
+    protocol,
   };
 
   try {
     await credentialService
-      .setResourceCredential(resourceId, credentials)
+      .protocolToResources({ protocol, id, resourceIds })
       .then((res) => {
         result.success = res.status === 200;
         result.res = res;
+        result.message = res.message;
       });
   } catch (err) {
+    result.message = err;
     console.error(err);
   }
 
   return result;
+};
+
+export const setResourceCredential = async ({ resourceId, credentials }) => {
+  const allResult = {
+    success: true,
+    results: [],
+  };
+
+  try {
+    const protocols = Object.keys(credentials);
+    const promiseList = protocols.map((protocol) => {
+      return protocolToResources({
+        protocol,
+        id: credentials[protocol].id,
+        resourceIds: [resourceId],
+      });
+    });
+    const results = await Promise.all(promiseList);
+
+    results.forEach((result) => {
+      allResult.success = allResult.success && result.success;
+      allResult.results.push(result);
+    });
+  } catch (err) {
+    console.error(err);
+  }
+
+  return allResult;
 };
