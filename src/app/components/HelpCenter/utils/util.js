@@ -36,11 +36,15 @@ export const formatList = ({ list, word }) => {
     const index = record[title];
     let formattedItem = {};
 
+    // 如果存在index，从 formatted 中取出 formattedItem
     if (typeof index === "number") {
       formattedItem = formatted[index];
     } else {
+      // 不存在index，初始化 formattedItem
       formattedItem = { title: keywordsColorful(title, word), children: [] };
+      // 记录当前 title 对应的 formattedItem 在 formatted 的索引位置
       record[title] = formatted.length;
+      // 将 formattedItem 放入 formatted
       formatted.push(formattedItem);
     }
 
