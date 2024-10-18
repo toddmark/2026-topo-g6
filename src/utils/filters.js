@@ -1,5 +1,9 @@
 import { getString, getAllSubstrings } from "@/utils/index";
 
+const escapeRegExp = (string) => {
+  return string.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); // 转义正则特殊字符
+};
+
 export const dateFormat = (value) => {
   if (!value) return "";
   let length = value.toString().length;
@@ -29,7 +33,10 @@ export const fuzzyMatch = (params = {}) => {
   const subKeywordList = getAllSubstrings({ str: keyword, sort: "desc" });
 
   subKeywordList.find((subKeyword) => {
-    const terms = subKeyword.split("").join(".*?"); // 将输入转换为模糊匹配的正则表达式
+    const terms = subKeyword
+      .split("")
+      .map((str) => escapeRegExp(str))
+      .join(".*?"); // 将输入转换为模糊匹配的正则表达式
     const regex = new RegExp(terms, "i"); // 不区分大小写
     const matched = content.match(regex);
 
