@@ -26,7 +26,7 @@
 <script>
 import formDataService from "@/api/form/formDataService.js";
 import formService from "@/api/form/formService";
-import { fetchCredential } from "@/requestWrapper/monitor/credentialWrapper";
+import { fetchCredential } from "@/api/requestWrapper/monitor/credentialWrapper";
 
 export default {
   model: {
