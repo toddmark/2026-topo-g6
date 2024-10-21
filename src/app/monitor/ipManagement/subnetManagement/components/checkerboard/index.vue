@@ -349,16 +349,16 @@
 
       .ip-address-count-item-unknown {
         .ip-address-count-desc {
-          color: #467fee;
+          color: #979797;
         }
         .ip-address-count-used {
           .ip-address-count-icon {
-            background-image: url(/static/images/ip/ip-unknown-used.svg);
+            background-image: var(--ip-unknown-used-url);
           }
         }
         .ip-address-count-unused {
           .ip-address-count-icon {
-            background-image: url(/static/images/ip/ip-unknown.svg);
+            background-image: var(--ip-unknown-url);
           }
         }
       }
@@ -477,11 +477,11 @@
           }
 
           &.ip-address-status-item-unknown {
-            background: url(/static/images/ip/ip-unknown.svg) no-repeat;
+            background: var(--ip-unknown-url) no-repeat;
           }
 
           &.ip-address-status-item-unknown-used {
-            background: url(/static/images/ip/ip-unknown-used.svg) no-repeat;
+            background: var(--ip-unknown-used-url) no-repeat;
           }
 
           &.ip-address-status-item-broadcasting {
@@ -593,7 +593,7 @@
       }
 
       &.tooltip-form-value-unknown {
-        color: #467fee;
+        color: #979797;
       }
     }
   }

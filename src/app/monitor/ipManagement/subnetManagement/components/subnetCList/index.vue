@@ -185,7 +185,7 @@
 }
 
 .unknown-column {
-  color: #467fee;
+  color: #979797;
 }
 
 .dialog-wrapper {
