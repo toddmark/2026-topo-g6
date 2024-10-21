@@ -27,20 +27,40 @@
                                  v-model="expand.row.itemPage" no-hover v-if="!expand.row.showType">
                 <template v-slot:row="scope">
                   <template v-if="scope.column.name == 'preValue'">
-                    <template v-if="(scope.row.indicatorName == 'system' && scope.row.itemName == 'upTime') || (scope.row.indicatorName == 'host_info' && scope.row.itemName == 'uptime')">
+                    <hite-tooltip effect="dark" placement="top"
+                      :content="__formatDiff(scope.row.preValue * 10)+''"
+                       v-if="(scope.row.indicatorName == 'system' && scope.row.itemName == 'upTime') || (scope.row.indicatorName == 'host_info' && scope.row.itemName == 'uptime')"
+                    >
+                    <span class="key-col-data">
                       {{ __formatDiff(scope.row.preValue * 10) }}
-                    </template>
-                    <template v-else>
+                    </span>
+                  </hite-tooltip>
+                  <hite-tooltip effect="dark" placement="top"
+                      :content="scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.preValue != null && scope.row.preValue !== ''? changeUnit(scope.row.preValue, scope.row): scope.row.preValue != null && scope.row.preValue !== ''? scope.row.preValue: '--'"
+                      v-else
+                    >
+                    <span class="key-col-data">
                       {{ scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.preValue != null && scope.row.preValue !== ''? changeUnit(scope.row.preValue, scope.row): scope.row.preValue != null && scope.row.preValue !== ''? scope.row.preValue: '--' }}
-                    </template>
+                    </span>
+                  </hite-tooltip>
                   </template>
                   <template v-if="scope.column.name == 'lastValue'">
-                    <template v-if="(scope.row.indicatorName == 'system' && scope.row.itemName == 'upTime') || (scope.row.indicatorName == 'host_info' && scope.row.itemName == 'uptime')">
-                      {{ __formatDiff(scope.row.lastValue * 10) }}
-                    </template>
-                    <template v-else>
-                      {{ scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.lastValue != null && scope.row.lastValue !== ''? changeUnit(scope.row.lastValue, scope.row): scope.row.lastValue != null && scope.row.lastValue !== ''? scope.row.lastValue: '--' }}
-                    </template>
+                    <hite-tooltip effect="dark" placement="top"
+                      :content="__formatDiff(scope.row.lastValue * 10)+''"
+                      v-if="(scope.row.indicatorName == 'system' && scope.row.itemName == 'upTime') || (scope.row.indicatorName == 'host_info' && scope.row.itemName == 'uptime')"
+                    >
+                      <span class="key-col-data">
+                        {{ __formatDiff(scope.row.lastValue * 10) }}
+                      </span>
+                    </hite-tooltip>
+                    <hite-tooltip effect="dark" placement="top"
+                      :content="scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.lastValue != null && scope.row.lastValue !== ''? changeUnit(scope.row.lastValue, scope.row): scope.row.lastValue != null && scope.row.lastValue !== ''? scope.row.lastValue: '--'"
+                      v-else
+                    >
+                      <span class="key-col-data">
+                        {{ scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.lastValue != null && scope.row.lastValue !== ''? changeUnit(scope.row.lastValue, scope.row): scope.row.lastValue != null && scope.row.lastValue !== ''? scope.row.lastValue: '--' }}
+                      </span>
+                    </hite-tooltip>
                   </template>
                   <template v-if="scope.column.name == 'operation'">
                     <i class="iconfont" title="历史数据" style="width: 16px; height: 16px; font-size: 16px; color: #39ADFF; cursor: pointer;" @click="showHistoryChart(scope.row)" v-if="scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && (scope.row.indicatorName != 'host_info' || (scope.row.indicatorName == 'host_info' && scope.row.itemName != 'uptime')) && (scope.row.indicatorName != 'system' || (scope.row.indicatorName == 'system' && scope.row.itemName != 'upTime'))">&#xe633;</i>
@@ -52,12 +72,22 @@
                                  v-model="indicatorItemsKeysPage" no-hover v-else>
                 <template v-slot:row="scope">
                   <template v-if="scope.column.name !== 'keyValue'">
-                    <template v-if="(scope.column.indicatorName == 'system' && scope.column.itemName == 'upTime') || (scope.column.indicatorName == 'host_info' && scope.column.itemName == 'uptime')">
-                      {{ __formatDiff(scope.row[scope.column.name] * 10) }}
-                    </template>
-                    <template v-else>
-                      {{ scope.column.dataType != 'string' && scope.column.dataType != 'enum' && !scope.column.isKey && scope.column.dataType != 'timetick' && scope.row[scope.column.name] != null && scope.row[scope.column.name] !== ''? changeUnitKey(scope.row[scope.column.name], scope.column): scope.row[scope.column.name] != null && scope.row[scope.column.name] !== ''? scope.row[scope.column.name]: '--' }}
-                    </template>
+                    <hite-tooltip effect="dark" placement="top"
+                      :content="__formatDiff(scope.row[scope.column.name] * 10)+''"
+                      v-if="(scope.column.indicatorName == 'system' && scope.column.itemName == 'upTime') || (scope.column.indicatorName == 'host_info' && scope.column.itemName == 'uptime')"  
+                    >
+                      <span class="key-col-data">
+                        {{ __formatDiff(scope.row[scope.column.name] * 10) }}
+                      </span>
+                    </hite-tooltip>
+                    <hite-tooltip effect="dark" placement="top"
+                      :content="scope.column.dataType != 'string' && scope.column.dataType != 'enum' && !scope.column.isKey && scope.column.dataType != 'timetick' && scope.row[scope.column.name] != null && scope.row[scope.column.name] !== ''? changeUnitKey(scope.row[scope.column.name], scope.column)+'': scope.row[scope.column.name] != null && scope.row[scope.column.name] !== ''? scope.row[scope.column.name]+'': '--'"
+                      v-else
+                    >
+                      <span class="key-col-data">
+                        {{ scope.column.dataType != 'string' && scope.column.dataType != 'enum' && !scope.column.isKey && scope.column.dataType != 'timetick' && scope.row[scope.column.name] != null && scope.row[scope.column.name] !== ''? changeUnitKey(scope.row[scope.column.name], scope.column)+'': scope.row[scope.column.name] != null && scope.row[scope.column.name] !== ''? scope.row[scope.column.name]+'': '--' }}
+                      </span>
+                    </hite-tooltip>
                   </template>
                 </template>
               </hite-static-table>
@@ -630,7 +660,13 @@ export default {
           line-height: 36px;
         }
       }
-
+      .key-col-data {
+        display: inline-block; 
+        width: 100%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
     }
   }
 }
