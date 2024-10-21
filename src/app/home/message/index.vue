@@ -35,7 +35,7 @@
                     style="color: #18afff"
                     >{{ scope.row.content.resourceLabel }}</a
                   >
-                  <span v-else>--</span>
+                  <span v-else style="color: var(--basic-font-color);">--</span>
                 </template>
               </template>
               <hite-enum v-if="scope.column.name =='status'" :value="scope.row.status" enum="message_status" :style="'color: ' + getStatusColor(scope.row.status)"></hite-enum>
