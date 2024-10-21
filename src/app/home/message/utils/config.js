@@ -41,6 +41,13 @@ export const getConfigTableConfig = (params = {}) => {
         type: "Date",
         width: 100,
       },
+      {
+        name: "status",
+        label: "状态",
+        enum: "message_status",
+        type: "template",
+        width: 100,
+      },
     ],
     operation: {
       actions: [
