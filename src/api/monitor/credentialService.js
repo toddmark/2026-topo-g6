@@ -101,7 +101,8 @@ const setResourceCredential = (resourceId, credentials) => {
         credentialId: credentials[credential].id,
         credential: credentials[credential].name,
         protocol: credentials[credential].protocol,
-        resourceId: Number(resourceId)
+        status: credentials[credential].status,
+        resourceId: Number(resourceId),
       };
     }
   }
@@ -155,6 +156,17 @@ const download = (params) => {
   })
 }
 
+// 将访问凭据应用到资源
+const protocolToResources = (data) => {
+  const { protocol, id, resourceIds } = data;
+
+  return monitorRequest({
+    url: `api/v1/monitor/credential/resource/${protocol}/${id}`,
+    method: "post",
+    data: resourceIds,
+  });
+};
+
 export default {
   get,
   page,
@@ -169,4 +181,5 @@ export default {
   setResourceCredential,
   importExcel,
   download,
+  protocolToResources,
 }

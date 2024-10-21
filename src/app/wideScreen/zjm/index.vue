@@ -23,6 +23,7 @@
             </div>
             <div class="list">
               <!-- <el-tooltip
+              v-el-tooltip-fullscreen
               :key="item.name"
               class="item"
               effect="dark"
@@ -101,6 +102,7 @@
                 }}
 
                 <el-tooltip
+                  v-el-tooltip-fullscreen
                   effect="dark"
                   :content="`【${cloud.label}】 ${cloud.tip}`"
                   placement="bottom"
@@ -155,6 +157,7 @@
                 }}
 
                 <el-tooltip
+                  v-el-tooltip-fullscreen
                   effect="dark"
                   :content="`【${item.label}】 ${item.tip}`"
                   placement="bottom"

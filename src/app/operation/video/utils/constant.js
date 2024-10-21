@@ -22,8 +22,10 @@ export const getTableConfig = (config = {}) => {
           { value: 1, label: "未执行" },
           { value: 2, label: "执行中" },
         ],
+        width: 120,
+        widthFixed: true,
       },
-      { name: "flag", label: "标记", type: "enum", enum: "system_flag" },
+      { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
       { name: "description", label: "描述" },
     ],
     operation: {

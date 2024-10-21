@@ -134,7 +134,6 @@ import samplingSelect from "@/app/components/sampling-select/index.vue";
 import ipPicker from "@/app/components/ip-picker/index.vue";
 import { validateIp } from "@/components/hite/ip/rule";
 import { getObject } from "@/utils/index";
-import { fetchCredential } from "../utils/requestWrapper";
 import { getDefaultConfig } from "../utils/config";
 import { protocolOptions,opcuaAuthTypes,opcuaSecurityPolicies,opcuaMessageSecurityModes } from "../utils/constant";
 import vXterm from "../xterm/index.vue";

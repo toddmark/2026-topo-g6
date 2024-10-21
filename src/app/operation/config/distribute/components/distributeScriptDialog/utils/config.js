@@ -57,7 +57,10 @@ export const getSelectResourceTableConfig = (params = {}) => {
       },
       {
         name: "ip",
-        label: "管理IP",type: "IP", width: 150, widthFixed: true,
+        label: "管理IP",
+        type: "IP",
+        width: 150,
+        widthFixed: true,
       },
       {
         name: "metaClass",
@@ -131,7 +134,10 @@ export const getUploadScriptTableConfig = (params = {}) => {
       },
       {
         name: "ip",
-        label: "管理IP",type: "IP", width: 150, widthFixed: true,
+        label: "管理IP",
+        type: "IP",
+        width: 150,
+        widthFixed: true,
       },
       {
         name: "metaClass",
@@ -170,7 +176,10 @@ export const getValidateConfigTableConfig = (params = {}) => {
       },
       {
         name: "ip",
-        label: "管理IP",type: "IP", width: 150, widthFixed: true,
+        label: "管理IP",
+        type: "IP",
+        width: 150,
+        widthFixed: true,
       },
       {
         name: "metaClass",
@@ -209,7 +218,10 @@ export const getDistributeScriptTableConfig = (params = {}) => {
       },
       {
         name: "ip",
-        label: "管理IP",type: "IP", width: 150, widthFixed: true,
+        label: "管理IP",
+        type: "IP",
+        width: 150,
+        widthFixed: true,
       },
       {
         name: "metaClass",
@@ -254,35 +266,39 @@ export const getDistributeResultTableConfig = (params = {}) => {
       },
       {
         name: "ip",
-        label: "管理IP",type: "IP", width: 150, widthFixed: true,
+        label: "管理IP",
+        type: "IP",
+        width: 150,
+        widthFixed: true,
       },
       {
         name: "metaClass",
         label: "资源类型",
         type: "meta",
         width: 100,
+        widthFixed: true,
       },
       {
         name: "channelSuccess",
         label: "通道状态",
-        width: 80,
+        width: 90,
         type: "template",
       },
       {
         name: "_backupStatus",
         label: "备份状态",
-        width: 80,
+        width: 90,
         type: "template",
       },
       {
         name: "_sendStatus",
         label: "下发状态",
-        width: 80,
+        width: 90,
         type: "template",
       },
     ],
     operation: {
-      width: 120,
+      width: 70,
       actions: [
         {
           name: "del",

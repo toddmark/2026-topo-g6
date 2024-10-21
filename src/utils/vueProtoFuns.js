@@ -33,6 +33,35 @@ export default {
       console.info('msg cancel',res);
     })
   },
+  $showResults({ title = "警告", msgs }) {
+    const h = this.$createElement;
+    MessageBox({
+      title,
+      message: h("p", { class: "message-section" }, [
+        h("i", {
+          class: "iconfont",
+          style: "color: #147BF4; font-size: 24px;",
+          domProps: { innerHTML: "&#xe696;" },
+        }),
+        h(
+          "div",
+          {
+            style:
+              "color: var(--basic-font-color); font-size: 14px; font-weight: 400; margin-left: 10px;",
+          },
+          msgs.map((msg) => {
+            return h("div", {}, msg);
+          })
+        ),
+      ]),
+      dangerouslyUseHTMLString: true,
+      customClass: "hite-error-box",
+      showCancelButton: false,
+      confirmButtonText: "确定",
+    }).catch((res) => {
+      console.info("msg cancel", res);
+    });
+  },
   $commonHiteConfirm(params = {}) {
     const {
       text = "确认吗",

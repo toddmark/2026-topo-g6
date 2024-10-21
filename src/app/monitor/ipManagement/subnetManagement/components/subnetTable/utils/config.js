@@ -7,10 +7,11 @@ export const getTableConfig = (params = {}) => {
       {
         name: "subnet",
         label: "子网地址",
-        width: 150,
+        width: 200,
         type: "template",
         className: "router-tool-tip-color",
         showOverflowTooltip: true,
+        widthFixed: true,
       },
       {
         name: "onlineRate",
@@ -26,6 +27,7 @@ export const getTableConfig = (params = {}) => {
         width: 169,
         sortable: false,
         search: false,
+        widthFixed: true,
       },
       {
         name: "offlineCount",
@@ -33,6 +35,7 @@ export const getTableConfig = (params = {}) => {
         width: 169,
         sortable: false,
         search: false,
+        widthFixed: true,
       },
       {
         name: "unknownCount",
@@ -40,6 +43,7 @@ export const getTableConfig = (params = {}) => {
         width: 169,
         sortable: false,
         search: false,
+        widthFixed: true,
       },
       {
         name: "scanning",
@@ -48,6 +52,7 @@ export const getTableConfig = (params = {}) => {
         width: 95,
         sortable: false,
         search: false,
+        widthFixed: true,
       },
     ],
     operation: {

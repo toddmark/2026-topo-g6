@@ -54,13 +54,7 @@ export default {
       }
     },
     async save(list) {
-      const { action } = await this.$commonHiteConfirm({
-        text: "确认写保存吗?",
-      });
-      if (action === "cancel") return;
-
-      this.executing = true;
-      configDistributeService
+      return configDistributeService
         .saveConfig(list)
         .then((res) => {
           if (res.status === 200) {
@@ -69,11 +63,16 @@ export default {
             this.$errorTip(`写保存失败:${message}`);
           }
         })
-        .finally(() => {
-          this.executing = false;
+        .catch((err) => {
+          console.log(err);
         });
     },
     async singleSave(row) {
+      const { action } = await this.$commonHiteConfirm({
+        text: "确认写保存吗?",
+      });
+      if (action === "cancel") return;
+
       const list = [row].map((item) => {
         const { ip, id: resourceId } = item;
         return { ip, resourceId };
@@ -81,12 +80,21 @@ export default {
       this.save(list);
     },
     async batchSave() {
-      this.save(
+      const { action } = await this.$commonHiteConfirm({
+        text: "确认写保存吗?",
+      });
+      if (action === "cancel") return;
+      
+      this.executing = true;
+
+      await this.save(
         this.data.resourceList.map((item) => {
           const { ip, id: resourceId } = item;
           return { ip, resourceId };
         })
       );
+
+      this.executing = false;
     },
     openCompareDialog(row) {
       this.compareDialogConfig.visible = true;

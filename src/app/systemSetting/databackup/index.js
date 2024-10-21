@@ -18,10 +18,10 @@ export default {
     return {
       tableConfig: {
         selectMode: "multi",
-        // refresh: {
-        //   topics: "log_change"
-        // },
-        columns: [{ name: "version", label: "版本号", width: 150, widthFixed: true },
+        refresh: {
+          topics: "db_backup_record_change"
+        },
+        columns: [{ name: "version", label: "版本号", width: 180, widthFixed: true },
         { name: "time", label: "数据备份时间",type: Date, width: 180, widthFixed: true },
         { name: "name", label: "文件存放路径", width: 120, sortable: false },
         { name: "size", label: "占用空间", type: "template",  width: 200, widthFixed: true }],
@@ -55,6 +55,7 @@ export default {
       },
       dialogRestoreVisible: false,
       restoreForm: {},
+      manualBackupLoading: false
     };
   },
   methods: {
@@ -177,6 +178,32 @@ export default {
     },
     closeRestoreDialog() {
       this.dialogRestoreVisible = false
+    },
+    manualBackup() {
+      this.$hiteConfirm('确认要手动备份吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        this.manualBackupLoading = true
+        backupService.manualBackup().then(res => {
+          if (res.status === 200) {
+            this.$message({
+              message: "备份成功",
+              type: 'success'
+            });
+          } else {
+            this.$errorTip("备份失败:" + res.message);
+          }
+        }).finally(() => {
+          this.manualBackupLoading = false
+        })
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消操作'
+        })
+      })
     }
   },
 };

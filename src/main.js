@@ -21,10 +21,12 @@ import elDragDialog from "@/directive/el-drag-dialog";
 import permission from "@/directive/permission";
 import filterEmoji from "@/directive/filterEmoji";
 import removeAria from "@/directive/removeAria";
+import elTooltipFullscreen from "@/directive/el-tooltip-fullscreen";
 Vue.use(elDragDialog);
 Vue.use(permission);
 Vue.use(filterEmoji);
 Vue.use(removeAria);
+Vue.use(elTooltipFullscreen);
 /** dirctive end **/
 
 import "@/utils/checkAutoplaySupport";
@@ -123,7 +125,7 @@ async function init() {
   store.dispatch('app/getSystemInfo');
   const queryObj= getQueryObject()
   const loginMode = store.state.app.config.global.config.loginMode
-  
+
   if(loginMode === 'outer') { // 配置单点登录
     const authToken = queryObj.token
     const loginUrl = store.state.app.config.global.config.loginUrl

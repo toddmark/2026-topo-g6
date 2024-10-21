@@ -258,6 +258,10 @@ export default {
                 message += `，失败${failCount}条`;
               }
 
+              if (successCount > 0) {
+                this.$emit("refreshTopo");
+              }
+
               this.$success(message);
             }
           });
