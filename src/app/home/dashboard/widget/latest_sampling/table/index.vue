@@ -502,6 +502,7 @@ export default {
       if(!row.showType) {
         return
       }
+      row.valueType = 'lastValue'
       this.indicatorItemsKeysTableConfig.columns = [
         {name: "keyValue", label: "键值", width: 70, widthFixed: true},
       ]
