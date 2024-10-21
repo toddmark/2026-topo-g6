@@ -47,6 +47,9 @@ export const getConfigTableConfig = (params = {}) => {
         enum: "message_status",
         type: "template",
         width: 100,
+        hidden: () => {
+          return vm.selectedData.status != null;
+        },
       },
     ],
     operation: {

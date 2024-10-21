@@ -24,7 +24,16 @@ export default {
         { name: "title", label: "消息名称", type: "template", className: "router-tool-tip-color", width: 150 },
         { name: "time", label: "消息时间", type: Date, width: 100 },
         { name: "content.alarmType", label: "消息类型", enum: "monitor_detector_type", type: "enum", search: false, width: 100, sortable: false },
-        { name: "status", label: "状态", enum: "message_status", type: "template", width: 100 },
+        {
+          name: "status",
+          label: "状态",
+          enum: "message_status",
+          type: "template",
+          width: 100,
+          hidden: () => {
+            return this.selectedData.status != null;
+          },
+        },
         ],
         operation: {
           actions: [
@@ -56,7 +65,16 @@ export default {
         { name: "title", label: "消息名称", type: "template", className: "router-tool-tip-color", width: 150 },
         { name: "content.executeTime", label: "执行时间", search: false, type: Date, width: 100 },
         { name: "content.endTime", label: "结束时间", search: false, type: Date, width: 100 },
-        { name: "status", label: "状态", enum: "message_status", type: "template", width: 100 },
+        {
+          name: "status",
+          label: "状态",
+          enum: "message_status",
+          type: "template",
+          width: 100,
+          hidden: () => {
+            return this.selectedData.status != null;
+          },
+        },
         ],
         operation: {
           actions: [
