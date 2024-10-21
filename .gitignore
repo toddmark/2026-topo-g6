@@ -11,6 +11,7 @@ tests/e2e/reports
 selenium-debug.log
 
 # Editor directories and files
+.vscode
 .idea
 .yalc
 *.suo

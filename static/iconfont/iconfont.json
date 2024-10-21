@@ -6,6 +6,13 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "42168377",
+      "name": "切换显示",
+      "font_class": "a-qiehuan1",
+      "unicode": "e6e3",
+      "unicode_decimal": 59107
+    },
+    {
       "icon_id": "42105454",
       "name": "设备管控",
       "font_class": "shebeiguankong",
