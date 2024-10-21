@@ -96,6 +96,8 @@
                 <el-col :span="10">
                   <resource-meta
                     v-model="filter.params"
+                    :root="meta"
+                    :ignore="ignore"
                   ></resource-meta>
                 </el-col>
               </div>

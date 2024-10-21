@@ -60,6 +60,15 @@ export default {
         return true;
       }
     },
+    meta: { // 高级搜索有资源类型时，搜索表头的资源类型可以限定类型
+      type: String,
+      default: "Resource",
+    },
+    ignore: { // 高级搜索有资源类型时，对搜索表头的资源类型进行过滤
+      require: false,
+      // default: "Subnet,device",
+      default: ""
+    },
   },
   data() {
     return {

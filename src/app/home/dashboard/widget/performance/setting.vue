@@ -26,6 +26,7 @@
                             <resource-meta
                               v-model="data.row.resourceClass"
                               :root="root"
+                              ignore="Subnet,device"
                               :disabled="data.row.resourceId != -1"
                               @change="resourceClassChange(data.row)"
                               v-if="data.column.name =='resourceClass' &&  data.row.resourceId != null"
