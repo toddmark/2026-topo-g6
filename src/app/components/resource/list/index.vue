@@ -6,6 +6,7 @@
     @load="loadPage"
     :readonly="readonly"
     :immediate="false"
+    :ignore="ignore"
     @selectionChange="selectionChange"
   >
   </hite-main-table>

@@ -19,7 +19,7 @@
       <div class="rightsideBody" slot="rightside">
         <section class="right-flexible-wrapper">
           <div class="form-wrapper">
-            <hite-main-table ref="table" v-if="tableLoaded" v-model="tableConfig" :page="page" @load="loadPage">
+            <hite-main-table ref="table" v-if="tableLoaded" v-model="tableConfig" :page="page" @load="loadPage" :meta="current">
               <template #headers v-if="$hasPermission('monitor:performance:enable')">
                 <hite-button @click="batch(true);">启用</hite-button>
                 <hite-button @click="batch(false);">停用</hite-button>
