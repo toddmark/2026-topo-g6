@@ -179,6 +179,12 @@
             @load="getRulesPage">
             <template v-slot:row="data">
               <alarm-label v-if="data.column.name === 'level'" :value="data.row.level" />
+              <span
+                v-if="data.column.name === 'enable'"
+                :class="getTramAlarmStatusColor(data.row.enable)"
+              >
+                {{ data.row.enable? '启用': '停用' }}
+              </span>
               <hite-checkbox v-if="data.column.name == 'manualRecover'" v-model="data.row.manualRecover"
                 disabled></hite-checkbox>
               <template v-if="data.column.name == 'indicator'">
@@ -241,11 +247,11 @@
                         </hite-col>
                       </hite-row>
                       <hite-row>
-                        <hite-col :span="12">
+                        <!-- <hite-col :span="12">
                           <hite-form-item label="人工恢复" prop="manualRecover">
                             <hite-checkbox v-model="newAlarmRuleForm.manualRecover"></hite-checkbox>
                           </hite-form-item>
-                        </hite-col>
+                        </hite-col> -->
                         <hite-col :span="12">
                           <hite-form-item label="规则状态">
                             <hite-switch v-model="newAlarmRuleForm.enable"
