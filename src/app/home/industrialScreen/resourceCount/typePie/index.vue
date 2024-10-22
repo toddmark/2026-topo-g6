@@ -41,6 +41,7 @@
       top:110px;
       display: flex;
       flex-direction: column;
+      align-items: center;
       width: 108px;
       height: 108px;
 
@@ -51,7 +52,6 @@
       }
 
       .data-total{
-        width: 44px;
         height: 32px;
         overflow-wrap: break-word;
         color: rgba(255, 255, 255, 1);
@@ -60,10 +60,9 @@
         text-align: center;
         white-space: nowrap;
         line-height: 32px;
-        margin: 29px 0 0 32px;
+        margin: 29px 0 0 0;
       }
       .data-total-label{
-        width: 28px;
         height: 22px;
         overflow-wrap: break-word;
         color: rgba(255, 255, 255, 1);
@@ -72,7 +71,7 @@
         text-align: center;
         white-space: nowrap;
         line-height: 22px;
-        margin: 0 0 25px 40px;
+        margin: 0 0 25px 0;
       }
     }
 
