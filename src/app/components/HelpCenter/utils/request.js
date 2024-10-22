@@ -12,16 +12,20 @@ export const queryCategory = async () => {
 
     if (res.status === 200) {
       const data = getArray(res.data);
+      let sizeOfAll = 0;
 
       result.categoryList = data
         // 过滤使用系统内置
         .filter((item) => item.flag === "0")
         .reduce((categoryList, item) => {
           const { label, id } = item;
-          const value = getValueByLabel({ label });
+          const { value, size } = getValueByLabel({ label });
 
           if (value) {
-            categoryList.push({ label, value, list: [] });
+            if (typeof size === "number") {
+              sizeOfAll += size;
+            }
+            categoryList.push({ label, value, list: [], size });
           }
 
           return categoryList;
@@ -29,13 +33,25 @@ export const queryCategory = async () => {
         .slice(0, 4);
 
       const allKnowledgeLabel = "全部知识";
-      const allKnowledgeValue = getValueByLabel({ label: allKnowledgeLabel });
+      const { value: allKnowledgeValue, size: defaultSizeOfAll } =
+        getValueByLabel({
+          label: allKnowledgeLabel,
+        });
 
-      result.categoryList.unshift({
+      if (typeof defaultSizeOfAll === "number") {
+        sizeOfAll = defaultSizeOfAll;
+      } else if (sizeOfAll === 0) {
+        sizeOfAll = 25;
+      }
+
+      const allCategory = {
         label: allKnowledgeLabel,
         value: allKnowledgeValue,
         list: [],
-      });
+        size: sizeOfAll,
+      };
+
+      result.categoryList.unshift(allCategory);
     }
 
     result.res = res;
@@ -46,12 +62,12 @@ export const queryCategory = async () => {
   return result;
 };
 
-export const search = async ({ word, categoryList = [] }) => {
+export const search = async ({ word, categoryList = [], size = 5 }) => {
   const reqData = {
     categoryList,
     tagList: [],
     word,
-    size: 5,
+    size,
   };
   const result = { res: null, list: [] };
 
