@@ -827,15 +827,15 @@ export default {
 
         const vueHDom = document.getElementsByClassName('vue-ruler-h')[0];
         const hChildren = vueHDom.children;
-        hChildren.forEach((span, index) => {
-          span.innerHTML = Math.round(index * rulerScale);
-        })
+        // hChildren.forEach((span, index) => {
+        //   span.innerHTML = Math.round(index * rulerScale);
+        // })
 
         const vueVDom = document.getElementsByClassName("vue-ruler-v")[0];
         const vChildren = vueVDom.children;
-        vChildren.forEach((span, index) => {
-          span.innerHTML = Math.round(index * rulerScale);
-        })
+        // vChildren.forEach((span, index) => {
+        //   span.innerHTML = Math.round(index * rulerScale);
+        // })
 
         if (this.config) {
           this.config.zoom = matrix[0];
