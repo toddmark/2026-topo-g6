@@ -270,6 +270,12 @@ export default {
         if (res.status == 200) {
           let tableConfig = this.__parseTableConfig(res.data.tableConfig, null);
           this.linkTableConfig = tableConfig;
+          this.linkTableConfig.selectable = (row, index) => {
+            if((this.form.linkIds+ ',').includes(row.id + ',') ) {
+              return false
+            }
+            return true
+          }
           this.linkTableLoaded = true;
         }
       }).catch(err => {
@@ -281,6 +287,14 @@ export default {
         if (res.status == 200) {
           this.linkPage = res.data.rows;
           this.linkTableConfig.total = res.data.total;
+          const selectRows = this.linkPage.filter(item => (this.form.linkIds + ',').includes(item.id + ',') )
+          if(selectRows && selectRows.length > 0) {
+            this.$nextTick(() => {
+              selectRows.forEach(row => {
+                this.$refs.linkTable.toggleRowSelection(row, true)
+              })
+            })
+          }
         } else {
           // this.$message.error("数据读取失败:" + res.message);
           this.$errorTip("数据读取失败:" + res.message);
