@@ -981,7 +981,7 @@
       saveAlarmRule() {
         this.$refs.updateForm.validate(valid => {
           if(valid) {
-            this.$hiteConfirm('确认后，该告警规则所触发的告警都将恢复！确认修改吗?', '提示', {
+            this.$hiteConfirm('修改后，该告警规则所触发的告警都将恢复！确认修改吗?', '提示', {
               confirmButtonText: '确定',
               cancelButtonText: '取消',
               type: 'warning'
@@ -994,7 +994,7 @@
                     type: 'success'
                   });
                   this.updateAlarmRuleVisible = false
-                  this.$emit('refreshAlarmDetail')
+                  this.$emit('refreshAlarmStatus')
                 } else {
                   this.$errorTip(res.message)
                 }

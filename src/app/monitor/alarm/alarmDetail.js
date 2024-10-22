@@ -219,6 +219,7 @@ export default {
         label: "12小时",
         value: 43200
       }],
+      timer: null
     }
   },
   computed: {
@@ -321,8 +322,25 @@ export default {
       setKeywordInUserbar: 'app/setKeywordInUserbar',
       setSearchOnFirstTime: 'app/setSearchOnFirstTime',
     }),
+    refreshAlarmStatus() {
+      this.getAlarm().then(() => {
+        if(this.form.alarmStatus === 'ALARM') {
+          if(!this.timer) {
+            this.timer = setInterval(() => {
+              this.refreshAlarmStatus()
+            }, 500)
+          }
+        } else {
+          clearInterval(this.timer)
+          this.timer = null
+        }
+      }).catch(() => {
+        clearInterval(this.timer)
+        this.timer = null
+      })
+    },
     getAlarm() {
-      alarmService.getAlarm(this.form.id).then(res => {
+      return alarmService.getAlarm(this.form.id).then(res => {
         if (res.status == 200) {
           this.form = res.data ? res.data : {}
           if (!this.form.detectorExpression) {
