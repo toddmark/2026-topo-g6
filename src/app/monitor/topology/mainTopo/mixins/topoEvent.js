@@ -407,12 +407,12 @@ export default {
 
       graph.on("canvas:dragstart", (evt) => {
         this.isDraging = true;
-        this.graph.get('canvas').set('localRefresh', false)
+        // this.graph.get('canvas').set('localRefresh', false)
       });
 
       graph.on("canvas:dragend", (evt) => {
         this.isDraging = false;
-        this.graph.get('canvas').set('localRefresh', true)
+        // this.graph.get('canvas').set('localRefresh', true)
       });
 
       graph.on("canvas:mousemove", (evt) => {
@@ -862,7 +862,7 @@ export default {
               clearTimeout(viewTimer);
             }, 500)
           }
-          this.graph.get('canvas').set('localRefresh', false)
+          // this.graph.get('canvas').set('localRefresh', false)
           //! save changeData不能频繁调用，有严重的性能问题
           // const nowData = this.graph.save();
           // this.graph.changeData(nowData);
@@ -918,7 +918,7 @@ export default {
         if (fn) {
           fn();
         }
-        this.graph.get('canvas').set('localRefresh', true)
+        // this.graph.get('canvas').set('localRefresh', true)
         this.graph.getEdges()?.forEach(item => {
           item.toBack();
         })

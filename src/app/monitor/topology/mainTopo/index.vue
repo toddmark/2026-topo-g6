@@ -902,11 +902,11 @@ export default {
           default: [
             {
               type: "zoom-canvas",
-              enableOptimize: this.topoData.nodes.length > 200,
+              enableOptimize: this.topoData.nodes.length > 50,
             },
             {
               type: "drag-canvas",
-              enableOptimize: this.topoData.nodes.length > 200,
+              enableOptimize: this.topoData.nodes.length > 50,
             },
             "brush-select",
             {
@@ -930,11 +930,11 @@ export default {
           editNode: [
             {
               type: "zoom-canvas",
-              enableOptimize: this.topoData.nodes.length > 200,
+              enableOptimize: this.topoData.nodes.length > 50,
             },
             {
               type: "drag-canvas",
-              enableOptimize: this.topoData.nodes.length > 200,
+              enableOptimize: this.topoData.nodes.length > 50,
             },
             "brush-select",
             {
