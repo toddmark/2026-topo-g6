@@ -5,7 +5,7 @@
         <i class="iconfont" style="font-size: 16px; color: #39ADFF;" @click="openMibDialog">&#xe693;</i>
       </div>
     </hite-input>
-    <hite-dialog :visible.sync="mibDialogVisible" title="类型" width="500px" top="9vh" @close="closeMibDialog">
+    <hite-dialog class="common-dialog" :visible.sync="mibDialogVisible" title="类型" width="500px" top="9vh" @close="closeMibDialog">
       <div class="dialog-wrapper dialog-form">
         <div class="mib-tree-wrapper">
           <mib-tree @nodeClick="mibClick"></mib-tree>

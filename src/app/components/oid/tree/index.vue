@@ -216,6 +216,13 @@ export default {
   // padding: 20px 16px;
   display: flex;
   flex-direction: column;
+  .search-input {
+    ::v-deep {
+      .el-icon-circle-close {
+        display: none;
+      }
+    }
+  }
   .tree-wrapper {
     flex: 1;
     overflow: auto;
