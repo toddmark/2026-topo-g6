@@ -549,8 +549,17 @@ export default {
         })
       });
 
-      // graph.on("node:drop", (evt) => {
-      // })
+      let updatingHull = false;
+      graph.on("node:dragend", (evt) => {
+        if (this.currentHull && !updatingHull) {
+          setTimeout(() => {
+            this.currentHull = renderHull(this.graph, this.currentHull.members);
+            updatingHull = false;
+          }, 50);
+
+          updatingHull = true;
+        }
+      })
 
       graph.on("node:click", (evt) => {
         const currentMode = graph.getCurrentMode();
@@ -755,16 +764,16 @@ export default {
           // setTimeout(() => {
           //   item.setState("selected", false);
           // }, 0)
-          
-          if(collapsed) { // 收起
+
+          if (collapsed) { // 收起
             const virtualEdges = item.getEdges()
             const allEdges = graph.getEdges();
             const virtualEdgeObjs = {}
             virtualEdges.forEach(ve => {
               const model = ve.getModel()
               let edges = null
-              if(model.source == comboId || model.target == comboId) { // 逻辑链路和combo相连
-                if(model.source == comboId) {
+              if (model.source == comboId || model.target == comboId) { // 逻辑链路和combo相连
+                if (model.source == comboId) {
                   edges = allEdges.filter(edge => {
                     return edge.getModel().toId == model.target && comboChildrenIds.includes(edge.getModel().fromId + '')
                   })
@@ -778,7 +787,7 @@ export default {
                   return edge.getModel().fromId == model.source && edge.getModel().toId == model.target
                 });
               }
-              if(!virtualEdgeObjs[model.source + '#' + model.target]) {
+              if (!virtualEdgeObjs[model.source + '#' + model.target]) {
                 virtualEdgeObjs[model.source + '#' + model.target] = {
                   model,
                   edges
@@ -786,7 +795,7 @@ export default {
               }
             })
 
-            for(const key of Object.keys(virtualEdgeObjs)) {
+            for (const key of Object.keys(virtualEdgeObjs)) {
               const edges1 = virtualEdgeObjs[key].edges
               const model = virtualEdgeObjs[key].model
               const reverseKey = key.split('#')[1] + '#' + key.split('#')[0]
@@ -796,7 +805,7 @@ export default {
               let alarmCount = 0
               finallEdges.forEach(edge => {
                 const eModel = edge.getModel()
-                if(eModel.maxLevel > maxLevel) {
+                if (eModel.maxLevel > maxLevel) {
                   maxLevel = eModel.maxLevel
                 }
                 alarmCount += eModel.alarmCount
@@ -931,18 +940,18 @@ export default {
         this.changeLoading(false);
       })
 
-      let updatingHull = false;
-      graph.on('afterupdateitem', (e) => {
-        // console.log("🚀 ~ graph.on ~ e:", e)
-        if (this.currentHull && !updatingHull) {
-          setTimeout(() => {
-            this.currentHull = renderHull(this.graph, this.currentHull.members);
-            updatingHull = false;
-          }, 50);
+      // let updatingHull = false;
+      // graph.on('afterupdateitem', (e) => {
+      //   if (this.currentHull && !updatingHull) {
+      //     setTimeout(() => {
+      //       this.currentHull = renderHull(this.graph, this.currentHull.members);
 
-          updatingHull = true;
-        }
-      });
+      //       updatingHull = false;
+      //     }, 50);
+
+      //     updatingHull = true;
+      //   }
+      // });
 
       window.onresize = () => {
         if (!graph || graph.get('destroyed')) return;
