@@ -9,6 +9,7 @@
     >
       <template #headers>
         <hite-button key="add" @click="openAddDialog">新增子网</hite-button>
+        <hite-button key="del" @click="batchDel">删除</hite-button>
       </template>
       <template v-slot:row="data">
         <template v-if="data.column.name == 'subnet'">

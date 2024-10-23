@@ -1,7 +1,7 @@
 import { getNumber } from "@/utils/index";
 import ipManagementService from "@/api/monitor/ipManagementService.js";
 import { getTableConfig } from "./utils/config.js";
-import { queryList } from "./utils/request.js";
+import { queryList, deleteSubnets } from "./utils/request.js";
 import AddSubnetDialog from "../addSubnetDialog/index.vue";
 
 export default {
@@ -110,6 +110,39 @@ export default {
     reload() {
       console.log("reloadData");
       this.$refs.table.reloadData();
+    },
+    async del(ids) {
+      const { action } = await this.$commonHiteConfirm({
+        text: "确认删除吗?",
+      });
+
+      if (action !== "confirm") return;
+
+      const { success, message, res } = await deleteSubnets({ ids });
+
+      if (success) {
+        this.$deleteInfo(res.data);
+      } else {
+        this.$errorTip(`删除失败: ${message}`);
+      }
+    },
+    singleDel(row) {
+      this.del([row.id]);
+    },
+    batchDel() {
+      let selection = this.$refs.table.getSelection();
+
+      selection = selection.filter((sel) => !sel.scanning);
+
+      if (selection.length === 0) {
+        this.$message({
+          message: "请至少选择一条关闭扫描的子网，再批量删除",
+          type: "warning",
+        });
+        return;
+      }
+
+      this.del(selection.map((item) => item.id));
     },
   },
 };
