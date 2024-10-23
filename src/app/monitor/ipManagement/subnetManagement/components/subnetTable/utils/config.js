@@ -50,7 +50,6 @@ export const getTableConfig = (params = {}) => {
         label: "扫描状态",
         type: "template",
         width: 95,
-        sortable: false,
         search: false,
         widthFixed: true,
       },
@@ -75,6 +74,15 @@ export const getTableConfig = (params = {}) => {
           hide: true,
           validate: (row, index) => {
             return row.scanning;
+          },
+        },
+        {
+          name: "stop",
+          label: "删除",
+          icon: "delete",
+          act: vm.singleDel,
+          validate: (row, index) => {
+            return !row.scanning;
           },
         },
       ],
