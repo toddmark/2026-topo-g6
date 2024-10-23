@@ -729,7 +729,9 @@ export default {
       graph.on("combo:click", (evt) => {
         const { item } = evt;
         const name = evt.target.get("name");
-        const { id, config } = item.getModel();
+        const { id: comboId, config } = item.getModel();
+        const comboChildren = item.getNodes()
+        const comboChildrenIds = comboChildren.map(c => c.getModel().id)
         if (name === "combo-marker-shape") {
           this.graph.collapseExpandCombo(item);
           const group = item.getContainer();
@@ -741,7 +743,7 @@ export default {
             this.graph.focusItem(config.selectedItem);
             config.selectedItem.setState("selected", true)
           }
-
+          const collapsed = !config.collapsed
           item.update({
             config: {
               ...config,
@@ -753,6 +755,59 @@ export default {
           // setTimeout(() => {
           //   item.setState("selected", false);
           // }, 0)
+          
+          if(collapsed) { // 收起
+            const virtualEdges = item.getEdges()
+            const allEdges = graph.getEdges();
+            const virtualEdgeObjs = {}
+            virtualEdges.forEach(ve => {
+              const model = ve.getModel()
+              let edges = null
+              if(model.source == comboId || model.target == comboId) { // 逻辑链路和combo相连
+                if(model.source == comboId) {
+                  edges = allEdges.filter(edge => {
+                    return edge.getModel().toId == model.target && comboChildrenIds.includes(edge.getModel().fromId + '')
+                  })
+                } else {
+                  edges = allEdges.filter(edge => {
+                    return edge.getModel().fromId == model.source && comboChildrenIds.includes(edge.getModel().toId + '')
+                  });
+                }
+              } else {
+                edges = allEdges.filter(edge => {
+                  return edge.getModel().fromId == model.source && edge.getModel().toId == model.target
+                });
+              }
+              if(!virtualEdgeObjs[model.source + '#' + model.target]) {
+                virtualEdgeObjs[model.source + '#' + model.target] = {
+                  model,
+                  edges
+                }
+              }
+            })
+
+            for(const key of Object.keys(virtualEdgeObjs)) {
+              const edges1 = virtualEdgeObjs[key].edges
+              const model = virtualEdgeObjs[key].model
+              const reverseKey = key.split('#')[1] + '#' + key.split('#')[0]
+              const edges2 = virtualEdgeObjs[reverseKey]?.edges || []
+              const finallEdges = [...edges1, ...edges2]
+              let maxLevel = 0
+              let alarmCount = 0
+              finallEdges.forEach(edge => {
+                const eModel = edge.getModel()
+                if(eModel.maxLevel > maxLevel) {
+                  maxLevel = eModel.maxLevel
+                }
+                alarmCount += eModel.alarmCount
+              })
+              model.attrs = {
+                maxLevel,
+                alarmCount,
+                collapsedEdges: true
+              }
+            }
+          }
         }
 
         item.toBack();

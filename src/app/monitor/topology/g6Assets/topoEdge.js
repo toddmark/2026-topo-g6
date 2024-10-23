@@ -1,5 +1,5 @@
 import G6 from "@antv/g6";
-import { formatEdgeColor, getPosIndex } from "./utils";
+import { formatEdgeColor, formatComboCollapsedEdgeColor, getPosIndex } from "./utils";
 
 /**
  * ! 线路的 label 逻辑与 topoNode 不同:
@@ -87,16 +87,69 @@ const TopoEdge = (options, unregister) => {
     );
 
   }
+  function renderComboEdge(cfg, group) {
+    const shape = group.get('children')[0];
+    const mode = ref.graph?.getCurrentMode() || 'default';
+    const alarmCircle = shape.getPoint(0.5);
+    const alarmCount = cfg.attrs.alarmCount
+    const maxLevel = cfg.attrs.maxLevel
+    if (alarmCount > 0 && mode === 'default') {
+      if (maxLevel >= alarmLevel) {
+        group.addShape('marker', {
+          attrs: {
+            x: alarmCircle.x,
+            y: alarmCircle.y,
+            r: 10,
+            fill: AlarmLevel[maxLevel]?.color || "#f00",
+            symbol: 'circle',
+          },
+          // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+          name: 'combo-edge-alarm-marker-shape',
+        });
+      }
+          
+      group.addShape('text', {
+        attrs: {
+          x: alarmCircle.x,
+          y: alarmCircle.y + 2,
+          textAlign: 'center',
+          textBaseline: 'middle',
+          text: Number(alarmCount) > 99 ? 99 : alarmCount,
+          fill: 'white',
+          fontSize: 12,
+        },
+        // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+        name: 'combo-edge-alarm-text-shape',
+      }); 
+    }
 
+    /* 链路颜色逻辑处理
+      1 workingState 链路通断
+      2 stpStatus 阻塞状态
+      3 用户自定义状态
+      优先级 为 1 > 2 > 3
+    */
+    const result = formatComboCollapsedEdgeColor(cfg, { AlarmLevel, alarmFilter: alarmLevel });
+    shape.attrs.stroke = result.stroke;
+    // 在编辑折线时某些情况会出现 虚线变实线，在最后输出的地方拦截处理
+    if (result.lineDash === 4) {
+      shape.attrs.lineDash = [4];
+    }
+    group.toBack();
+  }
   function afterDraw(cfg, group) {
+    let { config, labelCfg, showLabel, stpStatus, workingState,
+      alarmCount, maxLevel, style, isComboEdge, attrs } = cfg;
+    if(isComboEdge && attrs && attrs.collapsedEdges) {
+      renderComboEdge(cfg, group)
+      return
+    }
     const path = group.getChildren()[0];
     const text = group.getChildren()[1];
     const shape = group.get('children')[0];
     // const length = shape.getTotalLength();
     const mode = ref.graph?.getCurrentMode() || 'default';
 
-    let { config, labelCfg, showLabel, stpStatus, workingState,
-      alarmCount, maxLevel, style } = cfg;
 
     // alarmCount = 10;
     // maxLevel = 4;

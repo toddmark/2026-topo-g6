@@ -926,6 +926,30 @@ const formatEdgeColor = (edgeModel, options) => {
   return result;
 }
 
+// combo收起时，逻辑链路颜色
+const formatComboCollapsedEdgeColor = (cfg, options) => {
+  let { style, attrs } = cfg;
+  let { AlarmLevel, alarmFilter } = options;
+  const maxLevel = attrs.maxLevel || 0
+
+  let result = {
+    stroke: "#5dbc50",
+    lineDash: style.lineDash,
+  }
+
+  if (!alarmFilter) {
+    alarmFilter = 1;
+  }
+
+  if (
+    AlarmLevel[maxLevel]?.color
+    && maxLevel >= alarmFilter
+  ) {
+    result.stroke = AlarmLevel[maxLevel]?.color;
+  }
+
+  return result;
+}
 
 const getPosIndex = (target, edgeShape) => {
   let wantPos = 0;
@@ -1014,6 +1038,7 @@ export {
   Grid,
   formatEdgeLabel,
   formatEdgeColor,
+  formatComboCollapsedEdgeColor,
   getPosIndex,
   isWholeNetTopo,
   formatBytes,
