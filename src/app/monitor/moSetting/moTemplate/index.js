@@ -67,8 +67,8 @@ export default {
         // },
         columns:[
           { name: 'arrow', label: "", type: 'expand', sortable: false, width:50 },
-          { name: "indicator", label: "采集指标标识", width:100},
           { name: "label", label: "采集指标名称", width:120, type:"template" },
+          { name: "indicator", label: "采集指标标识", width:100},
           { name: "interval", label: "采集频率", type: 'enum', enum: 'monitor_sampling_interval', width:100},
           { name: "persistence", label: "历史记录", width:100, type:"template", sortable: false},
         ],
@@ -89,8 +89,8 @@ export default {
         // },
         columns:[
           { name: 'arrow', label: "", type: 'expand', sortable: false, width:50 },
-          { name: "indicator", label: "采集指标标识", width:100},
           { name: "label", label: "采集指标名称", width:120, type:"template" },
+          { name: "indicator", label: "采集指标标识", width:100},
           { name: "interval", label: "采集频率", type: 'enum', enum: 'monitor_sampling_interval', width:100},
           { name: "persistence", label: "历史记录", width:100, type:"template", sortable: false},
         ],
@@ -127,8 +127,8 @@ export default {
         rowKey: 'id',
         columns:[
           { name: "label", label: "告警规则", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
-          { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80},
           { name: "level", label: "告警等级", type: 'template', width:115, widthFixed: true},
+          { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80},
           { name: "catInterval", label: "复检频率", type: 'enum', options: [{
               label: '--',
               value: 0
@@ -157,8 +157,8 @@ export default {
         rowKey: 'id',
         columns:[
           { name: "label", label: "告警规则", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
-          { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80},
           { name: "level", label: "告警等级", type: 'template', width:115, widthFixed: true},
+          { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80},
           { name: "catInterval", label: "复检频率", type: 'enum', options: [{
               label: '--',
               value: 0
@@ -199,11 +199,10 @@ export default {
         selectMode: "multi",
         columns:[
           { name: "label", label: "告警规则", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
-          { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80},
           { name: "level", label: "告警等级", type: 'template', width:115, widthFixed: true},
-          { name: "manualRecover", label: "人工恢复", type: 'template', width:80},
-          { name: "indicator", label: "指标", width:120, type: 'template', search: false},
-          { name: "description", label: "描述", width:150, sortable:false },
+          { name: "enable", label: "规则状态", type:"template", options:[{value: 1, label: "启用"}, {value: 0, label: "停用"}], width:100, widthFixed: true }, 
+          { name: "indicator", label: "指标名称", width:120, type: 'template', search: false},
+          { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80},
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
           { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true}],
         sort: { column: 'updatedTime',order: 'desc'},
@@ -1062,6 +1061,13 @@ export default {
       }
       this.newAlarmRuleForm.snapshotIndicator = selectedIndicator
       this.dialogSnapshotIndicatorVisible = false
+    },
+    getTramAlarmStatusColor(status) {
+      if (status) {
+        return "green-column"
+      } else {
+        return "red-column"
+      }
     },
   },
 };

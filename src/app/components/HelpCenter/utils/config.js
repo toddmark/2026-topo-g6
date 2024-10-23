@@ -12,17 +12,16 @@ export const DISPOSAL_PLAN = "disposal_plan";
 export const OPERATING_MANUAL = "operating_manual";
 
 export const label2Value = Object.freeze({
-  ["全部知识"]: { value: ALL_KNOWLEDGE },
-  ["技术集锦"]: { value: USER_MANUAL },
-  ["网管知识"]: { value: NETWORK_MANAGEMENT_KNOWLEDGE },
-  ["处置方案"]: { value: DISPOSAL_PLAN },
-  ["操作手册"]: { value: OPERATING_MANUAL },
+  ["全部知识"]: { value: ALL_KNOWLEDGE, size: 5 },
+  ["技术集锦"]: { value: USER_MANUAL, size: 5 },
+  ["网管知识"]: { value: NETWORK_MANAGEMENT_KNOWLEDGE, size: 5 },
+  ["处置方案"]: { value: DISPOSAL_PLAN, size: 5 },
+  ["操作手册"]: { value: OPERATING_MANUAL, size: 5 },
 });
 
 export const getValueByLabel = ({ label }) => {
   const config = getObject(label2Value[label]);
-  const { value } = config;
-  return value;
+  return config;
 };
 
 export const getAllCategoryList = ({ categoryList }) => {

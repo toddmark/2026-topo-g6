@@ -92,6 +92,7 @@ export default {
       const { list } = await search({
         word,
         categoryList,
+        size: targetCategory.size,
       });
 
       targetCategory.list = list;

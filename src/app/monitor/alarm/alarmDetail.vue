@@ -16,7 +16,7 @@
         <hite-button type="primary" @click="openTrapRuleDialog" v-if="form.alarmType == 'trap'">{{ trapRuleForm.flag == '1' && !noTrapRule? '编辑': '新增'}}Trap告警规则</hite-button>
       </div>
       <detail-ip v-if="form.alarmType == 'ip'" ref="detail"/>
-      <detail-perf v-if="form.alarmType == 'perf'" ref="detail"/>
+      <detail-perf v-if="form.alarmType == 'perf'" ref="detail" @refreshAlarmStatus="refreshAlarmStatus"/>
       <detail-storm v-if="form.alarmType == 'storm'" ref="detail"/>
       <detail-syslog v-if="form.alarmType == 'syslog'" ref="detail"/>
       <detail-trap v-if="form.alarmType == 'trap'" ref="detail"/>
@@ -593,6 +593,10 @@
                 transform: rotate(-360deg);
               }
             }
+          }
+          .setting-form-item .el-form-item__content {
+            display: flex;
+            align-items: center;
           }
         }
       }

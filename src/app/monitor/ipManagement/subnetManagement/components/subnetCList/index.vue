@@ -29,7 +29,11 @@
           >准入授权</hite-button
         >
 
-        <scan-tip :node="node" :ifOpenAutoScan="ifOpenAutoScan" @updateProgress="updateProgress"></scan-tip>
+        <scan-tip
+          :node="node"
+          :ifOpenAutoScan="ifOpenAutoScan"
+          @updateProgress="updateProgress"
+        ></scan-tip>
       </template>
       <template v-slot:row="data">
         <template v-if="data.column.name == 'ipStatus'">
@@ -230,6 +234,18 @@
           height: 100%;
           padding: 0;
         }
+      }
+    }
+  }
+}
+
+.ip-management-history-dialog {
+  ::v-deep {
+    .el-dialog {
+      .el-dialog__body {
+        border-bottom-left-radius: 8px;
+        border-bottom-right-radius: 8px;
+        overflow: hidden;
       }
     }
   }

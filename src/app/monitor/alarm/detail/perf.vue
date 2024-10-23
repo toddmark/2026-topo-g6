@@ -123,11 +123,12 @@
               </template>
               <template v-else>
                 <hite-col :span="12">
-                  <hite-form-item label="告警规则" prop="detectorLabel">
+                  <hite-form-item label="告警规则" prop="detectorLabel" class="setting-form-item">
                     <!-- <hite-link :border="true" @click="toAlarmRuleDetail">{{ form.detectorLabel }}</hite-link> -->
-                    <hite-link :border="true" @click="popAlarmRuleDetail">{{
+                    <hite-link :border="true" @click="popAlarmRuleDetail" style="flex: 1;">{{
                       form.detectorLabel
                     }}</hite-link>
+                    <svg-icon icon-class="setting" style="width: 16px; height: 16px; margin-left: 8px;" @click="updateAlarmRuleDialog"  v-if="form.alarmStatus == 'ALARM'"/>
                   </hite-form-item>
                 </hite-col>
                 <hite-col :span="12">
@@ -573,6 +574,52 @@
         <hite-button @click="alarmRuleDetailVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
+    <hite-dialog
+      class="common-dialog"
+      title="修改告警规则"
+      :visible.sync="updateAlarmRuleVisible"
+      width="80%"
+      @close="updateAlarmRuleVisible = false"
+    >
+      <div class="dialog-wrapper">
+        <div class="container alarmRuleDetail-container">
+          <section class="main-collapse-wrapper">
+            <section class="main-content">
+              <hite-form
+                :model="updateForm"
+                :rules="updateRules"
+                label-position="right"
+                label-width="120px"
+                ref="updateForm"
+                class="content-form"
+              >
+                <!-- <main class="content"> -->
+                  <hite-row>
+                    <hite-form-item label="参数设置" prop="expressions">
+                      <hite-filter-panel
+                        v-model="updateForm.expressions"
+                        :columns="columns"
+                        :headerTitles="[
+                          '参数',
+                          '指标项名称',
+                          '比较符',
+                          '阈值',
+                          '关联条件',
+                        ]"
+                      ></hite-filter-panel>
+                    </hite-form-item>
+                  </hite-row>
+                <!-- </main> -->
+              </hite-form>
+            </section>
+          </section>
+        </div>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="default" @click="updateAlarmRuleVisible = false">取消</hite-button>
+        <hite-button @click="saveAlarmRule" :loading="saveAlarmRuleLoading">确定</hite-button>
+      </div>
+    </hite-dialog>
   </section>
 </template>
 
@@ -586,7 +633,7 @@
   import RealTimeChart from "@/app/monitor/alarm/chart/realTimeChart.vue";
   import HistoryChart from "@/app/monitor/alarm/chart/historyIndex.vue";
   import FishboneChart from "@/app/monitor/alarm/detail/fishbone-chart.vue";
-  import resourceService from "@/api/cmdb/resourceService";
+  import alarmRuleService from '@/api/monitor/alarmRuleService.js';
   import noticeMethodService from "@/api/monitor/noticeMethodService";
   import AlarmInput from '@/app/components/alarm/input';
   import { ensureLineLeftPosition, initFishboneData } from "@/app/monitor/alarm/detail/common.js"
@@ -602,6 +649,9 @@
     },
     inject: ['formData'],
     data() {
+      var validateUpdateDetectorExpression = (rule, value, callback) => {
+        this._filterPanelValidator({expressions: value, columnName: '指标项名称', comparisonName: '比较符', paramsName: '阈值' } )(rule, value, callback)
+      };
       return {
         indicatorItemTableConfig: {
           selectMode: false,
@@ -658,7 +708,17 @@
         columns: [],
         indicatorItemPage: [],
         resourceDeleted: false,
-        noticeMethodOptions: []
+        noticeMethodOptions: [],
+        updateForm: {
+          expressions: {},
+        },
+        updateRules: {
+          expressions: [
+            { required: true, validator: validateUpdateDetectorExpression, trigger: 'change'  }
+          ],
+        },
+        updateAlarmRuleVisible: false,
+        saveAlarmRuleLoading: false
       }
     },
     computed: {
@@ -907,6 +967,50 @@
         } else if (resourceStatus === "requestFailed") {
           this.$error("读取资源失败", res);
         }
+      },
+      updateAlarmRuleDialog() {
+        alarmRuleService.getAlarmRule(this.form.detectorId).then(res => {
+          if(res.status == 200) {
+            this.updateForm = res.data
+            this.updateAlarmRuleVisible = true
+          } else {
+            this.$errorTip(res.message)
+          }
+        })
+      },
+      saveAlarmRule() {
+        this.$refs.updateForm.validate(valid => {
+          if(valid) {
+            this.$hiteConfirm('修改后，该告警规则所触发的告警都将恢复！确认修改吗?', '提示', {
+              confirmButtonText: '确定',
+              cancelButtonText: '取消',
+              type: 'warning'
+            }).then(() => {
+              this.saveAlarmRuleLoading = true
+              alarmRuleService.editAlarmRule(this.updateForm).then(res => {
+                if (res.status === 200) {
+                  this.$message({
+                    message: "修改成功",
+                    type: 'success'
+                  });
+                  this.updateAlarmRuleVisible = false
+                  this.$emit('refreshAlarmStatus')
+                } else {
+                  this.$errorTip(res.message)
+                }
+              }).finally(() => {
+                this.saveAlarmRuleLoading = false
+              })
+            }).catch(() => {
+              this.$message({
+                type: 'info',
+                message: '已取消操作'
+              })
+            })
+          } else {
+            return false
+          }
+        })
       }
     }
   }

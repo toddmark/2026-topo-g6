@@ -437,7 +437,7 @@ export default {
       isSubnet: false,
       observerUtil: new ResizeObserverUtil(),
       currentHull: null,
-      lldpViewVisible: false
+      lldpViewVisible: false,
     };
   },
 
@@ -902,11 +902,11 @@ export default {
           default: [
             {
               type: "zoom-canvas",
-              enableOptimize: this.topoData.nodes.length > 300,
+              enableOptimize: this.topoData.nodes.length > 50,
             },
             {
               type: "drag-canvas",
-              enableOptimize: this.topoData.nodes.length > 300,
+              enableOptimize: this.topoData.nodes.length > 50,
             },
             "brush-select",
             {
@@ -928,8 +928,14 @@ export default {
             // "collapse-expand-combo",
           ],
           editNode: [
-            "drag-canvas",
-            "zoom-canvas",
+            {
+              type: "zoom-canvas",
+              enableOptimize: this.topoData.nodes.length > 50,
+            },
+            {
+              type: "drag-canvas",
+              enableOptimize: this.topoData.nodes.length > 50,
+            },
             "brush-select",
             {
               type: "drag-node",
@@ -1379,7 +1385,7 @@ export default {
     },
 
     refreshTopo() {
-      this.getTopologyData(this.currentTopoId)
+      this.getTopologyData(this.currentTopoId);
     },
 
     addEdge(value) {
@@ -1479,9 +1485,9 @@ export default {
         this.graph.removeItem(item);
       });
       // 所有线再移除一遍，防止出现NMS2-5168的问题
-      this.deleteLineIds.forEach(lineId => {
+      this.deleteLineIds.forEach((lineId) => {
         this.graph.removeItem(lineId);
-      })
+      });
 
       combos.forEach((item) => {
         const model = item.getModel();
@@ -1546,16 +1552,16 @@ export default {
     globalConfig() {
       this.$refs["globalConfigDialog"].visible = true;
     },
-    
+
     lldpView() {
-      if(!isWholeNetTopo(this.config.name)) {
+      if (!isWholeNetTopo(this.config.name)) {
         this.$refs.errNotice.open("非全网拓扑图没有LLDP视图");
         return;
       }
-      this.lldpViewVisible = true
+      this.lldpViewVisible = true;
     },
     lldpViewClose() {
-      this.lldpViewVisible = false
+      this.lldpViewVisible = false;
     },
     changeCurrentTopo(id, isSubnet) {
       this.currentTopoId = id;
@@ -2277,7 +2283,8 @@ export default {
     z-index: 999;
   }
   ::v-deep .no-ruler {
-    .vue-ruler-ref-dot-h, .vue-ruler-ref-dot-v {
+    .vue-ruler-ref-dot-h,
+    .vue-ruler-ref-dot-v {
       display: none;
     }
     .ruler-container .ruler-scale,

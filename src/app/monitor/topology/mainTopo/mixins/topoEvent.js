@@ -407,12 +407,12 @@ export default {
 
       graph.on("canvas:dragstart", (evt) => {
         this.isDraging = true;
-        this.graph.get('canvas').set('localRefresh', false)
+        // this.graph.get('canvas').set('localRefresh', false)
       });
 
       graph.on("canvas:dragend", (evt) => {
         this.isDraging = false;
-        this.graph.get('canvas').set('localRefresh', true)
+        // this.graph.get('canvas').set('localRefresh', true)
       });
 
       graph.on("canvas:mousemove", (evt) => {
@@ -564,7 +564,7 @@ export default {
         const { item } = evt;
         const { id, config } = item.getModel();
         if (config?.hasDeleted && this.graph.getCurrentMode() !== 'default') {
-          this.$confirm('当前资源已删除，是否选择删除图元?', '提示', {
+          this.$hiteConfirm('当前资源已删除，是否选择删除图元?', '提示', {
             confirmButtonText: '确定',
             cancelButtonText: '取消',
             type: 'warning'
@@ -827,15 +827,15 @@ export default {
 
         const vueHDom = document.getElementsByClassName('vue-ruler-h')[0];
         const hChildren = vueHDom.children;
-        hChildren.forEach((span, index) => {
-          span.innerHTML = Math.round(index * rulerScale);
-        })
+        // hChildren.forEach((span, index) => {
+        //   span.innerHTML = Math.round(index * rulerScale);
+        // })
 
         const vueVDom = document.getElementsByClassName("vue-ruler-v")[0];
         const vChildren = vueVDom.children;
-        vChildren.forEach((span, index) => {
-          span.innerHTML = Math.round(index * rulerScale);
-        })
+        // vChildren.forEach((span, index) => {
+        //   span.innerHTML = Math.round(index * rulerScale);
+        // })
 
         if (this.config) {
           this.config.zoom = matrix[0];
@@ -862,7 +862,7 @@ export default {
               clearTimeout(viewTimer);
             }, 500)
           }
-          this.graph.get('canvas').set('localRefresh', false)
+          // this.graph.get('canvas').set('localRefresh', false)
           //! save changeData不能频繁调用，有严重的性能问题
           // const nowData = this.graph.save();
           // this.graph.changeData(nowData);
@@ -918,7 +918,7 @@ export default {
         if (fn) {
           fn();
         }
-        this.graph.get('canvas').set('localRefresh', true)
+        // this.graph.get('canvas').set('localRefresh', true)
         this.graph.getEdges()?.forEach(item => {
           item.toBack();
         })

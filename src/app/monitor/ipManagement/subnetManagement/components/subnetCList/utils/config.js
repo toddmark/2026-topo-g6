@@ -133,6 +133,9 @@ export const getTableConfig = (params = {}) => {
           label: "定位",
           icon: "&#xe6b3",
           act: vm.handleLocationClick,
+          validate: (row, index) => {
+            return !vm.__isEmptyStrOrNull(row.resourceId);
+          },
         },
       ],
     },

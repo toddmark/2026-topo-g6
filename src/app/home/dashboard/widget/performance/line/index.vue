@@ -667,7 +667,8 @@ export default {
               data: legendData,
               tooltip: {
                 show: true,
-                position: 'inside'
+                position: 'bottom',
+                // position: 'inside'
               },
               pageTextStyle: {
                 color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
