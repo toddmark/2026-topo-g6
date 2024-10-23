@@ -1,5 +1,5 @@
 <template>
-  <span class="hite-placeholder">
+  <span class="hite-placeholder" @click="handleClick">
     <template v-if="!__isEmptyStrOrNull(value)">
       <template v-if="useDefaultSlot">
         <slot></slot>
@@ -25,6 +25,11 @@ export default {
     useDefaultSlot: {
       type: Boolean,
       default: false,
+    },
+  },
+  methods: {
+    handleClick() {
+      this.$emit("click");
     },
   },
 };

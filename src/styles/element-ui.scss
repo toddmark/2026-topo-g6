@@ -1958,3 +1958,11 @@ button.el-picker-panel__icon-btn {
 .el-checkbox {
   color: var(--text-color);
 }
+
+// ####### hite-notification组件样式开始 ##########
+.hite-notification {
+  background: var(--basic-bg-color);
+  box-shadow: var(--msg-card-box-shadow);
+  border: 1px solid var(--msg-card-border-color);
+}
+// ####### hite-notification组件样式结束 ##########

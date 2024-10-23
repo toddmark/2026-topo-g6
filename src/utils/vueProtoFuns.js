@@ -33,6 +33,17 @@ export default {
       console.info('msg cancel',res);
     })
   },
+  $hiteNotify(cfg = {}) {
+    const customClassList = ["hite-notification", cfg.customClass];
+    const customClass = customClassList.filter((cls) => cls).join(" ");
+
+    const config = {
+      ...cfg,
+      customClass,
+    };
+
+    return this.$notify(config);
+  },
   $showResults({ title = "警告", msgs }) {
     const h = this.$createElement;
     MessageBox({

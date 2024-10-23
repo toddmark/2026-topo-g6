@@ -98,6 +98,7 @@ export default {
             accountIds: null,
             accountGroupIds: null,
             voiceEnable: false,
+            tipEnable: false,
             receiverType: 0, //(0：全部，1：自定义)
             noticeMethod: opt.value,
           });

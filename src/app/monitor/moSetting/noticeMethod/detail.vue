@@ -198,6 +198,22 @@
                                     />
                                   </div>
                                 </hite-form-item>
+                                <hite-form-item
+                                  v-if="optValue === 'desk'"
+                                  label="告警提示"
+                                  label-width="80px"
+                                  prop="tipEnable"
+                                  key="tipEnable"
+                                >
+                                  <hite-switch
+                                    v-model="form.body[optValue].tipEnable"
+                                    :active-value="true"
+                                    :inactive-value="false"
+                                    active-text="打开"
+                                    inactive-text="关闭"
+                                  >
+                                  </hite-switch>
+                                </hite-form-item>
                               </el-col>
                             </el-row>
                           </div>
@@ -276,6 +292,7 @@
     display: inline-flex;
     height: 32px;
     align-items: center;
+    margin-left: 5px;
     .btn {
       cursor: pointer;
     }
