@@ -650,6 +650,7 @@ export default {
         ssh: { parameters: {} },
         telnet: { parameters: {} },
       };
+      this.showSave = false;
     },
 
     reconnect({ id, credentialId, type }) {
