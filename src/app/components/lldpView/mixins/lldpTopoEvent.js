@@ -744,7 +744,7 @@ export default {
         // console.log("🚀 ~ graph.on ~ e:", e)
         if (this.currentHull && !updatingHull) {
           setTimeout(() => {
-            this.currentHull = renderHull(this.graph, this.currentHull.members);
+            this.currentHull = renderHull(this.graph, this.currentHull.members?.map(m => m.getModel().id) || []);
             updatingHull = false;
           }, 50);
 

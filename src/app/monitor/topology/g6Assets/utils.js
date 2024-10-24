@@ -992,37 +992,61 @@ const formatBytes = (bytes, decimals = 2) => {
 }
 
 const renderHull = (graph, nodesIds, combosId = []) => {
-  const mode = graph.getCurrentMode();
-  if (mode !== 'default') {
-    return;
+  const hullMap = graph.getHulls()
+  const hull = hullMap?.['storm-hull']
+  if(!hull) {
+    // const mode = graph.getCurrentMode();
+    // if (mode !== 'default') {
+    //   return;
+    // }
+
+    // graph.removeHulls();
+    if (nodesIds.length === 0 || !nodesIds) {
+      return;
+    }
+  
+    if (combosId.length > 0) {
+      Array.from(new Set(combosId)).forEach(item => {
+        const combo = graph.findById(item);
+        const model = combo.getModel();
+        //* 网络风暴不应该锁定分组，但要默认展开发生风暴的分组
+        graph.expandCombo(combo);
+        graph.updateCombo(combo);
+      })
+    }
+  
+    return graph.createHull({
+      id: "storm-hull",
+      type: "bubble",
+      members: nodesIds,
+      padding: 10,
+      style: {
+        fill: "#FF4F4F",
+        stroke: "#FF0000",
+      },
+    });
+  } else {
+    if (nodesIds.length === 0 || !nodesIds) {
+      graph.removeHulls();
+      return;
+    }
+    if (combosId.length > 0) {
+      Array.from(new Set(combosId)).forEach(item => {
+        const combo = graph.findById(item);
+        const model = combo.getModel();
+        graph.updateItem(combo, {
+          config: {
+            ...model.config,
+            isLock: true
+          }
+        })
+        graph.expandCombo(combo);
+      })
+    }
+    hull.updateData(nodesIds);
+    return hull
   }
 
-  if (nodesIds.length === 0 || !nodesIds) {
-    return;
-  }
-
-  graph.removeHulls();
-
-  if (combosId.length > 0) {
-    Array.from(new Set(combosId)).forEach(item => {
-      const combo = graph.findById(item);
-      const model = combo.getModel();
-      //* 网络风暴不应该锁定分组，但要默认展开发生风暴的分组
-      graph.expandCombo(combo);
-      graph.updateCombo(combo);
-    })
-  }
-
-  return graph.createHull({
-    id: "storm-hull",
-    type: "bubble",
-    members: nodesIds,
-    padding: 10,
-    style: {
-      fill: "#FF4F4F",
-      stroke: "#FF0000",
-    },
-  });
 }
 
 export {
