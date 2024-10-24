@@ -1034,13 +1034,9 @@ const renderHull = (graph, nodesIds, combosId = []) => {
       Array.from(new Set(combosId)).forEach(item => {
         const combo = graph.findById(item);
         const model = combo.getModel();
-        graph.updateItem(combo, {
-          config: {
-            ...model.config,
-            isLock: true
-          }
-        })
+        //* 网络风暴不应该锁定分组，但要默认展开发生风暴的分组
         graph.expandCombo(combo);
+        graph.updateCombo(combo);
       })
     }
     hull.updateData(nodesIds);
