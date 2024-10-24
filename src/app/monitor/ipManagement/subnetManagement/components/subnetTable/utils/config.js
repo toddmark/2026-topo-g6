@@ -82,7 +82,7 @@ export const getTableConfig = (params = {}) => {
           icon: "delete",
           act: vm.singleDel,
           validate: (row, index) => {
-            return !row.scanning;
+            return !row.scanning && row.resourceId != null;
           },
         },
       ],

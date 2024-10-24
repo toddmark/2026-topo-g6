@@ -127,12 +127,14 @@ export default {
       }
     },
     singleDel(row) {
-      this.del([row.id]);
+      this.del([row.resourceId]);
     },
     batchDel() {
       let selection = this.$refs.table.getSelection();
 
-      selection = selection.filter((sel) => !sel.scanning);
+      selection = selection.filter(
+        (sel) => !sel.scanning && sel.resourceId != null
+      );
 
       if (selection.length === 0) {
         this.$message({
@@ -142,7 +144,7 @@ export default {
         return;
       }
 
-      this.del(selection.map((item) => item.id));
+      this.del(selection.map((item) => item.resourceId));
     },
   },
 };
