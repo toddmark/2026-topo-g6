@@ -999,7 +999,7 @@ const renderHull = (graph, nodesIds, combosId = []) => {
   const hullMap = graph.getHulls()
   const hull = hullMap?.['storm-hull']
   if (nodesIds.length === 0 || !nodesIds) {
-    if(hull) {
+    if (hull) {
       graph.removeHulls();
     }
     return;
@@ -1011,10 +1011,13 @@ const renderHull = (graph, nodesIds, combosId = []) => {
       const model = combo.getModel();
       //* 网络风暴不应该锁定分组，但要默认展开发生风暴的分组
       graph.expandCombo(combo);
-      graph.updateCombo(combo);
+      model.config.collapsed = false;
+      graph.updateCombo(combo, {
+        ...model,
+      });
     })
   }
-  if(!hull) {
+  if (!hull) {
     // graph.removeHulls();
     if (nodesIds.length === 0 || !nodesIds) {
       return;
@@ -1026,7 +1029,10 @@ const renderHull = (graph, nodesIds, combosId = []) => {
         const model = combo.getModel();
         //* 网络风暴不应该锁定分组，但要默认展开发生风暴的分组
         graph.expandCombo(combo);
-        graph.updateCombo(combo);
+        model.config.collapsed = false;
+        graph.updateCombo(combo, {
+          ...model,
+        });
       })
     }
 
