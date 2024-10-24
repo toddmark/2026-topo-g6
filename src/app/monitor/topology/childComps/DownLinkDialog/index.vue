@@ -283,6 +283,7 @@ export default {
 
               if (indexList.length > 0) {
                 this.$success("操作成功");
+                this.$emit("refreshTopo");
               } else {
                 this.$error("操作失败");
               }
