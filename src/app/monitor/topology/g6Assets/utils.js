@@ -1016,9 +1016,6 @@ const renderHull = (graph, nodesIds, combosId = []) => {
   }
   if(!hull) {
     // graph.removeHulls();
-<<<<<<< Updated upstream
-  
-=======
     if (nodesIds.length === 0 || !nodesIds) {
       return;
     }
@@ -1033,7 +1030,6 @@ const renderHull = (graph, nodesIds, combosId = []) => {
       })
     }
 
->>>>>>> Stashed changes
     return graph.createHull({
       id: "storm-hull",
       type: "bubble",
