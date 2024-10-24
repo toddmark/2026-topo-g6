@@ -875,6 +875,12 @@ aside {
             background: var(--headerCellClassName-checkbox__inner-bg);
             border: 1px solid var(--basic-border-color);
           }
+          &.is-checked {
+            .el-checkbox__inner {
+              background: var(--el-radio__inner-disabled-checked-bg);
+              border: 1px solid var(--el-checkbox__input-is-disabled-checkbox__inner-border);
+            }
+          }
         }
 
         &.is-indeterminate {

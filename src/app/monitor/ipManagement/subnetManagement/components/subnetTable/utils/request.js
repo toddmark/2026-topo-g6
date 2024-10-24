@@ -1,4 +1,5 @@
 import ipManagementService from "@/api/monitor/ipManagementService.js";
+import resourceService from "@/api/cmdb/resourceService.js";
 import { getArray, getObject, getNumber } from "@/utils/index";
 
 export const queryList = async (config) => {
@@ -18,6 +19,26 @@ export const queryList = async (config) => {
     result.res = res;
   } catch (err) {
     console.error(err);
+  }
+
+  return result;
+};
+
+export const deleteSubnets = async ({ ids }) => {
+  const result = { success: false, res: null, message: "" };
+
+  try {
+    const res = await resourceService.deletes(ids);
+
+    if (res.status === 200) {
+      result.success = true;
+    }
+
+    result.message = res.message;
+    result.res = res;
+  } catch (err) {
+    console.log(err);
+    result.message = err;
   }
 
   return result;

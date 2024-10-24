@@ -6,6 +6,7 @@
 </template>
 
 <script>
+import store from "@/store/index";
 export default {
   name: "hite-enum",
   props: {
@@ -50,7 +51,7 @@ export default {
   methods: {
     listDict() {
       if (this.enum != "failed" && this.enum != "" && this.options.length == 0) {
-        const dictionaryCache = this.$store.getters.dictionaryInfo
+        const dictionaryCache = store.getters.dictionaryInfo
         let temp = dictionaryCache[this.enum].options
         for (let val of temp) {
           let enumValue = this.changeType(dictionaryCache[this.enum],val.value)

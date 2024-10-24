@@ -12,49 +12,60 @@
         </div></el-tooltip
       >
     </el-badge>
-    <hite-beeper type="websocket" topics="alarm_change" @beep="loadTotal"></hite-beeper>
+    <hite-beeper
+      type="websocket"
+      topics="alarm_change"
+      @beep="loadTotal"
+    ></hite-beeper>
+    <hite-beeper
+      type="websocket"
+      :topics="alarmTipTopic"
+      @beep="showAlartTip"
+    ></hite-beeper>
   </div>
 </template>
 <script>
 import alarmService from "@/api/monitor/alarmService";
-import { getObject, getNumber } from "@/utils/index";
-
-const levelMap = {
-  5: {
-    label: "紧急",
-    class: "userbar-badge-urgency",
-  },
-  4: {
-    label: "高级",
-    class: "userbar-badge-senior",
-  },
-  3: {
-    label: "普通",
-    class: "userbar-badge-lurgency",
-  },
-  2: {
-    label: "警告",
-    class: "userbar-badge-general",
-  },
-  1: {
-    label: "提示",
-    class: "userbar-badge-hint",
-  },
-};
+import { getObject, getArray, tryParse, getNumber } from "@/utils/index";
+import AlarmLabel from "@/app/components/alarm/label";
+import { openNotify } from "./utils/index";
+import { levelMap } from "./utils/config";
 
 export default {
   name: "AlarmStatistic",
+  components: { AlarmLabel },
   data() {
     return {
       count: 0,
       maxAlarmLevel: 0,
+      alarmTipTopic: "notice_message_" + this.$store.getters.userInfo.id,
     };
   },
   created() {
     this.loadTotal();
   },
   methods: {
-    loadTotal() {
+    showAlartTip(data) {
+      if (!data) return;
+
+      const obj = getObject(data);
+      const msgList = getArray(obj[this.alarmTipTopic]);
+
+      msgList.forEach((msg) => {
+        const alarmTipConfig = tryParse(msg, {}, false);
+        const ifAlarmType = "alarm" === alarmTipConfig.noticeType;
+
+        if (ifAlarmType) {
+          let { tipEnable, alarmId } = alarmTipConfig;
+
+          // 显示告警提示
+          if (tipEnable && !this.__isEmptyStrOrNull(alarmId)) {
+            openNotify({ vm: this, data: alarmTipConfig });
+          }
+        }
+      });
+    },
+    loadTotal(data) {
       alarmService.getAlarmStatistic().then((res) => {
         if (res.status === 200) {
           const data = getObject(res.data);
@@ -284,6 +295,74 @@ export default {
     .el-badge__content {
       background-color: #44b2ff;
     }
+  }
+}
+</style>
+
+<style lang="scss">
+div.hite-notification__alarm-tip {
+  width: 420px;
+  padding: 12px 9px 8px 12px;
+  .el-notification__group {
+    flex: 1;
+    margin: 0;
+    overflow: hidden;
+    .hite-form {
+      margin-right: -10px;
+      .el-form-item {
+        padding-right: 10px !important;
+        margin-bottom: 8px;
+        .el-form-item__content {
+          line-height: 22px;
+          .alarm-level-label {
+            position: relative;
+            top: -1px;
+          }
+        }
+        .el-form-item__label {
+          line-height: 22px;
+          padding-right: 0;
+          font-weight: 600;
+        }
+        .alarm-tip-content {
+          line-height: 22px;
+          overflow: hidden;
+          white-space: nowrap;
+          text-overflow: ellipsis;
+        }
+        .hite-placeholder {
+          cursor: pointer;
+          .alarm-label {
+            color: #39adff;
+          }
+        }
+      }
+    }
+  }
+  .el-notification__title {
+    color: var(--basic-font-color);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 22px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-right: 32px;
+  }
+  .el-notification__content {
+    color: var(--text-color);
+    margin-top: 16px;
+    .hite-placeholder {
+      line-height: 22px;
+      display: inline-block;
+      vertical-align: top;
+      width: 100%;
+    }
+  }
+  .el-notification__closeBtn {
+    color: var(--el-dialog__headerbtn-el-icon-color);
+    top: 15px;
+    right: 12px;
   }
 }
 </style>
