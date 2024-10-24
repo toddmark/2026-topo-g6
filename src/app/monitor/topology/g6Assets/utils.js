@@ -1016,7 +1016,24 @@ const renderHull = (graph, nodesIds, combosId = []) => {
   }
   if(!hull) {
     // graph.removeHulls();
+<<<<<<< Updated upstream
   
+=======
+    if (nodesIds.length === 0 || !nodesIds) {
+      return;
+    }
+
+    if (combosId.length > 0) {
+      Array.from(new Set(combosId)).forEach(item => {
+        const combo = graph.findById(item);
+        const model = combo.getModel();
+        //* 网络风暴不应该锁定分组，但要默认展开发生风暴的分组
+        graph.expandCombo(combo);
+        graph.updateCombo(combo);
+      })
+    }
+
+>>>>>>> Stashed changes
     return graph.createHull({
       id: "storm-hull",
       type: "bubble",
