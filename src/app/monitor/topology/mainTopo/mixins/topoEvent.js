@@ -851,6 +851,16 @@ export default {
           this.$refs["rightAttrBox"]?.$refs["comboEdit"]?.updateForm(item.getModel());
           this.editId = id;
         }
+
+        // !need optimized
+        if (this.currentHull && !updatingHull) {
+          setTimeout(() => {
+            this.currentHull = renderHull(this.graph, this.currentHull.members);
+            updatingHull = false;
+          }, 50);
+
+          updatingHull = true;
+        }
       })
 
       graph.on("combo:mousemove", (evt) => {
@@ -923,6 +933,18 @@ export default {
               this.graph.changeData(nowData);
               viewTimer = null;
               lastzoomToActual = zoomToActual;
+
+              // udpate hull
+              if (this.currentHull && !updatingHull) {
+                setTimeout(() => {
+                  this.currentHull = renderHull(this.graph, this.currentHull.members);
+                  updatingHull = false;
+                }, 50);
+
+                updatingHull = true;
+              }
+              // end udpate hull
+
               clearTimeout(viewTimer);
             }, 500)
           }

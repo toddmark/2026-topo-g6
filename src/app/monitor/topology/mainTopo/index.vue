@@ -448,7 +448,7 @@ export default {
     });
     this.initTopo();
 
-    // setInterval(() => {
+    // setTimeout(() => {
     //   const mock = {
     //     topology_alarm: [
     //       {
@@ -489,7 +489,7 @@ export default {
     //         workingState: "offline",
     //       },
     //     ],
-    //     storm_topology_change: ["{\"alarmResourceIds\":[544,100,101,102,103,72,104,105,75,107,108,77,78,79,80,81,83,84,539,540,541,542,543]}"],
+    //     storm_topology_change: ["{\"alarmResourceIds\":[6,7,8,9,10,11,107,108,77,78,79,80,81,83,84,539,540,541,542,543]}"],
     //   };
     //   // this.listenWebsocket(mock);
     //   // this.listenLineColorStyle(mock);
