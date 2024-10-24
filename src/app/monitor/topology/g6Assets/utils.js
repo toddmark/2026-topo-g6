@@ -996,12 +996,14 @@ const renderHull = (graph, nodesIds, combosId = []) => {
   if (mode !== 'default') {
     return;
   }
-
+  const hullMap = graph.getHulls()
+  const hull = hullMap?.['storm-hull']
   if (nodesIds.length === 0 || !nodesIds) {
+    if(hull) {
+      graph.removeHulls();
+    }
     return;
   }
-
-  graph.removeHulls();
 
   if (combosId.length > 0) {
     Array.from(new Set(combosId)).forEach(item => {
@@ -1012,17 +1014,37 @@ const renderHull = (graph, nodesIds, combosId = []) => {
       graph.updateCombo(combo);
     })
   }
+  if(!hull) {
+    // graph.removeHulls();
+    if (nodesIds.length === 0 || !nodesIds) {
+      return;
+    }
 
-  return graph.createHull({
-    id: "storm-hull",
-    type: "bubble",
-    members: nodesIds,
-    padding: 10,
-    style: {
-      fill: "#FF4F4F",
-      stroke: "#FF0000",
-    },
-  });
+    if (combosId.length > 0) {
+      Array.from(new Set(combosId)).forEach(item => {
+        const combo = graph.findById(item);
+        const model = combo.getModel();
+        //* 网络风暴不应该锁定分组，但要默认展开发生风暴的分组
+        graph.expandCombo(combo);
+        graph.updateCombo(combo);
+      })
+    }
+
+    return graph.createHull({
+      id: "storm-hull",
+      type: "bubble",
+      members: nodesIds,
+      padding: 10,
+      style: {
+        fill: "#FF4F4F",
+        stroke: "#FF0000",
+      },
+    });
+  } else {
+    hull.updateData(nodesIds);
+    return hull
+  }
+
 }
 
 export {

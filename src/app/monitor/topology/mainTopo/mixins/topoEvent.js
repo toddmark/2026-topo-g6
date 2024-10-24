@@ -553,7 +553,7 @@ export default {
       graph.on("node:dragend", (evt) => {
         if (this.currentHull && !updatingHull) {
           setTimeout(() => {
-            this.currentHull = renderHull(this.graph, this.currentHull.members);
+            this.currentHull = renderHull(this.graph, this.currentHull.members?.map(m => m.getModel().id) || []);
             updatingHull = false;
           }, 50);
 
@@ -855,7 +855,7 @@ export default {
         // !need optimized
         if (this.currentHull && !updatingHull) {
           setTimeout(() => {
-            this.currentHull = renderHull(this.graph, this.currentHull.members);
+            this.currentHull = renderHull(this.graph, this.currentHull.members?.map(m => m.getModel().id) || []);
             updatingHull = false;
           }, 50);
 
@@ -937,7 +937,7 @@ export default {
               // udpate hull
               if (this.currentHull && !updatingHull) {
                 setTimeout(() => {
-                  this.currentHull = renderHull(this.graph, this.currentHull.members);
+                  this.currentHull = renderHull(this.graph, this.currentHull.members?.map(m => m.getModel().id) || []);
                   updatingHull = false;
                 }, 50);
 

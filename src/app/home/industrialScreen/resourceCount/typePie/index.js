@@ -41,7 +41,11 @@ export default {
             avoidLabelOverlap: false,
             startAngle: 230,
             // minAngle:10,
-            padAngle: 2,
+            // padAngle: 2,
+            itemStyle: {
+              borderColor: '#000',
+              borderWidth: 2
+            },
             label: {
               show: false
             },

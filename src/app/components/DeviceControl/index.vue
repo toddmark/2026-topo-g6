@@ -447,18 +447,23 @@
                     <span>配置交换机的时钟同步源，用于同步自身时钟。</span>
                   </hite-tip>
 
-                  <hite-static-table
-                    :config="syncNTPTable"
-                    :value="form.syncNTP"
+                  <hite-form
+                    label-position="right"
+                    label-width="120px"
+                    ref="form"
                   >
-                    <template v-slot:row="scope">
-                      <hite-ip
-                        style="width: 300px"
-                        v-if="scope.column.name == 'ntpServerIp'"
-                        v-model="scope.row.ntpServerIp"
-                      ></hite-ip>
-                    </template>
-                  </hite-static-table>
+                    <hite-row>
+                      <hite-col :span="12">
+                        <hite-form-item label="IP" key="IP">
+                          <hite-ip
+                            style="width: 300px"
+                            v-model="form.syncNTP[0].ntpServerIp"
+                          ></hite-ip>
+                        </hite-form-item>
+                      </hite-col>
+                    </hite-row>
+                  </hite-form>
+
                 </el-tab-pane>
 
                 <el-tab-pane
