@@ -56,14 +56,11 @@ export default {
     async loadPage(model) {
       model = JSON.parse(JSON.stringify(model));
 
-      model.filters.push(
-        this.__newFilter({
-          column: "metaClass",
-          comparison: "IN",
-          params: ["hirschmann", "hiscom"],
-          condition: "AND",
-        })
-      );
+      model.filters = this.__andFilter(model.filters, {
+        column: "metaClass",
+        comparison: "IN",
+        params: ["hirschmann", "hiscom"],
+      });
 
       const { result, message, page, total } = await queryPage({
         formName: this.formName,
