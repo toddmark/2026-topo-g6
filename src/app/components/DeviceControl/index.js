@@ -179,45 +179,6 @@ export default {
         },
       },
 
-      syncNTPTable: {
-        selectMode: false,
-        columns: [
-          {
-            name: "ntpServerIp",
-            label: "IP",
-            type: "template",
-            widthFixed: true,
-          },
-        ],
-
-        // operation: {
-        //   width: 80,
-        //   actions: [
-        //     {
-        //       label: "添加",
-        //       icon: "el-icon-circle-plus-outline",
-        //       act: (row, rowIndex) => this.addRow("syncNTP", row, rowIndex),
-        //       hide: true,
-        //       immediate: true,
-        //       validate: (row, index) => {
-        //         return index === 0;
-        //       },
-        //     },
-
-        //     {
-        //       label: "删除",
-        //       icon: "el-icon-remove-outline",
-        //       act: (row, rowIndex) => this.minusRow("syncNTP", row, rowIndex),
-        //       hide: true,
-        //       immediate: true,
-        //       validate: (row, index) => {
-        //         return this.form.syncNTP.length > 1;
-        //       },
-        //     },
-        //   ],
-        // },
-      },
-
       configTrapTable: {
         selectMode: false,
         columns: [
@@ -746,10 +707,6 @@ export default {
             mask: "",
             gateway: "",
           });
-          break;
-
-        case "syncNTP":
-          this.form.syncNTP.push({ ntpServerIp: "" });
           break;
 
         case "configTrap":

@@ -831,6 +831,7 @@ export default {
             const combo = this.graph.findById(dragModel.parentId);
             if (combo) {
               const comboModel = combo.getModel();
+              // 锁定的分组节点不可移动
               if (comboModel.config.isLock) {
                 return false;
               }
@@ -842,6 +843,20 @@ export default {
             if (isFloatImgById(dragModel.id) && e.item.getType() === "combo") {
               this.$message.error("悬浮背景不能拖入分组!");
               allowDrop = false;
+            }
+
+            //
+            if (this.currentHull) {
+              const hullResouceIds = this.currentHull.members.map(
+                (item) => item.getModel().resourceId
+              );
+              if (
+                hullResouceIds.includes(dragModel.resourceId) &&
+                e.item.getType() === "combo"
+              ) {
+                this.$message.error("风暴节点不能拖入分组!");
+                allowDrop = false;
+              }
             }
 
             if (targetItem) {
