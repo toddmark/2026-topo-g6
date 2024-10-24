@@ -46,6 +46,7 @@ export default {
       daysOfWeekOptions,
       daysOfMonthOptions,
       accountOptions: [], // 邮件推送下拉选项
+      saving: false, // 保存按钮 loading
     };
   },
   computed: {
@@ -175,36 +176,42 @@ export default {
 
           form.receiver = form.receiver.join(",");
 
-          request(form).then((res) => {
-            if (res.status === 200) {
-              this.$message({
-                message: "保存成功",
-                type: "success",
-              });
+          this.saving = true;
 
-              // 新增成功后，跳转至编辑页
-              if (ifAddMode) {
-                this.$toPage(
-                  {
-                    name: "configBackupTasksEdit",
-                    params: {
-                      id: res.data,
-                    },
-                  },
-                  true
-                );
-              } else {
-                // 编辑成功后重新请求当前页数据
-                this.queryDetail().then(() => {
-                  this.$nextTick(() => {
-                    this.unsave = false;
-                  });
+          request(form)
+            .then((res) => {
+              if (res.status === 200) {
+                this.$message({
+                  message: "保存成功",
+                  type: "success",
                 });
+
+                // 新增成功后，跳转至编辑页
+                if (ifAddMode) {
+                  this.$toPage(
+                    {
+                      name: "configBackupTasksEdit",
+                      params: {
+                        id: res.data,
+                      },
+                    },
+                    true
+                  );
+                } else {
+                  // 编辑成功后重新请求当前页数据
+                  this.queryDetail().then(() => {
+                    this.$nextTick(() => {
+                      this.unsave = false;
+                    });
+                  });
+                }
+              } else {
+                this.$errorTip(res.message);
               }
-            } else {
-              this.$errorTip(res.message);
-            }
-          });
+            })
+            .finally(() => {
+              this.saving = false;
+            });
         } else {
           return false;
         }

@@ -448,54 +448,54 @@ export default {
     });
     this.initTopo();
 
-    // setInterval(() => {
-    //   const mock = {
-    //     topology_alarm: [
-    //       {
-    //         elementId: 357,
-    //         resourceId: 5723,
-    //         count: Math.round(Math.random() * 100) + 50,
-    //         maxLevel: 4,
-    //       },
-    //       {
-    //         elementId: 411,
-    //         resourceId: 382,
-    //         count: Math.round(Math.random() * 100) + 50,
-    //         maxLevel: 1,
-    //       },
-    //       {
-    //         elementId: 411,
-    //         resourceId: 448,
-    //         count: Math.round(Math.random() * 100) + 50,
-    //         maxLevel: 1,
-    //       },
-    //     ],
-    //     topology_indicator: [
-    //       {
-    //         elementId: 3,
-    //         resourceId: 61,
-    //         "link_status.per": 95,
-    //       },
-    //     ],
-    //     topology_line_stp_status_change: [
-    //       {
-    //         resourceId: 2986,
-    //         stpStatus: "xx",
-    //       },
-    //     ],
-    //     topology_line_working_state_change: [
-    //       {
-    //         resourceId: 2986,
-    //         workingState: "offline",
-    //       },
-    //     ],
-    //     storm_topology_change: ["{\"alarmResourceIds\":[544,100,101,102,103,72,104,105,75,107,108,77,78,79,80,81,83,84,539,540,541,542,543]}"],
-    //   };
-    //   // this.listenWebsocket(mock);
-    //   // this.listenLineColorStyle(mock);
-    //   // this.listenLineDashStyle(mock);
-    //   this.socketGraphChange(mock);
-    // }, 4000);
+    setTimeout(() => {
+      const mock = {
+        topology_alarm: [
+          {
+            elementId: 357,
+            resourceId: 5723,
+            count: Math.round(Math.random() * 100) + 50,
+            maxLevel: 4,
+          },
+          {
+            elementId: 411,
+            resourceId: 382,
+            count: Math.round(Math.random() * 100) + 50,
+            maxLevel: 1,
+          },
+          {
+            elementId: 411,
+            resourceId: 448,
+            count: Math.round(Math.random() * 100) + 50,
+            maxLevel: 1,
+          },
+        ],
+        topology_indicator: [
+          {
+            elementId: 3,
+            resourceId: 61,
+            "link_status.per": 95,
+          },
+        ],
+        topology_line_stp_status_change: [
+          {
+            resourceId: 2986,
+            stpStatus: "xx",
+          },
+        ],
+        topology_line_working_state_change: [
+          {
+            resourceId: 2986,
+            workingState: "offline",
+          },
+        ],
+        storm_topology_change: ["{\"alarmResourceIds\":[6,7,8,9,10,11,107,108,77,78,79,80,81,83,84,539,540,541,542,543]}"],
+      };
+      // this.listenWebsocket(mock);
+      // this.listenLineColorStyle(mock);
+      // this.listenLineDashStyle(mock);
+      this.socketGraphChange(mock);
+    }, 4000);
 
     const isFixed = this.$$hiteConfig.topo.config.topoAlarm.fixed;
     if (!isFixed) {

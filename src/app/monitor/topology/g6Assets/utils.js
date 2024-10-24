@@ -992,23 +992,24 @@ const formatBytes = (bytes, decimals = 2) => {
 }
 
 const renderHull = (graph, nodesIds, combosId = []) => {
-  graph.removeHulls();
+  const mode = graph.getCurrentMode();
+  if (mode !== 'default') {
+    return;
+  }
 
   if (nodesIds.length === 0 || !nodesIds) {
     return;
   }
 
+  graph.removeHulls();
+
   if (combosId.length > 0) {
     Array.from(new Set(combosId)).forEach(item => {
       const combo = graph.findById(item);
       const model = combo.getModel();
-      graph.updateItem(combo, {
-        config: {
-          ...model.config,
-          isLock: true
-        }
-      })
+      //* 网络风暴不应该锁定分组，但要默认展开发生风暴的分组
       graph.expandCombo(combo);
+      graph.updateCombo(combo);
     })
   }
 

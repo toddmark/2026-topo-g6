@@ -14,6 +14,7 @@
           v-if="ifAddMode || ifEditMode"
           key="save"
           @click="save"
+          :loading="saving"
           :disabled="ifEditMode && !unsave"
           >保存</hite-button
         >
