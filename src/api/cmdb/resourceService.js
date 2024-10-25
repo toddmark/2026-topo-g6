@@ -329,6 +329,13 @@ const securityConfig = (data) => {
   })
 }
 
+// 根据IP片段搜索
+const searchByIp = (ipSeg) => {
+  return cmdbRequest({
+    url: '/api/v1/resource/object/searchByIp?ipSeg=' + ipSeg,
+    method: 'get',
+  })
+}
 
 export default {
   tree,
@@ -354,5 +361,6 @@ export default {
   importIpUse,
   exportIpUse,
   importExcel,
-  securityConfig
+  securityConfig,
+  searchByIp
 }
