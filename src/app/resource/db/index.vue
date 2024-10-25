@@ -144,7 +144,7 @@
                     {{ ip.ip }}
                   </span>
                 </span>
-                <span v-else>--</span>
+                <span style="margin-left: 6px; color: var(--basic-font-color);" v-else>--</span>
               </template>
             </template>
           </hite-static-table>
