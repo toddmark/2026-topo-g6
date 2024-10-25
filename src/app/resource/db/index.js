@@ -152,7 +152,7 @@ export default {
         columns: [
           { name: "metaClass", label: "资源类型", type: 'meta', width:150, widthFixed: true},
           { name: "label", label: "资源名称", width:150},
-          { name: "ip", label: "管理IP", type:"ip", width:120, widthFixed: true},
+          { name: "ip", label: "管理IP", type:"ip", width:160, widthFixed: true},
           { name: "ips", label: "IP地址", type: "template", width:300, sortable:false },
         ],
         operation: {
