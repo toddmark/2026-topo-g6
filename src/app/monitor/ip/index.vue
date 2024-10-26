@@ -20,9 +20,15 @@
         <hite-form v-if="setting.visible" ref="form" :model="setting.settings" label-width="120px" :rules="rules" class="dialog-form">
           <hite-row :span="24" :gutter="20" style="margin-right: 25px">
             <hite-col :span="12">
-              <hite-form-item label="间隔(s)" prop="interval">
+              <hite-form-item label="资源监控间隔(s)" prop="interval">
                 <el-input-number v-model="setting.settings.interval" :min="1" :max="60" :controls="false" placeholder="请输入"
                   style="width:100%;" />
+              </hite-form-item>
+            </hite-col>
+            <hite-col :span="12">
+              <hite-form-item label="子网监控间隔(s)" prop="otherInterval">
+                <el-input-number v-model="setting.settings.otherInterval" :min="10" :controls="false" placeholder="请输入"
+                                 style="width:100%;" />
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
@@ -176,7 +182,7 @@ export default {
           return false
         }
       })
-      
+
     },
     closeSetting(){
       this.setting.visible = false;
