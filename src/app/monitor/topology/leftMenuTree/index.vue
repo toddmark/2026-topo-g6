@@ -766,7 +766,8 @@ export default {
   .item-ope {
     display: inline-block;
     position: relative;
-    top: 0;
+    top: 2px;
+    left: -4px;
     visibility: hidden;
   }
   .menu-tree {

@@ -107,7 +107,7 @@ const TopoEdge = (options, unregister) => {
           name: 'combo-edge-alarm-marker-shape',
         });
       }
-          
+
       group.addShape('text', {
         attrs: {
           x: alarmCircle.x,
@@ -120,7 +120,7 @@ const TopoEdge = (options, unregister) => {
         },
         // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
         name: 'combo-edge-alarm-text-shape',
-      }); 
+      });
     }
 
     /* 链路颜色逻辑处理
@@ -157,7 +157,8 @@ const TopoEdge = (options, unregister) => {
     // 告警动画处理
     const alarmCircle = shape.getPoint(0.5);
 
-    if (alarmCount > 0 && mode === 'default') {
+    // if (alarmCount > 0 && mode === 'default') {
+    if (alarmCount > 0) {
 
       // alarmLevel = 0 气泡
       if (maxLevel && maxLevel >= alarmLevel) {
@@ -210,7 +211,8 @@ const TopoEdge = (options, unregister) => {
     let showBlock = false;
 
     const totalLength = shape.getTotalLength();
-    if (mode === 'default' && !ref.isDraging) {
+    // if (mode === 'default' && !ref.isDraging) {
+    if (!ref.isDraging) {
       let pointValue = 0.2;
       if (totalLength <= 200) {
         pointValue = 0.4
