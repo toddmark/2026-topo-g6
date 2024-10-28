@@ -1638,10 +1638,10 @@ export default {
         ) {
           const currentNodes = this.graph.getNodes();
           const sourceNode = currentNodes.filter(
-            (item) => item.getModel().resourceId.toString() === newModel.source
+            (item) => item.getModel().id.toString() === newModel.source
           )[0];
           const targetNode = currentNodes.filter(
-            (item) => item.getModel().resourceId.toString() === newModel.target
+            (item) => item.getModel().id.toString() === newModel.target
           )[0];
 
           newModel.source = sourceNode.getModel().id;
@@ -2168,7 +2168,7 @@ export default {
       let edge = {
         ...item,
         id: `temp_${item.id}`,
-        config: { resourceInfo: null, isVirtualEdge: false },
+        config: { resourceInfo: item, isVirtualEdge: false },
         source: "",
         target: "",
         label: "",
