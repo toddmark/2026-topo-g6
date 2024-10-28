@@ -12,6 +12,10 @@ export default {
       type: Object,
       default: () => ({}),
     },
+    subnetResourceMap: {
+      type: Map,
+      default: () => new Map(),
+    },
   },
   data() {
     return {
@@ -37,7 +41,8 @@ export default {
       config.parentId = this.node.id;
       console.log("loadPage", config);
       console.log(this.node);
-      const { list, total } = await queryList(config);
+      const { subnetResourceMap } = this;
+      const { list, total } = await queryList(config, { subnetResourceMap });
       this.page = list;
       this.tableConfig.total = total;
     },

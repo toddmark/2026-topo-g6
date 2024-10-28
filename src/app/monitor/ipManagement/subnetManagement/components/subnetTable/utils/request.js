@@ -2,7 +2,8 @@ import ipManagementService from "@/api/monitor/ipManagementService.js";
 import resourceService from "@/api/cmdb/resourceService.js";
 import { getArray, getObject, getNumber } from "@/utils/index";
 
-export const queryList = async (config) => {
+export const queryList = async (config, params = {}) => {
+  const { subnetResourceMap = new Map() } = params;
   const result = { list: [], total: 0, res: null };
 
   try {
@@ -12,7 +13,18 @@ export const queryList = async (config) => {
       const data = getObject(res.data);
       const rows = getArray(data.rows);
       const total = getNumber(data.total);
-      result.list = rows;
+      result.list = rows.map((row) => {
+        const ifResourceInMap =
+          row.resourceId != null && subnetResourceMap.has(row.resourceId);
+
+        if (ifResourceInMap) {
+          const subnetResource = subnetResourceMap.get(row.resourceId);
+          row._resourceClass = subnetResource.metaClass;
+          row._resourceLabel = subnetResource.label;
+        }
+
+        return row;
+      });
       result.total = total;
     }
 

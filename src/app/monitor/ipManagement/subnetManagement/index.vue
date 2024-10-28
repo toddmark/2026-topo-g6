@@ -48,6 +48,7 @@
           v-else
           ref="subnetTable"
           :node="selectedData"
+          :subnetResourceMap="subnetResourceMap"
           @clickSubnetTitle="clickSubnetTitle"
         />
       </div>
