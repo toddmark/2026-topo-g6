@@ -1,6 +1,6 @@
 import { getArray, getObject } from "@/utils/index.js";
 import { levelOrderTraversal } from "@/utils/tree";
-import { querySubnet } from "./utils/request";
+import { querySubnet, querySubnetResources } from "./utils/request";
 import SubnetTable from "./components/subnetTable/index.vue";
 import SubnetCTabs from "./components/subnetCTabs/index.vue";
 
@@ -13,6 +13,8 @@ export default {
       tree: [],
       // 选中的节点
       selectedData: null,
+      // map 资源库中子网的resourceId -> resourceObject
+      subnetResourceMap: new Map(),
     };
   },
   computed: {
@@ -30,7 +32,12 @@ export default {
     },
   },
   created() {
-    this.querySubnet().then(() => {
+    const promList = [];
+
+    promList.push(this.querySubnet());
+    promList.push(this.querySubnetResources());
+
+    Promise.all(promList).then(() => {
       const firstNode = this.tree[0];
       this.setCurrentNode(firstNode);
     });
@@ -40,6 +47,16 @@ export default {
       const { tree } = await querySubnet({ vm: this });
 
       this.tree = tree;
+    },
+    // 请求资源库中的子网数据
+    async querySubnetResources() {
+      const { list } = await querySubnetResources();
+      this.subnetResourceMap = new Map();
+
+      list.forEach((item) => {
+        const { id } = item;
+        this.subnetResourceMap.set(id, item);
+      });
     },
     // 树节点的内容区的渲染
     renderContent(h, { data }) {
@@ -72,7 +89,12 @@ export default {
       this.$refs.tree.filter(val);
     },
     refresh() {
-      this.querySubnet().then(() => {
+      const promList = [];
+
+      promList.push(this.querySubnet());
+      promList.push(this.querySubnetResources());
+  
+      Promise.all(promList).then(() => {
         // 当前选中节点，在新树中是否存在
         let nodeOnTheTree = null;
 
