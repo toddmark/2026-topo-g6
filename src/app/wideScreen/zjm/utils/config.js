@@ -24,6 +24,15 @@ export const getAlarmDialogCfg = () => {
   };
 };
 
+export const getPeakDialogCfg = () => {
+  return {
+    visible: false,
+    title: "",
+    name: "",
+    item: "",
+  };
+};
+
 export const cloudCfgMap = Object.freeze({
   "cloud:cpuUsage": {
     title: "CPU使用率趋势图",

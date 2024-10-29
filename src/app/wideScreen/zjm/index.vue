@@ -212,6 +212,15 @@
       :name="alarmDialogCfg.name"
       @close="closeAlarmDialog"
     />
+
+    <PeakDialog
+      v-if="peakDialogCfg.visible"
+      :visible="peakDialogCfg.visible"
+      :title="peakDialogCfg.title"
+      :name="peakDialogCfg.name"
+      :item="peakDialogCfg.item"
+      @close="closePeakDialog"
+    />
   </div>
 </template>
 
@@ -223,10 +232,11 @@ import brackLeftJSON from "/static/images/custom/zjm/brack-left.json";
 import brackRightJSON from "/static/images/custom/zjm/brack-right.json";
 import haloScanJSON from "/static/images/custom/zjm/halo-scan.json";
 import headerBgJSON from "/static/images/custom/zjm/header-bg.json";
-import {getCloudChartDialogCfg, getOnlineRateDialogCfg, getAlarmDialogCfg} from "./utils/config.js";
+import {getCloudChartDialogCfg, getOnlineRateDialogCfg, getAlarmDialogCfg, getPeakDialogCfg} from "./utils/config.js";
 import CloudChartDialog from "./components/cloudChartDialog/index.vue";
 import OnlineRateDialog from "./components/onlineRateDialog/index.vue";
 import AlarmDialog from "./components/alarmDialog/index.vue";
+import PeakDialog from "./components/peakDialog/index.vue";
 import {cloudCfgMap} from "./utils/config.js";
 import {debounce} from "lodash";
 
@@ -236,6 +246,7 @@ export default {
     CloudChartDialog,
     OnlineRateDialog,
     AlarmDialog,
+    PeakDialog,
     ConfigDialogVue,
   },
   data() {
@@ -258,6 +269,7 @@ export default {
       cloudChartDialogCfg: getCloudChartDialogCfg(),
       onlineRateDialogCfg: getOnlineRateDialogCfg(),
       alarmDialogCfg: getAlarmDialogCfg(),
+      peakDialogCfg: getPeakDialogCfg(),
     };
   },
 
@@ -356,6 +368,12 @@ export default {
         } else {
           this.openAlarmDialog(part[0], "工业视频掉线告警");
         }
+      } else if (part[0] === "coreSwitch") {
+        if (part[1] === "cpu") {
+          this.openPeakDialog(part[0], "核心交换机CPU峰值", "cpu");
+        } else {
+          this.openPeakDialog(part[0], "核心交换机内存峰值", "memory");
+        }
       }
     },
     openCloudChartDialog({type}) {
@@ -393,6 +411,16 @@ export default {
     },
     closeAlarmDialog() {
       this.alarmDialogCfg = getAlarmDialogCfg();
+    },
+
+    openPeakDialog(name, label,item) {
+      this.peakDialogCfg.visible = true;
+      this.peakDialogCfg.title = label;
+      this.peakDialogCfg.name = name;
+      this.peakDialogCfg.item = item;
+    },
+    closePeakDialog() {
+      this.peakDialogCfg = getPeakDialogCfg();
     },
   },
 };
