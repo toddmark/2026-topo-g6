@@ -8,6 +8,22 @@ export const getCloudChartDialogCfg = () => {
   };
 };
 
+export const getOnlineRateDialogCfg = () => {
+  return {
+    visible: false,
+    title: "",
+    name: "",
+  };
+};
+
+export const getAlarmDialogCfg = () => {
+  return {
+    visible: false,
+    title: "",
+    name: "",
+  };
+};
+
 export const cloudCfgMap = Object.freeze({
   "cloud:cpuUsage": {
     title: "CPU使用率趋势图",
