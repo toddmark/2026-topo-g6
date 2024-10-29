@@ -71,7 +71,7 @@ export default {
     currentValue(val) {
       this.$emit("change", val);
     },
-    element: {
+    "element.parameters.options": {
       handler(val) {
         this.comShow = false
         this.$nextTick(() => {
