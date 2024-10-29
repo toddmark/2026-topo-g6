@@ -1,5 +1,6 @@
 <template>
   <div class="container">
+    <div class="hite-collapse" ref="root" v-show="this.discoverInfoZoom"></div>
     <div class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button @click="goBack">返回</hite-button>
@@ -8,111 +9,136 @@
       <div class="main-content">
         <hite-collapse>
           <hite-form ref="form" label-width="120px">
-            <hite-collapse-item title="基本信息" name="1" v-if="record.id != null">
-              <main class="content">
-                <hite-row>
-                  <hite-col :span="12">
-                    <hite-form-item label="结果名称">
-                      <hite-input v-model="record.name" disabled />
-                    </hite-form-item>
-                  </hite-col>
-                  <hite-col :span="12">
-                    <hite-form-item label="规则名称">
-                      <hite-link :border="true" @click="ruleVisible = true">{{ record.planName }}</hite-link>
-                    </hite-form-item>
-                  </hite-col>
-                </hite-row>
-                <hite-row>
-                  <hite-col :span="12">
-                    <hite-form-item label="执行人">
-                      <el-input v-model="record.operator" disabled></el-input>
-                    </hite-form-item>
-                  </hite-col>
-                  <hite-col :span="12">
-                    <hite-form-item label="开始时间">
-                      <hite-show-time v-model="record.startTime"></hite-show-time>
-                    </hite-form-item>
-                  </hite-col>
-                </hite-row>
-                <hite-row>
-                  <hite-col :span="12">
-                    <hite-form-item label="发现进度" class="el-form-item-progress">
-                      <hite-progress :stroke-width="22" :percentage="record.progress" :showAnimation="false"
-                        :format="format"></hite-progress>
-                    </hite-form-item>
-                  </hite-col>
-                  <hite-col :span="12">
-                    <hite-form-item label="结束时间">
-                      <hite-show-time v-model="record.endTime" style="float:left"></hite-show-time>
-                    </hite-form-item>
-                  </hite-col>
-                </hite-row>
-              </main>
-            </hite-collapse-item>
-            <hite-collapse-item title="发现信息" name="2">
-              <el-tabs type="card" style="height: calc(100vh - 440px);">
-                <el-tab-pane label="执行结果">
-                  <left-right-template :leftWidth="280" height="100%">
-                    <div class="leftsideBody" slot="leftside">
-                      <div class="left-flexible-wrapper" style="max-height: calc(100vh - 490px);">
-                        <hite-tree class="filter-tree" :data="metaTree" :props="treeProps" :highlight-current="true"
-                          :expand-on-click-node="false" node-key="metaClass" default-expand-all
-                          @current-change="metaChange" ref="tree">
-                        </hite-tree>
-                      </div>
-                    </div>
-                    <div class="rightsideBody" slot="rightside">
-                      <section class="right-flexible-wrapper">
-                        <div class="form-wrapper" v-if="current != null">
-                          <hite-main-table ref="table" v-if="tableLoaded" v-model="tableConfig" :page="page"
-                            @load="loadPage" style="height: calc(100vh - 480px);">
-                            <template #headers>
-                              <hite-button
-                                :loading="importProgressData.loading"
-                                @click="batchImport"
-                                >入库</hite-button
-                              >
-                              <div
-                                v-if="importProgressData.showProgress"
-                                class="import-progress"
-                              >
-                                <i v-if="importProgressData.loading" class="el-icon-loading"></i>
-                                <span v-if="importProgressData.total > 0"
-                                  >当前共{{
-                                    importProgressData.total
-                                  }}个资源执行入库，</span
-                                >
-                                <span
-                                  >已成功入库{{
-                                    importProgressData.successCount
-                                  }}个</span
-                                >
-                              </div>
-                            </template>
-                          </hite-main-table>
-                        </div>
-                      </section>
-                    </div>
-                  </left-right-template>
-                </el-tab-pane>
-                <el-tab-pane label="执行日志">
-                  <div style="margin-left:8px;margin-right:8px;"
-                    :style="$$theme == 'dark' ? { 'background-color': '#171717' } : {}">
-                    <div
-                      style="height:  calc(100vh - 480px); width: 100%; margin-left:8px; margin-top:8px; overflow:auto;">
-                      <span style="overflow-wrap: break-word;
-                        font-size: 14px; text-align: left; line-height: 22px;">
-                        <template v-for="(message, index) in messages">
-                          <span :style="$$theme == 'dark' ? { 'color': '#FFFFFF' } : {}" :key="index">{{
-                            __formatTime(message.time) }}: {{ message.message }}<br /></span>
-                        </template>
-                      </span>
-                      <div id="message_end" style="height: 1px;"></div>
+            <div ref="infos">
+              <hite-collapse-item title="基本信息" name="1" v-if="record.id != null">
+                <main class="content">
+                  <hite-row>
+                    <hite-col :span="12">
+                      <hite-form-item label="结果名称">
+                        <hite-input v-model="record.name" disabled />
+                      </hite-form-item>
+                    </hite-col>
+                    <hite-col :span="12">
+                      <hite-form-item label="规则名称">
+                        <hite-link :border="true" @click="ruleVisible = true">{{ record.planName }}</hite-link>
+                      </hite-form-item>
+                    </hite-col>
+                  </hite-row>
+                  <hite-row>
+                    <hite-col :span="12">
+                      <hite-form-item label="执行人">
+                        <el-input v-model="record.operator" disabled></el-input>
+                      </hite-form-item>
+                    </hite-col>
+                    <hite-col :span="12">
+                      <hite-form-item label="开始时间">
+                        <hite-show-time v-model="record.startTime"></hite-show-time>
+                      </hite-form-item>
+                    </hite-col>
+                  </hite-row>
+                  <hite-row>
+                    <hite-col :span="12">
+                      <hite-form-item label="发现进度" class="el-form-item-progress">
+                        <hite-progress :stroke-width="22" :percentage="record.progress" :showAnimation="false"
+                          :format="format"></hite-progress>
+                      </hite-form-item>
+                    </hite-col>
+                    <hite-col :span="12">
+                      <hite-form-item label="结束时间">
+                        <hite-show-time v-model="record.endTime" style="float:left"></hite-show-time>
+                      </hite-form-item>
+                    </hite-col>
+                  </hite-row>
+                </main>
+              </hite-collapse-item>
+              <hite-collapse-item name="2" class="discover-collapse" ref="discoverCollapse">
+                <template slot="title">
+                  <div class="discover-info-header">
+                    <div class="discover-info-header-text">发现信息</div>
+                    <div class="discover-info-header-btns" @click.stop.prevent>
+                      <i
+                        v-if="this.discoverInfoZoom"
+                        class="iconfont zoom"
+                        title="缩小"
+                        @click="zoomOut"
+                      >
+                        &#xe6ac;
+                      </i>
+                      <i
+                        v-else
+                        class="iconfont zoom"
+                        title="放大"
+                        @click="zoom"
+                      >
+                        &#xe6ab;
+                      </i>
                     </div>
                   </div>
-                </el-tab-pane>
-              </el-tabs>
-            </hite-collapse-item>
+                </template>
+                <el-tabs type="card" style="height: calc(100vh - 440px);">
+                  <el-tab-pane label="执行结果">
+                    <left-right-template :leftWidth="280" height="100%">
+                      <div class="leftsideBody" slot="leftside">
+                        <div class="left-flexible-wrapper" style="max-height: calc(100vh - 490px);">
+                          <hite-tree class="filter-tree" :data="metaTree" :props="treeProps" :highlight-current="true"
+                            :expand-on-click-node="false" node-key="metaClass" default-expand-all
+                            @current-change="metaChange" ref="tree">
+                          </hite-tree>
+                        </div>
+                      </div>
+                      <div class="rightsideBody" slot="rightside">
+                        <section class="right-flexible-wrapper">
+                          <div class="form-wrapper" v-if="current != null">
+                            <hite-main-table ref="table" v-if="tableLoaded" v-model="tableConfig" :page="page"
+                              @load="loadPage" style="height: calc(100vh - 480px);">
+                              <template #headers>
+                                <hite-button
+                                  :loading="importProgressData.loading"
+                                  @click="batchImport"
+                                  >入库</hite-button
+                                >
+                                <div
+                                  v-if="importProgressData.showProgress"
+                                  class="import-progress"
+                                >
+                                  <i v-if="importProgressData.loading" class="el-icon-loading"></i>
+                                  <span v-if="importProgressData.total > 0"
+                                    >当前共{{
+                                      importProgressData.total
+                                    }}个资源执行入库，</span
+                                  >
+                                  <span
+                                    >已成功入库{{
+                                      importProgressData.successCount
+                                    }}个</span
+                                  >
+                                </div>
+                              </template>
+                            </hite-main-table>
+                          </div>
+                        </section>
+                      </div>
+                    </left-right-template>
+                  </el-tab-pane>
+                  <el-tab-pane label="执行日志">
+                    <div class="execute-log" style="margin-left:8px;margin-right:8px;"
+                      :style="$$theme == 'dark' ? { 'background-color': '#171717' } : {}">
+                      <div
+                        class="execute-log-message" style="height:  calc(100vh - 480px); width: 100%; margin-left:8px; margin-top:8px; overflow:auto;">
+                        <span style="overflow-wrap: break-word;
+                          font-size: 14px; text-align: left; line-height: 22px;">
+                          <template v-for="(message, index) in messages">
+                            <span :style="$$theme == 'dark' ? { 'color': '#FFFFFF' } : {}" :key="index">{{
+                              __formatTime(message.time) }}: {{ message.message }}<br /></span>
+                          </template>
+                        </span>
+                        <div id="message_end" style="height: 1px;"></div>
+                      </div>
+                    </div>
+                  </el-tab-pane>
+                </el-tabs>
+              </hite-collapse-item>
+            </div>
           </hite-form>
         </hite-collapse>
       </div>
@@ -185,6 +211,89 @@
       font-size: 16px;
       margin-right: 4px;
     }
+  }
+}
+
+.discover-info-tabs {
+  background: var(--basic-bg-color);
+}
+
+.container {
+  & > .hite-collapse > .discover-collapse {
+    width: 100%;
+    height: 100% !important;
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    ::v-deep {
+      .el-collapse-item__wrap {
+        flex: 1;
+        padding: 8px 8px 0;
+        .el-collapse-item__content {
+          height: 100%;
+          .el-tabs {
+            height: 100% !important;
+            display: flex;
+            flex-direction: column;
+            .el-tabs__header {
+              margin-bottom: 0;
+            }
+            .el-tabs__content {
+              flex: 1;
+              border: 1px solid var(--basic-border-color);
+              border-top: none;
+              .el-tab-pane {
+                height: 100%;
+                .left-right-template-container {
+                  height: 100%;
+                  .template_resize_container {
+                    height: 100%;
+                    .left-flexible-wrapper {
+                      max-height: unset !important;
+                    }
+                    .form-wrapper {
+                      height: 100%;
+                      .main-table-container {
+                        height: 100% !important;
+                      }
+                    }
+                  }
+                }
+                .execute-log {
+                  height: 100%;
+                  margin-right: 0 !important;
+                  .execute-log-message {
+                    height: 100% !important;
+                    margin: 0 !important;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.discover-info-header {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  .discover-info-header-btns {
+    font-weight: 400;
+    user-select: none;
+    .zoom {
+      color: #D9D9D9;
+      font-size: 12px;
+      &:hover {
+        color: #39adff;
+      }
+    }
+    padding-right: 8px;
   }
 }
 </style>

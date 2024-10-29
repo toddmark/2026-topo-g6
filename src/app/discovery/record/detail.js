@@ -56,6 +56,7 @@ export default {
         successCount: 0,
         total: 0,
       },
+      discoverInfoZoom: false,
     };
   },
   methods: {
@@ -215,6 +216,18 @@ export default {
         this.importProgressData.loading = false;
         this.$error("导入失败", err);
       });
+    },
+    zoom() {
+      this.discoverInfoZoom = true;
+      const { root: rootDom, discoverCollapse } = this.$refs;
+      const discoverCollapseDom = discoverCollapse.$el;
+      rootDom.appendChild(discoverCollapseDom);
+    },
+    zoomOut() {
+      this.discoverInfoZoom = false;
+      const { infos: infosDom, discoverCollapse } = this.$refs;
+      const discoverCollapseDom = discoverCollapse.$el;
+      infosDom.appendChild(discoverCollapseDom);
     },
     batchImport(){
       if (this.importProgressData.loading) {
