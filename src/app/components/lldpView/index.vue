@@ -195,8 +195,8 @@ export default {
                 const fromNodeId = topoNode?.id
                 const toNodeId = getLldpNodeId(key, item.chassisId, item.ifIndex)
                 if(fromNodeId && fromNodeId != null) {
-                  const width = this.topoConfig.nodeSize
-                  const height = this.topoConfig.nodeSize
+                  const width = this.topoConfig.nodeSize || 50
+                  const height = this.topoConfig.nodeSize || 50
                   const node = {...item, type: 'node', id: toNodeId,
                     linkTopoNodeResourceId: key,
                     isLLDPNode: true,

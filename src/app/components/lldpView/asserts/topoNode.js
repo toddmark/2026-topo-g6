@@ -536,17 +536,22 @@ const TopoNode = (options, unregister) => {
       afterDraw(cfg, group) {
         let {
           id, width, height, img, label,
-          showLabel, showHalo, style, resourceId, x, y,
+          showLabel, showHalo, style, resourceId, resourceClass, x, y,
           alarmCount, performanceValue, config, maxLevel
         } = cfg;
 
         const mode = ref.graph?.getCurrentMode();
+        if(resourceClass === 'hubDevice' || ref.__isMeta(resourceClass, 'host')) {
+          return
+        }
 
         // alarmCount = 99;
         if (!config.isVirtualNode && resourceId != null) {
           const lldpNodeNum = config.lldpNodeNum
           const lldpNodeNumLen = lldpNodeNum.toString().length
           const textWidth = lldpNodeNumLen * 9 + 16
+          width = width || ref.topoConfig.nodeSize || 50
+
           group.addShape('path', {
             attrs: {
               path: 'M ' + (width - textWidth + 10 - 4) + ', 0 L ' + (width - 10) + ', 0 A10, 10 0 0 1 ' + (width - 10) + ', 20 L ' + (width - textWidth + 10 - 4) + ',20 A10,10 0 0 1 ' + (width - textWidth + 10 - 4) + ', 0 Z',
