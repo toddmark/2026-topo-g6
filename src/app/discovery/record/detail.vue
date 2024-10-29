@@ -1,16 +1,20 @@
 <template>
   <div class="container">
-    <div class="hite-collapse" ref="root" v-show="this.discoverInfoZoom"></div>
+    <div
+      class="hite-collapse zoom-target"
+      ref="root"
+      v-show="this.discoverInfoZoom"
+    ></div>
     <div class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button @click="goBack">返回</hite-button>
         <hite-button @click="stop" v-if="record.status == 'processing'">终止发现</hite-button>
       </div>
       <div class="main-content">
-        <hite-collapse>
+        <hite-collapse v-model="collapseValue">
           <hite-form ref="form" label-width="120px">
             <div ref="infos">
-              <hite-collapse-item title="基本信息" name="1" v-if="record.id != null">
+              <hite-collapse-item title="基本信息" :name="BASIC_NAME" v-if="record.id != null">
                 <main class="content">
                   <hite-row>
                     <hite-col :span="12">
@@ -51,7 +55,7 @@
                   </hite-row>
                 </main>
               </hite-collapse-item>
-              <hite-collapse-item name="2" class="discover-collapse" ref="discoverCollapse">
+              <hite-collapse-item :name="DISCOVER_NAME" class="discover-collapse" ref="discoverCollapse">
                 <template slot="title">
                   <div class="discover-info-header">
                     <div class="discover-info-header-text">发现信息</div>
@@ -219,6 +223,15 @@
 }
 
 .container {
+  .zoom-target {
+    width: 100%;
+    height: 100% !important;
+    position: absolute;
+    left: 0;
+    top: 0;
+    background: var(--basic-bg-color);
+    z-index: 111;
+  }
   & > .hite-collapse > .discover-collapse {
     width: 100%;
     height: 100% !important;
