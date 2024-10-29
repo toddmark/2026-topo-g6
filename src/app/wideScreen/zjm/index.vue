@@ -113,7 +113,7 @@
               </div>
               <hite-row>
                 <hite-col :span="24">
-                  <div class="item">
+                  <div class="item" @click="onClick('cloud:score')">
                     <span class="icon"
                       ><img src="/static/images/custom/zjm/icon-small.svg"
                     /></span>
@@ -126,7 +126,7 @@
                   v-for="item in cloud.items"
                   :key="item.name"
                 >
-                  <div class="item">
+                  <div class="item" @click="onClick(item.name)">
                     <span class="icon"
                       ><img src="/static/images/custom/zjm/icon-small.svg"
                     /></span>
@@ -167,14 +167,14 @@
                 </el-tooltip>
               </div>
 
-              <div class="item">
+              <div class="item" @click="onClick(item.name+':score')">
                 <span class="icon"
                   ><img src="/static/images/custom/zjm/icon-small.svg"
                 /></span>
                 <span class="label">得分</span>
                 <span class="value">{{ item.score }}</span>
               </div>
-              <div class="item" v-for="item in item.items" :key="item.name">
+              <div class="item" v-for="item in item.items" :key="item.name" @click="onClick(item.name)">
                 <span class="icon"
                   ><img src="/static/images/custom/zjm/icon-small.svg"
                 /></span>
@@ -199,6 +199,7 @@ import brackRightJSON from "/static/images/custom/zjm/brack-right.json";
 import haloScanJSON from "/static/images/custom/zjm/halo-scan.json";
 import headerBgJSON from "/static/images/custom/zjm/header-bg.json";
 import { debounce } from "lodash";
+import { exitFullscreen } from "@/utils/index";
 
 export default {
   name: "zjmWideScreen",
@@ -276,6 +277,7 @@ export default {
 
   methods: {
     openSet() {
+      console.info("openSet")
       this.$refs.config.visible = true;
     },
 
@@ -289,6 +291,16 @@ export default {
         ((1 - scale) * designHeight) / 2
       }px)`;
     }, 200),
+
+    onClick(name){
+      console.info(name)
+      exitFullscreen(); //如果是全屏状态，强制退出全屏，不然跳转的页面也会是全屏可能出现适配问题
+      if(name.startsWith("cloud")){
+        this.$toPage({
+          name: 'privateCloud'
+        })
+      }
+    }
   },
 };
 </script>
@@ -466,6 +478,7 @@ export default {
             .item {
               width: 200px;
               margin-bottom: 8px;
+              cursor: pointer;
             }
           }
         }
@@ -516,6 +529,7 @@ export default {
           }
         }
         .item {
+          cursor: pointer;
           background: linear-gradient(
             90deg,
             rgba(28, 187, 255, 0) 0%,

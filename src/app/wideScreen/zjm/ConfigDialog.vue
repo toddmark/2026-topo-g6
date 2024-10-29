@@ -2,6 +2,7 @@
   <hite-dialog
     title="考核评分配置"
     :visible.sync="visible"
+    :append-to-body="false"
     width="60%"
     top="10vh"
     @close="closeDialog"
