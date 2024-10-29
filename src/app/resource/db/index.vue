@@ -21,7 +21,7 @@
           <div class="form-wrapper">
             <hite-main-table ref="table" v-if="tableLoaded" v-model="tableConfig" :page="page" @load="loadPage" :meta="current.name">
               <template #headers>
-                <hite-button @click="openIpTableDialog" v-if="__isMeta(current.name, 'network') || __isMeta(current.name, 'host')">IP定位</hite-button>
+                <hite-button @click="openIpTableDialog">IP定位</hite-button>
                 <hite-button v-permission="$ifLikeAdministrator() || [`cmdb:resource:${current.name}:add`]" @click="addClick">新增</hite-button>
                 <hite-button v-permission="$ifLikeAdministrator() || [`cmdb:resource:${current.name}:del`]" @click="batchDelete">删除</hite-button>
                 <hite-button v-if="hasDiscovery(current.name,true)" @click="openBatchResourceDiscovery(current.name)">刷新</hite-button>

@@ -1,7 +1,7 @@
 <template>
   <div v-show="!localHidden" style="display: contents;">
     <div class="blank" v-if="depth > 10">表单嵌套深度超过10, 不予显示</div>
-    <template v-else>
+    <template v-else-if="comShow">
       <component v-if="isGroup" :is="view" v-model="currentValue" :data="currentValue" :element="element" :form="form"
         :temp="temp" :mode="mode" :depth="depth" :in-sight="inSight" :hidden="!localHidden" :readonly="localReadonly" @focus="onFocus" @dirty="onDirty"
         @blur="onBlur" ref="viewpad">

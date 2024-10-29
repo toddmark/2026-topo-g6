@@ -7,9 +7,14 @@
       <hite-form ref="form" :model="form" label-width="110px" :rules="rules">
         <hite-row>
           <hite-col :span="16">
-            <hite-form-item label="自定义时间段" prop="dateRange">
+            <hite-form-item
+              label="自定义时间段"
+              prop="dateRange"
+              :show-message="false"
+            >
               <el-date-picker
                 v-model="form.dateRange"
+                ref="datePicker"
                 type="datetimerange"
                 range-separator="至"
                 start-placeholder="开始时间"
@@ -64,7 +69,7 @@
     transform: translateY(-50%);
     width: 2px;
     height: 15px;
-    background: #1890FF;
+    background: #1890ff;
   }
   .title {
     font-size: 14px;

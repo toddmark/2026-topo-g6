@@ -113,7 +113,7 @@
               </div>
               <hite-row>
                 <hite-col :span="24">
-                  <div class="item">
+                  <div class="item" @click="onClick('cloud:score')">
                     <span class="icon"
                       ><img src="/static/images/custom/zjm/icon-small.svg"
                     /></span>
@@ -126,7 +126,7 @@
                   v-for="item in cloud.items"
                   :key="item.name"
                 >
-                  <div class="item">
+                  <div class="item" @click="onClick(item.name)">
                     <span class="icon"
                       ><img src="/static/images/custom/zjm/icon-small.svg"
                     /></span>
@@ -167,14 +167,14 @@
                 </el-tooltip>
               </div>
 
-              <div class="item">
+              <div class="item" @click="onClick(item.name+':score')">
                 <span class="icon"
                   ><img src="/static/images/custom/zjm/icon-small.svg"
                 /></span>
                 <span class="label">得分</span>
                 <span class="value">{{ item.score }}</span>
               </div>
-              <div class="item" v-for="item in item.items" :key="item.name">
+              <div class="item" v-for="item in item.items" :key="item.name" @click="onClick(item.name)">
                 <span class="icon"
                   ><img src="/static/images/custom/zjm/icon-small.svg"
                 /></span>
@@ -186,7 +186,16 @@
         </div>
       </div>
     </div>
-    <ConfigDialogVue ref="config" />
+    <ConfigDialogVue ref="config"  @change="reload" />
+    <CloudChartDialog
+      v-if="cloudChartDialogCfg.visible"
+      :visible="cloudChartDialogCfg.visible"
+      :title="cloudChartDialogCfg.title"
+      :resourceType="cloudChartDialogCfg.resourceType"
+      :dateRange="cloudChartDialogCfg.dateRange"
+      :name="cloudChartDialogCfg.name"
+      @close="closeCloudChartDialog"
+    />
   </div>
 </template>
 
@@ -198,11 +207,16 @@ import brackLeftJSON from "/static/images/custom/zjm/brack-left.json";
 import brackRightJSON from "/static/images/custom/zjm/brack-right.json";
 import haloScanJSON from "/static/images/custom/zjm/halo-scan.json";
 import headerBgJSON from "/static/images/custom/zjm/header-bg.json";
+import { getCloudChartDialogCfg } from "./utils/config.js";
+import CloudChartDialog from "./components/cloudChartDialog/index.vue";
+import { cloudCfgMap } from "./utils/config.js";
 import { debounce } from "lodash";
+import { exitFullscreen } from "@/utils/index";
 
 export default {
   name: "zjmWideScreen",
   components: {
+    CloudChartDialog,
     ConfigDialogVue,
   },
   data() {
@@ -222,6 +236,7 @@ export default {
       boardInfo: {},
       cloud: {},
       resizeObserver: null,
+      cloudChartDialogCfg: getCloudChartDialogCfg(),
     };
   },
 
@@ -275,7 +290,19 @@ export default {
   },
 
   methods: {
+    reload(){
+      getBoard().then((res) => {
+        if (res.status === 200) {
+          this.boardInfo = res.data;
+          this.cloud = this.boardInfo.indicators.find(
+            (item) => item.name === "cloud"
+          );
+        }
+      });
+    },
+
     openSet() {
+      console.info("openSet")
       this.$refs.config.visible = true;
     },
 
@@ -289,6 +316,33 @@ export default {
         ((1 - scale) * designHeight) / 2
       }px)`;
     }, 200),
+
+    onClick(name){
+      console.info(name)
+      if (name.startsWith("cloud")) {
+        this.openCloudChartDialog({ type: name });
+      } else {
+        exitFullscreen(); //如果是全屏状态，强制退出全屏，不然跳转的页面也会是全屏可能出现适配问题
+      }
+    },
+    openCloudChartDialog({ type }) {
+      const config = cloudCfgMap[type];
+
+      if (!config) {
+        return console.log(`不支持的类型：${type}`);
+      }
+
+      const { resourceType, title, name } = config;
+      this.cloudChartDialogCfg.visible = true;
+      this.cloudChartDialogCfg.resourceType = resourceType;
+      this.cloudChartDialogCfg.title = title;
+      this.cloudChartDialogCfg.name = name;
+      const { beginTime, endTime } = this.boardInfo;
+      this.cloudChartDialogCfg.dateRange = [beginTime, endTime];
+    },
+    closeCloudChartDialog() {
+      this.cloudChartDialogCfg = getCloudChartDialogCfg();
+    },
   },
 };
 </script>
@@ -466,6 +520,7 @@ export default {
             .item {
               width: 200px;
               margin-bottom: 8px;
+              cursor: pointer;
             }
           }
         }
@@ -516,6 +571,7 @@ export default {
           }
         }
         .item {
+          cursor: pointer;
           background: linear-gradient(
             90deg,
             rgba(28, 187, 255, 0) 0%,

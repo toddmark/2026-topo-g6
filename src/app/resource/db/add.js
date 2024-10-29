@@ -82,6 +82,13 @@ export default {
           if(ele.property != null && ele.property !== '' && ele.property != 'metaClass') {
             this.$set(object, ele.property, null)
           }
+          if(ele.type === 'radio') {
+            if(ele.parameters?.options?.length > 0) {
+              ele.parameters.options.forEach(option => {
+                this.$set(option, "disabled", !!option.disalbed)
+              })
+            }
+          }
           this.initObjectValue(object, ele.children)
         })
       }

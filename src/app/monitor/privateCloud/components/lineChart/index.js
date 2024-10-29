@@ -22,7 +22,7 @@ export default {
   data() {
     return {
       form: {
-        // 86400000 = 24 * 60 * 60 * 1000
+        // 3600000 = 60 * 60 * 1000
         dateRange: [new Date(Date.now() - 3600000), new Date()],
       },
       rules: {
@@ -34,7 +34,16 @@ export default {
       // 当前时间
       pickerOptions: {
         disabledDate: (time) => {
-          return time.getTime() > Date.now();
+          const now = new Date();
+          const endOfToday = new Date(
+            now.getFullYear(),
+            now.getMonth(),
+            now.getDate(),
+            23,
+            59,
+            59
+          );
+          return time.getTime() > endOfToday.getTime(); // 禁止选择今天 23:59:59 之后的日期
         },
         shortcuts: [
           {

@@ -20,5 +20,6 @@
   "toolbar": {
     "syncDialog": true,
     "showAddResource":true
-  }
+  },
+  "lldpView": false
 }

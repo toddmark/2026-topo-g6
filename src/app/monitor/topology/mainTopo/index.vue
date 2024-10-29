@@ -749,10 +749,11 @@ export default {
           });
           this.topoData.combos = combosToG6(data.elements, this.config);
 
+          // 超过 300 的节点，强制渲染为无边框模式，因为有边框的界面会非常混乱
           if (data.elements.length > 300) {
             data.elements = data.elements.map((item) => ({
               ...item,
-              type: "topo-node",
+              type: item.type === 'node' ? "topo-node" : item.type,
             }));
           }
           this.topoData.nodes = nodesToG6(data.elements, {
