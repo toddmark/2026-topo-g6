@@ -54,7 +54,7 @@
             @change="updateNodeInfo"
             v-model="form.config.fontSize"
             :min="12"
-            :max="20"
+            :max="50"
           />
         </hite-form-item>
 
