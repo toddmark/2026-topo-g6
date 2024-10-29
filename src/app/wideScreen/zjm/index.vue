@@ -186,7 +186,7 @@
         </div>
       </div>
     </div>
-    <ConfigDialogVue ref="config"  />
+    <ConfigDialogVue ref="config"  @change="reload" />
   </div>
 </template>
 
@@ -276,6 +276,17 @@ export default {
   },
 
   methods: {
+    reload(){
+      getBoard().then((res) => {
+        if (res.status === 200) {
+          this.boardInfo = res.data;
+          this.cloud = this.boardInfo.indicators.find(
+            (item) => item.name === "cloud"
+          );
+        }
+      });
+    },
+
     openSet() {
       console.info("openSet")
       this.$refs.config.visible = true;
