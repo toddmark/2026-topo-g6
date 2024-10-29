@@ -7,14 +7,22 @@
     :append-to-body="false"
     @close="close"
   >
-    <div class="dialog-content">
+    <div class="dialog-content" v-loading="loading">
       <LineChart
         :resourceType="resourceType"
         :name="name"
         :dateRange="dateRange"
+        @startLoading="startLoading"
+        @endLoading="endLoading"
       />
     </div>
-    <div slot="footer" class="dialog-footer">
+    <div
+      slot="footer"
+      class="dialog-footer"
+      v-loading="loading"
+      element-loading-text=" "
+      element-loading-spinner=" "
+    >
       <hite-button @click="close">关闭</hite-button>
     </div>
   </hite-dialog>

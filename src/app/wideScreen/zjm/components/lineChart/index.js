@@ -62,7 +62,7 @@ export default {
       const [beginTime, endTime] = this.dateRange;
       const params = { beginTime, endTime };
 
-      this.dialogLoading = true;
+      this.$emit("startLoading");
 
       const { success, data, message } = await queryChart({ params });
 
@@ -79,7 +79,7 @@ export default {
         this.$errorTip(message);
       }
 
-      this.dialogLoading = false;
+      this.$emit("endLoading");
     },
   },
 };

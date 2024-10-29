@@ -22,9 +22,20 @@ export default {
       default: "",
     },
   },
+  data() {
+    return {
+      loading: false,
+    };
+  },
   methods: {
     close() {
       this.$emit("close");
+    },
+    startLoading() {
+      this.loading = true;
+    },
+    endLoading() {
+      this.loading = false;
     },
   },
 };
