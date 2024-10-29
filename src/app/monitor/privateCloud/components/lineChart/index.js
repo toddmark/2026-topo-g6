@@ -22,26 +22,8 @@ export default {
   data() {
     return {
       form: {
-        dateRange: (() => {
-          const now = new Date();
-          const startOfToday = new Date(
-            now.getFullYear(),
-            now.getMonth(),
-            now.getDate(),
-            0,
-            0,
-            0
-          );
-          const endOfToday = new Date(
-            now.getFullYear(),
-            now.getMonth(),
-            now.getDate(),
-            23,
-            59,
-            59
-          );
-          return [startOfToday, endOfToday];
-        })(),
+        // 3600000 = 60 * 60 * 1000
+        dateRange: [new Date(Date.now() - 3600000), new Date()],
       },
       rules: {
         dateRange: [
