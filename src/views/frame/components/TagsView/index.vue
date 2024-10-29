@@ -13,29 +13,37 @@
       <i class="switch-icon el-icon-arrow-left"></i>
     </div>
     <vuedraggable
+      ref="tagWrapper"
       class="drag-wrapper"
       :style="{
         padding: showSwitch ? '2px 28px 2px 24px' : '2px 4px 2px 0px',
-        right: showSwitch ? 'unset' : '0'
-      }
-        "
+        right: showSwitch ? 'unset' : '0',
+      }"
       v-model="visitedViews"
       chosen-class="chosen"
       force-fallback="true"
       group="people"
       animation="1000"
-      :options="{delay: 50}"
+      :options="{ delay: 50 }"
     >
       <!-- tab-item-container 不要设置其他样式，有其他样式在.tab-item中设置 -->
-      <div class="tab-item-container" :class="['tab-item-index' + index]" v-for="(tag, index) in visitedViews" :key="tag.fullPath">
+      <div
+        class="tab-item-container"
+        :class="['tab-item-index' + index]"
+        v-for="(tag, index) in visitedViews"
+        :key="tag.fullPath"
+        :data-path="tag.fullPath"
+      >
         <div
           class="tab-item"
-          :class="[
-            tag.path === $route.path ? 'active' : '',
-          ]"
+          :class="[tag.path === $route.path ? 'active' : '']"
           @contextmenu.prevent="openMenu(tag, $event)"
         >
-          <hite-tooltip effect="dark" :content="getTabText(tag)" placement="top">
+          <hite-tooltip
+            effect="dark"
+            :content="getTabText(tag)"
+            placement="top"
+          >
             <span class="tab-title" @click="changeTopNav(tag)">
               <span class="tab-item-title">{{ getTabText(tag) }}</span>
             </span>
@@ -65,6 +73,15 @@
           </div>
         </div>
       </div>
+      <el-select v-model="value" placeholder="请选择">
+        <el-option
+          v-for="item in options"
+          :key="item.value"
+          :label="item.label"
+          :value="item.value"
+        >
+        </el-option>
+      </el-select>
     </vuedraggable>
     <div
       class="switch-btn next-btn"
@@ -90,7 +107,7 @@
 <script>
 import { debounce } from "lodash";
 import vuedraggable from "vuedraggable";
-import { mapGetters } from 'vuex'
+import { mapGetters } from "vuex";
 import { requestFullScreen } from "@/utils";
 import { getString } from "@/utils/index";
 import { getTabDomInfo } from "./utils";
@@ -101,6 +118,23 @@ export default {
   },
   data() {
     return {
+        value: "",
+          options: [{
+          value: '选项1',
+          label: '黄金糕'
+        }, {
+          value: '选项2',
+          label: '双皮奶'
+        }, {
+          value: '选项3',
+          label: '蚵仔煎'
+        }, {
+          value: '选项4',
+          label: '龙须面'
+        }, {
+          value: '选项5',
+          label: '北京烤鸭'
+        }],
       visible: false,
       selectedTag: {},
       visitedViewsIndex: null,
@@ -175,7 +209,8 @@ export default {
           const ifScroll = info.ifScroll;
           if (ifScroll) {
             for (let i = 0; i < this.visitedViews.length; i++) {
-              const ifExistInVisitedViews = this.visitedViews[i].path === val.path;
+              const ifExistInVisitedViews =
+                this.visitedViews[i].path === val.path;
               if (ifExistInVisitedViews) {
                 const posEle = document.querySelector(".tab-item-index" + i);
                 let transform = dragWrapper.style.transform;
@@ -227,6 +262,7 @@ export default {
       handler(val) {
         this.$nextTick(() => {
           this.handleVisitedViewChange();
+          this.reGroupTags();
         });
       },
     },
@@ -265,7 +301,7 @@ export default {
       this.handleVisitedViewChange();
     }, 250),
     addResizeObserver() {
-      const dom = this.$refs.tagsViewContainer;   // 假设this.$refs.target返回是VueComponent对象
+      const dom = this.$refs.tagsViewContainer; // 假设this.$refs.target返回是VueComponent对象
       this.observer = new ResizeObserver(this.hanldeTagsViewContainerResize);
       this.observer.observe(dom, { box: "border-box" });
     },
@@ -446,8 +482,10 @@ export default {
     isActive(path) {
       return path === this.$route.path;
     },
-    enableFullscreen(tag){
-      return tag.meta && tag.meta.parameters && tag.meta.parameters.enableFullscreen
+    enableFullscreen(tag) {
+      return (
+        tag.meta && tag.meta.parameters && tag.meta.parameters.enableFullscreen
+      );
     },
     addViewTags() {
       if (this.$route.query.isNext) {
@@ -461,7 +499,7 @@ export default {
       let { name, path } = this.$route;
       let params = {
         ...this.$route,
-        title: this.$route.params.tabTitle || this.$route.meta.title
+        title: this.$route.params.tabTitle || this.$route.meta.title,
       };
       params.meta.title = this.$route.params.tabTitle || this.$route.meta.title;
       params.meta.index = this.visitedViewsIndex;
@@ -498,12 +536,14 @@ export default {
 
           const ifDeleteCurrentTag = tag.path === this.$route.path;
           if (ifDeleteCurrentTag) {
-            const nextSiblingTag = this.$store.state.tagsView.visitedViews[index];
+            const nextSiblingTag =
+              this.$store.state.tagsView.visitedViews[index];
 
             if (nextSiblingTag) {
               nextTag = nextSiblingTag;
             } else {
-              const previousSibling = this.$store.state.tagsView.visitedViews[index - 1];
+              const previousSibling =
+                this.$store.state.tagsView.visitedViews[index - 1];
               nextTag = previousSibling;
             }
           }
@@ -565,6 +605,9 @@ export default {
       subTitle && titleList.push(subTitle);
 
       return titleList.join("");
+    },
+    reGroupTags() {
+      console.log("this", this.visitedViews, this.$refs.tagWrapper);
     },
   },
 };
@@ -737,7 +780,7 @@ export default {
   box-shadow: var(--tags-view-custom-menu-box-shadow);
   border-radius: 4px 4px 4px 4px;
   background-color: var(--tags-view-custom-menu-bg);
-  &:hover ul{
+  &:hover ul {
     background: var(--tags-view-custom-menu-ul-bg);
   }
 }
