@@ -340,7 +340,7 @@ export default {
     .left {
       padding-top: 50px;
       width: 490px;
-      min-width: 330px;
+      min-width: 360px;
       .title {
         font-size: 22px;
       }
