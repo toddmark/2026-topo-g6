@@ -187,6 +187,15 @@
       </div>
     </div>
     <ConfigDialogVue ref="config"  @change="reload" />
+    <CloudChartDialog
+      v-if="cloudChartDialogCfg.visible"
+      :visible="cloudChartDialogCfg.visible"
+      :title="cloudChartDialogCfg.title"
+      :resourceType="cloudChartDialogCfg.resourceType"
+      :dateRange="cloudChartDialogCfg.dateRange"
+      :name="cloudChartDialogCfg.name"
+      @close="closeCloudChartDialog"
+    />
   </div>
 </template>
 
@@ -198,12 +207,16 @@ import brackLeftJSON from "/static/images/custom/zjm/brack-left.json";
 import brackRightJSON from "/static/images/custom/zjm/brack-right.json";
 import haloScanJSON from "/static/images/custom/zjm/halo-scan.json";
 import headerBgJSON from "/static/images/custom/zjm/header-bg.json";
+import { getCloudChartDialogCfg } from "./utils/config.js";
+import CloudChartDialog from "./components/cloudChartDialog/index.vue";
+import { cloudCfgMap } from "./utils/config.js";
 import { debounce } from "lodash";
 import { exitFullscreen } from "@/utils/index";
 
 export default {
   name: "zjmWideScreen",
   components: {
+    CloudChartDialog,
     ConfigDialogVue,
   },
   data() {
@@ -223,6 +236,7 @@ export default {
       boardInfo: {},
       cloud: {},
       resizeObserver: null,
+      cloudChartDialogCfg: getCloudChartDialogCfg(),
     };
   },
 
@@ -305,13 +319,30 @@ export default {
 
     onClick(name){
       console.info(name)
-      exitFullscreen(); //如果是全屏状态，强制退出全屏，不然跳转的页面也会是全屏可能出现适配问题
-      if(name.startsWith("cloud")){
-        this.$toPage({
-          name: 'privateCloud'
-        })
+      if (name.startsWith("cloud")) {
+        this.openCloudChartDialog({ type: name });
+      } else {
+        exitFullscreen(); //如果是全屏状态，强制退出全屏，不然跳转的页面也会是全屏可能出现适配问题
       }
-    }
+    },
+    openCloudChartDialog({ type }) {
+      const config = cloudCfgMap[type];
+
+      if (!config) {
+        return console.log(`不支持的类型：${type}`);
+      }
+
+      const { resourceType, title, name } = config;
+      this.cloudChartDialogCfg.visible = true;
+      this.cloudChartDialogCfg.resourceType = resourceType;
+      this.cloudChartDialogCfg.title = title;
+      this.cloudChartDialogCfg.name = name;
+      const { beginTime, endTime } = this.boardInfo;
+      this.cloudChartDialogCfg.dateRange = [beginTime, endTime];
+    },
+    closeCloudChartDialog() {
+      this.cloudChartDialogCfg = getCloudChartDialogCfg();
+    },
   },
 };
 </script>
