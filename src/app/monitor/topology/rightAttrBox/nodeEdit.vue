@@ -199,7 +199,7 @@
             @change="updateNodeInfo('fontSize')"
             v-model="form.config.fontSize"
             :min="12"
-            :max="20"
+            :max="50"
             class="node-edit-form-text-size"
           />
         </hite-form-item>
@@ -699,7 +699,7 @@ export default {
                 item.treeId === `${this.$attrs.currentTopoId}-false`;
               if(item.id === virtualNode.id) {
                 currNodeData = item
-              }  
+              }
             });
           };
 
