@@ -579,7 +579,7 @@
       </el-tooltip>
 
       <!-- LLDP -->
-      <el-tooltip key="lldpView" content="LLDP视图" placement="bottom" v-if="!isEdit && isWholeNetTopo(toolConfig.name)">
+      <el-tooltip key="lldpView" content="LLDP视图" placement="bottom" v-if="!isEdit && isWholeNetTopo(toolConfig.name) && $$hiteConfig.topo.config.lldpView">
         <span class="tools-item" @click="clickToolItem('lldpView')">
           <hite-svg-theme :icon="'#icon-LLDPshitu'" />
         </span>
