@@ -749,12 +749,13 @@ export default {
           });
           this.topoData.combos = combosToG6(data.elements, this.config);
 
-          if (data.elements.length > 300) {
-            data.elements = data.elements.map((item) => ({
-              ...item,
-              type: "topo-node",
-            }));
-          }
+          // !这代码会导致type = group 被复写。先注释！
+          // if (data.elements.length > 300) {
+          //   data.elements = data.elements.map((item) => ({
+          //     ...item,
+          //     type: "topo-node",
+          //   }));
+          // }
           this.topoData.nodes = nodesToG6(data.elements, {
             theme: this.$$theme,
           });
