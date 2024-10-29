@@ -64,7 +64,7 @@
                     v-model="form.nodeFontSize"
                     @change="updateForm('nodeFontSize')"
                     :min="12"
-                    :max="20"
+                    :max="50"
                   />
                 </hite-form-item>
               </hite-col>
@@ -216,7 +216,7 @@
                     @change="updateForm('lineFontSize')"
                     v-model="form.lineFontSize"
                     :min="12"
-                    :max="20"
+                    :max="50"
                   />
                 </hite-form-item>
               </hite-col>
