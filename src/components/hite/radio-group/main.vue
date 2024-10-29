@@ -8,18 +8,12 @@
     v-hite-remove-aria
     @change="changeHandle"
   >
-  <template v-if="type=='button'">
-    <el-radio-button :label="item.value" v-for="item in finalOptions" :key="item.value">{{ item.label }}</el-radio-button>
-  </template>
-  <template v-else>
-    <el-radio :label="item.value" v-for="item in finalOptions" :key="item.value">{{ item.label }}</el-radio>
-  </template>
-    <!-- <el-radio
-      v-for="item in finalOptions"
-      :key="item.value"
-      :label="item.label"
-      :value="item.value"
-    ></el-radio> -->
+    <template v-if="type=='button'">
+      <el-radio-button :label="item.value" v-for="item in finalOptions" :disabled="item.disabled" :key="item.value">{{ item.label }}</el-radio-button>
+    </template>
+    <template v-else>
+      <el-radio :label="item.value" v-for="item in finalOptions" :disabled="item.disabled" :key="item.value">{{ item.label }}</el-radio>
+    </template>
     <slot></slot>
   </el-radio-group>
 </template>
@@ -104,11 +98,11 @@ export default {
         this.finalOptions = [];
         for (let val of this.options) {
           if (typeof val === "object" && "value" in val) {
-            this.finalOptions.push({ label: val.label, value: val.value });
+            this.finalOptions.push({ label: val.label, value: val.value, disabled: !!val.disabled });
           } else if (typeof val === "object" && "name" in val) {
-            this.finalOptions.push({ label: val.label, value: val.name });
+            this.finalOptions.push({ label: val.label, value: val.name, disabled: !!val.disabled });
           } else {
-            this.finalOptions.push({ label: val, value: val });
+            this.finalOptions.push({ label: val, value: val, disabled: !!val.disabled });
           }
         }
         //读不到option属性
