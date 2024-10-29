@@ -536,11 +536,14 @@ const TopoNode = (options, unregister) => {
       afterDraw(cfg, group) {
         let {
           id, width, height, img, label,
-          showLabel, showHalo, style, resourceId, x, y,
+          showLabel, showHalo, style, resourceId, resourceClass, x, y,
           alarmCount, performanceValue, config, maxLevel
         } = cfg;
 
         const mode = ref.graph?.getCurrentMode();
+        if(resourceClass === 'hubDevice' || ref.__isMeta(resourceClass, 'host')) {
+          return
+        }
 
         // alarmCount = 99;
         if (!config.isVirtualNode && resourceId != null) {
