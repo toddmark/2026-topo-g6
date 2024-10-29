@@ -340,6 +340,7 @@ export default {
     .left {
       padding-top: 50px;
       width: 490px;
+      min-width: 360px;
       .title {
         font-size: 22px;
       }
@@ -391,13 +392,13 @@ export default {
       position: relative;
       .left-brack {
         position: absolute;
-        left: -100px;
+        left: -60px;
         width: 200px;
         top: 150px;
       }
       .right-brack {
         position: absolute;
-        right: -60px;
+        right: -20px;
         width: 200px;
         top: 150px;
       }
