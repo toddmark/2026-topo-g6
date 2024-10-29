@@ -550,8 +550,8 @@ const TopoNode = (options, unregister) => {
           const lldpNodeNum = config.lldpNodeNum
           const lldpNodeNumLen = lldpNodeNum.toString().length
           const textWidth = lldpNodeNumLen * 9 + 16
-          width = ref.topoConfig.nodeSize || 50
-          
+          width = width || ref.topoConfig.nodeSize || 50
+
           group.addShape('path', {
             attrs: {
               path: 'M ' + (width - textWidth + 10 - 4) + ', 0 L ' + (width - 10) + ', 0 A10, 10 0 0 1 ' + (width - 10) + ', 20 L ' + (width - textWidth + 10 - 4) + ',20 A10,10 0 0 1 ' + (width - textWidth + 10 - 4) + ', 0 Z',
