@@ -186,7 +186,7 @@
         </div>
       </div>
     </div>
-    <ConfigDialogVue ref="config" />
+    <ConfigDialogVue ref="config"  />
   </div>
 </template>
 

@@ -234,6 +234,7 @@ export default {
           if (res.status === 200) {
             this.$success("保存成功");
             this.visible = false;
+            this.$emit("change");
           }
         });
       });
