@@ -7,7 +7,7 @@
         </div></el-tooltip
       >
     </el-badge>
-    <hite-dialog title="新设备发现" :visible.sync="newDeviceVisible" width="1275px" height="80%" @close="newDeviceVisible = false">
+    <hite-dialog title="新设备发现" :visible.sync="newDeviceVisible" top="9vh" width="1275px" height="80%" @close="newDeviceVisible = false">
       <div class="dialog-wrapper rule-select" v-if="newDeviceVisible">
         <div class="dialog-table">
           <hite-main-table ref="newDeviceTable" :config="newDeviceTableConfig" :page="newDevicePage" @load="loadNewDevicePage" :searchBar="false">
