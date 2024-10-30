@@ -138,7 +138,12 @@
       :topoConfig="config"
       @close="lldpViewClose"
     />
-
+    <IpLocation
+      v-if="!loadTopo"
+      ref="ipLocation"
+      :topoRef="this"
+      @searchNode="searchNode"
+    />  
     <!-- ↓ 右键菜单组件 ↓ -->
     <PingVue v-if="pingConfig && pingConfig.visible" :config="pingConfig" />
     <SnmpConnVue
@@ -234,6 +239,7 @@ import AddResource from "../childComps/AddResource.vue";
 import BackgroundSetVue from "../childComps/backgroundSet/index.vue";
 import SizeSetVue from "../childComps/setSize.vue";
 import DownLinkDialog from "../childComps/DownLinkDialog/index.vue";
+import IpLocation from "../childComps/IpLocation.vue";
 
 import CleanDeletedVue from "../childComps/CleanDeleted.vue";
 import SyncDialog from "../childComps/SyncDialog.vue";
@@ -270,6 +276,7 @@ import {
   formatEdgeLabel,
   isWholeNetTopo,
   renderHull,
+  executeAnimation
 } from "../g6Assets/utils";
 
 // mixins
@@ -381,6 +388,7 @@ export default {
     SyncDialog,
     GlobalConfigVue,
     LldpViewVue,
+    IpLocation,
     errNotice,
   },
   computed: {
@@ -2242,6 +2250,17 @@ export default {
     hasSubnetAuth() {
       return this.$store.getters.roles.includes("subnetTopology");
     },
+    ipLocation(ipFilter) {
+      this.$refs.ipLocation.openIpTableDialog(ipFilter)
+    },
+    searchNode(data) {
+      // const node = this.graph.find('node', node => node.getModel().resourceId === data.id)
+      // if(!node) {
+      //   this.$message.error("资源不在该拓扑中!");
+      //   return
+      // }
+      // executeAnimation(node, this.graph);
+    }
   },
 
   watch: {
