@@ -510,6 +510,12 @@ aside {
       }
     }
 
+    .headerCellHide {
+      width: 0;
+      overflow: hidden;
+      border: 0 none;
+    }
+
     .rowClassName {
       background: var(--basic-bg-color);
       color: var(--basic-font-color);
@@ -569,6 +575,12 @@ aside {
           color: #39ADFF;
         }
       }
+    }
+
+    .cellHide {
+      width: 0;
+      overflow: hidden;
+      border: 0 none;
     }
 
     .headerCellClassName,
@@ -792,6 +804,12 @@ aside {
       }
     }
 
+    .headerCellHide {
+      width: 0;
+      overflow: hidden;
+      border: 0 none;
+    }
+
     .rowClassName {
       background: var(--basic-bg-color);
       color: var(--basic-font-color);
@@ -853,6 +871,12 @@ aside {
           color: #39ADFF;
         }
       }
+    }
+
+    .cellHide {
+      width: 0;
+      overflow: hidden;
+      border: 0 none;
     }
 
     .headerCellClassName,

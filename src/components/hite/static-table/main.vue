@@ -31,7 +31,7 @@
         :row-class-name="tableRowClassName"
         @cell-mouse-enter="handleCellMouseEnter"
         @cell-mouse-leave="handleCellMouseLeave"
-        cell-class-name="cellClassName" :class="['static-table-wrapper', { 'no-hover': noHover }]"
+        :cell-class-name="cellClassNameFun" :class="['static-table-wrapper', { 'no-hover': noHover }]"
         :span-method="config.spanMethod" v-if="config.columns && config.columns.length > 0">
         <template v-if="config.dragRow">
           <el-table-column label="" width="50" align="center">
@@ -51,8 +51,8 @@
             v-if="!column.hidden || (column.hidden && typeof column.hidden == 'function' && !column.hidden())" :key="index"
             :sortable="sortable == 'custom' ? (column.sortable == false? false: 'custom') : (column.sortable == false ? false : true )"
             :sort-method="typeof column.sortMethod === 'function' ? column.sortMethod : void 0"
-            :prop="column.name" :fixed="column.fixed" :width="column.widthFixed ? column.width : null"
-            :min-width="(column.widthFixed ? 100 : column.width)" :type="column.type == 'expand' ? 'expand' : null"
+            :prop="column.name" :fixed="column.fixed" :width="config.hideExpand && column.type == 'expand'? -1: column.widthFixed ? column.width : null"
+            :min-width="config.hideExpand && column.type == 'expand'? -1: (column.widthFixed ? 100 : column.width)" :type="column.type == 'expand'? 'expand' : null"
             :class-name="getColumnClassName({ column, index })" :sort-orders="['ascending', 'descending']" >
             <template slot="header">
               <hite-tooltip effect="dark" type="table-header" :content="column.label" :disabled="column.label == null || column.label == ''" placement="top-start">
