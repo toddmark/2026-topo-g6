@@ -76,7 +76,8 @@
 </style>
 <style lang="scss" scoped>
 .dialog-wrapper {
-  height: 100%;
+  max-height: 600px;
+  overflow: auto;
   display: flex;
   flex-direction: column;
   padding: 20px;
