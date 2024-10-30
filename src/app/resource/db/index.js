@@ -159,19 +159,16 @@ export default {
           width: 70,
           actions: [
             {
-              name: "discovery",
-              label: "刷新",
-              icon: "&#xe67b;",
-              hide: true,
-              act: this.rowAction,
-              validate: this.validateDiscovery
+              name: "resourceView",
+              label: "资源详情",
+              icon: "&#xe6e4;",
+              act: this.toResourceView
             },
             {
-              name: "edit",
-              label: "编辑",
-              icon: "edit",
-              permission: ({ row }) => this.$ifLikeAdministrator() || `cmdb:resource:${row.metaClass}:edit`,
-              act: this.toResourceEdit
+              name: "performanceView",
+              label: "性能详情",
+              icon: "&#xe6e5;",
+              act: this.toPerformanceView
             },
           ]
         },
@@ -347,11 +344,45 @@ export default {
     editAction(row) {
       this.$toPage({ name: "resourceEdit", params: { id: row.id, meta: row.metaClass } });
     },
-    toResourceEdit(row) {
-      this.closeIpTableDialog()
-      this.$nextTick(() => {
-        this.$toPage({ name: "resourceEdit", params: { id: row.id, meta: row.metaClass } });
-      })
+    async toResourceView(row) {
+      const formName = this.__getMetaForm(row.metaClass, "RESOURCE", "performance");
+      const { resourceStatus, res } = await this.$isResourceDeleted({
+        form: formName,
+        id: row.id,
+      });
+
+      if (resourceStatus === "exist") {
+        this.closeIpTableDialog()
+        this.$nextTick(() => {
+          this.$toPage({ name: "resourceView", params: { id: row.id, meta: row.metaClass } });
+        })
+      } else if (resourceStatus === "deleted") {
+        this.$message.warning("该资源已删除");
+      } else if (resourceStatus === "requestFailed") {
+        this.$error("读取资源失败", res);
+      }
+    },
+    async toPerformanceView(row) {
+      const formName = this.__getMetaForm(row.metaClass, "RESOURCE", "performance");
+      if(formName === 'perf_default') {
+        this.$message.warning(this.__getMetaLabel(row.metaClass) + "不可跳转性能详情页")
+        return
+      }
+      const { resourceStatus, res } = await this.$isResourceDeleted({
+        form: formName,
+        id: row.id,
+      });
+
+      if (resourceStatus === "exist") {
+        this.closeIpTableDialog()
+        this.$nextTick(() => {
+          this.$toPage({ name: "performanceDetail", params: { id: row.id, meta: row.metaClass } });
+        })
+      } else if (resourceStatus === "deleted") {
+        this.$message.warning("该资源已删除");
+      } else if (resourceStatus === "requestFailed") {
+        this.$error("读取资源失败", res);
+      }
     },
     changeMetaAction(row) {
       this.changeMeta.id = row.id;
