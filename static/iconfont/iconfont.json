@@ -6,6 +6,20 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "42271936",
+      "name": "资源详情",
+      "font_class": "a-ziyuanxiangqing1",
+      "unicode": "e6e4",
+      "unicode_decimal": 59108
+    },
+    {
+      "icon_id": "42271933",
+      "name": "性能详情",
+      "font_class": "ziyuanxiangqing",
+      "unicode": "e6e5",
+      "unicode_decimal": 59109
+    },
+    {
       "icon_id": "42168377",
       "name": "切换显示",
       "font_class": "a-qiehuan1",
