@@ -4,7 +4,11 @@ const tagsView = {
   namespaced: true,
   state: {
     visitedViews: [],
-    cachedViews: []
+    cachedViews: [],
+    groupViews: [
+      'resourceDB/view',
+    ],
+    groupMap: {},
   },
   mutations: {
     ADD_VISITED_VIEW: (state, view) => {
@@ -12,7 +16,23 @@ const tagsView = {
         return
       }
       const title = view.title || 'NO-NAME';
-      state.visitedViews.push(Object.assign({}, view, {title, subTitle: ""}))
+      const newTag = Object.assign({}, view, { title, subTitle: "" });
+      state.visitedViews.push(newTag);
+
+      state.groupViews.forEach(item => {
+        const ifNeedGroup = view.path.includes(item);
+        if (ifNeedGroup) {
+          if (!state.groupMap[item]) {
+            state.groupMap[item] = [newTag]
+          } else {
+            state.groupMap[item].push(newTag);
+            // 如果已经存在一个需要分组的标签，那么该分组下面的的所有tag不需要单独展示
+            state.visitedViews = state.visitedViews.filter(tagItem => !tagItem.path.includes(item));
+          }
+        }
+      })
+
+
       // if(state.visitedViews.length === 0){
       //   state.visitedViews.push(Object.assign({}, view, {title: view.meta.title || 'NO-NAME'}))
       // }else{
@@ -84,6 +104,22 @@ const tagsView = {
       state.cachedViews = []
     },
     UPDATE_VISITED_VIEW: (state, view) => {
+      // 更新分组折叠里的tagView
+      const entriesViews = Object.entries(state.groupMap);
+      if (entriesViews.length > 0) {
+        for (let [path, views] of entriesViews) {
+          if (view.path.includes(path)) {
+            const currentView = views.find(visitedView => {
+              return visitedView.path === view.path
+            })
+            if (currentView) {
+              const subTitle = getSubTitle({ view });
+              Object.assign(currentView, view, { subTitle });
+            }
+          }
+        }
+      }
+
       const updatingView = state.visitedViews.find((visitedView) => {
         return visitedView.path === view.path;
       });
@@ -94,17 +130,17 @@ const tagsView = {
       Object.assign(updatingView, view, { subTitle });
     },
     REFRESH_SELECTED_TAG: (state, view) => {
-      state.visitedViews.forEach((element,index) => {
+      state.visitedViews.forEach((element, index) => {
         if (element.path === view.path) {
-          localStorage.setItem('visitedViewsIndex',index);
-          localStorage.setItem('viewItem',element);
+          localStorage.setItem('visitedViewsIndex', index);
+          localStorage.setItem('viewItem', element);
         }
       });
     },
     CHANGE_LOCAL_TAG: (state, view) => {
-      state.visitedViews.forEach((element,index) => {
+      state.visitedViews.forEach((element, index) => {
         if (element.path === view.path) {
-          localStorage.setItem('visitedViewsIndex',index)
+          localStorage.setItem('visitedViewsIndex', index)
         }
       });
     },
@@ -118,7 +154,7 @@ const tagsView = {
             })
           )
         })
-      } catch(err) {
+      } catch (err) {
         console.error(err);
       }
     },

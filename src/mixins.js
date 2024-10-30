@@ -252,6 +252,17 @@ Vue.mixin({
           break
         }
       }
+      const groupMap = this.$store.state.tagsView.groupMap;
+      const groupViews = this.$store.state.tagsView.groupViews;
+      groupViews.forEach(item => {
+        if (rt.path.includes(item)) {
+          groupMap[item].forEach((groupItem, index) => {
+            if(groupItem.path === rt.path) {
+              groupMap[item].splice(index, 1);
+            }
+          })
+        }
+      })
     },
     $deleteCache(path, appMain) {
       if (appMain == null) {
@@ -419,7 +430,7 @@ Vue.mixin({
     },
   },
   beforeDestroy() {
-    if(this.unwatchList && this.unwatchList.length > 0) {
+    if (this.unwatchList && this.unwatchList.length > 0) {
       this.unwatchList.forEach(unwatch => unwatch())
     }
   }

@@ -73,15 +73,16 @@
           </div>
         </div>
       </div>
-      <el-select v-model="value" placeholder="请选择">
-        <el-option
-          v-for="item in options"
-          :key="item.value"
-          :label="item.label"
-          :value="item.value"
-        >
-        </el-option>
-      </el-select>
+      <el-dropdown split-button>
+        更多菜单{{visitedViewsGroup}}
+        <el-dropdown-menu slot="dropdown">
+          <el-dropdown-item>黄金糕</el-dropdown-item>
+          <el-dropdown-item>狮子头</el-dropdown-item>
+          <el-dropdown-item>螺蛳粉</el-dropdown-item>
+          <el-dropdown-item>双皮奶</el-dropdown-item>
+          <el-dropdown-item>蚵仔煎</el-dropdown-item>
+        </el-dropdown-menu>
+      </el-dropdown>
     </vuedraggable>
     <div
       class="switch-btn next-btn"
@@ -118,23 +119,6 @@ export default {
   },
   data() {
     return {
-        value: "",
-          options: [{
-          value: '选项1',
-          label: '黄金糕'
-        }, {
-          value: '选项2',
-          label: '双皮奶'
-        }, {
-          value: '选项3',
-          label: '蚵仔煎'
-        }, {
-          value: '选项4',
-          label: '龙须面'
-        }, {
-          value: '选项5',
-          label: '北京烤鸭'
-        }],
       visible: false,
       selectedTag: {},
       visitedViewsIndex: null,
@@ -154,12 +138,23 @@ export default {
     ...mapGetters(["homeMenuName"]),
     visitedViews: {
       get() {
+        console.log('!!!',);
         return this.$store.state.tagsView.visitedViews;
       },
       set(value) {
         this.$store.dispatch("tagsView/replaceView", value);
       },
     },
+    visitedViewsGroup: {
+      get() {
+        console.log('ggg',);
+        return this.$store.state.tagsView.groupMap;
+      },
+      set(val) {
+        console.log("ggg set", val);
+      },
+    },
+
     querys() {
       return (tag) => {
         const q = JSON.parse(JSON.stringify(tag.query ? tag.query : {}));
@@ -258,14 +253,13 @@ export default {
         document.body.removeEventListener("click", this.closeMenu);
       }
     },
-    "$store.state.tagsView.visitedViews": {
-      handler(val) {
-        this.$nextTick(() => {
-          this.handleVisitedViewChange();
-          this.reGroupTags();
-        });
-      },
-    },
+    // "$store.state.tagsView.visitedViews": {
+    //   handler(val) {
+    //     this.$nextTick(() => {
+    //       this.handleVisitedViewChange();
+    //     });
+    //   },
+    // },
   },
   mounted() {
     this.addViewTags();
@@ -605,9 +599,6 @@ export default {
       subTitle && titleList.push(subTitle);
 
       return titleList.join("");
-    },
-    reGroupTags() {
-      console.log("this", this.visitedViews, this.$refs.tagWrapper);
     },
   },
 };
