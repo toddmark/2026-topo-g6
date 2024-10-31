@@ -419,11 +419,12 @@
 
               <hite-col :span="12">
                 <hite-form-item label="采集器名称">
-                  <hite-input
+                  <samplingSelect
                     class="float-collect"
-                    v-model="selectedLabel"
-                    readonly
-                  />
+                    first
+                    disabled
+                    v-model="form.collectorId"
+                  ></samplingSelect>
                 </hite-form-item>
               </hite-col>
 
