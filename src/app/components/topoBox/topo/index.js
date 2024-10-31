@@ -114,10 +114,10 @@ export default {
       );
 
       graph.data(this.data);
+      graph.render();
 
       this.setInitialView();
 
-      graph.render();
 
       this.G6UtilIns.setBg({ backgroundSet });
     },
