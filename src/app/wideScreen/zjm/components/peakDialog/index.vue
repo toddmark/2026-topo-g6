@@ -9,6 +9,13 @@
   >
     <div class="dialog-content" v-loading="loading">
       <hite-static-table ref="table" :value="tableValues" :config="tableConfig">
+        <template v-slot:row="data">
+          <hite-progress
+            v-if="data.column.name === 'value'"
+            :stroke-width="22"
+            :percentage="data.row[data.column.name]"
+          ></hite-progress>
+        </template>
       </hite-static-table>
     </div>
     <div
