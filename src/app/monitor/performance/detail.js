@@ -11,7 +11,7 @@ export default {
   data() {
     return {
       id: null,
-      mode: { type: "view", id: this.$route.params.id },
+      mode: { type: "view", id: this.$route?.params?.id || this.$attrs.id },
       formName: "",
       meta: "",
       form: {},
@@ -21,8 +21,8 @@ export default {
   computed: {
   },
   async created() {
-    this.meta = this.$route.params.meta;
-    this.id = this.$route.params.id;
+    this.meta = this.$route?.params?.meta || this.$attrs.meta;
+    this.id = this.$route?.params?.id || this.$attrs.id
 
     this.formName = this.__getMetaForm(this.meta, "RESOURCE", "performance");
     
