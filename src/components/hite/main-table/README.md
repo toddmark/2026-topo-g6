@@ -44,6 +44,7 @@
         showIndex: -- 是否显示索引。默认false（不显示），true显示
         dragRow: --是否显示行拖拽，启用此功能，必须配置rowKey，否则拖拽不正常。默认false（不显示），true显示
         rowKey: --行数据的 Key，用来优化 Table 的渲染
+        hideExpand: --对type="expand"的展开列，是否隐藏展开列
         operation:              --操作列信息，格式如下
                                     {
                                         label: "操作"   -- 操作列标题 非必填
