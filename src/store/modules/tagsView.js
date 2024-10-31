@@ -9,6 +9,7 @@ const tagsView = {
       'resourceDB/view',
     ],
     groupMap: {},
+    visitedViewsGroup: [],
   },
   mutations: {
     ADD_VISITED_VIEW: (state, view) => {
@@ -23,9 +24,22 @@ const tagsView = {
         const ifNeedGroup = view.path.includes(item);
         if (ifNeedGroup) {
           if (!state.groupMap[item]) {
-            state.groupMap[item] = [newTag]
+            state.groupMap[item] = [{
+              title: newTag.title,
+              subTitle: newTag.subTitle,
+              path: newTag.path,
+              fullPath: newTag.fullPath,
+            }]
           } else {
-            state.groupMap[item].push(newTag);
+            const isExist = state.groupMap[item].find(item => item.path === newTag.path);
+            if (!isExist) {
+              state.groupMap[item].push({
+                title: newTag.title,
+                subTitle: newTag.subTitle,
+                path: newTag.path,
+                fullPath: newTag.fullPath,
+              });
+            }
             // 如果已经存在一个需要分组的标签，那么该分组下面的的所有tag不需要单独展示
             state.visitedViews = state.visitedViews.filter(tagItem => !tagItem.path.includes(item));
           }
@@ -115,6 +129,7 @@ const tagsView = {
             if (currentView) {
               const subTitle = getSubTitle({ view });
               Object.assign(currentView, view, { subTitle });
+              state.visitedViewsGroup = Object.entries(state.groupMap);
             }
           }
         }

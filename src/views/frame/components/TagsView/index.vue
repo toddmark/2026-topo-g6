@@ -25,6 +25,7 @@
       group="people"
       animation="1000"
       :options="{ delay: 50 }"
+      draggable=".tab-item-container"
     >
       <!-- tab-item-container 不要设置其他样式，有其他样式在.tab-item中设置 -->
       <div
@@ -73,16 +74,28 @@
           </div>
         </div>
       </div>
-      <el-dropdown split-button>
-        更多菜单{{visitedViewsGroup}}
-        <el-dropdown-menu slot="dropdown">
-          <el-dropdown-item>黄金糕</el-dropdown-item>
-          <el-dropdown-item>狮子头</el-dropdown-item>
-          <el-dropdown-item>螺蛳粉</el-dropdown-item>
-          <el-dropdown-item>双皮奶</el-dropdown-item>
-          <el-dropdown-item>蚵仔煎</el-dropdown-item>
-        </el-dropdown-menu>
-      </el-dropdown>
+
+      <div class="tag-group" v-for="[path, item] in visitedViewsGroup">
+        <el-dropdown v-if="item.length > 1" @command="handleCommand">
+          <el-button>
+            <span
+              :class="$route.path.includes(path) && 'active'"
+              class="tag-group-title"
+            >
+              <i class="el-icon-folder"></i> {{ item[0].title }}
+              <i class="title-arrow el-icon-arrow-down"></i>
+            </span>
+          </el-button>
+          <el-dropdown-menu class="tag-group-dropmenu" slot="dropdown">
+            <el-dropdown-item
+              v-for="view in item"
+              :class="isActive(view.path) && 'active'"
+              :command="view"
+              >{{ view.title }}-{{ view.subTitle }}</el-dropdown-item
+            >
+          </el-dropdown-menu>
+        </el-dropdown>
+      </div>
     </vuedraggable>
     <div
       class="switch-btn next-btn"
@@ -138,7 +151,6 @@ export default {
     ...mapGetters(["homeMenuName"]),
     visitedViews: {
       get() {
-        console.log('!!!',);
         return this.$store.state.tagsView.visitedViews;
       },
       set(value) {
@@ -147,11 +159,7 @@ export default {
     },
     visitedViewsGroup: {
       get() {
-        console.log('ggg',);
-        return this.$store.state.tagsView.groupMap;
-      },
-      set(val) {
-        console.log("ggg set", val);
+        return this.$store.state.tagsView.visitedViewsGroup;
       },
     },
 
@@ -600,6 +608,9 @@ export default {
 
       return titleList.join("");
     },
+    handleCommand(command) {
+      this.changeTopNav(command);
+    },
   },
 };
 </script>
@@ -790,6 +801,36 @@ export default {
   text-align: center;
   cursor: pointer;
   list-style-type: none;
+}
+
+.tag-group {
+  margin-left: 4px;
+  .active {
+    color: var(--tags-view-item-active-color);
+  }
+  ::v-deep {
+    .el-button {
+      height: 34px;
+    }
+  }
+  .title-arrow {
+    float: right;
+    position: relative;
+    top: 3px;
+    font-size: 16px;
+  }
+  &-title {
+    width: 210px;
+    height: 20px;
+    line-height: 20px;
+    display: block;
+    text-align: left;
+  }
+  &-dropmenu {
+    li.el-dropdown-menu__item.active {
+      color: var(--tags-view-item-active-color);
+    }
+  }
 }
 // .custom-menu li:hover {
 //   background: var(--tags-view-custom-menu-ul-bg);
