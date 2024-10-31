@@ -58,7 +58,8 @@
             </div>
             <div class="widget-item-body">
               <component :is="item.name + '-chart'" :key="item.i" :ref="item.i"
-                :settingData="item.config" :dashboardType="dashboardType" :params="params" @isBusy="val => isBusy(item, val)"
+                :settingData="item.config" :dashboardType="dashboardType" :params="params" 
+                @isBusy="val => isBusy(item, val)" :dashboardMetaId="dashboardMetaId"
                 v-if="item.config.hasSetting"/>
               <p class="no-setting" v-else>请配置面板</p>
             </div>
