@@ -112,6 +112,7 @@
                     <hite-form-item label="采集器">
                       <samplingSelect
                         @change="samplingSelectChange"
+                        first
                         :disabled="ifDetailMode"
                         v-model="form.collectorId"
                       ></samplingSelect>
