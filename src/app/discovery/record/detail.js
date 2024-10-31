@@ -5,6 +5,7 @@ import { filterTree } from "@/utils/tree";
 import { getArray, getObject, getNumber } from "@/utils";
 import planInfo from "./plan.vue";
 import { debounce } from "lodash";
+import { getDefaultNames, BASIC_NAME, DISCOVER_NAME } from "./utils/config.js"
 
 export default {
   props: {
@@ -56,6 +57,10 @@ export default {
         successCount: 0,
         total: 0,
       },
+      discoverInfoZoom: false,
+      BASIC_NAME,
+      DISCOVER_NAME,
+      collapseValue: getDefaultNames(),
     };
   },
   methods: {
@@ -215,6 +220,30 @@ export default {
         this.importProgressData.loading = false;
         this.$error("导入失败", err);
       });
+    },
+    zoom() {
+      this.discoverInfoZoom = true;
+      const { root: rootDom, discoverCollapse } = this.$refs;
+      const discoverCollapseDom = discoverCollapse.$el;
+      rootDom.appendChild(discoverCollapseDom);
+      this.showDiscoverColl();
+    },
+    zoomOut() {
+      this.discoverInfoZoom = false;
+      const { infos: infosDom, discoverCollapse } = this.$refs;
+      const discoverCollapseDom = discoverCollapse.$el;
+      infosDom.appendChild(discoverCollapseDom);
+      this.showDiscoverColl();
+    },
+    showDiscoverColl() {
+      const discoverIndex = this.collapseValue.findIndex(
+        (name) => this.DISCOVER_NAME === name
+      );
+      const opening = discoverIndex > -1;
+
+      if (!opening) {
+        this.collapseValue.push(this.DISCOVER_NAME);
+      }
     },
     batchImport(){
       if (this.importProgressData.loading) {

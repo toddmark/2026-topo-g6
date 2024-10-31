@@ -459,7 +459,10 @@ export default {
     setCurrentRow(row) {
       this.$refs.table.setCurrentRow(row)
     },
-    headerCellClassNameFun({columnIndex}) {
+    headerCellClassNameFun({column, columnIndex}) {
+      if(this.config.hideExpand && column.type == 'expand') {
+        return 'headerCellHide'
+      }
       // 当表格存在selection时（即可选），获取selection的索引
       let selectIndex = -1
       const ifMultiMode = this.config.selectMode == 'multi';
@@ -476,6 +479,15 @@ export default {
         return 'headerCellClassNameDis'
       }
       return 'headerCellClassName'
+    },
+    cellClassNameFun({column, columnIndex}) {
+      if(this.config.hideExpand && column.type == 'expand') {
+        return 'cellHide'
+      }
+      return 'cellClassName'
+    },
+    toggleRowExpansion(row, expanded) {
+      this.$refs.table.toggleRowExpansion(row, expanded)
     },
     rowDrag() {
       const tbody = this.$refs.table.$el.querySelector('.el-table__body-wrapper tbody')
