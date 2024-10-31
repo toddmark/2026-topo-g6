@@ -76,7 +76,11 @@
       </div>
 
       <div class="tag-group" v-for="[path, item] in visitedViewsGroup">
-        <el-dropdown v-if="item.length > 1" @command="handleCommand">
+        <el-dropdown
+          v-if="item.length > 1"
+          @command="handleCommand"
+          :show-timeout="0"
+        >
           <el-button>
             <span
               :class="$route.path.includes(path) && 'active'"
@@ -84,6 +88,12 @@
             >
               <i class="el-icon-folder"></i> {{ item[0].title }}
               <i class="title-arrow el-icon-arrow-down"></i>
+              <i
+                class="title-arrow iconfont"
+                title="关闭"
+                @click="handleCloseGroup(path)"
+                >&#xe62f;</i
+              >
             </span>
           </el-button>
           <el-dropdown-menu class="tag-group-dropmenu" slot="dropdown">
@@ -261,13 +271,13 @@ export default {
         document.body.removeEventListener("click", this.closeMenu);
       }
     },
-    // "$store.state.tagsView.visitedViews": {
-    //   handler(val) {
-    //     this.$nextTick(() => {
-    //       this.handleVisitedViewChange();
-    //     });
-    //   },
-    // },
+    "$store.state.tagsView.visitedViews": {
+      handler(val) {
+        this.$nextTick(() => {
+          this.handleVisitedViewChange();
+        });
+      },
+    },
   },
   mounted() {
     this.addViewTags();
@@ -574,6 +584,11 @@ export default {
         }
       });
     },
+
+    handleCloseGroup(key) {
+      this.$store.dispatch("tagsView/removeGroup", key)
+    },
+
     closeOthers() {
       this.$closeOthers();
       // this.$store.dispatch("tagsView/delOthersViews", this.activeMenu)
@@ -816,8 +831,13 @@ export default {
   .title-arrow {
     float: right;
     position: relative;
-    top: 3px;
+    top: 2px;
     font-size: 16px;
+    margin-right: 4px;
+  }
+  .el-icon-arrow-down {
+    position: relative;
+    top: 4px;
   }
   &-title {
     width: 210px;
@@ -825,6 +845,9 @@ export default {
     line-height: 20px;
     display: block;
     text-align: left;
+    .iconfont {
+      font-size: 12px;
+    }
   }
   &-dropmenu {
     li.el-dropdown-menu__item.active {
