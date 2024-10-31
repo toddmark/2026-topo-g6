@@ -41,8 +41,8 @@ const tagsView = {
                 fullPath: newTag.fullPath,
               });
             }
-            // 如果已经存在一个需要分组的标签，那么该分组下面的的所有tag不需要单独展示
-            state.visitedViews = state.visitedViews.filter(tagItem => !tagItem.path.includes(item));
+            // 找出不在分组map的view，或者在分组map但长度为1的，因为长度为1时，不需要分组
+            state.visitedViews = state.visitedViews.filter(tagItem => !tagItem.path.includes(item) || state.groupMap[item].length === 1);
           }
         }
       })
@@ -121,6 +121,7 @@ const tagsView = {
     UPDATE_VISITED_VIEW: (state, view) => {
       // 更新分组折叠里的tagView
       const entriesViews = Object.entries(state.groupMap);
+
       if (entriesViews.length > 0) {
         for (let [path, views] of entriesViews) {
           if (view.path.includes(path)) {
