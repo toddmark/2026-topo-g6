@@ -1,7 +1,7 @@
 <template>
   <section>
     <hite-form
-      v-if="ifEditMode"
+      v-if="ifModifiableMode"
       label-position="right"
       label-width="120px"
       ref="topForm"
@@ -99,7 +99,7 @@
                       </el-tooltip>
                       <el-tooltip content="替换" placement="bottom">
                         <hite-button
-                          :disabled="!ifEditMode"
+                          :disabled="!ifModifiableMode"
                           @click="
                             changeRule(
                               data[item.value].protocol || item.value,
@@ -811,8 +811,8 @@ export default {
     //   });
     //   return result;
     // },
-    ifEditMode() {
-      return this.$route.name.includes("Edit");
+    ifModifiableMode() {
+      return this.$route.name.includes("Edit") || this.$route.name.includes("Add");
     },
   },
 
@@ -999,13 +999,14 @@ export default {
         }
       }
     },
-    $afterSave() {
+    $afterSave(id) {
       const paramsData = {};
       this.checkList.forEach((item) => {
         paramsData[item] = this.data[item];
       });
+      let credentialId = this.mode.id != null? this.mode.id: id
       credentialService
-        .setResourceCredential(this.mode.id, paramsData)
+        .setResourceCredential(credentialId, paramsData)
         .then((res) => {});
     },
 
