@@ -1,5 +1,8 @@
 <template>
-  <div class="login-container">
+  <div class="login-container" ref="loginContainer">
+    <div class="login-animation-img" :style="{ width:  (ratio * 770) + 'px',  height:  (ratio * 630) + 'px', left: (ratio * 294) + 'px', top: (ratio * 200) + 'px' }">
+      <img src="/static/images/login-dynamics.webp" style="width: 100%; height: 100%;">
+    </div>
     <div class="login-logo">
       <img
         v-if="systemLogo"
@@ -250,7 +253,9 @@ export default {
         fileName: "",
       },
       certificateSuccess: false,
-      systemLogoWidth: 44
+      systemLogoWidth: 44,
+      resizeObserver:null,
+      ratio: 1,
     };
   },
   computed: {
@@ -298,6 +303,17 @@ export default {
       this.$refs.name.focus();
     } else if (this.loginForm.password === "") {
       this.$refs.password.focus();
+    }
+    if (!this.resizeObserver) {
+      this.resizeObserver = new ResizeObserver(items => {
+        items.forEach(() => {
+          this.resizeLoginImg()
+        })
+      });
+      this.$nextTick(() => {
+        if (!this.$refs.loginContainer) return;
+        this.resizeObserver.observe(this.$refs.loginContainer);
+      })
     }
   },
   beforeDestroy() {
@@ -482,6 +498,15 @@ export default {
         this.systemLogoWidth = w / h * 45
       };
       image.src = 'ops/api/v1/icon/download/' + systemLogo;
+    },
+    resizeLoginImg() {
+      let nowWidth = this.$refs.loginContainer.offsetWidth;
+      let nowHeight = this.$refs.loginContainer.offsetHeight;
+      if(nowWidth / nowHeight > 1920 / 1086) {
+        this.ratio = nowHeight / 1086
+      } else {
+        this.ratio = nowWidth / 1920
+      }
     }
   },
 };
@@ -497,6 +522,11 @@ export default {
   background-size: cover;
   // background-size: 100% 100%;
   position: relative;
+  .login-animation-img {
+    position: absolute;
+    left: 294px;
+    top: 200px;
+  }
   .login-logo {
     position: absolute;
     top: 30px;

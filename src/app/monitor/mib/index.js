@@ -359,6 +359,7 @@ export default {
               onOpen: this.connected,
               onClose: this.disconnected,
               onMessage: this.onMsg,
+              onError: this.onError,
             });
           } else {
             return false;
@@ -374,7 +375,10 @@ export default {
       },
       onMsg(msg){
         this.receiveResult(msg);
-      },      
+      },
+      onError(data) {
+        this.$errorTip(data.content)
+      },  
       closeTestDialog() {
         this.toolExecutor.disconnect()
         this.dialogTestVisible = false
