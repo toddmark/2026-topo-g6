@@ -163,6 +163,7 @@
       @close="handleDownLinkDialogClose"
     ></DownLinkDialog>
     <DeviceControlVue ref="deviceControl" />
+    <ResourcePerformanceView ref="resourcePerformanceView"/>
 
     <!-- ↑ 右键菜单组件 ↑ -->
 
@@ -243,6 +244,7 @@ import IpLocation from "../childComps/IpLocation.vue";
 
 import CleanDeletedVue from "../childComps/CleanDeleted.vue";
 import SyncDialog from "../childComps/SyncDialog.vue";
+import ResourcePerformanceView from "../childComps/ResourcePerformanceView.vue";
 import GlobalConfigVue from "../childComps/GlobalConfig.vue";
 import LldpViewVue from "@/app/components/lldpView/index.vue";
 import errNotice from "@/app/home/components/err-notice/index.vue";
@@ -389,6 +391,7 @@ export default {
     GlobalConfigVue,
     LldpViewVue,
     IpLocation,
+    ResourcePerformanceView,
     errNotice,
   },
   computed: {
@@ -2260,6 +2263,9 @@ export default {
       //   return
       // }
       // executeAnimation(node, this.graph);
+    },
+    openResourcePerformanceDialog(resourceClass, resourceId, type) {
+      this.$refs.resourcePerformanceView.openDialog(resourceClass, resourceId, type)
     }
   },
 

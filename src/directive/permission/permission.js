@@ -41,10 +41,17 @@ function checkPermission(el, binding, vnode) {
     // 清除组件
     clearComponents(vnode);
 
-    // 判断当前元素是否是文档节点或者是文档碎片节点
-    if (el.parentNode) {
-      // 从 DOM 树中删除 node 节点，除非它已经被删除了。
-      el.parentNode.replaceChild(comment, el);
+    try {
+      const parentNode = el.parentNode;
+      // 判断当前元素是否是文档节点或者是文档碎片节点
+      // ps：由于 NMS2-5184: 操作海斯科设备管控时，较大概率console报错，出现第四个报错后，界面卡死
+      // 添加 parentNode.contains(el) 判断
+      if (parentNode && parentNode.contains(el)) {
+        // 从 DOM 树中删除 node 节点，除非它已经被删除了。
+        parentNode.replaceChild(comment, el);
+      }
+    } catch(err) {
+      console.error(err);
     }
   }
 }

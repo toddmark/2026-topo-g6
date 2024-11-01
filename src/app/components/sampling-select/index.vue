@@ -4,6 +4,7 @@
     filterable
     placeholder="请选择"
     :disabled="stateDisabled"
+    :first="first"
     :options="items"
     class="sampling-select"
   >
@@ -26,6 +27,10 @@ export default {
     ifUseDefaultValue: {
       type: Boolean,
       default: true,
+    },
+    first: {
+      type: Boolean,
+      default: false,
     },
   },
   data() {

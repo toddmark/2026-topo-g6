@@ -51,24 +51,26 @@ async function contextEvent(mainTopo, type, model) {
       break;
     case "indicator_detail":
       //性能详情
-      mainTopo.$toPage({
-        name: "performanceDetail",
-        params: {
-          meta: model.resourceClass,
-          id: model.resourceId
-        }
-      });
+      // mainTopo.$toPage({
+      //   name: "performanceDetail",
+      //   params: {
+      //     meta: model.resourceClass,
+      //     id: model.resourceId
+      //   }
+      // });
+      mainTopo.openResourcePerformanceDialog(model.resourceClass, model.resourceId, 'performance')
       break;
     case "config_detail":
       //资源详情
-      mainTopo.$toPage({
-        name: "resourceView",
-        params: {
-          meta: model.resourceClass,
-          id: model.resourceId,
-          template: 'resource',
-        }
-      });
+      // mainTopo.$toPage({
+      //   name: "resourceView",
+      //   params: {
+      //     meta: model.resourceClass,
+      //     id: model.resourceId,
+      //     template: 'resource',
+      //   }
+      // });
+      mainTopo.openResourcePerformanceDialog(model.resourceClass, model.resourceId, 'resource')
       break;
 
     case "ping":

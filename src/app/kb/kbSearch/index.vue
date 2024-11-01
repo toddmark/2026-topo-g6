@@ -20,6 +20,7 @@
     margin: 0 auto;
     width: 59%;
     max-height: 83%;
+    min-height: 301px;
     min-width: 500px;
     max-width: 1000px;
     background: var(--knowledge-search-bg-color);

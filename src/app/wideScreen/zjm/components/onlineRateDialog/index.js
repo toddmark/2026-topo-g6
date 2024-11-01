@@ -1,5 +1,6 @@
 import {queryOnlineRate} from "@/app/wideScreen/zjm/utils/request.js";
 import {getArray} from "@/utils";
+import Pagination from "@/utils/pagination";
 
 export default {
   name: "OnlineRateDialog",
@@ -24,14 +25,14 @@ export default {
       tableValues: [],
       tableConfig: {
         selectMode: 'null',
-        height: 480,
         columns:[
-          { name: "metaClass", label: "资源类型", type:"meta",  width:80,search: false, sortable: false},
+          { name: "metaClass", label: "资源类型", type:"meta",  width:150, widthFixed: true,search: false, sortable: false},
           { name: "label", label: "资源名称", width:120,search: false, sortable: false},
-          { name: "ip", label: "管理IP", type: 'ip', width:100 ,search: false, sortable: false},
-          { name: "onlineRate", label: "在线率", type: 'template', width:200 ,search: false, sortable: false},
+          { name: "ip", label: "管理IP", type: 'ip', width:140 , widthFixed: true,search: false, sortable: false},
+          { name: "onlineRate", label: "在线率", type: 'template', width:200, widthFixed: true ,search: false, sortable: false},
         ],
-      }
+      },
+      pager: new Pagination(),
     };
   },
   mounted() {
@@ -43,11 +44,18 @@ export default {
     close() {
       this.$emit("close");
     },
+    loadPage(config) {
+      const { list, total } = this.pager.getPageList(config);
+
+      this.tableValues = list;
+      this.tableConfig.total = total;
+    },
     refresh() {
       this.loading = true;
       queryOnlineRate(this.name).then(res=>{
         if (res.status === 200) {
-          this.tableValues = getArray(res.data);
+          this.pager.setList({ list: getArray(res.data) });
+          this.$refs.table.reloadData();
         }else{
           this.$errorTip(res.message);
         }

@@ -49,19 +49,29 @@
                 </div>
                 <div class="msg-content-text">
                   <div class="msg-content-text-row">
-                    <hite-tooltip
-                      effect="dark"
-                      :content="item.content.content"
-                      placement="top"
-                      popper-class="tooltip-message-content-info"
+                    <hite-placeholder
+                      :value="item.content.content"
+                      use-default-slot
                     >
-                      <span class="content-info">{{
-                        item.content.content
-                      }}</span>
-                    </hite-tooltip>
+                      <hite-tooltip
+                        effect="dark"
+                        :content="item.content.content"
+                        placement="top"
+                        popper-class="tooltip-message-content-info"
+                      >
+                        <span class="content-info">{{
+                          item.content.content
+                        }}</span>
+                      </hite-tooltip>
+                    </hite-placeholder>
                   </div>
                   <div class="msg-content-text-row">
-                    <span>{{ item.time }}</span>
+                    <hite-placeholder
+                      :value="item.time"
+                      use-default-slot
+                    >
+                      <span>{{ item.time }}</span>
+                    </hite-placeholder>
                   </div>
                 </div>
               </div>

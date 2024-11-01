@@ -315,38 +315,6 @@
       "title": "资产详情"
     }
   ],
-  "terminalLocation": [
-    {
-      "name": "terminalLocationDetail",
-      "path": "terminalLocationDetail/:ip",
-      "url": "monitor/ipManagement/terminalLocation/detail.vue",
-      "title": "IP详情"
-    }
-  ],
-  "subnetManagement": [
-    {
-      "name": "subnetManagementDetail",
-      "path": "subnetManagementDetail/:ip",
-      "url": "monitor/ipManagement/subnetManagement/detail.vue",
-      "title": "IP详情"
-    }
-  ],
-  "dataFetchingDevice": [
-    {
-      "name": "dataFetchingDeviceDetail",
-      "path": "dataFetchingDeviceDetail/:ip",
-      "url": "monitor/ipManagement/dataFetchingDevice/detail.vue",
-      "title": "IP详情"
-    }
-  ],
-  "accessAuthorization": [
-    {
-      "name": "accessAuthorizationDetail",
-      "path": "accessAuthorizationDetail/:ip",
-      "url": "monitor/ipManagement/accessAuthorization/detail.vue",
-      "title": "IP详情"
-    }
-  ],
   "performance": [
     {
       "name": "performanceDetail",
