@@ -1,5 +1,5 @@
 import { getSubTitle } from "../utils/tagsView";
-import { groupViews } from "./constant";
+import { groupViews } from "../utils/constant";
 
 
 const tagsView = {
