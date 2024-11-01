@@ -55,12 +55,6 @@ export default {
             label: "IP地址",
             width: 160,
             widthFixed: true,
-            // type: "IP",
-            // router: {
-            //   name: "terminalLocationDetail",
-            //   params: "ip",
-            //   query: "linkId",
-            // },
           },
           {
             name: "mac",
