@@ -75,7 +75,10 @@
         </div>
       </div>
 
-      <div class="tag-group" v-for="[path, item] in visitedViewsGroup">
+      <div
+        class="tag-group tab-item-container"
+        v-for="[path, item] in visitedViewsGroup"
+      >
         <el-dropdown
           v-if="item.length > 1"
           @command="handleCommand"
@@ -98,6 +101,7 @@
           </el-button>
           <el-dropdown-menu class="tag-group-dropmenu" slot="dropdown">
             <el-dropdown-item
+              :key="view.path"
               v-for="view in item"
               :class="isActive(view.path) && 'active'"
               :command="view"
@@ -836,8 +840,52 @@ export default {
         margin-left: 4px;
       }
     }
+    .tag-group {
+      margin-left: 4px;
+      &.tab-item-container {
+        flex: none;
+        max-width: unset;
+        min-width: unset;
+      }
+      .active {
+        color: var(--tags-view-item-active-color);
+      }
+      ::v-deep {
+        .el-button {
+          height: 34px;
+        }
+      }
+      .title-arrow {
+        float: right;
+        position: relative;
+        top: 2px;
+        font-size: 16px;
+        margin-right: 4px;
+      }
+      .el-icon-arrow-down {
+        position: relative;
+        top: 4px;
+      }
+      &-title {
+        width: 210px;
+        height: 20px;
+        line-height: 20px;
+        display: block;
+        text-align: left;
+        .iconfont {
+          font-size: 12px;
+        }
+      }
+    }
   }
 }
+
+.tag-group-dropmenu {
+  li.el-dropdown-menu__item.active {
+    color: var(--tags-view-item-active-color);
+  }
+}
+
 /* 自定义右键菜单 */
 .custom-menu {
   display: none;
@@ -870,43 +918,6 @@ export default {
   list-style-type: none;
 }
 
-.tag-group {
-  margin-left: 4px;
-  .active {
-    color: var(--tags-view-item-active-color);
-  }
-  ::v-deep {
-    .el-button {
-      height: 34px;
-    }
-  }
-  .title-arrow {
-    float: right;
-    position: relative;
-    top: 2px;
-    font-size: 16px;
-    margin-right: 4px;
-  }
-  .el-icon-arrow-down {
-    position: relative;
-    top: 4px;
-  }
-  &-title {
-    width: 210px;
-    height: 20px;
-    line-height: 20px;
-    display: block;
-    text-align: left;
-    .iconfont {
-      font-size: 12px;
-    }
-  }
-  &-dropmenu {
-    li.el-dropdown-menu__item.active {
-      color: var(--tags-view-item-active-color);
-    }
-  }
-}
 // .custom-menu li:hover {
 //   background: var(--tags-view-custom-menu-ul-bg);
 // }

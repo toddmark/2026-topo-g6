@@ -1,9 +1,5 @@
 import { getSubTitle } from "../utils/tagsView";
 
-const groupViews = [
-  'resourceDB/view',
-]
-
 const tagsView = {
   namespaced: true,
   state: {
@@ -21,7 +17,7 @@ const tagsView = {
       const newTag = Object.assign({}, view, { title, subTitle: "" });
       state.visitedViews.push(newTag);
 
-      groupViews.forEach(item => {
+      [].forEach(item => {
         const ifNeedGroup = view.path.includes(item);
         if (ifNeedGroup) {
           if (!state.groupMap[item]) {
@@ -177,7 +173,6 @@ const tagsView = {
     },
 
     REMOVE_GROUP: (state, payload) => {
-      console.log('state', state, payload);
       delete state.groupMap[payload];
       state.visitedViewsGroup = state.visitedViewsGroup.filter(item => item[0] !== payload);
     }
