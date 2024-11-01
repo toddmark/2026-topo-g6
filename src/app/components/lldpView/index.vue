@@ -887,6 +887,9 @@ export default {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+    &:fullscreen {
+      background-color: var(--basic-bg-color);
+    }
   }
   .llpd-topo-tools-minimap {
     position: absolute;
