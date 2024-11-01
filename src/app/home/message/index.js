@@ -22,14 +22,15 @@ export default {
         selectMode: "multi",
         columns: [{ name: "content.content", label: "消息内容", search: false, width: 150, sortable: false },
         { name: "title", label: "消息名称", type: "template", className: "router-tool-tip-color", width: 150 },
-        { name: "time", label: "消息时间", type: Date, width: 100 },
-        { name: "content.alarmType", label: "消息类型", enum: "monitor_detector_type", type: "enum", search: false, width: 100, sortable: false },
+        { name: "time", label: "消息时间", type: Date, width: 180, widthFixed: true },
+        { name: "content.alarmType", label: "消息类型", enum: "monitor_detector_type", type: "enum", search: false, width: 100, widthFixed: true, sortable: false },
         {
           name: "status",
           label: "状态",
           enum: "message_status",
           type: "template",
-          width: 100,
+          width: 70,
+          widthFixed: true,
           hidden: () => {
             return this.selectedData.status != null;
           },
@@ -63,14 +64,15 @@ export default {
         selectMode: "multi",
         columns: [{ name: "content.content", label: "消息内容", search: false, width: 150, sortable: false },
         { name: "title", label: "消息名称", type: "template", className: "router-tool-tip-color", width: 150 },
-        { name: "content.executeTime", label: "执行时间", search: false, type: Date, width: 100 },
-        { name: "content.endTime", label: "结束时间", search: false, type: Date, width: 100 },
+        { name: "content.executeTime", label: "执行时间", search: false, type: Date, width: 180, widthFixed: true },
+        { name: "content.endTime", label: "结束时间", search: false, type: Date, width: 180, widthFixed: true },
         {
           name: "status",
           label: "状态",
           enum: "message_status",
           type: "template",
-          width: 100,
+          width: 70,
+          widthFixed: true,
           hidden: () => {
             return this.selectedData.status != null;
           },
