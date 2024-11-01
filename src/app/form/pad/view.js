@@ -52,6 +52,7 @@ export default {
       currentValue: null,
       scriptMap: {},
       tp: null,
+      comShow: true
     };
   },
   created() {
@@ -70,6 +71,15 @@ export default {
     currentValue(val) {
       this.$emit("change", val);
     },
+    "element.parameters.options": {
+      handler(val) {
+        this.comShow = false
+        this.$nextTick(() => {
+          this.comShow = true
+        })
+      },
+      deep: true,
+    }
   },
   components: {},
   methods: {

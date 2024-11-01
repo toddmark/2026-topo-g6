@@ -260,14 +260,20 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
       cubic: "topo-cubic",
       arc: "topo-arc",
     }
+    let edgeSource = fromId?.toString() || fromResourceId?.toString() || tempFromId?.toString() || source
+    let edgeTarget = toId?.toString() || toResourceId?.toString() || tempToId?.toString() || target
+    if (typeof id == "string" && id.includes("temp")) { // 临时边，有可能两个节点也是临时的
+      edgeSource = source || fromId?.toString() || fromResourceId?.toString() || tempFromId?.toString()
+      edgeTarget = target || toId?.toString() || toResourceId?.toString() || tempToId?.toString()
+    }
 
     let edge = {
       ...item,
       id: tempId,
       type: edgeType[shape] || shape || "topo-line", // *此写法是为了兼容老数据，一般情况下只会获取 shape
       label,
-      source: fromId?.toString() || fromResourceId?.toString() || tempFromId?.toString() || source,
-      target: toId?.toString() || toResourceId?.toString() || tempToId?.toString() || target,
+      source: edgeSource,
+      target: edgeTarget,
       style: {
         ...style,
         lineWidth: style?.lineWidth || 2,

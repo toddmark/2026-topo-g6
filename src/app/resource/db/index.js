@@ -144,6 +144,42 @@ export default {
       importDialogConfig: getImportDialogConfig(),
       importManagementInfoDialogConfig: getImportManagementInfoDialogConfig(),
       currentSearchModel: {},
+      ipFilter: '',
+      ipTableVisible: false,
+      ipTableConfig: {
+        selectMode: false,
+        tableHeight: 408,
+        columns: [
+          { name: "metaClass", label: "资源类型", type: 'meta', width:150, widthFixed: true},
+          { name: "label", label: "资源名称", width:150},
+          { name: "ip", label: "管理IP", type:"ip", width:160, widthFixed: true},
+          { name: "ips", label: "IP地址", type: "template", width:300, sortable:false },
+        ],
+        operation: {
+          width: 70,
+          actions: [
+            {
+              name: "resourceView",
+              label: "资源详情",
+              icon: "&#xe6e4;",
+              act: this.toResourceView
+            },
+            {
+              name: "performanceView",
+              label: "性能详情",
+              icon: "&#xe6e5;",
+              act: this.toPerformanceView
+            },
+          ]
+        },
+        pageNum: 1,
+        pageSize: 10,
+        sort: {},
+        colName: '',
+        orderRank: ''
+      },
+      ipPage: [],
+      ipPageCopy: []
     }
   },
   methods: {
@@ -308,6 +344,46 @@ export default {
     editAction(row) {
       this.$toPage({ name: "resourceEdit", params: { id: row.id, meta: row.metaClass } });
     },
+    async toResourceView(row) {
+      const formName = this.__getMetaForm(row.metaClass, "RESOURCE", "performance");
+      const { resourceStatus, res } = await this.$isResourceDeleted({
+        form: formName,
+        id: row.id,
+      });
+
+      if (resourceStatus === "exist") {
+        this.closeIpTableDialog()
+        this.$nextTick(() => {
+          this.$toPage({ name: "resourceView", params: { id: row.id, meta: row.metaClass } });
+        })
+      } else if (resourceStatus === "deleted") {
+        this.$message.warning("该资源已删除");
+      } else if (resourceStatus === "requestFailed") {
+        this.$error("读取资源失败", res);
+      }
+    },
+    async toPerformanceView(row) {
+      const formName = this.__getMetaForm(row.metaClass, "RESOURCE", "performance");
+      if(formName === 'perf_default') {
+        this.$message.warning(this.__getMetaLabel(row.metaClass) + "不可跳转性能详情页")
+        return
+      }
+      const { resourceStatus, res } = await this.$isResourceDeleted({
+        form: formName,
+        id: row.id,
+      });
+
+      if (resourceStatus === "exist") {
+        this.closeIpTableDialog()
+        this.$nextTick(() => {
+          this.$toPage({ name: "performanceDetail", params: { id: row.id, meta: row.metaClass } });
+        })
+      } else if (resourceStatus === "deleted") {
+        this.$message.warning("该资源已删除");
+      } else if (resourceStatus === "requestFailed") {
+        this.$error("读取资源失败", res);
+      }
+    },
     changeMetaAction(row) {
       this.changeMeta.id = row.id;
       this.changeMeta.ip = JSON.parse(JSON.stringify(row));
@@ -379,7 +455,6 @@ export default {
               data.toClass = cRes.metaClass;
             }
             let x = await resourceService.create(data);
-            console.log(x);
             if(x.status != 200){
               this.$errorTip("创建链路失败:" + x.message);
             }
@@ -479,6 +554,91 @@ export default {
     closeImportManagementInfoDialog() {
       this.importManagementInfoDialogConfig = getImportManagementInfoDialogConfig();
     },
+    openIpTableDialog() {
+      this.ipFilter = ''
+      this.ipTableConfig.pageNum = 1
+      this.ipTableConfig.pageSize = 10
+      this.ipTableConfig.colName = ''
+      this.ipTableConfig.orderRank = ''
+      this.ipPage = []
+      this.ipPageCopy = []
+      this.ipTableVisible = true
+    },
+    closeIpTableDialog() {
+      this.ipFilter = ''
+      this.ipTableConfig.pageNum = 1
+      this.ipTableConfig.pageSize = 10
+      this.ipTableConfig.colName = ''
+      this.ipTableConfig.orderRank = ''
+      this.ipPage = []
+      this.ipPageCopy = []
+      this.ipTableVisible = false
+    },
+    getIpPage() {
+      if(this.ipFilter == null || this.ipFilter === '') {
+        this.$warn("请输入IP搜索条件!");
+        return
+      }
+      const dotReg = /^[\.]+$/
+      if(dotReg.exec(this.ipFilter)) {
+        this.$warn("IP搜索条件不能全是'.'");
+        return
+      }
+      const reg = /^[0-9\.]+$/
+      if(!reg.exec(this.ipFilter)) {
+        this.$warn("IP搜索条件只能输入数字和'.'");
+        return
+      }
+      resourceService.searchByIp(this.ipFilter).then(res => {
+        if(res.status == 200) {
+          if(res.data) {
+            this.ipPage = res.data
+            this.ipPageCopy = JSON.parse(JSON.stringify(this.ipPage))
+            this.ipTableConfig.total = this.ipPage.length
+          } else {
+            this.ipPage = []
+            this.ipPageCopy = []
+            this.ipTableConfig.total = 0
+          }
+        } else {
+          this.$errorTip(res.message)
+        }
+      })
+    },
+    ipTableSortChange() {
+      if(!sort) {
+        return
+      }
+      this.colName = sort.column
+      this.orderRank = sort.order
+      this.orderPage(this.physicalPageCopy, this.physicalOrderColName, this.physicalOrderRank)
+    },
+    orderPage(page, orderColName, orderRank) {
+      if(page.length > 0) {
+        page.sort((a, b) => {
+          if(orderRank === 'desc') {
+            if(Number.isNaN(Number(b[orderColName]))) {
+              return (b[orderColName] + '').localeCompare(a[orderColName] + '')
+            } else {
+              return b[orderColName] - a[orderColName]
+            }
+          } else {
+            if(Number.isNaN(Number(a[orderColName]))) {
+              return (a[orderColName] + '').localeCompare(b[orderColName] + '')
+            } else {
+              return a[orderColName] - b[orderColName]
+            }
+          }
+        })
+      }
+    },
+    ipTableSizeChange(val) {
+      this.ipTableConfig.pageSize = val;
+      this.ipTableConfig.pageNum = 1;
+    },
+    ipTableCurrentChange(val) {
+      this.ipTableConfig.pageNum = val
+    }
   },
   watch: {
     current(val) {

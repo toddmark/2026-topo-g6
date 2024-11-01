@@ -94,7 +94,21 @@
   border: 1px solid var(--basic-border-color);
   color: var(--basic-font-color);
 
+  &[x-placement^=bottom] .popper__arrow {
+    border-bottom-color: var(--basic-border-color) !important;
+  }
+
   .el-picker-panel__body-wrapper {
+    .el-picker-panel__sidebar {
+      background: var(--basic-bg-color);
+      border-right: 1px solid var(--basic-border-color);
+      .el-picker-panel__shortcut {
+        color: var(--basic-font-color);
+        &:hover {
+          color: #409EFF;
+        }
+      }
+    }
     .el-picker-panel__body {
       .el-date-range-picker__time-header {
         border-bottom: 1px solid var(--basic-border-color);

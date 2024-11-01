@@ -102,11 +102,16 @@
           iStyle="."
           class="edge-edit-line-shape"
         >
-          <hite-select
+          <!-- <hite-select
             v-model="form.shape"
             @change="lineShapeChange"
             placeholder="请选择"
             :disabled="form.config.disableLineShape"
+          > -->
+          <hite-select
+            v-model="form.shape"
+            @change="lineShapeChange"
+            placeholder="请选择"
           >
             <el-option
               v-for="item in shapeOptions"
@@ -216,7 +221,7 @@
             @change="updateNodeInfo"
             v-model="form.config.fontSize"
             :min="12"
-            :max="20"
+            :max="50"
             class="edge-edit-form-text-size"
           />
         </hite-form-item>

@@ -493,7 +493,7 @@ export default {
               };
             }
             ["ssh", "telnet", "snmp"].forEach((key) => {
-              if (this.credentialData[key].credential) {
+              if (this.credentialData[key]?.credential) {
                 credentialService
                   .get(this.credentialData[key].credential)
                   .then((res) => {

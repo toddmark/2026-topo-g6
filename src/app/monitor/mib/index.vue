@@ -420,7 +420,7 @@
         <hite-button :disabled="started" @click="test">执行</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="访问凭据" class="common-dialog" :visible.sync="dialogVisitKeyVisible" width="90%" height="80%" @close="dialogVisitKeyVisible = false">
+    <hite-dialog title="访问凭据" class="common-dialog" top="8vh" :visible.sync="dialogVisitKeyVisible" width="90%" height="80%" @close="dialogVisitKeyVisible = false">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table

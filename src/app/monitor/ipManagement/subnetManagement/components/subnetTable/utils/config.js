@@ -14,6 +14,20 @@ export const getTableConfig = (params = {}) => {
         widthFixed: true,
       },
       {
+        name: "_resourceLabel",
+        label: "资源名称",
+        width: 170,
+        type: "router",
+        router: {
+          name: "resourceView",
+          params: [
+            { template: "resource" },
+            { paramKey: "meta", key: "_resourceClass" },
+            { paramKey: "id", key: "resourceId" },
+          ],
+        },
+      },
+      {
         name: "onlineRate",
         label: "在线率",
         width: 156,

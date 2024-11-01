@@ -579,7 +579,7 @@
       </el-tooltip>
 
       <!-- LLDP -->
-      <el-tooltip key="lldpView" content="LLDP视图" placement="bottom" v-if="!isEdit && isWholeNetTopo(toolConfig.name)">
+      <el-tooltip key="lldpView" content="LLDP视图" placement="bottom" v-if="!isEdit && isWholeNetTopo(toolConfig.name) && $$hiteConfig.topo.config.lldpView">
         <span class="tools-item" @click="clickToolItem('lldpView')">
           <hite-svg-theme :icon="'#icon-LLDPshitu'" />
         </span>
@@ -740,11 +740,22 @@
             item.label
           }}</span>
         </template>
-        <hite-button
-          @click="clickToolItem('search')"
-          slot="append"
-          icon="el-icon-search"
-        ></hite-button>
+        <div slot="append" class="search-append">
+          <div class="button-item" @click="clickToolItem('search')">
+            <el-tooltip content="查询" placement="bottom">
+              <hite-button
+                icon="el-icon-search"
+              ></hite-button>
+            </el-tooltip>
+          </div>
+          <div class="button-item" @click="clickToolItem('ip-location')">
+            <el-tooltip content="IP定位" placement="bottom">
+              <hite-button
+                icon="&#xe6b3;"
+              ></hite-button>
+            </el-tooltip>
+          </div>
+        </div>
       </el-autocomplete>
 
       <DiscoveryDialog
@@ -1431,8 +1442,27 @@ export default {
       }
       ::v-deep .el-input-group__append {
         text-align: center;
+        padding: 0;
+      }
+      ::v-deep {
+        .search-append {
+          display: flex;
+          align-items: center;
+          .button-item {
+            height: 100%;
+            cursor: pointer;
+            padding: 0 10px;
+            &:first-of-type {
+              border-right: 1px solid var(--input__inner-disabled-border);
+            }
+            >.el-button {
+              margin: 0;
+            }
+          }
+        }
       }
     }
+
   }
 
   .panel-left-enter-active,

@@ -61,7 +61,10 @@ export default {
         formDataService.save(this.formName, this.object).then(res => {
           if (res.status == 200) {
             this.$success("保存成功");
-            this.$toPage({name: "resourceEdit", params: {id: res.data.id, meta: res.data.metaClass}}, true);
+            this.$refs.form.$afterSave(res.data.id);
+            this.$nextTick(() => {
+              this.$toPage({name: "resourceEdit", params: {id: res.data.id, meta: res.data.metaClass}}, true);
+            })
           }else{
             this.$errorTip("保存失败:" +res.message);
           }
@@ -81,6 +84,13 @@ export default {
         elements.forEach(ele => {
           if(ele.property != null && ele.property !== '' && ele.property != 'metaClass') {
             this.$set(object, ele.property, null)
+          }
+          if(ele.type === 'radio') {
+            if(ele.parameters?.options?.length > 0) {
+              ele.parameters.options.forEach(option => {
+                this.$set(option, "disabled", !!option.disalbed)
+              })
+            }
           }
           this.initObjectValue(object, ele.children)
         })

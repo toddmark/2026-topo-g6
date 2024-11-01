@@ -54,6 +54,7 @@ export default {
       visible: false,
       tableConfig: {
         selectMode: "multi",
+        // propHeight: "70vh",
         // refresh: {
         //   topics: ""
         // },

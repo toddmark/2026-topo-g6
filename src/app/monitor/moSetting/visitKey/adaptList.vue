@@ -5,6 +5,7 @@
     :visible.sync="showResource"
     width="75%"
     height="80%"
+    top="5vh"
     @close="showResource = false"
   >
     <div class="dialog-wrapper">

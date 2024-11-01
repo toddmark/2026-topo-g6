@@ -22,7 +22,7 @@ export default {
   data() {
     return {
       form: {
-        // 86400000 = 24 * 60 * 60 * 1000
+        // 3600000 = 60 * 60 * 1000
         dateRange: [new Date(Date.now() - 3600000), new Date()],
       },
       rules: {
@@ -34,26 +34,74 @@ export default {
       // 当前时间
       pickerOptions: {
         disabledDate: (time) => {
-          if (this.pickerMinDate) {
-            const oneDay = 86400000; // 1 * 24 * 3600 * 1000
-            const limitRange = oneDay; // 2天范围内可选
-            let maxTime = this.pickerMinDate + limitRange;
-            let minTime = this.pickerMinDate - limitRange;
-            return (
-              time.getTime() > maxTime ||
-              time.getTime() < minTime ||
-              time.getTime() > Date.now()
-            );
-          } else {
-            return time.getTime() > Date.now();
-          }
+          const now = new Date();
+          const endOfToday = new Date(
+            now.getFullYear(),
+            now.getMonth(),
+            now.getDate(),
+            23,
+            59,
+            59
+          );
+          return time.getTime() > endOfToday.getTime(); // 禁止选择今天 23:59:59 之后的日期
         },
-        onPick: ({ maxDate, minDate }) => {
-          this.pickerMinDate = minDate.getTime();
-          if (maxDate) {
-            this.pickerMinDate = "";
-          }
-        },
+        shortcuts: [
+          {
+            text: "最近一周",
+            onClick(picker) {
+              const end = new Date();
+              const start = new Date();
+              // 3600 * 1000 * 24 * 7
+              const aWeek = 604800000;
+              start.setTime(start.getTime() - aWeek);
+              picker.$emit("pick", [start, end]);
+            },
+          },
+          {
+            text: "最近一个月",
+            onClick(picker) {
+              const end = new Date();
+              const start = new Date();
+              // 3600 * 1000 * 24 * 30
+              const aMonth = 2592000000;
+              start.setTime(start.getTime() - aMonth);
+              picker.$emit("pick", [start, end]);
+            },
+          },
+          {
+            text: "最近三个月",
+            onClick(picker) {
+              const end = new Date();
+              const start = new Date();
+              // 3600 * 1000 * 24 * 30 * 3
+              const threeMonths = 7776000000;
+              start.setTime(start.getTime() - threeMonths);
+              picker.$emit("pick", [start, end]);
+            },
+          },
+          {
+            text: "最近六个月",
+            onClick(picker) {
+              const end = new Date();
+              const start = new Date();
+              // 3600 * 1000 * 24 * 30 * 6
+              const sixMonths = 15552000000;
+              start.setTime(start.getTime() - sixMonths);
+              picker.$emit("pick", [start, end]);
+            },
+          },
+          {
+            text: "最近一年",
+            onClick(picker) {
+              const end = new Date();
+              const start = new Date();
+              // 3600 * 1000 * 24 * 30 * 12
+              const aYear = 31104000000;
+              start.setTime(start.getTime() - aYear);
+              picker.$emit("pick", [start, end]);
+            },
+          },
+        ],
       },
       observerUtil: new ResizeObserverUtil(),
     };

@@ -14,7 +14,6 @@ const defaultCheckedKeys = [
   "topology",
   "performance",
   "alarm",
-  "terminalLocation",
   "subnetManagement",
   "dataFetchingDevice",
   "accessList",

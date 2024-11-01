@@ -138,7 +138,12 @@
       :topoConfig="config"
       @close="lldpViewClose"
     />
-
+    <IpLocation
+      v-if="!loadTopo"
+      ref="ipLocation"
+      :topoRef="this"
+      @searchNode="searchNode"
+    />  
     <!-- ↓ 右键菜单组件 ↓ -->
     <PingVue v-if="pingConfig && pingConfig.visible" :config="pingConfig" />
     <SnmpConnVue
@@ -158,6 +163,7 @@
       @close="handleDownLinkDialogClose"
     ></DownLinkDialog>
     <DeviceControlVue ref="deviceControl" />
+    <ResourcePerformanceView ref="resourcePerformanceView"/>
 
     <!-- ↑ 右键菜单组件 ↑ -->
 
@@ -234,9 +240,11 @@ import AddResource from "../childComps/AddResource.vue";
 import BackgroundSetVue from "../childComps/backgroundSet/index.vue";
 import SizeSetVue from "../childComps/setSize.vue";
 import DownLinkDialog from "../childComps/DownLinkDialog/index.vue";
+import IpLocation from "../childComps/IpLocation.vue";
 
 import CleanDeletedVue from "../childComps/CleanDeleted.vue";
 import SyncDialog from "../childComps/SyncDialog.vue";
+import ResourcePerformanceView from "../childComps/ResourcePerformanceView.vue";
 import GlobalConfigVue from "../childComps/GlobalConfig.vue";
 import LldpViewVue from "@/app/components/lldpView/index.vue";
 import errNotice from "@/app/home/components/err-notice/index.vue";
@@ -270,6 +278,7 @@ import {
   formatEdgeLabel,
   isWholeNetTopo,
   renderHull,
+  executeAnimation
 } from "../g6Assets/utils";
 
 // mixins
@@ -381,6 +390,8 @@ export default {
     SyncDialog,
     GlobalConfigVue,
     LldpViewVue,
+    IpLocation,
+    ResourcePerformanceView,
     errNotice,
   },
   computed: {
@@ -749,10 +760,11 @@ export default {
           });
           this.topoData.combos = combosToG6(data.elements, this.config);
 
+          // 超过 300 的节点，强制渲染为无边框模式，因为有边框的界面会非常混乱
           if (data.elements.length > 300) {
             data.elements = data.elements.map((item) => ({
               ...item,
-              type: "topo-node",
+              type: item.type === 'node' ? "topo-node" : item.type,
             }));
           }
           this.topoData.nodes = nodesToG6(data.elements, {
@@ -1638,10 +1650,10 @@ export default {
         ) {
           const currentNodes = this.graph.getNodes();
           const sourceNode = currentNodes.filter(
-            (item) => item.getModel().resourceId.toString() === newModel.source
+            (item) => item.getModel().id.toString() === newModel.source
           )[0];
           const targetNode = currentNodes.filter(
-            (item) => item.getModel().resourceId.toString() === newModel.target
+            (item) => item.getModel().id.toString() === newModel.target
           )[0];
 
           newModel.source = sourceNode.getModel().id;
@@ -2168,7 +2180,7 @@ export default {
       let edge = {
         ...item,
         id: `temp_${item.id}`,
-        config: { resourceInfo: null, isVirtualEdge: false },
+        config: { resourceInfo: item, isVirtualEdge: false },
         source: "",
         target: "",
         label: "",
@@ -2241,6 +2253,20 @@ export default {
     hasSubnetAuth() {
       return this.$store.getters.roles.includes("subnetTopology");
     },
+    ipLocation(ipFilter) {
+      this.$refs.ipLocation.openIpTableDialog(ipFilter)
+    },
+    searchNode(data) {
+      // const node = this.graph.find('node', node => node.getModel().resourceId === data.id)
+      // if(!node) {
+      //   this.$message.error("资源不在该拓扑中!");
+      //   return
+      // }
+      // executeAnimation(node, this.graph);
+    },
+    openResourcePerformanceDialog(resourceClass, resourceId, type) {
+      this.$refs.resourcePerformanceView.openDialog(resourceClass, resourceId, type)
+    }
   },
 
   watch: {

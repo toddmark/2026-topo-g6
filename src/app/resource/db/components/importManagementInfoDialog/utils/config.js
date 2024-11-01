@@ -14,7 +14,7 @@ export const getTableConfig = ({ vm, resourceClass }) => {
     },
     columns: [
       { name: "label", label: "资源名称", width: 100 },
-      { name: "ip", label: "管理IP",type: "IP", width: 150, widthFixed: true,},
+      { name: "ip", label: "管理IP", type: "IP", width: 150, widthFixed: true },
       {
         name: "servicePort",
         label: "服务端口",
@@ -59,8 +59,11 @@ export const label2Key = {
         root: store.state.organization.organizationTree,
         cb: ({ node, parentList }) => {
           // excel中的部门名称可以是一个路径，如：总公司/部门1/部门1.1
-          const pathname = parentList.map((node) => node.name).join("/");
+          const pathname = [...parentList, node]
+            .map((node) => node.name)
+            .join("/");
 
+          // 如果pathname等于originalValue 或者 node的name直接等于originalValue
           if ([pathname, node.name].includes(originalValue)) {
             value = node.id;
             return true;

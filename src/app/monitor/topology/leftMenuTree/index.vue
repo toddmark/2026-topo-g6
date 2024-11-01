@@ -68,9 +68,6 @@
           </svg>
           <span
             class="label-text"
-            :class="
-              $$hiteConfig.topo.config.topoTree.treeWidth > 280 && 'width150'
-            "
           >
             <hite-tooltip
               :content="data.label"
@@ -769,23 +766,24 @@ export default {
   .item-ope {
     display: inline-block;
     position: relative;
-    top: 0;
+    top: 2px;
+    left: -4px;
     visibility: hidden;
   }
   .menu-tree {
-    .node-icon {
-      .hite-iconfont {
-        position: relative;
-        top: 0;
-      }
+    ::v-deep .el-tree-node__content {
+      width: 100%;
     }
     .custom-tree-node {
       font-size: 14px;
       display: flex;
       justify-content: space-between;
+      align-items: center;
       width: 100%;
       margin-right: 6px;
-      position: relative;
+      height: 32px;
+      line-height: 32px;
+      // position: relative;
       &:hover {
         .node-operate {
           display: block;
@@ -794,19 +792,21 @@ export default {
           }
         }
       }
-      .label-text {
-        display: inline-block;
-        position: relative;
-        top: 4px;
-      }
     }
 
     .node-icon {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      height: 32px;
+      line-height: 32px;
       .label-text {
+        flex: 1;
+        overflow: hidden;
         // position: relative;
         // width: 150px;
         // display: inline-block;
-        // overflow: hidden;
         // text-overflow: ellipsis;
         // line-height: 33px;
         // padding-right: 18px;
@@ -816,20 +816,23 @@ export default {
         }
       }
       .tooltip-label {
-        width: 125px;
-        display: inline-block;
+        display: block;
+        width: 100%;
         overflow: hidden;
+        white-space: nowrap;
         text-overflow: ellipsis;
       }
     }
     .node-operate {
       // min-width: 226px;
       display: block;
-      position: absolute;
-      top: 6px;
-      right: 0;
+      // position: absolute;
+      // top: 6px;
+      // right: 0;
       width: 90px;
       text-align: right;
+      height: 32px;
+      line-height: 32px;
       .ring {
         position: relative;
         top: -4px;

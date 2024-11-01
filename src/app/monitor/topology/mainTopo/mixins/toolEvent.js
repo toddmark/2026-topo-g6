@@ -497,6 +497,9 @@ export default {
         case "search":
           // !onselect 在这里 src\app\monitor\topology\childComps\TopoTool.vue changeSearchLabel
           // !这里是 onchange
+          if (topoToolVue.searchLabel == null || topoToolVue.searchLabel === '') {
+            return
+          }
           if (this.lastSearchItem) {
             this.lastSearchItem.setState("selected", false);
           }
@@ -532,9 +535,6 @@ export default {
 
             if (labels.some(item => item.includes(topoToolVue.searchLabel))) {
               result = true;
-            }
-            if (topoToolVue.searchLabel === '') {
-              result = false;
             }
 
             return result;
@@ -588,7 +588,11 @@ export default {
             executeAnimation(items[0], this.graph);
           }
           break;
-        default:
+        
+          case "ip-location":
+            this.ipLocation(topoToolVue.searchLabel);
+          break;
+          default:
           break;
       }
     },

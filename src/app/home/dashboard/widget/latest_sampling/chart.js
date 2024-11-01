@@ -14,6 +14,10 @@ export default {
     params: {
       type: Object,
       default: null
+    },
+    dashboardMetaId: {
+      type: String,
+      default: null
     }
   },
   data() {

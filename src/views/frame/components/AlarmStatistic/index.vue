@@ -317,6 +317,7 @@ div.hite-notification__alarm-tip {
           .alarm-level-label {
             position: relative;
             top: -1px;
+            cursor: unset;
           }
         }
         .el-form-item__label {
