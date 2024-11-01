@@ -1,4 +1,6 @@
 import { getSubTitle } from "../utils/tagsView";
+import { groupViews } from "./constant";
+
 
 const tagsView = {
   namespaced: true,
@@ -17,7 +19,7 @@ const tagsView = {
       const newTag = Object.assign({}, view, { title, subTitle: "" });
       state.visitedViews.push(newTag);
 
-      [].forEach(item => {
+      groupViews.forEach(item => {
         const ifNeedGroup = view.path.includes(item);
         if (ifNeedGroup) {
           if (!state.groupMap[item]) {
