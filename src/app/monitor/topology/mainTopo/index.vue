@@ -143,7 +143,7 @@
       ref="ipLocation"
       :topoRef="this"
       @searchNode="searchNode"
-    />  
+    />
     <!-- ↓ 右键菜单组件 ↓ -->
     <PingVue v-if="pingConfig && pingConfig.visible" :config="pingConfig" />
     <SnmpConnVue
@@ -1585,10 +1585,10 @@ export default {
     },
 
     lldpView() {
-      if (!isWholeNetTopo(this.config.name)) {
-        this.$refs.errNotice.open("非全网拓扑图没有LLDP视图");
-        return;
-      }
+      // if (!isWholeNetTopo(this.config.name)) {
+      //   this.$refs.errNotice.open("非全网拓扑图没有LLDP视图");
+      //   return;
+      // }
       this.lldpViewVisible = true;
     },
     lldpViewClose() {
