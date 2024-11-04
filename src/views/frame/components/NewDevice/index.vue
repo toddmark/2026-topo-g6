@@ -45,9 +45,7 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button type="default" @click="newDeviceVisible = false"
-          >关闭</hite-button
-        >
+        <hite-button @click="newDeviceVisible = false">关闭</hite-button>
       </div>
     </hite-dialog>
     <add-to-lib-dialog
