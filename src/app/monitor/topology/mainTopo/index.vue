@@ -859,21 +859,21 @@ export default {
 
             //
 
-            const hullMap = graph.getHulls();
-            const hull = hullMap?.["storm-hull"];
-            if (hull) {
-              const hullResouceIds = hull.members.map(
-                (item) => item.getModel().resourceId
-              );
+            // const hullMap = graph.getHulls();
+            // const hull = hullMap?.["storm-hull"];
+            // if (hull) {
+            //   const hullResouceIds = hull.members.map(
+            //     (item) => item.getModel().resourceId
+            //   );
 
-              if (
-                hullResouceIds.includes(dragModel.resourceId) &&
-                e.item.getType() === "combo"
-              ) {
-                this.$message.error("风暴节点不能拖入分组!");
-                allowDrop = false;
-              }
-            }
+            //   if (
+            //     hullResouceIds.includes(dragModel.resourceId) &&
+            //     e.item.getType() === "combo"
+            //   ) {
+            //     this.$message.error("风暴节点不能拖入分组!");
+            //     allowDrop = false;
+            //   }
+            // }
 
             if (targetItem) {
               const { config } = targetItem.getModel();
