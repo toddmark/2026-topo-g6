@@ -24,7 +24,11 @@
                   <span v-else>{{ scope.row.title }}</span>
                 </template>
                 <template v-else>
-                  <a @click="readAndGoDetail(scope.row)" style="color:#18AFFF">{{ scope.row.title }}</a>
+                  <hite-tooltip :content="scope.row.title" effect="dark" placement="top">
+                    <span style="display: inline-block; width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;">
+                      <a style="color:#18AFFF" @click="readAndGoDetail(scope.row)">{{ scope.row.title }}</a>
+                    </span>
+                  </hite-tooltip>
                 </template>
               </template>
               <template v-if="scope.column.name == 'content.resourceLabel'">

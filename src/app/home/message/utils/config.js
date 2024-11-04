@@ -19,7 +19,7 @@ export const getConfigTableConfig = (params = {}) => {
         className: "router-tool-tip-color",
         width: 150,
       },
-      { name: "time", label: "消息时间", type: Date, width: 100 },
+      { name: "time", label: "消息时间", type: Date, width: 180, widthFixed: true },
       {
         name: "content.currentLabel",
         label: "当前配置名称",
@@ -39,14 +39,16 @@ export const getConfigTableConfig = (params = {}) => {
         label: "变更检测时间",
         search: false,
         type: "Date",
-        width: 100,
+        width: 180,
+        widthFixed: true,
       },
       {
         name: "status",
         label: "状态",
         enum: "message_status",
         type: "template",
-        width: 100,
+        width: 70,
+        widthFixed: true,
         hidden: () => {
           return vm.selectedData.status != null;
         },

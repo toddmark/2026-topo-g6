@@ -74,7 +74,7 @@ export default {
             this.graph.changeData(this.lastSaveData);
             fullCall();
           }
-
+          this.updateCurrentHull()
           break;
 
         case "edit":
@@ -87,6 +87,7 @@ export default {
           })
           this.renderBackgroundImg();
           this.sortLayerOrder();
+          this.updateCurrentHull()
           break;
 
         case "save":

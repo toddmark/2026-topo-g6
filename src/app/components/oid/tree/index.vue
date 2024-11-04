@@ -221,6 +221,11 @@ export default {
       .el-icon-circle-close {
         display: none;
       }
+      .el-input__suffix {
+        & > .el-input__icon {
+          display: none;
+        }
+      }
     }
   }
   .tree-wrapper {

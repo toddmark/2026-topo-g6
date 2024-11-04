@@ -997,17 +997,23 @@ const formatBytes = (bytes, decimals = 2) => {
   return `${parseFloat((bytes / Math.pow(k, i)).toFixed(dm))} ${sizes[i]}`
 }
 
+let lock = false
 const renderHull = (graph, nodesIds, combosId = []) => {
-  const mode = graph.getCurrentMode();
-  if (mode !== 'default') {
-    return;
+  if(lock) {
+    return
   }
+  lock = true
+  const mode = graph.getCurrentMode();
+  // if (mode !== 'default') {
+  //   return;
+  // }
   const hullMap = graph.getHulls()
   const hull = hullMap?.['storm-hull']
-  if (nodesIds.length === 0 || !nodesIds) {
+  if (!nodesIds || nodesIds.length === 0) {
     if (hull) {
       graph.removeHulls();
     }
+    lock = false
     return;
   }
 
@@ -1025,9 +1031,6 @@ const renderHull = (graph, nodesIds, combosId = []) => {
   }
   if (!hull) {
     // graph.removeHulls();
-    if (nodesIds.length === 0 || !nodesIds) {
-      return;
-    }
 
     if (combosId.length > 0) {
       Array.from(new Set(combosId)).forEach(item => {
@@ -1041,7 +1044,7 @@ const renderHull = (graph, nodesIds, combosId = []) => {
         });
       })
     }
-
+    lock = false
     return graph.createHull({
       id: "storm-hull",
       type: "bubble",
@@ -1054,6 +1057,7 @@ const renderHull = (graph, nodesIds, combosId = []) => {
     });
   } else {
     hull.updateData(nodesIds);
+    lock = false
     return hull
   }
 

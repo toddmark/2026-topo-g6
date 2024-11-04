@@ -327,18 +327,19 @@ export default {
       delayAlarmTableConfig: {
         selectMode: false,
         columns:[
-          { name: "alarmLabel", label: "告警名称", width:100},
-          { name: "resourceIp", label: "资源管理IP", type: "ip" ,width:100},
-          { name: "resourceClass", label: "资源类型", type: "meta", width:100},
-          { name: "resourceLabel", label: "资源名称", width:100},
-          { name: "detectorLabel", label: "告警规则名称", width:100},
-          { name: "createdTime", label: "开始时间", type: "Date", width:100, hidden: () => {
+          { name: "alarmLabel", label: "告警名称", width:150},
+          { name: "resourceIp", label: "资源管理IP", type: "ip" ,width:150, widthFixed: true},
+          { name: "resourceClass", label: "资源类型", type: "meta", width:150, widthFixed: true},
+          { name: "resourceLabel", label: "资源名称", width:150},
+          { name: "detectorLabel", label: "告警规则名称", width:150},
+          { name: "confirmInfo", label: "确认信息", width:150},
+          { name: "createdTime", label: "开始时间", type: "Date", width: 170, widthFixed: true, hidden: () => {
             return this.currTreeType === 'storm'
           }},
-          { name: "delayTime", label: "结束时间", type: "Date", width:100, hidden: () => {
+          { name: "delayTime", label: "结束时间", type: "Date", width: 170, widthFixed: true, hidden: () => {
             return this.currTreeType === 'storm'
           }},
-          { name: "createdBy", label: "操作员", width:100},
+          { name: "createdBy", label: "操作员", width: 90, widthFixed: true},
         ],
         sort: { column: 'alarmTime', order: 'desc'},
       },

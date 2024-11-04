@@ -122,6 +122,7 @@
             >
               <span>
                 <img :src="`/static/images/topo/arrow/${item.value}.svg`" />
+                {{item.label}}
               </span>
             </el-option>
           </hite-select>

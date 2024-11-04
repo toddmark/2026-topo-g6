@@ -199,8 +199,8 @@ export default {
         selectMode: "multi",
         columns:[
           { name: "label", label: "告警规则", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
-          { name: "level", label: "告警等级", type: 'template', width:115, widthFixed: true},
-          { name: "enable", label: "规则状态", type:"template", options:[{value: 1, label: "启用"}, {value: 0, label: "停用"}], width:100, widthFixed: true }, 
+          { name: "level", label: "告警等级", type: 'template', enum: "monitor_detector_level", width:115, widthFixed: true},
+          { name: "enable", label: "规则状态", type:"template", options:[{value: 1, label: "启用"}, {value: 0, label: "停用"}], width:100, widthFixed: true },
           { name: "indicator", label: "指标名称", width:120, type: 'template', search: false},
           { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80},
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },

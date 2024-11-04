@@ -143,7 +143,7 @@
       ref="ipLocation"
       :topoRef="this"
       @searchNode="searchNode"
-    />  
+    />
     <!-- ↓ 右键菜单组件 ↓ -->
     <PingVue v-if="pingConfig && pingConfig.visible" :config="pingConfig" />
     <SnmpConnVue
@@ -449,6 +449,7 @@ export default {
       observerUtil: new ResizeObserverUtil(),
       currentHull: null,
       lldpViewVisible: false,
+      updateHullLock: false
     };
   },
 
@@ -859,21 +860,21 @@ export default {
 
             //
 
-            const hullMap = graph.getHulls();
-            const hull = hullMap?.["storm-hull"];
-            if (hull) {
-              const hullResouceIds = hull.members.map(
-                (item) => item.getModel().resourceId
-              );
+            // const hullMap = graph.getHulls();
+            // const hull = hullMap?.["storm-hull"];
+            // if (hull) {
+            //   const hullResouceIds = hull.members.map(
+            //     (item) => item.getModel().resourceId
+            //   );
 
-              if (
-                hullResouceIds.includes(dragModel.resourceId) &&
-                e.item.getType() === "combo"
-              ) {
-                this.$message.error("风暴节点不能拖入分组!");
-                allowDrop = false;
-              }
-            }
+            //   if (
+            //     hullResouceIds.includes(dragModel.resourceId) &&
+            //     e.item.getType() === "combo"
+            //   ) {
+            //     this.$message.error("风暴节点不能拖入分组!");
+            //     allowDrop = false;
+            //   }
+            // }
 
             if (targetItem) {
               const { config } = targetItem.getModel();
@@ -1585,10 +1586,10 @@ export default {
     },
 
     lldpView() {
-      if (!isWholeNetTopo(this.config.name)) {
-        this.$refs.errNotice.open("非全网拓扑图没有LLDP视图");
-        return;
-      }
+      // if (!isWholeNetTopo(this.config.name)) {
+      //   this.$refs.errNotice.open("非全网拓扑图没有LLDP视图");
+      //   return;
+      // }
       this.lldpViewVisible = true;
     },
     lldpViewClose() {
@@ -2022,6 +2023,10 @@ export default {
     socketGraphChange(val) {
       // console.log("🚀 ~ socketGraphChange ~ val:", val);
       if (val.storm_topology_change) {
+        if(this.updateHullLock) {
+          return
+        }
+        this.updateHullLock = true
         const stormList = JSON.parse(
           val.storm_topology_change[0]
         ).alarmResourceIds;
@@ -2045,10 +2050,12 @@ export default {
             });
 
           this.currentHull = renderHull(this.graph, nodesIds, combosId);
+          this.updateHullLock = false
         } else {
           if (this.currentHull) {
             this.graph.removeHulls();
           }
+          this.updateHullLock = false
         }
       }
     },
