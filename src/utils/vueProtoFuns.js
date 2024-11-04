@@ -73,6 +73,44 @@ export default {
       console.info("msg cancel", res);
     });
   },
+  $zoom({ zoomDom, cb } = {}) {
+    // #app-main 预定义app-main
+    const appMain = document.getElementById("app-main");
+    // 获取页面的根元素
+    const container = appMain.children[0];
+    // fragment放置元素
+    const fragment = document.createDocumentFragment();
+    // 放置zoom内容的容器
+    const zoomTarget = document.createElement("div");
+    // 固定类名，会在公共的index.scss中定义
+    zoomTarget.className = "zoom-target";
+
+    // 存储容器到私有属性，用于zoomOut时销毁
+    this._zoomTarget = zoomTarget;
+
+    // cb中可对容器进行一些处理
+    if (typeof cb === "function") {
+      cb({ zoomTarget });
+    }
+
+    zoomTarget.appendChild(zoomDom);
+    fragment.appendChild(zoomTarget);
+    container.appendChild(fragment);
+  },
+  $zoomOut({ zoomDom, parentDom }) {
+    // zoomDom放置回原父dom
+    parentDom.appendChild(zoomDom);
+
+    // 销毁zoomDom
+    const zoomTarget = this._zoomTarget;
+    const parentNode = zoomTarget.parentNode;
+    if (parentNode && parentNode.contains(zoomTarget)) {
+      // 从 DOM 树中删除 node 节点，除非它已经被删除了。
+      parentNode.removeChild(zoomTarget);
+    }
+
+    this._zoomTarget = null;
+  },
   $commonHiteConfirm(params = {}) {
     const {
       text = "确认吗",
@@ -1093,7 +1131,7 @@ export default {
               case "ifAdminStatus":
                 item.label = "管理状态"
                 item.valueEnum = adminStatusOptions
-                break    
+                break
             }
           })
           page = page.concat(rows)

@@ -223,17 +223,27 @@ export default {
       });
     },
     zoom() {
-      this.discoverInfoZoom = true;
-      const { root: rootDom, discoverCollapse } = this.$refs;
+      const { discoverCollapse } = this.$refs;
       const discoverCollapseDom = discoverCollapse.$el;
-      rootDom.appendChild(discoverCollapseDom);
+      this.$zoom({
+        zoomDom: discoverCollapseDom,
+        cb: ({ zoomTarget }) => {
+          zoomTarget.classList.add("hite-collapse");
+        },
+      });
+
+      this.discoverInfoZoom = true;
       this.showDiscoverColl();
     },
     zoomOut() {
-      this.discoverInfoZoom = false;
       const { infos: infosDom, discoverCollapse } = this.$refs;
       const discoverCollapseDom = discoverCollapse.$el;
-      infosDom.appendChild(discoverCollapseDom);
+      this.$zoomOut({
+        zoomDom: discoverCollapseDom,
+        parentDom: infosDom,
+      });
+
+      this.discoverInfoZoom = false;
       this.showDiscoverColl();
     },
     showDiscoverColl() {
@@ -244,6 +254,12 @@ export default {
 
       if (!opening) {
         this.collapseValue.push(this.DISCOVER_NAME);
+      }
+    },
+    clickDiscoverHeader(e) {
+      if (this.discoverInfoZoom) {
+        e.stopPropagation();
+        e.preventDefault();
       }
     },
     batchImport(){
