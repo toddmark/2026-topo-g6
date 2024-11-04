@@ -23,11 +23,14 @@ const saveNewDeviceConfig = (params) => {
   })
 }
 
-const importNewDeviceToDB = (id) => {
+const importNewDeviceToDB = (params = {}) => {
+  const { id, topologyList = [] } = params;
+
   return monitorRequest({
-    url: 'api/v1/monitor/newDevice/confirm/' + id,
-    method: 'post',
-  })
+    url: "api/v1/monitor/newDevice/confirm/" + id,
+    method: "post",
+    data: topologyList,
+  });
 }
 
 const queryNewDeviceList = (params) => {

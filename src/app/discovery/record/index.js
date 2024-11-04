@@ -1,13 +1,13 @@
 import discoveryService from "@/api/discovery/discover.js";
 import recordService from "@/api/discovery/recordService.js";
-import planInfo from "./plan.vue";
-import trapTranslateService from "@/api/dev/trapTranslateService";
+import DiscoveryParamsDialog from "@/app/components/discoveryParamsDialog/index.vue";
+import { getDiscParamsDlCfg } from "@/app/components/discoveryParamsDialog/utils/config";
 
 export default {
   props: {
   },
   components: {
-    planInfo
+    DiscoveryParamsDialog,
   },
   computed: {
   },
@@ -43,10 +43,7 @@ export default {
         sort: { column: 'startTime', order: 'desc' },
       },
       page: [],
-      plan: {
-        visible: false,
-        data: null,
-      }
+      discParamsDlCfg: getDiscParamsDlCfg(),
     }
   },
   methods: {
@@ -64,13 +61,9 @@ export default {
       // if(row.planId != null){
       //   this.$toPage({name: "discoveryPlanView", params:{id:row.planId}});
       // }else{
-      this.plan.visible = true;
-      this.plan.data = row.param;
+      this.discParamsDlCfg.visible = true;
+      this.discParamsDlCfg.data = row.param;
       // }
-    },
-    closePlan() {
-      this.plan.visible = false;
-      this.plan.data = null;
     },
     stop(row, index) {
       discoveryService.stop(row.id).then(res => {
@@ -117,6 +110,9 @@ export default {
         return;
       }
       this.del(selection.map(item => item.id));
+    },
+    closeDiscoveryParamsDialog() {
+      this.discParamsDlCfg = getDiscParamsDlCfg();
     },
   },
 };

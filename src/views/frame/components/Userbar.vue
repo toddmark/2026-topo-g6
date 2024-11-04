@@ -215,7 +215,7 @@ import Hamburger from '@/components/element-admin/Hamburger';
 // import ThemeChange from './ThemeChange';
 import UserPrefer from './UserPrefer.vue';
 import UserMessage from './UserMessage.vue';
-import NewDevice from './NewDevice.vue';
+import NewDevice from './NewDevice/index.vue';
 import AlarmStatistic from "./AlarmStatistic/index.vue";
 import HelpCenter from "@/app/components/HelpCenter/index.vue";
 import personService from "@/api/systemSetting/person/personService.js";

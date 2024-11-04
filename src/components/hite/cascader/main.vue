@@ -1,5 +1,6 @@
 <template>
   <el-cascader
+    class="hite-cascader"
     popper-class="hite-cascader"
     v-model="innerValue"
     v-bind="$attrs"

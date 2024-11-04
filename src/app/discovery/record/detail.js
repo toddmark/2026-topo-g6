@@ -3,7 +3,8 @@ import resourceMeta from '@/app/components/meta/resource/index.vue';
 import discoveryService from "@/api/discovery/discover.js";
 import { filterTree } from "@/utils/tree";
 import { getArray, getObject, getNumber } from "@/utils";
-import planInfo from "./plan.vue";
+import DiscoveryParamsDialog from "@/app/components/discoveryParamsDialog/index.vue";
+import { getDiscParamsDlCfg } from "@/app/components/discoveryParamsDialog/utils/config";
 import { debounce } from "lodash";
 import { getDefaultNames, BASIC_NAME, DISCOVER_NAME } from "./utils/config.js"
 
@@ -12,7 +13,7 @@ export default {
   },
   components: {
     resourceMeta,
-    planInfo,
+    DiscoveryParamsDialog,
   },
   computed: {
   },
@@ -22,7 +23,6 @@ export default {
   data() {
     return {
       record: { param: {}},
-      ruleVisible:false,
       cost: "",
       topic: "monitor_discovery_result_" + this.$route.params.id,
       treeProps: { children: 'children', label: (data) => {
@@ -61,6 +61,7 @@ export default {
       BASIC_NAME,
       DISCOVER_NAME,
       collapseValue: getDefaultNames(),
+      discParamsDlCfg: getDiscParamsDlCfg(),
     };
   },
   methods: {
@@ -120,7 +121,7 @@ export default {
       })
     },
     goBack() {
-      this.$toPage("discoveryRecord", true);
+      this.$backPage({ to: { name: "discoveryRecord" }, close: true });
     },
     stop() {
       discoveryService.stop(this.id).then(res => {
@@ -276,7 +277,10 @@ export default {
       });
     },
     showPlan(){
-    }
+    },
+    closeDiscoveryParamsDialog() {
+      this.discParamsDlCfg = getDiscParamsDlCfg();
+    },
   },
   watch: {
     current(val) {

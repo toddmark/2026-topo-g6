@@ -146,16 +146,12 @@
           </hite-form>
         </hite-collapse>
       </div>
-      <hite-dialog :title="'规则参数'" :visible="ruleVisible" width="1000px" height="80%" @close="ruleVisible = false">
-        <div style="padding:2px 12px 2px 12px;">
-          <main class="content" style="padding:12px 1px 1px 1px;">
-            <plan-info :params="record.param"></plan-info>
-          </main>
-        </div>
-        <div slot="footer" class="dialog-footer">
-          <hite-button @click="ruleVisible = false">关闭</hite-button>
-        </div>
-      </hite-dialog>
+      <discovery-params-dialog
+        v-if="discParamsDlCfg.visible"
+        :visible="discParamsDlCfg.visible"
+        :data="record.param"
+        @close="closeDiscoveryParamsDialog"
+      ></discovery-params-dialog>
     </div>
     <hite-beeper :id="'discovery_record_' + $route.params.id" v-if="this.record.status === 'processing'" :topics="topic"
       @beep="refresh"></hite-beeper>
