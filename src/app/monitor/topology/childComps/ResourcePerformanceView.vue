@@ -3,10 +3,13 @@
     <hite-dialog :title="type === 'performance'? '性能详情': type === 'resource'? '资源详情': '详情'" :visible.sync="ipTableVisible" width="1200px" @close="closeIpTableDialog">
       <div class="dialog-wrapper">
         <performance-detail v-if="type === 'performance'" :meta="meta" :id="id"/>
-        <resource-view v-else-if="type === 'resource'" :meta="meta" :id="id"/>
+        <resource-view v-else-if="type === 'resource' && mode === 'readonly'" :meta="meta" :id="id"/>
+        <resource-edit v-else-if="type === 'resource' && mode === 'edit'" ref="resourceEdit" :meta="meta" :id="id"/>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeIpTableDialog">关闭</hite-button>
+        <hite-button @click="edit" v-if="type === 'resource' && mode === 'readonly'" key="readonly">编辑</hite-button>
+        <hite-button @click="save" v-if="type === 'resource' && mode === 'edit'" key="edit">保存</hite-button>
       </div>
     </hite-dialog>
   </div>
@@ -15,6 +18,7 @@
 <script>
 import performanceDetail from '@/app/monitor/performance/detail.vue';
 import resourceView from '@/app/resource/db/view.vue';
+import resourceEdit from '@/app/resource/db/edit.vue';
 
 import {
   executeAnimation
@@ -23,7 +27,8 @@ export default {
   name: "ResourcePerformanceView",
   components: {
     performanceDetail,
-    resourceView
+    resourceView,
+    resourceEdit
   },
 
   props: {
@@ -34,7 +39,8 @@ export default {
       meta: '',
       id: null,
       type: '',
-      ipTableVisible: false
+      ipTableVisible: false,
+      mode: 'readonly'
     };
   },
   watch: {
@@ -51,6 +57,7 @@ export default {
     },
     closeIpTableDialog() {
       this.ipTableVisible = false
+      this.mode = 'readonly'
     },
     async toResourceView(row) {
       const formName = this.__getMetaForm(row.metaClass, "RESOURCE", "performance");
@@ -92,6 +99,14 @@ export default {
         this.$error("读取资源失败", res);
       }
     },
+    edit () {
+      this.mode = 'edit'
+    },
+    save() {
+      this.$refs.resourceEdit.save().then(() => {
+        this.closeIpTableDialog()
+      })
+    }
   },
 };
 </script>
