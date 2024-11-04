@@ -18,7 +18,7 @@
         </span>
       </el-tooltip>
       <!-- 导出LLDP数据 -->
-      <el-tooltip key="exportLldpData" content="导出LLDP数据" placement="bottom">
+      <el-tooltip key="exportLldpData" content="导出未知设备" placement="bottom">
         <span @click="clickToolItem('exportLldpData')" class="tools-item">
           <hite-svg-theme icon="#icon-a-excel1" style="padding-left: 2px; padding-right: 2px;" />
         </span>
