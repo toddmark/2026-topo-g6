@@ -138,9 +138,11 @@ export default {
 
         case "zoomOut":
           this.graph.zoom(1.1);
+          this.graph.fitCenter();
           break;
         case "zoomIn":
           this.graph.zoom(0.9);
+          this.graph.fitCenter();
           break;
         case "restore":
           this.graph.zoomTo(1);
