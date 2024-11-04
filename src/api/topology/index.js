@@ -19,6 +19,22 @@ export const addCategory = (params) => {
   })
 }
 
+export const findSubnetId = (params) => {
+  return monitorRequest({
+    url: '/api/v1/form_data/config_subnet/page?meta=Subnet',
+    method: 'POST',
+    data: params
+  })
+}
+
+
+export const deleteBySubnetId = (id) => {
+  return monitorRequest({
+    url: `/api/v1/form_data/config_subnet/${id}`,
+    method: 'DELETE',
+  })
+}
+
 // 排序
 export const categorySort = (params) => {
   return monitorRequest({
