@@ -105,9 +105,9 @@
       <!-- 对齐方式 -->
       <el-tooltip key="alignType" content="布局方式" placement="bottom">
         <span class="tools-item">
-          <el-popover placement="bottom-start" trigger="click">
+          <el-popover placement="bottom-start" trigger="click" @show="checkNodeSelected">
             <div class="topo-tools-align-type-style float-left">
-              <p @click="changeAlignType(item)" v-for="item in alignOptions">
+              <p @click="changeAlignType(item)" v-for="item in alignOptions" :key="item.value">
                 <span class="icon">
                   <hite-svg-theme :icon="item.icon || '#icon-yingyan'" />
                 </span>
@@ -117,7 +117,7 @@
             <hite-svg-theme slot="reference" :icon="'#icon-duiqifangshi1'" />
 
             <div class="topo-tools-align-type-style float-left">
-              <p @click="changeLayoutType(item)" v-for="item in layoutOptions">
+              <p @click="changeLayoutType(item)" v-for="item in layoutOptions" :key="item.value" :class="['layout-item', {'layout-item-disabled': item.value === 'dagre' && disabledDagreLayout }]">
                 <span class="icon">
                   <hite-svg-theme :icon="item.icon || '#icon-yingyan'" />
                 </span>
@@ -848,6 +848,7 @@ export default {
       addResource: null,
       showAlarmSliderTip: true,
       helpVisible: false,
+      disabledDagreLayout: false
     };
   },
 
@@ -888,8 +889,12 @@ export default {
       this.clickToolItem("labelColor");
     },
     changeLayoutType(item) {
+      if(item.value === 'dagre' && this.disabledDagreLayout) {
+        return
+      }
       this.layoutType = item.value;
       this.clickToolItem("layoutType");
+      this.disabledDagreLayout = false
     },
     changeAlignType(item) {
       this.alignType = item.value;
@@ -1362,6 +1367,14 @@ export default {
     showAddResource(val) {
       this.clickToolItem("addResource", val);
     },
+    checkNodeSelected() {
+      const selectedNodes = this.graph.findAllByState('node', 'selected')
+      if(selectedNodes && selectedNodes.length > 1) {
+        this.disabledDagreLayout = true
+      } else {
+        this.disabledDagreLayout = false
+      }
+    }
   },
 };
 </script>
@@ -1546,6 +1559,9 @@ export default {
 
     .label {
       vertical-align: super;
+    }
+    &.layout-item-disabled {
+      cursor: not-allowed;
     }
   }
 
