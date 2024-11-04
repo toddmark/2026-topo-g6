@@ -20,10 +20,13 @@
         <section class="right-flexible-wrapper">
           <div class="form-wrapper">
             <hite-main-table ref="table" v-if="tableLoaded" v-model="tableConfig" :page="page" @load="loadPage" :meta="current">
-              <template #headers v-if="$hasPermission('monitor:performance:enable')">
-                <hite-button @click="batch(true);">启用</hite-button>
-                <hite-button @click="batch(false);">停用</hite-button>
-                <hite-button v-if="hasDiscovery(current,true)" @click="openBatchResourceDiscovery(current)">刷新</hite-button>
+              <template #headers>
+                <hite-button @click="openIpTableDialog">IP定位</hite-button>
+                <template v-if="$hasPermission('monitor:performance:enable')">
+                  <hite-button @click="batch(true);">启用</hite-button>
+                  <hite-button @click="batch(false);">停用</hite-button>
+                  <hite-button v-if="hasDiscovery(current,true)" @click="openBatchResourceDiscovery(current)">刷新</hite-button>
+                </template>
               </template>
               <template v-slot:row="data">
                 <hite-enum
@@ -53,6 +56,54 @@
     <discovery-dialog :plan="discovery.plan" :mode="discovery.mode" v-if="discovery.visible" @done="closeDiscovery" :disableItems="discovery.disableItems"></discovery-dialog>
     <hite-beeper type="websocket" :topics="['meta_object_resource_create','meta_object_resource_delete']" @beep="refreshTree"></hite-beeper>
     <hite-beeper type="websocket" topics="meta_object_resource_change" @beep="refreshPage"></hite-beeper>
+    <hite-dialog title="IP定位" :visible.sync="ipTableVisible" width="1200px" @close="closeIpTableDialog">
+      <div class="dialog-wrapper">
+        <div class="dialog-table" :style="{'padding-bottom': (!ipPage || ipPage.length == 0)? '10px': '0px'}">
+          <div class="search-wrapper" style="display: flex; align-items: center; justify-content: flex-start;">
+            <hite-input placeholder="关键字查询" v-model="ipFilter" class="search-input" style="width: 350px" @keyup.enter.native="getIpPage">
+              <div class="search-suffix" slot="suffix">
+                <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
+              </div>
+            </hite-input>
+            <hite-button @click="getIpPage" style="height: 32px; margin-left: 8px;">搜索</hite-button>
+          </div>
+          <hite-static-table
+            ref="ipTable"
+            :value="ipPageCopy.slice((ipTableConfig.pageNum - 1) * ipTableConfig.pageSize, ipTableConfig.pageNum * ipTableConfig.pageSize)"
+            :config="ipTableConfig"
+            @sortChange="ipTableSortChange"
+          >
+            <template v-slot:row="data">
+              <template v-if="data.column.name == 'ips'">
+                <span class="ip-name-cell" v-if="data.row.ips && data.row.ips.filter(ip => ip.ip != null && ip.ip !== '').length > 0">
+                  <span class="col-ip" v-for="ip in data.row.ips.filter(ip => ip.ip != null && ip.ip !== '')" :key="ip.ip">
+                    {{ ip.ip }}
+                  </span>
+                </span>
+                <span style="margin-left: 6px; color: var(--basic-font-color);" v-else>--</span>
+              </template>
+            </template>
+          </hite-static-table>
+          <div class="ip-table-pagination" v-if="ipPage && ipPage.length > 0">
+            <el-pagination
+              @size-change="ipTableSizeChange"
+              @current-change="ipTableCurrentChange"
+              :current-page.sync="ipTableConfig.pageNum"
+              :page-sizes="[10, 20, 50, 100]"
+              :page-size="ipTableConfig.pageSize"
+              small
+              layout="total, sizes, prev, pager, next, jumper"
+              :total="ipTableConfig.total"
+              popper-class="select_bottom"
+            >
+            </el-pagination>
+          </div>
+        </div>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="default" @click="closeIpTableDialog">关闭</hite-button>
+      </div>
+    </hite-dialog>
   </div>
 </template>
 
@@ -99,5 +150,37 @@
       }
     }
   }
+}
+</style>
+
+<style lang="scss">
+.ip-name-cell {
+  display: flex;
+  flex-wrap: wrap;
+  text-align: left;
+  .col-ip {
+    color: var(--basic-font-color);
+    border: 1px solid var(--el-cascader-tag-border-color);
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 22px;
+    height: 24px;
+    padding: 0 5px;
+    margin: 2px 0 2px 6px;
+  }
+} 
+.ip-table-pagination {
+  height: 41px;
+  padding-top: 1px;
+  padding: 0px 16px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: end;
+  -ms-flex-pack: end;
+  justify-content: flex-end;
 }
 </style>
