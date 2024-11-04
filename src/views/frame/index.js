@@ -1,5 +1,12 @@
 import { mapState, mapGetters } from "vuex";
-import { Userbar, LeftMenu, AppMain, TagsView, NetStorm } from "./components";
+import {
+  Userbar,
+  LeftMenu,
+  AppMain,
+  TagsView,
+  NetStorm,
+  ResourceFulled,
+} from "./components";
 
 import ResizeMixin from "./mixin/ResizeHandler";
 import Breadcrumb from "@/components/element-admin/Breadcrumb";
@@ -26,6 +33,7 @@ export default {
     TagsView,
     Breadcrumb,
     NetStorm,
+    ResourceFulled,
   },
   data() {
     return {

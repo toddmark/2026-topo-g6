@@ -29,7 +29,7 @@ const page = (config) => {
 const pageObject = (args = {}) => {
   const { data = {}, query = {} } = args;
   const url = new URL(`http://localhost/api/v1/resource/object/page`);
-  
+
   Object.keys(query).forEach((key) => {
     const value = query[key];
     url.searchParams.set(key, value);
@@ -329,6 +329,14 @@ const securityConfig = (data) => {
   })
 }
 
+// 资源数量超出许可限制
+const resourceLicenseLimit = () => {
+  return cmdbRequest({
+    url: '/api/v1/resource/object/resourceLicenseLimit',
+    method: 'get',
+  })
+}
+
 // 根据IP片段搜索
 const searchByIp = (ipSeg) => {
   return cmdbRequest({
@@ -362,5 +370,6 @@ export default {
   exportIpUse,
   importExcel,
   securityConfig,
+  resourceLicenseLimit,
   searchByIp
 }
