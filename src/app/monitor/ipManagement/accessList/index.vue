@@ -153,7 +153,7 @@
 }
 .scan-parameters-dialog {
   .dialog-wrapper {
-    padding: 25px 5px 20px 29px !important;
+    padding: 25px 5px 20px 55px !important;
 
     .alertType-checkbox {
       line-height: 32px;
