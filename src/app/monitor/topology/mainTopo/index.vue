@@ -449,6 +449,7 @@ export default {
       observerUtil: new ResizeObserverUtil(),
       currentHull: null,
       lldpViewVisible: false,
+      updateHullLock: false
     };
   },
 
@@ -2022,6 +2023,10 @@ export default {
     socketGraphChange(val) {
       // console.log("🚀 ~ socketGraphChange ~ val:", val);
       if (val.storm_topology_change) {
+        if(this.updateHullLock) {
+          return
+        }
+        this.updateHullLock = true
         const stormList = JSON.parse(
           val.storm_topology_change[0]
         ).alarmResourceIds;
@@ -2045,10 +2050,12 @@ export default {
             });
 
           this.currentHull = renderHull(this.graph, nodesIds, combosId);
+          this.updateHullLock = false
         } else {
           if (this.currentHull) {
             this.graph.removeHulls();
           }
+          this.updateHullLock = false
         }
       }
     },

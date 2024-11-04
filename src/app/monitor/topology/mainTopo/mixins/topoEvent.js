@@ -9,6 +9,11 @@ export default {
   beforeDestroy() {
     window.onresize = null
   },
+  data() {
+    return {
+      updatingHull: false
+    }
+  },
   methods: {
     mouseLeaveForTip(dom) {
       dom.innerHTML = '';
@@ -548,17 +553,8 @@ export default {
           item.enableCapture(true);
         })
       });
-
-      let updatingHull = false;
       graph.on("node:dragend", (evt) => {
-        if (this.currentHull && !updatingHull) {
-          setTimeout(() => {
-            this.currentHull = renderHull(this.graph, this.currentHull.members?.map(m => m.getModel().id) || []);
-            updatingHull = false;
-          }, 50);
-
-          updatingHull = true;
-        }
+        this.updateCurrentHull()
       })
 
       graph.on("node:click", (evt) => {
@@ -853,14 +849,7 @@ export default {
         }
 
         // !need optimized
-        if (this.currentHull && !updatingHull) {
-          setTimeout(() => {
-            this.currentHull = renderHull(this.graph, this.currentHull.members?.map(m => m.getModel().id) || []);
-            updatingHull = false;
-          }, 50);
-
-          updatingHull = true;
-        }
+        this.updateCurrentHull()
       })
 
       graph.on("combo:mousemove", (evt) => {
@@ -935,14 +924,7 @@ export default {
               lastzoomToActual = zoomToActual;
 
               // udpate hull
-              if (this.currentHull && !updatingHull) {
-                setTimeout(() => {
-                  this.currentHull = renderHull(this.graph, this.currentHull.members?.map(m => m.getModel().id) || []);
-                  updatingHull = false;
-                }, 50);
-
-                updatingHull = true;
-              }
+              this.updateCurrentHull()
               // end udpate hull
 
               clearTimeout(viewTimer);
@@ -1012,7 +994,15 @@ export default {
           item.toBack();
         })
       }, 500)
+    },
+    updateCurrentHull() {
+      if (this.currentHull && !this.updatingHull) {
+        setTimeout(() => {
+          this.currentHull = renderHull(this.graph, this.currentHull.members?.map(m => m.getModel().id) || []);
+          this.updatingHull = false;
+        }, 50);
+        this.updatingHull = true;
+      }
     }
-
   },
 }
