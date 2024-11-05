@@ -73,7 +73,8 @@ export default {
           // cameraSnifferEnable: [{ required: true, message: "不能为空", trigger: "change" }],
           // newDeviceImportMode: [{ required: true, message: "不能为空", trigger: "change" }],
           // cameraSnifferImportMode: [{ required: true, message: "不能为空", trigger: "change" }],
-        }
+        },
+        loading: false,
       },
       importModeOptions: [{
         value: 1,
@@ -186,6 +187,9 @@ export default {
       this.del(ids.join(","));
     },
     discoveryNewDevice() {
+      this.newDeviceSetting.visible = true;
+      this.newDeviceSetting.loading = true;
+
       newDeviceDervice.getNewDeviceConfig().then(res => {
         if (res.status == 200) {
           if(res.data && res.data.length > 0) {
@@ -202,7 +206,15 @@ export default {
           this.newDeviceSetting.visible = true
         } else {
           this.$errorTip(res.message)
+          this.dialogNewDeviceSettingClose();
         }
+      })
+      .catch((err) => {
+        this.$errorTip(err)
+        this.dialogNewDeviceSettingClose();
+      })
+      .finally(() => {
+        this.newDeviceSetting.loading = false;
       })
     },
     dialogNewDeviceSettingClose() {
@@ -216,6 +228,7 @@ export default {
         snifferRange: []
       }
       this.newDeviceSetting.visible = false
+      this.newDeviceSetting.loading = false
     },
     confirmNewDeviceSetting() {
       this.$refs.newDeviceSettingForm.validate(valid => {

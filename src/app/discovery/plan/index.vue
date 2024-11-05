@@ -31,7 +31,7 @@
       </div>
     </hite-dialog>
     <hite-dialog title="新设备发现设置" :visible.sync="newDeviceSetting.visible" width="700px" @close="dialogNewDeviceSettingClose">
-      <hite-form :model="newDeviceSetting.form" :rules="newDeviceSetting.rules" label-position="right" label-width="100px" ref="newDeviceSettingForm"
+      <hite-form :model="newDeviceSetting.form" :rules="newDeviceSetting.rules" label-position="right" label-width="100px" ref="newDeviceSettingForm" v-loading="newDeviceSetting.loading"
         class="dialog-form">
         <hite-row>
           <hite-col :span="12">
@@ -72,7 +72,7 @@
           </hite-col>
         </hite-row>
       </hite-form>
-      <div slot="footer" class="dialog-footer">
+      <div slot="footer" class="dialog-footer" v-loading="newDeviceSetting.loading" element-loading-text=" " element-loading-spinner=" ">
         <hite-button type="default" @click="dialogNewDeviceSettingClose()">取消</hite-button>
         <hite-button @click="confirmNewDeviceSetting">保存</hite-button>
       </div>
