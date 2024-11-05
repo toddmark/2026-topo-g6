@@ -137,12 +137,13 @@ export default {
           break;
 
         case "zoomOut":
-          this.graph.zoom(1.1);
-          this.graph.fitCenter();
+          const {x, y} = this.graph.getGraphCenterPoint()
+          this.graph.zoom(1.1, {x, y});
+          // this.graph.fitCenter();
           break;
         case "zoomIn":
-          this.graph.zoom(0.9);
-          this.graph.fitCenter();
+          const {x, y} = this.graph.getGraphCenterPoint()
+          this.graph.zoom(0.9, {x, y});
           break;
         case "restore":
           this.graph.zoomTo(1);
