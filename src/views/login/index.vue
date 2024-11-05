@@ -521,6 +521,7 @@ export default {
   background: url(/static/images/login.svg) no-repeat;
   background-size: cover;
   // background-size: 100% 100%;
+  user-select: none;
   position: relative;
   .login-animation-img {
     position: absolute;
