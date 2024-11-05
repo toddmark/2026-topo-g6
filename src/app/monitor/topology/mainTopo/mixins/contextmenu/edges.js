@@ -39,11 +39,12 @@ export const getNodes = (mainTopo, item) => {
                 toDetail.call(mainTopo, model.resourceId, null, 1)
                 break;
               case 2:
-                toDetail.call(mainTopo, model.resourceId, model.resourceClass, 2)
+                // toDetail.call(mainTopo, model.resourceId, model.resourceClass, 2)
+                mainTopo.openResourcePerformanceDialog(model.resourceClass, model.resourceId, 'performance')
                 break;
               case 3:
-                toDetail.call(mainTopo, model.resourceId, model.resourceClass, 3)
-
+                // toDetail.call(mainTopo, model.resourceId, model.resourceClass, 3)
+                mainTopo.openResourcePerformanceDialog(model.resourceClass, model.resourceId, 'resource')
                 break;
               default:
                 mainTopo.$message.info('click ' + item.label);
