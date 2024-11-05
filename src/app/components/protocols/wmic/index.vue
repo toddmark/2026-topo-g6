@@ -163,7 +163,12 @@ export default {
         this.$emit("close");
       });
     },
+    clearResult() {
+      this.result = false;
+    },
     executeTool() {
+      this.clearResult();
+
       this.validate().then(() => {
         const { samplingId: appId } = this.config.params;
         const { type } = this.config.tool;

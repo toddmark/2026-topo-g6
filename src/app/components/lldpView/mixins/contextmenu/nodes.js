@@ -18,13 +18,31 @@ export const getNodes = (lldpTopo, item) => {
   if(!ip || !model.isLLDPNode) {
     return
   }
+  const selectedLLDPNodes = lldpTopo.graph.findAllByState("node", "selected").filter(item => {
+    const model = item.getModel();
+    return model.ip && model.isLLDPNode
+  });
   let result = [];
-  const linkTopoNodeResourceId = model.linkTopoNodeResourceId
-  const siblingNodes = lldpTopo.lldpTopoData[linkTopoNodeResourceId].nodes
-  let ips =siblingNodes.filter(sibling => sibling.ip != null && sibling.ip !== '').map(sibling => sibling.ip)
-  if(!ips || ips.length === 0) {
-    return
+  let ips = []
+  if(selectedLLDPNodes && selectedLLDPNodes.length > 1) {
+    selectedLLDPNodes.forEach(lnode => {
+      const lModel = lnode.getModel()
+      const linkTopoNodeResourceId = lModel.linkTopoNodeResourceId
+      const siblingNodes = lldpTopo.lldpTopoData[linkTopoNodeResourceId].nodes
+      const siblingIps = siblingNodes.filter(sibling => sibling.ip != null && sibling.ip !== '').map(sibling => sibling.ip)
+      if(siblingIps && siblingIps.length > 0) {
+        ips.push(...siblingIps)
+      }
+    })
+  } else {
+    const linkTopoNodeResourceId = model.linkTopoNodeResourceId
+    const siblingNodes = lldpTopo.lldpTopoData[linkTopoNodeResourceId].nodes
+    ips =siblingNodes.filter(sibling => sibling.ip != null && sibling.ip !== '').map(sibling => sibling.ip)
+    if(!ips || ips.length === 0) {
+      return
+    }
   }
+  ips = [...new Set(ips)]
   result.push({
     label: "自动发现",
     onClick: () => {

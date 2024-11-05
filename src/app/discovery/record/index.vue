@@ -8,8 +8,27 @@
           </template>
           <template v-slot:row="scope">
             <span v-if="scope.column.name == 'interval' && scope.row.endTime != null">{{ __formatDuration(scope.row.startTime, scope.row.endTime)}}</span>
-            <el-link :underline="false" v-if="scope.column.name == 'planName'" type="primary"
-              @click="showPlan(scope.row)">{{ scope.row.planName }}</el-link>
+            <template v-if="scope.column.name == 'planName'">
+              <hite-tooltip
+                :content="scope.row.planName"
+                effect="dark"
+                placement="top"
+              >
+                <span
+                  style="
+                    display: inline-block;
+                    width: 100%;
+                    overflow: hidden;
+                    white-space: nowrap;
+                    text-overflow: ellipsis;
+                  "
+                >
+                  <a @click="showPlan(scope.row)" style="color: #18afff">{{
+                    scope.row.planName
+                  }}</a>
+                </span>
+              </hite-tooltip>
+            </template>
             <span v-if="scope.column.name == 'status'">
               <span style="color:#52BC47" v-if="scope.row.status == 'succeed'">成功</span>
               <span style="color:#F2AE00" v-if="scope.row.status == 'processing'">进行中</span>

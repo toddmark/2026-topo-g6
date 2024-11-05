@@ -1,10 +1,5 @@
 <template>
   <div class="container">
-    <div
-      class="hite-collapse zoom-target"
-      ref="root"
-      v-show="this.discoverInfoZoom"
-    ></div>
     <div class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button @click="goBack">返回</hite-button>
@@ -57,7 +52,7 @@
               </hite-collapse-item>
               <hite-collapse-item :name="DISCOVER_NAME" class="discover-collapse" ref="discoverCollapse">
                 <template slot="title">
-                  <div class="discover-info-header">
+                  <div class="discover-info-header" @click="clickDiscoverHeader">
                     <div class="discover-info-header-text">发现信息</div>
                     <div class="discover-info-header-btns" @click.stop.prevent>
                       <i
@@ -219,64 +214,58 @@
 }
 
 .container {
-  .zoom-target {
-    width: 100%;
-    height: 100% !important;
-    position: absolute;
-    left: 0;
-    top: 0;
-    background: var(--basic-bg-color);
-    z-index: 111;
-  }
-  & > .hite-collapse > .discover-collapse {
-    width: 100%;
-    height: 100% !important;
-    position: absolute;
-    left: 0;
-    top: 0;
-    z-index: 999;
-    display: flex;
-    flex-direction: column;
-    ::v-deep {
-      .el-collapse-item__wrap {
-        flex: 1;
-        padding: 8px 8px 0;
-        .el-collapse-item__content {
-          height: 100%;
-          .el-tabs {
-            height: 100% !important;
-            display: flex;
-            flex-direction: column;
-            .el-tabs__header {
-              margin-bottom: 0;
-            }
-            .el-tabs__content {
-              flex: 1;
-              border: 1px solid var(--basic-border-color);
-              border-top: none;
-              .el-tab-pane {
-                height: 100%;
-                .left-right-template-container {
+  ::v-deep {
+    & > .hite-collapse {
+      padding: 8px;
+      & > .discover-collapse {
+        height: 100% !important;
+        display: flex;
+        flex-direction: column;
+        .el-collapse-item__header {
+          .el-collapse-item__arrow {
+            display: none;
+          }
+        }
+        .el-collapse-item__wrap {
+          flex: 1;
+          padding: 8px 8px 0;
+          .el-collapse-item__content {
+            height: 100%;
+            .el-tabs {
+              height: 100% !important;
+              display: flex;
+              flex-direction: column;
+              .el-tabs__header {
+                margin-bottom: 0;
+              }
+              .el-tabs__content {
+                flex: 1;
+                border: 1px solid var(--basic-border-color);
+                border-top: none;
+                .el-tab-pane {
                   height: 100%;
-                  .template_resize_container {
+                  .left-right-template-container {
                     height: 100%;
-                    .left-flexible-wrapper {
-                      max-height: unset !important;
-                    }
-                    .form-wrapper {
+                    .template_resize_container {
                       height: 100%;
-                      .main-table-container {
-                        height: 100% !important;
+                      .left-flexible-wrapper {
+                        max-height: unset !important;
+                      }
+                      .form-wrapper {
+                        height: 100%;
+                        .main-table-container {
+                          height: 100% !important;
+                        }
                       }
                     }
                   }
-                }
-                .execute-log {
-                  height: 100%;
-                  margin-right: 0 !important;
-                  .execute-log-message {
-                    height: 100% !important;
-                    margin: 0 !important;
+                  .execute-log {
+                    height: 100%;
+                    margin-right: 0 !important;
+                    .execute-log-message {
+                      height: 100% !important;
+                      margin: 0 !important;
+                    }
                   }
                 }
               }

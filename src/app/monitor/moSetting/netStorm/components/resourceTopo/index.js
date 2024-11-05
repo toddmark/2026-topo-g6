@@ -62,6 +62,22 @@ export default {
     translate() {
       return this.topology.translate;
     },
+    topoEvent() {
+      const events = {};
+
+      if (!this.readonly) {
+        events.nodeDblClick = (evt) => {
+          const { item } = evt;
+          const model = item.getModel();
+          this.$refs.portListDialog.toggleVisible({
+            list: model.portList,
+            model,
+          });
+        };
+      }
+
+      return events;
+    },
   },
   methods: {
     edgesToG6,
@@ -116,23 +132,6 @@ export default {
       }
 
       this.loading = loading;
-    },
-
-    topoEvent() {
-      const events = {};
-
-      if (!this.readonly) {
-        events.nodeDblClick = (evt) => {
-          const { item } = evt;
-          const model = item.getModel();
-          this.$refs.portListDialog.toggleVisible({
-            list: model.portList,
-            model,
-          });
-        };
-      }
-
-      return events;
     },
 
     addResource({ resourceList, resourceLinks }) {

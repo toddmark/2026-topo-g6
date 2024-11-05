@@ -1,6 +1,6 @@
 <template>
   <div class="app-main-wrapper">
-    <section class="app-main">
+    <section id="app-main" class="app-main">
       <keep-alive>
         <router-view :key="key" />
       </keep-alive>

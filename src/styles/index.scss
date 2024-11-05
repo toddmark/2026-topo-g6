@@ -623,7 +623,7 @@ aside {
       .el-table__header tr .headerCellClassName:not(.is-hidden):last-child{
         border-left:1px solid var(--header-row-class-name-border-color);
       }
-  
+
       .el-table__header tr .headerCellClassName:nth-last-child(3){
         border-right:none;
       }
@@ -1146,6 +1146,10 @@ aside {
 }
 
 .common-dialog {
+  .el-dialog {
+    will-change: left, top;
+  }
+
   .el-dialog__header {
     height: 36px;
     display: flex;
@@ -1279,4 +1283,14 @@ div.tox-tinymce-aux {
   .el-icon-circle-close {
     font-size: 14px;
   }
+}
+
+.zoom-target {
+  width: 100%;
+  height: 100% !important;
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: var(--basic-bg-color);
+  z-index: 111;
 }

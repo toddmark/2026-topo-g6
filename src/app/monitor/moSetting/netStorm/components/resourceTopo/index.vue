@@ -21,7 +21,7 @@
         :miniMapSwitch="false"
         :zoom="zoom"
         :translate="translate"
-        :event="topoEvent()"
+        :event="topoEvent"
       />
     </div>
 

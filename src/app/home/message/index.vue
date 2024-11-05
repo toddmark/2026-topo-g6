@@ -20,8 +20,12 @@
             <template v-slot:row="scope">
               <template v-if="scope.column.name == 'title'">
                 <template v-if="ifSelectReport">
-                  <a v-if="scope.row.content.executeOriginalStatus == '2'" @click="clickReportTitle(scope.row)" style="color:#18AFFF">{{ scope.row.title }}</a>
-                  <span v-else>{{ scope.row.title }}</span>
+                  <hite-tooltip :content="scope.row.title" effect="dark" placement="top">
+                    <span style="display: inline-block; width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;">
+                      <a v-if="scope.row.content.executeOriginalStatus == '2'" @click="clickReportTitle(scope.row)" style="color:#18AFFF">{{ scope.row.title }}</a>
+                      <span v-else>{{ scope.row.title }}</span>
+                    </span>
+                  </hite-tooltip>
                 </template>
                 <template v-else>
                   <hite-tooltip :content="scope.row.title" effect="dark" placement="top">

@@ -11,7 +11,7 @@ export default {
   data() {
     return {
       id: null,
-      mode: { type: "edit" , id: this.$route.params.id},
+      mode: { type: "edit" , id: this.$route?.params?.id || this.$attrs.id},
       formName: "",
       meta: "",
       form: {},
@@ -19,9 +19,9 @@ export default {
     };
   },
   created() {
-    this.meta = this.$route.params.meta
+    this.meta = this.$route?.params?.meta || this.$attrs.meta;
     this.formName = this.__getMetaForm(this.meta, "RESOURCE", "config");
-    this.id = this.$route.params.id;
+    this.id = this.$route?.params?.id || this.$attrs.id
     this.getDetail().then(() => {
       this.$nextTick(() => {
         this.$watchPropsChange(['object'] )
@@ -81,28 +81,34 @@ export default {
       this.$toPage({ name: "resourceAdd", params: { meta: this.meta }, query: { form: this.formName } });
     },
     save() {
-      this.$refs.form.$validate().then(res => {
-        formDataService.save(this.formName, this.object).then(res => {
-          if (res.status == 200) {
-            this.$success("保存成功");
-            this.$refs.form.$afterSave(this.id);
-            this.getDetail().then(() => {
-              this.$nextTick(() => {
-                this.unsave = false
+      return new Promise((resolve, reject) => {
+        this.$refs.form.$validate().then(res => {
+          formDataService.save(this.formName, this.object).then(res => {
+            if (res.status == 200) {
+              this.$success("保存成功");
+              this.$refs.form.$afterSave(this.id);
+              this.getDetail().then(() => {
+                this.$nextTick(() => {
+                  this.unsave = false
+                })
               })
-            })
-          } else {
-            this.$errorTip("保存失败:" +res.message);
-          }
+              resolve()
+            } else {
+              this.$errorTip("保存失败:" +res.message);
+              reject("保存失败:" +res.message)
+            }
+          }).catch(err => {
+            this.$errorTip("保存失败：" + err);
+            console.log(err);
+            reject("保存失败：" + err)
+          })
         }).catch(err => {
-          this.$errorTip("保存失败：" + err);
+          if(typeof err === 'object' && err.noticeMode && err.noticeMode === 'form') {
+            this.$errorTip("保存失败：" + err.message);
+          }
           console.log(err);
+          reject("保存失败：" + err.message)
         })
-      }).catch(err => {
-        if(typeof err === 'object' && err.noticeMode && err.noticeMode === 'form') {
-          this.$errorTip("保存失败：" + err.message);
-        }
-        console.log(err);
       })
     },
     onDirty() {
