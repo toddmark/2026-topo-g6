@@ -17,8 +17,8 @@ export default {
             router: { name: "videoReportView", params: "id" },
           },
           { name: "ruleName", label: "诊断规则", search: false, type: "template" },
-          { name: "createdTime", label: "生成时间", type: Date },
-          { name: "duration", label: "总耗时(秒)", search: false },
+          { name: "createdTime", label: "生成时间", type: Date, width: 180, widthFixed: true },
+          { name: "duration", label: "总耗时(秒)", search: false, width: 180, widthFixed: true },
           {
             name: "progress",
             label: "执行结果",
