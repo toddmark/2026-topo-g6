@@ -205,7 +205,8 @@ export const getNodes = (mainTopo, item) => {
   });
 
   // 编辑态
-  if (nodes.length === 2 && mode !== 'default') {
+  //&& mode !== 'default'
+  if (nodes.length === 2 ) {
     const resourceIds = nodes.map(item => {
       return item.getModel().resourceId;
     })
@@ -217,7 +218,7 @@ export const getNodes = (mainTopo, item) => {
     })
 
     showContextMenu();
-    return result;
+    // return result;
   }
 
   // 运行态

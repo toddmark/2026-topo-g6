@@ -1146,6 +1146,10 @@ aside {
 }
 
 .common-dialog {
+  .el-dialog {
+    will-change: left, top;
+  }
+
   .el-dialog__header {
     height: 36px;
     display: flex;

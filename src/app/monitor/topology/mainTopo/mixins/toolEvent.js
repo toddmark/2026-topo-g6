@@ -6,7 +6,7 @@ import { nodeLabelOptions, linkLabelOptions } from "../../constant";
 export default {
 
   data() {
-    return { lastSearchItem: null };
+    return { lastSearchItem: null, layoutCount: 0, };
   },
 
   mounted() { },
@@ -308,6 +308,10 @@ export default {
           const selectedNodes = this.graph.findAllByState('node', 'selected');
           if (selectedNodes.length > 1 && !['dagre'].includes(topoToolVue.layoutType)) {
             const layoutItem = layoutConfig[topoToolVue.layoutType];
+            if (topoToolVue.layoutType === 'grid') {
+              this.layoutCount++;
+              layoutConfig[topoToolVue.layoutType].begin = [100 * this.layoutCount, 100 * this.layoutCount];
+            }
 
             const subgraphLayout = new G6.Layout[layoutItem.type](layoutItem);
 
@@ -592,11 +596,11 @@ export default {
             executeAnimation(items[0], this.graph);
           }
           break;
-        
-          case "ip-location":
-            this.ipLocation(topoToolVue.searchLabel);
+
+        case "ip-location":
+          this.ipLocation(topoToolVue.searchLabel);
           break;
-          default:
+        default:
           break;
       }
     },

@@ -66,9 +66,7 @@
           <svg v-if="data.isLeaf" class="hite-iconfont">
             <use xlink:href="#icon-tu"></use>
           </svg>
-          <span
-            class="label-text"
-          >
+          <span class="label-text">
             <hite-tooltip
               :content="data.label"
               placement="top-start"
@@ -181,6 +179,19 @@
               </span>
             </el-tooltip>
           </fragment>
+          <fragment v-else>
+            <el-tooltip content="删除" placement="bottom">
+              <span
+                @click.stop="operateClick('delete', data)"
+                class="item-ope pop-item"
+                v-if="data.isLeaf"
+              >
+                <svg class="hite-iconfont">
+                  <use xlink:href="#icon-shanchutuoputu"></use>
+                </svg>
+              </span>
+            </el-tooltip>
+          </fragment>
           <div
             class="level-dot-panel"
             v-if="
@@ -251,6 +262,8 @@ import {
   deleteTopology,
   editTopology,
   copyTopology,
+  findSubnetId,
+  deleteBySubnetId,
 } from "@/api/topology";
 import AddTreeNodeVue from "../childComps/AddTreeNode.vue";
 
@@ -553,7 +566,41 @@ export default {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
-      }).then(() => {
+      }).then(async () => {
+        console.log("data", data);
+        // 删除子图
+        if (data.name === "subnet") {
+          try {
+            let subnetId = null;
+            const subnetData = await findSubnetId({
+              pageNum: 1,
+              pageSize: 15,
+              filters: [
+                {
+                  column: "label",
+                  type: "router",
+                  comparison: "like",
+                  params: data.label,
+                  condition: "or",
+                },
+              ],
+              order: "",
+              sort: { column: "updatedTime", order: "desc" },
+            });
+            if (subnetData.data?.rows?.length === 1) {
+              subnetId = subnetData.data.rows[0].id;
+              deleteBySubnetId(subnetId).then((res) => {
+                if (res.status === 200) {
+                  this.$success("删除成功");
+                  this.getCategoryTree();
+                }
+              });
+            }
+          } catch (error) {
+            console.error("api error", error);
+          }
+          return;
+        }
         // 删除拓扑图
         const successCall = () => {
           this.$message({

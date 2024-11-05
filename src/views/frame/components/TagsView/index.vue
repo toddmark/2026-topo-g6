@@ -13,29 +13,38 @@
       <i class="switch-icon el-icon-arrow-left"></i>
     </div>
     <vuedraggable
+      ref="tagWrapper"
       class="drag-wrapper"
       :style="{
         padding: showSwitch ? '2px 28px 2px 24px' : '2px 4px 2px 0px',
-        right: showSwitch ? 'unset' : '0'
-      }
-        "
+        right: showSwitch ? 'unset' : '0',
+      }"
       v-model="visitedViews"
       chosen-class="chosen"
       force-fallback="true"
       group="people"
       animation="1000"
-      :options="{delay: 50}"
+      :options="{ delay: 50 }"
+      draggable=".tab-item-container"
     >
       <!-- tab-item-container 不要设置其他样式，有其他样式在.tab-item中设置 -->
-      <div class="tab-item-container" :class="['tab-item-index' + index]" v-for="(tag, index) in visitedViews" :key="tag.fullPath">
+      <div
+        class="tab-item-container"
+        :class="['tab-item-index' + index]"
+        v-for="(tag, index) in visitedViews"
+        :key="tag.fullPath"
+        :data-path="tag.fullPath"
+      >
         <div
           class="tab-item"
-          :class="[
-            tag.path === $route.path ? 'active' : '',
-          ]"
+          :class="[tag.path === $route.path ? 'active' : '']"
           @contextmenu.prevent="openMenu(tag, $event)"
         >
-          <hite-tooltip effect="dark" :content="getTabText(tag)" placement="top">
+          <hite-tooltip
+            effect="dark"
+            :content="getTabText(tag)"
+            placement="top"
+          >
             <span class="tab-title" @click="changeTopNav(tag)">
               <span class="tab-item-title">{{ getTabText(tag) }}</span>
             </span>
@@ -65,6 +74,50 @@
           </div>
         </div>
       </div>
+
+      <div
+        class="tag-group tab-item-container"
+        v-for="[path, item] in visitedViewsGroup"
+      >
+        <el-dropdown
+          v-if="item.length > 1"
+          @command="handleCommand"
+          :show-timeout="0"
+        >
+          <el-button>
+            <span
+              :class="$route.path.includes(path) && 'active'"
+              class="tag-group-title"
+            >
+              <i class="el-icon-folder"></i> {{ item[0].title }}
+              <i class="title-arrow el-icon-arrow-down"></i>
+              <i
+                class="title-arrow iconfont"
+                title="关闭"
+                @click="handleCloseGroup(path)"
+                >&#xe62f;</i
+              >
+            </span>
+          </el-button>
+          <el-dropdown-menu class="tag-group-dropmenu" slot="dropdown">
+            <el-dropdown-item
+              :key="view.path"
+              v-for="view in item"
+              :class="isActive(view.path) && 'active'"
+              :command="view"
+            >
+              <span>{{ view.title }}-{{ view.subTitle }}</span>
+              <span
+                class="tab-group-item-btn"
+                v-if="isActive(view.path)"
+                @click.stop="refresh(view)"
+              >
+                <i class="icon-item iconfont" title="刷新">&#xe61d;</i>
+              </span>
+            </el-dropdown-item>
+          </el-dropdown-menu>
+        </el-dropdown>
+      </div>
     </vuedraggable>
     <div
       class="switch-btn next-btn"
@@ -90,7 +143,7 @@
 <script>
 import { debounce } from "lodash";
 import vuedraggable from "vuedraggable";
-import { mapGetters } from 'vuex'
+import { mapGetters } from "vuex";
 import { requestFullScreen } from "@/utils";
 import { getString } from "@/utils/index";
 import { getTabDomInfo } from "./utils";
@@ -126,6 +179,12 @@ export default {
         this.$store.dispatch("tagsView/replaceView", value);
       },
     },
+    visitedViewsGroup: {
+      get() {
+        return this.$store.state.tagsView.visitedViewsGroup;
+      },
+    },
+
     querys() {
       return (tag) => {
         const q = JSON.parse(JSON.stringify(tag.query ? tag.query : {}));
@@ -175,7 +234,8 @@ export default {
           const ifScroll = info.ifScroll;
           if (ifScroll) {
             for (let i = 0; i < this.visitedViews.length; i++) {
-              const ifExistInVisitedViews = this.visitedViews[i].path === val.path;
+              const ifExistInVisitedViews =
+                this.visitedViews[i].path === val.path;
               if (ifExistInVisitedViews) {
                 const posEle = document.querySelector(".tab-item-index" + i);
                 let transform = dragWrapper.style.transform;
@@ -265,7 +325,7 @@ export default {
       this.handleVisitedViewChange();
     }, 250),
     addResizeObserver() {
-      const dom = this.$refs.tagsViewContainer;   // 假设this.$refs.target返回是VueComponent对象
+      const dom = this.$refs.tagsViewContainer; // 假设this.$refs.target返回是VueComponent对象
       this.observer = new ResizeObserver(this.hanldeTagsViewContainerResize);
       this.observer.observe(dom, { box: "border-box" });
     },
@@ -446,8 +506,10 @@ export default {
     isActive(path) {
       return path === this.$route.path;
     },
-    enableFullscreen(tag){
-      return tag.meta && tag.meta.parameters && tag.meta.parameters.enableFullscreen
+    enableFullscreen(tag) {
+      return (
+        tag.meta && tag.meta.parameters && tag.meta.parameters.enableFullscreen
+      );
     },
     addViewTags() {
       if (this.$route.query.isNext) {
@@ -461,7 +523,7 @@ export default {
       let { name, path } = this.$route;
       let params = {
         ...this.$route,
-        title: this.$route.params.tabTitle || this.$route.meta.title
+        title: this.$route.params.tabTitle || this.$route.meta.title,
       };
       params.meta.title = this.$route.params.tabTitle || this.$route.meta.title;
       params.meta.index = this.visitedViewsIndex;
@@ -498,12 +560,14 @@ export default {
 
           const ifDeleteCurrentTag = tag.path === this.$route.path;
           if (ifDeleteCurrentTag) {
-            const nextSiblingTag = this.$store.state.tagsView.visitedViews[index];
+            const nextSiblingTag =
+              this.$store.state.tagsView.visitedViews[index];
 
             if (nextSiblingTag) {
               nextTag = nextSiblingTag;
             } else {
-              const previousSibling = this.$store.state.tagsView.visitedViews[index - 1];
+              const previousSibling =
+                this.$store.state.tagsView.visitedViews[index - 1];
               nextTag = previousSibling;
             }
           }
@@ -530,8 +594,57 @@ export default {
             this.$emit("changeTopNav");
           }, 0);
         }
+
+        const group = this.$store.state.tagsView.groupMap;
+        Object.entries(group).forEach((item) => {
+          if (tag.path.includes(item[0]) && item[1].length === 1) {
+            delete group[item[0]];
+            console.log("🚀 ~ this.$closePage ~ group:", group, tag);
+          }
+        });
       });
     },
+
+    handleCloseGroup(key) {
+      const length =
+        this.$store.state.tagsView.visitedViews &&
+        this.$store.state.tagsView.visitedViews.length
+          ? this.$store.state.tagsView.visitedViews.length
+          : 0;
+      if (length > 0) {
+        const nextTag = this.$store.state.tagsView.visitedViews.at(-1);
+
+        if (nextTag) {
+          this.$toPage({
+            path: nextTag.path,
+            query: this.querys(nextTag),
+            fullPath: nextTag.fullPath,
+          });
+
+          setTimeout(() => {
+            this.$emit("changeTopNav");
+          }, 0);
+        }
+
+        // move to last tag in next event loop
+        setTimeout(() => {
+          this.scrollToLastTag();
+        }, 0);
+      } else {
+        this.$toPage({ name: this.homeMenuName });
+        setTimeout(() => {
+          this.$emit("changeTopNav");
+        }, 0);
+      }
+
+      // 删除分组批量处理缓存
+      const group = this.$store.state.tagsView.groupMap;
+      group[key].forEach((item) => {
+        this.__deleteCache(item);
+      });
+      this.$store.dispatch("tagsView/removeGroup", key);
+    },
+
     closeOthers() {
       this.$closeOthers();
       // this.$store.dispatch("tagsView/delOthersViews", this.activeMenu)
@@ -565,6 +678,9 @@ export default {
       subTitle && titleList.push(subTitle);
 
       return titleList.join("");
+    },
+    handleCommand(command) {
+      this.changeTopNav(command);
     },
   },
 };
@@ -724,8 +840,52 @@ export default {
         margin-left: 4px;
       }
     }
+    .tag-group {
+      margin-left: 4px;
+      &.tab-item-container {
+        flex: none;
+        max-width: unset;
+        min-width: unset;
+      }
+      .active {
+        color: var(--tags-view-item-active-color);
+      }
+      ::v-deep {
+        .el-button {
+          height: 34px;
+        }
+      }
+      .title-arrow {
+        float: right;
+        position: relative;
+        top: 2px;
+        font-size: 16px;
+        margin-right: 4px;
+      }
+      .el-icon-arrow-down {
+        position: relative;
+        top: 4px;
+      }
+      &-title {
+        width: 210px;
+        height: 20px;
+        line-height: 20px;
+        display: block;
+        text-align: left;
+        .iconfont {
+          font-size: 12px;
+        }
+      }
+    }
   }
 }
+
+.tag-group-dropmenu {
+  li.el-dropdown-menu__item.active {
+    color: var(--tags-view-item-active-color);
+  }
+}
+
 /* 自定义右键菜单 */
 .custom-menu {
   display: none;
@@ -737,7 +897,7 @@ export default {
   box-shadow: var(--tags-view-custom-menu-box-shadow);
   border-radius: 4px 4px 4px 4px;
   background-color: var(--tags-view-custom-menu-bg);
-  &:hover ul{
+  &:hover ul {
     background: var(--tags-view-custom-menu-ul-bg);
   }
 }
@@ -757,6 +917,7 @@ export default {
   cursor: pointer;
   list-style-type: none;
 }
+
 // .custom-menu li:hover {
 //   background: var(--tags-view-custom-menu-ul-bg);
 // }

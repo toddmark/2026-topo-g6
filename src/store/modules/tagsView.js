@@ -1,10 +1,14 @@
 import { getSubTitle } from "../utils/tagsView";
+import { groupViews } from "../utils/constant";
+
 
 const tagsView = {
   namespaced: true,
   state: {
     visitedViews: [],
-    cachedViews: []
+    cachedViews: [],
+    groupMap: {},
+    visitedViewsGroup: [],
   },
   mutations: {
     ADD_VISITED_VIEW: (state, view) => {
@@ -12,7 +16,36 @@ const tagsView = {
         return
       }
       const title = view.title || 'NO-NAME';
-      state.visitedViews.push(Object.assign({}, view, {title, subTitle: ""}))
+      const newTag = Object.assign({}, view, { title, subTitle: "" });
+      state.visitedViews.push(newTag);
+
+      groupViews.forEach(item => {
+        const ifNeedGroup = view.path.includes(item);
+        if (ifNeedGroup) {
+          if (!state.groupMap[item]) {
+            state.groupMap[item] = [{
+              title: newTag.title,
+              subTitle: newTag.subTitle,
+              path: newTag.path,
+              fullPath: newTag.fullPath,
+            }]
+          } else {
+            const isExist = state.groupMap[item].find(item => item.path === newTag.path);
+            if (!isExist) {
+              state.groupMap[item].push({
+                title: newTag.title,
+                subTitle: newTag.subTitle,
+                path: newTag.path,
+                fullPath: newTag.fullPath,
+              });
+            }
+            // 找出不在分组map的view，或者在分组map但长度为1的，因为长度为1时，不需要分组
+            state.visitedViews = state.visitedViews.filter(tagItem => !tagItem.path.includes(item) || state.groupMap[item].length === 1);
+          }
+        }
+      })
+
+
       // if(state.visitedViews.length === 0){
       //   state.visitedViews.push(Object.assign({}, view, {title: view.meta.title || 'NO-NAME'}))
       // }else{
@@ -84,6 +117,24 @@ const tagsView = {
       state.cachedViews = []
     },
     UPDATE_VISITED_VIEW: (state, view) => {
+      // 更新分组折叠里的tagView
+      const entriesViews = Object.entries(state.groupMap);
+
+      if (entriesViews.length > 0) {
+        for (let [path, views] of entriesViews) {
+          if (view.path.includes(path)) {
+            const currentView = views.find(visitedView => {
+              return visitedView.path === view.path
+            })
+            if (currentView) {
+              const subTitle = getSubTitle({ view });
+              Object.assign(currentView, view, { subTitle });
+              state.visitedViewsGroup = Object.entries(state.groupMap);
+            }
+          }
+        }
+      }
+
       const updatingView = state.visitedViews.find((visitedView) => {
         return visitedView.path === view.path;
       });
@@ -94,17 +145,17 @@ const tagsView = {
       Object.assign(updatingView, view, { subTitle });
     },
     REFRESH_SELECTED_TAG: (state, view) => {
-      state.visitedViews.forEach((element,index) => {
+      state.visitedViews.forEach((element, index) => {
         if (element.path === view.path) {
-          localStorage.setItem('visitedViewsIndex',index);
-          localStorage.setItem('viewItem',element);
+          localStorage.setItem('visitedViewsIndex', index);
+          localStorage.setItem('viewItem', element);
         }
       });
     },
     CHANGE_LOCAL_TAG: (state, view) => {
-      state.visitedViews.forEach((element,index) => {
+      state.visitedViews.forEach((element, index) => {
         if (element.path === view.path) {
-          localStorage.setItem('visitedViewsIndex',index)
+          localStorage.setItem('visitedViewsIndex', index)
         }
       });
     },
@@ -118,10 +169,15 @@ const tagsView = {
             })
           )
         })
-      } catch(err) {
+      } catch (err) {
         console.error(err);
       }
     },
+
+    REMOVE_GROUP: (state, payload) => {
+      delete state.groupMap[payload];
+      state.visitedViewsGroup = state.visitedViewsGroup.filter(item => item[0] !== payload);
+    }
 
   },
   actions: {
@@ -220,6 +276,10 @@ const tagsView = {
     replaceView({ commit }, views) {
       commit('REPLACE_VISITED_VIEW', views)
     },
+
+    removeGroup({ commit }, payload) {
+      commit('REMOVE_GROUP', payload)
+    }
   }
 }
 

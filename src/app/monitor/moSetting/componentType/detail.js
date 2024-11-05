@@ -148,7 +148,7 @@ export default {
   computed: {
     defaultDate:{
       get(){
-        if(this.propForm.defaultValue == "${CURRENT_TIMESTAMP}"){
+        if(this.propDetailData.defaultValue == "${CURRENT_TIMESTAMP}"){
           return true;
         }else{
           return false;
@@ -156,9 +156,9 @@ export default {
       },
       set(val){
         if(val){
-          this.$set(this.propForm, 'defaultValue', "${CURRENT_TIMESTAMP}")
+          this.$set(this.propDetailData, 'defaultValue', "${CURRENT_TIMESTAMP}")
         }else{
-          this.$set(this.propForm, 'defaultValue', "")
+          this.$set(this.propDetailData, 'defaultValue', "")
         }
       }
     },

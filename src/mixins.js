@@ -419,7 +419,7 @@ Vue.mixin({
     },
   },
   beforeDestroy() {
-    if(this.unwatchList && this.unwatchList.length > 0) {
+    if (this.unwatchList && this.unwatchList.length > 0) {
       this.unwatchList.forEach(unwatch => unwatch())
     }
   }
