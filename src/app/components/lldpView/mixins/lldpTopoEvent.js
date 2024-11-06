@@ -236,18 +236,22 @@ export default {
       Object.keys(edgesCollect).forEach(item => {
         if (edgesCollect[item].length > 1) {
           edgesCollect[item] = edgesCollect[item].map(edge => {
-            edge.type = 'lldp-topo-quadratic';
-            edge.shape = 'lldp-topo-quadratic';
+            edge.type = 'lldp-quadratic';
+            edge.shape = 'lldp-quadratic';
             edge.config = {
               ...edge.config,
               disableLineShape: true,
+            }
+            if(edge.isLLDPEdge) {
+              edge.style.fill = 'transparent'
+              edge.style.stroke = '#9A9A9A'
             }
             return edge;
           })
 
 
           // if (!edgesCollect[item].some(item => item.config.hasParallelEdges)) {
-          G6.Util.processParallelEdges(edgesCollect[item], 60, "lldp-topo-quadratic");
+          G6.Util.processParallelEdges(edgesCollect[item], 60, "lldp-quadratic");
           // }
 
         } else if (edgesCollect[item].length === 1 && edgesCollect[item][0].type === 'lldp-topo-quadratic') {
@@ -261,6 +265,10 @@ export default {
           this.$nextTick(() => {
             const edge = this.graph.findById(edgesCollect[item][0].id);
             if (edge) {
+              if(edge.isLLDPEdge) {
+                edge.style.fill = '#9A9A9A'
+                edge.style.stroke = '#9A9A9A'
+              }
               edge.update({
                 config: {
                   ...model.config,

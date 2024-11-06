@@ -221,6 +221,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, noDiscoveryTopoLines, graph, opt
       "topo-polyline": "lldp-topo-polyline",
       "topo-cubic": "lldp-topo-cubic",
       "topo-arc": "lldp-topo-arc",
+      "lldp-quadratic": "lldp-quadratic",
     }
 
     let edge = {
