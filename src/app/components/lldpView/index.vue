@@ -742,27 +742,28 @@ export default {
       }
       this.$emit("isBusy", false);
 
-      alarmService.getTopologyAlarm().then((res) => {
-        const combosId = [];
-        const resourceIds = res.data;
-        const nodesIds = this.graph
-          .getNodes()
-          .filter((item) => {
-            const model = item.getModel();
-            if (resourceIds.includes(model.resourceId)) {
-              return true;
-            }
-          })
-          .map((item) => {
-            const model = item.getModel();
-            if (model.parentId > 0) {
-              combosId.push(model.parentId);
-            }
-            return model.id;
-          });
+      // 风暴hull不要了
+      // alarmService.getTopologyAlarm().then((res) => {
+      //   const combosId = [];
+      //   const resourceIds = res.data;
+      //   const nodesIds = this.graph
+      //     .getNodes()
+      //     .filter((item) => {
+      //       const model = item.getModel();
+      //       if (resourceIds.includes(model.resourceId)) {
+      //         return true;
+      //       }
+      //     })
+      //     .map((item) => {
+      //       const model = item.getModel();
+      //       if (model.parentId > 0) {
+      //         combosId.push(model.parentId);
+      //       }
+      //       return model.id;
+      //     });
 
-        this.currentHull = renderHull(this.graph, nodesIds, combosId);
-      });
+      //   this.currentHull = renderHull(this.graph, nodesIds, combosId);
+      // });
 
       //! this is a stupid code, but can't find a better solution.
       setTimeout(() => {
