@@ -150,10 +150,15 @@
                   :prop="nestColumn.name" :fixed="nestColumn.fixed" :width="nestColumn.widthFixed ? nestColumn.width : null"
                   :min-width="(nestColumn.widthFixed ? 100 : nestColumn.width)" :type="nestColumn.type == 'expand' ? 'expand' : null"
                   :class-name="(nestColumn.type === 'router') ? 'router-tool-tip-color' : ''" :sort-orders="['ascending', 'descending']" >
-                  <template slot="header">
-                    <hite-tooltip effect="dark" :content="nestColumn.label" :disabled="nestColumn.label == null || nestColumn.label == ''" placement="top-start">
-                      <span class="table-header-title">{{ nestColumn.label }}</span>
-                    </hite-tooltip>
+                  <template slot="header" slot-scope="nestHeaderScope">
+                    <template v-if="nestColumn.headerType === 'template'">
+                      <slot name="nestHeader" v-bind:column="nestColumn"></slot>
+                    </template>
+                    <template v-else>
+                      <hite-tooltip effect="dark" :content="nestColumn.label" :disabled="nestColumn.label == null || nestColumn.label == ''" placement="top-start">
+                        <span class="table-header-title">{{ nestColumn.label }}</span>
+                      </hite-tooltip>
+                    </template>
                     <i style="color: #F56C6C; margin-left: 4px;" v-if="nestColumn.isRequired">*</i>
                   </template>
                   <template slot-scope="nestScope">
