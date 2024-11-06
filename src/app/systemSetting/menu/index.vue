@@ -122,6 +122,15 @@
                         <hite-checkbox class="enable-open-tab" v-model="form.parameters.enableOpenTab" :disabled="isReadonly"></hite-checkbox>
                       </hite-form-item>
                     </hite-col>
+                    <hite-col :span="24" v-if="form.type==='carousel'">
+                      <hite-form-item label="轮播页签">
+                        <div v-for="item in carouselTabs">
+                          {{item.title}}
+                          <hite-button @click="addTabs" icon="el-icon-plus"/>
+                          <hite-button icon="el-icon-minus"/>
+                        </div>
+                      </hite-form-item>
+                    </hite-col>
                   </hite-row>
                 </main>
               </hite-collapse-item>

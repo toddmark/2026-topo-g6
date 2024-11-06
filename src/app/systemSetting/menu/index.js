@@ -70,6 +70,7 @@ export default {
       selectDashBoard: null,
       selectRoles: [],
       authTableData: [],
+      carouselTabs: [{ index: 0, title: "第1页" }],
       getRowKeys(row) {
         return row["id"]
       },
@@ -104,12 +105,12 @@ export default {
       iconList: {},
       dashboardTableConfig: {
         selectMode: "single",
-        columns:[
-          { name: "label", label: "名称", width:150},
+        columns: [
+          { name: "label", label: "名称", width: 150 },
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
-          { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true},
+          { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true },
         ],
-        sort: { column: 'updatedTime',order: 'desc'},
+        sort: { column: 'updatedTime', order: 'desc' },
       },
       dashboardPage: [],
       hasNewOrg: false,
@@ -139,7 +140,7 @@ export default {
     this.iconList = {}
     this.init().then(() => {
       this.$nextTick(() => {
-        this.$watchPropsChange(['treeData'] )
+        this.$watchPropsChange(['treeData'])
       })
     });
   },
@@ -152,7 +153,7 @@ export default {
         this.getData().then(() => {
           this.form = this.treeData[0]
           resolve()
-          if(this.form.type === 'dashboard' && this.form.parameters.props.dashboardName) {
+          if (this.form.type === 'dashboard' && this.form.parameters.props.dashboardName) {
             this.fetchDashboardLabel(this.form.parameters.props.dashboardName)
           }
           this.$nextTick(() => {
@@ -164,7 +165,7 @@ export default {
     refresh() {
       this.getData().then(() => {
         this.form = this.treeData[0]
-        if(this.form.type === 'dashboard' && this.form.parameters.props.dashboardName) {
+        if (this.form.type === 'dashboard' && this.form.parameters.props.dashboardName) {
           this.fetchDashboardLabel(this.form.parameters.props.dashboardName)
         }
         this.$nextTick(() => {
@@ -175,7 +176,7 @@ export default {
         })
       })
     },
-    iconChange(){
+    iconChange() {
 
     },
     canEditor() {
@@ -232,7 +233,7 @@ export default {
       return true
     },
     allowDrag(node) {
-      if(node.level === 1) {
+      if (node.level === 1) {
         return false
       }
       return true
@@ -258,7 +259,7 @@ export default {
     },
     fetchDashboardLabel(name) {
       return dashboardService.queryDashboardByName(name).then(res => {
-        if(res.status == 200) {
+        if (res.status == 200) {
           this.dashboardLabel = res.data.label
         } else {
           // this.$message.error(res.message);
@@ -271,15 +272,15 @@ export default {
       this.dashboardLabel = ""
       //判断是不是叶子节点决定是否隐藏界面信息
       if (data.type == "group")
-      this.isSelectNodeLeaf = false
+        this.isSelectNodeLeaf = false
       else if (data.type != "group" && node.isLeaf)
-      this.isSelectNodeLeaf = true
+        this.isSelectNodeLeaf = true
       else if (data.type != "group" && !node.isLeaf)
-      this.isSelectNodeLeaf = false
+        this.isSelectNodeLeaf = false
 
       //浅拷贝
       this.form = data
-      if(this.form.type === 'dashboard' && (!this.form.parameters || !this.form.parameters.props || !this.form.parameters.props.dashboardName)) {
+      if (this.form.type === 'dashboard' && (!this.form.parameters || !this.form.parameters.props || !this.form.parameters.props.dashboardName)) {
         this.form.parameters = {
           ...this.form.parameters,
           props: {
@@ -287,15 +288,19 @@ export default {
           }
         }
       }
-      if(this.form.type === 'dashboard' && this.form.parameters.props.dashboardName) {
+      if (this.form.type === 'dashboard' && this.form.parameters.props.dashboardName) {
         this.fetchDashboardLabel(this.form.parameters.props.dashboardName)
       }
       if (this.form.title == '') {
         this.form.title = this.form.name
       }
+      if (this.form.type === 'carousel' && !this.form.parameters.tabs) {
+        this.form.parameters.tabs = [{ index: 0, title: "第1页" }];
+
+      }
     },
     menuTypeChange(val) {
-      if(val === 'dashboard' && (!this.form.parameters || !this.form.parameters.props || !this.form.parameters.props.dashboardName)) {
+      if (val === 'dashboard' && (!this.form.parameters || !this.form.parameters.props || !this.form.parameters.props.dashboardName)) {
         this.form.parameters = {
           ...this.form.parameters,
           props: {
@@ -304,7 +309,7 @@ export default {
         }
       }
     },
-    newMenu(e, data,node) {
+    newMenu(e, data, node) {
       if (e.stopPropagation) {
         e.stopPropagation()
       } else {
@@ -436,14 +441,14 @@ export default {
         <span class="custom-tree-node">
           <span>{node.label}</span>
           <span class="node-btns">
-            {(this.toAdd || this.edite) && node.level<3 && data.type === 'group' && this.$hasPermission('sso:menu:edit') && <svg-icon icon-class="add" title="新建" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.newMenu(e, data,node)} />}
-            {(this.toAdd || this.edite) && data.flag !== '0'  && this.$hasPermission('sso:menu:edit') && <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.delMenu(e, data.name, node, data)} />}
+            {(this.toAdd || this.edite) && node.level < 3 && data.type === 'group' && this.$hasPermission('sso:menu:edit') && <svg-icon icon-class="add" title="新建" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.newMenu(e, data, node)} />}
+            {(this.toAdd || this.edite) && data.flag !== '0' && this.$hasPermission('sso:menu:edit') && <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.delMenu(e, data.name, node, data)} />}
           </span>
         </span>
       );
     },
     saveMenu() {
-      if(!this.unsave && !this.hasNewOrg && !this.hasDeleteOrg) return;
+      if (!this.unsave && !this.hasNewOrg && !this.hasDeleteOrg) return;
       this.$refs.form.validate(async (valid) => {
         if (valid) {
           this.$hiteConfirm('保存后，会刷新浏览器，未保存的页面数据将丢失，确认保存吗?', '提示', {
@@ -588,18 +593,25 @@ export default {
     },
     getDashboardList(config) {
       dashboardService.queryDashboardList(config).then(res => {
-        if(res.status == 200){
+        if (res.status == 200) {
           this.dashboardPage = res.data.rows
           this.dashboardTableConfig.total = res.data.total
           this.$nextTick(() => {
             const currRow = this.dashboardPage.find(item => item.name === this.form.parameters.props.dashboardName)
             currRow && this.$refs.dashBoardTable.setCurrentRow(currRow)
           })
-        }else{
+        } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
         }
       })
+    },
+    addTabs() {
+      const tabs = this.form.parameters.tabs;
+      let indexLength = tabs.length;
+      let temp = { index: indexLength, title: `第${++indexLength}页` };
+      tabs.push(temp);
+      this.carouselTabs.push(temp);
     }
   },
 };
