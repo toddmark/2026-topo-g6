@@ -114,9 +114,10 @@ export default {
       if (total === 0) {
         return ['0%', '0%', '0%'];
       }
-      let ap = Math.floor(a / total * 100);
-      let bp = Math.floor(b / total * 100);
-      let cp = Math.floor(c / total * 100);
+      //floor确保不会出现四舍五入出现100
+      let ap = Math.floor(a / total * 1000)/10;
+      let bp = Math.floor(b / total * 1000)/10;
+      let cp = Math.floor(c / total * 1000)/10;
       if (ap + bp + cp < 100) {  //保证和为100
         if(ap>=bp && ap>=cp){
           ap = 100 -bp -cp;
@@ -126,7 +127,14 @@ export default {
           cp = 100 -ap -bp;
         }
       }
-      return [ap + '%', bp + '%', cp + '%'];
+      return [this.p(ap),this.p(bp),this.p(cp)];
+    },
+    p(a){
+      if(a<0.1){
+        return "小于0.1%";
+      }else{
+        return a+"%";
+      }
     }
   },
   beforeDestroy() {

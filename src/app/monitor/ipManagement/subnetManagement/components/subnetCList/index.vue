@@ -193,7 +193,7 @@
 }
 
 .dialog-wrapper {
-  padding: 16px 24px 8px;
+  padding: 16px 24px 12px;
 
   .hite-form .el-form-item {
     margin-bottom: 8px;

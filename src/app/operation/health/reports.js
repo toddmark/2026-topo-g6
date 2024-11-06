@@ -11,8 +11,8 @@ export default {
         columns: [
           {name: "label", label: "报告名称", type: "template", router: {name: "healthReportView", params: "id"}},
           {name: "healthRuleLabel", label: "健康规则",type: "template", router: {name: "healthRuleView", params: "healthRuleId"}, search: false,sortable: false},
-          {name: "score", label: "健康度", search: false},
-          {name: "duration", label: "耗时(秒)", search: false},
+          {name: "score", label: "健康度", search: false, width: 100, widthFixed: true},
+          {name: "duration", label: "耗时(秒)", search: false, width: 180, widthFixed: true},
           {name: "reportTime", label: "生成时间", type: Date, width: 180, widthFixed: true},
           {
             name: "status",

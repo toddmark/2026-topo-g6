@@ -37,13 +37,31 @@
               </template>
               <template v-if="scope.column.name == 'content.resourceLabel'">
                 <template v-if="ifSelectConfig">
-                  <a
-                    v-if="__isNotEmpty(scope.row.content.resourceLabel)"
-                    @click="clickResourceLabel(scope.row)"
-                    style="color: #18afff"
-                    >{{ scope.row.content.resourceLabel }}</a
+                  <hite-tooltip
+                    :content="scope.row.content.resourceLabel"
+                    effect="dark"
+                    placement="top"
                   >
-                  <span v-else style="color: var(--basic-font-color);">--</span>
+                    <span
+                      style="
+                        display: inline-block;
+                        width: 100%;
+                        overflow: hidden;
+                        white-space: nowrap;
+                        text-overflow: ellipsis;
+                      "
+                    >
+                      <a
+                        v-if="__isNotEmpty(scope.row.content.resourceLabel)"
+                        @click="clickResourceLabel(scope.row)"
+                        style="color: #18afff"
+                        >{{ scope.row.content.resourceLabel }}</a
+                      >
+                      <span v-else style="color: var(--basic-font-color)"
+                        >--</span
+                      >
+                    </span>
+                  </hite-tooltip>
                 </template>
               </template>
               <hite-enum v-if="scope.column.name =='status'" :value="scope.row.status" enum="message_status" :style="'color: ' + getStatusColor(scope.row.status)"></hite-enum>

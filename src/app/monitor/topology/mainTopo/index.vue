@@ -561,8 +561,8 @@ export default {
     // registryTopoEdge({}, true);
 
     if (this.graph) {
-      // this.graph.destroy();
-      // this.graph = null;
+      this.graph.destroy();
+      this.graph = null;
     }
 
     if (this.resizeObserver) {
