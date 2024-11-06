@@ -31,23 +31,15 @@ const lldpNode = (options, unregister) => {
        */
       draw(cfg, group) {
         let {
-          id, width, height, sysName,
-          showLabel, showHalo, style, resourceId, metaClass, x, y,
-          config, ip,
-          mac
+          id, width, height,
+          style, resourceId, metaClass, x, y,
+          config,  datas
         } = cfg;
         width = width || 80;
         height = height || 80;
 
         const mode = ref.graph?.getCurrentMode();
 
-
-        this.renderHaloCircie(cfg, group);
-
-        // const zoomImg = [
-        //   '/static/images/topo/lldp-default-node.svg',
-        //   `${img.includes('/static') ? img : `ops/api/v1/icon/download/${img}`} `
-        // ];
         let whichImg = '/static/images/topo/lldp-default-node.svg';
         if(resourceId && metaClass) { // 有resourceId，则取metaClass对应的图片
           const metaClassIcon = ref.__getMetaIcon(metaClass)
@@ -88,221 +80,69 @@ const lldpNode = (options, unregister) => {
           return keyShape;
         }
 
-        let indexHeight = 0;
-        if(ip != null && ip !== '') {
-          indexHeight += 20;
-          group.addShape('text', {
-            attrs: {
-              // ...style,
-              x: width / 2,
-              y: Math.round(height + indexHeight - 8),
-              // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
-              textAlign: 'center',
-              textBaseline: 'middle',
-              text: ip,
-              fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
-              fill: style.text?.color || labelColor || '#263238',
-            },
-            draggable: true,
-            zIndex: 999,
-            name: 'lldp-text-shape',
-          });
-        }
-        if(mac != null && mac !== '') {
-          indexHeight += 20;
-          group.addShape('text', {
-            attrs: {
-              // ...style,
-              x: width / 2,
-              y: Math.round(height + indexHeight - 8),
-              // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
-              textAlign: 'center',
-              textBaseline: 'middle',
-              text: mac,
-              fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
-              fill: style.text?.color || labelColor || '#263238',
-            },
-            draggable: true,
-            zIndex: 999,
-            name: 'lldp-text-shape',
-          });
-        }
-        if(sysName != null && sysName !== '') {
-          indexHeight += 20;
-          group.addShape('text', {
-            attrs: {
-              // ...style,
-              x: width / 2,
-              y: Math.round(height + indexHeight - 8),
-              // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
-              textAlign: 'center',
-              textBaseline: 'middle',
-              text: sysName,
-              fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
-              fill: style.text?.color || labelColor || '#263238',
-            },
-            draggable: true,
-            zIndex: 999,
-            name: 'lldp-text-shape',
-          });
+        if(datas && datas.length > 0) {
+          const d = datas[0]
+          let indexHeight = 0;
+          if(d.ip != null && d.ip !== '') {
+            indexHeight += 20;
+            group.addShape('text', {
+              attrs: {
+                // ...style,
+                x: width / 2,
+                y: Math.round(height + indexHeight - 8),
+                // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
+                textAlign: 'center',
+                textBaseline: 'middle',
+                text: d.ip,
+                fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
+                fill: style.text?.color || labelColor || '#263238',
+              },
+              draggable: true,
+              zIndex: 999,
+              name: 'lldp-text-shape',
+            });
+          }
+          if(d.mac != null && d.mac !== '') {
+            indexHeight += 20;
+            group.addShape('text', {
+              attrs: {
+                // ...style,
+                x: width / 2,
+                y: Math.round(height + indexHeight - 8),
+                // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
+                textAlign: 'center',
+                textBaseline: 'middle',
+                text: d.mac,
+                fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
+                fill: style.text?.color || labelColor || '#263238',
+              },
+              draggable: true,
+              zIndex: 999,
+              name: 'lldp-text-shape',
+            });
+          }
+          if(d.sysName != null && d.sysName !== '') {
+            indexHeight += 20;
+            group.addShape('text', {
+              attrs: {
+                // ...style,
+                x: width / 2,
+                y: Math.round(height + indexHeight - 8),
+                // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
+                textAlign: 'center',
+                textBaseline: 'middle',
+                text: d.sysName,
+                fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
+                fill: style.text?.color || labelColor || '#263238',
+              },
+              draggable: true,
+              zIndex: 999,
+              name: 'lldp-text-shape',
+            });
+          }
         }
 
         return keyShape;
-      },
-
-      renderBreathShape(cfg, group) {
-        let {
-          id, width, height, img, sysName,
-          showLabel, showHalo, style, resourceId, x, y,
-          alarmCount, performanceValue, config, maxLevel
-        } = cfg;
-        width = width || 50;
-        height = height || 50;
-        x = width / 2;
-        y = height / 2;
-        const circleBg = ['', '#44b2ff', '#f2eb40', '#f88240', '#ac2de9', '#f84040',];
-
-        const back1 = group.addShape('circle', {
-          zIndex: -3,
-          attrs: {
-            x,
-            y,
-            r: 20 * width / 50,
-            fill: circleBg[maxLevel || 1],
-            opacity: 0.5,
-          },
-          // must be assigned in G6 3.3 and later versions. it can be any string you want
-          // but should be unique in a custom item type
-          name: 'breath-circle-shape',
-        });
-
-        group.sort(); // 排序，根据zIndex 排序
-        const delayBase = Math.random() * 2000;
-        let zoom = ref?.graph?.getZoom();
-
-        if (zoom < 0.5) {
-          zoom = 1 / zoom / 4;
-        } else {
-          zoom = 1;
-        }
-
-        back1.animate(
-          (ratio) => {
-
-            // 每一帧的操作，入参 ratio：这一帧的比例值（Number）。返回值：这一帧需要变化的参数集（Object）。
-            // 先变大、再变小
-
-            const diff = ratio <= 0.5 ? ratio : (1 - ratio);
-            let radius = width;
-            // 返回这一帧需要变化的参数集，这里只包含了半径
-
-            let finalR = Math.round(radius * diff * 2 * zoom);
-            if (finalR < 20 * width / 50) {
-              finalR = 20 * width / 50;
-            }
-            return {
-              r: finalR > 50 * width / 50 ? 50 * width / 50 : finalR,
-              opacity: 0.5,
-            };
-          },
-          {
-            repeat: true, // 循环
-            duration: 5000,
-            easing: 'easeCubic',
-            delay: delayBase, // 无延迟
-          },
-        );
-
-      },
-
-      renderHaloCircie(cfg, group) {
-        let {
-          id, width, height, img, sysName,
-          showLabel, showHalo, style, resourceId, x, y,
-          alarmCount, performanceValue, config, maxLevel, originImg
-        } = cfg;
-
-        const mode = ref.graph?.getCurrentMode();
-
-
-        if (showHalo && resourceId && mode === 'default') {
-          if (alarmCount > 0 || config.resourceInfo?.workingState?.toUpperCase() === "OFFLINE") {
-            return;
-          }
-
-          const { type, option, name } = config.performance;
-
-          let color = "";
-          if (type === 'range') {
-            const defaultColors = ['#66bc57', '#f1cc3d', '#ec343e'];
-            let colorList = [defaultColors[0], defaultColors[1], defaultColors[2]];
-            if (config.performance.reverse) {
-              colorList = [defaultColors[2], defaultColors[1], defaultColors[0]]
-            }
-
-            if (name === "system.upTime" || name === "database_system.upTime" || name === "middleware_system.upTime") {
-              if (performanceValue.includes("天")) {
-                color = colorList[2];
-              } else if (performanceValue.includes("小时")) {
-                const splitArr = performanceValue.split("小时");
-                const val = Number(splitArr[0]);
-                const [min, max] = config.performance.range;
-                if (val >= min && val < max) {
-                  color = colorList[1];
-                } else if (val >= max) {
-                  color = colorList[2];
-                } else if (val < min) {
-                  color = colorList[0];
-                }
-              } else {
-                color = colorList[0];
-              }
-            } else {
-              const val = Number(performanceValue);
-              color = colorList[0];
-              if (config.performance.range) {
-                const [min, max] = config.performance.range;
-                if (val >= min && val < max) {
-                  color = colorList[1];
-                } else if (val >= max) {
-                  color = colorList[2];
-                }
-              }
-            }
-
-            if (performanceValue) {
-              group.addShape('circle', {
-                attrs: {
-                  x: width / 2,
-                  y: width / 2,
-                  r: width / 10 + width * 0.6,
-                  fill: color,
-                  opacity: 0.8,
-                },
-                name: 'performance-circle-shape',
-              });
-            }
-          }
-
-          // console.log('ref', ref);
-
-          if (type === 'options') {
-            color = option?.color || '#66bc57';
-            if (performanceValue === option.value.toString()) {
-              group.addShape('circle', {
-                attrs: {
-                  x: width / 2,
-                  y: width / 2,
-                  r: width / 10 + width * 0.4,
-                  fill: color,
-                },
-                name: 'performance-circle-shape',
-              });
-            }
-          }
-
-        }
-
       },
 
       /**

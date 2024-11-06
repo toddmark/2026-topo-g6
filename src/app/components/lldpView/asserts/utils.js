@@ -4,16 +4,8 @@ import G6 from "@antv/g6";
 // 表结构到节点对象
 const lldpNodesToG6 = (serverNodesData, options) => {
   const result = [];
-  const allX = [];
-  const allY = [];
   serverNodesData.forEach((item) => {
-    const { x, y, width, height, img, label, id, config, type } = item;
-    if (type === "group") {
-      // combos 类型需要另外处理
-      return;
-    }
-    allX.push(x);
-    allY.push(y);
+    const { width, height, id, config, type } = item;
     if (!config) {
       item.config = lldpNodeData.config;
     }
@@ -21,7 +13,6 @@ const lldpNodesToG6 = (serverNodesData, options) => {
       ...lldpNodeData,
       ...item,
       id: id.toString(),
-      label: label || "",
     };
 
     if (['node'].includes(item.type)) {
@@ -32,34 +23,11 @@ const lldpNodesToG6 = (serverNodesData, options) => {
       }
     }
 
-    node.img = img || topoNodeData.img;
-    node.originImg = node.img;
-
     if (node.parentId) {
       node.comboId = node.parentId.toString();
     }
     result.push(node);
   });
-
-  // 处理同步数据中，没有 x y 的情况。暂定没有位置信息的节点，统一放置在左下角，水平对齐
-  const nodesWithoutPos = result.filter(item => !item.isLLDPNode && (item.x === null || item.y === null));
-  if (nodesWithoutPos.length > 0) {
-    const minX = Math.min(...allX);
-    const maxY = Math.max(...allY);
-    const rectSize = Math.ceil(Math.sqrt(result.length));
-
-    result.forEach((item, index) => {
-      const row = Math.floor(index / rectSize);
-      const col = (index % rectSize) + 1;
-      if (!item.isLLDPNode && (item.x === null || item.y === null)) {
-        item.x = 125 * col + minX;
-        item.y = 100 * row + maxY;
-      }
-      // item.width = item.width === null ? 50 : item.width;
-      // item.height = item.height === null ? 50 : item.height;
-    })
-  }
-
 
   return result;
 }
@@ -994,12 +962,15 @@ const renderHull = (graph, nodesIds, combosId = []) => {
   });
 }
 
-const getLldpNodeId = (key, chassisId, ifIndex) => {
-  return key + '_' + chassisId + '_' + ifIndex
+const getLldpNodeId = (resourceId, key, chassisId, ifIndex) => {
+  if(resourceId != null && resourceId !== '') {
+    return 'lldp-node_' + resourceId
+  }
+  return 'lldp-node_' + key + '_' + chassisId + '_' + ifIndex
 }
 
-const getLldpEdgeId = (fromNodeId, toNodeId) => {
-  return fromNodeId + '-' + toNodeId
+const getLldpEdgeId = (fromNodeId, toNodeId, ifIndex, chassisId) => {
+  return fromNodeId + '-' + toNodeId + '-' + ifIndex + '_' + chassisId
 }
 
 export {

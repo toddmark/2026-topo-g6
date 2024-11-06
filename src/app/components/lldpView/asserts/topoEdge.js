@@ -436,8 +436,9 @@ const TopoEdge = (options, unregister) => {
       },
       name: "block-line-shape"
     })
-    const totalLength = shape.getTotalLength();
-    if (cfg.fromPortName || cfg.portDesc) {
+    let showPort = config.linkLabelType?.includes("port") || false;
+    if ((cfg.fromPortName || cfg.portDesc) && showPort) {
+      const totalLength = shape.getTotalLength();
       const fromPortName = cfg.fromPortName
       const toPortName = cfg.portDesc
 
@@ -456,9 +457,8 @@ const TopoEdge = (options, unregister) => {
       }
 
       const fromPoint = shape.getPoint(pointValue);
-      let showPort = config.linkLabelType?.includes("port") || false;
 
-      if ((fromPortName) && showPort) {
+      if (fromPortName) {
 
         const fromPortText = group.addShape('text', {
           zIndex: 99,
@@ -490,7 +490,7 @@ const TopoEdge = (options, unregister) => {
         })
       }
 
-      if ((toPortName) && showPort) {
+      if (toPortName) {
 
         const toPoint = shape.getPoint(1 - pointValue);
 
