@@ -159,6 +159,7 @@
                       <task-resource-table
                         v-model="form.params"
                         :disabled="ifDetailMode"
+                        :ifShowSelection="!ifDetailMode"
                         :originResourceIds="originResourceIds"
                         :showSelection="!ifDetailMode"
                       />

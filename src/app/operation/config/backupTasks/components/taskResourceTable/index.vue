@@ -9,221 +9,73 @@
         >
       </div>
     </div>
-    <div class="custom-table-container">
-      <div class="table-wrapper">
-        <el-table
-          class="custom-table-wrapper"
-          ref="resourceTable"
-          :data="tableData"
-          header-row-class-name="headerRowClassName"
-          :header-cell-style="{
-            height: '32px',
-          }"
-          :row-style="{ height: '36px' }"
-          row-class-name="rowClassName"
-          cell-class-name="cellClassName"
-          style="width: 100%"
-          :maxHeight="maxHeight"
-          @selection-change="selectResourceChange"
+    <hite-static-table
+      ref="resourceTable"
+      :value="tableData"
+      :config="taskResourceTableCfg"
+      @selectionChange="selectResourceChange"
+    >
+      <template v-slot:nestHeader="scope">
+        <template v-if="['ssh', 'telnet', 'snmp'].includes(scope.column.name)">
+          <el-checkbox
+            v-if="!hideAll[scope.column.name]"
+            :disabled="disabled"
+            :indeterminate="indeterminate[scope.column.name]"
+            :value="checkAll[scope.column.name]"
+            @change="
+              (value, event) => handleCheckAllChange({ scope, value, event })
+            "
+          ></el-checkbox>
+        </template>
+        <template v-else-if="scope.column.name === 'tftp'">
+          <el-checkbox
+            v-if="!hideAll[scope.column.name]"
+            :indeterminate="indeterminate[scope.column.name]"
+            :value="checkAll[scope.column.name]"
+            :disabled="disabled || disableAll[scope.column.name]"
+            @change="
+              (value, event) => handleCheckAllChange({ scope, value, event })
+            "
+          ></el-checkbox>
+        </template>
+      </template>
+      <template v-slot:row="scope">
+        <template v-if="['ssh', 'telnet', 'snmp'].includes(scope.column.name)">
+          <el-checkbox
+            v-if="!scope.row._hide[scope.column.name]"
+            :disabled="disabled"
+            :value="scope.row[scope.column.name]"
+            @change="
+              (value, event) => handleCheckChange({ scope, value, event })
+            "
+          ></el-checkbox>
+        </template>
+        <template v-else-if="scope.column.name === 'tftp'">
+          <el-checkbox
+            v-if="!scope.row._hide[scope.column.name]"
+            :value="scope.row[scope.column.name]"
+            :disabled="disabled || scope.row._disabled[scope.column.name]"
+            @change="
+              (value, event) => handleCheckChange({ scope, value, event })
+            "
+          ></el-checkbox
+        ></template>
+        <template
+          v-else-if="
+            ['channelSuccess', 'configSuccess'].includes(scope.column.name)
+          "
         >
-          <el-table-column
-            v-if="showSelection"
-            type="selection"
-            align="center"
-            fixed="left"
-          >
-          </el-table-column>
-          <el-table-column
-            prop="label"
-            label="资源名称"
-            align="center"
-            min-width="150"
-          ></el-table-column>
-          <el-table-column
-            prop="ip"
-            label="管理IP"
-            align="center"
-            min-width="130"
-          >
-          </el-table-column>
-          <el-table-column
-            prop="manufacturer"
-            label="厂商"
-            align="center"
-            min-width="160"
-          >
-          </el-table-column>
-          <el-table-column
-            prop="model"
-            label="型号"
-            align="center"
-            min-width="160"
-          >
-          </el-table-column>
-          <el-table-column label="SSH" align="center" prop="ssh">
-            <el-table-column prop="ssh" align="center" width="88">
-              <template slot="header" slot-scope="scope">
-                <el-checkbox
-                  v-if="!hideAll[scope.column.property]"
-                  :disabled="disabled"
-                  :indeterminate="indeterminate[scope.column.property]"
-                  :value="checkAll[scope.column.property]"
-                  @change="
-                    (value, event) =>
-                      handleCheckAllChange({ scope, value, event })
-                  "
-                ></el-checkbox>
-              </template>
-              <template slot-scope="scope">
-                <el-checkbox
-                  v-if="!scope.row._hide[scope.column.property]"
-                  :disabled="disabled"
-                  :value="scope.row[scope.column.property]"
-                  @change="
-                    (value, event) => handleCheckChange({ scope, value, event })
-                  "
-                ></el-checkbox>
-              </template>
-            </el-table-column>
-          </el-table-column>
-          <el-table-column label="Telnet" align="center">
-            <el-table-column prop="telnet" align="center" width="88">
-              <template slot="header" slot-scope="scope">
-                <el-checkbox
-                  v-if="!hideAll[scope.column.property]"
-                  :disabled="disabled"
-                  :indeterminate="indeterminate[scope.column.property]"
-                  :value="checkAll[scope.column.property]"
-                  @change="
-                    (value, event) =>
-                      handleCheckAllChange({ scope, value, event })
-                  "
-                ></el-checkbox>
-              </template>
-              <template slot-scope="scope">
-                <el-checkbox
-                  v-if="!scope.row._hide[scope.column.property]"
-                  :disabled="disabled"
-                  :value="scope.row[scope.column.property]"
-                  @change="
-                    (value, event) => handleCheckChange({ scope, value, event })
-                  "
-                ></el-checkbox>
-              </template>
-            </el-table-column>
-          </el-table-column>
-          <el-table-column label="SNMP" align="center">
-            <el-table-column prop="snmp" align="center" width="88">
-              <template slot="header" slot-scope="scope">
-                <el-checkbox
-                  v-if="!hideAll[scope.column.property]"
-                  :disabled="disabled"
-                  :indeterminate="indeterminate[scope.column.property]"
-                  :value="checkAll[scope.column.property]"
-                  @change="
-                    (value, event) =>
-                      handleCheckAllChange({ scope, value, event })
-                  "
-                ></el-checkbox>
-              </template>
-              <template slot-scope="scope">
-                <el-checkbox
-                  v-if="!scope.row._hide[scope.column.property]"
-                  :disabled="disabled"
-                  :value="scope.row[scope.column.property]"
-                  @change="
-                    (value, event) => handleCheckChange({ scope, value, event })
-                  "
-                ></el-checkbox>
-              </template>
-            </el-table-column>
-          </el-table-column>
-          <el-table-column label="存入TFTP" align="center">
-            <el-table-column prop="tftp" align="center" width="88">
-              <template slot="header" slot-scope="scope">
-                <el-checkbox
-                  v-if="!hideAll[scope.column.property]"
-                  :indeterminate="indeterminate[scope.column.property]"
-                  :value="checkAll[scope.column.property]"
-                  :disabled="disabled || disableAll[scope.column.property]"
-                  @change="
-                    (value, event) =>
-                      handleCheckAllChange({ scope, value, event })
-                  "
-                ></el-checkbox>
-              </template>
-              <template slot-scope="scope">
-                <el-checkbox
-                  v-if="!scope.row._hide[scope.column.property]"
-                  :value="scope.row[scope.column.property]"
-                  :disabled="
-                    disabled || scope.row._disabled[scope.column.property]
-                  "
-                  @change="
-                    (value, event) => handleCheckChange({ scope, value, event })
-                  "
-                ></el-checkbox>
-              </template>
-            </el-table-column>
-          </el-table-column>
-          <el-table-column
-            prop="channelSuccess"
-            label="通道状态"
-            align="center"
-            min-width="80"
-          >
-            <template slot-scope="scope">
-              <template v-if="__isNotEmpty(scope.row.channelSuccess)">
-                <span :class="getStatusColor(scope.row.channelSuccess)">{{
-                  scope.row.channelSuccess ? "正常" : "失败"
-                }}</span>
-              </template>
-              <template v-else>
-                <span class="column-placeholder">--</span>
-              </template>
-            </template>
-          </el-table-column>
-          <el-table-column
-            prop="configSuccess"
-            label="配置获取"
-            align="center"
-            min-width="80"
-          >
-            <template slot-scope="scope">
-              <template v-if="__isNotEmpty(scope.row.configSuccess)">
-                <span :class="getStatusColor(scope.row.configSuccess)">{{
-                  scope.row.configSuccess ? "成功" : "失败"
-                }}</span>
-              </template>
-              <template v-else>
-                <span class="column-placeholder">--</span>
-              </template>
-            </template>
-          </el-table-column>
-          <el-table-column
-            fixed="right"
-            label="操作"
-            align="center"
-            :width="50"
-          >
-            <template slot-scope="scope">
-              <a v-if="Boolean(scope.row.content)">
-                <hite-button
-                  size="mini"
-                  type="text"
-                  icon="&#xe669;"
-                  label="查看配置"
-                  :timeout="1000"
-                  class="table-action-button"
-                  @click="openConfigFileDialog(scope.row)"
-                >
-                </hite-button>
-              </a>
-            </template>
-          </el-table-column>
-        </el-table>
-      </div>
-    </div>
+          <template v-if="__isNotEmpty(scope.row[scope.column.name])">
+            <span :class="getStatusColor(scope.row[scope.column.name])">{{
+              scope.row[scope.column.name] ? "正常" : "失败"
+            }}</span>
+          </template>
+          <template v-else>
+            <span class="column-placeholder">--</span>
+          </template>
+        </template>
+      </template>
+    </hite-static-table>
 
     <hite-dialog
       class="common-dialog"
@@ -302,6 +154,31 @@
   .el-checkbox .el-checkbox__input.is-disabled .el-checkbox__inner {
     background-color: var(--el-checkbox__input-is-disabled-checkbox__inner-bg);
     border-color: var(--el-checkbox__input-is-disabled-checkbox__inner-border);
+  }
+  .static-table-container
+    > .table-wrapper
+    > .static-table-wrapper:has(> .el-table__fixed-right)
+    .el-table__header
+    tr:last-child
+    .headerCellClassName:nth-last-child(3) {
+    border-right: 1px solid var(--header-row-class-name-border-color);
+  }
+
+  .static-table-container
+    > .table-wrapper
+    > .static-table-wrapper
+    .cellClassName
+    .el-checkbox__input.is-disabled.is-checked
+    .el-checkbox__inner,
+  .static-table-container
+    > .table-wrapper
+    > .static-table-wrapper
+    .headerCellClassName
+    .el-checkbox__input.is-disabled.is-checked
+    .el-checkbox__inner {
+    background: var(--el-radio__inner-disabled-checked-bg);
+    border: 1px solid
+      var(--el-checkbox__input-is-disabled-checkbox__inner-border);
   }
 }
 </style>
