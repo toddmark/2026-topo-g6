@@ -3,7 +3,7 @@ import credentialService from "@/api/monitor/credentialService";
 import MessageBox from '@/components/packages/message-box/index.js';
 import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
 import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
-import { getObject, getNumber } from "@/utils/index";
+import { getObject, getNumber, getArray } from "@/utils/index";
 import { importExcel } from "./utils/request";
 import { protocol2Name, isShowTestBtn } from "./utils/config";
 import adaptList from './adaptList.vue';
@@ -29,7 +29,8 @@ export default {
         columns: [{ name: "name", label: "凭据标识", width: 100, type: "router", router: { name: "visitKeyDetail", params: "name" } },
         { name: "protocol", label: "协议类型", type: "enum", enum: "monitor_credential_protocol", width: 120, widthFixed: true },
         { name: "resourceClass", label: "资源类型", type: "meta", width: 150, widthFixed: true },
-        { name: "description", label: "描述", width: 150, sortable: false },
+        { name: "_conditions", label: "IP范围", width: 200, sortable: false },
+        { name: "description", label: "描述", width: 300, sortable: false, widthFixed: true },
         { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
         { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true },],
         operation: {
@@ -70,7 +71,12 @@ export default {
       this.currentPageConfig = JSON.parse(JSON.stringify(config));
       credentialService.page(config).then(res => {
         if (res.status == 200) {
-          this.page = res.data.rows;
+          const rows = getArray(res.data.rows);
+          this.page = rows.map((row) => {
+            const conditions = getArray(row.conditions);
+            row._conditions = conditions.join("，");
+            return row;
+          });
           this.tableConfig.total = res.data.total;
         } else {
           // this.$message.error(res.message);
