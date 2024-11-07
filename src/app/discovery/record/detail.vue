@@ -19,7 +19,7 @@
                     </hite-col>
                     <hite-col :span="12">
                       <hite-form-item label="规则名称">
-                        <hite-link :border="true" @click="ruleVisible = true">{{ record.planName }}</hite-link>
+                        <hite-link :border="true" @click="discParamsDlCfg.visible = true">{{ record.planName }}</hite-link>
                       </hite-form-item>
                     </hite-col>
                   </hite-row>
