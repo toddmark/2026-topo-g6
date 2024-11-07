@@ -40,14 +40,15 @@ async function contextEvent(mainTopo, type, model) {
   switch (type) {
     case "real_time_alarm":
       // 实时告警
-      mainTopo.$toPage({
-        name: 'alarmHistoryPage',
-        params: {
-          resourceId: model.resourceId,
-          detectorId: -1,
-        },
-        query: { excludeAlarmType: 'storm', source: 'topo' },
-      });
+      // mainTopo.$toPage({
+      //   name: 'alarmHistoryPage',
+      //   params: {
+      //     resourceId: model.resourceId,
+      //     detectorId: -1,
+      //   },
+      //   query: { excludeAlarmType: 'storm', source: 'topo' },
+      // });
+      mainTopo.openCurrAlarmDialog(model.resourceId)
       break;
     case "indicator_detail":
       //性能详情

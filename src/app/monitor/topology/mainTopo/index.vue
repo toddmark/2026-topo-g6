@@ -164,6 +164,7 @@
     ></DownLinkDialog>
     <DeviceControlVue ref="deviceControl" />
     <ResourcePerformanceView ref="resourcePerformanceView"/>
+    <CurrAlarmDialog ref="currAlarmDialog"/>
 
     <!-- ↑ 右键菜单组件 ↑ -->
 
@@ -249,6 +250,7 @@ import GlobalConfigVue from "../childComps/GlobalConfig.vue";
 import LldpViewVue from "@/app/components/lldpView/index.vue";
 import errNotice from "@/app/home/components/err-notice/index.vue";
 import DeviceControlVue from "@/app/components/DeviceControl/index.vue";
+import CurrAlarmDialog from "../childComps/CurrAlarmDialog.vue";
 
 import PingVue from "@/app/components/protocols/ping/index.vue";
 import SnmpConnVue from "@/app/components/protocols/snmpConn/index.vue";
@@ -392,6 +394,7 @@ export default {
     LldpViewVue,
     IpLocation,
     ResourcePerformanceView,
+    CurrAlarmDialog,
     errNotice,
   },
   computed: {
@@ -2273,6 +2276,9 @@ export default {
     },
     openResourcePerformanceDialog(resourceClass, resourceId, type) {
       this.$refs.resourcePerformanceView.openDialog(resourceClass, resourceId, type)
+    },
+    openCurrAlarmDialog(resourceId) {
+      this.$refs.currAlarmDialog.openDialog(resourceId)
     }
   },
 

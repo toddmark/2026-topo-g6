@@ -1,0 +1,73 @@
+<template>
+  <div>
+    <hite-dialog title="当前告警" :visible.sync="ipTableVisible" width="1200px" @close="closeIpTableDialog">
+      <div class="dialog-wrapper">
+        <curr-alarm :params="params" :settingData="settingData" v-if="ipTableVisible"/>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="default" @click="closeIpTableDialog">关闭</hite-button>
+      </div>
+    </hite-dialog>
+  </div>
+</template>
+
+<script>
+import CurrAlarm from '@/app/home/dashboard/widget/alarm/chart.vue';
+
+import {
+  executeAnimation
+} from "@/app/monitor/topology/g6Assets/utils";
+export default {
+  name: "ResourcePerformanceView",
+  components: {
+    CurrAlarm
+  },
+
+  props: {
+  },
+
+  data() {
+    return {
+      resourceId: null,
+      params: {},
+      ipTableVisible: false,
+      settingData: {
+        frequency: -1
+      }
+    };
+  },
+  watch: {
+  },
+
+  created() {
+
+  },
+
+  methods: {
+    openDialog( resourceId) {
+      this.resourceId = resourceId
+      this.params = {
+        resourceId: this.resourceId,
+        alarmType: ['perf', 'trap', 'syslog', 'ip'],
+        alarmLevel: [1, 2, 3, 4, 5],
+        showRecentRecoverInterval: false
+      }
+      this.ipTableVisible = true
+    },
+    closeIpTableDialog() {
+      this.resourceId = null
+      this.ipTableVisible = false
+    },
+  },
+};
+</script>
+
+<style lang="scss" scoped>
+.dialog-wrapper {
+  padding: 10px 26px 10px 26px;
+  ::v-deep .chart-body {
+    position: relative;
+    min-height: 150px;
+  }
+}
+</style>
