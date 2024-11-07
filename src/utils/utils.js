@@ -1522,14 +1522,6 @@ function isPromise(p) {
   return p && p.$$state;
 }
 
-function encodeHtml(str) {
-  return $('<span/>').text(str).html();
-}
-
-function decodeHtml(str) {
-  return $('<span/>').html(str).text();
-}
-
 function hqlPartMatch(leftValue, op, rightValue) {
   leftValue = trim(leftValue);
   rightValue = trim(rightValue);
@@ -2005,8 +1997,6 @@ export  default {
   handleUrl,
   evalFunction,
   isPromise,
-  encodeHtml,
-  decodeHtml,
   hqlMatch,
   getCategoryPropertyValue,
   rootUrl,
