@@ -6,13 +6,13 @@ import { formatList } from "./util";
 
 export const queryCategory = async () => {
   const result = { res: null, categoryList: [] };
+  let sizeOfAll = 0;
 
   try {
     const res = await kbTypeService.getTree();
 
     if (res.status === 200) {
       const data = getArray(res.data);
-      let sizeOfAll = 0;
 
       result.categoryList = data
         // 过滤使用系统内置
@@ -31,33 +31,34 @@ export const queryCategory = async () => {
           return categoryList;
         }, [])
         .slice(0, 4);
-
-      const allKnowledgeLabel = "全部知识";
-      const { value: allKnowledgeValue, size: defaultSizeOfAll } =
-        getValueByLabel({
-          label: allKnowledgeLabel,
-        });
-
-      if (typeof defaultSizeOfAll === "number") {
-        sizeOfAll = defaultSizeOfAll;
-      } else if (sizeOfAll === 0) {
-        sizeOfAll = 25;
-      }
-
-      const allCategory = {
-        label: allKnowledgeLabel,
-        value: allKnowledgeValue,
-        list: [],
-        size: sizeOfAll,
-      };
-
-      result.categoryList.unshift(allCategory);
     }
 
     result.res = res;
   } catch (err) {
     console.error(err);
   }
+
+  const allKnowledgeLabel = "全部知识";
+  const { value: allKnowledgeValue, size: defaultSizeOfAll } = getValueByLabel({
+    label: allKnowledgeLabel,
+  });
+
+  if (typeof defaultSizeOfAll === "number") {
+    sizeOfAll = defaultSizeOfAll;
+  } else if (sizeOfAll === 0) {
+    sizeOfAll = 25;
+  }
+
+  const allCategory = {
+    label: allKnowledgeLabel,
+    value: allKnowledgeValue,
+    list: [],
+    size: sizeOfAll,
+  };
+
+  result.categoryList.unshift(allCategory);
+
+  sizeOfAll = null;
 
   return result;
 };

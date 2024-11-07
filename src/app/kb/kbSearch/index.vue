@@ -2,7 +2,11 @@
   <div class="kb-search">
     <div class="help-center-wrapper">
       <div class="title">知识查询</div>
-      <help-center @select-card="handleCardSelect" :ifShowLoading="false" />
+      <help-center
+        @select-card="handleCardSelect"
+        :ifShowLoading="false"
+        searchOnFirstTime
+      />
     </div>
   </div>
 </template>
