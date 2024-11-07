@@ -19,7 +19,7 @@
       <div class="rightsideBody" slot="rightside">
         <section class="right-flexible-wrapper">
           <div class="form-wrapper">
-            <hite-main-table ref="table" v-if="tableLoaded" v-model="tableConfig" :page="page" @load="loadPage" :meta="current">
+            <hite-main-table ref="table" v-if="tableLoaded" v-model="tableConfig" :page="page" @load="loadPage" :meta="current" :ignore="ignore">
               <template #headers>
                 <hite-button @click="openIpTableDialog">IP定位</hite-button>
                 <template v-if="$hasPermission('monitor:performance:enable')">

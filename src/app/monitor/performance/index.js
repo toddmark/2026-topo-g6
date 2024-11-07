@@ -66,12 +66,13 @@ export default {
         orderRank: ''
       },
       ipPage: [],
-      ipPageCopy: []
+      ipPageCopy: [],
+      ignore: 'macDevice,hubDevice,Subnet'
     }
   },
   methods: {
     refreshTree() {
-      resourceService.tree("Resource","device,Subnet").then(res => {
+      resourceService.tree("Resource",this.ignore).then(res => {
         if (res.status == 200) {
           if (res.data != null && res.data.length > 0) {
             this.paintTree(res.data);
@@ -126,7 +127,10 @@ export default {
       this.current = data.name;
     },
     loadPage(model) {
-      formDataService.page(this.formName, model, this.current).then(res => {
+      const newModel = JSON.parse(JSON.stringify(model));
+      const filter = [this.__newFilter({ column: "metaClass", comparison: "N_I", params: this.ignore })]
+      newModel.filters = this.__andFilters(model.filters, filter)
+      formDataService.page(this.formName, newModel, this.current).then(res => {
         if (res.status == 200) {
           this.page = res.data.rows;
           this.tableConfig.total = res.data.total;
