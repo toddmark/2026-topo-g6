@@ -32,7 +32,7 @@ const lldpNode = (options, unregister) => {
       draw(cfg, group) {
         let {
           id, width, height,
-          style, resourceId, metaClass, x, y,
+          style, x, y,
           config,  datas
         } = cfg;
         width = width || 80;
@@ -41,8 +41,9 @@ const lldpNode = (options, unregister) => {
         const mode = ref.graph?.getCurrentMode();
 
         let whichImg = '/static/images/topo/lldp-default-node.svg';
-        if(resourceId && metaClass) { // 有resourceId，则取metaClass对应的图片
-          const metaClassIcon = ref.__getMetaIcon(metaClass)
+        const nodeData =  datas[0]
+        if(nodeData.resourceId && nodeData.metaClass) { // 有resourceId，则取metaClass对应的图片
+          const metaClassIcon = ref.__getMetaIcon(nodeData.metaClass)
           if(metaClassIcon) {
             whichImg = `ops/api/v1/icon/download/${metaClassIcon}`
           }
@@ -79,68 +80,65 @@ const lldpNode = (options, unregister) => {
         if (zoom && zoom < 0.1) {
           return keyShape;
         }
-
-        if(datas && datas.length > 0) {
-          const d = datas[0]
-          let indexHeight = 0;
-          if(d.ip != null && d.ip !== '') {
-            indexHeight += 20;
-            group.addShape('text', {
-              attrs: {
-                // ...style,
-                x: width / 2,
-                y: Math.round(height + indexHeight - 8),
-                // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
-                textAlign: 'center',
-                textBaseline: 'middle',
-                text: d.ip,
-                fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
-                fill: style.text?.color || labelColor || '#263238',
-              },
-              draggable: true,
-              zIndex: 999,
-              name: 'lldp-text-shape',
-            });
-          }
-          if(d.mac != null && d.mac !== '') {
-            indexHeight += 20;
-            group.addShape('text', {
-              attrs: {
-                // ...style,
-                x: width / 2,
-                y: Math.round(height + indexHeight - 8),
-                // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
-                textAlign: 'center',
-                textBaseline: 'middle',
-                text: d.mac,
-                fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
-                fill: style.text?.color || labelColor || '#263238',
-              },
-              draggable: true,
-              zIndex: 999,
-              name: 'lldp-text-shape',
-            });
-          }
-          if(d.sysName != null && d.sysName !== '') {
-            indexHeight += 20;
-            group.addShape('text', {
-              attrs: {
-                // ...style,
-                x: width / 2,
-                y: Math.round(height + indexHeight - 8),
-                // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
-                textAlign: 'center',
-                textBaseline: 'middle',
-                text: d.sysName,
-                fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
-                fill: style.text?.color || labelColor || '#263238',
-              },
-              draggable: true,
-              zIndex: 999,
-              name: 'lldp-text-shape',
-            });
-          }
+        let indexHeight = 0;
+        if(nodeData.ip != null && nodeData.ip !== '') {
+          indexHeight += 20;
+          group.addShape('text', {
+            attrs: {
+              // ...style,
+              x: width / 2,
+              y: Math.round(height + indexHeight - 8),
+              // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
+              textAlign: 'center',
+              textBaseline: 'middle',
+              text: nodeData.ip,
+              fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
+              fill: style.text?.color || labelColor || '#263238',
+            },
+            draggable: true,
+            zIndex: 999,
+            name: 'lldp-text-shape',
+          });
         }
+        if(nodeData.mac != null && nodeData.mac !== '') {
+          indexHeight += 20;
+          group.addShape('text', {
+            attrs: {
+              // ...style,
+              x: width / 2,
+              y: Math.round(height + indexHeight - 8),
+              // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
+              textAlign: 'center',
+              textBaseline: 'middle',
+              text: nodeData.mac,
+              fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
+              fill: style.text?.color || labelColor || '#263238',
+            },
+            draggable: true,
+            zIndex: 999,
+            name: 'lldp-text-shape',
+          });
+        }
+        if(nodeData.sysName != null && nodeData.sysName !== '') {
+          indexHeight += 20;
+          group.addShape('text', {
+            attrs: {
+              // ...style,
+              x: width / 2,
+              y: Math.round(height + indexHeight - 8),
+              // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
+              textAlign: 'center',
+              textBaseline: 'middle',
+              text: nodeData.sysName,
+              fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
+              fill: style.text?.color || labelColor || '#263238',
+            },
+            draggable: true,
+            zIndex: 999,
+            name: 'lldp-text-shape',
+          });
+        }
+
 
         return keyShape;
       },
@@ -151,13 +149,6 @@ const lldpNode = (options, unregister) => {
        * @param  {G.Group} group 图形分组，节点中图形对象的容器
        */
       afterDraw(cfg, group) {
-        let {
-          id, width, height, img, sysName,
-          showLabel, showHalo, style, resourceId, x, y,
-          alarmCount, performanceValue, config, maxLevel
-        } = cfg;
-
-        const mode = ref.graph?.getCurrentMode();
       },
       /**
        * 更新节点，包含文本

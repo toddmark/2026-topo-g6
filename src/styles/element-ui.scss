@@ -1009,6 +1009,9 @@ button.el-picker-panel__icon-btn {
       height: 32px;
       line-height: 32px;
       vertical-align: middle;
+      &.is-disabled {
+        cursor: not-allowed;
+      }
 
       .el-radio__inner {
         background-color: var(--el-radio__inner-bg);

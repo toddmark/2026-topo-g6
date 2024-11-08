@@ -191,19 +191,19 @@
     {
       "name": "visitKeyAdd",
       "path": "visitKeyAdd",
-      "url": "monitor/moSetting/visitKey/visitKeyAdd.vue",
+      "url": "monitor/moSetting/visitKey/visitKeyInfo.vue",
       "title": "新增访问凭据"
     },
     {
       "name": "visitKeyEdit",
       "path": "visitKeyEdit/:name",
-      "url": "monitor/moSetting/visitKey/visitKeyEdit.vue",
+      "url": "monitor/moSetting/visitKey/visitKeyInfo.vue",
       "title": "编辑访问凭据"
     },
     {
       "name": "visitKeyDetail",
       "path": "visitKeyDetail/:name",
-      "url": "monitor/moSetting/visitKey/visitKeyDetail.vue",
+      "url": "monitor/moSetting/visitKey/visitKeyInfo.vue",
       "title": "访问凭据详情"
     }
   ],
@@ -391,19 +391,19 @@
     {
       "name": "discoveryPlanAdd",
       "path": "add",
-      "url": "discovery/plan/add.vue",
+      "url": "discovery/plan/detail.vue",
       "title": "新增发现规则"
     },
     {
       "name": "discoveryPlanEdit",
       "path": "edit/:id",
-      "url": "discovery/plan/edit.vue",
+      "url": "discovery/plan/detail.vue",
       "title": "编辑发现规则"
     },
     {
       "name": "discoveryPlanView",
       "path": "view/:id",
-      "url": "discovery/plan/view.vue",
+      "url": "discovery/plan/detail.vue",
       "title": "发现规则详情"
     }
   ],
