@@ -391,19 +391,19 @@
     {
       "name": "discoveryPlanAdd",
       "path": "add",
-      "url": "discovery/plan/add.vue",
+      "url": "discovery/plan/detail.vue",
       "title": "新增发现规则"
     },
     {
       "name": "discoveryPlanEdit",
       "path": "edit/:id",
-      "url": "discovery/plan/edit.vue",
+      "url": "discovery/plan/detail.vue",
       "title": "编辑发现规则"
     },
     {
       "name": "discoveryPlanView",
       "path": "view/:id",
-      "url": "discovery/plan/view.vue",
+      "url": "discovery/plan/detail.vue",
       "title": "发现规则详情"
     }
   ],
