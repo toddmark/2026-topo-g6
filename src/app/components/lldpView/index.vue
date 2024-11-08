@@ -186,58 +186,79 @@ export default {
       const { data: lldpData, status: lldpStatus, message: lldpMessage} = await getLLDPView(id)
       if (lldpStatus == 200) {
         if(lldpData) {
+          this.noDiscoveryTopoLines = lldpData.lines || []
           this.lldpNodeKeys = Object.keys(lldpData).filter(key => key !== 'lines')
           const nodeList = {}
+          const width = this.topoConfig.nodeSize || 50
+          const height = this.topoConfig.nodeSize || 50
           this.lldpNodeKeys && this.lldpNodeKeys.forEach(key => {
             const fromData = lldpData[key]
             if(fromData && fromData.length > 0) {
+              const topoNodeData = data.elements.find(ele => ele.resourceId == key)
+              const fromNodeId = topoNodeData.id
+              const fromNodeEdgePort = []
               fromData.forEach(item => {
-                const topoNode = data.elements.find(ele => ele.resourceId == key)
-                const fromNodeId = topoNode?.id
-                const toNodeId = getLldpNodeId(item.resourceId, key, item.chassisId, item.ifIndex)
-                if(fromNodeId && fromNodeId != null) {
-                  const width = this.topoConfig.nodeSize || 50
-                  const height = this.topoConfig.nodeSize || 50
-                  if(!nodeList[toNodeId]) {
-                    const node = { type: 'node', id: toNodeId,
-                      linkTopoNodeResourceId: [key],
-                      topoNodeInfo: {[key]: topoNode},
-                      ip: item.ip,
-                      datas: [item],
-                      isLLDPNode: true,
-                      width,
-                      height,
-                      config: {
-                        ...lldpNodeData,
-                        nodeType: "lldp-node",
-                        nodeLabelType: this.topoConfig.nodeLabelType
-                      },
-                      style: this.topoConfig.style
-                    }
-                    this.lldpTopoData.nodes.push(node)
-                    nodeList[toNodeId] = node
+                if(topoNodeData) {
+                  const findNodeData = data.elements.find(ele => ele.resourceId == item.resourceId)
+                  if(findNodeData) { // 如果这个lldp节点，在拓扑中也有，则不渲染这个lldp节点，以拓扑中的节点为准
+                    // const toNodeId = findNodeData.id
+                    // const edge = {...item, type: 'lldp-line', fromResourceId: key, toResourceId: item.resourceId, 
+                    //   isLLDPEdge: true,  
+                    //   fromId: fromNodeId,
+                    //   toId: toNodeId, 
+                    //   id: getLldpEdgeId(fromNodeId, toNodeId, item.ifIndex, item.chassisId), 
+                    //   config: {
+                    //     nodeType: "lldp-line",
+                    //     linkLabelType: this.topoConfig.linkLabelType
+                    //   },
+                    //   style: this.topoConfig.style
+                    // }
+                    // this.lldpTopoData.edges.push(edge)
                   } else {
-                    nodeList[toNodeId].linkTopoNodeResourceId.push(key)
-                    nodeList[toNodeId].topoNodeInfo[key] = topoNode
-                    nodeList[toNodeId].datas.push(item)
+                    const toNodeId = getLldpNodeId(item.resourceId, key, item.chassisId, item.ifIndex)
+                    if(!nodeList[toNodeId]) {
+                      const node = { type: 'node', id: toNodeId,
+                        linkTopoNodeResourceId: [key],
+                        topoNodeInfo: {[key]: topoNodeData},
+                        ip: item.ip,
+                        datas: [item],
+                        isLLDPNode: true,
+                        width,
+                        height,
+                        config: {
+                          ...lldpNodeData,
+                          nodeType: "lldp-node",
+                          nodeLabelType: this.topoConfig.nodeLabelType
+                        },
+                        style: this.topoConfig.style
+                      }
+                      this.lldpTopoData.nodes.push(node)
+                      nodeList[toNodeId] = node
+                    } else {
+                      nodeList[toNodeId].linkTopoNodeResourceId.push(key)
+                      nodeList[toNodeId].topoNodeInfo[key] = topoNodeData
+                      nodeList[toNodeId].datas.push(item)
+                    }
+                    if(!fromNodeEdgePort.includes(item.ifIndex)) {
+                      const edge = {...item, type: 'lldp-line', fromResourceId: key, toResourceId: item.resourceId, 
+                        isLLDPEdge: true,  
+                        fromId: fromNodeId,
+                        toId: toNodeId, 
+                        id: getLldpEdgeId(fromNodeId, toNodeId, item.ifIndex, item.chassisId), 
+                        config: {
+                          nodeType: "lldp-line",
+                          linkLabelType: this.topoConfig.linkLabelType
+                        },
+                        style: this.topoConfig.style
+                      }
+                      fromNodeEdgePort.push(item.resourceId + '#' + item.ifIndex)
+                      this.lldpTopoData.edges.push(edge)
+                    }
                   }
-                  const edge = {...item, type: 'lldp-line', fromResourceId: key, toResourceId: item.resourceId, 
-                    isLLDPEdge: true,  
-                    fromId: fromNodeId,
-                    toId: toNodeId, 
-                    id: getLldpEdgeId(fromNodeId, toNodeId, item.ifIndex, item.chassisId), 
-                    config: {
-                      nodeType: "lldp-line",
-                      linkLabelType: this.topoConfig.linkLabelType
-                    },
-                    style: this.topoConfig.style
-                  }
-                  this.lldpTopoData.edges.push(edge)
                 }
               })
             }
           })
-          this.noDiscoveryTopoLines = lldpData.lines || []
         }
       } else {
         this.lldpNodeKeys = []
@@ -863,12 +884,12 @@ export default {
         for(let key of this.lldpNodeKeys) {
           const currNodes = this.lldpTopoData.nodes.filter(node => node.linkTopoNodeResourceId[0] == key)
           if(currNodes && currNodes.length > 0) {
-            const topoNode = currNodes[0].topoNodeInfo[key]
-            const x = topoNode.x
-            const y = topoNode.y
+            const topoNodeData = currNodes[0].topoNodeInfo[key]
+            const x = topoNodeData.x
+            const y = topoNodeData.y
             const subgraphLayout = new G6.Layout['concentric']({
               type: "concentric",
-              focusNode: topoNode.id+"",
+              focusNode: topoNodeData.id+"",
               equidistant: true,
               linkDistance: 1,
               nodeStrength: 10000,
