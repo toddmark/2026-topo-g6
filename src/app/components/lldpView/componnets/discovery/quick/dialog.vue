@@ -44,7 +44,7 @@
                 </hite-col>
                 <hite-col :span="24">
                   <hite-form-item label="生效IP网段" prop="ipRanges">
-                    <hite-ip-range v-model="params.ipRanges" :multiple="true" disabled></hite-ip-range>
+                    <hite-ip-range v-model="params.ipRanges" :multiple="true" disabled :disabledHideClose="false"></hite-ip-range>
                   </hite-form-item>
                 </hite-col>
               </main>

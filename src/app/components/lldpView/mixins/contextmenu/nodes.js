@@ -15,32 +15,48 @@ function showContextMenu(menuList, model) {
 export const getNodes = (lldpTopo, item) => {
   const model = item.getModel()
   const ip = model.ip
-  if(!ip || !model.isLLDPNode) {
+  if(!ip) {
     return
   }
-  const selectedLLDPNodes = lldpTopo.graph.findAllByState("node", "selected").filter(item => {
+  const selectedNodes = lldpTopo.graph.findAllByState("node", "selected").filter(item => {
     const model = item.getModel();
-    return model.ip && model.isLLDPNode
+    return model.ip != null && model.ip !== ''
   });
   let result = [];
   let ips = []
-  if(selectedLLDPNodes && selectedLLDPNodes.length > 1) {
-    selectedLLDPNodes.forEach(lnode => {
+  if(selectedNodes && selectedNodes.length > 1) {
+    selectedNodes.forEach(lnode => {
       const lModel = lnode.getModel()
-      const linkTopoNodeResourceId = lModel.linkTopoNodeResourceId
-      const siblingNodes = lldpTopo.lldpTopoData.nodes.filter(node => node.linkTopoNodeResourceId.findIndex(resourceId => linkTopoNodeResourceId.includes(resourceId))>=0)
-      const siblingIps = siblingNodes.filter(sibling => sibling.ip != null && sibling.ip !== '').map(sibling => sibling.ip)
-      if(siblingIps && siblingIps.length > 0) {
-        ips.push(...siblingIps)
+      if(lModel.isLLDPNode) {
+        ips.push(lModel.ip)
+        for(const topoNode of Object.values(lModel.topoNodeInfo)) {
+          ips.push(topoNode.ip)
+        }
+      } else {
+        const linkTopoNodeResourceId = lModel.resourceId
+        const siblingNodes = lldpTopo.lldpTopoData.nodes.filter(node => node.isLLDPNode && node.linkTopoNodeResourceId.includes(linkTopoNodeResourceId+""))
+        const siblingIps = siblingNodes.filter(sibling => sibling.ip != null && sibling.ip !== '').map(sibling => sibling.ip)
+        if(siblingIps && siblingIps.length > 0) {
+          ips.push(lModel.ip)
+          ips.push(...siblingIps)
+        }
       }
     })
   } else {
-    const linkTopoNodeResourceId = model.linkTopoNodeResourceId
-    const siblingNodes = lldpTopo.lldpTopoData.nodes.filter(node => node.linkTopoNodeResourceId.findIndex(resourceId => linkTopoNodeResourceId.includes(resourceId))>=0)
-    ips =siblingNodes.filter(sibling => sibling.ip != null && sibling.ip !== '').map(sibling => sibling.ip)
-    if(!ips || ips.length === 0) {
-      return
+    if(model.isLLDPNode) {
+      ips.push(model.ip)
+    } else {
+      const linkTopoNodeResourceId = model.resourceId
+      const siblingNodes = lldpTopo.lldpTopoData.nodes.filter(node => node.isLLDPNode && node.linkTopoNodeResourceId.includes(linkTopoNodeResourceId+""))
+      const siblingIps = siblingNodes.filter(sibling => sibling.ip != null && sibling.ip !== '').map(sibling => sibling.ip)
+      if(siblingIps && siblingIps.length > 0) {
+        ips.push(model.ip)
+        ips.push(...siblingIps)
+      }
     }
+  }
+  if(!ips || ips.length === 0) {
+    return
   }
   ips = [...new Set(ips)]
   result.push({
