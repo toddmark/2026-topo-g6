@@ -2,7 +2,7 @@
   <div class="carousel-container">
     <firstVue :class="playIndex === 1 ? 'active' : 'unActive'" />
     <secondVue :class="playIndex === 2 ? 'active' : 'unActive'" />
-    <topoVue :class="playIndex === 3 ? 'active' : 'unActive'" />
+    <topoVue :topologyId="56" :class="playIndex === 3 ? 'active' : 'unActive'" />
     <topoVue :class="playIndex === 4 ? 'active' : 'unActive'" />
   </div>
 </template>
@@ -23,7 +23,7 @@ export default {
     return {
       timer: null,
       interval: 1,
-      playIndex: 2,
+      playIndex: 3,
     };
   },
 
@@ -38,7 +38,7 @@ export default {
     autoPlay() {
       this.timer = setInterval(() => {
         this.playIndex++;
-        if (this.playIndex > 2) {
+        if (this.playIndex > 3) {
           this.playIndex = 1;
         }
       }, this.interval * 1000);
@@ -54,16 +54,15 @@ export default {
 }
 .active {
   position: relative;
+  width: 100%;
   z-index: 1;
   opacity: 1;
   pointer-events: initial;
 }
 .unActive {
-  width: 0;
-  height: 0;
-  overflow: hidden;
-  position: relative;
-  z-index: -1;
+  position: absolute;
+  width: 100%;
+  z-index: -99;
   opacity: 0;
   pointer-events: none;
 }

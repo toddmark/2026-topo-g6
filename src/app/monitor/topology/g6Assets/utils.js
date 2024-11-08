@@ -849,7 +849,9 @@ const Grid = {
     if (templateDiv) {
       templateDiv.style.background = "";
     }
-    gridDiv.style.display = "none";
+    if (gridDiv) {
+      gridDiv.style.display = "none";
+    }
 
   }
 }
@@ -999,7 +1001,7 @@ const formatBytes = (bytes, decimals = 2) => {
 
 let lock = false
 const renderHull = (graph, nodesIds, combosId = []) => {
-  if(lock) {
+  if (lock) {
     return
   }
   lock = true

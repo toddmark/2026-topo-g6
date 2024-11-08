@@ -163,8 +163,8 @@
       @close="handleDownLinkDialogClose"
     ></DownLinkDialog>
     <DeviceControlVue ref="deviceControl" />
-    <ResourcePerformanceView ref="resourcePerformanceView"/>
-    <CurrAlarmDialog ref="currAlarmDialog"/>
+    <ResourcePerformanceView ref="resourcePerformanceView" />
+    <CurrAlarmDialog ref="currAlarmDialog" />
 
     <!-- ↑ 右键菜单组件 ↑ -->
 
@@ -280,7 +280,7 @@ import {
   formatEdgeLabel,
   isWholeNetTopo,
   renderHull,
-  executeAnimation
+  executeAnimation,
 } from "../g6Assets/utils";
 
 // mixins
@@ -452,11 +452,12 @@ export default {
       observerUtil: new ResizeObserverUtil(),
       currentHull: null,
       lldpViewVisible: false,
-      updateHullLock: false
+      updateHullLock: false,
     };
   },
 
   mounted() {
+    console.log("!!!");
     this.observerUtil.addResizeListener({
       dom: this.$refs.topoContainer,
       handler: () => this.changeSize(),
@@ -584,6 +585,7 @@ export default {
 
   methods: {
     initTopo() {
+
       this.$emit("isBusy", true);
 
       try {
@@ -768,7 +770,7 @@ export default {
           if (data.elements.length > 300) {
             data.elements = data.elements.map((item) => ({
               ...item,
-              type: item.type === 'node' ? "topo-node" : item.type,
+              type: item.type === "node" ? "topo-node" : item.type,
             }));
           }
           this.topoData.nodes = nodesToG6(data.elements, {
@@ -1813,7 +1815,9 @@ export default {
         } else {
           // !to origin
           const correctDOM = this.$refs.mountNode.firstChild;
-          correctDOM.style.removeProperty("background-image");
+          if (correctDOM) {
+            correctDOM.style.removeProperty("background-image");
+          }
           this.$refs.mountNode.removeAttribute("style");
         }
       } else {
@@ -1822,26 +1826,27 @@ export default {
         this.$refs.mountNode.style = "";
         const correctDOM = this.$refs.mountNode.firstChild;
         const correctDOMStyle = correctDOM.getAttribute("style");
+        if (correctDOM) {
+          if (backgroundSet.usePureColor) {
+            correctDOM.style.backgroundColor = backgroundSet.color;
+            correctDOM.style.removeProperty("background-image");
+            miniMapDom.style.backgroundColor = backgroundSet.color;
+          } else if (backgroundSet.bgImg) {
+            correctDOM.style.backgroundColor = "var(--basic-bg-color)";
+            correctDOM.style.backgroundImage = `url(ops/api/v1/icon/download/${backgroundSet.bgImg})`;
+            const styleString = correctDOM.getAttribute("style");
 
-        if (backgroundSet.usePureColor) {
-          correctDOM.style.backgroundColor = backgroundSet.color;
-          correctDOM.style.removeProperty("background-image");
-          miniMapDom.style.backgroundColor = backgroundSet.color;
-        } else if (backgroundSet.bgImg) {
-          correctDOM.style.backgroundColor = "var(--basic-bg-color)";
-          correctDOM.style.backgroundImage = `url(ops/api/v1/icon/download/${backgroundSet.bgImg})`;
-          const styleString = correctDOM.getAttribute("style");
+            correctDOM.style = styleString + backgroundSet.bgStyle;
 
-          correctDOM.style = styleString + backgroundSet.bgStyle;
+            // miniMapDom.style.backgroundImage = `url(ops/api/v1/icon/download/${backgroundSet.bgImg})`;
+            // const minimapStyle = miniMapDom.getAttribute("style");
+            // miniMapDom.style = minimapStyle + backgroundSet.bgStyle;
+          } else if (backgroundSet.bgImg === "") {
+            correctDOM.style.backgroundColor = "var(--basic-bg-color)";
+            correctDOM.style.removeProperty("background-image");
 
-          // miniMapDom.style.backgroundImage = `url(ops/api/v1/icon/download/${backgroundSet.bgImg})`;
-          // const minimapStyle = miniMapDom.getAttribute("style");
-          // miniMapDom.style = minimapStyle + backgroundSet.bgStyle;
-        } else if (backgroundSet.bgImg === "") {
-          correctDOM.style.backgroundColor = "var(--basic-bg-color)";
-          correctDOM.style.removeProperty("background-image");
-
-          miniMapDom.style.backgroundColor = "";
+            miniMapDom.style.backgroundColor = "";
+          }
         }
       }
     },
@@ -2026,10 +2031,10 @@ export default {
     socketGraphChange(val) {
       // console.log("🚀 ~ socketGraphChange ~ val:", val);
       if (val.storm_topology_change) {
-        if(this.updateHullLock) {
-          return
+        if (this.updateHullLock) {
+          return;
         }
-        this.updateHullLock = true
+        this.updateHullLock = true;
         const stormList = JSON.parse(
           val.storm_topology_change[0]
         ).alarmResourceIds;
@@ -2053,12 +2058,12 @@ export default {
             });
 
           this.currentHull = renderHull(this.graph, nodesIds, combosId);
-          this.updateHullLock = false
+          this.updateHullLock = false;
         } else {
           if (this.currentHull) {
             this.graph.removeHulls();
           }
-          this.updateHullLock = false
+          this.updateHullLock = false;
         }
       }
     },
@@ -2180,8 +2185,10 @@ export default {
         this.$nextTick(() => {
           graph.changeSize(container.clientWidth, container.clientHeight);
           const mountNode = document.getElementById("mountNode");
-          mountNode.style.width = container.clientWidth + "px";
-          mountNode.style.height = container.clientHeight + "px";
+          if (mountNode) {
+            mountNode.style.width = container.clientWidth + "px";
+            mountNode.style.height = container.clientHeight + "px";
+          }
         });
       }
     },
@@ -2264,7 +2271,7 @@ export default {
       return this.$store.getters.roles.includes("subnetTopology");
     },
     ipLocation(ipFilter) {
-      this.$refs.ipLocation.openIpTableDialog(ipFilter)
+      this.$refs.ipLocation.openIpTableDialog(ipFilter);
     },
     searchNode(data) {
       // const node = this.graph.find('node', node => node.getModel().resourceId === data.id)
@@ -2275,11 +2282,15 @@ export default {
       // executeAnimation(node, this.graph);
     },
     openResourcePerformanceDialog(resourceClass, resourceId, type) {
-      this.$refs.resourcePerformanceView.openDialog(resourceClass, resourceId, type)
+      this.$refs.resourcePerformanceView.openDialog(
+        resourceClass,
+        resourceId,
+        type
+      );
     },
     openCurrAlarmDialog(resourceId) {
-      this.$refs.currAlarmDialog.openDialog(resourceId)
-    }
+      this.$refs.currAlarmDialog.openDialog(resourceId);
+    },
   },
 
   watch: {

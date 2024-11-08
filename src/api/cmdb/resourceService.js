@@ -99,7 +99,7 @@ const updateStatus = (status, instances) => {
 
 const pageResource = (config, ignore) => {
   let model = JSON.parse(JSON.stringify(config));
-  let filters = [filterUtils.newFilter({column: "metaClass", comparison: "N_I", params: "Link,SubNet"})];
+  let filters = [filterUtils.newFilter({column: "metaClass", comparison: "N_I", params: "Link,Subnet"})];
   if (ignore != null && ignore.length > 0) {
     filters.push(filterUtils.newFilter({column: "id", comparison: "N_I", params: ignore}));
   }
