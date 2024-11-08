@@ -4,11 +4,12 @@ import menuService from '@/api/systemSetting/menu/menuService.js';
 import roleService from "@/api/systemSetting/role/roleService";
 import imgSetting from '@/app/components/imgSetting'
 import formSelect from '@/app/components/form/select'
+import { getCategoryTree } from "@/api/topology";
 import dashboardService from '@/api/home/dashboard/dashboardService.js';
 import { handleFilterData, levelOrderTraversal } from "@/utils/tree";
 
 export default {
-  name: 'menu',
+  name: 'hportalMenu',
   components: {
     imgSetting,
     formSelect
@@ -70,7 +71,32 @@ export default {
       selectDashBoard: null,
       selectRoles: [],
       authTableData: [],
-      carouselTabs: [{ index: 0, title: "第1页" }],
+      carouselTabs: [{ index: 0, title: "第1页", type: "page", url: "" }],
+      carouselTabsConfig: {
+        selectMode: false,
+        dragRow: true,
+        rowKey: 'name',
+        columns: [
+          { name: "type", label: "页面类型", width: 150, widthFixed: true, type: 'template', sortable: false },
+          { name: "title", label: "页面内容", width: 200, type: 'template', sortable: false },
+        ],
+
+        operation: {
+          actions: [
+            {
+              label: "删除",
+              icon: "delete",
+              act: this.deleteTab,
+            },
+          ]
+        },
+
+        sort: { column: 'updatedTime', order: 'desc' },
+
+      },
+      carouselOptions: [],
+      activeName: 0,
+      carouselTopoTree: [],
       getRowKeys(row) {
         return row["id"]
       },
@@ -294,8 +320,33 @@ export default {
       if (this.form.title == '') {
         this.form.title = this.form.name
       }
-      if (this.form.type === 'carousel' && !this.form.parameters.tabs) {
-        this.form.parameters.tabs = [{ index: 0, title: "第1页" }];
+      if (this.form.type === 'carousel') {
+        if (!this.form.parameters.tabs) {
+          this.form.parameters.tabs = this.carouselTabs;
+        } else {
+          this.carouselTabs = this.form.parameters.tabs;
+        }
+
+        this.carouselOptions = JSON.parse(JSON.stringify(this.treeData));
+
+        function recombineTree(data) {
+          for (let i = 0; i < data.length; i++) {
+            data[i] = {
+              children: data[i].children,
+              value: data[i].name + '~~' + data[i].url,
+              label: data[i].title,
+              disabled: data[i].type === 'carousel',
+            }
+            if (data[i].children && data[i].children.length === 0) {
+              delete data[i].children;
+            } else if (data[i].children && data[i].children.length > 0) {
+              recombineTree(data[i].children);
+            }
+          }
+        }
+
+        recombineTree(this.carouselOptions);
+        this.getCategoryTree();
 
       }
     },
@@ -607,11 +658,70 @@ export default {
       })
     },
     addTabs() {
-      const tabs = this.form.parameters.tabs;
+      const tabs = this.carouselTabs;
       let indexLength = tabs.length;
-      let temp = { index: indexLength, title: `第${++indexLength}页` };
-      tabs.push(temp);
+      let temp = { index: indexLength, title: `第${++indexLength}页`, type: 'page', };
       this.carouselTabs.push(temp);
-    }
+      this.form.parameters.tabs = this.carouselTabs;
+      this.unsave = true;
+    },
+
+    deleteTab() {
+
+    },
+
+    rankChange() {
+      console.log('???',);
+    },
+
+    selectChange() {
+      console.log('sss',);
+    },
+
+    hasSubnetAuth() {
+      return this.$store.getters.roles.includes("subnetTopology");
+    },
+
+    getCategoryTree() {
+      getCategoryTree().then((res) => {
+        if (res.data.length > 0) {
+          const resortTree = (branch, parentId) => {
+            branch.forEach((item, index) => {
+              if (item.children && item.children.length > 0) {
+                resortTree(item.children, item.id);
+              }
+              const { id, isLeaf } = item;
+              item.value = `${item.id}-${item.isLeaf}`;
+              // 相等或者不是拓扑图，均不可选择
+              item.disabled = !isLeaf && item.children.length === 0;
+            });
+          };
+
+          res.data.map((item, index) => {
+            if (item.name === "subnet") {
+              if (!this.hasSubnetAuth()) {
+                // 踢掉没有权限的
+                res.data.splice(index, 1);
+              }
+            }
+          });
+          resortTree(res.data, 0);
+
+          this.carouselTopoTree = res.data;
+
+          function recombineTree(data) {
+            for (let i = 0; i < data.length; i++) {
+              if (data[i].children && data[i].children.length === 0) {
+                delete data[i].children;
+              } else if (data[i].children && data[i].children.length > 0) {
+                recombineTree(data[i].children);
+              }
+            }
+          }
+
+          recombineTree(this.carouselTopoTree);
+        }
+      });
+    },
   },
 };
