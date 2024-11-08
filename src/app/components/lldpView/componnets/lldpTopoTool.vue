@@ -425,6 +425,7 @@ export default {
     border-bottom: 1px solid var(--leftside-body-border-color);
     text-align: center;
     line-height: 40px;
+    user-select: none;
   }
 
   .tools {
