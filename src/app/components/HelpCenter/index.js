@@ -78,6 +78,8 @@ export default {
       );
       const targetCategory = this.categoryList[targetCategoryIndex];
 
+      if (!targetCategory) return;
+
       if (word.length <= 1) {
         targetCategory.list = [];
         this.categoryList.splice(targetCategoryIndex, 1, { ...targetCategory });

@@ -132,7 +132,7 @@ export default {
       config: { ...originConfigInit, ...this.topoConfig },
       topoData: { edges: [], combos: [], nodes: [] },
       // lldpTopoData: { nodesObj: {}, edgesObj: {} },
-      lldpTopoData: {},
+      lldpTopoData: {nodes: [], edges: []},
       noDiscoveryTopoLines: [],
       mountNodeId: this.topologyId
         ? `mountNode-${this.topologyId}`
@@ -145,7 +145,8 @@ export default {
       topoToolLoading: false,
       isHover: false,
       timer: null,
-      resizeObserver:null
+      resizeObserver:null,
+      lldpNodeKeys: []
     };
   },
   created() {
@@ -180,55 +181,58 @@ export default {
         }
         line.config.linkLabelType = this.topoConfig.linkLabelType
       })
-      // this.lldpTopoData = { nodesObj: {}, edgesObj: {} }
-      this.lldpTopoData = {}
+      this.lldpTopoData = {nodes: [], edges: []}
       this.noDiscoveryTopoLines = []
       const { data: lldpData, status: lldpStatus, message: lldpMessage} = await getLLDPView(id)
       if (lldpStatus == 200) {
         if(lldpData) {
-          const lldpNodeKeys = Object.keys(lldpData).filter(key => key !== 'lines')
-          lldpNodeKeys && lldpNodeKeys.forEach(key => {
+          this.lldpNodeKeys = Object.keys(lldpData).filter(key => key !== 'lines')
+          const nodeList = {}
+          this.lldpNodeKeys && this.lldpNodeKeys.forEach(key => {
             const fromData = lldpData[key]
             if(fromData && fromData.length > 0) {
               fromData.forEach(item => {
                 const topoNode = data.elements.find(ele => ele.resourceId == key)
                 const fromNodeId = topoNode?.id
-                const toNodeId = getLldpNodeId(key, item.chassisId, item.ifIndex)
+                const toNodeId = getLldpNodeId(item.resourceId, key, item.chassisId, item.ifIndex)
                 if(fromNodeId && fromNodeId != null) {
                   const width = this.topoConfig.nodeSize || 50
                   const height = this.topoConfig.nodeSize || 50
-                  const node = {...item, type: 'node', id: toNodeId,
-                    linkTopoNodeResourceId: key,
-                    isLLDPNode: true,
-                    width,
-                    height,
-                    config: {
-                      ...lldpNodeData,
-                      nodeType: "lldp-node",
-                      nodeLabelType: this.topoConfig.nodeLabelType
-                    },
-                    style: this.topoConfig.style
+                  if(!nodeList[toNodeId]) {
+                    const node = { type: 'node', id: toNodeId,
+                      linkTopoNodeResourceId: [key],
+                      topoNodeInfo: {[key]: topoNode},
+                      ip: item.ip,
+                      datas: [item],
+                      isLLDPNode: true,
+                      width,
+                      height,
+                      config: {
+                        ...lldpNodeData,
+                        nodeType: "lldp-node",
+                        nodeLabelType: this.topoConfig.nodeLabelType
+                      },
+                      style: this.topoConfig.style
+                    }
+                    this.lldpTopoData.nodes.push(node)
+                    nodeList[toNodeId] = node
+                  } else {
+                    nodeList[toNodeId].linkTopoNodeResourceId.push(key)
+                    nodeList[toNodeId].topoNodeInfo[key] = topoNode
+                    nodeList[toNodeId].datas.push(item)
                   }
                   const edge = {...item, type: 'lldp-line', fromResourceId: key, toResourceId: item.resourceId, 
                     isLLDPEdge: true,  
                     fromId: fromNodeId,
                     toId: toNodeId, 
-                    id: getLldpEdgeId(fromNodeId, toNodeId), 
+                    id: getLldpEdgeId(fromNodeId, toNodeId, item.ifIndex, item.chassisId), 
                     config: {
                       nodeType: "lldp-line",
                       linkLabelType: this.topoConfig.linkLabelType
                     },
                     style: this.topoConfig.style
                   }
-                  if(!this.lldpTopoData[key]) {
-                    this.lldpTopoData[key] = {
-                      topoNodeInfo: topoNode,
-                      nodes: [],
-                      edges: []
-                    }
-                  }
-                  this.lldpTopoData[key].nodes.push(node)
-                  this.lldpTopoData[key].edges.push(edge)
+                  this.lldpTopoData.edges.push(edge)
                 }
               })
             }
@@ -236,6 +240,7 @@ export default {
           this.noDiscoveryTopoLines = lldpData.lines || []
         }
       } else {
+        this.lldpNodeKeys = []
         this.$errorTip(lldpMessage)
       }
 
@@ -337,7 +342,8 @@ export default {
               }
             }
             if(element.resourceId != null) {
-              element.config.lldpNodeNum = this.lldpTopoData[element.resourceId]?.nodes.length || 0
+              // element.config.lldpNodeNum = this.lldpTopoData[element.resourceId]?.nodes.length || 0
+              element.config.lldpNodeNum = this.lldpTopoData.nodes.filter(node => node.linkTopoNodeResourceId.includes(element.resourceId + ''))?.length || 0
             }
           });
         })
@@ -347,14 +353,20 @@ export default {
           });
           let lldpEdges = null
           let lldpNodes = null
-          if(this.lldpTopoData && Object.keys(this.lldpTopoData).length > 0) {
-            lldpEdges = []
-            lldpNodes = []
-            for(let key of Object.keys(this.lldpTopoData)) {
-              lldpEdges.push(...this.lldpTopoData[key].edges)
-              lldpNodes.push(...this.lldpTopoData[key].nodes)
-            }
+          if(this.lldpTopoData.nodes && this.lldpTopoData.nodes.length > 0) {
+            lldpNodes = [...this.lldpTopoData.nodes]
           }
+          if(this.lldpTopoData.edges && this.lldpTopoData.edges.length > 0) {
+            lldpEdges = [...this.lldpTopoData.edges]
+          }
+          // if(this.lldpTopoData && Object.keys(this.lldpTopoData).length > 0) {
+          //   lldpEdges = []
+          //   lldpNodes = []
+          //   for(let key of Object.keys(this.lldpTopoData)) {
+          //     lldpEdges.push(...this.lldpTopoData[key].edges)
+          //     lldpNodes.push(...this.lldpTopoData[key].nodes)
+          //   }
+          // }
           if(lldpEdges) {
             this.topoData.edges.push(...lldpEdgesToG6(lldpEdges, this.config, this.graph, {
               AlarmLevel: this.__getTopoAlarmLevel(),
@@ -730,27 +742,28 @@ export default {
       }
       this.$emit("isBusy", false);
 
-      alarmService.getTopologyAlarm().then((res) => {
-        const combosId = [];
-        const resourceIds = res.data;
-        const nodesIds = this.graph
-          .getNodes()
-          .filter((item) => {
-            const model = item.getModel();
-            if (resourceIds.includes(model.resourceId)) {
-              return true;
-            }
-          })
-          .map((item) => {
-            const model = item.getModel();
-            if (model.parentId > 0) {
-              combosId.push(model.parentId);
-            }
-            return model.id;
-          });
+      // 风暴hull不要了
+      // alarmService.getTopologyAlarm().then((res) => {
+      //   const combosId = [];
+      //   const resourceIds = res.data;
+      //   const nodesIds = this.graph
+      //     .getNodes()
+      //     .filter((item) => {
+      //       const model = item.getModel();
+      //       if (resourceIds.includes(model.resourceId)) {
+      //         return true;
+      //       }
+      //     })
+      //     .map((item) => {
+      //       const model = item.getModel();
+      //       if (model.parentId > 0) {
+      //         combosId.push(model.parentId);
+      //       }
+      //       return model.id;
+      //     });
 
-        this.currentHull = renderHull(this.graph, nodesIds, combosId);
-      });
+      //   this.currentHull = renderHull(this.graph, nodesIds, combosId);
+      // });
 
       //! this is a stupid code, but can't find a better solution.
       setTimeout(() => {
@@ -804,45 +817,130 @@ export default {
       })
     },
     lldpNodeLayout() {
-      if(this.lldpTopoData && Object.keys(this.lldpTopoData).length > 0) {
-        for(let key of Object.keys(this.lldpTopoData)) {
-          const lldpItemData = this.lldpTopoData[key]
-          const x = lldpItemData.topoNodeInfo.x
-          const y = lldpItemData.topoNodeInfo.y
-          const subgraphLayout = new G6.Layout['concentric']({
-            type: "concentric",
-            focusNode: lldpItemData.topoNodeInfo.id+"",
-            equidistant: true,
-            linkDistance: 1,
-            nodeStrength: 10000,
-            factor: 5,
-            gravity: 200,
-            radius: null,
-            center: [x, y],
-            nodeSize: 200,
-            preventOverlap: true,     // 可选，必须配合 nodeSize
-            nodeSpacing: 20,
-            sortStrength: 1000,
-            strictRadial: false,       // 可选
-            workerEnabled: true,
-            clustering: true,
-            nodeClusterBy: "linkTopoNodeResourceId",
-            clusterNodeStrength: 2000
-          });
-          const layoutNodes = this.graph.findAll('node', (node) => {
-            return node.getModel().linkTopoNodeResourceId == key || node.getModel().resourceId == key
-          });
-          const layoutEdges = this.graph.findAll('edge', (edge) => {
-            return edge.getModel().fromResourceId == key && edge.getModel().isLLDPEdge
-          });
-          // 初始化布局，灌入子图数据
-          subgraphLayout.init({
-            nodes: layoutNodes.map(item => item.getModel()),
-            edges: layoutEdges.map(item => item.getModel()),
-          });
-          // 执行布局
-          subgraphLayout.execute();
+      // if(this.lldpTopoData && Object.keys(this.lldpTopoData).length > 0) {
+      //   for(let key of Object.keys(this.lldpTopoData)) {
+      //     const lldpItemData = this.lldpTopoData[key]
+      //     const x = lldpItemData.topoNodeInfo.x
+      //     const y = lldpItemData.topoNodeInfo.y
+      //     const subgraphLayout = new G6.Layout['concentric']({
+      //       type: "concentric",
+      //       focusNode: lldpItemData.topoNodeInfo.id+"",
+      //       equidistant: true,
+      //       linkDistance: 1,
+      //       nodeStrength: 10000,
+      //       factor: 5,
+      //       gravity: 200,
+      //       radius: null,
+      //       center: [x, y],
+      //       nodeSize: 200,
+      //       preventOverlap: true,     // 可选，必须配合 nodeSize
+      //       nodeSpacing: 20,
+      //       sortStrength: 1000,
+      //       strictRadial: false,       // 可选
+      //       workerEnabled: true,
+      //       clustering: true,
+      //       nodeClusterBy: "linkTopoNodeResourceId",
+      //       clusterNodeStrength: 2000
+      //     });
+      //     const layoutNodes = this.graph.findAll('node', (node) => {
+      //       return node.getModel().linkTopoNodeResourceId == key || node.getModel().resourceId == key
+      //     });
+      //     const layoutEdges = this.graph.findAll('edge', (edge) => {
+      //       return edge.getModel().fromResourceId == key && edge.getModel().isLLDPEdge
+      //     });
+      //     // 初始化布局，灌入子图数据
+      //     subgraphLayout.init({
+      //       nodes: layoutNodes.map(item => item.getModel()),
+      //       edges: layoutEdges.map(item => item.getModel()),
+      //     });
+      //     // 执行布局
+      //     subgraphLayout.execute();
+      //   }
+      //   // 图实例根据数据更新节点位置
+      //   this.graph.positionsAnimate();
+      // }
+      if(this.lldpNodeKeys && this.lldpNodeKeys.length > 0 && this.lldpTopoData && this.lldpTopoData.nodes.length > 0) {
+        for(let key of this.lldpNodeKeys) {
+          const currNodes = this.lldpTopoData.nodes.filter(node => node.linkTopoNodeResourceId[0] == key)
+          if(currNodes && currNodes.length > 0) {
+            const topoNode = currNodes[0].topoNodeInfo[key]
+            const x = topoNode.x
+            const y = topoNode.y
+            const subgraphLayout = new G6.Layout['concentric']({
+              type: "concentric",
+              focusNode: topoNode.id+"",
+              equidistant: true,
+              linkDistance: 1,
+              nodeStrength: 10000,
+              factor: 5,
+              gravity: 200,
+              radius: null,
+              center: [x, y],
+              nodeSize: 200,
+              preventOverlap: true,     // 可选，必须配合 nodeSize
+              nodeSpacing: 20,
+              sortStrength: 1000,
+              strictRadial: false,       // 可选
+              workerEnabled: true,
+              clustering: true,
+              nodeClusterBy: "linkTopoNodeResourceId",
+              clusterNodeStrength: 2000
+            });
+            const layoutNodes = this.graph.findAll('node', (node) => {
+              return (node.getModel().isLLDPNode && node.getModel().linkTopoNodeResourceId.includes(key)) || node.getModel().resourceId == key
+            });
+            const layoutEdges = this.graph.findAll('edge', (edge) => {
+              return edge.getModel().isLLDPEdge && edge.getModel().fromResourceId == key
+            });
+            // 初始化布局，灌入子图数据
+            subgraphLayout.init({
+              nodes: layoutNodes.map(item => item.getModel()),
+              edges: layoutEdges.map(item => item.getModel()),
+            });
+            // 执行布局
+            subgraphLayout.execute();
+          }
         }
+        // this.lldpTopoData.nodes.forEach(node => {
+        //   const topoNodeInfoKeys = Object.keys(node.topoNodeInfo)
+        //   // 如果一个lldp节点出现在多个拓扑图节点上，则布局在第一个拓扑图节点上
+        //   const topoNode = node.topoNodeInfo[topoNodeInfoKeys[0]]
+        //   const x = topoNode.x
+        //   const y = topoNode.y
+        //   const subgraphLayout = new G6.Layout['concentric']({
+        //     type: "concentric",
+        //     focusNode: topoNode.id+"",
+        //     equidistant: true,
+        //     linkDistance: 1,
+        //     nodeStrength: 10000,
+        //     factor: 5,
+        //     gravity: 200,
+        //     radius: null,
+        //     center: [x, y],
+        //     nodeSize: 200,
+        //     preventOverlap: true,     // 可选，必须配合 nodeSize
+        //     nodeSpacing: 20,
+        //     sortStrength: 1000,
+        //     strictRadial: false,       // 可选
+        //     workerEnabled: true,
+        //     clustering: true,
+        //     nodeClusterBy: "linkTopoNodeResourceId",
+        //     clusterNodeStrength: 2000
+        //   });
+        //   const layoutNodes = this.graph.findAll('node', (node) => {
+        //     return node.getModel().linkTopoNodeResourceId == key || node.getModel().resourceId == key
+        //   });
+        //   const layoutEdges = this.graph.findAll('edge', (edge) => {
+        //     return edge.getModel().fromResourceId == key && edge.getModel().isLLDPEdge
+        //   });
+        //   // 初始化布局，灌入子图数据
+        //   subgraphLayout.init({
+        //     nodes: layoutNodes.map(item => item.getModel()),
+        //     edges: layoutEdges.map(item => item.getModel()),
+        //   });
+        //   // 执行布局
+        //   subgraphLayout.execute();
+        // })
         // 图实例根据数据更新节点位置
         this.graph.positionsAnimate();
       }

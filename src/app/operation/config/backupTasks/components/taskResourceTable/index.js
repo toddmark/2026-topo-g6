@@ -5,7 +5,11 @@ import formDataService from "@/api/form/formDataService.js";
 import MonacoEditor from "@/app/components/monaco/monacoEditor/index.vue";
 import { getObject, getArray, timeoutPromise } from "@/utils/index";
 import RequestQueue from "@/utils/requestQueue";
-import { getResourceDialog, getConfigFileDialog } from "./utils/config";
+import {
+  getResourceDialog,
+  getConfigFileDialog,
+  getTaskResourceTableCfg,
+} from "./utils/config";
 import {
   getColumnsInfo,
   topoPeekAndGetCredential,
@@ -24,7 +28,7 @@ export default {
       type: Array,
       default: () => [],
     },
-    showSelection: {
+    ifShowSelection: {
       type: Boolean,
       default: true,
     },
@@ -75,6 +79,10 @@ export default {
       requestQueueIns: new RequestQueue({ concurrency: 1 }),
       testing: false,
       resourceDialogCfmLoading: false,
+      taskResourceTableCfg: getTaskResourceTableCfg({
+        vm: this,
+        ifShowSelection: this.ifShowSelection,
+      }),
     };
   },
   watch: {
@@ -166,7 +174,7 @@ export default {
     handleCheckAllChange(data) {
       const {
         scope: {
-          column: { property },
+          column: { name: property },
         },
         value,
       } = data;
@@ -185,7 +193,7 @@ export default {
     handleCheckChange(data) {
       const { scope, value } = data;
       const {
-        column: { property },
+        column: { name: property },
         row,
       } = scope;
 

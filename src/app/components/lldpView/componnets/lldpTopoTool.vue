@@ -6,10 +6,7 @@
     >
       <!-- 自动发现 -->
       <el-tooltip
-        v-if="
-          isWholeNetTopo(toolConfig.name) &&
-          $store.getters.roles.includes('administrator')
-        "
+        v-if="$store.getters.roles.includes('administrator')"
         content="自动发现"
         placement="bottom"
       >

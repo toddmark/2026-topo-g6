@@ -28,7 +28,7 @@ export const getNodes = (lldpTopo, item) => {
     selectedLLDPNodes.forEach(lnode => {
       const lModel = lnode.getModel()
       const linkTopoNodeResourceId = lModel.linkTopoNodeResourceId
-      const siblingNodes = lldpTopo.lldpTopoData[linkTopoNodeResourceId].nodes
+      const siblingNodes = lldpTopo.lldpTopoData.nodes.filter(node => node.linkTopoNodeResourceId.findIndex(resourceId => linkTopoNodeResourceId.includes(resourceId))>=0)
       const siblingIps = siblingNodes.filter(sibling => sibling.ip != null && sibling.ip !== '').map(sibling => sibling.ip)
       if(siblingIps && siblingIps.length > 0) {
         ips.push(...siblingIps)
@@ -36,7 +36,7 @@ export const getNodes = (lldpTopo, item) => {
     })
   } else {
     const linkTopoNodeResourceId = model.linkTopoNodeResourceId
-    const siblingNodes = lldpTopo.lldpTopoData[linkTopoNodeResourceId].nodes
+    const siblingNodes = lldpTopo.lldpTopoData.nodes.filter(node => node.linkTopoNodeResourceId.findIndex(resourceId => linkTopoNodeResourceId.includes(resourceId))>=0)
     ips =siblingNodes.filter(sibling => sibling.ip != null && sibling.ip !== '').map(sibling => sibling.ip)
     if(!ips || ips.length === 0) {
       return

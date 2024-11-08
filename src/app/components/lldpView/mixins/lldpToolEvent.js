@@ -23,10 +23,17 @@ export default {
 
         case "find":
           const ips = []
-          if(this.lldpTopoData && Object.keys(this.lldpTopoData).length > 0) {
-            for(let key of Object.keys(this.lldpTopoData)) {
-              ips.push(...this.lldpTopoData[key].nodes.filter(node => node.ip != null && node.ip !== '').map(node => node.ip))
-            }
+          // if(this.lldpTopoData && Object.keys(this.lldpTopoData).length > 0) {
+          //   for(let key of Object.keys(this.lldpTopoData)) {
+          //     ips.push(...this.lldpTopoData[key].nodes.filter(node => node.ip != null && node.ip !== '').map(node => node.ip))
+          //   }
+          // }
+          if(this.lldpTopoData.nodes && this.lldpTopoData.nodes.length > 0) {
+            this.lldpTopoData.nodes.forEach(node => {
+              if(node.ip != null && node.ip !== '') {
+                ips.push(node.ip)
+              }
+            })
           }
           lldpTopoToolVue.discovery.plan.ipRanges = ips
           lldpTopoToolVue.discoveryKey = this.randomName(12)

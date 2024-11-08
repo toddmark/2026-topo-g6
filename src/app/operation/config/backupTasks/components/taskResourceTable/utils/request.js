@@ -69,6 +69,7 @@ const getResourceColumns = (params = {}) => {
         {}
       );
       vm.resourceDialog.config.selectMode = "multi";
+      vm.resourceDialog.config.height = 600;
     } else {
       throw new Error("加载表单失败");
     }

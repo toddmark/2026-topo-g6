@@ -36,7 +36,8 @@ export const getNodes = (mainTopo, item) => {
             switch (item.id) {
               case 1:
                 // 实时告警
-                toDetail.call(mainTopo, model.resourceId, null, 1)
+                // toDetail.call(mainTopo, model.resourceId, null, 1)
+                mainTopo.openCurrAlarmDialog(model.resourceId)
                 break;
               case 2:
                 // toDetail.call(mainTopo, model.resourceId, model.resourceClass, 2)

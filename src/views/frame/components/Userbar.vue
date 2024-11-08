@@ -5,7 +5,7 @@
       <div
         v-if="$$hiteConfig.global.config.helpCenter"
         class="search-wrapper"
-        @click="openHelpCenterDialog"
+        @click="searchKb"
       >
         <i class="iconfont">&#xe683;</i>
       </div></el-tooltip
@@ -349,6 +349,10 @@ export default {
       clearKeywordInUserbar: 'app/clearKeywordInUserbar',
       setSearchOnFirstTime: 'app/setSearchOnFirstTime',
     }),
+    searchKb() {
+      this.openHelpCenterDialog();
+      this.setSearchOnFirstTime(true);
+    },
     async openUserInfoDialog() {
       this.dialogUserInfoVisible = true;
       this.dialogUserInfoLoading = true;

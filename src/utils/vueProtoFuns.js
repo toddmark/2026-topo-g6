@@ -1017,9 +1017,9 @@ export default {
       var a = document.createElement("a");
       a.download = fullName;
       a.href = e.target.result;
-      $("body").append(a); // 修复firefox中无法触发click
+      document.body.appendChild(a); // 修复firefox中无法触发click
       a.click();
-      $(a).remove()
+      document.body.removeChild(a)
     }
   },
 

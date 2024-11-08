@@ -1,4 +1,5 @@
 import { getArray } from "@/utils/index";
+import { getTableConfig } from "./utils/config";
 
 export default {
   name: "ResourceTable",
@@ -10,6 +11,7 @@ export default {
   },
   data() {
     return {
+      tableConfig: getTableConfig(),
       checkAll: {
         compareWithBaseline: false,
         compareWithLast: false,
@@ -47,7 +49,7 @@ export default {
     handleCheckAllChange(data) {
       const {
         scope: {
-          column: { property },
+          column: { name: property },
         },
         value,
       } = data;
@@ -61,7 +63,7 @@ export default {
     handleCheckChange(data) {
       const { scope, value } = data;
       const {
-        column: { property },
+        column: { name: property },
         row,
       } = scope;
 

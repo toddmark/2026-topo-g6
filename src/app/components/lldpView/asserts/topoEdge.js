@@ -404,14 +404,6 @@ const TopoEdge = (options, unregister) => {
     let { config, labelCfg, showLabel, stpStatus, workingState,
       style } = cfg;
 
-    /* 链路颜色逻辑处理
-      1 workingState 链路通断
-      2 stpStatus 阻塞状态
-      3 用户自定义状态
-      优先级 为 1 > 2 > 3
-    */
-    path.attrs.fill = "#9A9A9A";
-
     const middlePoint = shape.getPoint(0.5);
 
     group.addShape('circle', {
@@ -436,8 +428,9 @@ const TopoEdge = (options, unregister) => {
       },
       name: "block-line-shape"
     })
-    const totalLength = shape.getTotalLength();
-    if (cfg.fromPortName || cfg.portDesc) {
+    let showPort = config.linkLabelType?.includes("port") || false;
+    if ((cfg.fromPortName || cfg.portDesc) && showPort) {
+      const totalLength = shape.getTotalLength();
       const fromPortName = cfg.fromPortName
       const toPortName = cfg.portDesc
 
@@ -456,9 +449,8 @@ const TopoEdge = (options, unregister) => {
       }
 
       const fromPoint = shape.getPoint(pointValue);
-      let showPort = config.linkLabelType?.includes("port") || false;
 
-      if ((fromPortName) && showPort) {
+      if (fromPortName) {
 
         const fromPortText = group.addShape('text', {
           zIndex: 99,
@@ -490,7 +482,7 @@ const TopoEdge = (options, unregister) => {
         })
       }
 
-      if ((toPortName) && showPort) {
+      if (toPortName) {
 
         const toPoint = shape.getPoint(1 - pointValue);
 
@@ -583,6 +575,13 @@ const TopoEdge = (options, unregister) => {
   G6.registerEdge('lldp-topo-quadratic', {
     labelAutoRotate: true,
     afterDraw,
+    setState,
+    update: undefined,
+  }, 'quadratic',);
+
+  G6.registerEdge('lldp-quadratic', {
+    labelAutoRotate: true,
+    afterDraw: lldpAfterDraw,
     setState,
     update: undefined,
   }, 'quadratic',);

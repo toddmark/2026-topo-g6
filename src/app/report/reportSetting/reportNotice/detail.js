@@ -1,3 +1,4 @@
+import { debounce } from "lodash";
 import noticeMethodService from "@/api/monitor/noticeMethodService";
 import accountService from "@/api/systemSetting/account/accountService";
 import accountGroupService from "@/api/systemSetting/accountGroup/accountGroupService";
@@ -45,6 +46,18 @@ export default {
       return (
         this.ifDetailMode && (this.ifSystemFlag || this.form.enable == false)
       );
+    },
+  },
+  watch: {
+    "form.label": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
     },
   },
   created() {
