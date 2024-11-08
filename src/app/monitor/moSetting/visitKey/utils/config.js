@@ -4,7 +4,7 @@ export const protocol2Name = {
   winrm: "winrm",
   wmic: "wmic",
   onvif: "onvif",
-  opcua:"opcua",
+  opcua: "opcua",
   telnet: "telnet",
   mongodb: "mongodb",
   http: "http",
@@ -41,13 +41,36 @@ export const opcuaSecurityPolicies = [
 ];
 
 export const opcuaMessageSecurityModes = [
-  {value: 1, label: "无"},
-  {value: 2, label: "仅签名"},
-  {value: 3, label: "签名且加密"},
+  { value: 1, label: "无" },
+  { value: 2, label: "仅签名" },
+  { value: 3, label: "签名且加密" },
 ];
 
-export const hasUsernameProtocols = ['ssh', 'jdbc', 'wmi', 'onvif', 'winrm', 'wmic', 'telnet', 'mongodb', 'http', 'jedis', 'jmx', 'mqtt'];
-export const requireUsernameProtocols = ['ssh', 'jdbc', 'wmi', 'onvif', 'winrm', 'wmic', 'telnet', 'mongodb', 'mqtt'];
+export const hasUsernameProtocols = [
+  "ssh",
+  "jdbc",
+  "wmi",
+  "onvif",
+  "winrm",
+  "wmic",
+  "telnet",
+  "mongodb",
+  "http",
+  "jedis",
+  "jmx",
+  "mqtt",
+];
+export const requireUsernameProtocols = [
+  "ssh",
+  "jdbc",
+  "wmi",
+  "onvif",
+  "winrm",
+  "wmic",
+  "telnet",
+  "mongodb",
+  "mqtt",
+];
 
 export const isUsernameRequired = ({ form }) => {
   const ifInRequire = requireUsernameProtocols.includes(form.protocol);
@@ -59,6 +82,50 @@ export const isUsernameRequired = ({ form }) => {
   return ifInRequire || ifSnmp3 || ifOpcua2;
 };
 
-export const hasPasswordProtocols = ['ssh', 'jdbc', 'wmi', 'onvif', 'winrm', 'wmic', 'telnet', 'mongodb', 'http', 'jedis', 'jmx', 'mqtt'];
-export const requirePortProtocols = ['ssh', 'snmp', 'jdbc', 'opcua', 'telnet', 'mongodb', 'http', 'jedis', 'jmx', 'mqtt'];
-export const hasEnablePasswordProtocols = ['ssh', 'telnet'];
+export const hasPasswordProtocols = [
+  "ssh",
+  "jdbc",
+  "wmi",
+  "onvif",
+  "winrm",
+  "wmic",
+  "telnet",
+  "mongodb",
+  "http",
+  "jedis",
+  "jmx",
+  "mqtt",
+];
+export const requirePortProtocols = [
+  "ssh",
+  "snmp",
+  "jdbc",
+  "opcua",
+  "telnet",
+  "mongodb",
+  "http",
+  "jedis",
+  "jmx",
+  "mqtt",
+];
+export const hasEnablePasswordProtocols = ["ssh", "telnet"];
+
+export const getDefaultForm = () => {
+  return {
+    conditions: [],
+    description: "",
+    flag: "1",
+    name: "",
+    parameters: {},
+    protocol: "",
+    resourceClass: "Resource",
+  };
+};
+
+export const ADD = "ADD";
+export const EDIT = "EDIT";
+export const DETAIL = "DETAIL";
+
+export const protocol2Root = {
+  jdbc: "database",
+};
