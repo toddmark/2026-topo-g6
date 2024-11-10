@@ -1,5 +1,14 @@
 <template>
   <div class="container" ref="containerWrapper" v-if="topologyId">
+    <div class="header">
+      <h1 class="title">张家峁工业智能网管运营大屏</h1>
+      <span class="set" @click="openSet"
+        ><img src="/static/images/custom/zjm/config-btn.svg"
+      /></span>
+      <div class="header-bg">
+        <hite-lottie :options="headerBgLottieOptions" />
+      </div>
+    </div>
     <div class="topo-container">
       <MainTopo mode="widget" :topologyId="topologyId" />
     </div>
@@ -7,6 +16,7 @@
 </template>
 
 <script>
+import headerBgJSON from "/static/images/custom/zjm/header-bg.json";
 import MainTopo from "@/app/monitor/topology/mainTopo/index.vue";
 export default {
   name: "HportalTopo",
@@ -19,16 +29,25 @@ export default {
     MainTopo,
   },
   data() {
-    return {};
+    return {
+      headerBgLottieOptions: {
+        jsonData: headerBgJSON,
+      },
+    };
   },
 
   mounted() {},
 
-  methods: {},
+  methods: {
+    openSet() {
+      console.info("openSet");
+    },
+  },
 };
 </script>
 
 <style lang="scss" scoped>
+
 .container {
   background-image: url("/static/images/custom/zjm/topobg.png");
   background-size: cover;
@@ -37,7 +56,45 @@ export default {
   .topo-container {
     margin: 0 auto;
     width: 1000px;
-    height: 60vh;
+    height: 70vh;
   }
+
+  .header {
+    position: relative;
+    padding-top: 40px;
+    margin-bottom: 70px;
+
+    &-bg {
+      position: absolute;
+      width: 100%;
+      top: 0;
+    }
+
+    .title {
+      position: relative;
+      z-index: 1;
+      font-size: 36px;
+      text-align: center;
+      margin: 0;
+      background-image: linear-gradient(
+        to bottom,
+        #ffffff,
+        #befbff
+      ); // 背景线性渐变
+      color: #ffffff; // 兜底颜色，防止文字裁剪不生效
+      background-clip: text;
+      -webkit-background-clip: text; // 背景被裁减为文字的前景色
+      -webkit-text-fill-color: transparent; // 文字填充为透明，优先级比color高。
+    }
+
+    .set {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      cursor: pointer;
+      z-index: 9999;
+    }
+  }
+
 }
 </style>

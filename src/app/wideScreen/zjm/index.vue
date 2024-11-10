@@ -22,7 +22,7 @@ export default {
   data() {
     return {
       timer: null,
-      interval: 1,
+      interval: 5,
       playIndex: 3,
     };
   },

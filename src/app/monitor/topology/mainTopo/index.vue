@@ -457,7 +457,6 @@ export default {
   },
 
   mounted() {
-    console.log("!!!");
     this.observerUtil.addResizeListener({
       dom: this.$refs.topoContainer,
       handler: () => this.changeSize(),
