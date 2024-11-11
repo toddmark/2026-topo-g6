@@ -125,7 +125,3 @@ export const getDefaultForm = () => {
 export const ADD = "ADD";
 export const EDIT = "EDIT";
 export const DETAIL = "DETAIL";
-
-export const protocol2Root = {
-  jdbc: "database",
-};
