@@ -160,6 +160,7 @@
                         v-model="form.params"
                         :disabled="ifDetailMode"
                         :ifShowSelection="!ifDetailMode"
+                        :ifShowOperation="!ifDetailMode"
                         :originResourceIds="originResourceIds"
                         :showSelection="!ifDetailMode"
                       />
