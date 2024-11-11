@@ -635,7 +635,7 @@ export default {
       // 三步合并
       this.config = Object.assign(
         // 原始数据
-        { ...originConfigInit },
+        { ...originConfigInit, topoLabel: data.label },
         // 初始化后数据
         initConfig,
         // 操作数据

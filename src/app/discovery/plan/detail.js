@@ -6,6 +6,7 @@ import { getRules } from "./utils/config";
 import { getDefaultPlan, getAutoDiscoveryDialogCfg } from "./utils/config";
 import radarDark from "../radar-dark.json";
 import radarLight from "../radar-light.json";
+import { getCategoryTree } from "@/api/topology";
 
 export default {
   name: "DiscoveryPlanDetail",
@@ -23,6 +24,12 @@ export default {
       meta: "all",
       sampling: getAutoDiscoveryDialogCfg(),
       rules: {},
+      topoTreeData: [],
+      topoTreeDialog: false,
+      virtualNodeDefaultCheckedKeys: [],
+      showTopoSelect: false,
+      topoLabelMap: {},
+      topologyListLabel: []
     };
   },
   computed: {
@@ -74,16 +81,18 @@ export default {
   created() {
     this.plan = getDefaultPlan({ vm: this });
     this.rules = getRules({ vm: this });
-
-    if (this.ifViewMode || this.ifEditMode) {
-      this.get().then(() => {
-        this.$nextTick(() => {
-          if (this.ifEditMode) {
-            this.$watchPropsChange(["plan", "meta"]);
-          }
+    this.initTopoList().finally(() => {
+      if (this.ifViewMode || this.ifEditMode) {
+        this.get().then(() => {
+          this.$nextTick(() => {
+            if (this.ifEditMode) {
+              this.$watchPropsChange(["plan", "meta"]);
+            }
+          });
         });
-      });
-    }
+      }
+    })
+
   },
   methods: {
     goAdd() {
@@ -112,12 +121,16 @@ export default {
       );
     },
     get() {
+      this.virtualNodeDefaultCheckedKeys = []
       return planService
         .get(this.id)
         .then((res) => {
           if (res.status == 200) {
             this.plan = res.data;
-
+            if(this.plan.topologyList && this.plan.topologyList.length > 0) {
+              this.topologyListLabel = this.plan.topologyList.map(id => ({id, label: this.topoLabelMap[id]}))
+              this.virtualNodeDefaultCheckedKeys = this.plan.topologyList;
+            }
             const isMetaClsEmpty =
               this.plan.metaClasses == null ||
               this.plan.metaClasses.length == 0;
@@ -174,5 +187,65 @@ export default {
     closeAutoDiscoverDialog() {
       this.sampling = getAutoDiscoveryDialogCfg();
     },
+    initTopoList() {
+      return getCategoryTree().then((res) => {
+        if (res.data.length > 0) {
+          const resortTree = (branch, parentId) => {
+            branch.forEach((item, index) => {
+              if (item.children && item.children.length > 0) {
+                resortTree(item.children, item.id);
+              }
+              const { id, isLeaf } = item;
+              // item.treeId = `${item.id}-${item.isLeaf}`;
+              item.treeId = item.id;
+              item.disabled = !isLeaf;
+              this.topoLabelMap[id] = item.label
+            });
+          };
+          this.topoTreeData = res.data.filter(item => item.name !== "subnet" && item.name !== "default_topology" );
+          resortTree(this.topoTreeData, 0);
+          this.showTopoSelect = true
+        }
+      });
+    },
+    virtualNodeTreeCheck(data, { checkedNodes, checkedKeys }) {
+      // const selectedLength = this.$refs.virtualNodeTree.getCheckedKeys().length;
+      // if (selectedLength === 0) {
+      //   this.$refs.virtualNodeTree.setCheckedNodes([]);
+      // } else {
+      //   this.$refs.virtualNodeTree.setCheckedNodes([data]);
+      // }
+    },
+
+    deleteTopoItem(item) {
+      const index = this.plan.topologyList.findIndex(id => id === item.id )
+      this.plan.topologyList.splice(index, 1)
+    },
+    hasSubnetAuth() {
+      return this.$store.getters.roles.includes("subnetTopology");
+    },
+    cancelVirtualNode() {
+      this.$refs.virtualNodeTree.setCheckedKeys([]);
+      this.topoTreeDialog = false;
+    },
+    openTopoTreeDialog() {
+      this.topoTreeDialog = true
+      this.$nextTick(() => {
+        this.$refs.virtualNodeTree.setCheckedKeys(this.virtualNodeDefaultCheckedKeys)
+      })
+    },
+    confirmTopoSelected() {
+      const topoIds = this.$refs.virtualNodeTree.getCheckedKeys()
+      if(!topoIds || topoIds.length === 0) {
+        this.$message({
+          message: '请选择拓朴图',
+          type: 'warning'
+        });
+        return
+      }
+      this.plan.topologyList = topoIds
+      this.topologyListLabel = this.plan.topologyList.map(id => ({id, label: this.topoLabelMap[id]}))
+      this.topoTreeDialog = false;
+    }
   },
 };

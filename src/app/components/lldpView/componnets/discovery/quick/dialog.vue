@@ -47,6 +47,16 @@
                     <hite-ip-range v-model="params.ipRanges" :multiple="true" disabled :disabledHideClose="false"></hite-ip-range>
                   </hite-form-item>
                 </hite-col>
+                <hite-col :span="12" v-if="topoName !== 'subnet' && topoName !== 'default_topology'">
+                  <hite-form-item label="拓扑图">
+                    <el-input
+                      placeholder="请选择"
+                      readonly
+                      :value="topoLabel"
+                    >
+                    </el-input>
+                  </hite-form-item>
+                </hite-col>
               </main>
             </hite-collapse-item>
           </hite-form>
@@ -56,6 +66,8 @@
     <discovery-record-detail v-else 
       :discoveryDetailId="discoveryDetailId" 
       @recordStatus="recordStatusChange" 
+      :topoLabel="topoLabel"
+      :topoName="topoName"
       ref="discoveryRecordDetail">
     </discovery-record-detail>
     <div slot="footer" class="dialog-footer">
