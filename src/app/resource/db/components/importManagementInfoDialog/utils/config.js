@@ -7,6 +7,7 @@ const BUSSINESS_TYPE = "bussiness_type";
 export const getTableConfig = ({ vm, resourceClass }) => {
   return {
     selectMode: false,
+    height: "600px",
     rowClassName: ({ row }) => {
       if (row._lineThrough) {
         return "el-table__row-line-through";

@@ -1,21 +1,20 @@
 import { debounce } from "lodash";
 import ToolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
 import { getDefaultConfig } from "@/app/components/protocols/utils/config";
-import AdaptList from "./adaptList.vue";
-import { getData, save } from "./utils/request";
 import {
   getProtocolsComponents,
   handleProtocolChange,
-  handleGoback,
-  getTestConfig,
-} from "./utils/index";
+} from "@/app/components/credential/utils/index";
+import { protocol2Root } from "@/app/components/credential/utils/config";
+import AdaptList from "./adaptList.vue";
+import { getData, save } from "./utils/request";
+import { handleGoback, getTestConfig } from "./utils/index";
 import {
   isShowTestBtn,
   getDefaultForm,
   ADD,
   EDIT,
   DETAIL,
-  protocol2Root,
 } from "./utils/config";
 const protocolsComponents = getProtocolsComponents();
 
