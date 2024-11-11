@@ -6,11 +6,15 @@
       :topologyId="topo3"
       :class="playIndex === 3 ? 'active' : 'unActive'"
       title="张家峁视频网交换机拓扑图"
+      @stopPlay="stopPlay"
+      @autoPlay="autoPlay"
     />
     <topoVue
       :topologyId="topo4"
       :class="playIndex === 4 ? 'active' : 'unActive'"
       title="张家峁工控网交换机拓扑图"
+      @stopPlay="stopPlay"
+      @autoPlay="autoPlay"
     />
   </div>
 </template>
@@ -31,7 +35,7 @@ export default {
     return {
       timer: null,
       interval: 5,
-      playIndex: 1,
+      playIndex: 2,
       topo3: null,
       topo4: null,
     };
@@ -46,11 +50,13 @@ export default {
       if (window.localStorage.getItem("topo3")) {
         this.topo3 = parseInt(window.localStorage.getItem("topo3"));
       } else {
+        // !时间紧，任务重，代码质量是虚空
         this.topo3 = 123;
       }
       if (window.localStorage.getItem("topo4")) {
         this.topo4 = parseInt(window.localStorage.getItem("topo4"));
       } else {
+        // !时间紧，任务重，代码质量是虚空
         this.topo4 = 123;
       }
     } catch (error) {
@@ -67,6 +73,11 @@ export default {
         }
       }, this.interval * 1000);
     },
+
+    stopPlay() {
+      clearInterval(this.timer);
+      this.timer = null;
+    }
   },
 };
 </script>

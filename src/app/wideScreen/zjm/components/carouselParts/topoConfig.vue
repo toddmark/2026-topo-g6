@@ -51,6 +51,8 @@ export default {
     visible(newVal) {
       if (newVal) {
         this.getCategoryTree();
+      } else {
+        this.$emit("autoPlay");
       }
     },
   },

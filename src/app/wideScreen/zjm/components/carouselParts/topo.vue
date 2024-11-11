@@ -12,7 +12,7 @@
     <div class="topo-container">
       <MainTopo mode="widget" :topologyId="topologyId" />
     </div>
-    <TopoConfigVue ref="config" />
+    <TopoConfigVue ref="config" @autoPlay="autoPlay"/>
   </div>
 </template>
 
@@ -46,7 +46,11 @@ export default {
   methods: {
     openSet() {
       this.$refs.config.visible = true;
+      this.$emit('stopPlay');
     },
+    autoPlay() {
+      this.$emit("autoPlay");
+    }
   },
 };
 </script>

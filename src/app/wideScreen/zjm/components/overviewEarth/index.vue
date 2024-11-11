@@ -228,6 +228,7 @@ export default {
   overflow-x: auto;
   margin: 0 auto;
   position: relative;
+  background: none;
 
   .clickable {
     cursor: pointer;
