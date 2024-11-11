@@ -148,8 +148,12 @@ export default {
     save() {
       this.$refs.form.validate((valid) => {
         if (valid) {
+          const params = JSON.parse(JSON.stringify(this.plan))
+          if(params.importMode !== 'auto' || params.method !== 'direct') {
+            params.topologyList = []
+          }
           planService
-            .save(this.plan)
+            .save(params)
             .then((res) => {
               if (res.status == 200) {
                 this.$success("保存成功");
