@@ -1,5 +1,5 @@
 <template>
-  <hite-dialog :title="'自动发现'" :visible="visible" width="1000px" @close="close">
+  <hite-dialog :title="'自动发现'" :visible="visible" width="1000px" :showClose="false">
     <template v-if="viewSwitch === 'quick'">
       <div style="padding:2px 12px 2px 12px;">
         <hite-collapse>
@@ -71,7 +71,7 @@
       ref="discoveryRecordDetail">
     </discovery-record-detail>
     <div slot="footer" class="dialog-footer">
-      <hite-button type="default" @click="close()">取消</hite-button>
+      <hite-button type="default" v-if="viewSwitch === 'record' && (recordStatus === 'interrupted' || recordStatus === 'succeed')" @click="close()">关闭</hite-button>
       <hite-button @click="start" v-if="viewSwitch === 'quick'">开始发现</hite-button>
       <hite-button @click="stop" v-if="viewSwitch === 'record' && recordStatus == 'processing'">终止发现</hite-button>
     </div>

@@ -20,6 +20,7 @@
           :alarmLevel="alarmLevel"
           :isSubnet="isSubnet"
           @exportLLDPView="exportLLDPView"
+          @refreshTopo="refreshTopo"
         />
         <div
           class="topo-graph" style="position: relative; width: 100%; height: calc(100% - 40px); overflow: hidden;"
@@ -146,15 +147,16 @@ export default {
       isHover: false,
       timer: null,
       resizeObserver:null,
-      lldpNodeKeys: []
+      lldpNodeKeys: [],
+      isRefreshTopo: false
     };
   },
   created() {
+    this.topoToolLoading = true;
     this.init()
   },
   methods: {
     async init() {
-      this.topoToolLoading = true;
       this.deletedNodes = [];
       await this.getTopologyData(this.topologyId)
       this.topoToolLoading = false;
@@ -795,6 +797,9 @@ export default {
     },
     dialogCloseHandler() {
       this.$emit('close')
+      if(this.isRefreshTopo) {
+        this.$emit('refreshTopo')
+      }
     },
     renderBackgroundImg(backgroundSet) {
       // console.log("🚀 ~ renderBackgroundImg ~ backgroundSet:", backgroundSet)
@@ -965,6 +970,13 @@ export default {
         // 图实例根据数据更新节点位置
         this.graph.positionsAnimate();
       }
+    },
+    refreshTopo() {
+      this.topoToolLoading = true;
+      setTimeout(() => {
+        this.init()
+        this.isRefreshTopo = true
+      }, 5000)
     },
     resizeGraph: debounce(function() {
       if (!this.graph || this.graph.get('destroyed')) {
