@@ -44,7 +44,9 @@
 </template>
 
 <script>
+import settingService from "@/api/monitor/settingService.js";
 import { getCategoryTree } from "@/api/topology";
+
 export default {
   name: "HportalTopoConfig",
   watch: {
@@ -61,8 +63,8 @@ export default {
     return {
       visible: false,
       form: {
-        topo3: null,
-        topo4: null,
+        topo3: "",
+        topo4: "",
       },
 
       loading: false,
@@ -119,6 +121,26 @@ export default {
     },
     confirmDialog() {
       this.closeDialog();
+      if (this.form.topo3) {
+        settingService
+          .set("zjm_widescreen_topo3", this.getTopoId(this.form.topo3[0]))
+          .then((res) => {
+            console.log("res");
+          });
+      }
+      if (this.form.topo4) {
+        settingService
+          .set("zjm_widescreen_topo4", this.getTopoId(this.form.topo4[0]))
+          .then((res) => {
+            console.log("res");
+          });
+      }
+    },
+    getTopoId(string) {
+      if (typeof string === "string") {
+        return parseInt(string.split("-")[0]);
+      }
+      return "";
     },
     closeDialog() {
       this.visible = false;

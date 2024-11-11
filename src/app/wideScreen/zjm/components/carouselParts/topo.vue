@@ -1,5 +1,5 @@
 <template>
-  <div class="container" ref="containerWrapper" v-if="topologyId">
+  <div class="container" ref="containerWrapper">
     <div class="header">
       <h1 class="title">{{title}}</h1>
       <span class="set" @click="openSet"
@@ -9,7 +9,7 @@
         <hite-lottie :options="headerBgLottieOptions" />
       </div>
     </div>
-    <div class="topo-container">
+    <div class="topo-container" v-if="topologyId">
       <MainTopo mode="widget" :topologyId="topologyId" />
     </div>
     <TopoConfigVue ref="config" @autoPlay="autoPlay"/>

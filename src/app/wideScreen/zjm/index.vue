@@ -23,6 +23,7 @@
 import firstVue from "./components/carouselParts/first.vue";
 import secondVue from "./components/carouselParts/second.vue";
 import topoVue from "./components/carouselParts/topo.vue";
+import settingService from "@/api/monitor/settingService.js";
 
 export default {
   name: "HportalIndex",
@@ -35,7 +36,7 @@ export default {
     return {
       timer: null,
       interval: 5,
-      playIndex: 2,
+      playIndex: 1,
       topo3: null,
       topo4: null,
     };
@@ -46,22 +47,7 @@ export default {
   },
   mounted() {
     this.autoPlay();
-    try {
-      if (window.localStorage.getItem("topo3")) {
-        this.topo3 = parseInt(window.localStorage.getItem("topo3"));
-      } else {
-        // !时间紧，任务重，代码质量是虚空
-        this.topo3 = 123;
-      }
-      if (window.localStorage.getItem("topo4")) {
-        this.topo4 = parseInt(window.localStorage.getItem("topo4"));
-      } else {
-        // !时间紧，任务重，代码质量是虚空
-        this.topo4 = 123;
-      }
-    } catch (error) {
-      console.log("🚀 ~ mounted ~ error:", error)
-    }
+    this.getTopoIds();
   },
 
   methods: {
@@ -77,7 +63,19 @@ export default {
     stopPlay() {
       clearInterval(this.timer);
       this.timer = null;
-    }
+    },
+    getTopoIds() {
+      settingService.get("zjm_widescreen_topo3").then((res) => {
+        if(res.status=== 200) {
+          this.topo3 = parseInt(res.data);
+        }
+      });
+      settingService.get("zjm_widescreen_topo4").then((res) => {
+        if(res.status=== 200) {
+          this.topo4 = parseInt(res.data);
+        }
+      });
+    },
   },
 };
 </script>
