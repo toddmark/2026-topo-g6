@@ -364,6 +364,10 @@ export default {
     topologyId: {
       type: Number,
     },
+    theme: {
+      type: String,
+      default: "",
+    },
     changeLoading: Function,
     getLeftTree: Function,
   },
@@ -584,7 +588,6 @@ export default {
 
   methods: {
     initTopo() {
-
       this.$emit("isBusy", true);
 
       try {
@@ -762,6 +765,8 @@ export default {
         .finally(() => {
           this.topoData.edges = edgesToG6(data.lines, this.config, this.graph, {
             AlarmLevel: this.__getTopoAlarmLevel(),
+            theme: this.theme,
+            mode: this.mode,
           });
           this.topoData.combos = combosToG6(data.elements, this.config);
 
