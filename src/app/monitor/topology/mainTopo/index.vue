@@ -137,6 +137,7 @@
       :topoRef="this"
       :topoConfig="config"
       @close="lldpViewClose"
+      @refreshTopo="refreshTopo"
     />
     <IpLocation
       v-if="!loadTopo"

@@ -45,6 +45,9 @@ export const getNodes = (lldpTopo, item) => {
   } else {
     if(model.isLLDPNode) {
       ips.push(model.ip)
+      for(const topoNode of Object.values(model.topoNodeInfo)) {
+        ips.push(topoNode.ip)
+      }
     } else {
       const linkTopoNodeResourceId = model.resourceId
       const siblingNodes = lldpTopo.lldpTopoData.nodes.filter(node => node.isLLDPNode && node.linkTopoNodeResourceId.includes(linkTopoNodeResourceId+""))
