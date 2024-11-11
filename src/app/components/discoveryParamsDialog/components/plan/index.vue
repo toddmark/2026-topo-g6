@@ -114,6 +114,16 @@
               ></meta-resource>
             </hite-form-item>
           </hite-col>
+          <hite-col :span="12" v-if="params.importMode === 'auto' && params.method === 'direct' && showTopoSelect">
+            <hite-form-item label="拓扑图">
+              <el-input
+                placeholder="请选择"
+                readonly
+                :value="topologyListLabel? topologyListLabel.map(topo => topo.label).join(','): ''"
+              >
+              </el-input>
+            </hite-form-item>
+          </hite-col>
         </main>
       </hite-collapse-item>
     </hite-form>

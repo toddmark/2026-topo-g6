@@ -10,7 +10,13 @@ export default {
   props: {
     discoveryDetailId: {
       type: Number
-    }
+    },
+    topoLabel: {
+      type: String
+    },
+    topoName: {
+      type: String
+    },
   },
   components: {
     resourceMeta,

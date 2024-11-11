@@ -264,10 +264,10 @@ export default {
         this.lldpNodeKeys = []
         this.$errorTip(lldpMessage)
       }
-
       this.config = Object.assign(
         // 原始数据
         { ...originConfigInit },
+        { ...this.topoConfig },
         // 操作数据
         data.config
       );

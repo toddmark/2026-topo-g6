@@ -24,11 +24,24 @@ export default {
       type: Object,
       default: () => ({}),
     },
+    topoName: {
+      type: String
+    },
+    topoLabel: {
+      type: String
+    },
+    topoId: {
+      type: Number,
+      default: null
+    }
   },
   data() {
     let params = JSON.parse(JSON.stringify(this.plan));
     params.mode = "res_comp";
     params.importMode = "auto";
+    if(this.topoName !== 'subnet' && this.topoName !== 'default_topology') {
+      params.topologyList = [this.topoId]
+    }
     return {
       params: params,
       meta: "custom",

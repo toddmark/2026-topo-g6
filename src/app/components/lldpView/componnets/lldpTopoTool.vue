@@ -168,11 +168,13 @@
           </el-popover>
         </span>
       </el-tooltip>
-
       <DiscoveryDialog
         :plan="discovery.plan"
         :mode="discovery.mode"
         :key="discoveryKey"
+        :topoName="toolConfig.name"
+        :topoLabel="toolConfig.topoLabel"
+        :topoId="topologyId"
         v-if="discovery.visible"
       ></DiscoveryDialog>
     </div>
@@ -196,7 +198,7 @@ export default {
   name: "TopoTool",
   props: {
     topoConfig: {},
-    currentTopoId: {},
+    topologyId: {},
     alarmLevel: {},
     loadTopo: false,
   },
@@ -401,7 +403,7 @@ export default {
       const isTrueRole =
         this.$store.getters.roles.includes("subnetTopology") ||
         this.$store.getters.roles.includes("administrator");
-      return isTrueRole || [`topology:id:${this.currentTopoId}:edit`];
+      return isTrueRole || [`topology:id:${this.topologyId}:edit`];
     },
     isWholeNetTopo(name) {
       return isWholeNetTopo(name);

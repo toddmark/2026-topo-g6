@@ -115,7 +115,7 @@
       <hite-dialog :title="'规则参数'" :visible="ruleVisible" width="1000px" height="80%" @close="ruleVisible = false">
         <div style="padding:2px 12px 2px 12px;">
           <main class="content" style="padding:12px 1px 1px 1px;">
-            <plan-info :params="record.param"></plan-info>
+            <plan-info :params="record.param" :topoLabel="topoLabel" :topoName="topoName"></plan-info>
           </main>
         </div>
         <div slot="footer" class="dialog-footer">
