@@ -267,6 +267,10 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
       edgeTarget = target || toId?.toString() || toResourceId?.toString() || tempToId?.toString()
     }
 
+    let textColorFill = style?.text?.color || topoConfig.lineTextColor;
+    if (options.mode === 'widget') {
+      textColorFill = options.theme === 'dark' ? '#ffffff' : '#000000';
+    }
     let edge = {
       ...item,
       id: tempId,
@@ -282,7 +286,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
       },
       labelCfg: {
         style: {
-          fill: style?.text?.color || topoConfig.lineTextColor,
+          fill: textColorFill,
           fontSize: config?.fontSize || 12,
         },
       },

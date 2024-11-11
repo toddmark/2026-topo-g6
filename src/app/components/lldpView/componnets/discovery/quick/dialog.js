@@ -52,7 +52,8 @@ export default {
       },
       discoveryDetailId: null,
       viewSwitch: 'quick',
-      recordStatus: ''
+      recordStatus: '',
+      showCloseBtn: false
     };
   },
   computed: {
@@ -124,9 +125,15 @@ export default {
     close(){
       this.visible = false
       this.viewSwitch = 'quick'
+      if(this.recordStatus === 'succeed') {
+        this.$emit('refreshTopo')
+      }
     },
     recordStatusChange(val) {
       this.recordStatus = val
+      if(this.viewSwitch === 'record' && this.recordStatus === 'interrupted') {
+        this.showCloseBtn = true
+      }
     }
   },
 };

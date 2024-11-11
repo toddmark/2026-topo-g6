@@ -175,6 +175,7 @@
         :topoName="toolConfig.name"
         :topoLabel="toolConfig.topoLabel"
         :topoId="topologyId"
+        @refreshTopo="refreshTopo"
         v-if="discovery.visible"
       ></DiscoveryDialog>
     </div>
@@ -240,7 +241,7 @@ export default {
       discovery: {
         visible: false,
         plan: {
-          label: "拓扑发现",
+          label: "LLDP发现",
           ipRanges: [],
           metaClasses: [],
           method: "direct",
@@ -411,6 +412,9 @@ export default {
     // 导出LLDP数据
     exportLldpData() {
       this.$emit("exportLLDPView");
+    },
+    refreshTopo() {
+      this.$emit('refreshTopo')
     }
   },
 };

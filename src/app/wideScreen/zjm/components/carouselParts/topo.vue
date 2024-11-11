@@ -10,7 +10,7 @@
       </div>
     </div>
     <div class="topo-container" v-if="topologyId">
-      <MainTopo mode="widget" :topologyId="topologyId" />
+      <MainTopo mode="widget" :topologyId="topologyId"  theme="dark"/>
     </div>
     <TopoConfigVue ref="config" @autoPlay="autoPlay"/>
   </div>
