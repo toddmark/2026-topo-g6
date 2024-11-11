@@ -5,10 +5,10 @@
       <div class="header">
         <h1 class="title">{{ boardInfo.title }}</h1>
         <span class="set" @click="openSet"
-        ><img src="/static/images/custom/zjm/config-btn.svg"
+          ><img src="/static/images/custom/zjm/config-btn.svg"
         /></span>
         <div class="header-bg">
-          <hite-lottie :options="headerBgLottieOptions"/>
+          <hite-lottie :options="headerBgLottieOptions" />
         </div>
       </div>
       <div class="main-content">
@@ -47,15 +47,15 @@
         </div>
         <div class="center">
           <div class="left-brack">
-            <hite-lottie :options="brackLeftLottieOptions"/>
+            <hite-lottie :options="brackLeftLottieOptions" />
           </div>
           <div class="right-brack">
-            <hite-lottie :options="brackRightLottieOptions"/>
+            <hite-lottie :options="brackRightLottieOptions" />
           </div>
           <div class="title">
-            <img src="/static/images/custom/zjm/left-wing.svg"/>
+            <img src="/static/images/custom/zjm/left-wing.svg" />
             考核周期: {{ titleCycle }}
-            <img src="/static/images/custom/zjm/right-wing.svg"/>
+            <img src="/static/images/custom/zjm/right-wing.svg" />
           </div>
           <section class="center-text">
             <div class="earth">
@@ -92,12 +92,12 @@
                 src="/static/images/custom/zjm/cloud.svg"
               />
               <div class="halo-scan">
-                <hite-lottie :options="haloScanLottieOptions"/>
+                <hite-lottie :options="haloScanLottieOptions" />
               </div>
             </div>
             <div class="info">
               <div class="title">
-                <img src="/static/images/custom/zjm/icon-big.svg"/>{{
+                <img src="/static/images/custom/zjm/icon-big.svg" />{{
                   cloud.label
                 }}
 
@@ -108,14 +108,14 @@
                   placement="bottom"
                   popper-class="zjm-label-tip"
                 >
-                  <hite-svg-theme class="tips" icon="#icon-a-tishi3"/>
+                  <hite-svg-theme class="tips" icon="#icon-a-tishi3" />
                 </el-tooltip>
               </div>
               <hite-row>
                 <hite-col :span="24">
                   <div class="item">
                     <span class="icon"
-                    ><img src="/static/images/custom/zjm/icon-small.svg"
+                      ><img src="/static/images/custom/zjm/icon-small.svg"
                     /></span>
                     <span class="label">得分</span>
                     <span class="value">{{ cloud.score }}</span>
@@ -128,10 +128,12 @@
                 >
                   <div class="item clickable" @click="onClick(subItem.name)">
                     <span class="icon"
-                    ><img src="/static/images/custom/zjm/icon-small.svg"
+                      ><img src="/static/images/custom/zjm/icon-small.svg"
                     /></span>
                     <span class="label">{{ subItem.label }}</span>
-                    <span class="value">{{ subItem.value }}{{ subItem.unit }}</span>
+                    <span class="value"
+                      >{{ subItem.value }}{{ subItem.unit }}</span
+                    >
                   </div>
                 </hite-col>
               </hite-row>
@@ -146,13 +148,13 @@
                 :src="`/static/images/custom/zjm/${item.name}.svg`"
               />
               <div class="halo-scan">
-                <hite-lottie :options="haloScanLottieOptions"/>
+                <hite-lottie :options="haloScanLottieOptions" />
               </div>
-              <img/>
+              <img />
             </div>
             <div class="info">
               <div class="title">
-                <img src="/static/images/custom/zjm/icon-big.svg"/>{{
+                <img src="/static/images/custom/zjm/icon-big.svg" />{{
                   item.label
                 }}
 
@@ -163,20 +165,25 @@
                   placement="bottom"
                   popper-class="zjm-label-tip"
                 >
-                  <hite-svg-theme class="tips" icon="#icon-a-tishi3"/>
+                  <hite-svg-theme class="tips" icon="#icon-a-tishi3" />
                 </el-tooltip>
               </div>
 
               <div class="item">
                 <span class="icon"
-                ><img src="/static/images/custom/zjm/icon-small.svg"
+                  ><img src="/static/images/custom/zjm/icon-small.svg"
                 /></span>
                 <span class="label">得分</span>
                 <span class="value">{{ item.score }}</span>
               </div>
-              <div class="item clickable" v-for="subItem in item.items" :key="subItem.name" @click="onClick(subItem.name)">
+              <div
+                class="item clickable"
+                v-for="subItem in item.items"
+                :key="subItem.name"
+                @click="onClick(subItem.name)"
+              >
                 <span class="icon"
-                ><img src="/static/images/custom/zjm/icon-small.svg"
+                  ><img src="/static/images/custom/zjm/icon-small.svg"
                 /></span>
                 <span class="label">{{ subItem.label }}</span>
                 <span class="value">{{ subItem.value }}{{ subItem.unit }}</span>
@@ -186,7 +193,7 @@
         </div>
       </div>
     </div>
-    <ConfigDialogVue ref="config" @change="reload"/>
+    <ConfigDialogVue ref="config" @change="reload" />
     <CloudChartDialog
       v-if="cloudChartDialogCfg.visible"
       :visible="cloudChartDialogCfg.visible"
@@ -227,27 +234,46 @@
 <script>
 import moment from "moment";
 import ConfigDialogVue from "../../ConfigDialog.vue";
-import {getBoard} from "@/api/customized/zjm";
+import { getBoard } from "@/api/customized/zjm";
 import brackLeftJSON from "/static/images/custom/zjm/brack-left.json";
 import brackRightJSON from "/static/images/custom/zjm/brack-right.json";
 import haloScanJSON from "/static/images/custom/zjm/halo-scan.json";
 import headerBgJSON from "/static/images/custom/zjm/header-bg.json";
-import {getCloudChartDialogCfg, getOnlineRateDialogCfg, getAlarmDialogCfg, getPeakDialogCfg} from "../../utils/config.js";
+import {
+  getCloudChartDialogCfg,
+  getOnlineRateDialogCfg,
+  getAlarmDialogCfg,
+  getPeakDialogCfg,
+} from "../../utils/config.js";
 import CloudChartDialog from "../cloudChartDialog/index.vue";
 import OnlineRateDialog from "../onlineRateDialog/index.vue";
 import AlarmDialog from "../alarmDialog/index.vue";
 import PeakDialog from "../peakDialog/index.vue";
-import {cloudCfgMap} from "../../utils/config.js";
-import {debounce} from "lodash";
+import { cloudCfgMap } from "../../utils/config.js";
+import { debounce } from "lodash";
 
 export default {
   name: "zjmWideScreen",
+  props: {
+    active: Boolean,
+  },
   components: {
     CloudChartDialog,
     OnlineRateDialog,
     AlarmDialog,
     PeakDialog,
     ConfigDialogVue,
+  },
+
+  watch: {
+    active(newVal) {
+      if (!newVal) {
+        this.cloudChartDialogCfg.visible = false;
+        this.onlineRateDialogCfg.visible = false;
+        this.alarmDialogCfg.visible = false;
+        this.peakDialogCfg.visible = false;
+      }
+    },
   },
   data() {
     return {
@@ -292,7 +318,11 @@ export default {
 
     titleCycle() {
       const formatStr = "YYYY-MM-DD HH:mm:ss";
-      return moment(this.boardInfo.beginTime).format(formatStr) + " - " + moment(this.boardInfo.endTime).format(formatStr);
+      return (
+        moment(this.boardInfo.beginTime).format(formatStr) +
+        " - " +
+        moment(this.boardInfo.endTime).format(formatStr)
+      );
     },
   },
 
@@ -350,9 +380,10 @@ export default {
     }, 200),
 
     onClick(name) {
+      this.$emit("stopPlay");
       let part = name.split(":");
       if (part[0] === "cloud") {
-        this.openCloudChartDialog({type: name});
+        this.openCloudChartDialog({ type: name });
       } else if (part[0] === "baseStation") {
         if (part[1] === "onlineRate") {
           this.openOnlineRateDialog(part[0], "井下基站在线率");
@@ -375,23 +406,24 @@ export default {
         }
       }
     },
-    openCloudChartDialog({type}) {
+    openCloudChartDialog({ type }) {
       const config = cloudCfgMap[type];
 
       if (!config) {
         return console.log(`不支持的类型：${type}`);
       }
 
-      const {resourceType, title, name} = config;
+      const { resourceType, title, name } = config;
       this.cloudChartDialogCfg.visible = true;
       this.cloudChartDialogCfg.resourceType = resourceType;
       this.cloudChartDialogCfg.title = title;
       this.cloudChartDialogCfg.name = name;
-      const {beginTime, endTime} = this.boardInfo;
+      const { beginTime, endTime } = this.boardInfo;
       this.cloudChartDialogCfg.dateRange = [beginTime, endTime];
     },
     closeCloudChartDialog() {
       this.cloudChartDialogCfg = getCloudChartDialogCfg();
+      this.$emit('autoPlay');
     },
 
     openOnlineRateDialog(name, label) {
@@ -401,6 +433,7 @@ export default {
     },
     closeOnlineRateDialog() {
       this.onlineRateDialogCfg = getOnlineRateDialogCfg();
+      this.$emit('autoPlay');
     },
 
     openAlarmDialog(name, label) {
@@ -410,9 +443,10 @@ export default {
     },
     closeAlarmDialog() {
       this.alarmDialogCfg = getAlarmDialogCfg();
+      this.$emit('autoPlay');
     },
 
-    openPeakDialog(name, label,item) {
+    openPeakDialog(name, label, item) {
       this.peakDialogCfg.visible = true;
       this.peakDialogCfg.title = label;
       this.peakDialogCfg.name = name;
@@ -420,6 +454,7 @@ export default {
     },
     closePeakDialog() {
       this.peakDialogCfg = getPeakDialogCfg();
+      this.$emit('autoPlay');
     },
   },
 };
@@ -450,9 +485,9 @@ export default {
       text-align: center;
       margin: 0;
       background-image: linear-gradient(
-          to bottom,
-          #ffffff,
-          #befbff
+        to bottom,
+        #ffffff,
+        #befbff
       ); // 背景线性渐变
       color: #ffffff; // 兜底颜色，防止文字裁剪不生效
       background-clip: text;
@@ -522,17 +557,17 @@ export default {
 
             &.even {
               background: linear-gradient(
-                  90deg,
-                  rgba(11, 20, 47, 0.8) 0%,
-                  rgba(11, 20, 47, 0.3) 100%
+                90deg,
+                rgba(11, 20, 47, 0.8) 0%,
+                rgba(11, 20, 47, 0.3) 100%
               );
             }
 
             &.odd {
               background: linear-gradient(
-                  90deg,
-                  rgba(64, 131, 210, 0.3) 0%,
-                  rgba(28, 187, 255, 0) 100%
+                90deg,
+                rgba(64, 131, 210, 0.3) 0%,
+                rgba(28, 187, 255, 0) 100%
               );
             }
           }
@@ -697,9 +732,9 @@ export default {
 
         .item {
           background: linear-gradient(
-              90deg,
-              rgba(28, 187, 255, 0) 0%,
-              rgba(64, 131, 210, 0.3) 100%
+            90deg,
+            rgba(28, 187, 255, 0) 0%,
+            rgba(64, 131, 210, 0.3) 100%
           );
           height: 30px;
           line-height: 30px;

@@ -1,18 +1,23 @@
 <template>
   <div class="carousel-container">
-    <firstVue :class="playIndex === 1 ? 'active' : 'unActive'" />
+    <firstVue
+      :class="playIndex === 1 ? 'active' : 'unActive'"
+      :active="playIndex === 1"
+      @stopPlay="stopPlay"
+      @autoPlay="autoPlay"
+    />
     <secondVue :class="playIndex === 2 ? 'active' : 'unActive'" />
     <topoVue
+      title="张家峁视频网交换机拓扑图"
       :topologyId="topo3"
       :class="playIndex === 3 ? 'active' : 'unActive'"
-      title="张家峁视频网交换机拓扑图"
       @stopPlay="stopPlay"
       @autoPlay="autoPlay"
     />
     <topoVue
+      title="张家峁工控网交换机拓扑图"
       :topologyId="topo4"
       :class="playIndex === 4 ? 'active' : 'unActive'"
-      title="张家峁工控网交换机拓扑图"
       @stopPlay="stopPlay"
       @autoPlay="autoPlay"
     />
@@ -66,12 +71,12 @@ export default {
     },
     getTopoIds() {
       settingService.get("zjm_widescreen_topo3").then((res) => {
-        if(res.status=== 200) {
+        if (res.status === 200) {
           this.topo3 = parseInt(res.data);
         }
       });
       settingService.get("zjm_widescreen_topo4").then((res) => {
-        if(res.status=== 200) {
+        if (res.status === 200) {
           this.topo4 = parseInt(res.data);
         }
       });
