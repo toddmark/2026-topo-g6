@@ -45,11 +45,17 @@ export default {
     try {
       if (window.localStorage.getItem("topo3")) {
         this.topo3 = parseInt(window.localStorage.getItem("topo3"));
+      } else {
+        this.topo3 = 123;
       }
       if (window.localStorage.getItem("topo4")) {
         this.topo4 = parseInt(window.localStorage.getItem("topo4"));
+      } else {
+        this.topo4 = 123;
       }
-    } catch (error) {}
+    } catch (error) {
+      console.log("🚀 ~ mounted ~ error:", error)
+    }
   },
 
   methods: {
