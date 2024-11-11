@@ -36,7 +36,7 @@ export default {
     return {
       timer: null,
       interval: 5,
-      playIndex: 3,
+      playIndex: 1,
       topo3: null,
       topo4: null,
     };
@@ -46,7 +46,7 @@ export default {
     clearInterval(this.timer);
   },
   mounted() {
-    // this.autoPlay();
+    this.autoPlay();
     this.getTopoIds();
   },
 
