@@ -26,6 +26,7 @@ export const getTableConfig = (params = {}) => {
             { paramKey: "id", key: "resourceId" },
           ],
         },
+        sortable: false,
       },
       {
         name: "onlineRate",
