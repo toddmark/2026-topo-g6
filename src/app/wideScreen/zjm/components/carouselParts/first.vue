@@ -335,7 +335,6 @@ export default {
     },
 
     openSet() {
-      console.info("openSet")
       this.$refs.config.visible = true;
     },
 

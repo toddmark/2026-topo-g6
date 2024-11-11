@@ -1,7 +1,7 @@
 <template>
   <div class="container" ref="containerWrapper" v-if="topologyId">
     <div class="header">
-      <h1 class="title">张家峁工业智能网管运营大屏</h1>
+      <h1 class="title">{{title}}</h1>
       <span class="set" @click="openSet"
         ><img src="/static/images/custom/zjm/config-btn.svg"
       /></span>
@@ -12,21 +12,26 @@
     <div class="topo-container">
       <MainTopo mode="widget" :topologyId="topologyId" />
     </div>
+    <TopoConfigVue ref="config" />
   </div>
 </template>
 
 <script>
 import headerBgJSON from "/static/images/custom/zjm/header-bg.json";
 import MainTopo from "@/app/monitor/topology/mainTopo/index.vue";
+import TopoConfigVue from "./topoConfig.vue";
+
 export default {
   name: "HportalTopo",
 
   props: {
     topologyId: Number,
+    title: String,
   },
 
   components: {
     MainTopo,
+    TopoConfigVue,
   },
   data() {
     return {
@@ -40,14 +45,13 @@ export default {
 
   methods: {
     openSet() {
-      console.info("openSet");
+      this.$refs.config.visible = true;
     },
   },
 };
 </script>
 
 <style lang="scss" scoped>
-
 .container {
   background-image: url("/static/images/custom/zjm/topobg.png");
   background-size: cover;
@@ -56,7 +60,7 @@ export default {
   .topo-container {
     margin: 0 auto;
     width: 1000px;
-    height: 70vh;
+    height: 65vh;
   }
 
   .header {
@@ -95,6 +99,5 @@ export default {
       z-index: 9999;
     }
   }
-
 }
 </style>

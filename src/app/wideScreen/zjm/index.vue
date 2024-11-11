@@ -2,8 +2,16 @@
   <div class="carousel-container">
     <firstVue :class="playIndex === 1 ? 'active' : 'unActive'" />
     <secondVue :class="playIndex === 2 ? 'active' : 'unActive'" />
-    <topoVue :topologyId="56" :class="playIndex === 3 ? 'active' : 'unActive'" />
-    <topoVue :class="playIndex === 4 ? 'active' : 'unActive'" />
+    <topoVue
+      :topologyId="topo3"
+      :class="playIndex === 3 ? 'active' : 'unActive'"
+      title="张家峁视频网交换机拓扑图"
+    />
+    <topoVue
+      :topologyId="topo4"
+      :class="playIndex === 4 ? 'active' : 'unActive'"
+      title="张家峁工控网交换机拓扑图"
+    />
   </div>
 </template>
 
@@ -23,7 +31,9 @@ export default {
     return {
       timer: null,
       interval: 5,
-      playIndex: 3,
+      playIndex: 1,
+      topo3: null,
+      topo4: null,
     };
   },
 
@@ -31,14 +41,22 @@ export default {
     clearInterval(this.timer);
   },
   mounted() {
-    // this.autoPlay();
+    this.autoPlay();
+    try {
+      if (window.localStorage.getItem("topo3")) {
+        this.topo3 = parseInt(window.localStorage.getItem("topo3"));
+      }
+      if (window.localStorage.getItem("topo4")) {
+        this.topo4 = parseInt(window.localStorage.getItem("topo4"));
+      }
+    } catch (error) {}
   },
 
   methods: {
     autoPlay() {
       this.timer = setInterval(() => {
         this.playIndex++;
-        if (this.playIndex > 3) {
+        if (this.playIndex > 4) {
           this.playIndex = 1;
         }
       }, this.interval * 1000);
