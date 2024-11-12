@@ -63,11 +63,6 @@
                           <hite-main-table ref="table" v-if="tableLoaded" v-model="tableConfig" :page="page"
                             @load="loadPage">
                             <template #headers>
-                              <hite-button
-                                :loading="importProgressData.loading"
-                                @click="batchImport"
-                                >入库</hite-button
-                              >
                               <div
                                 v-if="importProgressData.showProgress"
                                 class="import-progress"
