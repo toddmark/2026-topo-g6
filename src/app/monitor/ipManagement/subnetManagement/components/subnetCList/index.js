@@ -186,7 +186,7 @@ export default {
 
           this.$refs.table.reloadData();
         } else {
-          this.$errorTip("准入授权失败:" + res.message);
+          this.$errorTip(res.message);
         }
       });
     },
