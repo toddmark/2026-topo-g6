@@ -196,8 +196,7 @@ const queryCategory = async (route, categories, pNavs, pRouteNames) => {
         }
       } else if (category.type === "carousel") {
         subRoute.component = () => import('@/app/carouselPage/index.vue');
-        subRoute.props = category.parameters.props;
-
+        subRoute.props = category.parameters.props || {};
         const { tabs, carouselInterval, } = category.parameters;
         Object.assign(subRoute.props, {
           props: {

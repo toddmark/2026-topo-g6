@@ -253,7 +253,7 @@ import { cloudCfgMap } from "../../utils/config.js";
 import { debounce } from "lodash";
 
 export default {
-  name: "zjmWideScreen",
+  name: "zjmWideScreenFirst",
   props: {
     active: Boolean,
   },

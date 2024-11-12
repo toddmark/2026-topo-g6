@@ -31,7 +31,9 @@ export default {
   props: {
     props: {
       type: Object,
-      default: {},
+      default() {
+        return {};
+      },
     },
   },
 
@@ -108,7 +110,7 @@ export default {
   width: 100%;
   height: 100vh;
 }
-@mixin baseClass{
+@mixin baseClass {
   position: absolute;
   width: 100%;
   left: 0;
@@ -127,5 +129,4 @@ export default {
   z-index: 1;
   pointer-events: none;
 }
-
 </style>

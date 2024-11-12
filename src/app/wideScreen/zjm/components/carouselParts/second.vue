@@ -85,7 +85,7 @@ import IndustrialScreenAlarm from "@/app/home/industrialScreen/alarm/index.vue";
 import OverviewEarth from "../overviewEarth/index.vue";
 
 export default {
-  name: "zjmWideScreen",
+  name: "zjmWideScreenSecond",
   components: {
     industrialScreenResourceCount,
     industrialScreenPerformanceTop5,
