@@ -519,6 +519,14 @@ export default {
         });
         return
       }
+      selection = selection.filter(sele => sele.alarmStatus == 'ALARM')
+      if(selection.length == 0) {
+        this.$message({
+          message: '选择的记录都是已恢复状态，不能批量确认',
+          type: 'warning'
+        });
+        return
+      }
       this.ensureForm.alarmIds = selection.map(item => item.id)
       this.dialogEnsureVisible = true
     },
