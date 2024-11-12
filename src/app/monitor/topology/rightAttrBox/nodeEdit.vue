@@ -11,6 +11,8 @@
         <!-- 示意节点 -->
         <hite-form-item label="图元名称" iStyle="." v-if="!form.resourceId">
           <hite-input
+            type="textarea"
+            :autosize="{ minRows: 1, maxRows: 4}"
             :maxlength="50"
             @blur="updateNodeInfo"
             v-model="form.config.customLabel"
@@ -39,6 +41,8 @@
           <span class="multi-label-tip">勾选图元下标显示内容</span>
           <hite-form-item :label="nodeLabelOptions[0].label" iStyle=".">
             <hite-input
+              type="textarea"
+              :autosize="{ minRows: 1, maxRows: 4}"
               :maxlength="50"
               @blur="updateNodeInfo"
               v-model="form.config.customLabel"
