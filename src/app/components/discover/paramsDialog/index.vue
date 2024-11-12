@@ -5,6 +5,7 @@
     :visible="visible"
     width="1000px"
     height="80%"
+    top="10vh"
     @close="close"
   >
     <div class="wrapper">
@@ -21,7 +22,7 @@
 <style lang="scss" scoped>
 .wrapper {
   padding: 2px 12px 2px 12px;
-  max-height: 600px;
+  max-height: 700px;
   overflow: auto;
 }
 </style>
