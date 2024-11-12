@@ -74,4 +74,11 @@
 
 <script src="./visitKeyInfo.js"></script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+::v-deep {
+  .el-collapse-item__content .content {
+    padding-top: 15px;
+    overflow: hidden;
+  }
+}
+</style>
