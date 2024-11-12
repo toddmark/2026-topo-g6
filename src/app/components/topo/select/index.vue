@@ -14,7 +14,13 @@
       </div>
     </hite-reference>
 
-    <el-tooltip v-else :content="labels" effect="dark" placement="top">
+    <el-tooltip
+      v-else
+      :content="labels"
+      :manual="!labels"
+      effect="dark"
+      placement="top"
+    >
       <el-input placeholder="请选择" readonly :value="labels"> </el-input>
     </el-tooltip>
 
