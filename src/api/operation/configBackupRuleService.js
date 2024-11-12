@@ -1,12 +1,10 @@
 "use strict";
 import { monitorRequest } from "@/api/restful-api";
 
-const baseUrl = "/api/v1/monitor/config/backup/rule";
-
 // finish 新增
 const addRule = (data) => {
   return monitorRequest({
-    url: `${baseUrl}`,
+    url: `/api/v1/monitor/config/backup/rule`,
     method: "post",
     data,
   });
@@ -15,7 +13,7 @@ const addRule = (data) => {
 // finish 编辑
 const editRule = (data) => {
   return monitorRequest({
-    url: `${baseUrl}`,
+    url: `/api/v1/monitor/config/backup/rule`,
     method: "put",
     data,
   });
@@ -24,7 +22,7 @@ const editRule = (data) => {
 // finish 删除
 const deleteRule = (data) => {
   return monitorRequest({
-    url: `${baseUrl}`,
+    url: `/api/v1/monitor/config/backup/rule`,
     method: "delete",
     data,
   });
@@ -35,7 +33,7 @@ const queryRule = (params = {}) => {
   const { id } = params;
 
   return monitorRequest({
-    url: `${baseUrl}/${id}`,
+    url: `/api/v1/monitor/config/backup/rule/${id}`,
     method: "get",
   });
 };
@@ -45,7 +43,7 @@ const enable = (data = {}) => {
   const { id } = data;
 
   return monitorRequest({
-    url: `${baseUrl}/enable/${id}`,
+    url: `/api/v1/monitor/config/backup/rule/enable/${id}`,
     method: "put",
   });
 };
@@ -55,7 +53,7 @@ const execRule = (params = {}) => {
   const { id, data } = params;
 
   return monitorRequest({
-    url: `${baseUrl}/exec/${id}`,
+    url: `/api/v1/monitor/config/backup/rule/exec/${id}`,
     method: "put",
     data,
     timeout: 0,
@@ -67,7 +65,7 @@ const getLastTask = (data = {}) => {
   const { id } = data;
 
   return monitorRequest({
-    url: `${baseUrl}/getLastTask/${id}`,
+    url: `/api/v1/monitor/config/backup/rule/getLastTask/${id}`,
     method: "put",
   });
 };
@@ -75,7 +73,7 @@ const getLastTask = (data = {}) => {
 // finish 获取已选择资源ID列表
 const getResourceIdList = () => {
   return monitorRequest({
-    url: `${baseUrl}/getResourceIdList`,
+    url: `/api/v1/monitor/config/backup/rule/getResourceIdList`,
     method: "get",
   });
 };
@@ -83,7 +81,7 @@ const getResourceIdList = () => {
 // finish 分页查询
 const queryRuleList = (data) => {
   return monitorRequest({
-    url: `${baseUrl}/list`,
+    url: `/api/v1/monitor/config/backup/rule/list`,
     method: "post",
     data,
   });
@@ -94,7 +92,7 @@ const stopRule = (data = {}) => {
   const { id } = data;
 
   return monitorRequest({
-    url: `${baseUrl}/stop/${id}`,
+    url: `/api/v1/monitor/config/backup/rule/stop/${id}`,
     method: "put",
     timeout: 0,
   });
@@ -103,7 +101,7 @@ const stopRule = (data = {}) => {
 // finish 测试
 const testRule = (data = {}) => {
   return monitorRequest({
-    url: `${baseUrl}/test`,
+    url: `/api/v1/monitor/config/backup/rule/test`,
     method: "put",
     data,
     timeout: 0,
