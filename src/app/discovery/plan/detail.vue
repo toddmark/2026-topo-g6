@@ -155,21 +155,15 @@
                     ></meta-resource>
                   </hite-form-item>
                 </hite-col>
-                <hite-col :span="12" v-if="plan.importMode === 'auto' && plan.method === 'direct' && showTopoSelect">
+                <hite-col
+                  v-if="plan.importMode === 'auto' && plan.method === 'direct'"
+                  :span="12"
+                >
                   <hite-form-item label="拓扑图">
-                    <hite-reference :items="topologyListLabel" paramKey="id" paramLabel="label" :multiple="true"
-                      @closeItem="deleteTopoItem" placeholder="请选择" v-if="!ifViewMode">
-                      <div class="append-icon" @click="openTopoTreeDialog">
-                        <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
-                      </div>
-                    </hite-reference>
-                    <el-input
-                      placeholder="请选择"
-                      readonly
-                      :value="topologyListLabel? topologyListLabel.map(topo => topo.label).join(','): ''"
-                      v-else
-                    >
-                    </el-input>
+                    <topo-select
+                      v-model="plan.topologyList"
+                      :readonly="ifViewMode"
+                    ></topo-select>
                   </hite-form-item>
                 </hite-col>
               </main>
@@ -178,47 +172,6 @@
         </hite-collapse>
       </div>
     </div>
-    <hite-dialog
-      title="拓扑图"
-      :visible.sync="topoTreeDialog"
-      width="40%"
-      @close="cancelVirtualNode"
-    >
-      <el-tree
-        class="virtual-node-tree"
-        ref="virtualNodeTree"
-        :check-strictly="true"
-        show-checkbox
-        :data="topoTreeData"
-        node-key="treeId"
-        @check="virtualNodeTreeCheck"
-        :default-checked-keys="virtualNodeDefaultCheckedKeys"
-      >
-        <div
-          class="custom-tree-node"
-          :data-treeId="data.id"
-          slot-scope="{ data }"
-        >
-          <div class="node-icon">
-            <svg v-if="!data.isLeaf" class="hite-iconfont">
-              <use xlink:href="#icon-wenjianjia"></use>
-            </svg>
-            <svg v-if="data.isLeaf" class="hite-iconfont">
-              <use xlink:href="#icon-tu"></use>
-            </svg>
-            <span>{{ data.label }}</span>
-          </div>
-        </div>
-      </el-tree>
-      <span slot="footer" class="dialog-footer">
-        <hite-button type="plain" @click="cancelVirtualNode"
-          >取消</hite-button
-        >
-        <hite-button @click="confirmTopoSelected"
-          >确定</hite-button
-        >
-      </span>
-    </hite-dialog>
     <auto-discover-dialog
       v-if="sampling.visible"
       :visible="sampling.visible"
@@ -229,30 +182,3 @@
 </template>
 
 <script src="./detail.js"></script>
-
-<style lang="scss" scoped>
-.virtual-node-tree {
-  .custom-tree-node {
-    font-size: 14px;
-    display: flex;
-    justify-content: space-between;
-    width: 100%;
-    margin-right: 6px;
-    &:hover {
-      .node-operate {
-        display: block;
-      }
-    }
-  }
-  .node-icon {
-    max-width: 150px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .hite-iconfont {
-    width: 18px;
-    height: 18px;
-  }
-}
-</style>
