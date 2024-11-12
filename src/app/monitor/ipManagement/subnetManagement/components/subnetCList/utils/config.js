@@ -125,7 +125,7 @@ export const getTableConfig = (params = {}) => {
           icon: "&#xe6a1",
           act: vm.handleMoveInClick,
           validate: (row, index) => {
-            return !row.whitelisted;
+            return !row.whitelisted && Boolean(row.mac);
           },
         },
         {
