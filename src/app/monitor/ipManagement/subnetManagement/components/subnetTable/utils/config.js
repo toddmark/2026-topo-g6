@@ -1,8 +1,11 @@
+const isDeleteable = (row) => !row.scanning && row.resourceId != null;
+
 export const getTableConfig = (params = {}) => {
   const { vm } = params;
 
   return {
     selectMode: "multi",
+    selectable: (row) => isDeleteable(row),
     columns: [
       {
         name: "subnet",
@@ -97,7 +100,7 @@ export const getTableConfig = (params = {}) => {
           icon: "delete",
           act: vm.singleDel,
           validate: (row, index) => {
-            return !row.scanning && row.resourceId != null;
+            return isDeleteable(row);
           },
         },
       ],
