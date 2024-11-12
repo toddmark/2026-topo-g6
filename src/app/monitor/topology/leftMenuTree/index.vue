@@ -848,6 +848,7 @@ export default {
       overflow: hidden;
       height: 32px;
       line-height: 32px;
+      min-width: 60%;
       .label-text {
         flex: 1;
         overflow: hidden;

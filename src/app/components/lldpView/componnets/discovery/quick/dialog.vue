@@ -1,5 +1,5 @@
 <template>
-  <hite-dialog :title="'自动发现'" :visible="visible" width="1000px" @close="close">
+  <hite-dialog :title="'自动发现'" :visible="visible" width="1000px" :showClose="false">
     <template v-if="viewSwitch === 'quick'">
       <div style="padding:2px 12px 2px 12px;">
         <hite-collapse>
@@ -44,7 +44,17 @@
                 </hite-col>
                 <hite-col :span="24">
                   <hite-form-item label="生效IP网段" prop="ipRanges">
-                    <hite-ip-range v-model="params.ipRanges" :multiple="true" disabled></hite-ip-range>
+                    <hite-ip-range v-model="params.ipRanges" :multiple="true" disabled :disabledHideClose="false"></hite-ip-range>
+                  </hite-form-item>
+                </hite-col>
+                <hite-col :span="12" v-if="topoName !== 'subnet' && topoName !== 'default_topology'">
+                  <hite-form-item label="拓扑图">
+                    <el-input
+                      placeholder="请选择"
+                      readonly
+                      :value="topoLabel"
+                    >
+                    </el-input>
                   </hite-form-item>
                 </hite-col>
               </main>
@@ -56,10 +66,12 @@
     <discovery-record-detail v-else 
       :discoveryDetailId="discoveryDetailId" 
       @recordStatus="recordStatusChange" 
+      :topoLabel="topoLabel"
+      :topoName="topoName"
       ref="discoveryRecordDetail">
     </discovery-record-detail>
     <div slot="footer" class="dialog-footer">
-      <hite-button type="default" @click="close()">取消</hite-button>
+      <hite-button type="default" v-if="viewSwitch === 'record' && (recordStatus === 'interrupted' || recordStatus === 'succeed')" @click="close()">关闭</hite-button>
       <hite-button @click="start" v-if="viewSwitch === 'quick'">开始发现</hite-button>
       <hite-button @click="stop" v-if="viewSwitch === 'record' && recordStatus == 'processing'">终止发现</hite-button>
     </div>

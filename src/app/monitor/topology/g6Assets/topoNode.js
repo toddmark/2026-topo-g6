@@ -145,6 +145,10 @@ const TopoNode = (options, unregister) => {
               text = ip;
             }
 
+            let fill = style.text?.color || labelColor || '#263238';
+            if (ref.mode === 'widget') {
+              fill = ref.theme === 'dark' ? "#ffffff" : "#000000";
+            }
             group.addShape('text', {
               attrs: {
                 // ...style,
@@ -155,7 +159,7 @@ const TopoNode = (options, unregister) => {
                 textBaseline: 'middle',
                 text,
                 fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
-                fill: style.text?.color || labelColor || '#263238',
+                fill,
               },
               draggable: true,
               zIndex: 999,
@@ -202,6 +206,10 @@ const TopoNode = (options, unregister) => {
               let ruleStrLen = regStr.test(label) ? 8 : 15;
               ruleStrLen = Math.round(width * ruleStrLen / 50);
 
+              let fill = style.text?.color || labelColor || '#263238';
+              if (ref.mode === 'widget') {
+                fill = ref.theme === 'dark' ? "#ffffff" : "#000000";
+              }
               group.addShape('text', {
                 attrs: {
                   // ...style,
@@ -213,7 +221,7 @@ const TopoNode = (options, unregister) => {
                   // text: label.length > 10 ? (label.substr(0, ruleStrLen)) : label,
                   text: label,
                   fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
-                  fill: style.text?.color || labelColor || '#263238',
+                  fill,
                 },
                 draggable: true,
                 zIndex: 999,

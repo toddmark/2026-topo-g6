@@ -168,11 +168,14 @@
           </el-popover>
         </span>
       </el-tooltip>
-
       <DiscoveryDialog
         :plan="discovery.plan"
         :mode="discovery.mode"
         :key="discoveryKey"
+        :topoName="toolConfig.name"
+        :topoLabel="toolConfig.topoLabel"
+        :topoId="topologyId"
+        @refreshTopo="refreshTopo"
         v-if="discovery.visible"
       ></DiscoveryDialog>
     </div>
@@ -196,7 +199,7 @@ export default {
   name: "TopoTool",
   props: {
     topoConfig: {},
-    currentTopoId: {},
+    topologyId: {},
     alarmLevel: {},
     loadTopo: false,
   },
@@ -238,7 +241,7 @@ export default {
       discovery: {
         visible: false,
         plan: {
-          label: "拓扑发现",
+          label: "LLDP发现",
           ipRanges: [],
           metaClasses: [],
           method: "direct",
@@ -401,7 +404,7 @@ export default {
       const isTrueRole =
         this.$store.getters.roles.includes("subnetTopology") ||
         this.$store.getters.roles.includes("administrator");
-      return isTrueRole || [`topology:id:${this.currentTopoId}:edit`];
+      return isTrueRole || [`topology:id:${this.topologyId}:edit`];
     },
     isWholeNetTopo(name) {
       return isWholeNetTopo(name);
@@ -409,6 +412,9 @@ export default {
     // 导出LLDP数据
     exportLldpData() {
       this.$emit("exportLLDPView");
+    },
+    refreshTopo() {
+      this.$emit('refreshTopo')
     }
   },
 };
@@ -425,6 +431,7 @@ export default {
     border-bottom: 1px solid var(--leftside-body-border-color);
     text-align: center;
     line-height: 40px;
+    user-select: none;
   }
 
   .tools {

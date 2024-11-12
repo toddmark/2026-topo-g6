@@ -11,6 +11,9 @@ export default {
       type: Object,
       required: true
     },
+    topoLabel: {
+      type: String
+    },
   },
   data() {
     let meta = "custom";

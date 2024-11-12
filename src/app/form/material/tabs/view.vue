@@ -1,5 +1,5 @@
 <template>
-  <el-tabs v-if="!localHidden" v-model="ac" :tab-position="tabPosition" :type="element.parameters.type == 'card' ? 'card' : element.parameters.type == 'border-card' ? 'border-card' : undefined" :class="['tabs-view', { 'header-center': !element.parameters.type || element.parameters.type == 'default' }]">
+  <el-tabs v-model="ac" :tab-position="tabPosition" :type="element.parameters.type == 'card' ? 'card' : element.parameters.type == 'border-card' ? 'border-card' : undefined" :class="['tabs-view', { 'header-center': !element.parameters.type || element.parameters.type == 'default' }]">
     <template v-for="(child, index) in element.children">
       <el-tab-pane :key="index" :name="child.name" v-if="child.hidden != true">
         <span class="label__customize" slot="label">{{ child.label }}</span>

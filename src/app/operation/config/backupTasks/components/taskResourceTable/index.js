@@ -32,6 +32,10 @@ export default {
       type: Boolean,
       default: true,
     },
+    ifShowOperation: {
+      type: Boolean,
+      default: true,
+    },
     disabled: {
       type: Boolean,
       default: false,
@@ -82,6 +86,7 @@ export default {
       taskResourceTableCfg: getTaskResourceTableCfg({
         vm: this,
         ifShowSelection: this.ifShowSelection,
+        ifShowOperation: this.ifShowOperation,
       }),
     };
   },

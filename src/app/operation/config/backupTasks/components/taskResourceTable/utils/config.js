@@ -25,9 +25,8 @@ export const getResourceDialog = () => {
 };
 
 export const getTaskResourceTableCfg = (params = {}) => {
-  const { vm, ifShowSelection } = params;
-
-  return {
+  const { vm, ifShowSelection, ifShowOperation = true } = params;
+  const tableConfig = {
     selectMode: ifShowSelection ? "multi" : false,
     height: 500,
     columns: [
@@ -138,7 +137,10 @@ export const getTaskResourceTableCfg = (params = {}) => {
         type: "template",
       },
     ],
-    operation: {
+  };
+
+  if (ifShowOperation) {
+    tableConfig.operation = {
       width: 80,
       actions: [
         {
@@ -152,6 +154,8 @@ export const getTaskResourceTableCfg = (params = {}) => {
           },
         },
       ],
-    },
-  };
+    };
+  }
+
+  return tableConfig;
 };

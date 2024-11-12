@@ -9,7 +9,7 @@
       <template v-if="data.length > 0">
         <div class="tag-item" v-for="(range, index) in data" :key="index">
           <span :title="range" class="tag-item-text">{{ range }}</span>
-          <span class="close-tag" v-if="!disabled" @click="remove(index)">
+          <span class="close-tag" v-if="!disabled || (disabled && !disabledHideClose)" @click="remove(index)">
             <i class="el-input__icon el-icon-circle-close"></i>
           </span>
         </div>
@@ -100,6 +100,10 @@ export default {
       type: Number,
       default: 0,
     },
+    disabledHideClose: { // 只读模式，是否隐藏关闭按钮
+      type: Boolean,
+      default: true,
+    }
   },
   data() {
     let modes = this.modes;

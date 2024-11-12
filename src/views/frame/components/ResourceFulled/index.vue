@@ -11,7 +11,11 @@
           <div class="el-dialog__header"></div>
           <div class="reso-fulled-body">
             <div class="body-left">
-              <img src="/static/images/resource/fulled/icon.svg" alt="" />
+              <img
+                class="fulled-icon"
+                src="/static/images/resource/fulled/icon.svg"
+                alt=""
+              />
             </div>
             <div class="body-right">
               <div class="title">{{ data.title }}</div>
@@ -96,6 +100,10 @@
       display: flex;
       .body-left {
         padding-top: 5px;
+        .fulled-icon {
+          width: 114px;
+          height: 102px;
+        }
       }
       .body-right {
         flex: 1;

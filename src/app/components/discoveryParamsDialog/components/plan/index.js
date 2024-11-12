@@ -1,6 +1,7 @@
 import metaResource from "@/app/components/meta/resource/index.vue";
 import radarDark from "../../utils/radar-dark.json";
 import radarLight from "../../utils/radar-light.json";
+import { getCategoryTree } from "@/api/topology";
 
 export default {
   components: {
@@ -22,6 +23,9 @@ export default {
     }
     return {
       meta: meta,
+      showTopoSelect: false,
+      topoLabelMap: {},
+      topologyListLabel: []
     };
   },
   computed: {
@@ -33,7 +37,35 @@ export default {
       }
     },
   },
-  created() {},
-  methods: {},
+  created() {
+    this.initTopoList().then(() => {
+      if(this.params.topologyList && this.params.topologyList.length > 0) {
+        this.topologyListLabel = this.params.topologyList.map(id => ({id, label: this.topoLabelMap[id]}))
+      }
+      this.showTopoSelect = true
+    })
+  },
+  methods: {
+    initTopoList() {
+      return getCategoryTree().then((res) => {
+        if (res.data.length > 0) {
+          const resortTree = (branch, parentId) => {
+            branch.forEach((item, index) => {
+              if (item.children && item.children.length > 0) {
+                resortTree(item.children, item.id);
+              }
+              const { id, isLeaf } = item;
+              // item.treeId = `${item.id}-${item.isLeaf}`;
+              item.treeId = item.id;
+              item.disabled = !isLeaf;
+              this.topoLabelMap[id] = item.label
+            });
+          };
+          const topoTreeData = res.data.filter(item => item.name !== "subnet" && item.name !== "default_topology" );
+          resortTree(topoTreeData, 0);
+        }
+      });
+    },
+  },
   watch: {},
 };

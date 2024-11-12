@@ -24,11 +24,24 @@ export default {
       type: Object,
       default: () => ({}),
     },
+    topoName: {
+      type: String
+    },
+    topoLabel: {
+      type: String
+    },
+    topoId: {
+      type: Number,
+      default: null
+    }
   },
   data() {
     let params = JSON.parse(JSON.stringify(this.plan));
     params.mode = "res_comp";
     params.importMode = "auto";
+    if(this.topoName !== 'subnet' && this.topoName !== 'default_topology') {
+      params.topologyList = [this.topoId]
+    }
     return {
       params: params,
       meta: "custom",
@@ -39,7 +52,8 @@ export default {
       },
       discoveryDetailId: null,
       viewSwitch: 'quick',
-      recordStatus: ''
+      recordStatus: '',
+      showCloseBtn: false
     };
   },
   computed: {
@@ -111,9 +125,15 @@ export default {
     close(){
       this.visible = false
       this.viewSwitch = 'quick'
+      if(this.recordStatus === 'succeed') {
+        this.$emit('refreshTopo')
+      }
     },
     recordStatusChange(val) {
       this.recordStatus = val
+      if(this.viewSwitch === 'record' && this.recordStatus === 'interrupted') {
+        this.showCloseBtn = true
+      }
     }
   },
 };

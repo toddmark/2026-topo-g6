@@ -28,14 +28,42 @@ export default {
           //     ips.push(...this.lldpTopoData[key].nodes.filter(node => node.ip != null && node.ip !== '').map(node => node.ip))
           //   }
           // }
-          if(this.lldpTopoData.nodes && this.lldpTopoData.nodes.length > 0) {
-            this.lldpTopoData.nodes.forEach(node => {
-              if(node.ip != null && node.ip !== '') {
-                ips.push(node.ip)
+          // if(this.lldpTopoData.nodes && this.lldpTopoData.nodes.length > 0) {
+          //   this.lldpTopoData.nodes.forEach(node => {
+          //     if(node.ip != null && node.ip !== '') {
+          //       ips.push(node.ip)
+          //     }
+          //   })
+          // }
+          const allNodes = this.graph.findAll('node', node => {
+            const model = node.getModel();
+            return model.ip != null && model.ip !== ''
+          })
+          let llIps = []
+          if(allNodes && allNodes.length > 1) {
+            allNodes.forEach(lnode => {
+              const lModel = lnode.getModel()
+              if(lModel.isLLDPNode) {
+                llIps.push(lModel.ip)
+                for(const topoNode of Object.values(lModel.topoNodeInfo)) {
+                  llIps.push(topoNode.ip)
+                }
+              } else {
+                const linkTopoNodeResourceId = lModel.resourceId
+                const siblingNodes = this.lldpTopoData.nodes.filter(node => node.isLLDPNode && node.linkTopoNodeResourceId.includes(linkTopoNodeResourceId+""))
+                const siblingIps = siblingNodes.filter(sibling => sibling.ip != null && sibling.ip !== '').map(sibling => sibling.ip)
+                if(siblingIps && siblingIps.length > 0) {
+                  llIps.push(lModel.ip)
+                  llIps.push(...siblingIps)
+                }
               }
             })
           }
-          lldpTopoToolVue.discovery.plan.ipRanges = ips
+          if(!llIps || llIps.length === 0) {
+            return
+          }
+          llIps = [...new Set(llIps)]
+          lldpTopoToolVue.discovery.plan.ipRanges = llIps
           lldpTopoToolVue.discoveryKey = this.randomName(12)
           lldpTopoToolVue.discovery.visible = true;
           break;
@@ -45,10 +73,12 @@ export default {
           break;
 
         case "zoomOut":
-          this.graph.zoom(1.1);
+          const {x: outX, y: outY} = this.graph.getGraphCenterPoint()
+          this.graph.zoom(1.1, {x: outX, y: outY});
           break;
         case "zoomIn":
-          this.graph.zoom(0.9);
+          const {x: inX, y: inY} = this.graph.getGraphCenterPoint()
+          this.graph.zoom(0.9, {x: inX, y: inY});
           break;
         case "adjust":
           // this.graph.fitView(0);
