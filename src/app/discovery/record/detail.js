@@ -3,8 +3,8 @@ import resourceMeta from '@/app/components/meta/resource/index.vue';
 import discoveryService from "@/api/discovery/discover.js";
 import { filterTree } from "@/utils/tree";
 import { getArray, getObject, getNumber } from "@/utils";
-import DiscoveryParamsDialog from "@/app/components/discoveryParamsDialog/index.vue";
-import { getDiscParamsDlCfg } from "@/app/components/discoveryParamsDialog/utils/config";
+import DiscoveryParamsDialog from "@/app/components/discover/paramsDialog/index.vue";
+import { getDiscParamsDlCfg } from "@/app/components/discover/paramsDialog/utils/config";
 import { debounce } from "lodash";
 import { getDefaultNames, BASIC_NAME, DISCOVER_NAME } from "./utils/config.js"
 

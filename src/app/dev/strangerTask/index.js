@@ -1,5 +1,5 @@
-import DiscoveryParamsDialog from "@/app/components/discoveryParamsDialog/index.vue";
-import { getDiscParamsDlCfg } from "@/app/components/discoveryParamsDialog/utils/config";
+import DiscoveryParamsDialog from "@/app/components/discover/paramsDialog/index.vue";
+import { getDiscParamsDlCfg } from "@/app/components/discover/paramsDialog/utils/config";
 import { getTableConfig } from "./utils/config";
 import { queryList } from "./utils/request";
 

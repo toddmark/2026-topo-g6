@@ -135,7 +135,10 @@
 <script src="./index.js"></script>
 
 <style lang="scss" scoped>
-.main-collapse-wrapper .main-content .content {
-  overflow: hidden;
+::v-deep {
+  .hite-collapse .el-collapse-item__content .content {
+    padding-top: 15px;
+    overflow: hidden;
+  }
 }
 </style>

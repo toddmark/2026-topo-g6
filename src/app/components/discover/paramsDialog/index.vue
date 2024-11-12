@@ -7,9 +7,9 @@
     height="80%"
     @close="close"
   >
-    <div style="padding: 2px 12px 2px 12px">
+    <div class="wrapper">
       <main class="content" style="padding: 12px 1px 1px 1px">
-        <plan-info :params="data"></plan-info>
+        <discover-form :plan="data" disabled></discover-form>
       </main>
     </div>
     <div slot="footer" class="dialog-footer">
@@ -19,5 +19,9 @@
 </template>
 <script src="./index.js"></script>
 <style lang="scss" scoped>
-
+.wrapper {
+  padding: 2px 12px 2px 12px;
+  max-height: 600px;
+  overflow: auto;
+}
 </style>
