@@ -1,5 +1,5 @@
 <template>
-  <div class="carousel-container">
+  <div class="carousel-container" @mousemove="mousemoveOnContainer">
     <firstVue
       :class="playIndex === 1 ? 'active' : 'unActive'"
       :active="playIndex === 1"
@@ -44,6 +44,7 @@ export default {
       playIndex: 1,
       topo3: null,
       topo4: null,
+      moveTimer: null,
     };
   },
 
@@ -80,6 +81,14 @@ export default {
           this.topo4 = parseInt(res.data);
         }
       });
+    },
+    mousemoveOnContainer() {
+      this.stopPlay();
+      clearTimeout(this.moveTimer);
+      this.moveTimer = setTimeout(() => {
+        this.autoPlay();
+        this.isMove = false;
+      }, 1000);
     },
   },
 };

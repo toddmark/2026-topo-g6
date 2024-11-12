@@ -945,35 +945,38 @@ export default {
       result = result.filter((item) => item.label.includes(this.searchLabel));
       cb(result);
       this.$nextTick().then(() => {
-        this.renderGroupTitle();
+        result && result.length > 0 && this.renderGroupTitle(result);
       });
     },
 
-    renderGroupTitle() {
+    renderGroupTitle(result) {
+      if(!result || result.length === 0) {
+        return
+      }
       const topoSuggestionDom = document.getElementsByClassName(
         "topo-search-suggestion "
       )[0];
-      let list = null;
       if (topoSuggestionDom) {
-        list = document
-          .getElementsByClassName("el-autocomplete-suggestion__list")[0]
-          .getElementsByTagName("li");
+        const cates = new Set(result.map(res => res.category))
+        const ul = document.getElementsByClassName("el-autocomplete-suggestion__list")[0]
+        const lis = ul.querySelectorAll('li')
+        if(lis && lis.length > 0) {
+          lis.forEach(li => {
+            nodeLabelOptions.forEach((item) => {
+              li.classList.remove(`type-${item.value}`);
+            });
+          })
+        }
+
+        cates.forEach(cate => {
+          const span = ul.querySelector('li > span.' + cate)
+          if(span) {
+            const parentNode = span.parentNode
+            parentNode.classList.add(`type-${cate}`);
+          }
+        })
       }
 
-      let node = list[0];
-      if (node) {
-        let className = "";
-        do {
-          if (className !== node.firstChild.className) {
-            className = node.firstChild.className;
-            nodeLabelOptions.forEach((item) => {
-              node.classList.remove(`type-${item.value}`);
-            });
-            node.classList.add(`type-${className}`);
-          }
-          node = node.nextElementSibling;
-        } while (node);
-      }
     },
 
     createFilter(queryString) {
@@ -1165,10 +1168,10 @@ export default {
       const { nodes, edges, combos } = this.graph.save();
 
       let nodesOptions = [
-        { label: "图元名称", options: [] },
-        { label: "资源名称", options: [] },
-        { label: "管理IP", options: [] },
-        { label: "MAC地址", options: [] },
+        { label: "图元名称", name: 'labelName', options: [] },
+        { label: "资源名称", name: 'resourceName', options: [] },
+        { label: "管理IP", name: 'manageIP', options: [] },
+        { label: "MAC地址", name: 'MACaddress', options: [] },
       ];
 
       nodes.map((item) => {
@@ -1177,6 +1180,7 @@ export default {
           // 示意
           if (item.config.customLabel && item.showLabel) {
             nodesOptions[0].options.push({
+              category: nodesOptions[0].name,
               label: item.config.customLabel,
               value: this.specialId("vrno", item.id),
             });
@@ -1209,6 +1213,7 @@ export default {
               }
               if (label) {
                 nodesOptions[index].options.push({
+                  category: nodesOptions[index].name,
                   label,
                   value: this.specialId(
                     nodeLabelOptions[index].value.substring(0, 4),
