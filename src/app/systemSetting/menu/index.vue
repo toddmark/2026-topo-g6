@@ -326,6 +326,9 @@
                               <el-radio label="topo">拓扑图</el-radio>
                             </hite-radio-group>
                             <div v-if="scope.column.name == 'title'">
+                              <hite-input v-model="scope.row.title" />
+                            </div>
+                            <div v-if="scope.column.name == 'content'">
                               <el-cascader
                                 v-show="scope.row.type === 'page'"
                                 v-model="scope.row.value"
@@ -337,13 +340,6 @@
                                 :options="carouselTopoTree"
                               ></el-cascader>
                             </div>
-                            <hite-checkbox
-                              v-if="scope.column.name == 'unitConverter'"
-                              v-model="scope.row.unitConverter"
-                            ></hite-checkbox>
-                            <hite-button v-if="scope.column.name == 'operate'">
-                              <i class="el-icon-minus"></i>
-                            </hite-button>
                           </template>
                         </hite-static-table>
                       </hite-form-item>

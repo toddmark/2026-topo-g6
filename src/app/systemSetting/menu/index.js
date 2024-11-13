@@ -78,7 +78,8 @@ export default {
         rowKey: 'name',
         columns: [
           { name: "type", label: "页面类型", width: 150, widthFixed: true, type: 'template', sortable: false },
-          { name: "title", label: "页面内容", width: 200, type: 'template', sortable: false },
+          { name: "title", label: "页面标题", width: 200, type: 'template', sortable: false },
+          { name: "content", label: "页面内容", width: 200, type: 'template', sortable: false },
         ],
 
         operation: {
@@ -662,12 +663,13 @@ export default {
       let indexLength = tabs.length;
       let temp = { index: indexLength, title: `第${++indexLength}页`, type: 'page', };
       this.carouselTabs.push(temp);
+      // 把数据同步到 form ，就不用考虑后续保存的数据更新
       this.form.parameters.tabs = this.carouselTabs;
       this.unsave = true;
     },
 
-    deleteTab() {
-
+    deleteTab(row,index) {
+      this.carouselTabs.splice(index, 1);
     },
 
     rankChange() {
