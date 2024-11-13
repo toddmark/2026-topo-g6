@@ -22,6 +22,7 @@ export default {
       selectedData: null,
       // map 资源库中子网的resourceId -> resourceObject
       subnetResourceMap: new Map(),
+      treeLoading: false,
     };
   },
   computed: {
@@ -85,7 +86,7 @@ export default {
                   class="iconfont"
                   style="font-size: 16px; color: #39adff"
                   on-click={(e) => this.changeNodeVisible({ e, data })}
-                  title="显示"
+                  title="解除隐藏"
                 >
                   &#xe6e9;
                 </i>
@@ -116,10 +117,14 @@ export default {
       e.stopPropagation();
       e.preventDefault();
 
+      this.treeLoading = true;
+
       const { id, hide } = data;
       const { success, message } = await changeNodeVisible({
         data: { id, params: { hide: !hide } },
       });
+
+      this.treeLoading = false;
 
       if (success) {
         this.refresh();

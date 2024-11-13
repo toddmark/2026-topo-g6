@@ -1,7 +1,7 @@
 <template>
   <div class="container ipManagement-container">
     <left-right-template :leftWidth="260" height="100%">
-      <div class="leftsideBody" slot="leftside">
+      <div class="leftsideBody" slot="leftside" v-loading="treeLoading">
         <div class="search-wrapper">
           <hite-input
             placeholder="关键词搜索"
