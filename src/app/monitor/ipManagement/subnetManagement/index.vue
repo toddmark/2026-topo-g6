@@ -1,7 +1,7 @@
 <template>
   <div class="container ipManagement-container">
     <left-right-template :leftWidth="260" height="100%">
-      <div class="leftsideBody" slot="leftside">
+      <div class="leftsideBody" slot="leftside" v-loading="treeLoading">
         <div class="search-wrapper">
           <hite-input
             placeholder="关键词搜索"
@@ -22,6 +22,12 @@
               >
             </div>
           </hite-input>
+          <div class="hidden-switch-container">
+            <HiddenSwitch
+              v-model="hiddenSwitchVal"
+              @change="handleHiddenChange"
+            />
+          </div>
         </div>
         <div class="tree-wrapper">
           <hite-tree
@@ -68,10 +74,44 @@
 
 .search-wrapper {
   margin-bottom: 1px;
+  display: flex;
+  .hidden-switch-container {
+    margin-left: 8px;
+    display: flex;
+    align-items: center;
+  }
 }
 
 .tree-wrapper {
+  margin-top: 11px;
   flex: 1;
   overflow: auto;
+}
+
+::v-deep {
+  .el-tree-node__content {
+    width: 100%;
+  }
+  .custom-tree-node {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    overflow: hidden;
+
+    .label-icon {
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .node-btns {
+      display: flex;
+      align-items: center;
+      margin-right: 10px;
+    }
+  }
 }
 </style>

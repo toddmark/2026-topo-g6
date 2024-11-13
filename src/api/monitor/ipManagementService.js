@@ -176,10 +176,13 @@ const downloadIpManager = (params) => {
 };
 
 // 获取子网树
-const getSubnetTree = () => {
+const getSubnetTree = (args = {}) => {
+  const { params = {} } = args;
+
   return cmdbRequest({
     url: "api/v1/ip/subnet/tree",
     method: "get",
+    params,
   });
 };
 
@@ -299,6 +302,17 @@ const updateConfigStatus = ({ status }) => {
   });
 };
 
+// 显示/隐藏 子网
+const changeSubnetVisible = (args = {}) => {
+  const { id, params } = args;
+
+  return cmdbRequest({
+    url: `api/v1/ip/subnet/hide/${id}`,
+    method: "put",
+    params,
+  });
+};
+
 export default {
   querySubnet,
   queryPage,
@@ -328,5 +342,6 @@ export default {
   manualScan,
   getConfigStatus,
   updateConfigStatus,
+  changeSubnetVisible,
   // 子网管理 end
 };

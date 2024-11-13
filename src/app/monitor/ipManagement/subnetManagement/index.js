@@ -1,20 +1,28 @@
 import { getArray, getObject } from "@/utils/index.js";
 import { levelOrderTraversal } from "@/utils/tree";
-import { querySubnet, querySubnetResources } from "./utils/request";
+import {
+  querySubnet,
+  querySubnetResources,
+  changeNodeVisible,
+} from "./utils/request";
 import SubnetTable from "./components/subnetTable/index.vue";
 import SubnetCTabs from "./components/subnetCTabs/index.vue";
+import HiddenSwitch from "./components/hiddenSwitch/index.vue";
+import { ALL, HIDDEN } from "./components/hiddenSwitch/utils/constant";
 
 export default {
   name: "SubnetManagement",
-  components: { SubnetTable, SubnetCTabs },
+  components: { SubnetTable, SubnetCTabs, HiddenSwitch },
   data() {
     return {
+      hiddenSwitchVal: HIDDEN,
       filterText: "", // text to filter tree
       tree: [],
       // 选中的节点
       selectedData: null,
       // map 资源库中子网的resourceId -> resourceObject
       subnetResourceMap: new Map(),
+      treeLoading: false,
     };
   },
   computed: {
@@ -44,7 +52,10 @@ export default {
   },
   methods: {
     async querySubnet() {
-      const { tree } = await querySubnet({ vm: this });
+      const { tree } = await querySubnet({
+        vm: this,
+        hide: this.hiddenSwitchVal,
+      });
 
       this.tree = tree;
     },
@@ -60,20 +71,68 @@ export default {
     },
     // 树节点的内容区的渲染
     renderContent(h, { data }) {
+      // 是否是 “IP汇总”
+      const ifTotal = data.id === -1;
+
       return (
         <div class="custom-tree-node">
-          <div class="label-icon">{data.subnet}</div>
+          <div class="label-icon" title={data.subnet}>
+            {data.subnet}
+          </div>
+          {this.hiddenSwitchVal === ALL && !ifTotal && (
+            <span class="node-btns">
+              {data.hide ? (
+                <i
+                  class="iconfont"
+                  style="font-size: 16px; color: #39adff"
+                  on-click={(e) => this.changeNodeVisible({ e, data })}
+                  title="解除隐藏"
+                >
+                  &#xe6e8;
+                </i>
+              ) : (
+                <i
+                  class="iconfont"
+                  style="font-size: 16px; color: #39adff"
+                  on-click={(e) => this.changeNodeVisible({ e, data })}
+                  title="隐藏"
+                >
+                  &#xe6e9;
+                </i>
+              )}
+            </span>
+          )}
         </div>
       );
     },
     nodeClick(data) {
-      console.log("nodeClick", data);
       if (!data) return;
 
       this.selectedData = null;
       this.$nextTick(() => {
         this.selectedData = data;
       });
+    },
+    async changeNodeVisible({ e, data }) {
+      e.stopPropagation();
+      e.preventDefault();
+
+      this.treeLoading = true;
+
+      const { id, hide } = data;
+      const { success, message } = await changeNodeVisible({
+        data: { id, params: { hide: !hide } },
+      });
+
+      this.treeLoading = false;
+
+      if (success) {
+        this.refresh();
+        const msg = hide ? "隐藏成功" : "解除隐藏成功";
+        this.$success(msg);
+      } else {
+        this.$errorTip(message);
+      }
     },
     setCurrentNode(node) {
       this.$refs.tree.setCurrentKey(node.id);
@@ -88,12 +147,15 @@ export default {
     filterTree(val) {
       this.$refs.tree.filter(val);
     },
+    handleHiddenChange() {
+      this.refresh();
+    },
     refresh() {
       const promList = [];
 
       promList.push(this.querySubnet());
       promList.push(this.querySubnetResources());
-  
+
       Promise.all(promList).then(() => {
         // 当前选中节点，在新树中是否存在
         let nodeOnTheTree = null;
