@@ -247,6 +247,7 @@ export default {
           method: "direct",
           meta: "all",
           mode: "res_comp",
+          source: 'lldp',
         },
       },
       nodeLabelType: [],

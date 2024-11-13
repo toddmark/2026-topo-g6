@@ -102,10 +102,10 @@ export default {
               this.discoveryDetailId = res.data
               this.viewSwitch = 'record'
             }else{
-              this.$error("启动失败", res);
+              this.$errorTip("启动失败" + res.message);
             }
           }).catch( err => {
-            this.$error("启动失败", err);
+            this.$errorTip("启动失败" + err);
           });
         }
       });
@@ -116,10 +116,10 @@ export default {
           this.$refs.discoveryRecordDetail.load();
           this.$success("中止成功");
         }else{
-          this.$error("中止失败", res);
+          this.$errorTip("中止失败" + res.message);
         }
       }).catch( err => {
-        this.$error("中止失败", err);
+        this.$errorTip("中止失败" + err);
       });
     },
     close(){
