@@ -36,7 +36,7 @@
               <hite-form-item label="端口" prop="port" key="port">
                 <hite-input-number
                   v-model="config.params.port"
-                  :max="9999"
+                  :max="999999"
                   :controls="false"
                   placeholder="请输入"
                   style="width: 100%"
