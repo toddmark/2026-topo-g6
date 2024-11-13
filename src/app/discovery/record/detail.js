@@ -129,10 +129,10 @@ export default {
           this.load();
           this.$success("中止成功");
         }else{
-          this.$error("中止失败", res);
+          this.$errorTip("中止失败:" + res.message);
         }
       }).catch( err => {
-        this.$error("中止失败", err);
+        this.$errorTip("中止失败:" + err);
       });
     },
     format(v) {
