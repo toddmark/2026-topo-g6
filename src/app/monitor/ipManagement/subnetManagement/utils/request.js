@@ -4,14 +4,14 @@ import { markNodeLevel } from "@/utils/tree";
 import { getObject, getArray } from "@/utils/index";
 
 export const querySubnet = async (params) => {
-  const { vm } = params;
+  const { vm, hide } = params;
   const result = {
     tree: [],
     res: null,
   };
 
   try {
-    const res = await ipManagementService.getSubnetTree();
+    const res = await ipManagementService.getSubnetTree({ params: { hide } });
 
     if (res.status === 200) {
       const data = res.data ? [res.data] : [];
@@ -57,6 +57,25 @@ export const querySubnetResources = async () => {
       const rows = getArray(data.rows);
       result.success = true;
       result.list = rows;
+    }
+
+    result.res = res;
+    result.message = res.message;
+  } catch (err) {
+    result.message = err;
+  }
+
+  return result;
+};
+
+export const changeNodeVisible = async ({ data }) => {
+  const result = { success: false, res: null, message: "" };
+
+  try {
+    const res = await ipManagementService.changeSubnetVisible(data);
+
+    if (res.status === 200) {
+      result.success = true;
     }
 
     result.res = res;
