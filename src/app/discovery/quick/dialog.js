@@ -96,10 +96,10 @@ export default {
             if(res.status == 200){
               this.close(res.data);
             }else{
-              this.$error("启动失败", res);
+              this.$errorTip("启动失败:" + res.message);
             }
           }).catch( err => {
-            this.$error("启动失败", err);
+            this.$errorTip("启动失败:" + err);
           });
         }
       });
