@@ -88,7 +88,7 @@ export default {
                   on-click={(e) => this.changeNodeVisible({ e, data })}
                   title="解除隐藏"
                 >
-                  &#xe6e9;
+                  &#xe6e8;
                 </i>
               ) : (
                 <i
@@ -97,7 +97,7 @@ export default {
                   on-click={(e) => this.changeNodeVisible({ e, data })}
                   title="隐藏"
                 >
-                  &#xe6e8;
+                  &#xe6e9;
                 </i>
               )}
             </span>
