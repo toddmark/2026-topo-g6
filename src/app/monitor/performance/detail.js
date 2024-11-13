@@ -32,17 +32,19 @@ export default {
       let objectRes = await formDataService.get(this.formName, this.id);
       if (objectRes.status == 200) {
         this.object = objectRes.data;
-        let val = null
-        if(this.__isMeta(this.object.metaClass, 'terminal') || this.__isMeta(this.object.metaClass, 'Link')) {
-          val = this.object.label != null && this.object.label !== '' && this.object.label.trim()
-        } else {
-          val = (this.object.ip != null && this.object.ip != '' && this.object.ip.trim()) || (this.object.label != null && this.object.label != '' && this.object.label.trim())
+        if(this.$attrs.id == null) {
+          let val = null
+          if(this.__isMeta(this.object.metaClass, 'terminal') || this.__isMeta(this.object.metaClass, 'Link')) {
+            val = this.object.label != null && this.object.label !== '' && this.object.label.trim()
+          } else {
+            val = (this.object.ip != null && this.object.ip != '' && this.object.ip.trim()) || (this.object.label != null && this.object.label != '' && this.object.label.trim())
+          }
+          const { path } = this.$route;
+          this.$updateVisitedView({
+            path,
+            subTitle: val,
+          });
         }
-        const { path } = this.$route;
-        this.$updateVisitedView({
-          path,
-          subTitle: val,
-        });
       }else{
         this.object = {};
         this.$message.error("加载数据失败:" + objectRes.message);
