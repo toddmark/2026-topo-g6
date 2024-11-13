@@ -36,7 +36,7 @@
                 <el-input-number
                   v-model="config.params.port"
                   :min="1"
-                  :max="99999"
+                  :max="999999"
                   :controls="false"
                   placeholder="请输入"
                   style="width: 100%"

@@ -120,10 +120,10 @@
                     </left-right-template>
                   </el-tab-pane>
                   <el-tab-pane label="执行日志">
-                    <div class="execute-log" style="margin-left:8px;margin-right:8px;"
+                    <div class="execute-log" style="padding-left:8px;padding-right:8px;"
                       :style="$$theme == 'dark' ? { 'background-color': '#171717' } : {}">
                       <div
-                        class="execute-log-message" style="height:  calc(100vh - 480px); width: 100%; margin-left:8px; margin-top:8px; overflow:auto;">
+                        class="execute-log-message" style="height:  calc(100vh - 480px); width: 100%; padding-left:8px; padding-top:8px; overflow:auto;">
                         <span style="overflow-wrap: break-word;
                           font-size: 14px; text-align: left; line-height: 22px;">
                           <template v-for="(message, index) in messages">

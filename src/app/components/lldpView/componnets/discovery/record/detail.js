@@ -54,7 +54,6 @@ export default {
         { name: "ip", label: "IP地址", width: 150, type:"IP", widthFixed: true},
         { name: "name", label: "标识"},
         { name: "type", label: "状态", type: "enum", enum:"discovery_result_type", width: 100, widthFixed: true }],
-        operation: { actions: [{ name: "import", label: "入库", icon: "&#xe65c;", act: this.importResult }]},
         sort: { column: 'updatedTime', order: 'desc' },
       },
       page: [],

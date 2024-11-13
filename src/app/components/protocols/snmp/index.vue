@@ -11,7 +11,7 @@
             </hite-col>
             <hite-col :span="12">
               <hite-form-item label="端口" prop="port" key="port">
-                <el-input-number v-model="config.params.port" :min="1" :max="8000" :controls="false" placeholder="请输入"
+                <el-input-number v-model="config.params.port" :min="1" :max="999999" :controls="false" placeholder="请输入"
                   style="width:100%;" />
               </hite-form-item>
             </hite-col>

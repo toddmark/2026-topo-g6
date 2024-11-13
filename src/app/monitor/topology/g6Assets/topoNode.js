@@ -136,11 +136,7 @@ const TopoNode = (options, unregister) => {
 
         if (showLabel) {
           if (config.isVirtualNode || config.hasDeleted) {
-            // 中文字符
-            const regStr = /[\u4e00-\u9fa5]/g;
-            let ruleStrLen = regStr.test(config.customLabel) ? 8 : 15;
-            ruleStrLen = Math.round(width * ruleStrLen / 50);
-            let text = config.customLabel?.length > 10 ? (config.customLabel?.substr(0, ruleStrLen)) : config.customLabel;
+            let text = config.customLabel;
             if (config.hasDeleted) {
               text = ip;
             }

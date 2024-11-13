@@ -21,7 +21,7 @@
         </hite-main-table>
       </div>
     </div>
-    <hite-dialog title="备份周期" :visible.sync="dialogSettingBackupVisible" width="600px" @close="closeSettingDialog">
+    <hite-dialog title="设置" :visible.sync="dialogSettingBackupVisible" width="600px" @close="closeSettingDialog">
       <div class="dialog-wrapper backup-dialog-wrapper" v-loading="settingFormLoading">
         <hite-form :model="settingForm" :rules="settingRules" label-position="left" label-width="128px"
           ref="settingForm" class="dialog-form">
@@ -142,7 +142,7 @@
     </hite-dialog>
   </div>
 </template>
-  
+
 <script src="./index.js"></script>
 
 <style lang="scss" scoped>

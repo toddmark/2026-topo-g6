@@ -1,8 +1,8 @@
-import PlanInfo from "./components/plan/index.vue";
+import discoverForm from "@/app/components/discover/form/index.vue";
 
 export default {
   name: "DiscoveryParamsDialog",
-  components: { PlanInfo },
+  components: { discoverForm },
   props: {
     visible: {
       type: Boolean,

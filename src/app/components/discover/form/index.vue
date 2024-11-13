@@ -1,25 +1,33 @@
 <template>
-  <hite-collapse>
-    <hite-form ref="form" label-width="120px">
+  <hite-form
+    ref="form"
+    :model="plan"
+    label-width="150px"
+    :rules="rules"
+    :disabled="disabled"
+  >
+    <hite-collapse>
       <hite-collapse-item title="基本信息" name="1">
-        <main class="content" style="padding: 12px 1px 1px 1px">
+        <main class="content">
           <hite-row>
             <hite-col :span="12">
-              <hite-form-item label="发现名称">
-                <hite-input v-model="params.label" disabled />
+              <hite-form-item label="发现名称" prop="label">
+                <hite-input
+                  v-model="plan.label"
+                  maxlength="50"
+                  placeholder="请输入"
+                />
               </hite-form-item>
               <hite-form-item label="发现模式">
                 <hite-radio-group
-                  v-model="params.mode"
+                  v-model="plan.mode"
                   :enum="'discovery_mode'"
-                  disabled
                 />
               </hite-form-item>
               <hite-form-item label="入库方式">
                 <hite-radio-group
-                  v-model="params.importMode"
+                  v-model="plan.importMode"
                   :enum="'discovery_import_mode'"
-                  disabled
                 />
               </hite-form-item>
             </hite-col>
@@ -33,101 +41,104 @@
       </hite-collapse-item>
 
       <hite-collapse-item title="发现范围" name="2">
-        <main class="content" style="padding: 12px 1px 1px 1px">
+        <main class="content">
           <hite-col :span="12">
             <hite-form-item label="发现方式">
               <hite-radio-group
-                v-model="params.method"
+                v-model="plan.method"
                 :enum="'discovery_method'"
-                disabled
+                @change="handleMethodChange"
               />
             </hite-form-item>
           </hite-col>
           <hite-col :span="12">
-            <hite-form-item
-              v-if="params.method == 'recursion'"
-              label="发现深度"
-            >
+            <hite-form-item v-if="plan.method == 'recursion'" label="发现深度">
               <el-input-number
-                v-model="params.depthLimit"
+                v-model="plan.depthLimit"
                 :min="2"
                 :max="5"
                 controls-position="right"
-                disabled
               />
             </hite-form-item>
           </hite-col>
-          <hite-col :span="24">
-            <hite-form-item label="生效IP网段" prop="ipRanges">
+          <hite-col :span="24" :gutter="20">
+            <hite-form-item
+              label="生效IP网段"
+              prop="ipRanges"
+              key="ipRanges"
+              :required="ifMethodDirect && !disabled"
+            >
               <hite-ip-range
-                v-model="params.ipRanges"
+                v-model="plan.ipRanges"
                 :multiple="true"
-                disabled
+                :disabled="disabled"
               ></hite-ip-range>
             </hite-form-item>
-          </hite-col>
-          <hite-col :span="24">
-            <hite-form-item label="排除IP网段" prop="excludeIpRanges">
+            <hite-form-item label="排除IP网段">
               <hite-ip-range
-                v-model="params.excludeIpRanges"
+                v-model="plan.excludeIpRanges"
                 :multiple="true"
-                disabled
+                :disabled="disabled"
               ></hite-ip-range>
             </hite-form-item>
           </hite-col>
           <hite-col :span="24" style="display: flex">
-            <hite-form-item label="发现类型">
+            <hite-form-item label="资源类型">
               <hite-radio-group
                 v-model="meta"
                 :options="[
                   { value: 'all', label: '所有' },
                   { value: 'custom', label: '自定义' },
                 ]"
-                disabled
+                @change="handleMetaChange"
               >
               </hite-radio-group>
             </hite-form-item>
             <hite-form-item
+              v-if="ifMetaCustom"
               label=""
               label-width="0px"
-              v-if="meta == 'custom'"
-              style="width: calc(100% - 282px)"
+              prop="metaClasses"
+              style="width: calc(100% - 312px)"
             >
               <meta-resource
-                v-model="params.metaClasses"
+                v-model="plan.metaClasses"
                 :multiple="true"
-                disabled
               ></meta-resource>
             </hite-form-item>
           </hite-col>
-          <!-- <hite-col :span="22" :gutter="20">
-            <hite-form-item label="资源类型">
-              <meta-resource v-model="params.metaClasses" :multiple="true" disabled></meta-resource>
-            </hite-form-item>
-          </hite-col> -->
-          <hite-col :span="24">
+          <hite-col :span="24" :gutter="20">
             <hite-form-item label="排除类型">
               <meta-resource
-                v-model="params.excludeMetaClasses"
+                v-model="plan.excludeMetaClasses"
                 :multiple="true"
-                disabled
               ></meta-resource>
             </hite-form-item>
           </hite-col>
-          <hite-col :span="12" v-if="params.importMode === 'auto' && params.method === 'direct' && showTopoSelect">
+          <hite-col
+            v-if="plan.importMode === 'auto' && plan.method === 'direct'"
+            :span="12"
+          >
             <hite-form-item label="拓扑图">
-              <el-input
-                placeholder="请选择"
-                readonly
-                :value="topologyListLabel? topologyListLabel.map(topo => topo.label).join(','): ''"
-              >
-              </el-input>
+              <topo-select
+                v-model="plan.topologyList"
+                :readonly="disabled"
+              ></topo-select>
             </hite-form-item>
           </hite-col>
         </main>
       </hite-collapse-item>
-    </hite-form>
-  </hite-collapse>
+    </hite-collapse>
+  </hite-form>
 </template>
 
 <script src="./index.js"></script>
+
+<style lang="scss" scoped>
+::v-deep {
+  .hite-collapse .el-collapse-item__content .content {
+    padding-top: 15px;
+    overflow: hidden;
+  }
+}
+</style>

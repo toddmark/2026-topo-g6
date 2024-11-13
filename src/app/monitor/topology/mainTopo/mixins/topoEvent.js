@@ -957,6 +957,12 @@ export default {
       //   }
       // });
 
+      graph.on("wheelzoom", evt => {
+        if (tooltipDom) {
+          this.mouseLeaveForTip(tooltipDom);
+        }
+      })
+
       window.onresize = () => {
         if (!graph || graph.get('destroyed')) return;
         const container = document.getElementById("mountNode");

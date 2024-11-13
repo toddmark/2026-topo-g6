@@ -42,12 +42,14 @@ export default {
       this.status = objectRes.status;
       if (objectRes.status == 200) {
         this.object = objectRes.data;
-        const val = (this.object.ip != null && this.object.ip != '' && this.object.ip.trim()) || (this.object.label != null && this.object.label != '' && this.object.label.trim())
-        const { path } = this.$route;
-        this.$updateVisitedView({
-          path,
-          subTitle: val,
-        });
+        if(this.$attrs.id == null) {
+          const val = (this.object.ip != null && this.object.ip != '' && this.object.ip.trim()) || (this.object.label != null && this.object.label != '' && this.object.label.trim())
+          const { path } = this.$route;
+          this.$updateVisitedView({
+            path,
+            subTitle: val,
+          });
+        }
       }else if(objectRes.status != 404){
         this.object = {};
         // this.$message.error("加载数据失败:" + objectRes.message);

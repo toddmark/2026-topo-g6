@@ -259,7 +259,7 @@ export default {
               }
 
               if (successCount > 0) {
-                this.$emit("refreshTopo");
+                this.refreshTopo();
               }
 
               this.$success(message);
@@ -283,7 +283,7 @@ export default {
 
               if (indexList.length > 0) {
                 this.$success("操作成功");
-                this.$emit("refreshTopo");
+                this.refreshTopo();
               } else {
                 this.$error("操作失败");
               }
@@ -291,6 +291,13 @@ export default {
           });
         })
         .catch((err) => {});
+    },
+    refreshTopo() {
+      // 生成链路是异步入库，所以等两秒再刷新拓扑图
+      // 后续如果接口支持同步更新，那么可以去掉定时器
+      setTimeout(() => {
+        this.$emit("refreshTopo");
+      }, 2000);
     },
   },
 };
