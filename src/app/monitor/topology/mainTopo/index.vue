@@ -453,6 +453,7 @@ export default {
       addResource: null,
       alarmLevel: this.__getTopoAlarmLevel(),
       lastSaveData: null,
+      lastSaveConfig: null,
       isSubnet: false,
       observerUtil: new ResizeObserverUtil(),
       currentHull: null,
@@ -683,6 +684,7 @@ export default {
           ];
         }
       }
+      this.lastSaveConfig = JSON.parse(JSON.stringify(this.config))
       // this.syncSet = {
       //   syncAll,
       //   syncElement,
