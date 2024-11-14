@@ -223,6 +223,13 @@ Vue.mixin({
       for (let rt of arr) {
         this.__deleteCache(rt);
       }
+      const visitedViewsGroup = this.$store.state.tagsView.visitedViewsGroup;
+      for(let [path, arr] of visitedViewsGroup) {
+        arr.forEach(route => {
+          this.__deleteCache(route)
+        })
+      }
+      this.$store.dispatch("tagsView/clearGroup");
 
     },
     $refreshPage(view) {
@@ -288,6 +295,8 @@ Vue.mixin({
         cache[key] = null;
         delete cache[key];
         console.log("cache deleted" + key)
+
+        this.$store.dispatch("tagsView/removeGroupRoute", key);
       }
     },
 

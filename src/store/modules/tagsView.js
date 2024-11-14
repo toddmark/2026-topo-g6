@@ -177,7 +177,33 @@ const tagsView = {
     REMOVE_GROUP: (state, payload) => {
       delete state.groupMap[payload];
       state.visitedViewsGroup = state.visitedViewsGroup.filter(item => item[0] !== payload);
+    },
+
+    CLEAR_GROUP: (state, payload) => {
+      state.groupMap = {};
+      state.visitedViewsGroup = [];
+    },
+
+    REMOVE_GROUP_ROUTE: (state, payload) => {
+      const pathKey = groupViews.filter(item => payload.includes(item));
+      if (pathKey.length > 0) {
+        // need delete pathkey in groupMap and visitedViewsGroup
+        const deleteKey = pathKey[0];
+        state.groupMap[deleteKey] = state.groupMap[deleteKey].filter(item => item.path !== payload);
+        state.visitedViewsGroup.forEach((item, index) => {
+          const path = item[0];
+          const arr = item[1];
+          if (path === deleteKey) {
+            state.visitedViewsGroup[index][1] = arr.filter(item => item.path !== payload);
+            // 当且仅当
+            if(state.visitedViewsGroup[index][1].length === 1) {
+              state.visitedViews.push(state.visitedViewsGroup[index][1][0])
+            }
+          }
+        })
+      }
     }
+
 
   },
   actions: {
@@ -279,6 +305,13 @@ const tagsView = {
 
     removeGroup({ commit }, payload) {
       commit('REMOVE_GROUP', payload)
+    },
+
+    clearGroup({ commit }, payload) {
+      commit('CLEAR_GROUP', payload)
+    },
+    removeGroupRoute({ commit }, payload) {
+      commit("REMOVE_GROUP_ROUTE", payload)
     }
   }
 }
