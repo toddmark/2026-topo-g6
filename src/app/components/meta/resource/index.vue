@@ -27,7 +27,10 @@
       @change="changeHandle"
       @expand-change="expandChange"
     >
-      <slot></slot>
+      <template slot-scope="{ node, data }">
+        <span>{{ data.label }}</span>
+        <span>{{ calcCheckedDescendantNumber({ node, data }) }}</span>
+      </template>
     </el-cascader-panel>
     <el-cascader
       v-if="!panelMode && !(disabled === true && value === 'Resource')"
@@ -55,9 +58,14 @@
   </div>
 </template>
 
-
 <script>
-import { filterNode } from "./util.js";
+import { getArray } from "@/utils/index";
+import {
+  filterNode,
+  checkChildren,
+  calcLeafNumber,
+  calcCheckedDescendantNumber,
+} from "./utils/index.js";
 
 export default {
   name: "ResourceMeta",
@@ -117,11 +125,13 @@ export default {
       type: Boolean,
       default: false,
     },
-    disabledAbstraction: { // abstraction为0的节点是否disabled
+    disabledAbstraction: {
+      // abstraction为0的节点是否disabled
       type: Boolean,
       default: false,
     },
-    hideHiddenNode: { // 资源类型是隐藏的节点，是否隐藏
+    hideHiddenNode: {
+      // 资源类型是隐藏的节点，是否隐藏
       type: Boolean,
       default: false,
     },
@@ -134,15 +144,22 @@ export default {
     };
   },
   watch: {
-    value: {
-      handler(val) {
-        this.casValue = val;
-      },
-      immediate: true,
-    },
     root: {
       handler(val) {
         this.getData();
+      },
+      immediate: true,
+    },
+    value: {
+      handler(val) {
+        this.casValue = val;
+
+        // 记录当前选中，用于下次选中对比
+        if (Array.isArray(val)) {
+          this.lastCasValue = [...val];
+        } else {
+          this.lastCasValue = val;
+        }
       },
       immediate: true,
     },
@@ -150,90 +167,6 @@ export default {
   created() {},
   mounted() {},
   methods: {
-    checkChildren(val) {
-      const addOrMinus =
-        val.length > this.lastCasValue.length ? "add" : "minus";
-      let value = "";
-      if (val.length > this.lastCasValue.length) {
-        // add
-        value = val.filter((item) => !this.lastCasValue.includes(item))[0];
-      } else {
-        // minus
-        if(this.lastCasValue) {
-          value = this.lastCasValue.filter((item) => !val.includes(item))[0];
-        }
-      }
-
-      // 找到单击的节点树
-
-      const findCurrentNode = (list) => {
-        let node = null;
-        if (list && list.length > 0) {
-          list.forEach((item) => {
-            if (item.value === value) {
-              node = item;
-            }
-            if (!node) {
-              if (item.children) {
-                node = findCurrentNode(item.children);
-              }
-            }
-          });
-        }
-
-        return node;
-      };
-
-      const vueCas = this.$refs["casc"];
-      const clickNode = findCurrentNode(vueCas.store.nodes);
-
-      const getCheckedNodes = this.$refs["casc"].getCheckedNodes();
-      let checkedValue = getCheckedNodes.map((item) => item.value);
-      if (clickNode && clickNode.value && clickNode.hasChildren) {
-        const getAllChildName = clickNode.children.map((item) => item.name);
-        const dom = this.$refs["casc"].$el;
-        const nextMenu =
-          dom.getElementsByClassName("el-cascader-menu")[clickNode.level];
-        const nodes = nextMenu.getElementsByClassName("el-cascader-node");
-
-        const getAllChild = (node, acc) => {
-          const result = acc;
-          result.push(node.value);
-          if (node.hasChildren) {
-            node.children.forEach((item) => {
-              getAllChild(item, result);
-            });
-          }
-          return result;
-        };
-
-        const allChildValue = getAllChild(clickNode, []);
-        if (addOrMinus === "add") {
-          // !not must handle because disabled
-        } else {
-          checkedValue = checkedValue.filter((item) => {
-            return !allChildValue.includes(item);
-          });
-        }
-
-        Array.from(nodes).map((item) => {
-          const labelDom = item.getElementsByClassName("el-checkbox")[0];
-          const spanDom = item.getElementsByClassName("el-checkbox__input")[0];
-          if (addOrMinus === "add") {
-            labelDom.classList.add("is-checked");
-            labelDom.style.pointerEvents = "none";
-            spanDom.classList.add("is-checked", "is-disabled");
-          } else {
-            labelDom.classList.remove("is-checked");
-            labelDom.style.pointerEvents = "unset";
-            spanDom.classList.remove("is-checked", "is-disabled");
-          }
-        });
-      }
-
-      return checkedValue;
-    },
-
     expandChange(node) {
       const dom = this.$refs["casc"].$el;
       const getCheckedNodes = this.$refs["casc"].getCheckedNodes();
@@ -261,24 +194,21 @@ export default {
     },
 
     changeHandle(val) {
+      // 多选，选中节点时，同时选中子孙节点
       if (this.multiple && this.checkedChildren) {
-        val = this.checkChildren(val);
+        val = checkChildren({ val, vm: this });
       }
 
       if (!this.multiple) this.$refs.casc.dropDownVisible = false;
       this.$emit("input", val);
-      let meta = this.__getMetaClass(val);
       this.$emit("change", val);
-      this.lastCasValue = this.$refs["casc"]
-        .getCheckedNodes()
-        .map((item) => item.value);
     },
 
     getData() {
       let rt = this.root == "" ? "Resource" : this.root;
       // console.log(rt);
       let res = this.__getMetaClass(rt);
-      res = JSON.parse(JSON.stringify(res)) // 此处的meta数据是从store中获取的，全局共享，不能直接修改
+      res = JSON.parse(JSON.stringify(res)); // 此处的meta数据是从store中获取的，全局共享，不能直接修改
       this.options.splice(0, this.options.length);
 
       if (res && res.children && res.children.length > 0) {
@@ -297,12 +227,14 @@ export default {
 
           this.$emit("after-filtered-tree", { filteredTree, firstLeafNode });
         }
-        if(this.hideHiddenNode && res.settings.hidden) {
-          res.children = []
+        if (this.hideHiddenNode && res.settings.hidden) {
+          res.children = [];
         }
         this.options.push(
           ...this.getTreeData(res.children, "," + this.ignore + ",")
         );
+
+        calcLeafNumber({ children: this.options });
       }
     },
 
@@ -310,43 +242,82 @@ export default {
     getTreeData(data, ignore) {
       let res = [];
       for (var i = 0; i < data.length; i++) {
-        if(ignore.indexOf("," + data[i].name + ",") >= 0 || this.hideHiddenNode && (data[i].settings && data[i].settings.hidden)) {
-          continue
+        if (
+          ignore.indexOf("," + data[i].name + ",") >= 0 ||
+          (this.hideHiddenNode && data[i].settings && data[i].settings.hidden)
+        ) {
+          continue;
           // data[i].children = []
           // //http://192.168.7.24:8585/browse/NMS2-4601
           // this.$set(data[i], 'disabled', true)
           // res.push(data[i]);
         }
-        if(this.disabledAbstraction && data[i].abstraction == '1') {
-          this.$set(data[i], 'disabled', true)
+
+        const dataItem = data[i];
+
+        if (this.disabledAbstraction && dataItem.abstraction == "1") {
+          this.$set(dataItem, "disabled", true);
         }
-        if (!data[i].children || data[i].children.length < 1) {
-          data[i].children = undefined;
+        if (!dataItem.children || dataItem.children.length < 1) {
+          dataItem.children = undefined;
         } else {
-          data[i].children = this.getTreeData(data[i].children, ignore);
+          dataItem.children = this.getTreeData(dataItem.children, ignore);
         }
-        res.push(data[i]);
+
+        res.push(dataItem);
       }
       return res;
+    },
+
+    calcCheckedDescendantNumber({ data }) {
+      const hasChildren = getArray(data.children).length > 0;
+      let checkedDescendantNumber = "";
+
+      if (hasChildren && this.casValue) {
+        // 当前节点是选中的
+        if (this.casValue.includes(data.name)) {
+          // 直接显示子节点数
+          checkedDescendantNumber = data.leafNumber;
+        } else {
+          // 当前节点没有选中，那么计算选中节点数
+          checkedDescendantNumber = calcCheckedDescendantNumber({
+            data,
+            casValue: this.casValue,
+            root: this.options,
+          });
+        }
+      }
+
+      return checkedDescendantNumber;
     },
   },
 };
 </script>
 
-<style lang="scss">
-.el-cascader-panel {
-  position: relative;
-  overflow: hidden;
-  .disable-maker {
-    background: #666;
-    position: absolute;
-    left: 180px;
-    top: 0;
-    z-index: 999;
-    width: 100%;
-    height: 100%;
-    opacity: 0.3;
-    cursor: not-allowed;
+<style lang="scss" scoped>
+::v-deep {
+  .el-cascader-panel {
+    position: relative;
+    overflow: hidden;
+    &.is-bordered {
+      border: 1px solid var(--basic-border-color);
+    }
+    .disable-maker {
+      background: #666;
+      position: absolute;
+      left: 180px;
+      top: 0;
+      z-index: 999;
+      width: 100%;
+      height: 100%;
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .el-cascader-menu {
+      .el-cascader-node {
+        background: transparent;
+      }
+    }
   }
 }
 </style>

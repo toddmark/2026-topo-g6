@@ -238,3 +238,60 @@ export const markNodeLevel = ({ root }) =>
       node.level = level;
     },
   });
+
+// 根据层序遍历tree
+export const findNodeByLevelOrder = ({ root, condition }) => {
+  let target = null;
+
+  levelOrderTraversal({
+    root,
+    cb: (...args) => {
+      const [{ node }] = args;
+      const result = condition(...args);
+
+      if (result) {
+        target = node;
+      }
+
+      return result;
+    },
+  });
+
+  return target;
+};
+
+// 根据层序顺序获取所有子孙
+export const getDescendantByLevelOrder = ({ root, cb }) => {
+  const descendant = [];
+
+  levelOrderTraversal({
+    root,
+    cb: (...args) => {
+      const result = cb(...args);
+
+      descendant.push(result);
+    },
+  });
+
+  return descendant;
+};
+
+export const getPathInTree = ({ root, cb }) => {
+  let path = null;
+
+  preorderTraversal({
+    root,
+    cb: (...args) => {
+      const [{ parentList }] = args;
+      const result = cb(...args);
+
+      if (result) {
+        path = parentList;
+      }
+
+      return result;
+    },
+  });
+
+  return path;
+};
