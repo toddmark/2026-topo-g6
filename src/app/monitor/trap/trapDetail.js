@@ -82,6 +82,7 @@ export default {
             this.getTrapRecognize().then(recogs => {
               this.form.variable = JSON.parse(this.form.variable)
               for (let [k, v] of Object.entries(this.form.variable)) {
+                let showValue = v
                 const findOid = recogs.find(reco => k.startsWith(reco.oid + ".") || k === reco.oid)
                 if(findOid && findOid.eventProperty === "ifIndex") { // 端口索引需要显示描述
                   resourceService.getResourceById(this.form.resourceId, "ports").then(res => {
@@ -89,27 +90,29 @@ export default {
                       if(res.data.ports && res.data.ports.length > 0) {
                         const portInfo = res.data.ports.find(port => port.index == v)
                         if(portInfo && portInfo.name != null && portInfo.name !== '') {
-                          v += "(" + portInfo.name + ")"
+                          showValue += "(" + portInfo.name + ")"
                         }
                       }
                     }
                     this.variableList.push({
                       key: k,
-                      value: v,
-                      label: findOid? findOid.label: ''
+                      value: showValue,
+                      label: findOid? findOid.label: '',
+                      originValue: v
                     })
                   })
                 } else {
                   if(findOid && findOid.valueEnum) {
                     const dictInfo = findOid.valueEnum.find(option => option.value == v)
                     if(dictInfo) {
-                      v += "(" +dictInfo.label + ")"
+                      showValue += "(" +dictInfo.label + ")"
                     }
                   }
                   this.variableList.push({
                     key: k,
-                    value: v,
-                    label: findOid? findOid.label: ''
+                    value: showValue,
+                    label: findOid? findOid.label: '',
+                    originValue: v
                   })
                 }
               }
@@ -161,7 +164,7 @@ export default {
           manageIp: this.form.manageIp,
           params: JSON.stringify({
             oid: row.key,
-            value: row.value
+            value: row.originValue
           })
         },
       });
