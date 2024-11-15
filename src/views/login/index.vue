@@ -317,6 +317,10 @@ export default {
     }
   },
   beforeDestroy() {
+    if (this.resizeObserver) {
+      this.resizeObserver.disconnect();
+      this.resizeObserver = null
+    }
     // window.removeEventListener('storage', this.afterQRScan)
   },
   methods: {
