@@ -987,7 +987,7 @@ export default {
       const height = Math.round(container.getBoundingClientRect().height)
       if (!container || !width || !height) return;
       this.graph.changeSize(width, height);
-      this.graph.render()
+      this.graph.positionsAnimate();
     }, 300) 
   },
 };
