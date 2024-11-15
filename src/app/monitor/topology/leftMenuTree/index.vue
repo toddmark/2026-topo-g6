@@ -811,7 +811,7 @@ export default {
     }
   }
   .item-ope {
-    display: inline-block;
+    display: none;
     position: relative;
     top: 2px;
     left: -4px;
@@ -835,6 +835,7 @@ export default {
         .node-operate {
           display: block;
           .item-ope {
+            display: inline-block;
             visibility: visible;
           }
         }
@@ -877,13 +878,13 @@ export default {
       // position: absolute;
       // top: 6px;
       // right: 0;
-      width: 90px;
+      // width: 90px;
       text-align: right;
       height: 32px;
       line-height: 32px;
       .ring {
         position: relative;
-        top: -4px;
+        top: -2px;
         // left: -20px;
         display: inline-block;
         width: 16px;
