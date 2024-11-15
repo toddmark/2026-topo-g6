@@ -18,12 +18,6 @@
                   placeholder="请输入"
                 />
               </hite-form-item>
-              <hite-form-item label="发现模式">
-                <hite-radio-group
-                  v-model="plan.mode"
-                  :enum="'discovery_mode'"
-                />
-              </hite-form-item>
               <hite-form-item label="入库方式">
                 <hite-radio-group
                   v-model="plan.importMode"
@@ -32,7 +26,7 @@
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
-              <div style="width: 300px; height: 100px">
+              <div style="width: 300px; height: 70px">
                 <hite-lottie :options="radar" />
               </div>
             </hite-col>
@@ -104,6 +98,7 @@
               <meta-resource
                 v-model="plan.metaClasses"
                 :multiple="true"
+                ignore="Link"
               ></meta-resource>
             </hite-form-item>
           </hite-col>
@@ -112,6 +107,7 @@
               <meta-resource
                 v-model="plan.excludeMetaClasses"
                 :multiple="true"
+                ignore="Link"
               ></meta-resource>
             </hite-form-item>
           </hite-col>
@@ -126,6 +122,32 @@
               ></topo-select>
             </hite-form-item>
           </hite-col>
+          <hite-col :span="24" :gutter="20">
+            <hite-form-item label="链路识别">
+              <hite-checkbox
+                class="link-switch"
+                v-model="plan.discoverLink"
+                :trueLabel="1"
+                :falseLabel="0"
+              />
+            </hite-form-item>
+          </hite-col>
+        </main>
+      </hite-collapse-item>
+
+      <hite-collapse-item title="访问凭据" name="3">
+        <main class="content">
+          <hite-row>
+            <hite-col :span="24">
+              <hite-form-item label="" prop="params">
+                <credential-table
+                  v-model="plan.credentialList"
+                  :disabled="disabled"
+                  :ifShowSelection="!disabled"
+                />
+              </hite-form-item>
+            </hite-col>
+          </hite-row>
         </main>
       </hite-collapse-item>
     </hite-collapse>
@@ -140,5 +162,9 @@
     padding-top: 15px;
     overflow: hidden;
   }
+}
+
+.link-switch {
+  line-height: 32px;
 }
 </style>

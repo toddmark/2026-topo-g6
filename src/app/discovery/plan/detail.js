@@ -3,6 +3,7 @@ import planService from "@/api/discovery/planService.js";
 import discoverForm from "@/app/components/discover/form/index.vue";
 import autoDiscoverDialog from "./components/autoDiscoverDialog/index.vue";
 import { getDefaultPlan, getAutoDiscoveryDialogCfg } from "./utils/config";
+import { RES_COMP } from "./utils/constant";
 
 export default {
   name: "DiscoveryPlanDetail",
@@ -106,6 +107,8 @@ export default {
       if (!result) return;
 
       const params = JSON.parse(JSON.stringify(this.plan));
+
+      params.mode = RES_COMP;
 
       if (params.importMode !== "auto" || params.method !== "direct") {
         params.topologyList = [];

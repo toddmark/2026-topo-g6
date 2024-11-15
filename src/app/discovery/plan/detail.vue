@@ -50,3 +50,9 @@
 </template>
 
 <script src="./detail.js"></script>
+
+<style lang="scss" scoped>
+.main-content {
+  padding-bottom: 100px;
+}
+</style>
