@@ -15,11 +15,13 @@ export const getManagementTableConfig = (params = {}) => {
           params: "id",
           params: [{ paramKey: "id", key: "ruleId" }],
         },
+        sortable: false,
       },
       {
         name: "resourceLabel",
         label: "资源名称",
         search: false,
+        sortable: false,
       },
       {
         name: "ip",
@@ -46,6 +48,7 @@ export const getManagementTableConfig = (params = {}) => {
         type: "template",
         width: 130,
         widthFixed: true,
+        sortable: false,
       },
       { name: "backupTime", type: "Date", label: "最近备份时间", width: 180, widthFixed: true },
     ],
