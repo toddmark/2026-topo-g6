@@ -321,6 +321,11 @@ export default {
           return cacheConnector[item.ip] === item.portName || !cacheConnector[item.ip];
         })
 
+        this.tableList = this.tableList.map(item => ({
+          ...item,
+          portName: item.connector === false ? '--' : item.portName,
+        }))
+
         topoList.forEach((item, index) => {
           const node = this.graph.findById(item.id);
           let update = true;
