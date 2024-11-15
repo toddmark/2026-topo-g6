@@ -5,7 +5,6 @@ export const getDefaultPlan = ({ vm }) => {
   if (ifAddMode) {
     defaultPlan = {
       label: "",
-      mode: "res_comp",
       importMode: "manual",
       method: "direct",
       ipRanges: [],
@@ -13,6 +12,8 @@ export const getDefaultPlan = ({ vm }) => {
       metaClasses: [],
       excludeMetaClasses: [],
       depthLimit: 3,
+      discoverLink: 1, // 发现链路，0：不发现，1：发现
+      credentialList: [], // 访问凭据列表
     };
   }
 

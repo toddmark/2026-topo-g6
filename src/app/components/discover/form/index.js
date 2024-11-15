@@ -1,5 +1,6 @@
 import metaResource from "@/app/components/meta/resource/index.vue";
 import topoSelect from "@/app/components/topo/select/index.vue";
+import credentialTable from "@/app/components/credential/table/index.vue";
 import radarDark from "../radar-dark.json";
 import radarLight from "../radar-light.json";
 import { getRules } from "./utils/config";
@@ -9,6 +10,7 @@ export default {
   components: {
     metaResource,
     topoSelect,
+    credentialTable,
   },
   props: {
     plan: {
