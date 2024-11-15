@@ -22,11 +22,13 @@ import permission from "@/directive/permission";
 import filterEmoji from "@/directive/filterEmoji";
 import removeAria from "@/directive/removeAria";
 import elTooltipFullscreen from "@/directive/el-tooltip-fullscreen";
+import hiteLoadingProgress from "@/directive/loading-progress";
 Vue.use(elDragDialog);
 Vue.use(permission);
 Vue.use(filterEmoji);
 Vue.use(removeAria);
 Vue.use(elTooltipFullscreen);
+Vue.use(hiteLoadingProgress);
 /** dirctive end **/
 
 import "@/utils/checkAutoplaySupport";
