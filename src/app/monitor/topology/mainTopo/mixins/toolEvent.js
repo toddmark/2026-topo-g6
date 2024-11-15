@@ -71,6 +71,7 @@ export default {
             })
             this.unSaveChange = false;
           } else {
+            this.config = this.lastSaveConfig
             this.graph.changeData(this.lastSaveData);
             fullCall();
           }
@@ -506,7 +507,7 @@ export default {
           // !onselect 在这里 src\app\monitor\topology\childComps\TopoTool.vue changeSearchLabel
           // !这里是 onchange
           if (topoToolVue.searchLabel == null || topoToolVue.searchLabel === '') {
-            return
+            break
           }
           if (this.lastSearchItem) {
             this.lastSearchItem.setState("selected", false);
@@ -518,10 +519,10 @@ export default {
             const { label: resourceInfoLabel, customLabel, metaClass, ip, mac } = config?.resourceInfo || {};
             let result = false;
             let labels = [];
+            // NMS2-5101，要求不管是否显示IP，都能搜索IP
+            labels.push(ip || "");
             for (let i = 0; i < config.nodeLabelType.length; i++) {
               const whichLabel = config.nodeLabelType[i];
-              // NMS2-5101，要求不管是否显示IP，都能搜索IP
-              labels.push(ip || "");
               switch (whichLabel) {
                 case nodeLabelOptions[0].value:
                   labels.push(config.customLabel || customLabel || "");
@@ -569,7 +570,7 @@ export default {
           // items = items.concat(tempEdges, tempComboxs);
           if (items.length === 0) {
             this.$message.error("没有找到");
-            return;
+            break;
           };
 
           this.graph.getNodes()?.map(item => {

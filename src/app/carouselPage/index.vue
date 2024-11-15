@@ -11,11 +11,10 @@
         class="container"
         :is="item.name"
       />
-
-      <MainTopo
+      <TopoCarouselVue
         v-if="item.type === 'topo'"
-        mode="widget"
         :topologyId="item.value"
+        :title="item.title"
       />
     </div>
   </div>
@@ -23,11 +22,10 @@
 
 <script>
 import Vue from "vue";
-import MainTopo from "@/app/monitor/topology/mainTopo/index.vue";
+import TopoCarouselVue from "./topoCarousel.vue";
 
 export default {
   name: "HportalCarouselPage",
-
   props: {
     props: {
       type: Object,
@@ -38,8 +36,9 @@ export default {
   },
 
   components: {
-    MainTopo,
+    TopoCarouselVue,
   },
+
   data() {
     let slider = [];
     const tabs = this.props.tabs;

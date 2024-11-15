@@ -90,7 +90,9 @@
               class="tag-group-title"
             >
               <i class="el-icon-folder"></i> {{ item[0].title }}
-              <i class="title-arrow el-icon-arrow-down"></i>
+              <el-badge class="group-count" :value="item.length">
+                <i class="title-arrow el-icon-arrow-down"></i>
+              </el-badge>
               <i
                 class="title-arrow iconfont"
                 title="关闭"
@@ -129,7 +131,7 @@
     </div>
     <!-- 自定义鼠标右键菜单 -->
     <div
-      v-if="visitedViews.length > 1"
+      v-if="visitedViewsGroup.length + visitedViews.length > 1"
       :id="'cm' + customMenuId"
       class="custom-menu"
     >
@@ -686,6 +688,7 @@ export default {
 };
 </script>
 
+
 <style lang="scss">
 .tags-view-container {
   background: var(--tags-view-bg);
@@ -875,6 +878,9 @@ export default {
         .iconfont {
           font-size: 12px;
         }
+      }
+      .group-count {
+        float: right;
       }
     }
   }
