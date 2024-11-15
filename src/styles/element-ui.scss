@@ -1921,6 +1921,24 @@ button.el-picker-panel__icon-btn {
 
 // ####### el-loading组件样式结束 ##########
 
+// ####### el-loading组件样式开始 ##########
+.hite-progress-loading-mask {
+  border: 1px solid var(--basic-border-color);
+  .el-loading-spinner {
+    margin-top: unset;
+    transform: translateY(-50%);
+    .progress-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      .progress-wrapper {
+        width: 60%;
+      }
+    }
+  }
+}
+// ####### el-loading组件样式结束 ##########
+
 // ####### el-popover组件样式开始 ##########
 .el-popover {
   color: var(--basic-font-color);

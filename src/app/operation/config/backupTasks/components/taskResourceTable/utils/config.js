@@ -159,3 +159,12 @@ export const getTaskResourceTableCfg = (params = {}) => {
 
   return tableConfig;
 };
+
+export const getTestingCfg = () => {
+  return {
+    loading: false,
+    text: "测试中",
+    textDot: "true",
+    progress: { percentage: 0 },
+  };
+};

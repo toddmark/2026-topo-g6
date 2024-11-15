@@ -1,5 +1,11 @@
 <template>
-  <el-form class="task-resource-table">
+  <el-form
+    class="task-resource-table"
+    v-hite-loading-progress="testingCfg.loading"
+    :element-loading-text="testingCfg.text"
+    :element-loading-progress-attrs="JSON.stringify(testingCfg.progress)"
+    :element-loading-text-dot="testingCfg.textDot"
+  >
     <div v-if="!disabled" class="btns-container">
       <div class="btns">
         <el-button type="text" @click="openResourceDialog">增加</el-button>

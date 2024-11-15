@@ -9,6 +9,7 @@ import {
   getResourceDialog,
   getConfigFileDialog,
   getTaskResourceTableCfg,
+  getTestingCfg,
 } from "./utils/config";
 import {
   getColumnsInfo,
@@ -51,6 +52,7 @@ export default {
   },
   data() {
     return {
+      testingCfg: getTestingCfg(),
       tableData: [],
       checkAll: {
         ssh: false,
@@ -482,6 +484,7 @@ export default {
       }
 
       this.testing = true;
+      this.testingCfg.loading = true;
 
       selection.forEach((item) => {
         item.channelSuccess = null;
@@ -490,6 +493,9 @@ export default {
       });
 
       await timeoutPromise();
+
+      // 计数，响应的测试
+      let responsedCount = 0;
 
       selection.forEach((item, index) => {
         const data = {
@@ -524,8 +530,28 @@ export default {
               this.refresh();
             })
             .finally(() => {
-              if (index === selection.length - 1) {
-                this.testing = false;
+              ++responsedCount;
+              const total = selection.length;
+
+              this.testingCfg.progress.percentage = +this.__toFixed({
+                value: (responsedCount / total) * 100,
+                fixed: 0,
+              });
+
+              // 执行到最后一个
+              if (index === total - 1) {
+                this.testingCfg.text = "测试完成";
+                this.testingCfg.textDot = "false";
+                // 计时器延迟一秒，为了显示100%
+                setTimeout(() => {
+                  this.testing = false;
+                  this.testingCfg.loading = false;
+                  // loading的css动画是300ms，等待其完成再重置
+                  setTimeout(() => {
+                    this.testingCfg = getTestingCfg();
+                  }, 350);
+                  this.$success("测试完成，请查看测试结果");
+                }, 1000);
               }
             });
         };
@@ -624,5 +650,10 @@ export default {
         this.hideAll[protocol] = hideAll[protocol];
       });
     },
+  },
+  created() {
+    // setTimeout(() => {
+    //   this.loadingText = "loading123";
+    // }, 3000);
   },
 };
