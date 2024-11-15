@@ -180,8 +180,9 @@ const tagsView = {
     },
 
     CLEAR_GROUP: (state, payload) => {
-      state.groupMap = {};
-      state.visitedViewsGroup = [];
+        state.groupMap = {};
+        state.visitedViewsGroup = [];
+      console.log('state', state);
     },
 
     REMOVE_GROUP_ROUTE: (state, payload) => {
@@ -196,7 +197,7 @@ const tagsView = {
           if (path === deleteKey) {
             state.visitedViewsGroup[index][1] = arr.filter(item => item.path !== payload);
             // 当且仅当
-            if(state.visitedViewsGroup[index][1].length === 1) {
+            if (state.visitedViewsGroup[index][1].length === 1) {
               state.visitedViews.push(state.visitedViewsGroup[index][1][0])
             }
           }
