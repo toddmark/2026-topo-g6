@@ -292,8 +292,8 @@ export default {
           lastTopoList = this.getCurrentTopoAlarmStorm(this.playlist[val - 1]);
         }
         const topoList = this.getCurrentTopoAlarmStorm(this.playlist[val]);
+        const cacheConnector = {};
         this.tableList = this.playlist[val].stormDataList.filter((item) => {
-          console.log("item", item);
           let isExcept = false;
           if (!item.connector) {
             isExcept = true;
@@ -307,8 +307,20 @@ export default {
           ) {
             isExcept = true;
           }
+
+          // 缓存第一个命中的端口号，其他的断开端口后续通过缓存判断过滤掉
+          if (item.connector === false) {
+            if (!cacheConnector[item.ip]) {
+              cacheConnector[item.ip] = item.portName;
+            }
+          }
           return isExcept;
         });
+
+        this.tableList = this.tableList.filter(item => {
+          return cacheConnector[item.ip] === item.portName || !cacheConnector[item.ip];
+        })
+
         topoList.forEach((item, index) => {
           const node = this.graph.findById(item.id);
           let update = true;
