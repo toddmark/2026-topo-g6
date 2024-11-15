@@ -714,7 +714,6 @@ export default {
       this.ips = []
       this.oidOptions = [],
         this.restoreOidOptions = [],
-        this.noticeMethodOptions = [],
         this.trapRuleDialogVisible = false
     },
     getTrapSetting() {
