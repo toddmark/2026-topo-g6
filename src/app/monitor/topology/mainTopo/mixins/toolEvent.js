@@ -138,13 +138,13 @@ export default {
           break;
 
         case "zoomOut":
-          const {x: outX, y: outY} = this.graph.getGraphCenterPoint()
-          this.graph.zoom(1.1, {x: outX, y: outY});
+          const { x: outX, y: outY } = this.graph.getGraphCenterPoint()
+          this.graph.zoom(1.1, { x: outX, y: outY });
           // this.graph.fitCenter();
           break;
         case "zoomIn":
-          const {x: inX, y: inY} = this.graph.getGraphCenterPoint()
-          this.graph.zoom(0.9, {x: inX, y: inY});
+          const { x: inX, y: inY } = this.graph.getGraphCenterPoint()
+          this.graph.zoom(0.9, { x: inX, y: inY });
           break;
         case "restore":
           this.graph.zoomTo(1);
@@ -327,6 +327,7 @@ export default {
 
             // 图实例根据数据更新节点位置
             this.graph.positionsAnimate();
+
             return;
           }
 
@@ -367,6 +368,10 @@ export default {
             this.graph.positionsAnimate();
           }
 
+          // 动画执行完差不多1s左右，就这样吧，累了
+          setTimeout(() => {
+            this.updateCurrentHull()
+          }, 1000)
 
           break;
 

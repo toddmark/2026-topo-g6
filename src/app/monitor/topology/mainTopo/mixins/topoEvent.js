@@ -552,10 +552,9 @@ export default {
         this.graph.getEdges().map(item => {
           item.enableCapture(true);
         })
-      });
-      graph.on("node:dragend", (evt) => {
+
         this.updateCurrentHull()
-      })
+      });
 
       graph.on("node:click", (evt) => {
         const currentMode = graph.getCurrentMode();
