@@ -589,7 +589,7 @@ export default {
               pageSize: 15,
               filters: [
                 {
-                  column: "label",
+                  column: "networkAddress",
                   type: "router",
                   comparison: "like",
                   params: data.label,
