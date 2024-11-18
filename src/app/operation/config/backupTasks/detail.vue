@@ -155,7 +155,7 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="24">
-                    <hite-form-item label="" prop="params">
+                    <hite-form-item label="" prop="params" labelWidth="54px">
                       <task-resource-table
                         v-model="form.params"
                         :disabled="ifDetailMode"
