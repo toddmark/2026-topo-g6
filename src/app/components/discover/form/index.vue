@@ -139,7 +139,7 @@
         <main class="content">
           <hite-row>
             <hite-col :span="24">
-              <hite-form-item label="" prop="params">
+              <hite-form-item label="" prop="params" labelWidth="78px">
                 <credential-table
                   v-model="plan.credentialList"
                   :disabled="disabled"
