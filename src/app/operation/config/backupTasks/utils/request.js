@@ -36,11 +36,25 @@ export const getLastTask = (row) => {
       params = dataParams.map((item) => {
         if (resourceIdMap.has(item.resourceId)) {
           const record = resourceIdMap.get(item.resourceId);
-          const { channel: channelSuccess, content } = record;
+          const { channel: channelSuccess } = record;
+          const content = getString(record.content);
+          let configSuccess = true;
+
+          if (content) {
+            const pattern = /spawn id exp\d+ not open/; // 定义正则表达式
+            const exists = pattern.test(content); // 检查是否匹配
+
+            if (exists) {
+              configSuccess = false;
+            }
+          } else {
+            configSuccess = false;
+          }
+
           return {
             ...item,
             channelSuccess: Boolean(channelSuccess),
-            configSuccess: Boolean(content),
+            configSuccess,
             content,
             _ifHasResult: true,
           };
