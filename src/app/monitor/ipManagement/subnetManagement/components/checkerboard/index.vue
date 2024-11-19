@@ -60,7 +60,11 @@
           </div>
         </div>
       </div>
-      <scan-tip :node="node" :ifOpenAutoScan="ifOpenAutoScan" @updateProgress="updateProgress"></scan-tip>
+      <scan-tip
+        :node="node"
+        :ifOpenAutoScan="ifOpenAutoScan"
+        @updateProgress="updateProgress"
+      ></scan-tip>
     </div>
     <div class="ip-address-status-list-container" v-if="ipList.length > 0">
       <div class="ip-address-status-list-wrapper">
@@ -321,12 +325,12 @@
         }
         .ip-address-count-used {
           .ip-address-count-icon {
-            background-image: url(/static/images/ip/ip-online-used.svg);
+            background-image: var(--ip-online-used-url);
           }
         }
         .ip-address-count-unused {
           .ip-address-count-icon {
-            background-image: url(/static/images/ip/ip-online.svg);
+            background-image: var(--ip-online-unused-url);
           }
         }
       }
@@ -337,12 +341,12 @@
         }
         .ip-address-count-used {
           .ip-address-count-icon {
-            background-image: url(/static/images/ip/ip-offline-used.svg);
+            background-image: var(--ip-offline-used);
           }
         }
         .ip-address-count-unused {
           .ip-address-count-icon {
-            background-image: url(/static/images/ip/ip-offline.svg);
+            background-image: var(--ip-offline-unused);
           }
         }
       }
@@ -460,20 +464,20 @@
           position: relative;
 
           &.ip-address-status-item-online {
-            background: url(/static/images/ip/ip-online.svg) no-repeat;
+            background: var(--ip-online-unused-url) no-repeat;
           }
 
           &.ip-address-status-item-online-used {
-            background: url(/static/images/ip/ip-online-used.svg) no-repeat;
+            background: var(--ip-online-used-url) no-repeat;
           }
 
           &.ip-address-status-item-offline {
-            background: url(/static/images/ip/ip-offline.svg) no-repeat;
+            background: var(--ip-offline-unused) no-repeat;
             color: #ffffff;
           }
 
           &.ip-address-status-item-offline-used {
-            background: url(/static/images/ip/ip-offline-used.svg) no-repeat;
+            background: var(--ip-offline-used) no-repeat;
           }
 
           &.ip-address-status-item-unknown {
@@ -511,20 +515,17 @@
 
             &.ip-address-status-item-online-whitelisted {
               display: block;
-              background: url(/static/images/ip/ip-online-whitelisted.svg)
-                no-repeat;
+              background: var(--ip-online-whitelisted) no-repeat;
             }
 
             &.ip-address-status-item-offline-whitelisted {
               display: block;
-              background: url(/static/images/ip/ip-offline-whitelisted.svg)
-                no-repeat;
+              background: var(--ip-offline-whitelisted) no-repeat;
             }
 
             &.ip-address-status-item-unknown-whitelisted {
               display: block;
-              background: url(/static/images/ip/ip-unknown-whitelisted.svg)
-                no-repeat;
+              background: var(--ip-unknown-whitelisted) no-repeat;
             }
           }
         }
