@@ -2,6 +2,7 @@ import configDistributeService from "@/api/operation/configDistributeService";
 import RequestQueue from "@/utils/requestQueue";
 import { timeoutPromise, getObject } from "@/utils/index";
 import { getExecRestoreTableConfig } from "../../utils/config";
+import { getBatchCfg } from "./utils/config";
 
 export default {
   name: "ExecRestore",
@@ -15,6 +16,7 @@ export default {
   },
   data() {
     return {
+      batchCfg: getBatchCfg(),
       tableConfig: getExecRestoreTableConfig({ vm: this }),
       backupStatusTrans: {
         success: "成功",
@@ -38,6 +40,9 @@ export default {
     });
 
     this.batchExec();
+  },
+  beforeDestroy() {
+    this.requestQueueIns.resetQueue();
   },
   methods: {
     getStatusColor(status) {
@@ -70,8 +75,13 @@ export default {
       if (selection.length === 0) return;
 
       this.executing = true;
+      this.batchCfg = getBatchCfg();
+      this.batchCfg.loading = true;
 
       await timeoutPromise();
+
+      // 计数，响应的测试
+      let responsedCount = 0;
 
       selection.forEach((item, index) => {
         const { config, ip, label, metaClass, id } = item;
@@ -108,8 +118,24 @@ export default {
               this.refresh();
             })
             .finally(() => {
-              if (index === selection.length - 1) {
-                this.executing = false;
+              ++responsedCount;
+              const total = selection.length;
+
+              this.batchCfg.progress.percentage = +this.__toFixed({
+                value: (responsedCount / total) * 100,
+                fixed: 0,
+              });
+
+              // 执行到最后一个
+              if (index === total - 1) {
+                this.batchCfg.text = "下发操作完成";
+                this.batchCfg.textDot = "false";
+                // 计时器延迟一秒，为了显示100%
+                setTimeout(() => {
+                  this.executing = false;
+                  this.batchCfg.loading = false;
+                  this.$success("下发操作完成，请查看下发状态");
+                }, 1000);
               }
             });
         };

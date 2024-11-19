@@ -486,6 +486,7 @@ export default {
       }
 
       this.testing = true;
+      this.testingCfg = getTestingCfg();
       this.testingCfg.loading = true;
 
       selection.forEach((item) => {
@@ -548,10 +549,6 @@ export default {
                 setTimeout(() => {
                   this.testing = false;
                   this.testingCfg.loading = false;
-                  // loading的css动画是300ms，等待其完成再重置
-                  setTimeout(() => {
-                    this.testingCfg = getTestingCfg();
-                  }, 350);
                   this.$success("测试完成，请查看测试结果");
                 }, 1000);
               }

@@ -701,6 +701,12 @@ button.el-picker-panel__icon-btn {
 
 .el-button {
   font-size: 14px;
+  &.is-loading {
+    &:before {
+      top: 0;
+      bottom: 0;
+    }
+  }
 }
 
 .el-button--mini {

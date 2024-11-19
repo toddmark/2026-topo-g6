@@ -23,3 +23,12 @@ export const getCredentialDialog = () => {
 
   return credentialDialog;
 };
+
+export const getTestingCfg = () => {
+  return {
+    loading: false,
+    text: "测试中",
+    textDot: "true",
+    progress: { percentage: 0 },
+  };
+};

@@ -6,8 +6,12 @@ import RequestQueue from "@/utils/requestQueue";
 import { timeoutPromise } from "@/utils/index";
 import { getSelectedResourceIdList } from "../../utils/request";
 import { getSelectResourceTableConfig } from "../../utils/config";
-import { getResourceDialog, getCredentialDialog } from "./utils/config";
 import { getColumnsInfo } from "../../utils/request";
+import {
+  getResourceDialog,
+  getCredentialDialog,
+  getTestingCfg,
+} from "./utils/config";
 
 export default {
   name: "SelectResource",
@@ -23,6 +27,7 @@ export default {
   },
   data() {
     return {
+      testingCfg: getTestingCfg(),
       tableConfig: getSelectResourceTableConfig({ vm: this }),
       resourceDialog: getResourceDialog(),
       requestQueueIns: new RequestQueue({ concurrency: 1 }),
@@ -42,6 +47,9 @@ export default {
   },
   mounted() {
     this.refresh();
+  },
+  beforeDestroy() {
+    this.requestQueueIns.resetQueue();
   },
   methods: {
     getStatusColor(status) {
@@ -237,12 +245,17 @@ export default {
       }
 
       this.testing = true;
+      this.testingCfg = getTestingCfg();
+      this.testingCfg.loading = true;
 
       selection.forEach((item) => {
         item.channelSuccess = null;
       });
 
       await timeoutPromise();
+
+      // 计数，响应的测试
+      let responsedCount = 0;
 
       selection.forEach((item, index) => {
         const data = {
@@ -266,8 +279,24 @@ export default {
               console.error(err);
             })
             .finally(() => {
-              if (index === selection.length - 1) {
-                this.testing = false;
+              ++responsedCount;
+              const total = selection.length;
+
+              this.testingCfg.progress.percentage = +this.__toFixed({
+                value: (responsedCount / total) * 100,
+                fixed: 0,
+              });
+
+              // 执行到最后一个
+              if (index === total - 1) {
+                this.testingCfg.text = "测试完成";
+                this.testingCfg.textDot = "false";
+                // 计时器延迟一秒，为了显示100%
+                setTimeout(() => {
+                  this.testing = false;
+                  this.testingCfg.loading = false;
+                  this.$success("测试完成，请查看测试结果");
+                }, 1000);
               }
             });
         };
@@ -282,10 +311,12 @@ export default {
       this.data.resourceList = [];
 
       this.$nextTick(() => {
-        // 回显选中项
-        selection.forEach((selectedRow) => {
-          this.$refs.table.toggleRowSelection(selectedRow, true);
-        });
+        if (this.$refs.table) {
+          // 回显选中项
+          selection.forEach((selectedRow) => {
+            this.$refs.table.toggleRowSelection(selectedRow, true);
+          });
+        }
         // 触发dom更新，渲染测试结果
         this.data.resourceList = [...resourceList];
       });

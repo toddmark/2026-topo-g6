@@ -1,5 +1,11 @@
 <template>
-  <div class="select-resource">
+  <div
+    class="select-resource"
+    v-hite-loading-progress="testingCfg.loading"
+    :element-loading-text="testingCfg.text"
+    :element-loading-progress-attrs="JSON.stringify(testingCfg.progress)"
+    :element-loading-text-dot="testingCfg.textDot"
+  >
     <div class="btn-container">
       <hite-button @click="openResourceDialog">增加</hite-button>
       <hite-button @click="batchDel">删除</hite-button>
@@ -137,7 +143,7 @@
 }
 
 .resource-form {
-  margin-left: 4px;
+  margin-left: 20px;
   .el-form-item {
     margin-bottom: 0;
     &:last-child {

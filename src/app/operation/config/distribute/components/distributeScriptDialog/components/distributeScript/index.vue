@@ -1,5 +1,11 @@
 <template>
-  <div class="distribute-script">
+  <div
+    class="distribute-script"
+    v-hite-loading-progress="batchCfg.loading"
+    :element-loading-text="batchCfg.text"
+    :element-loading-progress-attrs="JSON.stringify(batchCfg.progress)"
+    :element-loading-text-dot="batchCfg.textDot"
+  >
     <div class="content">
       <div class="table-container">
         <hite-static-table
@@ -21,7 +27,9 @@
             <span v-if="data.column.name === '_backupStatus'">
               <template
                 v-if="
-                  ['success', 'fail', 'waiting'].includes(data.row._backupStatus)
+                  ['success', 'fail', 'waiting'].includes(
+                    data.row._backupStatus
+                  )
                 "
               >
                 <span :class="getStateColor(data.row._backupStatus)">{{
@@ -34,7 +42,9 @@
             </span>
             <span v-if="data.column.name === '_sendStatus'">
               <template
-                v-if="['success', 'fail', 'waiting'].includes(data.row._sendStatus)"
+                v-if="
+                  ['success', 'fail', 'waiting'].includes(data.row._sendStatus)
+                "
               >
                 <span :class="getStateColor(data.row._sendStatus)">{{
                   sendStatusTrans[data.row._sendStatus]
