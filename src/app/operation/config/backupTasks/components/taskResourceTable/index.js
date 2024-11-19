@@ -1,9 +1,8 @@
 import { cloneDeep } from "lodash";
 import configBackupRuleService from "@/api/operation/configBackupRuleService";
-import resourceService from "@/api/cmdb/resourceService";
 import formDataService from "@/api/form/formDataService.js";
 import MonacoEditor from "@/app/components/monaco/monacoEditor/index.vue";
-import { getObject, getArray, timeoutPromise } from "@/utils/index";
+import { getArray, timeoutPromise } from "@/utils/index";
 import RequestQueue from "@/utils/requestQueue";
 import {
   getResourceDialog,
@@ -110,6 +109,9 @@ export default {
       },
       immediate: true,
     },
+  },
+  beforeDestroy() {
+    this.requestQueueIns.resetQueue();
   },
   methods: {
     async get(val) {
@@ -564,10 +566,12 @@ export default {
       // 触发dom更新，渲染测试结果
       this.tableData = [...this.tableData];
       this.$nextTick(() => {
-        // 回显选中项
-        selection.forEach((selectedRow) => {
-          this.$refs.resourceTable.toggleRowSelection(selectedRow, true);
-        });
+        if (this.$refs.resourceTable) {
+          // 回显选中项
+          selection.forEach((selectedRow) => {
+            this.$refs.resourceTable.toggleRowSelection(selectedRow, true);
+          });
+        }
       });
     },
     openConfigFileDialog(row) {
@@ -650,10 +654,5 @@ export default {
         this.hideAll[protocol] = hideAll[protocol];
       });
     },
-  },
-  created() {
-    // setTimeout(() => {
-    //   this.loadingText = "loading123";
-    // }, 3000);
   },
 };
