@@ -1923,7 +1923,9 @@ button.el-picker-panel__icon-btn {
 
 // ####### el-loading组件样式开始 ##########
 .hite-progress-loading-mask {
-  border: 1px solid var(--basic-border-color);
+  &.border {
+    border: 1px solid var(--basic-border-color);
+  }
   .el-loading-spinner {
     margin-top: unset;
     transform: translateY(-50%);

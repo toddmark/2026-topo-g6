@@ -5,6 +5,7 @@
     :element-loading-text="testingCfg.text"
     :element-loading-progress-attrs="JSON.stringify(testingCfg.progress)"
     :element-loading-text-dot="testingCfg.textDot"
+    element-loading-border="true"
   >
     <div v-if="!disabled" class="btns-container">
       <div class="btns">

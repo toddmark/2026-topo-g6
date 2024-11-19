@@ -112,6 +112,7 @@ loadingDirective.install = (Vue) => {
       const progressAttrs = el.getAttribute("element-loading-progress-attrs");
       const backgroundExr = el.getAttribute("element-loading-background");
       const customClassExr = el.getAttribute("element-loading-custom-class");
+      const borderExr = el.getAttribute("element-loading-border");
       const vm = vnode.context;
       const mask = new Mask({
         el: document.createElement("div"),
@@ -122,6 +123,7 @@ loadingDirective.install = (Vue) => {
           progressAttrs: (vm && vm[progressAttrs]) || tryParse(progressAttrs),
           background: (vm && vm[backgroundExr]) || backgroundExr,
           customClass: (vm && vm[customClassExr]) || customClassExr,
+          border: (vm && vm[borderExr]) || borderExr === "true",
           fullscreen: !!binding.modifiers.fullscreen,
         },
       });

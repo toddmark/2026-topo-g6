@@ -3,8 +3,8 @@
     <div
       v-show="visible"
       class="el-loading-mask hite-progress-loading-mask"
-      :style="{ backgroundColor: background || '' }"
-      :class="[customClass, { 'is-fullscreen': fullscreen }]"
+      :style="maskStl"
+      :class="maskCls"
     >
       <div class="el-loading-spinner">
         <div class="progress-container">
@@ -27,6 +27,16 @@ import DotText from "@/components/element-admin/DotText/index.vue";
 
 export default {
   components: { DotText },
+  computed: {
+    maskCls() {
+      const { customClass, fullscreen, border } = this;
+      return [customClass, { "is-fullscreen": fullscreen, border }];
+    },
+    maskStl() {
+      const { backgorund } = this;
+      return { backgorundColor: backgorund };
+    },
+  },
   data() {
     return {
       text: null,
@@ -36,6 +46,7 @@ export default {
       fullscreen: true,
       visible: false,
       customClass: "",
+      border: false,
     };
   },
 
