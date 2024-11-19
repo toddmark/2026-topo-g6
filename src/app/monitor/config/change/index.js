@@ -2,29 +2,41 @@ import configUpdateLogService from "@/api/operation/configUpdateLogService";
 import MonacoDiffShot from "@/app/components/monaco/monacoDiffShot/index.vue";
 import RequestQueue from "@/utils/requestQueue";
 import { queryCompareDetail, requestLogList } from "./utils/request";
-import { getManagementTableConfig, getExportData } from "./utils/config";
+import {
+  getManagementTableConfig,
+  getExportData,
+  getExportingCfg,
+} from "./utils/config";
 
 export default {
   name: "ConfigChanging",
   components: { MonacoDiffShot },
   data() {
     return {
+      exportingCfg: getExportingCfg(),
       tableConfig: getManagementTableConfig({ vm: this }),
       page: [],
       // 导出 start
       exportData: getExportData(),
       requestQueueIns: new RequestQueue({ concurrency: 6 }), // 使用队列，最多同时6个请求
       // 导出 end
-      query:{}
+      query: {},
     };
   },
   methods: {
     async queryList(config) {
-      let tempConfig = JSON.parse(JSON.stringify(config))
-      if(this.$route.query && this.$route.query.filters){
-        tempConfig.filters = this.__andFilters(JSON.parse(this.$route.query.filters), tempConfig.filters, 'AND')
+      let tempConfig = JSON.parse(JSON.stringify(config));
+      if (this.$route.query && this.$route.query.filters) {
+        tempConfig.filters = this.__andFilters(
+          JSON.parse(this.$route.query.filters),
+          tempConfig.filters,
+          "AND"
+        );
       }
-      const { logList, total } = await requestLogList({ config:tempConfig, vm: this });
+      const { logList, total } = await requestLogList({
+        config: tempConfig,
+        vm: this,
+      });
       this.page = logList;
       this.tableConfig.total = total;
     },
@@ -64,6 +76,8 @@ export default {
       }
 
       this.exportData.exporting = true;
+      this.exportingCfg = getExportingCfg();
+      this.exportingCfg.loading = true;
 
       // 请求计数，用于判断是否是最后一次请求
       let finishCount = 0;
@@ -107,7 +121,6 @@ export default {
     renderDiffShot() {
       console.log(
         "exportQueue",
-        this.exportData.percentage,
         this.exportData.ifShowDiffShot,
         this.exportData.exportQueue.length
       );
@@ -138,7 +151,7 @@ export default {
     },
     diffShotExpored() {
       console.log("exportQueue diffShotExpored");
-      this.exportData.percentage = +this.__toFixed({
+      this.exportingCfg.progress.percentage = +this.__toFixed({
         value:
           (this.exportData.exportedCount / this.exportData.selection.length) *
           100,
@@ -146,9 +159,13 @@ export default {
       });
 
       // 导出最后一条，清空数据
-      if (this.exportData.percentage === 100) {
+      if (this.exportingCfg.progress.percentage === 100) {
+        this.exportingCfg.text = "导出完成";
+        this.exportingCfg.textDot = "false";
+        this.$success("导出完成，请在浏览器下载内容中查看");
         setTimeout(() => {
           this.exportData = getExportData();
+          this.exportingCfg.loading = false;
         }, 1000);
       } else {
         // 继续导出

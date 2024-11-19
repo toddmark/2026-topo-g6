@@ -76,6 +76,14 @@ export const getExportData = () => {
     sourceTitle: "", // 左边标题
     targetTitle: "", // 右边标题
     exportQueue: [], // 待导出数据的队列
-    percentage: 0, // 导出进度 0-100
+  };
+};
+
+export const getExportingCfg = () => {
+  return {
+    loading: false,
+    text: "导出中",
+    textDot: "true",
+    progress: { percentage: 0 },
   };
 };

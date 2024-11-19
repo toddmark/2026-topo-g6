@@ -1,12 +1,13 @@
 <template>
   <div class="container">
-    <div class="main-wrapper">
-      <div v-if="exportData.exporting" class="progress-container">
-        <hite-progress
-          :stroke-width="4"
-          :percentage="exportData.percentage"
-        ></hite-progress>
-      </div>
+    <div
+      class="main-wrapper"
+      v-hite-loading-progress="exportingCfg.loading"
+      :element-loading-text="exportingCfg.text"
+      :element-loading-progress-attrs="JSON.stringify(exportingCfg.progress)"
+      :element-loading-text-dot="exportingCfg.textDot"
+      element-loading-border="true"
+    >
       <div class="main-content">
         <hite-main-table
           ref="table"
@@ -15,7 +16,7 @@
           @load="queryList"
         >
           <template #headers>
-            <hite-button :loading="exportData.exporting" @click="exportList"
+            <hite-button :loading="exportingCfg.loading" @click="exportList"
               >导出</hite-button
             >
             <hite-button permission="configBackup:log:del" @click="batchDel"
