@@ -271,7 +271,7 @@
                   </hite-form-item>
                 </hite-col>
               </template>
-              
+
               <hite-col
                 :span="12"
                 v-if="['jdbc', 'mongodb'].includes(data[item.value].protocol)"
@@ -889,7 +889,85 @@ export default {
     //   }
     // },
 
-    reconnect({ id, credentialId, type }) {
+    reconnectOnAdd({ id, credentialId, type }) {
+      const { metaClass, ip } = this.$attrs.data;
+
+      if (!ip) {
+        return this.$errorTip("请在基础信息中填写“管理IP”后，再进行测试");
+      }
+
+      const params = { ip, credentialId, metaClass };
+
+      toolService
+        .checkConnectionByIp({ params })
+        .then((res) => {
+          if (res.status == 200) {
+            if (res.data === true) {
+              // this.test.result = 1;
+              // this.test.message = "";
+            } else {
+              // this.test.result = -1;
+              // this.test.message = "测试失败";
+            }
+
+            let message = `${type}连接测试成功`;
+
+            if (this.isSnmp({ value: type })) {
+              const data = getObject(res.data);
+              const { read, write } = data;
+
+              if (read) {
+                message = "SNMP读测试：成功";
+              } else {
+                message = "SNMP读测试：失败";
+              }
+
+              if (write) {
+                message += "<br/><br/> SNMP写测试：成功";
+              } else {
+                message += "<br/><br/> SNMP写测试：失败";
+              }
+
+              let allSuccess = true;
+              let allFail = true;
+
+              [write, read].forEach((result) => {
+                allSuccess = allSuccess && result;
+                allFail = allFail && !result;
+              });
+
+              const options = { dangerouslyUseHTMLString: true, message };
+
+              if (allSuccess) {
+                this.$success(options);
+                this.data[type].status = 1;
+              } else if (allFail) {
+                this.$error(options);
+                this.data[type].status = -1;
+              } else {
+                this.$message.warning(options);
+                this.data[type].status = 1;
+              }
+            } else {
+              this.$success({ dangerouslyUseHTMLString: true, message });
+              this.data[type].status = 1;
+            }
+          } else {
+            // this.test.message = "测试失败:" + res.message;
+            // this.test.result = -1;
+            this.data[type].status = -1;
+            this.$errorTip(res.message);
+          }
+        })
+        .catch((err) => {
+          console.warn("🚀 ~ reconnect ~ err:", err);
+          this.$errorTip("测试失败");
+          // this.test.result = -1;
+          // this.test.message = "测试失败";
+        });
+    },
+
+    reconnectOnView({ id, credentialId, type }) {
       this.data[type].status = 0;
       console.log("ddd", this.data[type]);
       toolService
@@ -959,6 +1037,14 @@ export default {
           // this.test.result = -1;
           // this.test.message = "测试失败";
         });
+    },
+
+    reconnect(...args) {
+      if (this.mode.type === "add") {
+        this.reconnectOnAdd(...args);
+      } else {
+        this.reconnectOnView(...args);
+      }
     },
 
     // 标记“连接状态”
