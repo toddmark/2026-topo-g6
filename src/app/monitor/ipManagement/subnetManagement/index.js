@@ -120,15 +120,16 @@ export default {
       this.treeLoading = true;
 
       const { id, hide } = data;
+      const newHide = !hide;
       const { success, message } = await changeNodeVisible({
-        data: { id, params: { hide: !hide } },
+        data: { id, params: { hide: newHide } },
       });
 
       this.treeLoading = false;
 
       if (success) {
         this.refresh();
-        const msg = hide ? "隐藏成功" : "解除隐藏成功";
+        const msg = newHide ? "隐藏成功" : "解除隐藏成功";
         this.$success(msg);
       } else {
         this.$errorTip(message);
