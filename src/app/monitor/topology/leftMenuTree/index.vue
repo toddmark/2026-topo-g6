@@ -16,13 +16,13 @@
         trigger="hover"
       >
         <ul class="popover-menu">
-          <li @click="openNameDialog('文件夹')" class="menu-item">
+          <li @click.stop="openNameDialog('文件夹')" class="menu-item">
             <svg class="hite-iconfont">
               <use xlink:href="#icon-wenjianjia"></use>
             </svg>
             新建文件夹
           </li>
-          <li @click="openNameDialog('拓扑图')" class="menu-item">
+          <li @click.stop="openNameDialog('拓扑图')" class="menu-item">
             <svg class="hite-iconfont">
               <use xlink:href="#icon-tu"></use>
             </svg>
@@ -88,7 +88,7 @@
               v-permission="[`monitor:topology:add`]"
             >
               <span
-                @click="openNameDialog('拓扑图', data, false)"
+                @click.stop="openNameDialog('拓扑图', data, false)"
                 class="item-ope"
               >
                 <svg class="hite-iconfont">
@@ -103,7 +103,7 @@
               v-permission="[`monitor:topology:add`]"
             >
               <span
-                @click="openNameDialog('文件夹', data, false)"
+                @click.stop="openNameDialog('文件夹', data, false)"
                 class="item-ope"
               >
                 <svg class="hite-iconfont">
@@ -325,7 +325,7 @@ export default {
 
               item.treeId = `${item.id}-${item.isLeaf}`;
               item.level = level;
-              if (item.alarmCount.length > 0) {
+              if (item.alarmCount?.length > 0) {
                 // !告警等级越小，告警等级越高
                 const maxLevel = Math.max(
                   ...item.alarmCount.map((item) => item.level)
