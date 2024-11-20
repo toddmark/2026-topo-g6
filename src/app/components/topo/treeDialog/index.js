@@ -30,6 +30,16 @@ export default {
       this.loading = false;
 
       if (success) {
+        const resortTree = (branch, parentId) => {
+          branch.forEach((item, index) => {
+            if (item.children && item.children.length > 0) {
+              resortTree(item.children, item.id);
+            }
+            const { id, isLeaf } = item;
+            item.disabled = !isLeaf;
+          });
+        };
+        resortTree(treeData, 0);
         this.treeData = treeData;
       } else {
         this.treeData = [];
