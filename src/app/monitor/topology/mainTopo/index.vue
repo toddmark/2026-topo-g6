@@ -640,11 +640,12 @@ export default {
       // 三步合并
       this.config = Object.assign(
         // 原始数据
-        { ...originConfigInit, topoLabel: data.label },
+        { ...originConfigInit },
         // 初始化后数据
         initConfig,
         // 操作数据
-        data.config
+        data.config,
+        { topoLabel: data.label }
       );
 
       if (!data.config) {

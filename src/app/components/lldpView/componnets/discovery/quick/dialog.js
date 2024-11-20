@@ -3,13 +3,15 @@ import metaResource from "@/app/components/meta/resource/index.vue";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
 import radarDark from "./radar-dark.json"
 import radarLight from "./radar-light.json"
+import discoverForm from "@/app/components/discover/form/index.vue";
 import discoveryRecordDetail from '@/app/components/lldpView/componnets/discovery/record/detail.vue'
 
 export default {
   components: {
     metaResource,
     samplingSelect,
-    discoveryRecordDetail
+    discoveryRecordDetail,
+    discoverForm
   },
   props: {
     plan: {
@@ -53,7 +55,20 @@ export default {
       discoveryDetailId: null,
       viewSwitch: 'quick',
       recordStatus: '',
-      showCloseBtn: false
+      showCloseBtn: false,
+      disableMap: {
+        importMode: true,
+        method: true,
+        depthLimit: this.disabled,
+        ipRanges: true,
+        topologyList: true
+      },
+      hideMap: {
+        samplingAppId: false,
+        excludeIpRanges: true,
+        meta: true,
+        excludeMetaClasses: true
+      }
     };
   },
   computed: {
@@ -95,7 +110,7 @@ export default {
       }
     },
     start(){
-      this.$refs.form.validate((v) => {
+      this.$refs.discoverForm.validate().then((v) => {
         if(v){
           discoveryService.start(this.params).then(res => {
             if(res.status == 200){

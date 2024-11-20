@@ -201,7 +201,8 @@ export default {
     topoConfig: {},
     topologyId: {},
     alarmLevel: {},
-    graph: {}
+    graph: {},
+    lldpTopoData: {}
   },
   data() {
     const alarmOptions = this.__getTopoAlarmLevel();
