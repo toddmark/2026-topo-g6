@@ -97,7 +97,7 @@ const lldpNode = (options, unregister) => {
             },
             draggable: true,
             zIndex: 999,
-            name: 'lldp-text-shape',
+            name: 'lldp-text-shape-ip',
           });
         }
         if(nodeData.mac != null && nodeData.mac !== '') {
@@ -116,7 +116,7 @@ const lldpNode = (options, unregister) => {
             },
             draggable: true,
             zIndex: 999,
-            name: 'lldp-text-shape',
+            name: 'lldp-text-shape-mac',
           });
         }
         if(nodeData.sysName != null && nodeData.sysName !== '') {
@@ -135,7 +135,7 @@ const lldpNode = (options, unregister) => {
             },
             draggable: true,
             zIndex: 999,
-            name: 'lldp-text-shape',
+            name: 'lldp-text-shape-sysName',
           });
         }
 

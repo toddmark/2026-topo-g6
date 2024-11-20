@@ -12,7 +12,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="名称" prop="label">
-                      <hite-input v-model="form.label" placeholder="请输入" maxlength="500" :readonly="isReadonly('label')"/>
+                      <hite-input v-model="form.label" :placeholder="isReadonly('label')?'': '请输入'" maxlength="500" :readonly="isReadonly('label')"/>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
@@ -22,22 +22,22 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="OID" prop="oid">
-                      <hite-input v-model="form.oid" placeholder="请输入" maxlength="255" :readonly="isReadonly('oid')"/>
+                      <hite-input v-model="form.oid" :placeholder="isReadonly('oid')?'': '请输入'" maxlength="255" :readonly="isReadonly('oid')"/>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="值" prop="value">
-                      <hite-input v-model="form.value" placeholder="请输入" maxlength="255" :readonly="isReadonly('value')"/>
+                      <hite-input v-model="form.value" :placeholder="isReadonly('value')?'': '请输入'" maxlength="255" :readonly="isReadonly('value')"/>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="企业OID" prop="enterprise">
-                      <hite-input v-model="form.enterprise" placeholder="请输入" maxlength="255" :readonly="isReadonly('enterprise')"/>
+                      <hite-input v-model="form.enterprise" :placeholder="isReadonly('enterprise')?'': '请输入'" maxlength="255" :readonly="isReadonly('enterprise')"/>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="企业特殊码" prop="specificTrap">
-                      <hite-input-number v-model="form.specificTrap" controls-position="right" placeholder="请输入" style="width:100%;" :disabled="isReadonly('specificTrap')"/>
+                      <hite-input v-model="form.specificTrap" :placeholder="isReadonly('specificTrap')?'': '请输入'" style="width:100%;" :disabled="isReadonly('specificTrap')"/>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
