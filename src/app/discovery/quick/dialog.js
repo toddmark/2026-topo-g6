@@ -1,13 +1,15 @@
 import discoveryService from "@/api/discovery/discover.js";
 import metaResource from "@/app/components/meta/resource/index.vue";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
+import discoverForm from "@/app/components/discover/form/index.vue";
 import radarDark from "../radar-dark.json"
 import radarLight from "../radar-light.json"
 
 export default {
   components: {
     metaResource,
-    samplingSelect
+    samplingSelect,
+    discoverForm,
   },
   props: {
     plan: {
@@ -34,7 +36,10 @@ export default {
       rules:{
         ipRanges: [{ type: "array", required: true, message: "不能为空", trigger: "change" }],
         label: [{ required: true, message: "不能为空", trigger: "blur" }]
-      }
+      },
+      showMap: {
+        samplingAppId: true,
+      },
     };
   },
   computed: {
@@ -89,19 +94,19 @@ export default {
         this.params.depthLimit = 3;
       }
     },
-    start(){
-      this.$refs.form.validate((v) => {
-        if(v){
-          discoveryService.start(this.params).then(res => {
-            if(res.status == 200){
-              this.close(res.data);
-            }else{
-              this.$errorTip("启动失败:" + res.message);
-            }
-          }).catch( err => {
-            this.$errorTip("启动失败:" + err);
-          });
+    async start(){
+      const result = await this.$refs.discoverForm.validate();
+
+      if (!result) return;
+
+      discoveryService.start(this.params).then(res => {
+        if(res.status == 200){
+          this.close(res.data);
+        }else{
+          this.$errorTip("启动失败:" + res.message);
         }
+      }).catch( err => {
+        this.$errorTip("启动失败:" + err);
       });
     },
     close(id){

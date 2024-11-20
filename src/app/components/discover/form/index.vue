@@ -11,17 +11,31 @@
         <main class="content">
           <hite-row>
             <hite-col :span="12">
-              <hite-form-item label="发现名称" prop="label">
+              <hite-form-item label="发现名称" prop="label" key="label">
                 <hite-input
                   v-model="plan.label"
                   maxlength="50"
                   placeholder="请输入"
+                  :disabled="disableMap.label"
                 />
               </hite-form-item>
-              <hite-form-item label="入库方式">
+              <hite-form-item
+                v-if="showMap.samplingAppId"
+                label="采集器"
+                prop="samplingAppId"
+                key="samplingAppId"
+              >
+                <sampling-select v-model="plan.samplingAppId" />
+              </hite-form-item>
+              <hite-form-item
+                label="入库方式"
+                prop="importMode"
+                key="importMode"
+              >
                 <hite-radio-group
                   v-model="plan.importMode"
                   :enum="'discovery_import_mode'"
+                  :disabled="disableMap.importMode"
                 />
               </hite-form-item>
             </hite-col>
@@ -37,21 +51,28 @@
       <hite-collapse-item title="发现范围" name="2">
         <main class="content">
           <hite-col :span="12">
-            <hite-form-item label="发现方式">
+            <hite-form-item label="发现方式" prop="method" key="method">
               <hite-radio-group
                 v-model="plan.method"
                 :enum="'discovery_method'"
+                :disabled="disableMap.method"
                 @change="handleMethodChange"
               />
             </hite-form-item>
           </hite-col>
           <hite-col :span="12">
-            <hite-form-item v-if="plan.method == 'recursion'" label="发现深度">
+            <hite-form-item
+              v-if="plan.method == 'recursion'"
+              label="发现深度"
+              prop="depthLimit"
+              key="depthLimit"
+            >
               <el-input-number
                 v-model="plan.depthLimit"
                 :min="2"
                 :max="5"
                 controls-position="right"
+                :disabled="disableMap.depthLimit"
               />
             </hite-form-item>
           </hite-col>
@@ -65,25 +86,30 @@
               <hite-ip-range
                 v-model="plan.ipRanges"
                 :multiple="true"
-                :disabled="disabled"
+                :disabled="disabled || disableMap.ipRanges"
               ></hite-ip-range>
             </hite-form-item>
-            <hite-form-item label="排除IP网段">
+            <hite-form-item
+              label="排除IP网段"
+              prop="excludeIpRanges"
+              key="excludeIpRanges"
+            >
               <hite-ip-range
                 v-model="plan.excludeIpRanges"
                 :multiple="true"
-                :disabled="disabled"
+                :disabled="disabled || disableMap.excludeIpRanges"
               ></hite-ip-range>
             </hite-form-item>
           </hite-col>
           <hite-col :span="24" style="display: flex">
-            <hite-form-item label="资源类型">
+            <hite-form-item label="资源类型" prop="meta" key="meta">
               <hite-radio-group
                 v-model="meta"
                 :options="[
                   { value: 'all', label: '所有' },
                   { value: 'custom', label: '自定义' },
                 ]"
+                :disabled="disableMap.meta"
                 @change="handleMetaChange"
               >
               </hite-radio-group>
@@ -93,21 +119,28 @@
               label=""
               label-width="0px"
               prop="metaClasses"
+              key="metaClasses"
               style="width: calc(100% - 312px)"
             >
               <meta-resource
                 v-model="plan.metaClasses"
                 :multiple="true"
                 ignore="Link"
+                :disabled="disableMap.metaClasses"
               ></meta-resource>
             </hite-form-item>
           </hite-col>
           <hite-col :span="24" :gutter="20">
-            <hite-form-item label="排除类型">
+            <hite-form-item
+              label="排除类型"
+              prop="excludeMetaClasses"
+              key="excludeMetaClasses"
+            >
               <meta-resource
                 v-model="plan.excludeMetaClasses"
                 :multiple="true"
                 ignore="Link"
+                :disabled="disableMap.excludeMetaClasses"
               ></meta-resource>
             </hite-form-item>
           </hite-col>
@@ -115,20 +148,29 @@
             v-if="plan.importMode === 'auto' && plan.method === 'direct'"
             :span="12"
           >
-            <hite-form-item label="拓扑图">
+            <hite-form-item
+              label="拓扑图"
+              prop="topologyList"
+              key="topologyList"
+            >
               <topo-select
                 v-model="plan.topologyList"
-                :readonly="disabled"
+                :readonly="disabled || disableMap.topologyList"
               ></topo-select>
             </hite-form-item>
           </hite-col>
           <hite-col :span="24" :gutter="20">
-            <hite-form-item label="链路识别">
+            <hite-form-item
+              label="链路识别"
+              prop="discoverLink"
+              key="discoverLink"
+            >
               <hite-checkbox
                 class="link-switch"
                 v-model="plan.discoverLink"
                 :trueLabel="1"
                 :falseLabel="0"
+                :disabled="disableMap.discoverLink"
               />
             </hite-form-item>
           </hite-col>
@@ -139,10 +181,15 @@
         <main class="content">
           <hite-row>
             <hite-col :span="24">
-              <hite-form-item label="" prop="params" labelWidth="78px">
+              <hite-form-item
+                label=""
+                prop="params"
+                key="params"
+                labelWidth="78px"
+              >
                 <credential-table
                   v-model="plan.credentialList"
-                  :disabled="disabled"
+                  :disabled="disabled || disableMap.credentialList"
                   :ifShowSelection="!disabled"
                 />
               </hite-form-item>

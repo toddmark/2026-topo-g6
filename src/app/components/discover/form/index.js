@@ -1,6 +1,7 @@
 import metaResource from "@/app/components/meta/resource/index.vue";
 import topoSelect from "@/app/components/topo/select/index.vue";
 import credentialTable from "@/app/components/credential/table/index.vue";
+import samplingSelect from "@/app/components/sampling-select/index.vue";
 import radarDark from "../radar-dark.json";
 import radarLight from "../radar-light.json";
 import { getRules } from "./utils/config";
@@ -11,6 +12,7 @@ export default {
     metaResource,
     topoSelect,
     credentialTable,
+    samplingSelect,
   },
   props: {
     plan: {
@@ -20,6 +22,14 @@ export default {
     disabled: {
       type: Boolean,
       default: false,
+    },
+    disableMap: {
+      type: Object,
+      default: () => ({}),
+    },
+    showMap: {
+      type: Object,
+      default: () => ({}),
     },
   },
   data() {
@@ -57,8 +67,9 @@ export default {
     },
   },
   methods: {
-    handleMethodChange() {
+    handleMethodChange(val) {
       this.$refs.form.clearValidate(["ipRanges"]);
+      this.$emit("method-change", val);
     },
     handleMetaChange() {
       this.plan.metaClasses = [];
