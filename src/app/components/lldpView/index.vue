@@ -21,6 +21,8 @@
           :isSubnet="isSubnet"
           @exportLLDPView="exportLLDPView"
           @refreshTopo="refreshTopo"
+          :graph="graph"
+          v-if="graph"
         />
         <div
           class="topo-graph" style="position: relative; width: 100%; height: calc(100% - 40px); overflow: hidden;"
