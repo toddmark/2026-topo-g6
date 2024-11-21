@@ -48,10 +48,15 @@ export default {
 
         return topologyList;
       }, []);
+
+      this.cfmBtnLoading = true;
+
       const { success, message } = await addNewDeviceToDB({
         id,
         topologyList,
       });
+
+      this.cfmBtnLoading = false;
 
       if (success) {
         this.$message({
