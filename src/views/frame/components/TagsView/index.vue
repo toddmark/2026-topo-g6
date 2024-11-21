@@ -19,7 +19,6 @@
         padding: showSwitch ? '2px 28px 2px 24px' : '2px 4px 2px 0px',
         right: showSwitch ? 'unset' : '0',
       }"
-      v-model="visitedViews"
       chosen-class="chosen"
       force-fallback="true"
       group="people"
