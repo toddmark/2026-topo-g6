@@ -11,7 +11,7 @@
           @focus="onFocus" @blur="onBlur" @change="onChange" :style="localStyle" style="flex: 1;"
           v-else></el-input-number>
         <div class="convertBtn" v-if="element.parameters.unitConvert && !localReadonly" :title="showConvertValue? '显示原始值': '显示转换值'" @click="showConvertValue = !showConvertValue">
-          <i class="iconfont" style="font-size: 16px; line-height: 30px;">{{showConvertValue? '&#xe6db;': '&#xe6dc;'}}</i>
+          <i class="iconfont" style="font-size: 16px; line-height: 30px;">{{showConvertValue? '&#xe6dc;': '&#xe6db;'}}</i>
         </div>  
       </div>
     </hite-form-item>
