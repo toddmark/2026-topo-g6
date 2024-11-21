@@ -71,6 +71,7 @@
               :content="data.label"
               placement="top-start"
               :visible-arrow="true"
+              :enterable="false"
             >
               <span class="tooltip-label">
                 {{ data.label }}
@@ -86,6 +87,7 @@
               placement="bottom"
               v-if="!data.isLeaf"
               v-permission="[`monitor:topology:add`]"
+              :enterable="false"
             >
               <span
                 @click.stop="openNameDialog('拓扑图', data, false)"
@@ -101,6 +103,7 @@
               placement="bottom"
               v-if="!data.isLeaf && data.level < 3"
               v-permission="[`monitor:topology:add`]"
+              :enterable="false"
             >
               <span
                 @click.stop="openNameDialog('文件夹', data, false)"
@@ -111,7 +114,12 @@
                 </svg>
               </span>
             </el-tooltip>
-            <el-tooltip content="编辑" placement="bottom" v-if="!data.isLeaf">
+            <el-tooltip
+              content="编辑"
+              placement="bottom"
+              v-if="!data.isLeaf"
+              :enterable="false"
+            >
               <span @click.stop="operateClick('rename', data)" class="item-ope">
                 <svg class="hite-iconfont">
                   <use xlink:href="#icon-zhongmingming"></use>
@@ -124,6 +132,7 @@
               v-if="
                 !data.isLeaf && (!data.children || data.children.length === 0)
               "
+              :enterable="false"
             >
               <span
                 @click.stop="operateClick('delete', data)"
@@ -141,6 +150,7 @@
               placement="bottom"
               v-if="data.isLeaf && data.flag === '1'"
               v-permission="[`topology:id:${data.id}:edit`]"
+              :enterable="false"
             >
               <span @click.stop="operateClick('rename', data)" class="item-ope">
                 <svg class="hite-iconfont">
@@ -153,6 +163,7 @@
               placement="bottom"
               v-if="data.isLeaf"
               v-permission="[`monitor:topology:add`]"
+              :enterable="false"
             >
               <span
                 @click.stop="operateClick('copy', data)"
@@ -168,6 +179,7 @@
               placement="bottom"
               v-if="data.isLeaf && data.flag === '1'"
               v-permission="[`topology:id:${data.id}:del`]"
+              :enterable="false"
             >
               <span
                 @click.stop="operateClick('delete', data)"
@@ -180,7 +192,7 @@
             </el-tooltip>
           </fragment>
           <fragment v-else>
-            <el-tooltip content="删除" placement="bottom">
+            <el-tooltip content="删除" placement="bottom" :enterable="false">
               <span
                 @click.stop="operateClick('delete', data)"
                 class="item-ope pop-item"
