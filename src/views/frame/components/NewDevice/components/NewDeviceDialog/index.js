@@ -19,11 +19,6 @@ export default {
       addToLibDialogCfg: getAddToLibDialogCfg(),
     };
   },
-  mounted() {
-    this.$nextTick(() => {
-      this.$refs.newDeviceTable.reloadData();
-    });
-  },
   methods: {
     close() {
       this.$emit("close");

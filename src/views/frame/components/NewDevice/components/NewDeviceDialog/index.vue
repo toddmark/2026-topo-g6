@@ -16,7 +16,6 @@
             :config="tableConfig"
             :page="page"
             :searchBar="false"
-            :immediate="false"
             @load="loadPage"
           >
             <template v-slot:row="data">
