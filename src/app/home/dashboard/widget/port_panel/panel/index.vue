@@ -1912,7 +1912,7 @@ export default {
   opacity: 1;
   border: 1px solid var(--basic-border-color);
   position: absolute;
-  z-index: 999;
+  z-index: 9999;
   .port-panel-context-menu-ul {
     padding: 0;
     margin-top: 7px;
