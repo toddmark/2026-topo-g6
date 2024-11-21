@@ -21,6 +21,7 @@
           :isSubnet="isSubnet"
           @exportLLDPView="exportLLDPView"
           @refreshTopo="refreshTopo"
+          :lldpTopoData="lldpTopoData"
           :graph="graph"
           v-if="graph"
         />
@@ -273,7 +274,8 @@ export default {
         { ...originConfigInit },
         { ...this.topoConfig },
         // 操作数据
-        data.config
+        data.config,
+        { topoLabel: this.topoConfig.topoLabel }
       );
 
       if (!data.config) {

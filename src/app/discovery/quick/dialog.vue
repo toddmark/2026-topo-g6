@@ -12,7 +12,7 @@
         <discover-form
           ref="discoverForm"
           :plan="params"
-          :showMap="showMap"
+          :hideMap="hideMap"
           :disableMap="disableItems"
           @method-change="onMethodChange"
         ></discover-form>
