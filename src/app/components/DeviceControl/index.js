@@ -99,32 +99,6 @@ export default {
             widthFixed: true,
           },
         ],
-        operation: {
-          width: 80,
-          actions: [
-            {
-              label: "添加",
-              icon: "el-icon-circle-plus-outline",
-              act: (row, rowIndex) => this.addRow("portBindMac", row, rowIndex),
-              hide: true,
-              immediate: true,
-              validate: (row, index) => {
-                return index === 0;
-              },
-            },
-            {
-              label: "删除",
-              icon: "el-icon-remove-outline",
-              act: (row, rowIndex) =>
-                this.minusRow("portBindMac", row, rowIndex),
-              hide: true,
-              immediate: true,
-              validate: (row, index) => {
-                return this.form.portBindMac.length > 1;
-              },
-            },
-          ],
-        },
       },
 
       configStaticRouteTable: {
@@ -149,34 +123,6 @@ export default {
             widthFixed: true,
           },
         ],
-        operation: {
-          width: 80,
-          actions: [
-            {
-              label: "添加",
-              icon: "el-icon-circle-plus-outline",
-              act: (row, rowIndex) =>
-                this.addRow("configStaticRoute", row, rowIndex),
-              hide: true,
-              immediate: true,
-              validate: (row, index) => {
-                return index === 0;
-              },
-            },
-
-            {
-              label: "删除",
-              icon: "el-icon-remove-outline",
-              act: (row, rowIndex) =>
-                this.minusRow("configStaticRoute", row, rowIndex),
-              hide: true,
-              immediate: true,
-              validate: (row, index) => {
-                return this.form.configStaticRoute.length > 1;
-              },
-            },
-          ],
-        },
       },
 
       configTrapTable: {
@@ -195,34 +141,6 @@ export default {
             widthFixed: true,
           },
         ],
-
-        operation: {
-          width: 80,
-          actions: [
-            {
-              label: "添加",
-              icon: "el-icon-circle-plus-outline",
-              act: (row, rowIndex) => this.addRow("configTrap", row, rowIndex),
-              hide: true,
-              immediate: true,
-              validate: (row, index) => {
-                return index === 0;
-              },
-            },
-
-            {
-              label: "删除",
-              icon: "el-icon-remove-outline",
-              act: (row, rowIndex) =>
-                this.minusRow("configTrap", row, rowIndex),
-              hide: true,
-              immediate: true,
-              validate: (row, index) => {
-                return this.form.configTrap.length > 1;
-              },
-            },
-          ],
-        },
       },
 
       createUserTable: {
@@ -241,34 +159,6 @@ export default {
             widthFixed: true,
           },
         ],
-
-        operation: {
-          width: 80,
-          actions: [
-            {
-              label: "添加",
-              icon: "el-icon-circle-plus-outline",
-              act: (row, rowIndex) => this.addRow("createUser", row, rowIndex),
-              hide: true,
-              immediate: true,
-              validate: (row, index) => {
-                return index === 0;
-              },
-            },
-
-            {
-              label: "删除",
-              icon: "el-icon-remove-outline",
-              act: (row, rowIndex) =>
-                this.minusRow("createUser", row, rowIndex),
-              hide: true,
-              immediate: true,
-              validate: (row, index) => {
-                return this.form.createUser.length > 1;
-              },
-            },
-          ],
-        },
       },
 
       configSNMPTable: {
@@ -281,34 +171,6 @@ export default {
             widthFixed: true,
           },
         ],
-
-        operation: {
-          width: 80,
-          actions: [
-            {
-              label: "添加",
-              icon: "el-icon-circle-plus-outline",
-              act: (row, rowIndex) => this.addRow("configSNMP", row, rowIndex),
-              hide: true,
-              immediate: true,
-              validate: (row, index) => {
-                return index === 0;
-              },
-            },
-
-            {
-              label: "删除",
-              icon: "el-icon-remove-outline",
-              act: (row, rowIndex) =>
-                this.minusRow("configSNMP", row, rowIndex),
-              hide: true,
-              immediate: true,
-              validate: (row, index) => {
-                return this.form.configSNMP.length > 1;
-              },
-            },
-          ],
-        },
       },
 
       qosControlTable: {
@@ -333,34 +195,6 @@ export default {
             widthFixed: true,
           },
         ],
-
-        operation: {
-          width: 80,
-          actions: [
-            {
-              label: "添加",
-              icon: "el-icon-circle-plus-outline",
-              act: (row, rowIndex) => this.addRow("qosControl", row, rowIndex),
-              hide: true,
-              immediate: true,
-              validate: (row, index) => {
-                return index === 0;
-              },
-            },
-
-            {
-              label: "删除",
-              icon: "el-icon-remove-outline",
-              act: (row, rowIndex) =>
-                this.minusRow("qosControl", row, rowIndex),
-              hide: true,
-              immediate: true,
-              validate: (row, index) => {
-                return this.form.qosControl.length > 1;
-              },
-            },
-          ],
-        },
       },
 
       aclControlTable: {
@@ -403,34 +237,6 @@ export default {
             widthFixed: true,
           },
         ],
-
-        operation: {
-          width: 80,
-          actions: [
-            {
-              label: "添加",
-              icon: "el-icon-circle-plus-outline",
-              act: (row, rowIndex) => this.addRow("aclControl", row, rowIndex),
-              hide: true,
-              immediate: true,
-              validate: (row, index) => {
-                return index === 0;
-              },
-            },
-
-            {
-              label: "删除",
-              icon: "el-icon-remove-outline",
-              act: (row, rowIndex) =>
-                this.minusRow("aclControl", row, rowIndex),
-              hide: true,
-              immediate: true,
-              validate: (row, index) => {
-                return this.form.aclControl.length > 1;
-              },
-            },
-          ],
-        },
       },
     };
   },
@@ -693,61 +499,6 @@ export default {
 
     isCurrent(field, label) {
       return label;
-    },
-
-    addRow(type, row, rowIndex) {
-      switch (type) {
-        case "portBindMac":
-          this.form.portBindMac.push({ portName: "", bindMac: "" });
-          break;
-
-        case "configStaticRoute":
-          this.form.configStaticRoute.push({
-            targetIp: "",
-            mask: "",
-            gateway: "",
-          });
-          break;
-
-        case "configTrap":
-          this.form.configTrap.push({
-            trapIp: "",
-            securityName:
-              this.credentialData?.snmp?.parameters?.communityRead || "public",
-          });
-          break;
-
-        case "createUser":
-          this.form.createUser.push({ username: "", password: "" });
-          break;
-
-        case "configSNMP":
-          this.form.configSNMP.push({ community: "" });
-          break;
-
-        case "qosControl":
-          this.form.qosControl.push({
-            portName: "",
-            limitType: "",
-            limitBandwidth: "",
-          });
-          break;
-
-        case "aclControl":
-          this.form.aclControl.push({
-            aclNum: "",
-            startIp: "",
-            startPort: "",
-            targetIp: "",
-            targetPort: "",
-            portName: "",
-          });
-          break;
-      }
-    },
-
-    minusRow(type, row, rowIndex) {
-      this.form[type].splice(rowIndex, 1);
     },
   },
 };
