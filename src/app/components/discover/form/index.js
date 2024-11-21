@@ -27,9 +27,12 @@ export default {
       type: Object,
       default: () => ({}),
     },
-    showMap: {
+    hideMap: {
       type: Object,
       default: () => ({}),
+    },
+    topoLabel: {
+      type: String
     },
   },
   data() {

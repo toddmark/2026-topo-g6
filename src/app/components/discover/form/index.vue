@@ -20,7 +20,7 @@
                 />
               </hite-form-item>
               <hite-form-item
-                v-if="showMap.samplingAppId"
+                v-if="!hideMap.samplingAppId"
                 label="采集器"
                 prop="samplingAppId"
                 key="samplingAppId"
@@ -93,6 +93,7 @@
               label="排除IP网段"
               prop="excludeIpRanges"
               key="excludeIpRanges"
+              v-if="!hideMap.excludeIpRanges"
             >
               <hite-ip-range
                 v-model="plan.excludeIpRanges"
@@ -101,7 +102,7 @@
               ></hite-ip-range>
             </hite-form-item>
           </hite-col>
-          <hite-col :span="24" style="display: flex">
+          <hite-col :span="24" style="display: flex" v-if="!hideMap.meta">
             <hite-form-item label="资源类型" prop="meta" key="meta">
               <hite-radio-group
                 v-model="meta"
@@ -130,7 +131,7 @@
               ></meta-resource>
             </hite-form-item>
           </hite-col>
-          <hite-col :span="24" :gutter="20">
+          <hite-col :span="24" :gutter="20"  v-if="!hideMap.excludeMetaClasses">
             <hite-form-item
               label="排除类型"
               prop="excludeMetaClasses"
@@ -145,7 +146,7 @@
             </hite-form-item>
           </hite-col>
           <hite-col
-            v-if="plan.importMode === 'auto' && plan.method === 'direct'"
+            v-if="plan.importMode === 'auto' && plan.method === 'direct' && !hideMap.topologyList"
             :span="12"
           >
             <hite-form-item
@@ -153,9 +154,17 @@
               prop="topologyList"
               key="topologyList"
             >
+              <el-input
+                placeholder="请选择"
+                readonly
+                :value="topoLabel"
+                v-if="disableMap.topologyList"
+              >
+              </el-input>
               <topo-select
                 v-model="plan.topologyList"
-                :readonly="disabled || disableMap.topologyList"
+                :readonly="disabled"
+                v-else
               ></topo-select>
             </hite-form-item>
           </hite-col>

@@ -6,7 +6,7 @@
     >
       <!-- 自动发现 -->
       <el-tooltip
-        v-if="$store.getters.roles.includes('administrator')"
+        v-if="$store.getters.roles.includes('administrator') && !disabledDiscovery"
         content="自动发现"
         placement="bottom"
       >
@@ -201,7 +201,8 @@ export default {
     topoConfig: {},
     topologyId: {},
     alarmLevel: {},
-    loadTopo: false,
+    graph: {},
+    lldpTopoData: {}
   },
   data() {
     const alarmOptions = this.__getTopoAlarmLevel();
@@ -259,6 +260,7 @@ export default {
       showAlarmSliderTip: true,
       helpVisible: false,
       discoveryKey: this.randomName(12),
+      disabledDiscovery: false
     };
   },
 
@@ -287,7 +289,9 @@ export default {
     },
   },
 
-  mounted() {},
+  mounted() {
+    this.checkHasLLDPNodes()
+  },
 
   methods: {
     clickToolItem(type, value) {
@@ -416,6 +420,41 @@ export default {
     },
     refreshTopo() {
       this.$emit('refreshTopo')
+    },
+    checkHasLLDPNodes() {
+      if(!this.graph) {
+        this.disabledDiscovery = false
+        return
+      }
+      const allNodes = this.graph.findAll('node', node => {
+            const model = node.getModel();
+            return model.ip != null && model.ip !== ''
+          })
+          let llIps = []
+          if(allNodes && allNodes.length > 1) {
+            allNodes.forEach(lnode => {
+              const lModel = lnode.getModel()
+              if(lModel.isLLDPNode) {
+                llIps.push(lModel.ip)
+                for(const topoNode of Object.values(lModel.topoNodeInfo)) {
+                  llIps.push(topoNode.ip)
+                }
+              } else {
+                const linkTopoNodeResourceId = lModel.resourceId
+                const siblingNodes = this.lldpTopoData.nodes.filter(node => node.isLLDPNode && node.linkTopoNodeResourceId.includes(linkTopoNodeResourceId+""))
+                const siblingIps = siblingNodes.filter(sibling => sibling.ip != null && sibling.ip !== '').map(sibling => sibling.ip)
+                if(siblingIps && siblingIps.length > 0) {
+                  llIps.push(lModel.ip)
+                  llIps.push(...siblingIps)
+                }
+              }
+            })
+          }
+          if(!llIps || llIps.length === 0) {
+            this.disabledDiscovery = true
+          } else {
+            this.disabledDiscovery = false
+          }
     }
   },
 };

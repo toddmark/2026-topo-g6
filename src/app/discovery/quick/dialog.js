@@ -37,8 +37,8 @@ export default {
         ipRanges: [{ type: "array", required: true, message: "不能为空", trigger: "change" }],
         label: [{ required: true, message: "不能为空", trigger: "blur" }]
       },
-      showMap: {
-        samplingAppId: true,
+      hideMap: {
+        samplingAppId: false,
       },
     };
   },
