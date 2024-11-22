@@ -23,19 +23,16 @@ export const getTableConfig = ({ vm }) => {
         name: "source",
         label: "来源",
         width: 200,
-        widthFixed: true,
       },
       {
         name: "portName",
         label: "端口",
         width: 225,
-        widthFixed: true,
       },
       {
         name: "plan.label",
         label: "发现规则",
         width: 225,
-        widthFixed: true,
         type: "template",
       },
       {
