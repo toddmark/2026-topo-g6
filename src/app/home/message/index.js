@@ -199,11 +199,14 @@ export default {
             const { type } = this.selectedData;
             const ifAlarmType = type == "1";
             const ifReportType = type == "2";
+            const ifConfigType = type == "3";
 
             if (ifAlarmType) {
               this.alarmConfig.total = res.data.total;
             } else if (ifReportType) {
               this.reportConfig.total = res.data.total;
+            } else if (ifConfigType) {
+              this.configTableConfig.total = res.data.total;
             }
 
             return this.refreshCount();
