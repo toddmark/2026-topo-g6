@@ -23,11 +23,6 @@ export const getTableConfig = ({ vm }) => {
         name: "source",
         label: "来源",
         width: 200,
-        type: "enum",
-        options: [
-          { value: 1, label: "新设备发现" },
-          { value: 2, label: "摄像头嗅探" },
-        ],
         widthFixed: true,
       },
       {
