@@ -1056,6 +1056,8 @@ const renderHull = (graph, nodesIds, combosId = []) => {
       })
     }
     lock = false
+    console.log('nodesIds',graph, nodesIds, combosId, lock, hull);
+    // return;
     return graph.createHull({
       id: "storm-hull",
       type: "bubble",

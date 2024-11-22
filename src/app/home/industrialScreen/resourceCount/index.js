@@ -133,7 +133,7 @@ export default {
       if(a<0.1){
         return "小于0.1%";
       }else{
-        return a+"%";
+        return a.toFixed(1)+"%";
       }
     }
   },

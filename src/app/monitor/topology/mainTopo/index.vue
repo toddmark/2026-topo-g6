@@ -1312,7 +1312,7 @@ export default {
             return model.id;
           });
 
-        this.currentHull = renderHull(this.graph, nodesIds, combosId);
+          this.currentHull = renderHull(this.graph, nodesIds, combosId);
       });
 
       //! this is a stupid code, but can't find a better solution.
