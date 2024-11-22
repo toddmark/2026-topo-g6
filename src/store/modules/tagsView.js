@@ -182,7 +182,6 @@ const tagsView = {
     CLEAR_GROUP: (state, payload) => {
         state.groupMap = {};
         state.visitedViewsGroup = [];
-      console.log('state', state);
     },
 
     REMOVE_GROUP_ROUTE: (state, payload) => {

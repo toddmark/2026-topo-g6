@@ -226,10 +226,10 @@ export default {
     createOption() {
       this.default += 1
       if (this.element.parameters.dataType == 'NUMBER') {
-        this.element.parameters.options.push({ label: "label" + this.default, value: this.default, isSelected: false })
+        this.element.parameters.options.push({ label: "label" + this.default, value: this.default, disabled: false, isSelected: false })
       }
       else {
-        this.element.parameters.options.push({ label: "label" + this.default, value: "value" + this.default, isSelected: false })
+        this.element.parameters.options.push({ label: "label" + this.default, value: "value" + this.default, disabled: false, isSelected: false })
       }
     },
     toTop(row, index) {

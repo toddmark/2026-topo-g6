@@ -201,7 +201,8 @@ const queryCategory = async (route, categories, pNavs, pRouteNames) => {
         Object.assign(subRoute.props, {
           props: {
             tabs,
-            carouselInterval
+            carouselInterval,
+            tt: 'ttt',
           }
         });
       } else if (category.url == null || category.url == "") {

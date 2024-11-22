@@ -564,10 +564,11 @@ export default {
     //这些注册的组件一般都放在"../g6Assets/*" , 由this.initG6进行注册
 
     // !注销带来其他问题
-    // registryTopoNode({}, true);
-    // registryTopoNodeCard({}, true);
-    // registryTopoCombo({}, true);
-    // registryTopoEdge({}, true);
+    console.log('!!!!',);
+    registryTopoNode({}, true);
+    registryTopoNodeCard({}, true);
+    registryTopoCombo({}, true);
+    registryTopoEdge({}, true);
 
     if (this.graph) {
       this.graph.destroy();
