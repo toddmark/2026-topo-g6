@@ -75,6 +75,7 @@ export default {
     },
     onChange(val, content) {
       this.$emit("change", val, content);
+      this.$refs.control_view.validate()
     },
     setCurrentValue(val) {
       this.shell.currentValue = val;

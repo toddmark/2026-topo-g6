@@ -1,6 +1,5 @@
-export const getAddToLibDialogCfg = () => {
+export const getNewDeviceDialogCfg = () => {
   return {
     visible: false,
-    id: null,
   };
 };

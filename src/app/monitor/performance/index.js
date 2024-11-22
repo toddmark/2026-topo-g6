@@ -157,7 +157,7 @@ export default {
       }else if (action === "config") {
         this.goConfig(row);
       } else if (action === "start") {
-        this.start(row);
+        this.start(row, 1);
       } else if (action === "stop") {
         this.stop(row);
       }
@@ -175,14 +175,31 @@ export default {
         return
       }
       if(val){
-        this.start(selection);
+        this.start(selection, 2);
       } else {
         this.stop(selection);
       }
     },
-    start(row){
+    start(row, type){
+      if(type == 1 && row.metaClass === 'PhysicalLink') {
+        if(row.fromPort == null && row.toPort == null) {
+          this.$message({
+            message: '链路两端没有端口，不可开启管理状态',
+            type: 'warning'
+          });
+          return
+        }
+      } else if(type == 2 && this.__isMeta(this.current, "Link")) {
+        row = row.filter(r => (r.fromPort != null || r.toPort != null))
+        if(!row || row.length == 0) {
+          this.$message({
+            message: '勾选的链路两端都没有端口，不可开启管理状态',
+            type: 'warning'
+          });
+          return
+        }
+      }
       if (this.btnLoading) return;
-
       this.btnLoading = true;
       // let data = {id: row.id, metaClass: row.metaClass, monitorState: "1"}
       resourceService.updateStatus("1", row).then(res => {
