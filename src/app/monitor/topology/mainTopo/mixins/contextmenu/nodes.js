@@ -250,8 +250,8 @@ export const getNodes = (mainTopo, item) => {
           //  <div  class="menu_item_expand_icon"></div>
           // </div>
           originData = res.data.reduce((list, item) => {
-            // 数据库、中间件先去掉“性能详情”按钮
-            const ifTargetMeta = ["database", "middleware"].some(
+            // 数据库、中间件先去掉“性能详情”按钮，外加未知设备
+            const ifTargetMeta = ["database", "middleware", "device"].some(
               (resourceClass) =>
                 mainTopo.__isMeta(model.resourceClass, resourceClass)
             );
