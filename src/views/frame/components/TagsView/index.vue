@@ -111,7 +111,9 @@
               <span
                 class="tab-group-item-btn"
                 v-if="isActive(view.path)"
-                @click.stop="refresh(view, { groupType: path, path: view.path, index, })"
+                @click.stop="
+                  refresh(view, { groupType: path, path: view.path, index })
+                "
               >
                 <i class="icon-item iconfont" title="刷新">&#xe61d;</i>
               </span>
@@ -873,6 +875,7 @@ export default {
         position: relative;
         top: 4px;
       }
+
       &-title {
         width: 210px;
         height: 20px;
@@ -885,6 +888,9 @@ export default {
       }
       .group-count {
         float: right;
+        .el-badge__content.is-fixed {
+          z-index: 9;
+        }
       }
     }
   }
