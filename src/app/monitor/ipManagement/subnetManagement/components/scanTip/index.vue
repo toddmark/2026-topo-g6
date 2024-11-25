@@ -18,13 +18,13 @@
       @click="manualScan"
       >手动扫描</hite-button
     >
-    <scan-dialog
-      v-if="scanDialogConfig.visible"
-      :visible="scanDialogConfig.visible"
-      :topics="scanDialogConfig.topics"
+    <scan-progress-dialog
+      v-if="scanProgressDialogCfg.visible"
+      :visible="scanProgressDialogCfg.visible"
+      :topics="scanProgressDialogCfg.topics"
       @close="closeScanDialog"
       @updateProgress="updateProgress"
-    ></scan-dialog>
+    ></scan-progress-dialog>
   </fragment>
 </template>
 <script src="./index.js"></script>

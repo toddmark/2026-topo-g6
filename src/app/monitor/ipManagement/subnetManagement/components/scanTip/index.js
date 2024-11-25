@@ -1,10 +1,10 @@
-import ScanDialog from "../../components/scanDialog/index.vue";
+import ScanProgressDialog from "../scanProgressDialog/index.vue";
 import { manualScan } from "./utils/request";
-import { getScanDialogConfig } from "./utils/config";
+import { getScanProgressDialogCfg } from "./utils/config";
 
 export default {
   name: "ScanTip",
-  components: { ScanDialog },
+  components: { ScanProgressDialog },
   props: {
     node: {
       type: Object,
@@ -18,7 +18,7 @@ export default {
   data() {
     return {
       manualScanLoading: false,
-      scanDialogConfig: getScanDialogConfig(),
+      scanProgressDialogCfg: getScanProgressDialogCfg(),
     };
   },
   computed: {
@@ -53,11 +53,11 @@ export default {
       }
     },
     showScanDialog({ topics }) {
-      this.scanDialogConfig.visible = true;
-      this.scanDialogConfig.topics = topics;
+      this.scanProgressDialogCfg.visible = true;
+      this.scanProgressDialogCfg.topics = topics;
     },
     closeScanDialog() {
-      this.scanDialogConfig = getScanDialogConfig();
+      this.scanProgressDialogCfg = getScanProgressDialogCfg();
     },
     updateProgress() {
       this.$emit("updateProgress");
