@@ -1,4 +1,5 @@
 import credentialService from "@/api/monitor/credentialService.js";
+import { getObject } from "@/utils/index";
 
 export const fetchCredentials = async ({ resourceId }) => {
   let result = {
@@ -69,4 +70,51 @@ export const setResourceCredential = async ({ resourceId, credentials }) => {
   }
 
   return allResult;
+};
+
+export const getSelectedProtocol = async (args = {}) => {
+  const { resourceId, credentialOptions } = args;
+  const data = { resourceId };
+  const result = { success: false, res: null, data: "", message: "" };
+
+  try {
+    const res = await credentialService.getChannel(data);
+    const resData = getObject(res.data);
+
+    if (res.status === 200) {
+      result.success = true;
+
+      const protocolOpt = credentialOptions.find((opt) => resData[opt.value]);
+
+      if (protocolOpt) {
+        result.data = protocolOpt.value;
+      }
+    }
+
+    result.res = res;
+    result.message = res.message;
+  } catch (err) {
+    result.message = err;
+  }
+
+  return result;
+};
+
+export const saveSelectedProtocol = async (data) => {
+  const result = { success: false, res: null, message: "" };
+
+  try {
+    const res = await credentialService.selectChannel(data);
+
+    if (res.status === 200) {
+      result.success = true;
+    }
+
+    result.res = res;
+    result.message = res.message;
+  } catch (err) {
+    result.message = err;
+  }
+
+  return result;
 };

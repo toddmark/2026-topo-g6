@@ -167,6 +167,24 @@ const protocolToResources = (data) => {
   });
 };
 
+// 查询通道协议
+const getChannel = (data) => {
+  return monitorRequest({
+    url: `api/v1/monitor/config/distribute/getChannel`,
+    method: "post",
+    data,
+  });
+};
+
+// 选择通道协议
+const selectChannel = (data) => {
+  return monitorRequest({
+    url: `api/v1/monitor/config/distribute/selectChannel`,
+    method: "post",
+    data,
+  });
+};
+
 export default {
   get,
   page,
@@ -182,4 +200,6 @@ export default {
   importExcel,
   download,
   protocolToResources,
+  getChannel,
+  selectChannel,
 }

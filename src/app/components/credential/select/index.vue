@@ -2,8 +2,19 @@
   <el-col :span="24">
     <hite-reference :items="credential" paramKey="name" paramLabel="name" :closable="false" :clickable="false"
       @closeItem="deleteCredential" placeholder="请选择" v-if="!readonly">
-      <div class="append-icon" @click="openSelect">
-        <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
+      <div class="append-icon">
+        <i
+          class="iconfont"
+          style="font-size: 16px; color: #39adff"
+          @click="openSelect"
+          >&#xe693;</i
+        >
+        <hite-checkbox
+          v-if="checkboxVisible"
+          class="checkbox-protocol"
+          :value="checkboxValue"
+          @change="checkboxChange"
+        ></hite-checkbox>
       </div>
     </hite-reference>
     <hite-input v-model="this.credential.name" readonly v-else/>
@@ -39,7 +50,15 @@ export default {
     readonly: {
       type: Boolean,
       default: false
-    }
+    },
+    checkboxVisible: {
+      type: Boolean,
+      default: false,
+    },
+    checkboxValue: {
+      type: Boolean,
+      default: false,
+    },
   },
   data() {
     return {
@@ -134,7 +153,21 @@ export default {
       this.select.item = null;
       this.select.page = [];
       this.select.show = false;
-    }
+    },
+    checkboxChange(value) {
+      const { protocol } = this;
+      this.$emit("checkbox-change", { value, protocol });
+    },
   }
 }
 </script>
+
+<style lang="scss" scoped>
+.checkbox-protocol {
+  height: 32px;
+  line-height: 32px;
+  margin-left: 12px;
+  border-left: 1px solid var(--basic-border-color);
+  padding-left: 12px;
+}
+</style>

@@ -107,6 +107,7 @@
       :visible.sync="credentialDialog.visible"
       :resourceId="credentialDialog.resourceId"
       :credentialsSwitch="['ssh', 'telnet']"
+      checkbox-visible
       @close="closeCredentialDialog"
     ></credential-dialog>
   </div>

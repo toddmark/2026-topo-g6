@@ -190,7 +190,7 @@ export default {
             this.importProgressData.loading = true;
             this.importProgressData.successCount = getNumber(data.success);
             this.importProgressData.total = getNumber(data.total);
-          } else {
+          } else if(data.status !== "failed") {
             const successCount = getNumber(data.success);
             const total = getNumber(data.total);
 
@@ -201,6 +201,10 @@ export default {
             this.importProgressData.loading = false;
             this.importProgressData.successCount = successCount;
             this.importProgressData.total = total;
+          } else {
+            this.importProgressData.loading = false;
+            this.importProgressData.showProgress = false;
+            this.$errorTip(res.message || "导入失败");
           }
         });
     },
