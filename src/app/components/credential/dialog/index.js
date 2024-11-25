@@ -1,6 +1,11 @@
 import CredentialSelect from "@/app/components/credential/select/index.vue";
 import { getArray } from "@/utils/index";
-import { fetchCredentials, setResourceCredential } from "./utils/request.js";
+import {
+  fetchCredentials,
+  setResourceCredential,
+  getSelectedProtocol,
+  saveSelectedProtocol,
+} from "./utils/request.js";
 
 export default {
   name: "CredentialDialog",
@@ -13,17 +18,35 @@ export default {
       type: Array,
       default: () => [],
     },
+    checkboxVisible: {
+      type: Boolean,
+      default: false,
+    },
   },
   data() {
     return {
+      loading: false,
       credentialOptions: [],
       cfmBtnLoading: false,
+      checkedProtocol: "",
     };
   },
   created() {
-    this.getCredentialOptions();
+    this.init();
   },
   methods: {
+    async init() {
+      this.loading = true;
+
+      await this.getCredentialOptions();
+
+      // 如果checkbox可见
+      if (this.checkboxVisible) {
+        await this.getSelectedProtocol();
+      }
+
+      this.loading = false;
+    },
     async getCredentialOptions() {
       const dictionaryCache = this.$store.getters.dictionaryInfo;
       let credentialOptions = JSON.parse(
@@ -61,6 +84,19 @@ export default {
 
       this.credentialOptions = credentialOptions;
     },
+    async getSelectedProtocol() {
+      const { resourceId, credentialOptions } = this;
+      const { success, data, message } = await getSelectedProtocol({
+        resourceId,
+        credentialOptions,
+      });
+
+      if (!success) {
+        return this.$errorTip(message);
+      }
+
+      this.checkedProtocol = data;
+    },
     handleCredentialSelect({ credentailItem, credential }) {
       credentailItem.credential = { ...credential };
     },
@@ -68,8 +104,18 @@ export default {
       this.$emit("close");
       this.$emit("update:visible", false);
     },
-    async confirm() {
-      this.cfmBtnLoading = true;
+    async saveSelectedProtocol() {
+      const { checkedProtocol, resourceId } = this;
+      const { success, message } = await saveSelectedProtocol({
+        protocol: checkedProtocol,
+        resourceId,
+      });
+
+      if (!success) {
+        this.$error(message);
+      }
+    },
+    async setResourceCredential() {
       const credentials = this.credentialOptions.reduce((credentials, opt) => {
         if (opt.credential) {
           credentials[opt.credential.protocol] = opt.credential;
@@ -82,8 +128,6 @@ export default {
         resourceId: this.resourceId,
         credentials,
       });
-
-      this.cfmBtnLoading = false;
 
       if (success) {
         this.$message.success("设置凭据成功");
@@ -101,6 +145,24 @@ export default {
 
         this.$showResults({ msgs: errorMessages });
       }
+    },
+    async confirm() {
+      this.cfmBtnLoading = true;
+
+      if (this.checkboxVisible) {
+        await this.saveSelectedProtocol();
+      }
+
+      await this.setResourceCredential();
+
+      this.cfmBtnLoading = false;
+    },
+    getCheckboxValue(params = {}) {
+      const { protocol } = params;
+      return this.checkedProtocol === protocol;
+    },
+    checkboxChange({ protocol }) {
+      this.checkedProtocol = protocol;
     },
   },
 };

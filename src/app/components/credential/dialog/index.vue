@@ -6,7 +6,7 @@
     v-bind="$attrs"
     v-on="$listeners"
   >
-    <div class="dialog-wrapper">
+    <div class="dialog-wrapper" v-loading="loading">
       <hite-form label-width="140px">
         <hite-form-item
           v-for="credentailItem in credentialOptions"
@@ -21,11 +21,22 @@
               (credential) =>
                 handleCredentialSelect({ credentailItem, credential })
             "
+            :checkboxVisible="checkboxVisible"
+            :checkboxValue="
+              getCheckboxValue({ protocol: credentailItem.value })
+            "
+            @checkbox-change="checkboxChange"
           ></credential-select>
         </hite-form-item>
       </hite-form>
     </div>
-    <div slot="footer" class="dialog-footer">
+    <div
+      slot="footer"
+      class="dialog-footer"
+      v-loading="loading"
+      element-loading-text=" "
+      element-loading-spinner=" "
+    >
       <hite-button type="default" @click="close">取消</hite-button>
       <hite-button :loading="cfmBtnLoading" @click="confirm">确定</hite-button>
     </div>
