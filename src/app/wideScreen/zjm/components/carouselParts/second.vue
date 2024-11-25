@@ -84,6 +84,7 @@ import IndustrialScreenHealth from "@/app/home/industrialScreen/health/index.vue
 import IndustrialScreenAlarm from "@/app/home/industrialScreen/alarm/index.vue";
 import OverviewEarth from "../overviewEarth/index.vue";
 
+
 export default {
   name: "zjmWideScreenSecond",
   components: {
@@ -117,12 +118,10 @@ export default {
   computed: {},
 
   mounted() {
-    if (window.localStorage.getItem("wideScreenTitle")) {
-      this.title = window.localStorage.getItem("wideScreenTitle");
-    }
     industrialScreenService.getSettings().then((res) => {
       if (res.status === 200) {
         this.config = res.data;
+        this.title = res.data.title;
         this.$nextTick(() => {
           this.handleResize();
           // window.addEventListener('resize', this.handleResize);
