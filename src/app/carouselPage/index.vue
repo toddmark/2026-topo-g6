@@ -51,8 +51,9 @@ export default {
         name: item.value.at(-1).split("~~")[0],
         url,
       };
+
+      // 系统管理 =》菜单管理 src\app\systemSetting\menu\index.js 生成 ~~
       if (item.type === "page") {
-        // src\app\systemSetting\menu\index.js 生成 ~~
         if (!tempItem.url) {
           tempItem.url = "dashboard/index.vue";
           tempItem.dashboardName = tempItem.name;

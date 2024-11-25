@@ -234,7 +234,7 @@ Vue.mixin({
       this.$store.dispatch("tagsView/clearGroup");
 
     },
-    $refreshPage(view) {
+    $refreshPage(view, options = null) {
       let to = this.$route;
       let root = this.$root;
       let appMain = this.findAppMain(root.$children);
@@ -243,6 +243,9 @@ Vue.mixin({
       this.$router.replace({
         path: '/redirect' + fullPath
       });
+      if (options) {
+        this.$store.state.tagsView.refreshPath = options;
+      }
     },
     $deleteStore(rt) {
       let vvs = this.$store.state.tagsView.visitedViews;

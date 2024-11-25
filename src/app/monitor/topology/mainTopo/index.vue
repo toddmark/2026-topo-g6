@@ -563,8 +563,7 @@ export default {
     //这是因为组件注册时将this作为注册方法的全局变量，存放在了注册工厂中，使this得不到释放
     //这些注册的组件一般都放在"../g6Assets/*" , 由this.initG6进行注册
 
-    // !注销带来其他问题
-    console.log('!!!!',);
+    // !注销带来其他问题，引起其他正在运行的拓扑节点渲染异常(历史偶发，问题可能不存在)
     registryTopoNode({}, true);
     registryTopoNodeCard({}, true);
     registryTopoCombo({}, true);

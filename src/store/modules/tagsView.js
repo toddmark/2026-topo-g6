@@ -9,6 +9,7 @@ const tagsView = {
     cachedViews: [],
     groupMap: {},
     visitedViewsGroup: [],
+    refreshPath: null,
   },
   mutations: {
     ADD_VISITED_VIEW: (state, view) => {
@@ -120,6 +121,20 @@ const tagsView = {
       // 更新分组折叠里的tagView
       const entriesViews = Object.entries(state.groupMap);
 
+      if (state.refreshPath) {
+        const { groupType, path, index } = state.refreshPath;
+        for (let pathKey in state.groupMap) {
+          // refreshPath 入参在 src\views\frame\components\TagsView\index.vue
+          if (pathKey === groupType) {
+            const newRefreshIndex = state.groupMap[pathKey].findIndex(item => item.path === path);
+            // 1. 先从新路由中挑出刷新的路由，踢出来
+            const refreshTag = state.groupMap[pathKey].splice(newRefreshIndex, 1);
+            // 2. 然后再加入原来的位置
+            state.groupMap[pathKey].splice(index, 0, refreshTag[0]);
+          }
+        }
+      }
+
       if (entriesViews.length > 0) {
         for (let [path, views] of entriesViews) {
           if (view.path.includes(path)) {
@@ -134,6 +149,8 @@ const tagsView = {
           }
         }
       }
+
+      state.refreshPath = null;
 
       const updatingView = state.visitedViews.find((visitedView) => {
         return visitedView.path === view.path;
@@ -180,8 +197,8 @@ const tagsView = {
     },
 
     CLEAR_GROUP: (state, payload) => {
-        state.groupMap = {};
-        state.visitedViewsGroup = [];
+      state.groupMap = {};
+      state.visitedViewsGroup = [];
     },
 
     REMOVE_GROUP_ROUTE: (state, payload) => {

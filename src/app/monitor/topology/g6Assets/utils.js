@@ -913,16 +913,8 @@ const formatEdgeColor = (edgeModel, options) => {
     lineDash: style.lineDash,
   }
 
-  if (workingState === "offline") {
-    result.stroke = "#f00";
-    result.lineDash = 1;
-  } else if (stpStatus && stpStatus !== "0") {
-    // 链路阻塞
-    result.stroke = "#a8a8a8";
-    result.lineDash = 1;
-  } else {
-    result.stroke = "#5dbc50"; // green
-  }
+
+  //!颜色优先级： 离线状态 > 一端离线 > 告警等级
 
   if (!alarmFilter) {
     alarmFilter = 1;
@@ -933,6 +925,17 @@ const formatEdgeColor = (edgeModel, options) => {
     && maxLevel >= alarmFilter
   ) {
     result.stroke = AlarmLevel[maxLevel]?.color;
+  }
+
+  if (stpStatus && stpStatus !== "0") {
+    // 环网链路阻塞，灰色
+    result.stroke = "#a8a8a8";
+    result.lineDash = 1;
+  } else if (workingState === "offline") {
+    result.stroke = "#EC3F3F"; //red
+    result.lineDash = 1;
+  } else {
+    result.stroke = "#5dbc50"; // green
   }
 
   return result;
@@ -1056,7 +1059,7 @@ const renderHull = (graph, nodesIds, combosId = []) => {
       })
     }
     lock = false
-    console.log('nodesIds',graph, nodesIds, combosId, lock, hull);
+    console.log('nodesIds', graph, nodesIds, combosId, lock, hull);
     // return;
     return graph.createHull({
       id: "storm-hull",

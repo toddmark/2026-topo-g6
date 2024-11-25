@@ -12,7 +12,7 @@
         <hite-form-item label="图元名称" iStyle="." v-if="!form.resourceId">
           <hite-input
             type="textarea"
-            :autosize="{ minRows: 1, maxRows: 4}"
+            :autosize="{ minRows: 1, maxRows: 4 }"
             :maxlength="50"
             @blur="updateNodeInfo"
             v-model="form.config.customLabel"
@@ -42,7 +42,7 @@
           <hite-form-item :label="nodeLabelOptions[0].label" iStyle=".">
             <hite-input
               type="textarea"
-              :autosize="{ minRows: 1, maxRows: 4}"
+              :autosize="{ minRows: 1, maxRows: 4 }"
               :maxlength="50"
               @blur="updateNodeInfo"
               v-model="form.config.customLabel"
@@ -94,7 +94,14 @@
             />
           </hite-form-item>
 
-          <hite-form-item :label="nodeLabelOptions[3].label" iStyle="." v-if="!__isMeta(form.resourceClass, 'database') && !__isMeta(form.resourceClass, 'middleware')">
+          <hite-form-item
+            :label="nodeLabelOptions[3].label"
+            iStyle="."
+            v-if="
+              !__isMeta(form.resourceClass, 'database') &&
+              !__isMeta(form.resourceClass, 'middleware')
+            "
+          >
             <hite-input
               :maxlength="50"
               @blur="updateNodeInfo"
@@ -429,6 +436,7 @@ const FormInit = {
     isVirtualNode: false, // 是否示意图元
     nodeLayer: 1,
     virtualNode: {},
+    lastVirtualNodeLabel: "",
     performance: {},
     tipInfo: [],
     tipInfoBtnEdit: true,
@@ -686,7 +694,7 @@ export default {
       getCategoryTree().then((res) => {
         if (res.data.length > 0) {
           let existedTreeId = [];
-          let currNodeData = null
+          let currNodeData = null;
           const { virtualNode } = this.form.config;
           const resortTree = (branch, parentId) => {
             branch.forEach((item, index) => {
@@ -699,10 +707,11 @@ export default {
               // 相等或者不是拓扑图，均不可选择
               item.disabled =
                 !isLeaf ||
-                `${this.currentNode.id}-${this.currentNode.isLeaf}` === item.treeId ||
+                `${this.currentNode.id}-${this.currentNode.isLeaf}` ===
+                  item.treeId ||
                 item.treeId === `${this.$attrs.currentTopoId}-false`;
-              if(item.id === virtualNode.id) {
-                currNodeData = item
+              if (item.id === virtualNode.id) {
+                currNodeData = item;
               }
             });
           };
@@ -724,7 +733,9 @@ export default {
           if (isDelete) {
             this.form.config.virtualNode.label = "已删除";
           } else {
-            this.form.config.virtualNode.label = currNodeData?.label || this.form.config.virtualNode.label
+            this.form.config.virtualNode.label =
+              currNodeData?.label || this.form.config.virtualNode.label;
+            this.lastVirtualNodeLabel = this.form.config.virtualNode.label;
           }
           this.virtualNodeTreeData = res.data;
         }
@@ -853,9 +864,10 @@ export default {
     },
 
     cancelVirtualNode() {
-      this.$refs.virtualNodeTree.setCheckedNodes([]);
-      this.virtualNodeDefaultCheckedKeys = [];
-      this.form.config.virtualNode = {};
+      // this.$refs.virtualNodeTree.setCheckedNodes([]);
+      // this.virtualNodeDefaultCheckedKeys = [];
+      // this.form.config.virtualNode = {};
+      this.form.config.virtualNode.label = this.lastVirtualNodeLabel;
       this.virtualNodeDialog = false;
     },
 

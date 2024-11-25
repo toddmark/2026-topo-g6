@@ -313,9 +313,6 @@
                           ref="indicatorItemTable"
                           :value="carouselTabs"
                           :config="carouselTabsConfig"
-                          @onManualSelectChange="selectChange"
-                          @onManualSelectAllChange="selectChange"
-                          @rank-change="rankChange"
                         >
                           <template v-slot:row="scope">
                             <hite-radio-group

@@ -497,6 +497,7 @@ export default {
         forceFallback: true,
         easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
         onEnd: ({newIndex, oldIndex}) => {
+
           if (newIndex == oldIndex) return
           // 下面的副作用是确定的，排序需要改变外面传进来的数组
           const currRow = this.tableData.splice(oldIndex, 1)[0]
@@ -614,7 +615,7 @@ export default {
       let res = 80;
       if (this.config.operation != null) {
         let operation = this.config.operation;
-        
+
         if (operation.width != null) {
           res = operation.width
         } else {

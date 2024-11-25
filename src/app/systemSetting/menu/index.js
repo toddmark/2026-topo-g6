@@ -325,7 +325,7 @@ export default {
         if (!this.form.parameters.tabs) {
           this.form.parameters.tabs = this.carouselTabs;
         } else {
-          this.carouselTabs = this.form.parameters.tabs;
+          this.carouselTabs = JSON.parse(JSON.stringify(this.form.parameters.tabs));
         }
 
         this.carouselOptions = JSON.parse(JSON.stringify(this.treeData));
@@ -668,12 +668,13 @@ export default {
       this.unsave = true;
     },
 
-    deleteTab(row,index) {
+    deleteTab(row, index) {
       this.carouselTabs.splice(index, 1);
     },
 
     rankChange() {
       console.log('???',);
+      // this.form.indicatorItem = selection.map(sel => sel.name)
     },
 
     selectChange() {
