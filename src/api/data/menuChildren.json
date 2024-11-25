@@ -858,5 +858,23 @@
       "url": "monitor/config/change/index.vue",
       "title": "配置变更信息"
     }
-  ]
+  ],
+  "oidTranslateLib": [{
+    "name": "oidTranslateLibAdd",
+    "path": "oidTranslateLibAdd",
+    "url": "operation/oidTranslateLib/oidTranslateLibAdd.vue",
+    "title": "新增OID翻译"
+  },
+  {
+    "name": "oidTranslateLibEdit",
+    "path": "oidTranslateLibEdit/:id",
+    "url": "operation/oidTranslateLib/oidTranslateLibEdit.vue",
+    "title": "编辑OID翻译"
+  },
+  {
+    "name": "oidTranslateLibView",
+    "path": "oidTranslateLibView/:id",
+    "url": "operation/oidTranslateLib/oidTranslateLibView.vue",
+    "title": "OID翻译详情"
+  }]
 }
