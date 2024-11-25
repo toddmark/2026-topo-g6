@@ -678,9 +678,8 @@ export default {
       // 画布渲染
       graph.render();
 
-      if (this.config.zoom || this.config.canvasX || this.config.canvasY) {
-        graph.zoom(this.config.zoom);
-        graph.translate(this.config.canvasX, this.config.canvasY);
+      if (this.config.zoom) {
+        graph.zoomTo(this.config.zoom);
       }
 
       this.renderBackgroundImg(this.config.backgroundSet);
