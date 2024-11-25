@@ -75,7 +75,7 @@ export default {
       carouselTabsConfig: {
         selectMode: false,
         dragRow: true,
-        rowKey: 'name',
+        rowKey: 'index',
         columns: [
           { name: "type", label: "页面类型", width: 150, widthFixed: true, type: 'template', sortable: false },
           { name: "title", label: "页面标题", width: 200, type: 'template', sortable: false },
