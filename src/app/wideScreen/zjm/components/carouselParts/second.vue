@@ -3,7 +3,7 @@
     <!-- -->
     <div class="scale-layer" ref="scaleLayer">
       <div class="header">
-        <h1 class="title">张家峁工业智能网管运营大屏</h1>
+        <h1 class="title">{{ title }}</h1>
         <div class="header-bg">
           <hite-lottie :options="headerBgLottieOptions" />
         </div>
@@ -110,12 +110,16 @@ export default {
       config: null,
       scale: 1,
       centerData: null,
+      title: "工业大屏",
     };
   },
 
   computed: {},
 
   mounted() {
+    if (window.localStorage.getItem("wideScreenTitle")) {
+      this.title = window.localStorage.getItem("wideScreenTitle");
+    }
     industrialScreenService.getSettings().then((res) => {
       if (res.status === 200) {
         this.config = res.data;
