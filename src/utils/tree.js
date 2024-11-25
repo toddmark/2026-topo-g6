@@ -170,16 +170,24 @@ export const flatTree = ({ tree }) => {
   return res;
 };
 
-export const filterTree = ({ root, condition = () => true, rootLevel = 1 }) => {
+export const filterTree = ({
+  root,
+  condition = () => true,
+  rootLevel = 1,
+  emptyChildrenOnCopy = true,
+}) => {
   if (!root) return null;
 
   const rootIsArray = Array.isArray(root);
   const arrayRoot = rootIsArray ? root : [root];
   const copy = ({ node = {} } = {}) => {
-    return {
-      ...node,
-      children: [],
-    };
+    const copiedNode = { ...node };
+
+    if (emptyChildrenOnCopy) {
+      copiedNode.children = [];
+    }
+
+    return copiedNode;
   };
 
   const stack = []; // 使用一个栈来辅助迭代

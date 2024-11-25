@@ -1,7 +1,7 @@
 import newDeviceDervice from "@/api/monitor/newDeviceDervice.js";
 import { getCategoryTree } from "@/api/topology";
 import { getArray } from "@/utils/index";
-import { levelOrderTraversal } from "@/utils/tree";
+import { filterTree } from "@/utils/tree";
 import { composeValue } from "./index";
 
 export const queryCategoryTree = async () => {
@@ -13,18 +13,21 @@ export const queryCategoryTree = async () => {
     if (res.status === 200) {
       result.success = true;
 
-      const tree = getArray(res.data);
+      const tree = filterTree({
+        root: getArray(res.data),
+        emptyChildrenOnCopy: false,
+        condition: ({ node }) => {
+          const ifTargetNode = node.name !== "subnet";
 
-      levelOrderTraversal({
-        root: tree,
-        cb: ({ node }) => {
-          const children = getArray(node.children);
-
-          if (children.length === 0) {
-            delete node.children;
+          if (ifTargetNode) {
+            const children = getArray(node.children);
+            if (children.length === 0) {
+              delete node.children;
+            }
+            node.value = composeValue(node);
           }
 
-          node.value = composeValue(node);
+          return ifTargetNode;
         },
       });
 
