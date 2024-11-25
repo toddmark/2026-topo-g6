@@ -620,6 +620,8 @@ export default {
           this.alarmTimeLineConfig.filters.push(this.__newFilter({column: 'alarmStatus', comparison: 'EQ', params: 'ALARM', condition: 'AND'}))
           this.onlyAlarmOrHistory = 'ALARM'
         } else {
+          this.onlyAlarmOrHistory = null;
+
           if(this.$route.params.resourceId != null && this.$route.params.resourceId != -1) {
             this.config.resourceId = this.$route.params.resourceId;
           }
