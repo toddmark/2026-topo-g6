@@ -1,8 +1,13 @@
 <template>
   <div class="mib-select-container">
-    <hite-input :value="value" @input="inputChange">
-      <div class="append-icon" slot="append">
-        <i class="iconfont" style="font-size: 16px; color: #39ADFF;" @click="openMibDialog">&#xe693;</i>
+    <hite-input :value="oidLabel" @input="inputChange">
+      <div class="append-input" slot="append">
+        <div class="button-item" @click="openMibDialog">
+          <hite-button class="button-item-btn" icon="&#xe693;"></hite-button>
+        </div>
+        <div class="button-item" @click="convertShowType">
+          <hite-button class="button-item-btn" :icon="showConvertValue? '&#xe6dc;': '&#xe6db;'" :disabled="convertDisabled"></hite-button>
+        </div>
       </div>
     </hite-input>
     <hite-dialog class="common-dialog" :visible.sync="mibDialogVisible" title="类型" width="500px" top="9vh" @close="closeMibDialog">
@@ -20,6 +25,7 @@
 </template>
 <script>
 import MibTree from "@/app/components/oid/tree/index.vue"
+import mibOidService from '@/api/monitor/mibOidService.js';
 
 export default {
   components: {
@@ -36,7 +42,10 @@ export default {
     return {
       mibDialogVisible: false,
       clickItem: null,
-      selectedItem: null
+      selectedItem: null,
+      showConvertValue: false,
+      convertDisabled: false,
+      oidLabel: this.value
     }
   },
 
@@ -69,6 +78,23 @@ export default {
     },
     mibClick(data, node) {
       this.clickItem = data
+    },
+    convertShowType() {
+      this.showConvertValue = !this.showConvertValue
+      if(this.showConvertValue) { // 显示oid名称
+        this.convertDisabled = true
+        mibOidService.getOidTransferByOid(this.value).then(res => {
+          if (res.status == 200) {
+            this.oidLabel = res.data.mibNodeLabel != null && res.data.mibNodeLabel !== ''? res.data.mibNodeLabel: res.data.mibNodeName
+          } else {
+            this.$errorTip(res.message)
+          }
+        }).finally(() => {
+          this.convertDisabled = false
+        })
+      } else { // 显示oid
+        this.oidLabel = this.value
+      }
     }
   }
 }
@@ -84,6 +110,28 @@ export default {
 ::v-deep {
   .el-input .el-input-group__append {
     background: transparent;
+    text-align: center;
+    padding: 0;
+  }
+  .append-input {
+    display: flex;
+    align-items: center;
+    user-select: none;
+    .button-item {
+      height: 100%;
+      cursor: pointer;
+      padding: 0 10px;
+      &:first-of-type {
+        border-right: 1px solid var(--input__inner-disabled-border);
+      }
+      >.el-button {
+        margin: 0;
+      }
+      .button-item-btn {
+        color: #39ADFF;
+        position: relative;
+      }
+    }
   }
 }
 </style>
