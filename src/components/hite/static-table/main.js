@@ -588,7 +588,9 @@ export default {
       // if (row[this.rowKey] === this.currentIndex) { // currentIndex变化会引起列表重新渲染，引起卡顿
       //   rowClass += ' hover-row-new';
       // }
-
+      if(this.config.dragRow) {
+        rowClass += ' rowClassNameNoSelect'
+      }
       if (typeof this.config.rowClassName === "function") {
         const configRowClass = this.config.rowClassName({ row, rowIndex });
         if (typeof configRowClass === "string") {
