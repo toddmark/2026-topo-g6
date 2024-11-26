@@ -344,7 +344,8 @@ export default {
         sort: { column: 'alarmTime', order: 'desc'},
       },
       delayAlarmPage: [],
-      hasDelayAlarm: false
+      hasDelayAlarm: false,
+      selectAlarmCount: 0,
     }
 
   },
@@ -360,13 +361,16 @@ export default {
     },
   },
   created() {
-    this.config.alarmStatus = null
-    this.initAlarmCount();
-    this.detectDelayAlarm()
   },
   mounted() {
-    this.$nextTick(() => {
-      this.$refs.tree.setCurrentKey(this.currTreeId);
+    this.config.alarmStatus = null
+    this.initAlarmCount().then(() => {
+      this.detectDelayAlarm()
+      this.$nextTick(() => {
+        this.$refs.tree.setCurrentKey(this.currTreeId);
+        const node = this.$refs.tree.getNode(this.currTreeId)
+        this.selectAlarmCount = node.data.count
+      })
     })
   },
   methods: {
@@ -431,6 +435,7 @@ export default {
       );
     },
     nodeClick(data, node) {
+      this.selectAlarmCount = data.count
       this.currTreeId = data.id
       this.config.filters = []
       if (this.currTreeId < 0) {
@@ -756,6 +761,29 @@ export default {
         } else {
           this.$errorTip(res.message)
         }
+      })
+    },
+    allRecover() {
+      this.$hiteConfirm('确认全部恢复吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        alarmService.recoverAllAlarm(this.currTreeType).then(res => {
+          if(res.status === 200) {
+            this.$message({
+              message: '操作成功',
+              type: 'success',
+            });
+          } else {
+            this.$errorTip(res.message);
+          }
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })        
+        })
       })
     }
   },

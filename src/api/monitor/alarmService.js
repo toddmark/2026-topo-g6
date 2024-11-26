@@ -93,6 +93,13 @@ const queryAlarmDealyList = (params) => {
   })
 }
 
+const recoverAllAlarm = (alarmType) => {
+  return monitorRequest({
+    url: '/api/v1/alarm/recoverAll/' + alarmType,
+    method: 'post',
+  })
+}
+
 const downloadTrapAlarmFile = (fileName) => {
   return new Promise((resovle, reject) => {
     let href = server.getServer().monitor + '/api/v1/alarm/download/trapAlarm/' + fileName
@@ -224,4 +231,5 @@ export default {
   getTopologyAlarm,
   stormSaveTopology,
   getTopologyData,
+  recoverAllAlarm,
 }
