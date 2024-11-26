@@ -207,11 +207,11 @@ export default {
                   const findNodeData = data.elements.find(ele => ele.resourceId == item.resourceId)
                   if(findNodeData) { // 如果这个lldp节点，在拓扑中也有，则不渲染这个lldp节点，以拓扑中的节点为准
                     // const toNodeId = findNodeData.id
-                    // const edge = {...item, type: 'lldp-line', fromResourceId: key, toResourceId: item.resourceId, 
-                    //   isLLDPEdge: true,  
+                    // const edge = {...item, type: 'lldp-line', fromResourceId: key, toResourceId: item.resourceId,
+                    //   isLLDPEdge: true,
                     //   fromId: fromNodeId,
-                    //   toId: toNodeId, 
-                    //   id: getLldpEdgeId(fromNodeId, toNodeId, item.ifIndex, item.chassisId), 
+                    //   toId: toNodeId,
+                    //   id: getLldpEdgeId(fromNodeId, toNodeId, item.ifIndex, item.chassisId),
                     //   config: {
                     //     nodeType: "lldp-line",
                     //     linkLabelType: this.topoConfig.linkLabelType
@@ -245,11 +245,11 @@ export default {
                       nodeList[toNodeId].datas.push(item)
                     }
                     if(!fromNodeEdgePort.includes(item.ifIndex)) {
-                      const edge = {...item, type: 'lldp-line', fromResourceId: key, toResourceId: item.resourceId, 
-                        isLLDPEdge: true,  
+                      const edge = {...item, type: 'lldp-line', fromResourceId: key, toResourceId: item.resourceId,
+                        isLLDPEdge: true,
                         fromId: fromNodeId,
-                        toId: toNodeId, 
-                        id: getLldpEdgeId(fromNodeId, toNodeId, item.ifIndex, item.chassisId), 
+                        toId: toNodeId,
+                        id: getLldpEdgeId(fromNodeId, toNodeId, item.ifIndex, item.chassisId),
                         config: {
                           nodeType: "lldp-line",
                           linkLabelType: this.topoConfig.linkLabelType
@@ -837,7 +837,7 @@ export default {
         correctDOM.style.removeProperty("background-image");
         this.$refs.mountNode.removeAttribute("style");
       }
-  
+
     },
     exportLLDPView() {
       this.topoToolLoading = true
@@ -991,7 +991,7 @@ export default {
       if (!container || !width || !height) return;
       this.graph.changeSize(width, height);
       this.graph.positionsAnimate();
-    }, 300) 
+    }, 300)
   },
 };
 </script>
@@ -1037,7 +1037,7 @@ export default {
     left: 0;
     top: 0;
   }
-  
+
 }
 </style>
 <style lang="scss">

@@ -134,7 +134,23 @@ export const getTableConfig = (params = {}) => {
           icon: "&#xe6b3",
           act: vm.handleLocationClick,
           validate: (row, index) => {
-            return !vm.__isEmptyStrOrNull(row.resourceId);
+            const {
+              ip,
+              linkIp,
+              linkPort,
+              linkPortIndex,
+              metaClass,
+              resourceId,
+            } = row;
+            const all = [
+              ip,
+              linkIp,
+              linkPort,
+              linkPortIndex,
+              metaClass,
+              resourceId,
+            ];
+            return all.every((val) => !vm.__isEmptyStrOrNull(val));
           },
         },
       ],

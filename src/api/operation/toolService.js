@@ -27,6 +27,18 @@ const checkConnection = ({ params, data }) => {
   });
 };
 
+// 连通测试
+const checkConnectionByIp = (args = {}) => {
+  const { params } = args;
+
+  return monitorRequest({
+    url: `/api/v1/tool/checkConnectionByIp`,
+    method: "post",
+    params,
+    timeout: 0,
+  });
+};
+
 const testConnection = (resourceId, credentialId) => {
   return monitorRequest({
     url: `/api/v1/tool/checkConnection/${resourceId}/${credentialId}`,
@@ -95,6 +107,7 @@ export default {
   getTools,
   executeTool,
   checkConnection,
+  checkConnectionByIp,
   testConnection,
   updateConfig,
   getConfig,

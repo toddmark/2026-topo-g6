@@ -28,15 +28,15 @@ export default {
         issueCount: 0,
       },
       typeIcon: {
-        signal: "&#xe6b4;", // 信号丢失 
-        block: "&#xe6bd;", //  画面遮挡 
-        brightness: "&#xe6bb;", //  亮度异常 
+        signal: "&#xe6b4;", // 信号丢失
+        block: "&#xe6bd;", //  画面遮挡
+        brightness: "&#xe6bb;", //  亮度异常
         snowNoise: "&#xe6b6;", //  雪花噪点
-        sharpness: "&#xe6b8;", //  图像模糊 
-        jitter: "&#xe6ba;", //  画面抖动 
-        cameraMove: "&#xe6b5;", //  位移偏差 
-        viewFreeze: "&#xe6bc;", //  画面冻结 
-        lineNoise: "&#xe6b9;", //  条纹噪声 
+        sharpness: "&#xe6b8;", //  图像模糊
+        jitter: "&#xe6ba;", //  画面抖动
+        cameraMove: "&#xe6b5;", //  位移偏差
+        viewFreeze: "&#xe6bc;", //  画面冻结
+        lineNoise: "&#xe6b9;", //  条纹噪声
         color: "&#xe6b7;", //  色度异常
         unknown: "&#xe6ce;", // 未检测
       },
@@ -44,7 +44,7 @@ export default {
     };
   },
   watch: {
-    "report.ruleName": {
+    "report.label": {
       handler: debounce(function (val) {
         const { path } = this.$route;
         this.$updateVisitedView({
@@ -230,8 +230,8 @@ export default {
         this.$store.getters.dictionaryInfo.video_inspect_strategy.options;
       if(this.report.result && this.report.result.resultList) {
         categories = categories.filter(cate => this.report.result.resultList.findIndex(r => r.inspectStrategy === cate.value) >= 0 )
-      }  
-        
+      }
+
       this.reportComputed.issueCount = 0;
       let chartValues = categories.map((category) => {
         //报告中无此category，则视为满分

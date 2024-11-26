@@ -3,7 +3,7 @@
     <!-- -->
     <div class="scale-layer" ref="scaleLayer">
       <div class="header">
-        <h1 class="title">张家峁工业智能网管运营大屏</h1>
+        <h1 class="title">{{ title }}</h1>
         <div class="header-bg">
           <hite-lottie :options="headerBgLottieOptions" />
         </div>
@@ -84,6 +84,7 @@ import IndustrialScreenHealth from "@/app/home/industrialScreen/health/index.vue
 import IndustrialScreenAlarm from "@/app/home/industrialScreen/alarm/index.vue";
 import OverviewEarth from "../overviewEarth/index.vue";
 
+
 export default {
   name: "zjmWideScreenSecond",
   components: {
@@ -110,6 +111,7 @@ export default {
       config: null,
       scale: 1,
       centerData: null,
+      title: "工业大屏",
     };
   },
 
@@ -119,6 +121,7 @@ export default {
     industrialScreenService.getSettings().then((res) => {
       if (res.status === 200) {
         this.config = res.data;
+        this.title = res.data.title;
         this.$nextTick(() => {
           this.handleResize();
           // window.addEventListener('resize', this.handleResize);

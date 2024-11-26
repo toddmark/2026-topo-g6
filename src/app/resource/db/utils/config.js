@@ -39,7 +39,7 @@ export const getImportDialogConfig = () => {
           label: "业务分类",
           width: 100,
         },
-        { name: "host", label: "承载主机", width: 100 },
+        { name: "hostIp", label: "承载主机IP", width: 100 },
       ],
     },
     list: [],
@@ -84,8 +84,8 @@ export const label2KeyForImport = {
   ["业务分类"]: {
     key: "bizBusiness",
   },
-  ["承载主机"]: {
-    key: "host",
+  ["承载主机IP"]: {
+    key: "hostIp",
   },
 };
 
