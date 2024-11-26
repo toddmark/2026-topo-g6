@@ -420,36 +420,86 @@
         
         this.variableList = []
         if (this.form.alarmValue && this.form.alarmValue.variable != null) {
-          this.getTrapRecognize().then(recogs => {
+          const oids = Object.keys(this.form.alarmValue.variable)
+          this.$getTrapRecognize(oids).then(recogs => {
             for (let [k, v] of Object.entries(this.form.alarmValue.variable)) {
-              const findOid = recogs.find(reco => k.startsWith(reco.oid + ".") || k === reco.oid)
-              if(findOid && findOid.eventProperty === "ifIndex") { // 端口索引需要显示描述
-                resourceService.getResourceById(this.form.resourceId, "ports").then(res => {
-                  if (res.status == 200) {
-                    if(res.data.ports && res.data.ports.length > 0) {
-                      const portInfo = res.data.ports.find(port => port.index == v)
-                      if(portInfo && portInfo.name != null && portInfo.name !== '') {
-                        v += "(" + portInfo.name + ")"
+              let showValue = v
+              const findOid = recogs[k]
+              if(findOid && findOid.enumType === 5) { // 值类型是端口，需要显示描述
+                if(this.form.resourceId != null) {
+                  resourceService.getResourceById(this.form.resourceId, "ports").then(res => {
+                    if (res.status == 200) {
+                      if(res.data.ports && res.data.ports.length > 0) {
+                        const portInfo = res.data.ports.find(port => port.index == v)
+                        if(portInfo && portInfo.name != null && portInfo.name !== '') {
+                          showValue += "(" + portInfo.name + ")"
+                        }
                       }
                     }
+                    this.variableList.push({
+                      key: k,
+                      value: showValue,
+                      label: findOid.mibNodeLabel != null && findOid.mibNodeLabel !== ''? findOid.mibNodeLabel: findOid.mibNodeName,
+                      originValue: v
+                    })
+                  })
+                } else {
+                  this.variableList.push({
+                    key: k,
+                    value: showValue,
+                    label: findOid.mibNodeLabel != null && findOid.mibNodeLabel !== ''? findOid.mibNodeLabel: findOid.mibNodeName,
+                    originValue: v
+                  })
+                }
+              } else if(findOid && findOid.enumType === 4) { // 值类型是OID，则根据值还需要在查询一边oid详情
+                this.$getTrapRecognize([v]).then(recog => {
+                  const oidDetail = recog[v]
+                  if(oidDetail) {
+                    showValue += "(" + (oidDetail.mibNodeLabel != null && oidDetail.mibNodeLabel !== ''? oidDetail.mibNodeLabel: oidDetail.mibNodeName) + ")"
                   }
                   this.variableList.push({
                     key: k,
-                    value: v,
-                    label: findOid? findOid.label: ''
+                    value: showValue,
+                    label: findOid.mibNodeLabel != null && findOid.mibNodeLabel !== ''? findOid.mibNodeLabel: findOid.mibNodeName,
+                    originValue: v
                   })
                 })
-              } else {
-                if(findOid && findOid.valueEnum) {
-                  const dictInfo = findOid.valueEnum.find(option => option.value == v)
-                  if(dictInfo) {
-                    v += "(" +dictInfo.label + ")"
+              } else if(findOid && findOid.enumType === 2) { // 值类型是自定义字典，需要用翻译库oid的字典项翻译值
+                if(findOid && findOid.enumList) {
+                  const enumInfo = JSON.parse(findOid.enumList).find(option => option.value == v)
+                  if(enumInfo) {
+                    showValue += "(" +enumInfo.name + ")"
                   }
                 }
                 this.variableList.push({
                   key: k,
-                  value: v,
-                  label: findOid? findOid.label: ''
+                  value: showValue,
+                  label: findOid.mibNodeLabel != null && findOid.mibNodeLabel !== ''? findOid.mibNodeLabel: findOid.mibNodeName,
+                  originValue: v
+                })
+              } else if(findOid && findOid.enumType === 1) { // 值类型是系统字典，需要用系统字典项翻译值
+                if(findOid && findOid.sysEnum) {
+                  const dictInfo = this.$store.getters.dictionaryInfo[findOid.sysEnum].find(option => option.value == v)
+                  if(dictInfo) {
+                    showValue += "(" +dictInfo.label + ")"
+                  }
+                }
+                this.variableList.push({
+                  key: k,
+                  value: showValue,
+                  label: findOid? findOid.label: '',
+                  originValue: v
+                })
+              } else { // 其它类型不翻译
+                let label = ''
+                if(findOid) {
+                  label = findOid.mibNodeLabel != null && findOid.mibNodeLabel !== ''? findOid.mibNodeLabel: findOid.mibNodeName
+                }
+                this.variableList.push({
+                  key: k,
+                  value: showValue,
+                  label: label,
+                  originValue: v
                 })
               }
             }
