@@ -1,6 +1,6 @@
 <template>
   <div class="mib-select-container">
-    <hite-input :value="oidLabel" @input="inputChange">
+    <hite-input :value="showConvertValue? oidLabel: value" @input="inputChange" :readonly="showConvertValue? true: false">
       <div class="append-input" slot="append">
         <div class="button-item" @click="openMibDialog">
           <hite-button class="button-item-btn" icon="&#xe693;"></hite-button>
@@ -45,7 +45,7 @@ export default {
       selectedItem: null,
       showConvertValue: false,
       convertDisabled: false,
-      oidLabel: this.value
+      oidLabel: ''
     }
   },
 
@@ -106,8 +106,8 @@ export default {
         }).finally(() => {
           this.convertDisabled = false
         })
-      } else { // 显示oid
-        this.oidLabel = this.value
+      } else {
+        this.oidLabel = ''
       }
     }
   }
