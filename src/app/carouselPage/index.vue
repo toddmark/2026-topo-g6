@@ -42,6 +42,7 @@ export default {
   data() {
     let slider = [];
     const tabs = this.props.tabs;
+    console.log('this.props',this.props);
     tabs.forEach((item) => {
       let url = item.value.at(-1).split("~~").at(-1);
       let tempItem = {

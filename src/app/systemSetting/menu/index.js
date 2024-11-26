@@ -88,6 +88,10 @@ export default {
               label: "删除",
               icon: "delete",
               act: this.deleteTab,
+              hide: true,
+              validate: (row, index) => {
+                return index !== 0;
+              },
             },
           ]
         },

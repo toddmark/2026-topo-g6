@@ -105,9 +105,17 @@
       <!-- 对齐方式 -->
       <el-tooltip key="alignType" content="布局方式" placement="bottom">
         <span class="tools-item">
-          <el-popover placement="bottom-start" trigger="click" @show="checkNodeSelected">
+          <el-popover
+            placement="bottom-start"
+            trigger="click"
+            @show="checkNodeSelected"
+          >
             <div class="topo-tools-align-type-style float-left">
-              <p @click="changeAlignType(item)" v-for="item in alignOptions" :key="item.value">
+              <p
+                @click="changeAlignType(item)"
+                v-for="item in alignOptions"
+                :key="item.value"
+              >
                 <span class="icon">
                   <hite-svg-theme :icon="item.icon || '#icon-yingyan'" />
                 </span>
@@ -117,7 +125,18 @@
             <hite-svg-theme slot="reference" :icon="'#icon-duiqifangshi1'" />
 
             <div class="topo-tools-align-type-style float-left">
-              <p @click="changeLayoutType(item)" v-for="item in layoutOptions" :key="item.value" :class="['layout-item', {'layout-item-disabled': item.value === 'dagre' && disabledDagreLayout }]">
+              <p
+                @click="changeLayoutType(item)"
+                v-for="item in layoutOptions"
+                :key="item.value"
+                :class="[
+                  'layout-item',
+                  {
+                    'layout-item-disabled':
+                      item.value === 'dagre' && disabledDagreLayout,
+                  },
+                ]"
+              >
                 <span class="icon">
                   <hite-svg-theme :icon="item.icon || '#icon-yingyan'" />
                 </span>
@@ -579,7 +598,12 @@
       </el-tooltip>
 
       <!-- LLDP -->
-      <el-tooltip key="lldpView" content="LLDP视图" placement="bottom" v-if="!isEdit">
+      <el-tooltip
+        key="lldpView"
+        content="LLDP视图"
+        placement="bottom"
+        v-if="!isEdit"
+      >
         <span class="tools-item" @click="clickToolItem('lldpView')">
           <hite-svg-theme :icon="'#icon-LLDPshitu'" />
         </span>
@@ -743,16 +767,12 @@
         <div slot="append" class="search-append">
           <div class="button-item" @click="clickToolItem('search')">
             <el-tooltip content="查询" placement="bottom">
-              <hite-button
-                icon="el-icon-search"
-              ></hite-button>
+              <hite-button icon="el-icon-search"></hite-button>
             </el-tooltip>
           </div>
           <div class="button-item" @click="clickToolItem('ip-location')">
             <el-tooltip content="IP定位" placement="bottom">
-              <hite-button
-                icon="&#xe6b3;"
-              ></hite-button>
+              <hite-button icon="&#xe6b3;"></hite-button>
             </el-tooltip>
           </div>
         </div>
@@ -848,7 +868,7 @@ export default {
       addResource: null,
       showAlarmSliderTip: true,
       helpVisible: false,
-      disabledDagreLayout: false
+      disabledDagreLayout: false,
     };
   },
 
@@ -889,12 +909,12 @@ export default {
       this.clickToolItem("labelColor");
     },
     changeLayoutType(item) {
-      if(item.value === 'dagre' && this.disabledDagreLayout) {
-        return
+      if (item.value === "dagre" && this.disabledDagreLayout) {
+        return;
       }
       this.layoutType = item.value;
       this.clickToolItem("layoutType");
-      this.disabledDagreLayout = false
+      this.disabledDagreLayout = false;
     },
     changeAlignType(item) {
       this.alignType = item.value;
@@ -950,33 +970,34 @@ export default {
     },
 
     renderGroupTitle(result) {
-      if(!result || result.length === 0) {
-        return
+      if (!result || result.length === 0) {
+        return;
       }
       const topoSuggestionDom = document.getElementsByClassName(
         "topo-search-suggestion "
       )[0];
       if (topoSuggestionDom) {
-        const cates = new Set(result.map(res => res.category))
-        const ul = document.getElementsByClassName("el-autocomplete-suggestion__list")[0]
-        const lis = ul.querySelectorAll('li')
-        if(lis && lis.length > 0) {
-          lis.forEach(li => {
+        const cates = new Set(result.map((res) => res.category));
+        const ul = document.getElementsByClassName(
+          "el-autocomplete-suggestion__list"
+        )[0];
+        const lis = ul.querySelectorAll("li");
+        if (lis && lis.length > 0) {
+          lis.forEach((li) => {
             nodeLabelOptions.forEach((item) => {
               li.classList.remove(`type-${item.value}`);
             });
-          })
+          });
         }
 
-        cates.forEach(cate => {
-          const span = ul.querySelector('li > span.' + cate)
-          if(span) {
-            const parentNode = span.parentNode
+        cates.forEach((cate) => {
+          const span = ul.querySelector("li > span." + cate);
+          if (span) {
+            const parentNode = span.parentNode;
             parentNode.classList.add(`type-${cate}`);
           }
-        })
+        });
       }
-
     },
 
     createFilter(queryString) {
@@ -1168,10 +1189,10 @@ export default {
       const { nodes, edges, combos } = this.graph.save();
 
       let nodesOptions = [
-        { label: "图元名称", name: 'labelName', options: [] },
-        { label: "资源名称", name: 'resourceName', options: [] },
-        { label: "管理IP", name: 'manageIP', options: [] },
-        { label: "MAC地址", name: 'MACaddress', options: [] },
+        { label: "图元名称", name: "labelName", options: [] },
+        { label: "资源名称", name: "resourceName", options: [] },
+        { label: "管理IP", name: "manageIP", options: [] },
+        { label: "MAC地址", name: "MACaddress", options: [] },
       ];
 
       nodes.map((item) => {
@@ -1358,11 +1379,18 @@ export default {
 
     getOptionClass(type) {
       // src\app\monitor\topology\constant.js
+      // 示意图元特殊处理
+      if (type.includes("vrno")) {
+        return nodeLabelOptions[0].value;
+      }
+
       const result = nodeLabelOptions.filter((item) => {
-        if (type.includes(item.value.substring(0, 4))) {
+        let prefixType = item.value.substring(0, 4);
+        if (type.includes(prefixType)) {
           return true;
         }
       });
+      console.log(result);
       if (result.length === 0) {
         return;
       }
@@ -1373,13 +1401,13 @@ export default {
       this.clickToolItem("addResource", val);
     },
     checkNodeSelected() {
-      const selectedNodes = this.graph.findAllByState('node', 'selected')
-      if(selectedNodes && selectedNodes.length > 1) {
-        this.disabledDagreLayout = true
+      const selectedNodes = this.graph.findAllByState("node", "selected");
+      if (selectedNodes && selectedNodes.length > 1) {
+        this.disabledDagreLayout = true;
       } else {
-        this.disabledDagreLayout = false
+        this.disabledDagreLayout = false;
       }
-    }
+    },
   },
 };
 </script>
@@ -1473,14 +1501,13 @@ export default {
             &:first-of-type {
               border-right: 1px solid var(--input__inner-disabled-border);
             }
-            >.el-button {
+            > .el-button {
               margin: 0;
             }
           }
         }
       }
     }
-
   }
 
   .panel-left-enter-active,
