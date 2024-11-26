@@ -21,7 +21,7 @@ export default {
           if (valueItem.value == null || valueItem.value === '') {
             callback(new Error('有值未填写！'));
             break;
-          } else if (valueItem.label == null || valueItem.label === '') {
+          } else if (valueItem.name == null || valueItem.name === '') {
             callback(new Error('有翻译未填写！'));
             break;
           }
@@ -59,9 +59,9 @@ export default {
         mibNodeName: [
           {required: true, message: '名称不能为空', trigger: 'blur'}
         ],
-        mibNodeLabel: [
-          {required: true, message: '别名不能为空', trigger: 'blur'}
-        ],
+        // mibNodeLabel: [
+        //   {required: true, message: '别名不能为空', trigger: 'blur'}
+        // ],
         oid: [
           {required: true, message: 'OID不能为空', trigger: 'blur'}
         ],
@@ -76,7 +76,7 @@ export default {
         selectMode: false,
         columns: [
           {name: "value", label: "值", width: 100, type: 'input', isRequired: true, sortable: false},
-          {name: "label", label: "翻译", width: 100, type: 'input', isRequired: true, sortable: false},
+          {name: "name", label: "翻译", width: 100, type: 'input', isRequired: true, sortable: false},
         ],
         operation: {
           actions: [{name: "delete", label: "删除", icon: "delete", act: this.delOption}]
@@ -113,7 +113,6 @@ export default {
     }
   },
   created() {
-    this.form.resourceClass = this.$route.params.selectClass
   },
   mounted() {
     this.initialData = JSON.stringify(this.form)
@@ -151,16 +150,18 @@ export default {
     save() {
       this.$refs.form.validate((valid) => {
         if (valid) {
-          if (this.form.mibNodeLabel == '') {
-            this.form.mibNodeLabel = this.form.mibNodeName
+          // if (this.form.mibNodeLabel == '') {
+          //   this.form.mibNodeLabel = this.form.mibNodeName
+          // }
+          const params = JSON.parse(JSON.stringify(this.form))
+          if(this.form.enumList) {
+            // const mapList = this.form.enumList.map(item => ({
+            //   [item.value]: item.label
+            // }))
+            // this.form.enumList = JSON.stringify(mapList)
+            params.enumList = JSON.stringify(this.form.enumList)
           }
-          if(this.form.enumList && this.form.enumList.length > 0) {
-            const mapList = this.form.enumList.map(item => ({
-              [item.value]: item.label
-            }))
-            this.form.enumList = JSON.stringify(mapList)
-          }
-          mibOidService.saveOidTransfer(this.form).then(res => {
+          mibOidService.saveOidTransfer(params).then(res => {
             if (res.status === 200) {
               this.$message({
                 message: "保存成功",
@@ -185,7 +186,7 @@ export default {
     createItems() {
       this.form.enumList.push({
         value: '',
-        label: ''
+        name: ''
       })
     },
     delOption(row, index) {

@@ -22,7 +22,7 @@ export default {
           if (valueItem.value == null || valueItem.value === '') {
             callback(new Error('有值未填写！'));
             break;
-          } else if (valueItem.label == null || valueItem.label === '') {
+          } else if (valueItem.name == null || valueItem.name === '') {
             callback(new Error('有翻译未填写！'));
             break;
           }
@@ -61,9 +61,9 @@ export default {
         mibNodeName: [
           {required: true, message: '名称不能为空', trigger: 'blur'}
         ],
-        mibNodeLabel: [
-          {required: true, message: '别名不能为空', trigger: 'blur'}
-        ],
+        // mibNodeLabel: [
+        //   {required: true, message: '别名不能为空', trigger: 'blur'}
+        // ],
         oid: [
           {required: true, message: 'OID不能为空', trigger: 'blur'}
         ],
@@ -78,7 +78,7 @@ export default {
         selectMode: false,
         columns: [
           {name: "value", label: "值", width: 100, type: 'input', isRequired: true, sortable: false},
-          {name: "label", label: "翻译", width: 100, type: 'input', isRequired: true, sortable: false},
+          {name: "name", label: "翻译", width: 100, type: 'input', isRequired: true, sortable: false},
         ],
         operation: {
           actions: [{name: "delete", label: "删除", icon: "delete", act: this.delOption}]
@@ -115,7 +115,7 @@ export default {
     }
   },
   watch: {
-    "form.mibNodeLabel": {
+    "form.mibNodeName": {
       handler: debounce(function (val) {
         const { path } = this.$route;
         this.$updateVisitedView({
@@ -142,14 +142,15 @@ export default {
             this.form = res.data
             this.enumChange(this.form.sysEnum)
             if(this.form.enumList != null && this.form.enumList !== '') {
-              const mapList = JSON.parse(this.form.enumList)
-              this.form.enumList = mapList.map(item => {
-                const entry = Object.entries(item)[0]
-                return  {
-                  value: entry[0],
-                  label: entry[1]
-                }
-              })
+              // const mapList = JSON.parse(this.form.enumList)
+              // this.form.enumList = mapList.map(item => {
+              //   const entry = Object.entries(item)[0]
+              //   return  {
+              //     value: entry[0],
+              //     label: entry[1]
+              //   }
+              // })
+              this.form.enumList = JSON.parse(this.form.enumList)
             }
             resolve()
           } else {
@@ -195,16 +196,18 @@ export default {
     save() {
       this.$refs.form.validate((valid) => {
         if (valid) {
-          if (this.form.mibNodeLabel == '') {
-            this.form.mibNodeLabel = this.form.mibNodeName
+          // if (this.form.mibNodeLabel == '') {
+          //   this.form.mibNodeLabel = this.form.mibNodeName
+          // }
+          const params = JSON.parse(JSON.stringify(this.form))
+          if(this.form.enumList) {
+            // const mapList = this.form.enumList.map(item => ({
+            //   [item.value]: item.label
+            // }))
+            // this.form.enumList = JSON.stringify(mapList)
+            params.enumList = JSON.stringify(this.form.enumList)
           }
-          if(this.form.enumList && this.form.enumList.length > 0) {
-            const mapList = this.form.enumList.map(item => ({
-              [item.value]: item.label
-            }))
-            this.form.enumList = JSON.stringify(mapList)
-          }
-          mibOidService.editOidTransfer(this.form).then(res => {
+          mibOidService.editOidTransfer(params).then(res => {
             if (res.status === 200) {
               this.$message({
                 message: "保存成功",
@@ -226,7 +229,7 @@ export default {
     createItems() {
       this.form.enumList.push({
         value: '',
-        label: ''
+        name: ''
       })
     },
     delOption(row, index) {
