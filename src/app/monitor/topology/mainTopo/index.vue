@@ -2250,6 +2250,7 @@ export default {
       }
       if (!name) {
         const nodes = this.graph.findAllByState("node", "selected");
+        this.config.nodeStyle = newVal.nodeStyle;
         if (typeof newVal === "object" && nodes.length === 0) {
           this.config = {
             ...this.config,
