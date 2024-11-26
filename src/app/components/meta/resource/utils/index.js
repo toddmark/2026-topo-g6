@@ -65,6 +65,60 @@ export const filterNode = ({ tree, childFilterArr, onlyShowLeafNode }) => {
   return { filteredTree, firstLeafNode, leafNodes };
 };
 
+export const checkMenu = (args = {}) => {
+  const { nextMenuDom } = args;
+  // 获取下一个menu中的所有节点dom
+  const menuNodes = nextMenuDom.getElementsByClassName("el-cascader-node");
+
+  Array.from(menuNodes).forEach((menuNode) => {
+    const nodeLabel = menuNode.getElementsByClassName(
+      "el-cascader-node__label"
+    )[0];
+    const arrowRight = menuNode.getElementsByClassName(
+      "el-icon-arrow-right"
+    )[0];
+    const checkboxDom = menuNode.getElementsByClassName("el-checkbox")[0];
+    const checkboxIptDom =
+      checkboxDom.getElementsByClassName("el-checkbox__input")[0];
+
+    // 叶子节点没有arrow right
+    if (arrowRight) {
+      arrowRight.classList.add("is-checked");
+    }
+    nodeLabel.classList.add("is-checked");
+    checkboxDom.classList.add("is-checked");
+    checkboxDom.style.pointerEvents = "none";
+    checkboxIptDom.classList.add("is-checked", "is-disabled");
+  });
+};
+
+export const uncheckMenu = (args = {}) => {
+  const { nextMenuDom } = args;
+  // 获取下一个menu中的所有节点dom
+  const menuNodes = nextMenuDom.getElementsByClassName("el-cascader-node");
+
+  Array.from(menuNodes).forEach((menuNode) => {
+    const nodeLabel = menuNode.getElementsByClassName(
+      "el-cascader-node__label"
+    )[0];
+    const arrowRight = menuNode.getElementsByClassName(
+      "el-icon-arrow-right"
+    )[0];
+    const checkboxDom = menuNode.getElementsByClassName("el-checkbox")[0];
+    const checkboxIptDom =
+      checkboxDom.getElementsByClassName("el-checkbox__input")[0];
+
+    // 叶子节点没有arrow right
+    if (arrowRight) {
+      arrowRight.classList.remove("is-checked");
+    }
+    nodeLabel.classList.remove("is-checked");
+    checkboxDom.classList.remove("is-checked");
+    checkboxDom.style.pointerEvents = "unset";
+    checkboxIptDom.classList.remove("is-checked", "is-disabled");
+  });
+};
+
 export const checkChildren = (args = {}) => {
   const { val, vm } = args;
   const lastCasValue = getArray(vm.lastCasValue);
@@ -91,9 +145,8 @@ export const checkChildren = (args = {}) => {
 
   if (clickNode && clickNode.value && clickNode.hasChildren) {
     const dom = cascRef.$el;
-    const nextMenu =
+    const nextMenuDom =
       dom.getElementsByClassName("el-cascader-menu")[clickNode.level];
-    const nextMenuNodes = nextMenu.getElementsByClassName("el-cascader-node");
 
     const allChildValue = getDescendantByLevelOrder({
       root: clickNode.children,
@@ -108,25 +161,56 @@ export const checkChildren = (args = {}) => {
 
     // 等 element ui 组件渲染完成后，再进行设置，否则会被覆盖
     setTimeout(() => {
-      Array.from(nextMenuNodes).forEach((nextMenuNode) => {
-        const labelDom = nextMenuNode.getElementsByClassName("el-checkbox")[0];
-        const spanDom =
-          nextMenuNode.getElementsByClassName("el-checkbox__input")[0];
-
-        if (isAdd) {
-          labelDom.classList.add("is-checked");
-          labelDom.style.pointerEvents = "none";
-          spanDom.classList.add("is-checked", "is-disabled");
-        } else {
-          labelDom.classList.remove("is-checked");
-          labelDom.style.pointerEvents = "unset";
-          spanDom.classList.remove("is-checked", "is-disabled");
-        }
-      });
+      if (isAdd) {
+        checkMenu({ nextMenuDom });
+      } else {
+        uncheckMenu({ nextMenuDom });
+      }
     }, 0);
   }
 
   return checkedValue;
+};
+
+export const checkMenuOnExpand = (args = {}) => {
+  const { vm, node, root } = args;
+  const cascRef = vm.$refs["casc"];
+  const dom = cascRef.$el;
+  const getCheckedNodes = cascRef.getCheckedNodes();
+  // checkedValue: 选中值
+  const checkedValue = getCheckedNodes.map((item) => item.value);
+  // 当前展开的节点值
+  const currentValue = node.at(-1);
+  // 当前展开的节点层级
+  let level = null;
+  // 获取当前选中节点的所有祖先节点
+  const parentList = getPathInTree({
+    root,
+    cb: ({ node, level: lv }) => {
+      const ifTarget = node.name === currentValue;
+
+      if (ifTarget) {
+        level = lv;
+      }
+
+      return ifTarget;
+    },
+  });
+  // 所有祖先节点的name
+  const parentValList = parentList.map((item) => item.name);
+  // 当前节点value及祖先节点value组成的路径
+  const path = [currentValue, ...parentValList.reverse()];
+  // 路径中是否有选中的节点，如果有，那么说明当前节点及其子节点就应该是选中的
+  const ifCheckedInPath = path.some((val) => checkedValue.includes(val));
+
+  // 路径中有选中节点
+  if (ifCheckedInPath) {
+    vm.$nextTick(() => {
+      // 获取当前节点所在menu的下一个menu
+      const nextMenuDom = dom.getElementsByClassName("el-cascader-menu")[level];
+      checkMenu({ nextMenuDom });
+    });
+  }
 };
 
 export const calcLeafNumber = ({ children }) => {

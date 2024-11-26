@@ -1813,6 +1813,15 @@ button.el-picker-panel__icon-btn {
 
       .el-cascader-node__label {
         padding: 0;
+        &.is-checked {
+          color: var(--el-tree-node__content-active-color);
+        }
+      }
+
+      .el-icon-arrow-right {
+        &.is-checked {
+          color: var(--el-tree-node__content-active-color);
+        }
       }
 
       // &.is-active {
@@ -1822,6 +1831,11 @@ button.el-picker-panel__icon-btn {
       // }
       label.is-disabled {
         cursor: no-drop;
+      }
+
+      &.in-checked-path,
+      &.is-checked {
+        color: var(--el-tree-node__content-active-color) !important;
       }
     }
   }

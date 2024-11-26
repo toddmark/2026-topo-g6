@@ -65,6 +65,7 @@ import {
   checkChildren,
   calcLeafNumber,
   calcCheckedDescendantNumber,
+  checkMenuOnExpand,
 } from "./utils/index.js";
 
 export default {
@@ -168,29 +169,7 @@ export default {
   mounted() {},
   methods: {
     expandChange(node) {
-      const dom = this.$refs["casc"].$el;
-      const getCheckedNodes = this.$refs["casc"].getCheckedNodes();
-      const rootChecked = node.at(0);
-      const checkedValue = getCheckedNodes.map((item) => item.value);
-
-      if (
-        checkedValue.includes(rootChecked) ||
-        checkedValue.includes(node.at(-1))
-      ) {
-        this.$nextTick(() => {
-          const menulist = dom.getElementsByClassName("el-cascader-menu");
-          let choiceLength = checkedValue.includes(node.at(0)) ? 2 : 1;
-          Array.from(menulist).map((item, index) => {
-            const menuItem = item.getElementsByClassName("el-checkbox__input");
-            if (index >= menulist.length - choiceLength && index !== 0) {
-              Array.from(menuItem).map((itemCheck, index) => {
-                itemCheck.classList.add("is-disabled", "is-checked");
-                itemCheck.parentElement.style.pointerEvents = "none";
-              });
-            }
-          });
-        });
-      }
+      checkMenuOnExpand({ vm: this, node, root: this.options });
     },
 
     changeHandle(val) {
@@ -288,7 +267,7 @@ export default {
         }
       }
 
-      return checkedDescendantNumber;
+      return checkedDescendantNumber ? `(${checkedDescendantNumber})` : "";
     },
   },
 };
