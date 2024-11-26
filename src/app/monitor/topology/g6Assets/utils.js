@@ -268,6 +268,12 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
     }
 
     let textColorFill = style?.text?.color || topoConfig.lineTextColor;
+    if (!style?.text?.color) {
+      if (!style) {
+        style = {};
+      }
+      style.text = { color: topoConfig.lineTextColor };
+    }
     if (options.mode === 'widget') {
       textColorFill = options.theme === 'dark' ? '#ffffff' : '#000000';
     }

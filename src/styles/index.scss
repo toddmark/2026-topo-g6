@@ -540,6 +540,10 @@ aside {
       }
     }
 
+    .rowClassNameNoSelect {
+      user-select: none;
+    }
+
     .cellClassName {
       border-color: var(--header-row-class-name-border-color);
       padding: 0;
@@ -814,6 +818,7 @@ aside {
       background: var(--basic-bg-color);
       color: var(--basic-font-color);
       font-size: 14px;
+      user-select: none;
       // &.current-row {
       //   background: var(--el-table__body-tr-current-row-bg);
       // }
@@ -824,7 +829,7 @@ aside {
       color: var(--basic-font-color);
       font-size: 14px;
       cursor: pointer;
-
+      user-select: none;
       &.current-row {
         background: var(--el-table__body-tr-current-row-bg);
 
@@ -832,6 +837,10 @@ aside {
           background-color: transparent !important;
         }
       }
+    }
+
+    .rowClassNameNoSelect {
+      user-select: none;
     }
 
     .cellClassName {

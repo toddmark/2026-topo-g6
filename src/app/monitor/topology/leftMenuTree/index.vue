@@ -580,6 +580,18 @@ export default {
         type: "warning",
       }).then(async () => {
         console.log("data", data);
+        // 删除拓扑图的成功回调
+        const successCall = () => {
+          this.$message({
+            type: "success",
+            message: "删除成功!",
+          });
+          // this.$emit("changeCurrentTopo", null);
+          if (data.id === this.currentNode.id) {
+            const result = this.searchTree(this.treeData);
+            this.nodeClick(result);
+          }
+        };
         // 删除子图
         if (data.name === "subnet") {
           try {
@@ -605,6 +617,7 @@ export default {
                 if (res.status === 200) {
                   this.$success("删除成功");
                   this.getCategoryTree();
+                  successCall();
                 }
               });
             }
@@ -613,18 +626,6 @@ export default {
           }
           return;
         }
-        // 删除拓扑图
-        const successCall = () => {
-          this.$message({
-            type: "success",
-            message: "删除成功!",
-          });
-          // this.$emit("changeCurrentTopo", null);
-          if (data.id === this.currentNode.id) {
-            const result = this.searchTree(this.treeData);
-            this.nodeClick(result);
-          }
-        };
         if (data.isLeaf) {
           deleteTopology([data.id]).then((res) => {
             this.getCategoryTree();
