@@ -17,11 +17,13 @@ const getOidTransferById = (id) => {
 }
 
 // 根据oid查询oid
-const getOidTransferByOid = (params) => {
+const getOidTransferByOid = (oid) => {
   return monitorRequest({
     url: '/api/v1/monitor/oid/transfer/findNodeByOid',
     method: 'post',
-    data: params
+    data: {
+      oid
+    }
   })
 }
 

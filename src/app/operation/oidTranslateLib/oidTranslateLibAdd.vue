@@ -36,20 +36,25 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
+                    <hite-form-item label="来源" prop="mibName">
+                      <hite-input :value="form.mibName != null && form.mibName !== ''? form.mibName: '自定义'" disabled></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
                     <hite-form-item label="值类型" prop="enumType">
                       <hite-radio-group v-model="form.enumType" :options="valueTypeOptions">
                       </hite-radio-group>
                     </hite-form-item>
                   </hite-col>
-                </hite-row>
-                <hite-row v-if="form.enumType === 1">
-                  <hite-col :span="12">
+                  <hite-col :span="12" v-if="form.enumType === 1">
                     <hite-form-item label="字典" prop="sysEnum">
                       <enum-select v-model="form.sysEnum" @change="enumChange"></enum-select>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <hite-row>
+                <hite-row v-if="form.enumType === 1 || form.enumType === 2">
                   <hite-form-item label="预览" v-if="form.enumType === 1">
                     <div>
                       <hite-static-table

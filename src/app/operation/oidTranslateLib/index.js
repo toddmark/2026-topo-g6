@@ -46,6 +46,7 @@ export default {
           { name: "mibNodeLabel", label: "别名", width:120 }, 
           { name: "oid", label: "OID", width:120 }, 
           { name: "enumType", label: "值类型", type:"enum", options: valueTypeOptions, width:80}, 
+          { name: "mibName", label: "来源", type: 'template', width:120 }, 
           { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true}
         ],
         operation:{

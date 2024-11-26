@@ -8,45 +8,6 @@ export default {
     enumSelect
   },
   data() {
-    const checkEnumList = (rule, value, callback) => {
-      if(this.form.enumType !== 2) {
-        callback();
-        return
-      }
-      if (value == null || value.length == 0) {
-        callback(new Error('请添加翻译'));
-      } else {
-        let existValue = [];
-        for (let i = 0; i < value.length; i++) {
-          const valueItem = value[i]
-          if (valueItem.value == null || valueItem.value === '') {
-            callback(new Error('有值未填写！'));
-            break;
-          } else if (valueItem.label == null || valueItem.label === '') {
-            callback(new Error('有翻译未填写！'));
-            break;
-          }
-          if(existValue.findIndex(v => v === valueItem.value) >= 0){
-            callback(new Error('存在重复的值！'));
-            break;
-          }else{
-            existValue.push(valueItem.value);
-          }
-        }
-        callback();
-      }
-    }
-    const checkSysEnum = (rule, value, callback) => {
-      if(this.form.enumType !== 1) {
-        callback();
-        return
-      }
-      if (value == null || value === '') {
-        callback(new Error('请添加字典'));
-        return
-      }
-      callback();
-    }
     return {
       form: {
         id: '',
@@ -63,7 +24,7 @@ export default {
         selectMode: false,
         columns: [
           {name: "value", label: "值", width: 100, sortable: false},
-          {name: "label", label: "翻译", width: 100, sortable: false},
+          {name: "name", label: "翻译", width: 100, sortable: false},
         ],
         sort: {},
       },
@@ -97,7 +58,7 @@ export default {
     }
   },
   watch: {
-    "form.mibNodeLabel": {
+    "form.mibNodeName": {
       handler: debounce(function (val) {
         const { path } = this.$route;
         this.$updateVisitedView({
@@ -120,14 +81,15 @@ export default {
             this.form = res.data
             this.enumChange(this.form.sysEnum)
             if(this.form.enumList != null && this.form.enumList !== '') {
-              const mapList = JSON.parse(this.form.enumList)
-              this.form.enumList = mapList.map(item => {
-                const entry = Object.entries(item)[0]
-                return  {
-                  value: entry[0],
-                  label: entry[1]
-                }
-              })
+              // const mapList = JSON.parse(this.form.enumList)
+              // this.form.enumList = mapList.map(item => {
+              //   const entry = Object.entries(item)[0]
+              //   return  {
+              //     value: entry[0],
+              //     label: entry[1]
+              //   }
+              // })
+              this.form.enumList = JSON.parse(this.form.enumList)
             }
             resolve()
           } else {
