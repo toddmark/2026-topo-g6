@@ -22,15 +22,25 @@
                 <template v-if="ifSelectReport">
                   <hite-tooltip :content="scope.row.title" effect="dark" placement="top">
                     <span style="display: inline-block; width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;">
-                      <a v-if="scope.row.content.executeOriginalStatus == '2'" @click="clickReportTitle(scope.row)" style="color:#18AFFF">{{ scope.row.title }}</a>
-                      <span v-else>{{ scope.row.title }}</span>
+                      <hite-placeholder
+                        :value="scope.row.title"
+                        use-default-slot
+                      >
+                        <a v-if="scope.row.content.executeOriginalStatus == '2'" @click="clickReportTitle(scope.row)" style="color:#18AFFF">{{ scope.row.title }}</a>
+                        <span v-else>{{ scope.row.title }}</span>
+                      </hite-placeholder>
                     </span>
                   </hite-tooltip>
                 </template>
                 <template v-else>
                   <hite-tooltip :content="scope.row.title" effect="dark" placement="top">
                     <span style="display: inline-block; width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;">
-                      <a style="color:#18AFFF" @click="readAndGoDetail(scope.row)">{{ scope.row.title }}</a>
+                      <hite-placeholder
+                        :value="scope.row.title"
+                        use-default-slot
+                      >
+                        <a style="color:#18AFFF" @click="readAndGoDetail(scope.row)">{{ scope.row.title }}</a>
+                      </hite-placeholder>
                     </span>
                   </hite-tooltip>
                 </template>
