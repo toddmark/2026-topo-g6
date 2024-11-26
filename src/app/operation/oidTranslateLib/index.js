@@ -34,7 +34,7 @@ export default {
       tableConfig: {
         selectMode: "multi",
         refresh: {
-          topics: "monitor_indicator"
+          topics: "mib_transfer_update"
         },
         cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
           if(column.property == 'label') {
