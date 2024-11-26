@@ -396,6 +396,7 @@ export default {
           //     this.graph.setItemState(item, "selected", true);
           //   })
           // });
+          this.updateCurrentHull();
           break;
 
         case "labelColor":
