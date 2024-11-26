@@ -1003,7 +1003,7 @@ export default {
     updateCurrentHull() {
       if (this.currentHull && !this.updatingHull) {
         setTimeout(() => {
-          this.currentHull = renderHull(this.graph, this.currentHull.members?.map(m => m.getModel().id) || []);
+          this.currentHull = renderHull(this.graph, this.currentHull.members?.map(m => m.getModel().id) || [], [], this.config);
           this.updatingHull = false;
         }, 50);
         this.updatingHull = true;
