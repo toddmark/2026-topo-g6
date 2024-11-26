@@ -685,7 +685,7 @@ export default {
           ];
         }
       }
-      this.lastSaveConfig = JSON.parse(JSON.stringify(this.config))
+      this.lastSaveConfig = JSON.parse(JSON.stringify(this.config));
       // this.syncSet = {
       //   syncAll,
       //   syncElement,
@@ -1311,7 +1311,12 @@ export default {
             return model.id;
           });
 
-          this.currentHull = renderHull(this.graph, nodesIds, combosId);
+        this.currentHull = renderHull(
+          this.graph,
+          nodesIds,
+          combosId,
+          this.config
+        );
       });
 
       //! this is a stupid code, but can't find a better solution.
@@ -2065,7 +2070,12 @@ export default {
               return model.id;
             });
 
-          this.currentHull = renderHull(this.graph, nodesIds, combosId);
+          this.currentHull = renderHull(
+            this.graph,
+            nodesIds,
+            combosId,
+            this.config
+          );
           this.updateHullLock = false;
         } else {
           if (this.currentHull) {
@@ -2236,6 +2246,9 @@ export default {
     },
 
     updateTopoConfig(name, newVal) {
+      if (newVal.nodeStyle === "card") {
+        this.graph.removeHulls();
+      }
       if (!name) {
         const nodes = this.graph.findAllByState("node", "selected");
         if (typeof newVal === "object" && nodes.length === 0) {
