@@ -93,10 +93,27 @@ export default {
       });
 
       if (resourceStatus === "exist") {
-        this.$toPage({
-          name: "performanceDetail",
-          params: { id: data.row.resourceId, meta: data.row.metaClass },
-        });
+        // excludeMetas 是没有性能详情的资源类型，需要跳转到资源详情
+        const excludeMetas = ["database", "middleware", "device"];
+        const nullPerformanceDetail = excludeMetas.some((excludeMeta) =>
+          this.__isMeta(data.row.metaClass, excludeMeta)
+        );
+
+        if (nullPerformanceDetail) {
+          this.$toPage({
+            name: "resourceView",
+            params: {
+              template: "resource",
+              id: data.row.resourceId,
+              meta: data.row.metaClass,
+            },
+          });
+        } else {
+          this.$toPage({
+            name: "performanceDetail",
+            params: { id: data.row.resourceId, meta: data.row.metaClass },
+          });
+        }
       } else if (resourceStatus === "deleted") {
         this.$message.warning("该资源已删除");
       } else if (resourceStatus === "requestFailed") {
