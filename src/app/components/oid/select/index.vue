@@ -6,7 +6,7 @@
           <hite-button class="button-item-btn" icon="&#xe693;"></hite-button>
         </div>
         <div class="button-item" @click="convertShowType">
-          <hite-button class="button-item-btn" :icon="showConvertValue? '&#xe6dc;': '&#xe6db;'" :disabled="convertDisabled"></hite-button>
+          <hite-button class="button-item-btn" :icon="showConvertValue? '&#xe6dc;': '&#xe6db;'" :disabled="(value == null || value === '') && convertDisabled"></hite-button>
         </div>
       </div>
     </hite-input>
@@ -80,12 +80,26 @@ export default {
       this.clickItem = data
     },
     convertShowType() {
-      this.showConvertValue = !this.showConvertValue
+      if(this.value == null || this.value === '') {
+        return
+      }
+      const flag = this.showConvertValue
+      this.showConvertValue = !flag
       if(this.showConvertValue) { // 显示oid名称
         this.convertDisabled = true
-        mibOidService.getOidTransferByOid(this.value).then(res => {
+        mibOidService.getOidTransferByOid([this.value]).then(res => {
           if (res.status == 200) {
-            this.oidLabel = res.data.mibNodeLabel != null && res.data.mibNodeLabel !== ''? res.data.mibNodeLabel: res.data.mibNodeName
+            const findOid = res.data[this.value]
+            if(findOid) {
+              this.oidLabel = findOid.mibNodeLabel != null && findOid.mibNodeLabel !== ''? findOid.mibNodeLabel: findOid.mibNodeName
+            } else {
+              this.showConvertValue = flag // 没查到oid信息，showConvertValue变量还原过来
+              this.$message({
+                message: '没有查询到此OID的信息！',
+                type: 'warning'
+              });
+              return
+            }
           } else {
             this.$errorTip(res.message)
           }
