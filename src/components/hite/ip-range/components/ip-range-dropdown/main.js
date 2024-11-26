@@ -119,12 +119,19 @@ export default {
       }
     },
     confirmAdd() {
+      if (!this.$refs.begin) {
+        return;
+      }
+
       if (!this.$refs.begin.validate()) {
         this.$error("请填写正确的IP地址");
         return;
       }
       let r = this._begin;
       if (this._mode == "range") {
+        if (!this.$refs.end) {
+          return;
+        }
         if (!this.$refs.end.validate()) {
           this.$error("请填写正确的IP地址");
           return;
