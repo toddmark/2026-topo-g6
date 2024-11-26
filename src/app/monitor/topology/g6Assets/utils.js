@@ -1004,7 +1004,12 @@ const formatBytes = (bytes, decimals = 2) => {
 }
 
 let lock = false
-const renderHull = (graph, nodesIds, combosId = []) => {
+const renderHull = (graph, nodesIds, combosId = [], config = null) => {
+  if (config) {
+    if (config.nodeStyle !== 'normal') {
+      return;
+    }
+  }
   if (nodesIds.length === 1) {
     // !一个风暴节点，会画个圆，难看
     return;
