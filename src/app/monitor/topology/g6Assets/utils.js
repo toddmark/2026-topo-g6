@@ -269,6 +269,9 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
 
     let textColorFill = style?.text?.color || topoConfig.lineTextColor;
     if (!style?.text?.color) {
+      if (!style) {
+        style = {};
+      }
       style.text = { color: topoConfig.lineTextColor };
     }
     if (options.mode === 'widget') {
@@ -294,7 +297,6 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
         },
       },
     }
-    console.log('edge', topoConfig, edge);
 
     // label 为空就不会渲染，需要所有的label 必须渲染的处理
     // if (!label) {
