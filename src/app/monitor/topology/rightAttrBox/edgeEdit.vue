@@ -439,6 +439,7 @@ export default {
           ...JSON.parse(JSON.stringify(FormInit.style)),
           ...item.style,
         };
+          console.log("🚀 ~ updateForm ~ tempStyle:", tempStyle)
 
         this.form = {
           ...this.form,
