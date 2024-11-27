@@ -1,6 +1,5 @@
-export const getScanProgressDialogCfg = () => {
+export const getScanPortDialogCfg = () => {
   return {
     visible: false,
-    topics: "",
   };
 };

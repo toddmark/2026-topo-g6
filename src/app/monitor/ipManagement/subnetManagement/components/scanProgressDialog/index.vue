@@ -3,8 +3,8 @@
     <hite-dialog
       class="common-dialog scan-dialog"
       :visible="visible"
-      title="手动扫描"
-      width="420px"
+      title="手动扫描进度"
+      width="800px"
       top="9vh"
       @close="close"
     >

@@ -14,17 +14,17 @@
     <hite-button
       class="manual-scan-btn"
       key="manualScanBtn"
-      :loading="manualScanLoading"
-      @click="manualScan"
+      @click="showScanPortDialog"
       >手动扫描</hite-button
     >
-    <scan-progress-dialog
-      v-if="scanProgressDialogCfg.visible"
-      :visible="scanProgressDialogCfg.visible"
-      :topics="scanProgressDialogCfg.topics"
-      @close="closeScanDialog"
+    <scan-port-dialog
+      v-if="scanPortDialogCfg.visible"
+      :visible="scanPortDialogCfg.visible"
+      :subnet="subnet"
+      @close="closeScanPortDialog"
       @updateProgress="updateProgress"
-    ></scan-progress-dialog>
+    >
+    </scan-port-dialog>
   </fragment>
 </template>
 <script src="./index.js"></script>

@@ -32,7 +32,6 @@ export default {
       this.$emit("updateProgress");
     },
     handleBeeping(message) {
-      console.log(message);
       message = getObject(message);
       const messageList = getArray(message[this.topics]);
       const data = tryParse(messageList[0], null);
