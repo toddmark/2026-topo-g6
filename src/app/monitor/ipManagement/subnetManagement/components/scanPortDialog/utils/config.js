@@ -91,3 +91,17 @@ export const getRules = () => {
     ],
   };
 };
+
+export const getProgressCfg = () => {
+  return {
+    loading: false,
+    text: "扫描中",
+    textDot: "true",
+    progress: { percentage: 0 },
+    topics: "",
+  };
+};
+
+export const SCANNING = "scanning";
+export const SUCCEED = "succeed";
+export const FAILED = "failed";

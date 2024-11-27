@@ -29,9 +29,14 @@ export default {
       customClass: 'hite-error-box',
       showCancelButton: false,
       confirmButtonText: '确定',
-    }).catch(res => {
-      console.info('msg cancel',res);
     })
+    .then(() => {
+      return { action: "confirm" };
+    })
+    .catch((res) => {
+      console.info("msg cancel", res);
+      return { action: "cancel" };
+    });
   },
   $hiteNotify(cfg = {}) {
     const customClassList = ["hite-notification", cfg.customClass];

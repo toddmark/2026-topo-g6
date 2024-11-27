@@ -8,7 +8,13 @@
       top="9vh"
       @close="close"
     >
-      <div class="dialog-wrapper">
+      <div
+        class="dialog-wrapper"
+        v-hite-loading-progress="progressCfg.loading"
+        :element-loading-text="progressCfg.text"
+        :element-loading-progress-attrs="JSON.stringify(progressCfg.progress)"
+        :element-loading-text-dot="progressCfg.textDot"
+      >
         <hite-form
           :model="form"
           :rules="rules"
@@ -21,7 +27,13 @@
           </hite-form-item>
         </hite-form>
       </div>
-      <span slot="footer" class="dialog-footer">
+      <span
+        slot="footer"
+        class="dialog-footer"
+        v-loading="progressCfg.loading"
+        element-loading-text=" "
+        element-loading-spinner=" "
+      >
         <hite-button type="default" @click="close">关闭</hite-button>
         <hite-button :loading="cfmBtnLoading" @click="confirm"
           >确定</hite-button
@@ -36,6 +48,13 @@
       @close="closeScanProgressDialog"
       @updateProgress="updateProgress"
     ></scan-progress-dialog>
+
+    <hite-beeper
+      v-if="progressCfg.topics"
+      type="websocket"
+      :topics="progressCfg.topics"
+      @beep="handleBeeping"
+    ></hite-beeper>
   </fragment>
 </template>
 <script src="./index.js"></script>
