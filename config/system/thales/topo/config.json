@@ -23,7 +23,8 @@
       "telnet",
       "onvif"
     ],
-    "createStorm": false
+    "createStorm": false,
+    "deviceControl": false
   },
   "edge": {
     "tooltip": false,

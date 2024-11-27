@@ -168,16 +168,18 @@ async function contextEvent(mainTopo, type, model) {
   }
 }
 
-function showContextMenu(menuList, model) {
+function showContextMenu(menuList, model, mainTopo) {
   // !前端特殊处理的菜单逻辑
   if (menuList) {
-    if (model.resourceClass === "hirschmann" || model.resourceClass === "hiscom") {
-      menuList.push({
-        "id": "deviceControl",
-        "label": "设备管控",
-        "name": "deviceControl",
-        "checked": true
-      })
+    if (mainTopo.$$hiteConfig.topo.config.node.deviceControl) {
+      if (model.resourceClass === "hirschmann" || model.resourceClass === "hiscom") {
+        menuList.push({
+          "id": "deviceControl",
+          "label": "设备管控",
+          "name": "deviceControl",
+          "checked": true
+        })
+      }
     }
   }
 
@@ -207,7 +209,7 @@ export const getNodes = (mainTopo, item) => {
 
   // 编辑态
   //&& mode !== 'default'
-  if (nodes.length === 2 ) {
+  if (nodes.length === 2) {
     const resourceIds = nodes.map(item => {
       return item.getModel().resourceId;
     })
@@ -280,7 +282,7 @@ export const getNodes = (mainTopo, item) => {
           setTimeout(() => {
             const menuContainer = document.getElementsByClassName("custom-topo-context")[0];
             if (menuContainer) {
-              showContextMenu(originData, model);
+              showContextMenu(originData, model, mainTopo);
               const menuBody = menuContainer.firstElementChild;
               let key = Object.keys(menuBody.dataset)[0];
               key = `data-v-${key.substring(1)}`;
@@ -310,7 +312,7 @@ export const getNodes = (mainTopo, item) => {
 
       // 配置了右键菜单
       if (config.contextMenuInfo?.length > 0 && !config?.hasDeleted) {
-        showContextMenu(config.contextMenuInfo, model);
+        showContextMenu(config.contextMenuInfo, model, mainTopo);
         config.contextMenuInfo.forEach(item => {
           if (item.checked) {
             result.push({

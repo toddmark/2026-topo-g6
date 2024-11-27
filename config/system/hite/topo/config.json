@@ -11,7 +11,8 @@
     "tooltip": true,
     "showHalo": true,
     "overContextMenu": false,
-    "createStorm": true
+    "createStorm": true,
+    "deviceControl": true
   },
   "edge": {
     "tooltip": true,
@@ -19,7 +20,8 @@
   },
   "toolbar": {
     "syncDialog": true,
-    "showAddResource":true
-  },
-  "lldpView": false
+    "showAddResource":true,
+    "lldpView": true,
+    "alarmCallBack":true
+  }
 }
