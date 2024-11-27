@@ -326,10 +326,14 @@ export default {
         this.form.title = this.form.name
       }
       if (this.form.type === 'carousel') {
+        // 相当于get form 的过程
         if (!this.form.parameters.tabs) {
           this.form.parameters.tabs = this.carouselTabs;
         } else {
-          this.carouselTabs = JSON.parse(JSON.stringify(this.form.parameters.tabs));
+          this.carouselTabs = this.form.parameters.tabs;
+        }
+        if (!this.form.parameters.carouselInterval) {
+          this.form.parameters.carouselInterval = 5;
         }
 
         this.carouselOptions = JSON.parse(JSON.stringify(this.treeData));
@@ -340,7 +344,7 @@ export default {
               children: data[i].children,
               value: data[i].name + '~~' + data[i].url,
               label: data[i].title,
-              disabled: data[i].type === 'carousel',
+              disabled: data[i].type === 'carousel' || data[i].name === 'menu',
             }
             if (data[i].children && data[i].children.length === 0) {
               delete data[i].children;

@@ -683,7 +683,7 @@ export default {
     },
     clearPlayTimer(params = {}) {
       const { resetSlider = true } = params;
-      
+
       if (resetSlider) {
         this.slider = 0;
       }
