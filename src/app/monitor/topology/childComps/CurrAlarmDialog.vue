@@ -46,10 +46,11 @@ export default {
   methods: {
     openDialog( resourceId) {
       this.resourceId = resourceId
+      const alarmLevel = this.$store.getters.dictionaryInfo['monitor_detector_level'].options.map(option => parseInt(option.value))
       this.params = {
         resourceId: this.resourceId,
-        alarmType: ['perf', 'trap', 'syslog', 'ip'],
-        alarmLevel: [1, 2, 3, 4, 5],
+        alarmType: this.$$hiteConfig.topo.config.currAlarmType,
+        alarmLevel: alarmLevel,
         showRecentRecoverInterval: false
       }
       this.ipTableVisible = true
