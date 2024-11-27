@@ -20,5 +20,6 @@
   "fullExport": false,
   "fullExportAlarmTypes": [],
   "trapBackupExport": false,
-  "treeAlarmTypes": ["perf", "storm", "trap", "syslog", "ip"]
+  "treeAlarmTypes": ["perf", "storm", "trap", "syslog", "ip"],
+  "userbarAlarm": true
 }
