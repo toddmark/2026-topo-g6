@@ -36,7 +36,10 @@
       </div>
     </div>
     <span slot="footer" class="dialog-footer">
-      <hite-button type="default" @click="handleAction('cancel')"
+      <hite-button
+        v-if="showCancelButton"
+        type="default"
+        @click="handleAction('cancel')"
         >取消</hite-button
       >
       <hite-button @click="handleAction('confirm')">确定</hite-button>

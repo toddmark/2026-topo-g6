@@ -69,7 +69,11 @@ export default {
 
         setTimeout(async () => {
           this.hideProgress();
-          const { action } = await this.$errorTip(`扫描完成`);
+          const { action } = await this.$showResults({
+            title: "结果",
+            msgs: [`扫描完成`],
+            unicode: "&#xe63d;",
+          });
 
           if (action === "confirm") {
             this.close();

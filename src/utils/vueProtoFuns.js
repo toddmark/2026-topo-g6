@@ -49,15 +49,16 @@ export default {
 
     return this.$notify(config);
   },
-  $showResults({ title = "警告", msgs }) {
+  $showResults(args = {}) {
+    const { title = "警告", msgs = [], unicode = "&#xe696;" } = args;
     const h = this.$createElement;
-    MessageBox({
+    return MessageBox({
       title,
       message: h("p", { class: "message-section" }, [
         h("i", {
           class: "iconfont",
           style: "color: #147BF4; font-size: 24px;",
-          domProps: { innerHTML: "&#xe696;" },
+          domProps: { innerHTML: unicode },
         }),
         h(
           "div",
@@ -74,9 +75,14 @@ export default {
       customClass: "hite-error-box",
       showCancelButton: false,
       confirmButtonText: "确定",
-    }).catch((res) => {
-      console.info("msg cancel", res);
-    });
+    })
+      .then(() => {
+        return { action: "confirm" };
+      })
+      .catch((res) => {
+        console.info("msg cancel", res);
+        return { action: "cancel" };
+      });
   },
   $zoom({ zoomDom, cb } = {}) {
     // #app-main 预定义app-main
