@@ -3,6 +3,7 @@
 // see http://vuejs-templates.github.io/webpack for documentation.
 
 const path = require('path')
+
 const proxyOrigin = 'http://192.168.7.25:8082'
 // const proxyOrigin = 'http://192.168.7.28:8082'
 
