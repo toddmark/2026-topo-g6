@@ -36,7 +36,7 @@
       </div>
     </vue-ruler-tool>
     <div
-      v-if="!loadTopo && config.topoAlarm && mode !== 'widget'"
+      v-show="!loadTopo && config.topoAlarm && mode !== 'widget'"
       :class="
         $$hiteConfig.topo.config.topoAlarm.fixed
           ? 'topo-alarm-fixed'
@@ -1614,6 +1614,7 @@ export default {
       this.lldpViewVisible = false;
     },
     changeCurrentTopo(id, isSubnet) {
+      this.loadTopo = true;
       this.currentTopoId = id;
       // if (this.graph) {
       //   this.graph.destroy();
