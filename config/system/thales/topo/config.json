@@ -38,5 +38,6 @@
     "showAddResource": true,
     "lldpView": false,
     "alarmCallBack": false
-  }
+  },
+  "currAlarmType": ["perf", "trap", "syslog"]
 }

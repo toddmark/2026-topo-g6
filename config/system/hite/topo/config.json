@@ -21,7 +21,8 @@
   "toolbar": {
     "syncDialog": true,
     "showAddResource":true,
-    "lldpView": true,
-    "alarmCallBack":true
-  }
+    "lldpView": false,
+    "alarmCallBack": false
+  },
+  "currAlarmType": ["perf", "trap", "syslog", "ip"]
 }
