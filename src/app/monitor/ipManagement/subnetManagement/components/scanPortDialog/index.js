@@ -1,18 +1,16 @@
 import { getObject, getArray, tryParse } from "@/utils/index";
 import PortTable from "../portTable/index.vue";
-import ScanProgressDialog from "../scanProgressDialog/index.vue";
 import { manualScan } from "./utils/request";
 import {
   getDefaultTableData,
   getRules,
-  getScanProgressDialogCfg,
   getProgressCfg,
   SUCCEED,
 } from "./utils/config";
 
 export default {
   name: "ScanPortDialog",
-  components: { PortTable, ScanProgressDialog },
+  components: { PortTable },
   props: {
     visible: {
       type: Boolean,
@@ -29,7 +27,6 @@ export default {
         ports: getDefaultTableData(),
       },
       rules: getRules(),
-      scanProgressDialogCfg: getScanProgressDialogCfg(),
       cfmBtnLoading: false,
       progressCfg: getProgressCfg(),
     };
@@ -79,14 +76,6 @@ export default {
           }
         }, 1000);
       }
-    },
-    showScanProgressDialog({ topics }) {
-      this.scanProgressDialogCfg.visible = true;
-      this.scanProgressDialogCfg.topics = topics;
-    },
-    closeScanProgressDialog() {
-      this.scanProgressDialogCfg = getScanProgressDialogCfg();
-      this.close();
     },
     updateProgress() {
       this.$emit("updateProgress");

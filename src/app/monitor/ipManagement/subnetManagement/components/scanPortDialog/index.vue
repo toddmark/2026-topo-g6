@@ -41,14 +41,6 @@
       </span>
     </hite-dialog>
 
-    <scan-progress-dialog
-      v-if="scanProgressDialogCfg.visible"
-      :visible="scanProgressDialogCfg.visible"
-      :topics="scanProgressDialogCfg.topics"
-      @close="closeScanProgressDialog"
-      @updateProgress="updateProgress"
-    ></scan-progress-dialog>
-
     <hite-beeper
       v-if="progressCfg.topics"
       type="websocket"

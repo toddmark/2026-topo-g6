@@ -66,13 +66,6 @@ export const getDefaultTableData = () => {
   ];
 };
 
-export const getScanProgressDialogCfg = () => {
-  return {
-    visible: false,
-    topics: "",
-  };
-};
-
 export const getRules = () => {
   return {
     ports: [
