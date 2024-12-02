@@ -1351,6 +1351,14 @@ export default {
       const nodes = this.graph.getNodes();
       topologySaveData.elements = nodesToServer(nodes);
 
+      //validate same resourid
+      const groupByResourceId = Object.groupBy(topologySaveData.elements, ({resourceId}) => resourceId);
+      for(let item in groupByResourceId) {
+        if(item && groupByResourceId[item].length > 1) {
+          console.error('保存时触发的重复IP',groupByResourceId[item][0].ip);
+        }
+      }
+
       const combos = this.graph.getCombos();
       topologySaveData.elements = topologySaveData.elements.concat(
         combosToServer(combos)

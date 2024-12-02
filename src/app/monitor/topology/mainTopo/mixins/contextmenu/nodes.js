@@ -202,7 +202,7 @@ export const getNodes = (mainTopo, item) => {
   const mode = mainTopo.graph.getCurrentMode();
   const nodes = mainTopo.graph.findAllByState("node", "selected").filter(item => {
     const model = item.getModel();
-    return !model?.config.isVirtualNode && model.resourceClass !== 'Subnet'
+    return !model?.config.isVirtualNode && model.resourceClass !== 'Subnet' && !model?.config?.hasDeleted
   });
 
   // 编辑态
