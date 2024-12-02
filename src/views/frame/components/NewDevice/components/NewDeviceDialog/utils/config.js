@@ -35,7 +35,7 @@ export const getTableConfig = (args = {}) => {
         type: "IP",
       },
       {
-        name: "portIfindex",
+        name: "portName",
         label: "接入端口",
         width: 150,
       },

@@ -37,7 +37,12 @@
         </hite-button>
       </div>
       <div class="main-content">
-        <discover-form ref="discoverForm" :plan="plan" :disabled="ifViewMode" />
+        <discover-form
+          ref="discoverForm"
+          :plan="plan"
+          :disabled="ifViewMode"
+          :hideMap="{ samplingAppId: true }"
+        />
       </div>
     </div>
     <auto-discover-dialog
