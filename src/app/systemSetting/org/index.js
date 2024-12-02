@@ -66,10 +66,10 @@ export default {
         tableConfig: {
           selectMode: "single",
           columns:[
-            { name: "name", label: "姓名", width:120}, 
-            { name: "gender", label: "性别", type:"enum", enum: "system_sex", width:100}, 
-            { name: "departmentId", label: "部门", type: 'template', search: false, width:100}, 
-            { name: "accountName", label: "账户", width:120}, 
+            { name: "name", label: "姓名", width:120},
+            { name: "gender", label: "性别", type:"enum", enum: "system_sex", width:100},
+            { name: "departmentId", label: "部门", type: 'template', search: false, width:100},
+            { name: "accountName", label: "账户", width:120},
             { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
             { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true}
           ],
@@ -182,9 +182,7 @@ export default {
             })
           }
         })
-      },
-      orgChange() {
-        this.getData()
+
         // 更新store中的部门信息
         cacheService.loadOrganization();
       },
@@ -240,7 +238,7 @@ export default {
             })
             this.$nextTick(() => {
               this.$refs.resourceTree.setCurrentKey(this.nodeId);
-            })  
+            })
           })
         } else {
           this.toAdd = false
@@ -333,13 +331,13 @@ export default {
             if (this.form.parentId == null) {
               const { systemName, systemTitle, systemLogo, systemFavicon } = this.form;
               const ifHasSystemInfo = systemName.trim().length || systemLogo;
-              
+
               if (!ifHasSystemInfo) {
                 return this.$message.error("请填写系统名称或配置系统LOGO");
               }
-  
+
               const ifHasBrowserInfo = systemTitle.trim().length || systemFavicon;
-  
+
               if (!ifHasBrowserInfo) {
                 return this.$message.error("请填写浏览器名称或配置浏览器LOGO");
               }
@@ -376,17 +374,16 @@ export default {
                 });
                 this.toAdd = false
                 this.edite = false
-                this.refreshOrgTree()
                 this.$store.dispatch('app/getSystemInfo');
               } else {
                 // this.$message.error(res.message);
                 this.$errorTip(res.message)
-              } 
+              }
             })
           } else {
             return false;
           }
-        }) 
+        })
       },
       delOrg(e, node, data) {
         e.cancelBubble = true
@@ -399,7 +396,7 @@ export default {
             return
           }
           this.$refs.tree.remove(data)
-          if(this.currId === data.id) { 
+          if(this.currId === data.id) {
             this.form = JSON.parse(JSON.stringify(this.treeData[0]))
             this.currId = this.treeData[0].id
             this.$nextTick(() => {
@@ -424,7 +421,7 @@ export default {
           }).then(() => {
             this.$refs.tree.remove(data)
             this.hasDelOrg = true
-            if(this.currId === data.id) { 
+            if(this.currId === data.id) {
               this.form = JSON.parse(JSON.stringify(this.treeData[0]))
               this.currId = this.treeData[0].id
               this.$nextTick(() => {
@@ -438,7 +435,7 @@ export default {
             this.$message({
               type: 'info',
               message: '已取消操作'
-            })        
+            })
           })
         }
       },
