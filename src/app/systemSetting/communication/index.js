@@ -19,14 +19,10 @@ export default {
           traceId: ""
         },
         testForm: {
-          receiver: '',
-          title: '',
-          content: '',
           code: ''
         },
         communicationList: [],
         currId: null,
-        dialogTestVisible: false,
         baseRules: {
           name: [
             { required: true, message: '不能为空', trigger: 'blur' }
@@ -35,16 +31,9 @@ export default {
         rules: {
 
         },
-        testRules: {
-          receiver: [
-            { required: true, message: '不能为空', trigger: 'blur' }
-          ],
-          content: [
-            { required: true, message: '不能为空', trigger: 'blur' }
-          ],
-        },
         showPwd:false,
-        mode: 'review'
+        mode: 'review',
+        testing: false,
       }
 
     },
@@ -86,7 +75,7 @@ export default {
                   { required: true, message: '不能为空', trigger: 'blur' }
                 ]
               }
-  
+
               if (item.type === "email") {
                 const rules = getArray(this.rules['property.'+index+'.value']);
                 rules.push({ type: 'email', message: `${item.label}为邮箱地址`, trigger: ['blur'] });
@@ -130,39 +119,39 @@ export default {
       openTestCom() {
         this.$refs.form.validate((valid) => {
           if (valid) {
-            this.dialogTestVisible = true
-            this.testForm.receiver = ''
-            this.testForm.title = ''
-            this.testForm.content = ''
+            this.testCom();
           } else {
             return false;
           }
         });
       },
       testCom() {
-        this.$refs.testForm.validate((valid) => {
-          if (valid) {
-            communicationService.testCommunication(this.testForm).then(res => {
-              if(res.status === 200 && res.data) {
-                this.$message({
-                  message: '发送成功',
-                  type: 'success'
-                });
-                this.dialogTestVisible = false
-              } else {
-                // res.data 是发送成功/失败的标识，status只是代表请求成功
-                const message = res.status === 200 && !res.data ? "发送失败" : `发送失败：${res.message}`
-                // this.$message({
-                //   message,
-                //   type: 'error'
-                // });
-                this.$errorTip(message);
-              }
-            })
-          } else {
-            return false;
-          }
-        });
+        this.testing = true;
+
+        communicationService
+          .testCommunication(this.testForm)
+          .then((res) => {
+            if (res.status === 200 && res.data) {
+              this.$message({
+                message: "发送成功",
+                type: "success",
+              });
+            } else {
+              // res.data 是发送成功/失败的标识，status只是代表请求成功
+              const message =
+                res.status === 200 && !res.data
+                  ? "发送失败"
+                  : `发送失败：${res.message}`;
+              // this.$message({
+              //   message,
+              //   type: 'error'
+              // });
+              this.$errorTip(message);
+            }
+          })
+          .finally(() => {
+            this.testing = false;
+          });
       },
       comClick(item, e) {
         const setCurrent = () => {
@@ -214,7 +203,7 @@ export default {
             this.$message({
               type: 'info',
               message: '已取消操作'
-            })   
+            })
           })
         } else {
           this.getData(this.currId, false).then(() => {

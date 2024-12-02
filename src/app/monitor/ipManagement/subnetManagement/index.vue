@@ -61,7 +61,7 @@
     </left-right-template>
     <hite-beeper
       type="websocket"
-      :topics="['ip_scan_subnet', 'ip_scan']"
+      :topics="['ip_scan_subnet', 'ip_scan', 'department_change']"
       @beep="refresh"
     ></hite-beeper>
   </div>

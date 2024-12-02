@@ -91,6 +91,7 @@
                     </div>
 
                     <hite-static-table
+                      v-if="tableLoaded"
                       ref="table"
                       :value="form.options"
                       :config="tableConfig"

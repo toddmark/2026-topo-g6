@@ -478,6 +478,9 @@ export default {
     handleLicenseInvalid() {
       this.toLogout();
     },
+    refreshOrgTree() {
+      this.$store.dispatch("organization/queryOrganizationTree");
+    },
     openDetectAudioDialog() {
       return new Promise((resolve, reject) => {
         setAudioDetectFlag();
