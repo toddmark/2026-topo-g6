@@ -95,7 +95,8 @@ export default {
           ]
         },
       },
-      initialData: null
+      initialData: null,
+      tableLoaded: true,
     }
   },
   mounted() {
@@ -238,6 +239,7 @@ export default {
     },
     delOption(row, index) {
       this.form.options.splice(index, 1)
+      this.refreshTable();
     },
     toTop(row, index) {
       if (index == 0) {
@@ -245,6 +247,7 @@ export default {
       }
       this.form.options.splice(index, 1)
       this.form.options.splice(0, 0, row)
+      this.refreshTable();
     },
     moveUp(row, index) {
       if (index == 0) {
@@ -252,6 +255,7 @@ export default {
       }
       this.form.options.splice(index, 1)
       this.form.options.splice(index - 1, 0, row)
+      this.refreshTable();
     },
     moveDown(row, index) {
       if (index == this.form.options.length - 1) {
@@ -259,6 +263,7 @@ export default {
       }
       this.form.options.splice(index, 1)
       this.form.options.splice(index + 1, 0, row)
+      this.refreshTable();
     },
     toBottom(row, index) {
       if (index == this.form.options.length - 1) {
@@ -266,6 +271,13 @@ export default {
       }
       this.form.options.splice(index, 1)
       this.form.options.splice(this.form.options.length, 0, row)
+      this.refreshTable();
+    },
+    refreshTable() {
+      this.tableLoaded = false;
+      this.$nextTick(() => {
+        this.tableLoaded = true;
+      });
     },
     getRowKeys(row) {
       return row["name"]
