@@ -279,9 +279,11 @@ const importIp = (data) => {
 };
 
 // 手动扫描
-const manualScan = ({ subnet }) => {
+const manualScan = ({ subnet, ports = [] }) => {
   return cmdbRequest({
-    url: `api/v1/ip/subnet/scan?subnet=${encodeURIComponent(subnet)}`,
+    url: `api/v1/ip/subnet/scan?subnet=${encodeURIComponent(
+      subnet
+    )}&ports=${encodeURIComponent(ports.toString())}`,
     method: "put",
   });
 };
