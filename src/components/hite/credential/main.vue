@@ -812,6 +812,13 @@ export default {
     //   return result;
     // },
     ifModifiableMode() {
+      if(this.$attrs.readonly != null) {
+        if(!this.$attrs.readonly || this.$attrs.readonly === 'false') {
+          return true
+        } else {
+          return false
+        }
+      }
       return this.$route.name.includes("Edit") || this.$route.name.includes("Add");
     },
   },
