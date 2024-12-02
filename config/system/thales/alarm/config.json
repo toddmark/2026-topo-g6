@@ -17,6 +17,16 @@
     "6": "#E77913",
     "7": "#E52626"
   },
+  "alarmLevelBorder": {
+    "0": "alarm-level-0-bd",
+    "1": "alarm-level-1-bd",
+    "2": "alarm-level-2-bd",
+    "3": "alarm-level-3-bd",
+    "4": "alarm-level-4-bd",
+    "5": "alarm-level-5-bd",
+    "6": "alarm-level-6-bd",
+    "7": "alarm-level-7-bd"
+  },
   "alarmRecoverEnsure": "ensure",
   "trap_alarm_validity": 3,
   "trap_validity": 31,

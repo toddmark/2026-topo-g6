@@ -461,6 +461,9 @@ export default {
   __getAlarmLevelColorValue(level) {
     return this.$$hiteConfig.alarm.config.alarmLevelColorValue[level]
   },
+  __getAlarmLevelBorder(level) {
+    return this.$$hiteConfig.alarm.config.alarmLevelBorder[level]
+  },
 
   __getTopoAlarmLevel() {
     const alarmOptions = this.__getEnum('monitor_detector_level')?.options;

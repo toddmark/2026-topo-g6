@@ -2,60 +2,22 @@
   <div class="timelineChart-container">
     <div class="chart-wrapper">
       <div class="chart-head">
-        <div class="alarm-level" :class="{active: currLevelArr.includes(5)}" v-if="settingData.alarmLevel.includes(5)"
-             @click="filterAlarm(5)">
-          <div class="alarm-level-count">
-            <turn-page :value="urgencyCount" color="#EC3F3F" :moreColor="__getAlarmLevelColorValue(5)"/>
+        <template v-for="option in alarmLevelOptions">
+          <div class="alarm-level" :class="{active: currLevelArr.includes(option.value)}" v-if="settingData.alarmLevel.includes(option.value)"
+               @click="filterAlarm(option.value)" :key="option.value">
+            <div class="alarm-level-count">
+              <turn-page :value="alarmLevelCount[option.value]" :color="__getAlarmLevelColorValue(option.value)" :moreColor="__getAlarmLevelColorValue(option.value)"/>
+            </div>
+            <div class="alarm-level-label">
+              <span>{{ option.label }}</span>
+              <i class="level-check iconfont">&#xe63a;</i>
+            </div>
           </div>
-          <div class="alarm-level-label">
-            <span>紧急</span>
-            <i class="level-check iconfont">&#xe63a;</i>
-          </div>
-        </div>
-        <div class="alarm-level" :class="{active: currLevelArr.includes(4)}" v-if="settingData.alarmLevel.includes(4)"
-             @click="filterAlarm(4)">
-          <div class="alarm-level-count">
-            <turn-page :value="seniorCount" color="#C23AB5" :moreColor="__getAlarmLevelColorValue(4)"/>
-          </div>
-          <div class="alarm-level-label">
-            <span>高级</span>
-            <i class="level-check iconfont">&#xe63a;</i>
-          </div>
-        </div>
-        <div class="alarm-level" :class="{active: currLevelArr.includes(3)}" v-if="settingData.alarmLevel.includes(3)"
-             @click="filterAlarm(3)">
-          <div class="alarm-level-count">
-            <turn-page :value="lurgencyCount" color="#E77913" :moreColor="__getAlarmLevelColorValue(3)"/>
-          </div>
-          <div class="alarm-level-label">
-            <span>普通</span>
-            <i class="level-check iconfont">&#xe63a;</i>
-          </div>
-        </div>
-        <div class="alarm-level" :class="{active: currLevelArr.includes(2)}" v-if="settingData.alarmLevel.includes(2)"
-             @click="filterAlarm(2)">
-          <div class="alarm-level-count">
-            <turn-page :value="generalCount" color="#D9C300" :moreColor="__getAlarmLevelColorValue(2)"/>
-          </div>
-          <div class="alarm-level-label">
-            <span>警告</span>
-            <i class="level-check iconfont">&#xe63a;</i>
-          </div>
-        </div>
-        <div class="alarm-level" :class="{active: currLevelArr.includes(1)}" v-if="settingData.alarmLevel.includes(1)"
-             @click="filterAlarm(1)">
-          <div class="alarm-level-count">
-            <turn-page :value="hintCount" color="#2D9EED" :moreColor="__getAlarmLevelColorValue(1)"/>
-          </div>
-          <div class="alarm-level-label">
-            <span>提示</span>
-            <i class="level-check iconfont">&#xe63a;</i>
-          </div>
-        </div>
+        </template>
         <div class="alarm-level" :class="{active: currLevelArr.includes(0)}"
              v-if="settingData.showRecentRecoverInterval" @click="filterAlarm(0)">
           <div class="alarm-level-count">
-            <turn-page :value="normalCount" color="#52BC47" moreColor="#52BC47"/>
+            <turn-page :value="alarmLevelCount[0]" color="#52BC47" moreColor="#52BC47"/>
           </div>
           <div class="alarm-level-label">
             <span>近{{ settingData.recentRecoverInterval }}h恢复</span>
@@ -80,7 +42,6 @@
               <div class="alarm-item-line">
                 <div class="alarm-item-line-ball-outer"
                      :class="[getLevelStatusOuterBorder(item.alarmStatus === 'RECOVER'? -1: item.alarmLevel), { 'below-ball': (item.isFirstToday || item.isFirstYesterday) }]">
-                  <!-- <div :class="['alarm-item-line-ball', getLevelStatusColor(item.alarmStatus === 'RECOVER'? -1: item.alarmLevel) ]">!</div> -->
                   <div
                     :class="['alarm-item-line-ball', item.alarmStatus === 'RECOVER'? 'normal': __getAlarmLevelColor(item.alarmLevel)]">
                     !
@@ -324,16 +285,23 @@ export default {
     }
   },
   data() {
+    const alarmLevelCount = {}
+    const options = this.__getEnum('monitor_detector_level').options.map(option => {
+        return {
+          id: option.id,
+          label: option.label,
+          value: parseInt(option.value)
+        }
+      }
+    ).sort((a, b) => b.value - a.value)
+    options.forEach(option => {
+      alarmLevelCount[option.value] = 0
+    })
+    alarmLevelCount[0] = 0
     return {
       form: null,
       tempForm: null,
       isBeeper: false,
-      urgencyCount: 0,
-      seniorCount: 0,
-      lurgencyCount: 0,
-      generalCount: 0,
-      hintCount: 0,
-      normalCount: 0,
       currLevelArr: [],
       currTypeArr: [],
       dialogConfirmVisible: false,
@@ -384,9 +352,19 @@ export default {
         label: "12小时",
         value: 43200
       }],
+      alarmLevelOptions: this.__getEnum('monitor_detector_level').options.map(option => {
+          return {
+            id: option.id,
+            label: option.label,
+            value: parseInt(option.value)
+          }
+        }
+      ),
+      alarmLevelCount: alarmLevelCount
     }
   },
   mounted() {
+    // this.initAlarmLevelCount()
     this.init()
   },
   beforeDestroy() {
@@ -402,6 +380,14 @@ export default {
     }
   },
   methods: {
+    initAlarmLevelCount() {
+      this.alarmLevelCount = {}
+      const options = this.__getEnum('monitor_detector_level').options
+      options.forEach(option => {
+        this.alarmLevelCount[option.value] = 0
+      })
+      this.alarmLevelCount[0] = 0
+    },
     init() {
       this.repaintChart().then(() => {
         this.isBeeper = true
@@ -418,26 +404,13 @@ export default {
       }).then(res => {
         if (res.status == 200) {
           this.form = res.data[0] ? res.data[0] : {alarmCount: [], alarmList: []}
-          this.urgencyCount = 0
-          this.seniorCount = 0
-          this.lurgencyCount = 0
-          this.generalCount = 0
-          this.hintCount = 0
-          this.normalCount = 0
+          this.initAlarmLevelCount()
 
           this.form.alarmCount.forEach(item => {
-            if (item.alarmLevel == 1) {
-              this.hintCount += item.count
-            } else if (item.alarmLevel == 2) {
-              this.generalCount += item.count
-            } else if (item.alarmLevel == 3) {
-              this.lurgencyCount += item.count
-            } else if (item.alarmLevel == 4) {
-              this.seniorCount += item.count
-            } else if (item.alarmLevel == 5) {
-              this.urgencyCount += item.count
-            } else if (item.alarmLevel == 0) {
-              this.normalCount += item.count
+            if(item.alarmLevel == 0) {
+              this.alarmLevelCount[0] += item.count
+            } else {
+              this.alarmLevelCount[item.alarmLevel] += item.count
             }
           })
           this.tempForm = this.form.alarmList && this.form.alarmList.length > 0 ? this.form.alarmList.slice(0, 99) : []
@@ -567,35 +540,11 @@ export default {
         }
       })
     },
-    getLevelStatusColor(level) {
-      if (level == "1") {
-        return "hint"
-      } else if (level == "2") {
-        return "general"
-      } else if (level == "3") {
-        return "lurgency"
-      } else if (level == "4") {
-        return "senior"
-      } else if (level == "5") {
-        return "urgency"
-      } else {
-        return "normal"
-      }
-    },
     getLevelStatusOuterBorder(level) {
-      if (level == "1") {
-        return "hint-bd"
-      } else if (level == "2") {
-        return "general-bd"
-      } else if (level == "3") {
-        return "lurgency-bd"
-      } else if (level == "4") {
-        return "senior-bd"
-      } else if (level == "5") {
-        return "urgency-bd"
-      } else {
-        return "normal-bd"
+      if(level == -1) {
+        return this.__getAlarmLevelBorder(0)
       }
+      return this.__getAlarmLevelBorder(level)
     },
     formatterTime(time, formatter) {
       if (!time) {
@@ -919,30 +868,6 @@ export default {
             top: 3px;
             left: 0;
             z-index: 1;
-
-            &.urgency-bd {
-              border: 2px solid rgba(247, 64, 64, 0.2);
-            }
-
-            &.senior-bd {
-              border: 2px solid rgba(174, 47, 233, 0.2)
-            }
-
-            &.lurgency-bd {
-              border: 2px solid rgba(248, 131, 63, 0.2)
-            }
-
-            &.general-bd {
-              border: 2px solid rgba(242, 236, 64, 0.2)
-            }
-
-            &.hint-bd {
-              border: 2px solid rgba(69, 177, 255, 0.2);
-            }
-
-            &.normal-bd {
-              border: 2px solid rgba(82, 188, 71, 0.2);
-            }
 
             &.below-ball {
               top: 25px;

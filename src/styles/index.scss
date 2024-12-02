@@ -251,13 +251,62 @@ aside {
 }
 .alarm-level-5-color-thales {
   background-color: #F2EB40;
-  color: #AB8500;
 }
 .alarm-level-6-color-thales {
   background-color: #E77913;
 }
 .alarm-level-7-color-thales {
   background-color: #E52626;
+}
+
+.alarm-level-urgency-bd {
+  border: 2px solid rgba(247, 64, 64, 0.2);
+}
+
+.alarm-level-senior-bd {
+  border: 2px solid rgb(174, 47, 233, 0.2)
+}
+
+.alarm-level-lurgency-bd {
+  border: 2px solid rgba(248, 131, 63, 0.2)
+}
+
+.alarm-level-general-bd {
+  border: 2px solid rgba(242, 236, 64, 0.2)
+}
+
+.alarm-level-hint-bd {
+  border: 2px solid rgba(69, 177, 255, 0.2);
+}
+
+.alarm-level-normal-bd {
+  border: 2px solid rgba(82, 188, 71, 0.2);
+}
+
+.alarm-level-1-bd {
+  border: 2px solid rgba(169,188,216, 0.2);
+}
+.alarm-level-2-bd {
+  border: 2px solid rgba(82,188,71, 0.2);
+}
+.alarm-level-3-bd {
+  border: 2px solid rgba(45,158,237, 0.2);
+}
+.alarm-level-4-bd {
+  border: 2px solid rgba(218,94,218, 0.2);
+}
+.alarm-level-5-bd {
+  border: 2px solid rgba(242,235,64, 0.2);
+}
+.alarm-level-6-bd {
+  border: 2px solid rgba(231,121,19, 0.2);
+}
+.alarm-level-7-bd {
+  border: 2px solid rgba(229,38,38, 0.2);
+}
+
+.alarm-level-0-bd {
+  border: 2px solid rgba(82, 188, 71, 0.2);
 }
 
 .hite-iconfont {
