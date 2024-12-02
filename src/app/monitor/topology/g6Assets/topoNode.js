@@ -1,5 +1,7 @@
 import G6 from "@antv/g6";
 import { nodeLabelOptions } from "../constant";
+import { formatUptime } from "./utils";
+
 
 
 
@@ -429,6 +431,10 @@ const TopoNode = (options, unregister) => {
             }
 
             if (name === "system.upTime" || name === "database_system.upTime" || name === "middleware_system.upTime") {
+              // 能被整除，大概率是个有效的时间戳，需要处理
+              if (Number(performanceValue) % 100 === 0) {
+                performanceValue = formatUptime(performanceValue);
+              }
               if (performanceValue.includes("天")) {
                 color = colorList[2];
               } else if (performanceValue.includes("小时")) {

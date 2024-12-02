@@ -1070,7 +1070,6 @@ const renderHull = (graph, nodesIds, combosId = [], config = null) => {
       })
     }
     lock = false
-    console.log('nodesIds', graph, nodesIds, combosId, lock, hull);
     // return;
     return graph.createHull({
       id: "storm-hull",
@@ -1088,6 +1087,20 @@ const renderHull = (graph, nodesIds, combosId = [], config = null) => {
     return hull
   }
 
+}
+
+const formatUptime = (timeStamp) => {
+  let time = Number(timeStamp);
+  const day = Math.floor(time / 100 / 86400);
+  let str = "";
+  if (day > 0) {
+    str = day + '天';
+  }
+  const hours = Math.floor(time / 100 % 86400 / 3600);
+  if (hours > 0) {
+    str += hours + '小时';
+  }
+  return str;
 }
 
 export {
@@ -1109,4 +1122,5 @@ export {
   isWholeNetTopo,
   formatBytes,
   renderHull,
+  formatUptime,
 }

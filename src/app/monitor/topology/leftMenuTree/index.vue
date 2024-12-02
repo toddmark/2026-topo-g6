@@ -704,10 +704,20 @@ export default {
       };
 
       const result = [];
-      function resortTree(branch, parentId) {
+      const resortTree = (branch, parentId) => {
         branch.forEach((item, index) => {
           if (item.children && item.children.length > 0) {
             resortTree(item.children, item.id);
+          }
+          const treeId = `${item.id}-${item.isLeaf}`;
+          if (
+            item.children?.length === 0 &&
+            item.isLeaf === false &&
+            this.expandedTree.includes(treeId)
+          ) {
+            this.expandedTree = this.expandedTree.filter(
+              (item) => item != treeId
+            );
           }
           const { id, isLeaf } = item;
           result.push({
@@ -717,7 +727,7 @@ export default {
             parentId,
           });
         });
-      }
+      };
       resortTree(this.treeData, 0);
 
       categorySort(result).then((res) => {
