@@ -13,7 +13,7 @@
           <hite-button v-if="mode == 'edit'" @click="exitEditing" key="exitEditing">返回</hite-button>
           <hite-button v-if="mode == 'review' && $hasPermission('notice:channel:edit')" @click="editCom" key="editCom">编辑</hite-button>
           <hite-button v-if="mode == 'edit'" :disabled="!unsave" @click="saveCom" key="saveCom">保存</hite-button>
-          <hite-button v-if="!ifDesktop" permission="notice:channel:test" :loading="testing" @click="openTestCom" key="openTestCom">测试</hite-button>
+          <hite-button v-if="!ifDesktop" permission="notice:channel:test" @click="openTestCom" key="openTestCom">测试</hite-button>
         </div>
         <section class="right-flexible-wrapper">
           <hite-form :model="form" :rules="rules" label-position="right" label-width="140px" ref="form" class="content-form">
@@ -112,6 +112,32 @@
         </section>
       </div>
     </left-right-template>
+    <hite-dialog title="测试" :visible.sync="dialogTestVisible" width="560px" height="336px" @close="dialogTestVisible = false">
+      <div class="dialog-wrapper">
+        <hite-form :model="testForm" :rules="testRules" label-position="right" label-width="80px" ref="testForm" class="dialog-form">
+          <input type="hidden" v-model="testForm.code"/>
+          <hite-row>
+            <hite-form-item label="账号" prop="receiver">
+              <hite-input v-model="testForm.receiver" placeholder="请输入"></hite-input>
+            </hite-form-item>
+          </hite-row>
+          <hite-row>
+            <hite-form-item label="标题" prop="title">
+              <el-input v-model="testForm.title" placeholder="请输入"></el-input>
+            </hite-form-item>
+          </hite-row>
+          <hite-row>
+            <hite-form-item label="发送内容" prop="content">
+              <hite-input type="textarea" :rows="3" v-model="testForm.content" placeholder="请输入"></hite-input>
+            </hite-form-item>
+          </hite-row>
+        </hite-form>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="default" @click="dialogTestVisible = false">取消</hite-button>
+        <hite-button @click="testCom">确定</hite-button>
+      </div>
+    </hite-dialog>
   </div>
 </template>
 
