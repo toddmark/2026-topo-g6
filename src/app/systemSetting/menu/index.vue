@@ -300,7 +300,7 @@
                     </hite-col>
 
                     <hite-col :span="24" v-if="form.type === 'carousel'">
-                      <hite-form-item label="轮播页签">
+                      <hite-form-item label="轮播页签" prop="carouselTabs">
                         <div class="a-wrapper">
                           <a
                             @click="addTabs"
@@ -323,7 +323,10 @@
                               <el-radio label="topo">拓扑图</el-radio>
                             </hite-radio-group>
                             <div v-if="scope.column.name == 'title'">
-                              <hite-input v-model="scope.row.title" :maxLength="15" />
+                              <hite-input
+                                v-model="scope.row.title"
+                                :maxLength="15"
+                              />
                             </div>
                             <div v-if="scope.column.name == 'content'">
                               <el-cascader

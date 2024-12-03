@@ -897,6 +897,8 @@ export default {
 }
 
 .tag-group-dropmenu {
+  overflow: auto;
+  height: 300px;
   li.el-dropdown-menu__item.active {
     color: var(--tags-view-item-active-color);
   }

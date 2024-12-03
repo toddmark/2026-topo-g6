@@ -15,6 +15,15 @@ export default {
     formSelect
   },
   data() {
+    const checkCarouselTabs = (rule, value, callback) => {
+      const allHasValue = this.carouselTabs.every(item => item.value);
+      if (!allHasValue) {
+        callback(new Error('请选择页面内容'));
+      } else {
+        callback();
+      }
+
+    }
     return {
       filterText: '',
       treeData: [],
@@ -121,6 +130,9 @@ export default {
         path: [
           { required: true, message: '不能为空', trigger: 'blur' }
         ],
+        carouselTabs: [
+          { required: true, validator: checkCarouselTabs, trigger: 'change' }
+        ]
       },
       addRules: {
         name: [
@@ -310,7 +322,9 @@ export default {
         this.isSelectNodeLeaf = false
 
       //浅拷贝
-      this.form = data
+      this.form = data;
+      this.carouselTabs = [{ index: 0, title: "第1页", type: "page", url: "" }];
+
       if (this.form.type === 'dashboard' && (!this.form.parameters || !this.form.parameters.props || !this.form.parameters.props.dashboardName)) {
         this.form.parameters = {
           ...this.form.parameters,
