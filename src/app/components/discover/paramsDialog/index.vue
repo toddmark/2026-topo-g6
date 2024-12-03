@@ -10,7 +10,7 @@
   >
     <div class="wrapper">
       <main class="content" style="padding: 12px 1px 1px 1px">
-        <discover-form :plan="data" disabled></discover-form>
+        <discover-form :plan="data" :hideMap="hideMap" disabled></discover-form>
       </main>
     </div>
     <div slot="footer" class="dialog-footer">

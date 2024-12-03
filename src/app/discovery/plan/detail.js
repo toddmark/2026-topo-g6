@@ -19,6 +19,7 @@ export default {
       id: this.$route.params.id,
       plan: {},
       sampling: getAutoDiscoveryDialogCfg(),
+      hideMap: { samplingAppId: true },
     };
   },
   computed: {

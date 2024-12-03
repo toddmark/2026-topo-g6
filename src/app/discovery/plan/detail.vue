@@ -41,7 +41,7 @@
           ref="discoverForm"
           :plan="plan"
           :disabled="ifViewMode"
-          :hideMap="{ samplingAppId: true }"
+          :hideMap="hideMap"
         />
       </div>
     </div>

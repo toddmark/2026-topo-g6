@@ -14,7 +14,9 @@ export default {
     },
   },
   data() {
-    return {};
+    return {
+      hideMap: { samplingAppId: true },
+    };
   },
   methods: {
     close() {
