@@ -18,6 +18,7 @@ export default {
       ifShowDiffShot: false,
       loading: false,
       loaded: false,
+      folded: false,
     };
   },
   computed: {},
@@ -74,6 +75,14 @@ export default {
     diffShotExpored() {
       this.exporting = false;
       this.ifShowDiffShot = false;
+    },
+    fold() {
+      this.folded = true;
+      this.$refs.monacoDiff.showDiff();
+    },
+    unfold() {
+      this.folded = false;
+      this.$refs.monacoDiff.showAll();
     },
   },
 };

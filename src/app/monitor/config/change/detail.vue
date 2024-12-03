@@ -5,13 +5,24 @@
         <div class="main-content">
           <div class="btns">
             <hite-button key="back" @click="goback">返回</hite-button>
-            <hite-button :loading="exporting" @click="exportResult"
-              >导出结果</hite-button
+            <hite-button v-if="folded" key="unfold" @click="unfold">
+              显示未更改区域
+            </hite-button>
+            <hite-button v-else key="fold" @click="fold">
+              折叠未更改区域
+            </hite-button>
+            <hite-button
+              key="export"
+              :loading="exporting"
+              @click="exportResult"
             >
+              导出结果
+            </hite-button>
           </div>
           <div class="compare-monaco-diff">
             <MonacoDiff
               v-if="loaded"
+              ref="monacoDiff"
               :originalText="sourceContent"
               :modifiedText="targetContent"
             >
