@@ -62,7 +62,7 @@
   border-radius: 2px;
   font-weight: 400;
   font-size: 14px;
-  color: var(--el-radio__inner-checked-bg);
+  color: var(--hite-main-table-button-selected-bg-color);
   line-height: 20px;
   text-align: left;
 }
