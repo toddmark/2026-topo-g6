@@ -130,7 +130,8 @@
           })
         })
       },
-      repaintTable() {
+      repaintTable(flag = true) {
+        this.showLoading = true
         return widgetService.queryWidgetByName.call(this, 'concerned_indicators', {
           resourceClass: this.settingData.resourceClass,
           resourceId: this.settingData.resourceId,
@@ -141,107 +142,7 @@
           orderType: this.settingData.orderType,
         }).then(res => {
           if(res.status == 200) {
-            const columnInfos = res.data[0].propertyObject
-            if (this.settingData.indicatorType == 'collection') {
-              this.tableConfig.columns = this.settingData.metricsItemsPage.filter(m => this.settingData.indicatorItem.includes(m.name)).map(metricsItem => {
-                let colInfo = columnInfos.find(ci => ci.name == metricsItem.name)
-                if(colInfo == null) {
-                  colInfo = metricsItem
-                }
-                let label = ''
-                if(metricsItem.alias != null && metricsItem.alias != '') { // 起了别名，就不带单位
-                  label = metricsItem.alias
-                  // if(metricsItem && metricsItem.unit) {
-                  //   label += '('+ metricsItem.unit +')'
-                  // }
-                } else {
-                  label = metricsItem.label
-                  if(metricsItem && metricsItem.unit && !metricsItem.unitConverter) { // 如果要进行单位转换，则单位不加在表头，而是拼在数值后面
-                    label += '('+ metricsItem.unit +')'              
-                  }
-                }
-                let divisor
-                if(factorJson[this.settingData.indicator] && factorJson[this.settingData.indicator].includes(metricsItem.name)) {
-                  divisor = 1024
-                }
-                return {
-                  name: metricsItem.name,
-                  // label: metricsItem && metricsItem.unit? metricsItem.label + '('+ metricsItem.unit +')': metricsItem.label,
-                  label: label,
-                  width: 100,
-                  sortable: metricsItem.sortable,
-                  unit: metricsItem.unitConverter? metricsItem.unit: null,
-                  type: colInfo && colInfo.dataType === 'enum'? 'enum': 'String',
-                  enum: colInfo && colInfo.dict? colInfo.dict: '',
-                  divisor: divisor
-                }
-
-              })
-              if(res.data[0].objectList != null && res.data[0].objectList.length > 0) {
-                this.showLoading = false
-                this.page = res.data[0].objectList
-                this.pageCopy = JSON.parse(JSON.stringify(this.page))
-                this.tableConfig.total = this.page.length
-              } else {
-                if(res.data[0].needPrompt) {
-                  this.showLoading = true
-                  this.waitNotify()
-                }
-                this.page = []
-                this.pageCopy = []
-                this.tableConfig.total = 0
-                this.tableConfig.sort = {}
-              }
-            } else {
-              this.formData = this.settingData.metricsItemsPage.filter(m => this.settingData.indicatorItem.includes(m.name)).map(metricsItem => {
-                let colInfo = columnInfos.find(ci => ci.name == metricsItem.name)
-                if(colInfo == null) {
-                  colInfo = metricsItem
-                }
-                let val = ''
-                if(res.data[0].objectList != null && res.data[0].objectList.length > 0) {
-                  this.showLoading = false
-                  const vs = res.data[0].objectList[0]
-                  for(let key in vs) {
-                    if(colInfo && colInfo.name == key) {
-                      if(colInfo.dataType === 'enum') {
-                        val = colInfo.dict && this.$store.getters.dictionaryInfo[colInfo.dict].options.find(v => v.value == vs[key]).label || vs[key]
-                      } else {
-                        val = vs[key]
-                        if(val != null && val !== '' && metricsItem.unitConverter && metricsItem.unit) {
-                          val = this.__indicatoItemFormatUnit({indicatorName: this.settingData.indicator, itemName: key, value: val, unit: metricsItem.unit})
-                        }
-                      }
-                    }
-                  }
-                } else {
-                  if(res.data[0].needPrompt) {
-                    this.showLoading = true
-                    this.waitNotify()
-                  }
-                  val = '--'
-                }
-                let label = ''
-                if(metricsItem.alias != null && metricsItem.alias != '') {
-                  label = metricsItem.alias
-                  // if(metricsItem && metricsItem.unit) {
-                  //   label += '('+ metricsItem.unit +')'
-                  // }
-                } else {
-                  label = metricsItem.label
-                  if(metricsItem && metricsItem.unit && !metricsItem.unitConverter) {
-                    label += '('+ metricsItem.unit +')'
-                  }
-                }
-                return {
-                  name: metricsItem.name,
-                  // label: metricsItem && metricsItem.unit? metricsItem.label + '('+ metricsItem.unit +')': metricsItem.label,
-                  label: label,
-                  value: val
-                }
-
-              })
-            }
+            this.handleResData(res.data[0], flag)
           } else {
             this.$refs.errNotice.open(res.message)
           }
@@ -257,7 +158,119 @@
       },
       updateTable() {
         this.receiveNotify = true
-        this.repaintTable()
+        this.repaintTable(false)
+      },
+      handleResData(data, ifEmptyConfirm, ifFromTrigger) {
+        const columnInfos = data.propertyObject
+        if((data.objectList == null || data.objectList.length === 0) && ifEmptyConfirm && !data.indicatorMonitorTemplate) {
+          this.$hiteConfirm('监控模板未配置采集，是否要触发一次采集?', '提示', {
+            confirmButtonText: '确定',
+            cancelButtonText: '取消',
+            type: 'warning'
+          }).then(() => {
+            this.triggerIndicatorCollect().then(() => {
+              this.waitNotify()
+            })
+          }).catch(() => {
+            this.showLoading = false
+            this.$message({
+              type: 'info',
+              message: '已取消操作'
+            })
+          })
+        } else if(!ifFromTrigger) { // 不需要触发采集的且不是调用触发采集接口回调进来的，直接关闭loading
+          this.showLoading = false
+        }
+        if (this.settingData.indicatorType == 'collection') {
+          this.tableConfig.columns = this.settingData.metricsItemsPage.filter(m => this.settingData.indicatorItem.includes(m.name)).map(metricsItem => {
+            let colInfo = columnInfos.find(ci => ci.name == metricsItem.name)
+            if(colInfo == null) {
+              colInfo = metricsItem
+            }
+            let label = ''
+            if(metricsItem.alias != null && metricsItem.alias != '') { // 起了别名，就不带单位
+              label = metricsItem.alias
+              // if(metricsItem && metricsItem.unit) {
+              //   label += '('+ metricsItem.unit +')'
+              // }
+            } else {
+              label = metricsItem.label
+              if(metricsItem && metricsItem.unit && !metricsItem.unitConverter) { // 如果要进行单位转换，则单位不加在表头，而是拼在数值后面
+                label += '('+ metricsItem.unit +')'              
+              }
+            }
+            let divisor
+            if(factorJson[this.settingData.indicator] && factorJson[this.settingData.indicator].includes(metricsItem.name)) {
+              divisor = 1024
+            }
+            return {
+              name: metricsItem.name,
+              // label: metricsItem && metricsItem.unit? metricsItem.label + '('+ metricsItem.unit +')': metricsItem.label,
+              label: label,
+              width: 100,
+              sortable: metricsItem.sortable,
+              unit: metricsItem.unitConverter? metricsItem.unit: null,
+              type: colInfo && colInfo.dataType === 'enum'? 'enum': 'String',
+              enum: colInfo && colInfo.dict? colInfo.dict: '',
+              divisor: divisor
+            }
+
+          })
+          if(data.objectList != null && data.objectList.length > 0) {
+            this.page = data.objectList
+            this.pageCopy = JSON.parse(JSON.stringify(this.page))
+            this.tableConfig.total = this.page.length
+          } else {
+            this.page = []
+            this.pageCopy = []
+            this.tableConfig.total = 0
+            this.tableConfig.sort = {}
+          }
+        } else {
+          this.formData = this.settingData.metricsItemsPage.filter(m => this.settingData.indicatorItem.includes(m.name)).map(metricsItem => {
+            let colInfo = columnInfos.find(ci => ci.name == metricsItem.name)
+            if(colInfo == null) {
+              colInfo = metricsItem
+            }
+            let val = ''
+            if(data.objectList != null && data.objectList.length > 0) {
+              const vs = data.objectList[0]
+              for(let key in vs) {
+                if(colInfo && colInfo.name == key) {
+                  if(colInfo.dataType === 'enum') {
+                    val = colInfo.dict && this.$store.getters.dictionaryInfo[colInfo.dict].options.find(v => v.value == vs[key]).label || vs[key]
+                  } else {
+                    val = vs[key]
+                    if(val != null && val !== '' && metricsItem.unitConverter && metricsItem.unit) {
+                      val = this.__indicatoItemFormatUnit({indicatorName: this.settingData.indicator, itemName: key, value: val, unit: metricsItem.unit})
+                    }
+                  }
+                }
+              }
+            } else {
+              val = '--'
+            }
+            let label = ''
+            if(metricsItem.alias != null && metricsItem.alias != '') {
+              label = metricsItem.alias
+              // if(metricsItem && metricsItem.unit) {
+              //   label += '('+ metricsItem.unit +')'
+              // }
+            } else {
+              label = metricsItem.label
+              if(metricsItem && metricsItem.unit && !metricsItem.unitConverter) {
+                label += '('+ metricsItem.unit +')'
+              }
+            }
+            return {
+              name: metricsItem.name,
+              // label: metricsItem && metricsItem.unit? metricsItem.label + '('+ metricsItem.unit +')': metricsItem.label,
+              label: label,
+              value: val
+            }
+
+          })
+        }
       },
       waitNotify() {
         this.receiveNotify = false
@@ -309,6 +322,25 @@
           return this.$store.getters.dictionaryInfo[key].options.find(v => v.value == val).label
         }
         return val
+      },
+      triggerIndicatorCollect() {
+        this.showLoading = true
+        return widgetService.queryWidgetByName.call(this, 'concerned_indicators', {
+          resourceClass: this.settingData.resourceClass,
+          resourceId: this.settingData.resourceId,
+          config: this.settingData,
+          indicator: this.settingData.indicator,
+          indicatorItem: this.settingData.indicatorItem.join(','),
+          orderItem: this.settingData.orderItem? this.settingData.orderItem: this.settingData.indicatorItem[0],
+          orderType: this.settingData.orderType,
+          triggerCollector: true
+        }).then(res => {
+          if(res.status == 200) {
+            this.handleResData(res.data[0], false, true)
+          } else {
+            this.$refs.errNotice.open(res.message)
+          }
+        })
       }
     },
   }
