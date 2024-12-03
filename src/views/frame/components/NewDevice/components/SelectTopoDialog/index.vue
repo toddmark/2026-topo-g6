@@ -3,16 +3,22 @@
     class="common-dialog select-topo-dialog"
     :visible="visible"
     title="入库"
-    width="700px"
+    width="560px"
     @close="close"
   >
     <div class="dialog-wrapper">
       <div class="dialog-content">
+        <div class="tips">
+          <div class="tip" v-for="(tip, index) in tips" :key="tip">
+            {{ `${index + 1}.${tip}` }}
+          </div>
+        </div>
         <hite-form
+          class="select-topo-form"
           :model="form"
           :rules="rules"
           label-position="right"
-          label-width="120px"
+          label-width="80px"
           ref="form"
         >
           <hite-row>
@@ -45,8 +51,28 @@
 <script src="./index.js"></script>
 <style lang="scss" scoped>
 .dialog-wrapper {
-  padding: 16px 16px 11px;
+  padding: 16px 24px 11px;
   max-height: 50vh;
   overflow: auto;
+}
+
+.tips {
+  padding: 4px 8px;
+  background: rgba(20, 137, 244, 0.1);
+  border-radius: 2px;
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--el-radio__inner-checked-bg);
+  line-height: 20px;
+  text-align: left;
+}
+
+.select-topo-form {
+  padding-top: 8px;
+  ::v-deep {
+    .el-form-item {
+      padding-right: 0 !important;
+    }
+  }
 }
 </style>

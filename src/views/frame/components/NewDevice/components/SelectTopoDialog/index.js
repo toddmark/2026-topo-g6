@@ -1,5 +1,6 @@
 import { queryCategoryTree } from "./utils/request";
 import { splitValue } from "./utils/index";
+import { tips } from "./utils/config";
 
 export default {
   name: "SelectTopoDialog",
@@ -21,6 +22,7 @@ export default {
       },
       rules: {},
       tree: [],
+      tips,
     };
   },
   created() {
