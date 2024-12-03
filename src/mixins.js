@@ -372,6 +372,40 @@ Vue.mixin({
         }
       }
     },
+    $batchResult(params = {}) {
+      const { data, type = "删除", resultParams = {} } = params;
+
+      if (this.$$banMessage == true) {
+        return;
+      }
+      if (data == null) {
+        return;
+      }
+      if (data.success == 0) {
+        if (data.fail > 0) {
+          this.$showResults({
+            msgs: [`${type}失败 ${data.fail} 条。失败原因：[${data.message}]`],
+            ...resultParams,
+          });
+        } else {
+          this.$success(`${type}成功`);
+        }
+      } else {
+        if (data.fail == 0) {
+          this.$showResults({
+            msgs: [`成功${type} ${data.success} 条`],
+            ...resultParams,
+          });
+        } else {
+          this.$showResults({
+            msgs: [
+              `${type}完成, 成功 ${data.success} 条, 失败 ${data.fail} 条。失败原因: [${data.message}]`,
+            ],
+            ...resultParams,
+          });
+        }
+      }
+    },
     $deleteInfo(data) {
       if (this.$$banMessage == true) {
         return;

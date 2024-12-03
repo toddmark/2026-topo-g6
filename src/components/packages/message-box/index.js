@@ -55,6 +55,20 @@ function initInstance(propsData) {
   });
   instance.callback = defaultCallback;
 }
+
+// 销毁实例
+function destroyInstance() {
+  try {
+    instance.$destroy && instance.$destroy(); // 销毁 Vue 实例
+    if (instance.$el && instance.$el.parentNode) {
+      instance.$el.parentNode.removeChild(instance.$el); // 从 DOM 中移除元素
+    }
+
+    instance = null;
+  } catch (err) {
+    console.error(err);
+  }
+}
 // 打开对话框
 function showNextMsg() {
   if (!instance) {
@@ -102,6 +116,11 @@ function showNextMsg() {
       Vue.nextTick(() => {
         instance.visible = true;
       });
+    } else {
+      // 否则销毁实例
+      if (instance) {
+        destroyInstance();
+      }
     }
   }
 }

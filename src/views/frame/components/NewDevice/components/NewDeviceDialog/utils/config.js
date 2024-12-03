@@ -1,8 +1,10 @@
+import { canBeAdded, canBeDeleted, canBeIgnored } from "./index";
+
 export const getTableConfig = (args = {}) => {
   const { vm } = args;
 
   return {
-    selectMode: false,
+    selectMode: "multi",
     rowKey: "id",
     height: 600,
     refresh: {
@@ -49,7 +51,6 @@ export const getTableConfig = (args = {}) => {
       {
         name: "sourceType",
         label: "来源",
-        search: false,
         type: "enum",
         options: [
           { value: 1, label: "新设备发现" },
@@ -69,7 +70,6 @@ export const getTableConfig = (args = {}) => {
         ],
         width: 80,
         widthFixed: true,
-        search: false,
       },
     ],
     operation: {
@@ -79,30 +79,24 @@ export const getTableConfig = (args = {}) => {
           name: "import",
           label: "入库",
           icon: "&#xe65c;",
-          act: vm.addToLib,
-          validate: (row, index) => {
-            return row.status == 0;
-          },
+          act: vm.singleAdd,
+          validate: (row) => canBeAdded(row),
         },
         {
           name: "del",
           label: "删除",
           icon: "&#xe6c4;",
-          act: vm.delNewDevice,
+          act: vm.singleDel,
           hide: true,
-          validate: (row, index) => {
-            return row.status == 1 || row.status == 2;
-          },
+          validate: (row) => canBeDeleted(row),
         },
         {
           name: "ignore",
           label: "忽略",
           icon: "&#xe6c5;",
-          act: vm.delNewDevice,
+          act: vm.singleIgnore,
           hide: true,
-          validate: (row, index) => {
-            return row.status == 0;
-          },
+          validate: (row) => canBeIgnored(row),
         },
       ],
     },
@@ -110,9 +104,19 @@ export const getTableConfig = (args = {}) => {
   };
 };
 
-export const getAddToLibDialogCfg = () => {
+export const getSelectTopoDialogCfg = () => {
   return {
     visible: false,
-    id: null,
+    selection: [],
+  };
+};
+
+export const getProgressingCfg = (args = {}) => {
+  const { text = "入库中，请不要关闭弹窗" } = args;
+  return {
+    loading: false,
+    text,
+    textDot: "true",
+    progress: { percentage: 0 },
   };
 };
