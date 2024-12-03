@@ -154,7 +154,7 @@
         </span>
       </el-tooltip>
 
-      <fragment v-if="isEdit">
+      <template v-if="isEdit">
         <!-- 背景设置 -->
         <el-tooltip key="bgSet" content="背景设置" placement="bottom">
           <span @click="clickToolItem('bgSet')" class="tools-item">
@@ -172,7 +172,7 @@
             <hite-svg-theme :icon="'#icon-beijingshezhi'" />
           </span>
         </el-tooltip>
-      </fragment>
+      </template>
 
       <!-- 拓扑告警 -->
       <el-tooltip key="topoAlarm" content="拓扑告警" placement="bottom">
@@ -188,7 +188,7 @@
         </span>
       </el-tooltip>
 
-      <fragment
+      <template
         v-if="isEdit && !this.$$hiteConfig.topo.config.topoAlarm.allAlarm"
       >
         <!-- 拓扑告警设置 -->
@@ -201,7 +201,7 @@
             <hite-svg-theme :icon="'#icon-gaojingliebiaopeizhi'" />
           </span>
         </el-tooltip>
-      </fragment>
+      </template>
 
       <!-- 卡片风格 -->
       <el-tooltip
@@ -260,7 +260,7 @@
         </span>
       </el-tooltip>
 
-      <fragment v-if="isEdit">
+      <template v-if="isEdit">
         <!-- 告警设置 -->
         <el-tooltip key="alarmLevel" content="告警设置" placement="bottom">
           <span class="tools-item">
@@ -311,7 +311,7 @@
           class="tools-divider"
           direction="vertical"
         ></el-divider>
-      </fragment>
+      </template>
 
       <!-- 排列方式 -->
       <el-tooltip
@@ -336,7 +336,7 @@
       </el-tooltip>
 
       <!-- 添加资源 -->
-      <fragment v-if="isEdit">
+      <template v-if="isEdit">
         <el-tooltip
           v-if="$$hiteConfig.topo.config.toolbar.showAddResource && !isSubnet"
           key="addResource"
@@ -444,7 +444,7 @@
         </el-tooltip> -->
 
         <!-- <el-divider class="tools-divider" direction="vertical"></el-divider> -->
-      </fragment>
+      </template>
 
       <!-- 图元下标 -->
       <!-- <el-tooltip key="node-label" content="图元下标" placement="bottom">
@@ -489,13 +489,15 @@
         </span>
       </el-tooltip> -->
 
-      <fragment v-if="isEdit && graph && !isSubnet">
+      <template v-if="isEdit && graph && !isSubnet">
         <!-- 同步设置 thales版本 -->
-        <fragment
-          v-if="$$hiteConfig.topo.config.toolbar.syncDialog"
-          v-permission="handlePermission()"
-        >
-          <el-tooltip key="syncDialog" content="同步设置" placement="bottom">
+        <template v-if="$$hiteConfig.topo.config.toolbar.syncDialog">
+          <el-tooltip
+            v-permission="handlePermission()"
+            key="syncDialog"
+            content="同步设置"
+            placement="bottom"
+          >
             <span @click="clickToolItem('syncDialog')" class="tools-item">
               <hite-svg-theme
                 slot="reference"
@@ -506,8 +508,8 @@
               />
             </span>
           </el-tooltip>
-        </fragment>
-        <fragment v-else>
+        </template>
+        <template v-else>
           <!-- 同步设置 hite版本 -->
           <el-tooltip key="syncSet" content="同步设置" placement="bottom">
             <span @click="clickToolItem('syncSet')" class="tools-item">
@@ -562,8 +564,8 @@
               </el-popover>
             </span>
           </el-tooltip>
-        </fragment>
-      </fragment>
+        </template>
+      </template>
 
       <!-- 下标（文字）颜色 -->
       <!-- <el-tooltip key="label-color" content="下标颜色" placement="bottom">
@@ -575,7 +577,11 @@
       </el-tooltip> -->
 
       <!-- 告警回放 -->
-      <el-tooltip v-if="!isEdit" content="故障回溯" placement="bottom">
+      <el-tooltip
+        v-if="$$hiteConfig.topo.config.toolbar.alarmCallBack && !isEdit"
+        content="故障回溯"
+        placement="bottom"
+      >
         <span @click="clickToolItem('alarmRePlay')" class="tools-item">
           <hite-svg-theme icon="#icon-gaojinghuifang" />
         </span>
@@ -599,10 +605,10 @@
 
       <!-- LLDP -->
       <el-tooltip
+        v-if="$$hiteConfig.topo.config.toolbar.lldpView && !isEdit"
         key="lldpView"
         content="LLDP视图"
         placement="bottom"
-        v-if="!isEdit"
       >
         <span class="tools-item" @click="clickToolItem('lldpView')">
           <hite-svg-theme :icon="'#icon-LLDPshitu'" />

@@ -11,7 +11,7 @@
       </div></el-tooltip
     >
     <new-device></new-device>
-    <alarm-statistic></alarm-statistic>
+    <alarm-statistic v-if="$$hiteConfig.alarm.config.userbarAlarm"></alarm-statistic>
     <user-message v-show="$$hiteConfig.global.config.userMessage"></user-message>
     <div class="userbar-right">
       <div class="avatar-wraper" @click="openUserInfoDialog">
