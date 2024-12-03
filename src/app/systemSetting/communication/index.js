@@ -44,13 +44,17 @@ export default {
           ],
         },
         showPwd:false,
-        mode: 'review'
+        mode: 'review',
+        testing: false,
       }
 
     },
     computed: {
       ifDesktop() {
         return this.form?.code === "websocket";
+      },
+      ifWeChatBot() {
+        return this.form?.code === "weChatBotKey";
       },
     },
     created() {
@@ -86,7 +90,7 @@ export default {
                   { required: true, message: '不能为空', trigger: 'blur' }
                 ]
               }
-  
+
               if (item.type === "email") {
                 const rules = getArray(this.rules['property.'+index+'.value']);
                 rules.push({ type: 'email', message: `${item.label}为邮箱地址`, trigger: ['blur'] });
@@ -127,17 +131,17 @@ export default {
           }
         });
       },
-      openTestCom() {
-        this.$refs.form.validate((valid) => {
-          if (valid) {
-            this.dialogTestVisible = true
-            this.testForm.receiver = ''
-            this.testForm.title = ''
-            this.testForm.content = ''
-          } else {
-            return false;
-          }
-        });
+      validateForm() {
+        return new Promise((resolve) => this.$refs.form.validate(resolve));
+      },
+      async openTestCom() {
+        const valid = await this.validateForm();
+        if (!valid) return;
+
+        this.dialogTestVisible = true
+        this.testForm.receiver = ''
+        this.testForm.title = ''
+        this.testForm.content = ''
       },
       testCom() {
         this.$refs.testForm.validate((valid) => {
@@ -163,6 +167,37 @@ export default {
             return false;
           }
         });
+      },
+      async testWeChat() {
+        const valid = await this.validateForm();
+        if (!valid) return;
+
+        this.testForm.receiver = "test";
+        this.testForm.title = "test";
+        this.testForm.content = "test";
+
+        this.testing = true;
+
+        communicationService
+          .testCommunication(this.testForm)
+          .then((res) => {
+            if (res.status === 200 && res.data) {
+              this.$message({
+                message: "发送成功",
+                type: "success",
+              });
+            } else {
+              // res.data 是发送成功/失败的标识，status只是代表请求成功
+              const message =
+                res.status === 200 && !res.data
+                  ? "发送失败"
+                  : `发送失败：${res.message}`;
+              this.$errorTip(message);
+            }
+          })
+          .finally(() => {
+            this.testing = false;
+          });
       },
       comClick(item, e) {
         const setCurrent = () => {
@@ -214,7 +249,7 @@ export default {
             this.$message({
               type: 'info',
               message: '已取消操作'
-            })   
+            })
           })
         } else {
           this.getData(this.currId, false).then(() => {
