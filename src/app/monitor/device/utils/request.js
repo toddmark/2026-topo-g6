@@ -52,6 +52,7 @@ export const queryTableConfig = async ({ vm, formName }) => {
           name: "discovery",
           label: "设备管控",
           icon: "&#xe6e2;",
+          permission: "monitor:monitorDevice:edit",
           act: vm.handleCtrlDevice,
         },
       ];
