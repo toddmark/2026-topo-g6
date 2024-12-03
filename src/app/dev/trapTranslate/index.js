@@ -26,7 +26,8 @@ export default {
           actions: [
             {
               name: "edit", label: "编辑", icon: "edit", act: this.edit, validate: (row) => {
-                return row.flag === "1"; //自定义
+                // 关永昌的需求 true ||
+                return true || row.flag === "1"; //自定义
               }
             },
             {

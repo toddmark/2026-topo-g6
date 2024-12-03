@@ -13,6 +13,14 @@
     "4": "#C23AB5",
     "5": "#EC3F3F"
   },
+  "alarmLevelBorder": {
+    "0": "alarm-level-normal-bd",
+    "1": "alarm-level-hint-bd",
+    "2": "alarm-level-general-bd",
+    "3": "alarm-level-lurgency-bd",
+    "4": "alarm-level-senior-bd",
+    "5": "alarm-level-urgency-bd"
+  },
   "alarmRecoverEnsure": "recover",
   "trap_alarm_validity": -1,
   "trap_validity": 31,
@@ -20,5 +28,6 @@
   "fullExport": false,
   "fullExportAlarmTypes": [],
   "trapBackupExport": false,
-  "treeAlarmTypes": ["perf", "storm", "trap", "syslog", "ip"]
+  "treeAlarmTypes": ["perf", "storm", "trap", "syslog", "ip"],
+  "userbarAlarm": true
 }
