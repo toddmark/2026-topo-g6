@@ -11,7 +11,8 @@
     "tooltip": true,
     "showHalo": true,
     "overContextMenu": false,
-    "createStorm": true
+    "createStorm": true,
+    "deviceControl": true
   },
   "edge": {
     "tooltip": true,
@@ -19,7 +20,9 @@
   },
   "toolbar": {
     "syncDialog": false,
-    "showAddResource":true
+    "showAddResource":true,
+    "lldpView": false,
+    "alarmCallBack": false
   },
-  "lldpView": false
+  "currAlarmType": ["perf", "trap", "syslog", "ip"]
 }
