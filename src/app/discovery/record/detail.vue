@@ -215,6 +215,18 @@
 
 .container {
   ::v-deep {
+    .discover-collapse {
+      .el-collapse-item__wrap {
+        padding: 8px 8px 0;
+        .el-tabs__header {
+          margin-bottom: 0;
+        }
+        .el-tabs__content {
+          border: 1px solid var(--basic-border-color);
+          border-top: none;
+        }
+      }
+    }
     & > .hite-collapse {
       padding: 8px;
       & > .discover-collapse {
@@ -228,20 +240,14 @@
         }
         .el-collapse-item__wrap {
           flex: 1;
-          padding: 8px 8px 0;
           .el-collapse-item__content {
             height: 100%;
             .el-tabs {
               height: 100% !important;
               display: flex;
               flex-direction: column;
-              .el-tabs__header {
-                margin-bottom: 0;
-              }
               .el-tabs__content {
                 flex: 1;
-                border: 1px solid var(--basic-border-color);
-                border-top: none;
                 .el-tab-pane {
                   height: 100%;
                   .left-right-template-container {
