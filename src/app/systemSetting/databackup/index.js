@@ -29,7 +29,7 @@ export default {
           width: 90,
           actions: [
             {label: "还原", icon: "&#xe652;", act: this.restoreBackup},
-            {label: "删除", icon: "delete", act: this.delBackup}
+            {label: "删除", icon: "delete", permission: "db:backup:del", act: this.delBackup}
           ]
         },
         sort: { column: 'time', order: 'desc' },

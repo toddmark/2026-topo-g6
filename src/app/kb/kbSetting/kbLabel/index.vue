@@ -1,5 +1,5 @@
 <template>
-  <div class="container org-container">
+  <div class="container kbLabel-container">
     <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
         <div class="search-wrapper">
@@ -167,7 +167,7 @@
 <script src="./index.js"></script>
 
 <style lang="scss" scoped>
-.org-container {
+.kbLabel-container {
   .search-wrapper {
     display: flex;
     align-items: center;
@@ -226,6 +226,12 @@
 
   .box-card {
     width: 100px;
+  }
+
+  ::v-deep {
+    .el-tree-node__content {
+      width: 100%;
+    }
   }
 }
 

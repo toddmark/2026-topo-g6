@@ -113,6 +113,10 @@
       .el-tabs__header {
         margin: 0 32px 0 24px;
 
+        .el-tabs__nav-next, .el-tabs__nav-prev {
+          line-height: 36px;
+        }
+
         .el-tabs__item {
           height: 36px;
           line-height: 36px;
