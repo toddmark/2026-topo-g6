@@ -620,7 +620,10 @@ export default {
 
       graph.on("edge:click", (evt) => {
         const { item, target } = evt;
-        graph.setItemState(item, "selected", !item.hasState("selected")); // 切换选中
+        const model = item.getModel()
+        if(!model.isComboEdge) {
+          graph.setItemState(item, "selected", !item.hasState("selected")); // 切换选中
+        }
         //! for trigger topoEdge.js@afterDraw
       });
 
