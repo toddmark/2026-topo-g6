@@ -1319,6 +1319,25 @@ export default {
         );
       });
 
+      // render one part offline node to set line color
+      const allEdges = this.graph.getEdges();
+      allEdges.forEach((item) => {
+        const sourceModel = item.getSource().getModel();
+        const targetModel = item.getTarget().getModel();
+        if (
+          sourceModel.workingState === "offline" ||
+          targetModel.workingState === "offline"
+        ) {
+          item.update({
+            deviceOff: true,
+          });
+        } else {
+          item.update({
+            deviceOff: false,
+          });
+        }
+      });
+
       //! this is a stupid code, but can't find a better solution.
       setTimeout(() => {
         readyToSort.forEach((item) => {
@@ -1352,10 +1371,13 @@ export default {
       topologySaveData.elements = nodesToServer(nodes);
 
       //validate same resourid
-      const groupByResourceId = Object.groupBy(topologySaveData.elements, ({resourceId}) => resourceId);
-      for(let item in groupByResourceId) {
-        if(item && groupByResourceId[item].length > 1) {
-          console.error('保存时触发的重复IP',groupByResourceId[item][0].ip);
+      const groupByResourceId = Object.groupBy(
+        topologySaveData.elements,
+        ({ resourceId }) => resourceId
+      );
+      for (let item in groupByResourceId) {
+        if (item && groupByResourceId[item].length > 1) {
+          console.error("保存时触发的重复IP", groupByResourceId[item][0].ip);
         }
       }
 

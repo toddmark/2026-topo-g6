@@ -911,7 +911,7 @@ const formatEdgeLabel = (edgeModel) => {
 }
 
 const formatEdgeColor = (edgeModel, options) => {
-  let { style, workingState, stpStatus, maxLevel } = edgeModel;
+  let { deviceOff, style, workingState, stpStatus, maxLevel } = edgeModel;
   let { AlarmLevel, alarmFilter } = options;
 
   let result = {
@@ -926,13 +926,21 @@ const formatEdgeColor = (edgeModel, options) => {
     alarmFilter = 1;
   }
 
+
+  // 告警等级
   if (
     AlarmLevel[maxLevel]?.color
     && maxLevel >= alarmFilter
   ) {
     result.stroke = AlarmLevel[maxLevel]?.color;
   }
+    console.log("🚀 ~ formatEdgeColor ~ deviceOff:", deviceOff)
+  // 一端离线
+  if (deviceOff) {
+    result.stroke = "#EC3F3F"; //red
+  }
 
+  // 离线状态
   if (stpStatus && stpStatus !== "0") {
     // 环网链路阻塞，灰色
     result.stroke = "#a8a8a8";
@@ -941,8 +949,9 @@ const formatEdgeColor = (edgeModel, options) => {
     result.stroke = "#EC3F3F"; //red
     result.lineDash = 1;
   } else {
-    result.stroke = "#5dbc50"; // green
+    // result.stroke = "#5dbc50"; // green
   }
+  console.log("🚀 ~ formatEdgeColor ~ result:", result)
 
   return result;
 }
