@@ -346,7 +346,7 @@
                     </hite-col>
 
                     <hite-col :span="12" v-if="form.type === 'carousel'">
-                      <hite-form-item label="轮播间隔">
+                      <hite-form-item label="轮播间隔(秒)">
                         <el-input-number
                           controls-position="right"
                           v-model="form.parameters.carouselInterval"

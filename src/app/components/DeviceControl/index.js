@@ -434,11 +434,12 @@ export default {
               // this.test.result = -1;
               // this.test.message = "测试失败";
             }
+            let message = `${type}连接测试成功`;
 
             if (res.data.connect) {
               this.$success({
                 dangerouslyUseHTMLString: true,
-                message: res.message,
+                message: message,
               });
               this.credentialData[type].status = 1;
             }

@@ -76,6 +76,7 @@
 
       <div
         class="tag-group tab-item-container"
+        :data-path="path"
         v-for="[path, item] in visitedViewsGroup"
       >
         <el-dropdown
@@ -116,6 +117,15 @@
                 "
               >
                 <i class="icon-item iconfont" title="刷新">&#xe61d;</i>
+              </span>
+              <span
+                v-if="!isActive(view.path)"
+                class="tab-group-item-btn"
+                @click.stop="
+                  refresh(view, { groupType: path, path: view.path, index })
+                "
+              >
+                <i class="icon-item iconfont" title="关闭">&#xe62f;</i>
               </span>
             </el-dropdown-item>
           </el-dropdown-menu>
@@ -273,6 +283,37 @@ export default {
                   }
                 }
                 break;
+              }
+            }
+
+            // 首先找到标签页中的分组标签
+            const groupTags = dragWrapper.getElementsByClassName("tag-group");
+            if (groupTags.length > 0) {
+              const findActiveTag = Array.from(groupTags).filter((item) => {
+                return val.fullPath.includes(item.getAttribute("data-path"));
+              });
+              // 当前打开的标签在分组中
+              if (findActiveTag.length > 0) {
+                const currentTagDom = findActiveTag[0];
+                const rect = currentTagDom.getBoundingClientRect();
+
+                // 如果当前激活的标签左端点在坐标大于容器右端，说明标签在容器之外，则需要平移
+                const { width: containerWidth, left: containerLeft, right: containerRight } =
+                  info.tagsViewContainer.getBoundingClientRect();
+                if (rect.left > containerRight || rect.left < containerLeft) {
+                  const dragWrapperWidth =
+                    dragWrapper.getBoundingClientRect().width;
+                  let tranlateX = Math.abs(rect.left - containerWidth / 2);
+                  // 左边 24 右边 28 容器宽度 containerWidth
+                  if (tranlateX > dragWrapperWidth - containerWidth - 24 - 28) {
+                    tranlateX = dragWrapperWidth - containerWidth;
+                  }
+                  if(rect.left < 0) {
+                    tranlateX = containerWidth / 2 - rect.left;
+                  }
+                  dragWrapper.style.transform =
+                    "translateX(-" + tranlateX + "px)";
+                }
               }
             }
           }
@@ -898,7 +939,7 @@ export default {
 
 .tag-group-dropmenu {
   overflow: auto;
-  height: 300px;
+  max-height: 300px;
   li.el-dropdown-menu__item.active {
     color: var(--tags-view-item-active-color);
   }
