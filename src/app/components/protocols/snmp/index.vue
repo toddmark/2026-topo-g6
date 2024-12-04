@@ -2,7 +2,7 @@
   <div>
     <hite-dialog class="common-dialog" :visible.sync="config.visible" key="snmp-dialog" :title="config.tool.label" width="1000px" top="20vh" @close="closeTool">
       <div class="protocols-tools-content">
-        <hite-form ref="form" :model="config.params" label-width="120px" :disabled="started" :rules="rules">
+        <hite-form ref="form" :model="config.params" label-width="120px" :disabled="executing" :rules="rules">
           <hite-row :span="24" :gutter="20" style="margin-right: 25px">
             <hite-col :span="12">
               <hite-form-item label="OID" prop="oid" key="oid">
@@ -22,7 +22,7 @@
                   need-fetch-credential
                   :autoFetchCredential="config.props.autoFetchCredential"
                   :defaultResourceId="config.props.defaultResourceId"
-                  :readonlys="[started, started, started, started]"
+                  :readonlys="ipPickerDisabled"
                   :meta="config.props.metaClass"
                   :protocols="['snmp']"
                   @resource-change="ipPickerResourceChange"
@@ -157,7 +157,7 @@
               </hite-form-item>
             </hite-col>
           </hite-row>
-          <hite-row v-if="messages && messages.length" :span="24" :gutter="20" style="margin-right: 25px">
+          <hite-row v-if="hasResult" :span="24" :gutter="20" style="margin-right: 25px">
             <hite-col :span="24">
               <hite-form-item label="执行结果" key="result">
                 <screen :messages="messages"></screen>
@@ -167,8 +167,16 @@
         </hite-form>
       </div>
       <span slot="footer" class="dialog-footer">
-        <hite-button type="default" @click="closeTool">取消</hite-button>
-        <hite-button :loading="started" @click="executeTool">执行</hite-button>
+        <hite-button key="cancel" type="default" @click="closeTool">取消</hite-button>
+        <template v-if="hasResult">
+          <hite-button key="export" :disabled="executing" @click="exportResult">
+            导出结果
+          </hite-button>
+          <hite-button key="clear" :disabled="executing" @click="clearResult">
+            清除结果
+          </hite-button>
+        </template>
+        <hite-button key="execute" :loading="executing" @click="executeTool">执行</hite-button>
       </span>
     </hite-dialog>
     <hite-dialog title="访问凭据" :visible.sync="dialogVisitKeyVisible" key="visitKey-dialog" width="90%" height="80%" @close="dialogVisitKeyVisible = false">
@@ -188,7 +196,6 @@
 </template>
 
 <script>
-import { getString } from "@/utils/index";
 import ToolExecutor from '@/api/operation/toolExecutor.js';
 import credentialService from "@/api/monitor/credentialService";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
@@ -255,7 +262,7 @@ export default {
           { required: true, message: '不能为空', trigger: ['blur', 'change'] }
         ],
       },
-      started: false,
+      executing: false,
       messages: [],
       dialogVisitKeyVisible: false,
       visitKeyPage: [],
@@ -285,6 +292,14 @@ export default {
       },
       immediate: true,
     }
+  },
+  computed: {
+    hasResult() {
+      return this.messages && this.messages.length > 0;
+    },
+    ipPickerDisabled() {
+      return [this.executing, this.executing, this.executing, this.executing];
+    },
   },
   created() {
     this.toolExecutor = new ToolExecutor();
@@ -404,7 +419,7 @@ export default {
         this.config.tool = {};
         this.config.params = {};
         this.messages = [];
-        this.started = false;
+        this.executing = false;
         this.$emit("close");
       });
     },
@@ -421,9 +436,24 @@ export default {
             onMessage: this.onMsg,
             onError: this.onError
           });
-          this.started = true;
+          this.executing = true;
         })
         .catch(() => {});
+    },
+    async exportResult() {
+      const { action } = await this.$commonHiteConfirm({ text: "确认导出执行结果吗?" });
+      if (action === "cancel") return;
+
+      const text = this.messages.join("\n");
+      const filename = `snmp浏览-${this.config.params.ipAddress}-执行结果`;
+
+      this.$downloadTXT({ filename, text });
+    },
+    async clearResult() {
+      const { action } = await this.$commonHiteConfirm({ text: "确认清除执行结果吗?" });
+      if (action === "cancel") return;
+
+      this.messages = [];
     },
     connected() {
       this.addMessage("开始执行!");
@@ -441,10 +471,10 @@ export default {
     },
     disconnected(e) {
       this.addMessage("执行完成!");
-      this.started = false;
+      this.executing = false;
     },
     addMessage(message) {
-      this.started && this.messages.push(message);
+      this.executing && this.messages.push(message);
     },
   },
 };

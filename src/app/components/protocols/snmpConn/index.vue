@@ -14,7 +14,7 @@
           ref="form"
           :model="config.params"
           label-width="120px"
-          :disabled="started"
+          :disabled="executing"
           :rules="rules"
         >
           <hite-row :span="24" :gutter="20" style="margin-right: 25px">
@@ -25,7 +25,7 @@
                   need-fetch-credential
                   :autoFetchCredential="config.props.autoFetchCredential"
                   :defaultResourceId="config.props.defaultResourceId"
-                  :readonlys="[started, started, started, started]"
+                  :readonlys="ipPickerDisabled"
                   :meta="config.props.metaClass"
                   :protocols="['snmp']"
                   @resource-change="ipPickerResourceChange"
@@ -268,7 +268,7 @@
             </hite-col>
           </hite-row>
           <hite-row
-            v-if="messages && messages.length"
+            v-if="hasResult"
             :span="24"
             :gutter="20"
             style="margin-right: 25px"
@@ -282,8 +282,16 @@
         </hite-form>
       </div>
       <span slot="footer" class="dialog-footer">
-        <hite-button type="default" @click="closeTool">取消</hite-button>
-        <hite-button :loading="started" @click="executeTool">执行</hite-button>
+        <hite-button key="cancel" type="default" @click="closeTool">取消</hite-button>
+        <template v-if="hasResult">
+          <hite-button key="export" :disabled="executing" @click="exportResult">
+            导出结果
+          </hite-button>
+          <hite-button key="clear" :disabled="executing" @click="clearResult">
+            清除结果
+          </hite-button>
+        </template>
+        <hite-button key="execute" :loading="executing" @click="executeTool">执行</hite-button>
       </span>
     </hite-dialog>
     <hite-dialog
@@ -382,7 +390,7 @@ export default {
           { required: true, message: "不能为空", trigger: ["blur", "change"] },
         ],
       },
-      started: false,
+      executing: false,
       messages: [],
       dialogVisitKeyVisible: false,
       visitKeyPage: [],
@@ -433,6 +441,14 @@ export default {
         sort: { column: "updatedTime", order: "desc" },
       },
     };
+  },
+  computed: {
+    hasResult() {
+      return this.messages && this.messages.length > 0;
+    },
+    ipPickerDisabled() {
+      return [this.executing, this.executing, this.executing, this.executing];
+    },
   },
   watch: {
     "config.props.visitKeyItems": {
@@ -577,7 +593,7 @@ export default {
         this.config.tool = {};
         this.config.params = {};
         this.messages = [];
-        this.started = false;
+        this.executing = false;
         this.$emit("close");
       });
     },
@@ -593,9 +609,24 @@ export default {
           onMessage: this.onMsg,
           onError: this.onError,
         });
-        this.started = true;
+        this.executing = true;
       })
       .catch(() => {});
+    },
+    async exportResult() {
+      const { action } = await this.$commonHiteConfirm({ text: "确认导出执行结果吗?" });
+      if (action === "cancel") return;
+
+      const text = this.messages.join("\n");
+      const filename = `snmp测试-${this.config.params.ipAddress}-执行结果`;
+
+      this.$downloadTXT({ filename, text });
+    },
+    async clearResult() {
+      const { action } = await this.$commonHiteConfirm({ text: "确认清除执行结果吗?" });
+      if (action === "cancel") return;
+
+      this.messages = [];
     },
     connected() {
       this.addMessage("开始执行!");
@@ -613,10 +644,10 @@ export default {
     },
     disconnected(e) {
       this.addMessage("执行完成!");
-      this.started = false;
+      this.executing = false;
     },
     addMessage(message) {
-      this.started && this.messages.push(message);
+      this.executing && this.messages.push(message);
     },
   },
 };

@@ -2,7 +2,7 @@
   <div>
     <hite-dialog class="common-dialog" :visible.sync="config.visible" :title="config.tool.label" width="1000px" top="20vh" @close="closeTool">
       <div class="protocols-tools-content">
-        <hite-form ref="form" :model="config.params" label-width="120px" :disabled="started" :rules="rules">
+        <hite-form ref="form" :model="config.params" label-width="120px" :disabled="executing" :rules="rules">
           <hite-row :span="24" :gutter="20" style="margin-right: 25px">
             <hite-col :span="12">
               <hite-form-item label="IP地址" prop="ip" key="ip">
@@ -12,6 +12,7 @@
                   need-fetch-credential
                   :autoFetchCredential="config.props.autoFetchCredential"
                   :defaultResourceId="config.props.defaultResourceId"
+                  :readonlys="ipPickerDisabled"
                   :protocols="['ssh']"
                   @resource-change="ipPickerResourceChange"
                 />
@@ -49,7 +50,7 @@
               </hite-form-item>
             </hite-col>
           </hite-row>
-          <hite-row v-if="messages && messages.length" :span="24" :gutter="20" style="margin-right: 25px">
+          <hite-row v-if="hasResult" :span="24" :gutter="20" style="margin-right: 25px">
             <hite-col :span="24">
               <hite-form-item label="执行结果" key="result">
                 <screen :messages="messages"></screen>
@@ -59,8 +60,16 @@
         </hite-form>
       </div>
       <span slot="footer" class="dialog-footer">
-        <hite-button type="default" @click="closeTool">取消</hite-button>
-        <hite-button :loading="started" @click="executeTool">执行</hite-button>
+        <hite-button key="cancel" type="default" @click="closeTool">取消</hite-button>
+        <template v-if="hasResult">
+          <hite-button key="export" :disabled="executing" @click="exportResult">
+            导出结果
+          </hite-button>
+          <hite-button key="clear" :disabled="executing" @click="clearResult">
+            清除结果
+          </hite-button>
+        </template>
+        <hite-button key="execute" :loading="executing" @click="executeTool">执行</hite-button>
       </span>
     </hite-dialog>
 
@@ -113,9 +122,17 @@ export default {
           { required: true, message: '不能为空', trigger: 'change' }
         ],
       },
-      started: false,
+      executing: false,
       messages: [],
     };
+  },
+  computed: {
+    hasResult() {
+      return this.messages && this.messages.length > 0;
+    },
+    ipPickerDisabled() {
+      return [this.executing, this.executing, this.executing, this.executing];
+    },
   },
   methods: {
     validate() {
@@ -140,7 +157,7 @@ export default {
         this.config.tool = {};
         this.config.params = {};
         this.messages = [];
-        this.started = false;
+        this.executing = false;
 
         this.$emit("close");
       });
@@ -149,7 +166,7 @@ export default {
       this.validate()
         .then(() => {
           const reqData = this.config.params;
-          this.started = true;
+          this.executing = true;
           programService.testProgram(reqData)
             .then((res) => {
               const { status, data } = res;
@@ -163,10 +180,25 @@ export default {
               }
             })
             .finally(() => {
-              this.started = false;
+              this.executing = false;
             });
         })
         .catch(() => {});
+    },
+    async exportResult() {
+      const { action } = await this.$commonHiteConfirm({ text: "确认导出执行结果吗?" });
+      if (action === "cancel") return;
+
+      const text = this.messages.join("\n");
+      const filename = `ssh-${this.config.params.ip}-执行结果`;
+
+      this.$downloadTXT({ filename, text });
+    },
+    async clearResult() {
+      const { action } = await this.$commonHiteConfirm({ text: "确认清除执行结果吗?" });
+      if (action === "cancel") return;
+
+      this.messages = [];
     },
     addMessage(message) {
       this.messages.push(message);
