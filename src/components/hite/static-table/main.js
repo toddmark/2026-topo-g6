@@ -657,6 +657,25 @@ export default {
         return result;
       };
     },
+    rowsActions() {
+      const rows = getArray(this.value);
+      const rowsActions = rows.map((row, index) =>
+        this.activeActions(row, index)
+      );
+      return rowsActions;
+    },
+    hasActions() {
+      return this.rowsActions.some((rowActions) => rowActions.length > 0);
+    },
+    hasOperation() {
+      return (
+        this.showOperation &&
+        this.config.operation &&
+        this.config.operation.actions &&
+        this.config.operation.actions.length > 0 &&
+        this.hasActions
+      );
+    },
   },
   mounted() {
     if (this.config.dragRow) {

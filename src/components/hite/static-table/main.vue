@@ -242,10 +242,10 @@
         </template>
 
         <el-table-column fixed="right"
-          v-if="showOperation && config.operation && config.operation.actions && config.operation.actions.length > 0"
+          v-if="hasOperation"
           :label="config.operation.label || '操作'" :width="actionWidth">
           <template slot-scope="scope">
-            <a v-for="(action, index) in activeActions(scope.row, scope.$index)" :key="index">
+            <a v-for="(action, index) in rowsActions[scope.$index]" :key="index">
               <hite-button :style="index !== 0 ? 'margin-left:8px' : ''" size="mini" type="text" :icon="action.icon"
                 :disabled="action.disabled" :label="action.label" :timeout="action.immediate ? 0 : 1000"
                 class="table-action-button"
