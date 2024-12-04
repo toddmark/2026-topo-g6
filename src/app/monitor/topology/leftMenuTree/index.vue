@@ -616,8 +616,10 @@ export default {
               deleteBySubnetId(subnetId).then((res) => {
                 if (res.status === 200) {
                   this.$success("删除成功");
-                  this.getCategoryTree();
                   successCall();
+                  setTimeout(() => {
+                    this.getCategoryTree();
+                  },500)
                 }
               });
             }
