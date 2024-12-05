@@ -15,6 +15,7 @@ import * as echarts from 'echarts';
 import { setAudioDetectFlag, getAudioDetectFlag } from "@/utils/checkAutoplaySupport";
 import { getObject, getArray } from "@/utils/index";
 import { levelOrderTraversal } from "@/utils/tree";
+import { queryDeskChannel } from "./utils/request";
 
 const homePageMenu = {
   name: 'pandect',
@@ -165,12 +166,7 @@ export default {
     // }, 5000)
     // !test end
 
-    const { supportAutoplayAudio } = this.$store.state.app;
-    const ifShownDetectAudioDialog = getAudioDetectFlag();
-
-    if (!supportAutoplayAudio && ifShownDetectAudioDialog == null) {
-      this.openDetectAudioDialog();
-    }
+    this.checkIfAudioOpen();
   },
   methods: {
     initLeftMenu() {
@@ -194,6 +190,37 @@ export default {
       const { isFirstLevel, isLeaf } = getObject(this.$route.meta);
       const isFirstLevelLeaf = isFirstLevel && isLeaf;
       store.commit("menu/SET_LEFT_MENU_SWITCH", !isFirstLevelLeaf);
+    },
+    // 检查是否需要打开声音提示弹窗
+    async checkIfAudioOpen() {
+      // 是否打开过弹窗
+      const ifShownDetectAudioDialog = getAudioDetectFlag();
+      // 打开过弹窗就不用再次打开了
+      if (ifShownDetectAudioDialog) return;
+
+      // 请求桌面信息，获取是否打开声音弹窗的开关
+      const { success, message, data } = await queryDeskChannel();
+
+      if (!success) {
+        return console.error(message);
+      }
+
+      // audioDialogCfg: 声音弹窗的配置项
+      const {
+        property: [audioDialogCfg],
+      } = data;
+
+      if (audioDialogCfg) {
+        // ableToOpenAudioDialog: 是否配置能够打开声音弹窗
+        const { value: ableToOpenAudioDialog } = audioDialogCfg;
+        // 浏览器是否支持播放声音
+        const { supportAutoplayAudio } = this.$store.state.app;
+
+        // 能够打开声音弹窗 & 不支持播放声音
+        if (ableToOpenAudioDialog && !supportAutoplayAudio) {
+          this.openDetectAudioDialog();
+        }
+      }
     },
     updateWidth() {
       let hiddenRight = document.querySelector('.hidden-right')

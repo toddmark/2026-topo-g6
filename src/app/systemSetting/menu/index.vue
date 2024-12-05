@@ -301,7 +301,7 @@
 
                     <hite-col :span="24" v-if="form.type === 'carousel'">
                       <hite-form-item label="轮播页签" prop="carouselTabs">
-                        <div class="a-wrapper">
+                        <div class="a-wrapper" v-if="!isReadonly">
                           <a
                             @click="addTabs"
                             style="margin-left: 12px; color: #39adff"
@@ -312,20 +312,23 @@
                         <hite-static-table
                           ref="indicatorItemTable"
                           :value="carouselTabs"
-                          :config="carouselTabsConfig"
+                          :config="isReadonly? carouselTabsReadonlyConfig: carouselTabsConfig"
                         >
                           <template v-slot:row="scope">
                             <hite-radio-group
                               v-if="scope.column.name === 'type'"
                               v-model="scope.row.type"
+                              :disabled="isReadonly"
                             >
                               <el-radio label="page">菜单</el-radio>
                               <el-radio label="topo">拓扑图</el-radio>
                             </hite-radio-group>
                             <div v-if="scope.column.name == 'title'">
+                              <span v-if="isReadonly">{{ scope.row.title }}</span>
                               <hite-input
                                 v-model="scope.row.title"
                                 :maxLength="15"
+                                v-else
                               />
                             </div>
                             <div v-if="scope.column.name == 'content'">
@@ -333,11 +336,13 @@
                                 v-show="scope.row.type === 'page'"
                                 v-model="scope.row.value"
                                 :options="carouselOptions"
+                                :disabled="isReadonly"
                               ></el-cascader>
                               <el-cascader
                                 v-show="scope.row.type === 'topo'"
                                 v-model="scope.row.value"
                                 :options="carouselTopoTree"
+                                :disabled="isReadonly"
                               ></el-cascader>
                             </div>
                           </template>
@@ -352,6 +357,7 @@
                           v-model="form.parameters.carouselInterval"
                           :min="1"
                           :max="60"
+                          :disabled="isReadonly"
                         />
                       </hite-form-item>
                     </hite-col>

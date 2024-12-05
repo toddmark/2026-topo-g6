@@ -38,10 +38,20 @@ const startStopCommunication = (id) => {
   })
 }
 
+// 通过code查询
+const queryByCode = (args = {}) => {
+  const { code } = args;
+  return opsRequest({
+    url: `/api/v1/notice/channel/queryByCode/${code}`,
+    method: "get",
+  });
+};
+
 export default {
   queryCommunicationList,
   queryCommunication,
   saveCommunication,
   testCommunication,
   startStopCommunication,
+  queryByCode,
 }

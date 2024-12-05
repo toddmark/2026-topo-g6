@@ -108,6 +108,16 @@ export default {
         sort: { column: 'updatedTime', order: 'desc' },
 
       },
+      carouselTabsReadonlyConfig: {
+        selectMode: false,
+        rowKey: 'index',
+        columns: [
+          { name: "type", label: "页面类型", width: 150, widthFixed: true, type: 'template', sortable: false },
+          { name: "title", label: "页面标题", width: 200, type: 'template', sortable: false },
+          { name: "content", label: "页面内容", width: 200, type: 'template', sortable: false },
+        ],
+        sort: { column: 'updatedTime', order: 'desc' },
+      },
       carouselOptions: [],
       activeName: 0,
       carouselTopoTree: [],
@@ -196,6 +206,7 @@ export default {
         this.getData().then(() => {
           this.form = this.treeData[0]
           resolve()
+          this.initCarouselOptions()
           if (this.form.type === 'dashboard' && this.form.parameters.props.dashboardName) {
             this.fetchDashboardLabel(this.form.parameters.props.dashboardName)
           }
@@ -204,6 +215,28 @@ export default {
           })
         })
       })
+    },
+    initCarouselOptions() {
+      this.carouselOptions = JSON.parse(JSON.stringify(this.treeData));
+
+      function recombineTree(data) {
+        for (let i = 0; i < data.length; i++) {
+          data[i] = {
+            children: data[i].children,
+            value: data[i].name + '~~' + data[i].url,
+            label: data[i].title,
+            disabled: data[i].type === 'carousel' || data[i].name === 'menu',
+          }
+          if (data[i].children && data[i].children.length === 0) {
+            delete data[i].children;
+          } else if (data[i].children && data[i].children.length > 0) {
+            recombineTree(data[i].children);
+          }
+        }
+      }
+
+      recombineTree(this.carouselOptions);
+      this.getCategoryTree();
     },
     refresh() {
       this.getData().then(() => {
@@ -349,27 +382,6 @@ export default {
         if (!this.form.parameters.carouselInterval) {
           this.form.parameters.carouselInterval = 5;
         }
-
-        this.carouselOptions = JSON.parse(JSON.stringify(this.treeData));
-
-        function recombineTree(data) {
-          for (let i = 0; i < data.length; i++) {
-            data[i] = {
-              children: data[i].children,
-              value: data[i].name + '~~' + data[i].url,
-              label: data[i].title,
-              disabled: data[i].type === 'carousel' || data[i].name === 'menu',
-            }
-            if (data[i].children && data[i].children.length === 0) {
-              delete data[i].children;
-            } else if (data[i].children && data[i].children.length > 0) {
-              recombineTree(data[i].children);
-            }
-          }
-        }
-
-        recombineTree(this.carouselOptions);
-        this.getCategoryTree();
 
       }
     },

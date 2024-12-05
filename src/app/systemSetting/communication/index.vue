@@ -104,18 +104,30 @@
                     <el-row>
                       <el-col :span="12" v-for="(item, index) in form.property" :key="item.name">
                         <hite-form-item :label="item.label" :prop="'property.'+index+'.value'">
-                          <hite-input-password
-                            v-if="item.hidden"
-                            v-model="item.value"
-                            :maxlength="255"
-                            :readonly="mode == 'review'"
-                          ></hite-input-password>
-                          <hite-input
-                            v-else
-                            v-model="item.value"
-                            :maxlength="255"
-                            :readonly="mode == 'review'"
-                          ></hite-input>
+                          <template v-if="item.type === 'switch'">
+                            <hite-switch
+                              v-model="item.value"
+                              :disabled="mode == 'review'"
+                              :active-value="true"
+                              :inactive-value="false"
+                              active-text="启用"
+                              inactive-text="停用"
+                            ></hite-switch>
+                          </template>
+                          <template v-else>
+                            <hite-input-password
+                              v-if="item.hidden"
+                              v-model="item.value"
+                              :maxlength="255"
+                              :readonly="mode == 'review'"
+                            ></hite-input-password>
+                            <hite-input
+                              v-else
+                              v-model="item.value"
+                              :maxlength="255"
+                              :readonly="mode == 'review'"
+                            ></hite-input>
+                          </template>
                         </hite-form-item>
                       </el-col>
                     </el-row>

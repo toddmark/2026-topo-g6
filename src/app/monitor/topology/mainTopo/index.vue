@@ -1079,6 +1079,7 @@ export default {
           style: {
             lineAppendWidth: 16,
             stroke: "#66bc57",
+            lineWidth: 1,
             //   endArrow: { path: G6.Arrow.triangle(10, 20, 25), d: 0 },
             //   startArrow: { path: G6.Arrow.triangle(10, 20, 25), d: 0 },
           },
