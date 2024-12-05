@@ -1,6 +1,6 @@
 <template>
   <div class="user-message-container">
-    <el-badge class="userbar-badge" is-dot v-if="count && count > 0">
+    <el-badge class="userbar-badge" is-dot v-if="hasUnreadMessage">
       <el-tooltip content="用户消息" effect="dark" placement="bottom">
         <div class="msg-wrapper" @click="setShow">
           <i class="iconfont hite-msg">&#xe6c6;</i>
@@ -155,7 +155,11 @@ export default {
       ifLoadingMessage: false,
     };
   },
-  computed: {},
+  computed: {
+    hasUnreadMessage() {
+      return this.count && this.count > 0;
+    },
+  },
   created() {
     this.loadTotal();
   },
@@ -248,25 +252,27 @@ export default {
         }
       }
 
-      if (this.ifLoadingCount) return;
+      // 没有未读消息时，再去查询是否存在未读消息
+      if (!this.hasUnreadMessage) {
+        if (this.ifLoadingCount) return;
+        this.ifLoadingCount = true;
 
-      this.ifLoadingCount = true;
-
-      userService
-        .getMessageCount()
-        .then((res) => {
-          if (res.status == 200) {
-            this.count = res.data;
-          } else {
-            console.log(res);
-          }
-        })
-        .catch((err) => {
-          console.log(err);
-        })
-        .finally(() => {
-          this.ifLoadingCount = false;
-        });
+        userService
+          .getMessageCount()
+          .then((res) => {
+            if (res.status == 200) {
+              this.count = res.data;
+            } else {
+              console.log(res);
+            }
+          })
+          .catch((err) => {
+            console.log(err);
+          })
+          .finally(() => {
+            this.ifLoadingCount = false;
+          });
+      }
     },
     clickMsg(item) {
       userService
