@@ -108,6 +108,16 @@ export default {
         sort: { column: 'updatedTime', order: 'desc' },
 
       },
+      carouselTabsReadonlyConfig: {
+        selectMode: false,
+        rowKey: 'index',
+        columns: [
+          { name: "type", label: "页面类型", width: 150, widthFixed: true, type: 'template', sortable: false },
+          { name: "title", label: "页面标题", width: 200, type: 'template', sortable: false },
+          { name: "content", label: "页面内容", width: 200, type: 'template', sortable: false },
+        ],
+        sort: { column: 'updatedTime', order: 'desc' },
+      },
       carouselOptions: [],
       activeName: 0,
       carouselTopoTree: [],
