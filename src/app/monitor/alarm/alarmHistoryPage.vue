@@ -26,29 +26,41 @@
             <template v-slot:row="data">
               <alarm-label v-if="data.column.name === 'alarmLevel'" :value="data.row.alarmLevel"></alarm-label>
               <template v-if="data.column.name === 'theme'">
-                <hite-tooltip :content="data.row.alarmValue != null && data.row.alarmValue != '' && JSON.parse(data.row.alarmValue).label" effect="dark" placement="top">
-                  <span style="display: inline-block; width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;">
-                    {{ data.row.alarmValue != null && data.row.alarmValue != '' && JSON.parse(data.row.alarmValue).label }}
-                  </span>
-                </hite-tooltip>
+                <hite-cell-tooltip
+                  :value="
+                    data.row.alarmValue != null &&
+                    data.row.alarmValue != '' &&
+                    JSON.parse(data.row.alarmValue).label
+                  "
+                />
               </template>
               <template v-if="data.column.name === 'indicatorLabel'">
                 {{ (data.row.indicatorKey != null && data.row.indicatorKey !== ''? data.row.indicatorKey.split(':').slice(1).join(':'): '') + data.row.indicatorLabel }}
               </template>
               <template v-if="data.column.name == 'resourceLabel'">
-                <a
+                <hite-cell-tooltip
                   v-if="data.row.alarmType === 'trap'"
-                  style="color:#18AFFF"
+                  :value="data.row.resourceLabel"
+                  is-link
                   @click="() => handleTrapResourceClick(data)"
-                >
-                  {{ data.row.resourceLabel }}
-                </a>
-                <a
+                />
+                <hite-cell-tooltip
                   v-else
-                  @click="data.row.recoverReason != 'RESOURCE_DELETED'? $toPage({name: 'performanceDetail', params:{meta: data.row.resourceClass, template: 'resource', id: data.row.resourceId}}): clickTip('资源已删除')"
-                  style="color:#18AFFF">
-                  {{ data.row.resourceLabel}}
-                </a>
+                  :value="data.row.resourceLabel"
+                  is-link
+                  @click="
+                    data.row.recoverReason != 'RESOURCE_DELETED'
+                      ? $toPage({
+                          name: 'performanceDetail',
+                          params: {
+                            meta: data.row.resourceClass,
+                            template: 'resource',
+                            id: data.row.resourceId,
+                          },
+                        })
+                      : clickTip('资源已删除')
+                  "
+                />
               </template>
               <template v-if="data.column.name == 'detectorLabel'">
                 <a

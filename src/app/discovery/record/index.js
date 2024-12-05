@@ -22,7 +22,7 @@ export default {
         selectMode: "multi",
         columns: [
           { name: "name", label: "结果名称", width: 200, type: "router", router: { name: "discoveryRecordDetail", params: "id" } },
-          { name: "planName", label: "发现规则", width: 100, className: "router-tool-tip-color", type: "template" },
+          { name: "planName", label: "发现规则", width: 100, type: "template" },
           { name: "status", label: "执行状态", width: 120, type: "template", enum: "discovery_status", widthFixed: true },
           { name: "startTime", label: "开始时间", type: Date, width: 180, widthFixed: true },
           { name: "endTime", label: "结束时间", type: Date, width: 180, widthFixed: true },

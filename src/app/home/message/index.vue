@@ -20,58 +20,27 @@
             <template v-slot:row="scope">
               <template v-if="scope.column.name == 'title'">
                 <template v-if="ifSelectReport">
-                  <hite-tooltip :content="scope.row.title" effect="dark" placement="top">
-                    <span style="display: inline-block; width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;">
-                      <hite-placeholder
-                        :value="scope.row.title"
-                        use-default-slot
-                      >
-                        <a v-if="scope.row.content.executeOriginalStatus == '2'" @click="clickReportTitle(scope.row)" style="color:#18AFFF">{{ scope.row.title }}</a>
-                        <span v-else>{{ scope.row.title }}</span>
-                      </hite-placeholder>
-                    </span>
-                  </hite-tooltip>
+                  <hite-cell-tooltip
+                    :value="scope.row.title"
+                    :is-link="scope.row.content.executeOriginalStatus == '2'"
+                    @click="clickReportTitle(scope.row)"
+                  />
                 </template>
                 <template v-else>
-                  <hite-tooltip :content="scope.row.title" effect="dark" placement="top">
-                    <span style="display: inline-block; width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;">
-                      <hite-placeholder
-                        :value="scope.row.title"
-                        use-default-slot
-                      >
-                        <a style="color:#18AFFF" @click="readAndGoDetail(scope.row)">{{ scope.row.title }}</a>
-                      </hite-placeholder>
-                    </span>
-                  </hite-tooltip>
+                  <hite-cell-tooltip
+                    :value="scope.row.title"
+                    is-link
+                    @click="readAndGoDetail(scope.row)"
+                  />
                 </template>
               </template>
               <template v-if="scope.column.name == 'content.resourceLabel'">
                 <template v-if="ifSelectConfig">
-                  <hite-tooltip
-                    :content="scope.row.content.resourceLabel"
-                    effect="dark"
-                    placement="top"
-                  >
-                    <span
-                      style="
-                        display: inline-block;
-                        width: 100%;
-                        overflow: hidden;
-                        white-space: nowrap;
-                        text-overflow: ellipsis;
-                      "
-                    >
-                      <a
-                        v-if="__isNotEmpty(scope.row.content.resourceLabel)"
-                        @click="clickResourceLabel(scope.row)"
-                        style="color: #18afff"
-                        >{{ scope.row.content.resourceLabel }}</a
-                      >
-                      <span v-else style="color: var(--basic-font-color)"
-                        >--</span
-                      >
-                    </span>
-                  </hite-tooltip>
+                  <hite-cell-tooltip
+                    :value="scope.row.content.resourceLabel"
+                    is-link
+                    @click="() => clickResourceLabel(scope.row)"
+                  />
                 </template>
               </template>
               <hite-enum v-if="scope.column.name =='status'" :value="scope.row.status" enum="message_status" :style="'color: ' + getStatusColor(scope.row.status)"></hite-enum>

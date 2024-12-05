@@ -53,38 +53,16 @@
           </div>
         </template>
         <template v-if="data.column.name == 'resourceLabel'">
-          <hite-tooltip
-            effect="dark"
-            :content="data.row.resourceLabel"
-            placement="top-start"
-          >
-            <span
-              style="
-                display: inline-block;
-                width: 100%;
-                overflow: hidden;
-                white-space: nowrap;
-                text-overflow: ellipsis;
-                vertical-align: middle;
-              "
-            >
-              <a
-                v-if="
-                  data.row.metaClass &&
-                  !['ipDevice', 'unknownSwitch'].includes(data.row.metaClass)
-                "
-                @click="() => handleResourceLabelClick(data)"
-                style="color: #18afff"
-              >
-                {{ data.row.resourceLabel }}
-              </a>
-              <span v-else style="color: var(--basic-font-color)">{{
-                data.row.resourceLabel || "--"
-              }}</span>
-            </span>
-          </hite-tooltip>
-        </template></template
-      >
+          <hite-cell-tooltip
+            :value="data.row.resourceLabel"
+            :is-link="
+              data.row.metaClass &&
+              !['ipDevice', 'unknownSwitch'].includes(data.row.metaClass)
+            "
+            @click="() => handleResourceLabelClick(data)"
+          />
+        </template>
+      </template>
     </hite-main-table>
     <import-res-info-dialog
       v-if="importResInfoDialogConfig.visible"
