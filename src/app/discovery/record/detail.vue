@@ -113,6 +113,15 @@
                                   >
                                 </div>
                               </template>
+                              <template v-slot:row="scope">
+                                <template v-if="scope.column.name == 'label'">
+                                  <hite-cell-tooltip
+                                    :value="scope.row.label"
+                                    :is-link="isDevMode"
+                                    @click="openMonacoDialog(scope)"
+                                  />
+                                </template>
+                              </template>
                             </hite-main-table>
                           </div>
                         </section>
@@ -147,6 +156,13 @@
         :data="record.param"
         @close="closeDiscoveryParamsDialog"
       ></discovery-params-dialog>
+      <monaco-editor-dialog
+        v-if="monacoEditorConfig.visible"
+        :visible="monacoEditorConfig.visible"
+        :title="monacoEditorConfig.title"
+        :text="monacoEditorConfig.text"
+        @close="closeMonacoDialog"
+      ></monaco-editor-dialog>
     </div>
     <hite-beeper :id="'discovery_record_' + $route.params.id" v-if="this.record.status === 'processing'" :topics="topic"
       @beep="refresh"></hite-beeper>

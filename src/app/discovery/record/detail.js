@@ -3,19 +3,29 @@ import resourceMeta from '@/app/components/meta/resource/index.vue';
 import discoveryService from "@/api/discovery/discover.js";
 import { filterTree } from "@/utils/tree";
 import { getArray, getObject, getNumber } from "@/utils";
+import MonacoEditorDialog from "@/app/components/monaco/monacoEditorDialog/index.vue";
 import DiscoveryParamsDialog from "@/app/components/discover/paramsDialog/index.vue";
 import { getDiscParamsDlCfg } from "@/app/components/discover/paramsDialog/utils/config";
 import { debounce } from "lodash";
-import { getDefaultNames, BASIC_NAME, DISCOVER_NAME } from "./utils/config.js"
+import {
+  getDefaultNames,
+  getMonacoEditorConfig,
+  BASIC_NAME,
+  DISCOVER_NAME,
+} from "./utils/config.js";
 
 export default {
   props: {
   },
   components: {
+    MonacoEditorDialog,
     resourceMeta,
     DiscoveryParamsDialog,
   },
   computed: {
+    isDevMode() {
+      return sessionStorage.getItem("devMode") === "devManager";
+    },
   },
   created() {
     this.load();
@@ -41,7 +51,7 @@ export default {
       tableConfig: {
         columns: [
         { name: "metaClass", label: "资源类型", width: 150, type:"meta", widthFixed: true},
-        { name: "label", label: "名称"},
+        { name: "label", label: "名称", type: "template" },
         { name: "ip", label: "IP地址", width: 150, type:"IP", widthFixed: true},
         { name: "name", label: "标识"},
         { name: "type", label: "状态", type: "enum", enum:"discovery_result_type", width: 100, widthFixed: true }],
@@ -61,6 +71,7 @@ export default {
       BASIC_NAME,
       DISCOVER_NAME,
       collapseValue: getDefaultNames(),
+      monacoEditorConfig: getMonacoEditorConfig(),
       discParamsDlCfg: getDiscParamsDlCfg(),
     };
   },
@@ -295,6 +306,15 @@ export default {
         this.importProgressData.loading = false;
         this.$error("导入失败", err);
       });
+    },
+    openMonacoDialog({ row }) {
+      const { label, ip } = row;
+      this.monacoEditorConfig.title = `${label}{${ip})`;
+      this.monacoEditorConfig.text = JSON.stringify(row, null, 4);
+      this.monacoEditorConfig.visible = true;
+    },
+    closeMonacoDialog() {
+      this.monacoEditorConfig = getMonacoEditorConfig();
     },
     showPlan(){
     },
