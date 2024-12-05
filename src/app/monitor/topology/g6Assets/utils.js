@@ -934,7 +934,7 @@ const formatEdgeColor = (edgeModel, options) => {
   ) {
     result.stroke = AlarmLevel[maxLevel]?.color;
   }
-    console.log("🚀 ~ formatEdgeColor ~ deviceOff:", deviceOff)
+
   // 一端离线
   if (deviceOff) {
     result.stroke = "#EC3F3F"; //red
@@ -951,7 +951,6 @@ const formatEdgeColor = (edgeModel, options) => {
   } else {
     // result.stroke = "#5dbc50"; // green
   }
-  console.log("🚀 ~ formatEdgeColor ~ result:", result)
 
   return result;
 }
@@ -1028,10 +1027,10 @@ const renderHull = (graph, nodesIds, combosId = [], config = null) => {
       return;
     }
   }
-  if (nodesIds.length === 1) {
-    // !一个风暴节点，会画个圆，难看
-    return;
-  }
+  // if (nodesIds.length === 1) {
+  //   // !一个风暴节点，会画个圆，难看
+  //   return;
+  // }
 
   if (lock) {
     return
@@ -1080,11 +1079,12 @@ const renderHull = (graph, nodesIds, combosId = [], config = null) => {
     }
     lock = false
     // return;
+
     return graph.createHull({
       id: "storm-hull",
       type: "bubble",
       members: nodesIds,
-      padding: 10,
+      padding: nodesIds.length > 2 ? 10 : 70,
       style: {
         fill: "#FF4F4F",
         stroke: "#FF0000",
