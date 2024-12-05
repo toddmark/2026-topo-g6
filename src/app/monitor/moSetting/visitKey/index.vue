@@ -36,28 +36,9 @@
           </template>
           <template v-slot:row="data">
             <template v-if="data.column.name == 'conditions'">
-              <hite-tooltip
-                effect="dark"
-                :content="displayConditions({ row: data.row })"
-                placement="top"
-              >
-                <span
-                  style="
-                    display: inline-block;
-                    width: 100%;
-                    overflow: hidden;
-                    white-space: nowrap;
-                    text-overflow: ellipsis;
-                    vertical-align: middle;
-                  "
-                >
-                  <span
-                    v-if="data.row.conditions && data.row.conditions.length > 0"
-                    >{{ displayConditions({ row: data.row }) }}</span
-                  >
-                  <span v-else>--</span></span
-                >
-              </hite-tooltip>
+              <hite-cell-tooltip
+                :value="displayConditions({ row: data.row })"
+              />
             </template>
           </template>
         </hite-main-table>

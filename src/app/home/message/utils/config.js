@@ -16,7 +16,6 @@ export const getConfigTableConfig = (params = {}) => {
         label: "资源名称",
         search: false,
         type: "template",
-        className: "router-tool-tip-color",
         width: 150,
       },
       { name: "time", label: "消息时间", type: Date, width: 180, widthFixed: true },
