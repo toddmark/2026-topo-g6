@@ -620,21 +620,16 @@
         <span class="tools-item">
           <el-popover placement="bottom-start" v-model="helpVisible">
             <div class="help-topo">
-              <div class="two-columns">
-                <div class="card-panel">
-                  <div class="title">图元风格</div>
+              <div class="card-panel top-box">
+                <div class="col-one">
                   <div class="item">
                     <img src="/static/images/topo/help/normal.svg" alt="" />
-                    <span>无边框</span>
+                    <span>经典风格</span>
                   </div>
                   <div class="item">
                     <img src="/static/images/topo/help/card.svg" alt="" />
-                    <span>有边框</span>
+                    <span>卡片风格</span>
                   </div>
-                </div>
-
-                <div class="card-panel">
-                  <div class="title">告警效果</div>
                   <div class="item">
                     <img src="/static/images/topo/help/bubble.svg" alt="" />
                     <span>气泡效果</span>
@@ -644,9 +639,7 @@
                     <span>动画闪烁</span>
                   </div>
                 </div>
-
-                <div class="card-panel">
-                  <div class="title">特殊标识</div>
+                <div class="col-two">
                   <div class="item">
                     <img src="/static/images/topo/help/offline.svg" alt="" />
                     <span>资源离线状态</span>
@@ -655,10 +648,6 @@
                     <img src="/static/images/topo/help/hasDeleted.svg" alt="" />
                     <span>资源已被删除</span>
                   </div>
-                </div>
-
-                <div class="card-panel">
-                  <div class="title">性能光圈</div>
                   <div class="item">
                     <img
                       src="/static/images/topo/help/performance.svg"
@@ -666,10 +655,12 @@
                     />
                     <span>性能光圈</span>
                   </div>
+                  <div class="item">
+                    <img src="/static/images/topo/help/rm.svg" alt="" />
+                    <span>环网管理设备</span>
+                  </div>
                 </div>
-
-                <div class="card-panel">
-                  <div class="title">链路状态</div>
+                <div class="col-three">
                   <div class="item">
                     <img src="/static/images/topo/help/normalLink.svg" alt="" />
                     <span>正常链路</span>
@@ -678,14 +669,7 @@
                     <img src="/static/images/topo/help/errorLink.svg" alt="" />
                     <span>故障链路</span>
                   </div>
-                </div>
 
-                <div class="card-panel">
-                  <div class="title">环网标识</div>
-                  <div class="item">
-                    <img src="/static/images/topo/help/rm.svg" alt="" />
-                    <span>环网管理设备</span>
-                  </div>
                   <div class="item">
                     <img src="/static/images/topo/help/rBlockLink.svg" alt="" />
                     <span>环网阻塞链路</span>
@@ -696,9 +680,9 @@
                   </div>
                 </div>
               </div>
+
               <div class="full-columns">
                 <div class="card-panel">
-                  <div class="title">告警等级颜色</div>
                   <div class="item">
                     <span v-for="item in alarmLevelOptions">
                       <span class="dot" :style="`background: ${item.color};`"
@@ -707,18 +691,35 @@
                       {{ item.text }}
                     </span>
                   </div>
-                </div>
-
-                <div class="card-panel">
-                  <div class="title">告警角标说明</div>
-                  <img
-                    class="special-num"
-                    src="/static/images/topo/help/alarmLevel5.svg"
-                    alt=""
-                  />
-                  <div class="offset-left item">数字：资源实时告警数量</div>
                   <div class="offset-left item">
-                    颜色：资源实时告警的最高异常等级颜色
+                    <img
+                      class="special-num"
+                      src="/static/images/topo/help/alarmLevel5.svg"
+                      alt=""
+                    />
+                    数字：资源实时告警数量 颜色：资源实时告警的最高异常等级颜色
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-panel top-box">
+                <div class="col-one">
+                  <div class="item">
+                    <div class="title">红色包裹内为网络风暴波及的设备</div>
+                    <img
+                      class="net-storm"
+                      src="/static/images/topo/help/netStorm.svg"
+                      alt=""
+                    />
+                  </div>
+                </div>
+                <div class="col-two">
+                  <div class="item">
+                    <div class="title">快捷键</div>
+                    <div>
+                      <p>框选 Shift + 鼠标左键拖拽</p>
+                      <p>连选 Ctrl + 鼠标左键点击</p>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1785,6 +1786,17 @@ export default {
   padding: 4px 8px;
   display: flex;
   flex-direction: column;
+  .top-box {
+    display: flex;
+    .net-storm {
+      width: 160px;
+    }
+    .col-one,
+    .col-two,
+    .col-three {
+      margin-right: 10px;
+    }
+  }
   .card-panel {
     position: relative;
     padding: 4px 12px;
@@ -1792,7 +1804,7 @@ export default {
     border-radius: 4px;
     margin-bottom: 4px;
     .title {
-      color: #8c8c8c;
+      color: var(--basic-font-color);
     }
     img {
       width: 60px;
@@ -1804,7 +1816,8 @@ export default {
     }
     .special-num {
       position: absolute;
-      bottom: 15px;
+      left: 12px;
+      bottom: 6px;
     }
     .offset-left {
       margin-left: 16px;
