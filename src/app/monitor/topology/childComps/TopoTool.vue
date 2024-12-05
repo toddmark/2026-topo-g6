@@ -671,12 +671,12 @@
                   </div>
 
                   <div class="item">
-                    <img src="/static/images/topo/help/rBlockLink.svg" alt="" />
-                    <span>环网阻塞链路</span>
+                    <img src="/static/images/topo/help/rBlockPort.svg" alt="" />
+                    <span>阻塞链路与端口</span>
                   </div>
                   <div class="item">
-                    <img src="/static/images/topo/help/rBlockPort.svg" alt="" />
-                    <span>环网阻塞端口</span>
+                    <img src="/static/images/topo/help/deviceOff.svg" alt="" />
+                    <span>疑似掉线链路</span>
                   </div>
                 </div>
               </div>
