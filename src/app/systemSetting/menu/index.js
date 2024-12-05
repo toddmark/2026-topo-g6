@@ -188,6 +188,15 @@ export default {
 
       return url;
     },
+    menuTypeDisabled() {
+      if((!this.toAdd && !this.edite) || this.form.name === 'overview') {
+        return true
+      }
+      if(this.form.parameters?.props?.disabledMenuType === true) {
+        return true
+      }
+      return false
+    }
   },
   created() {
     this.iconList = {}
