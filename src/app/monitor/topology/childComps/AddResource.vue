@@ -122,8 +122,8 @@ export default {
 .container {
   padding: 10px 0;
   position: relative;
-  ::v-deep .el-tabs.el-tabs--top .el-tabs__header {
-    display: none;
-  }
+  // ::v-deep .el-tabs.el-tabs--top .el-tabs__header {
+  //   display: none;
+  // }
 }
 </style>
