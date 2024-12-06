@@ -17,7 +17,7 @@
               <span :class="{active: timeSelected == '7d'}" @click="tableTimeChange(7)">7d</span>
               <span :class="{active: timeSelected == '30d'}" @click="tableTimeChange(30)">30d</span>
             </div>
-            <img src="static/images/wd-performance-line.svg" style="width: 32px; height: 32px; cursor: pointer;"
+            <img src="static/images/widget/wd-performance-line.svg" style="width: 32px; height: 32px; cursor: pointer;"
                  alt="折线" @click="changeToChart">
           </div>
         </div>
@@ -582,7 +582,7 @@ export default {
                 my24h: {
                   show: true,
                   title: '近24小时',
-                  icon: this.timeSelected == '24h' ? 'image://static/images/wd-performance-24h-active.svg' : this.$$theme == 'dark' ? 'image://static/images/wd-performance-24h-dark.svg' : 'image://static/images/wd-performance-24h-light.svg',
+                  icon: this.timeSelected == '24h' ? 'image://static/images/widget/wd-performance-24h-active.svg' : this.$$theme == 'dark' ? 'image://static/images/widget/wd-performance-24h-dark.svg' : 'image://static/images/widget/wd-performance-24h-light.svg',
                   onclick: () => {
                     this.timeSelected = '24h'
                     this.getTimeRangeTime({timeRange: '1'})
@@ -592,7 +592,7 @@ export default {
                 my3d: {
                   show: true,
                   title: '近3天',
-                  icon: this.timeSelected == '3d' ? 'image://static/images/wd-performance-3d-active.svg' : this.$$theme == 'dark' ? 'image://static/images/wd-performance-3d-dark.svg' : 'image://static/images/wd-performance-3d-light.svg',
+                  icon: this.timeSelected == '3d' ? 'image://static/images/widget/wd-performance-3d-active.svg' : this.$$theme == 'dark' ? 'image://static/images/widget/wd-performance-3d-dark.svg' : 'image://static/images/widget/wd-performance-3d-light.svg',
                   onclick: () => {
                     this.timeSelected = '3d'
                     this.getTimeRangeTime({timeRange: '3'})
@@ -602,7 +602,7 @@ export default {
                 my7d: {
                   show: true,
                   title: '近7天',
-                  icon: this.timeSelected == '7d' ? 'image://static/images/wd-performance-7d-active.svg' : this.$$theme == 'dark' ? 'image://static/images/wd-performance-7d-dark.svg' : 'image://static/images/wd-performance-7d-light.svg',
+                  icon: this.timeSelected == '7d' ? 'image://static/images/widget/wd-performance-7d-active.svg' : this.$$theme == 'dark' ? 'image://static/images/widget/wd-performance-7d-dark.svg' : 'image://static/images/widget/wd-performance-7d-light.svg',
                   onclick: () => {
                     this.timeSelected = '7d'
                     this.getTimeRangeTime({timeRange: '7'})
@@ -612,7 +612,7 @@ export default {
                 my30d: {
                   show: true,
                   title: '近30天',
-                  icon: this.timeSelected == '30d' ? 'image://static/images/wd-performance-30d-active.svg' : this.$$theme == 'dark' ? 'image://static/images/wd-performance-30d-dark.svg' : 'image://static/images/wd-performance-30d-light.svg',
+                  icon: this.timeSelected == '30d' ? 'image://static/images/widget/wd-performance-30d-active.svg' : this.$$theme == 'dark' ? 'image://static/images/widget/wd-performance-30d-dark.svg' : 'image://static/images/widget/wd-performance-30d-light.svg',
                   onclick: () => {
                     this.timeSelected = '30d'
                     this.getTimeRangeTime({timeRange: '30'})
@@ -622,7 +622,7 @@ export default {
                 myTableLine: {
                   show: true,
                   title: '表格',
-                  icon: 'image://static/images/wd-performance-table.svg',
+                  icon: 'image://static/images/widget/wd-performance-table.svg',
                   onclick: () => {
                     if (this.lineTableLock) {
                       return
@@ -1168,7 +1168,7 @@ export default {
             my24h: {
               show: true,
               title: '近24小时',
-              icon: this.timeSelected == '24h' ? 'image://static/images/wd-performance-24h-active.svg' : this.$$theme == 'dark' ? 'image://static/images/wd-performance-24h-dark.svg' : 'image://static/images/wd-performance-24h-light.svg',
+              icon: this.timeSelected == '24h' ? 'image://static/images/widget/wd-performance-24h-active.svg' : this.$$theme == 'dark' ? 'image://static/images/widget/wd-performance-24h-dark.svg' : 'image://static/images/widget/wd-performance-24h-light.svg',
               onclick: () => {
                 this.timeSelected = '24h'
                 this.getTimeRangeTime({timeRange: '1'})
@@ -1178,7 +1178,7 @@ export default {
             my3d: {
               show: true,
               title: '近3天',
-              icon: this.timeSelected == '3d' ? 'image://static/images/wd-performance-3d-active.svg' : this.$$theme == 'dark' ? 'image://static/images/wd-performance-3d-dark.svg' : 'image://static/images/wd-performance-3d-light.svg',
+              icon: this.timeSelected == '3d' ? 'image://static/images/widget/wd-performance-3d-active.svg' : this.$$theme == 'dark' ? 'image://static/images/widget/wd-performance-3d-dark.svg' : 'image://static/images/widget/wd-performance-3d-light.svg',
               onclick: () => {
                 this.timeSelected = '3d'
                 this.getTimeRangeTime({timeRange: '3'})
@@ -1188,7 +1188,7 @@ export default {
             my7d: {
               show: true,
               title: '近7天',
-              icon: this.timeSelected == '7d' ? 'image://static/images/wd-performance-7d-active.svg' : this.$$theme == 'dark' ? 'image://static/images/wd-performance-7d-dark.svg' : 'image://static/images/wd-performance-7d-light.svg',
+              icon: this.timeSelected == '7d' ? 'image://static/images/widget/wd-performance-7d-active.svg' : this.$$theme == 'dark' ? 'image://static/images/widget/wd-performance-7d-dark.svg' : 'image://static/images/widget/wd-performance-7d-light.svg',
               onclick: () => {
                 this.timeSelected = '7d'
                 this.getTimeRangeTime({timeRange: '7'})
@@ -1198,7 +1198,7 @@ export default {
             my30d: {
               show: true,
               title: '近30天',
-              icon: this.timeSelected == '30d' ? 'image://static/images/wd-performance-30d-active.svg' : this.$$theme == 'dark' ? 'image://static/images/wd-performance-30d-dark.svg' : 'image://static/images/wd-performance-30d-light.svg',
+              icon: this.timeSelected == '30d' ? 'image://static/images/widget/wd-performance-30d-active.svg' : this.$$theme == 'dark' ? 'image://static/images/widget/wd-performance-30d-dark.svg' : 'image://static/images/widget/wd-performance-30d-light.svg',
               onclick: () => {
                 this.timeSelected = '30d'
                 this.getTimeRangeTime({timeRange: '30'})
@@ -1208,7 +1208,7 @@ export default {
             myTableLine: {
               show: true,
               title: '表格',
-              icon: 'image://static/images/wd-performance-table.svg',
+              icon: 'image://static/images/widget/wd-performance-table.svg',
               onclick: () => {
                 if (this.lineTableLock) {
                   return

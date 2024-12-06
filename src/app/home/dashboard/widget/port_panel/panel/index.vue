@@ -53,25 +53,49 @@
                   </label>
                   <div class="text-ellipsis-wrapper">
                     <div class="text-ellipsis-row">
-                      <span class="text-state-info">
-                        <span style="color: #52BC47; margin-right: 4px;">连接</span><span>{{ connectedCount }}</span>
-                      </span>
-                      <span class="text-state-info">
-                        <span style="color: #30A7FE; margin-right: 4px;">断开</span><span>{{ disconnectedCount }}</span>
-                      </span>
-                      <span class="text-state-info" style="cursor: pointer;" @click="openHiddenPortDialog" v-if="showMore">
-                        <span style="color: var(--basic-font-color); margin-right: 4px;">更多</span><span>{{ hiddenCount }}</span>
-                      </span>
+                      <div class="count-item">
+                        <img src="/static/images/widget/wd-port-electric-connect.svg" style="width: 16px; height: 16px;">
+                        <span class="text-state-info">
+                          <span style="color: #52BC47; margin-left: 4px; margin-right: 4px;">连接</span>
+                          <hite-tooltip effect="dark" :content="connectedCount" placement="top">
+                            <span class="text-state-count">{{ connectedCount }}</span>
+                          </hite-tooltip>
+                        </span>
+                      </div>
+                      <div class="count-item">
+                        <img src="/static/images/widget/wd-port-electric-off.svg" style="width: 16px; height: 16px;">
+                        <span class="text-state-info">
+                          <span style="color: #9B9B9B; margin-left: 4px; margin-right: 4px;">断开</span>
+                          <hite-tooltip effect="dark" :content="disconnectedCount" placement="top">
+                            <span class="text-state-count">{{ disconnectedCount }}</span>
+                          </hite-tooltip>
+                        </span>
+                      </div>
                     </div>
                     <div class="text-ellipsis-row">
-                      <span class="text-state-info">
-                        <span style="color: #EC3F3F; margin-right: 4px;">禁用</span><span>{{ disabledCount }}</span>
-                      </span>
-                      <span class="text-state-info">
-                        <span style="color: #979797; margin-right: 4px;">未知</span><span>{{ unknownCount }}</span>
-                      </span>
+                      <div class="count-item">
+                        <img src="/static/images/widget/wd-port-electric-disabled.svg" style="width: 16px; height: 16px;">
+                        <span class="text-state-info">
+                          <span style="color: #F84040; margin-left: 4px; margin-right: 4px;">禁用</span>
+                          <hite-tooltip effect="dark" :content="disabledCount" placement="top">
+                            <span class="text-state-count">{{ disabledCount }}</span>
+                          </hite-tooltip>
+                        </span>
+                      </div>
+                      <div class="count-item">
+                        <img src="/static/images/widget/wd-port-electric-unknown.svg" style="width: 16px; height: 16px;">
+                        <span class="text-state-info">
+                          <span style="color: #9B9B9B; margin-left: 4px; margin-right: 4px;">未知</span>
+                          <hite-tooltip effect="dark" :content="unknownCount" placement="top">
+                            <span class="text-state-count">{{ unknownCount }}</span>
+                          </hite-tooltip>
+                        </span>
+                      </div>
                     </div>
                   </div>
+                  <span class="more-status" style="cursor: pointer;" @click="openHiddenPortDialog" v-if="showMore">
+                    <span style="color: var(--basic-font-color); margin-right: 4px;">更多</span><span>{{ hiddenCount }}</span>
+                  </span>
                 </div>
               </div>
             </div>
@@ -120,34 +144,56 @@
                     </hite-tooltip>
                   </div>
                 </div>
-                <div class="sum-wrapper-status" :style="'width:' + (showMore? '265px': '190px')">
+                <div class="sum-wrapper-status">
                   <div class="sum-rows-item">
                     <label>
                       状态：
                     </label>
                     <div class="text-ellipsis-wrapper">
                       <div class="text-ellipsis-row">
-                        <span class="text-state-info">
-                          <span style="color: #52BC47; margin-right: 4px;">连接</span><span>{{ connectedCount }}</span>
-                        </span>
-                        <span class="text-state-info">
-                          <span style="color: #30A7FE; margin-right: 4px;">断开</span><span>{{
-                            disconnectedCount
-                          }}</span>
-                        </span>
-                        <span class="text-state-info" style="cursor: pointer;" @click="openHiddenPortDialog" v-if="showMore">
-                          <span style="color: var(--basic-font-color); margin-right: 4px;">更多</span><span>{{ hiddenCount }}</span>
-                        </span>
+                        <div class="count-item">
+                          <img src="/static/images/widget/wd-port-electric-connect.svg" style="width: 16px; height: 16px;">
+                          <span class="text-state-info">
+                            <span style="color: #52BC47; margin-left: 4px; margin-right: 4px;">连接</span>
+                            <hite-tooltip effect="dark" :content="connectedCount" placement="top">
+                              <span class="text-state-count">{{ connectedCount }}</span>
+                            </hite-tooltip>
+                          </span>
+                        </div>
+                        <div class="count-item">
+                          <img src="/static/images/widget/wd-port-electric-off.svg" style="width: 16px; height: 16px;">
+                          <span class="text-state-info">
+                            <span style="color: #9B9B9B; margin-left: 4px; margin-right: 4px;">断开</span>
+                            <hite-tooltip effect="dark" :content="disconnectedCount" placement="top">
+                              <span class="text-state-count">{{ disconnectedCount }}</span>
+                            </hite-tooltip>
+                          </span>
+                        </div>
                       </div>
                       <div class="text-ellipsis-row">
-                        <span class="text-state-info">
-                          <span style="color: #EC3F3F; margin-right: 4px;">禁用</span><span>{{ disabledCount }}</span>
-                        </span>
-                        <span class="text-state-info">
-                          <span style="color: #979797; margin-right: 4px;">未知</span><span>{{ unknownCount }}</span>
-                        </span>
+                        <div class="count-item">
+                          <img src="/static/images/widget/wd-port-electric-disabled.svg" style="width: 16px; height: 16px;">
+                          <span class="text-state-info">
+                            <span style="color: #F84040; margin-left: 4px; margin-right: 4px;">禁用</span>
+                            <hite-tooltip effect="dark" :content="disabledCount" placement="top">
+                              <span class="text-state-count">{{ disabledCount }}</span>
+                            </hite-tooltip>
+                          </span>
+                        </div>
+                        <div class="count-item">
+                          <img src="/static/images/widget/wd-port-electric-unknown.svg" style="width: 16px; height: 16px;">
+                          <span class="text-state-info">
+                            <span style="color: #9B9B9B; margin-left: 4px; margin-right: 4px;">未知</span>
+                            <hite-tooltip effect="dark" :content="unknownCount" placement="top">
+                              <span class="text-state-count">{{ unknownCount }}</span>
+                            </hite-tooltip>
+                          </span>
+                        </div>
                       </div>
                     </div>
+                    <span class="more-status" @click="openHiddenPortDialog" v-if="showMore">
+                      <span style="color: var(--basic-font-color); margin-right: 4px;">更多</span><span>{{ hiddenCount }}</span>
+                    </span>
                   </div>
                 </div>
               </div>
@@ -202,35 +248,56 @@
                     </hite-tooltip>
                   </div>
                 </div>
-                <div class="sum-wrapper-status" :style="'width:' + (showMore? '265px': '190px')">
+                <div class="sum-wrapper-status">
                   <div class="sum-rows-item">
                     <label>
                       状态：
                     </label>
                     <div class="text-ellipsis-wrapper">
-
                       <div class="text-ellipsis-row">
-                        <span class="text-state-info">
-                          <span style="color: #52BC47; margin-right: 4px;">连接</span><span>{{ connectedCount }}</span>
-                        </span>
-                        <span class="text-state-info">
-                          <span style="color: #30A7FE; margin-right: 4px;">断开</span><span>{{
-                            disconnectedCount
-                          }}</span>
-                        </span>
-                        <span class="text-state-info" style="cursor: pointer;" @click="openHiddenPortDialog" v-if="showMore">
-                          <span style="color: var(--basic-font-color); margin-right: 4px;">更多</span><span>{{ hiddenCount }}</span>
-                        </span>
+                        <div class="count-item">
+                          <img src="/static/images/widget/wd-port-electric-connect.svg" style="width: 16px; height: 16px;">
+                          <span class="text-state-info">
+                            <span style="color: #52BC47; margin-left: 4px; margin-right: 4px;">连接</span>
+                            <hite-tooltip effect="dark" :content="connectedCount" placement="top">
+                              <span class="text-state-count">{{ connectedCount }}</span>
+                            </hite-tooltip>
+                          </span>
+                        </div>
+                        <div class="count-item">
+                          <img src="/static/images/widget/wd-port-electric-off.svg" style="width: 16px; height: 16px;">
+                          <span class="text-state-info">
+                            <span style="color: #9B9B9B; margin-left: 4px; margin-right: 4px;">断开</span>
+                            <hite-tooltip effect="dark" :content="disconnectedCount" placement="top">
+                              <span class="text-state-count">{{ disconnectedCount }}</span>
+                            </hite-tooltip>
+                          </span>
+                        </div>
                       </div>
                       <div class="text-ellipsis-row">
-                        <span class="text-state-info">
-                          <span style="color: #EC3F3F; margin-right: 4px;">禁用</span><span>{{ disabledCount }}</span>
-                        </span>
-                        <span class="text-state-info">
-                          <span style="color: #979797; margin-right: 4px;">未知</span><span>{{ unknownCount }}</span>
-                        </span>
+                        <div class="count-item">
+                          <img src="/static/images/widget/wd-port-electric-disabled.svg" style="width: 16px; height: 16px;">
+                          <span class="text-state-info">
+                            <span style="color: #F84040; margin-left: 4px; margin-right: 4px;">禁用</span>
+                            <hite-tooltip effect="dark" :content="disabledCount" placement="top">
+                              <span class="text-state-count">{{ disabledCount }}</span>
+                            </hite-tooltip>
+                          </span>
+                        </div>
+                        <div class="count-item">
+                          <img src="/static/images/widget/wd-port-electric-unknown.svg" style="width: 16px; height: 16px;">
+                          <span class="text-state-info">
+                            <span style="color: #9B9B9B; margin-left: 4px; margin-right: 4px;">未知</span>
+                            <hite-tooltip effect="dark" :content="unknownCount" placement="top">
+                              <span class="text-state-count">{{ unknownCount }}</span>
+                            </hite-tooltip>
+                          </span>
+                        </div>
                       </div>
                     </div>
+                    <span class="more-status" @click="openHiddenPortDialog" v-if="showMore">
+                      <span style="color: var(--basic-font-color); margin-right: 4px;">更多</span><span>{{ hiddenCount }}</span>
+                    </span>
                   </div>
                 </div>
               </div>
@@ -280,27 +347,53 @@
                     状态：
                   </label>
                   <div class="text-ellipsis-wrapper">
-
                     <div class="text-ellipsis-row">
-                      <span class="text-state-info">
-                        <span style="color: #52BC47; margin-right: 4px;">连接</span><span>{{ connectedCount }}</span>
-                      </span>
-                      <span class="text-state-info">
-                        <span style="color: #30A7FE; margin-right: 4px;">断开</span><span>{{ disconnectedCount }}</span>
-                      </span>
-                      <span class="text-state-info" style="cursor: pointer;" @click="openHiddenPortDialog" v-if="showMore">
+                      <div class="count-item">
+                        <img src="/static/images/widget/wd-port-electric-connect.svg" style="width: 16px; height: 16px;">
+                        <span class="text-state-info">
+                          <span style="color: #52BC47; margin-left: 4px; margin-right: 4px;">连接</span>
+                          <hite-tooltip effect="dark" :content="connectedCount" placement="top">
+                            <span class="text-state-count">{{ connectedCount }}</span>
+                          </hite-tooltip>
+                        </span>
+                      </div>
+                      <div class="count-item">
+                        <img src="/static/images/widget/wd-port-electric-off.svg" style="width: 16px; height: 16px;">
+                        <span class="text-state-info">
+                          <span style="color: #9B9B9B; margin-left: 4px; margin-right: 4px;">断开</span>
+                          <hite-tooltip effect="dark" :content="disconnectedCount" placement="top">
+                            <span class="text-state-count">{{ disconnectedCount }}</span>
+                          </hite-tooltip>
+                        </span>
+                      </div>
+                      <!-- <span class="text-state-info" style="cursor: pointer;" @click="openHiddenPortDialog" v-if="showMore">
                         <span style="color: var(--basic-font-color); margin-right: 4px;">更多</span><span>{{ hiddenCount }}</span>
-                      </span>
+                      </span> -->
                     </div>
                     <div class="text-ellipsis-row">
-                      <span class="text-state-info">
-                        <span style="color: #EC3F3F; margin-right: 4px;">禁用</span><span>{{ disabledCount }}</span>
-                      </span>
-                      <span class="text-state-info">
-                        <span style="color: #979797; margin-right: 4px;">未知</span><span>{{ unknownCount }}</span>
-                      </span>
+                      <div class="count-item">
+                        <img src="/static/images/widget/wd-port-electric-disabled.svg" style="width: 16px; height: 16px;">
+                        <span class="text-state-info">
+                          <span style="color: #F84040; margin-left: 4px; margin-right: 4px;">禁用</span>
+                          <hite-tooltip effect="dark" :content="disabledCount" placement="top">
+                            <span class="text-state-count">{{ disabledCount }}</span>
+                          </hite-tooltip>
+                        </span>
+                      </div>
+                      <div class="count-item">
+                        <img src="/static/images/widget/wd-port-electric-unknown.svg" style="width: 16px; height: 16px;">
+                        <span class="text-state-info">
+                          <span style="color: #9B9B9B; margin-left: 4px; margin-right: 4px;">未知</span>
+                          <hite-tooltip effect="dark" :content="unknownCount" placement="top">
+                            <span class="text-state-count">{{ unknownCount }}</span>
+                          </hite-tooltip>
+                        </span>
+                      </div>
                     </div>
                   </div>
+                  <span class="more-status" @click="openHiddenPortDialog" v-if="showMore">
+                    <span style="color: var(--basic-font-color); margin-right: 4px;">更多</span><span>{{ hiddenCount }}</span>
+                  </span>
                 </div>
               </div>
             </div>
@@ -384,22 +477,45 @@
                   状态：
                 </label>
                 <div class="text-ellipsis-wrapper">
-
                   <div class="text-ellipsis-row">
-                    <span class="text-state-info">
-                      <span style="color: #52BC47; margin-right: 4px;">连接</span><span>{{ connectedCount }}</span>
-                    </span>
-                    <span class="text-state-info">
-                      <span style="color: #30A7FE; margin-right: 4px;">断开</span><span>{{ disconnectedCount }}</span>
-                    </span>
+                    <div class="count-item">
+                      <img src="/static/images/widget/wd-port-electric-connect.svg" style="width: 16px; height: 16px;">
+                      <span class="text-state-info">
+                        <span style="color: #52BC47; margin-left: 4px; margin-right: 4px;">连接</span>
+                        <hite-tooltip effect="dark" :content="connectedCount" placement="top">
+                          <span class="text-state-count">{{ connectedCount }}</span>
+                        </hite-tooltip>
+                      </span>
+                    </div>
+                    <div class="count-item">
+                      <img src="/static/images/widget/wd-port-electric-off.svg" style="width: 16px; height: 16px;">
+                      <span class="text-state-info">
+                        <span style="color: #9B9B9B; margin-left: 4px; margin-right: 4px;">断开</span>
+                        <hite-tooltip effect="dark" :content="disconnectedCount" placement="top">
+                          <span class="text-state-count">{{ disconnectedCount }}</span>
+                        </hite-tooltip>
+                      </span>
+                    </div>
                   </div>
                   <div class="text-ellipsis-row">
-                    <span class="text-state-info">
-                      <span style="color: #EC3F3F; margin-right: 4px;">禁用</span><span>{{ disabledCount }}</span>
-                    </span>
-                    <span class="text-state-info">
-                      <span style="color: #979797; margin-right: 4px;">未知</span><span>{{ unknownCount }}</span>
-                    </span>
+                    <div class="count-item">
+                      <img src="/static/images/widget/wd-port-electric-disabled.svg" style="width: 16px; height: 16px;">
+                      <span class="text-state-info">
+                        <span style="color: #F84040; margin-left: 4px; margin-right: 4px;">禁用</span>
+                        <hite-tooltip effect="dark" :content="disabledCount" placement="top">
+                          <span class="text-state-count">{{ disabledCount }}</span>
+                        </hite-tooltip>
+                      </span>
+                    </div>
+                    <div class="count-item">
+                      <img src="/static/images/widget/wd-port-electric-unknown.svg" style="width: 16px; height: 16px;">
+                      <span class="text-state-info">
+                        <span style="color: #9B9B9B; margin-left: 4px; margin-right: 4px;">未知</span>
+                        <hite-tooltip effect="dark" :content="unknownCount" placement="top">
+                          <span class="text-state-count">{{ unknownCount }}</span>
+                        </hite-tooltip>
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1776,78 +1892,69 @@ export default {
       }
 
       .sum-wrapper-status {
-        width: 190px;
-
-        .sum-item {
-          // flex: 1;
-          overflow: hidden;
-          display: flex;
-          white-space: nowrap;
-          height: 26px;
+        .sum-rows-item {
+          // display: flex;
+          // white-space: nowrap;
           line-height: 26px;
-
+          
           > label {
             height: 26px;
             line-height: 26px;
             font-size: 14px;
             font-weight: 600;
             color: var(--basic-font-color);
+            vertical-align: top;
           }
-
-          .text-ellipsis {
-            flex: 1;
-            overflow: hidden;
+          .more-status {
+            display: inline-block;
             height: 26px;
             line-height: 26px;
             font-size: 14px;
-            font-weight: 400;
-            color: var(--basic-font-color);
-            white-space: nowrap;
-            text-overflow: ellipsis;
+            vertical-align: top;
+            cursor: pointer;
+          }
+          
+          .text-ellipsis-wrapper {
+            // flex: 1;
+            // overflow: hidden;
+            display: inline-block;
+            width: 220px;
 
-            .text-state-info {
-              display: inline-block;
-              min-width: 65px;
+            .text-ellipsis-row {
+              display: flex;
+              white-space: nowrap;
+              height: 26px;
+              line-height: 26px;
+              font-size: 14px;
+              font-weight: 400;
+              color: var(--basic-font-color);
+              // white-space: nowrap;
+              // text-overflow: ellipsis;
+
+              .count-item {
+                flex: 1;
+                overflow: hidden;
+                display: flex;
+                align-items: center;
+                .text-state-info {
+                  flex: 1;
+                  overflow: hidden;
+                  display: flex;
+                }
+                .text-state-count {
+                  flex: 1;
+                  overflow: hidden;
+                  white-space: nowrap;
+                  text-overflow: ellipsis;
+                }
+              }
             }
           }
         }
+       
       }
     }
 
-    .sum-rows-item {
-      display: flex;
-      white-space: nowrap;
-      line-height: 26px;
-
-      > label {
-        height: 26px;
-        line-height: 26px;
-        font-size: 14px;
-        font-weight: 600;
-        color: var(--basic-font-color);
-      }
-
-      .text-ellipsis-wrapper {
-        flex: 1;
-        overflow: hidden;
-
-        .text-ellipsis-row {
-          overflow: hidden;
-          height: 26px;
-          line-height: 26px;
-          font-size: 14px;
-          font-weight: 400;
-          color: var(--basic-font-color);
-          white-space: nowrap;
-          text-overflow: ellipsis;
-
-          .text-state-info {
-            display: inline-block;
-            min-width: 65px;
-          }
-        }
-      }
-    }
   }
 }
 </style>
