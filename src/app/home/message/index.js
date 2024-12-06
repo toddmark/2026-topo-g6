@@ -1,4 +1,5 @@
 import userService from "@/api/userService";
+import * as userMessage from "@/api/requestWrapper/user/messageWrapper";
 import alarmService from '@/api/monitor/alarmService.js'
 import reportItemsService from '@/api/report/reportItems/reportItemsService.js';
 import { levelOrderTraversal } from "@/utils/tree";
@@ -223,7 +224,7 @@ export default {
     },
     readAll() {
       const { type } = this.selectedData;
-      userService.readAllMessage({ type }).then(res => {
+      userMessage.readAllMessage({ type }).then(res => {
         if (res.status == 200) {
         } else {
           // this.$message.error("全部已读失败：" + res.message);
@@ -248,7 +249,7 @@ export default {
 
       const ids = selection.map((item) => item.id).join(",");
 
-      userService.readMessage(ids).then(res => {
+      userMessage.readMessage(ids).then(res => {
         if (res.status == 200) {
           this.$refs.table.reloadData();
         } else {
@@ -261,7 +262,7 @@ export default {
       })
     },
     read({id}) {
-      userService.readMessage(id).then(res => {
+      userMessage.readMessage(id).then(res => {
         if (res.status == 200) {
           this.$refs.table.reloadData();
         } else {
@@ -343,7 +344,7 @@ export default {
             this.$errorTip("消息已删除");
             return
           }
-          userService.readMessage(row.id).then(res => {
+          userMessage.readMessage(row.id).then(res => {
             if (res.status == 200) {
                 this.show = false;
                 this.$toPage({ name: "alarmDetail", params: { id: row.messageId } });
@@ -372,7 +373,7 @@ export default {
       });
 
       if (resourceStatus === "exist") {
-        userService.readMessage(row.id).then(res => {
+        userMessage.readMessage(row.id).then(res => {
           if (res.status == 200) {
               this.show = false;
               this.$toPage({
@@ -403,7 +404,7 @@ export default {
             this.$errorTip("消息已删除");
             return
           }
-          userService.readMessage(row.id).then(res => {
+          userMessage.readMessage(row.id).then(res => {
             if (res.status == 200) {
               this.show = false;
               this.$toPage({name: 'reportItemsDetail', params:{id: row.messageId}})
