@@ -309,7 +309,17 @@ export default {
     },
     openMonacoDialog({ row }) {
       const { label, ip } = row;
-      this.monacoEditorConfig.title = `${label}{${ip})`;
+      let title = "";
+
+      if (label) {
+        title += `${label}`;
+      }
+
+      if (ip) {
+        title += `(${ip})`;
+      }
+
+      this.monacoEditorConfig.title = title;
       this.monacoEditorConfig.text = JSON.stringify(row, null, 4);
       this.monacoEditorConfig.visible = true;
     },
