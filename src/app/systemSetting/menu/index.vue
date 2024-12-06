@@ -204,7 +204,7 @@
                           v-model="form.type"
                           :enum="'sso_menu_type'"
                           :placeholder="isReadonly ? '' : '请选择'"
-                          :disabled="menuTypeDisabled"
+                          :disabled="form.flag == '0'"
                           @change="menuTypeChange"
                         ></hite-select>
                       </hite-form-item>
