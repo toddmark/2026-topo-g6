@@ -89,11 +89,11 @@
                   </div>
                   <div class="sum-item">
                     <label>
-                      序列号：
+                      型号：
                     </label>
-                    <hite-tooltip effect="dark" :content="form.baseInfo.serialNumber" placement="top">
+                    <hite-tooltip effect="dark" :content="form.baseInfo.model" placement="top">
                       <span class="text-ellipsis">
-                        {{ form.baseInfo.serialNumber }}
+                        {{ form.baseInfo.model }}
                       </span>
                     </hite-tooltip>
                   </div>
@@ -111,11 +111,11 @@
                   </div>
                   <div class="sum-item">
                     <label>
-                      型号：
+                      序列号：
                     </label>
-                    <hite-tooltip effect="dark" :content="form.baseInfo.model" placement="top">
+                    <hite-tooltip effect="dark" :content="form.baseInfo.serialNumber" placement="top">
                       <span class="text-ellipsis">
-                        {{ form.baseInfo.model }}
+                        {{ form.baseInfo.serialNumber }}
                       </span>
                     </hite-tooltip>
                   </div>
@@ -173,13 +173,11 @@
                   </div>
                   <div class="sum-item">
                     <label>
-                      序列号：
+                      型号：
                     </label>
-                    <hite-tooltip effect="dark" :content="form.baseInfo.serialNumber" placement="top">
-                      <span class="text-ellipsis">
-                        {{ form.baseInfo.serialNumber }}
-                      </span>
-                    </hite-tooltip>
+                    <span class="text-ellipsis">
+                      {{ form.baseInfo.model }}
+                    </span>
                   </div>
                 </div>
                 <div class="sum-wrapper-flex">
@@ -195,11 +193,13 @@
                   </div>
                   <div class="sum-item">
                     <label>
-                      型号：
+                      序列号：
                     </label>
-                    <span class="text-ellipsis">
-                      {{ form.baseInfo.model }}
-                    </span>
+                    <hite-tooltip effect="dark" :content="form.baseInfo.serialNumber" placement="top">
+                      <span class="text-ellipsis">
+                        {{ form.baseInfo.serialNumber }}
+                      </span>
+                    </hite-tooltip>
                   </div>
                 </div>
                 <div class="sum-wrapper-status" :style="'width:' + (showMore? '265px': '190px')">
