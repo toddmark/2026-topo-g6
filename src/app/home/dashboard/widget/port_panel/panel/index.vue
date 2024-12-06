@@ -366,9 +366,6 @@
                           </hite-tooltip>
                         </span>
                       </div>
-                      <!-- <span class="text-state-info" style="cursor: pointer;" @click="openHiddenPortDialog" v-if="showMore">
-                        <span style="color: var(--basic-font-color); margin-right: 4px;">更多</span><span>{{ hiddenCount }}</span>
-                      </span> -->
                     </div>
                     <div class="text-ellipsis-row">
                       <div class="count-item">
