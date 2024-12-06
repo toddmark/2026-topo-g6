@@ -1,7 +1,8 @@
 import userService from '@/api/userService'
 import { getToken, setToken, removeToken } from '@/utils/auth'
 import websocket from "@/utils/websocket.js";
-import router, { resetRouter } from '@/router'
+
+let loadingCount = false;
 
 const state = {
   token: getToken(),
@@ -11,7 +12,8 @@ const state = {
   roles: [],
   userInfo: '',
   accountMap: '',
-  accountsCache: {}
+  accountsCache: {},
+  messageCount: 0,
 }
 
 const mutations = {
@@ -38,6 +40,9 @@ const mutations = {
   },
   SET_ACCOUNTS_CACHE: (state, accountsCache) => {
     state.accountsCache = accountsCache
+  },
+  SET_MESSAGE_COUNT: (state, count) => {
+    state.messageCount = count;
   },
 }
 
@@ -145,8 +150,29 @@ const actions = {
       commit('SET_ACCOUNTS_CACHE', accountsCache)
       resolve()
     })
-  }
+  },
 
+  async getMessageCount({ commit }) {
+    if (loadingCount) return;
+
+    loadingCount = true;
+
+    try {
+      const res = await userService.getMessageCount();
+
+      if (res.status === 200) {
+        if (typeof res.data === "number") {
+          commit("SET_MESSAGE_COUNT", res.data);
+        }
+      } else {
+        console.log(res);
+      }
+    } catch (err) {
+      console.error(err);
+    }
+
+    loadingCount = false;
+  },
 }
 
 export default {

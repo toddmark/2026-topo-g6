@@ -118,6 +118,7 @@
 
 <script>
 import userService from "@/api/userService";
+import * as userMessage from "@/api/requestWrapper/user/messageWrapper";
 import alarmService from "@/api/monitor/alarmService.js";
 import reportItemsService from "@/api/report/reportItems/reportItemsService.js";
 import configUpdateLogService from "@/api/operation/configUpdateLogService";
@@ -148,16 +149,17 @@ export default {
     return {
       show: false,
       list: [],
-      count: 0,
       topic: "notice_message_" + this.$store.getters.userInfo.id,
       theme: "dark",
-      ifLoadingCount: false,
       ifLoadingMessage: false,
     };
   },
   computed: {
+    count() {
+      return this.$store.state.user.messageCount;
+    },
     hasUnreadMessage() {
-      return this.count && this.count > 0;
+      return this.$store.getters.hasUnreadMessage;
     },
   },
   created() {
@@ -254,28 +256,11 @@ export default {
 
       // 没有未读消息时，再去查询是否存在未读消息
       if (!this.hasUnreadMessage) {
-        if (this.ifLoadingCount) return;
-        this.ifLoadingCount = true;
-
-        userService
-          .getMessageCount()
-          .then((res) => {
-            if (res.status == 200) {
-              this.count = res.data;
-            } else {
-              console.log(res);
-            }
-          })
-          .catch((err) => {
-            console.log(err);
-          })
-          .finally(() => {
-            this.ifLoadingCount = false;
-          });
+        this.$store.dispatch("user/getMessageCount");
       }
     },
     clickMsg(item) {
-      userService
+      userMessage
         .readMessage(item.id)
         .then((res) => {
           if (res.status == 200) {
@@ -357,7 +342,7 @@ export default {
         });
     },
     readAll() {
-      userService
+      userMessage
         .readAllMessage()
         .then((res) => {
           if (res.status == 200) {
@@ -392,7 +377,7 @@ export default {
       });
     },
     closeMsg(item) {
-      userService
+      userMessage
         .readMessage(item.id)
         .then((res) => {
           if (res.status == 200) {
