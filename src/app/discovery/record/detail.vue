@@ -78,7 +78,7 @@
                   <el-tab-pane label="执行结果">
                     <left-right-template :leftWidth="280" height="100%">
                       <div class="leftsideBody" slot="leftside">
-                        <div class="left-flexible-wrapper" style="max-height: calc(100vh - 490px);">
+                        <div class="left-flexible-wrapper">
                           <hite-tree class="filter-tree" :data="metaTree" :props="treeProps" :highlight-current="true"
                             :expand-on-click-node="false" node-key="metaClass" default-expand-all
                             @current-change="metaChange" ref="tree">
@@ -89,7 +89,7 @@
                         <section class="right-flexible-wrapper">
                           <div class="form-wrapper" v-if="current != null">
                             <hite-main-table ref="table" v-if="tableLoaded" v-model="tableConfig" :page="page"
-                              @load="loadPage" style="height: calc(100vh - 480px);">
+                              @load="loadPage">
                               <template #headers>
                                 <hite-button
                                   :loading="importProgressData.loading"
@@ -232,7 +232,11 @@
 .container {
   ::v-deep {
     .discover-collapse {
+      height: calc(100vh - 366px);
+      display: flex;
+      flex-direction: column;
       .el-collapse-item__wrap {
+        flex: 1;
         padding: 8px 8px 0;
         .el-tabs__header {
           margin-bottom: 0;
@@ -241,57 +245,52 @@
           border: 1px solid var(--basic-border-color);
           border-top: none;
         }
+        .el-collapse-item__content {
+          height: 100%;
+          .el-tabs {
+            height: 100% !important;
+            display: flex;
+            flex-direction: column;
+            .el-tabs__content {
+              flex: 1;
+              .el-tab-pane {
+                height: 100%;
+                .left-right-template-container {
+                  height: 100%;
+                  .template_resize_container {
+                    height: 100%;
+                    .left-flexible-wrapper {
+                      max-height: unset !important;
+                    }
+                    .form-wrapper {
+                      height: 100%;
+                      .main-table-container {
+                        height: 100% !important;
+                      }
+                    }
+                  }
+                }
+                .execute-log {
+                  height: 100%;
+                  margin-right: 0 !important;
+                  .execute-log-message {
+                    height: 100% !important;
+                    margin: 0 !important;
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     }
     & > .hite-collapse {
       padding: 8px;
       & > .discover-collapse {
         height: 100% !important;
-        display: flex;
-        flex-direction: column;
         .el-collapse-item__header {
           .el-collapse-item__arrow {
             display: none;
-          }
-        }
-        .el-collapse-item__wrap {
-          flex: 1;
-          .el-collapse-item__content {
-            height: 100%;
-            .el-tabs {
-              height: 100% !important;
-              display: flex;
-              flex-direction: column;
-              .el-tabs__content {
-                flex: 1;
-                .el-tab-pane {
-                  height: 100%;
-                  .left-right-template-container {
-                    height: 100%;
-                    .template_resize_container {
-                      height: 100%;
-                      .left-flexible-wrapper {
-                        max-height: unset !important;
-                      }
-                      .form-wrapper {
-                        height: 100%;
-                        .main-table-container {
-                          height: 100% !important;
-                        }
-                      }
-                    }
-                  }
-                  .execute-log {
-                    height: 100%;
-                    margin-right: 0 !important;
-                    .execute-log-message {
-                      height: 100% !important;
-                      margin: 0 !important;
-                    }
-                  }
-                }
-              }
-            }
           }
         }
       }
