@@ -2,8 +2,8 @@
   <div class="mib-select-container">
     <div class="oid-wrapper">
       <div class="hite-comp">
-        <hite-input :value="showConvertValue? oidLabel: localValue" @input="inputChange" readonly v-if="showConvertValue" />
-        <el-select class="hite-select" v-model="localValue" filterable :filter-method="oidFilterMethod" popper-class="hite-select-popper" v-else>
+        <hite-input :value="oidLabel" readonly v-if="showConvertValue" />
+        <el-select class="hite-select" v-model="localValue" filterable :filter-method="oidFilterMethod" @blur="selectChange" popper-class="hite-select-popper" v-else>
           <el-option :label="item.value" :value="item.value" v-for="item in commonlyUsedOidOptionsCopy" :key="item.name" v-show="item.visible">
             {{ item.value + '(' + item.label + ')' }}
           </el-option>
@@ -93,8 +93,8 @@ export default {
       this.$emit("change", this.selectedItem.oid)
       this.mibDialogVisible = false;
     },
-    inputChange(v) {
-      this.$emit("change", v)
+    selectChange(e) {
+      this.$emit("change", e.target.value)
     },
     closeMibDialog() {
       this.mibDialogVisible = false;
@@ -136,7 +136,7 @@ export default {
     oidFilterMethod(v) {
       this.$nextTick(() => {
         if(v != null && v !== '') {
-          this.commonlyUsedOidOptions.forEach(option => {
+          this.commonlyUsedOidOptionsCopy.forEach(option => {
             if(option.value.includes(v) || option.label.includes(v)) {
               option.visible = true
             } else {
