@@ -665,7 +665,9 @@ export default {
       return rowsActions;
     },
     hasActions() {
-      return this.rowsActions.some((rowActions) => rowActions.length > 0);
+      return this.rowsActions.length > 0
+        ? this.rowsActions.some((rowActions) => rowActions.length > 0)
+        : true;
     },
     hasOperation() {
       return (
