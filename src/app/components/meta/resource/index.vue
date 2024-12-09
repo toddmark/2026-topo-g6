@@ -136,6 +136,10 @@ export default {
       type: Boolean,
       default: false,
     },
+    containRoot: { // 是否包含root
+      type: Boolean,
+      default: false,
+    }
   },
   data() {
     return {
@@ -185,12 +189,16 @@ export default {
 
     getData() {
       let rt = this.root == "" ? "Resource" : this.root;
-      // console.log(rt);
       let res = this.__getMetaClass(rt);
       res = JSON.parse(JSON.stringify(res)); // 此处的meta数据是从store中获取的，全局共享，不能直接修改
       this.options.splice(0, this.options.length);
-
-      if (res && res.children && res.children.length > 0) {
+      let cascaderData = []
+      if(this.containRoot) {
+        cascaderData = res? [res]: []
+      } else {
+        cascaderData = res?.children || []
+      }
+      if (cascaderData.length > 0) {
         if (this.childFilter != null && this.childFilter != "") {
           const childFilterArr = this.childFilter
             .split(",")
@@ -202,15 +210,15 @@ export default {
             onlyShowLeafNode,
           });
 
-          res.children = filteredTree;
+          cascaderData = filteredTree;
 
           this.$emit("after-filtered-tree", { filteredTree, firstLeafNode });
         }
         if (this.hideHiddenNode && res.settings.hidden) {
-          res.children = [];
+          cascaderData.children = [];
         }
         this.options.push(
-          ...this.getTreeData(res.children, "," + this.ignore + ",")
+          ...this.getTreeData(cascaderData, "," + this.ignore + ",")
         );
 
         calcLeafNumber({ children: this.options });

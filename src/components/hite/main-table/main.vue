@@ -98,6 +98,7 @@
                     v-model="filter.params"
                     :root="meta"
                     :ignore="ignore"
+                    :containRoot="filter.containRoot"
                   ></resource-meta>
                 </el-col>
               </div>
