@@ -85,8 +85,8 @@ const TopoEdge = (options, unregister) => {
         delay: delayBase, // 无延迟
       },
     );
-
   }
+
   function renderComboEdge(cfg, group) {
     const shape = group.get('children')[0];
     const mode = ref.graph?.getCurrentMode() || 'default';
