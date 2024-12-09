@@ -128,20 +128,22 @@
                       </div>
                     </left-right-template>
                   </el-tab-pane>
-                  <el-tab-pane label="执行日志">
-                    <div class="execute-log" style="padding-left:8px;padding-right:8px;"
+                  <el-tab-pane label="执行日志" lazy>
+                    <div class="execute-log"
                       :style="$$theme == 'dark' ? { 'background-color': '#171717' } : {}">
-                      <div
-                        class="execute-log-message" style="height:  calc(100vh - 480px); width: 100%; padding-left:8px; padding-top:8px; overflow:auto;">
-                        <span style="overflow-wrap: break-word;
-                          font-size: 14px; text-align: left; line-height: 22px;">
-                          <template v-for="(message, index) in messages">
-                            <span :style="$$theme == 'dark' ? { 'color': '#FFFFFF' } : {}" :key="index">{{
-                              __formatTime(message.time) }}: {{ message.message }}<br /></span>
-                          </template>
-                        </span>
-                        <div id="message_end" style="height: 1px;"></div>
-                      </div>
+                      <hite-scroll-box is-scroll-bottom>
+                        <div
+                          class="execute-log-message" style="width: 100%; padding-left:8px; padding-top:8px;">
+                          <span style="overflow-wrap: break-word;
+                            font-size: 14px; text-align: left; line-height: 22px;">
+                            <template v-for="(message, index) in messages">
+                              <span :style="$$theme == 'dark' ? { 'color': '#FFFFFF' } : {}" :key="index">{{
+                                __formatTime(message.time) }}: {{ message.message }}<br /></span>
+                            </template>
+                          </span>
+                          <div id="message_end" style="height: 1px;"></div>
+                        </div>
+                      </hite-scroll-box>
                     </div>
                   </el-tab-pane>
                 </el-tabs>
@@ -272,9 +274,9 @@
                 }
                 .execute-log {
                   height: 100%;
-                  margin-right: 0 !important;
                   .execute-log-message {
-                    height: 100% !important;
+                    height: 100%;
+                    padding-left: 8px;
                     margin: 0 !important;
                   }
                 }
