@@ -1,15 +1,25 @@
 <template>
   <div class="mib-select-container">
-    <hite-input :value="showConvertValue? oidLabel: value" @input="inputChange" :readonly="showConvertValue? true: false">
-      <div class="append-input" slot="append">
+    <div class="oid-wrapper">
+      <div class="hite-comp">
+        <hite-input :value="oidLabel" readonly v-if="showConvertValue" />
+        <el-select class="hite-select" v-model="localValue" filterable :filter-method="oidFilterMethod" @blur="selectChange" popper-class="hite-select-popper" v-else>
+          <el-option :label="item.value" :value="item.value" v-for="item in commonlyUsedOidOptionsCopy" :key="item.name" v-show="item.visible">
+            {{ item.value + '(' + item.label + ')' }}
+          </el-option>
+        </el-select>
+      </div>
+  
+      <div class="append-input">
+        <div class="button-item" @click="convertShowType">
+          <hite-button class="button-item-btn" :icon="showConvertValue? '&#xe6dc;': '&#xe6db;'" :disabled="(localValue == null || localValue === '') && convertDisabled"></hite-button>
+        </div>
         <div class="button-item" @click="openMibDialog">
           <hite-button class="button-item-btn" icon="&#xe693;"></hite-button>
         </div>
-        <div class="button-item" @click="convertShowType">
-          <hite-button class="button-item-btn" :icon="showConvertValue? '&#xe6dc;': '&#xe6db;'" :disabled="(value == null || value === '') && convertDisabled"></hite-button>
-        </div>
       </div>
-    </hite-input>
+
+    </div>
     <hite-dialog class="common-dialog" :visible.sync="mibDialogVisible" title="类型" width="500px" top="9vh" @close="closeMibDialog">
       <div class="dialog-wrapper dialog-form">
         <div class="mib-tree-wrapper">
@@ -45,13 +55,26 @@ export default {
       selectedItem: null,
       showConvertValue: false,
       convertDisabled: false,
-      oidLabel: ''
+      oidLabel: '',
+      commonlyUsedOidOptions: this.__getEnum('commonly_used_oid')?.options || [],
+      commonlyUsedOidOptionsCopy: [],
+      localValue: this.value
     }
   },
 
   created() {
+    this.commonlyUsedOidOptionsCopy = this.commonlyUsedOidOptions
+    this.commonlyUsedOidOptionsCopy.forEach(option => {
+      this.$set(option, 'visible', true)
+    })
   },
   watch: {
+    value: {
+      handler(val) {
+        this.localValue = val
+      },
+      deep: true
+    }
   },
   methods: {
     openMibDialog() {
@@ -70,8 +93,8 @@ export default {
       this.$emit("change", this.selectedItem.oid)
       this.mibDialogVisible = false;
     },
-    inputChange(v) {
-      this.$emit("change", v)
+    selectChange(e) {
+      this.$emit("change", e.target.value)
     },
     closeMibDialog() {
       this.mibDialogVisible = false;
@@ -80,16 +103,16 @@ export default {
       this.clickItem = data
     },
     convertShowType() {
-      if(this.value == null || this.value === '') {
+      if(this.localValue == null || this.localValue === '') {
         return
       }
       const flag = this.showConvertValue
       this.showConvertValue = !flag
       if(this.showConvertValue) { // 显示oid名称
         this.convertDisabled = true
-        mibOidService.getOidTransferByOid([this.value]).then(res => {
+        mibOidService.getOidTransferByOid([this.localValue]).then(res => {
           if (res.status == 200) {
-            const findOid = res.data[this.value]
+            const findOid = res.data[this.localValue]
             if(findOid) {
               this.oidLabel = findOid.mibNodeLabel != null && findOid.mibNodeLabel !== ''? findOid.mibNodeLabel: findOid.mibNodeName
             } else {
@@ -109,37 +132,70 @@ export default {
       } else {
         this.oidLabel = ''
       }
+    },
+    oidFilterMethod(v) {
+      this.$nextTick(() => {
+        if(v != null && v !== '') {
+          this.commonlyUsedOidOptionsCopy.forEach(option => {
+            if(option.value.includes(v) || option.label.includes(v)) {
+              option.visible = true
+            } else {
+              option.visible = false
+            }
+          })
+        } else {
+          this.commonlyUsedOidOptionsCopy.forEach(option => {
+            option.visible = true
+          })
+        }
+      })
     }
   }
 }
 </script>
 
 <style lang="scss">
-.mib-tree-wrapper {
-  height: 400px;
-  overflow: auto;
-}
 </style>
 <style lang="scss" scoped>
-::v-deep {
-  .el-input .el-input-group__append {
-    background: transparent;
-    text-align: center;
-    padding: 0;
+.mib-select-container {
+  .oid-wrapper {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+  }
+  .hite-comp {
+    flex: 1;
+    ::v-deep {
+      &>.hite-select {
+        .el-input__inner {
+          border-top-right-radius: 0;
+          border-bottom-right-radius: 0;
+        }
+      }
+      &>.el-input {
+        .el-input__inner {
+          border-top-right-radius: 0;
+          border-bottom-right-radius: 0;
+        }
+      }
+    }
   }
   .append-input {
     display: flex;
     align-items: center;
     user-select: none;
+    height: 32px;
     .button-item {
+      width: 32px;
       height: 100%;
       cursor: pointer;
-      padding: 0 10px;
-      &:first-of-type {
-        border-right: 1px solid var(--input__inner-disabled-border);
-      }
-      >.el-button {
-        margin: 0;
+      text-align: center;
+      border-top: 1px solid var(--input__inner-disabled-border);
+      border-right: 1px solid var(--input__inner-disabled-border);
+      border-bottom: 1px solid var(--input__inner-disabled-border);
+      &:last-of-type {
+        border-top-right-radius: 4px;
+        border-bottom-right-radius: 4px;
       }
       .button-item-btn {
         color: #39ADFF;
@@ -147,5 +203,9 @@ export default {
       }
     }
   }
+}
+.mib-tree-wrapper {
+  height: 400px;
+  overflow: auto;
 }
 </style>

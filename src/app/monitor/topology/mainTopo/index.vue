@@ -1321,6 +1321,7 @@ export default {
       });
 
       // render one part offline node to set line color
+      // !这种逻辑破坏了从服务端状态渲染图元的逻辑
       const allEdges = this.graph.getEdges();
       allEdges.forEach((item) => {
         const sourceModel = item.getSource().getModel();

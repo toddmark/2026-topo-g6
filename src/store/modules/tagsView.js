@@ -155,6 +155,7 @@ const tagsView = {
       const updatingView = state.visitedViews.find((visitedView) => {
         return visitedView.path === view.path;
       });
+      console.log("🚀 ~ updatingView ~ view:", view)
 
       if (!updatingView) return;
 

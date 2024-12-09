@@ -1,7 +1,7 @@
 <template>
   <div class="ip-picker-wrapper">
     <div class="ip-picker">
-      <hite-ip :class="hiteIpClass" v-model="currentValue" :readonlys="readonlys"></hite-ip>
+      <hite-ip :class="hiteIpClass" v-model="currentValue" :readonlys="readonlys" style="flex: 1; overflow: hidden;"></hite-ip>
       <div v-if="showOperation" class="append">
         <div class="append-icon">
           <i class="iconfont" @click="openResourceDialog">&#xe693;</i>
@@ -215,15 +215,12 @@ export default {
     display: table-cell;
     position: relative;
     border-radius: 0 4px 4px 0;
-    padding: 0 20px 0 20px;
     white-space: nowrap;
+    width: 32px;
 
     .append-icon {
-      margin-left: -20px;
-      margin-right: -20px;
-      padding-left: 12px;
-      padding-right: 12px;
       height: 30px;
+      line-height: 30px;
       display: flex;
       align-items: center;
       justify-content: center;

@@ -85,8 +85,8 @@ const TopoEdge = (options, unregister) => {
         delay: delayBase, // 无延迟
       },
     );
-
   }
+
   function renderComboEdge(cfg, group) {
     const shape = group.get('children')[0];
     const mode = ref.graph?.getCurrentMode() || 'default';
@@ -139,8 +139,8 @@ const TopoEdge = (options, unregister) => {
   }
   function afterDraw(cfg, group) {
     let { config, labelCfg, showLabel, stpStatus, workingState,
-      alarmCount, maxLevel, style, isComboEdge, attrs } = cfg;
-    if(isComboEdge && attrs && attrs.collapsedEdges) {
+      alarmCount, maxLevel, style, isComboEdge, attrs, deviceOff } = cfg;
+    if (isComboEdge && attrs && attrs.collapsedEdges) {
       renderComboEdge(cfg, group)
       return
     }
@@ -408,6 +408,20 @@ const TopoEdge = (options, unregister) => {
           name: "toPortName-text-rect"
         })
       }
+    }
+
+    if (deviceOff) {
+      let deviceOffImg = shape.getPoint(0.5);
+      group.addShape('image', {
+        attrs: {
+          x: deviceOffImg.x - 10,
+          y: deviceOffImg.y - 10,
+          width: 20,
+          height: 20,
+          img: '/static/images/topo/deviceOff.svg',
+        },
+        name: "device-off-shape"
+      })
     }
 
     // toBack 非常重要 @antv/g6-pc/es/behavior/create-edge.js 130 行，因为groupByTypes = false,创建边的时候，需要将边放在最底部

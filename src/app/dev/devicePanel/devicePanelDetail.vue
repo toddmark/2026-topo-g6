@@ -210,12 +210,12 @@
                           </div>
                           <div class="sum-item">
                             <label>
-                              序列号：
+                              型号：
                             </label>
                             <span class="text-ellipsis">
-                              2312425123sadf2312322
+                              MACH104-20TX-FR
                             </span>
-                          </div>
+                          </div> 
                         </div>
                         <div class="sum-wrapper-flex">
                           <div class="sum-item">
@@ -228,12 +228,12 @@
                           </div>
                           <div class="sum-item">
                             <label>
-                              型号：
+                              序列号：
                             </label>
                             <span class="text-ellipsis">
-                              MACH104-20TX-FR
+                              2312425123sadf2312322
                             </span>
-                          </div> 
+                          </div>
                         </div>
                         <div class="sum-wrapper-flex">
                           <div class="sum-rows-item">
@@ -285,12 +285,12 @@
                           </div>
                           <div class="sum-item">
                             <label>
-                              序列号：
+                              型号：
                             </label>
                             <span class="text-ellipsis">
-                              2312425123sadf2312322
+                              MACH104-20TX-FR
                             </span>
-                          </div>
+                          </div> 
                         </div>
                         <div class="sum-wrapper-flex">
                           <div class="sum-item">
@@ -303,12 +303,12 @@
                           </div>
                           <div class="sum-item">
                             <label>
-                              型号：
+                              序列号：
                             </label>
                             <span class="text-ellipsis">
-                              MACH104-20TX-FR
+                              2312425123sadf2312322
                             </span>
-                          </div> 
+                          </div>
                         </div>
                         <div class="sum-wrapper-flex">
                           <div class="sum-rows-item">
