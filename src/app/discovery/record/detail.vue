@@ -121,6 +121,13 @@
                                     @click="openMonacoDialog(scope)"
                                   />
                                 </template>
+                                <template
+                                  v-else-if="scope.column.name === 'ip'"
+                                >
+                                  <hite-cell-tooltip
+                                    :value="formatIps(scope)"
+                                  />
+                                </template>
                               </template>
                             </hite-main-table>
                           </div>
