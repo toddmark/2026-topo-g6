@@ -186,7 +186,7 @@
       </div>
     </template>
     <div class="table-content">
-      <hite-static-table ref="table" :adaptive="adaptive" v-model="page" :config="config" :readonly="readonly" @sortChange="onSortChange" :sortable="sortable"
+      <hite-static-table ref="table" :adaptive="adaptive" :forceShowOperation="forceShowOperation" v-model="page" :config="config" :readonly="readonly" @sortChange="onSortChange" :sortable="sortable"
           @current="onCurrent" @rowClick="onRowClick" @rowDBClick="onRowDBClick" @selectionChange="onSelectionChange" :showOperation="showOperation"
           @rank-change="rankChange" @expand-change="expandChange"
           >

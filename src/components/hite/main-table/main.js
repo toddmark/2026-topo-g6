@@ -60,6 +60,10 @@ export default {
         return true;
       }
     },
+    forceShowOperation: {
+      type: Boolean,
+      default: false,
+    },
     meta: { // 高级搜索有资源类型时，搜索表头的资源类型可以限定类型
       type: String,
       default: "Resource",
