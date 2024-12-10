@@ -13,7 +13,7 @@
       ref="form"
       class="content-form"
     >
-      <hite-collapse :value="['1', 'snmp']">
+      <hite-collapse :value="collapseValue">
         <hite-collapse-item
           title="基本信息"
           name="1"
@@ -38,6 +38,14 @@
             <hite-col :span="12">
               <hite-form-item label="MAC地址">
                 <el-input v-model="form.MACaddress" readonly />
+              </hite-form-item>
+            </hite-col>
+            <hite-col :span="24">
+              <hite-form-item label="采集器名称">
+                <samplingSelect
+                  class="float-collect"
+                  v-model="form.collectorId"
+                ></samplingSelect>
               </hite-form-item>
             </hite-col>
           </hite-row>
@@ -75,12 +83,11 @@
                 </hite-form-item>
               </hite-col>
               <hite-col :span="12" v-if="data[item.value].id">
-                <hite-form-item label=" "  key="status">
-                </hite-form-item>
+                <hite-form-item label=" " key="status"> </hite-form-item>
               </hite-col>
 
               <hite-col :span="12">
-                <hite-form-item label="凭据标识"  key="name">
+                <hite-form-item label="凭据标识" key="name">
                   <hite-input
                     v-model="data[item.value].name"
                     :disabled="true"
@@ -118,7 +125,7 @@
                 </hite-form-item>
               </hite-col>
               <hite-col :span="12" v-if="data[item.value].id">
-                <hite-form-item label="标记"  key="flag">
+                <hite-form-item label="标记" key="flag">
                   <hite-select
                     v-model="data[item.value].flag"
                     enum="system_flag"
@@ -127,11 +134,7 @@
                 </hite-form-item>
               </hite-col>
               <hite-col :span="12" v-if="data[item.value].id">
-                <hite-form-item
-                  label="资源类型"
-
-                  key="resourceClass"
-                >
+                <hite-form-item label="资源类型" key="resourceClass">
                   <resource-meta
                     v-model="data[item.value].resourceClass"
                     :root="''"
@@ -140,7 +143,7 @@
                 </hite-form-item>
               </hite-col>
               <hite-col :span="12" v-if="data[item.value].id">
-                <hite-form-item label="协议类型"  key="protocol">
+                <hite-form-item label="协议类型" key="protocol">
                   <hite-select
                     v-model="data[item.value].protocol"
                     enum="monitor_credential_protocol"
@@ -168,11 +171,7 @@
                 "
               >
                 <hite-col :span="12">
-                  <hite-form-item
-                    label="用户名"
-
-                    key="parameters.username"
-                  >
+                  <hite-form-item label="用户名" key="parameters.username">
                     <hite-input
                       v-model="data[item.value].parameters.username"
                       readonly="readonly"
@@ -198,11 +197,7 @@
                     ].includes(data[item.value].protocol)
                   "
                 >
-                  <hite-form-item
-                    label="密码"
-
-                    key="parameters.password"
-                  >
+                  <hite-form-item label="密码" key="parameters.password">
                     <hite-input-password
                       v-if="
                         protocolInputType[`${data[item.value].protocol}Pwd`] ===
@@ -227,11 +222,7 @@
                 </hite-col>
 
                 <hite-col :span="12" v-else>
-                  <hite-form-item
-                    label="安全级别"
-
-                    key="parameters.security"
-                  >
+                  <hite-form-item label="安全级别" key="parameters.security">
                     <hite-select
                       v-model="data[item.value].parameters.security"
                       :options="[
@@ -263,11 +254,7 @@
                   "
                   :span="12"
                 >
-                  <hite-form-item
-                    label="端口"
-
-                    key="parameters.port"
-                  >
+                  <hite-form-item label="端口" key="parameters.port">
                     <hite-input
                       v-model="data[item.value].parameters.port"
                       readonly="readonly"
@@ -281,11 +268,7 @@
                 v-if="['jdbc', 'mongodb'].includes(data[item.value].protocol)"
                 key="database"
               >
-                <hite-form-item
-                  label="数据库"
-
-                  key="parameters.database"
-                >
+                <hite-form-item label="数据库" key="parameters.database">
                   <hite-input
                     v-model="data[item.value].parameters.database"
                     maxlength="50"
@@ -299,11 +282,7 @@
                 v-if="data[item.value].protocol === 'jdbc'"
                 key="jdbcResource"
               >
-                <hite-form-item
-                  label="数据库类型"
-
-                  key="parameters.resource"
-                >
+                <hite-form-item label="数据库类型" key="parameters.resource">
                   <hite-select
                     v-model="data[item.value].parameters.resource"
                     enum="credential_jdbc_type"
@@ -316,11 +295,7 @@
                 v-if="data[item.value].protocol === 'http'"
                 key="httpResource"
               >
-                <hite-form-item
-                  label="资源类型"
-
-                  key="parameters.resource"
-                >
+                <hite-form-item label="资源类型" key="parameters.resource">
                   <hite-select
                     v-model="data[item.value].parameters.resource"
                     enum="credential_http_type"
@@ -331,10 +306,7 @@
 
               <template v-if="isSnmpV3(item)">
                 <hite-col :span="12">
-                  <hite-form-item
-                    label="认证协议"
-                    key="parameters.authType"
-                  >
+                  <hite-form-item label="认证协议" key="parameters.authType">
                     <hite-select
                       v-model="data[item.value].parameters.authType"
                       :options="[
@@ -356,10 +328,7 @@
                   </hite-form-item>
                 </hite-col>
                 <hite-col :span="12">
-                  <hite-form-item
-                    label="认证密码"
-                    key="parameters.authPass"
-                  >
+                  <hite-form-item label="认证密码" key="parameters.authPass">
                     <hite-input-password
                       v-if="
                         protocolInputType[
@@ -392,10 +361,7 @@
                 "
               >
                 <hite-col :span="12">
-                  <hite-form-item
-                    label="加密协议"
-                    key="parameters.privType"
-                  >
+                  <hite-form-item label="加密协议" key="parameters.privType">
                     <hite-select
                       v-model="data[item.value].parameters.privType"
                       :options="[
@@ -425,10 +391,7 @@
                   </hite-form-item>
                 </hite-col>
                 <hite-col :span="12">
-                  <hite-form-item
-                    label="加密密码"
-                    key="parameters.privPass"
-                  >
+                  <hite-form-item label="加密密码" key="parameters.privPass">
                     <hite-input-password
                       v-if="
                         protocolInputType[
@@ -502,10 +465,7 @@
                   :span="12"
                   v-if="data[item.value].protocol === 'snmp'"
                 >
-                  <hite-form-item
-                    label="协议版本"
-                    key="parameters.snmpVersion"
-                  >
+                  <hite-form-item label="协议版本" key="parameters.snmpVersion">
                     <hite-select
                       v-model="data[item.value].parameters.snmpVersion"
                       :options="snmp2SnmpVersion"
@@ -542,10 +502,7 @@
                   </hite-form-item>
                 </hite-col>
                 <hite-col :span="12">
-                  <hite-form-item
-                    label="端口"
-                    key="parameters.port"
-                  >
+                  <hite-form-item label="端口" key="parameters.port">
                     <hite-input
                       v-model="data[item.value].parameters.port"
                       readonly="readonly"
@@ -570,10 +527,7 @@
 
               <template v-if="data[item.value].protocol === 'opcua'">
                 <hite-col :span="12">
-                  <hite-form-item
-                    label="端口"
-                    key="parameters.port"
-                  >
+                  <hite-form-item label="端口" key="parameters.port">
                     <el-input-number
                       v-model="data[item.value].parameters.port"
                       :min="1"
@@ -631,10 +585,7 @@
                   :span="12"
                   v-if="data[item.value].parameters.opcuaAuthType == 2"
                 >
-                  <hite-form-item
-                    label="用户名"
-                    key="parameters.username"
-                  >
+                  <hite-form-item label="用户名" key="parameters.username">
                     <hite-input
                       v-model="data[item.value].parameters.username"
                       placeholder=""
@@ -647,10 +598,7 @@
                   :span="12"
                   v-if="data[item.value].parameters.opcuaAuthType == 2"
                 >
-                  <hite-form-item
-                    label="密码"
-                    key="parameters.password"
-                  >
+                  <hite-form-item label="密码" key="parameters.password">
                     <hite-input-password
                       v-model="data[item.value].parameters.password"
                       placeholder=""
@@ -661,10 +609,7 @@
                 </hite-col>
               </template>
               <hite-col :span="24" v-if="data[item.value].id">
-                <hite-form-item
-                  label="描述"
-                  key="description"
-                >
+                <hite-form-item label="描述" key="description">
                   <hite-input
                     v-model="data[item.value].description"
                     type="textarea"
@@ -693,6 +638,7 @@
 </template>
 
 <script>
+import discoveryService from "@/api/discovery/discover.js";
 import credentialService from "@/api/monitor/credentialService.js";
 import credentialSelect from "@/app/components/credential/select/index.vue";
 import resourceMeta from "@/app/components/meta/resource/index.vue";
@@ -703,11 +649,15 @@ import {
   opcuaMessageSecurityModes,
   opcuaAuthTypes,
 } from "@/components/hite/credential/utils/config.js";
+import SamplingSelect from "@/app/components/sampling-select/index.vue";
+
+const onlyProtocol = ["snmp", "ssh", "telnet"];
 
 export default {
   components: {
     resourceMeta,
     credentialSelect,
+    SamplingSelect,
   },
 
   data() {
@@ -763,8 +713,14 @@ export default {
     }
 
     options = [...sshItem, ...telnetItem, ...tempOptions];
+
+    // 这个页面只需要 snmp ssh telnet, 所以过滤一下
+    let newOptions = onlyProtocol.map((item) => {
+      return options.find((optionItem) => optionItem.value === item);
+    });
+
     return {
-      options,
+      options: newOptions,
       snmp2SnmpVersion,
       opcuaSecurityPolicies,
       opcuaMessageSecurityModes,
@@ -781,7 +737,8 @@ export default {
       currentClick: {},
       protocolInputType,
       mode: { id: 16 },
-      checkList: [],
+      checkList: ["snmp", "ssh", "telnet"],
+      collapseValue: ["1", "snmp"],
     };
   },
 
@@ -799,13 +756,16 @@ export default {
           if (res.status == 200) {
             if (res.data != null) {
               let len = res.data.length;
+              let needClear = [...onlyProtocol];
               for (let key in res.data) {
+                needClear = needClear.filter((item) => {
+                  return item !== key;
+                });
                 this.$set(this.set, key, true);
                 this.$set(this.data, key, { ...res.data[key], parameters: {} });
-                console.log('!!!',);
-                if (res.data[key].id) {
-                  this.checkList.push(key);
-                }
+                // if (res.data[key].id) {
+                //   this.checkList.push(key);
+                // }
                 const credentialObj = res.data[key];
                 credentialService.get(credentialObj.credential).then((res) => {
                   len--;
@@ -824,6 +784,9 @@ export default {
                   }
                 });
               }
+              needClear.forEach((item) => {
+                this.data[item] = {};
+              });
             } else {
               this.finishInitData = true;
             }
@@ -833,27 +796,53 @@ export default {
         })
         .catch((err) => {});
     },
-    confirmDialog() {},
+    confirmDialog() {
+      const params = {
+        label: this.form.resourceName,
+        ipRanges: [this.form.manageIP],
+        method: "refresh",
+        meta: "custom",
+        metaClasses: [this.form.metaClass],
+        mode: "res_comp",
+        importMode: "auto",
+        samplingAppId: this.form.collectorId,
+      };
+
+      discoveryService
+        .start(params)
+        .then((res) => {
+          if (res.status == 200) {
+            this.close(res.data);
+          } else {
+            this.$errorTip("启动失败:" + res.message);
+          }
+          this.closeDialog();
+        })
+        .catch((err) => {
+          this.$errorTip("启动失败:" + err);
+        });
+    },
 
     closeDialog() {
       this.visible = false;
     },
 
     showDialog(model) {
-      console.log("🚀 ~ showDialog ~ model:", model)
       if (!model?.config?.resourceInfo) {
         this.$errorTip("资源信息丢失");
         return;
       }
 
-      const { ip, label, mac  } = model.config.resourceInfo;
+      const { ip, label, mac, metaClass } = model.config.resourceInfo;
       this.form.resourceType = this.__getMetaLabel(
         model.config.resourceInfo.metaClass
       );
+
       this.mode.id = model.resourceId;
       this.form.resourceName = label;
       this.form.manageIP = ip;
       this.form.MACaddress = mac;
+      this.form.metaClass = metaClass;
       this.getCredential();
       this.visible = true;
     },
@@ -921,7 +910,6 @@ export default {
 
     reconnectOnView({ id, credentialId, type }) {
       this.data[type].status = 0;
-      console.log("ddd", this.data[type]);
       toolService
         .testConnection(id, credentialId)
         .then((res) => {
@@ -1004,7 +992,7 @@ export default {
 
 .content-form {
   padding: 10px;
-  .collapse-item-content {
+  .el-collapse-item__content {
     .content {
       padding-top: 15px;
     }

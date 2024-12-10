@@ -168,6 +168,7 @@
         <hite-button type="default" @click="closeIpTableDialog">关闭</hite-button>
       </div>
     </hite-dialog>
+    <device-refresh ref="deviceRefresh" />
   </div>
 </template>
 
@@ -197,7 +198,7 @@
       white-space: nowrap;
       color: var(--basic-font-color);
     }
-  } 
+  }
 
   ::v-deep {
     .custom-tree-node {
@@ -246,7 +247,7 @@
     padding: 0 5px;
     margin: 2px 0 2px 6px;
   }
-} 
+}
 .ip-table-pagination {
   height: 41px;
   padding-top: 1px;

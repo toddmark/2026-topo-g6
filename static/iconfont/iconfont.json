@@ -6,6 +6,34 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "42753913",
+      "name": "导出 ",
+      "font_class": "a-daochu1",
+      "unicode": "e6ed",
+      "unicode_decimal": 59117
+    },
+    {
+      "icon_id": "42751619",
+      "name": "链路刷新",
+      "font_class": "lianlushuaxin",
+      "unicode": "e6eb",
+      "unicode_decimal": 59115
+    },
+    {
+      "icon_id": "42751618",
+      "name": "设备刷新",
+      "font_class": "shebeishuaxin",
+      "unicode": "e6ec",
+      "unicode_decimal": 59116
+    },
+    {
+      "icon_id": "42737753",
+      "name": "复制",
+      "font_class": "fuzhi1",
+      "unicode": "e6ea",
+      "unicode_decimal": 59114
+    },
+    {
       "icon_id": "42453638",
       "name": "hide",
       "font_class": "hide",

@@ -325,7 +325,8 @@ export default {
     },
     rowAction(row, index, action) {
       if (action === "discovery") {
-        this.openResourceDiscovery(row);
+        // this.openResourceDiscovery(row);
+        this.openDeviceRefresh(row);
       } else if (action === "edit") {
         this.editAction(row);
       } else if (action === "changeMeta") {
@@ -500,7 +501,7 @@ export default {
       } catch (err) {
         console.error(err);
       }
-      
+
       this.importBtnLoading = false;
     },
     closeImportDialog() {
@@ -542,7 +543,7 @@ export default {
               label: h.label,
               metaClass: h.metaClass
             }
-          }) 
+          })
         }
       }).catch(() => {
         this.hosts = {}
@@ -653,7 +654,7 @@ export default {
               const actions = [{
                 name: "discovery",
                 label: "刷新",
-                icon: "&#xe67b;",
+                icon: "&#xe6ec;",
                 hide: true,
                 act: this.rowAction,
                 validate: this.validateDiscovery

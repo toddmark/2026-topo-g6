@@ -1,8 +1,10 @@
 import discoveryDialog from "@/app/discovery/quick/dialog.vue";
+import deviceRefresh from "@/app/monitor/topology/childComps/deviceRefresh/index.vue"
 
 export default {
   components: {
-    discoveryDialog
+    discoveryDialog,
+    deviceRefresh
   },
   data() {
     return {
@@ -29,7 +31,7 @@ export default {
 
       return !this.__isMeta(metaName, 'Link') && !this.__isMeta(metaName, 'Subnet') && !this.__isMeta(metaName, 'device');
     },
-    renderNode(h, {node, data, store}) {
+    renderNode(h, { node, data, store }) {
       let res = (
         <span class="custom-tree-node">
           <span>{data.label} ({data.count})</span>
@@ -43,7 +45,7 @@ export default {
             <span>{data.label} ({data.count})</span>
             <span class="node-btns">
               <i style="width: 28px;height: 32px;padding: 4px 2px;" class="iconfont" title="发现"
-                 on-click={(e) => this.openMetaDiscovery(e, data)}>&#xe67b;</i>
+                on-click={(e) => this.openMetaDiscovery(e, data)}>&#xe67b;</i>
             </span>
           </span>
         );
@@ -126,11 +128,21 @@ export default {
       this.discovery.visible = false;
       this.discovery.plan = {};
       if (id != null) {
-        this.$toPage({name: "discoveryRecordDetail", params: {id: id}});
+        this.$toPage({ name: "discoveryRecordDetail", params: { id: id } });
       }
     },
     validateDiscovery(data) {
       return this.hasDiscovery(data.metaClass, true);
     },
+    openDeviceRefresh(row) {
+      // 由于默认从拓扑进入，所以需要处理兼容数据
+      const model = {
+        config: {
+          resourceInfo: {...row}
+        },
+        resourceId: row.id
+      }
+      this.$refs.deviceRefresh.showDialog(model);
+    }
   },
 };
