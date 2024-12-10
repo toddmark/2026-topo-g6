@@ -834,7 +834,8 @@ export default {
     }
   }
   .item-ope {
-    display: none;
+    // display: none;
+    display: inline-block;
     position: relative;
     top: 2px;
     left: -4px;
@@ -861,7 +862,7 @@ export default {
         .node-operate {
           display: block;
           .item-ope {
-            display: inline-block;
+            // display: inline-block;
             visibility: visible;
           }
         }
@@ -891,7 +892,7 @@ export default {
       }
       .tooltip-label {
         display: block;
-        width: 100%;
+        width: calc(100% - 190px);
         overflow: hidden;
         white-space: nowrap;
         text-overflow: ellipsis;
