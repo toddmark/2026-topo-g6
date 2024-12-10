@@ -1,8 +1,9 @@
 .turn-page-wrapper {
-  width: 66px;
+  max-width: 66px;
+  min-width: 60px;
   border: 1px solid var(--alarm-turn-page-border);
   border-radius: 4px;
-  height: 52px;
+  // height: 52px;
   display: flex;
   justify-content: flex-start;
   align-items: center;
@@ -60,12 +61,12 @@
         left: 0;
         overflow: hidden;
         height: 50%;
-        width: 30px;
+        width: 100%;
         // padding: 0 5px;
         &.digit_top, &.shadow_top {
           background: var(--alarm-turn-page-digit-div-bg);
           // border-bottom: 1px solid transparent;
-          width: 30px;
+          width: 100%;
           box-sizing: border-box;
           top: 0;
           z-index: 0;

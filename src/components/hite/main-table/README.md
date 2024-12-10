@@ -17,7 +17,7 @@
                                             sortable: true,     -- 是否可排序，非必填，默认值 true
                                             search: true,   -- 是否可搜索(包括高级搜索和模糊匹配)，非必填，默认值 true
                                             type: String,   -- 类型，非必填, 默认String 
-                                                                    目前可选项String, Date, "enum", "router", "template", "eval", "ip", "person"
+                                                                    目前可选项String, Date, "enum", "router", "template", "eval", "ip", "person", "meta"
                                                                     每种类型的使用方法另外介绍
                                             enum: ""        -- 枚举，非必填，type为 "enum" 时使用
                                             options:[],     -- 选项，非必填，type为 "enum" 时使用
@@ -28,7 +28,8 @@
                                             isBoolean: true -- 为true, 此项高级搜索，值会显示下拉框：是/否
                                             hidden: boolean或者function。是否隐藏，默认不隐藏。当值为true或者返回true，则隐藏
                                             enumMultiple: false -- 是否是多个枚举拼接，每个枚举名以','分隔。默认false    
-                                            divisor: undefined -- 单位转换时才需要传。单位转换的因子，默认1000                    
+                                            divisor: undefined -- 单位转换时才需要传。单位转换的因子，默认1000 
+                                            containRoot: false -- type为meta时有效，高级搜索，资源类型级联选择器是否包含root                   
                                         }, 
         refresh:                --自动刷新方式 参数同hite-beeper如下
                                 {

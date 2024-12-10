@@ -105,8 +105,10 @@ export default {
     }
   },
   mounted() {
-    const resourceData = this.__getMetaClass("Resource").children
-    resourceData && resourceData.length > 0 && this.resourceInfo(resourceData)
+    const resourceRoot = this.__getMetaClass("Resource")
+    if(resourceRoot) {
+      this.resourceInfo([resourceRoot])
+    }
   },
   methods: {
     IfTypeIsDate,
@@ -154,7 +156,8 @@ export default {
               enumName: column.enum,
               options: column.options,
               meta: column.type === 'meta' ? true : false,
-              enumMultiple: column.enumMultiple
+              enumMultiple: column.enumMultiple,
+              containRoot: column.containRoot,
             });
           }
         }
@@ -392,6 +395,7 @@ export default {
             this.search.filters[index].isBoolean = false
             this.search.filters[index].enumMultiple = false
             this.search.filters[index].meta = false
+            this.search.filters[index].containRoot = col.containRoot
             if (col.isBoolean) {
               this.search.filters[index].isBoolean = true
             } else if (col.meta) {

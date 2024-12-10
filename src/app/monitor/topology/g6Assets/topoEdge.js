@@ -410,7 +410,7 @@ const TopoEdge = (options, unregister) => {
       }
     }
 
-    if (deviceOff) {
+    if (deviceOff && alarmCount === 0) {
       let deviceOffImg = shape.getPoint(0.5);
       group.addShape('image', {
         attrs: {

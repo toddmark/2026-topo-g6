@@ -9,13 +9,13 @@
     "7": "alarm-level-7-color-thales"
   },
   "alarmLevelColorValue": {
-    "1": "#A9BCD8",
-    "2": "#52BC47",
+    "1": "#9FAEC9",
+    "2": "#52BC48",
     "3": "#2D9EED",
-    "4": "#DA5EDA",
-    "5": "#D9C300",
-    "6": "#E77913",
-    "7": "#E52626"
+    "4": "#C23AB5",
+    "5": "#FFC739",
+    "6": "#E77104",
+    "7": "#DC2222"
   },
   "alarmLevelBorder": {
     "0": "alarm-level-0-bd",

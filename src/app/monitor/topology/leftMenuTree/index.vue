@@ -55,7 +55,7 @@
     >
       <div
         class="custom-tree-node"
-        :class="!data.isLeaf && 'is-not-leaf'"
+        :class="getCustomTreeNode(data)"
         :data-treeId="`${data.id}-${data.isLeaf}`"
         slot-scope="{ data }"
       >
@@ -210,39 +210,14 @@
               $$hiteConfig.topo.config.topoTree.treeWidth > 280 && data.isLeaf
             "
           >
-            <span class="level-dot one"
-              ><span class="font"> {{ getNumber(data.alarmCount, 7) }} </span>
+            <span
+              class="level-dot"
+              v-for="item in alarmLevelOptions"
+              :style="`background:${item.color};`"
+              ><span class="font">
+                {{ getNumber(data.alarmCount, item.level) }}
+              </span>
             </span>
-            <span class="level-dot two"
-              ><span class="font">
-                {{ getNumber(data.alarmCount, 6) }}
-              </span></span
-            >
-            <span class="level-dot three"
-              ><span class="font"
-                >{{ getNumber(data.alarmCount, 5) }}
-              </span></span
-            >
-            <span class="level-dot four"
-              ><span class="font">
-                {{ getNumber(data.alarmCount, 4) }}
-              </span></span
-            >
-            <span class="level-dot five"
-              ><span class="font">
-                {{ getNumber(data.alarmCount, 3) }}
-              </span></span
-            >
-            <span class="level-dot six"
-              ><span class="font">
-                {{ getNumber(data.alarmCount, 2) }}
-              </span></span
-            >
-            <span class="level-dot seven"
-              ><span class="font">
-                {{ getNumber(data.alarmCount, 1) }}
-              </span></span
-            >
           </div>
           <span v-else>
             <span
@@ -285,6 +260,17 @@ export default {
   },
   props: ["isEdit"],
   data() {
+    const alarmOptions = this.__getTopoAlarmLevel();
+    let alarmOpsTemp = [];
+    Object.keys(alarmOptions).reverse().forEach((item) => {
+      const alarmObj = alarmOptions[item];
+      alarmOpsTemp.push({
+        color: alarmObj.color,
+        class: alarmObj.name,
+        text: alarmObj.label,
+        level: Number(item),
+      });
+    });
     return {
       filterText: "",
       treeData: [],
@@ -294,6 +280,7 @@ export default {
         window.localStorage.getItem("currentTopoNode")
       ) || { id: null, isLeaf: null },
       expandedTree: [],
+      alarmLevelOptions: alarmOpsTemp,
     };
   },
   watch: {
@@ -789,6 +776,17 @@ export default {
     hasSubnetAuth() {
       return this.$store.getters.roles.includes("subnetTopology");
     },
+
+    getCustomTreeNode(data) {
+      let className = "";
+      if (!data.isLeaf) {
+        className += "is-not-leaf";
+      }
+      if(this.$$hiteConfig.topo.config.topoTree.treeWidth > 280 && data.isLeaf) {
+        className += 'thales-width'
+      }
+      return className;
+    },
   },
 };
 </script>
@@ -851,12 +849,14 @@ export default {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      width: 100%;
       margin-right: 6px;
       height: 32px;
       line-height: 32px;
       width: 88%;
       // position: relative;
+      &.thales-width {
+        width: 100%;
+      }
       &:hover {
         .node-operate {
           display: block;
@@ -899,6 +899,7 @@ export default {
     }
     .node-operate {
       // min-width: 226px;
+      position: relative;
       display: block;
       // position: absolute;
       // top: 6px;
@@ -924,42 +925,21 @@ export default {
       .level-dot-panel {
         display: inline-block;
         position: absolute;
-        top: -2px;
-        right: 90px;
+        top: 1px;
+        right: 75px;
       }
       .level-dot {
+        margin-right: 2px;
         display: inline-block;
-        width: 16px;
+        width: 22px;
         height: 16px;
-        border-radius: 50%;
-        line-height: 15px;
+        border-radius: 4px;
+        line-height: 17px;
         text-align: center;
         .font {
           color: #fff;
-          font-size: 12px;
-          scale: 0.9;
+          font-size: 14px;
           display: block;
-        }
-        &.one {
-          background: #e52626;
-        }
-        &.two {
-          background: #e77913;
-        }
-        &.three {
-          background: #f2eb40;
-        }
-        &.four {
-          background: #da5eda;
-        }
-        &.five {
-          background: #2d9eed;
-        }
-        &.six {
-          background: #52bc47;
-        }
-        &.seven {
-          background: #a9bcd8;
         }
       }
     }

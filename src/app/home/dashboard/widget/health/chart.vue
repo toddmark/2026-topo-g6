@@ -31,7 +31,7 @@
         <div class="health-left-bottom">
           <div class="health-alarm" v-for="op in alarmList" :key="op.value">
             <div class="alarm-level-count">
-              <turn-page :value="form.alarmMap[op.value]" :color="op.color" :moreColor="__getAlarmLevelColorValue(op.value)"/>
+              <turn-page class="alarm-level-count-turn-page" :value="form.alarmMap[op.value]" :color="op.color" :moreColor="__getAlarmLevelColorValue(op.value)"/>
             </div>
             <div class="alarm-level-label">
               <span>{{ op.label }}</span>
@@ -176,13 +176,19 @@
 
     .health-left-bottom {
       display: flex;
-      flex-direction: row;
       justify-content: space-around;
       height: 80px;
-      margin: 4px;
+      margin: 4px 0;
 
       .health-alarm {
-
+        flex: 1;
+        margin-left: 4px;
+        margin-right: 4px;
+        .alarm-level-count {
+          .alarm-level-count-turn-page {
+            margin: 0 auto;
+          }
+        }
         .alarm-level-label {
           height: 22px;
           font-size: 14px;
@@ -191,11 +197,8 @@
           line-height: 22px;
           margin-top: 2px;
           display: inline-block;
-          position: relative;
-          padding-left: 18px;
-          padding-right: 18px;
-          max-width: 100%;
-
+          width: 100%;
+          text-align: center;
           span {
             display: inline-block;
             width: 100%;
