@@ -67,7 +67,10 @@ export default {
           },
           {
             name: "ip",
-            label: "管理IP",type: "IP", width: 150, widthFixed: true,
+            label: "管理IP",
+            type: "IP",
+            width: 150,
+            widthFixed: true,
           },
           {
             name: "metaClass",
@@ -176,7 +179,6 @@ export default {
       this.addNewSoftware = [];
 
       checks.forEach((item, index) => {
-        console.log("🚀 ~ checks.forEach ~ item:", item);
         const row = Math.floor(index / rectSize);
         const col = (index % rectSize) + 1;
         const addModel = {
@@ -366,8 +368,6 @@ export default {
       // *无需考虑重复划线。因为基于新建图元的处理
       const allNodes = this.graph.getNodes();
 
-
-
       if (this.addNewSoftware.length > 0) {
         // 根据 hostId 查找 host（resourceId）并画线
         this.addNewSoftware.forEach((softwareItem) => {
@@ -390,7 +390,7 @@ export default {
               target: "",
               label: "",
               resourceClass: "",
-              style: { lineDash: [4] },
+              style: { lineDash: [10, 2, 2, 4] },
               labelCfg: {
                 style: {
                   fill: this.topoConfig.labelColor,
@@ -420,9 +420,12 @@ export default {
 
           if (sourceNode && targetNode.length > 0) {
             targetNode.forEach((targetItem) => {
-              if(this.addNewSoftware.some(
-                softwareItem=>softwareItem.resourceId===targetItem.getModel().resourceId)
-              ){
+              if (
+                this.addNewSoftware.some(
+                  (softwareItem) =>
+                    softwareItem.resourceId === targetItem.getModel().resourceId
+                )
+              ) {
                 return;
               }
               // !crazy: 这个地方一定要用新对象，因为g6 的 getModel 竟然依赖创建前的新对象
@@ -436,7 +439,7 @@ export default {
                 target: "",
                 label: "",
                 resourceClass: "",
-                style: { lineDash: [4] },
+                style: { lineDash: [10, 2, 2, 4] },
                 labelCfg: {
                   style: {
                     fill: this.topoConfig.labelColor,

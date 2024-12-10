@@ -162,12 +162,16 @@ async function contextEvent(mainTopo, type, model) {
       mainTopo.$refs.deviceControl.showDialog(model);
       break;
 
+    case "deviceRefresh":
+      mainTopo.$refs.deviceRefresh.showDialog(model);
+
     default:
       // mainTopo.$message.info('click ' + type);
       break;
   }
 }
 
+// 此函数控制当需要在接口返回后，重新定义右键菜单时的场景
 function showContextMenu(menuList, model, mainTopo) {
   // !前端特殊处理的菜单逻辑
   if (menuList) {
@@ -177,6 +181,15 @@ function showContextMenu(menuList, model, mainTopo) {
           "id": "deviceControl",
           "label": "设备管控",
           "name": "deviceControl",
+          "checked": true
+        })
+      }
+
+      if(model.resourceId) {
+        menuList.push({
+          "id": "deviceRefresh",
+          "label": "设备刷新",
+          "name": "deviceRefresh",
           "checked": true
         })
       }
@@ -207,8 +220,6 @@ export const getNodes = (mainTopo, item) => {
     return !model?.config.isVirtualNode && model.resourceClass !== 'Subnet' && !model?.config?.hasDeleted
   });
 
-  // 编辑态
-  //&& mode !== 'default'
   if (nodes.length === 2) {
     const resourceIds = nodes.map(item => {
       return item.getModel().resourceId;
@@ -226,6 +237,7 @@ export const getNodes = (mainTopo, item) => {
 
   // 运行态
   if (mode === 'default') {
+    //创建网络风暴规则
     if (nodes.length >= 2 && mode === 'default' && mainTopo.$$hiteConfig.topo.config.node.createStorm) {
       result.push({
         label: "创建网络风暴规则",
