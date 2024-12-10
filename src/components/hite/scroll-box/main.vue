@@ -4,16 +4,18 @@
       <slot></slot>
     </div>
     <div class="suspension-panel">
-      <div class="btn-wrapper" v-show="showToTopBtn">
+      <slot name="suspension-before"></slot>
+      <div class="btn-wrapper" v-show="showToTopBtn" title="回到顶部">
         <el-button class="btn to-top-btn" circle @click="scrollToTop">
           <i class="iconfont">&#xe66d;</i>
         </el-button>
       </div>
-      <div class="btn-wrapper" v-show="showToBottomBtn">
+      <div class="btn-wrapper" v-show="showToBottomBtn" title="回到底部">
         <el-button class="btn to-bottom-btn" circle @click="scrollToBottom">
           <i class="iconfont">&#xe66e;</i>
         </el-button>
       </div>
+      <slot name="suspension-after"></slot>
     </div>
   </div>
 </template>
@@ -40,11 +42,12 @@ export default {
     this.debounceUtil.add(this.checkVisibility, 200);
   },
   mounted() {
-    this.checkVisibility(); // 初始加载时检查是否显示按钮
+    this.debounceUtil.call(this.checkVisibility); // 初始加载时检查是否显示按钮
 
     this.mutationObserverUtil.addListener({
       dom: this.$refs.scrollWrapper,
-      handler: () => this.checkVisibility,
+      handler: () => this.debounceUtil.call(this.checkVisibility),
+      timeout: 0,
       options: {
         childList: true,
         subtree: true,
@@ -55,8 +58,8 @@ export default {
     this.resizeObserverUtil.addResizeListener({
       dom: this.$refs.scrollWrapper,
       condition: heightChangingCondition,
-      handler: () => this.checkVisibility(),
-      timeout: 200,
+      handler: () => this.debounceUtil.call(this.checkVisibility),
+      timeout: 0,
     });
   },
   beforeDestroy() {
@@ -130,7 +133,7 @@ export default {
       border-radius: 50%;
       &:hover {
         opacity: 1;
-        box-shadow: 0 0 5px #dddddd;
+        box-shadow: 0 0 5px var(--basic-border-color);
       }
     }
   }

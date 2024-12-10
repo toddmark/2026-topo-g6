@@ -132,6 +132,17 @@
                     <div class="execute-log"
                       :style="$$theme == 'dark' ? { 'background-color': '#171717' } : {}">
                       <hite-scroll-box is-scroll-bottom>
+                        <template slot="suspension-before">
+                          <div class="btn-wrapper" title="导出">
+                            <el-button
+                              class="btn to-top-btn"
+                              circle
+                              @click="exportExecuteLog"
+                            >
+                              <i class="iconfont">&#xe67f;</i>
+                            </el-button>
+                          </div>
+                        </template>
                         <div
                           class="execute-log-message" style="width: 100%; padding-left:8px; padding-top:8px;">
                           <span style="overflow-wrap: break-word;

@@ -326,6 +326,25 @@ export default {
     closeMonacoDialog() {
       this.monacoEditorConfig = getMonacoEditorConfig();
     },
+    async exportExecuteLog() {
+      const { action } = await this.$commonHiteConfirm({
+        text: "确认导出执行日志吗?",
+      });
+      if (action === "cancel") return;
+
+      if (this.messages.length === 0) {
+        return this.$warn("没有可导出的执行日志");
+      }
+
+      const text = this.messages
+        .map((item) => {
+          return `${this.__formatTime(item.time)}: ${item.message}`;
+        })
+        .join("\n");
+      const filename = `${this.record.name}-执行日志`;
+
+      this.$downloadTXT({ filename, text });
+    },
     showPlan(){
     },
     closeDiscoveryParamsDialog() {

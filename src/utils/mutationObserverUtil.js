@@ -8,7 +8,7 @@ export default class MutationObserverUtil {
   addListener = (params = {}) => {
     const { dom, handler, options = {}, timeout = 1000 } = params;
     this.dom = dom;
-    this.debouncedHandler = debounce(handler, timeout);
+    this.debouncedHandler = debounce(() => handler(), timeout);
     this.mutationObserver = new MutationObserver(this.debouncedHandler);
     this.mutationObserver.observe(dom, options);
   };
