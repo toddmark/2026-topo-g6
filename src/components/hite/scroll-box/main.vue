@@ -19,7 +19,11 @@
 </template>
 
 <script>
-import { debounce } from "lodash";
+import DebounceUtil from "@/utils/lodash/debounceUtil";
+import ResizeObserverUtil, {
+  heightChangingCondition,
+} from "@/utils/resizeObserverUtil.js";
+import MutationObserverUtil from "@/utils/mutationObserverUtil";
 
 export default {
   name: "HiteScrollBox",
@@ -27,27 +31,42 @@ export default {
     return {
       showToTopBtn: true, // 控制显示/隐藏到顶部按钮
       showToBottomBtn: true, // 控制显示/隐藏到底部按钮
+      resizeObserverUtil: new ResizeObserverUtil(),
+      mutationObserverUtil: new MutationObserverUtil(),
+      debounceUtil: new DebounceUtil(),
     };
+  },
+  created() {
+    this.debounceUtil.add(this.checkVisibility, 200);
   },
   mounted() {
     this.checkVisibility(); // 初始加载时检查是否显示按钮
 
-    // 监听内容变化
-    const observer = new MutationObserver(debounce(this.checkVisibility, 200)); // 节流回调
-    observer.observe(this.$refs.scrollWrapper, {
-      childList: true,
-      subtree: true,
-      attributes: true,
+    this.mutationObserverUtil.addListener({
+      dom: this.$refs.scrollWrapper,
+      handler: () => this.checkVisibility,
+      options: {
+        childList: true,
+        subtree: true,
+        attributes: true,
+      },
     });
 
-    this.observer = observer;
+    this.resizeObserverUtil.addResizeListener({
+      dom: this.$refs.scrollWrapper,
+      condition: heightChangingCondition,
+      handler: () => this.checkVisibility(),
+      timeout: 200,
+    });
   },
   beforeDestroy() {
-    // 在销毁组件时，断开 MutationObserver
-    if (this.observer) {
-      this.observer.disconnect();
-      this.observer = null;
-    }
+    this.mutationObserverUtil.removeListener();
+    this.debounceUtil.removeAll();
+    this.resizeObserverUtil.removeResizeListener();
+
+    this.mutationObserverUtil = null;
+    this.debounceUtil = null;
+    this.resizeObserverUtil = null;
   },
   methods: {
     checkVisibility() {
@@ -63,7 +82,7 @@ export default {
       this.showToBottomBtn = scrollHeight - scrollTop - clientHeight > 200;
     },
     handleScroll() {
-      this.checkVisibility(); // 滚动时检查按钮的显示状态
+      this.debounceUtil.call(this.checkVisibility);
     },
     scrollToTop() {
       this.$refs.scrollWrapper.scrollTo({
