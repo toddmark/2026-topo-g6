@@ -192,7 +192,7 @@
                                   >
                                     <hite-input
                                       v-model="form.resourceTopic"
-                                      :maxlength="50"
+                                      :maxlength="500"
                                       placeholder="请输入"
                                     ></hite-input>
                                   </hite-form-item>
@@ -227,7 +227,7 @@
                                   >
                                     <hite-input
                                       v-model="form.performanceTopic"
-                                      :maxlength="50"
+                                      :maxlength="500"
                                       placeholder="请输入"
                                     ></hite-input>
                                   </hite-form-item>
@@ -260,7 +260,7 @@
                                   >
                                     <hite-input
                                       v-model="form.alarmTopic"
-                                      :maxlength="50"
+                                      :maxlength="500"
                                       placeholder="请输入"
                                     ></hite-input>
                                   </hite-form-item>

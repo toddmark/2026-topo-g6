@@ -128,7 +128,7 @@
                                 >
                                   <hite-input
                                     v-model="form.body[optValue].alarmTitle"
-                                    :maxlength="50"
+                                    :maxlength="500"
                                     :placeholder="ifDetailMode? '': '请输入'"
                                   ></hite-input>
                                 </hite-form-item>
@@ -140,7 +140,7 @@
                                 >
                                   <hite-input
                                     v-model="form.body[optValue].alarmContent"
-                                    :maxlength="50"
+                                    :maxlength="500"
                                     :placeholder="ifDetailMode? '': '请输入'"
                                     type="textarea"
                                     :autosize="{ minRows: 1 }"
@@ -154,7 +154,7 @@
                                 >
                                   <hite-input
                                     v-model="form.body[optValue].recoverTitle"
-                                    :maxlength="50"
+                                    :maxlength="500"
                                     :placeholder="ifDetailMode? '': '请输入'"
                                   ></hite-input>
                                 </hite-form-item>
@@ -166,7 +166,7 @@
                                 >
                                   <hite-input
                                     v-model="form.body[optValue].recoverContent"
-                                    :maxlength="50"
+                                    :maxlength="500"
                                     :placeholder="ifDetailMode? '': '请输入'"
                                     type="textarea"
                                     :autosize="{ minRows: 1 }"

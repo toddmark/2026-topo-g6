@@ -118,7 +118,7 @@
                                 >
                                   <hite-input
                                     v-model="form.body[optValue].title"
-                                    :maxlength="50"
+                                    :maxlength="500"
                                     :placeholder="ifDetailMode? '': '请输入'"
                                   ></hite-input>
                                 </hite-form-item>
@@ -130,7 +130,7 @@
                                 >
                                   <hite-input
                                     v-model="form.body[optValue].content"
-                                    :maxlength="50"
+                                    :maxlength="500"
                                     :placeholder="ifDetailMode? '': '请输入'"
                                     type="textarea"
                                     :autosize="{ minRows: 1 }"
