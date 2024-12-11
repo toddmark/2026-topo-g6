@@ -1,9 +1,9 @@
 @font-face {
   font-family: "iconfont"; /* Project id 4027779 */
-  src: url('iconfont.woff2?t=1731488037871') format('woff2'),
-       url('iconfont.woff?t=1731488037871') format('woff'),
-       url('iconfont.ttf?t=1731488037871') format('truetype'),
-       url('iconfont.svg?t=1731488037871#iconfont') format('svg');
+  src: url('iconfont.woff2?t=1733897644606') format('woff2'),
+       url('iconfont.woff?t=1733897644606') format('woff'),
+       url('iconfont.ttf?t=1733897644606') format('truetype'),
+       url('iconfont.svg?t=1733897644606#iconfont') format('svg');
 }
 
 .iconfont {
@@ -12,6 +12,38 @@
   font-style: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-lianluxiangqing:before {
+  content: "\e6f1";
+}
+
+.icon-shuoming:before {
+  content: "\e6f0";
+}
+
+.icon-haoshi:before {
+  content: "\e6ee";
+}
+
+.icon-shebeixiangqing:before {
+  content: "\e6ef";
+}
+
+.icon-a-daochu1:before {
+  content: "\e6ed";
+}
+
+.icon-lianlushuaxin:before {
+  content: "\e6eb";
+}
+
+.icon-shebeishuaxin:before {
+  content: "\e6ec";
+}
+
+.icon-fuzhi1:before {
+  content: "\e6ea";
 }
 
 .icon-hide:before {

@@ -108,7 +108,7 @@ export default {
             {name: "edit", label: "编辑", icon: "edit", permission: "monitor:alarmRule:edit", act: this.alarmRuleEdit, validate:(row, index)=>{
               return row.enable == false;
             }},
-            { name: "copy", label: "复制", icon: "copy", act: this.showCopyDialog },
+            { name: "copy", label: "复制", icon: "&#xe6ea;", act: this.showCopyDialog },
             {name: "del", label: "删除", icon: "delete", permission: "monitor:alarmRule:del", act: this.delAlarmRule, validate:(row, index)=>{
               return row.enable == false;
             }}
