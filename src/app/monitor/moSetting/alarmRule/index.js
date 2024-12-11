@@ -1,5 +1,6 @@
 import alarmRuleService from '@/api/monitor/alarmRuleService.js';
 import ResourceTree from '@/app/components/resource/tree';
+import metaResource from "@/app/components/meta/resource/index.vue";
 import AlarmLabel from '@/app/components/alarm/label';
 import {debounce} from "lodash";
 
@@ -7,7 +8,8 @@ export default {
   name: 'alarmRule',
   components: {
     ResourceTree,
-    AlarmLabel
+    AlarmLabel,
+    metaResource
   },
   computed: {},
   created() {
@@ -95,7 +97,7 @@ export default {
           {name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true},
           {name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true}],
         operation: {
-          width: 100,
+          width: 125,
           actions: [
             {label: "启用", icon: "start", permission: "monitor:alarmRule:enable", act: this.enDisableAlarmRule, hide: true, validate:(row, index)=>{
               return row.enable == false;
@@ -106,6 +108,7 @@ export default {
             {name: "edit", label: "编辑", icon: "edit", permission: "monitor:alarmRule:edit", act: this.alarmRuleEdit, validate:(row, index)=>{
               return row.enable == false;
             }},
+            { name: "copy", label: "复制", icon: "copy", act: this.showCopyDialog },
             {name: "del", label: "删除", icon: "delete", permission: "monitor:alarmRule:del", act: this.delAlarmRule, validate:(row, index)=>{
               return row.enable == false;
             }}
@@ -114,7 +117,19 @@ export default {
         sort: {column: 'updatedTime', order: 'desc'},
       },
       page: [],
-      firstCreated: true
+      firstCreated: true,
+      copyDialogVisible: false,
+      copyLoading: false,
+      copyForm: {
+        id: null,
+        label: '',
+        resourceClass: ''
+      },
+      copyRules: {
+        resourceClass: [
+          { required: true, message: '不能为空', trigger: 'change'  }
+        ]
+      }
     }
 
   },
@@ -280,5 +295,41 @@ export default {
         return "red-column"
       }
     },
+    showCopyDialog(row) {
+      this.copyForm.label = row.label
+      this.copyForm.id = row.id
+      this.copyForm.resourceClass = row.resourceClass
+      this.copyDialogVisible = true
+    },
+    closeCopyDialog() {
+      this.copyDialogVisible = false
+      this.copyForm.id = null
+      this.copyForm.label = ''
+      this.copyForm.resourceClass = ''
+    },
+    confirmCopy() {
+      this.$refs.copyForm.validate(valid => {
+        if(valid) {
+          this.copyLoading = true
+          alarmRuleService.copyAlarmRule({
+            fromDetectorIds: [this.copyForm.id],
+            toClass: this.copyForm.resourceClass
+          }).then(res => {
+            if(res.status === 200) {
+              this.copyLoading = false
+              this.closeCopyDialog()
+              this.$message({
+                message: "复制成功",
+                type: 'success'
+              });
+            } else {
+              this.$errorTip('复制失败:' + res.message);
+            }
+          })
+        } else {
+          return false
+        }
+      })
+    }
   },
 };

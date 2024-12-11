@@ -44,11 +44,20 @@ const enDisableAlarmRule = (id) => {
   })
 }
 
+const copyAlarmRule = (params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/detector/copy',
+    method: 'post',
+    data: params
+  })
+}
+
 export default {
   queryAlarmRuleList,
   deleteAlarmRule,
   getAlarmRule,
   saveAlarmRule,
   editAlarmRule,
-  enDisableAlarmRule
+  enDisableAlarmRule,
+  copyAlarmRule
 }
