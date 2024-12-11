@@ -73,7 +73,7 @@
               :visible-arrow="true"
               :enterable="false"
             >
-              <span class="tooltip-label">
+              <span :class="['tooltip-label', {'is-thales': $$hiteConfig.topo.config.topoTree.treeWidth > 280 && data.isLeaf}]">
                 {{ data.label }}
               </span>
             </hite-tooltip>
@@ -834,7 +834,8 @@ export default {
     }
   }
   .item-ope {
-    display: none;
+    // display: none;
+    display: inline-block;
     position: relative;
     top: 2px;
     left: -4px;
@@ -861,7 +862,7 @@ export default {
         .node-operate {
           display: block;
           .item-ope {
-            display: inline-block;
+            // display: inline-block;
             visibility: visible;
           }
         }
@@ -895,6 +896,9 @@ export default {
         overflow: hidden;
         white-space: nowrap;
         text-overflow: ellipsis;
+        &.is-thales {
+          width: calc(100% - 190px);
+        }
       }
     }
     .node-operate {

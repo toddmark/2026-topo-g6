@@ -14,7 +14,8 @@ export default {
         root: res.data.filter((m) => {
           const ifHasChildren = Boolean(m.children && m.children.length);
           const ifHasUrl = Boolean(m.url);
-          return ifHasChildren || ifHasUrl;
+          const ifDashboard = m.type === 'dashboard';
+          return ifHasChildren || ifHasUrl || ifDashboard;
         }),
       });
       // let permissionObj = {}
@@ -98,25 +99,55 @@ const setLevel1Route = ({ route, category }) => {
   route = { ...route };
 
   delete route.name;
-
-  route.children = [
-    {
-      path: "index",
-      component: (resolve) => require([`@/app/${category.url}`], resolve),
-      name: category.name,
-      alwaysShow: true,
-      meta: {
-        title: category.title,
-        noCache: false,
-        navs: [category.title],
-        routeNames: [category.name],
-        isLeaf: true,
-        parameters: category.parameters,
-        isFirstLevel: true,
+  if(category.type === 'dashboard') {
+    let props = null
+    if (category.parameters.props != null) {
+      props = category.parameters.props
+      Object.assign(props, {
+        name: category.name,
+        type: "dashboard",
+      })
+    }
+    route.children = [
+      {
+        path: "index",
+        component: () => import(`@/app/dashboard/index.vue`),
+        name: category.name,
+        alwaysShow: true,
+        meta: {
+          title: category.title,
+          noCache: false,
+          navs: [category.title],
+          routeNames: [category.name],
+          isLeaf: true,
+          parameters: category.parameters,
+          isFirstLevel: true,
+        },
+        children: [],
+        props: props
       },
-      children: [],
-    },
-  ];
+    ];
+  } else {
+    route.children = [
+      {
+        path: "index",
+        component: (resolve) => require([`@/app/${category.url}`], resolve),
+        name: category.name,
+        alwaysShow: true,
+        meta: {
+          title: category.title,
+          noCache: false,
+          navs: [category.title],
+          routeNames: [category.name],
+          isLeaf: true,
+          parameters: category.parameters,
+          isFirstLevel: true,
+        },
+        children: [],
+      },
+    ];
+  }
+
 
   return route;
 };

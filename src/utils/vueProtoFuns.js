@@ -416,12 +416,24 @@ export default {
       return icon;
     }
   },
+  // 获取祖先节点
   __getMetaBloods(name, template) {
     if (name != null && name != "") {
       return meta.getBloods(name, template);
     } else {
       return [];
     }
+  },
+  // 获取兄弟节点
+  __getMetaSiblings(name) {
+    if (name == null || name == "") {
+      return [];
+    }
+    let metaInfo = meta.getMetaClass(name);
+    if(!metaInfo || !metaInfo.parent) {
+      return []
+    }
+    return meta.getMetaClass(metaInfo.parent).children
   },
   __getMetaIcon(name) {
     if (name == null || name == "") {
