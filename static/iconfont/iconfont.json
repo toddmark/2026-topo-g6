@@ -6,6 +6,34 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "42761120",
+      "name": "链路详情",
+      "font_class": "lianluxiangqing",
+      "unicode": "e6f1",
+      "unicode_decimal": 59121
+    },
+    {
+      "icon_id": "42761087",
+      "name": "说明",
+      "font_class": "shuoming",
+      "unicode": "e6f0",
+      "unicode_decimal": 59120
+    },
+    {
+      "icon_id": "42761049",
+      "name": "耗时",
+      "font_class": "haoshi",
+      "unicode": "e6ee",
+      "unicode_decimal": 59118
+    },
+    {
+      "icon_id": "42761050",
+      "name": "设备详情",
+      "font_class": "shebeixiangqing",
+      "unicode": "e6ef",
+      "unicode_decimal": 59119
+    },
+    {
       "icon_id": "42753913",
       "name": "导出 ",
       "font_class": "a-daochu1",
