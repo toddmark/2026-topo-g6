@@ -307,6 +307,8 @@ export default {
       if (!this.renameLock) {
         this.renameLock = true
         item.label = this.renameLabel
+        const params = JSON.parse(JSON.stringify(item))
+        params.label = this.renameLabel
         dashboardService.renameDashboard(item).then(res => {
           if (res.status === 200) {
             this.$message({
@@ -321,6 +323,7 @@ export default {
             }
           } else {
             this.renameLock = false
+            this.renameLabel = this.renameLabel
             // this.$message({
             //   message: '修改名称失败:'+res.message,
             //   type: 'error'
