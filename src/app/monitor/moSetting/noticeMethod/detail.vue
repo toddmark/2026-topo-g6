@@ -128,7 +128,7 @@
                                 >
                                   <hite-input
                                     v-model="form.body[optValue].alarmTitle"
-                                    :maxlength="50"
+                                    :maxlength="500"
                                     :placeholder="ifDetailMode? '': '请输入'"
                                   ></hite-input>
                                 </hite-form-item>
@@ -140,7 +140,7 @@
                                 >
                                   <hite-input
                                     v-model="form.body[optValue].alarmContent"
-                                    :maxlength="50"
+                                    :maxlength="500"
                                     :placeholder="ifDetailMode? '': '请输入'"
                                     type="textarea"
                                     :autosize="{ minRows: 1 }"
@@ -154,7 +154,7 @@
                                 >
                                   <hite-input
                                     v-model="form.body[optValue].recoverTitle"
-                                    :maxlength="50"
+                                    :maxlength="500"
                                     :placeholder="ifDetailMode? '': '请输入'"
                                   ></hite-input>
                                 </hite-form-item>
@@ -166,7 +166,7 @@
                                 >
                                   <hite-input
                                     v-model="form.body[optValue].recoverContent"
-                                    :maxlength="50"
+                                    :maxlength="500"
                                     :placeholder="ifDetailMode? '': '请输入'"
                                     type="textarea"
                                     :autosize="{ minRows: 1 }"
@@ -231,7 +231,7 @@
                       </el-tabs>
                     </hite-form-item>
                   </el-col>
-                  <el-col :span="24">
+                  <el-col :span="24" v-if="noticeTab !== 'weChatBOT'">
                     <hite-form-item label="接收人员" key="receiverType">
                       <hite-radio-group
                         v-model="form.receiverType"
@@ -240,7 +240,7 @@
                       />
                     </hite-form-item>
                   </el-col>
-                  <template v-if="form.receiverType === 1">
+                  <template v-if="form.receiverType === 1 && noticeTab !== 'weChatBOT'">
                     <el-col :span="12">
                       <hite-form-item label="账户" prop="accountIds">
                         <hite-select
