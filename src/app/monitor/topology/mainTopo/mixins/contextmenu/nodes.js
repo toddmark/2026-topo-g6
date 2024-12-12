@@ -164,7 +164,11 @@ async function contextEvent(mainTopo, type, model) {
 
     case "deviceRefresh":
       mainTopo.$refs.deviceRefresh.showDialog(model);
+      break;
 
+    case "linkRefresh":
+      mainTopo.$refs.linkRefresh.showDialog();
+      break;
     default:
       // mainTopo.$message.info('click ' + type);
       break;
@@ -190,6 +194,12 @@ function showContextMenu(menuList, model, mainTopo) {
           "id": "deviceRefresh",
           "label": "设备刷新",
           "name": "deviceRefresh",
+          "checked": true
+        })
+        menuList.push({
+          "id": "linkRefresh",
+          "label": "链路识别",
+          "name": "linkRefresh",
           "checked": true
         })
       }

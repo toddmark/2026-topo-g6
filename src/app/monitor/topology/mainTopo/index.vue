@@ -165,6 +165,7 @@
     ></DownLinkDialog>
     <DeviceControlVue ref="deviceControl" />
     <DeviceRefresh ref="deviceRefresh" />
+    <LinkRefresh ref="linkRefresh" />
     <ResourcePerformanceView ref="resourcePerformanceView" />
     <CurrAlarmDialog ref="currAlarmDialog" />
 
@@ -253,6 +254,7 @@ import LldpViewVue from "@/app/components/lldpView/index.vue";
 import errNotice from "@/app/home/components/err-notice/index.vue";
 import DeviceControlVue from "@/app/components/DeviceControl/index.vue";
 import DeviceRefresh from "../childComps/deviceRefresh/index.vue";
+import LinkRefresh from "../childComps/linkRefresh/index.vue";
 
 import CurrAlarmDialog from "../childComps/CurrAlarmDialog.vue";
 
@@ -398,6 +400,7 @@ export default {
     DownLinkDialog,
     DeviceControlVue,
     DeviceRefresh,
+    LinkRefresh,
     SyncDialog,
     GlobalConfigVue,
     LldpViewVue,

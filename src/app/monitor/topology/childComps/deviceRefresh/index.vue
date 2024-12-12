@@ -1,8 +1,8 @@
 <template>
   <hite-dialog
-    title="基本信息"
+    title="设备刷新"
     :visible.sync="visible"
-    width="60%"
+    width="80%"
     top="10vh"
     @close="closeDialog"
   >
@@ -654,6 +654,8 @@ import SamplingSelect from "@/app/components/sampling-select/index.vue";
 const onlyProtocol = ["snmp", "ssh", "telnet"];
 
 export default {
+  name: "DeviceRefresh",
+
   components: {
     resourceMeta,
     credentialSelect,
