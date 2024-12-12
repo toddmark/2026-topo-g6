@@ -522,20 +522,35 @@ export default {
           let items = this.graph.findAll('node', (node) => {
             const model = node.getModel();
             const { config } = model;
-            const { label: resourceInfoLabel, customLabel, metaClass, ip, mac } = config?.resourceInfo || {};
+            let customLabel = ""
+            let resourceLabel = ""
+            let ip = ""
+            let mac = ""
+            if(config.resourceInfo) {
+              customLabel = config.resourceInfo.customLabel
+              resourceLabel = config.resourceInfo.label
+              ip = config.resourceInfo.ip
+              mac = config.resourceInfo.mac
+            } else {
+              customLabel = config.customLabel
+              resourceLabel = model.label
+              ip = model.ip
+              mac = model.mac
+            }
+            // const { label: resourceInfoLabel, customLabel, metaClass, ip, mac } = config?.resourceInfo || {};
             let result = false;
             let labels = [];
             // NMS2-5101，要求不管是否显示IP，都能搜索IP
-            labels.push(ip || "");
+            labels.push(ip);
             for (let i = 0; i < config.nodeLabelType.length; i++) {
               const whichLabel = config.nodeLabelType[i];
               switch (whichLabel) {
                 case nodeLabelOptions[0].value:
-                  labels.push(config.customLabel || customLabel || "");
+                  labels.push(customLabel);
                   break;
                 case nodeLabelOptions[1].value:
                   // resourceName
-                  labels.push(config.resourceInfo?.label || "");
+                  labels.push(resourceLabel);
                   break;
                 // case nodeLabelOptions[2].value:
                 //   // ip
@@ -543,7 +558,7 @@ export default {
                 //   break;
                 case nodeLabelOptions[3].value:
                   // mac
-                  labels.push(mac || '');
+                  labels.push(mac);
                   break;
               }
             }
