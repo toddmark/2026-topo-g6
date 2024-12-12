@@ -410,8 +410,9 @@ export default {
           }
         })
       } else {
-        this.isExport = false
-        alarmService.downloadAlarm(config)
+        alarmService.downloadAlarm(config).finally(() => {
+          this.isExport = false;
+        });
       }
     },
     initAlarmCount() {
@@ -782,7 +783,7 @@ export default {
           this.$message({
             type: 'info',
             message: '已取消操作'
-          })        
+          })
         })
       })
     }
