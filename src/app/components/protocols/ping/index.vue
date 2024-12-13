@@ -161,7 +161,7 @@ export default {
       if (action === "cancel") return;
 
       const text = this.messages.join("\n");
-      const filename = `ping-${this.config.params.ipAddress}-执行结果`;
+      const filename = `ping测试-${this.config.params.ipAddress}-执行结果`;
 
       this.$downloadTXT({ filename, text });
     },
