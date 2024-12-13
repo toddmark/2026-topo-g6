@@ -96,7 +96,7 @@ export default {
               act: this.toPerformanceView,
               hide: true, 
               validate:(row, index)=>{
-                return !this.__isMeta(row.metaClass, "database") && !this.__isMeta(row.metaClass, "middleware") && !this.__isMeta(row.metaClass, "device") 
+                return !this.__isMeta(row.metaClass, "database") && !this.__isMeta(row.metaClass, "middleware") && !this.__isMeta(row.metaClass, "device") && !this.__isMeta(row.metaClass, "Subnet") 
               }
             },
             {

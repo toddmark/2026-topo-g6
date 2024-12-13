@@ -172,7 +172,11 @@ export default {
               name: "performanceView",
               label: "性能详情",
               icon: "&#xe6e5;",
-              act: this.toPerformanceView
+              act: this.toPerformanceView,
+              hide: true, 
+              validate:(row, index)=>{
+                return !this.__isMeta(row.metaClass, "database") && !this.__isMeta(row.metaClass, "middleware") && !this.__isMeta(row.metaClass, "device") && !this.__isMeta(row.metaClass, "Subnet")
+              }
             },
           ]
         },
