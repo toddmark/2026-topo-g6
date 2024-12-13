@@ -107,7 +107,7 @@ export default {
       });
     },
     handleCtrlDevice(row) {
-      row = { ...row, resourceId: row.id };
+      row = { ...row, resourceClass: row.metaClass, resourceId: row.id };
       this.$refs.deviceControl.showDialog(row);
     },
   },
