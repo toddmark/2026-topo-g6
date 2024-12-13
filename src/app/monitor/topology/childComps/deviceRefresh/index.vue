@@ -810,15 +810,20 @@ export default {
         samplingAppId: this.form.collectorId,
       };
 
+      this.closeDialog();
       discoveryService
         .start(params)
         .then((res) => {
           if (res.status == 200) {
-            this.close(res.data);
+            if (res.data != null) {
+              this.$toPage({
+                name: "discoveryRecordDetail",
+                params: { id: res.data },
+              });
+            }
           } else {
             this.$errorTip("启动失败:" + res.message);
           }
-          this.closeDialog();
         })
         .catch((err) => {
           this.$errorTip("启动失败:" + err);

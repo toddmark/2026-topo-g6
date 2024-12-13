@@ -166,9 +166,9 @@ export default {
           edges: edgesToG6(linkList),
         };
 
-        if(!this.isTopoMode()) {
+        // if(!this.isTopoMode()) {
           this.getLinkTalble();
-        }
+        // }
 
         this.loading = false;
       });
