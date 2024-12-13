@@ -865,6 +865,7 @@ export default {
           method: "direct",
           meta: "all",
           mode: "",
+          discoverLink: 1,
         },
       },
       nodeLabelType: [],
