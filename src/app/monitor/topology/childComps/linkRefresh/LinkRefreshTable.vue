@@ -81,7 +81,6 @@ export default {
 
     fastLink(params = {}) {
       const { data } = params;
-      console.log("🚀 ~ fastLink ~ data:", data);
       const queryData = {
         fromId: data[0].fromResourceId,
         data: data.map((item) => {
@@ -96,6 +95,7 @@ export default {
           return _data;
         }),
       };
+      console.log("🚀 ~ fastLink ~ queryData:", queryData, data)
 
       return resourceService.fastLink(queryData).then((res) => {
         if (res.status === 200) {

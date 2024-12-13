@@ -58,6 +58,7 @@ import deviceLinkService from "@/api/monitor/deviceLinkService";
 
 const edgesToG6 = (edges) => {
   return edges.map((edge) => {
+    edge._data = { ...edge };
     edge.source = edge.fromIp == null ? `${edge.fromId}` : edge.fromIp; // 优先使用fromIp，fromId兜底
     edge.target = edge.toIp == null ? `${edge.toId}` : edge.toIp; // 优先使用toIp，toId兜底
 
