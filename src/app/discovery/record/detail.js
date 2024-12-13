@@ -199,7 +199,7 @@ export default {
       this.tableConfig.pageNum = 1
     },
     formatIps({ row }) {
-      const ips = getArray(row.ips);
+      const ips = getArray(row.data.ips);
 
       if (ips.length > 0) {
         return ips.map((item) => item.ip).join(", ");
