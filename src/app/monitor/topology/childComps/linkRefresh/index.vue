@@ -55,12 +55,17 @@ import { queryTopoPeek } from "@/app/monitor/ipManagement/subnetManagement/compo
 import { getLayoutMap } from "../../mainTopo/utils/config";
 import LinkRefreshTableVue from "./LinkRefreshTable.vue";
 import deviceLinkService from "@/api/monitor/deviceLinkService";
+import utils from "@/utils/utils";
+const { uuid } = utils;
 
 const edgesToG6 = (edges) => {
   return edges.map((edge) => {
     edge._data = { ...edge };
     edge.source = edge.fromIp == null ? `${edge.fromId}` : edge.fromIp; // 优先使用fromIp，fromId兜底
     edge.target = edge.toIp == null ? `${edge.toId}` : edge.toIp; // 优先使用toIp，toId兜底
+
+    edge._uuId = uuid();
+    edge._id = edge.id;
 
     edge._label = edge.label;
     edge.label = "";

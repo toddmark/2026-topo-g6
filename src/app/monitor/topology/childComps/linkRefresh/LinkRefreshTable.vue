@@ -106,6 +106,7 @@ export default {
             const item = data[index];
             deletedIdsMap.set(item._uuId, true);
           });
+          console.log("🚀 ~ indexList.map ~ deletedIdsMap:", deletedIdsMap)
 
           // filter deleted item
           this.stateList = this.stateList.filter(
