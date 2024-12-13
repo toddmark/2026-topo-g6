@@ -45,11 +45,6 @@
             </template>
           </template>
         </hite-main-table>
-        <hite-beeper
-          type="websocket"
-          topics="camera_inspect_record"
-          @beep="refreshData"
-        ></hite-beeper>
       </div>
     </div>
   </div>

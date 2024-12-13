@@ -8,6 +8,9 @@ export default {
     return {
       tableConfig: {
         selectMode: "multi",
+        refresh: {
+          topics: ['health_rule_change','health_report_change']
+        },
         columns: [
           {name: "label", label: "报告名称", type: "template", router: {name: "healthReportView", params: "id"}},
           {name: "healthRuleLabel", label: "健康规则",type: "template", router: {name: "healthRuleView", params: "healthRuleId"}, search: false,sortable: false},

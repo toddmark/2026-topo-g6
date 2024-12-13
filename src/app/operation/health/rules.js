@@ -6,6 +6,9 @@ export default {
     return {
       tableConfig: {
         selectMode: "multi",
+        refresh: {
+          topics: 'health_rule_change'
+        },
         columns: [
           {
             name: "label",

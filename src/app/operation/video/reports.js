@@ -9,6 +9,9 @@ export default {
     return {
       tableConfig: {
         selectMode: "multi",
+        refresh: {
+          topics: ['camera_inspect_rule','camera_inspect_record']
+        },
         columns: [
           {
             name: "label",
