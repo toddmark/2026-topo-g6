@@ -2,7 +2,6 @@
   <div class="mib-select-container">
     <div class="oid-wrapper">
       <div class="hite-comp">
-        localValue::{{ localValue }}
         <hite-input :value="oidLabel" readonly v-if="showConvertValue" />
         <el-select class="hite-select" v-model="localValue" filterable :filter-method="oidFilterMethod" @blur="selectBlur" popper-class="hite-select-popper" v-else>
           <el-option :label="item.value" :value="item.value" v-for="item in commonlyUsedOidOptionsCopy" :key="item.name" v-show="item.visible">
