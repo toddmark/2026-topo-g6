@@ -2,8 +2,9 @@
   <div class="mib-select-container">
     <div class="oid-wrapper">
       <div class="hite-comp">
+        localValue::{{ localValue }}
         <hite-input :value="oidLabel" readonly v-if="showConvertValue" />
-        <el-select class="hite-select" v-model="localValue" filterable :filter-method="oidFilterMethod" @blur="selectChange" popper-class="hite-select-popper" v-else>
+        <el-select class="hite-select" v-model="localValue" filterable :filter-method="oidFilterMethod" @blur="selectBlur" popper-class="hite-select-popper" v-else>
           <el-option :label="item.value" :value="item.value" v-for="item in commonlyUsedOidOptionsCopy" :key="item.name" v-show="item.visible">
             {{ item.value + '(' + item.label + ')' }}
           </el-option>
@@ -93,8 +94,17 @@ export default {
       this.$emit("change", this.selectedItem.oid)
       this.mibDialogVisible = false;
     },
-    selectChange(e) {
-      this.$emit("change", e.target.value)
+    selectBlur(e) {
+      //下拉选择和输入失去焦点都会触发blur，但下拉选择会先触发blur，此时e.target.value的值会为空；
+      if (e.target.value != null && e.target.value !== '') {
+        this.$emit("change", e.target.value)
+      } else { // 如果e.target.value为空，可能是下拉选择，也有可能是真的为空，没法区分，需要再延时获取，如果是select，延时后，能获取到值
+        setTimeout(() => {
+          const val = this.localValue
+          this.$emit("change", val)
+          this.dispatch('ElFormItem', 'el.form.change', [val]);
+        }, 100)
+      }
     },
     closeMibDialog() {
       this.mibDialogVisible = false;
