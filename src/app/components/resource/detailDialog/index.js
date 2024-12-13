@@ -1,0 +1,100 @@
+import resourceView from "@/app/resource/db/view.vue";
+import resourceEdit from "@/app/resource/db/edit.vue";
+
+export default {
+  name: "ResourceDetailDialog",
+  components: {
+    resourceView,
+    resourceEdit,
+  },
+
+  props: {
+    visible: {
+      type: Boolean,
+      default: false,
+    },
+    meta: {
+      type: String,
+    },
+    id: {},
+  },
+
+  data() {
+    return {
+      mode: "readonly",
+    };
+  },
+  watch: {},
+
+  mounted() {},
+
+  methods: {
+    close() {
+      this.$emit("close");
+    },
+    async toResourceView(row) {
+      const formName = this.__getMetaForm(
+        row.metaClass,
+        "RESOURCE",
+        "performance"
+      );
+      const { resourceStatus, res } = await this.$isResourceDeleted({
+        form: formName,
+        id: row.id,
+      });
+
+      if (resourceStatus === "exist") {
+        this.closeIpTableDialog();
+        this.$nextTick(() => {
+          this.$toPage({
+            name: "resourceView",
+            params: { id: row.id, meta: row.metaClass },
+          });
+        });
+      } else if (resourceStatus === "deleted") {
+        this.$message.warning("该资源已删除");
+      } else if (resourceStatus === "requestFailed") {
+        this.$error("读取资源失败", res);
+      }
+    },
+    async toPerformanceView(row) {
+      const formName = this.__getMetaForm(
+        row.metaClass,
+        "RESOURCE",
+        "performance"
+      );
+      if (formName === "perf_default") {
+        this.$message.warning(
+          this.__getMetaLabel(row.metaClass) + "不可跳转性能详情页"
+        );
+        return;
+      }
+      const { resourceStatus, res } = await this.$isResourceDeleted({
+        form: formName,
+        id: row.id,
+      });
+
+      if (resourceStatus === "exist") {
+        this.closeIpTableDialog();
+        this.$nextTick(() => {
+          this.$toPage({
+            name: "performanceDetail",
+            params: { id: row.id, meta: row.metaClass },
+          });
+        });
+      } else if (resourceStatus === "deleted") {
+        this.$message.warning("该资源已删除");
+      } else if (resourceStatus === "requestFailed") {
+        this.$error("读取资源失败", res);
+      }
+    },
+    edit() {
+      this.mode = "edit";
+    },
+    save() {
+      this.$refs.resourceEdit.save().then(() => {
+        this.closeIpTableDialog();
+      });
+    },
+  },
+};

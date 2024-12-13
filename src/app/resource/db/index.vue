@@ -120,6 +120,7 @@
       :resourceClass="current.name"
       @close="closeImportDialog"
     ></import-dialog>
+    <LinkRefresh mode="list" ref="linkRefresh" />
     <hite-dialog title="IP定位" :visible.sync="ipTableVisible" width="1200px" @close="closeIpTableDialog">
       <div class="dialog-wrapper">
         <div class="dialog-table" :style="{'padding-bottom': (!ipPage || ipPage.length == 0)? '10px': '0px'}">
@@ -168,6 +169,7 @@
         <hite-button type="default" @click="closeIpTableDialog">关闭</hite-button>
       </div>
     </hite-dialog>
+    <device-refresh ref="deviceRefresh" />
   </div>
 </template>
 
@@ -197,7 +199,7 @@
       white-space: nowrap;
       color: var(--basic-font-color);
     }
-  } 
+  }
 
   ::v-deep {
     .custom-tree-node {
@@ -246,7 +248,7 @@
     padding: 0 5px;
     margin: 2px 0 2px 6px;
   }
-} 
+}
 .ip-table-pagination {
   height: 41px;
   padding-top: 1px;

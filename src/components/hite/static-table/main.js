@@ -52,6 +52,10 @@ export default {
         return true;
       }
     },
+    forceShowOperation: {
+      type: Boolean,
+      default: false,
+    },
     noHover: {
       type: Boolean,
       default() {
@@ -671,11 +675,12 @@ export default {
     },
     hasOperation() {
       return (
-        this.showOperation &&
-        this.config.operation &&
-        this.config.operation.actions &&
-        this.config.operation.actions.length > 0 &&
-        this.hasActions
+        this.forceShowOperation ||
+        (this.showOperation &&
+          this.config.operation &&
+          this.config.operation.actions &&
+          this.config.operation.actions.length > 0 &&
+          this.hasActions)
       );
     },
   },

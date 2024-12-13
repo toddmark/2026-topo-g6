@@ -249,6 +249,7 @@ export default {
           meta: "all",
           mode: "res_comp",
           source: 'lldp',
+          discoverLink: 1,
         },
       },
       nodeLabelType: [],

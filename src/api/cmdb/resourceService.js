@@ -173,6 +173,14 @@ const getByIp = (data) => {
   })
 }
 
+const getByName = (params) => {
+  return cmdbRequest({
+    url: '/api/v1/resource/object/getByName',
+    method: 'get',
+    params,
+  })
+}
+
 const getByMainIp = ({ data, metaClass }) => {
   return cmdbRequest({
     url: `/api/v1/resource/object/getByMainIp?metaClass=${metaClass}`,
@@ -358,6 +366,7 @@ export default {
   updateStatus,
   topoPeek,
   getByIp,
+  getByName,
   getByMainIp,
   batchUpdate,
   getComponentsByIndicator,

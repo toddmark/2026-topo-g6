@@ -7,6 +7,7 @@ import metaResource from "@/app/components/meta/resource/index.vue";
 import UploadExcel from '@/components/element-admin/UploadExcel/index.vue'
 import ImportDialog from "./components/importDialog/index.vue";
 import ImportManagementInfoDialog from "./components/importManagementInfoDialog/index.vue";
+import LinkRefresh from "@/app/monitor/topology/childComps/linkRefresh/index.vue";
 import {
   getImportDialogConfig,
   getImportManagementInfoDialogConfig,
@@ -17,6 +18,8 @@ import {
 import { formatImportList } from "./utils/format";
 import { getByIp } from "./utils/request";
 
+// import LinkRefresh from "../childComps/linkRefresh/index.vue";
+
 export default {
   props: {},
   mixins: [discoveryMixin],
@@ -25,6 +28,7 @@ export default {
     UploadExcel,
     ImportDialog,
     ImportManagementInfoDialog,
+    LinkRefresh,
   },
   computed: {
     notAbstract() {
@@ -121,10 +125,10 @@ export default {
       },
       changeMetaRules: {
         'ip.label': [
-          { required: true, message: '不能为空', trigger: 'blur'  }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         'ip.metaClass': [
-          { required: true, message: '不能为空', trigger: 'change'  }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
       },
       selectMetaAdd: {
@@ -134,7 +138,7 @@ export default {
       },
       selectMetaAddRules: {
         meta: [
-          { required: true, message: '不能为空', trigger: 'change'  }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
       },
       isExport: false,
@@ -150,10 +154,10 @@ export default {
         selectMode: false,
         tableHeight: 408,
         columns: [
-          { name: "metaClass", label: "资源类型", type: 'meta', width:150, widthFixed: true},
-          { name: "label", label: "资源名称", width:150},
-          { name: "ip", label: "管理IP", type:"ip", width:160, widthFixed: true},
-          { name: "ips", label: "IP地址", type: "template", width:300, sortable:false },
+          { name: "metaClass", label: "资源类型", type: 'meta', width: 150, widthFixed: true },
+          { name: "label", label: "资源名称", width: 150 },
+          { name: "ip", label: "管理IP", type: "ip", width: 160, widthFixed: true },
+          { name: "ips", label: "IP地址", type: "template", width: 300, sortable: false },
         ],
         operation: {
           width: 70,
@@ -222,7 +226,7 @@ export default {
       let res = [];
       if (arr.length > 0) {
         for (let meta of arr) {
-          if(meta.settings.hidden) {
+          if (meta.settings.hidden) {
             meta.children = []
             res.push(meta);
           } else {
@@ -231,7 +235,7 @@ export default {
               const children = meta.children
               meta.children = []
               res.push(meta);
-              if(children && children.length > 0) {
+              if (children && children.length > 0) {
                 meta.children = this.walk(children, temp);
               }
             }
@@ -253,8 +257,8 @@ export default {
             this.page = getArray(res.data?.rows);
             this.tableConfig.total = res.data.total;
             this.page.forEach(p => {
-              if(Object.hasOwn(p, 'hostId') && p.hostId != null && p.hostId !== '') {
-                if(Object.hasOwn(this.hosts, p.hostId)) {
+              if (Object.hasOwn(p, 'hostId') && p.hostId != null && p.hostId !== '') {
+                if (Object.hasOwn(this.hosts, p.hostId)) {
                   this.$set(p, 'hostLabel', this.hosts[p.hostId].label)
                   this.$set(p, 'hostMetaClass', this.hosts[p.hostId].metaClass)
                 }
@@ -278,7 +282,7 @@ export default {
       }
     },
     addClick() {
-      if(this.notAbstract) {
+      if (this.notAbstract) {
         this.$toPage({ name: "resourceAdd", params: { meta: this.current.name }, query: { form: this.formName } });
       } else {
         this.selectMetaAdd.visible = true;
@@ -291,7 +295,7 @@ export default {
     },
     confirmSelectMetaAdd() {
       this.$refs.selectMetaAddForm.validate(valid => {
-        if(valid) {
+        if (valid) {
           this.selectMetaAdd.formName = this.__getMetaForm(this.selectMetaAdd.meta, "RESOURCE", "config");
           this.selectMetaAdd.visible = false;
           this.$toPage({ name: "resourceAdd", params: { meta: this.selectMetaAdd.meta }, query: { form: this.selectMetaAdd.formName } });
@@ -324,8 +328,10 @@ export default {
       })
     },
     rowAction(row, index, action) {
+      //! 这里显然应该用switch更好，忙发布，下次改！
       if (action === "discovery") {
-        this.openResourceDiscovery(row);
+        // this.openResourceDiscovery(row);
+        this.openDeviceRefresh(row);
       } else if (action === "edit") {
         this.editAction(row);
       } else if (action === "changeMeta") {
@@ -339,6 +345,8 @@ export default {
           this.deleteAction(row);
         }).catch(() => {
         })
+      } else if(action === 'linkRefresh') {
+        this.$refs.linkRefresh.showDialog([row.id]);
       }
     },
     editAction(row) {
@@ -364,7 +372,7 @@ export default {
     },
     async toPerformanceView(row) {
       const formName = this.__getMetaForm(row.metaClass, "RESOURCE", "performance");
-      if(formName === 'perf_default') {
+      if (formName === 'perf_default') {
         this.$message.warning(this.__getMetaLabel(row.metaClass) + "不可跳转性能详情页")
         return
       }
@@ -427,7 +435,7 @@ export default {
     },
     confirmChange() {
       this.$refs.changeMetaForm.validate(valid => {
-        if(valid) {
+        if (valid) {
           this.doConfirmChange()
         } else {
           return false
@@ -455,7 +463,7 @@ export default {
               data.toClass = cRes.metaClass;
             }
             let x = await resourceService.create(data);
-            if(x.status != 200){
+            if (x.status != 200) {
               this.$errorTip("创建链路失败:" + x.message);
             }
           }
@@ -500,7 +508,7 @@ export default {
       } catch (err) {
         console.error(err);
       }
-      
+
       this.importBtnLoading = false;
     },
     closeImportDialog() {
@@ -542,7 +550,7 @@ export default {
               label: h.label,
               metaClass: h.metaClass
             }
-          }) 
+          })
         }
       }).catch(() => {
         this.hosts = {}
@@ -575,23 +583,23 @@ export default {
       this.ipTableVisible = false
     },
     getIpPage() {
-      if(this.ipFilter == null || this.ipFilter === '') {
+      if (this.ipFilter == null || this.ipFilter === '') {
         this.$warn("请输入IP搜索条件!");
         return
       }
       const dotReg = /^[\.]+$/
-      if(dotReg.exec(this.ipFilter)) {
+      if (dotReg.exec(this.ipFilter)) {
         this.$warn("IP搜索条件不能全是'.'");
         return
       }
       const reg = /^[0-9\.]+$/
-      if(!reg.exec(this.ipFilter)) {
+      if (!reg.exec(this.ipFilter)) {
         this.$warn("IP搜索条件只能输入数字和'.'");
         return
       }
       resourceService.searchByIp(this.ipFilter).then(res => {
-        if(res.status == 200) {
-          if(res.data) {
+        if (res.status == 200) {
+          if (res.data) {
             this.ipPage = res.data
             this.ipPageCopy = JSON.parse(JSON.stringify(this.ipPage))
             this.ipTableConfig.total = this.ipPage.length
@@ -606,7 +614,7 @@ export default {
       })
     },
     ipTableSortChange() {
-      if(!sort) {
+      if (!sort) {
         return
       }
       this.colName = sort.column
@@ -614,16 +622,16 @@ export default {
       this.orderPage(this.physicalPageCopy, this.physicalOrderColName, this.physicalOrderRank)
     },
     orderPage(page, orderColName, orderRank) {
-      if(page.length > 0) {
+      if (page.length > 0) {
         page.sort((a, b) => {
-          if(orderRank === 'desc') {
-            if(Number.isNaN(Number(b[orderColName]))) {
+          if (orderRank === 'desc') {
+            if (Number.isNaN(Number(b[orderColName]))) {
               return (b[orderColName] + '').localeCompare(a[orderColName] + '')
             } else {
               return b[orderColName] - a[orderColName]
             }
           } else {
-            if(Number.isNaN(Number(a[orderColName]))) {
+            if (Number.isNaN(Number(a[orderColName]))) {
               return (a[orderColName] + '').localeCompare(b[orderColName] + '')
             } else {
               return a[orderColName] - b[orderColName]
@@ -653,7 +661,7 @@ export default {
               const actions = [{
                 name: "discovery",
                 label: "刷新",
-                icon: "&#xe67b;",
+                icon: "&#xe6ec;",
                 hide: true,
                 act: this.rowAction,
                 validate: this.validateDiscovery
@@ -675,7 +683,7 @@ export default {
 
               const ifHasChangeMeta = ['ipDevice', 'device', 'webcam', 'unknownCam'].includes(this.current.name);
 
-              if(ifHasChangeMeta) {
+              if (ifHasChangeMeta) {
                 actions.splice(2, 0, {
                   name: "changeMeta",
                   label: "切换类型",
@@ -688,13 +696,25 @@ export default {
                   act: this.rowAction
                 })
               }
+
+              const linkRefresh = ['host', 'terminal', 'ipDevice', 'macDevice', 'unknownSwitch'];
+              if (linkRefresh.includes(this.current.name) || this.__isMeta(this.current.name, 'host') || this.__isMeta(this.current.name, 'terminal')) {
+                actions.splice(1, 0, {
+                  name: "linkRefresh",
+                  label: "链路识别",
+                  icon: "&#xe6eb;",
+                  permission: ({ row }) => this.$ifLikeAdministrator() || `cmdb:resource:${row.metaClass}:edit`,
+                  act: this.rowAction
+                })
+              }
+
               let operation = {
-                width: ifHasChangeMeta ? 123: 96,
+                width: actions.length * 32,
                 actions: actions
               };
               let tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);
               tableConfig.columns.forEach(col => {
-                if(col.name === 'workingState' || col.name === 'hostId') {
+                if (col.name === 'workingState' || col.name === 'hostId') {
                   col.type = 'template'
                 }
               })

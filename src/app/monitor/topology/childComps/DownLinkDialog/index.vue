@@ -37,9 +37,9 @@
       @close="closeLinkDialog"
     >
       <main class="content">
-        <hite-button class="batch-create-link-btn" @click="batchCreateLink"
+        <!-- <hite-button class="batch-create-link-btn" @click="batchCreateLink"
           >批量生成链路</hite-button
-        >
+        > -->
         <hite-static-table
           ref="linkTable"
           class="link-table"

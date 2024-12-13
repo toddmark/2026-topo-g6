@@ -74,11 +74,11 @@
                     </div>
                   </div>
                 </template>
-                <el-tabs type="card" style="height: calc(100vh - 440px);">
-                  <el-tab-pane label="执行结果">
+                <el-tabs v-model="selectedTab" @tab-click="handleTabClick" type="card" style="height: calc(100vh - 440px);">
+                  <el-tab-pane label="执行结果" name="importProgress">
                     <left-right-template :leftWidth="280" height="100%">
                       <div class="leftsideBody" slot="leftside">
-                        <div class="left-flexible-wrapper" style="max-height: calc(100vh - 490px);">
+                        <div class="left-flexible-wrapper">
                           <hite-tree class="filter-tree" :data="metaTree" :props="treeProps" :highlight-current="true"
                             :expand-on-click-node="false" node-key="metaClass" default-expand-all
                             @current-change="metaChange" ref="tree">
@@ -89,7 +89,7 @@
                         <section class="right-flexible-wrapper">
                           <div class="form-wrapper" v-if="current != null">
                             <hite-main-table ref="table" v-if="tableLoaded" v-model="tableConfig" :page="page"
-                              @load="loadPage" style="height: calc(100vh - 480px);">
+                              @load="loadPage">
                               <template #headers>
                                 <hite-button
                                   :loading="importProgressData.loading"
@@ -99,6 +99,7 @@
                                 <div
                                   v-if="importProgressData.showProgress"
                                   class="import-progress"
+                                  @click="toImportedLog"
                                 >
                                   <i v-if="importProgressData.loading" class="el-icon-loading"></i>
                                   <span v-if="importProgressData.total > 0"
@@ -113,27 +114,59 @@
                                   >
                                 </div>
                               </template>
+                              <template v-slot:row="scope">
+                                <template v-if="scope.column.name == 'label'">
+                                  <hite-cell-tooltip
+                                    :value="scope.row.label"
+                                    :is-link="isDevMode"
+                                    @click="openMonacoDialog(scope)"
+                                  />
+                                </template>
+                                <template
+                                  v-else-if="scope.column.name === 'ip'"
+                                >
+                                  <hite-cell-tooltip
+                                    :value="formatIps(scope)"
+                                  />
+                                </template>
+                              </template>
                             </hite-main-table>
                           </div>
                         </section>
                       </div>
                     </left-right-template>
                   </el-tab-pane>
-                  <el-tab-pane label="执行日志">
-                    <div class="execute-log" style="padding-left:8px;padding-right:8px;"
+                  <el-tab-pane label="执行日志" name="executeLog" lazy>
+                    <div class="execute-log"
                       :style="$$theme == 'dark' ? { 'background-color': '#171717' } : {}">
-                      <div
-                        class="execute-log-message" style="height:  calc(100vh - 480px); width: 100%; padding-left:8px; padding-top:8px; overflow:auto;">
-                        <span style="overflow-wrap: break-word;
-                          font-size: 14px; text-align: left; line-height: 22px;">
-                          <template v-for="(message, index) in messages">
-                            <span :style="$$theme == 'dark' ? { 'color': '#FFFFFF' } : {}" :key="index">{{
-                              __formatTime(message.time) }}: {{ message.message }}<br /></span>
-                          </template>
-                        </span>
-                        <div id="message_end" style="height: 1px;"></div>
-                      </div>
+                      <hite-scroll-box is-scroll-bottom>
+                        <template slot="suspension-before">
+                          <div class="btn-wrapper" title="导出">
+                            <el-button
+                              class="btn to-top-btn"
+                              circle
+                              @click="exportExecuteLog"
+                            >
+                              <i class="iconfont">&#xe67f;</i>
+                            </el-button>
+                          </div>
+                        </template>
+                        <div
+                          class="execute-log-message" style="width: 100%; padding-left:8px; padding-top:8px;">
+                          <span style="overflow-wrap: break-word;
+                            font-size: 14px; text-align: left; line-height: 22px;">
+                            <template v-for="(message, index) in messages">
+                              <span :style="$$theme == 'dark' ? { 'color': '#FFFFFF' } : {}" :key="index">{{
+                                __formatTime(message.time) }}: {{ message.message }}<br /></span>
+                            </template>
+                          </span>
+                          <div id="message_end" style="height: 1px;"></div>
+                        </div>
+                      </hite-scroll-box>
                     </div>
+                  </el-tab-pane>
+                  <el-tab-pane label="入库日志" name="importedLog" lazy>
+                    <imported-log ref="importedLog" :recordId="this.id" />
                   </el-tab-pane>
                 </el-tabs>
               </hite-collapse-item>
@@ -147,8 +180,15 @@
         :data="record.param"
         @close="closeDiscoveryParamsDialog"
       ></discovery-params-dialog>
+      <monaco-editor-dialog
+        v-if="monacoEditorConfig.visible"
+        :visible="monacoEditorConfig.visible"
+        :title="monacoEditorConfig.title"
+        :text="monacoEditorConfig.text"
+        @close="closeMonacoDialog"
+      ></monaco-editor-dialog>
     </div>
-    <hite-beeper :id="'discovery_record_' + $route.params.id" v-if="this.record.status === 'processing'" :topics="topic"
+    <hite-beeper :id="'discovery_record_' + $route.params.id" v-if="['processing', 'wait'].includes(this.record.status)" :topics="topic"
       @beep="refresh"></hite-beeper>
     <hite-beeper :id="'discovery_timmer_' + $route.params.id" v-if="this.record.status === 'processing'" :type="'timer'"
       :timeout="1" @beep="refreshCost"></hite-beeper>
@@ -202,6 +242,7 @@
     background: var(--discoveryRecord-detail-progress-import-tip-bg);
     color: var(--basic-font-color);
     border-radius: 4px;
+    cursor: pointer;
     .el-icon-loading {
       font-size: 16px;
       margin-right: 4px;
@@ -216,7 +257,11 @@
 .container {
   ::v-deep {
     .discover-collapse {
+      height: calc(100vh - 366px);
+      display: flex;
+      flex-direction: column;
       .el-collapse-item__wrap {
+        flex: 1;
         padding: 8px 8px 0;
         .el-tabs__header {
           margin-bottom: 0;
@@ -225,57 +270,55 @@
           border: 1px solid var(--basic-border-color);
           border-top: none;
         }
+        .el-collapse-item__content {
+          height: 100%;
+          .el-tabs {
+            height: 100% !important;
+            display: flex;
+            flex-direction: column;
+            &.el-tabs--top.el-tabs--card > .el-tabs__header .el-tabs__item {
+              min-width: 80px;
+            }
+            .el-tabs__content {
+              flex: 1;
+              .el-tab-pane {
+                height: 100%;
+                .left-right-template-container {
+                  height: 100%;
+                  .template_resize_container {
+                    height: 100%;
+                    .left-flexible-wrapper {
+                      max-height: unset !important;
+                    }
+                    .form-wrapper {
+                      height: 100%;
+                      .main-table-container {
+                        height: 100% !important;
+                      }
+                    }
+                  }
+                }
+                .execute-log {
+                  height: 100%;
+                  .execute-log-message {
+                    height: 100%;
+                    padding-left: 8px;
+                    margin: 0 !important;
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     }
     & > .hite-collapse {
       padding: 8px;
       & > .discover-collapse {
         height: 100% !important;
-        display: flex;
-        flex-direction: column;
         .el-collapse-item__header {
           .el-collapse-item__arrow {
             display: none;
-          }
-        }
-        .el-collapse-item__wrap {
-          flex: 1;
-          .el-collapse-item__content {
-            height: 100%;
-            .el-tabs {
-              height: 100% !important;
-              display: flex;
-              flex-direction: column;
-              .el-tabs__content {
-                flex: 1;
-                .el-tab-pane {
-                  height: 100%;
-                  .left-right-template-container {
-                    height: 100%;
-                    .template_resize_container {
-                      height: 100%;
-                      .left-flexible-wrapper {
-                        max-height: unset !important;
-                      }
-                      .form-wrapper {
-                        height: 100%;
-                        .main-table-container {
-                          height: 100% !important;
-                        }
-                      }
-                    }
-                  }
-                  .execute-log {
-                    height: 100%;
-                    margin-right: 0 !important;
-                    .execute-log-message {
-                      height: 100% !important;
-                      margin: 0 !important;
-                    }
-                  }
-                }
-              }
-            }
           }
         }
       }

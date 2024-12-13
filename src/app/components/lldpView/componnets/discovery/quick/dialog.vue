@@ -1,8 +1,8 @@
 <template>
   <hite-dialog :title="'自动发现'" :visible="visible" width="1000px" :showClose="false">
-    <template v-if="viewSwitch === 'quick'">
+    <div class="dialog-tabs" v-if="viewSwitch === 'quick'">
       <discover-form ref="discoverForm" :plan="params" :disableMap="disableMap" :hideMap="hideMap" :topoLabel="topoLabel"/>
-    </template>
+    </div>
     <discovery-record-detail v-else 
       :discoveryDetailId="discoveryDetailId" 
       @recordStatus="recordStatusChange" 

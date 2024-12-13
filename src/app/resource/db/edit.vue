@@ -1,7 +1,7 @@
 <template>
   <div class="container resource-edit" v-if="object != null">
     <section class="main-collapse-wrapper">
-      <div class="btns-wrapper" v-if="$attrs.id == null">
+      <div class="btns-wrapper" v-if="$attrs.id == null && propId == null">
         <hite-button @click="goback">返回</hite-button>
         <hite-button @click="save" :disabled="!unsave">保存</hite-button>
         <hite-button v-permission="$ifLikeAdministrator() || [`cmdb:resource:${meta}:add`]" @click="toAdd">新增</hite-button>

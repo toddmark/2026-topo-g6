@@ -9,12 +9,14 @@ export default {
     credential
   },
   props: {
+    propMeta: {},
+    propId: {},
   },
   data() {
     return {
       id: null,
       status: 200,
-      mode: { type: "view", id: this.$route?.params?.id || this.$attrs.id },
+      mode: { type: "view", id: this.propId || this.$route?.params?.id || this.$attrs.id },
       formName: "",
       meta: "",
       form: {},
@@ -27,8 +29,8 @@ export default {
   computed: {
   },
   async created() {
-    this.meta = this.$route?.params?.meta || this.$attrs.meta;
-    this.id = this.$route?.params?.id || this.$attrs.id
+    this.meta = this.propMeta || this.$route?.params?.meta || this.$attrs.meta;
+    this.id = this.propId || this.$route?.params?.id || this.$attrs.id
     let formName = this.$route.query.form;
     if(formName == null || formName == ""){
       formName = this.__getMetaForm(this.meta, "RESOURCE", "config");

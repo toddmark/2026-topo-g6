@@ -32,17 +32,18 @@
               <hite-button permission="report:record:del" @click="batchDelReportItems">删除</hite-button>
             </template>
             <template v-slot:row="data">
-              <hite-enum 
+              <hite-enum
                 v-if="data.column.name =='status'"
                 :class="getExecStatusColor(data.row.status)"
                 :value="data.row.status"
                 enum="report_exec_status"
               ></hite-enum>
               <template v-if="data.column.name == 'reportName'">
-                <hite-tooltip effect="dark" :content="data.row.reportName" placement="top">
-                  <a @click="$toPage({name: 'reportItemsDetail', params:{id: data.row.id}})" class="report-name-cell" style="color:#18AFFF;" v-if="data.row.status == '2'">{{ data.row.reportName }}</a>
-                  <span  class="report-name-cell" v-else>{{ data.row.reportName }}</span>
-                </hite-tooltip>
+                <hite-cell-tooltip
+                  :value="data.row.reportName"
+                  :is-link="data.row.status == '2'"
+                  @click="$toPage({name: 'reportItemsDetail', params:{id: data.row.id}})"
+                />
               </template>
             </template>
           </hite-main-table>
@@ -77,7 +78,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
       vertical-align: middle;
-    }   
+    }
   }
 </style>
 <style lang="scss" scoped>

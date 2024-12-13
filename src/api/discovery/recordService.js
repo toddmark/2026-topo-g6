@@ -77,6 +77,43 @@ const importProgress = (params = {}) => {
   })
 }
 
+// 获取发现次数次数表
+const queryOrders = (args = {}) => {
+  const { recordId } = args;
+  return monitorRequest({
+    url: `/api/v1/discovery/record/sync/message/${recordId}`,
+    method: 'get',
+  })
+}
+
+// 获取新设备同步信息次数
+const queryNewDeviceOrders = (args = {}) => {
+  const { recordId } = args;
+  return monitorRequest({
+    url: `/api/v1/discovery/record/sync/message/newDevice/${recordId}`,
+    method: 'get',
+  })
+}
+
+// 获取发现同步信息
+const queryMessages = (args = {}) => {
+  const { path: { recordId, orderId }, data } = args;
+  return monitorRequest({
+    url: `/api/v1/discovery/record/sync/message/${recordId}/${orderId}`,
+    method: 'post',
+    data,
+  })
+}
+
+// 获取新设备同步信息
+const queryNewDeviceMessages = (args = {}) => {
+  const { path: { recordId, orderId }, data } = args;
+  return monitorRequest({
+    url: `/api/v1/discovery/record/sync/message/newDevice/${recordId}/${orderId}`,
+    method: 'post',
+    data,
+  })
+}
 
 
 export default {
@@ -88,4 +125,8 @@ export default {
   getMessages,
   imports,
   importProgress,
+  queryOrders,
+  queryMessages,
+  queryNewDeviceOrders,
+  queryNewDeviceMessages,
 }

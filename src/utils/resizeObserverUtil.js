@@ -1,7 +1,8 @@
 import debounce from "lodash/debounce";
 
-const widthChangingCondition = (entries) => {
+export const widthChangingCondition = (entries) => {
   let ifChange = false;
+
   entries.forEach((entry) => {
     // 获取当前宽度
     const currentWidth = entry.contentRect.width;
@@ -19,6 +20,31 @@ const widthChangingCondition = (entries) => {
 
     // 更新上一次宽度
     entry.target._lastWidth = currentWidth;
+  });
+
+  return ifChange;
+};
+
+export const heightChangingCondition = (entries) => {
+  let ifChange = false;
+
+  entries.forEach((entry) => {
+    // 获取当前宽度
+    const currentHeight = entry.contentRect.height;
+
+    // 如果存在上一次宽度，且当前宽度不等于上一次宽度，则宽度发生变化
+    if (
+      entry.target._lastHeight != null &&
+      entry.target._lastHeight !== currentHeight
+    ) {
+      console.log(
+        `高度变化: 从 ${entry.target._lastHeight} 变为 ${currentHeight}`
+      );
+      ifChange = true;
+    }
+
+    // 更新上一次宽度
+    entry.target._lastHeight = currentHeight;
   });
 
   return ifChange;
@@ -52,6 +78,7 @@ export default class ResizeObserverUtil {
   removeResizeListener = () => {
     if (!this.resizeHandler) return;
     this.resizeObserver.unobserve(this.dom);
+    this.resizeHandler.cancel();
     this.reset();
   };
 

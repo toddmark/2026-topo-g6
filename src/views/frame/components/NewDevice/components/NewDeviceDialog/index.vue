@@ -19,38 +19,47 @@
         :element-loading-text-dot="progressingCfg.textDot"
         element-loading-border="true"
       >
-        <div class="dialog-wrapper rule-select" v-loading="loading">
-          <div class="dialog-table">
-            <hite-main-table
-              ref="newDeviceTable"
-              :config="tableConfig"
-              :page="page"
-              :immediate="false"
-              @load="loadPage"
-            >
-              <template #headers>
-                <hite-button @click="batchAdd">入库</hite-button>
-                <hite-button @click="batchDel">删除</hite-button>
-                <hite-button @click="batchIgnore">隐藏</hite-button>
-              </template>
-              <template v-slot:row="data">
-                <alarm-label
-                  v-if="data.column.name === 'level'"
-                  :value="data.row.level"
-                />
-                <hite-checkbox
-                  v-if="data.column.name == 'manualRecover'"
-                  v-model="data.row.manualRecover"
-                  disabled
-                ></hite-checkbox>
-                <template v-if="data.column.name == 'indicator'">
-                  <span v-if="data.row.indicator">
-                    {{ data.row.indicator.label }}
-                  </span>
-                </template>
-              </template>
-            </hite-main-table>
-          </div>
+        <div class="content-wrapper" v-loading="loading">
+          <el-tabs v-model="selectedTab" type="card" @tab-click="handleTabClick">
+            <el-tab-pane label="设备列表" name="deviceList">
+              <div class="dialog-table-wrapper">
+                <hite-main-table
+                  ref="newDeviceTable"
+                  :config="tableConfig"
+                  :page="page"
+                  :immediate="false"
+                  @load="loadPage"
+                >
+                  <template #headers>
+                    <hite-button @click="batchAdd">入库</hite-button>
+                    <hite-button @click="batchDel">删除</hite-button>
+                    <hite-button @click="batchIgnore">隐藏</hite-button>
+                  </template>
+                  <template v-slot:row="data">
+                    <alarm-label
+                      v-if="data.column.name === 'level'"
+                      :value="data.row.level"
+                    />
+                    <hite-checkbox
+                      v-if="data.column.name == 'manualRecover'"
+                      v-model="data.row.manualRecover"
+                      disabled
+                    ></hite-checkbox>
+                    <template v-if="data.column.name == 'indicator'">
+                      <span v-if="data.row.indicator">
+                        {{ data.row.indicator.label }}
+                      </span>
+                    </template>
+                  </template>
+                </hite-main-table>
+              </div>
+            </el-tab-pane>
+            <el-tab-pane label="入库日志" name="importedLog" lazy>
+              <div class="imported-log-wrapper">
+                <imported-log ref="importedLog" recordId="newDevice" />
+              </div>
+            </el-tab-pane>
+          </el-tabs>
         </div>
       </div>
       <div
@@ -74,4 +83,52 @@
   </div>
 </template>
 <script src="./index.js"></script>
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+::v-deep {
+  .el-tabs.el-tabs--top .el-tabs__header {
+    margin-bottom: 0;
+  }
+  .el-tabs {
+    &.el-tabs--top.el-tabs--card > .el-tabs__header .el-tabs__item {
+      min-width: 80px;
+    }
+  }
+  .main-table-container .btn-group {
+    margin-bottom: 4px;
+  }
+
+  .left-side {
+    .leftsideBody {
+      height: 100%;
+      background: var(--basic-bg-color);
+      opacity: 1;
+      border-right: 1px solid var(--leftside-body-border-color);
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text-color);
+      line-height: 22px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      .left-flexible-wrapper {
+        flex: 1;
+        overflow: auto;
+      }
+    }
+  }
+}
+
+.content-wrapper {
+  padding: 6px 8px 0;
+}
+
+.dialog-table-wrapper {
+  margin-top: 4px;
+}
+
+.imported-log-wrapper {
+  height: 680px;
+  border-left: 1px solid var(--basic-border-color);
+  border-right: 1px solid var(--basic-border-color);
+}
+</style>

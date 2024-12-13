@@ -22,7 +22,7 @@
     "syncDialog": true,
     "showAddResource":true,
     "lldpView": true,
-    "alarmCallBack": false
+    "alarmCallBack": true
   },
   "currAlarmType": ["perf", "trap", "syslog", "ip"]
 }

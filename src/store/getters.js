@@ -14,6 +14,7 @@ const getters = {
   introduction: state => state.user.introduction,
   roles: state => state.user.roles,
   accountMap: state => state.user.accountMap,
+  hasUnreadMessage: state => state.user.messageCount > 0,
   permissions: state => state.permission.permissions,
   errorLogs: state => state.errorLog.logs,
   categories: state => state.menu.categories,

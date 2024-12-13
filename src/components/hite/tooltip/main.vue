@@ -32,7 +32,7 @@
     props: {
       openDelay: {
         type: Number,
-        default: 500
+        default: 100
       },
       disabled: Boolean,
       manual: Boolean,
@@ -70,7 +70,10 @@
         default: 0
       },
       value: Boolean,
-      visibleArrow: Boolean,
+      visibleArrow: {
+        type: Boolean,
+        default: true,
+      },
       popperOptions: {
         type: Object
       },

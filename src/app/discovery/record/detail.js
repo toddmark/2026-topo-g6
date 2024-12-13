@@ -3,19 +3,31 @@ import resourceMeta from '@/app/components/meta/resource/index.vue';
 import discoveryService from "@/api/discovery/discover.js";
 import { filterTree } from "@/utils/tree";
 import { getArray, getObject, getNumber } from "@/utils";
+import MonacoEditorDialog from "@/app/components/monaco/monacoEditorDialog/index.vue";
 import DiscoveryParamsDialog from "@/app/components/discover/paramsDialog/index.vue";
 import { getDiscParamsDlCfg } from "@/app/components/discover/paramsDialog/utils/config";
 import { debounce } from "lodash";
-import { getDefaultNames, BASIC_NAME, DISCOVER_NAME } from "./utils/config.js"
+import {
+  getDefaultNames,
+  getMonacoEditorConfig,
+  BASIC_NAME,
+  DISCOVER_NAME,
+} from "./utils/config.js";
+import ImportedLog from "@/app/components/resource/imported/log/index.vue";
 
 export default {
   props: {
   },
   components: {
+    MonacoEditorDialog,
     resourceMeta,
     DiscoveryParamsDialog,
+    ImportedLog,
   },
   computed: {
+    isDevMode() {
+      return sessionStorage.getItem("devMode") === "devManager";
+    },
   },
   created() {
     this.load();
@@ -41,8 +53,9 @@ export default {
       tableConfig: {
         columns: [
         { name: "metaClass", label: "资源类型", width: 150, type:"meta", widthFixed: true},
-        { name: "label", label: "名称"},
-        { name: "ip", label: "IP地址", width: 150, type:"IP", widthFixed: true},
+        { name: "label", label: "名称", type: "template" },
+        { name: "ip", label: "IP地址", width: 150, type:"template", widthFixed: true},
+        { name: "data.mac", label: "MAC地址", width: 140, widthFixed: true},
         { name: "name", label: "标识"},
         { name: "type", label: "状态", type: "enum", enum:"discovery_result_type", width: 100, widthFixed: true }],
         operation: { actions: [{ name: "import", label: "入库", icon: "&#xe65c;", act: this.importResult }]},
@@ -61,7 +74,9 @@ export default {
       BASIC_NAME,
       DISCOVER_NAME,
       collapseValue: getDefaultNames(),
+      monacoEditorConfig: getMonacoEditorConfig(),
       discParamsDlCfg: getDiscParamsDlCfg(),
+      selectedTab: "importProgress",
     };
   },
   methods: {
@@ -151,6 +166,23 @@ export default {
       return res;
       // return this.record.status;
     },
+    handleTabClick(ins) {
+      if (this.selectedTab === "importedLog") {
+        const importedLogRef = this.$refs.importedLog;
+
+        if (importedLogRef) {
+          importedLogRef.refresh();
+        }
+      }
+    },
+    toImportedLog() {
+      this.selectedTab = "importedLog";
+      const importedLogRef = this.$refs.importedLog;
+
+      if (importedLogRef) {
+        importedLogRef.checkFirstOrder();
+      }
+    },
     refresh(){
       this.load();
       if (this.record.status == "processing") {
@@ -166,10 +198,23 @@ export default {
       this.current = data;
       this.tableConfig.pageNum = 1
     },
+    formatIps({ row }) {
+      const ips = getArray(row.ips);
+
+      if (ips.length > 0) {
+        return ips.map((item) => item.ip).join(", ");
+      } else {
+        return row.ip;
+      }
+    },
     loadPage(config) {
       recordService.pageRecord(this.id, this.current.metaClass, config).then(res => {
         if (res.status == 200) {
-          this.page = res.data.rows;
+          const rows = getArray(res.data.rows);
+          this.page = rows.map(row => {
+            row.data = getObject(row.data);
+            return row;
+          });
           this.tableConfig.total = res.data.total;
         } else {
           // this.$message.error("数据读取失败:" + res.message);
@@ -295,6 +340,44 @@ export default {
         this.importProgressData.loading = false;
         this.$error("导入失败", err);
       });
+    },
+    openMonacoDialog({ row }) {
+      const { label, ip } = row;
+      let title = "";
+
+      if (label) {
+        title += `${label}`;
+      }
+
+      if (ip) {
+        title += `(${ip})`;
+      }
+
+      this.monacoEditorConfig.title = title;
+      this.monacoEditorConfig.text = JSON.stringify(row, null, 4);
+      this.monacoEditorConfig.visible = true;
+    },
+    closeMonacoDialog() {
+      this.monacoEditorConfig = getMonacoEditorConfig();
+    },
+    async exportExecuteLog() {
+      const { action } = await this.$commonHiteConfirm({
+        text: "确认导出执行日志吗?",
+      });
+      if (action === "cancel") return;
+
+      if (this.messages.length === 0) {
+        return this.$warn("没有可导出的执行日志");
+      }
+
+      const text = this.messages
+        .map((item) => {
+          return `${this.__formatTime(item.time)}: ${item.message}`;
+        })
+        .join("\n");
+      const filename = `${this.record.name}-执行日志`;
+
+      this.$downloadTXT({ filename, text });
     },
     showPlan(){
     },
