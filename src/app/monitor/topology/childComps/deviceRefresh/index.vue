@@ -816,17 +816,18 @@ export default {
         .then((res) => {
           if (res.status == 200) {
             if (res.data != null) {
-              this.$toPage({
-                name: "discoveryRecordDetail",
-                params: { id: res.data },
-              });
+              this.$success("设备刷新成功");
+              // this.$toPage({
+              //   name: "discoveryRecordDetail",
+              //   params: { id: res.data },
+              // });
             }
           } else {
-            this.$errorTip("启动失败:" + res.message);
+            this.$errorTip("设备刷新失败" + res.message);
           }
         })
         .catch((err) => {
-          this.$errorTip("启动失败:" + err);
+          this.$errorTip("设备刷新失败:" + err);
         });
     },
 
