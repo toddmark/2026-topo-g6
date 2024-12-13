@@ -620,7 +620,13 @@ export default {
         this.$error("读取资源失败", res);
       }
     },
-    exportAlarm() {
+    async exportAlarm() {
+      const currTableConfig = this.whichTable[this.currTreeType];
+
+      if (currTableConfig.total > 10000) {
+        const { action } = await this.$commonHiteConfirm({ text: "最多导出10000条数据，确认导出吗?" });
+        if (action === "cancel") return;
+      }
       this.isExport = true
       this.$refs.table.reloadData()
     },
