@@ -167,7 +167,7 @@ async function contextEvent(mainTopo, type, model) {
       break;
 
     case "linkRefresh":
-      mainTopo.$refs.linkRefresh.showDialog();
+      mainTopo.$refs.linkRefresh.showDialog([model.resourceId]);
       break;
     default:
       // mainTopo.$message.info('click ' + type);
@@ -189,7 +189,7 @@ function showContextMenu(menuList, model, mainTopo) {
         })
       }
 
-      if(model.resourceId) {
+      if (model.resourceId) {
         menuList.push({
           "id": "deviceRefresh",
           "label": "设备刷新",
@@ -258,6 +258,15 @@ export const getNodes = (mainTopo, item) => {
               resourceId: nodes.map(item => item.getModel().resourceId),
             }
           });
+        },
+      })
+      result.push({
+        label: "链路识别",
+        onClick: () => {
+          // get topo selected
+          const selectedNodes = mainTopo.graph.findAllByState('node', 'selected');
+          const resourceIds = selectedNodes.map(item => item.getModel().resourceId);
+          mainTopo.$refs.linkRefresh.showDialog(resourceIds);
         },
       })
 

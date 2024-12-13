@@ -8,9 +8,25 @@
     :loading="true"
     class="link-refresh-dialog"
   >
-    <div class="dialog-wrapper">
+    <div class="dialog-wrapper" v-loading="loading">
+      <LinkRefreshTableVue
+        v-if="!isTopoMode()"
+        :list="linkTable"
+        :resourceIds="resourceIds"
+      />
+      <el-drawer
+        v-if="isTopoMode()"
+        title="链路列表"
+        :visible.sync="drawer.visible"
+        :append-to-body="true"
+        size="70%"
+      >
+        <div class="drawer-container">
+          <LinkRefreshTableVue :list="linkTable" :resourceIds="resourceIds" />
+        </div>
+      </el-drawer>
       <TopoBox
-        v-if="!loading"
+        v-if="!loading && isTopoMode()"
         ref="topoBox"
         :data="topo.data"
         :initParams="topo.initParams"
@@ -18,14 +34,23 @@
         @afterFirstLayout="afterFirstLayout"
       />
     </div>
+    <div slot="footer" class="dialog-footer">
+      <hite-button type="default" @click="closeDialog">取消</hite-button>
+      <hite-button v-if="isTopoMode()" type="default" @click="showDrawer"
+        >链路列表</hite-button
+      >
+      <hite-button @click="confirmDialog">确认</hite-button>
+    </div>
   </hite-dialog>
 </template>
 
 <script>
 import TopoBox from "@/app/components/topoBox/index.vue";
-import { queryUpLinkTopology } from "@/app/monitor/ipManagement/subnetManagement/components/subnetCList/utils/request";
+import { queryTopoPeek } from "@/app/monitor/ipManagement/subnetManagement/components/subnetCList/utils/request";
 import { getLayoutMap } from "../../mainTopo/utils/config";
-// queryUpLinkTopology
+import LinkRefreshTableVue from "./LinkRefreshTable.vue";
+import deviceLinkService from "@/api/monitor/deviceLinkService";
+
 const edgesToG6 = (edges) => {
   return edges.map((edge) => {
     edge.source = edge.fromIp == null ? `${edge.fromId}` : edge.fromIp; // 优先使用fromIp，fromId兜底
@@ -54,14 +79,22 @@ const nodesToG6 = (nodes) => {
 
 export default {
   name: "LinkRefresh",
+  props: {
+    mode: {
+      default: "topo",
+      type: String,
+    },
+  },
   components: {
     TopoBox,
+    LinkRefreshTableVue,
   },
 
   data() {
     return {
       loading: false,
       visible: false,
+      resourceIds: ["5"],
       topo: {
         data: {},
         initParams: {
@@ -79,12 +112,20 @@ export default {
         },
         layoutMap: {},
       },
+      drawer: {
+        visible: false,
+      },
+      linkTable: [],
     };
   },
 
   methods: {
-    showDialog(model) {
+    isTopoMode() {
+      return this.mode === "topo";
+    },
+    showDialog(resourceIds) {
       this.visible = true;
+      this.resourceIds = resourceIds;
       this.getTopo();
     },
 
@@ -95,29 +136,56 @@ export default {
 
     async getTopo() {
       this.loading = true;
-      const { nodeList, linkList, res, message } = await queryUpLinkTopology(
-        {
-          ip: "192.168.200.1",
-          resourceId: 5,
-          metaClass: "3onedata",
-          linkIp: "192.168.200.2;192.168.200.2",
-          linkPort: "xe1/27;xe1/28",
-          linkPortIndex: "27;28",
-        },
-        this
-      );
+      const stringIds = this.resourceIds.join(",");
+      deviceLinkService.deviceLink(stringIds).then(async (res) => {
+        let data = {
+          nodeList: [],
+          linkList: [],
+        };
+        const nodeListIds = data.nodeList.map((item) => item.id);
+        const linkListIds = data.linkList.map((item) => item.id);
+        Object.keys(res.data).forEach((itemId) => {
+          const nodeList = res.data[itemId].nodeList;
+          nodeList.forEach((item) => {
+            if (!item.id || !nodeListIds.includes(item.id)) {
+              data.nodeList.push(item);
+            }
+          });
+          const linkList = res.data[itemId].linkList;
+          linkList.forEach((item) => {
+            if (!item.id || !linkListIds.includes(item.id)) {
+              data.linkList.push({ ...item, fromResourceId: itemId });
+            }
+          });
+        });
 
-      this.topo.layoutMap = getLayoutMap();
-      this.topo.data = {
-        edges: edgesToG6(linkList),
-        nodes: nodesToG6(nodeList),
-      };
+        const { nodeList, linkList } = await queryTopoPeek(data, this);
+        this.topo.layoutMap = getLayoutMap();
+        this.topo.data = {
+          nodes: nodesToG6(nodeList),
+          edges: edgesToG6(linkList),
+        };
 
-      this.loading = false;
+        if(!this.isTopoMode()) {
+          this.getLinkTalble();
+        }
+
+        this.loading = false;
+      });
     },
 
     afterFirstLayout() {
-      console.log("graph loaded");
+      // console.log("graph loaded");
+    },
+
+    showDrawer() {
+      this.drawer.visible = true;
+    },
+
+    getLinkTalble() {
+      this.linkTable = this.topo.data.edges.filter(
+        (edge) => edge.id == undefined
+      );
     },
   },
 };
@@ -142,5 +210,8 @@ export default {
       }
     }
   }
+}
+.drawer-container {
+  height: 80%;
 }
 </style>

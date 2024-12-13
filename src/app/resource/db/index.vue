@@ -120,6 +120,7 @@
       :resourceClass="current.name"
       @close="closeImportDialog"
     ></import-dialog>
+    <LinkRefresh mode="list" ref="linkRefresh" />
     <hite-dialog title="IP定位" :visible.sync="ipTableVisible" width="1200px" @close="closeIpTableDialog">
       <div class="dialog-wrapper">
         <div class="dialog-table" :style="{'padding-bottom': (!ipPage || ipPage.length == 0)? '10px': '0px'}">
