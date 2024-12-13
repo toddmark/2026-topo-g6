@@ -163,7 +163,7 @@
       handleResData(data, ifEmptyConfirm, ifFromTrigger) {
         const columnInfos = data.propertyObject
         if((data.objectList == null || data.objectList.length === 0) && ifEmptyConfirm && !data.indicatorMonitorTemplate) {
-          this.$hiteConfirm('监控模板未配置采集，是否要触发一次采集?', '提示', {
+          this.$hiteConfirm('监控模板未配置['+ this.settingData.indicatorLabel +']采集，是否要触发一次采集?', '提示', {
             confirmButtonText: '确定',
             cancelButtonText: '取消',
             type: 'warning'
@@ -238,7 +238,7 @@
               for(let key in vs) {
                 if(colInfo && colInfo.name == key) {
                   if(colInfo.dataType === 'enum') {
-                    val = colInfo.dict && this.$store.getters.dictionaryInfo[colInfo.dict].options.find(v => v.value == vs[key]).label || vs[key]
+                    val = colInfo.dict && this.$store.getters.dictionaryInfo[colInfo.dict].options.find(v => v.value == vs[key])?.label || vs[key]
                   } else {
                     val = vs[key]
                     if(val != null && val !== '' && metricsItem.unitConverter && metricsItem.unit) {

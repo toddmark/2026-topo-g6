@@ -214,6 +214,7 @@ export default {
           })
         } else if(this.form.indicator != indicator.name) {
           this.form.indicator = indicator.name
+          this.form.indicatorLabel = indicator.label
           this.form.indicatorType = indicator.type
           this.form.indicatorId = indicator.id
           this.form.metricsItemsPage = indicator.items.map(item => {
@@ -230,6 +231,7 @@ export default {
         }
       } else {
           this.form.indicator = ''
+          this.form.indicatorLabel = ''
           this.form.indicatorType = null
           this.form.indicatorId = null
           this.form.metricsItemsPage = []
