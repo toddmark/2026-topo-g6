@@ -22,6 +22,7 @@
           </template>
         </hite-main-table>
         <hite-beeper type="websocket" topics="health_report_change" @beep="refreshData"></hite-beeper>
+        <hite-beeper type="websocket" topics="health_rule_change" @beep="refreshData"></hite-beeper>
       </div>
     </div>
   </div>
