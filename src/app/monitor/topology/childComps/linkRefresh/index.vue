@@ -13,6 +13,7 @@
         v-if="!isTopoMode()"
         :list="linkTable"
         :resourceIds="resourceIds"
+        @getTopo="getTopo"
       />
       <el-drawer
         v-if="isTopoMode()"
@@ -22,7 +23,11 @@
         size="70%"
       >
         <div class="drawer-container">
-          <LinkRefreshTableVue :list="linkTable" :resourceIds="resourceIds" />
+          <LinkRefreshTableVue
+            :list="linkTable"
+            :resourceIds="resourceIds"
+            @getTopo="getTopo"
+          />
         </div>
       </el-drawer>
       <TopoBox
@@ -167,7 +172,7 @@ export default {
         };
 
         // if(!this.isTopoMode()) {
-          this.getLinkTalble();
+        this.getLinkTalble();
         // }
 
         this.loading = false;
