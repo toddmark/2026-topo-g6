@@ -74,8 +74,8 @@
                     </div>
                   </div>
                 </template>
-                <el-tabs type="card" style="height: calc(100vh - 440px);">
-                  <el-tab-pane label="执行结果">
+                <el-tabs v-model="selectedTab" @tab-click="handleTabClick" type="card" style="height: calc(100vh - 440px);">
+                  <el-tab-pane label="执行结果" name="importProgress">
                     <left-right-template :leftWidth="280" height="100%">
                       <div class="leftsideBody" slot="leftside">
                         <div class="left-flexible-wrapper">
@@ -99,6 +99,7 @@
                                 <div
                                   v-if="importProgressData.showProgress"
                                   class="import-progress"
+                                  @click="toImportedLog"
                                 >
                                   <i v-if="importProgressData.loading" class="el-icon-loading"></i>
                                   <span v-if="importProgressData.total > 0"
@@ -135,7 +136,7 @@
                       </div>
                     </left-right-template>
                   </el-tab-pane>
-                  <el-tab-pane label="执行日志" lazy>
+                  <el-tab-pane label="执行日志" name="executeLog" lazy>
                     <div class="execute-log"
                       :style="$$theme == 'dark' ? { 'background-color': '#171717' } : {}">
                       <hite-scroll-box is-scroll-bottom>
@@ -164,6 +165,9 @@
                       </hite-scroll-box>
                     </div>
                   </el-tab-pane>
+                  <el-tab-pane label="入库日志" name="importedLog" lazy>
+                    <imported-log ref="importedLog" :recordId="this.id" />
+                  </el-tab-pane>
                 </el-tabs>
               </hite-collapse-item>
             </div>
@@ -184,7 +188,7 @@
         @close="closeMonacoDialog"
       ></monaco-editor-dialog>
     </div>
-    <hite-beeper :id="'discovery_record_' + $route.params.id" v-if="this.record.status === 'processing'" :topics="topic"
+    <hite-beeper :id="'discovery_record_' + $route.params.id" v-if="['processing', 'wait'].includes(this.record.status)" :topics="topic"
       @beep="refresh"></hite-beeper>
     <hite-beeper :id="'discovery_timmer_' + $route.params.id" v-if="this.record.status === 'processing'" :type="'timer'"
       :timeout="1" @beep="refreshCost"></hite-beeper>
@@ -238,6 +242,7 @@
     background: var(--discoveryRecord-detail-progress-import-tip-bg);
     color: var(--basic-font-color);
     border-radius: 4px;
+    cursor: pointer;
     .el-icon-loading {
       font-size: 16px;
       margin-right: 4px;
@@ -271,6 +276,9 @@
             height: 100% !important;
             display: flex;
             flex-direction: column;
+            &.el-tabs--top.el-tabs--card > .el-tabs__header .el-tabs__item {
+              min-width: 80px;
+            }
             .el-tabs__content {
               flex: 1;
               .el-tab-pane {

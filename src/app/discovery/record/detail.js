@@ -13,6 +13,7 @@ import {
   BASIC_NAME,
   DISCOVER_NAME,
 } from "./utils/config.js";
+import ImportedLog from "@/app/components/resource/imported/log/index.vue";
 
 export default {
   props: {
@@ -21,6 +22,7 @@ export default {
     MonacoEditorDialog,
     resourceMeta,
     DiscoveryParamsDialog,
+    ImportedLog,
   },
   computed: {
     isDevMode() {
@@ -74,6 +76,7 @@ export default {
       collapseValue: getDefaultNames(),
       monacoEditorConfig: getMonacoEditorConfig(),
       discParamsDlCfg: getDiscParamsDlCfg(),
+      selectedTab: "importProgress",
     };
   },
   methods: {
@@ -163,6 +166,23 @@ export default {
       return res;
       // return this.record.status;
     },
+    handleTabClick(ins) {
+      if (this.selectedTab === "importedLog") {
+        const importedLogRef = this.$refs.importedLog;
+
+        if (importedLogRef) {
+          importedLogRef.refresh();
+        }
+      }
+    },
+    toImportedLog() {
+      this.selectedTab = "importedLog";
+      const importedLogRef = this.$refs.importedLog;
+
+      if (importedLogRef) {
+        importedLogRef.checkFirstOrder();
+      }
+    },
     refresh(){
       this.load();
       if (this.record.status == "processing") {
@@ -180,7 +200,7 @@ export default {
     },
     formatIps({ row }) {
       const ips = getArray(row.ips);
-      
+
       if (ips.length > 0) {
         return ips.map((item) => item.ip).join(", ");
       } else {
