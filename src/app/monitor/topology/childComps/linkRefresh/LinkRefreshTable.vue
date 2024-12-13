@@ -82,7 +82,7 @@ export default {
     fastLink(params = {}) {
       const { data } = params;
       const queryData = {
-        fromId: data[0].fromResourceId,
+        fromId: data[0].fromId,
         data: data.map((item) => {
           const _data = { ...item._data };
 
@@ -95,7 +95,6 @@ export default {
           return _data;
         }),
       };
-      console.log("🚀 ~ fastLink ~ queryData:", queryData, data)
 
       return resourceService.fastLink(queryData).then((res) => {
         if (res.status === 200) {
@@ -106,7 +105,6 @@ export default {
             const item = data[index];
             deletedIdsMap.set(item._uuId, true);
           });
-          console.log("🚀 ~ indexList.map ~ deletedIdsMap:", deletedIdsMap)
 
           // filter deleted item
           this.stateList = this.stateList.filter(

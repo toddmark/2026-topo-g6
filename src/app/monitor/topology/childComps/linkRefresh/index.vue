@@ -165,7 +165,7 @@ export default {
           const linkList = res.data[itemId].linkList;
           linkList.forEach((item) => {
             if (!item.id || !linkListIds.includes(item.id)) {
-              data.linkList.push({ ...item, fromResourceId: itemId });
+              data.linkList.push({ ...item });
             }
           });
         });
