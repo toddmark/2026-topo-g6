@@ -1,4 +1,5 @@
 import newDeviceDervice from "@/api/monitor/newDeviceDervice";
+import ImportedLog from "@/app/components/resource/imported/log/index.vue";
 import RequestQueue from "@/utils/requestQueue";
 import { getObject, getNumber, getString } from "@/utils/index";
 import SelectTopoDialog from "../SelectTopoDialog/index.vue";
@@ -17,7 +18,7 @@ import { queryPage } from "./utils/request";
 
 export default {
   name: "NewDeviceDialog",
-  components: { SelectTopoDialog },
+  components: { SelectTopoDialog, ImportedLog },
   props: {
     visible: {
       type: Boolean,
@@ -32,6 +33,7 @@ export default {
       page: [],
       selectTopoDialogCfg: getSelectTopoDialogCfg(),
       requestQueueIns: new RequestQueue({ concurrency: 1 }),
+      selectedTab: "deviceList",
     };
   },
   mounted() {
@@ -309,6 +311,15 @@ export default {
     batchIgnore() {
       const selection = this.$refs.newDeviceTable.getSelection();
       this.ignore({ selection });
+    },
+    handleTabClick(ins) {
+      if (this.selectedTab === "importedLog") {
+        const importedLogRef = this.$refs.importedLog;
+
+        if (importedLogRef) {
+          importedLogRef.refresh();
+        }
+      }
     },
   },
 };

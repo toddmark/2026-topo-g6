@@ -20,6 +20,7 @@
               <span style="color:#F2AE00" v-if="scope.row.status == 'processing'">进行中</span>
               <span style="color:#4679FC" v-if="scope.row.status == 'interrupted'">中断</span>
               <span style="color:#F84040" v-if="scope.row.status == 'failed'">失败</span>
+              <span style="color:#30B0C7" v-if="scope.row.status == 'wait'">等待</span>
             </span>
           </template>
         </hite-main-table>

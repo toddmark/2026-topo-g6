@@ -7,11 +7,13 @@ export default {
     formBody
   },
   props: {
+    propMeta: {},
+    propId: {},
   },
   data() {
     return {
       id: null,
-      mode: { type: "edit" , id: this.$route?.params?.id || this.$attrs.id},
+      mode: { type: "edit" , id: this.propId || this.$route?.params?.id || this.$attrs.id},
       formName: "",
       meta: "",
       form: {},
@@ -19,9 +21,9 @@ export default {
     };
   },
   created() {
-    this.meta = this.$route?.params?.meta || this.$attrs.meta;
+    this.meta = this.propMeta || this.$route?.params?.meta || this.$attrs.meta;
     this.formName = this.__getMetaForm(this.meta, "RESOURCE", "config");
-    this.id = this.$route?.params?.id || this.$attrs.id
+    this.id = this.propId || this.$route?.params?.id || this.$attrs.id
     this.getDetail().then(() => {
       this.$nextTick(() => {
         this.$watchPropsChange(['object'] )

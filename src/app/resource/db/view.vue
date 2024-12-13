@@ -2,7 +2,7 @@
   <div class="container resource-detail">
     <hite-no-data v-if="status == 404" info="资源已删除!"></hite-no-data>
     <section v-else-if="object != null" class="main-collapse-wrapper">
-      <div class="btns-wrapper" v-if="$attrs.id == null">
+      <div class="btns-wrapper" v-if="$attrs.id == null && propId == null">
         <hite-button @click="goback">返回</hite-button>
         <hite-button :permission="`cmdb:resource:${meta}:edit`" @click="toEdit">编辑</hite-button>
         <hite-button v-permission="$ifLikeAdministrator() || [`cmdb:resource:${meta}:add`]" @click="toAdd">新增</hite-button>
