@@ -240,7 +240,6 @@ export default {
       });
 
       Object.keys(edgesCollect).forEach(item => {
-        console.log("🚀 ~ Object.keys ~ edgesCollect:", edgesCollect)
         if (edgesCollect[item].length > 1) {
           edgesCollect[item] = edgesCollect[item].map(edge => {
             edge.type = 'topo-quadratic';

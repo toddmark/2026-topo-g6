@@ -836,7 +836,25 @@ export default {
       );
       for (let item in groupByResourceId) {
         if (item && groupByResourceId[item].length > 1) {
-          console.error("保存时触发的重复IP", groupByResourceId[item][0].ip);
+          console.error(
+            "保存时触发的重复IP",
+            groupByResourceId[item][0].ip,
+            `重复数量：${groupByResourceId[item].length}个`,
+            `移除${groupByResourceId[item].length - 1}个`
+          );
+
+          const needRemoveDuplicate = [];
+          groupByResourceId[item].forEach((nodeData, index) => {
+            const node = this.graph.findById(nodeData.id);
+            if (index > 0) {
+              needRemoveDuplicate.push(nodeData.id);
+            }
+          });
+          // 默认删除 id 数字比较大的
+          topologySaveData.elements = topologySaveData.elements.filter(
+            (item) => !needRemoveDuplicate.includes(item.id)
+          );
+          this.deleteElementIds.push(...needRemoveDuplicate);
         }
       }
 
