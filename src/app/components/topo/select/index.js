@@ -2,10 +2,11 @@ import TopoTreeDialog from "@/app/components/topo/treeDialog/index.vue";
 import { getArray } from "@/utils/index";
 import { getTopoDialogCfg } from "./utils/config";
 import { queryCategoryTree } from "./utils/request";
+import TopologyChart from "@/app/home/dashboard/widget/topology/chart.vue";
 
 export default {
   name: "TopoSelect",
-  components: { TopoTreeDialog },
+  components: { TopoTreeDialog, TopologyChart },
   model: {
     prop: ["value"],
     event: ["change"],
@@ -26,6 +27,8 @@ export default {
       treeData: [],
       id2Label: new Map(),
       topoDialogCfg: getTopoDialogCfg(),
+      clickItem: null,
+      dialogPreviewVisible: false,
     };
   },
   computed: {
@@ -93,5 +96,9 @@ export default {
       this.dispatch("ElFormItem", "el.form.change", [ids]);
       this.closeTopoTreeDialog();
     },
+    handleItemClick(item) {
+      this.clickItem = item
+      this.dialogPreviewVisible = true
+    }
   },
 };

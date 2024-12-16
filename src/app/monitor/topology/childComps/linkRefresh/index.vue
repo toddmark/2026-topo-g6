@@ -56,14 +56,14 @@ import { getLayoutMap } from "../../mainTopo/utils/config";
 import LinkRefreshTableVue from "./LinkRefreshTable.vue";
 import deviceLinkService from "@/api/monitor/deviceLinkService";
 import utils from "@/utils/utils";
-import { formatEdgeColor } from '../../g6Assets/utils';
+import { formatEdgeColor } from "../../g6Assets/utils";
 const { uuid } = utils;
 
 const edgesToG6 = (edges, AlarmLevel) => {
   return edges.map((edge) => {
     edge._data = { ...edge };
-    edge.source = edge.id ? `${edge.fromId}` : edge.fromIp; // 优先使用fromIp，fromId兜底
-    edge.target = edge.id ? `${edge.toId}` : edge.toIp; // 优先使用toIp，toId兜底
+    edge.source = edge.fromId ? `${edge.fromId}` : `${edge.fromIp}`;
+    edge.target = edge.toId ? `${edge.toId}` : `${edge.toIp}`;
 
     edge._uuId = uuid();
     edge._id = edge.id;
@@ -189,7 +189,10 @@ export default {
           edges: edgesToG6(linkList, this.alarmLevel),
         };
 
-        console.log("🚀 ~ deviceLinkService.deviceLink ~ this.topo.data:", this.topo.data)
+        console.log(
+          "🚀 ~ deviceLinkService.deviceLink ~ this.topo.data:",
+          this.topo.data
+        );
         // if(!this.isTopoMode()) {
         this.getLinkTalble();
         // }
