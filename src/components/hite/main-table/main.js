@@ -277,19 +277,45 @@ export default {
                     condition: "or"
                   })
                 } else {
-                  for (let option of options) {
-                    if (option.label.toLowerCase().includes(this.search.keywords.toLowerCase())) {
-                      const enumValue = this.changeType(dictionaryCache[col.enumName], option.value)
-                      ks.push(enumValue)
+                  const dictInfo = dictionaryCache[col.enumName]
+                  if(dictInfo.dataType === "boolean") {
+                    for (let option of options) {
+                      if (option.label.toLowerCase().includes(this.search.keywords.toLowerCase())) {
+                        const enumValue = this.changeType(dictInfo, option.value)
+                        if(enumValue === true) {
+                          config.filters.push({
+                            column: col.value,
+                            type: col.type,
+                            comparison: "EQ",
+                            params: true,
+                            condition: "or"
+                          })
+                        } else if(enumValue === false) {
+                          config.filters.push({
+                            column: col.value,
+                            type: col.type,
+                            comparison: "EQ",
+                            params: false,
+                            condition: "or"
+                          })
+                        }
+                      }
                     }
+                  } else {
+                    for (let option of options) {
+                      if (option.label.toLowerCase().includes(this.search.keywords.toLowerCase())) {
+                        const enumValue = this.changeType(dictInfo, option.value)
+                        ks.push(enumValue)
+                      }
+                    }
+                    ks && ks.length > 0 && config.filters.push({
+                      column: col.value,
+                      type: col.type,
+                      comparison: "IN",
+                      params: ks,
+                      condition: "or"
+                    })
                   }
-                  ks && ks.length > 0 && config.filters.push({
-                    column: col.value,
-                    type: col.type,
-                    comparison: "IN",
-                    params: ks,
-                    condition: "or"
-                  })
                 }
               } else if (col.options != undefined && col.options.length > 0) {
                 let arr = [];
@@ -311,18 +337,42 @@ export default {
                     condition: "or"
                   })
                 } else {
-                  for (let option of col.options) {
-                    if (option.label.toLowerCase().includes(this.search.keywords.toLowerCase())) {
-                      arr.push(option.value)
+                  if(typeof col.options[0].value === 'boolean') {
+                    for (let option of col.options) {
+                      if (option.label.toLowerCase().includes(this.search.keywords.toLowerCase())) {
+                        if(option.value === true) {
+                          config.filters.push({
+                            column: col.value,
+                            type: col.type,
+                            comparison: "EQ",
+                            params: true,
+                            condition: "or"
+                          })
+                        } else if(option.value === false) {
+                          config.filters.push({
+                            column: col.value,
+                            type: col.type,
+                            comparison: "EQ",
+                            params: false,
+                            condition: "or"
+                          })
+                        }
+                      }
                     }
+                  } else {
+                    for (let option of col.options) {
+                      if (option.label.toLowerCase().includes(this.search.keywords.toLowerCase())) {
+                        arr.push(option.value)
+                      }
+                    }
+                    arr && arr.length > 0 && config.filters.push({
+                      column: col.value,
+                      type: col.type,
+                      comparison: "IN",
+                      params: arr,
+                      condition: "or"
+                    })
                   }
-                  arr && arr.length > 0 && config.filters.push({
-                    column: col.value,
-                    type: col.type,
-                    comparison: "IN",
-                    params: arr,
-                    condition: "or"
-                  })
                 }
               } else if (col.meta) {
                 const ks = []
