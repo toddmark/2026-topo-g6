@@ -8,15 +8,7 @@ export const getIndexTableConfig = (params = {}) => {
         name: "label",
         label: "资源名称",
         width: 250,
-        type: "router",
-        router: {
-          name: "resourceView",
-          params: [
-            { paramKey: "meta", key: "metaClass" },
-            { template: "resource" },
-            { paramKey: "id", key: "resourceId" },
-          ],
-        },
+        type: "template",
       },
       {
         name: "ip",

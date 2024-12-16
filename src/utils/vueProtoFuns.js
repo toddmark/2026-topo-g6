@@ -163,6 +163,30 @@ export default {
       return result;
     });
   },
+  async $toResourceDetail(data) {
+    const formName = this.__getMetaForm("Resource", "RESOURCE", "config");
+    const { id, metaClass } = data;
+
+    const { resourceStatus, res } = await this.$isResourceDeleted({
+      form: formName,
+      id,
+    });
+
+    if (resourceStatus === "exist") {
+      this.$toPage({
+        name: "resourceView",
+        params: {
+          meta: metaClass,
+          template: "resource",
+          id,
+        },
+      });
+    } else if (resourceStatus === "deleted") {
+      this.$message.warning("该资源已删除");
+    } else if (resourceStatus === "requestFailed") {
+      this.$error("读取资源失败", res);
+    }
+  },
   $isIpDeleted(params = {}) {
     const defaultModel = {
       pageNum: 1,

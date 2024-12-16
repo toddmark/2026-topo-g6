@@ -26,8 +26,15 @@
             </hite-tip>
           </template>
           <template slot-scope="scope" slot="row">
+            <span v-if="scope.column.name === 'label'">
+              <hite-cell-tooltip
+                :value="scope.row.label"
+                is-link
+                @click="toResourceDetail(scope)"
+              />
+            </span>
             <span
-              v-if="scope.column.name === 'config'"
+              v-else-if="scope.column.name === 'config'"
               :title="`查看${scope.column.label}`"
               @click="
                 () =>
