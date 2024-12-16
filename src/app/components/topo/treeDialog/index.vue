@@ -4,7 +4,7 @@
       v-loading="loading"
       class="virtual-node-tree"
       ref="virtualNodeTree"
-      :check-strictly="true"
+      :check-strictly="false"
       show-checkbox
       node-key="id"
       :data="treeData"

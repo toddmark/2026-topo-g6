@@ -35,8 +35,8 @@ export default {
             if (item.children && item.children.length > 0) {
               resortTree(item.children, item.id);
             }
-            const { id, isLeaf } = item;
-            item.disabled = !isLeaf;
+            // const { id, isLeaf } = item;
+            // item.disabled = !isLeaf;
           });
         };
         resortTree(treeData, 0);
@@ -50,15 +50,15 @@ export default {
       this.$emit("close");
     },
     confirm() {
-      const ids = this.$refs.virtualNodeTree.getCheckedKeys();
+      const nodes = this.$refs.virtualNodeTree.getCheckedNodes(true);
 
-      if (!ids || ids.length === 0) {
+      if (!nodes || nodes.length === 0) {
         return this.$message({
           message: "请选择拓朴图",
           type: "warning",
         });
       }
-
+      const ids = nodes.map(node => node.id)
       this.$emit("confirm", { ids });
     },
   },
