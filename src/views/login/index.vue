@@ -18,165 +18,167 @@
       <span class="logo-name">{{ systemName }}</span>
     </div>
     <div class="login-block">
-      <template v-if="!showCertificate">
-        <p class="login-title">登录</p>
-        <el-form
-          ref="loginForm"
-          :model="loginForm"
-          :rules="loginRules"
-          class="login-form"
-          autocomplete="on"
-          label-width="1px"
-          label-position="left"
-        >
-          <el-form-item
-            prop="name"
-            style="margin-bottom: 32px; position: relative"
-            :error="errorMsg.name"
-          >
-            <hite-input
-              ref="name"
-              v-model="loginForm.name"
-              placeholder="账户"
-              name="name"
-              type="text"
-              tabindex="1"
-              autocomplete="on"
-            >
-              <svg-icon slot="prefix" icon-class="user" />
-            </hite-input>
-          </el-form-item>
-          <hite-tooltip
-            v-model="capsTooltip"
-            content="Caps lock is On"
-            placement="right"
-            manual
+      <template v-if="licenseStatusLoaded">
+        <template v-if="!showCertificate">
+          <p class="login-title">登录</p>
+          <el-form
+            ref="loginForm"
+            :model="loginForm"
+            :rules="loginRules"
+            class="login-form"
+            autocomplete="on"
+            label-width="1px"
+            label-position="left"
           >
             <el-form-item
-              prop="password"
-              style="margin-bottom: 24px; position: relative"
-              :error="errorMsg.password"
+              prop="name"
+              style="margin-bottom: 32px; position: relative"
+              :error="errorMsg.name"
             >
               <hite-input
-                :key="passwordType"
-                ref="password"
-                v-model="loginForm.password"
+                ref="name"
+                v-model="loginForm.name"
+                placeholder="账户"
+                name="name"
                 type="text"
-                :class="[
-                  {
-                    pshide:
-                      passwordType === 'password' &&
-                      loginForm.password != null &&
-                      loginForm.password !== '',
-                  },
-                  'password',
-                ]"
-                placeholder="密码"
-                name="password"
-                tabindex="2"
-                autocomplete="off"
-                @keyup.native="checkCapslock"
-                @blur="capsTooltip = false"
-                @keyup.enter.native="handleLogin"
+                tabindex="1"
+                autocomplete="on"
               >
-                <svg-icon slot="prefix" icon-class="password" />
-                <span slot="suffix" class="show-pwd" @click="showPwd">
-                  <svg-icon
-                    :icon-class="
-                      passwordType === 'password' ? 'eye' : 'eye-open'
-                    "
-                  />
-                </span>
+                <svg-icon slot="prefix" icon-class="user" />
               </hite-input>
             </el-form-item>
-          </hite-tooltip>
-          <hite-row>
-            <hite-col :span="12">
-              <hite-checkbox v-model="remember">
-                <span
-                  style="
-                    height: 22px;
-                    font-size: 14px;
-                    font-weight: 400;
-                    color: #262626;
-                    line-height: 22px;
-                  "
-                  >记住密码</span
+            <hite-tooltip
+              v-model="capsTooltip"
+              content="Caps lock is On"
+              placement="right"
+              manual
+            >
+              <el-form-item
+                prop="password"
+                style="margin-bottom: 24px; position: relative"
+                :error="errorMsg.password"
+              >
+                <hite-input
+                  :key="passwordType"
+                  ref="password"
+                  v-model="loginForm.password"
+                  type="text"
+                  :class="[
+                    {
+                      pshide:
+                        passwordType === 'password' &&
+                        loginForm.password != null &&
+                        loginForm.password !== '',
+                    },
+                    'password',
+                  ]"
+                  placeholder="密码"
+                  name="password"
+                  tabindex="2"
+                  autocomplete="off"
+                  @keyup.native="checkCapslock"
+                  @blur="capsTooltip = false"
+                  @keyup.enter.native="handleLogin"
                 >
-              </hite-checkbox>
-            </hite-col>
-            <hite-col :span="12" style="text-align: right">
-              <!-- <el-link type="primary" style="height: 22px; font-size: 14px; font-weight: 400; color: #147BF4; line-height: 22px;">忘记密码?</el-link> -->
-            </hite-col>
-          </hite-row>
+                  <svg-icon slot="prefix" icon-class="password" />
+                  <span slot="suffix" class="show-pwd" @click="showPwd">
+                    <svg-icon
+                      :icon-class="
+                        passwordType === 'password' ? 'eye' : 'eye-open'
+                      "
+                    />
+                  </span>
+                </hite-input>
+              </el-form-item>
+            </hite-tooltip>
+            <hite-row>
+              <hite-col :span="12">
+                <hite-checkbox v-model="remember">
+                  <span
+                    style="
+                      height: 22px;
+                      font-size: 14px;
+                      font-weight: 400;
+                      color: #262626;
+                      line-height: 22px;
+                    "
+                    >记住密码</span
+                  >
+                </hite-checkbox>
+              </hite-col>
+              <hite-col :span="12" style="text-align: right">
+                <!-- <el-link type="primary" style="height: 22px; font-size: 14px; font-weight: 400; color: #147BF4; line-height: 22px;">忘记密码?</el-link> -->
+              </hite-col>
+            </hite-row>
 
-          <hite-button
-            :loading="loading"
-            type="primary"
-            class="login-btn"
-            @click.native.prevent="handleLogin"
-            >登录</hite-button
-          >
-        </el-form>
-      </template>
-      <template v-else>
-        <p class="certificate-title">License许可证书</p>
-        <div class="certificate-body">
-          <p class="certificate-tip">
-            {{
-              loginMsg && loginMsg.code === 5000
-                ? "首次登录请注册License许可证书"
-                : loginMsg && loginMsg.code === 5001
-                ? "您的License许可证书无效请更新"
-                : loginMsg && loginMsg.code === 5002
-                ? "您的License许可证书已过期请更新"
-                : "请注册License许可证书"
-            }}
-          </p>
-          <div class="certificate-steps">
-            <div class="step-item">
-              <div class="step-item-line">
-                <div class="step-item-line-ball">1</div>
+            <hite-button
+              :loading="loading"
+              type="primary"
+              class="login-btn"
+              @click.native.prevent="handleLogin"
+              >登录</hite-button
+            >
+          </el-form>
+        </template>
+        <template v-else>
+          <p class="certificate-title">License许可证书</p>
+          <div class="certificate-body">
+            <p class="certificate-tip">
+              {{
+                loginMsg && loginMsg.code === 5000
+                  ? "首次登录请注册License许可证书"
+                  : loginMsg && loginMsg.code === 5001
+                  ? "您的License许可证书无效请更新"
+                  : loginMsg && loginMsg.code === 5002
+                  ? "您的License许可证书已过期请更新"
+                  : "请注册License许可证书"
+              }}
+            </p>
+            <div class="certificate-steps">
+              <div class="step-item">
+                <div class="step-item-line">
+                  <div class="step-item-line-ball">1</div>
+                </div>
+                <div class="step-item-text">
+                  <a
+                    style="color: #46a0fc; line-height: 24px"
+                    @click="downloadCategory"
+                    >点击</a
+                  ><span style="line-height: 24px">下载产品标识</span>
+                </div>
               </div>
-              <div class="step-item-text">
-                <a
-                  style="color: #46a0fc; line-height: 24px"
-                  @click="downloadCategory"
-                  >点击</a
-                ><span style="line-height: 24px">下载产品标识</span>
-              </div>
-            </div>
-            <div class="step-item">
-              <div class="step-item-line">
-                <div class="step-item-line-ball">2</div>
-              </div>
-              <div class="step-item-text">
-                <a style="color: #46a0fc; line-height: 24px" @click="uploadFile"
-                  >点击</a
-                ><span style="line-height: 24px">上传License证书</span>
-                <form ref="fileform" style="display: none">
-                  <input
-                    type="file"
-                    ref="fileInput"
-                    accept=".lic"
-                    @change="fileChange"
-                  />
-                </form>
-                <div class="file-list" v-if="confirmForm.fileName">
-                  <i class="el-icon-document"></i>
-                  <span>{{ confirmForm.fileName }}</span>
-                  <i class="file-success iconfont">&#xe63a;</i>
+              <div class="step-item">
+                <div class="step-item-line">
+                  <div class="step-item-line-ball">2</div>
+                </div>
+                <div class="step-item-text">
+                  <a style="color: #46a0fc; line-height: 24px" @click="uploadFile"
+                    >点击</a
+                  ><span style="line-height: 24px">上传License证书</span>
+                  <form ref="fileform" style="display: none">
+                    <input
+                      type="file"
+                      ref="fileInput"
+                      accept=".lic"
+                      @change="fileChange"
+                    />
+                  </form>
+                  <div class="file-list" v-if="confirmForm.fileName">
+                    <i class="el-icon-document"></i>
+                    <span>{{ confirmForm.fileName }}</span>
+                    <i class="file-success iconfont">&#xe63a;</i>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-        <hite-button
-          :loading="cfmBtnLoading"
-          class="login-btn"
-          @click.native.prevent="confirmCertificate"
-          >确定</hite-button
-        >
+          <hite-button
+            :loading="cfmBtnLoading"
+            class="login-btn"
+            @click.native.prevent="confirmCertificate"
+            >确定</hite-button
+          >
+        </template>
       </template>
     </div>
     <div class="copy-right">
@@ -228,6 +230,7 @@ export default {
   components: { SocialSign },
   data() {
     return {
+      licenseStatusLoading: false,
       loginForm: {
         name: "",
         password: "",
@@ -270,6 +273,9 @@ export default {
       },
       systemAuthorization: (state) => state.app.systemAuthorization,
     }),
+    licenseStatusLoaded() {
+      return !this.licenseStatusLoading;
+    },
   },
   watch: {
     $route: {
@@ -296,7 +302,12 @@ export default {
       Cookies.remove("password");
     }
     this.loginForm.name = Cookies.get("userName");
-    this.checkLicenseStatus();
+
+    this.licenseStatusLoading = true;
+    this.checkLicenseStatus()
+      .finally(() => {
+        this.licenseStatusLoading = false;
+      });
   },
   mounted() {
     if (this.loginForm.name === "") {
@@ -325,7 +336,7 @@ export default {
   },
   methods: {
     checkLicenseStatus() {
-      aboutService.queryLicenseStatus().then((res) => {
+      return aboutService.queryLicenseStatus().then((res) => {
         if (res.status == 200) {
           if (res.data != 200) {
             this.loginMsg = {
