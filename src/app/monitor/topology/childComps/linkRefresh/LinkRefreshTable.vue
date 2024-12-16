@@ -161,6 +161,4 @@ export default {
   padding: 2px 4px;
 }
 
-.batch-link-btn {
-}
 </style>
