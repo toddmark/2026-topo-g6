@@ -13,6 +13,7 @@
         v-if="!isTopoMode()"
         :list="linkTable"
         :resourceIds="resourceIds"
+        @getTopo="getTopo"
       />
       <el-drawer
         v-if="isTopoMode()"
@@ -22,7 +23,11 @@
         size="70%"
       >
         <div class="drawer-container">
-          <LinkRefreshTableVue :list="linkTable" :resourceIds="resourceIds" />
+          <LinkRefreshTableVue
+            :list="linkTable"
+            :resourceIds="resourceIds"
+            @getTopo="getTopo"
+          />
         </div>
       </el-drawer>
       <TopoBox
@@ -50,11 +55,28 @@ import { queryTopoPeek } from "@/app/monitor/ipManagement/subnetManagement/compo
 import { getLayoutMap } from "../../mainTopo/utils/config";
 import LinkRefreshTableVue from "./LinkRefreshTable.vue";
 import deviceLinkService from "@/api/monitor/deviceLinkService";
+import utils from "@/utils/utils";
+import { formatEdgeColor } from '../../g6Assets/utils';
+const { uuid } = utils;
 
-const edgesToG6 = (edges) => {
+const edgesToG6 = (edges, AlarmLevel) => {
   return edges.map((edge) => {
-    edge.source = edge.fromIp == null ? `${edge.fromId}` : edge.fromIp; // 优先使用fromIp，fromId兜底
-    edge.target = edge.toIp == null ? `${edge.toId}` : edge.toIp; // 优先使用toIp，toId兜底
+    edge._data = { ...edge };
+    edge.source = edge.id ? `${edge.fromId}` : edge.fromIp; // 优先使用fromIp，fromId兜底
+    edge.target = edge.id ? `${edge.toId}` : edge.toIp; // 优先使用toIp，toId兜底
+
+    edge._uuId = uuid();
+    edge._id = edge.id;
+    edge.style = edge.style || {};
+    const colorStyle = formatEdgeColor(edge, { AlarmLevel });
+    // if(edge.id) {
+    //   edge.id = edge.id.toString();
+    // }
+
+    edge.style = {
+      ...colorStyle,
+      lineWidth: 1,
+    };
 
     edge._label = edge.label;
     edge.label = "";
@@ -68,7 +90,7 @@ const nodesToG6 = (nodes) => {
     node.type = "topo-node";
     node._id = node.id; // 保存原始id
 
-    node.id = node.ip == null ? `${node.id}` : node.ip; // G6使用id作为target和source的值，而link的source和target的值为ip值
+    node.id = node.id ? `${node.id}` : node.ip; // G6使用id作为target和source的值，而link的source和target的值为ip值
 
     node._label = node.label; // 保存原始label
     node.label = node.ip || node._label; // 使用ip作为label
@@ -95,6 +117,7 @@ export default {
       loading: false,
       visible: false,
       resourceIds: ["5"],
+      alarmLevel: this.__getTopoAlarmLevel(),
       topo: {
         data: {},
         initParams: {
@@ -154,7 +177,7 @@ export default {
           const linkList = res.data[itemId].linkList;
           linkList.forEach((item) => {
             if (!item.id || !linkListIds.includes(item.id)) {
-              data.linkList.push({ ...item, fromResourceId: itemId });
+              data.linkList.push({ ...item });
             }
           });
         });
@@ -163,12 +186,13 @@ export default {
         this.topo.layoutMap = getLayoutMap();
         this.topo.data = {
           nodes: nodesToG6(nodeList),
-          edges: edgesToG6(linkList),
+          edges: edgesToG6(linkList, this.alarmLevel),
         };
 
-        if(!this.isTopoMode()) {
-          this.getLinkTalble();
-        }
+        console.log("🚀 ~ deviceLinkService.deviceLink ~ this.topo.data:", this.topo.data)
+        // if(!this.isTopoMode()) {
+        this.getLinkTalble();
+        // }
 
         this.loading = false;
       });

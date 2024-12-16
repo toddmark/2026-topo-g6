@@ -162,11 +162,11 @@ async function contextEvent(mainTopo, type, model) {
       mainTopo.$refs.deviceControl.showDialog(model);
       break;
 
-    case "deviceRefresh":
+    case "resourceRefresh":
       mainTopo.$refs.deviceRefresh.showDialog(model);
       break;
 
-    case "linkRefresh":
+    case "deviceLink":
       mainTopo.$refs.linkRefresh.showDialog([model.resourceId]);
       break;
     default:
@@ -190,18 +190,18 @@ function showContextMenu(menuList, model, mainTopo) {
       }
 
       if (model.resourceId) {
-        menuList.push({
-          "id": "deviceRefresh",
-          "label": "设备刷新",
-          "name": "deviceRefresh",
-          "checked": true
-        })
-        menuList.push({
-          "id": "linkRefresh",
-          "label": "链路识别",
-          "name": "linkRefresh",
-          "checked": true
-        })
+        // menuList.push({
+        //   "id": "deviceRefresh",
+        //   "label": "设备刷新",
+        //   "name": "deviceRefresh",
+        //   "checked": true
+        // })
+        // menuList.push({
+        //   "id": "linkRefresh",
+        //   "label": "链路识别",
+        //   "name": "linkRefresh",
+        //   "checked": true
+        // })
       }
     }
   }

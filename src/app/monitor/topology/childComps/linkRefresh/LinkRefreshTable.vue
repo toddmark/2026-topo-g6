@@ -1,11 +1,13 @@
 <template>
   <div class="container">
-    <hite-button class="batch-link-btn" @click="batchCreateLink">批量生成链路</hite-button>
+    <hite-button class="batch-link-btn" @click="batchCreateLink"
+      >批量生成链路</hite-button
+    >
     <hite-static-table
       ref="linkTable"
       class="link-table"
       :config="linkTableConfig"
-      :value="list"
+      :value="stateList"
     >
     </hite-static-table>
   </div>
@@ -13,6 +15,7 @@
 
 <script>
 import resourceService from "@/api/cmdb/resourceService";
+import { getArray, getObject } from "@/utils/index";
 
 export default {
   props: {
@@ -22,6 +25,7 @@ export default {
 
   data() {
     return {
+      stateList: this.list,
       linkTableConfig: {
         selectMode: "multi",
         tableHeight: 700,
@@ -63,9 +67,9 @@ export default {
             if (res.status === 200) {
               const indexList = getArray(res.data);
 
-              if (indexList.length > 0) {
+              if (indexList.length >= 0) {
                 this.$success("操作成功");
-                // this.refreshTopo();
+                this.refreshTopo();
               } else {
                 this.$error("操作失败");
               }
@@ -77,9 +81,8 @@ export default {
 
     fastLink(params = {}) {
       const { data } = params;
-      console.log("🚀 ~ fastLink ~ data:", data);
       const queryData = {
-        fromId: data[0].fromResourceId,
+        fromId: data[0].fromId,
         data: data.map((item) => {
           const _data = { ...item._data };
 
@@ -104,7 +107,7 @@ export default {
           });
 
           // filter deleted item
-          this.linkDialog.list = this.linkDialog.list.filter(
+          this.stateList = this.stateList.filter(
             (item) => !deletedIdsMap.has(item._uuId)
           );
         }
@@ -145,6 +148,10 @@ export default {
         })
         .catch((err) => {});
     },
+
+    refreshTopo() {
+      this.$emit("getTopo");
+    },
   },
 };
 </script>
@@ -154,6 +161,4 @@ export default {
   padding: 2px 4px;
 }
 
-.batch-link-btn {
-}
 </style>
