@@ -95,5 +95,9 @@ export default {
         this.shotData.diffShotExpored();
       }
     },
+    toResourceDetail({ row }) {
+      const { resourceId: id, metaClass } = row;
+      this.$toResourceDetail({ id, metaClass });
+    },
   },
 };
