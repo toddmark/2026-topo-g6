@@ -937,7 +937,7 @@ const formatEdgeColor = (edgeModel, options) => {
 
   // 一端离线
   if (deviceOff) {
-    result.stroke = "#a8a8a8";
+    result.stroke = "#ec3f3f";
   }
 
   // 离线状态

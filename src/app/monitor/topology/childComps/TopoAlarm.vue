@@ -18,7 +18,7 @@
       style="height: 300px; overflow: auto"
       @tab-click="handleClick"
     >
-      <el-tab-pane v-for="tab in tabs" :name="tab.index" :key="tab.index">
+      <el-tab-pane v-for="tab in tabs" :name="tab.index" :key="tab.title">
         <span slot="label">
           <el-badge
             :hidden="tab.count < 1"
@@ -408,6 +408,12 @@ export default {
         this.getConfig();
       }
     },
+
+    alarmConf(newVal) {
+      if (newVal) {
+        this.getConfig();
+      }
+    }
   },
 
   mounted() {

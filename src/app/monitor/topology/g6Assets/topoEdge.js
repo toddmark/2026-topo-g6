@@ -410,18 +410,20 @@ const TopoEdge = (options, unregister) => {
       }
     }
 
-    if (deviceOff && alarmCount === 0) {
-      let deviceOffImg = shape.getPoint(0.5);
-      group.addShape('image', {
-        attrs: {
-          x: deviceOffImg.x - 10,
-          y: deviceOffImg.y - 10,
-          width: 20,
-          height: 20,
-          img: '/static/images/topo/deviceOff.svg',
-        },
-        name: "device-off-shape"
-      })
+    if (deviceOff && (alarmCount === 0 || alarmCount === null)) {
+      const path = group.getChildren()[0];
+      path.attrs.lineDash = [10, 2, 2, 4];
+      // let deviceOffImg = shape.getPoint(0.5);
+      // group.addShape('image', {
+      //   attrs: {
+      //     x: deviceOffImg.x - 10,
+      //     y: deviceOffImg.y - 10,
+      //     width: 20,
+      //     height: 20,
+      //     img: '/static/images/topo/deviceOff.svg',
+      //   },
+      //   name: "device-off-shape"
+      // })
     }
 
     // toBack 非常重要 @antv/g6-pc/es/behavior/create-edge.js 130 行，因为groupByTypes = false,创建边的时候，需要将边放在最底部

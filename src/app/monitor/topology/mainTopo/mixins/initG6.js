@@ -5,19 +5,10 @@ import registryTopoCombo from "../../g6Assets/topoCombo";
 import registryTopoEdge from "../../g6Assets/topoEdge";
 import tooltip from "../../g6Assets/tooltip";
 import {
-  nodesToG6,
-  nodesToServer,
-  edgesToG6,
-  edgesToServer,
-  combosToServer,
-  combosToG6,
   isFloatImgById,
   isVirtualNode,
   Grid,
-  formatEdgeLabel,
-  isWholeNetTopo,
   renderHull,
-  executeAnimation,
 } from "../../g6Assets/utils";
 
 import alarmService from "@/api/monitor/alarmService";
@@ -574,7 +565,7 @@ export default {
       });
 
       // render one part offline node to set line color
-      // !这种逻辑破坏了从服务端状态渲染图元的逻辑
+      // !这种逻辑破坏了从服务端状态渲染图元的规则，为了应对设备掉线而链路在线的场景
       const allEdges = this.graph.getEdges();
       allEdges.forEach((item) => {
         const sourceModel = item.getSource().getModel();
@@ -583,9 +574,19 @@ export default {
           sourceModel.workingState === "offline" ||
           targetModel.workingState === "offline"
         ) {
-          item.update({
-            deviceOff: true,
-          });
+          const model = item.getModel();
+          model.deviceOff = true;
+
+          // style.[arrow].d > 1 代表箭头存在
+          if (model.style.startArrow.d > 1) {
+            model.style.startArrow.fill = '#ec3f3f';
+            model.style.startArrow.stroke = '#ec3f3f';
+          }
+          if (model.style.endArrow.d > 1) {
+            model.style.endArrow.fill = '#ec3f3f';
+            model.style.endArrow.stroke = '#ec3f3f';
+          }
+          item.update(model);
         } else {
           item.update({
             deviceOff: false,
