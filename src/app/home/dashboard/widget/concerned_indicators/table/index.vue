@@ -69,6 +69,25 @@
     <hite-beeper v-if="isBeeper && settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="repaintTable"></hite-beeper>
     <hite-beeper type="websocket" :topics="'indicator_cache_compensate_'+ settingData.uuid" @beep="updateTable"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
+    <div v-if="popTriggerIndicatorCollectModal" class="cover-modal">
+      <div class="cover-modal-main">
+        <div class="cover-modal-header">
+          <span class="header-title">提示</span>
+          <button type="button" class="close-btn" @click="closeModal">
+            <i class="header-text-icon el-icon-close"></i>
+          </button>
+        </div>
+        <div class="cover-modal-body">
+          <p><i class="body-text-icon el-icon-warning"></i>监控模板未配置[{{this.settingData.indicatorLabel}}]采集，是否要触发一次采集?</p>
+        </div>
+        <div class="cover-modal-footer">
+          <span class="footer-wrapper">
+            <hite-button type="default" @click="closeModal">取消</hite-button>
+            <hite-button @click="confirmTrigger">确定</hite-button>
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 <script>
@@ -112,7 +131,8 @@
         orderRank: null,
         showLoading: false,
         formData: [],
-        receiveNotify: false
+        receiveNotify: false,
+        popTriggerIndicatorCollectModal: false
       }
     },
     mounted() {
@@ -163,21 +183,7 @@
       handleResData(data, ifEmptyConfirm, ifFromTrigger) {
         const columnInfos = data.propertyObject
         if((data.objectList == null || data.objectList.length === 0) && ifEmptyConfirm && !data.indicatorMonitorTemplate) {
-          this.$hiteConfirm('监控模板未配置['+ this.settingData.indicatorLabel +']采集，是否要触发一次采集?', '提示', {
-            confirmButtonText: '确定',
-            cancelButtonText: '取消',
-            type: 'warning'
-          }).then(() => {
-            this.triggerIndicatorCollect().then(() => {
-              this.waitNotify()
-            })
-          }).catch(() => {
-            this.showLoading = false
-            this.$message({
-              type: 'info',
-              message: '已取消操作'
-            })
-          })
+          this.popTriggerIndicatorCollectModal = true
         } else if(!ifFromTrigger) { // 不需要触发采集的且不是调用触发采集接口回调进来的，直接关闭loading
           this.showLoading = false
         }
@@ -341,6 +347,16 @@
             this.$refs.errNotice.open(res.message)
           }
         })
+      },
+      closeModal() {
+        this.popTriggerIndicatorCollectModal = false
+        this.showLoading = false
+      },
+      confirmTrigger() {
+        this.popTriggerIndicatorCollectModal = false
+        this.triggerIndicatorCollect().then(() => {
+          this.waitNotify()
+        })
       }
     },
   }
@@ -472,6 +488,84 @@
     .concerned_indicators_no_data {
       position: absolute;
       background: var(--dashboard-chart-bg);
+    }
+    .cover-modal {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%; 
+      height: 100%; 
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 999;
+      display: grid;
+      place-items: center;
+      user-select: none;
+      .cover-modal-main {
+        // background: transparent;
+        background: var(--el-dialog__body-bg); 
+        border-radius: 8px;
+        .cover-modal-header {
+          display: flex;
+          height: 36px;
+          align-items: center;
+          padding: 0 24px;
+          border-bottom: 1px solid var(--el-dialog__header-border-bottom);
+          position: relative;
+          .header-title {
+            color: var(--basic-font-color);
+            display: inline-block;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 22px;
+          }
+          .close-btn {
+            position: absolute;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            outline: none;
+            padding: 0;
+            top: 18px;
+            right: 24px;
+            transform: translateY(-50%);
+            .header-text-icon {
+              color: var(--el-dialog__headerbtn-el-icon-color);
+              height: 12px;
+            }
+          }
+        }
+        .cover-modal-body {
+          color: var(--basic-font-color);
+          padding: 2px 15px;
+          font-size: 14px;
+          p {
+            line-height: 40px;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            .body-text-icon {
+              color: #e6a23c;
+              font-size: 24px;
+              margin-right: 8px;
+            }
+          }
+
+        }
+        .cover-modal-footer {
+          height: 36px;
+          line-height: 36px;
+          padding: 0 24px;
+          border-top: 1px solid var(--el-dialog__footer-border-top);
+        }
+        .footer-wrapper {
+          display: flex;
+          align-items: center;
+          justify-content: flex-end;
+          height: 36px;
+        }
+      }
     }
   }
 </style>
