@@ -245,7 +245,6 @@ export default {
     },
     loadTotal(data) {
       if (data) {
-        console.log('loadTotal data:', data);
         const obj = getObject(data);
         const msgList = getArray(obj[this.topic]);
         const voiceConfig = tryParse(msgList[0], {}, false);
