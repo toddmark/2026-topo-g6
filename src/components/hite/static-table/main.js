@@ -603,6 +603,9 @@ export default {
       }
 
       return rowClass
+    },
+    filterChange(filters) {
+      this.$emit('filter-change', filters)
     }
   },
   computed: {
