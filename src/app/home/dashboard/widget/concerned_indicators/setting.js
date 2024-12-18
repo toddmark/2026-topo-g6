@@ -33,6 +33,7 @@ export default {
         resourceClass: '',
         resourceId: null,
         indicator: '',
+        indicatorLabel: '',
         indicatorType: null,
         indicatorId: null,
         metricsItemsPage: [],
@@ -134,6 +135,7 @@ export default {
         this.form.resourceClass = this.localData.config.resourceClass
         this.form.resourceId = this.localData.config.resourceId
         this.form.indicator = this.localData.config.indicator
+        this.form.indicatorLabel = this.localData.config.indicatorLabel
         this.form.indicatorType = this.localData.config.indicatorType
         this.form.indicatorId = this.localData.config.indicatorId
         this.form.metricsItemsPage = this.localData.config.metricsItemsPage
@@ -181,6 +183,7 @@ export default {
     },
     resourceClassChange() {
       this.form.indicator = ''
+      this.form.indicatorLabel = ''
       this.form.indicatorType = null
       this.form.indicatorId = null
       this.form.metricsItemsPage = []
@@ -191,6 +194,7 @@ export default {
       if(id == null) {
         this.form.resourceClass = null
         this.form.indicator = ''
+        this.form.indicatorLabel = ''
         this.form.indicatorType = null
         this.form.indicatorId = null
         this.form.metricsItemsPage = []
@@ -199,6 +203,7 @@ export default {
       } else if(id == -1) {
         this.form.resourceClass = null
         this.form.indicator = ''
+        this.form.indicatorLabel = ''
         this.form.indicatorType = null
         this.form.indicatorId = null
         this.form.metricsItemsPage = []

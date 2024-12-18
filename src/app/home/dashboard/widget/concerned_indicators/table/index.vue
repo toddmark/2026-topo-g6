@@ -10,7 +10,7 @@
           @sortChange="pagableSortChange"
           @filter-change="filterChange"
           key="pagable"
-          v-if="settingData.isPage"
+          v-if="settingData.isPage && showTable"
         >
         </hite-static-table>
         <!-- 列表不分页 -->
@@ -20,7 +20,7 @@
           :config="tableConfig"
           @sortChange="nopageSortChange"
           key="nopage"
-          v-else
+          v-else-if="showTable"
         >
         </hite-static-table>
       </div>
@@ -147,7 +147,8 @@
         showLoading: false,
         formData: [],
         receiveNotify: false,
-        popTriggerIndicatorCollectModal: false
+        popTriggerIndicatorCollectModal: false,
+        showTable: false,
       }
     },
     mounted() {
@@ -167,6 +168,7 @@
       },
       repaintTable(flag = true) {
         this.showLoading = true
+        this.showTable = false
         return widgetService.queryWidgetByName.call(this, 'concerned_indicators', {
           resourceClass: this.settingData.resourceClass,
           resourceId: this.settingData.resourceId,
@@ -277,6 +279,7 @@
             } else {
               this.nopageCopy = JSON.parse(JSON.stringify(this.page))
             }
+            this.showLoading = false // 有数据，则关闭loading
           } else {
             this.page = []
             this.pagableCopy = []
@@ -284,6 +287,7 @@
             this.tableConfig.total = 0
             this.tableConfig.sort = {}
           }
+          this.showTable = true
         } else {
           this.formData = this.settingData.metricsItemsPage.filter(m => this.settingData.indicatorItem.includes(m.name)).map(metricsItem => {
             let colInfo = columnInfos.find(ci => ci.name == metricsItem.name)
@@ -305,6 +309,7 @@
                   }
                 }
               }
+              this.showLoading = false // 有数据，则关闭loading
             } else {
               val = '--'
             }
@@ -334,7 +339,6 @@
         return value == row[column.property]
       },
       filterChange(filters) {
-        console.log('filterChange filters:', filters);
         if(filters && Object.keys(filters).length > 0) {
           const ks = Object.keys(filters)
           let data = []
@@ -422,6 +426,7 @@
       },
       triggerIndicatorCollect() {
         this.showLoading = true
+        this.showTable = false
         return widgetService.queryWidgetByName.call(this, 'concerned_indicators', {
           resourceClass: this.settingData.resourceClass,
           resourceId: this.settingData.resourceId,
