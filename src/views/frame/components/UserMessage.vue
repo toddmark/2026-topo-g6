@@ -97,6 +97,12 @@
       </div>
     </el-card>
     <audio
+      ref="codeAudio"
+      :loop="false"
+      src=""
+      preload="auto"
+    ></audio>
+    <audio
       ref="alarmAudio"
       :loop="false"
       src="/static/media/alarm-baritone.mp3"
@@ -242,11 +248,16 @@ export default {
         const obj = getObject(data);
         const msgList = getArray(obj[this.topic]);
         const voiceConfig = tryParse(msgList[0], {}, false);
-        const { voiceEnable, noticeType } = voiceConfig;
+        const { voiceEnable, noticeType, alarmAudio } = voiceConfig;
 
         // 播放告警声音
         if (this.$store.state.app.supportAutoplayAudio && voiceEnable) {
-          if (noticeType === "alarm") {
+          if(alarmAudio != null && alarmAudio !== '') {
+            this.$refs.codeAudio.src = '/static/media/' + alarmAudio
+            this.$nextTick(() => {
+              this.$refs.codeAudio.play();
+            })
+          } else if (noticeType === "alarm") {
             this.$refs.alarmAudio.play();
           } else {
             this.$refs.reportAudio.play();
