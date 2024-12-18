@@ -245,6 +245,7 @@ export default {
     },
     loadTotal(data) {
       if (data) {
+        console.log('loadTotal data:', data);
         const obj = getObject(data);
         const msgList = getArray(obj[this.topic]);
         const voiceConfig = tryParse(msgList[0], {}, false);
@@ -254,6 +255,7 @@ export default {
         if (this.$store.state.app.supportAutoplayAudio && voiceEnable) {
           if(alarmAudio != null && alarmAudio !== '') {
             this.$refs.codeAudio.src = '/static/media/' + alarmAudio
+            this.$refs.codeAudio.load()
             this.$nextTick(() => {
               this.$refs.codeAudio.play();
             })
