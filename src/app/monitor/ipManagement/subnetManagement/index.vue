@@ -51,12 +51,13 @@
       <div v-if="selectedData" slot="rightside" style="height: 100%">
         <SubnetCTabs v-if="ifSubnetC" ref="subnetCTabs" :node="selectedData" />
         <SubnetTable
-          v-else
+          v-if="showSubnetSum"
           ref="subnetTable"
           :node="selectedData"
           :subnetResourceMap="subnetResourceMap"
           @clickSubnetTitle="clickSubnetTitle"
         />
+        <AllSubnetPage v-else />
       </div>
     </left-right-template>
     <hite-beeper
