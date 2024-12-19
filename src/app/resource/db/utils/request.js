@@ -23,21 +23,30 @@ export const getByIp = async ({ list, metaClass }) => {
     ipList = list.map((item) => {
       let newItem = { ...item, _lineThrough: true };
       const ipData = ipMap[item.ip];
-      const ifTargetMeta = ["database", "middleware"].some((resourceClass) =>
+      const ifTargetMeta = ["database", "middleware", "ipDevice"].some((resourceClass) =>
         vueIns.__isMeta(metaClass, resourceClass)
       );
 
-      // 数据库、中间件
+      // 数据库、中间件、IP设备
       if (ifTargetMeta) {
         // 存在ip数据
         if (ipData) {
-          const targetData = ipData.find(
-            (subItem) => subItem.servicePort === item.servicePort
-          );
+          // 数据库、中间件
+          const ifDatabaseOrMiddleware = ["database", "middleware"].some((resourceClass) =>
+            vueIns.__isMeta(metaClass, resourceClass)
+          )
+          if(ifDatabaseOrMiddleware) {
+            const targetData = ipData.find(
+              (subItem) => subItem.servicePort === item.servicePort
+            );
+  
+            // 如果不存在，才不去划线
+            if (!targetData) {
+              newItem._lineThrough = false;
+            }
 
-          // 如果不存在，才不去划线
-          if (!targetData) {
-            newItem._lineThrough = false;
+          } else { // IP存在则划线
+            newItem._lineThrough = true;
           }
         } else {
           // 不存在ip数据，相当于新增，那么不划线

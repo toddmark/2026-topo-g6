@@ -51,7 +51,7 @@ export default {
       let ifIncludeResourceClass = false;
 
       if (
-        ["database", "middleware"].some((resourceClass) =>
+        ["database", "middleware", "ipDevice"].some((resourceClass) =>
           this.__isMeta(this.current.name, resourceClass)
         )
       ) {
