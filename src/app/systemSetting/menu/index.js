@@ -175,7 +175,14 @@ export default {
     filterText(val) {
       this.$refs.tree.filter(val);
     },
+    carouselTabs: {
+      handler(val){
+        this.form.parameters.tabs = val;
+      },
+      deep: true
+    }
   },
+
   computed: {
     isReadonly() {
       return !this.toAdd && !this.edite
@@ -392,6 +399,14 @@ export default {
           props: {
             dashboardName: null
           }
+        }
+      }
+
+      if (val === 'carousel') {
+        this.form.parameters = {
+          ...this.form.parameters,
+          carouselInterval: 5,
+          carouselTabs: this.carouselTabs
         }
       }
     },
@@ -706,15 +721,6 @@ export default {
       this.carouselTabs.splice(index, 1);
     },
 
-    rankChange() {
-      console.log('???',);
-      // this.form.indicatorItem = selection.map(sel => sel.name)
-    },
-
-    selectChange() {
-      console.log('sss',);
-    },
-
     hasSubnetAuth() {
       return this.$store.getters.roles.includes("subnetTopology");
     },
@@ -760,5 +766,8 @@ export default {
         }
       });
     },
+    updateFormParameters(val) {
+      console.log("🚀 ~ updateFormParameters ~ val:", val)
+    }
   },
 };

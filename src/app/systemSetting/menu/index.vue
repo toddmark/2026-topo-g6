@@ -312,7 +312,11 @@
                         <hite-static-table
                           ref="indicatorItemTable"
                           :value="carouselTabs"
-                          :config="isReadonly? carouselTabsReadonlyConfig: carouselTabsConfig"
+                          :config="
+                            isReadonly
+                              ? carouselTabsReadonlyConfig
+                              : carouselTabsConfig
+                          "
                         >
                           <template v-slot:row="scope">
                             <hite-radio-group
@@ -324,7 +328,9 @@
                               <el-radio label="topo">拓扑图</el-radio>
                             </hite-radio-group>
                             <div v-if="scope.column.name == 'title'">
-                              <span v-if="isReadonly">{{ scope.row.title }}</span>
+                              <span v-if="isReadonly">{{
+                                scope.row.title
+                              }}</span>
                               <hite-input
                                 v-model="scope.row.title"
                                 :maxLength="15"

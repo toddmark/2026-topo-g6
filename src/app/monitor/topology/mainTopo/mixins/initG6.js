@@ -578,11 +578,11 @@ export default {
           model.deviceOff = true;
 
           // style.[arrow].d > 1 代表箭头存在
-          if (model.style.startArrow.d > 1) {
+          if (model.style?.startArrow?.d > 1) {
             model.style.startArrow.fill = '#ec3f3f';
             model.style.startArrow.stroke = '#ec3f3f';
           }
-          if (model.style.endArrow.d > 1) {
+          if (model.style?.endArrow?.d > 1) {
             model.style.endArrow.fill = '#ec3f3f';
             model.style.endArrow.stroke = '#ec3f3f';
           }

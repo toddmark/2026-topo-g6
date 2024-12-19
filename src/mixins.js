@@ -34,9 +34,11 @@ Vue.mixin({
       $pageDirty: false,
       $$banMessage: false,
       $$dirtyInfo: "页面有未保存的更改，确定要离开么?",
+      // !为什么不跟上面的 $命名 规则保持一致呢, noodle code？
       unsave: false,
       unsaveCloseInfo: "页面有未保存的更改，确定要离开么?",
       unwatchList: [],
+      // !为什么不跟上面的 $命名 规则保持一致呢, noodle code？
     }
   },
   computed: {

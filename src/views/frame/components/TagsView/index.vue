@@ -89,10 +89,8 @@
               :class="$route.path.includes(path) && 'active'"
               class="tag-group-title"
             >
-              <i class="el-icon-folder"></i> {{ item[0].title }}
-              <el-badge class="group-count" :value="item.length">
-                <i class="title-arrow el-icon-arrow-down"></i>
-              </el-badge>
+              <i class="el-icon-folder"></i>
+              {{ item[0].title }}{{ `(${item.length})` }}
               <i
                 class="title-arrow iconfont"
                 title="关闭"
@@ -108,7 +106,7 @@
               :class="isActive(view.path) && 'active'"
               :command="view"
             >
-              <span>{{ view.title }}-{{ view.subTitle }}</span>
+              <span>{{ view.title }}{{ view.subTitle ? `-${view.subTitle}` : '' }}</span>
               <span
                 class="tab-group-item-btn"
                 v-if="isActive(view.path)"
@@ -298,8 +296,11 @@ export default {
                 const rect = currentTagDom.getBoundingClientRect();
 
                 // 如果当前激活的标签左端点在坐标大于容器右端，说明标签在容器之外，则需要平移
-                const { width: containerWidth, left: containerLeft, right: containerRight } =
-                  info.tagsViewContainer.getBoundingClientRect();
+                const {
+                  width: containerWidth,
+                  left: containerLeft,
+                  right: containerRight,
+                } = info.tagsViewContainer.getBoundingClientRect();
                 if (rect.left > containerRight || rect.left < containerLeft) {
                   const dragWrapperWidth =
                     dragWrapper.getBoundingClientRect().width;
@@ -308,7 +309,7 @@ export default {
                   if (tranlateX > dragWrapperWidth - containerWidth - 24 - 28) {
                     tranlateX = dragWrapperWidth - containerWidth;
                   }
-                  if(rect.left < 0) {
+                  if (rect.left < 0) {
                     tranlateX = containerWidth / 2 - rect.left;
                   }
                   dragWrapper.style.transform =
@@ -942,6 +943,10 @@ export default {
   max-height: 300px;
   li.el-dropdown-menu__item.active {
     color: var(--tags-view-item-active-color);
+  }
+  .tab-group-item-btn {
+    margin-left: 5px;
+    float: right;
   }
 }
 

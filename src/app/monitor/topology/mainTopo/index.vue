@@ -1516,7 +1516,7 @@ export default {
         this.graph?.getEdges()?.forEach((item) => {
           const model = item.getModel();
           if (linesChangeResourceIds.includes(model.resourceId)) {
-            // 画布更新
+            // 画布更新 ， 环网链路
             item.update({
               stpStatus: linesChange[model.resourceId].stpStatus,
             });
