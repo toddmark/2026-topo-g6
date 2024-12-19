@@ -4,15 +4,18 @@ import {
   querySubnet,
   querySubnetResources,
   changeNodeVisible,
+  getQueryPage,
 } from "./utils/request";
 import SubnetTable from "./components/subnetTable/index.vue";
 import SubnetCTabs from "./components/subnetCTabs/index.vue";
 import HiddenSwitch from "./components/hiddenSwitch/index.vue";
+import AllSubnetPage from "./components/allSubnetPage/index.vue";
+
 import { ALL, HIDDEN } from "./components/hiddenSwitch/utils/constant";
 
 export default {
   name: "SubnetManagement",
-  components: { SubnetTable, SubnetCTabs, HiddenSwitch },
+  components: { SubnetTable, SubnetCTabs, HiddenSwitch, AllSubnetPage },
   data() {
     return {
       hiddenSwitchVal: HIDDEN,
@@ -23,6 +26,8 @@ export default {
       // map 资源库中子网的resourceId -> resourceObject
       subnetResourceMap: new Map(),
       treeLoading: false,
+      showSubnetSum: false,
+
     };
   },
   computed: {
@@ -79,6 +84,19 @@ export default {
           <div class="label-icon" title={data.subnet}>
             {data.subnet}
           </div>
+          {ifTotal && (
+            <span class="node-btns">
+              <i
+                class="iconfont"
+                style="font-size: 16px; color: #39adff"
+                on-click={(e) => this.toggleSubnetSum(e)}
+                title="IP汇总"
+              >
+                &#xe6a6;
+              </i>
+            </span>
+          )}
+
           {this.hiddenSwitchVal === ALL && !ifTotal && (
             <span class="node-btns">
               {data.hide ? (
@@ -112,6 +130,7 @@ export default {
       this.$nextTick(() => {
         this.selectedData = data;
       });
+      this.showSubnetSum = false;
     },
     async changeNodeVisible({ e, data }) {
       e.stopPropagation();
@@ -135,6 +154,13 @@ export default {
         this.$errorTip(message);
       }
     },
+
+    toggleSubnetSum(e) {
+      e.stopPropagation();
+      e.preventDefault();
+      this.showSubnetSum = true;
+    },
+
     setCurrentNode(node) {
       this.$refs.tree.setCurrentKey(node.id);
       this.nodeClick(node);
