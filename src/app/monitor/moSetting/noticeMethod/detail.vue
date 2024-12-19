@@ -172,8 +172,9 @@
                                     :autosize="{ minRows: 1 }"
                                   ></hite-input>
                                 </hite-form-item>
+                              </el-col>
+                              <el-col :span="12" v-if="optValue === 'desk'">
                                 <hite-form-item
-                                  v-if="optValue === 'desk'"
                                   label="声音"
                                   class="notice-method-form-item"
                                   label-width="80px"
@@ -187,19 +188,30 @@
                                   <div class="audition">
                                     <span
                                       class="btn"
-                                      @click="handleAuditionClick"
+                                      @click="handleAuditionClick(form.body[optValue].alarmAudio, optValue)"
                                       >试听</span
                                     >
                                     <audio
-                                      ref="auditionAudio"
+                                      v-if="form.body[optValue].alarmAudio != null && form.body[optValue].alarmAudio !== ''"
+                                      :ref="'auditionAudio' + optValue"
                                       :loop="false"
-                                      src="/static/media/alarm-baritone.mp3"
+                                      :src="'/static/media/' + form.body[optValue].alarmAudio"
                                       preload="auto"
                                     />
                                   </div>
                                 </hite-form-item>
+                              </el-col>
+                              <el-col :span="12" v-if="optValue === 'desk' && form.body[optValue].voiceEnable">
+                                <hite-form-item label="选择音频" prop="alarmAudio">
+                                  <hite-select
+                                    v-model="form.body[optValue].alarmAudio"
+                                    :options="audioOptions"
+                                    :placeholder="ifDetailMode? '': '请选择'"
+                                  ></hite-select>
+                                </hite-form-item>
+                              </el-col>
+                              <el-col :span="24" v-if="optValue === 'desk'">
                                 <hite-form-item
-                                  v-if="optValue === 'desk'"
                                   label="告警提示"
                                   label-width="80px"
                                   prop="tipEnable"

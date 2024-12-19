@@ -5,6 +5,7 @@ import accountGroupService from "@/api/systemSetting/accountGroup/accountGroupSe
 import { splitString, tryParse } from "@/utils/index";
 import { getDefaultForm } from "./utils/index";
 import { receiverTypeOptions } from "./utils/constant";
+const mp3Files = require.context('/static/media/', false, /\.mp3$/i);
 
 const parseParam = (value) => {
   return value != null && value >= 0 ? parseInt(value) : null;
@@ -24,6 +25,7 @@ export default {
       receiverTypeOptions, // 接收人员选项
       accountOptions: [], // 账户下拉选项
       accountGroupOptions: [], // 账户组下拉选项
+      audioOptions: []
     };
   },
   computed: {
@@ -61,6 +63,7 @@ export default {
     },
   },
   created() {
+    this.loadAudio()
     const defaultForm = getDefaultForm();
     defaultForm.enable = this.ifAddMode || this.ifDetailMode; // 新增或详情时，默认为true
     defaultForm.id = parseParam(this.$route.params.id);
@@ -83,6 +86,14 @@ export default {
     }
   },
   methods: {
+    // 加载音频文件
+    loadAudio() {
+      this.audioOptions = []
+      for (let src of mp3Files.keys()) {
+        src = src.slice(2)
+        this.audioOptions.push(src)
+      }
+    },
     // 请求通讯方式枚举值
     initNoticeMethodOpts() {
       const enumName = "notice_method";
@@ -362,8 +373,15 @@ export default {
         name: "noticeMethodAdd",
       });
     },
-    handleAuditionClick() {
-      this.$refs.auditionAudio[0].play();
+    handleAuditionClick(alarmAudio, optValue) {
+      if(!alarmAudio) {
+        this.$message({
+          message: "请先选择音频文件，再试听！",
+          type: "warning",
+        });
+        return;
+      }
+      this.$refs['auditionAudio' + optValue][0].play();
     },
   },
 };

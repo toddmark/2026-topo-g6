@@ -23,6 +23,7 @@
         @select-all="onManualSelectAllChange"
         @select="onManualSelectChange"
         @expand-change="expandChange"
+        @filter-change="filterChange"
         :row-key="rowKey"
         :default-expand-all="config.defaultExpandAll"
         :header-cell-style="headerCellStyle"
@@ -53,7 +54,10 @@
             :sort-method="typeof column.sortMethod === 'function' ? column.sortMethod : void 0"
             :prop="column.name" :fixed="column.fixed" :width="config.hideExpand && column.type == 'expand'? -1: column.widthFixed ? column.width : null"
             :min-width="config.hideExpand && column.type == 'expand'? -1: (column.widthFixed ? 100 : column.width)" :type="column.type == 'expand'? 'expand' : null"
-            :class-name="getColumnClassName({ column, index })" :sort-orders="['ascending', 'descending']" >
+            :class-name="getColumnClassName({ column, index })" :sort-orders="['ascending', 'descending']"
+            :filters="column.filters" :filter-method="column.filterMethod" :filtered-value="column.filteredValue"
+            :column-key="column.name"
+            >
             <template slot="header">
               <hite-tooltip effect="dark" type="table-header" :content="column.label" :disabled="column.label == null || column.label == ''" placement="top-start">
                 <span class="table-header-title">{{ column.label }}</span>

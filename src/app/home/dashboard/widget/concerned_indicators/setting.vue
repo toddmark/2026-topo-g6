@@ -45,12 +45,16 @@
                       <hite-static-table
                           ref="indicatorItemTable"
                           :value="form.metricsItemsPage"
-                          :config="indicatorItemTableConfig"
+                          :config="form.indicatorType == 'struct'? structIndicatorItemTableConfig: collectionIndicatorItemTableConfig"
                           @onManualSelectChange="indicatorItemSelectChange"
                           @onManualSelectAllChange="indicatorItemSelectChange"
                           @rank-change="rankChange"
                         >
                         <template v-slot:row="scope">
+                          <hite-checkbox v-if="scope.column.name =='filtrate'" v-model="scope.row.filtrate" @change="filtrateChange(scope.row, $event)"></hite-checkbox>
+                          <template v-if="scope.column.name =='filterContent'">
+                            <hite-select v-model="scope.row.filterContent" :options="scope.row.filterContentOptions" allow-create filterable default-first-option multiple placeholder="请选择" @change="changeFilterContentOptions($event, scope.row)" v-if="scope.row.filtrate"></hite-select>
+                          </template>
                           <hite-checkbox v-if="scope.column.name =='unitConverter'" v-model="scope.row.unitConverter"></hite-checkbox>
                           <hite-checkbox v-if="scope.column.name =='sortable'" v-model="scope.row.sortable"></hite-checkbox>
                         </template>

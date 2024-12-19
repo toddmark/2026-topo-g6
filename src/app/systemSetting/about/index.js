@@ -36,7 +36,7 @@ export default {
     }),
     licensedContent() {
       const { total, used, remain } = this.authorizedData;
-      const { samplingCount } = this.form;
+      const { samplingCount, ipDeviceCount } = this.form;
       let nodeDesc = '';
       const licensedContentList = [];
       const usedAndRemain = [];
@@ -63,6 +63,9 @@ export default {
 
       if (typeof samplingCount === "number") {
         licensedContentList.push(`采集器${samplingCount}个`);
+      }
+      if (typeof ipDeviceCount === "number") {
+        licensedContentList.push(`IP设备${ipDeviceCount}个`);
       }
 
 

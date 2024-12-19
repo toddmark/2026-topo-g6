@@ -2,11 +2,25 @@
   <div class="table-container">
     <div class="wd-table-wrapper" v-if="settingData.indicatorType == 'collection'">
       <div class="wd-table-content" ref="wd-table-content">
+        <!-- 列表分页 -->
         <hite-static-table
           ref="multiTable"
-          :value="settingData.isPage? pageCopy.slice((tableConfig.pageNum - 1) * tableConfig.pageSize, tableConfig.pageNum * tableConfig.pageSize): pageCopy"
+          :value="pagableCopy.slice((tableConfig.pageNum - 1) * tableConfig.pageSize, tableConfig.pageNum * tableConfig.pageSize)"
           :config="tableConfig"
-          @sortChange="sortChange"
+          @sortChange="pagableSortChange"
+          @filter-change="filterChange"
+          key="pagable"
+          v-if="settingData.isPage && showTable"
+        >
+        </hite-static-table>
+        <!-- 列表不分页 -->
+        <hite-static-table
+          ref="multiTable"
+          :value="nopageCopy"
+          :config="tableConfig"
+          @sortChange="nopageSortChange"
+          key="nopage"
+          v-else-if="showTable"
         >
         </hite-static-table>
       </div>
@@ -126,13 +140,15 @@
           pageSize: this.settingData.defaultPageSize != null && this.settingData.defaultPageSize != ''? this.settingData.defaultPageSize: 10,
         },
         page: [],
-        pageCopy: [],
+        pagableCopy: [],
+        nopageCopy: [],
         orderColName: null,
         orderRank: null,
         showLoading: false,
         formData: [],
         receiveNotify: false,
-        popTriggerIndicatorCollectModal: false
+        popTriggerIndicatorCollectModal: false,
+        showTable: false,
       }
     },
     mounted() {
@@ -152,6 +168,7 @@
       },
       repaintTable(flag = true) {
         this.showLoading = true
+        this.showTable = false
         return widgetService.queryWidgetByName.call(this, 'concerned_indicators', {
           resourceClass: this.settingData.resourceClass,
           resourceId: this.settingData.resourceId,
@@ -196,9 +213,6 @@
             let label = ''
             if(metricsItem.alias != null && metricsItem.alias != '') { // 起了别名，就不带单位
               label = metricsItem.alias
-              // if(metricsItem && metricsItem.unit) {
-              //   label += '('+ metricsItem.unit +')'
-              // }
             } else {
               label = metricsItem.label
               if(metricsItem && metricsItem.unit && !metricsItem.unitConverter) { // 如果要进行单位转换，则单位不加在表头，而是拼在数值后面
@@ -209,6 +223,26 @@
             if(factorJson[this.settingData.indicator] && factorJson[this.settingData.indicator].includes(metricsItem.name)) {
               divisor = 1024
             }
+            let filters = null
+            let filterMethod = null
+            let filteredValue = null
+            if(metricsItem.filtrate) {
+              if(data.objectList != null && data.objectList.length > 0) {
+                let set = new Set()
+                data.objectList.forEach(ol => {
+                  set.add(ol[metricsItem.name])
+                })
+                filters = []
+                filterMethod = this.filterMethod
+                set.forEach(s => {
+                  filters.push({
+                    text: s,
+                    value: s
+                  })
+                })
+              }
+              filteredValue = this.changefilterContentType(metricsItem)
+            }
             return {
               name: metricsItem.name,
               // label: metricsItem && metricsItem.unit? metricsItem.label + '('+ metricsItem.unit +')': metricsItem.label,
@@ -218,20 +252,42 @@
               unit: metricsItem.unitConverter? metricsItem.unit: null,
               type: colInfo && colInfo.dataType === 'enum'? 'enum': 'String',
               enum: colInfo && colInfo.dict? colInfo.dict: '',
-              divisor: divisor
+              divisor: divisor,
+              filtrate: metricsItem.filtrate,
+              filters,
+              filterMethod,
+              filteredValue
             }
 
           })
           if(data.objectList != null && data.objectList.length > 0) {
             this.page = data.objectList
-            this.pageCopy = JSON.parse(JSON.stringify(this.page))
-            this.tableConfig.total = this.page.length
+            if(this.settingData.isPage) {
+              this.pagableCopy = JSON.parse(JSON.stringify(this.page))
+              const filteredColumns = this.tableConfig.columns.filter(c => c.filtrate && c.filteredValue.length > 0)
+              if(filteredColumns && filteredColumns.length > 0) {
+                let data = []
+                filteredColumns.forEach(filterCol => {
+                  const colData = this.page.filter(item => filterCol.filteredValue.includes(item[filterCol.name]))
+                  if(colData && colData.length > 0) {
+                    data.push(...colData)
+                  }
+                })
+                this.pagableCopy = JSON.parse(JSON.stringify(data))
+                this.tableConfig.total = this.pagableCopy.length
+              }
+            } else {
+              this.nopageCopy = JSON.parse(JSON.stringify(this.page))
+            }
+            this.showLoading = false // 有数据，则关闭loading
           } else {
             this.page = []
-            this.pageCopy = []
+            this.pagableCopy = []
+            this.nopageCopy = []
             this.tableConfig.total = 0
             this.tableConfig.sort = {}
           }
+          this.showTable = true
         } else {
           this.formData = this.settingData.metricsItemsPage.filter(m => this.settingData.indicatorItem.includes(m.name)).map(metricsItem => {
             let colInfo = columnInfos.find(ci => ci.name == metricsItem.name)
@@ -253,6 +309,7 @@
                   }
                 }
               }
+              this.showLoading = false // 有数据，则关闭loading
             } else {
               val = '--'
             }
@@ -278,6 +335,30 @@
           })
         }
       },
+      filterMethod(value, row, column) {
+        return value == row[column.property]
+      },
+      filterChange(filters) {
+        if(filters && Object.keys(filters).length > 0) {
+          const ks = Object.keys(filters)
+          let data = []
+          let hasfilterContext = false
+          for(let prop of ks) {
+            if(filters[prop] && filters[prop].length > 0) {
+              hasfilterContext = true
+              data = this.page.filter(item => filters[prop].includes(item[prop]))
+            }
+          }
+          if(hasfilterContext) {
+            this.pagableCopy = JSON.parse(JSON.stringify(data))
+          } else {
+            this.pagableCopy = JSON.parse(JSON.stringify(this.page))
+          }
+        } else {
+          this.pagableCopy = JSON.parse(JSON.stringify(this.page))
+        }
+        this.tableConfig.total = this.pagableCopy.length
+      },
       waitNotify() {
         this.receiveNotify = false
         let timer = setTimeout(() => {
@@ -287,17 +368,31 @@
           }
         }, 60000)
       },
-      sortChange(sort) {
+      pagableSortChange(sort) {
         if(!sort) {
           return
         }
         this.orderColName = sort.column
         this.orderRank = sort.order
-        this.orderPage(this.orderColName, this.orderRank)
+        this.orderPage(this.orderColName, this.orderRank, true)
       },
-      orderPage(orderColName, orderRank) {
-        if(this.pageCopy.length > 0) {
-          this.pageCopy.sort((a, b) => {
+      nopageSortChange(sort) {
+        if(!sort) {
+          return
+        }
+        this.orderColName = sort.column
+        this.orderRank = sort.order
+        this.orderPage(this.orderColName, this.orderRank, false)
+      },
+      orderPage(orderColName, orderRank, isPage) {
+        let pageData = null
+        if(isPage) {
+          pageData = this.pagableCopy
+        } else {
+          pageData = this.nopageCopy
+        }
+        if(pageData.length > 0) {
+          pageData.sort((a, b) => {
             if(orderRank === 'desc') {
               if(Number.isNaN(Number(b[orderColName]))) {
                 return (b[orderColName] + '').localeCompare(a[orderColName] + '')
@@ -331,6 +426,7 @@
       },
       triggerIndicatorCollect() {
         this.showLoading = true
+        this.showTable = false
         return widgetService.queryWidgetByName.call(this, 'concerned_indicators', {
           resourceClass: this.settingData.resourceClass,
           resourceId: this.settingData.resourceId,
@@ -357,6 +453,26 @@
         this.triggerIndicatorCollect().then(() => {
           this.waitNotify()
         })
+      },
+      changefilterContentType(metricsItem) {
+        if(metricsItem.filterContent && metricsItem.filterContent.length > 0) {
+          if(['integer', 'long', 'float', 'double', 'timetick'].includes(metricsItem.dataType) ) {
+            return metricsItem.filterContent.map(c => +c)
+          } else if(metricsItem.dataType === 'boolean') {
+            return metricsItem.filterContent.map(c => {
+              if(c === true || c === 'true') {
+                return true
+              } else if(c === false || c === 'false') {
+                return false
+              }
+              return c
+            })
+          } else {
+            return metricsItem.filterContent
+          }
+        } else {
+          return null
+        }
       }
     },
   }
