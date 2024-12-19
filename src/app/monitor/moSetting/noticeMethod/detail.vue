@@ -195,7 +195,7 @@
                                       v-if="form.body[optValue].alarmAudio != null && form.body[optValue].alarmAudio !== ''"
                                       :ref="'auditionAudio' + optValue"
                                       :loop="false"
-                                      :src="'/static/media/' + form.body[optValue].alarmAudio"
+                                      :src="'/static/media/alarm/' + form.body[optValue].alarmAudio"
                                       preload="auto"
                                     />
                                   </div>

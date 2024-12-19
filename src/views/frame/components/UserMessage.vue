@@ -100,18 +100,21 @@
       ref="codeAudio"
       :loop="false"
       src=""
+      muted
       preload="auto"
     ></audio>
     <audio
       ref="alarmAudio"
       :loop="false"
       src="/static/media/alarm-baritone.mp3"
+      muted
       preload="auto"
     ></audio>
     <audio
       ref="reportAudio"
       :loop="false"
       src="/static/media/ding.mp3"
+      muted
       preload="auto"
     ></audio>
     <hite-beeper
@@ -251,10 +254,9 @@ export default {
         const { voiceEnable, noticeType, alarmAudio } = voiceConfig;
 
         // 播放告警声音
-        if (this.$store.state.app.supportAutoplayAudio && voiceEnable) {
+        if ( voiceEnable) {
           if(alarmAudio != null && alarmAudio !== '') {
-            this.$refs.codeAudio.src = '/static/media/' + alarmAudio
-            this.$refs.codeAudio.load()
+            this.$refs.codeAudio.src = '/static/media/alarm/' + alarmAudio
             this.$nextTick(() => {
               this.$refs.codeAudio.play();
             })

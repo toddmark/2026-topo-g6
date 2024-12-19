@@ -5,7 +5,7 @@ import accountGroupService from "@/api/systemSetting/accountGroup/accountGroupSe
 import { splitString, tryParse } from "@/utils/index";
 import { getDefaultForm } from "./utils/index";
 import { receiverTypeOptions } from "./utils/constant";
-const mp3Files = require.context('/static/media/', false, /\.mp3$/i);
+const mp3Files = require.context('/static/media/alarm', false, /\.mp3$/i);
 
 const parseParam = (value) => {
   return value != null && value >= 0 ? parseInt(value) : null;
