@@ -110,7 +110,7 @@ export default {
             }},
             { name: "copy", label: "复制", icon: "&#xe6ea;", act: this.showCopyDialog },
             {name: "del", label: "删除", icon: "delete", permission: "monitor:alarmRule:del", act: this.delAlarmRule, validate:(row, index)=>{
-              return row.enable == false;
+              return row.enable == false && row.flag == "1";
             }}
           ]
         },
