@@ -43,9 +43,9 @@ export default {
         },
         columns: [
           { name: "name", label: "参数", width: 100 },
-          { name: "label", label: "参数名称", width: 100 },
-          { name: "config", label: "缺省值", width: 100 },
-          { name: "desc", label: "说明", width: 250 },
+          { name: "label", label: "参数名称", width: 100, search: false },
+          { name: "config", label: "缺省值", width: 100, search: false },
+          { name: "desc", label: "说明", width: 250, search: false },
         ],
         operation: {
           actions: [
