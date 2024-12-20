@@ -256,7 +256,7 @@ export default {
 
         config.visible = true;
         this.act = config;
-      } else if (name === "winrm") {
+      } else if (name === "winrm" || name==="ipmi") {
         const { username: userName, password, port } = row.parameters;
         config.params.userName = userName;
         config.params.password = password;
