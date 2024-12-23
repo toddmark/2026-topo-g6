@@ -87,12 +87,12 @@ export default {
           {ifTotal && (
             <span class="node-btns">
               <i
-                class="iconfont"
+                class="iconfont el-icon-setting"
                 style="font-size: 16px; color: #39adff"
                 on-click={(e) => this.toggleSubnetSum(e)}
                 title="IP汇总"
               >
-                &#xe6a6;
+
               </i>
             </span>
           )}
