@@ -13,7 +13,7 @@
       </div>
       <div slot="rightside" class="rightsideBody">
         <section class="right-flexible-wrapper">
-          <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="loadPage">
+          <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="loadPage" v-if="showTable">
             <template #headers>
               <hite-button @click="openAdd()">新增</hite-button>
               <hite-button @click="batchDel">删除</hite-button>
