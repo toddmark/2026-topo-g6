@@ -30,6 +30,7 @@
         >
 
         <scan-tip
+          v-if="node"
           :node="node"
           :ifOpenAutoScan="ifOpenAutoScan"
           @updateProgress="updateProgress"

@@ -86,3 +86,25 @@ export const changeNodeVisible = async ({ data }) => {
 
   return result;
 };
+
+export const getQueryPage = async ({ data }) => {
+  const result = { success: false, res: null, message: "" };
+
+  try {
+    const res = await ipManagementService.queryPage(data);
+
+    if (res.status === 200) {
+      result.success = true;
+    }
+
+    result.res = res;
+    result.message = res.message;
+    result.success = true;
+    result.list = res.data.rows;
+    result.total = res.data.total;
+  } catch (err) {
+    result.message = err;
+  }
+
+  return result;
+};

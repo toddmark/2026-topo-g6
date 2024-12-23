@@ -119,6 +119,7 @@
         </div>
       </div>
     </div>
+    <SessionSum ref="sessionSumDialog" />
     <hite-beeper type="websocket" topics="session_change" @beep="init"></hite-beeper>
   </div>
 </template>
