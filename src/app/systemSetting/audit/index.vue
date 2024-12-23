@@ -9,7 +9,7 @@
           @load="loadPage"
         >
           <template #headers>
-            <hite-button @click="sessionSum">会话</hite-button>
+            <hite-button @click="sessionSum">会话统计</hite-button>
           </template>
         </hite-main-table>
       </div>
