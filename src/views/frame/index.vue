@@ -8,14 +8,16 @@
           </div>
           <div class="system-name">{{ systemName }}</div>
         </div>
-        <div class="header_menu">
-          <div
-            :class="[{ isActive: item.name === currentTopNav }, 'top-nav']"
-            v-for="(item, index) in categories"
-            @click="setLeftMenu(item, index)"
-            :key="index"
-          >
-            <span>{{ item.title }}</span>
+        <div class="header_menu" ref="headerMenu">
+          <div class="top-nav-wrapper">
+            <div
+              :class="[{ isActive: item.name === currentTopNav }, 'top-nav']"
+              v-for="(item, index) in categories"
+              @click="setLeftMenu(item, index)"
+              :key="index"
+            >
+              <span>{{ item.title }}</span>
+            </div>
           </div>
         </div>
       </div>
@@ -275,14 +277,18 @@
   }
 
   .header_menu {
-    height: 48px;
-    display: flex;
     flex: 1;
     overflow-y: hidden;
     overflow-x: auto;
+    user-select: none;
     &::-webkit-scrollbar {
-      width: 0;
-      height: 0;
+      display: none;
+    }
+    .top-nav-wrapper {
+      display: flex;
+      flex-wrap: nowrap;
+      height: 48px;
+      width: fit-content;
     }
     // margin-left: 15px;
     // justify-content: space-between;
