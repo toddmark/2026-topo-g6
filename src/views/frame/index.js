@@ -167,6 +167,7 @@ export default {
     // !test end
 
     this.checkIfAudioOpen();
+    this.addScrollListener();
   },
   methods: {
     initLeftMenu() {
@@ -551,6 +552,23 @@ export default {
         this.systemLogoWidth = w / h * 39
       };
       image.src = 'ops/api/v1/icon/download/' + systemLogo;
+    },
+    addScrollListener() {
+      const container = this.$refs.headerMenu;
+      if(container) {
+        container.addEventListener("wheel", (event) => {
+          if (event.deltaY !== 0) {
+            container.scrollLeft += event.deltaY;
+            event.preventDefault(); // Prevent the default vertical scroll
+          }
+        });
+      }
+    },
+    removeScrollListener() {
+      const container = this.$refs.headerMenu;
+      if(container) {
+        container.removeEventListener("wheel")
+      }
     }
   },
   beforeCreate() {
@@ -560,4 +578,7 @@ export default {
       this.$store.state.menus.childrenMenus[res.name] = res;
     });
   },
+  beforeDestroy() {
+    this.removeScrollListener()
+  }
 };

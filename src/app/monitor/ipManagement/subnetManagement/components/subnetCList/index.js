@@ -19,7 +19,9 @@ import {
   exportResource,
   queryUpLinkTopology,
 } from "./utils/request";
+
 import { getLayoutMap } from "./utils/constant";
+import { getQueryPage } from "../../utils/request";
 
 export default {
   name: "SubnetCList",
@@ -55,19 +57,30 @@ export default {
   },
   computed: {
     subnet() {
-      return this.node.subnet;
+      return this.node?.subnet;
     },
   },
   methods: {
     async loadPage(config) {
       config = JSON.parse(JSON.stringify(config));
       config.subnet = this.subnet;
-      this.currentSearchModel = JSON.parse(JSON.stringify(config));
+      if (this.subnet) {
+        // 节点网段
+        this.currentSearchModel = JSON.parse(JSON.stringify(config));
 
-      const { list, total } = await queryList(config);
+        const { list, total } = await queryList(config);
 
-      this.page = list;
-      this.tableConfig.total = total;
+        this.page = list;
+        this.tableConfig.total = total;
+      } else {
+        const { list, total } = await getQueryPage({data: config});
+        console.log("🚀 ~ loadPage ~ list:", list)
+
+        this.page = list;
+        this.tableConfig.total = total;
+        // 全网段
+
+      }
     },
     getStatusCls(data) {
       let cls = "";
@@ -217,7 +230,7 @@ export default {
           // this.moveIn([row.ip]);
           this.moveIn([row]);
         })
-        .catch(() => {});
+        .catch(() => { });
     },
     handleHistoryIconClick(row) {
       const { id, ip } = row;

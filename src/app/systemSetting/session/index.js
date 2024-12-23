@@ -14,10 +14,10 @@ export default {
         selectable: (row) => {
           return this.$store.getters.userInfo.id !== row.id;
         },
-        columns: [{ name: "sessionId", label: "会话ID", width:300},
-        { name: "name", label: "账户", width:200},
-        { name: "ip", label: "登录IP", width:200},
-        { name: "loginTime", label: "登录时间", type: Date, width:200},
+        columns: [{ name: "sessionId", label: "会话ID", width: 300 },
+        { name: "name", label: "账户", width: 200 },
+        { name: "ip", label: "登录IP", width: 200 },
+        { name: "loginTime", label: "登录时间", type: Date, width: 200 },
         {
           name: "loginDuration",
           label: "登录时长",
@@ -34,8 +34,13 @@ export default {
           width: 200,
         }],
         operation: {
-          actions: [],
-          width: 100
+          // actions: [{
+          //   name: "session-sum",
+          //   label: "会话统计",
+          //   icon: "&#xe60e;",
+          //   act: this.sessionSum,
+          // }],
+          // width: 100
         },
         sort: { column: 'loginTime', order: 'desc' },
       },
@@ -145,7 +150,7 @@ export default {
         return []
       if (arr.comparison.toUpperCase() == "EQ") {
         for (let o of this.page) {
-          if(arr.column === 'loginTime') {
+          if (arr.column === 'loginTime') {
             //不等于的存进去
             if (moment(o[arr.column]).format("YYYY-MM-DD HH:mm:ss") != arr.params)
               res.push(o.sessionId)
@@ -158,7 +163,7 @@ export default {
       }
       else if (arr.comparison.toUpperCase() == "NE") {
         for (let o of this.page) {
-          if(arr.column === 'loginTime') {
+          if (arr.column === 'loginTime') {
             if (moment(o[arr.column]).format("YYYY-MM-DD HH:mm:ss") == arr.params)
               res.push(o.sessionId)
           } else {
@@ -319,14 +324,14 @@ export default {
       //介于和在列表中的paramsFR等暂时不清空
       this.search.filters[index].params = ""
       // this.search.filters[index].comparison = ""
-      if(this.search.columns && this.search.columns.length > 0) {
-        for(let col of this.search.columns){
-          if(col.value == val) {
+      if (this.search.columns && this.search.columns.length > 0) {
+        for (let col of this.search.columns) {
+          if (col.value == val) {
             this.search.filters[index].isBoolean = false
             this.search.filters[index].meta = false
-            if(col.isBoolean) {
+            if (col.isBoolean) {
               this.search.filters[index].isBoolean = true
-            } else if(col.meta) {
+            } else if (col.meta) {
               this.search.filters[index].meta = true
             }
             filter.type = col.type;
@@ -337,9 +342,12 @@ export default {
       }
 
     },
+
     changeCom(index) {
       this.search.filters[index].params = ""
     },
+
+
   },
   watch: {
     "search.mode": {
@@ -360,6 +368,7 @@ export default {
           (item) => item.name === "delete"
         );
         const hasDeleteBtn = findDeleteIndex > -1;
+
         // 如果是系统管理员
         if (val) {
           // 如果没有强退按钮，那么添加强退按钮

@@ -618,6 +618,19 @@
                   ></hite-input>
                 </hite-form-item>
               </hite-col>
+              <hite-col :span="24" :gutter="20">
+                <hite-form-item
+                  label="链路识别"
+                  key="discoverLink"
+                >
+                  <hite-checkbox
+                    class="link-switch"
+                    v-model="form.discoverLink"
+                    :trueLabel="1"
+                    :falseLabel="0"
+                  />
+                </hite-form-item>
+              </hite-col>
             </hite-row>
           </main>
         </hite-collapse-item>
@@ -732,6 +745,7 @@ export default {
         resourceType: "",
         manageIP: "",
         MACaddress: "",
+        discoverLink: 0,
       },
       visible: false,
       set: set,
@@ -808,6 +822,7 @@ export default {
         mode: "res_comp",
         importMode: "auto",
         samplingAppId: this.form.collectorId,
+        discoverLink: this.form.discoverLink,
       };
 
       this.closeDialog();

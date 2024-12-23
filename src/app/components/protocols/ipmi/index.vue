@@ -31,7 +31,7 @@
                 />
               </hite-form-item>
             </hite-col>
-            <hite-col :span="12">
+            <!-- <hite-col :span="12">
               <hite-form-item label="端口" prop="port" key="port">
                 <el-input-number
                   v-model="config.params.port"
@@ -42,7 +42,7 @@
                   style="width: 100%"
                 />
               </hite-form-item>
-            </hite-col>
+            </hite-col> -->
             <hite-col :span="12">
               <hite-form-item label="用户名" prop="userName" key="userName">
                 <hite-input
