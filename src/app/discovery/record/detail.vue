@@ -147,7 +147,7 @@
                               circle
                               @click="exportExecuteLog"
                             >
-                              <i class="iconfont">&#xe67f;</i>
+                              <i class="iconfont">&#xe6ed;</i>
                             </el-button>
                           </div>
                         </template>
