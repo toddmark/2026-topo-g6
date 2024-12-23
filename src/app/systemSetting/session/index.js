@@ -3,13 +3,9 @@ import moment from 'moment';
 import { mapGetters } from 'vuex'
 
 import { getArray } from "@/utils/index";
-import SessionSum from './sessionSum.vue';
 
 export default {
   name: 'session',
-  components: {
-    SessionSum,
-  },
   data() {
     return {
       multipleSelection: [],
@@ -38,13 +34,13 @@ export default {
           width: 200,
         }],
         operation: {
-          actions: [{
-            name: "session-sum",
-            label: "会话统计",
-            icon: "&#xe60e;",
-            act: this.sessionSum,
-          }],
-          width: 100
+          // actions: [{
+          //   name: "session-sum",
+          //   label: "会话统计",
+          //   icon: "&#xe60e;",
+          //   act: this.sessionSum,
+          // }],
+          // width: 100
         },
         sort: { column: 'loginTime', order: 'desc' },
       },
@@ -351,9 +347,6 @@ export default {
       this.search.filters[index].params = ""
     },
 
-    sessionSum() {
-      this.$refs.sessionSumDialog.showDialog();
-    }
 
   },
   watch: {
