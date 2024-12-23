@@ -51,7 +51,7 @@ export const getTestConfig = ({ protocol, form }) => {
     config.params.port = port;
 
     config.visible = true;
-  } else if (name === "wmic") {
+  } else if (name === "wmic" || name ==='ipmi') {
     const { username: userName, password } = form.parameters;
     config.params.userName = userName;
     config.params.password = password;

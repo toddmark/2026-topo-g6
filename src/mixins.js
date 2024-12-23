@@ -5,6 +5,8 @@ import {
   getBackPageParams,
 } from "@/utils/fromRoute";
 import { getNumber } from "@/utils/index";
+import { preorderTraversal } from "@/utils/tree";
+import store from "@/store/index.js";
 
 // 全局混入，关闭tab时清除组件缓存
 Vue.mixin({
@@ -86,6 +88,9 @@ Vue.mixin({
     $$bigScreen() {
       let height = window.innerHeight;
       return height > 850;
+    },
+    $$organizationTree() {
+      return store.getters.organizationTree
     }
   },
   methods: {
@@ -467,6 +472,24 @@ Vue.mixin({
         }
       }
     },
+    // 根据组织名称匹配组织id
+    $getOrgIdByOrgName(orgName) {
+      let id = null
+      preorderTraversal({
+        root: this.$$organizationTree,
+        cb: ({ node, parentList }) => {
+          const namePath = [...parentList, node].map((item) => item.name).join("/")
+          const finded = namePath === orgName;
+
+          if (finded) {
+            id = node.id
+          }
+
+          return finded;
+        },
+      });
+      return id
+    }
   },
   beforeDestroy() {
     if (this.unwatchList && this.unwatchList.length > 0) {

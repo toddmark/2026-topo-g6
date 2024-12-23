@@ -15,6 +15,9 @@ export const batchUpdate = async ({ data, metaClass }) => {
         instanceName,
         bizBusiness,
         hostIp,
+        bizDepartment,
+        bizUser,
+        description,
       } = item;
       const newItem = {
         metaClass,
@@ -26,6 +29,9 @@ export const batchUpdate = async ({ data, metaClass }) => {
         instanceName,
         bizBusiness,
         hostIp,
+        bizDepartment,
+        bizUser,
+        description,
       };
       ipList.push(newItem);
     }

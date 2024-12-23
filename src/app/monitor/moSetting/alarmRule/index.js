@@ -110,7 +110,7 @@ export default {
             }},
             { name: "copy", label: "复制", icon: "&#xe6ea;", act: this.showCopyDialog },
             {name: "del", label: "删除", icon: "delete", permission: "monitor:alarmRule:del", act: this.delAlarmRule, validate:(row, index)=>{
-              return row.enable == false;
+              return row.enable == false && row.flag == "1";
             }}
           ]
         },
@@ -316,8 +316,6 @@ export default {
             toClass: this.copyForm.resourceClass
           }).then(res => {
             if(res.status === 200) {
-              this.copyLoading = false
-              this.closeCopyDialog()
               this.$message({
                 message: "复制成功",
                 type: 'success'
@@ -325,6 +323,9 @@ export default {
             } else {
               this.$errorTip('复制失败:' + res.message);
             }
+          }).finally(() => {
+            this.copyLoading = false
+            this.closeCopyDialog()
           })
         } else {
           return false

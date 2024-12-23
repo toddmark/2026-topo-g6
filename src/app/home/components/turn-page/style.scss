@@ -87,7 +87,7 @@
           z-index: 0;
           .digit_wrap {
             display: block;
-            margin-top: -79%;
+            margin-top: -82%;
           }
           &:before {
             content: "";
@@ -97,6 +97,11 @@
             left: 0;
             top: 0;
           }
+        }
+        &.shadow_top, &.shadow_bottom {
+          opacity: 0;
+          transition: opacity 0.3s ease-in;
+          -webkit-transition: opacity 0.3s ease-in;
         }
       }
   
@@ -124,14 +129,6 @@
       &.active {
         .digit_top {
           z-index: 1;
-        }
-        &.shadow_top {
-          opacity: 0;
-          transition: opacity 0.3s ease-in;
-        }
-        &.shadow_bottom {
-          opacity: 0;
-          transition: opacity 0.3s ease-in;
         }
         .digit_bottom {
           z-index: 2;

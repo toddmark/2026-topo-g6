@@ -14,6 +14,7 @@ import jedisTool from "../jedis/index.vue";
 import jmxTool from "../jmx/index.vue";
 import mqttTool from "../mqtt/index.vue";
 import jdbcTool from "../jdbc/index.vue";
+import ipmiTool from "../ipmi/index.vue";
 
 export default {
   name: "ToolsDialog",
@@ -34,6 +35,7 @@ export default {
     jmxTool,
     mqttTool,
     jdbcTool,
+    ipmiTool,
   },
   props: {
     config: {

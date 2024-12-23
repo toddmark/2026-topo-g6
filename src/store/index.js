@@ -24,8 +24,11 @@ const store = new Vuex.Store({
   },
   mutations:{
   }
-  
+
 
 })
+
+// 绑到 window下面方便 es5
+window.vueStore = store;
 
 export default store

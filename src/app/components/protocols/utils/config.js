@@ -277,6 +277,30 @@ export const getWmicConfig = () => {
   };
 };
 
+export const getIpmiConfig = () => {
+  return {
+    tool: {
+      name: "ipmi",
+      type: "ipmi",
+      label: "Ipmi连接",
+    },
+    params: {
+      ipAddress: "",
+      userName: "",
+      password: "",
+      // ipAddress: "192.168.7.26",
+      // userName: "root",
+      // password: "Centos76",
+      samplingId: null,
+    },
+    props: {
+      metaClass: void 0,
+      autoFetchCredential: false,
+      defaultResourceId: void 0,
+    },
+  };
+};
+
 export const getMongoDBConfig = () => {
   return {
     tool: {
@@ -449,6 +473,7 @@ export const getConfigMap = () => {
     jmx: getJmxConfig(),
     mqtt: getMqttConfig(),
     jdbc: getJdbcConfig(),
+    ipmi: getIpmiConfig(),
   };
 
   return configMap;

@@ -35,11 +35,23 @@ export const getImportDialogConfig = () => {
         { name: "instanceName", label: "实例名", width: 100 },
         { name: "serviceName", label: "服务名称", width: 100 },
         {
+          name: "bizDepartment",
+          label: "使用部门",
+          type: "organization",
+          width: 140,
+        },
+        {
+          name: "bizUser",
+          label: "使用人",
+          width: 100,
+        },
+        {
           name: "bizBusiness",
           label: "业务分类",
           width: 100,
         },
         { name: "hostIp", label: "承载主机IP", width: 100 },
+        { name: "description", label: "描述", width: 100 },
       ],
     },
     list: [],
@@ -86,6 +98,28 @@ export const label2KeyForImport = {
   },
   ["承载主机IP"]: {
     key: "hostIp",
+  },
+  ["使用部门"]: {
+    key: "bizDepartment",
+    getValue: (params = {}) => {
+      let value = "";
+      const { originalValue } = params;
+      if (!originalValue) return value;
+
+      let vueIns = new Vue();
+      const orgName = vueIns.$getOrgIdByOrgName(originalValue);
+
+      value = orgName == null ? "" : orgName;
+
+      vueIns = null;
+      return value;
+    },
+  },
+  ["使用人"]: {
+    key: "bizUser",
+  },
+  ["描述"]: {
+    key: "description",
   },
 };
 

@@ -1,3 +1,4 @@
+
 export const protocol2Name = {
   snmp: "snmp_conn",
   ssh: "ssh",
@@ -12,6 +13,7 @@ export const protocol2Name = {
   jmx: "jmx",
   mqtt: "mqtt",
   jdbc: "jdbc",
+  ipmi: "ipmi",
 };
 
 export const couldTestProtocols = Object.keys(protocol2Name);
