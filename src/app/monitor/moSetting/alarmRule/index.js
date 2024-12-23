@@ -316,8 +316,6 @@ export default {
             toClass: this.copyForm.resourceClass
           }).then(res => {
             if(res.status === 200) {
-              this.copyLoading = false
-              this.closeCopyDialog()
               this.$message({
                 message: "复制成功",
                 type: 'success'
@@ -325,6 +323,9 @@ export default {
             } else {
               this.$errorTip('复制失败:' + res.message);
             }
+          }).finally(() => {
+            this.copyLoading = false
+            this.closeCopyDialog()
           })
         } else {
           return false
