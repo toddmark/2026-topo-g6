@@ -8,10 +8,10 @@
     @close="closeDialog"
   >
     <div class="session-sum-content">
-      <hite-form class="session-sum-form" ref="form" label-width="100px">
+      <hite-form class="session-sum-form" ref="form" label-width="40px">
         <hite-row :span="24" :gutter="20">
-          <hite-col :span="18">
-            <hite-form-item label="时间选择" key="timepicker">
+          <hite-col :span="12">
+            <hite-form-item label="时间" key="timepicker">
               <el-date-picker
                 v-model="form.timeRange"
                 @change="timeRangeChange"
@@ -31,42 +31,42 @@
           </hite-col>
           <hite-col :span="24">
             <hite-collapse>
-              <hite-collapse-item title="用户登录总时长(周期内)" name="1">
+              <hite-collapse-item title="用户登录总时长" name="1">
                 <hite-static-table
                   :config="loginTimeCountTableConfig"
                   :value="loginTimeCountTable"
                 >
                 </hite-static-table>
               </hite-collapse-item>
-              <hite-collapse-item title="用户登录总次数(周期内)" name="2">
+              <hite-collapse-item title="用户登录总次数" name="2">
                 <hite-static-table
                   :config="loginTimesTableConfig"
                   :value="loginTimesTable"
                 >
                 </hite-static-table>
               </hite-collapse-item>
-              <hite-collapse-item title="登录时长Top 5" name="2">
+              <hite-collapse-item title="登录时长Top 5" name="3">
                 <hite-static-table
                   :config="loginTimeCountTableConfig"
                   :value="loginTimeCountTableTop5"
                 >
                 </hite-static-table>
               </hite-collapse-item>
-              <hite-collapse-item title="登录次数Top 5" name="3">
+              <hite-collapse-item title="登录次数Top 5" name="4">
                 <hite-static-table
                   :config="loginTimesTableConfig"
                   :value="loginTimesTableTop5"
                 >
                 </hite-static-table>
               </hite-collapse-item>
-              <hite-collapse-item title="操作Top 10" name="4">
+              <hite-collapse-item title="操作Top 10" name="5">
                 <hite-static-table
                   :config="operateTableConfig"
                   :value="operateTable"
                 >
                 </hite-static-table>
               </hite-collapse-item>
-              <hite-collapse-item title="登录IP" name="5">
+              <hite-collapse-item title="登录IP" name="6">
                 <hite-static-table
                   :config="loginIpSummaryTableConfig"
                   :value="loginIpSummaryTable"
@@ -136,35 +136,61 @@ export default {
   },
   computed: {
     loginTimesTableTop5() {
-      return this.loginTimesTable.splice(0, 5);
+      return JSON.parse(JSON.stringify(this.loginTimesTable)).splice(0, 5);
     },
     loginTimeCountTableTop5() {
-      return this.loginTimeCountTable.splice(0, 5);
+      return JSON.parse(JSON.stringify(this.loginTimeCountTable)).splice(0, 5);
     },
   },
   mounted() {},
   methods: {
     convertSeconds(seconds) {
-      var hours = Math.floor(seconds / 3600);
+      seconds = Math.round(seconds / 1000);
+      var days = Math.floor(seconds / 86400);
+      var hours = Math.floor((seconds % 86400) / 3600);
       var minutes = Math.floor((seconds % 3600) / 60);
       var remainingSeconds = seconds % 60;
-      return hours + "小时 " + minutes + "分钟 " + remainingSeconds + "秒";
+      return (
+        days +
+        "天" +
+        hours +
+        "小时 " +
+        minutes +
+        "分钟 " +
+        remainingSeconds +
+        "秒"
+      );
+    },
+
+    clearTable() {
+      this.loginTimesTable = [];
+      this.loginTimeCountTable = [];
+      this.operateTable = [];
+      this.loginIpSummaryTable = [];
     },
 
     closeDialog() {
       this.visible = false;
-      this.loginTimesTable = [];
-      this.loginTimeCountTable = [];
+      this.clearTable();
     },
 
     getSessionSum() {
+      this.clearTable();
+
       auditService
-        // .sessionReport(moment(this.form.timeRange[0]).valueOf(), moment(this.form.timeRange[1]).valueOf())
-        .sessionReport(1734572001000, 1734658401000)
+        .sessionReport(
+          moment(this.form.timeRange[0]).valueOf(),
+          moment(this.form.timeRange[1]).valueOf()
+        )
         .then((res) => {
           if (res.status === 200) {
             if (res.data) {
-              const { loginTimeCount, loginTimes, operationTopN, loginIpSummary } = res.data;
+              const {
+                loginTimeCount,
+                loginTimes,
+                operationTopN,
+                loginIpSummary,
+              } = res.data;
               if (loginTimeCount) {
                 for (let key in loginTimeCount) {
                   this.loginTimeCountTable.push({
@@ -174,6 +200,10 @@ export default {
                   });
                 }
                 this.loginTimeCountTable.sort((a, b) => b.time - a.time);
+                console.log(
+                  "🚀 ~ .then ~ this.loginTimeCountTable:",
+                  this.loginTimeCountTable
+                );
               }
 
               if (loginTimes) {
@@ -195,12 +225,11 @@ export default {
                 }
               }
 
-              if(loginIpSummary) {
-
+              if (loginIpSummary) {
                 for (let key in loginIpSummary) {
                   this.loginIpSummaryTable.push({
                     loginIP: key,
-                    loginCount: loginIpSummary[key].join(','),
+                    loginCount: loginIpSummary[key].join(","),
                   });
                 }
               }
@@ -211,7 +240,6 @@ export default {
 
     showDialog() {
       this.visible = true;
-      this.getSessionSum();
     },
 
     timeRangeChange(val) {
@@ -233,6 +261,10 @@ export default {
 
 <style lang="scss" scoped>
 .session-sum {
+  &-content {
+    height: 600px;
+    overflow-y: scroll;
+  }
   &-form {
     padding: 10px;
   }
