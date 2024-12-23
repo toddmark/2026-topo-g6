@@ -15,7 +15,7 @@
         :resourceIds="resourceIds"
         @getTopo="getTopo"
       />
-      <el-drawer
+      <hite-dialog
         v-if="isTopoMode()"
         title="链路列表"
         :visible.sync="drawer.visible"
@@ -29,7 +29,7 @@
             @getTopo="getTopo"
           />
         </div>
-      </el-drawer>
+      </hite-dialog>
       <TopoBox
         v-if="!loading && isTopoMode()"
         ref="topoBox"
