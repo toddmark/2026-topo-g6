@@ -69,7 +69,8 @@ export default {
       rules: {
         name: [{ required: true, message: "不能为空", trigger: "blur" }],
         value: [{ required: true, message: "不能为空", trigger: "blur" }],
-      }
+      },
+      showTable: true
     };
   },
   created() {
@@ -87,9 +88,14 @@ export default {
         this.$refs.tree.setCurrentKey(this.nodeName)
         return
       }
-
+      this.showTable = false
       this.nodeName = data.name
-      this.$refs.table.reloadData()
+      this.$nextTick(() => {
+        this.showTable = true
+        this.$nextTick(() => {
+          this.$refs.table.reloadData()
+        })
+      })
     },
     loadPage(config) {
       config.type = this.nodeName
