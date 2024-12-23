@@ -8,10 +8,10 @@
     @close="closeDialog"
   >
     <div class="session-sum-content">
-      <hite-form class="session-sum-form" ref="form" label-width="100px">
+      <hite-form class="session-sum-form" ref="form" label-width="40px">
         <hite-row :span="24" :gutter="20">
-          <hite-col :span="18">
-            <hite-form-item label="时间选择" key="timepicker">
+          <hite-col :span="12">
+            <hite-form-item label="时间" key="timepicker">
               <el-date-picker
                 v-model="form.timeRange"
                 @change="timeRangeChange"
@@ -151,16 +151,23 @@ export default {
       return hours + "小时 " + minutes + "分钟 " + remainingSeconds + "秒";
     },
 
-    closeDialog() {
-      this.visible = false;
+    clearTable() {
       this.loginTimesTable = [];
       this.loginTimeCountTable = [];
+      this.operateTable = [];
+      this.loginIpSummaryTable = [];
+    },
+
+    closeDialog() {
+      this.visible = false;
+      this.clearTable();
     },
 
     getSessionSum() {
+      this.clearTable();
+
       auditService
-        // .sessionReport(moment(this.form.timeRange[0]).valueOf(), moment(this.form.timeRange[1]).valueOf())
-        .sessionReport(1734572001000, 1734658401000)
+        .sessionReport(moment(this.form.timeRange[0]).valueOf(), moment(this.form.timeRange[1]).valueOf())
         .then((res) => {
           if (res.status === 200) {
             if (res.data) {
@@ -211,7 +218,6 @@ export default {
 
     showDialog() {
       this.visible = true;
-      this.getSessionSum();
     },
 
     timeRangeChange(val) {
