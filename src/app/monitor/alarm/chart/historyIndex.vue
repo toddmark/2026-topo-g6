@@ -394,7 +394,7 @@ export default {
                 if(targetUnit) {
                   return this.__tFormatTargetUnit({value, unit: this.chartData.unit, targetUnit, indicatorName: this.chartData.indicatorName, itemName: this.chartData.indicatorItemName})
                 } else {
-                  return this.__indicatoItemFormatUnit({value: value, unit: this.chartData.unit, indicatorName: this.chartData.indicatorName, itemName: this.chartData.indicatorItemName})
+                  return this.__indicatoItemFormatUnit({value: value, unit: this.chartData.unit, indicatorName: this.chartData.indicatorName, itemName: this.chartData.indicatorItemName, fixed: 3})
                 }
               }
             }
@@ -466,7 +466,7 @@ export default {
             },
             data: lineData,
           })
-          
+
           this.options.legend.data = legendData
           this.options.xAxis.min = this.form.beginTime
           this.options.xAxis.max = this.form.endTime
