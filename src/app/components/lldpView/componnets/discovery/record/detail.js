@@ -5,6 +5,9 @@ import { filterTree } from "@/utils/tree";
 import { getArray, getObject, getNumber } from "@/utils";
 import planInfo from "@/app/components/lldpView/componnets/discovery/record/plan.vue";
 import { debounce } from "lodash";
+import {
+  getTableColumns
+} from "./utils/config.js";
 
 export default {
   props: {
@@ -48,12 +51,7 @@ export default {
       tableLoaded:false,
       tableConfig: {
         tableHeight: 207,
-        columns: [
-        { name: "metaClass", label: "资源类型", width: 150, type:"meta", widthFixed: true},
-        { name: "label", label: "名称"},
-        { name: "ip", label: "IP地址", width: 150, type:"IP", widthFixed: true},
-        { name: "name", label: "标识"},
-        { name: "type", label: "状态", type: "enum", enum:"discovery_result_type", width: 100, widthFixed: true }],
+        columns: getTableColumns(),
         sort: { column: 'updatedTime', order: 'desc' },
       },
       page: [],
@@ -262,6 +260,7 @@ export default {
   watch: {
     current(val) {
       this.tableLoaded = false;
+      this.tableConfig.columns = getTableColumns(val?.metaClass)
       this.$nextTick(() => {
         let data = this.$refs.tree.getCurrentNode();
         let node = this.$refs.tree.getNode(data);

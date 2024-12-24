@@ -12,6 +12,7 @@ import {
   getMonacoEditorConfig,
   BASIC_NAME,
   DISCOVER_NAME,
+  getTableColumns
 } from "./utils/config.js";
 import ImportedLog from "@/app/components/resource/imported/log/index.vue";
 
@@ -51,13 +52,7 @@ export default {
       formName:"",
       tableLoaded:false,
       tableConfig: {
-        columns: [
-        { name: "metaClass", label: "资源类型", width: 150, type:"meta", widthFixed: true},
-        { name: "label", label: "名称", type: "template" },
-        { name: "ip", label: "IP地址", width: 150, type:"template", widthFixed: true},
-        { name: "data.mac", label: "MAC地址", width: 140, widthFixed: true, sortable: false, search: false,},
-        { name: "name", label: "标识"},
-        { name: "type", label: "状态", type: "enum", enum:"discovery_result_type", width: 100, widthFixed: true }],
+        columns: getTableColumns(),
         operation: { actions: [{ name: "import", label: "入库", icon: "&#xe65c;", act: this.importResult }]},
         sort: { column: 'updatedTime', order: 'desc' },
       },
@@ -388,6 +383,7 @@ export default {
   watch: {
     current(val) {
       this.tableLoaded = false;
+      this.tableConfig.columns = getTableColumns(val?.metaClass)
       this.$nextTick(() => {
         let data = this.$refs.tree.getCurrentNode();
         let node = this.$refs.tree.getNode(data);
