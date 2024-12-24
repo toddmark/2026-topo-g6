@@ -33,6 +33,8 @@
             :highlight-current="true"
             :expand-on-click-node="false"
             :draggable="edite"
+            :allow-drag="allowDrag"
+            :allow-drop="allowDrop"
             node-key="id"
             default-expand-all
             :filter-node-method="(value, data, node) => this.$filterNode(value, data, node, defaultProps.label)"

@@ -471,5 +471,19 @@ export default {
         this.dialogPersonVisible = false
         // this.$refs.table.setCurrentRow()
       },
+      allowDrag(dropNode) {
+        // 根目录不允许拖拽
+        if(dropNode.data &&  dropNode.data.parentId == null) {
+          return false
+        }
+        return true
+      },
+      allowDrop(draggingNode, dropNode, type) {
+        // 非根节点不能拖拽到根节点位置
+        if((dropNode.data &&  dropNode.data.parentId == null) && (draggingNode.data && draggingNode.data.parentId != null)) {
+          return false
+        }
+        return true
+      }
     },
   };
