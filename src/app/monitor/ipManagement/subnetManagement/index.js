@@ -84,18 +84,6 @@ export default {
           <div class="label-icon" title={data.subnet}>
             {data.subnet}
           </div>
-          {ifTotal && (
-            <span class="node-btns">
-              <i
-                class="iconfont el-icon-setting"
-                style="font-size: 16px; color: #39adff"
-                on-click={(e) => this.toggleSubnetSum(e)}
-                title="IP汇总"
-              >
-
-              </i>
-            </span>
-          )}
 
           {this.hiddenSwitchVal === ALL && !ifTotal && (
             <span class="node-btns">
@@ -155,9 +143,8 @@ export default {
       }
     },
 
-    toggleSubnetSum(e) {
-      e.stopPropagation();
-      e.preventDefault();
+    toggleSubnetSum() {
+      this.setCurrentNode(this.tree[0])
       this.showSubnetSum = true;
     },
 

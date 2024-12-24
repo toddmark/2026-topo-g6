@@ -46,6 +46,16 @@
             ref="tree"
           >
           </hite-tree>
+
+          <span class="right-concer-ip-total">
+            <i
+              class="iconfont el-icon-setting"
+              style="font-size: 20px; color: #39adff"
+              @click="toggleSubnetSum"
+              title="IP汇总"
+            >
+            </i>
+          </span>
         </div>
       </div>
       <div v-if="selectedData" slot="rightside" style="height: 100%">
@@ -87,6 +97,14 @@
   margin-top: 11px;
   flex: 1;
   overflow: auto;
+  position: relative;
+  .right-concer-ip-total {
+    position: absolute;
+    cursor: pointer;
+    z-index: 1;
+    right: 6px;
+    top: 6px;
+  }
 }
 
 ::v-deep {

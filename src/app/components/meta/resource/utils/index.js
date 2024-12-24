@@ -178,7 +178,7 @@ export const checkMenuOnExpand = (args = {}) => {
   const dom = cascRef.$el;
   const getCheckedNodes = cascRef.getCheckedNodes();
   // checkedValue: 选中值
-  const checkedValue = getCheckedNodes.map((item) => item.value);
+  const checkedValue = getCheckedNodes.map((item) => item?.value);
   // 当前展开的节点值
   const currentValue = node.at(-1);
   // 当前展开的节点层级
