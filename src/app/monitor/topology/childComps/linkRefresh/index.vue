@@ -8,7 +8,7 @@
     :loading="true"
     class="link-refresh-dialog"
   >
-    <div class="dialog-wrapper" v-loading="loading">
+    <div class="dialog-wrapper link-refresh-content" v-loading="loading">
       <LinkRefreshTableVue
         v-if="!isTopoMode()"
         :list="linkTable"
@@ -38,6 +38,7 @@
         :layoutMap="topo.layoutMap"
         @afterFirstLayout="afterFirstLayout"
       />
+      <err-notice ref="errNotice"></err-notice>
     </div>
     <div slot="footer" class="dialog-footer">
       <hite-button type="default" @click="closeDialog">取消</hite-button>
@@ -50,6 +51,7 @@
 </template>
 
 <script>
+import errNotice from "@/app/home/components/err-notice/index.vue";
 import TopoBox from "@/app/components/topoBox/index.vue";
 import { queryTopoPeek } from "@/app/monitor/ipManagement/subnetManagement/components/subnetCList/utils/request";
 import { getLayoutMap } from "../../mainTopo/utils/config";
@@ -110,6 +112,7 @@ export default {
   components: {
     TopoBox,
     LinkRefreshTableVue,
+    errNotice,
   },
 
   data() {
@@ -167,35 +170,37 @@ export default {
         };
         const nodeListIds = data.nodeList.map((item) => item.id);
         const linkListIds = data.linkList.map((item) => item.id);
-        Object.keys(res.data).forEach((itemId) => {
-          const nodeList = res.data[itemId].nodeList;
-          nodeList.forEach((item) => {
-            if (!item.id || !nodeListIds.includes(item.id)) {
-              data.nodeList.push(item);
-            }
+        if (res.data) {
+          Object.keys(res.data).forEach((itemId) => {
+            const nodeList = res.data[itemId].nodeList;
+            nodeList.forEach((item) => {
+              if (!item.id || !nodeListIds.includes(item.id)) {
+                data.nodeList.push(item);
+              }
+            });
+            const linkList = res.data[itemId].linkList;
+            linkList.forEach((item) => {
+              if (!item.id || !linkListIds.includes(item.id)) {
+                data.linkList.push({ ...item });
+              }
+            });
           });
-          const linkList = res.data[itemId].linkList;
-          linkList.forEach((item) => {
-            if (!item.id || !linkListIds.includes(item.id)) {
-              data.linkList.push({ ...item });
-            }
-          });
-        });
 
-        const { nodeList, linkList } = await queryTopoPeek(data, this);
-        this.topo.layoutMap = getLayoutMap();
-        this.topo.data = {
-          nodes: nodesToG6(nodeList),
-          edges: edgesToG6(linkList, this.alarmLevel),
-        };
+          const { nodeList, linkList } = await queryTopoPeek(data, this);
+          this.topo.layoutMap = getLayoutMap();
+          this.topo.data = {
+            nodes: nodesToG6(nodeList),
+            edges: edgesToG6(linkList, this.alarmLevel),
+          };
 
-        console.log(
-          "🚀 ~ deviceLinkService.deviceLink ~ this.topo.data:",
-          this.topo.data
-        );
-        // if(!this.isTopoMode()) {
-        this.getLinkTalble();
-        // }
+          this.getLinkTalble();
+        } else {
+          this.topo.data = {
+            nodes: [],
+            edges: [],
+          };
+          this.$refs.errNotice.open("拓扑图暂无数据");
+        }
 
         this.loading = false;
       });
@@ -240,5 +245,9 @@ export default {
 }
 .drawer-container {
   height: 80%;
+}
+
+.link-refresh-content {
+  position: relative;
 }
 </style>
