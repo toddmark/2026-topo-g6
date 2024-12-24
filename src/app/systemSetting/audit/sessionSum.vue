@@ -150,16 +150,17 @@ export default {
       var hours = Math.floor((seconds % 86400) / 3600);
       var minutes = Math.floor((seconds % 3600) / 60);
       var remainingSeconds = seconds % 60;
-      return (
-        days +
-        "天" +
-        hours +
-        "小时 " +
-        minutes +
-        "分钟 " +
-        remainingSeconds +
-        "秒"
-      );
+      let result = "";
+      if (days > 0) {
+        result += days + "天";
+      }
+      if (hours > 0) {
+        result += hours + "小时";
+      }
+      if (minutes > 0) {
+        minutes += minutes + "分钟";
+      }
+      return result + remainingSeconds + "秒";
     },
 
     clearTable() {
