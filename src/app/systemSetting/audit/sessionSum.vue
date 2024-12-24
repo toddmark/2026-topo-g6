@@ -90,10 +90,15 @@ import moment from "moment";
 
 export default {
   data() {
+    const currentSumMonth = moment().daysInMonth();
+    const month1 = moment().date(1).format("yyyy-MM-dd HH:mm:ss");
+    console.log("🚀 ~ data ~ month1:", month1)
+    const month30 = moment().date(currentSumMonth).format("yyyy-MM-dd HH:mm:ss");
+    console.log("🚀 ~ data ~ month30:", month30)
     return {
       visible: false,
       form: {
-        timeRange: [],
+        timeRange: [month1, month30],
       },
       pickerOptions: {
         disabledDate(time) {

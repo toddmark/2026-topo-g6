@@ -300,7 +300,6 @@ import {
   topologySave,
   countDiff,
   getLineListByResourceId,
-  alarmStatistic,
   getTopologyAlarmConf,
 } from "@/api/topology";
 
