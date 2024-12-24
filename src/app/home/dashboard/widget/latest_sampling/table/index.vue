@@ -533,7 +533,7 @@ export default {
       }
       row.valueType = 'lastValue'
       this.indicatorItemsKeysTableConfig.columns = [
-        {name: "keyValue", label: "键值", width: 70, widthFixed: true},
+        {name: "keyValue", label: "键值", width: 100},
       ]
       row.items.forEach(item => {
         this.indicatorItemsKeysTableConfig.columns.push({

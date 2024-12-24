@@ -385,6 +385,7 @@ export default {
                 resourceInfo: null,
                 arrow: "topo-line",
                 isVirtualEdge: true,
+                disableLineDash: true,
               },
               source: "",
               target: "",

@@ -101,8 +101,11 @@ export default {
                 if (res.status == 200) {
                   this.$success("创建成功");
                   this.object = {};
-                  this.visible = false;
                   this.$emit("addResourceNode", res.data);
+                  // 为了保存访问凭据
+                  this.$refs.form.$afterSave(res.data.id);
+
+                  this.visible = false;
                 } else {
                   this.$errorTip(res.message);
                 }
