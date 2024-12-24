@@ -19,7 +19,9 @@
                     </hite-col>
                     <hite-col :span="12">
                       <hite-form-item label="规则名称">
-                        <hite-link :border="true" @click="discParamsDlCfg.visible = true">{{ record.planName }}</hite-link>
+                        <div :title="record.planName" @click="discParamsDlCfg.visible = true">
+                          <hite-input class="anchor-ipt" v-model="record.planName" readonly />
+                        </div>
                       </hite-form-item>
                     </hite-col>
                   </hite-row>
@@ -246,6 +248,13 @@
     .el-icon-loading {
       font-size: 16px;
       margin-right: 4px;
+    }
+  }
+
+  .anchor-ipt {
+    .el-input__inner[readonly] {
+      color: #18AFFF;
+      cursor: pointer;
     }
   }
 }
