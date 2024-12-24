@@ -41,11 +41,10 @@
       <err-notice ref="errNotice"></err-notice>
     </div>
     <div slot="footer" class="dialog-footer">
-      <hite-button type="default" @click="closeDialog">取消</hite-button>
       <hite-button v-if="isTopoMode()" type="default" @click="showDrawer"
         >链路列表</hite-button
       >
-      <hite-button @click="confirmDialog">确认</hite-button>
+      <hite-button type="default" @click="closeDialog">关闭</hite-button>
     </div>
   </hite-dialog>
 </template>
@@ -155,7 +154,6 @@ export default {
       this.getTopo();
     },
 
-    confirmDialog() {},
     closeDialog() {
       this.visible = false;
     },
