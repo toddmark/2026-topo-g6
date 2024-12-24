@@ -91,10 +91,8 @@ import moment from "moment";
 export default {
   data() {
     const currentSumMonth = moment().daysInMonth();
-    const month1 = moment().date(1).format("yyyy-MM-dd HH:mm:ss");
-    console.log("🚀 ~ data ~ month1:", month1)
-    const month30 = moment().date(currentSumMonth).format("yyyy-MM-dd HH:mm:ss");
-    console.log("🚀 ~ data ~ month30:", month30)
+    const month1 = moment().date(1).format("yyyy-MM-DD 00:00:00");
+    const month30 = moment().date(moment().date()).format("yyyy-MM-DD HH:mm:ss");
     return {
       visible: false,
       form: {
@@ -110,7 +108,7 @@ export default {
         selectMode: false,
         columns: [
           { name: "account", label: "用户名", width: 120 },
-          { name: "timeCount", label: "登录时长", width: 80 },
+          { name: "timeCount", label: "登录时长",  },
         ],
       },
       loginTimesTable: [],
@@ -118,7 +116,7 @@ export default {
         selectMode: false,
         columns: [
           { name: "account", label: "用户名", width: 120 },
-          { name: "times", label: "登录次数", width: 80 },
+          { name: "times", label: "登录次数",  },
         ],
       },
       operateTable: [],
@@ -126,7 +124,7 @@ export default {
         selectMode: false,
         columns: [
           { name: "module", label: "模块+动作", width: 120 },
-          { name: "act", label: "次数", width: 80 },
+          { name: "act", label: "次数",  },
         ],
       },
       loginIpSummaryTable: [],
@@ -134,7 +132,7 @@ export default {
         selectMode: false,
         columns: [
           { name: "loginIP", label: "登录过的IP", width: 120 },
-          { name: "loginCount", label: "登录过的账号", width: 80 },
+          { name: "loginCount", label: "登录过的账号", },
         ],
       },
     };
