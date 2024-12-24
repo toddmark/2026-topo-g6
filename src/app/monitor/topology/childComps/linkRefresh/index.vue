@@ -156,6 +156,7 @@ export default {
 
     closeDialog() {
       this.visible = false;
+      this.$emit("refreshTopo")
     },
 
     async getTopo() {

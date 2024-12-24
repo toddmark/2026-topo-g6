@@ -165,7 +165,7 @@
     ></DownLinkDialog>
     <DeviceControlVue ref="deviceControl" />
     <DeviceRefresh ref="deviceRefresh" />
-    <LinkRefresh ref="linkRefresh" />
+    <LinkRefresh ref="linkRefresh" @refreshTopo="refreshTopo"/>
     <ResourcePerformanceView ref="resourcePerformanceView" />
     <CurrAlarmDialog ref="currAlarmDialog" />
 
