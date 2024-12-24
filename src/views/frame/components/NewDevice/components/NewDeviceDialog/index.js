@@ -40,7 +40,7 @@ export default {
     this.loading = true;
 
     this.$nextTick(() => {
-      this.$refs.newDeviceTable.reloadData();
+      this.refreshPage();
     });
   },
   beforeDestroy() {
@@ -60,7 +60,7 @@ export default {
       }
 
       this.page = page;
-      this.tableConfig.total = total;
+      this.$set(this.tableConfig, "total", total);
     },
     openSelectTopoDialog(params = {}) {
       const { selection } = params;
@@ -259,7 +259,6 @@ export default {
                     type: title,
                     resultParams: { title: "结果" },
                   });
-                  this.$refs.newDeviceTable.reloadData();
                 }, 1000);
               }
             });
@@ -311,6 +310,9 @@ export default {
     batchIgnore() {
       const selection = this.$refs.newDeviceTable.getSelection();
       this.ignore({ selection });
+    },
+    refreshPage() {
+      this.$refs.newDeviceTable.reloadData();
     },
     handleTabClick(ins) {
       if (this.selectedTab === "importedLog") {

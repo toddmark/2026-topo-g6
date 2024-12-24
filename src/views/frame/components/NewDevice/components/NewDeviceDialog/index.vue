@@ -80,6 +80,12 @@
       @close="closeSelectTopoDialog"
       @confirm="addDevice"
     ></SelectTopoDialog>
+
+    <hite-beeper
+      type="websocket"
+      topics="new_discovery_count"
+      @beep="refreshPage"
+    ></hite-beeper>
   </div>
 </template>
 <script src="./index.js"></script>
