@@ -144,7 +144,7 @@
             :max="120"
           />
         </hite-form-item>
-        <hite-form-item label="实\虚线" iStyle="." class="edge-edit-line-shape">
+        <hite-form-item v-if="!form.config.disableLineDash" label="实\虚线" iStyle="." class="edge-edit-line-shape">
           <hite-select
             v-model="form.style.lineDash"
             @change="updateNodeInfo"
@@ -308,6 +308,7 @@ import service from "@/api/display/indicator.js";
 import DragCheckListVue from "../childComps/DragCheckList.vue";
 import IndicatorConfig from "@/app/monitor/topology/childComps/indicatorConfig.vue";
 import { linkLabelOptions } from "../constant";
+import form from "@/app/components/discover/form";
 
 const RIGHT_MENU = [
   { id: 1, label: "当前告警", checked: true },

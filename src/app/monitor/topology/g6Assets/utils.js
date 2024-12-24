@@ -137,7 +137,7 @@ const nodesToG6 = (serverNodesData, options) => {
 const edgesToServer = (g6EdgesData, clearId = true) => {
   const result = [];
   g6EdgesData.forEach(item => {
-    const { id, source, target, type, style } = item.getModel();
+    const { id, source, target, type, style, config } = item.getModel();
     let tempLine = {
       ...item.getModel(),
     }
@@ -180,7 +180,7 @@ const edgesToServer = (g6EdgesData, clearId = true) => {
       }
     }
 
-    if (style) {
+    if (style && !config.disableLineDash) {
       if (style.lineDash instanceof Array) {
         style.lineDash = style.lineDash[0] || 1;
       } else {
@@ -296,6 +296,10 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
           fontSize: config?.fontSize || 12,
         },
       },
+    }
+
+    if (config.disableLineDash) {
+      edge.style.lineDash = edge.style.lineDash[0];
     }
 
     // label 为空就不会渲染，需要所有的label 必须渲染的处理
