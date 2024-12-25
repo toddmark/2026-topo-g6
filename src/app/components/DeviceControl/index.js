@@ -329,7 +329,14 @@ export default {
     },
 
     confirmDialog() {
-      const { parameters } = this.credentialData[this.tabValue];
+      const { parameters, id } = this.credentialData[this.tabValue];
+      if(id == null || id === '') {
+        this.$message({
+          message: '请选择访问凭据',
+          type: 'warning'
+        });
+        return
+      }
       const { username, password, port, enablePassword } = parameters;
       const params = {
         resourceId: this.model.resourceId,
