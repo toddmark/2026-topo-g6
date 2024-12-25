@@ -619,10 +619,7 @@
                 </hite-form-item>
               </hite-col>
               <hite-col :span="24" :gutter="20">
-                <hite-form-item
-                  label="链路识别"
-                  key="discoverLink"
-                >
+                <hite-form-item label="链路识别" key="discoverLink">
                   <hite-checkbox
                     class="link-switch"
                     v-model="form.discoverLink"
@@ -664,6 +661,7 @@ import {
   opcuaAuthTypes,
 } from "@/components/hite/credential/utils/config.js";
 import SamplingSelect from "@/app/components/sampling-select/index.vue";
+import Util from "./util";
 
 const onlyProtocol = ["snmp", "ssh", "telnet"];
 
@@ -826,24 +824,23 @@ export default {
         discoverLink: this.form.discoverLink,
       };
 
-      this.closeDialog();
       discoveryService
         .start(params)
         .then((res) => {
           if (res.status == 200) {
             if (res.data != null) {
-              this.$success("设备刷新成功");
+              Util.MessageBox(this, "success");
               // this.$toPage({
               //   name: "discoveryRecordDetail",
               //   params: { id: res.data },
               // });
             }
           } else {
-            this.$errorTip("设备刷新失败" + res.message);
+            Util.MessageBox(this, "fail", res.message);
           }
         })
         .catch((err) => {
-          this.$errorTip("设备刷新失败:" + err);
+          Util.MessageBox(this, "fail", err);
         });
     },
 
@@ -992,11 +989,10 @@ export default {
             // this.test.message = "测试失败:" + res.message;
             // this.test.result = -1;
             this.data[type].status = -1;
-            this.$errorTip(res.message);
+            this.$errorTip(res.message + "&gt;bold>123</bold>");
           }
         })
         .catch((err) => {
-          console.warn("🚀 ~ reconnect ~ err:", err);
           this.$errorTip("测试失败");
           // this.test.result = -1;
           // this.test.message = "测试失败";
