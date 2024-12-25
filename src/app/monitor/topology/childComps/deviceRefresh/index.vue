@@ -635,7 +635,7 @@
     </hite-form>
     <div slot="footer" class="dialog-footer">
       <hite-button type="default" @click="closeDialog">取消</hite-button>
-      <hite-button @click="confirmDialog">确认</hite-button>
+      <hite-button @click="confirmDialog">执行</hite-button>
     </div>
     <credential-select
       hidden
