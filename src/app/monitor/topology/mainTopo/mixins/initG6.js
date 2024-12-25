@@ -12,6 +12,7 @@ import {
 } from "../../g6Assets/utils";
 
 import alarmService from "@/api/monitor/alarmService";
+import { alarmStatistic } from "@/api/topology";
 
 export default {
   data() {

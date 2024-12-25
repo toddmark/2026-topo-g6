@@ -165,7 +165,7 @@
     ></DownLinkDialog>
     <DeviceControlVue ref="deviceControl" />
     <DeviceRefresh ref="deviceRefresh" />
-    <LinkRefresh ref="linkRefresh" @refreshTopo="refreshTopo"/>
+    <LinkRefresh ref="linkRefresh" @refreshTopo="refreshTopo" />
     <ResourcePerformanceView ref="resourcePerformanceView" />
     <CurrAlarmDialog ref="currAlarmDialog" />
 
@@ -300,7 +300,6 @@ import {
   topologySave,
   countDiff,
   getLineListByResourceId,
-  alarmStatistic,
   getTopologyAlarmConf,
 } from "@/api/topology";
 
@@ -1749,7 +1748,9 @@ export default {
       edge.target = target.getModel().id;
       // this.graph.addItem("edge", edge);
       this.save(() => {
-        this.refreshTopo();
+        setTimeout(() => {
+          this.refreshTopo();
+        }, 200);
       });
     },
 

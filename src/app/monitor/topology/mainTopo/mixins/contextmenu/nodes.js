@@ -181,12 +181,14 @@ function showContextMenu(menuList, model, mainTopo) {
   if (menuList) {
     if (mainTopo.$$hiteConfig.topo.config.node.deviceControl) {
       if (model.resourceClass === "hirschmann" || model.resourceClass === "hiscom") {
-        // menuList.push({
-        //   "id": "deviceControl",
-        //   "label": "设备管控",
-        //   "name": "deviceControl",
-        //   "checked": true
-        // })
+        if (menuList.every(item => item.name !== "deviceControl")) {
+          menuList.push({
+            "id": "deviceControl",
+            "label": "设备管控",
+            "name": "deviceControl",
+            "checked": true
+          })
+        }
       }
 
       if (model.resourceId) {
