@@ -22,6 +22,7 @@
                 value-format="yyyy-MM-dd HH:mm:ss"
                 :picker-options="pickerOptions"
                 class="date-picker"
+                :clearable="false"
               >
               </el-date-picker>
               <hite-button @click="checkLoginSum"> 查询 </hite-button>
@@ -203,10 +204,6 @@ export default {
 
     getSessionSum() {
       this.clearTable();
-      if (!this.form.timeRange) {
-        this.$errorTip("请选择时间");
-        return;
-      }
 
       auditService
         .sessionReport(
