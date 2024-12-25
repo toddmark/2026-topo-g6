@@ -651,6 +651,7 @@
 </template>
 
 <script>
+import { getObject } from "@/utils/index";
 import discoveryService from "@/api/discovery/discover.js";
 import credentialService from "@/api/monitor/credentialService.js";
 import credentialSelect from "@/app/components/credential/select/index.vue";
