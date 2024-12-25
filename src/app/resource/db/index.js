@@ -2,14 +2,15 @@ import resourceService from '@/api/cmdb/resourceService.js';
 import formService from '@/api/form/formService.js';
 import formDataService from "@/api/form/formDataService.js";
 import discoveryMixin from "@/app/resource/db/discoveryMixin.js"
-import { getArray, getObject, getString } from "@/utils/index";
-import metaResource from "@/app/components/meta/resource/index.vue";
+import { getArray } from "@/utils/index";
 import UploadExcel from '@/components/element-admin/UploadExcel/index.vue'
 import ImportDialog from "./components/importDialog/index.vue";
+import ChangeMetaDialog from "./components/changeMetaDialog/index.vue";
 import ImportManagementInfoDialog from "./components/importManagementInfoDialog/index.vue";
 import LinkRefresh from "@/app/monitor/topology/childComps/linkRefresh/index.vue";
 import {
   getImportDialogConfig,
+  getChangeMetaDialogConfig,
   getImportManagementInfoDialogConfig,
   label2KeyForImport,
   filterLabel2Key,
@@ -24,9 +25,9 @@ export default {
   props: {},
   mixins: [discoveryMixin],
   components: {
-    metaResource,
     UploadExcel,
     ImportDialog,
+    ChangeMetaDialog,
     ImportManagementInfoDialog,
     LinkRefresh,
   },
@@ -76,20 +77,6 @@ export default {
       }
       return false
     },
-    resourceMetaIgnore() {
-      const row = getObject(this.changeMeta.ip);
-      const metaClass = getString(row._originalMetaClass);
-
-      if (!metaClass) return "";
-
-      const ifMetaClassExtendWebCam = this.__isMeta(metaClass, "webcam");
-
-      if (ifMetaClassExtendWebCam) {
-        return metaClass;
-      } else {
-        return "";
-      }
-    },
   },
   created() {
   },
@@ -117,20 +104,6 @@ export default {
         visible: false,
         meta: ""
       },
-      changeMeta: {
-        visible: false,
-        id: null,
-        ip: {},
-        links: []
-      },
-      changeMetaRules: {
-        'ip.label': [
-          { required: true, message: '不能为空', trigger: 'blur' }
-        ],
-        'ip.metaClass': [
-          { required: true, message: '不能为空', trigger: 'change' }
-        ],
-      },
       selectMetaAdd: {
         visible: false,
         meta: '',
@@ -146,6 +119,7 @@ export default {
       hosts: {},
       importBtnLoading: false,
       importDialogConfig: getImportDialogConfig(),
+      changeMetaDialogConfig: getChangeMetaDialogConfig(),
       importManagementInfoDialogConfig: getImportManagementInfoDialogConfig(),
       currentSearchModel: {},
       ipFilter: '',
@@ -173,7 +147,7 @@ export default {
               label: "性能详情",
               icon: "&#xe6e5;",
               act: this.toPerformanceView,
-              hide: true, 
+              hide: true,
               validate:(row, index)=>{
                 return !this.__isMeta(row.metaClass, "database") && !this.__isMeta(row.metaClass, "middleware") && !this.__isMeta(row.metaClass, "device") && !this.__isMeta(row.metaClass, "Subnet")
               }
@@ -339,7 +313,7 @@ export default {
       } else if (action === "edit") {
         this.editAction(row);
       } else if (action === "changeMeta") {
-        this.changeMetaAction(row);
+        this.openChangeMetaDialog({ list: [row] });
       } else if (action === "delete") {
         this.$hiteConfirm('确认删除吗?', '提示', {
           confirmButtonText: '确定',
@@ -396,27 +370,12 @@ export default {
         this.$error("读取资源失败", res);
       }
     },
-    changeMetaAction(row) {
-      this.changeMeta.id = row.id;
-      this.changeMeta.ip = JSON.parse(JSON.stringify(row));
-      this.changeMeta.ip._originalMetaClass = this.changeMeta.ip.metaClass;
-      this.changeMeta.ip.metaClass = "hikcam";
-      let model = { metaClass: "Link", pageSize: 100 };
-      model.filters = [
-        this.__newFilter({ column: "fromId", comparison: "EQ", params: this.changeMeta.id, condition: "OR" }),
-        this.__newFilter({ column: "toId", comparison: "EQ", params: this.changeMeta.id, condition: "OR" }),
-      ];
-
-      resourceService.page(model).then(res => {
-        if (res.status == 200) {
-          this.changeMeta.links = res.data.rows;
-        } else {
-          this.$errorTip("链路读取失败:" + res.message);
-        }
-      }).catch(err => {
-        this.$errorTip("链路读取失败:" + err);
-      });
-      this.changeMeta.visible = true;
+    openChangeMetaDialog({ list }) {
+      this.changeMetaDialogConfig.visible = true;
+      this.changeMetaDialogConfig.list = list;
+    },
+    closeChangeMetaDialog() {
+      this.changeMetaDialogConfig = getChangeMetaDialogConfig();
     },
     deleteAction(row) {
       formDataService.deletes(this.formName, row.id).then(res => {
@@ -430,55 +389,6 @@ export default {
         // this.$message.error("删除失败:" + err);
         this.$errorTip("删除失败:" + err);
       })
-    },
-    closeChange() {
-      this.changeMeta.visible = false;
-      this.changeMeta.id = null;
-      this.changeMeta.ip = {};
-      this.changeMeta.links = [];
-    },
-    confirmChange() {
-      this.$refs.changeMetaForm.validate(valid => {
-        if (valid) {
-          this.doConfirmChange()
-        } else {
-          return false
-        }
-      })
-    },
-    async doConfirmChange() {
-      let dRes = await resourceService.deletes(this.changeMeta.id);
-      if (dRes.status == 200) {
-        this.changeMeta.ip.id = null;
-        this.changeMeta.ip.name = null;
-        let cRes = await resourceService.create(this.changeMeta.ip);
-        if (cRes.status == 200) {
-          let id = cRes.data.id;
-          for (let link of this.changeMeta.links) {
-            let data = JSON.parse(JSON.stringify(link));
-            data.id = null;
-            data.name = null;
-            if (data.fromId == this.changeMeta.id) {
-              data.fromId = id;
-              data.fromClass = cRes.metaClass;
-            }
-            if (data.toId == this.changeMeta.id) {
-              data.toId = id;
-              data.toClass = cRes.metaClass;
-            }
-            let x = await resourceService.create(data);
-            if (x.status != 200) {
-              this.$errorTip("创建链路失败:" + x.message);
-            }
-          }
-          this.$success("修改成功！");
-          this.closeChange();
-        } else {
-          this.$errorTip("创建失败:" + cRes.message);
-        }
-      } else {
-        this.$errorTip("删除失败:" + dRes.message);
-      }
     },
     async importSuccess(data) {
       const label2Key = filterLabel2Key({
