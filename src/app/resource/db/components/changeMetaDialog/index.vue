@@ -4,12 +4,14 @@
       v-if="single"
       :visible="visible"
       :resource="list[0]"
+      :ignore="ignore"
       v-on="$listeners"
     />
     <multi-meta-dialog
       v-else-if="multiple"
       :visible="visible"
       :list="list"
+      :ignore="ignore"
       v-on="$listeners"
     />
   </div>

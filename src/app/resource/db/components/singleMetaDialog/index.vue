@@ -26,7 +26,7 @@
               <meta-resource
                 v-model="form.metaClass"
                 root="webcam"
-                :ignore="resourceMetaIgnore"
+                :ignore="ignore"
               ></meta-resource>
             </hite-form-item>
           </hite-col>

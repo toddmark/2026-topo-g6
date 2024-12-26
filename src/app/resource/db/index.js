@@ -77,6 +77,15 @@ export default {
       }
       return false
     },
+    isShowChangeMetaBtn() {
+      const targetMeta = ["ipDevice", "unknownCam"].includes(this.current.name);
+      return (
+        targetMeta &&
+        (this.$ifLikeAdministrator() || [
+          `cmdb:resource:${this.current.name}:edit`,
+        ])
+      );
+    },
   },
   created() {
   },
@@ -304,6 +313,15 @@ export default {
         })
       }).catch(() => {
       })
+    },
+    batchChangeMeta() {
+      const selection = this.$refs.table.getSelection();
+
+      if (selection.length === 0) {
+        return this.$warn("请选择需要切换类型的资源!");
+      }
+
+      this.openChangeMetaDialog({ list: selection });
     },
     rowAction(row, index, action) {
       //! 这里显然应该用switch更好，忙发布，下次改！

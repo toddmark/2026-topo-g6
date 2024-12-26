@@ -21,15 +21,16 @@
           <div class="form-wrapper">
             <hite-main-table ref="table" v-if="tableLoaded" v-model="tableConfig" :page="page" @load="loadPage" :meta="current.name">
               <template #headers>
-                <hite-button @click="openIpTableDialog">IP定位</hite-button>
-                <hite-button v-permission="$ifLikeAdministrator() || [`cmdb:resource:${current.name}:add`]" @click="addClick">新增</hite-button>
-                <hite-button v-permission="$ifLikeAdministrator() || [`cmdb:resource:${current.name}:del`]" @click="batchDelete">删除</hite-button>
-                <hite-button v-if="hasDiscovery(current.name,true)" @click="openBatchResourceDiscovery(current.name)">刷新</hite-button>
-                <hite-button v-if="showImportManagementInfoBtn" @click="openImportManagementInfoDialog">导入管理信息</hite-button>
-                <upload-excel class="import-btn" :onSuccess="importSuccess" btnText="导入" v-if="showImportBtn">
+                <hite-button key="locate" @click="openIpTableDialog">IP定位</hite-button>
+                <hite-button key="create" v-permission="$ifLikeAdministrator() || [`cmdb:resource:${current.name}:add`]" @click="addClick">新增</hite-button>
+                <hite-button key="delete" v-permission="$ifLikeAdministrator() || [`cmdb:resource:${current.name}:del`]" @click="batchDelete">删除</hite-button>
+                <hite-button key="changeMeta" v-permission="isShowChangeMetaBtn" @click="batchChangeMeta">切换类型</hite-button>
+                <hite-button key="refresh" v-if="hasDiscovery(current.name,true)" @click="openBatchResourceDiscovery(current.name)">刷新</hite-button>
+                <hite-button key="importManagementInfo" v-if="showImportManagementInfoBtn" @click="openImportManagementInfoDialog">导入管理信息</hite-button>
+                <upload-excel key="import" class="import-btn" :onSuccess="importSuccess" btnText="导入" v-if="showImportBtn">
                   <hite-button :loading="importBtnLoading">导入</hite-button>
                 </upload-excel>
-                <hite-button class="export-btn" @click="exportResource" v-if="showExport" :loading="exportResourceLoading">导出</hite-button>
+                <hite-button key="export" class="export-btn" @click="exportResource" v-if="showExport" :loading="exportResourceLoading">导出</hite-button>
               </template>
               <template v-slot:row="data">
                 <hite-enum

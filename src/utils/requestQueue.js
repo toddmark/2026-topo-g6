@@ -2,6 +2,7 @@ export default class RequestQueue {
   concurrency = 0;
   queue = [];
   current = 0;
+  onQueueEmptyResolve = null;
 
   constructor(config = {}) {
     const { concurrency } = config;
@@ -32,13 +33,38 @@ export default class RequestQueue {
           this.dequeue();
         });
     }
+
+    // 队列执行完毕
+    if (this.current === 0 && queue.length === 0) {
+      if (typeof this.onQueueEmptyResolve === "function") {
+        this.onQueueEmptyResolve();
+        this.onQueueEmptyResolve = null;
+      }
+    }
   };
 
   resetQueue = () => {
     this.queue = []; // 请求池
     this.current = 0;
-    this.concurrency = 0;
   };
 
-  onQueueEmpty = () => {};
+  destory = () => {
+    this.queue = null;
+    this.current = null;
+    this.concurrency = null;
+    this.offQueueEmpty();
+  };
+
+  onQueueEmpty = (cb) => {
+    return new Promise((resolve) => {
+      this.onQueueEmptyResolve = () => {
+        typeof cb === "function" && cb();
+        resolve();
+      };
+    });
+  };
+
+  offQueueEmpty = () => {
+    this.onQueueEmptyResolve = null;
+  };
 }

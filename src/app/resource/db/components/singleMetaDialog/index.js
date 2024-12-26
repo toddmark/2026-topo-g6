@@ -1,4 +1,3 @@
-import { getObject, getString } from "@/utils/index";
 import MetaResource from "@/app/components/meta/resource/index.vue";
 import { queryLinks, deleteResource, createResource } from "../utils/request";
 
@@ -14,6 +13,10 @@ export default {
       type: Object,
       default: () => ({}),
     },
+    ignore: {
+      type: String,
+      default: "",
+    },
   },
   data() {
     return {
@@ -26,22 +29,6 @@ export default {
       links: [],
       cfmLoading: false,
     };
-  },
-  computed: {
-    resourceMetaIgnore() {
-      const row = getObject(this.form);
-      const metaClass = getString(row._originalMetaClass);
-
-      if (!metaClass) return "";
-
-      const ifMetaClassExtendWebCam = this.__isMeta(metaClass, "webcam");
-
-      if (ifMetaClassExtendWebCam) {
-        return metaClass;
-      } else {
-        return "";
-      }
-    },
   },
   watch: {
     resource: {
