@@ -34,9 +34,25 @@
           </hite-row>
         </hite-form>
         <hite-static-table
+          v-if="ifShowTable"
           :config="tableConfig"
           :value="value"
-        ></hite-static-table>
+        >
+          <template v-slot:row="scope">
+            <template
+              v-if="['_nodeStatus', '_linksStatus'].includes(scope.column.name)"
+            >
+              <hite-cell-tooltip
+                :value="getStatusText(scope.row[scope.column.name])"
+                use-default-slot
+              >
+                <span :class="getStatusColor(scope.row[scope.column.name])">
+                  {{ getStatusText(scope.row[scope.column.name]) }}
+                </span>
+              </hite-cell-tooltip>
+            </template>
+          </template>
+        </hite-static-table>
       </div>
     </div>
     <span

@@ -20,23 +20,32 @@ export const getTableConfig = (args = {}) => {
         label: "关联链路",
         width: 150,
       },
-      // {
-      //   name: "_nodeStatus",
-      //   label: "节点转换状态",
-      //   width: 150,
-      // },
-      // {
-      //   name: "_linksStatus",
-      //   label: "关联链路转换状态",
-      //   width: 150,
-      // },
+      {
+        name: "_nodeStatus",
+        label: "节点转换状态",
+        type: "template",
+        width: 150,
+      },
+      {
+        name: "_linksStatus",
+        label: "关联链路转换状态",
+        type: "template",
+        width: 150,
+      },
     ],
-    // operation: {
-    //   actions: [
-    //     { name: "edit", label: "编辑", icon: "edit", act: vm.goEdit },
-    //     { name: "copy", label: "复制", icon: "copy", act: vm.showCopyDialog },
-    //   ],
-    // },
+    operation: {
+      actions: [
+        {
+          name: "exportLinks",
+          label: "导出关联链路",
+          icon: "download",
+          act: vm.exportLinks,
+          validate: (row) => {
+            return row._links && row._links.length > 0;
+          },
+        },
+      ],
+    },
   };
 };
 

@@ -21,25 +21,32 @@ export default class RequestQueue {
       this.current++;
       const requestPromiseFactory = queue.shift(); // 出列
       requestPromiseFactory()
-        .then(() => {
+        .then((args) => {
           // 成功的请求逻辑
+          return args;
         })
         .catch((error) => {
           // 失败
           console.log(error);
         })
-        .finally(() => {
-          this.current--;
-          this.dequeue();
+        .then((args = {}) => {
+          console.log(args.next);
+          const { next = true, ifExecEmptyResolve = true } = args;
+
+          if (next) {
+            this.current--;
+            this.dequeue();
+          }
+
+          if (ifExecEmptyResolve) {
+            this.execEmptyResolve();
+          }
         });
     }
 
     // 队列执行完毕
     if (this.current === 0 && queue.length === 0) {
-      if (typeof this.onQueueEmptyResolve === "function") {
-        this.onQueueEmptyResolve();
-        this.onQueueEmptyResolve = null;
-      }
+      this.execEmptyResolve();
     }
   };
 
@@ -48,10 +55,9 @@ export default class RequestQueue {
     this.current = 0;
   };
 
-  destory = () => {
-    this.queue = null;
-    this.current = null;
-    this.concurrency = null;
+  clearQueue = () => {
+    this.queue = []; // 请求池
+    this.current = 0;
     this.offQueueEmpty();
   };
 
@@ -62,6 +68,13 @@ export default class RequestQueue {
         resolve();
       };
     });
+  };
+
+  execEmptyResolve = () => {
+    if (typeof this.onQueueEmptyResolve === "function") {
+      this.onQueueEmptyResolve();
+      this.onQueueEmptyResolve = null;
+    }
   };
 
   offQueueEmpty = () => {
