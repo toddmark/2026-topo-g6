@@ -18,6 +18,27 @@ import ImportedLog from "@/app/components/resource/imported/log/index.vue";
 
 export default {
   props: {
+    mode: { // 引用组件时，如果传入mode属性，且值是component，则是当作组件用，呈现的方式是父子组件引用；不传或者其它值时，则是页面，通过路由跳转过来
+      type: String,
+      default: 'router'
+    },
+    discoveryDetailId: {
+      type: Number
+    },
+    topoLabel: {
+      type: String
+    },
+    topoName: {
+      type: String
+    },
+    disableMap: {
+      type: Object,
+      default: () => ({}),
+    },
+    hideMap: {
+      type: Object,
+      default: () => ({}),
+    },
   },
   components: {
     MonacoEditorDialog,
@@ -31,13 +52,20 @@ export default {
     },
   },
   created() {
+    this.id = this.mode === 'component'? this.discoveryDetailId: this.$route.params.id
+    if(this.mode !== 'component') {
+      this.tableConfig.operation = { actions: [{ name: "import", label: "入库", icon: "&#xe65c;", act: this.importResult }]}
+    } else {
+      this.tableConfig.operation = null
+    }
+    this.topic = "monitor_discovery_result_" + this.id 
     this.load();
   },
   data() {
     return {
       record: { param: {}},
       cost: "",
-      topic: "monitor_discovery_result_" + this.$route.params.id,
+      topic: null,
       treeProps: { children: 'children', label: (data) => {
         let label = "";
         if(data.metaClass == "Resource"){
@@ -53,12 +81,12 @@ export default {
       tableLoaded:false,
       tableConfig: {
         columns: getTableColumns(),
-        operation: { actions: [{ name: "import", label: "入库", icon: "&#xe65c;", act: this.importResult }]},
+        operation: null,
         sort: { column: 'updatedTime', order: 'desc' },
       },
       page: [],
       messages: [],
-      id: this.$route.params.id,
+      id: null,
       importProgressData: {
         showProgress: false,
         loading: false,
@@ -85,6 +113,7 @@ export default {
       return recordService.get(this.id).then(res => {
         if (res.status == 200) {
           this.record = res.data;
+          this.$emit('recordStatus', this.record.status)
           if (this.record.status != "processing") {
             this.cost = this.__formatDuration(this.record.startTime, this.record.endTime);
           }
@@ -155,9 +184,13 @@ export default {
         res = "失败";
       } else if (this.record.status == "succeed") {
         res = "成功";
+      } else if (this.record.status == "wait") {
+        res = "等待";
       }
-      this.refreshCost();
-      res = res + " 耗时:" + this.cost;
+      if(this.record.status !== "wait") {
+        this.refreshCost();
+        res = res + " 耗时:" + this.cost;
+      }
       return res;
       // return this.record.status;
     },

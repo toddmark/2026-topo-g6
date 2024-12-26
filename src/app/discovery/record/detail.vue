@@ -1,9 +1,9 @@
 <template>
   <div class="container">
     <div class="main-collapse-wrapper">
-      <div class="btns-wrapper">
+      <div class="btns-wrapper" v-if="mode !== 'component'">
         <hite-button @click="goBack">返回</hite-button>
-        <hite-button @click="stop" v-if="record.status == 'processing'">终止发现</hite-button>
+        <hite-button @click="stop" v-if="record.status == 'processing' || record.status == 'wait'">终止发现</hite-button>
       </div>
       <div class="main-content">
         <hite-collapse v-model="collapseValue">
@@ -94,6 +94,7 @@
                               @load="loadPage">
                               <template #headers>
                                 <hite-button
+                                  v-if="mode === 'router'"
                                   :loading="importProgressData.loading"
                                   @click="batchImport"
                                   >入库</hite-button
@@ -179,7 +180,12 @@
       <discovery-params-dialog
         v-if="discParamsDlCfg.visible"
         :visible="discParamsDlCfg.visible"
+        :topoLabel="topoLabel"
+        :topoName="topoName"
         :data="record.param"
+        :mode="mode"
+        :disableMap="disableMap"
+        :hideMap="hideMap"
         @close="closeDiscoveryParamsDialog"
       ></discovery-params-dialog>
       <monaco-editor-dialog
@@ -190,12 +196,12 @@
         @close="closeMonacoDialog"
       ></monaco-editor-dialog>
     </div>
-    <hite-beeper :id="'discovery_record_' + $route.params.id" v-if="['processing', 'wait'].includes(this.record.status)" :topics="topic"
+    <hite-beeper :id="'discovery_record_' + id" v-if="['processing', 'wait'].includes(this.record.status)" :topics="topic"
       @beep="refresh"></hite-beeper>
-    <hite-beeper :id="'discovery_timmer_' + $route.params.id" v-if="this.record.status === 'processing'" :type="'timer'"
+    <hite-beeper :id="'discovery_timmer_' + id" v-if="this.record.status === 'processing'" :type="'timer'"
       :timeout="1" @beep="refreshCost"></hite-beeper>
     <hite-beeper
-      v-if="importProgressData.loading"
+      v-if="importProgressData.loading && record.status !== 'wait'"
       type="timer"
       :timeout="5"
       @beep="getImportProgress"
