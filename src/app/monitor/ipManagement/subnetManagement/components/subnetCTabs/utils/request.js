@@ -4,7 +4,7 @@ import { getObject } from "@/utils/index";
 export const getScanStatus = async (params = {}) => {
   const { vm, ...data } = params;
   const result = {
-    result: false,
+    result: {},
     res: null,
   };
 
@@ -12,8 +12,7 @@ export const getScanStatus = async (params = {}) => {
     const res = await ipManagementService.getScanStatus(data);
 
     if (res.status === 200) {
-      const data = getObject(res.data);
-      result.result = Boolean(data.scanning);
+      result.result = getObject(res.data);
     } else {
       vm.$errorTip(res.message);
     }

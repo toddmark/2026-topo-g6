@@ -40,13 +40,6 @@
         >
       </span>
     </hite-dialog>
-
-    <hite-beeper
-      v-if="progressCfg.topics"
-      type="websocket"
-      :topics="progressCfg.topics"
-      @beep="handleBeeping"
-    ></hite-beeper>
   </fragment>
 </template>
 <script src="./index.js"></script>

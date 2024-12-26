@@ -11,30 +11,34 @@
           key="exportResource"
           :loading="exportResourceLoading"
           @click="exportResource"
-          >导出</hite-button
+        >导出
+        </hite-button
         >
         <hite-button
           :loading="importResInfoLoading"
           key="importResInfo"
           @click="openImportResInfoDialog"
-          >更新资产信息</hite-button
+        >更新资产信息
+        </hite-button
         >
         <hite-button
           class="ip-allocation"
           key="ipAllocation"
           @click="batchAllocate"
-          >IP分配</hite-button
+        >IP分配
+        </hite-button
         >
         <hite-button type="primary" @click="addSelectionToWhiteList"
-          >准入授权</hite-button
+        >准入授权
+        </hite-button
         >
-
+        <span class="scan-tip-container">
         <scan-tip
           v-if="node"
           :node="node"
-          :ifOpenAutoScan="ifOpenAutoScan"
-          @updateProgress="updateProgress"
+          @start="start"
         ></scan-tip>
+        </span>
       </template>
       <template v-slot:row="data">
         <template v-if="data.column.name == 'ipStatus'">
@@ -178,22 +182,38 @@
     margin-bottom: 8px;
     padding-right: 36px !important;
   }
+}
 
-  .main-table-container {
-    ::v-deep {
-      .el-radio-button .el-radio-button__inner {
-        padding: 0 8px;
-      }
+.main-table-container {
+  ::v-deep {
+    .el-radio-button .el-radio-button__inner {
+      padding: 0 8px;
+    }
 
-      .filter-group {
-        .el-row {
-          margin-top: 0 !important;
-        }
+    .filter-group {
+      .el-row {
+        margin-top: 0 !important;
       }
+    }
 
-      .table-content {
-        border-bottom: none;
+    .table-content {
+      border-bottom: none;
+    }
+
+    .btn-group {
+      .input-with-select {
+        width: 200px
       }
+    }
+
+    .manual-scanning-btn {
+      margin-left: 4px;
+    }
+
+    .scan-progress {
+      float: left;
+      margin-left: 4px;
+      margin-top: 10px
     }
   }
 }
@@ -204,11 +224,14 @@
       height: 86vh;
       display: flex;
       flex-direction: column;
+
       .el-dialog__header {
         min-height: 36px;
       }
+
       .el-dialog__body {
         flex: 1;
+
         .dialog-wrapper {
           height: 100%;
           padding: 0;
@@ -229,4 +252,5 @@
     }
   }
 }
+
 </style>
