@@ -65,10 +65,21 @@ export default {
   },
 
   methods: {
+    updateCheck() {
+      this.levelEnumOptions = this.levelEnumOptions.map((item) => ({
+        ...item,
+        icon:
+          this.alarmLevelRingConfig.toString() === item.value.toString()
+            ? "el-icon-circle-check"
+            : "",
+      }));
+    },
     setAlarmCountConfig(val) {
       alarmService.setAlarmLevelRingConifg(val).then((res) => {
         if (res.status === 200) {
           this.$success(res.message);
+          this.alarmLevelRingConfig = val;
+          this.updateCheck();
         }
       });
     },
@@ -77,13 +88,7 @@ export default {
       alarmService.getAlarmLevelRingConifg().then((res) => {
         if (res.status === 200) {
           this.alarmLevelRingConfig = res.data;
-          this.levelEnumOptions = this.levelEnumOptions.map((item) => ({
-            ...item,
-            icon:
-              this.alarmLevelRingConfig.toString() === item.value
-                ? "el-icon-circle-check"
-                : "",
-          }));
+          this.updateCheck();
           if (fn) {
             fn();
           }
@@ -141,7 +146,7 @@ export default {
         params: {
           resourceId: -1,
           detectorId: -1,
-          alarmLevelRingConfig: this.alarmLevelRingConfig
+          alarmLevelRingConfig: this.alarmLevelRingConfig,
         },
         query: { source: "alarmStatistic" },
       });

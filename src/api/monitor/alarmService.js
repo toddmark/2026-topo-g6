@@ -49,8 +49,7 @@ const setAlarmLevelRingConifg = (alarmLevel) => {
 // 当前告警数量，告警等级(最高)统计
 const getAlarmStatistic = (val) => {
   return monitorRequest({
-    // url: `/api/v1/alarm/current/statistic/${val}`,
-    url: `/api/v1/alarm/current/statistic`,
+    url: `/api/v1/alarm/current/statistic/${val}`,
     method: 'get',
   })
 };
