@@ -7,7 +7,11 @@
       :max="99"
     >
       <el-tooltip content="当前告警" effect="dark" placement="bottom">
-        <div class="msg-wrapper" @click="toMonitorAlarmPage">
+        <div
+          class="msg-wrapper"
+          @click="toMonitorAlarmPage"
+          @contextmenu.prevent="openContextMenu"
+        >
           <i class="iconfont hite-msg">&#xe6c9;</i>
         </div></el-tooltip
       >
@@ -35,16 +39,58 @@ export default {
   name: "AlarmStatistic",
   components: { AlarmLabel },
   data() {
+    const dictionaryCache = this.$store.getters.dictionaryInfo;
+    const levelEnumOptions = [];
+    dictionaryCache["monitor_detector_level"].options.forEach((op) => {
+      levelEnumOptions.push({
+        label: op.label,
+        value: op.value,
+        onClick: () => {
+          this.setAlarmCountConfig(op.value);
+        },
+      });
+    });
     return {
       count: 0,
       maxAlarmLevel: 0,
       alarmTipTopic: "notice_message_" + this.$store.getters.userInfo.id,
+      levelEnumOptions,
+      alarmLevelRingConfig: 0,
     };
   },
   created() {
-    this.loadTotal();
+    this.getAlarmCountConfig(() => {
+      this.loadTotal();
+    });
   },
+
   methods: {
+    setAlarmCountConfig(val) {
+      alarmService.setAlarmLevelRingConifg(val).then((res) => {
+        if (res.status === 200) {
+          this.$success(res.message);
+        }
+      });
+    },
+
+    getAlarmCountConfig(fn) {
+      alarmService.getAlarmLevelRingConifg().then((res) => {
+        if (res.status === 200) {
+          this.alarmLevelRingConfig = res.data;
+          this.levelEnumOptions = this.levelEnumOptions.map((item) => ({
+            ...item,
+            icon:
+              this.alarmLevelRingConfig.toString() === item.value
+                ? "el-icon-circle-check"
+                : "",
+          }));
+          if (fn) {
+            fn();
+          }
+        }
+      });
+    },
+
     showAlartTip(data) {
       if (!data) return;
 
@@ -65,8 +111,9 @@ export default {
         }
       });
     },
+
     loadTotal(data) {
-      alarmService.getAlarmStatistic().then((res) => {
+      alarmService.getAlarmStatistic(this.alarmLevelRingConfig).then((res) => {
         if (res.status === 200) {
           const data = getObject(res.data);
           const count = getNumber(data.count);
@@ -87,15 +134,39 @@ export default {
 
       return "";
     },
+
     toMonitorAlarmPage() {
       this.$toPage({
         name: "alarmHistoryPage",
         params: {
           resourceId: -1,
           detectorId: -1,
+          alarmLevelRingConfig: this.alarmLevelRingConfig
         },
         query: { source: "alarmStatistic" },
       });
+    },
+
+    openContextMenu() {
+      this.$contextmenu({
+        items: [
+          {
+            label: "告警等级设置",
+            icon: "el-icon-setting",
+            divided: true,
+            minWidth: 0,
+            children: this.levelEnumOptions,
+          },
+        ],
+        event,
+        //x: event.clientX,
+        //y: event.clientY,
+        customClass: "alarm-right-ring-custom-class",
+        zIndex: 3001,
+        minWidth: 230,
+      });
+
+      return false;
     },
   },
 };
@@ -364,6 +435,12 @@ div.hite-notification__alarm-tip {
     color: var(--el-dialog__headerbtn-el-icon-color);
     top: 15px;
     right: 12px;
+  }
+}
+
+.alarm-right-ring-custom-class {
+  .menu_item_icon {
+    font-size: 18px;
   }
 }
 </style>

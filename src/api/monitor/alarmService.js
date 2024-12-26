@@ -32,10 +32,25 @@ const getAlarmCount = (params) => {
   })
 }
 
-// 当前告警数量，告警等级(最高)统计
-const getAlarmStatistic = () => {
+const getAlarmLevelRingConifg = () => {
   return monitorRequest({
-    url: '/api/v1/alarm/current/statistic',
+    url: `/api/v1/alarm/count/config`,
+    method: 'get',
+  })
+}
+
+const setAlarmLevelRingConifg = (alarmLevel) => {
+  return monitorRequest({
+    url: `/api/v1/alarm/count/config/${alarmLevel}`,
+    method: 'post',
+  })
+}
+
+// 当前告警数量，告警等级(最高)统计
+const getAlarmStatistic = (val) => {
+  return monitorRequest({
+    // url: `/api/v1/alarm/current/statistic/${val}`,
+    url: `/api/v1/alarm/current/statistic`,
     method: 'get',
   })
 };
@@ -232,4 +247,6 @@ export default {
   stormSaveTopology,
   getTopologyData,
   recoverAllAlarm,
+  getAlarmLevelRingConifg,
+  setAlarmLevelRingConifg,
 }

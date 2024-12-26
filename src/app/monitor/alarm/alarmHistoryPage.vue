@@ -113,7 +113,7 @@
             <i class="file-success iconfont">&#xe63a;</i>
             <i class="file-remove iconfont" @click="removeFile">&#xe62f;</i>
           </div>
-        </hite-form-item>   
+        </hite-form-item>
       </hite-form>
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="dialogConfirmVisible = false">取消</hite-button>
@@ -199,7 +199,7 @@
           display: flex;
           .query-condition-wrapper {
             flex: 1;
-            overflow: hidden; 
+            overflow: hidden;
             white-space: nowrap;
             text-overflow: ellipsis;
           }
