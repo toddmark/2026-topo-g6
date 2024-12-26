@@ -114,7 +114,7 @@ export default {
         if (res.status == 200) {
           this.record = res.data;
           this.$emit('recordStatus', this.record.status)
-          if (this.record.status != "processing") {
+          if (this.record.status != "processing" && this.record.status != "wait") {
             this.cost = this.__formatDuration(this.record.startTime, this.record.endTime);
           }
         } else {
