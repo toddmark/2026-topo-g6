@@ -15,7 +15,7 @@ export default {
       treeData: [],
       selectedData: null,
       current: "",
-      currentTool : "",
+      currentTool: "",
       tools: [],
       defaultProps: {
         children: 'children',
@@ -34,6 +34,13 @@ export default {
           this.tools.splice(0, this.tools.length);
           toolService.getTools(this.current).then(res => {
             if (res.status == 200) {
+              res.data.push({
+                "description": "sqlsqlsqlsqlsqlsqlsqlsqlsqlsqlsql",
+                "icon": "tool-sql",
+                "id": 99,
+                "label": "sql浏览",
+                "name": "sql"
+              })
               const data = getArray(res.data);
               this.tools = chunk(data, 4);
             } else {
@@ -53,7 +60,7 @@ export default {
     const treeData = filterTree({
       root: this.$store.getters.resourceTree.children,
       condition: ({ node, level, parent }) => {
-        const filterOutName  = ["Link", "Subnet", "device"];
+        const filterOutName = ["Link", "Subnet", "device"];
         return node.name && !filterOutName.includes(node.name);
       },
     });
@@ -70,10 +77,10 @@ export default {
       this.current = data.name;
       this.selectedData = data;
     },
-    onClick(tool){
+    onClick(tool) {
       this.currentTool = tool;
     },
-    openAct(tool, index){
+    openAct(tool, index) {
       const config = name2Config(tool.name);
 
       if (!config) return;

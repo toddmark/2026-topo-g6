@@ -301,6 +301,33 @@ export const getIpmiConfig = () => {
   };
 };
 
+export const getSqlConfig = () => {
+  return {
+    tool: {
+      name: "sql",
+      type: "sql",
+      label: "SQL连接",
+    },
+    params: {
+      ipAddress: "",
+      username: "",
+      password: "",
+      // ipAddress: "192.168.7.26",
+      // username: "root",
+      // password: "Centos76",
+      database: "",
+      resource: "",
+      port: 6379,
+      samplingId: null,
+    },
+    props: {
+      metaClass: void 0,
+      autoFetchCredential: false,
+      defaultResourceId: void 0,
+    },
+  };
+};
+
 export const getMongoDBConfig = () => {
   return {
     tool: {
@@ -474,6 +501,7 @@ export const getConfigMap = () => {
     mqtt: getMqttConfig(),
     jdbc: getJdbcConfig(),
     ipmi: getIpmiConfig(),
+    sql: getSqlConfig(),
   };
 
   return configMap;
