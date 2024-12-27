@@ -44,6 +44,14 @@
         <hite-button @click="confirmSettingTrap">保存</hite-button>
       </div>
     </hite-dialog>
+    <alarm-level-dialog
+      v-if="alarmLevelCfg.visible"
+      :visible="alarmLevelCfg.visible"
+      :data="alarmLevelCfg.data"
+      :cfmBtnLoading="alarmLevelCfg.cfmBtnLoading"
+      @save="saveAlarmLevel"
+      @close="closeEditLevelDialog"
+    />
   </div>
 </template>
 
