@@ -2,5 +2,6 @@
   "userMessage": false,
   "helpCenter": false,
   "loginMode": "inner",
-  "loginUrl": ""
+  "loginUrl": "",
+  "rightTopCornerRing": true
 }
