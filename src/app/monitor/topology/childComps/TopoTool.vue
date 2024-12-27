@@ -592,9 +592,9 @@
         v-if="
           !isEdit &&
           graph &&
-          isWholeNetTopo(toolConfig.name) &&
-          $store.getters.roles.includes('administrator')
+          isWholeNetTopo(toolConfig.name)
         "
+        v-permission="['monitor:topology:discover']"
         content="自动发现"
         placement="bottom"
       >

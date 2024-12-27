@@ -5,6 +5,7 @@ import mibService from "@/api/monitor/mibService.js";
 import ToolExecutor from '@/api/operation/toolExecutor.js';
 import OidSelect from '@/app/components/oid/select/index.vue'
 import IpPicker from "@/app/components/ip-picker/index.vue";
+import importLogDialog from "@/app/monitor/mib/components/importLogDialog.vue"
 
 export default {
     name: "mib",
@@ -13,6 +14,7 @@ export default {
       SamplingSelect,
       OidSelect,
       IpPicker,
+      importLogDialog
     },
     data(){
       return {
@@ -582,12 +584,17 @@ export default {
             
             mibService.uploadMibFile(formData, this.importForm.manufacturer, this.importForm.initTrapAlarmConfig).then(res => {
               if(res.status === 200) {
-                this.$message({
-                  message: '上传成功',
-                  type: 'success',
-                });
                 this.$refs.mibTree.reload()
                 this.dialogImportVisible = false
+                const logs = res.data
+                if(logs && logs.length > 0) {
+                  this.$refs.importLogDialog.openDialog(logs)
+                } else {
+                  this.$message({
+                    message: '上传成功',
+                    type: 'success',
+                  });
+                }
               } else {
                 // this.$message.error(res.message);
                 this.$errorTip(res.message)

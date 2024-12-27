@@ -73,7 +73,16 @@
               :visible-arrow="true"
               :enterable="false"
             >
-              <span :class="['tooltip-label', {'is-thales': $$hiteConfig.topo.config.topoTree.treeWidth > 280 && data.isLeaf}]">
+              <span
+                :class="[
+                  'tooltip-label',
+                  {
+                    'is-thales':
+                      $$hiteConfig.topo.config.topoTree.treeWidth > 280 &&
+                      data.isLeaf,
+                  },
+                ]"
+              >
                 {{ data.label }}
               </span>
             </hite-tooltip>
@@ -262,15 +271,17 @@ export default {
   data() {
     const alarmOptions = this.__getTopoAlarmLevel();
     let alarmOpsTemp = [];
-    Object.keys(alarmOptions).reverse().forEach((item) => {
-      const alarmObj = alarmOptions[item];
-      alarmOpsTemp.push({
-        color: alarmObj.color,
-        class: alarmObj.name,
-        text: alarmObj.label,
-        level: Number(item),
+    Object.keys(alarmOptions)
+      .reverse()
+      .forEach((item) => {
+        const alarmObj = alarmOptions[item];
+        alarmOpsTemp.push({
+          color: alarmObj.color,
+          class: alarmObj.name,
+          text: alarmObj.label,
+          level: Number(item),
+        });
       });
-    });
     return {
       filterText: "",
       treeData: [],
@@ -606,7 +617,7 @@ export default {
                   successCall();
                   setTimeout(() => {
                     this.getCategoryTree();
-                  },500)
+                  }, 500);
                 }
               });
             }
@@ -726,7 +737,8 @@ export default {
 
     nodeExpand(data) {
       const id = `${data.id}-${data.isLeaf}`;
-      if (!this.expandedTree.includes(id)) {
+      // 只记录根节点
+      if (!this.expandedTree.includes(id) && data.parentId === 0) {
         this.expandedTree.push(id);
       }
     },
@@ -782,8 +794,11 @@ export default {
       if (!data.isLeaf) {
         className += "is-not-leaf";
       }
-      if(this.$$hiteConfig.topo.config.topoTree.treeWidth > 280 && data.isLeaf) {
-        className += 'thales-width'
+      if (
+        this.$$hiteConfig.topo.config.topoTree.treeWidth > 280 &&
+        data.isLeaf
+      ) {
+        className += "thales-width";
       }
       return className;
     },
@@ -801,7 +816,7 @@ export default {
   flex-shrink: 0;
   // border-right: 1px solid #d9d9d9;
   // border-right: 1px solid var(--leftside-body-border-color);
-  height: 100vh;
+  height: 95vh;
   background-color: var(--left-menu-bg);
   .search-panel {
     position: relative;

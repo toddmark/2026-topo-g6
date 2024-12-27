@@ -4,7 +4,7 @@ import samplingSelect from "@/app/components/sampling-select/index.vue";
 import radarDark from "./radar-dark.json"
 import radarLight from "./radar-light.json"
 import discoverForm from "@/app/components/discover/form/index.vue";
-import discoveryRecordDetail from '@/app/components/lldpView/componnets/discovery/record/detail.vue'
+import discoveryRecordDetail from '@/app/discovery/record/detail.vue'
 
 export default {
   components: {

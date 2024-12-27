@@ -146,7 +146,7 @@
             </hite-form-item>
           </hite-col>
           <hite-col
-            v-if="plan.importMode === 'auto' && plan.method === 'direct' && !hideMap.topologyList"
+            v-if="plan.importMode === 'auto' && plan.method === 'direct' && !hideMap.topologyList && (mode !== 'component' || (mode === 'component' && topoName !== 'subnet' && topoName !== 'default_topology') )"
             :span="12"
           >
             <hite-form-item

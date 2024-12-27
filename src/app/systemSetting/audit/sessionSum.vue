@@ -10,7 +10,7 @@
     <div class="session-sum-content">
       <hite-form class="session-sum-form" ref="form" label-width="40px">
         <hite-row :span="24" :gutter="20">
-          <hite-col :span="12">
+          <hite-col :span="24">
             <hite-form-item label="时间" key="timepicker">
               <el-date-picker
                 v-model="form.timeRange"
@@ -21,17 +21,20 @@
                 end-placeholder="结束日期"
                 value-format="yyyy-MM-dd HH:mm:ss"
                 :picker-options="pickerOptions"
+                class="date-picker"
+                :clearable="false"
               >
               </el-date-picker>
+              <hite-button @click="checkLoginSum"> 查询 </hite-button>
             </hite-form-item>
           </hite-col>
 
-          <hite-col :span="6">
-            <hite-button @click="checkLoginSum"> 查询 </hite-button>
-          </hite-col>
           <hite-col :span="24">
             <hite-collapse>
               <hite-collapse-item title="用户登录总时长" name="1">
+                <p v-if="totalTimeCount" class="total-text">
+                  登录时长总计：{{ totalTimeCount }}
+                </p>
                 <hite-static-table
                   :config="loginTimeCountTableConfig"
                   :value="loginTimeCountTable"
@@ -39,6 +42,9 @@
                 </hite-static-table>
               </hite-collapse-item>
               <hite-collapse-item title="用户登录总次数" name="2">
+                <p v-if="totalTimesCount" class="total-text">
+                  登录时长总计：{{ totalTimesCount }}
+                </p>
                 <hite-static-table
                   :config="loginTimesTableConfig"
                   :value="loginTimesTable"
@@ -92,7 +98,9 @@ export default {
   data() {
     const currentSumMonth = moment().daysInMonth();
     const month1 = moment().date(1).format("yyyy-MM-DD 00:00:00");
-    const month30 = moment().date(moment().date()).format("yyyy-MM-DD HH:mm:ss");
+    const month30 = moment()
+      .date(moment().date())
+      .format("yyyy-MM-DD HH:mm:ss");
     return {
       visible: false,
       form: {
@@ -108,7 +116,7 @@ export default {
         selectMode: false,
         columns: [
           { name: "account", label: "用户名", width: 120 },
-          { name: "timeCount", label: "登录时长",  },
+          { name: "timeCount", label: "登录时长" },
         ],
       },
       loginTimesTable: [],
@@ -116,7 +124,7 @@ export default {
         selectMode: false,
         columns: [
           { name: "account", label: "用户名", width: 120 },
-          { name: "times", label: "登录次数",  },
+          { name: "times", label: "登录次数" },
         ],
       },
       operateTable: [],
@@ -124,7 +132,7 @@ export default {
         selectMode: false,
         columns: [
           { name: "module", label: "模块+动作", width: 120 },
-          { name: "act", label: "次数",  },
+          { name: "act", label: "次数" },
         ],
       },
       loginIpSummaryTable: [],
@@ -132,7 +140,7 @@ export default {
         selectMode: false,
         columns: [
           { name: "loginIP", label: "登录过的IP", width: 120 },
-          { name: "loginCount", label: "登录过的账号", },
+          { name: "loginCount", label: "登录过的账号" },
         ],
       },
     };
@@ -143,6 +151,19 @@ export default {
     },
     loginTimeCountTableTop5() {
       return JSON.parse(JSON.stringify(this.loginTimeCountTable)).splice(0, 5);
+    },
+    totalTimeCount() {
+      const allTime = this.loginTimeCountTable.reduce((acc, cur) => {
+        return acc + cur.time;
+      }, 0);
+      return this.convertSeconds(allTime);
+    },
+
+    totalTimesCount() {
+      const allCount = this.loginTimesTable.reduce((acc, cur) => {
+        return acc + cur.times;
+      }, 0);
+      return allCount;
     },
   },
   mounted() {},
@@ -161,9 +182,12 @@ export default {
         result += hours + "小时";
       }
       if (minutes > 0) {
-        minutes += minutes + "分钟";
+        result += minutes + "分钟";
       }
-      return result + remainingSeconds + "秒";
+      if (remainingSeconds > 0) {
+        result += remainingSeconds + "秒";
+      }
+      return result;
     },
 
     clearTable() {
@@ -204,10 +228,6 @@ export default {
                   });
                 }
                 this.loginTimeCountTable.sort((a, b) => b.time - a.time);
-                console.log(
-                  "🚀 ~ .then ~ this.loginTimeCountTable:",
-                  this.loginTimeCountTable
-                );
               }
 
               if (loginTimes) {
@@ -244,6 +264,9 @@ export default {
 
     showDialog() {
       this.visible = true;
+      this.form.timeRange[1] = moment()
+        .date(moment().date())
+        .format("yyyy-MM-DD HH:mm:ss");
     },
 
     timeRangeChange(val) {
@@ -268,6 +291,12 @@ export default {
   &-content {
     height: 600px;
     overflow-y: scroll;
+    .date-picker {
+      width: 400px;
+    }
+    .total-text {
+      padding-left: 20px;
+    }
   }
   &-form {
     padding: 10px;

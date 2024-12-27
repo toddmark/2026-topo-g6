@@ -32,11 +32,11 @@ export default {
           actions: [
             {
               name: "stop", label: "终止发现", icon: "stop", act: this.stop, hide: true,
-              validate: (row, index) => { return row.status == 'processing'; }
+              validate: (row, index) => { return row.status == 'processing' || row.status == 'wait'; }
             },
             {
               name: "delete", label: "删除", icon: "delete", permission: "resource:discoveryRecord:del", act: this.deleteRow, hide: true,
-              validate: (row, index) => { return row.status != 'processing'; }
+              validate: (row, index) => { return row.status != 'processing' && row.status != 'wait'; }
             }
           ]
         },
