@@ -13,8 +13,8 @@
           @contextmenu.prevent="openContextMenu"
         >
           <i class="iconfont hite-msg">&#xe6c9;</i>
-        </div></el-tooltip
-      >
+        </div>
+      </el-tooltip>
     </el-badge>
     <hite-beeper
       type="websocket"
@@ -153,6 +153,9 @@ export default {
     },
 
     openContextMenu() {
+      if (!this.$$hiteConfig.global.config.rightTopCornerRing) {
+        return;
+      }
       this.$contextmenu({
         items: [
           {
