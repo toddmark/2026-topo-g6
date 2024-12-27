@@ -4,23 +4,28 @@ import { getArray } from "@/utils/index";
 
 export const queryLinks = async (args = {}) => {
   const result = { success: false, res: null, data: [], message: "" };
-  const { resourceId, vm } = args;
-  const model = { metaClass: "Link", pageSize: 100 };
+  const { resourceIds, vm } = args;
+  const model = { metaClass: "Link", pageSize: 10000 };
+  const resourceFilter = [];
 
-  model.filters = [
-    vm.__newFilter({
-      column: "fromId",
-      comparison: "EQ",
-      params: resourceId,
-      condition: "OR",
-    }),
-    vm.__newFilter({
-      column: "toId",
-      comparison: "EQ",
-      params: resourceId,
-      condition: "OR",
-    }),
-  ];
+  resourceIds.forEach((resourceId) => {
+    resourceFilter.push(
+      vm.__newFilter({
+        column: "fromId",
+        comparison: "EQ",
+        params: resourceId,
+        condition: "OR",
+      }),
+      vm.__newFilter({
+        column: "toId",
+        comparison: "EQ",
+        params: resourceId,
+        condition: "OR",
+      })
+    );
+  });
+
+  model.filters = { condition: "AND", filters: resourceFilter };
 
   try {
     const res = await formDataService.page(

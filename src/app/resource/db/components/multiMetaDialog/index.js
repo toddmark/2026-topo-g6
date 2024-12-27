@@ -32,8 +32,6 @@ export default {
       },
       tableConfig: getTableConfig({ vm: this }),
       value: [],
-      // 查询链路队列
-      linksQueue: new RequestQueue({ concurrency: 6 }),
       // 提交队列
       submitQueue: new RequestQueue({ concurrency: 1 }),
       // 提交链路队列
@@ -50,7 +48,6 @@ export default {
     },
   },
   beforeDestroy() {
-    this.linksQueue.resetQueue();
     this.submitQueue.resetQueue();
     this.submitLinksQueue.resetQueue();
   },
@@ -59,7 +56,6 @@ export default {
       this.loading = true;
       await this.queryLinks();
       this.loading = false;
-      this.linksQueue.resetQueue();
     },
     // 请求节点的相关链路
     async queryLinks() {
@@ -69,47 +65,62 @@ export default {
         return Promise.resolve();
       }
 
-      let hasFailedQuery = false;
-
-      value.forEach((row, index) => {
+      const resourceIds = value.reduce((resourceIds, row) => {
         // 存入原来的资源类型
         row._originalMetaClass = row.metaClass;
+        resourceIds.push(row.id);
+        return resourceIds;
+      }, []);
 
-        // 将请求放入查询链路队列
-        this.linksQueue.enqueue(async () => {
-          const { success, data, message } = await queryLinks({
-            resourceId: row.id,
-            vm: this,
-          });
-
-          if (success) {
-            row._links = data;
-            row._linksCount = String(data.length);
-            row._queryLinksStatus = "success";
-          } else {
-            row._queryLinksStatus = "fail";
-            hasFailedQuery = true;
-          }
-
-          if (hasFailedQuery) {
-            const total = value.length;
-
-            if (index === total - 1) {
-              this.$errorTip(
-                `链路读取失败，建议先停止转换操作，否则可能出现链路丢失`
-              );
-            }
-          }
-        });
+      const {
+        success,
+        data: allLinks,
+        message,
+      } = await queryLinks({
+        resourceIds,
+        vm: this,
       });
 
-      await this.linksQueue.onQueueEmpty();
+      value.forEach((row) => {
+        if (success) {
+          // 找到链路中存在当前节点的链路
+          const links = JSON.parse(
+            JSON.stringify(
+              allLinks.filter((link) =>
+                [link.fromId, link.toId].includes(row.id)
+              )
+            )
+          );
+
+          row._links = links;
+          row._linksCount = String(row._links.length);
+          row._queryLinksStatus = "success";
+        } else {
+          row._links = [];
+          row._linksCount = String(row._links.length);
+          row._queryLinksStatus = "fail";
+        }
+      });
 
       this.value = value;
+
+      if (!success) {
+        this.$errorTip(`链路读取失败 ${message ? message : ""}`);
+      }
     },
     validate() {
       return new Promise((resolve) =>
-        this.$refs.form.validate((valid) => resolve(valid))
+        this.$refs.form.validate((valid) => {
+          const ifAllQueryLinkSuccess = this.value.every(
+            (row) => row._queryLinksStatus === "success"
+          );
+
+          if (!ifAllQueryLinkSuccess) {
+            this.$errorTip("存在查询链路失败的节点，请稍后再进行批量转换处理");
+          }
+
+          resolve(valid && ifAllQueryLinkSuccess);
+        })
       );
     },
     async submit() {
@@ -145,9 +156,7 @@ export default {
 
               this.processCfg = getProcessCfg();
               this.$errorTip(
-                `删除失败 ${
-                  dResult.message ? dResult.message : ""
-                }，建议先停止转换操作，否则可能出现链路丢失`
+                `删除失败 ${dResult.message ? dResult.message : ""}`
               );
               return { next: false, ifExecEmptyResolve: true };
             }
@@ -157,6 +166,7 @@ export default {
           if (row._nodeStatus !== "success") {
             resource.id = null;
             resource.name = null;
+            resource.metaClass = this.form.metaClass;
             console.log("新增节点 start", index);
             // 再创建资源
             const cResult = await createResource({ resource });
@@ -166,6 +176,22 @@ export default {
               row._nodeStatus = "success";
               row._newId = cResult.data.id;
               row._newMetaClass = cResult.data.metaClass;
+
+              // 新增节点成功，检查当前列表中的每个节点的links，如果包含了原id，那么更新为新增节点的id
+              this.value.forEach((item) => {
+                item._links.forEach((link) => {
+                  if (link.fromId == row.id) {
+                    link.fromId = row._newId;
+                    link.fromClass = row._newMetaClass;
+                  }
+
+                  if (link.toId == row.id) {
+                    link.toId = row._newId;
+                    link.toClass = row._newMetaClass;
+                  }
+                });
+              });
+
               this.refreshTable();
             } else {
               row._nodeStatus = "fail";
@@ -175,7 +201,7 @@ export default {
               this.$errorTip(
                 `创建失败 ${
                   cResult.message ? cResult.message : ""
-                }，建议先停止转换操作，否则可能出现链路丢失`
+                }，建议导出失败项的链路数据，否则可能出现链路丢失`
               );
               return { next: false, ifExecEmptyResolve: true };
             }
@@ -188,22 +214,12 @@ export default {
             if (links.length > 0) {
               // 由于节点生成新的id，相关的链路也要更新响应的节点id
               links.forEach((linkRow, index) => {
-                const link = JSON.parse(JSON.stringify(row));
+                const link = JSON.parse(JSON.stringify(linkRow));
 
                 this.submitLinksQueue.enqueue(async () => {
                   if (linkRow._linksStatus !== "success") {
                     link.id = null;
                     link.name = null;
-
-                    if (link.fromId == row.id) {
-                      link.fromId = row._newId;
-                      link.fromClass = row._newMetaClass;
-                    }
-
-                    if (link.toId == row.id) {
-                      link.toId = row._newId;
-                      link.toClass = row._newMetaClass;
-                    }
 
                     console.log("新增链路 start", index);
                     const cLinkResult = await createResource({
@@ -211,6 +227,7 @@ export default {
                     });
                     console.log("新增链路 end", index);
                     if (cLinkResult.success) {
+                      // 新建链路成功
                       linkRow._linksStatus = "success";
                     } else {
                       linkRow._linksStatus = "fail";
@@ -219,7 +236,7 @@ export default {
                       this.$errorTip(
                         `创建链路失败 ${
                           cLinkResult.message ? cLinkResult.message : ""
-                        }，建议先停止转换操作，否则可能出现链路丢失`
+                        }，建议先导出失败项的链路数据，否则可能出现链路丢失`
                       );
                       return { next: false, ifExecEmptyResolve: true };
                     }
