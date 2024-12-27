@@ -1,12 +1,12 @@
+import { EDGE_RIGHT_MENU } from "../../utils/config";
+
+
 export const getNodes = (mainTopo, item) => {
   const model = item.getModel();
   let { config } = model;
 
   let result = [];
-  const originContextMenu = [
-    { id: 1, label: "当前告警", checked: true },
-    { id: 2, label: "性能详情", checked: true },
-    { id: 3, label: "配置详情", checked: true }];
+  const originContextMenu = EDGE_RIGHT_MENU;
   let RIGHT_MENU = [];
   const overContextMenu = mainTopo.$$hiteConfig.topo.config.edge.overContextMenu;
   if (overContextMenu) {
@@ -66,7 +66,7 @@ export const getNodes = (mainTopo, item) => {
 }
 
 async function toDetail(resourceId, resourceClass, type) {
-  resourceClass = type == 3? (resourceClass || 'PhysicalLink'): (resourceClass || 'Resource')
+  resourceClass = type == 3 ? (resourceClass || 'PhysicalLink') : (resourceClass || 'Resource')
   const formName = this.__getMetaForm(resourceClass, "RESOURCE", "config");
   const { resourceStatus, res } = await this.$isResourceDeleted({
     form: formName,
@@ -74,7 +74,7 @@ async function toDetail(resourceId, resourceClass, type) {
   });
 
   if (resourceStatus === "exist") {
-    if(type == 1) {
+    if (type == 1) {
       this.$toPage({
         name: 'alarmHistoryPage',
         params: {
@@ -83,7 +83,7 @@ async function toDetail(resourceId, resourceClass, type) {
         },
         query: { excludeAlarmType: 'storm', source: 'topo' },
       })
-    } else if(type == 2) {
+    } else if (type == 2) {
       this.$toPage({
         name: "performanceDetail",
         params: {

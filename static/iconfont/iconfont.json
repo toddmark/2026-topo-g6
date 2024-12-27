@@ -6,6 +6,13 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "42966166",
+      "name": "告警等级配置",
+      "font_class": "gaojingdengjipeizhi",
+      "unicode": "e6f2",
+      "unicode_decimal": 59122
+    },
+    {
       "icon_id": "42761120",
       "name": "链路详情",
       "font_class": "lianluxiangqing",

@@ -303,18 +303,14 @@
 
 <script>
 import resourcePicker from "@/app/components/resource/picker/index.vue";
-import { edgesToG6, formatEdgeLabel } from "../g6Assets/utils";
+import { edgesToG6, formatEdgeLabel  } from "../g6Assets/utils";
 import service from "@/api/display/indicator.js";
 import DragCheckListVue from "../childComps/DragCheckList.vue";
 import IndicatorConfig from "@/app/monitor/topology/childComps/indicatorConfig.vue";
 import { linkLabelOptions } from "../constant";
 import form from "@/app/components/discover/form";
+import { EDGE_RIGHT_MENU } from "../mainTopo/utils/config";
 
-const RIGHT_MENU = [
-  { id: 1, label: "当前告警", checked: true },
-  { id: 2, label: "性能详情", checked: true },
-  { id: 3, label: "配置详情", checked: true },
-];
 
 const FormInit = {
   config: {
@@ -393,9 +389,10 @@ export default {
         contextMenuTreeData: [],
       },
       topoConfig: {},
-      contextMenuTreeData: JSON.parse(JSON.stringify(RIGHT_MENU)),
+      contextMenuTreeData: JSON.parse(JSON.stringify(EDGE_RIGHT_MENU)),
       tipInfoTreeData: [],
       linkLabelOptions,
+      EDGE_RIGHT_MENU,
     };
   },
 
@@ -622,7 +619,7 @@ export default {
       this.contextMenuBtnEdit = false;
       this.form.config.contextMenuBtnEdit = false;
       this.form.config.contextMenuInfo = [];
-      this.contextMenuTreeData = JSON.parse(JSON.stringify(RIGHT_MENU));
+      this.contextMenuTreeData = JSON.parse(JSON.stringify(EDGE_RIGHT_MENU));
       this.$refs.contextMenuList?.setCheckedKeys(
         this.origin.contextMenuTreeData
       );
@@ -630,13 +627,13 @@ export default {
     },
 
     getContextMenuInfo(metaClass) {
-      this.origin.contextMenuTreeData = JSON.parse(JSON.stringify(RIGHT_MENU));
+      this.origin.contextMenuTreeData = JSON.parse(JSON.stringify(EDGE_RIGHT_MENU));
       const { config } = this.form;
 
       if (config.contextMenuInfo && config.contextMenuInfo.length > 0) {
         this.contextMenuTreeData = config.contextMenuInfo;
       } else {
-        this.contextMenuTreeData = JSON.parse(JSON.stringify(RIGHT_MENU));
+        this.contextMenuTreeData = JSON.parse(JSON.stringify(EDGE_RIGHT_MENU));
       }
       this.$nextTick(() => {
         this.$refs.contextMenuList?.setCheckedKeys(this.contextMenuTreeData);
