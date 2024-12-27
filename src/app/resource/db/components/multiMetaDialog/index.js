@@ -69,7 +69,9 @@ export default {
         return Promise.resolve();
       }
 
-      value.forEach((row) => {
+      let hasFailedQuery = false;
+
+      value.forEach((row, index) => {
         // 存入原来的资源类型
         row._originalMetaClass = row.metaClass;
 
@@ -83,8 +85,20 @@ export default {
           if (success) {
             row._links = data;
             row._linksCount = String(data.length);
+            row._queryLinksStatus = "success";
           } else {
-            this.$errorTip(`链路读取失败: ${message}`);
+            row._queryLinksStatus = "fail";
+            hasFailedQuery = true;
+          }
+
+          if (hasFailedQuery) {
+            const total = value.length;
+
+            if (index === total - 1) {
+              this.$errorTip(
+                `链路读取失败，建议先停止转换操作，否则可能出现链路丢失`
+              );
+            }
           }
         });
       });
@@ -118,8 +132,10 @@ export default {
 
           // 重试时，如果已经删除成功，那么不用再次删除了
           if (row._deletingStatus !== "success") {
+            console.log("删除节点 start", index);
             // 先删除资源
             const dResult = await deleteResource({ resourceId: resource.id });
+            console.log("删除节点 end", index);
             if (dResult.success) {
               row._deletingStatus = "success";
             } else {
@@ -128,8 +144,12 @@ export default {
               this.refreshTable();
 
               this.processCfg = getProcessCfg();
-              this.$errorTip(`删除失败: ${dResult.message}`);
-              return { next: false };
+              this.$errorTip(
+                `删除失败 ${
+                  dResult.message ? dResult.message : ""
+                }，建议先停止转换操作，否则可能出现链路丢失`
+              );
+              return { next: false, ifExecEmptyResolve: true };
             }
           }
 
@@ -137,8 +157,10 @@ export default {
           if (row._nodeStatus !== "success") {
             resource.id = null;
             resource.name = null;
+            console.log("新增节点 start", index);
             // 再创建资源
             const cResult = await createResource({ resource });
+            console.log("新增节点 end", index);
             if (cResult.success) {
               // 新增成功
               row._nodeStatus = "success";
@@ -150,8 +172,12 @@ export default {
               this.refreshTable();
 
               this.processCfg = getProcessCfg();
-              this.$errorTip(`创建失败: ${cResult.message}`);
-              return { next: false };
+              this.$errorTip(
+                `创建失败 ${
+                  cResult.message ? cResult.message : ""
+                }，建议先停止转换操作，否则可能出现链路丢失`
+              );
+              return { next: false, ifExecEmptyResolve: true };
             }
           }
 
@@ -161,7 +187,7 @@ export default {
           if (row._linksStatus !== "success") {
             if (links.length > 0) {
               // 由于节点生成新的id，相关的链路也要更新响应的节点id
-              links.forEach((linkRow) => {
+              links.forEach((linkRow, index) => {
                 const link = JSON.parse(JSON.stringify(row));
 
                 this.submitLinksQueue.enqueue(async () => {
@@ -179,9 +205,11 @@ export default {
                       link.toClass = row._newMetaClass;
                     }
 
+                    console.log("新增链路 start", index);
                     const cLinkResult = await createResource({
                       resource: link,
                     });
+                    console.log("新增链路 end", index);
                     if (cLinkResult.success) {
                       linkRow._linksStatus = "success";
                     } else {
@@ -189,9 +217,11 @@ export default {
                       // 新增链路失败，停止提交链路队列、停止提交队列
                       this.processCfg = getProcessCfg();
                       this.$errorTip(
-                        `创建链路失败: ${cLinkResult.message}`
+                        `创建链路失败 ${
+                          cLinkResult.message ? cLinkResult.message : ""
+                        }，建议先停止转换操作，否则可能出现链路丢失`
                       );
-                      return { next: false };
+                      return { next: false, ifExecEmptyResolve: true };
                     }
                   }
                 });
@@ -204,11 +234,17 @@ export default {
               )
                 ? "success"
                 : "fail";
-
-              this.refreshTable();
             } else {
               // 没有链路，当做成功处理
               row._linksStatus = "success";
+            }
+
+            this.refreshTable();
+
+            // 链路转换失败，停止
+            if (row._linksStatus === "fail") {
+              this.processCfg = getProcessCfg();
+              return { next: false, ifExecEmptyResolve: true };
             }
           }
 

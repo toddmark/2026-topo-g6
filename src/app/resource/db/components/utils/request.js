@@ -1,4 +1,6 @@
+import formDataService from "@/api/form/formDataService.js";
 import resourceService from "@/api/cmdb/resourceService.js";
+import { getArray } from "@/utils/index";
 
 export const queryLinks = async (args = {}) => {
   const result = { success: false, res: null, data: [], message: "" };
@@ -21,10 +23,14 @@ export const queryLinks = async (args = {}) => {
   ];
 
   try {
-    const res = await resourceService.page(model);
+    const res = await formDataService.page(
+      "config_physical_link",
+      model,
+      "PhysicalLink"
+    );
 
     if (res.status == 200) {
-      result.data = res.data.rows;
+      result.data = getArray(res.data?.rows);
       result.success = true;
     }
 

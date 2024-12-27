@@ -30,8 +30,7 @@ export default class RequestQueue {
           console.log(error);
         })
         .then((args = {}) => {
-          console.log(args.next);
-          const { next = true, ifExecEmptyResolve = true } = args;
+          const { next = true, ifExecEmptyResolve = false } = args;
 
           if (next) {
             this.current--;

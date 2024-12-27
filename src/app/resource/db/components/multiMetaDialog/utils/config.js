@@ -21,6 +21,12 @@ export const getTableConfig = (args = {}) => {
         width: 150,
       },
       {
+        name: "_queryLinksStatus",
+        label: "关联链路查询状态",
+        type: "template",
+        width: 150,
+      },
+      {
         name: "_nodeStatus",
         label: "节点转换状态",
         type: "template",

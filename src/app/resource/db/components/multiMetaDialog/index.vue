@@ -3,7 +3,7 @@
     class="common-dialog multi-meta-dialog"
     title="批量切换类型"
     :visible="visible"
-    width="1000px"
+    width="1100px"
     top="9vh"
     @close="close"
   >
@@ -40,7 +40,11 @@
         >
           <template v-slot:row="scope">
             <template
-              v-if="['_nodeStatus', '_linksStatus'].includes(scope.column.name)"
+              v-if="
+                ['_queryLinksStatus', '_nodeStatus', '_linksStatus'].includes(
+                  scope.column.name
+                )
+              "
             >
               <hite-cell-tooltip
                 :value="getStatusText(scope.row[scope.column.name])"
