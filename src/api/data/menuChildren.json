@@ -876,5 +876,26 @@
     "path": "oidTranslateLibView/:id",
     "url": "operation/oidTranslateLib/oidTranslateLibView.vue",
     "title": "OID翻译详情"
+  }],
+  "timeTask": [{
+    "name": "timeTaskAdd",
+    "path": "timeTaskAdd",
+    "url": "systemSetting/timeTask/TaskDetail.vue",
+    "title": "新增定时任务"
+  },{
+    "name": "timeTaskEdit",
+    "path": "timeTaskEdit",
+    "url": "systemSetting/timeTask/TaskDetail.vue",
+    "title": "编辑定时任务"
+  },{
+    "name": "timeTaskView",
+    "path": "timeTaskView",
+    "url": "systemSetting/timeTask/TaskDetail.vue",
+    "title": "定时任务详情"
+  },{
+    "name": "timeTaskRecord",
+    "path": "timeTaskRecord",
+    "url": "systemSetting/timeTask/TaskRecord.vue",
+    "title": "新增定时任务"
   }]
 }
