@@ -12,7 +12,6 @@ export const getManagementTableConfig = (params = {}) => {
         type: "router",
         router: {
           name: "configBackupTasksDetail",
-          params: "id",
           params: [{ paramKey: "id", key: "ruleId" }],
         },
         sortable: false,

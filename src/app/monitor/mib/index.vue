@@ -478,6 +478,7 @@
         <hite-button @click="confirmImport">确定</hite-button>
       </div>
     </hite-dialog>
+    <importLogDialog ref="importLogDialog" />
   </div>
 </template>
 

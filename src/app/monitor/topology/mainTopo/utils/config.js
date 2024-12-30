@@ -112,3 +112,9 @@ export const getLayoutMap = (params = {}) => {
 export const getDefaultCreateLinkDialog = (params = {}) => {
   return { visible: false };
 };
+
+export const EDGE_RIGHT_MENU = [
+  { id: 1, label: "当前告警", checked: true },
+  { id: 2, label: "性能详情", checked: true },
+  { id: 3, label: "资源详情", checked: true },
+];
