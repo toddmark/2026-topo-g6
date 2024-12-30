@@ -27,7 +27,24 @@
               v-if="data.column.name == 'status'"
               :class="getExecStatusColor(data.row.status)"
               :value="data.row.status"
-              enum="report_exec_status"
+              :options="[
+                { label: '停用', value: 0 },
+                { label: '启用', value: 1 },
+              ]"
+            ></hite-enum>
+            <div v-if="data.column.name === 'executeTimes'">
+              <p>成功{{ data.row.succeedTime }}</p>
+              <p>失败{{ data.row.failedTime }}</p>
+            </div>
+            <hite-enum
+              v-if="data.column.name == 'executeStatus'"
+              :class="getResultExec(data.row.executeStatus)"
+              :value="data.row.executeStatus"
+              :options="[
+                { label: '成功', value: 1 },
+                { label: '中断', value: 2 },
+                { label: '失败', value: 3 },
+              ]"
             ></hite-enum>
           </template>
         </hite-main-table>
@@ -38,6 +55,7 @@
 
 <script>
 import timeTaskService from "@/api/systemSetting/timetTask/timeTaskService";
+import { template } from "lodash";
 
 export default {
   name: "",
@@ -47,7 +65,7 @@ export default {
       tableConfig: {
         selectMode: "multi",
         refresh: {
-          topics: "report_rule_change",
+          topics: "task_plan",
         },
         cellStyleFun: ({ row, column, rowIndex, columnIndex }) => {
           if (column.property == "status") {
@@ -71,56 +89,58 @@ export default {
         columns: [
           {
             name: "label",
-            label: "规则名称",
+            label: "名称",
             width: 120,
             type: "router",
             router: { name: "timeTaskView", params: "id" },
           },
-          // { name: "category", label: "报表类型", type:"enum", enum: "report_category", width:80},
           {
-            name: "mode",
-            label: "执行方式",
-            type: "enum",
-            enum: "report_exec_mode",
+            name: "type",
+            label: "分类",
             width: 100,
             widthFixed: true,
           },
           {
-            name: "nextTime",
-            label: "下次执行时间",
-            width: 180,
-            widthFixed: true,
-          },
-          {
-            name: "lastTime",
-            label: "最近执行时间",
-            width: 180,
+            name: "cron",
+            label: "周期",
+            width: 150,
             widthFixed: true,
           },
           {
             name: "status",
-            label: "最近执行状态",
+            label: "状态",
             type: "template",
-            enum: "report_exec_status",
-            width: 130,
+            width: 80,
             widthFixed: true,
           },
-          { name: "updatedBy", label: "执行人", width: 100, widthFixed: true },
           {
-            name: "updatedTime",
-            label: "更新时间",
+            name: "executeTimes",
+            type: "template",
+            label: "执行次数",
+            width: 120,
+            widthFixed: true,
+          },
+          {
+            name: "executeTime",
+            label: "上次执行时间",
             type: Date,
             width: 180,
             widthFixed: true,
           },
           {
-            name: "enable",
-            label: "管理状态",
+            name: "executeStatus",
+            label: "上次执行结果",
             type: "template",
-            enum: "report_rule_status",
-            width: 120,
+            width: 150,
             widthFixed: true,
           },
+          {
+            name: "nextTime",
+            label: "下次执行时间",
+            width: 150,
+            widthFixed: true,
+          },
+          { name: "updatedBy", label: "执行人", width: 100, widthFixed: true },
         ],
         operation: {
           width: 150,
@@ -129,49 +149,48 @@ export default {
               name: "gen",
               label: "执行",
               icon: "gen-report",
-              permission: "report:rule:exec",
-              act: this.execReportRule,
+              // permission: "report:rule:exec",
+              act: this.execTaskPlan,
             },
             {
               name: "start",
               label: "启用",
               icon: "start",
-              permission: "report:rule:enable",
-              act: this.enDisableReportRule,
+              // permission: "report:rule:enable",
+              act: this.updateStatus,
               hide: true,
               validate: (row, index) => {
-                return row.enable == "2";
+                return row.status === 0;
               },
             },
             {
               name: "stop",
               label: "停用",
               icon: "stop",
-              permission: "report:rule:enable",
-              act: this.enDisableReportRule,
+              act: this.updateStatus,
               hide: true,
               validate: (row, index) => {
-                return row.enable == "1";
+                return row.status === 1;
               },
             },
             {
               name: "edit",
               label: "编辑",
               icon: "edit",
-              permission: "report:rule:edit",
-              act: this.reportRuleEdit,
+              // permission: "report:rule:edit",
+              act: this.goEdit,
               validate: (row, index) => {
-                return row.enable == "2";
+                return row.status === 0;
               },
             },
             {
               name: "del",
               label: "删除",
               icon: "delete",
-              permission: "report:rule:del",
-              act: this.delReportRule,
+              // permission: "report:rule:del",
+              act: this.delTimeTask,
               validate: (row, index) => {
-                return row.enable == "2";
+                return row.status === 0;
               },
             },
           ],
@@ -192,15 +211,21 @@ export default {
     },
     getExecStatusColor(status) {
       if (status == "0") {
-        return "blue-column";
-      } else if (status == "1") {
-        return "yellow-column";
-      } else if (status == "2") {
-        return "green-column";
-      } else if (status == "3") {
         return "red-column";
+      } else if (status == "1") {
+        return "green-column";
       }
     },
+
+    getResultExec(value) {
+      const result = {
+        1: "green-column",
+        2: "red-column",
+        3: "yellow-column",
+      };
+      return result[value];
+    },
+
     getTaskRecordList(config) {
       timeTaskService.getPlanPage(config).then((res) => {
         this.page = res.data.rows;
@@ -222,6 +247,14 @@ export default {
       });
     },
 
+    delTimeTask({ id }) {
+      timeTaskService.delTaskPlan([id]).then((res) => {
+        if (res.status === 200) {
+          this.$success(res.message);
+        }
+      });
+    },
+
     batchDelTimeTask() {
       let selection = this.$refs.table.getSelection();
       if (selection.length == 0) {
@@ -231,7 +264,8 @@ export default {
         });
         return;
       }
-      selection = selection.filter((sel) => sel.enable == "2");
+
+      selection = selection.filter((sel) => sel.status === 0);
       if (selection.length === 0) {
         this.$message({
           message: "没有停用规则，不能进行删除",
@@ -246,23 +280,21 @@ export default {
       })
         .then(() => {
           this.multipleSelection = selection.map((item) => item.id);
-          reportRuleService
-            .delReportRule(this.multipleSelection)
-            .then((res) => {
-              if (res.status === 200) {
-                // this.$message({
-                //   message: '删除成功',
-                //   type: 'success'
-                // });
-                this.$deleteInfo(res.data);
-              } else {
-                // this.$message({
-                //   message: '删除失败:'+res.message,
-                //   type: 'error'
-                // });
-                this.$errorTip("删除失败:" + res.message);
-              }
-            });
+          timeTaskService.delTaskPlan(this.multipleSelection).then((res) => {
+            if (res.status === 200) {
+              // this.$message({
+              //   message: '删除成功',
+              //   type: 'success'
+              // });
+              this.$deleteInfo(res.data);
+            } else {
+              // this.$message({
+              //   message: '删除失败:'+res.message,
+              //   type: 'error'
+              // });
+              this.$errorTip("删除失败:" + res.message);
+            }
+          });
         })
         .catch(() => {
           this.$message({
@@ -270,6 +302,35 @@ export default {
             message: "已取消操作",
           });
         });
+    },
+
+    execTaskPlan(row) {
+      timeTaskService.executeTaskPlan(row.id, row.samplingAppId).then((res) => {
+        if (res.status === 200) {
+          this.$success(res.message);
+        } else {
+          this.$errorTip(res.message);
+        }
+      });
+    },
+
+    updateStatus(row) {
+      timeTaskService
+        .updateStatusTaskPlan(row.id, { status: row.status === 0 ? 1 : 0 })
+        .then((res) => {
+          if (res.status === 200) {
+            this.$success(res.message);
+          }
+        });
+    },
+
+    goEdit(row) {
+      this.$toPage({
+        name: "timeTaskEdit",
+        params: {
+          id: row.id,
+        },
+      });
     },
   },
 };

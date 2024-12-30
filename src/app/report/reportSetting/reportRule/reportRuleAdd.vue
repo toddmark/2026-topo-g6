@@ -49,7 +49,7 @@
                       <hite-input v-model="form.description" type="textarea" placeholder="请输入"></hite-input>
                     </hite-form-item>
                 </hite-row>
-              </main> 
+              </main>
             </hite-collapse-item>
             <hite-collapse-item title="报表周期" name="2">
               <main class="content">
@@ -90,7 +90,7 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-              </main> 
+              </main>
             </hite-collapse-item>
             <hite-collapse-item title="资源参数" name="3">
               <main class="content">
@@ -123,7 +123,7 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-              </main> 
+              </main>
             </hite-collapse-item>
             <hite-collapse-item title="报表通知" name="4">
               <main class="content">
@@ -134,12 +134,12 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-              </main> 
+              </main>
             </hite-collapse-item>
           </hite-collapse>
         </hite-form>
       </section>
-    </section> 
+    </section>
     <hite-dialog title="报表模板" :visible.sync="dialogReportTemplateVisible" width="1275px" height="80%" @close="dialogReportTemplateVisible = false">
       <div class="dialog-wrapper">
         <div class="dialog-table">

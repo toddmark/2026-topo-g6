@@ -41,17 +41,18 @@ const getTaskPlan = (id) => {
   })
 }
 
-const executeTaskPlan = (id) => {
+const executeTaskPlan = (id,samplingAppId) => {
   return ssoRequest({
-    url: `/api/v1/task/plan/execute/${id}`,
+    url: `/api/v1/task/plan/execute/${id}?samplingAppId=${samplingAppId}`,
     method: 'put',
   })
 }
 
-const updateStatusTaskPlan = (id) => {
+const updateStatusTaskPlan = (id, params) => {
   return ssoRequest({
     url: `/api/v1/task/plan/status/${id}`,
     method: 'put',
+    data: params
   })
 }
 
