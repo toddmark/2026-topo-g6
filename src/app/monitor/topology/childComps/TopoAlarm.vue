@@ -574,6 +574,7 @@ export default {
                 message: '确认成功',
                 type: 'success',
               });
+              this.$store.dispatch("app/setAlarmConfirmed", true);
               this.closeEnsure()
             } else {
               this.$errorTip(res.message)

@@ -3,6 +3,7 @@ import fileService from "@/api/file/fileService.js";
 import { getString, tryParse, getObject } from "@/utils/index";
 import { getTreeDataWithCount, getTreeData } from "./utils/tree";
 import AlarmLabel from '@/app/components/alarm/label';
+import DebounceUtil from "@/utils/lodash/debounceUtil";
 
 export default {
   name: 'alarm',
@@ -346,6 +347,7 @@ export default {
       delayAlarmPage: [],
       hasDelayAlarm: false,
       selectAlarmCount: 0,
+      debounceUtil: new DebounceUtil(),
     }
 
   },
@@ -360,7 +362,17 @@ export default {
       }
     },
   },
+  watch: {
+    "$store.state.app.alarmConfirmed": {
+      handler(val, oldVal) {
+        if (!val) return;
+
+        this.debounceUtil.call(this.reloadTable);
+      },
+    },
+  },
   created() {
+    this.debounceUtil.add(this.reloadTable, 1000);
   },
   mounted() {
     this.config.alarmStatus = null
@@ -372,6 +384,10 @@ export default {
         this.selectAlarmCount = node.data.count
       })
     })
+  },
+  beforeDestroy() {
+    this.debounceUtil.removeAll();
+    this.debounceUtil = null;
   },
   methods: {
     loadPage(config) {
@@ -409,6 +425,9 @@ export default {
             this.$errorTip(res.message)
           }
         })
+        .finally(() => {
+          this.$store.dispatch("app/setAlarmConfirmed", false);
+        });
       } else {
         alarmService.downloadAlarm(config).finally(() => {
           this.isExport = false;
@@ -553,6 +572,7 @@ export default {
                 message: '确认成功',
                 type: 'success',
               });
+              this.$store.dispatch("app/setAlarmConfirmed", true);
               this.closeEnsure()
             } else {
               this.$errorTip(res.message)
@@ -628,7 +648,7 @@ export default {
         if (action === "cancel") return;
       }
       this.isExport = true
-      this.$refs.table.reloadData()
+      this.reloadTable();
     },
     fullExportAlarm() {
       this.dialogFullExportVisible = true
@@ -792,6 +812,9 @@ export default {
           })
         })
       })
-    }
+    },
+    reloadTable() {
+      this.$refs.table.reloadData();
+    },
   },
 };

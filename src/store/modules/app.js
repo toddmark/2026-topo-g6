@@ -30,6 +30,8 @@ const state = {
   systemAuthorization: "",
   // 是否支持音频自动播放
   supportAutoplayAudio: false,
+  // 是否点击过已确认告警
+  alarmConfirmed: false,
 }
 
 const mutations = {
@@ -102,6 +104,9 @@ const mutations = {
   },
   SET_SEARCH_ON_FIRST_TIME: (state, bool) => {
     state.searchOnFirstTime = bool;
+  },
+  SET_ALARM_CONFIRMED: (state, alarmConfirmed) => {
+    state.alarmConfirmed = alarmConfirmed;
   },
 }
 
@@ -180,6 +185,9 @@ const actions = {
   },
   setSearchOnFirstTime({ commit }, bool) {
     commit('SET_SEARCH_ON_FIRST_TIME', bool);
+  },
+  setAlarmConfirmed({ commit }, confirmed) {
+    commit('SET_ALARM_CONFIRMED', confirmed);
   },
 }
 
