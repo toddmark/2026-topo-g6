@@ -54,6 +54,7 @@
                         v-model="form.type"
                         placeholder="请选择"
                         :options="typeOpts"
+                        @change="handleTypeChange"
                       />
                     </hite-form-item>
                   </hite-col>
@@ -120,7 +121,7 @@
                       />
                     </hite-form-item>
                   </hite-col>
-                  <hite-col :span="12">
+                  <hite-col v-if="ifShowUname" :span="12">
                     <hite-form-item label="用户名" prop="userName">
                       <hite-input
                         v-model="form.userName"
@@ -128,7 +129,7 @@
                       />
                     </hite-form-item>
                   </hite-col>
-                  <hite-col :span="12">
+                  <hite-col v-if="ifShowPwd" :span="12">
                     <hite-form-item label="密码" prop="password">
                       <hite-input-password
                         v-model="form.password"

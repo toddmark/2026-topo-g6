@@ -1,3 +1,6 @@
+export const MQTT = "MQTT";
+export const OPCUA = "OPCUA";
+
 export const getTableConfig = function () {
   return {
     selectMode: "multi",
@@ -136,7 +139,11 @@ export const getDefaultHistoryDialog = ({ vm } = {}) => {
 export const typeOpts = [
   {
     label: "MQTT",
-    value: "MQTT",
+    value: MQTT,
+  },
+  {
+    label: "OPCUA",
+    value: OPCUA,
   },
 ];
 
@@ -174,7 +181,7 @@ export const getDefaultForm = () => {
   return {
     label: "",
     flag: "1",
-    type: "MQTT",
+    type: MQTT,
     state: true,
     description: "",
     host: "",
