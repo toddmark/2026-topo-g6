@@ -2,7 +2,7 @@ export const getTableConfig = ({ vm }) => {
   return {
     selectMode: false,
     refresh: {
-      topics: "",
+      topics: "stranger_task_change",
     },
     columns: [
       { name: "ip", label: "IP地址", width: 150, type: "IP", widthFixed: true },
