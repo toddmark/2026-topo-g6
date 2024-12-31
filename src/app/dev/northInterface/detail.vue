@@ -53,6 +53,7 @@
                       <hite-select
                         v-model="form.type"
                         placeholder="请选择"
+                        :disabled="ifEditMode || ifDetailMode"
                         :options="typeOpts"
                         @change="handleTypeChange"
                       />
