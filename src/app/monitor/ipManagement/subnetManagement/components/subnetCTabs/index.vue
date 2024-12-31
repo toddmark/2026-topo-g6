@@ -12,7 +12,7 @@
           ref="checkerboard"
           :node="node"
           :ifOpenAutoScan="ifOpenAutoScan"
-          @updateProgress="reload"
+          @updateProgress="debounceUtil.call(reload)"
         />
       </el-tab-pane>
       <el-tab-pane label="列表" name="list" key="list">
@@ -22,7 +22,7 @@
           :node="node"
           :ifOpenAutoScan="ifOpenAutoScan"
           ref="subnetCList"
-          @updateProgress="reload"
+          @updateProgress="debounceUtil.call(reload)"
         />
       </el-tab-pane>
     </el-tabs>
