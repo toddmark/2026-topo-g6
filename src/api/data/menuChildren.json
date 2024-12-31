@@ -892,10 +892,5 @@
     "path": "timeTaskView/:id",
     "url": "systemSetting/timeTask/TaskDetail.vue",
     "title": "定时任务详情"
-  },{
-    "name": "timeTaskRecord",
-    "path": "timeTaskRecord",
-    "url": "systemSetting/timeTask/TaskRecord.vue",
-    "title": "定时任务记录"
   }]
 }
