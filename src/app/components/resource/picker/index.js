@@ -354,11 +354,12 @@ export default {
       this.detail.visible = false;
     },
     openAddDialog() {
-   
       this.add.visible = true;
     },
     closeAddDialog() {
+      const meta = this.add.data.metaClass;
       this.add.data = {};
+      this.add.data.metaClass = meta;
       this.add.visible = false;
     },
     confirmAdd() {
