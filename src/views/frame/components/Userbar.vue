@@ -26,7 +26,7 @@
         </span>
         <el-dropdown-menu slot="dropdown" class="user-setting">
           <el-dropdown-item @click.native="openUserInfoDialog">{{ userInfo.name }}</el-dropdown-item>
-          <el-dropdown-item @click.native="dialogResetPasswordVisible=true">修改密码</el-dropdown-item>
+          <el-dropdown-item @click.native="openUpdatePwdDialog">修改密码</el-dropdown-item>
           <el-dropdown-item @click.native="dialogUserPreferVisible=true">个人偏好</el-dropdown-item>
           <el-dropdown-item @click.native="dialogLicenseVisible=true">许可证</el-dropdown-item>
           <!-- <el-dropdown-item @click.native="showThemeChange = true">主题切换</el-dropdown-item> -->
@@ -113,39 +113,14 @@
         <hite-button :loading="dialogUserInfoCfmLoading" @click="dialogUserInfoCfm">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="修改密码" :visible.sync="dialogResetPasswordVisible" width="560px" height="336px"
-                 @close="resetPasswordDialog">
-      <div class="dialog-wrapper dialog-form">
-        <div class="tip">
-          <div class="tip-icon">
-            <img src="@/icons/img/tips.png" style="width: 16px;height: 16px;vertical-align: middle;"/>
-            <span class="tip-content">格式要求：字母(区分大小写)+数字+特殊字符组合的6-20位密码</span>
-          </div>
-        </div>
-        <hite-form :model="form" :rules="rules" label-position="left" label-width="80px" ref="passform"
-                   class="passwd-content-form">
-          <hite-row>
-            <hite-form-item label="原始密码" prop="old">
-              <hite-input-password v-model="form.old" placeholder="请输入" :maxlength="255"></hite-input-password>
-            </hite-form-item>
-          </hite-row>
-          <hite-row>
-            <hite-form-item label="更改密码" prop="password">
-              <hite-input-password v-model="form.password" placeholder="请输入" :maxlength="255"></hite-input-password>
-            </hite-form-item>
-          </hite-row>
-          <hite-row>
-            <hite-form-item label="重复密码" prop="confirmPwd">
-              <hite-input-password v-model="form.confirmPwd" placeholder="请输入" :maxlength="255"></hite-input-password>
-            </hite-form-item>
-          </hite-row>
-        </hite-form>
-      </div>
-      <div slot="footer" class="dialog-footer">
-        <hite-button @click="resetPasswordDialog">取消</hite-button>
-        <hite-button @click="confirmPassword">确定</hite-button>
-      </div>
-    </hite-dialog>
+    <update-pwd-dialog
+      ref="updatePwdDialog"
+      :visible="dialogResetPasswordVisible"
+      :data="form"
+      :cfmBtnLoading="cfmBtnLoading"
+      @confirm="confirmPassword"
+      @close="closeUpdatePwdDialog"
+    />
     <!-- <theme-change
       :visible="showThemeChange"
       @update:visible="newVal => showThemeChange = newVal"
@@ -212,6 +187,8 @@
 import {mapGetters, mapState, mapActions} from 'vuex'
 import Breadcrumb from '@/components/element-admin/Breadcrumb';
 import Hamburger from '@/components/element-admin/Hamburger';
+import UpdatePwdDialog from "@/app/components/updatePwdDialog/index.vue";
+import { getDefaultForm } from "@/app/components/updatePwdDialog/utils/config";
 // import ThemeChange from './ThemeChange';
 import UserPrefer from './UserPrefer.vue';
 import UserMessage from './UserMessage.vue';
@@ -225,6 +202,7 @@ import aboutService from "@/api/systemSetting/about/aboutService.js";
 
 export default {
   components: {
+    UpdatePwdDialog,
     Breadcrumb,
     Hamburger,
     // ThemeChange,
@@ -235,30 +213,9 @@ export default {
     AlarmStatistic,
   },
   data() {
-    const checkConfirmPwd = (rule, value, callback) => {
-      if (value === '') {
-        callback(new Error('请输入重复密码'));
-      } else if (value !== this.form.password) {
-        callback(new Error('重复密码与更改密码不一致！'));
-      } else {
-        callback();
-      }
-    };
-    const checkWrongPwd = (rule, value, callback) => {
-      if(this.form.oldWrongPwd === value){
-        callback(new Error('原始密码错误'));
-      }else{
-        callback();
-      }
-    };
     return {
       name: '',
-      form: {
-        old: '',
-        password: '',
-        confirmPwd: '',
-        oldWrongPwd: null
-      },
+      form: getDefaultForm(),
       userInfo: {},
       personForm: {
         name: '',
@@ -289,23 +246,8 @@ export default {
           { type: 'email', message: '请输入正确的邮箱地址', trigger: ['blur', 'change'] },
         ],
       },
-      rules: {
-        old: [
-          {required: true, message: '不能为空', trigger: 'blur'},
-          {wrongPassword: true, trigger: 'change', validator: checkWrongPwd}
-        ],
-        password: [
-          {required: true, message: '不能为空', trigger: 'blur'},
-          {
-            pattern: /^(?=.*[a-zA-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=.?/\\|<>"':;,~`{}\[\]()]).{6,20}$/,
-            message: "密码应当为字母(区分大小写)+数字+特殊字符组合的6-20位",
-          }
-        ],
-        confirmPwd: [
-          {required: true, trigger: 'blur', validator: checkConfirmPwd},
-        ],
-      },
       dialogResetPasswordVisible: false,
+      cfmBtnLoading: false,
       dialogUserInfoVisible: false,
       dialogUserInfoLoading: false,
       dialogUserInfoCfmLoading: false,
@@ -434,46 +376,55 @@ export default {
         this.logout()
       })
     },
-    resetPasswordDialog() {
-      this.form = {
-        old: '',
-        password: '',
-        confirmPwd: ''
-      }
-      this.dialogResetPasswordVisible = false
+    openUpdatePwdDialog() {
+      this.dialogResetPasswordVisible = true;
     },
-    confirmPassword() {
-      this.$refs.passform.validate(async (valid) => {
-        if (valid) {
-          this.form.oldWrongPwd = null;
-          userService.editPassword(this.form).then(async (res) => {
-            if (res.status === 200) {
-              this.$message({
-                message: '更改密码成功',
-                type: 'success'
-              });
-              this.dialogResetPasswordVisible = false
-              await this.$store.dispatch('user/userLogout')
-              const loginMode = this.$store.state.app.config.global.config.loginMode
-              const loginUrl = this.$store.state.app.config.global.config.loginUrl
-              const loginSwitch = sessionStorage.getItem('loginSwitch')
-              if(loginMode === 'outer' && (!loginSwitch || loginSwitch != 'inner')) {
-                window.location.replace(loginUrl)
-              } else {
-                this.$toPage(`/login?redirect=${this.$route.fullPath}`)
-              }
-            } else if (res.status === 2000) {
-              this.form.oldWrongPwd = this.form.old;
-              this.$refs.passform.validate(()=>{});
-              return false;
-            } else {
-              // this.$message.error(res.message);
-              this.$errorTip(res.message)
-            }
-          })
-        } else {
+    closeUpdatePwdDialog() {
+      this.form = getDefaultForm();
+      this.cfmBtnLoading = false;
+      this.dialogResetPasswordVisible = false;
+    },
+    async confirmPassword({ form }) {
+      this.form.lastWrongOldPwd = null;
+      const data = {
+        old: form.oldPwd,
+        password: form.newPwd,
+        confirmPwd: form.confirmedPwd,
+      };
+
+      this.cfmBtnLoading = true;
+
+      userService.editPassword(data).then(async (res) => {
+        if (res.status === 200) {
+          this.$message({
+            message: "更改密码成功",
+            type: "success",
+          });
+          this.closeUpdatePwdDialog();
+          await this.$store.dispatch("user/userLogout");
+          const loginMode =
+            this.$store.state.app.config.global.config.loginMode;
+          const loginUrl = this.$store.state.app.config.global.config.loginUrl;
+          const loginSwitch = sessionStorage.getItem("loginSwitch");
+          if (
+            loginMode === "outer" &&
+            (!loginSwitch || loginSwitch != "inner")
+          ) {
+            window.location.replace(loginUrl);
+          } else {
+            this.$toPage(`/login?redirect=${this.$route.fullPath}`);
+          }
+        } else if (res.status === 2000) {
+          this.form.lastWrongOldPwd = this.form.old;
+          this.$refs.updatePwdDialog.validate(() => {});
           return false;
+        } else {
+          // this.$message.error(res.message);
+          this.$errorTip(res.message);
         }
+      })
+      .finally(() => {
+        this.cfmBtnLoading = false;
       });
     },
     downloadCategory() {

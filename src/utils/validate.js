@@ -85,3 +85,47 @@ export function isArray(arg) {
   }
   return Array.isArray(arg)
 }
+
+const hasConsecutiveNumbers = (value) => {
+  for (let i = 0; i < value.length - 2; i++) {
+    if (
+      /\d/.test(value[i]) &&
+      /\d/.test(value[i + 1]) &&
+      /\d/.test(value[i + 2])
+    ) {
+      if (
+        (parseInt(value[i + 1]) === parseInt(value[i]) + 1 &&
+          parseInt(value[i + 2]) === parseInt(value[i + 1]) + 1) ||
+        (parseInt(value[i + 1]) === parseInt(value[i]) - 1 &&
+          parseInt(value[i + 2]) === parseInt(value[i + 1]) - 1)
+      ) {
+        return true;
+      }
+    }
+  }
+  return false;
+};
+
+export const validatePassword = (rule, value, callback) => {
+  const errors =
+    "密码要求8-20位,含有大写字母、小写字母和特殊字符,且不能有连续数字";
+  let hasError = false;
+  if (value.length < 8) {
+    hasError = true;
+  } else if (value.length > 20) {
+    hasError = true;
+  } else if (!/[A-Z]/.test(value)) {
+    hasError = true;
+  } else if (!/[a-z]/.test(value)) {
+    hasError = true;
+  } else if (!/[!@#$%^&*(),.?":{}|<>]/.test(value)) {
+    hasError = true;
+  } else if (hasConsecutiveNumbers(value)) {
+    hasError = true;
+  }
+  if (hasError) {
+    callback(new Error(errors));
+  } else {
+    callback();
+  }
+};
