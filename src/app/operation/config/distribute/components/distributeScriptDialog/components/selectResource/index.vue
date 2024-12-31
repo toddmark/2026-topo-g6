@@ -108,6 +108,7 @@
       :resourceId="credentialDialog.resourceId"
       :credentialsSwitch="['ssh', 'telnet']"
       checkbox-visible
+      is-auto-check
       @close="closeCredentialDialog"
     ></credential-dialog>
   </div>

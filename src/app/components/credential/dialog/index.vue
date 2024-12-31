@@ -11,7 +11,7 @@
         <hite-form-item
           v-for="credentailItem in credentialOptions"
           :label="`${credentailItem.label}访问凭据`"
-          :key="credentailItem.value"
+          :key="credentailItem.value + checkedProtocol"
         >
           <credential-select
             class="credential-select"
@@ -22,9 +22,7 @@
                 handleCredentialSelect({ credentailItem, credential })
             "
             :checkboxVisible="checkboxVisible"
-            :checkboxValue="
-              getCheckboxValue({ protocol: credentailItem.value })
-            "
+            :checkboxValue="checkedProtocol === credentailItem.value"
             @checkbox-change="checkboxChange"
           ></credential-select>
         </hite-form-item>
