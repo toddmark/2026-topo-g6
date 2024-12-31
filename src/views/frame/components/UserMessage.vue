@@ -255,15 +255,19 @@ export default {
 
         // 播放告警声音
         if ( voiceEnable) {
-          if(alarmAudio != null && alarmAudio !== '') {
-            this.$refs.codeAudio.src = '/static/media/alarm/' + alarmAudio
-            this.$nextTick(() => {
-              this.$refs.codeAudio.play();
-            })
-          } else if (noticeType === "alarm") {
-            this.$refs.alarmAudio.play();
-          } else {
-            this.$refs.reportAudio.play();
+          try {
+            if(alarmAudio != null && alarmAudio !== '') {
+              this.$refs.codeAudio.src = '/static/media/alarm/' + alarmAudio
+              this.$nextTick(() => {
+                this.$refs.codeAudio.play();
+              })
+            } else if (noticeType === "alarm") {
+              this.$refs.alarmAudio.play();
+            } else {
+              this.$refs.reportAudio.play();
+            }
+          } catch (err) {
+            console.log(err);
           }
         }
       }
