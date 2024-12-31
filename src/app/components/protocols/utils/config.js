@@ -317,7 +317,7 @@ export const getSqlConfig = () => {
       // password: "Centos76",
       database: "",
       resource: "",
-      port: 6379,
+      port: 3306,
       samplingId: null,
     },
     props: {
@@ -471,7 +471,7 @@ export const getJdbcConfig = () => {
       // password: "Centos76",
       database: "",
       resource: "",
-      port: 6379,
+      port: 3306,
       samplingId: null,
     },
     props: {
@@ -501,13 +501,14 @@ export const getConfigMap = () => {
     mqtt: getMqttConfig(),
     jdbc: getJdbcConfig(),
     ipmi: getIpmiConfig(),
-    sql: getSqlConfig(),
+    sql_execute: getSqlConfig(),
   };
 
   return configMap;
 };
 
 export const name2Config = (name) => {
+  console.log("🚀 ~ name2Config ~ name:", name)
   let config = null;
   const configMap = getConfigMap();
   const targetConfig = configMap[name];

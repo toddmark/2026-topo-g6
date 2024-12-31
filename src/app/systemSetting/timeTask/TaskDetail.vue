@@ -302,13 +302,13 @@ export default {
               name: "edit",
               label: "编辑",
               icon: "edit",
-              act: this.actionOperate,
+              act: this.editActionOperate,
             },
             {
               name: "del",
               label: "删除",
               icon: "delete",
-              act: this.actionOperate,
+              act: this.delActionOperate,
             },
           ],
         },
@@ -503,7 +503,11 @@ export default {
     changeCron(val) {
       this.form.cron = val;
     },
-    actionOperate() {},
+    editActionOperate(row) {
+      this.dialogActionVisible = true;
+      this.dialogForm = row;
+    },
+    delActionOperate() {},
   },
 };
 </script>

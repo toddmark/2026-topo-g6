@@ -34,13 +34,6 @@ export default {
           this.tools.splice(0, this.tools.length);
           toolService.getTools(this.current).then(res => {
             if (res.status == 200) {
-              res.data.push({
-                "description": "sqlsqlsqlsqlsqlsqlsqlsqlsqlsqlsql",
-                "icon": "tool-sql",
-                "id": 99,
-                "label": "sql浏览",
-                "name": "sql"
-              })
               const data = getArray(res.data);
               this.tools = chunk(data, 4);
             } else {

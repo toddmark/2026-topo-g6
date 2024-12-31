@@ -86,6 +86,28 @@ export default {
             widthFixed: true,
           },
         ],
+        operation: {
+          actions: [
+            {
+              name: "downloadWord",
+              label: "下载",
+              // permission: "report:record:download",
+              icon: "&#xe6a9;",
+              act: this.download,
+              hide: false,
+              validate: (row, index) => {
+                return !!row.resultAtt;
+              },
+            },
+            {
+              name: "del",
+              label: "删除",
+              icon: "delete",
+              // permission: "report:record:del",
+              act: this.deleteItem,
+            },
+          ],
+        },
       },
     };
   },
@@ -119,21 +141,7 @@ export default {
       })
         .then(() => {
           this.multipleSelection = selection.map((item) => item.id);
-          timeTaskService.delTaskRecord(this.multipleSelection).then((res) => {
-            if (res.status === 200) {
-              // this.$message({
-              //   message: '删除成功',
-              //   type: 'success'
-              // });
-              this.$deleteInfo(res.data);
-            } else {
-              // this.$message({
-              //   message: '删除失败:'+res.message,
-              //   type: 'error'
-              // });
-              this.$errorTip("删除失败:" + res.message);
-            }
-          });
+          this.deleteItem(this.multipleSelection);
         })
         .catch(() => {
           this.$message({
@@ -141,6 +149,33 @@ export default {
             message: "已取消操作",
           });
         });
+    },
+
+    deleteItem(ids) {
+      if(!ids.length) {
+        // 单行删除逻辑
+        ids = [ids.id]
+      }
+
+      timeTaskService.delTaskRecord(ids).then((res) => {
+        if (res.status === 200) {
+          // this.$message({
+          //   message: '删除成功',
+          //   type: 'success'
+          // });
+          this.$deleteInfo(res.data);
+        } else {
+          // this.$message({
+          //   message: '删除失败:'+res.message,
+          //   type: 'error'
+          // });
+          this.$errorTip("删除失败:" + res.message);
+        }
+      });
+    },
+
+    download(row) {
+      timeTaskService.downloadRecord(row.id);
     },
   },
 };

@@ -1,5 +1,7 @@
 
+import server from '@/api/server.js'
 import { ssoRequest } from '@/api/restful-api'
+import { getToken } from '@/utils/auth'
 
 
 const getPlanPage = (params) => {
@@ -41,7 +43,7 @@ const getTaskPlan = (id) => {
   })
 }
 
-const executeTaskPlan = (id,samplingAppId) => {
+const executeTaskPlan = (id, samplingAppId) => {
   return ssoRequest({
     url: `/api/v1/task/plan/execute/${id}?samplingAppId=${samplingAppId}`,
     method: 'put',
@@ -79,6 +81,36 @@ const getTaskRecordPage = (params) => {
   })
 }
 
+const downloadRecord = (id) => {
+  const href = server.getServer().ops + '/api/v1/task/record/download/' + id
+  let xhr = new XMLHttpRequest()
+  xhr.open('GET', href, true)
+  xhr.setRequestHeader("token", getToken())
+  xhr.responseType = 'blob'
+  xhr.onload = function (e) {
+    if (this.status == 200) {
+      let fileName = null
+      let contentDisposition = xhr.getResponseHeader('Content-disposition')
+      if (contentDisposition) {
+        fileName = window.decodeURI(contentDisposition.split('=')[1], 'UTF-8')
+        if (fileName.indexOf(';') >= 0)
+          fileName = fileName.substring(0, fileName.indexOf(';'))
+      }
+      let blob = this.response
+      let a = document.createElement('a')
+      //创键临时url对象
+      let url = URL.createObjectURL(blob)
+      a.href = url
+      a.target = "_blank"
+      fileName && (a.download = fileName)
+      a.click()
+      //释放之前创建的URL对象
+      window.URL.revokeObjectURL(url)
+    }
+  }
+  //发送请求
+  xhr.send()
+}
 
 
 export default {
@@ -92,4 +124,5 @@ export default {
   delTaskRecord,
   getTaskRecord,
   getTaskRecordPage,
+  downloadRecord,
 }

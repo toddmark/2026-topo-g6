@@ -103,29 +103,47 @@
               </hite-form-item>
             </hite-col>
           </hite-row>
+          <hite-row
+            v-if="hasResult"
+            :span="24"
+            :gutter="20"
+            style="margin-right: 25px"
+          >
+            <hite-col :span="24">
+              <hite-form-item label="执行结果" key="result">
+                <screen :messages="messages"></screen>
+              </hite-form-item>
+            </hite-col>
+          </hite-row>
         </hite-form>
       </div>
       <span slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeTool">取消</hite-button>
-        <hite-button type="primary" :loading="started" @click="executeTool"
+        <hite-button type="primary" :loading="executing" @click="executeJDBC"
           >执行</hite-button
         >
+        <!-- <hite-button type="primary" :loading="started" @click="executeTool"
+          >执行</hite-button
+        > -->
       </span>
     </hite-dialog>
   </div>
 </template>
 
 <script>
+import ToolExecutor from "@/api/operation/toolExecutor.js";
 import toolService from "@/api/operation/toolService.js";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
 import ipPicker from "@/app/components/ip-picker/index.vue";
 import { validateIp } from "@/components/hite/ip/rule";
 import { getObject } from "@/utils/index";
 import { getDefaultConfig } from "../utils/config";
+import screen from "../screen/index.vue";
 
 export default {
   components: {
     samplingSelect,
+    screen,
     ipPicker,
   },
   props: {
@@ -167,10 +185,27 @@ export default {
           },
         ],
       },
+      executing: false,
       result: false,
       started: false,
       messages: [],
     };
+  },
+  computed: {
+    hasResult() {
+      return this.messages && this.messages.length > 0;
+    },
+  },
+  created() {
+    this.toolExecutor = new ToolExecutor();
+  },
+  beforeDestroy() {
+    try {
+      this.toolExecutor.disconnect();
+      this.toolExecutor = null;
+    } catch (err) {
+      console.log(err);
+    }
   },
   methods: {
     validate() {
@@ -254,6 +289,37 @@ export default {
     ipPickerResourceChange({ credentials }) {
       const { jdbc: credential } = credentials;
       this.handleCredentialSelect(credential);
+    },
+    executeJDBC() {
+      this.validate()
+        .then(() => {
+          const { samplingId } = this.config.params;
+          const { type } = this.config.tool;
+          this.toolExecutor.connect({
+            samplingId,
+            type,
+            onOpen: this.connected,
+            onClose: this.disconnected,
+            onMessage: this.onMsg,
+          });
+          this.executing = true;
+        })
+        .catch(() => {});
+    },
+
+    connected() {
+      this.addMessage("开始执行!");
+      this.toolExecutor.send(this.config.params);
+    },
+    onMsg(msg) {
+      this.addMessage(msg);
+    },
+    disconnected(e) {
+      this.addMessage("执行完成!");
+      this.executing = false;
+    },
+    addMessage(message) {
+      this.executing && this.messages.push(message);
     },
   },
 };
