@@ -35,7 +35,7 @@
                       ></hite-input>
                     </hite-form-item>
                   </hite-col>
-                  <hite-col :span="12">
+                  <hite-col v-if="false" :span="12">
                     <hite-form-item label="分类">
                       <hite-input
                         v-model="form.type"
@@ -135,7 +135,7 @@
                       ></hite-select>
                     </hite-form-item>
                   </hite-col>
-                  <hite-col :span="12">
+                  <hite-col v-if="dialogForm.type === 'tool'" :span="12">
                     <hite-form-item label="工具类型">
                       <hite-select
                         v-model="dialogForm.subType"
@@ -148,7 +148,7 @@
               <hite-collapse-item title="参数信息" name="2">
                 <hite-row class="time-task-detail-dialog-content">
                   <hite-row :span="24" :gutter="20" style="margin-right: 25px">
-                    <hite-col :span="12">
+                    <hite-col v-if="dialogForm.type === 'tool'" :span="12">
                       <hite-form-item
                         label="IP地址"
                         prop="ipAddress"
@@ -161,7 +161,7 @@
                         />
                       </hite-form-item>
                     </hite-col>
-                    <hite-col :span="12">
+                    <hite-col v-if="dialogForm.type === 'tool'" :span="12">
                       <hite-form-item label="端口" prop="port" key="port">
                         <el-input-number
                           v-model="dialogForm.param.port"
@@ -173,7 +173,7 @@
                         />
                       </hite-form-item>
                     </hite-col>
-                    <hite-col :span="12">
+                    <hite-col v-if="dialogForm.type === 'tool'" :span="12">
                       <hite-form-item
                         label="用户名"
                         prop="username"
@@ -186,7 +186,7 @@
                         ></hite-input>
                       </hite-form-item>
                     </hite-col>
-                    <hite-col :span="12">
+                    <hite-col v-if="dialogForm.type === 'tool'" :span="12">
                       <hite-form-item
                         label="密码"
                         prop="password"
@@ -200,7 +200,7 @@
                         ></hite-input-password>
                       </hite-form-item>
                     </hite-col>
-                    <hite-col :span="12">
+                    <hite-col v-if="dialogForm.type === 'tool'" :span="12">
                       <hite-form-item
                         label="数据库"
                         prop="database"
@@ -213,7 +213,7 @@
                         />
                       </hite-form-item>
                     </hite-col>
-                    <hite-col :span="12">
+                    <hite-col v-if="dialogForm.type === 'tool'" :span="12">
                       <hite-form-item
                         label="数据库类型"
                         prop="resource"
@@ -225,7 +225,7 @@
                         ></hite-select>
                       </hite-form-item>
                     </hite-col>
-                    <hite-col :span="12">
+                    <hite-col v-if="dialogForm.type === 'delay'" :span="12">
                       <hite-form-item label="等待时间(秒)" key="waitInSecond">
                         <hite-input-number
                           :min="0"
@@ -235,7 +235,7 @@
                       </hite-form-item>
                     </hite-col>
 
-                    <hite-col :span="24">
+                    <hite-col v-if="dialogForm.type === 'tool'" :span="24">
                       <hite-form-item label="sql" key="sql">
                         <hite-input
                           type="textarea"
@@ -265,6 +265,7 @@ import ipPicker from "@/app/components/ip-picker/index.vue";
 import vcrontab from "@/components/element-admin/Crontab";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
 import timeTaskService from "@/api/systemSetting/timetTask/timeTaskService";
+import form from "@/app/components/discover/form";
 
 export default {
   name: "TimeTaskDetail",
@@ -287,6 +288,8 @@ export default {
           {
             name: "type",
             label: "类型",
+            type: 'enum',
+            enum: 'task_action_type',
             width: 120,
           },
           {
@@ -321,37 +324,18 @@ export default {
         createdTime: "",
         cron: "",
         cronDescription: "",
-        category: "",
-        flag: "1",
-        enable: "1",
         id: null,
-        lastTime: "",
-        mode: "1",
-        // startDay: null,
-        // endDay: null,
-        reportTemplateId: null,
-        status: "",
-        updatedBy: "",
-        updatedTime: "",
-        noticeMethodId: null,
-        params: {},
-        paramsList: [],
         actionList: [],
         samplingAppId: "",
       },
       dialogForm: {
+        waitInSecond: "",
         param: {},
       },
       rules: {
         label: [{ required: true, message: "不能为空", trigger: "blur" }],
-        reportTemplateId: [
-          { required: true, message: "不能为空", trigger: "change" },
-        ],
         mode: [{ required: true, message: "不能为空", trigger: "change" }],
         cron: [{ required: true, message: "不能为空", trigger: "change" }],
-        noticeMethodId: [
-          { required: true, message: "不能为空", trigger: "change" },
-        ],
       },
       dialogActionVisible: false,
       reportTemplateName: "",
@@ -495,7 +479,18 @@ export default {
 
     batchDeleteAction() {},
     confirmDialogAction() {
-      this.form.actionList.push(this.dialogForm);
+      if (this.dialogForm.id) {
+        // edit
+        this.form.actionList = this.form.actionList.map(item => {
+          if(item.id === this.dialogForm.id) {
+            return this.dialogForm;
+          }
+          return item;
+        })
+      } else {
+        // add
+        this.form.actionList.push(this.dialogForm);
+      }
       this.dialogActionVisible = false;
       this.dialogForm = { param: {} };
     },
@@ -505,9 +500,11 @@ export default {
     },
     editActionOperate(row) {
       this.dialogActionVisible = true;
-      this.dialogForm = row;
+      this.dialogForm = { ...row, param: { ...row.param } };
     },
-    delActionOperate() {},
+    delActionOperate(row, index) {
+      this.form.actionList.splice(index, 1);
+    },
   },
 };
 </script>

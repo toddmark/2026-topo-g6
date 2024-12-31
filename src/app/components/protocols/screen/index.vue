@@ -1,9 +1,31 @@
 <template>
-  <div style="background-color: #21242C; height: 250px; width: 100%; overflow:auto; border-radius: 4px; padding: 16px;">
-    <span style="overflow-wrap: break-word; color: rgba(255, 255, 255, 1);
-                    font-size: 14px; font-family: PingFang SC-Regular; font-weight: NaN; 
-                    text-align: left; line-height: 22px;" v-html="html"></span>
-    <div id="message_end" style="height: 1px;"></div>
+  <div
+    style="
+      background-color: #21242c;
+      height: 250px;
+      width: 100%;
+      overflow: auto;
+      border-radius: 4px;
+      padding: 16px;
+    "
+  >
+    <span
+      style="
+        overflow-wrap: break-word;
+        color: rgba(255, 255, 255, 1);
+        font-size: 14px;
+        font-family: PingFang SC-Regular;
+        font-weight: NaN;
+        text-align: left;
+        line-height: 22px;
+      "
+      v-html="html"
+    ></span>
+    <hite-static-table
+      :config="tableConfig"
+      :value="tablePage"
+    ></hite-static-table>
+    <div id="message_end" style="height: 1px"></div>
   </div>
 </template>
 
@@ -11,36 +33,53 @@
 export default {
   props: {
     messages: {
-      type: Array
-    }
+      type: Array,
+    },
   },
   data() {
     return {
-      html: ""
-    }
+      html: "",
+      tablePage: [],
+      tableConfig: {
+        propHeight: "400px",
+        selectMode: false,
+        columns: [
+          {
+            label: "id",
+            name: "id",
+          },
+        ],
+      },
+    };
   },
   watch: {
     messages: {
       handler(val) {
+        console.log("🚀 ~ handler ~ val:", val);
         if (val != null && val.length > 0) {
           let html = "";
           for (let line of val) {
-            html = html + '<span>' + line + "</span><br/>";
+            if (typeof line === "string") {
+              html = html + "<span>" + line + "</span><br/>";
+            } else if (typeof line === "object" && line.columnList.length > 0) {
+              this.tableConfig.columns = line.columnList.map((item) => {
+                return { label: item, name: item };
+              });
+              this.tablePage = line.dataList;
+            }
           }
           this.html = html;
         }
         this.$nextTick(() => {
-          var end = document.getElementById('message_end')
+          var end = document.getElementById("message_end");
           end.scrollIntoView();
         });
       },
       immediate: true,
-    }
+    },
   },
-  created() {
-  },
-  computed: {
-  },
+  created() {},
+  computed: {},
 };
 </script>
 

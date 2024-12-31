@@ -127,6 +127,11 @@
       </div>
       <span slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeTool">取消</hite-button>
+        <template v-if="hasResult">
+          <hite-button key="clear" :disabled="executing" @click="clearResult">
+            清除结果
+          </hite-button>
+        </template>
         <hite-button type="primary" :loading="executing" @click="executeJDBC"
           >执行</hite-button
         >
@@ -216,6 +221,14 @@ export default {
     }
   },
   methods: {
+    async clearResult() {
+      const { action } = await this.$commonHiteConfirm({
+        text: "确认清除执行结果吗?",
+      });
+      if (action === "cancel") return;
+
+      this.messages = [];
+    },
     validate() {
       return new Promise((resolve, reject) => {
         let v = this.$refs.form;
@@ -243,9 +256,6 @@ export default {
 
         this.$emit("close");
       });
-    },
-    clearResult() {
-      this.result = false;
     },
     // executeTool() {
     //   this.clearResult();
@@ -320,6 +330,9 @@ export default {
       this.toolExecutor.send(this.config.params);
     },
     onMsg(msg) {
+      if(msg.includes('columnList') && msg.includes('dataList')) {
+        msg = JSON.parse(msg);
+      }
       this.addMessage(msg);
     },
     disconnected(e) {

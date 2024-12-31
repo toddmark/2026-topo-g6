@@ -305,7 +305,7 @@ export const getSqlConfig = () => {
   return {
     tool: {
       name: "sql",
-      type: "sql",
+      type: "sql_execute",
       label: "SQL连接",
     },
     params: {
@@ -508,7 +508,6 @@ export const getConfigMap = () => {
 };
 
 export const name2Config = (name) => {
-  console.log("🚀 ~ name2Config ~ name:", name)
   let config = null;
   const configMap = getConfigMap();
   const targetConfig = configMap[name];
