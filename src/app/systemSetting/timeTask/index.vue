@@ -41,6 +41,7 @@
               :class="getResultExec(data.row.executeStatus)"
               :value="data.row.executeStatus"
               :options="[
+                { label: '执行中', value: 0 },
                 { label: '成功', value: 1 },
                 { label: '中断', value: 2 },
                 { label: '失败', value: 3 },
@@ -135,8 +136,9 @@ export default {
             widthFixed: true,
           },
           {
-            name: "nextTime",
+            name: "nextExecuteTime",
             label: "下次执行时间",
+            type: Date,
             width: 150,
             widthFixed: true,
           },
@@ -219,6 +221,7 @@ export default {
 
     getResultExec(value) {
       const result = {
+        0: "blue-column",
         1: "green-column",
         2: "red-column",
         3: "yellow-column",
