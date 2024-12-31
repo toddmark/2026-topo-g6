@@ -9,6 +9,7 @@
     <el-form-item label="权限">
       <el-checkbox v-model="element.readonly">只读</el-checkbox>
       <el-checkbox v-model="element.hidden">隐藏</el-checkbox>
+      <el-checkbox v-model="element.parameters.add">新增</el-checkbox>
     </el-form-item>
     <el-form-item label="描述">
       <el-input v-model="element.description" type="textarea" :autosize="{ minRows: 2, maxRows: 3 }"></el-input>
