@@ -40,7 +40,6 @@ export const getTableConfig = ({ vm }) => {
         name: "plan.label",
         label: "发现规则",
         width: 225,
-        widthFixed: true,
         type: "template",
       },
       {
