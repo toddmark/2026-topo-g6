@@ -50,6 +50,7 @@ const groupViews = [
   'configHistory/backup',
   'configChange/detail',
   'assetView/view',
+  'timeTask/timeTaskView',
 ]
 
 export {

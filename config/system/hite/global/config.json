@@ -3,5 +3,5 @@
   "helpCenter": true,
   "loginMode": "inner",
   "loginUrl": "",
-  "rightTopCornerRing": false
+  "rightTopCornerRing": true
 }
