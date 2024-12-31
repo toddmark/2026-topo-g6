@@ -20,6 +20,12 @@
               :value="data.row.enable"
               enum="report_rule_status"
             ></hite-enum>
+            <div
+              v-if="data.column.name === 'result'"
+              class="white-space"
+              danger
+              v-html="data.row.result"
+            ></div>
           </template>
         </hite-main-table>
       </div>
@@ -74,6 +80,7 @@ export default {
           },
           {
             name: "result",
+            type: 'template',
             label: "结果",
             width: 150,
             widthFixed: true,
@@ -108,6 +115,7 @@ export default {
             },
           ],
         },
+        sort: { column: "finishedTime", order: "desc" },
       },
     };
   },
@@ -182,4 +190,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.white-space {
+  white-space: pre-line;
+}
 </style>
