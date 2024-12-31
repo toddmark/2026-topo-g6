@@ -6,6 +6,7 @@ import { getArray, splitString, getObject, joinArray, tryParse } from "@/utils";
 import { levelOrderTraversal } from "@/utils/tree";
 import { getForm, extractForm, getDefaultIndicatorDialog } from "./utils";
 import {
+  MQTT,
   typeOpts,
   methodOpts,
   methodMap,
@@ -29,6 +30,7 @@ export default {
       resourceTree: [],
       resourceTreeLevel: 1,
       indicatorDialog: getDefaultIndicatorDialog(),
+      MQTT,
     };
   },
   computed: {
@@ -73,6 +75,12 @@ export default {
       }
 
       return methods;
+    },
+    ifShowUname() {
+      return [this.MQTT].includes(this.form.type);
+    },
+    ifShowPwd() {
+      return [this.MQTT].includes(this.form.type);
     },
   },
   watch: {
@@ -319,6 +327,15 @@ export default {
         if (this.currentTab === value) {
           this.currentTab = this.methods[0].value;
         }
+      }
+    },
+    handleTypeChange() {
+      if (!this.ifShowUname) {
+        this.form.userName = "";
+      }
+
+      if (!this.ifShowPwd) {
+        this.form.password = "";
       }
     },
   },

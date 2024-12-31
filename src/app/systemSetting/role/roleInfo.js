@@ -204,7 +204,7 @@ export default {
           if (ifLeafNode) {
             checkedKeys.push(node.id);
           }
-          
+
           node.disabled = true;
         },
       });
@@ -271,13 +271,13 @@ export default {
     getTopoCategoryTree(data) {
       const tableData = [];
       let resourceIdMap = {};
-      
+
       data.forEach((node) => {
         const { resourceId } = node;
 
         if (!resourceIdMap[resourceId]) {
           resourceIdMap[resourceId] = true;
-          
+
           const permissionList = [
             {
               label: '查看', permission: `${topo}:id:${resourceId}:view`, key: _viewId,
@@ -368,7 +368,7 @@ export default {
             {label: '新增', permission: 'cmdb:resource:'+data.name+':add'},
             {label: '编辑', permission: 'cmdb:resource:'+data.name+':edit'},
             {label: '删除', permission: 'cmdb:resource:'+data.name+':del'},
-            {label: '发现', permission: 'cmdb:resource:'+data.name+':discover'},
+            {label: '刷新', permission: 'cmdb:resource:'+data.name+':discover'},
           ]
           if(this.allResourcePermissions['cmdb:resource:'+data.name+':view']) {
             data.viewId = this.allResourcePermissions['cmdb:resource:'+data.name+':view'].id
@@ -432,7 +432,7 @@ export default {
             <span class="node-label" style={'width:' + (114 + (this.resourceLevel - node.level)*24) + 'px'}>{node.label}</span>
           {/* </hite-tooltip> */}
           {
-            isCheck && data.actions && data.actions.length > 0 && 
+            isCheck && data.actions && data.actions.length > 0 &&
             <span class="node-btns">
               <hite-checkbox-group class="check-group" value={this.permissionIdList}>
                 {
@@ -588,7 +588,7 @@ export default {
       const meta = this.rowPermission.name || "Resource";
       const formName = this.__getMetaForm(meta, "RESOURCE", "config");
       let model = JSON.parse(JSON.stringify(config));
-      
+
       if (this.vmodel?.filters.length > 0) {
         model.filters = this.__andFilters(model.filters, this.vmodel?.filters);
       }

@@ -1,0 +1,547 @@
+<template>
+  <div class="container task-detail-container">
+    <section class="main-collapse-wrapper">
+      <div class="btns-wrapper">
+        <hite-button @click="goback">返回</hite-button>
+        <hite-button v-if="ifDetailMode()" @click="edit">编辑</hite-button>
+        <hite-button
+          v-if="ifEditMode() || ifAddMode()"
+          @click="save"
+          :disabled="JSON.stringify(form) === initialData"
+          >保存</hite-button
+        >
+        <hite-button v-if="ifEditMode()" @click="addNewOne">新增</hite-button>
+      </div>
+      <section class="main-content">
+        <hite-form
+          :model="form"
+          :rules="rules"
+          label-position="right"
+          label-width="100px"
+          ref="form"
+          class="content-form"
+        >
+          <hite-collapse>
+            <hite-collapse-item title="基本信息" name="1">
+              <main class="content">
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="名称" prop="label">
+                      <hite-input
+                        v-model="form.label"
+                        placeholder="请输入"
+                        :maxlength="200"
+                        :disabled="ifDetailMode()"
+                      ></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="分类">
+                      <hite-input
+                        v-model="form.type"
+                        :disabled="ifDetailMode()"
+                      ></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="采集器" key="samplingId">
+                      <sampling-select
+                        :disabled="ifDetailMode()"
+                        v-model="form.samplingAppId"
+                      ></sampling-select>
+                    </hite-form-item>
+                  </hite-col>
+
+                  <hite-col :span="24">
+                    <hite-form-item label="描述" prop="description">
+                      <hite-input
+                        v-model="form.description"
+                        type="textarea"
+                        placeholder="请输入"
+                        :disabled="ifDetailMode()"
+                      ></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+              </main>
+            </hite-collapse-item>
+            <hite-collapse-item title="周期" name="2">
+              <main class="content">
+                <hite-row>
+                  <hite-col :span="24">
+                    <hite-form-item label="周期" prop="cron">
+                      <vcrontab
+                        @hide="cronPopover = false"
+                        @fill="changeCron"
+                        :expression="form.cron"
+                        class="cron-tab"
+                      ></vcrontab>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+              </main>
+            </hite-collapse-item>
+            <hite-collapse-item title="动作" name="3">
+              <main class="content">
+                <hite-row>
+                  <hite-col>
+                    <hite-form-item label="动作">
+                      <div v-if="!ifDetailMode()" class="btns">
+                        <el-button type="text" @click="addAction"
+                          >增加</el-button
+                        >
+                        <el-button @click="batchDeleteAction" type="text"
+                          >删除</el-button
+                        >
+                      </div>
+                      <hite-main-table
+                        :searchBar="false"
+                        :page="form.actionList"
+                        v-model="actionsTableConfig"
+                      >
+                      </hite-main-table>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+              </main>
+            </hite-collapse-item>
+          </hite-collapse>
+        </hite-form>
+      </section>
+    </section>
+    <hite-dialog
+      title="动作"
+      :visible.sync="dialogActionVisible"
+      width="1000px"
+      height="80%"
+      @close="dialogActionVisible = false"
+    >
+      <div class="dialog-wrapper">
+        <div class="dialog-table">
+          <hite-form label-position="right" label-width="100px">
+            <hite-collapse>
+              <hite-collapse-item title="基本信息" name="1">
+                <hite-row class="time-task-detail-dialog-content">
+                  <hite-col :span="12">
+                    <hite-form-item label="名称">
+                      <hite-input v-model="dialogForm.label" />
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="类型">
+                      <hite-select
+                        v-model="dialogForm.type"
+                        enum="task_action_type"
+                      ></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="工具类型">
+                      <hite-select
+                        v-model="dialogForm.subType"
+                        enum="task_action_sub_type"
+                      ></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+              </hite-collapse-item>
+              <hite-collapse-item title="参数信息" name="2">
+                <hite-row class="time-task-detail-dialog-content">
+                  <hite-row :span="24" :gutter="20" style="margin-right: 25px">
+                    <hite-col :span="12">
+                      <hite-form-item
+                        label="IP地址"
+                        prop="ipAddress"
+                        key="ipAddress"
+                      >
+                        <ip-picker
+                          v-model="dialogForm.param.ipAddress"
+                          :meta="'Resource'"
+                          :readonlys="[false, false, false, false]"
+                        />
+                      </hite-form-item>
+                    </hite-col>
+                    <hite-col :span="12">
+                      <hite-form-item label="端口" prop="port" key="port">
+                        <el-input-number
+                          v-model="dialogForm.param.port"
+                          :min="1"
+                          :max="999999"
+                          :controls="false"
+                          placeholder="请输入"
+                          style="width: 100%"
+                        />
+                      </hite-form-item>
+                    </hite-col>
+                    <hite-col :span="12">
+                      <hite-form-item
+                        label="用户名"
+                        prop="username"
+                        key="username"
+                      >
+                        <hite-input
+                          v-model="dialogForm.param.username"
+                          placeholder="请输入"
+                          :maxlength="50"
+                        ></hite-input>
+                      </hite-form-item>
+                    </hite-col>
+                    <hite-col :span="12">
+                      <hite-form-item
+                        label="密码"
+                        prop="password"
+                        key="password"
+                      >
+                        <hite-input-password
+                          v-model="dialogForm.param.password"
+                          type="password"
+                          placeholder="请输入"
+                          :maxlength="255"
+                        ></hite-input-password>
+                      </hite-form-item>
+                    </hite-col>
+                    <hite-col :span="12">
+                      <hite-form-item
+                        label="数据库"
+                        prop="database"
+                        key="database"
+                      >
+                        <hite-input
+                          v-model="dialogForm.param.database"
+                          placeholder="请输入"
+                          maxlength="50"
+                        />
+                      </hite-form-item>
+                    </hite-col>
+                    <hite-col :span="12">
+                      <hite-form-item
+                        label="数据库类型"
+                        prop="resource"
+                        key="resource"
+                      >
+                        <hite-select
+                          v-model="dialogForm.param.resource"
+                          enum="credential_jdbc_type"
+                        ></hite-select>
+                      </hite-form-item>
+                    </hite-col>
+                    <hite-col :span="12">
+                      <hite-form-item label="等待时间(秒)" key="waitInSecond">
+                        <hite-input-number
+                          :min="0"
+                          controls-position="right"
+                          v-model="dialogForm.waitInSecond"
+                        ></hite-input-number>
+                      </hite-form-item>
+                    </hite-col>
+
+                    <hite-col :span="24">
+                      <hite-form-item label="sql" key="sql">
+                        <hite-input
+                          type="textarea"
+                          v-model="dialogForm.param.sql"
+                        ></hite-input>
+                      </hite-form-item>
+                    </hite-col>
+                  </hite-row>
+                </hite-row>
+              </hite-collapse-item>
+            </hite-collapse>
+          </hite-form>
+        </div>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="default" @click="dialogActionVisible = false"
+          >取消</hite-button
+        >
+        <hite-button @click="confirmDialogAction">确定</hite-button>
+      </div>
+    </hite-dialog>
+  </div>
+</template>
+
+<script>
+import ipPicker from "@/app/components/ip-picker/index.vue";
+import vcrontab from "@/components/element-admin/Crontab";
+import samplingSelect from "@/app/components/sampling-select/index.vue";
+import timeTaskService from "@/api/systemSetting/timetTask/timeTaskService";
+
+export default {
+  name: "TimeTaskDetail",
+  components: {
+    ipPicker,
+    vcrontab,
+    samplingSelect,
+  },
+
+  data() {
+    return {
+      actionsTableConfig: {
+        selectMode: "multi",
+        columns: [
+          {
+            name: "label",
+            label: "名称",
+            width: 120,
+          },
+          {
+            name: "type",
+            label: "类型",
+            width: 120,
+          },
+          {
+            name: "param",
+            label: "参数",
+            width: 120,
+          },
+        ],
+        operation: {
+          width: 150,
+          actions: [
+            {
+              name: "edit",
+              label: "编辑",
+              icon: "edit",
+              act: this.editActionOperate,
+            },
+            {
+              name: "del",
+              label: "删除",
+              icon: "delete",
+              act: this.delActionOperate,
+            },
+          ],
+        },
+      },
+      key: "",
+      id: null,
+      form: {
+        label: "",
+        createdBy: "",
+        createdTime: "",
+        cron: "",
+        cronDescription: "",
+        category: "",
+        flag: "1",
+        enable: "1",
+        id: null,
+        lastTime: "",
+        mode: "1",
+        // startDay: null,
+        // endDay: null,
+        reportTemplateId: null,
+        status: "",
+        updatedBy: "",
+        updatedTime: "",
+        noticeMethodId: null,
+        params: {},
+        paramsList: [],
+        actionList: [],
+        samplingAppId: "",
+      },
+      dialogForm: {
+        param: {},
+      },
+      rules: {
+        label: [{ required: true, message: "不能为空", trigger: "blur" }],
+        reportTemplateId: [
+          { required: true, message: "不能为空", trigger: "change" },
+        ],
+        mode: [{ required: true, message: "不能为空", trigger: "change" }],
+        cron: [{ required: true, message: "不能为空", trigger: "change" }],
+        noticeMethodId: [
+          { required: true, message: "不能为空", trigger: "change" },
+        ],
+      },
+      dialogActionVisible: false,
+      reportTemplateName: "",
+      tableConfig: {
+        selectMode: "single",
+        refresh: {
+          topics: "report_template_change",
+        },
+        columns: [
+          { name: "name", label: "模板名称", width: 120 },
+          { name: "version", label: "模板版本", width: 80 },
+          { name: "description", label: "描述", width: 150, sortable: false },
+          {
+            name: "flag",
+            label: "标记",
+            type: "enum",
+            enum: "system_flag",
+            width: 80,
+            widthFixed: true,
+          },
+          {
+            name: "updatedTime",
+            label: "更新时间",
+            type: Date,
+            width: 180,
+            widthFixed: true,
+          },
+        ],
+        sort: { column: "updatedTime", order: "desc" },
+      },
+      page: [],
+      selectedTemplate: null,
+      initialData: null,
+    };
+  },
+
+  created() {
+    if (this.$route.params.id) {
+      const taskId = this.$route.params.id;
+      timeTaskService.getTaskPlan(taskId).then((res) => {
+        if (res.status === 200) {
+          this.form = res.data;
+          this.initialData = JSON.stringify(this.form);
+        }
+      });
+    }
+  },
+
+  mounted() {},
+
+  methods: {
+    // 是否是新增模式
+    ifAddMode() {
+      return this.$route.name?.includes("Add");
+    },
+    // 是否是编辑模式
+    ifEditMode() {
+      return this.$route.name?.includes("Edit");
+    },
+    // 是否是详情只读模式
+    ifDetailMode() {
+      return this.$route.name?.includes("View");
+    },
+    goback() {
+      if (JSON.stringify(this.form) !== this.initialData) {
+        this.$hiteConfirm("有数据未保存，要返回吗?", "提示", {
+          confirmButtonText: "继续",
+          cancelButtonText: "取消",
+          type: "warning",
+        })
+          .then(() => {
+            this.$backPage({
+              to: {
+                name: "timeTask",
+              },
+              close: true,
+            });
+          })
+          .catch(() => {
+            this.$message({
+              type: "info",
+              message: "已取消操作",
+            });
+          });
+      } else {
+        this.$backPage({
+          to: {
+            name: "timeTask",
+          },
+          close: true,
+        });
+      }
+    },
+    save() {
+      this.$refs.form.validate((valid) => {
+        if (valid) {
+          this.initialData = JSON.stringify(this.form);
+          if (this.ifEditMode()) {
+            timeTaskService
+              .updateTaskPlan(this.form.id, this.form)
+              .then((res) => {
+                if (res.status === 200) {
+                  this.$success(res.message);
+                } else {
+                  this.$errorTip(res.message);
+                }
+              });
+          } else {
+            timeTaskService.addTaskPlan(this.form).then((res) => {
+              if (res.status === 200) {
+                this.$success(res.message);
+              } else {
+                this.$errorTip(res.message);
+              }
+            });
+          }
+        }
+      });
+    },
+    edit() {
+      this.$toPage(
+        {
+          name: "timeTaskEdit",
+          params: {
+            id: this.form.id,
+          },
+        },
+        true
+      );
+    },
+
+    addNewOne() {
+      this.$toPage({
+        name: "timeTaskAdd",
+      });
+    },
+
+    addAction() {
+      this.dialogActionVisible = true;
+    },
+
+    batchDeleteAction() {},
+    confirmDialogAction() {
+      this.form.actionList.push(this.dialogForm);
+      this.dialogActionVisible = false;
+      this.dialogForm = { param: {} };
+    },
+
+    changeCron(val) {
+      this.form.cron = val;
+    },
+    editActionOperate(row) {
+      this.dialogActionVisible = true;
+      this.dialogForm = row;
+    },
+    delActionOperate() {},
+  },
+};
+</script>
+
+<style lang="scss" scoped>
+.task-detail-container {
+  .time {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    .time-picker {
+      flex: 1;
+    }
+    ::v-deep {
+      .el-input__prefix {
+        line-height: 32px;
+      }
+    }
+    .separator {
+      color: var(--basic-font-color);
+      padding-left: 2px;
+      padding-right: 2px;
+    }
+  }
+}
+
+.btns {
+  padding: 3px 12px;
+  font-size: 0;
+}
+</style>
+
+<style lang="scss">
+.time-task-detail-dialog-content {
+  padding-top: 15px;
+}
+</style>

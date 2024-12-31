@@ -15,7 +15,7 @@ export default {
       treeData: [],
       selectedData: null,
       current: "",
-      currentTool : "",
+      currentTool: "",
       tools: [],
       defaultProps: {
         children: 'children',
@@ -53,7 +53,7 @@ export default {
     const treeData = filterTree({
       root: this.$store.getters.resourceTree.children,
       condition: ({ node, level, parent }) => {
-        const filterOutName  = ["Link", "Subnet", "device"];
+        const filterOutName = ["Link", "Subnet", "device"];
         return node.name && !filterOutName.includes(node.name);
       },
     });
@@ -70,10 +70,10 @@ export default {
       this.current = data.name;
       this.selectedData = data;
     },
-    onClick(tool){
+    onClick(tool) {
       this.currentTool = tool;
     },
-    openAct(tool, index){
+    openAct(tool, index) {
       const config = name2Config(tool.name);
 
       if (!config) return;

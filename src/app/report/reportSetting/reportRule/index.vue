@@ -3,7 +3,7 @@
     <div class="main-wrapper">
       <div class="main-content">
         <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="getReportRuleList">
-          <template #headers>     
+          <template #headers>
             <hite-button permission="report:rule:add" @click="addReportRule">新增</hite-button>
             <hite-button permission="report:rule:del" @click="batchDelReportRule">删除</hite-button>
           </template>
@@ -14,7 +14,7 @@
               :value="data.row.enable"
               enum="report_rule_status"
             ></hite-enum>
-            <hite-enum 
+            <hite-enum
               v-if="data.column.name =='status'"
               :class="getExecStatusColor(data.row.status)"
               :value="data.row.status"
@@ -39,6 +39,6 @@
         padding: 3px 3px;
       }
     }
-    
+
   }
 </style>

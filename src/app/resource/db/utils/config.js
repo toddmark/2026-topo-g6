@@ -26,7 +26,13 @@ export const getImportDialogConfig = () => {
           label: "发行版本",
           width: 100,
         },
-        { name: "ip", label: "管理IP", type: "IP", width: 150, widthFixed: true,},
+        {
+          name: "ip",
+          label: "管理IP",
+          type: "IP",
+          width: 150,
+          widthFixed: true,
+        },
         {
           name: "servicePort",
           label: "服务端口",
@@ -54,6 +60,13 @@ export const getImportDialogConfig = () => {
         { name: "description", label: "描述", width: 100 },
       ],
     },
+    list: [],
+  };
+};
+
+export const getChangeMetaDialogConfig = () => {
+  return {
+    visible: false,
     list: [],
   };
 };

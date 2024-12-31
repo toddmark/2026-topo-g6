@@ -22,6 +22,10 @@ export default {
       type: Boolean,
       default: false,
     },
+    isAutoCheck: {
+      type: Boolean,
+      default: false,
+    },
   },
   data() {
     return {
@@ -42,7 +46,8 @@ export default {
 
       // 如果checkbox可见
       if (this.checkboxVisible) {
-        await this.getSelectedProtocol();
+        const { data: checkedProtocol } = await this.getSelectedProtocol();
+        this.autoCheck({ checkedProtocol });
       }
 
       this.loading = false;
@@ -91,11 +96,32 @@ export default {
         credentialOptions,
       });
 
-      if (!success) {
-        return this.$errorTip(message);
+      if (success) {
+        this.checkedProtocol = data;
+      } else {
+        this.$errorTip(message);
       }
 
-      this.checkedProtocol = data;
+      return { data };
+    },
+    autoCheck({ checkedProtocol }) {
+      if (!this.isAutoCheck) {
+        return;
+      }
+
+      if (checkedProtocol) {
+        this.checkedProtocol = checkedProtocol;
+      } else {
+        const targetOpt = this.credentialOptions.find(
+          (item) => item.credentialName
+        );
+
+        if (targetOpt) {
+          this.checkedProtocol = targetOpt.value;
+        } else {
+          this.checkedProtocol = this.credentialOptions[0]?.value || "";
+        }
+      }
     },
     handleCredentialSelect({ credentailItem, credential }) {
       credentailItem.credential = { ...credential };

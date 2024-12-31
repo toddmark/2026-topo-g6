@@ -18,6 +18,15 @@ const edit = (params) => {
   })
 }
 
+// 编辑风暴告警等级
+const updateAlarmLevel = (data) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/storm/updateAlarmLevel',
+    method: 'put',
+    data,
+  })
+}
+
 
 const deleteItem = (ids) => {
   return monitorRequest({
@@ -99,6 +108,7 @@ const linkData = (data) => {
 export default {
   create,
   edit,
+  updateAlarmLevel,
   deleteItem,
   enable,
   getInfo,

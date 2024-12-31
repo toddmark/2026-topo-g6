@@ -1,0 +1,185 @@
+<template>
+  <div class="container reportRule-container">
+    <div class="main-wrapper">
+      <div class="main-content">
+        <hite-main-table
+          ref="table"
+          v-model="tableConfig"
+          :page="page"
+          @load="getTaskRecordList"
+        >
+          <template #headers>
+            <hite-button permission="report:rule:del" @click="batchDelTimeTask"
+              >删除</hite-button
+            >
+          </template>
+          <template v-slot:row="data">
+            <hite-enum
+              v-if="data.column.name === 'enable'"
+              :class="getRuleStatusColor(data.row.enable)"
+              :value="data.row.enable"
+              enum="report_rule_status"
+            ></hite-enum>
+          </template>
+        </hite-main-table>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+import timeTaskService from "@/api/systemSetting/timetTask/timeTaskService";
+
+export default {
+  name: "TaskRecord",
+  data() {
+    return {
+      page: [],
+      tableConfig: {
+        selectMode: "multi",
+        refresh: {
+          topics: "task_record",
+        },
+        columns: [
+          {
+            name: "label",
+            label: "名称",
+            width: 120,
+          },
+          {
+            name: "planLabel",
+            label: "任务名称",
+            width: 100,
+            widthFixed: true,
+          },
+          {
+            name: "executeTime",
+            label: "执行时间",
+            type: Date,
+            width: 180,
+            widthFixed: true,
+          },
+          {
+            name: "executor",
+            label: "执行人",
+            width: 100,
+            widthFixed: true,
+          },
+          {
+            name: "finishedTime",
+            label: "结束时间",
+            type: Date,
+            width: 180,
+            widthFixed: true,
+          },
+          {
+            name: "result",
+            label: "结果",
+            width: 150,
+            widthFixed: true,
+          },
+          {
+            name: "status",
+            label: "状态",
+            type: "template",
+            width: 80,
+            widthFixed: true,
+          },
+        ],
+        operation: {
+          actions: [
+            {
+              name: "downloadWord",
+              label: "下载",
+              // permission: "report:record:download",
+              icon: "&#xe6a9;",
+              act: this.download,
+              hide: false,
+              validate: (row, index) => {
+                return !!row.resultAtt;
+              },
+            },
+            {
+              name: "del",
+              label: "删除",
+              icon: "delete",
+              // permission: "report:record:del",
+              act: this.deleteItem,
+            },
+          ],
+        },
+      },
+    };
+  },
+
+  mounted() {},
+
+  methods: {
+    getTaskRecordList(config) {
+      timeTaskService.getTaskRecordPage(config).then((res) => {
+        if (res.status === 200) {
+          this.page = res.data.rows;
+          this.tableConfig.total = res.data.total;
+        }
+      });
+    },
+
+    batchDelTimeTask() {
+      let selection = this.$refs.table.getSelection();
+      if (selection.length == 0) {
+        this.$message({
+          message: "请至少选择一条记录，再批量删除",
+          type: "warning",
+        });
+        return;
+      }
+
+      this.$hiteConfirm("确认删除吗?", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          this.multipleSelection = selection.map((item) => item.id);
+          this.deleteItem(this.multipleSelection);
+        })
+        .catch(() => {
+          this.$message({
+            type: "info",
+            message: "已取消操作",
+          });
+        });
+    },
+
+    deleteItem(ids) {
+      if(!ids.length) {
+        // 单行删除逻辑
+        ids = [ids.id]
+      }
+
+      timeTaskService.delTaskRecord(ids).then((res) => {
+        if (res.status === 200) {
+          // this.$message({
+          //   message: '删除成功',
+          //   type: 'success'
+          // });
+          this.$deleteInfo(res.data);
+        } else {
+          // this.$message({
+          //   message: '删除失败:'+res.message,
+          //   type: 'error'
+          // });
+          this.$errorTip("删除失败:" + res.message);
+        }
+      });
+    },
+
+    download(row) {
+      timeTaskService.downloadRecord(row.id);
+    },
+  },
+};
+</script>
+
+<style lang="scss" scoped>
+</style>

@@ -21,15 +21,16 @@
           <div class="form-wrapper">
             <hite-main-table ref="table" v-if="tableLoaded" v-model="tableConfig" :page="page" @load="loadPage" :meta="current.name">
               <template #headers>
-                <hite-button @click="openIpTableDialog">IP定位</hite-button>
-                <hite-button v-permission="$ifLikeAdministrator() || [`cmdb:resource:${current.name}:add`]" @click="addClick">新增</hite-button>
-                <hite-button v-permission="$ifLikeAdministrator() || [`cmdb:resource:${current.name}:del`]" @click="batchDelete">删除</hite-button>
-                <hite-button v-if="hasDiscovery(current.name,true)" @click="openBatchResourceDiscovery(current.name)">刷新</hite-button>
-                <hite-button v-if="showImportManagementInfoBtn" @click="openImportManagementInfoDialog">导入管理信息</hite-button>
-                <upload-excel class="import-btn" :onSuccess="importSuccess" btnText="导入" v-if="showImportBtn">
+                <hite-button key="locate" @click="openIpTableDialog">IP定位</hite-button>
+                <hite-button key="create" v-permission="$ifLikeAdministrator() || [`cmdb:resource:${current.name}:add`]" @click="addClick">新增</hite-button>
+                <hite-button key="delete" v-permission="$ifLikeAdministrator() || [`cmdb:resource:${current.name}:del`]" @click="batchDelete">删除</hite-button>
+                <hite-button key="changeMeta" v-permission="isShowChangeMetaBtn" @click="batchChangeMeta">切换类型</hite-button>
+                <hite-button key="refresh" v-if="hasDiscovery(current.name,true)" @click="openBatchResourceDiscovery(current.name)">刷新</hite-button>
+                <hite-button key="importManagementInfo" v-if="showImportManagementInfoBtn" @click="openImportManagementInfoDialog">导入管理信息</hite-button>
+                <upload-excel key="import" class="import-btn" :onSuccess="importSuccess" btnText="导入" v-if="showImportBtn">
                   <hite-button :loading="importBtnLoading">导入</hite-button>
                 </upload-excel>
-                <hite-button class="export-btn" @click="exportResource" v-if="showExport" :loading="exportResourceLoading">导出</hite-button>
+                <hite-button key="export" class="export-btn" @click="exportResource" v-if="showExport" :loading="exportResourceLoading">导出</hite-button>
               </template>
               <template v-slot:row="data">
                 <hite-enum
@@ -52,39 +53,13 @@
     </left-right-template>
     <discovery-dialog :plan="discovery.plan" :mode="discovery.mode" v-if="discovery.visible" @done="closeDiscovery" :disableItems="discovery.disableItems"></discovery-dialog>
 
-    <hite-dialog :title="'修改类型'" :visible.sync="changeMeta.visible" width="700px" height="50%" :append-to-body="false" @close="closeChange">
-      <div class="dialog-wrapper" :v-if="changeMeta.visible">
-        <hite-form label-width="120px"
-          :model="changeMeta"
-          :rules="changeMetaRules"
-          ref="changeMetaForm"
-          class="dialog-form">
-          <hite-row>
-            <hite-col :span="12">
-              <hite-form-item label="资源名称" prop="ip.label">
-                <hite-input v-model="changeMeta.ip.label"></hite-input>
-              </hite-form-item>
-            </hite-col>
-          </hite-row>
-          <hite-row>
-            <hite-col :span="12">
-              <hite-form-item label="转换类型" prop="ip.metaClass">
-                <meta-resource v-model="changeMeta.ip.metaClass" :root="'webcam'" :ignore="resourceMetaIgnore"></meta-resource>
-              </hite-form-item>
-            </hite-col>
-            <hite-col :span="12">
-              <hite-form-item label="关联链路">
-                <hite-input v-model="changeMeta.links.length" :readonly="true"></hite-input>
-              </hite-form-item>
-            </hite-col>
-          </hite-row>
-        </hite-form>
-      </div>
-      <div slot="footer" class="dialog-footer">
-        <hite-button  type="default" @click="closeChange">取消</hite-button>
-        <hite-button @click="confirmChange">确认</hite-button>
-      </div>
-    </hite-dialog>
+    <change-meta-dialog
+      v-if="changeMetaDialogConfig.visible"
+      :visible="changeMetaDialogConfig.visible"
+      :list="changeMetaDialogConfig.list"
+      @close="closeChangeMetaDialog"
+    />
+
     <hite-dialog :title="'选择资源类型'" :visible.sync="selectMetaAdd.visible" width="500px" height="50%" :append-to-body="false" @close="closeSelectMetaAdd">
       <div class="dialog-wrapper" :v-if="selectMetaAdd.visible">
         <hite-form label-width="100px"
