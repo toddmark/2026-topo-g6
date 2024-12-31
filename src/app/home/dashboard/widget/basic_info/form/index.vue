@@ -1,6 +1,9 @@
 <template>
   <div class="basic_info-container">
-    <server :settingData="settingData" v-if="settingData.resouceGenera === 'host'" @isBusy="isBusy"/>
+    <template v-if="settingData.resouceGenera === 'host'">
+      <bmc :settingData="settingData" @isBusy="isBusy" v-if="settingData.resourceClass === 'bmc'"/>
+      <server :settingData="settingData" @isBusy="isBusy" v-else/>
+    </template>
     <network :settingData="settingData" v-else-if="settingData.resouceGenera === 'network'" @isBusy="isBusy"/>
     <physical-link :settingData="settingData" v-else-if="settingData.resouceGenera === 'Link'" @isBusy="isBusy"/>
     <terminal :settingData="settingData" v-else-if="settingData.resouceGenera === 'terminal'" @isBusy="isBusy"/>
@@ -8,6 +11,7 @@
 </template>
 <script>
 import server from "./server.vue"
+import bmc from "./bmc.vue"
 import network from "./network.vue"
 import physicalLink from "./physicalLink.vue"
 import terminal from "./terminal.vue"
@@ -15,6 +19,7 @@ import terminal from "./terminal.vue"
 export default {
   name: "formChart",
   components: {
+    bmc,
     server,
     network,
     physicalLink,
