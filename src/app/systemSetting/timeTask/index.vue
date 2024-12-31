@@ -6,7 +6,7 @@
           ref="table"
           v-model="tableConfig"
           :page="page"
-          @load="getTaskRecordList"
+          @load="getTaskPlanList"
         >
           <template #headers>
             <hite-button permission="report:rule:add" @click="addTimeTask"
@@ -226,10 +226,12 @@ export default {
       return result[value];
     },
 
-    getTaskRecordList(config) {
+    getTaskPlanList(config) {
       timeTaskService.getPlanPage(config).then((res) => {
-        this.page = res.data.rows;
-        this.tableConfig.total = res.data.total;
+        if (res.status) {
+          this.page = res.data.rows;
+          this.tableConfig.total = res.data.total;
+        }
       });
     },
     addTimeTask() {

@@ -73,11 +73,13 @@ const getTaskRecord = (id) => {
 
 const getTaskRecordPage = (params) => {
   return ssoRequest({
-    url: '/api/v1/task/record',
+    url: '/api/v1/task/record/page',
     method: 'post',
     data: params
   })
 }
+
+
 
 export default {
   getPlanPage,

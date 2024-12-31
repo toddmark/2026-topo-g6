@@ -93,13 +93,13 @@
                         <el-button @click="batchDeleteAction" type="text"
                           >删除</el-button
                         >
-                        <hite-main-table
-                          :searchBar="false"
-                          :value="form.actionList"
-                          :config="actionsTableConfig"
-                        >
-                        </hite-main-table>
                       </div>
+                      <hite-main-table
+                        :searchBar="false"
+                        :page="form.actionList"
+                        v-model="actionsTableConfig"
+                      >
+                      </hite-main-table>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -234,6 +234,15 @@
                         ></hite-input-number>
                       </hite-form-item>
                     </hite-col>
+
+                    <hite-col :span="24">
+                      <hite-form-item label="sql" key="sql">
+                        <hite-input
+                          type="textarea"
+                          v-model="dialogForm.param.sql"
+                        ></hite-input>
+                      </hite-form-item>
+                    </hite-col>
                   </hite-row>
                 </hite-row>
               </hite-collapse-item>
@@ -274,8 +283,6 @@ export default {
             name: "label",
             label: "名称",
             width: 120,
-            type: "router",
-            router: { name: "timeTaskView", params: "id" },
           },
           {
             name: "type",
@@ -294,14 +301,14 @@ export default {
             {
               name: "edit",
               label: "编辑",
-              icon: "gen-report",
-              act: this.execReportRule,
+              icon: "edit",
+              act: this.actionOperate,
             },
             {
               name: "del",
               label: "删除",
-              icon: "gen-report",
-              act: this.execReportRule,
+              icon: "delete",
+              act: this.actionOperate,
             },
           ],
         },
@@ -441,13 +448,26 @@ export default {
     save() {
       this.$refs.form.validate((valid) => {
         if (valid) {
-          timeTaskService.addTaskPlan(this.form).then((res) => {
-            if (res.status === 200) {
-              this.$success(res.message);
-            } else {
-              this.$errorTip(res.message);
-            }
-          });
+          this.initialData = JSON.stringify(this.form);
+          if (this.ifEditMode()) {
+            timeTaskService
+              .updateTaskPlan(this.form.id, this.form)
+              .then((res) => {
+                if (res.status === 200) {
+                  this.$success(res.message);
+                } else {
+                  this.$errorTip(res.message);
+                }
+              });
+          } else {
+            timeTaskService.addTaskPlan(this.form).then((res) => {
+              if (res.status === 200) {
+                this.$success(res.message);
+              } else {
+                this.$errorTip(res.message);
+              }
+            });
+          }
         }
       });
     },
@@ -477,12 +497,13 @@ export default {
     confirmDialogAction() {
       this.form.actionList.push(this.dialogForm);
       this.dialogActionVisible = false;
-      this.dialogForm = {param: {}};
+      this.dialogForm = { param: {} };
     },
 
     changeCron(val) {
       this.form.cron = val;
     },
+    actionOperate() {},
   },
 };
 </script>
