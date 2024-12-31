@@ -26,6 +26,17 @@
               danger
               v-html="data.row.result"
             ></div>
+            <hite-enum
+              v-if="data.column.name == 'status'"
+              :class="getResultExec(data.row.status)"
+              :value="data.row.status"
+              :options="[
+                { label: '执行中', value: 0 },
+                { label: '成功', value: 1 },
+                { label: '中断', value: 2 },
+                { label: '失败', value: 3 },
+              ]"
+            ></hite-enum>
           </template>
         </hite-main-table>
       </div>
@@ -51,6 +62,7 @@ export default {
             name: "label",
             label: "名称",
             width: 120,
+            widthFixed: true,
           },
           {
             name: "planLabel",
@@ -83,7 +95,6 @@ export default {
             type: 'template',
             label: "结果",
             width: 150,
-            widthFixed: true,
           },
           {
             name: "status",
@@ -123,6 +134,15 @@ export default {
   mounted() {},
 
   methods: {
+    getResultExec(value) {
+      const result = {
+        0: "blue-column",
+        1: "green-column",
+        2: "red-column",
+        3: "yellow-column",
+      };
+      return result[value];
+    },
     getTaskRecordList(config) {
       timeTaskService.getTaskRecordPage(config).then((res) => {
         if (res.status === 200) {
