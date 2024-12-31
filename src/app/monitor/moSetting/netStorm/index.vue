@@ -30,15 +30,27 @@
         </hite-main-table>
       </div>
     </div>
+    <alarm-level-dialog
+      v-if="alarmLevelCfg.visible"
+      :visible="alarmLevelCfg.visible"
+      :data="alarmLevelCfg.data"
+      :cfmBtnLoading="alarmLevelCfg.cfmBtnLoading"
+      @save="saveAlarmLevel"
+      @close="closeEditLevelDialog"
+    />
   </div>
 </template>
 
 <script >
 import stormService from "@/api/monitor/netStormSetting.js";
+import AlarmLevelDialog from "@/app/components/alarm/levelDialog/index.vue";
+import { getAlarmLevelDialogCfg } from "@/app/components/alarm/levelDialog/utils/config";
 
 export default {
   name: "sampling",
-  components: {},
+  components: {
+    AlarmLevelDialog,
+  },
   computed: {},
   data() {
     return {
@@ -136,6 +148,12 @@ export default {
               },
             },
             {
+              name: "editLevel",
+              label: "修改告警等级",
+              icon: "&#xe6f2;",
+              act: this.showEditLevelDialog,
+            },
+            {
               label: "删除",
               icon: "delete",
               permission: "monitor:netStorm:del",
@@ -149,6 +167,7 @@ export default {
         sort: { column: "updatedTime", order: "desc" },
       },
       page: [],
+      alarmLevelCfg: getAlarmLevelDialogCfg(),
     };
   },
   methods: {
@@ -312,6 +331,56 @@ export default {
             type: "info",
             message: "已取消操作",
           });
+        });
+    },
+
+    showEditLevelDialog(row) {
+      this.alarmLevelCfg.visible = true;
+      this.alarmLevelCfg.loading = true;
+
+      return stormService
+        .getInfo(row.id)
+        .then(async (res) => {
+          if (res.status === 200) {
+            this.alarmLevelCfg.data = {
+              ...res.data,
+              level: res.data.alarmLevel,
+            };
+          } else {
+            this.$errorTip(res.message);
+            this.closeEditLevelDialog();
+          }
+        })
+        .finally(() => {
+          this.alarmLevelCfg.loading = false;
+        });
+    },
+
+    closeEditLevelDialog() {
+      this.alarmLevelCfg = getAlarmLevelDialogCfg();
+    },
+
+    saveAlarmLevel(args = {}) {
+      this.alarmLevelCfg.cfmBtnLoading = true;
+
+      const { form } = args;
+
+      stormService
+        .updateAlarmLevel({ ...form, alarmLevel: form.level })
+        .then((res) => {
+          if (res.status === 200) {
+            this.$message({
+              message: "保存成功",
+              type: "success",
+            });
+
+            this.closeEditLevelDialog();
+          } else {
+            this.$errorTip(res.message);
+          }
+        })
+        .finally(() => {
+          this.alarmLevelCfg.cfmBtnLoading = false;
         });
     },
   },
