@@ -49,6 +49,10 @@ export default {
     composeData: {
       type: Function,
     },
+    showAdd: {
+      type: Boolean,
+      default: false
+    }
   },
 
   data() {
@@ -73,7 +77,11 @@ export default {
         data: {},
         visible: false,
       },
-      first: false
+      add: {
+        data: { metaClass : "" },
+        visible: false,
+      },
+      first: false,
     };
   },
   created() {
@@ -81,6 +89,7 @@ export default {
     if (meta == null || meta == "") {
       meta = "Resource";
     }
+    this.add.data.metaClass = meta;
     let formName = this.__getMetaForm(meta, "RESOURCE", "config");
     if (formName == null || formName == "") {
       return;
@@ -89,6 +98,7 @@ export default {
     formService.get(this.formName).then(res => {
       if (res.status == 200) {
         this.form = res.data;
+        this.initObjectValue(this.add.data, this.form.elements)
         this.select.config = this.__parseTableConfig(this.form.tableConfig, {});
         if (this.multiple) {
           this.select.config.selectMode = "multi";
@@ -343,6 +353,55 @@ export default {
       this.detail.data = {};
       this.detail.visible = false;
     },
+    openAddDialog() {
+   
+      this.add.visible = true;
+    },
+    closeAddDialog() {
+      this.add.data = {};
+      this.add.visible = false;
+    },
+    confirmAdd() {
+      this.$refs.addform.$validate().then(re => {
+        formDataService.save(this.formName, this.add.data).then(res => {
+          if (res.status == 200) {
+            this.$success("保存成功");
+            const item = res.data
+            this.$refs.addform.$afterSave(item.id);
+            if (this.multiple) {
+              this.data.push(JSON.parse(JSON.stringify(item)));
+              this.$emit("confirm", this.data.id, this.data);
+            } else {
+              if (this.recheck) {
+                let id = item.id
+                let formName = this.__getMetaForm(item.metaClass, "RESOURCE", "config");
+                formDataService.get(formName, id).then(res => {
+                  this.setData(res, id);
+                  this.$emit("load", this.data)
+                  this.$emit("confirm", this.data.id, this.data);
+                }).catch(err => { })
+              } else {
+                this.data = JSON.parse(JSON.stringify(item));
+                this.$emit("load", this.data);
+                this.$emit("confirm", this.data.id, this.data);
+              }
+            }
+            this.add.visible = false
+            this.$emit('resouce-add', res.data)
+          }else{
+            this.$errorTip("保存失败:" +res.message);
+          }
+        }).catch(err => {
+          this.$errorTip("保存失败：" + err);
+          console.log(err);
+        })
+      }).catch(err => {
+        if(typeof err === 'object' && err.noticeMode && err.noticeMode === 'form') {
+          this.$errorTip("保存失败：" + err.message);
+        }
+        console.log(err);
+      })
+    },
     deleteData(data) {
       if (this.multiple) {
         const index = this.data.findIndex(d => d.id === data.id)
@@ -441,6 +500,23 @@ export default {
     },
     validate(item) {
       return item.__deleted != true || (item.__deleted && item.deletedTip);
+    },
+    initObjectValue(object, elements) {
+      if(elements && elements.length > 0) {
+        elements.forEach(ele => {
+          if(ele.property != null && ele.property !== '' && ele.property != 'metaClass') {
+            this.$set(object, ele.property, null)
+          }
+          if(ele.type === 'radio') {
+            if(ele.parameters?.options?.length > 0) {
+              ele.parameters.options.forEach(option => {
+                this.$set(option, "disabled", !!option.disalbed)
+              })
+            }
+          }
+          this.initObjectValue(object, ele.children)
+        })
+      }
     }
   }
 }

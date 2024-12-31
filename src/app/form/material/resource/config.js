@@ -6,7 +6,8 @@ const material = {
   scripts: ["change","load"],
   data: {
     parameters: {
-      template: "resource"
+      template: "resource",
+      add: false
     },
     style: {
     },

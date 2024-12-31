@@ -2,7 +2,7 @@
   <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
     <hite-form-item :label="label" prop="currentValue">
       <resource-picker v-model="shell.currentValue" :readonly="localReadonly" @change="onChange" @load="onLoad"
-        :meta="element.parameters.meta" :ignore="element.parameters.ignore" :recheck="true"></resource-picker>
+        :meta="element.parameters.meta" :ignore="element.parameters.ignore" :recheck="true" :showAdd="showAdd"></resource-picker>
     </hite-form-item>
   </hite-form>
 </template>
@@ -35,6 +35,13 @@ export default {
       required: false,
     },
     readonly: {
+      type: Boolean,
+      required: false,
+      default: function () {
+        return false;
+      },
+    },
+    add: {
       type: Boolean,
       required: false,
       default: function () {
@@ -123,6 +130,15 @@ export default {
       }
       return rules;
     },
+    showAdd() {
+      if(this.add) {
+        return true
+      }
+      if(this.element.parameters.add) {
+        return true
+      }
+      return false
+    }
   },
 };
 </script>

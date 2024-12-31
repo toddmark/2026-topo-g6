@@ -2,16 +2,19 @@
   <div class="resource-picker">
     <hite-reference :items="data" paramKey="id" paramLabel="label" @closeItem="deleteData" @clickItem="toDetail"
       :placeholder="!readonly? '请选择': ''" :readonly="readonly || para" :multiple="multiple" :validate="validate" ref="reference">
-      <span class="append-icon" v-if="!readonly">
-        <i v-if="para == false" class="iconfont open-icon" style="font-size: 16px; color: #39ADFF;" @click="openSelect">&#xe693;</i>
-        <hite-checkbox
-          v-if="showPara"
-          class="checkbox-para"
-          :class="{ 'checkbox-para-false': para == false }"
-          v-model="para"
-          :readonly="readonly"
-        ></hite-checkbox>
-      </span>
+      <template v-if="!readonly">
+        <span class="append-icon">
+          <i v-if="para == false" class="iconfont open-icon" style="font-size: 16px; color: #39ADFF;" @click="openSelect">&#xe693;</i>
+          <hite-checkbox
+            v-if="showPara"
+            class="checkbox-para"
+            :class="{ 'checkbox-para-false': para == false }"
+            v-model="para"
+            :readonly="readonly"
+          ></hite-checkbox>
+          <i class="iconfont iconfont-add" @click="openAddDialog" v-if="para == false && showAdd">&#xe623;</i>
+        </span>
+      </template>
     </hite-reference>
     <hite-dialog :visible.sync="select.visible" title="资源" width="75%" top="9vh" @close="closeSelect">
       <div class="dialog-wrapper">
@@ -42,6 +45,17 @@
         <hite-button @click="closeDetail">确定</hite-button>
       </div>
     </hite-dialog>
+    <hite-dialog :visible.sync="add.visible" title="新增资源" width="75%" top="9vh" @close="closeAddDialog">
+      <div class="dialog-wrapper" v-if="add.visible">
+        <div class="dialog-body-wrapper">
+          <form-body v-model="add.data" :form="form" :mode="{ type: 'add' }" style="height: 600px" ref="addform"></form-body>
+        </div>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="default" @click="closeAddDialog">取消</hite-button>
+        <hite-button @click="confirmAdd">确定</hite-button>
+      </div>
+    </hite-dialog>
   </div>
 </template>
 <script src="./index.js">
@@ -65,6 +79,15 @@
               border-left: 1px solid var(--basic-border-color);
               padding-left: 12px;
             }
+          }
+          .iconfont {
+            line-height: 30px;
+            height: 30px;
+          }
+          .iconfont-add {
+            margin-left: 12px;
+            border-left: 1px solid var(--basic-border-color);
+            padding-left: 12px;
           }
         }
       }
