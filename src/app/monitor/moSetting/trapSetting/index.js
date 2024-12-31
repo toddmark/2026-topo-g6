@@ -1,9 +1,11 @@
 import trapSettingService from '@/api/monitor/trapSettingService.js';
+import AlarmLevelDialog from "@/app/components/alarm/levelDialog/index.vue";
+import { getAlarmLevelDialogCfg } from "@/app/components/alarm/levelDialog/utils/config";
 
 export default {
   name: 'trapSetting',
   components: {
-
+    AlarmLevelDialog,
   },
   computed: {
   },
@@ -29,7 +31,7 @@ export default {
         columns:[
           { name: "label", label: "告警规则", width:120, type:"router", router: {name: "trapSettingDetail", params: "id"}},
           { name: "level", label: "告警等级", type: 'template', enum: "monitor_detector_level", width:115, widthFixed: true },
-          { name: "enable", label: "规则状态", type:"template", options:[{value: 1, label: "启用"}, {value: 0, label: "停用"}], width:100, widthFixed: true }, 
+          { name: "enable", label: "规则状态", type:"template", options:[{value: 1, label: "启用"}, {value: 0, label: "停用"}], width:100, widthFixed: true },
           { name: "version", label: "SNMP版本", width:120, widthFixed: true, type:"enum", options:[{ label: 'V1', value: 'V1' }, { label: 'V2C/V3', value: 'V2C' }]},
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
           { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true}
@@ -46,6 +48,7 @@ export default {
             {name: 'edit', label: "编辑", icon: "edit", permission: "monitor:logRule:edit", act: this.trapSettingEdit, validate:(row, index)=>{
               return row.enable == false;
             }},
+            { name: "editLevel", label: "修改告警等级", icon: "&#xe6f2;", act: this.showEditLevelDialog, },
             {label: "删除", icon: "delete", permission: "monitor:logRule:del", act: this.delReportRule, validate:(row, index)=>{
               return row.flag == "1" && row.enable == false;
             }}
@@ -63,7 +66,8 @@ export default {
       settingTrapRules: {
         trap_alarm_validity: { required: true, message: "不能为空", trigger: "change" },
         trap_validity: { required: true, message: "不能为空", trigger: "change" },
-      }
+      },
+      alarmLevelCfg: getAlarmLevelDialogCfg(),
     }
   },
   created() {
@@ -230,6 +234,37 @@ export default {
           this.$errorTip("保存失败:" + res.message);
         }
       })
-    }
+    },
+    showEditLevelDialog(row) {
+      this.alarmLevelCfg.visible = true;
+      this.alarmLevelCfg.data = row;
+    },
+    closeEditLevelDialog() {
+      this.alarmLevelCfg = getAlarmLevelDialogCfg();
+    },
+    saveAlarmLevel(args = {}) {
+      this.alarmLevelCfg.cfmBtnLoading = true;
+
+      const { form } = args;
+
+      trapSettingService
+        .editTrapAlarm(form)
+        .then((res) => {
+          if (res.status === 200) {
+            this.$message({
+              message: "保存成功",
+              type: "success",
+            });
+
+            this.$refs.table.reloadData();
+            this.closeEditLevelDialog();
+          } else {
+            this.$errorTip(res.message);
+          }
+        })
+        .finally(() => {
+          this.alarmLevelCfg.cfmBtnLoading = false;
+        });
+    },
   },
 };

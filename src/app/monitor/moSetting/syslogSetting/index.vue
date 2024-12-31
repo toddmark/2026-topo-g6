@@ -33,17 +33,28 @@
         </hite-main-table>
       </div>
     </div>
+    <alarm-level-dialog
+      v-if="alarmLevelCfg.visible"
+      :visible="alarmLevelCfg.visible"
+      :data="alarmLevelCfg.data"
+      :cfmBtnLoading="alarmLevelCfg.cfmBtnLoading"
+      @save="saveAlarmLevel"
+      @close="closeEditLevelDialog"
+    />
   </div>
 </template>
 
 <script >
 import syslogSettingService from "@/api/monitor/syslogSettingService.js";
+import AlarmLevelDialog from "@/app/components/alarm/levelDialog/index.vue";
+import { getAlarmLevelDialogCfg } from "@/app/components/alarm/levelDialog/utils/config";
 import conditionTableVue from "./conditionTable.vue";
 
 export default {
   name: "syslogSetting",
   components: {
     conditionTableVue,
+    AlarmLevelDialog,
   },
   computed: {},
   data() {
@@ -67,7 +78,7 @@ export default {
             label: "告警等级",
             type: "template",
             enum: "monitor_detector_level",
-            width:115, 
+            width:115,
             widthFixed: true
           },
           {
@@ -80,13 +91,13 @@ export default {
             ],
             width: 80,
           },
-          { 
-            name: "flag", 
-            label: "标记", 
-            type: "enum", 
-            enum: "system_flag", 
-            width: 80, 
-            widthFixed: true 
+          {
+            name: "flag",
+            label: "标记",
+            type: "enum",
+            enum: "system_flag",
+            width: 80,
+            widthFixed: true
           },
         ],
         operation: {
@@ -123,6 +134,12 @@ export default {
               },
             },
             {
+              name: "editLevel",
+              label: "修改告警等级",
+              icon: "&#xe6f2;",
+              act: this.showEditLevelDialog,
+            },
+            {
               label: "删除",
               icon: "delete",
               permission: "monitor:logRule:del",
@@ -136,6 +153,7 @@ export default {
         sort: { column: "updatedTime", order: "desc" },
       },
       page: [],
+      alarmLevelCfg: getAlarmLevelDialogCfg(),
     };
   },
   created() {
@@ -264,6 +282,40 @@ export default {
             type: "info",
             message: "已取消操作",
           });
+        });
+    },
+    showEditLevelDialog(row) {
+      this.alarmLevelCfg.visible = true;
+      this.alarmLevelCfg.data = {
+        ...row,
+        level: row.alarmLevel,
+      };
+    },
+    closeEditLevelDialog() {
+      this.alarmLevelCfg = getAlarmLevelDialogCfg();
+    },
+    saveAlarmLevel(args = {}) {
+      this.alarmLevelCfg.cfmBtnLoading = true;
+
+      const { form } = args;
+
+      syslogSettingService
+        .editSyslogAlarmConfig({ ...form, alarmLevel: form.level }, form.id)
+        .then((res) => {
+          if (res.status === 200) {
+            this.$message({
+              message: "保存成功",
+              type: "success",
+            });
+            
+            this.$refs.table.reloadData();
+            this.closeEditLevelDialog();
+          } else {
+            this.$errorTip(res.message);
+          }
+        })
+        .finally(() => {
+          this.alarmLevelCfg.cfmBtnLoading = false;
         });
     },
   },

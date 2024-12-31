@@ -2,6 +2,8 @@ import alarmRuleService from '@/api/monitor/alarmRuleService.js';
 import ResourceTree from '@/app/components/resource/tree';
 import metaResource from "@/app/components/meta/resource/index.vue";
 import AlarmLabel from '@/app/components/alarm/label';
+import AlarmLevelDialog from "@/app/components/alarm/levelDialog/index.vue";
+import { getAlarmLevelDialogCfg } from "@/app/components/alarm/levelDialog/utils/config";
 import {debounce} from "lodash";
 
 export default {
@@ -9,7 +11,8 @@ export default {
   components: {
     ResourceTree,
     AlarmLabel,
-    metaResource
+    metaResource,
+    AlarmLevelDialog,
   },
   computed: {},
   created() {
@@ -30,7 +33,7 @@ export default {
     "config.resourceClass": {
       handler: debounce(function (val) {
         this.$toPage({
-          name: 'alarmRule', 
+          name: 'alarmRule',
           query: {
           resourceClass: this.config.resourceClass
           }
@@ -91,13 +94,13 @@ export default {
             width: 115,
             widthFixed: true
           },
-          { name: "enable", label: "规则状态", type:"template", options:[{value: 1, label: "启用"}, {value: 0, label: "停用"}], width:100, widthFixed: true }, 
+          { name: "enable", label: "规则状态", type:"template", options:[{value: 1, label: "启用"}, {value: 0, label: "停用"}], width:100, widthFixed: true },
           {name: "indicator", label: "指标名称", width: 120, type: "template", search: false},
           {name: "type", label: "告警类型", type: "enum", enum: "monitor_detector_type", width: 80},
           {name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true},
           {name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true}],
         operation: {
-          width: 125,
+          width: 155,
           actions: [
             {label: "启用", icon: "start", permission: "monitor:alarmRule:enable", act: this.enDisableAlarmRule, hide: true, validate:(row, index)=>{
               return row.enable == false;
@@ -108,6 +111,7 @@ export default {
             {name: "edit", label: "编辑", icon: "edit", permission: "monitor:alarmRule:edit", act: this.alarmRuleEdit, validate:(row, index)=>{
               return row.enable == false;
             }},
+            { name: "editLevel", label: "修改告警等级", icon: "&#xe6f2;", act: this.showEditLevelDialog, },
             { name: "copy", label: "复制", icon: "&#xe6ea;", act: this.showCopyDialog },
             {name: "del", label: "删除", icon: "delete", permission: "monitor:alarmRule:del", act: this.delAlarmRule, validate:(row, index)=>{
               return row.enable == false && row.flag == "1";
@@ -129,7 +133,8 @@ export default {
         resourceClass: [
           { required: true, message: '不能为空', trigger: 'change'  }
         ]
-      }
+      },
+      alarmLevelCfg: getAlarmLevelDialogCfg(),
     }
 
   },
@@ -294,6 +299,36 @@ export default {
       } else {
         return "red-column"
       }
+    },
+    showEditLevelDialog(row) {
+      this.alarmLevelCfg.visible = true;
+      this.alarmLevelCfg.data = row;
+    },
+    closeEditLevelDialog() {
+      this.alarmLevelCfg = getAlarmLevelDialogCfg();
+    },
+    saveAlarmLevel(args = {}) {
+      this.alarmLevelCfg.cfmBtnLoading = true;
+
+      const { form } = args;
+
+      alarmRuleService
+        .editAlarmRule(form)
+        .then((res) => {
+          if (res.status === 200) {
+            this.$message({
+              message: "保存成功",
+              type: "success",
+            });
+
+            this.closeEditLevelDialog();
+          } else {
+            this.$errorTip(res.message);
+          }
+        })
+        .finally(() => {
+          this.alarmLevelCfg.cfmBtnLoading = false;
+        });
     },
     showCopyDialog(row) {
       this.copyForm.label = row.label
