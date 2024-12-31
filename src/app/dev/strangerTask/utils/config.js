@@ -85,6 +85,6 @@ export const getTableConfig = ({ vm }) => {
         },
       ],
     },
-    sort: { column: "updatedTime", order: "desc" },
+    sort: { column: "createdTime", order: "desc" },
   };
 };
