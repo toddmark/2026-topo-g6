@@ -366,7 +366,7 @@ export default {
       const { form } = args;
 
       stormService
-        .edit({ ...form, alarmLevel: form.level })
+        .updateAlarmLevel({ ...form, alarmLevel: form.level })
         .then((res) => {
           if (res.status === 200) {
             this.$message({
