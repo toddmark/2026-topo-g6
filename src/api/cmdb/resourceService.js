@@ -3,12 +3,12 @@ import filterUtils from "@/utils/filterUtils";
 import server from '@/api/server.js'
 import { getToken } from '@/utils/auth'
 
-const tree = (root,ignore) => {
-  let params =  {
+const tree = (root, ignore) => {
+  let params = {
     roots: root,
     count: true
   };
-  if(ignore != null){
+  if (ignore != null) {
     params.ignore = ignore;
   }
   return cmdbRequest({
@@ -99,9 +99,9 @@ const updateStatus = (status, instances) => {
 
 const pageResource = (config, ignore) => {
   let model = JSON.parse(JSON.stringify(config));
-  let filters = [filterUtils.newFilter({column: "metaClass", comparison: "N_I", params: "Link,Subnet"})];
+  let filters = [filterUtils.newFilter({ column: "metaClass", comparison: "N_I", params: "Link,Subnet" })];
   if (ignore != null && ignore.length > 0) {
-    filters.push(filterUtils.newFilter({column: "id", comparison: "N_I", params: ignore}));
+    filters.push(filterUtils.newFilter({ column: "id", comparison: "N_I", params: ignore }));
   }
   model.filters = filterUtils.andFilters(model.filters, filters);
   model.metaClass = "Resource"
@@ -130,11 +130,11 @@ const listResourceLinks = (resources, limit) => {
     }
   }
 
-  if(limit != null){
-    model.filters.push(filterUtils.newFilter({column: limit, comparison: "IN", params: ids}));
-  }else{
-    model.filters.push(filterUtils.newFilter({column: "fromId", comparison: "IN", params: ids, condition: "OR"}));
-    model.filters.push(filterUtils.newFilter({column: "toId", comparison: "IN", params: ids, condition: "OR"}));
+  if (limit != null) {
+    model.filters.push(filterUtils.newFilter({ column: limit, comparison: "IN", params: ids }));
+  } else {
+    model.filters.push(filterUtils.newFilter({ column: "fromId", comparison: "IN", params: ids, condition: "OR" }));
+    model.filters.push(filterUtils.newFilter({ column: "toId", comparison: "IN", params: ids, condition: "OR" }));
   }
 
   return cmdbRequest({
@@ -215,8 +215,9 @@ const group = (model, property) => {
 }
 
 const getResourceById = (id, comp) => {
+  comp = comp ? `?components=${comp}` : '';
   return cmdbRequest({
-    url: `/api/v1/resource/object/${id}?components=${comp}`,
+    url: `/api/v1/resource/object/${id}${comp}`,
     method: 'get',
   })
 }
@@ -246,15 +247,15 @@ const downloadResource = (params) => {
     let xhr = new XMLHttpRequest()
     xhr.open('POST', href, true)
     xhr.setRequestHeader("token", getToken())
-    xhr.responseType ='blob'
+    xhr.responseType = 'blob'
     xhr.timeout = 30000
-    xhr.onload = function (e){
-      if(this.status == 200){
+    xhr.onload = function (e) {
+      if (this.status == 200) {
         let fileName = null
         let contentDisposition = xhr.getResponseHeader('Content-disposition')
-        if(contentDisposition) {
+        if (contentDisposition) {
           fileName = window.decodeURI(contentDisposition.split('=')[1], 'UTF-8')
-          if(fileName.indexOf(';')>=0)
+          if (fileName.indexOf(';') >= 0)
             fileName = fileName.substring(0, fileName.indexOf(';'))
         }
         let blob = this.response
@@ -291,15 +292,15 @@ const exportIpUse = (params) => {
     let xhr = new XMLHttpRequest()
     xhr.open('POST', href, true)
     xhr.setRequestHeader("token", getToken())
-    xhr.responseType ='blob'
+    xhr.responseType = 'blob'
     xhr.timeout = 30000
-    xhr.onload = function (e){
-      if(this.status == 200){
+    xhr.onload = function (e) {
+      if (this.status == 200) {
         let fileName = null
         let contentDisposition = xhr.getResponseHeader('Content-disposition')
-        if(contentDisposition) {
+        if (contentDisposition) {
           fileName = window.decodeURI(contentDisposition.split('=')[1], 'UTF-8')
-          if(fileName.indexOf(';')>=0)
+          if (fileName.indexOf(';') >= 0)
             fileName = fileName.substring(0, fileName.indexOf(';'))
         }
         let blob = this.response

@@ -103,7 +103,7 @@
               </hite-form-item>
             </hite-col>
           </hite-row>
-          <hite-row
+          <!-- <hite-row
             v-if="hasResult"
             :span="24"
             :gutter="20"
@@ -114,7 +114,7 @@
                 <screen :messages="messages"></screen>
               </hite-form-item>
             </hite-col>
-          </hite-row>
+          </hite-row> -->
         </hite-form>
       </div>
       <span slot="footer" class="dialog-footer">
@@ -312,6 +312,9 @@ export default {
       this.toolExecutor.send(this.config.params);
     },
     onMsg(msg) {
+      if (msg.includes("成功")) {
+        this.result = true;
+      }
       this.addMessage(msg);
     },
     disconnected(e) {

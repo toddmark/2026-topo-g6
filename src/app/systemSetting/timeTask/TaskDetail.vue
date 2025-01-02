@@ -322,7 +322,7 @@ export default {
         label: "",
         createdBy: "",
         createdTime: "",
-        cron: "",
+        cron: "0 * * * * ?",
         cronDescription: "",
         id: null,
         actionList: [],
