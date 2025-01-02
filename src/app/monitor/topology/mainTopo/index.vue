@@ -481,7 +481,7 @@ export default {
     //     topology_alarm: [
     //       {
     //         elementId: 357,
-    //         resourceId: 5723,
+    //         resourceId: 96,
     //         count: Math.round(Math.random() * 100) + 50,
     //         maxLevel: 4,
     //       },
@@ -519,10 +519,10 @@ export default {
     //     ],
     //     storm_topology_change: ["{\"alarmResourceIds\":[6,7,8,9,10,11,107,108,77,78,79,80,81,83,84,539,540,541,542,543]}"],
     //   };
-    //   // this.listenWebsocket(mock);
+    //   this.listenWebsocket(mock);
     //   // this.listenLineColorStyle(mock);
     //   // this.listenLineDashStyle(mock);
-    //   this.socketGraphChange(mock);
+    //   // this.socketGraphChange(mock);
     // }, 4000);
 
     const isFixed = this.$$hiteConfig.topo.config.topoAlarm.fixed;
