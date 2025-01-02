@@ -40,6 +40,16 @@
                 <el-input v-model="form.MACaddress" readonly />
               </hite-form-item>
             </hite-col>
+            <hite-col :span="12" :gutter="20">
+              <hite-form-item label="链路识别" key="discoverLink">
+                <hite-checkbox
+                  class="link-switch"
+                  v-model="form.discoverLink"
+                  :trueLabel="1"
+                  :falseLabel="0"
+                />
+              </hite-form-item>
+            </hite-col>
             <hite-col :span="24">
               <hite-form-item label="采集器名称">
                 <samplingSelect
@@ -616,16 +626,6 @@
                     :rows="3"
                     readonly="readonly"
                   ></hite-input>
-                </hite-form-item>
-              </hite-col>
-              <hite-col :span="24" :gutter="20">
-                <hite-form-item label="链路识别" key="discoverLink">
-                  <hite-checkbox
-                    class="link-switch"
-                    v-model="form.discoverLink"
-                    :trueLabel="1"
-                    :falseLabel="0"
-                  />
                 </hite-form-item>
               </hite-col>
             </hite-row>
