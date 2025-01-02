@@ -744,7 +744,7 @@ export default {
         resourceType: "",
         manageIP: "",
         MACaddress: "",
-        discoverLink: 0,
+        discoverLink: 1,
       },
       visible: false,
       set: set,
