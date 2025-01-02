@@ -773,7 +773,7 @@ export default {
       service.getIndicatorConfig(val, "0").then((res) => {
         if (res.data) {
           const { config } = this.form;
-          const serverData = res.data.map((item) => ({
+          const serverData = res.data.filter(item => item.selected).map((item) => ({
             id: item.id,
             label: item.label,
             name: item.name,
@@ -873,7 +873,7 @@ export default {
 
     getContextMenuInfo(metaClass) {
       toolService.getContextMenu(metaClass).then((res) => {
-        const originData = res.data
+        const originData = res.data.filter(item => item.selected)
           .map((item) => {
             return {
               id: item.columnValue,

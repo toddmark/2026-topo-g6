@@ -830,7 +830,7 @@ export default {
 
       //validate same resourid
       const groupByResourceId = Object.groupBy(
-        topologySaveData.elements,
+        topologySaveData.elements.filter(item => item.type !== "virtualNode"),
         ({ resourceId }) => resourceId
       );
       for (let item in groupByResourceId) {
@@ -846,6 +846,7 @@ export default {
           groupByResourceId[item].forEach((nodeData, index) => {
             const node = this.graph.findById(nodeData.id);
             if (index > 0) {
+              // 同资源有一个以上的图元，说明资源有重复
               needRemoveDuplicate.push(nodeData.id);
             }
           });
@@ -1398,6 +1399,26 @@ export default {
 
         let updateTree = false;
         this.graph?.getNodes()?.forEach((item) => {
+          const { resourceId } = item.getModel();
+          const condition = Object.keys(allResource).includes(
+            resourceId?.toString()
+          );
+
+          if (condition) {
+            updateTree = true;
+            item.update({
+              alarmCount: allResource[resourceId].count,
+              maxLevel: allResource[resourceId].maxLevel,
+            });
+          }
+        });
+
+        if (updateTree) {
+          // 更新子图告警数量
+          this.getLeftTree().getCategoryTree();
+        }
+
+        this.graph?.getEdges()?.forEach((item) => {
           const { resourceId } = item.getModel();
           const condition = Object.keys(allResource).includes(
             resourceId?.toString()
@@ -1983,6 +2004,19 @@ export default {
     color: var(--basic-font-color);
     &:hover {
       background: var(--left-menu-item-hover-bg);
+    }
+  }
+}
+
+.no-ruler {
+  .vue-ruler-h {
+    span {
+      display: none;
+    }
+  }
+  .vue-ruler-v {
+    span {
+      display: none;
     }
   }
 }
