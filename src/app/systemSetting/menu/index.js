@@ -7,6 +7,7 @@ import formSelect from '@/app/components/form/select'
 import { getCategoryTree } from "@/api/topology";
 import dashboardService from '@/api/home/dashboard/dashboardService.js';
 import { handleFilterData, levelOrderTraversal } from "@/utils/tree";
+import { validateCarouselTabs } from "./utils/index";
 
 export default {
   name: 'hportalMenu',
@@ -15,15 +16,6 @@ export default {
     formSelect
   },
   data() {
-    const checkCarouselTabs = (rule, value, callback) => {
-      const allHasValue = this.carouselTabs.every(item => item.value);
-      if (!allHasValue) {
-        callback(new Error('请选择页面内容'));
-      } else {
-        callback();
-      }
-
-    }
     return {
       filterText: '',
       treeData: [],
@@ -140,9 +132,6 @@ export default {
         path: [
           { required: true, message: '不能为空', trigger: 'blur' }
         ],
-        carouselTabs: [
-          { required: true, validator: checkCarouselTabs, trigger: 'change' }
-        ]
       },
       addRules: {
         name: [
@@ -548,33 +537,44 @@ export default {
         </span>
       );
     },
-    saveMenu() {
+    validate() {
+      return new Promise((resolve) =>
+        this.$refs.form.validate((valid) => {
+          if (valid) {
+            valid = validateCarouselTabs(this.carouselTabs);
+
+            if (!valid) {
+              this.$warn("请填写轮播标签中的页面内容!");
+            }
+          }
+          resolve(valid);
+        })
+      );
+    },
+    async saveMenu() {
       if (!this.unsave && !this.hasNewOrg && !this.hasDeleteOrg) return;
-      this.$refs.form.validate(async (valid) => {
-        if (valid) {
-          this.$hiteConfirm('保存后，会刷新浏览器，未保存的页面数据将丢失，确认保存吗?', '提示', {
-            confirmButtonText: '确认',
-            cancelButtonText: '取消',
-            type: 'warning'
-          }).then(() => {
-            this.$refs.imgSetting.confirm();
-            menuService.saveMenu(this.treeData).then(res => {
-              if (res.status === 200) {
-                this.$success("保存成功");
-                location.reload()
-              } else
-                // this.$message.error(res.message)
-                this.$errorTip(res.message)
-            })
-          }).catch(() => {
-            this.$message({
-              type: 'info',
-              message: '已取消操作'
-            })
-          })
-        } else {
-          return false;
-        }
+      const valid = await this.validate();
+      if (!valid) return;
+
+      this.$hiteConfirm('保存后，会刷新浏览器，未保存的页面数据将丢失，确认保存吗?', '提示', {
+        confirmButtonText: '确认',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        this.$refs.imgSetting.confirm();
+        menuService.saveMenu(this.treeData).then(res => {
+          if (res.status === 200) {
+            this.$success("保存成功");
+            location.reload()
+          } else
+            // this.$message.error(res.message)
+            this.$errorTip(res.message)
+        })
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消操作'
+        })
       })
     },
     //wait,外部界面

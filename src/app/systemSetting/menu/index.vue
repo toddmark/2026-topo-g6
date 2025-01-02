@@ -300,7 +300,7 @@
                     </hite-col>
 
                     <hite-col :span="24" v-if="form.type === 'carousel'">
-                      <hite-form-item label="轮播页签" prop="carouselTabs">
+                      <hite-form-item label="轮播页签" required>
                         <div class="a-wrapper" v-if="!isReadonly">
                           <a
                             @click="addTabs"
