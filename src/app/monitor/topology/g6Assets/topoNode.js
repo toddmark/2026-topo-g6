@@ -85,7 +85,7 @@ const TopoNode = (options, unregister) => {
           name: 'node-image-shape',
           draggable: true,
         });
-        // group.addShape('rect', {
+        // const keyShape = group.addShape('rect', {
         //   attrs: {
         //     width: width - 1,
         //     height: height - 1,
@@ -544,6 +544,7 @@ const TopoNode = (options, unregister) => {
        * @param  {G.Group} group 图形分组，节点中图形对象的容器
        */
       afterDraw(cfg, group) {
+        return;
         let {
           id, width, height, img, label,
           showLabel, showHalo, style, resourceId, x, y,

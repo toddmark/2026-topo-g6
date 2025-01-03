@@ -1,12 +1,12 @@
 import getNodes from "./nodes";
 import getEdges from "./edges";
+import getCanvasMenu from "./canvas";
 
 export default {
   methods: {
     onContextmenu(event) {
       // event.preventDefault();
       // event.stopPropagation();
-
 
       let items = [];
       if (event.item) {
@@ -20,7 +20,7 @@ export default {
 
         if (config?.contextMenuInfo?.length > 0) {
           const checkedLength = config.contextMenuInfo.filter(item => item.checked).length;
-          if(checkedLength ===0 ) {
+          if (checkedLength === 0) {
             return false;
           }
         }
@@ -42,6 +42,18 @@ export default {
         if (items.length === 0) {
           return false;
         }
+        this.$contextmenu({
+          items,
+          event,
+          customClass: "custom-topo-context",
+          zIndex: 9999,
+          minWidth: 230,
+        });
+      }
+
+      if (!event.item && event.target.isCanvas()) {
+        const items = getCanvasMenu(this);
+
         this.$contextmenu({
           items,
           event,

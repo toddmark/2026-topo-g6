@@ -220,7 +220,7 @@ function showContextMenu(menuList, model, mainTopo) {
   }, 100)
 }
 
-export const getNodes = (mainTopo, item) => {
+const getNodes = (mainTopo, item) => {
   const model = item.getModel();
 
   let { config } = model;

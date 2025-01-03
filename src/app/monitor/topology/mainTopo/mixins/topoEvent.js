@@ -860,6 +860,7 @@ export default {
       // graph.on("combo:mouseleave", (evt) => {
       // })
 
+      // 右键事件的统一入口 src\app\monitor\topology\mainTopo\mixins\contextmenu\index.js@onContextmenu
       graph.on("contextmenu", (evt) => {
         this.onContextmenu(evt);
       })

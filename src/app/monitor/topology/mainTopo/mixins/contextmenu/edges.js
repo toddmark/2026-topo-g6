@@ -1,7 +1,7 @@
 import { EDGE_RIGHT_MENU } from "../../utils/config";
 
 
-export const getNodes = (mainTopo, item) => {
+const getNodes = (mainTopo, item) => {
   const model = item.getModel();
   let { config } = model;
 
