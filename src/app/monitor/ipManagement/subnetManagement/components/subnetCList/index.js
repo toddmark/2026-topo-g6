@@ -354,8 +354,8 @@ export default {
         executeAnimation({ node: target, graph });
       }
     },
-    updateProgress() {
-      this.$emit("updateProgress");
-    },
+    start(){
+      this.$emit("start");
+    }
   },
 };

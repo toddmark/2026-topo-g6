@@ -62,8 +62,7 @@
       </div>
       <scan-tip
         :node="node"
-        :ifOpenAutoScan="ifOpenAutoScan"
-        @updateProgress="updateProgress"
+        @start="start"
       ></scan-tip>
     </div>
     <div class="ip-address-status-list-container" v-if="ipList.length > 0">
