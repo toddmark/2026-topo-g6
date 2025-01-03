@@ -38,9 +38,9 @@
           width="560px"
           height="336px"
           destroy-on-close
-          @close="dialogVisible = false"
+          @close="closeResetDialog"
         >
-          <div class="dialog-wrapper">
+          <div class="dialog-wrapper dialog-form">
             <div class="tip">
               <div class="tip-icon">
                 <img
@@ -48,77 +48,58 @@
                   style="width: 16px; height: 16px; vertical-align: middle"
                 />
                 <span class="tip-content"
-                  >格式要求：字母(不区分大小)+数字+特殊字符组合的6-20位密码</span
+                  >格式要求：8-20位,含有大写字母、小写字母和特殊字符,且不能有连续数字</span
                 >
               </div>
             </div>
             <hite-form
               :model="form"
               :rules="rules"
-              label-position="left"
-              label-width="80px"
+              label-position="right"
+              label-width="110px"
               ref="form"
               class="passwd-content-form"
             >
               <hite-row>
-                <hite-form-item label="原始密码" prop="password">
-                  <hite-input
-                    v-model="form.password"
-                    :type="showPwd ? 'text' : 'password'"
-                    placeholder="请输入"
-                  >
-                    <svg-icon
-                      :icon-class="!showPwd ? 'eye-see' : 'eye-hidden'"
-                      :title="!showPwd ? '显示密码' : '隐藏密码'"
-                      slot="suffix"
-                      style="width: 16px; height: 16px"
-                      :class-name="!showPwd ? 'eye-see' : 'eye-hidden'"
-                      @click="showPwd = !showPwd"
-                    />
-                  </hite-input>
-                </hite-form-item>
-              </hite-row>
-              <hite-row>
-                <hite-form-item label="更改密码" prop="updatePwd">
-                  <hite-input
-                    v-model="form.updatePwd"
-                    :type="showUpdatePwd ? 'text' : 'password'"
-                    placeholder="请输入"
-                  >
-                    <svg-icon
-                      :icon-class="!showUpdatePwd ? 'eye-see' : 'eye-hidden'"
-                      :title="!showUpdatePwd ? '显示密码' : '隐藏密码'"
-                      slot="suffix"
-                      style="width: 16px; height: 16px"
-                      :class-name="!showUpdatePwd ? 'eye-see' : 'eye-hidden'"
-                      @click="showUpdatePwd = !showUpdatePwd"
-                    />
-                  </hite-input>
-                </hite-form-item>
-              </hite-row>
-              <hite-row>
-                <hite-form-item label="重复密码" prop="confirmPwd">
-                  <hite-input
-                    v-model="form.confirmPwd"
-                    :type="showConfirmPwd ? 'text' : 'password'"
-                    placeholder="请输入"
-                  >
-                    <svg-icon
-                      :icon-class="!showConfirmPwd ? 'eye-see' : 'eye-hidden'"
-                      :title="!showConfirmPwd ? '显示密码' : '隐藏密码'"
-                      slot="suffix"
-                      style="width: 16px; height: 16px"
-                      :class-name="!showConfirmPwd ? 'eye-see' : 'eye-hidden'"
-                      @click="showConfirmPwd = !showConfirmPwd"
-                    />
-                  </hite-input>
-                </hite-form-item>
+                <hite-col :span="24">
+                  <hite-form-item label="密码" prop="password">
+                    <hite-input-password
+                      v-model="form.password"
+                      placeholder="请输入"
+                      :maxlength="255"
+                    ></hite-input-password>
+                  </hite-form-item>
+                </hite-col>
+                <hite-col :span="24">
+                  <hite-form-item label="密码过期时间" prop="pwdExpired">
+                    <div class="time">
+                      <el-date-picker
+                        v-model="form.pwdExpired"
+                        :picker-options="timePickerOptions"
+                        type="datetime"
+                        format="yyyy-MM-dd HH:mm:ss"
+                        value-format="timestamp"
+                        default-time="23:59:59"
+                        :placeholder="'请选择时间'"
+                        class="time-picker"
+                      >
+                      </el-date-picker>
+                    </div>
+                  </hite-form-item>
+                </hite-col>
+                <hite-col :span="24">
+                  <hite-form-item label="原密码过期时间" prop="lastPwdExpired">
+                    <div class="time">
+                      <hite-input v-model="form.lastPwdExpired" disabled />
+                    </div>
+                  </hite-form-item>
+                </hite-col>
               </hite-row>
             </hite-form>
           </div>
           <div slot="footer" class="dialog-footer">
-            <hite-button type="default" @click="dialogVisible = false">取消</hite-button>
-            <hite-button @click="confirmPassword">确定</hite-button
+            <hite-button type="default" @click="closeResetDialog">取消</hite-button>
+            <hite-button :loading="cfmLoading" @click="confirmPassword">确定</hite-button
             >
           </div>
         </hite-dialog>
@@ -137,44 +118,73 @@
     padding-left: 20px;
     padding-right: 20px;
   }
-  .tip {
-    margin-left: -8px;
-    margin-right: -8px;
-    .tip-icon {
-      height: 48px;
-      line-height: 48px;
-      padding: 0 16px;
-      background: rgba(20, 123, 244, 0.3);
-      border-radius: 2px 2px 2px 2px;
-      .tip-content {
-        margin-left: 8px;
-        font-size: 14px;
-        font-weight: 400;
-        color: #39adff;
-      }
+}
+</style>
+
+<style lang="scss" scoped>
+.passwd-content-form {
+  margin-top: 16px;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+.time {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  .time-picker {
+    flex: 1;
+  }
+  ::v-deep {
+    .el-input__prefix {
+      line-height: 32px;
+    }
+    .el-date-editor.el-input {
+      width: 100%;
     }
   }
-  .tip-avatar {
-    position: relative;
-    width: 120px;
-    height: 120px;
-    margin-left: auto;
-    margin-right: auto;
-    .user-avatar {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      overflow: hidden;
+  .separator {
+    color: var(--basic-font-color);
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+}
+.tip {
+  margin-left: -8px;
+  margin-right: -8px;
+  .tip-icon {
+    height: 48px;
+    line-height: 48px;
+    padding: 0 16px;
+    background: rgba(20, 123, 244, 0.3);
+    border-radius: 2px 2px 2px 2px;
+    .tip-content {
+      margin-left: 8px;
+      font-size: 14px;
+      font-weight: 400;
+      color: #39adff;
     }
-    .user-sub-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 18px;
-      overflow: hidden;
-      position: absolute;
-      right: 0;
-      bottom: 0;
-    }
+  }
+}
+.tip-avatar {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin-left: auto;
+  margin-right: auto;
+  .user-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+  }
+  .user-sub-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 18px;
+    overflow: hidden;
+    position: absolute;
+    right: 0;
+    bottom: 0;
   }
 }
 </style>

@@ -43,7 +43,7 @@ const editAccount = (accountEditModel) => {
     data: accountEditModel
   })
 }
-// 
+//
 // 编辑联系方式
 const updateAccountInfo = (data) => {
   return ssoRequest({
@@ -93,12 +93,21 @@ const cacheAccountMap = async () => {
   }
 }
 
+const resetAccountPassword = (data) => {
+  return ssoRequest({
+    url: 'api/v1/sso/account/resetPassword',
+    method: 'put',
+    data,
+  })
+}
+
 const resetPassword = (id) => {
   return ssoRequest({
     url: 'api/v1/sso/account/resetPassword/' + id,
     method: 'put',
   })
 }
+
 export default {
   queryAccount,
   deleteAccount,
@@ -110,5 +119,6 @@ export default {
   getAccountInfo,
   accountStatus,
   cacheAccountMap,
+  resetAccountPassword,
   resetPassword,
 }

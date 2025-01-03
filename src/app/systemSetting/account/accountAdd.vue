@@ -38,6 +38,34 @@
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
+                    <hite-form-item label="密码" prop="password">
+                      <hite-input-password
+                        v-model="form.password"
+                        placeholder="请输入"
+                        :maxlength="255"
+                      ></hite-input-password>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="密码过期时间" prop="pwdExpired">
+                      <div class="time">
+                        <el-date-picker
+                          v-model="form.pwdExpired"
+                          :picker-options="timePickerOptions"
+                          type="datetime"
+                          format="yyyy-MM-dd HH:mm:ss"
+                          value-format="timestamp"
+                          default-time="23:59:59"
+                          :placeholder="'请选择时间'"
+                          class="time-picker"
+                        >
+                        </el-date-picker>
+                      </div>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
                     <hite-form-item label="手机号" prop="mobile">
                       <hite-input
                         v-model="form.mobile"
@@ -247,6 +275,30 @@
     background: white;
     display: inline-block;
     border-radius: 8px 8px 8px 8px;
+  }
+}
+</style>
+
+<style lang="scss" scoped>
+.time {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  .time-picker {
+    flex: 1;
+  }
+  ::v-deep {
+    .el-input__prefix {
+      line-height: 32px;
+    }
+    .el-date-editor.el-input {
+      width: 100%;
+    }
+  }
+  .separator {
+    color: var(--basic-font-color);
+    padding-left: 2px;
+    padding-right: 2px;
   }
 }
 </style>
