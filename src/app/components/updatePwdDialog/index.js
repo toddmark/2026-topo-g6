@@ -15,12 +15,6 @@ export default {
       type: Object,
       default: () => ({}),
     },
-    rules: {
-      type: Object,
-      default() {
-        return getRules({ vm: this });
-      },
-    },
     cfmBtnLoading: {
       type: Boolean,
       default: false,
@@ -29,12 +23,13 @@ export default {
   data() {
     return {
       form: getDefaultForm(),
+      rules: getRules({ vm: this }),
     };
   },
   watch: {
     data: {
       handler(val) {
-        this.form = JSON.parse(JSON.stringify(val));
+        this.form = val;
       },
       immediate: true,
       deep: true,

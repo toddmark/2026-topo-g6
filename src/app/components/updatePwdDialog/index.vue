@@ -14,7 +14,7 @@
             style="width: 16px; height: 16px; vertical-align: middle"
           />
           <span class="tip-content"
-            >格式要求：字母(区分大小写)+数字+特殊字符组合的6-20位密码</span
+            >格式要求：8-20位,含有大写字母、小写字母和特殊字符,且不能有连续数字</span
           >
         </div>
       </div>

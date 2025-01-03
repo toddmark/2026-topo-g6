@@ -32,7 +32,7 @@ export const getRules = (args = {}) => {
 
   return {
     oldPwd: [
-      { required: true, message: "不能为空", trigger: "blur" },
+      { required: true, message: "不能为空", trigger: ["change", "blur"] },
       {
         validator: (rule, value, callback) =>
           validateOldPwd(rule, value, callback, { vm }),
@@ -40,15 +40,15 @@ export const getRules = (args = {}) => {
       },
     ],
     newPwd: [
-      { required: true, message: "不能为空", trigger: "blur" },
-      { validator: validatePassword, trigger: "blur" },
+      { required: true, message: "不能为空", trigger: ["change", "blur"] },
+      { validator: validatePassword, trigger: ["change", "blur"] },
     ],
     confirmedPwd: [
-      { required: true, message: "不能为空", trigger: "blur" },
+      { required: true, message: "不能为空", trigger: ["change", "blur"] },
       {
         validator: (rule, value, callback) =>
           checkConfirmPwd(rule, value, callback, { vm }),
-        trigger: "blur",
+        trigger: ["change", "blur"],
       },
     ],
   };

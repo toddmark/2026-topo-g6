@@ -415,8 +415,8 @@ export default {
             this.$toPage(`/login?redirect=${this.$route.fullPath}`);
           }
         } else if (res.status === 2000) {
-          this.form.lastWrongOldPwd = this.form.old;
-          this.$refs.updatePwdDialog.validate(() => {});
+          this.form.lastWrongOldPwd = data.old;
+          this.$errorTip(res.message);
           return false;
         } else {
           // this.$message.error(res.message);
