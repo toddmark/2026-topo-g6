@@ -50,7 +50,7 @@ export default {
     },
     async queryLinks() {
       const { success, data, message } = await queryLinks({
-        resourceId: this.form.id,
+        resourceIds: [this.form.id],
         vm: this,
       });
 

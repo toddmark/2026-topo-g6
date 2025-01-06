@@ -1,11 +1,9 @@
-import { getObject, getArray, tryParse } from "@/utils/index";
 import PortTable from "../portTable/index.vue";
 import { manualScan } from "./utils/request";
 import {
   getDefaultTableData,
   getRules,
   getProgressCfg,
-  SUCCEED,
 } from "./utils/config";
 
 export default {
@@ -35,54 +33,8 @@ export default {
     close() {
       this.$emit("close");
     },
-    showProgress({ topics }) {
-      this.progressCfg = getProgressCfg();
-      this.progressCfg.loading = true;
-      this.progressCfg.topics = topics;
-    },
-    hideProgress() {
-      this.progressCfg.loading = false;
-      this.progressCfg.topics = "";
-    },
-    handleBeeping(message) {
-      message = getObject(message);
-      const messageList = getArray(message[this.progressCfg.topics]);
-      const data = tryParse(messageList[0], null);
-
-      if (!data) {
-        this.hideProgress();
-        this.$errorTip(`扫描失败，请重试`);
-        return;
-      }
-
-      this.progressCfg.progress.percentage = data.progress;
-
-      const status = data.status;
-
-      if (this.percentage > 0 || status === SUCCEED) {
-        this.updateProgress();
-      }
-
-      if (status === SUCCEED) {
-        this.progressCfg.text = "扫描完成";
-        this.progressCfg.textDot = "false";
-
-        setTimeout(async () => {
-          this.hideProgress();
-          const { action } = await this.$showResults({
-            title: "结果",
-            msgs: [`扫描完成`],
-            unicode: "&#xe63d;",
-          });
-
-          if (action === "confirm") {
-            this.close();
-          }
-        }, 1000);
-      }
-    },
-    updateProgress() {
-      this.$emit("updateProgress");
+    start() {
+      this.$emit("start");
     },
     validate() {
       return new Promise((resolve) => this.$refs.form.validate(resolve));
@@ -99,16 +51,15 @@ export default {
 
       try {
         this.cfmBtnLoading = true;
-
         const { result, message, data } = await manualScan({
           subnet: this.subnet,
           ports,
         });
-
         this.cfmBtnLoading = false;
 
         if (result) {
-          this.showProgress({ topics: data });
+          this.start();
+          this.close();
         } else {
           this.$error(message);
         }

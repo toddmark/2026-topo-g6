@@ -6,11 +6,6 @@
             <template #headers>
               <hite-button @click="openSetting">参数</hite-button>
             </template>
-            <template v-slot:row="data">
-              <span v-if="data.column.name === 'state'">
-                {{ data.row.state == 'ON'? '连接': data.row.state == 'OFF'? '断开': data.row.state == 'UK'? '未知': data.row.state }}
-              </span>
-            </template>
         </hite-main-table>
       </div>
     </div>
@@ -92,12 +87,12 @@ export default {
         selectMode: "none",
         columns: [
           { name: "ip", label: "IP地址",  width: 150, type:"IP", widthFixed: true },
-          { name: "sources", label: "来源", width: 200, search: false, },
-          { name: "state", label: "状态", type: "template", width: 100, search: false, },
+          { name: "sources", label: "来源", width: 200},
+          { name: "lastState", label: "状态", type: "enum", options:[{value:"ON", label: "连接"},{value:"OFF", label: "断开"},{value:"UK", label: "未知"}], width: 100 },
           { name: "enabled", label: "启用", type: "enum", options:[{value:true, label: "是"},{value:false, label: "否"}], width: 100, },
-          { name: "lastType", label: "检测方法", type: "enum", options:[{value:"PING", label: "Ping"},{value:"SCAN_PORT", label: "端口扫描"}], width: 100, },
-          { name: "lastParam", label: "检测参数", width: 200, search: false, },
-          { "name": "updatedTime", "label": "更新时间", "type": "Date" }
+          { name: "lastType", label: "检测方法", type: "enum", options:[{value:"PING", label: "Ping"},{value:"SCAN_PORT", label: "端口扫描"},{value:"FROM", label: "多IP设备"}], width: 100, },
+          { name: "lastParam", label: "检测参数", width: 200 },
+          { "name": "updatedTime", "label": "更新时间", "type": "Date", width: 200, widthFixed: true  }
         ],
         sort: { column: "updatedTime", order: "desc" },
       },
