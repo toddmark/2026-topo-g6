@@ -42,18 +42,18 @@ export default {
           }
         },
         columns:[
-          { name: "mibNodeName", label: "名称", width:120, type: "router", router: { name: "oidTranslateLibView", params: "id" } }, 
-          { name: "mibNodeLabel", label: "别名", width:120 }, 
-          { name: "oid", label: "OID", width:120 }, 
-          { name: "enumType", label: "值类型", type:"enum", options: valueTypeOptions, width:80}, 
-          { name: "mibName", label: "来源", type: 'template', width:120 }, 
+          { name: "mibNodeName", label: "名称", width:120, type: "router", router: { name: "oidTranslateLibView", params: "id" } },
+          { name: "mibNodeLabel", label: "别名", width:120 },
+          { name: "oid", label: "OID", width:120 },
+          { name: "enumType", label: "值类型", type:"enum", options: valueTypeOptions, width:80},
+          { name: "mibName", label: "来源", type: 'template', width:120 },
           { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true}
         ],
         operation:{
           width: 80,
           actions: [
-            {name: "edit", label: "编辑", icon: "edit", act: this.oidTranslateLibEdit},
-            {name: "del", label: "删除", icon: "delete", act: this.delOidTranslateLib}
+            {name: "edit", label: "编辑", icon: "edit", act: this.oidTranslateLibEdit, permission: "operation:oidTranslate:edit"},
+            {name: "del", label: "删除", icon: "delete", act: this.delOidTranslateLib, permission: "operation:oidTranslate:del"}
           ]
         },
         sort: { column: 'updatedTime',order: 'desc'},
@@ -108,7 +108,7 @@ export default {
           this.$message({
             type: 'info',
             message: '已取消操作'
-          })        
+          })
         })
       })
     },
@@ -137,7 +137,7 @@ export default {
           this.$message({
             type: 'info',
             message: '已取消操作'
-          })        
+          })
         })
       })
     },

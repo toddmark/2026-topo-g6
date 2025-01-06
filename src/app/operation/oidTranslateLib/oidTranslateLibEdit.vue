@@ -3,8 +3,8 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button @click="goback">返回</hite-button>
-        <hite-button :disabled="!unsave" @click="save">保存</hite-button>
-        <hite-button @click="addOidTranslateLib">新增</hite-button>
+        <hite-button v-permission="['operation:oidTranslate:edit']" :disabled="!unsave" @click="save">保存</hite-button>
+        <hite-button v-permission="['operation:oidTranslate:add']" @click="addOidTranslateLib">新增</hite-button>
       </div>
       <section class="main-content">
         <hite-form
@@ -76,7 +76,7 @@
                           <span style="margin-left: 4px">新增</span></a
                         >
                       </div>
-  
+
                       <hite-static-table
                         ref="table"
                         :value="form.enumList"
@@ -103,8 +103,8 @@
   .enum-col {
     display: flex;
     .col-required {
-      color: #F56C6C; 
-      margin-right: 4px; 
+      color: #F56C6C;
+      margin-right: 4px;
       font-style: normal;
       line-height: 32px;
     }
