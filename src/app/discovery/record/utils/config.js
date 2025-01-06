@@ -8,10 +8,10 @@ export const getDefaultNames = () => {
 };
 
 const defaultColumns = [
-  { name: "metaClass", label: "资源类型", width: 150, type:"meta", widthFixed: true},
-  { name: "label", label: "名称", type: "template" },
-  { name: "ip", label: "IP地址", width: 150, type:"template", widthFixed: true},
-  { name: "data.mac", label: "MAC地址", width: 140, widthFixed: true, sortable: false, search: false },
+  { name: "metaClass", label: "资源类型", width: 150, type:"meta"},
+  { name: "label", label: "名称", width: 150, type: "template" },
+  { name: "ip", label: "IP地址", width: 150, type:"template"},
+  { name: "data.mac", label: "MAC地址", width: 150, widthFixed: true, sortable: false, search: false },
   { name: "type", label: "状态", type: "enum", enum:"discovery_result_type", width: 80, widthFixed: true }
 ]
 const linkColumns = [
