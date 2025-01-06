@@ -447,8 +447,20 @@ export default {
             {label: '新增', type: "add", permission: 'cmdb:resource:'+data.name+':add'},
             {label: '编辑', type: "edit", permission: 'cmdb:resource:'+data.name+':edit'},
             {label: '删除', type: "del", permission: 'cmdb:resource:'+data.name+':del'},
-            {label: '刷新', type: "discover", permission: 'cmdb:resource:'+data.name+':discover'},
           ]
+
+          const excludeMetas = ["Link", "Subnet", "macDevice", "hubDevice"];
+          const isExcludes = excludeMetas.some((excludeMeta) =>
+            this.__isMeta(data.name, excludeMeta)
+          );
+          if (!isExcludes) {
+            data.actions.push({
+              label: "刷新",
+              type: "discover",
+              permission: "cmdb:resource:" + data.name + ":discover",
+            });
+          }
+
           if(this.allResourcePermissions['cmdb:resource:'+data.name+':view']) {
             data.viewId = this.allResourcePermissions['cmdb:resource:'+data.name+':view'].id
           }
