@@ -461,6 +461,7 @@
           align-items: flex-start;
           justify-content: center;
           position: relative;
+          user-select: none;
 
           &.ip-address-status-item-online {
             background: var(--ip-online-unused-url) no-repeat;
