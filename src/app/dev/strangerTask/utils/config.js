@@ -2,7 +2,7 @@ export const getTableConfig = ({ vm }) => {
   return {
     selectMode: false,
     refresh: {
-      topics: "",
+      topics: "stranger_task_change",
     },
     columns: [
       { name: "ip", label: "IP地址", width: 150, type: "IP", widthFixed: true },
@@ -45,6 +45,7 @@ export const getTableConfig = ({ vm }) => {
           { label: "新增", value: "0" },
           { label: "执行中", value: "1" },
           { label: "已完成", value: "2" },
+          { label: "执行失败", value: "3" },
         ],
       },
       {
@@ -76,6 +77,6 @@ export const getTableConfig = ({ vm }) => {
         },
       ],
     },
-    sort: { column: "updatedTime", order: "desc" },
+    sort: { column: "createdTime", order: "desc" },
   };
 };

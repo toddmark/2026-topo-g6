@@ -1,6 +1,9 @@
 import roleService from "@/api/systemSetting/role/roleService";
 import accountService from "@/api/systemSetting/account/accountService";
 import personService from "@/api/systemSetting/person/personService";
+import { validatePassword, validatePwdExpired } from "@/utils/validate";
+import { timePickerOptions } from "./utils/config";
+
 export default {
   name: 'accountAdd',
   data() {
@@ -23,6 +26,8 @@ export default {
         wechat: "",
         role: "",
         tableRoleSelected: [],
+        password: "",
+        pwdExpired: null,
       },
 
       tableDataBackToAccount:
@@ -44,6 +49,13 @@ export default {
       dingDing: false,
       rules: {
         name: [{ required: true, message: "不能为空", trigger: "blur" },
+        ],
+        password: [
+          { required: true, message: "用户密码不能为空", trigger: ["blur", "change"] },
+          { validator: validatePassword, trigger: ["blur", "change"] }
+        ],
+        pwdExpired: [
+          { validator: validatePwdExpired, trigger: ["blur", "change"] }
         ],
         mobile: [
           { required: true, message: "不能为空", trigger: "blur" },
@@ -124,7 +136,8 @@ export default {
         sort: { column: 'updatedTime', order: 'desc' },
       },
       pagePerson: [],
-      initialData: null
+      initialData: null,
+      timePickerOptions,
     }
   },
   computed: {
@@ -271,6 +284,9 @@ export default {
       this.tableDataBackToAccount["description"] = this.form.description;
       this.tableDataBackToAccount["status"] = this.form.status;
       this.tableDataBackToAccount["flag"] = this.form.flag;
+
+      this.tableDataBackToAccount["password"] = this.form.password;
+      this.tableDataBackToAccount["pwdExpired"] = this.form.pwdExpired;
 
       this.tableDataBackToAccount["roleIdList"] = []
       for (let i = 0; i < this.form.tableRoleSelected.length; i++) {

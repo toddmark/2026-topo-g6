@@ -1,6 +1,6 @@
 import ScanPortDialog from "../scanPortDialog/index.vue";
 import { getScanPortDialogCfg } from "./utils/config";
-
+import moment from "moment";
 export default {
   name: "ScanTip",
   components: { ScanPortDialog },
@@ -8,11 +8,7 @@ export default {
     node: {
       type: Object,
       default: () => ({}),
-    },
-    ifOpenAutoScan: {
-      type: Boolean,
-      default: false,
-    },
+    }
   },
   data() {
     return {
@@ -25,14 +21,17 @@ export default {
     },
   },
   methods: {
+    timestampToDate(str) {
+      return moment(str).format("YYYY-MM-DD HH:mm:ss");
+    },
     showScanPortDialog() {
       this.scanPortDialogCfg.visible = true;
     },
     closeScanPortDialog() {
       this.scanPortDialogCfg = getScanPortDialogCfg();
     },
-    updateProgress() {
-      this.$emit("updateProgress");
-    },
+    start(){
+      this.$emit("start");
+    }
   },
 };

@@ -183,8 +183,8 @@ export default {
     closeIpAllocateDialog() {
       this.ipAllocateDialogConfig.visible = false;
     },
-    updateProgress() {
-      this.$emit("updateProgress");
-    },
+    start(){
+      this.$emit("start");
+    }
   },
 };

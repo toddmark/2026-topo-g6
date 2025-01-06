@@ -24,7 +24,9 @@ export default {
   },
   mounted() {},
   methods: {
-    reload() {},
+    reload() {
+      this.$refs.subnetCList.reload();
+    },
   },
 };
 </script>

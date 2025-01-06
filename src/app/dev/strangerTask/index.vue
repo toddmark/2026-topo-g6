@@ -32,11 +32,6 @@
       :data="discParamsDlCfg.data"
       @close="closeDiscoveryParamsDialog"
     ></discovery-params-dialog>
-    <!-- <hite-beeper
-      type="websocket"
-      topics="pipeline_outbound_change"
-      @beep="refresh"
-    ></hite-beeper> -->
   </div>
 </template>
 

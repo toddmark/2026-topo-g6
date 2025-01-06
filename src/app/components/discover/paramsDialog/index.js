@@ -28,12 +28,12 @@ export default {
     },
     hideMap: {
       type: Object,
-      default: () => ({}),
+      default: () => ({samplingAppId: true}),
     },
   },
   data() {
     return {
-      hideMap: { samplingAppId: true },
+
     };
   },
   methods: {

@@ -1,12 +1,19 @@
 import accountService from "@/api/systemSetting/account/accountService";
+import { validatePassword, validatePwdExpired } from "@/utils/validate";
+import { timePickerOptions } from "./utils/config";
+
 export default {
   name: 'account',
   data() {
     return {
       rules: {
-        password: [{ required: true }],
-        updatePwd: [{ required: true }],
-        confirmPwd: [{ required: true }]
+        password: [
+          { required: true, message: "密码不能为空", trigger: ["blur", "change"] },
+          { validator: validatePassword, trigger: ["blur", "change"] }
+        ],
+        pwdExpired: [
+          { validator: validatePwdExpired, trigger: ["blur", "change"] }
+        ],
       },
       dialogVisible: false,
       dialogId: -1,
@@ -16,9 +23,10 @@ export default {
       form: {
         id: -1,
         password: '',
-        updatePwd: '',
-        confirmPwd: ''
+        pwdExpired: null,
+        lastPwdExpired: null,
       },
+      timePickerOptions,
       multipleSelection: [],
       tableConfig: {
         selectMode: "multi",
@@ -71,7 +79,7 @@ export default {
               return row.status == "2" && row.id !== this.$store.getters.userInfo.id;
             }
           },
-          { name: "reset", label: "重置密码", icon: "account-resetpasswd", permission: "sso:account:edit", act: this.visible }
+          { name: "reset", label: "重置密码", icon: "account-resetpasswd", permission: "sso:account:edit", act: this.openResetDialog }
             , {
             name: "del", label: "删除", icon: "delete", permission: "sso:account:del", act: this.accountDel, validate: (row, index) => {
               return row.flag == "1" && row.id !== this.$store.getters.userInfo.id;
@@ -81,40 +89,13 @@ export default {
         },
         sort: { column: 'updatedTime', order: 'desc' },
       },
-      page: []
+      page: [],
+      cfmLoading: false,
     }
   },
   created() {
   },
   methods: {
-    visible(row, index) {
-      this.$hiteConfirm('确认重置密码吗?', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        type: 'warning'
-      }).then(() => {
-        accountService.resetPassword(row.id).then(res => {
-          if (res.status === 200) {
-            this.$message({
-              message: '重置密码成功',
-              type: 'success'
-            });
-            this.$refs.table.reloadData();
-          } else {
-            // this.$message({
-            //   message: '重置密码失败:' + res.message,
-            //   type: 'error'
-            // });
-            this.$errorTip('重置密码失败:' + res.message);
-          }
-        })
-      }).catch(() => {
-        this.$message({
-          type: 'info',
-          message: '已取消操作'
-        })
-      })
-    },
     loadPage(config) {
       accountService.queryAccount(config).then(res => {
         if (res.status == 200) {
@@ -272,38 +253,57 @@ export default {
         },
       })
     },
+    openResetDialog(row, index) {
+      this.dialogVisible = true;
+      this.form.id = row.id;
+
+      if (row.pwdExpired) {
+        this.form.lastPwdExpired = this.__formatTime(
+          +row.pwdExpired,
+          "YYYY-MM-DD HH:mm:ss"
+        );
+      } else {
+        this.form.lastPwdExpired = "未设置";
+      }
+    },
+    closeResetDialog() {
+      this.dialogVisible = false;
+      this.form = {
+        id: -1,
+        password: '',
+        pwdExpired: null,
+        lastPwdExpired: null,
+      };
+    },
     confirmPassword() {
-      this.form.id = this.dialogId
-      if (this.form.password == '') {
-        this.$message({
-          message: '您的原密码输入为空',
-          type: 'warning'
-        })
-        return false
-      }
-      if (this.form.updatePwd == '') {
-        this.$message({
-          message: '您的新密码输入为空',
-          type: 'warning'
-        })
-        return false
-      }
-      if (this.form.confirmPwd == '') {
-        this.$message({
-          message: '您的确认密码输入为空',
-          type: 'warning'
-        })
-        return false
-      }
-      if ((this.form.updatePwd + "") != (this.form.confirmPwd + "")) {
-        this.$message({
-          message: '您的密码不一致，请继续输入',
-          type: 'warning'
-        })
-        return false
-      }
-      this.dialogVisible = false
-    }
+      this.$refs.form.validate(async (valid) => {
+        if (valid) {
+          const { id, password, pwdExpired } = this.form;
+          const data = { accountId: id, password, pwdExpired };
+
+          this.cfmLoading = true;
+
+          try {
+            const res = await accountService.resetAccountPassword(data);
+
+            if (res.status === 200) {
+              this.$message({
+                message: "重置密码成功",
+                type: "success",
+              });
+              this.closeResetDialog();
+              this.$refs.table.reloadData();
+            } else {
+              this.$errorTip(res.message);
+            }
+          } catch (err) {
+            this.$errorTip(err);
+          }
+
+          this.cfmLoading = false;
+        }
+      });
+    },
   },
 };
 
