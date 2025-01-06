@@ -58,7 +58,7 @@ export default {
     } else {
       this.tableConfig.operation = null
     }
-    this.topic = "monitor_discovery_result_" + this.id 
+    this.topic = "monitor_discovery_result_" + this.id
     this.load();
   },
   data() {
@@ -347,7 +347,7 @@ export default {
       let selection = this.$refs.table.getSelection();
       let arr = [];
       if(selection.length == 0) {
-        this.$warn("请选择需要导入的数据!");
+        this.$warn("请选择需要入库的数据!");
         return;
       }
       for(let s of selection){
