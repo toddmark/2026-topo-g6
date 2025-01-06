@@ -54,7 +54,7 @@
                   <el-row>
                     <el-col :span="12">
                       <hite-form-item label="组织"  prop="name">
-                        <hite-input v-model="form.name" :placeholder="edite? '请输入':''" :readonly="!edite"></hite-input>
+                        <hite-input v-model="form.name" :placeholder="edite? '请输入':''" :readonly="!edite" maxlength="20"></hite-input>
                       </hite-form-item>
                     </el-col>
                     <el-col :span="12">
