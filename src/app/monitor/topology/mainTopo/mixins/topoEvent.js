@@ -562,36 +562,20 @@ export default {
         if (currentMode === "default") {
           // graph.setItemState(node, "selected", !node.hasState("selected")); // 切换选中
         }
+
+        if (evt.target.get('name').includes('alarm-')) {
+          const model = node.getModel();
+          this.openCurrAlarmDialog(model.resourceId)
+        }
       });
 
       graph.on("node:dblclick", (evt) => {
         const { item } = evt;
-        const { id, config } = item.getModel();
-        if (config?.hasDeleted && this.graph.getCurrentMode() !== 'default') {
-          this.$hiteConfirm('当前资源已删除，是否选择删除图元?', '提示', {
-            confirmButtonText: '确定',
-            cancelButtonText: '取消',
-            type: 'warning'
-          }).then(() => {
-            this.deleteElementIds.push(parseInt(id));
-            this.graph.removeItem(item);
-            this.$message({
-              type: 'success',
-              message: '删除成功!'
-            });
-          }).catch(() => {
-            this.$message({
-              type: 'info',
-              message: '已取消删除'
-            });
-          });
-          return false;
-        }
+        const { id, config, resourceId, resourceClass } = item.getModel();
 
-        if (this.$refs["topoTool"].isEdit) {
-          this.$refs["rightAttrBox"].toggleVisible(item.getModel());
-          this.editId = id;
-        } else {
+        const mode = this.graph.getCurrentMode();
+        if (mode === 'default') {
+          // 运行态todo
           if (config?.isVirtualNode) {
             const leftTree = this.getLeftTree()
             if (config.virtualNode) {
@@ -614,17 +598,51 @@ export default {
               }
             }
           }
+
+          if (resourceId) {
+            this.openResourcePerformanceDialog(resourceClass, resourceId, 'performance')
+          }
+        } else if (mode === 'editNode') {
+          // 编辑态todo
+          if (config?.hasDeleted) {
+            this.$hiteConfirm('当前资源已删除，是否选择删除图元?', '提示', {
+              confirmButtonText: '确定',
+              cancelButtonText: '取消',
+              type: 'warning'
+            }).then(() => {
+              this.deleteElementIds.push(parseInt(id));
+              this.graph.removeItem(item);
+              this.$message({
+                type: 'success',
+                message: '删除成功!'
+              });
+            }).catch(() => {
+              this.$message({
+                type: 'info',
+                message: '已取消删除'
+              });
+            });
+            return false;
+          }
+
+          this.$refs["rightAttrBox"].toggleVisible(item.getModel());
+          this.editId = id;
         }
+
       });
 
 
       graph.on("edge:click", (evt) => {
         const { item, target } = evt;
         const model = item.getModel()
-        if(!model.isComboEdge) {
+        if (!model.isComboEdge) {
           graph.setItemState(item, "selected", !item.hasState("selected")); // 切换选中
         }
-        //! for trigger topoEdge.js@afterDraw
+
+        if (evt.target.get('name').includes('edge-alarm-')) {
+          const model = item.getModel();
+          this.openCurrAlarmDialog(model.resourceId)
+        }
       });
 
 

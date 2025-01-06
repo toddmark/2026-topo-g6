@@ -3,13 +3,13 @@
     <hite-dialog :title="type === 'performance'? '性能详情': type === 'resource'? '资源详情': '详情'" :visible.sync="ipTableVisible" width="1200px" @close="closeIpTableDialog">
       <div class="dialog-wrapper">
         <performance-detail v-if="type === 'performance'" :meta="meta" :id="id"/>
-        <resource-view v-else-if="type === 'resource' && mode === 'readonly'" :meta="meta" :id="id"/>
-        <resource-edit v-else-if="type === 'resource' && mode === 'edit'" ref="resourceEdit" :meta="meta" :id="id"/>
+        <!-- <resource-view v-else-if="type === 'resource' && mode === 'readonly'" :meta="meta" :id="id"/> -->
+        <resource-edit v-else-if="type === 'resource'" ref="resourceEdit" :meta="meta" :id="id"/>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeIpTableDialog">关闭</hite-button>
-        <hite-button @click="edit" v-if="type === 'resource' && mode === 'readonly'" key="readonly">编辑</hite-button>
-        <hite-button @click="save" v-if="type === 'resource' && mode === 'edit'" key="edit">保存</hite-button>
+        <!-- <hite-button @click="edit" v-if="type === 'resource' && mode === 'readonly'" key="readonly">编辑</hite-button> -->
+        <hite-button @click="save" v-if="type === 'resource'" key="edit">保存</hite-button>
       </div>
     </hite-dialog>
   </div>

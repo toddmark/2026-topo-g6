@@ -591,8 +591,7 @@
       <el-tooltip
         v-if="
           !isEdit &&
-          graph &&
-          isWholeNetTopo(toolConfig.name)
+          graph
         "
         v-permission="['monitor:topology:discover']"
         content="自动发现"

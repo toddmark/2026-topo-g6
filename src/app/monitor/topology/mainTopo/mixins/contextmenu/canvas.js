@@ -5,6 +5,7 @@ const getCanvasMenu = (mainTopo) => {
     label: "拓扑发现",
     name: "topo-discover",
     onClick: () => {
+      console.log('maintopo',mainTopo);
     }
   })
 
