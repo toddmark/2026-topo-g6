@@ -658,6 +658,9 @@ export default {
           reject()
         })
       })
+    },
+    refreshTreeOrTable() {
+      this.initAlarmCount(this.alarmTimeLineConfig)
     }
   },
 };
