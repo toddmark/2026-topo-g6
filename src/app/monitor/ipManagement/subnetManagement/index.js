@@ -197,7 +197,11 @@ export default {
           if (this.ifSubnetC) {
             this.$refs.subnetCTabs.reload();
           } else {
-            this.$refs.subnetTable.reload();
+            if (this.showSubnetSum) {
+              this.$refs.subnetTable.reload();
+            } else {
+              this.$refs.allSubnetPage.reload();
+            }
           }
         } else {
           // 不存在设置第一个节点

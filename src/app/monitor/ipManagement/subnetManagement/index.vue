@@ -67,7 +67,10 @@
           :subnetResourceMap="subnetResourceMap"
           @clickSubnetTitle="clickSubnetTitle"
         />
-        <AllSubnetPage v-if="!ifSubnetC && !showSubnetSum" />
+        <AllSubnetPage
+          ref="allSubnetPage"
+          v-if="!ifSubnetC && !showSubnetSum"
+        />
       </div>
     </left-right-template>
     <hite-beeper
