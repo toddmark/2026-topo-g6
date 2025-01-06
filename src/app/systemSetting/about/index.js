@@ -101,7 +101,9 @@ export default {
           }
 
           this.form?.metaCount?.children?.length > 0 && this.form.metaCount.children.forEach(firstItem => {
-            usedCount += firstItem.count
+            if(!this.__isMeta(firstItem.name, 'device')) {
+              usedCount += firstItem.count
+            }
             if(firstItem.children && firstItem.children.length > 0) {
               let firstChild = true
               firstItem.children && firstItem.children.forEach(secondItem => {
