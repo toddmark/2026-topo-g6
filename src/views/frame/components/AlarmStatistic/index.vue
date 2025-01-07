@@ -181,7 +181,7 @@ export default {
 </script>
 <style lang="scss" scoped>
 .alarm-statistic-msg-container {
-  margin-right: 30px;
+  margin-right: 26px;
   .userbar-badge {
     ::v-deep {
       .el-badge__content.is-fixed {

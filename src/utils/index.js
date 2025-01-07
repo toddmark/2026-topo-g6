@@ -1,6 +1,7 @@
 /**
  * Created by PanJiaChen on 16/11/18.
  */
+export const supportSpeechSynthesis = "speechSynthesis" in window;
 
 /**
  * Parse the time to string
@@ -305,6 +306,26 @@ export function objectMerge(target, source) {
     }
   })
   return target
+}
+
+export function getUtterance(args = {}) {
+  const { text, lang = "zh-CN", volume = 5, rate = 1, pitch = 1 } = args;
+
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = lang; // 设置语言
+  utterance.volume = volume; // 设置音量
+  utterance.rate = rate; // 设置速率
+  utterance.pitch = pitch; // 设置音调
+
+  const voices = window.speechSynthesis.getVoices();
+  const filteredVoices = voices.filter(
+    (voice) => voice.lang === "zh-CN" && voice.localService === true
+  );
+  const defaultVoice = filteredVoices.find((voice) => voice.default);
+  const selectedVoice = defaultVoice || filteredVoices[0];
+  utterance.voice = selectedVoice;
+
+  return utterance;
 }
 
 /**

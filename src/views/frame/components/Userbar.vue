@@ -1,6 +1,9 @@
 <template>
   <!-- <div class="userbar"> -->
   <div class="userbar-container">
+    <div class="alarm-audio-switch-cont">
+      <alarm-audio-switch></alarm-audio-switch>
+    </div>
     <el-tooltip content="知识查询" effect="dark" placement="bottom">
       <div
         v-if="$$hiteConfig.global.config.helpCenter"
@@ -193,6 +196,7 @@ import { getDefaultForm } from "@/app/components/updatePwdDialog/utils/config";
 import UserPrefer from './UserPrefer.vue';
 import UserMessage from './UserMessage.vue';
 import NewDevice from './NewDevice/index.vue';
+import AlarmAudioSwitch from "./AlarmAudioSwitch/index.vue";
 import AlarmStatistic from "./AlarmStatistic/index.vue";
 import HelpCenter from "@/app/components/HelpCenter/index.vue";
 import personService from "@/api/systemSetting/person/personService.js";
@@ -210,6 +214,7 @@ export default {
     UserMessage,
     NewDevice,
     HelpCenter,
+    AlarmAudioSwitch,
     AlarmStatistic,
   },
   data() {
@@ -534,11 +539,22 @@ export default {
   margin-left: 12px;
   margin-right: 2px;
 
+  .alarm-audio-switch-cont {
+    position: relative;
+    height: 32px;
+    ::v-deep {
+      .alarm-audio-switch {
+        position: absolute;
+        left: -211px;
+    }
+    }
+  }
+
   .search-wrapper {
     width: 20px;
     height: 32px;
     line-height: 32px;
-    margin-right: 30px;
+    margin-right: 26px;
     cursor: pointer;
     user-select: none;
     margin-bottom: 0;

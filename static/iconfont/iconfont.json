@@ -6,6 +6,20 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "43061595",
+      "name": "播放",
+      "font_class": "bofang1",
+      "unicode": "e6f3",
+      "unicode_decimal": 59123
+    },
+    {
+      "icon_id": "43061594",
+      "name": "静音",
+      "font_class": "jingyin",
+      "unicode": "e6f4",
+      "unicode_decimal": 59124
+    },
+    {
       "icon_id": "42966166",
       "name": "告警等级配置",
       "font_class": "gaojingdengjipeizhi",
