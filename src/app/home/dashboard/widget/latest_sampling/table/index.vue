@@ -81,8 +81,8 @@
                           </template>
                         </template>
                       </hite-static-table>
-                      <hite-static-table ref="indicatorItemsKeysTable" :config="indicatorItemsKeysTableConfig"
-                                          v-model="indicatorItemsKeysPage" no-hover v-else>
+                      <hite-static-table ref="indicatorItemsKeysTable" :config="expand.row.indicatorItemsKeysTableConfig"
+                                          v-model="expand.row.indicatorItemsKeysPage" no-hover v-else>
                         <template v-slot:row="scope">
                           <template v-if="scope.column.name !== 'keyValue'">
                             <hite-tooltip effect="dark" placement="top"
@@ -211,14 +211,6 @@ export default {
         tableHeight: undefined,
         sort: {},
       },
-      indicatorItemsKeysTableConfig: {
-        selectMode: false,
-        columns: [
-        ],
-        tableHeight: undefined,
-        sort: {},
-      },
-      indicatorItemsKeysPage: [],
       indicatorItemsChartForm: {
         resourceClass: '',
         resourceId: null,
@@ -419,8 +411,24 @@ export default {
                     isKey: i.isKey
                   }
                 }))
+                this.$set(row, 'indicatorItemsKeysPage', [])
+                this.$set(row, 'indicatorItemsKeysTableConfig', {
+                  selectMode: false,
+                  columns: [
+                  ],
+                  tableHeight: undefined,
+                  sort: {},
+                })
               } else {
                 this.$set(row, 'itemPage', [])
+                this.$set(row, 'indicatorItemsKeysPage', [])
+                this.$set(row, 'indicatorItemsKeysTableConfig', {
+                  selectMode: false,
+                  columns: [
+                  ],
+                  tableHeight: undefined,
+                  sort: {},
+                })
               }
             } else { // 单实例
               if (row.items && row.items.length > 0) {
@@ -532,11 +540,11 @@ export default {
         return
       }
       row.valueType = 'lastValue'
-      this.indicatorItemsKeysTableConfig.columns = [
+      row.indicatorItemsKeysTableConfig.columns = [
         {name: "keyValue", label: "键值", width: 100},
       ]
       row.items.forEach(item => {
-        this.indicatorItemsKeysTableConfig.columns.push({
+        row.indicatorItemsKeysTableConfig.columns.push({
           name: item.name, 
           label: item.label,
           width: 100,
@@ -551,7 +559,7 @@ export default {
           type: 'template'
         })
       })
-      this.indicatorItemsKeysPage = []
+      row.indicatorItemsKeysPage = []
       row.value.forEach(v => {
         const vData = row.valueType == 'preValue'? v.preData: v.data
         const obj = { keyValue: v.componentId }
@@ -571,18 +579,18 @@ export default {
           }
           obj[i.name] = val
         })
-        this.indicatorItemsKeysPage.push({
+        row.indicatorItemsKeysPage.push({
           ...obj
         })
 
       })
     },
     valueTypeChange(row) {
-      this.indicatorItemsKeysTableConfig.columns = [
+      row.indicatorItemsKeysTableConfig.columns = [
         {name: "keyValue", label: "键值", width: 70, widthFixed: true},
       ]
       row.items.forEach(item => {
-        this.indicatorItemsKeysTableConfig.columns.push({
+        row.indicatorItemsKeysTableConfig.columns.push({
           name: item.name, 
           label: item.label,
           width: 100,
@@ -597,7 +605,7 @@ export default {
           type: 'template'
         })
       })
-      this.indicatorItemsKeysPage = []
+      row.indicatorItemsKeysPage = []
       row.value.forEach(v => {
         const vData = row.valueType == 'preValue'? v.preData: v.data
         const obj = { keyValue: v.componentId }
@@ -617,7 +625,7 @@ export default {
           }
           obj[i.name] = val
         })
-        this.indicatorItemsKeysPage.push({
+        row.indicatorItemsKeysPage.push({
           ...obj
         })
 
@@ -651,12 +659,12 @@ export default {
             const expandRightTableWrapper = this.$refs['expand-right-table-wrapper' + row.name]
             if(expandRightTableWrapper) {
               const tableHeight = expandRightTableWrapper.offsetHeight
-              this.indicatorItemsTableConfig.tableHeight = tableHeight
-              this.indicatorItemsKeysTableConfig.tableHeight = tableHeight
+              row.indicatorItemsTableConfig.tableHeight = tableHeight
+              row.indicatorItemsKeysTableConfig.tableHeight = tableHeight
             }
           } else {
-            this.indicatorItemsTableConfig.tableHeight = undefined
-            this.indicatorItemsKeysTableConfig.tableHeight = undefined
+            row.indicatorItemsTableConfig.tableHeight = undefined
+            row.indicatorItemsKeysTableConfig.tableHeight = undefined
           }
           this.refreshTable = true
         })
