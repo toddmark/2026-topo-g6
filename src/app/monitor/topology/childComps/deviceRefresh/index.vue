@@ -811,6 +811,19 @@ export default {
         })
         .catch((err) => {});
     },
+    getReqCredentialList() {
+      const credentialList = Object.keys(this.data).reduce((list, protocolName) => {
+        const protocol = this.data[protocolName];
+
+        if (protocol.id != null) {
+          list.push(protocol.id);
+        }
+
+        return list;
+      }, []);
+
+      return credentialList;
+    },
     confirmDialog() {
       const params = {
         label: this.form.resourceName,
@@ -822,6 +835,7 @@ export default {
         importMode: "auto",
         samplingAppId: this.form.collectorId,
         discoverLink: this.form.discoverLink,
+        credentialList: this.getReqCredentialList(),
       };
 
       discoveryService
