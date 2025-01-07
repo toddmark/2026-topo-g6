@@ -103,6 +103,20 @@
               </hite-form-item>
             </hite-col>
           </hite-row>
+          <hite-row
+            v-if="failResult"
+            :span="24"
+            :gutter="20"
+            style="margin-right: 25px"
+          >
+            <hite-col :span="24">
+              <hite-form-item label="执行结果" key="failResult">
+                <div class="excute-fail-result">
+                  <i class="el-icon-error"></i>访问失败
+                </div>
+              </hite-form-item>
+            </hite-col>
+          </hite-row>
           <!-- <hite-row
             v-if="hasResult"
             :span="24"
@@ -189,6 +203,7 @@ export default {
       result: false,
       started: false,
       messages: [],
+      failResult: false,
     };
   },
   computed: {
@@ -238,6 +253,7 @@ export default {
     },
     clearResult() {
       this.result = false;
+      this.failResult = false;
     },
     executeTool() {
       this.clearResult();
@@ -291,6 +307,8 @@ export default {
       this.handleCredentialSelect(credential);
     },
     executeJDBC() {
+      this.result = false;
+      this.failResult = false;
       this.validate()
         .then(() => {
           const { samplingId } = this.config.params;
@@ -301,6 +319,7 @@ export default {
             onOpen: this.connected,
             onClose: this.disconnected,
             onMessage: this.onMsg,
+            onError: this.onError,
           });
           this.executing = true;
         })
@@ -316,6 +335,11 @@ export default {
         this.result = true;
       }
       this.addMessage(msg);
+    },
+    onError(msg) {
+      if (msg.content.includes("失败")) {
+        this.failResult = true;
+      }
     },
     disconnected(e) {
       this.addMessage("执行完成!");
@@ -346,6 +370,9 @@ export default {
   .el-icon-success {
     margin-right: 3px;
   }
+}
+.excute-fail-result {
+  color: #f63f3e;
 }
 
 .dialog-wrapper {
