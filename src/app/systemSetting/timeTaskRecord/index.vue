@@ -6,10 +6,13 @@
           ref="table"
           v-model="tableConfig"
           :page="page"
+          :searchBar="searchBar"
           @load="getTaskRecordList"
         >
           <template #headers>
-            <hite-button permission="report:rule:del" @click="batchDelTimeTask"
+            <hite-button
+              permission="sso:timeTaskRecord:del"
+              @click="batchDelTimeTask"
               >删除</hite-button
             >
           </template>
@@ -52,6 +55,22 @@ import timeTaskService from "@/api/systemSetting/timetTask/timeTaskService";
 
 export default {
   name: "TaskRecord",
+  props: {
+    searchBar: {
+      type: Boolean,
+      default: true,
+    },
+    filter: {
+      type: Object,
+      default: () => {
+        return null;
+      },
+    },
+    onlyLast: {
+      type: Boolean,
+      default: false,
+    },
+  },
   data() {
     return {
       page: [],
@@ -118,7 +137,7 @@ export default {
             {
               name: "downloadWord",
               label: "下载",
-              // permission: "report:record:download",
+              permission: "sso:timeTaskRecord:view",
               icon: "&#xe6a9;",
               act: this.download,
               hide: false,
@@ -130,7 +149,7 @@ export default {
               name: "del",
               label: "删除",
               icon: "delete",
-              // permission: "report:record:del",
+              permission: "sso:timeTaskRecord:del",
               act: this.deleteItem,
             },
           ],
@@ -153,10 +172,16 @@ export default {
       return result[value];
     },
     getTaskRecordList(config) {
+      if (this.filter) {
+        config.filters.push({ ...this.filter });
+      }
       timeTaskService.getTaskRecordPage(config).then((res) => {
         if (res.status === 200) {
           this.page = res.data.rows;
           this.tableConfig.total = res.data.total;
+          if(this.onlyLast) {
+            this.page = [this.page[0]];
+          }
         }
       });
     },

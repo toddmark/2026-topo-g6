@@ -9,8 +9,12 @@
           @load="getTaskPlanList"
         >
           <template #headers>
-            <hite-button @click="addTimeTask">新增</hite-button>
-            <hite-button @click="batchDelTimeTask">删除</hite-button>
+            <hite-button permission="sso:timeTask:add" @click="addTimeTask"
+              >新增</hite-button
+            >
+            <hite-button permission="sso:timeTask:del" @click="batchDelTimeTask"
+              >删除</hite-button
+            >
           </template>
           <template v-slot:row="data">
             <hite-enum
@@ -47,15 +51,34 @@
         </hite-main-table>
       </div>
     </div>
+    <hite-dialog
+      title="执行结果"
+      :visible.sync="dialogRecord"
+      width="80%"
+      height="60%"
+    >
+      <TimeTaskRecord
+        :searchBar="false"
+        :filter="filter"
+        :onlyLast="onlyLast"
+      />
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="dialogRecord = false">关闭</hite-button>
+      </div>
+    </hite-dialog>
   </div>
 </template>
 
 <script>
 import timeTaskService from "@/api/systemSetting/timetTask/timeTaskService";
 import { template } from "lodash";
+import TimeTaskRecord from "../timeTaskRecord/index.vue";
 
 export default {
   name: "",
+  components: {
+    TimeTaskRecord,
+  },
   data() {
     return {
       multipleSelection: [],
@@ -107,6 +130,10 @@ export default {
             name: "status",
             label: "状态",
             type: "template",
+            options: [
+              { label: "停用", value: 0 },
+              { label: "启用", value: 1 },
+            ],
             width: 80,
             widthFixed: true,
           },
@@ -128,6 +155,12 @@ export default {
             name: "executeStatus",
             label: "上次执行结果",
             type: "template",
+            options: [
+              { label: "执行中", value: 0 },
+              { label: "成功", value: 1 },
+              { label: "中断", value: 2 },
+              { label: "失败", value: 3 },
+            ],
             width: 150,
             widthFixed: true,
           },
@@ -147,14 +180,21 @@ export default {
               name: "gen",
               label: "执行",
               icon: "gen-report",
-              // permission: "report:rule:exec",
+              permission: "sso:timeTask:exec",
               act: this.execTaskPlan,
+            },
+            {
+              name: "recordList",
+              label: "执行列表",
+              icon: "list",
+              permission: "sso:timeTaskRecord:view",
+              act: this.checkRecord,
             },
             {
               name: "start",
               label: "启用",
               icon: "start",
-              // permission: "report:rule:enable",
+              permission: "sso:timeTask:enable",
               act: this.updateStatus,
               hide: true,
               validate: (row, index) => {
@@ -165,6 +205,7 @@ export default {
               name: "stop",
               label: "停用",
               icon: "stop",
+              permission: "sso:timeTask:enable",
               act: this.updateStatus,
               hide: true,
               validate: (row, index) => {
@@ -196,6 +237,9 @@ export default {
         sort: { column: "updatedTime", order: "desc" },
       },
       page: [],
+      dialogRecord: false,
+      filter: null,
+      onlyLast: false,
     };
   },
   mounted() {},
@@ -308,11 +352,29 @@ export default {
     execTaskPlan(row) {
       timeTaskService.executeTaskPlan(row.id, row.samplingAppId).then((res) => {
         if (res.status === 200) {
-          this.$success(res.message);
+          this.checkRecord(row, true);
         } else {
           this.$errorTip(res.message);
         }
       });
+    },
+
+    checkRecord(row, onlyLast) {
+      this.dialogRecord = true;
+      this.filter = {
+        column: "planId",
+        comparison: "EQ",
+        params: row.id,
+        condition: "AND",
+        enumMultiple: false,
+        meta: false,
+      };
+
+      if (typeof onlyLast === "boolean") {
+        this.onlyLast = onlyLast;
+      } else {
+        this.onlyLast = false;
+      }
     },
 
     updateStatus(row) {
