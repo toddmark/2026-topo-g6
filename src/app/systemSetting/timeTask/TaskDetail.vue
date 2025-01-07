@@ -95,10 +95,21 @@
                         >
                       </div>
                       <hite-main-table
+                        ref="actionListTable"
                         :searchBar="false"
                         :page="form.actionList"
                         v-model="actionsTableConfig"
                       >
+                        <template v-slot:row="data">
+                          <div v-if="data.column.name === 'param'">
+                            <span v-if="data.row.type === 'tool'">
+                              {{ data.row.param }}
+                            </span>
+                            <span v-if="data.row.type === 'delay'"
+                              >等待{{ data.row.waitInSecond }}秒</span
+                            >
+                          </div>
+                        </template>
                       </hite-main-table>
                     </hite-form-item>
                   </hite-col>
@@ -279,6 +290,7 @@ export default {
     return {
       actionsTableConfig: {
         selectMode: "multi",
+        propHeight: "500px",
         columns: [
           {
             name: "label",
@@ -288,12 +300,13 @@ export default {
           {
             name: "type",
             label: "类型",
-            type: 'enum',
-            enum: 'task_action_type',
+            type: "enum",
+            enum: "task_action_type",
             width: 120,
           },
           {
             name: "param",
+            type: "template",
             label: "参数",
             width: 120,
           },
@@ -477,19 +490,37 @@ export default {
       this.dialogActionVisible = true;
     },
 
-    batchDeleteAction() {},
+    batchDeleteAction() {
+      let selection = this.$refs.actionListTable.getSelection();
+      const ids = selection.map((item) => item.id || item.tempId);
+      if (selection.length == 0) {
+        this.$message({
+          message: "请至少选择一条记录，再批量删除",
+          type: "warning",
+        });
+        return;
+      }
+
+      this.form.actionList = this.form.actionList.filter(
+        (item) => !ids.includes(item.id) && !ids.includes(item.tempId)
+      );
+    },
+
     confirmDialogAction() {
       if (this.dialogForm.id) {
         // edit
-        this.form.actionList = this.form.actionList.map(item => {
-          if(item.id === this.dialogForm.id) {
+        this.form.actionList = this.form.actionList.map((item) => {
+          if (item.id === this.dialogForm.id) {
             return this.dialogForm;
           }
           return item;
-        })
+        });
       } else {
         // add
-        this.form.actionList.push(this.dialogForm);
+        this.form.actionList.push({
+          ...this.dialogForm,
+          tempId: Math.random().toString(36).substring(7),
+        });
       }
       this.dialogActionVisible = false;
       this.dialogForm = { param: {} };

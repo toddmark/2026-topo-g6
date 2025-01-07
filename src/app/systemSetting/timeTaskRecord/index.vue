@@ -37,6 +37,9 @@
                 { label: '失败', value: 3 },
               ]"
             ></hite-enum>
+            <div v-if="data.column.name === 'duration'">
+              {{ (data.row.finishedTime - data.row.executeTime) / 1000 + "秒" }}
+            </div>
           </template>
         </hite-main-table>
       </div>
@@ -58,12 +61,12 @@ export default {
           topics: "task_record",
         },
         columns: [
-          {
-            name: "label",
-            label: "名称",
-            width: 120,
-            widthFixed: true,
-          },
+          // {
+          //   name: "label",
+          //   label: "名称",
+          //   width: 120,
+          //   widthFixed: true,
+          // },
           {
             name: "planLabel",
             label: "任务名称",
@@ -78,31 +81,37 @@ export default {
             widthFixed: true,
           },
           {
-            name: "executor",
-            label: "执行人",
-            width: 100,
-            widthFixed: true,
-          },
-          {
             name: "finishedTime",
-            label: "结束时间",
+            label: "完成时间",
             type: Date,
             width: 180,
             widthFixed: true,
           },
           {
-            name: "result",
-            type: 'template',
-            label: "结果",
+            name: "duration",
+            type: "template",
+            label: "耗时",
             width: 150,
           },
           {
-            name: "status",
-            label: "状态",
+            name: "result",
             type: "template",
-            width: 80,
+            label: "执行结果",
+            width: 150,
+          },
+          {
+            name: "executor",
+            label: "执行人",
+            width: 100,
             widthFixed: true,
           },
+          // {
+          //   name: "status",
+          //   label: "状态",
+          //   type: "template",
+          //   width: 80,
+          //   widthFixed: true,
+          // },
         ],
         operation: {
           actions: [
@@ -180,9 +189,9 @@ export default {
     },
 
     deleteItem(ids) {
-      if(!ids.length) {
+      if (!ids.length) {
         // 单行删除逻辑
-        ids = [ids.id]
+        ids = [ids.id];
       }
 
       timeTaskService.delTaskRecord(ids).then((res) => {

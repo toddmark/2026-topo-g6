@@ -9,12 +9,8 @@
           @load="getTaskPlanList"
         >
           <template #headers>
-            <hite-button permission="report:rule:add" @click="addTimeTask"
-              >新增</hite-button
-            >
-            <hite-button permission="report:rule:del" @click="batchDelTimeTask"
-              >删除</hite-button
-            >
+            <hite-button @click="addTimeTask">新增</hite-button>
+            <hite-button @click="batchDelTimeTask">删除</hite-button>
           </template>
           <template v-slot:row="data">
             <hite-enum
