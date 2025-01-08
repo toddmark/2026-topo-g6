@@ -169,7 +169,7 @@ export default {
         event,
         //x: event.clientX,
         //y: event.clientY,
-        customClass: "alarm-right-ring-custom-class",
+        customClass: "alarm-right-ring-custom-class common-contextmenu",
         zIndex: 3001,
         minWidth: 230,
       });
