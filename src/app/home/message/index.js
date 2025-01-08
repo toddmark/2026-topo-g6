@@ -3,6 +3,7 @@ import * as userMessage from "@/api/requestWrapper/user/messageWrapper";
 import alarmService from '@/api/monitor/alarmService.js'
 import reportItemsService from '@/api/report/reportItems/reportItemsService.js';
 import { levelOrderTraversal } from "@/utils/tree";
+import { getObject, getArray, tryParse } from "@/utils/index";
 import { getTreeDataWithCount, getTreeData } from "./util";
 import { patchResourceInfo } from "./utils/request";
 import { getConfigTableConfig } from "./utils/config";
@@ -130,6 +131,9 @@ export default {
       const tableConfig = tableConfigMap[this.selectedData.type];
 
       return tableConfig;
+    },
+    topic() {
+      return `notice_message_${this.$store.getters.userInfo.id}`;
     },
   },
   created() {
@@ -446,9 +450,19 @@ export default {
     },
     changeRefreshData({ add = false, remove = false } = {}) {
       if (add) {
-        this.refreshData = debounce(() => {
-          this.$refs.table?.reloadData();
-        }, 5000, { leading: true, trailing: true })
+        this.refreshData = debounce(
+          (msg) => {
+            msg = getObject(msg);
+            const msgList = getArray(msg[this.topic]);
+            const config = tryParse(msgList[0], {}, false);
+
+            if (this.selectedData.noticeType === config.noticeType) {
+              this.$refs.table?.reloadData();
+            }
+          },
+          5000,
+          { leading: true, trailing: true }
+        );
       }
 
       if (remove) {
