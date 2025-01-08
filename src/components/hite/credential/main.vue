@@ -160,6 +160,7 @@
                     'jmx',
                     'mqtt',
                     'jdbc',
+                    'ipmi',
                   ].includes(data[item.value].protocol)
                 "
               >
@@ -191,6 +192,7 @@
                       'jmx',
                       'mqtt',
                       'jdbc',
+                      'ipmi',
                     ].includes(data[item.value].protocol)
                   "
                 >
