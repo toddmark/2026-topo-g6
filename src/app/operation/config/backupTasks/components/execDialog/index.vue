@@ -6,6 +6,7 @@
     width="1300px"
     top="9vh"
     @close="close"
+    has-bdr-btm-rds
   >
     <div class="dialog-wrapper" v-loading="dialog.loading">
       <div v-if="ifShowProgress" class="progress-container">
@@ -68,8 +69,6 @@
 .exec-dialog {
   ::v-deep {
     .el-dialog__body {
-      border-bottom-left-radius: 8px;
-      border-bottom-right-radius: 8px;
       .dialog-table {
         padding: 8px 16px 0;
       }

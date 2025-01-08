@@ -2,6 +2,7 @@
   <el-dialog
     v-if="show"
     class="common-dialog"
+    :class="cmpCls"
     v-el-drag-dialog
     :title="title"
     :modal="modal"
@@ -97,7 +98,11 @@
       size: {
         type: String,
         default: 'b'
-      }
+      },
+      hasBdrBtmRds: {
+        type: Boolean,
+        default: false
+      },
     },
     data(){
       return {
@@ -120,6 +125,13 @@
       updateVisible(v) {
         this.$emit('update:visible', v);
       }
+    },
+    computed: {
+      cmpCls() {
+        return {
+          "bdr-btm-rds": this.hasBdrBtmRds,
+        };
+      },
     },
     watch:{
       visible:{

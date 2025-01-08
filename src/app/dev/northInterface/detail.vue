@@ -373,6 +373,7 @@
       class="common-dialog indicator-dialog"
       title="指标配置"
       :visible="indicatorDialog.visible"
+      :hasBdrBtmRds="ifDetailMode"
       width="800px"
       height="80%"
       @close="closeIndicatorDialog"
@@ -381,6 +382,7 @@
         <hite-form
           :model="indicatorDialog.form"
           :rules="indicatorDialog.rules"
+          :disabled="ifDetailMode"
           label-position="right"
           label-width="50px"
           ref="indicatorDialogForm"
@@ -418,6 +420,7 @@
         </hite-form>
       </div>
       <div
+        v-if="!ifDetailMode"
         slot="footer"
         class="dialog-footer"
         v-loading="indicatorDialog.loading"

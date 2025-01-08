@@ -545,7 +545,7 @@ aside {
         top: 50%;
         transform: translateY(-50%);
       }
-      
+
       &.is-sortable {
         .cell {
           padding-right: 26px;
@@ -846,7 +846,7 @@ aside {
           transform: translateY(-50%);
         }
       }
-      
+
       .el-table__column-filter-trigger {
         position: absolute;
         right: 6px;
@@ -1256,6 +1256,15 @@ aside {
         height: 30px;
         min-width: 60px !important;
         font-size: 14px;
+      }
+    }
+  }
+
+  &.bdr-btm-rds {
+    .el-dialog__body {
+      border-radius: 0 0 8px 8px;
+      .dialog-wrapper > .el-loading-mask {
+        border-radius: 0 0 8px 8px;
       }
     }
   }
