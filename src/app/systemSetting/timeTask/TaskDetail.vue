@@ -3,7 +3,12 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button @click="goback">返回</hite-button>
-        <hite-button v-if="ifDetailMode()" permission="sso:timeTask:edit" @click="edit">编辑</hite-button>
+        <hite-button
+          v-if="ifDetailMode()"
+          permission="sso:timeTask:edit"
+          @click="edit"
+          >编辑</hite-button
+        >
         <hite-button
           v-if="ifEditMode() || ifAddMode()"
           @click="save"
@@ -68,16 +73,17 @@
             <hite-collapse-item title="周期" name="2">
               <main class="content">
                 <hite-row>
-                  <hite-col :span="24">
+                  <hite-col :span="12">
                     <hite-form-item label="周期" prop="cron">
-                      <vcrontab
-                        @hide="cronPopover = false"
-                        @fill="changeCron"
-                        :expression="form.cron"
-                        class="cron-tab"
-                      ></vcrontab>
+                      <hite-input v-model="form.cron" />
                     </hite-form-item>
                   </hite-col>
+                  <hite-col :span="3">
+                    <hite-button @click="cronDialog = true">设置</hite-button>
+                  </hite-col>
+                  <!-- <hite-col :span="3">
+                    <hite-button>快速选择</hite-button>
+                  </hite-col> -->
                 </hite-row>
               </main>
             </hite-collapse-item>
@@ -268,6 +274,14 @@
         <hite-button @click="confirmDialogAction">确定</hite-button>
       </div>
     </hite-dialog>
+    <hite-dialog title="cron表达式" :visible.sync="cronDialog">
+      <vcrontab
+        @hide="cronDialog = false"
+        @fill="changeCron"
+        :expression="form.cron"
+        class="cron-tab"
+      ></vcrontab>
+    </hite-dialog>
   </div>
 </template>
 
@@ -382,6 +396,7 @@ export default {
       page: [],
       selectedTemplate: null,
       initialData: null,
+      cronDialog: false,
     };
   },
 
@@ -507,10 +522,10 @@ export default {
     },
 
     confirmDialogAction() {
-      if (this.dialogForm.id) {
+      if (this.dialogForm.id || this.dialogForm.tempId) {
         // edit
         this.form.actionList = this.form.actionList.map((item) => {
-          if (item.id === this.dialogForm.id) {
+          if (item.id === this.dialogForm.id || item.id === this.dialogForm.tempId) {
             return this.dialogForm;
           }
           return item;
