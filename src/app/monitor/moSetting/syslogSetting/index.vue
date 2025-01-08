@@ -300,14 +300,14 @@ export default {
       const { form } = args;
 
       syslogSettingService
-        .editSyslogAlarmConfig({ ...form, alarmLevel: form.level }, form.id)
+        .updateAlarmLevel({ ...form, alarmLevel: form.level }, form.id)
         .then((res) => {
           if (res.status === 200) {
             this.$message({
               message: "保存成功",
               type: "success",
             });
-            
+
             this.$refs.table.reloadData();
             this.closeEditLevelDialog();
           } else {

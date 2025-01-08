@@ -17,7 +17,7 @@ export default function registryEdge(options = {}, unregister) {
   function afterDraw(cfg, group) {
     const path = group.getChildren()[0];
     const text = group.getChildren()[1];
-    const shape = group.get('children')[0];
+    const shape = group.get('children').filter(item => item.get('name') === 'edge-shape')[0];
     // const length = shape.getTotalLength();
     const mode = 'default';
 

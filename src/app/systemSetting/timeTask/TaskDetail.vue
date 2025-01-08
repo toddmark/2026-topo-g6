@@ -3,7 +3,12 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button @click="goback">返回</hite-button>
-        <hite-button v-if="ifDetailMode()" @click="edit">编辑</hite-button>
+        <hite-button
+          v-if="ifDetailMode()"
+          permission="sso:timeTask:edit"
+          @click="edit"
+          >编辑</hite-button
+        >
         <hite-button
           v-if="ifEditMode() || ifAddMode()"
           @click="save"
@@ -35,7 +40,7 @@
                       ></hite-input>
                     </hite-form-item>
                   </hite-col>
-                  <hite-col v-if="false" :span="12">
+                  <hite-col :span="12">
                     <hite-form-item label="分类">
                       <hite-input
                         v-model="form.type"
@@ -68,16 +73,17 @@
             <hite-collapse-item title="周期" name="2">
               <main class="content">
                 <hite-row>
-                  <hite-col :span="24">
+                  <hite-col :span="12">
                     <hite-form-item label="周期" prop="cron">
-                      <vcrontab
-                        @hide="cronPopover = false"
-                        @fill="changeCron"
-                        :expression="form.cron"
-                        class="cron-tab"
-                      ></vcrontab>
+                      <hite-input v-model="form.cron" />
                     </hite-form-item>
                   </hite-col>
+                  <hite-col :span="3">
+                    <hite-button @click="cronDialog = true">设置</hite-button>
+                  </hite-col>
+                  <!-- <hite-col :span="3">
+                    <hite-button>快速选择</hite-button>
+                  </hite-col> -->
                 </hite-row>
               </main>
             </hite-collapse-item>
@@ -95,10 +101,21 @@
                         >
                       </div>
                       <hite-main-table
+                        ref="actionListTable"
                         :searchBar="false"
                         :page="form.actionList"
                         v-model="actionsTableConfig"
                       >
+                        <template v-slot:row="data">
+                          <div v-if="data.column.name === 'param'">
+                            <span v-if="data.row.type === 'tool'">
+                              {{ data.row.param }}
+                            </span>
+                            <span v-if="data.row.type === 'delay'"
+                              >等待{{ data.row.waitInSecond }}秒</span
+                            >
+                          </div>
+                        </template>
                       </hite-main-table>
                     </hite-form-item>
                   </hite-col>
@@ -257,6 +274,14 @@
         <hite-button @click="confirmDialogAction">确定</hite-button>
       </div>
     </hite-dialog>
+    <hite-dialog title="cron表达式" :visible.sync="cronDialog">
+      <vcrontab
+        @hide="cronDialog = false"
+        @fill="changeCron"
+        :expression="form.cron"
+        class="cron-tab"
+      ></vcrontab>
+    </hite-dialog>
   </div>
 </template>
 
@@ -279,6 +304,7 @@ export default {
     return {
       actionsTableConfig: {
         selectMode: "multi",
+        propHeight: "500px",
         columns: [
           {
             name: "label",
@@ -288,12 +314,13 @@ export default {
           {
             name: "type",
             label: "类型",
-            type: 'enum',
-            enum: 'task_action_type',
+            type: "enum",
+            enum: "task_action_type",
             width: 120,
           },
           {
             name: "param",
+            type: "template",
             label: "参数",
             width: 120,
           },
@@ -369,6 +396,7 @@ export default {
       page: [],
       selectedTemplate: null,
       initialData: null,
+      cronDialog: false,
     };
   },
 
@@ -477,19 +505,37 @@ export default {
       this.dialogActionVisible = true;
     },
 
-    batchDeleteAction() {},
+    batchDeleteAction() {
+      let selection = this.$refs.actionListTable.getSelection();
+      const ids = selection.map((item) => item.id || item.tempId);
+      if (selection.length == 0) {
+        this.$message({
+          message: "请至少选择一条记录，再批量删除",
+          type: "warning",
+        });
+        return;
+      }
+
+      this.form.actionList = this.form.actionList.filter(
+        (item) => !ids.includes(item.id) && !ids.includes(item.tempId)
+      );
+    },
+
     confirmDialogAction() {
-      if (this.dialogForm.id) {
+      if (this.dialogForm.id || this.dialogForm.tempId) {
         // edit
-        this.form.actionList = this.form.actionList.map(item => {
-          if(item.id === this.dialogForm.id) {
+        this.form.actionList = this.form.actionList.map((item) => {
+          if (item.id === this.dialogForm.id || item.id === this.dialogForm.tempId) {
             return this.dialogForm;
           }
           return item;
-        })
+        });
       } else {
         // add
-        this.form.actionList.push(this.dialogForm);
+        this.form.actionList.push({
+          ...this.dialogForm,
+          tempId: Math.random().toString(36).substring(7),
+        });
       }
       this.dialogActionVisible = false;
       this.dialogForm = { param: {} };

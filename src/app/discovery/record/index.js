@@ -1,13 +1,11 @@
 import discoveryService from "@/api/discovery/discover.js";
 import recordService from "@/api/discovery/recordService.js";
-import DiscoveryParamsDialog from "@/app/components/discover/paramsDialog/index.vue";
 import { getDiscParamsDlCfg } from "@/app/components/discover/paramsDialog/utils/config";
 
 export default {
   props: {
   },
   components: {
-    DiscoveryParamsDialog,
   },
   computed: {
   },

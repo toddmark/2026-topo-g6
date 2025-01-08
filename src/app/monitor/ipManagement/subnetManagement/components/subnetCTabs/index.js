@@ -1,4 +1,3 @@
-import DebounceUtil from "@/utils/lodash/debounceUtil";
 import Checkerboard from "../checkerboard/index.vue";
 import SubnetCList from "../subnetCList/index.vue";
 import {getScanStatus} from "./utils/request";
@@ -20,7 +19,6 @@ export default {
       ifShowTabs: false,
       ifListShown: false,
       ifOpenAutoScan: false,
-      debounceUtil: new DebounceUtil(),
       localNode: {...this.node}
     };
   },
@@ -37,11 +35,6 @@ export default {
   },
   created() {
     this.getScanStatus();
-    this.debounceUtil.add(this.reload, 4000);
-  },
-  beforeDestroy() {
-    this.debounceUtil.removeAll();
-    this.debounceUtil = null;
   },
   methods: {
     refreshTabs() {

@@ -22,6 +22,7 @@
       v-html="html"
     ></span>
     <hite-static-table
+      v-if="showTable"
       :config="tableConfig"
       :value="tablePage"
     ></hite-static-table>
@@ -32,6 +33,10 @@
 <script>
 export default {
   props: {
+    showTable: {
+      type: Boolean,
+      default: false,
+    },
     messages: {
       type: Array,
     },
@@ -41,7 +46,6 @@ export default {
       html: "",
       tablePage: [],
       tableConfig: {
-        propHeight: "400px",
         selectMode: false,
         columns: [
           {
@@ -55,7 +59,6 @@ export default {
   watch: {
     messages: {
       handler(val) {
-        console.log("🚀 ~ handler ~ val:", val);
         if (val != null && val.length > 0) {
           let html = "";
           for (let line of val) {

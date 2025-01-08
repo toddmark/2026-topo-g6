@@ -1,6 +1,5 @@
 import { debounce } from "lodash";
 import planService from "@/api/discovery/planService.js";
-import discoverForm from "@/app/components/discover/form/index.vue";
 import autoDiscoverDialog from "./components/autoDiscoverDialog/index.vue";
 import { getDefaultPlan, getAutoDiscoveryDialogCfg } from "./utils/config";
 import { RES_COMP } from "./utils/constant";
@@ -11,7 +10,6 @@ export default {
     name: "",
   },
   components: {
-    discoverForm,
     autoDiscoverDialog,
   },
   data() {

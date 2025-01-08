@@ -1,11 +1,10 @@
-import DiscoveryParamsDialog from "@/app/components/discover/paramsDialog/index.vue";
 import { getDiscParamsDlCfg } from "@/app/components/discover/paramsDialog/utils/config";
 import { getTableConfig } from "./utils/config";
 import { queryList } from "./utils/request";
 
 export default {
   name: "StrangerTask",
-  components: { DiscoveryParamsDialog },
+  components: {},
   data() {
     return {
       tableConfig: getTableConfig({ vm: this }),

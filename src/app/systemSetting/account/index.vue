@@ -22,6 +22,7 @@
           </template>
           <template slot-scope="scope" slot="row">
             <span
+              v-if="scope.column.name === 'status'"
               :class="changeStatusColor(scope.row.status)"
             >
               <hite-enum
@@ -29,6 +30,11 @@
                 :enum="'sso_account_status'"
               ></hite-enum>
             </span>
+            <hite-cell-tooltip
+              v-else-if="scope.column.name === '_pwdExpired'"
+              :class="pwdExpiredCls(scope.row)"
+              :value="__formatTime(scope.row._pwdExpired, 'YYYY-MM-DD HH:mm:ss')"
+            />
           </template>
         </hite-main-table>
 

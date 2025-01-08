@@ -87,8 +87,8 @@ export default {
       const { success, data, message } = await getByName({ name });
       this.resourceDetailDialogCfg.loading = false;
 
-      if (!success) {
-        return this.$errorTip(message);
+      if (!success || !data) {
+        return this.$errorTip(success?'资源已不存在':message);
       }
 
       this.resourceDetailDialogCfg.visible = true;

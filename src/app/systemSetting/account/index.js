@@ -1,5 +1,6 @@
 import accountService from "@/api/systemSetting/account/accountService";
 import { validatePassword, validatePwdExpired } from "@/utils/validate";
+import { getArray } from "@/utils/index";
 import { timePickerOptions } from "./utils/config";
 
 export default {
@@ -47,6 +48,7 @@ export default {
         { name: "mobile", label: "手机号", width: 110 },
         { name: "userName", label: "人员", search: false, sortable: false, width: 100, type: "router", router: { name: "personDetail", params: { paramKey: "id", key: "userId" } } },
         { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
+        { name: "_pwdExpired", label: "密码过期时间", type: "template", width: 180, widthFixed: true },
         { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
         operation: {
           actions: [{ name: "edit", label: "编辑", icon: "edit", permission: "sso:account:edit", act: this.accountEdit, validate: (row, index) => {
@@ -99,7 +101,16 @@ export default {
     loadPage(config) {
       accountService.queryAccount(config).then(res => {
         if (res.status == 200) {
-          this.page = res.data.rows
+          const rows = getArray(res.data.rows);
+          this.page = rows.map((item) => {
+            item = { ...item };
+
+            if (item.pwdExpired) {
+              item._pwdExpired = Number(item.pwdExpired);
+            }
+
+            return item;
+          });
           this.tableConfig.total = res.data.total;
         } else {
           // this.$message.error(res.message);
@@ -241,6 +252,19 @@ export default {
     changeStatusColor(status) {
       if (status == "1") return "green-column";
       else return "red-column";
+    },
+    pwdExpiredCls({ _pwdExpired }) {
+      let cls = [];
+
+      if (_pwdExpired) {
+        const expired = Date.now() - _pwdExpired >= 0;
+
+        if (expired) {
+          cls.push("red-column");
+        }
+      }
+
+      return cls.join(" ");
     },
     accountAdd() {
       return this.$toPage("accountAdd")
