@@ -1398,7 +1398,7 @@ export default {
           return true;
         }
       });
-      console.log(result);
+
       if (result.length === 0) {
         return;
       }

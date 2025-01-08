@@ -526,16 +526,17 @@ export default {
             let resourceLabel = ""
             let ip = ""
             let mac = ""
-            if(config.resourceInfo) {
-              customLabel = config.resourceInfo.customLabel
-              resourceLabel = config.resourceInfo.label
-              ip = config.resourceInfo.ip
-              mac = config.resourceInfo.mac
+
+            if (!config.isVirtualNode) {
+              customLabel = config.customLabel || '';
+              resourceLabel = config.resourceInfo.label || model.label;
+              ip = config.resourceInfo.ip || model.ip;
+              mac = config.resourceInfo.mac || model.mac;
             } else {
-              customLabel = config.customLabel
-              resourceLabel = model.label
-              ip = model.ip
-              mac = model.mac
+              customLabel = config.customLabel;
+              // resourceLabel = model.label;
+              // ip = model.ip;
+              // mac = model.mac;
             }
             // const { label: resourceInfoLabel, customLabel, metaClass, ip, mac } = config?.resourceInfo || {};
             let result = false;
@@ -604,7 +605,6 @@ export default {
           });
 
 
-          // console.log("🚀 ~ emitToolsClick ~ items:", items)
           if (items.length >= 1) {
             items.forEach(item => {
 
