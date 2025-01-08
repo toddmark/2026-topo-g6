@@ -89,23 +89,10 @@ export default {
       );
       if (historyPageVue.length > 0) {
         historyPageVue = historyPageVue[0];
-        historyPageVue.instances.default.loadPage({
-          pageNum: 1,
-          pageSize: 15,
-          order: "desc",
-          filters: [
-            {
-              column: "alarmLevel",
-              comparison: "GE",
-              params: val,
-              condition: "AND",
-            },
-          ],
-          sort: {
-            column: "alarmTime",
-            order: "desc",
-          },
-        });
+        this.$route.params.alarmLevelRingConfig = val;
+        historyPageVue.instances.default.initQueryCondition().then(() => {
+          historyPageVue.instances.default.$refs.table.reloadData();
+        })
       }
     },
 
