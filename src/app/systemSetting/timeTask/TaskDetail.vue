@@ -35,7 +35,7 @@
                       <hite-input
                         v-model="form.label"
                         placeholder="请输入"
-                        :maxlength="200"
+                        :maxlength="20"
                         :disabled="ifDetailMode()"
                       ></hite-input>
                     </hite-form-item>
