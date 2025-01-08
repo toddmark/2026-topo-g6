@@ -522,10 +522,10 @@ export default {
     },
 
     confirmDialogAction() {
-      if (this.dialogForm.id) {
+      if (this.dialogForm.id || this.dialogForm.tempId) {
         // edit
         this.form.actionList = this.form.actionList.map((item) => {
-          if (item.id === this.dialogForm.id) {
+          if (item.id === this.dialogForm.id || item.id === this.dialogForm.tempId) {
             return this.dialogForm;
           }
           return item;
