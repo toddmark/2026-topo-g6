@@ -39,13 +39,7 @@
             <template v-else-if="data.column.name == 'ipStatus'">
               <template v-if="data.row.ipStatus">
                 <div
-                  :class="
-                    data.row.ipStatus === '1'
-                      ? 'green-column'
-                      : data.row.ipStatus === '0'
-                      ? 'red-column'
-                      : ''
-                  "
+                  :class="getOnlineStatusClassName(data.row.ipStatu)"
                 >
                   <hite-enum
                     :value="data.row.ipStatus"

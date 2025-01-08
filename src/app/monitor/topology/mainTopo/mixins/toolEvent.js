@@ -155,7 +155,7 @@ export default {
           break;
         case "adjust":
           // this.graph.fitView(0);
-          this.graph.fitView([20, 20, 200, 20]);
+          this.graph.fitView([20, 20, 20, 20]);
           break;
         case "eagleEye":
           const domEagleEye =

@@ -4,7 +4,6 @@ import discoveryService from "@/api/discovery/discover.js";
 import { filterTree } from "@/utils/tree";
 import { getArray, getObject, getNumber } from "@/utils";
 import MonacoEditorDialog from "@/app/components/monaco/monacoEditorDialog/index.vue";
-import DiscoveryParamsDialog from "@/app/components/discover/paramsDialog/index.vue";
 import { getDiscParamsDlCfg } from "@/app/components/discover/paramsDialog/utils/config";
 import { debounce } from "lodash";
 import {
@@ -43,7 +42,6 @@ export default {
   components: {
     MonacoEditorDialog,
     resourceMeta,
-    DiscoveryParamsDialog,
     ImportedLog,
   },
   computed: {

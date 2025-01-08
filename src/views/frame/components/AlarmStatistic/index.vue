@@ -80,8 +80,20 @@ export default {
           this.$success(res.message);
           this.alarmLevelRingConfig = val;
           this.updateCheck();
+          this.loadTotal();
         }
       });
+
+      let historyPageVue = this.$route.matched.filter(
+        (item) => item.name === "alarmHistoryPage"
+      );
+      if (historyPageVue.length > 0) {
+        historyPageVue = historyPageVue[0];
+        this.$route.params.alarmLevelRingConfig = val;
+        historyPageVue.instances.default.initQueryCondition().then(() => {
+          historyPageVue.instances.default.$refs.table.reloadData();
+        })
+      }
     },
 
     getAlarmCountConfig(fn) {

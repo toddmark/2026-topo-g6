@@ -368,12 +368,12 @@ export default {
       handler(val, oldVal) {
         if (!val) return;
 
-        this.debounceUtil.call(this.reloadTable);
+        this.debounceUtil.call(this.refreshAll);
       },
     },
   },
   created() {
-    this.debounceUtil.add(this.reloadTable, 1000);
+    this.debounceUtil.add(this.refreshAll, 1000);
   },
   mounted() {
     this.config.alarmStatus = null
@@ -821,6 +821,10 @@ export default {
           })
         })
       })
+    },
+    refreshAll() {
+      this.initAlarmCount();
+      this.reloadTable();
     },
     reloadTable() {
       this.$refs.table.reloadData();

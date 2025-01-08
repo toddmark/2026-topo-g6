@@ -23,6 +23,8 @@ import filterEmoji from "@/directive/filterEmoji";
 import removeAria from "@/directive/removeAria";
 import elTooltipFullscreen from "@/directive/el-tooltip-fullscreen";
 import hiteLoadingProgress from "@/directive/loading-progress";
+import paramsDialogInstall from "@/app/components/discover/paramsDialog/utils/install"
+import discoverFormInstall from "@/app/components/discover/form/utils/install.js"
 Vue.use(elDragDialog);
 Vue.use(permission);
 Vue.use(filterEmoji);
@@ -36,6 +38,8 @@ import "@/utils/checkAutoplaySupport";
 Vue.use(Element, { size: "mini", zIndex: 3000 });
 Vue.use(Hite);
 Vue.use(Template);
+Vue.use(paramsDialogInstall);
+Vue.use(discoverFormInstall);
 
 Vue.component('keep-alive', keepAlive);
 

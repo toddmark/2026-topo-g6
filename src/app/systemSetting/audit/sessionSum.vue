@@ -264,9 +264,16 @@ export default {
 
     showDialog() {
       this.visible = true;
+      this.form.timeRange[0] = moment()
+        .date(moment().date())
+        .subtract(1, 'months')
+        .format("yyyy-MM-DD HH:mm:ss");
+
       this.form.timeRange[1] = moment()
         .date(moment().date())
         .format("yyyy-MM-DD HH:mm:ss");
+
+      this.getSessionSum();
     },
 
     timeRangeChange(val) {

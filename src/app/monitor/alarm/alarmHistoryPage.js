@@ -624,6 +624,7 @@ export default {
         } else if (this.source == 'alarmStatistic') { // 从导航栏右上角的告警按钮跳过来
           this.alarmTimeLineConfig.filters.push(this.__newFilter({ column: 'alarmStatus', comparison: 'EQ', params: 'ALARM', condition: 'AND' }))
           if (this.$route.params.alarmLevelRingConfig) {
+            console.log("🚀 ~  this.$route.params:", this.$route.params)
             this.alarmTimeLineConfig.filters.push(this.__newFilter({ column: 'alarmLevel', comparison: 'GE', params: this.$route.params.alarmLevelRingConfig, condition: 'AND' }))
           }
 
@@ -658,6 +659,9 @@ export default {
           reject()
         })
       })
+    },
+    refreshTreeOrTable() {
+      this.initAlarmCount(this.alarmTimeLineConfig)
     }
   },
 };
