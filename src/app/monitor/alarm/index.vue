@@ -10,9 +10,11 @@
             :highlight-current="true"
             :expand-on-click-node="false"
             node-key="id"
-            default-expand-all
             :render-content="renderContent"
+            :default-expanded-keys="defaultExpandedKeys"
             @node-click="nodeClick"
+            @node-expand="nodeExpand"
+            @node-collapse="nodeCollapse"
             ref="tree">
           </hite-tree>
         </div>
