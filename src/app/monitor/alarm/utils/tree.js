@@ -1,5 +1,7 @@
 import alarmService from "@/api/monitor/alarmService";
 import store from "@/store/index.js";
+import { levelOrderTraversal } from "@/utils/tree.js";
+import { getArray } from "@/utils/index.js";
 
 export const getAllCount = async (params) => {
   try {
@@ -336,4 +338,22 @@ export const getTreeDataWithCount = async ({targetTypes = null, excludeAlarmType
     }
   }
   return { treeData, counts, firstCurrCount };
+};
+
+export const getAllKeys = () => {
+  const keys = [];
+  const { treeData } = getTreeData();
+
+  levelOrderTraversal({
+    root: treeData,
+    cb: ({ node }) => {
+      const children = getArray(node.children);
+      
+      if (children.length > 0) {
+        keys.push(node.id);
+      }
+    },
+  });
+
+  return keys;
 };

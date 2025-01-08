@@ -1,7 +1,7 @@
 import alarmService from '@/api/monitor/alarmService.js'
 import fileService from "@/api/file/fileService.js";
 import { getString, tryParse, getObject } from "@/utils/index";
-import { getTreeDataWithCount, getTreeData } from "./utils/tree";
+import { getTreeDataWithCount, getTreeData, getAllKeys } from "./utils/tree";
 import AlarmLabel from '@/app/components/alarm/label';
 import DebounceUtil from "@/utils/lodash/debounceUtil";
 
@@ -348,6 +348,7 @@ export default {
       hasDelayAlarm: false,
       selectAlarmCount: 0,
       debounceUtil: new DebounceUtil(),
+      defaultExpandedKeys: getAllKeys(),
     }
 
   },
@@ -481,6 +482,14 @@ export default {
       this.$nextTick(() => {
         this.showTable = true
       })
+    },
+    nodeExpand(data, node, comp) {
+      this.defaultExpandedKeys.push(data.id);
+    },
+    nodeCollapse(data, node, comp) {
+      this.defaultExpandedKeys = this.defaultExpandedKeys.filter(
+        (key) => key !== data.id
+      );
     },
     refreshDuration() {
       if (this.page && this.page.length > 0) {
