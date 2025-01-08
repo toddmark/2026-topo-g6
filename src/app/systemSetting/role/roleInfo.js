@@ -542,9 +542,12 @@ export default {
     },
 
     roleBack() {
-      this.$toPage({
-        name: 'role'
-      }, true)
+      this.$backPage({
+        to: {
+          name: "role",
+        },
+        close: true,
+      });
     },
     roleAdd() {
       return this.$toPage("roleAdd");

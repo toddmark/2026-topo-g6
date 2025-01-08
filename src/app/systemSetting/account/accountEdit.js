@@ -281,9 +281,12 @@ export default {
           cancelButtonText: '取消',
           type: 'warning'
         }).then(() => {
-          this.$toPage({
-            name: 'account'
-          }, true)
+          this.$backPage({
+            to: {
+              name: "account",
+            },
+            close: true,
+          });
         }).catch(() => {
           this.$message({
             type: 'info',
@@ -291,9 +294,12 @@ export default {
           })
         })
       } else {
-        this.$toPage({
-          name: 'account'
-        }, true)
+        this.$backPage({
+          to: {
+            name: "account",
+          },
+          close: true,
+        });
       }
     },
     accountAdd() {
@@ -395,7 +401,7 @@ export default {
             });
           }
         }
-        
+
         accountService.editAccount(this.tableDataBackToAccount).then(res => {
           if (res.status === 200) {
             this.$message({
