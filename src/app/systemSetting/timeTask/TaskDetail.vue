@@ -40,14 +40,14 @@
                       ></hite-input>
                     </hite-form-item>
                   </hite-col>
-                  <hite-col :span="12">
+                  <!-- <hite-col :span="12">
                     <hite-form-item label="分类">
                       <hite-input
                         v-model="form.type"
                         :disabled="ifDetailMode()"
                       ></hite-input>
                     </hite-form-item>
-                  </hite-col>
+                  </hite-col> -->
                   <hite-col :span="12">
                     <hite-form-item label="采集器" key="samplingId">
                       <sampling-select
