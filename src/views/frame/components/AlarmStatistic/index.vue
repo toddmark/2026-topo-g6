@@ -19,7 +19,7 @@
     <hite-beeper
       type="websocket"
       topics="alarm_change"
-      @beep="loadTotal"
+      @beep="debounceUtil.call(refresh)"
     ></hite-beeper>
     <hite-beeper
       type="websocket"
@@ -32,6 +32,7 @@
 import alarmService from "@/api/monitor/alarmService";
 import { getObject, getArray, tryParse, getNumber } from "@/utils/index";
 import AlarmLabel from "@/app/components/alarm/label";
+import DebounceUtil from "@/utils/lodash/debounceUtil";
 import { openNotify } from "./utils/index";
 import { levelMap } from "./utils/config";
 
@@ -56,15 +57,31 @@ export default {
       alarmTipTopic: "notice_message_" + this.$store.getters.userInfo.id,
       levelEnumOptions,
       alarmLevelRingConfig: 0,
+      debounceUtil: new DebounceUtil(),
     };
   },
-  created() {
-    this.getAlarmCountConfig(() => {
-      this.loadTotal();
-    });
+  watch: {
+    "$store.state.app.alarmConfirmed": {
+      handler(val) {
+        if (!val) return;
+        this.debounceUtil.call(this.refresh);
+      },
+    },
   },
-
+  created() {
+    this.refresh();
+    this.debounceUtil.add(this.refresh, 1000);
+  },
+  beforeDestroy() {
+    this.debounceUtil.removeAll();
+    this.debounceUtil = null;
+  },
   methods: {
+    refresh() {
+      this.getAlarmCountConfig(() => {
+        this.loadTotal();
+      });
+    },
     updateCheck() {
       this.levelEnumOptions = this.levelEnumOptions.map((item) => ({
         ...item,
