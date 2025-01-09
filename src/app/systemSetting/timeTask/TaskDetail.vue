@@ -304,7 +304,7 @@ export default {
     return {
       actionsTableConfig: {
         selectMode: "multi",
-        propHeight: "500px",
+        propHeight: "300px",
         columns: [
           {
             name: "label",
