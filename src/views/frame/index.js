@@ -13,7 +13,7 @@ import Breadcrumb from "@/components/element-admin/Breadcrumb";
 import store from '@/store'
 import * as echarts from 'echarts';
 import { setAudioDetectFlag, getAudioDetectFlag } from "@/utils/checkAutoplaySupport";
-import { getObject, getArray } from "@/utils/index";
+import { getObject, getArray, toLoginPage } from "@/utils/index";
 import { levelOrderTraversal } from "@/utils/tree";
 import { queryDeskChannel } from "./utils/request";
 
@@ -320,9 +320,11 @@ export default {
       const loginUrl = this.$$hiteConfig.global.config.loginUrl
       const loginSwitch = sessionStorage.getItem('loginSwitch')
       if(loginMode === 'outer' && (!loginSwitch || loginSwitch != 'inner')) {
+        // login入口
         window.location.replace(loginUrl)
       } else {
-        this.$toPage(`/login?redirect=${this.$route.fullPath}`)
+        // login入口
+        toLoginPage({ query: { redirect: this.$route.fullPath } });
       }
     },
     async toLogout() {
@@ -332,9 +334,11 @@ export default {
       const loginUrl = this.$$hiteConfig.global.config.loginUrl
       const loginSwitch = sessionStorage.getItem('loginSwitch')
       if(loginMode === 'outer' && (!loginSwitch || loginSwitch != 'inner')) {
+        // login入口
         window.location.replace(loginUrl)
       } else {
-        this.$toPage(`/login?redirect=${this.$route.fullPath}`)
+        // login入口
+        toLoginPage({ query: { redirect: this.$route.fullPath } });
       }
     },
     registerTheme() {

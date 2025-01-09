@@ -32,6 +32,8 @@ const state = {
   supportAutoplayAudio: false,
   // 是否点击过已确认告警
   alarmConfirmed: false,
+  // 是否显示登录页
+  loginPageShowing: true,
 }
 
 const mutations = {
@@ -107,6 +109,9 @@ const mutations = {
   },
   SET_ALARM_CONFIRMED: (state, alarmConfirmed) => {
     state.alarmConfirmed = alarmConfirmed;
+  },
+  SET_LOGIN_PAGE_SHOWING: (state, loginPageShowing) => {
+    state.loginPageShowing = loginPageShowing;
   },
 }
 
@@ -188,6 +193,9 @@ const actions = {
   },
   setAlarmConfirmed({ commit }, confirmed) {
     commit('SET_ALARM_CONFIRMED', confirmed);
+  },
+  setLoginPageShowing({ commit }, loginPageShowing) {
+    commit('SET_LOGIN_PAGE_SHOWING', loginPageShowing);
   },
 }
 

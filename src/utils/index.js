@@ -1,6 +1,8 @@
 /**
  * Created by PanJiaChen on 16/11/18.
  */
+import router from "@/router/index";
+import store from "@/store/index";
 
 /**
  * Parse the time to string
@@ -450,6 +452,14 @@ export function removeClass(ele, cls) {
       ele.className = ele.className.replace(reg, ' ')
     }
   }
+}
+
+export function toLoginPage (args = {}) {
+  const { query = {} } = args;
+  const { href } = router.resolve({ path: '/login', query });
+  store.dispatch("app/setLoginPageShowing", false);
+  window.location.href = `${location.origin}/${href}`;
+  location.reload();
 }
 
 /* 进入全屏 */

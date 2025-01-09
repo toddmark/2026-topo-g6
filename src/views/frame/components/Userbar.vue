@@ -189,6 +189,7 @@ import Breadcrumb from '@/components/element-admin/Breadcrumb';
 import Hamburger from '@/components/element-admin/Hamburger';
 import UpdatePwdDialog from "@/app/components/updatePwdDialog/index.vue";
 import { getDefaultForm } from "@/app/components/updatePwdDialog/utils/config";
+import { toLoginPage } from "@/utils/index";
 // import ThemeChange from './ThemeChange';
 import UserPrefer from './UserPrefer.vue';
 import UserMessage from './UserMessage.vue';
@@ -362,9 +363,11 @@ export default {
       const loginUrl = this.$$hiteConfig.global.config.loginUrl
       const loginSwitch = sessionStorage.getItem('loginSwitch')
       if(loginMode === 'outer' && (!loginSwitch || loginSwitch != 'inner')) {
+        // login入口
         window.location.replace(loginUrl)
       } else {
-        this.$toPage(`/login`)
+        // login入口
+        toLoginPage();
       }
     },
     popLogout() {
@@ -410,9 +413,11 @@ export default {
             loginMode === "outer" &&
             (!loginSwitch || loginSwitch != "inner")
           ) {
+            // login入口
             window.location.replace(loginUrl);
           } else {
-            this.$toPage(`/login?redirect=${this.$route.fullPath}`);
+            // login入口
+            toLoginPage({ query: { redirect: this.$route.fullPath } });
           }
         } else if (res.status === 2000) {
           this.form.lastWrongOldPwd = data.old;
