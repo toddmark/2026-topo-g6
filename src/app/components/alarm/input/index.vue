@@ -1,6 +1,6 @@
 <template>
   <div class="alarm-input-wrapper">
-    <el-radio-group v-if="!multiple" v-model="localValue" :disabled="disabled" class="level-radios" @input="input"
+    <el-radio-group v-if="!multiple" v-model="localValue" :disabled="disabled" v-hite-remove-aria class="level-radios" @input="input"
                     @change="change">
       <el-radio v-for="option in levelEnumOptions" :key="option.id" :label="option.value">
         <span :class="__getAlarmLevelColor(option.value)">{{ option.label }}</span>
@@ -73,7 +73,7 @@ export default {
     align-items: center;
     justify-content: space-between;
     // padding-right: 20px;
-  
+
     ::v-deep {
       .el-radio {
         flex: 1;
@@ -91,7 +91,7 @@ export default {
           flex: 1;
         }
       }
-  
+
       .el-checkbox {
         flex: 1;
         margin-right: 4px;
