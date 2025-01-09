@@ -2,6 +2,7 @@ import PortTable from "../portTable/index.vue";
 import { manualScan } from "./utils/request";
 import {
   getDefaultTableData,
+  getPort2Desc,
   getRules,
   getProgressCfg,
 } from "./utils/config";
@@ -24,6 +25,7 @@ export default {
       form: {
         ports: getDefaultTableData(),
       },
+      port2Desc: getPort2Desc(),
       rules: getRules(),
       cfmBtnLoading: false,
       progressCfg: getProgressCfg(),

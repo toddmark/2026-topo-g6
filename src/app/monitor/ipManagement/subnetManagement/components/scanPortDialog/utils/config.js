@@ -66,6 +66,17 @@ export const getDefaultTableData = () => {
   ];
 };
 
+export const getPort2Desc = () => {
+  const tableData = getDefaultTableData();
+  const port2Desc = tableData.reduce((map, item) => {
+    const { port, desc } = item;
+    map.set(port, desc);
+    return map;
+  }, new Map());
+
+  return port2Desc;
+};
+
 export const getRules = () => {
   return {
     ports: [
