@@ -31,9 +31,9 @@
               ></hite-enum>
             </span>
             <hite-cell-tooltip
-              v-else-if="scope.column.name === '_pwdExpired'"
+              v-else-if="scope.column.name === 'pwdExpired'"
               :class="pwdExpiredCls(scope.row)"
-              :value="__formatTime(scope.row._pwdExpired, 'YYYY-MM-DD HH:mm:ss')"
+              :value="__formatTime(scope.row.pwdExpired, 'YYYY-MM-DD HH:mm:ss')"
             />
           </template>
         </hite-main-table>

@@ -48,7 +48,7 @@ export default {
         { name: "mobile", label: "手机号", width: 110 },
         { name: "userName", label: "人员", search: false, sortable: false, width: 100, type: "router", router: { name: "personDetail", params: { paramKey: "id", key: "userId" } } },
         { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
-        { name: "_pwdExpired", label: "密码过期时间", type: "template", width: 180, widthFixed: true },
+        { name: "pwdExpired", label: "密码过期时间", type: "template", width: 180, widthFixed: true },
         { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
         operation: {
           actions: [{ name: "edit", label: "编辑", icon: "edit", permission: "sso:account:edit", act: this.accountEdit, validate: (row, index) => {
@@ -57,7 +57,7 @@ export default {
           {
             name: "lock", label: "锁定", icon: "account-lock", permission: "sso:account:edit", act: this.lockUnlockStatus, validate: (row, index, action) => {
               // 如果当前已锁定，那么不需要展示锁定按钮，而应该展示解锁按钮
-              if (row.status == "2") {
+              if (["2"].includes(row.status)) {
                 action.hide = true;
               }
 
@@ -74,8 +74,8 @@ export default {
           },
           {
             name: "unLock", label: "解锁", icon: "account-unlock", permission: "sso:account:edit", act: this.lockUnlockStatus, validate: (row, index, action) => {
-              // 如果当前没有锁定，那么不需要展示解锁按钮，而应该展示锁定按钮
-              if (row.status == "1") {
+              // 如果当前没有锁定或者过期，那么不需要展示解锁按钮，而应该展示锁定按钮
+              if (["1", "3"].includes(row.status)) {
                 action.hide = true;
               }
               return row.status == "2" && row.id !== this.$store.getters.userInfo.id;
@@ -106,7 +106,7 @@ export default {
             item = { ...item };
 
             if (item.pwdExpired) {
-              item._pwdExpired = Number(item.pwdExpired);
+              item.pwdExpired = Number(item.pwdExpired);
             }
 
             return item;
@@ -253,15 +253,11 @@ export default {
       if (status == "1") return "green-column";
       else return "red-column";
     },
-    pwdExpiredCls({ _pwdExpired }) {
+    pwdExpiredCls({ status }) {
       let cls = [];
 
-      if (_pwdExpired) {
-        const expired = Date.now() - _pwdExpired >= 0;
-
-        if (expired) {
-          cls.push("red-column");
-        }
+      if (status == "3") {
+        cls.push("red-column");
       }
 
       return cls.join(" ");
