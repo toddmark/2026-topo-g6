@@ -38,5 +38,6 @@ export default {
 .hite-placeholder-value,
 .hite-placeholder-text {
   color: var(--basic-font-color);
+  white-space: pre;
 }
 </style>
