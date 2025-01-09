@@ -41,7 +41,7 @@
               ]"
             ></hite-enum>
             <div v-if="data.column.name === 'duration'">
-              {{ (data.row.finishedTime - data.row.executeTime) / 1000 + "秒" }}
+              {{ durationTime(data.row.finishedTime, data.row.executeTime) }}
             </div>
           </template>
         </hite-main-table>
@@ -172,6 +172,7 @@ export default {
       return result[value];
     },
     getTaskRecordList(config) {
+      console.log("🚀 ~ getTaskRecordList ~ config:", config);
       if (this.filter) {
         config.filters.push({ ...this.filter });
       }
@@ -179,7 +180,7 @@ export default {
         if (res.status === 200) {
           this.page = res.data.rows;
           this.tableConfig.total = res.data.total;
-          if(this.onlyLast) {
+          if (this.onlyLast) {
             this.page = [this.page[0]];
           }
         }
@@ -238,6 +239,13 @@ export default {
 
     download(row) {
       timeTaskService.downloadRecord(row.id);
+    },
+    durationTime(finishedTime, executeTime) {
+      let value = (finishedTime - executeTime) / 1000;
+      if (value < 0 || isNaN(value)) {
+        value = 0;
+      }
+      return value+"秒";
     },
   },
 };

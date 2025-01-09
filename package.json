@@ -1,7 +1,12 @@
 {
   "name": "hportal",
+<<<<<<< HEAD
   "version": "2.5.0",
   "releaseTime": "2024-11-27",
+=======
+  "version": "2.4.6",
+  "releaseTime": "2025-1-3",
+>>>>>>> release/2.4.x
   "description": "Nothing to say",
   "license": "nolicense",
   "author": "echo@hite",
