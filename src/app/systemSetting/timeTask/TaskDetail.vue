@@ -135,17 +135,23 @@
     >
       <div class="dialog-wrapper">
         <div class="dialog-table">
-          <hite-form label-position="right" label-width="100px">
+          <hite-form
+            :model="dialogForm"
+            :rules="actionRules"
+            label-position="right"
+            label-width="100px"
+            ref="actionForm"
+          >
             <hite-collapse>
               <hite-collapse-item title="基本信息" name="1">
                 <hite-row class="time-task-detail-dialog-content">
                   <hite-col :span="12">
-                    <hite-form-item label="名称">
+                    <hite-form-item label="名称" prop="label">
                       <hite-input v-model="dialogForm.label" />
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="类型">
+                    <hite-form-item label="类型" prop="type">
                       <hite-select
                         v-model="dialogForm.type"
                         enum="task_action_type"
@@ -153,7 +159,7 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col v-if="dialogForm.type === 'tool'" :span="12">
-                    <hite-form-item label="工具类型">
+                    <hite-form-item label="工具类型" prop="subType">
                       <hite-select
                         v-model="dialogForm.subType"
                         enum="task_action_sub_type"
@@ -168,7 +174,7 @@
                     <hite-col v-if="dialogForm.type === 'tool'" :span="12">
                       <hite-form-item
                         label="IP地址"
-                        prop="ipAddress"
+                        prop="param.ipAddress"
                         key="ipAddress"
                       >
                         <ip-picker
@@ -179,7 +185,7 @@
                       </hite-form-item>
                     </hite-col>
                     <hite-col v-if="dialogForm.type === 'tool'" :span="12">
-                      <hite-form-item label="端口" prop="port" key="port">
+                      <hite-form-item label="端口" prop="param.port" key="port">
                         <el-input-number
                           v-model="dialogForm.param.port"
                           :min="1"
@@ -193,7 +199,7 @@
                     <hite-col v-if="dialogForm.type === 'tool'" :span="12">
                       <hite-form-item
                         label="用户名"
-                        prop="username"
+                        prop="param.username"
                         key="username"
                       >
                         <hite-input
@@ -206,7 +212,7 @@
                     <hite-col v-if="dialogForm.type === 'tool'" :span="12">
                       <hite-form-item
                         label="密码"
-                        prop="password"
+                        prop="param.password"
                         key="password"
                       >
                         <hite-input-password
@@ -220,7 +226,7 @@
                     <hite-col v-if="dialogForm.type === 'tool'" :span="12">
                       <hite-form-item
                         label="数据库"
-                        prop="database"
+                        prop="param.database"
                         key="database"
                       >
                         <hite-input
@@ -233,7 +239,7 @@
                     <hite-col v-if="dialogForm.type === 'tool'" :span="12">
                       <hite-form-item
                         label="数据库类型"
-                        prop="resource"
+                        prop="param.resource"
                         key="resource"
                       >
                         <hite-select
@@ -243,7 +249,11 @@
                       </hite-form-item>
                     </hite-col>
                     <hite-col v-if="dialogForm.type === 'delay'" :span="12">
-                      <hite-form-item label="等待时间(秒)" key="waitInSecond">
+                      <hite-form-item
+                        label="等待时间(秒)"
+                        key="waitInSecond"
+                        prop="notEmpty"
+                      >
                         <hite-input-number
                           :min="0"
                           controls-position="right"
@@ -253,7 +263,7 @@
                     </hite-col>
 
                     <hite-col v-if="dialogForm.type === 'tool'" :span="24">
-                      <hite-form-item label="sql" key="sql">
+                      <hite-form-item label="sql" key="sql" prop="param.sql">
                         <hite-input
                           type="textarea"
                           v-model="dialogForm.param.sql"
@@ -397,6 +407,19 @@ export default {
       selectedTemplate: null,
       initialData: null,
       cronDialog: false,
+      actionRules: {
+        label: [{ required: true, message: "不能为空", trigger: "blur" }],
+        type: [{ required: true, message: "不能为空", trigger: "change" }],
+        subType: [{ required: true, message: "不能为空", trigger: "change" }],
+        waitInSecond: [{ required: true, message: "不能为空", trigger: "change" }],
+        "param.ipAddress": [{ required: true, message: "不能为空", trigger: "change" }],
+        "param.port": [{ required: true, message: "不能为空", trigger: "change" }],
+        "param.username": [{ required: true, message: "不能为空", trigger: "change" }],
+        "param.password": [{ required: true, message: "不能为空", trigger: "change" }],
+        "param.database": [{ required: true, message: "不能为空", trigger: "change" }],
+        "param.resource": [{ required: true, message: "不能为空", trigger: "change" }],
+        "param.sql": [{ required: true, message: "不能为空", trigger: "change" }],
+      },
     };
   },
 
@@ -457,31 +480,26 @@ export default {
         });
       }
     },
+
     save() {
-      this.$refs.form.validate((valid) => {
-        if (valid) {
-          this.initialData = JSON.stringify(this.form);
-          if (this.ifEditMode()) {
-            timeTaskService
-              .updateTaskPlan(this.form.id, this.form)
-              .then((res) => {
-                if (res.status === 200) {
-                  this.$success(res.message);
-                } else {
-                  this.$errorTip(res.message);
-                }
-              });
+      this.initialData = JSON.stringify(this.form);
+      if (this.ifEditMode()) {
+        timeTaskService.updateTaskPlan(this.form.id, this.form).then((res) => {
+          if (res.status === 200) {
+            this.$success(res.message);
           } else {
-            timeTaskService.addTaskPlan(this.form).then((res) => {
-              if (res.status === 200) {
-                this.$success(res.message);
-              } else {
-                this.$errorTip(res.message);
-              }
-            });
+            this.$errorTip(res.message);
           }
-        }
-      });
+        });
+      } else {
+        timeTaskService.addTaskPlan(this.form).then((res) => {
+          if (res.status === 200) {
+            this.$success(res.message);
+          } else {
+            this.$errorTip(res.message);
+          }
+        });
+      }
     },
     edit() {
       this.$toPage(
@@ -522,23 +540,30 @@ export default {
     },
 
     confirmDialogAction() {
-      if (this.dialogForm.id || this.dialogForm.tempId) {
-        // edit
-        this.form.actionList = this.form.actionList.map((item) => {
-          if (item.id === this.dialogForm.id || item.id === this.dialogForm.tempId) {
-            return this.dialogForm;
+      this.$refs.actionForm.validate((valid) => {
+        if (valid) {
+          if (this.dialogForm.id || this.dialogForm.tempId) {
+            // edit
+            this.form.actionList = this.form.actionList.map((item) => {
+              if (
+                item.id === this.dialogForm.id ||
+                item.id === this.dialogForm.tempId
+              ) {
+                return this.dialogForm;
+              }
+              return item;
+            });
+          } else {
+            // add
+            this.form.actionList.push({
+              ...this.dialogForm,
+              tempId: Math.random().toString(36).substring(7),
+            });
           }
-          return item;
-        });
-      } else {
-        // add
-        this.form.actionList.push({
-          ...this.dialogForm,
-          tempId: Math.random().toString(36).substring(7),
-        });
-      }
-      this.dialogActionVisible = false;
-      this.dialogForm = { param: {} };
+          this.dialogActionVisible = false;
+          this.dialogForm = { param: {} };
+        }
+      });
     },
 
     changeCron(val) {
