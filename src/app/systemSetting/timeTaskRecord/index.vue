@@ -76,7 +76,7 @@ export default {
     return {
       page: [],
       tableConfig: {
-        selectMode: this.searchBar ? 'multi' : fa,
+        selectMode: this.searchBar ? 'multi' : false,
         refresh: {
           topics: "task_record",
         },
