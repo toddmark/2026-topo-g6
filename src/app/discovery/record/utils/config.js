@@ -21,7 +21,7 @@ const linkColumns = [
   { name: "data.fromIp", label: "起点IP", width: 150, type:"ip", widthFixed: true, sortable: false, search: false},
   { name: "data.toClassName", label: "终点资源", width: 100, sortable: false, search: false},
   { name: "data.toIp", label: "终点IP", width: 150, type:"ip", widthFixed: true, sortable: false, search: false},
-  { name: "cableType", label: "线缆类别", type: "enum", enum:"cable_type", width: 85, sortable: false, search: false, widthFixed: true },
+  // { name: "cableType", label: "线缆类别", type: "enum", enum:"cable_type", width: 85, sortable: false, search: false, widthFixed: true },
   { name: "type", label: "状态", type: "enum", enum:"discovery_result_type", width: 80, widthFixed: true }
 ]
 
