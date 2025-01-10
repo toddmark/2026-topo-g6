@@ -7,6 +7,7 @@ import formSelect from '@/app/components/form/select';
 import enumSelect from '@/app/components/enum/select';
 import dataPermission from '@/app/resource/meta/components/dataPermission';
 import { nameValidator } from "./utils/validate";
+import { removeDisabledMeta } from "./utils/index";
 import { getArray, getObject } from '@/utils';
 
 export default {
@@ -28,6 +29,7 @@ export default {
         label: 'label'
       },
       tabName: 'overview',
+      resourceList: {},
       meta: {
         id: null,
         name: "",
@@ -186,20 +188,26 @@ export default {
       this.addPropertiesVisible = true
     },
     getTreeData() {
-      return metaService.getResourceTree().then(res => {
+      return metaService.getResourceTree({all: true}).then(res => {
         if (res.status == 200) {
           this.treeData = res.data.children
-          this.$store.dispatch('meta/cacheResourceTree', res.data)
-          let obj = {}
-          this.resourceInfo(this.treeData, obj)
-          obj[res.data.name] = res.data
+          let copyData = JSON.parse(JSON.stringify(res.data))
+          removeDisabledMeta(copyData)
+          this.$store.dispatch('meta/cacheResourceTree', copyData)
+          let obj = this.getMetaObject(copyData)
           this.$store.dispatch('meta/cacheResource', obj)
+          this.resourceList = this.getMetaObject(res.data)
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
         }
       })
-      
+    },
+    getMetaObject(copyData) {
+      let obj = {}
+      this.resourceInfo(copyData.children, obj)
+      obj[copyData.name] = copyData
+      return obj
     },
     resourceInfo(res, obj) {
       res.forEach(item => {
@@ -271,6 +279,9 @@ export default {
           this.meta = res.data;
           if(!Reflect.has(this.meta.settings, 'hidden')) {
             this.$set(this.meta.settings, 'hidden', false)
+          }
+          if(!Reflect.has(this.meta, 'disabled')) {
+            this.$set(this.meta, 'disabled', false)
           }
           const propertiesArray = Object.values(this.meta.properties)
           this.propertiesValues = {}
@@ -622,9 +633,6 @@ export default {
     },
   },
   computed: {
-    resourceList() {
-      return this.$store.getters.resourceMeta;
-    },
     defaultDate:{
       get(){
         if(this.propForm.defaultValue == "${CURRENT_TIMESTAMP}"){

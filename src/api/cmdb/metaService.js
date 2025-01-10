@@ -2,7 +2,7 @@
 import { cmdbRequest } from '@/api/restful-api'
 import { monitorRequest } from '@/api/restful-api'
 
-const getResourceTree = (root) => {
+const getResourceTree = ({root, all = false} = {root: null, all: false}) => {
   if (root == null || root == "") {
     root = "Resource";
   }
@@ -10,7 +10,8 @@ const getResourceTree = (root) => {
     url: '/api/v1/resource/class',
     method: 'get',
     params: {
-      root
+      root,
+      all
     }
   })
 }
