@@ -78,7 +78,7 @@
                       <hite-input v-model="form.cron" />
                     </hite-form-item>
                   </hite-col>
-                  <hite-col :span="3">
+                  <hite-col v-if="ifEditMode() || ifAddMode()" :span="3">
                     <hite-button @click="cronDialog = true">设置</hite-button>
                   </hite-col>
                   <!-- <hite-col :span="3">

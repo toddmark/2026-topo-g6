@@ -72,10 +72,11 @@ export default {
     },
   },
   data() {
+    console.log('this',this.searchBar);
     return {
       page: [],
       tableConfig: {
-        selectMode: "multi",
+        selectMode: this.searchBar ? 'multi' : false,
         refresh: {
           topics: "task_record",
         },
