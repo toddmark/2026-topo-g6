@@ -661,7 +661,7 @@ export default {
 
           // 根据实际节点位置更新posindex
           const group = item.getContainer();
-          const shape = group.get('children')[0];
+          const shape = group.get('children').filter(item => item.get('name') === 'edge-shape')[0];
           const lineDash = model.style.lineDash === 1 ? 1 : [4];
 
           controlPoints = controlPoints.map(item => {
@@ -676,7 +676,7 @@ export default {
           if (targetName === 'edge-shape') {
 
             const group = item.getContainer();
-            const shape = group.get('children')[0];
+            const shape = group.get('children').filter(item => item.get('name') === 'edge-shape')[0];
             const posIndex = getPosIndex(evt, shape);
 
             controlPoints.push({ x: evt.x, y: evt.y, posIndex });

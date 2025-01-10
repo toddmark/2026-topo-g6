@@ -2,6 +2,7 @@ import axios from 'axios'
 import { MessageBox, Message } from 'element-ui'
 import store from '@/store'
 import { getToken } from '@/utils/auth'
+import { toLoginPage } from "@/utils/index";
 import router from "@/router";
 
 // create an axios instance
@@ -61,12 +62,11 @@ service.interceptors.response.use(
         const loginUrl = store.state.app.config.global.config.loginUrl
         const loginSwitch = sessionStorage.getItem('loginSwitch')
         if(loginMode === 'outer' && (!loginSwitch || loginSwitch != 'inner')) {
+          // login入口
           window.location.replace(loginUrl)
         } else {
           store.dispatch('user/resetToken').then(() => {
-            router.push({
-              path: '/login'
-            })
+            toLoginPage();
           })
         }
       }

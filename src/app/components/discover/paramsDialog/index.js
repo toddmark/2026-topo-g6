@@ -1,8 +1,7 @@
-import discoverForm from "@/app/components/discover/form/index.vue";
 
 export default {
   name: "DiscoveryParamsDialog",
-  components: { discoverForm },
+  components: {},
   props: {
     visible: {
       type: Boolean,

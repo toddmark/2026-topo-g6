@@ -16,7 +16,7 @@ export default {
     },
     title: {
       type: String,
-      default: "修改告警名称",
+      default: "修改告警等级",
     },
     cfmBtnLoading: {
       type: Boolean,

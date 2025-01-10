@@ -59,7 +59,7 @@ export default {
 </script>
 <style lang="scss">
 .new-device-msg-container {
-  margin-right: 30px;
+  margin-right: 26px;
   .userbar-badge {
     .el-badge__content.is-fixed {
       border: 0 none;

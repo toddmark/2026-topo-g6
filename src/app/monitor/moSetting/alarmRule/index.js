@@ -313,7 +313,7 @@ export default {
       const { form } = args;
 
       alarmRuleService
-        .editAlarmRule(form)
+        .updateAlarmLevel(form)
         .then((res) => {
           if (res.status === 200) {
             this.$message({

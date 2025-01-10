@@ -1163,5 +1163,18 @@ export default {
       })
 
     })
+  },
+  getOnlineStatusClassName(status) {
+    let cls = "";
+
+    if (status === "1") {
+      cls = "green-column";
+    } else if (status === "0") {
+      cls = "red-column";
+    } else if (status === "-1") {
+      cls = "unknown-column";
+    }
+
+    return cls;
   }
 }

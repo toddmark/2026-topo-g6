@@ -210,7 +210,11 @@ export default {
           const tags = this.$refs.selectEnum.$el.querySelectorAll('.el-select__tags .el-tag')
           this.selValue.forEach((v, index) => {
             if(this.diabledEnumValues.includes(v)) {
-              tags[index].querySelector('.el-tag__close').style.display = 'none'
+              const closeEl = tags[index].querySelector(".el-tag__close");
+
+              if (closeEl) {
+                closeEl.style.display = "none";
+              }
             }
           })
         })

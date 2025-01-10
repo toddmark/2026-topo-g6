@@ -19,7 +19,7 @@
     <hite-beeper
       type="websocket"
       topics="alarm_change"
-      @beep="loadTotal"
+      @beep="debounceUtil.call(refresh)"
     ></hite-beeper>
     <hite-beeper
       type="websocket"
@@ -32,6 +32,7 @@
 import alarmService from "@/api/monitor/alarmService";
 import { getObject, getArray, tryParse, getNumber } from "@/utils/index";
 import AlarmLabel from "@/app/components/alarm/label";
+import DebounceUtil from "@/utils/lodash/debounceUtil";
 import { openNotify } from "./utils/index";
 import { levelMap } from "./utils/config";
 
@@ -56,15 +57,31 @@ export default {
       alarmTipTopic: "notice_message_" + this.$store.getters.userInfo.id,
       levelEnumOptions,
       alarmLevelRingConfig: 0,
+      debounceUtil: new DebounceUtil(),
     };
   },
-  created() {
-    this.getAlarmCountConfig(() => {
-      this.loadTotal();
-    });
+  watch: {
+    "$store.state.app.alarmConfirmed": {
+      handler(val) {
+        if (!val) return;
+        this.debounceUtil.call(this.refresh);
+      },
+    },
   },
-
+  created() {
+    this.refresh();
+    this.debounceUtil.add(this.refresh, 1000);
+  },
+  beforeDestroy() {
+    this.debounceUtil.removeAll();
+    this.debounceUtil = null;
+  },
   methods: {
+    refresh() {
+      this.getAlarmCountConfig(() => {
+        this.loadTotal();
+      });
+    },
     updateCheck() {
       this.levelEnumOptions = this.levelEnumOptions.map((item) => ({
         ...item,
@@ -80,8 +97,20 @@ export default {
           this.$success(res.message);
           this.alarmLevelRingConfig = val;
           this.updateCheck();
+          this.loadTotal();
         }
       });
+
+      let historyPageVue = this.$route.matched.filter(
+        (item) => item.name === "alarmHistoryPage"
+      );
+      if (historyPageVue.length > 0) {
+        historyPageVue = historyPageVue[0];
+        this.$route.params.alarmLevelRingConfig = val;
+        historyPageVue.instances.default.initQueryCondition().then(() => {
+          historyPageVue.instances.default.$refs.table.reloadData();
+        })
+      }
     },
 
     getAlarmCountConfig(fn) {
@@ -169,7 +198,7 @@ export default {
         event,
         //x: event.clientX,
         //y: event.clientY,
-        customClass: "alarm-right-ring-custom-class",
+        customClass: "alarm-right-ring-custom-class common-contextmenu",
         zIndex: 3001,
         minWidth: 230,
       });
@@ -181,7 +210,7 @@ export default {
 </script>
 <style lang="scss" scoped>
 .alarm-statistic-msg-container {
-  margin-right: 30px;
+  margin-right: 26px;
   .userbar-badge {
     ::v-deep {
       .el-badge__content.is-fixed {

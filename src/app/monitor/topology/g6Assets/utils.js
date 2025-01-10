@@ -298,7 +298,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
       },
     }
 
-    if (config.disableLineDash) {
+    if (config?.disableLineDash) {
       edge.style.lineDash = edge.style.lineDash[0];
     }
 

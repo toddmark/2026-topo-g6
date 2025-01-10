@@ -26,7 +26,7 @@ const TopoEdge = (options, unregister) => {
     let { id, width, height, img, label,
       showLabel, showHalo, style, resourceId, x, y,
       alarmCount, performanceValue, config, maxLevel } = cfg;
-    const shape = group.get('children')[0];
+    const shape = group.get('children').filter(item => item.get('name') === 'edge-shape')[0];
     const alarmCircle = shape.getPoint(0.5);
     width = 20;
     height = 20;
@@ -88,7 +88,7 @@ const TopoEdge = (options, unregister) => {
   }
 
   function renderComboEdge(cfg, group) {
-    const shape = group.get('children')[0];
+    const shape = group.get('children').filter(item => item.get('name') === 'edge-shape')[0];
     const mode = ref.graph?.getCurrentMode() || 'default';
     const alarmCircle = shape.getPoint(0.5);
     const alarmCount = cfg.attrs.alarmCount
@@ -146,7 +146,7 @@ const TopoEdge = (options, unregister) => {
     }
     const path = group.getChildren()[0];
     const text = group.getChildren()[1];
-    const shape = group.get('children')[0];
+    const shape = group.get('children').filter(item => item.get('name') === 'edge-shape')[0];
     // const length = shape.getTotalLength();
     const mode = ref.graph?.getCurrentMode() || 'default';
 

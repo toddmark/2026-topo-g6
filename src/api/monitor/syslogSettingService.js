@@ -41,6 +41,14 @@ const editSyslogAlarmConfig = (params) => {
   })
 }
 
+const updateAlarmLevel = (params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/syslog/alarm/config/updateAlarmLevel',
+    method: 'put',
+    data: params
+  })
+}
+
 const syslogAlarmConfiglist = (params) => {
   return monitorRequest({
     url: '/api/v1/monitor/syslog/alarm/config/list',
@@ -102,6 +110,7 @@ export default {
   syslogAlarmConfig,
   syslogAlarmConfigId,
   editSyslogAlarmConfig,
+  updateAlarmLevel,
   syslogAlarmConfiglist,
   syslogAlarmConfigEnable,
   deleteSyslogAlarmConfig,

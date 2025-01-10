@@ -545,7 +545,7 @@ aside {
         top: 50%;
         transform: translateY(-50%);
       }
-      
+
       &.is-sortable {
         .cell {
           padding-right: 26px;
@@ -846,7 +846,7 @@ aside {
           transform: translateY(-50%);
         }
       }
-      
+
       .el-table__column-filter-trigger {
         position: absolute;
         right: 6px;
@@ -1257,6 +1257,29 @@ aside {
         min-width: 60px !important;
         font-size: 14px;
       }
+    }
+  }
+
+  &.bdr-btm-rds {
+    .el-dialog__body {
+      border-radius: 0 0 8px 8px;
+      .dialog-wrapper > .el-loading-mask {
+        border-radius: 0 0 8px 8px;
+      }
+    }
+  }
+}
+
+div.common-contextmenu.menu {
+  background: var(--basic-bg-color);
+  .menu_item__available {
+    background: var(--basic-bg-color);
+    color: var(--basic-font-color);
+    &.menu_item__divided {
+      border: none;
+    }
+    &:hover {
+      background: var(--left-menu-item-hover-bg);
     }
   }
 }

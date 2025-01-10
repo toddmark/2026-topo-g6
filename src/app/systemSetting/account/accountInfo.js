@@ -88,9 +88,12 @@ export default {
       })
     },
     accountBack() {
-      this.$toPage({
-        name: 'account'
-      }, true)
+      this.$backPage({
+        to: {
+          name: "account",
+        },
+        close: true,
+      });
     },
     accountAdd() {
       return this.$toPage("accountAdd");

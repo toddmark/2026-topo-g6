@@ -3,7 +3,6 @@ import metaResource from "@/app/components/meta/resource/index.vue";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
 import radarDark from "./radar-dark.json"
 import radarLight from "./radar-light.json"
-import discoverForm from "@/app/components/discover/form/index.vue";
 import discoveryRecordDetail from '@/app/discovery/record/detail.vue'
 
 export default {
@@ -11,7 +10,6 @@ export default {
     metaResource,
     samplingSelect,
     discoveryRecordDetail,
-    discoverForm
   },
   props: {
     plan: {

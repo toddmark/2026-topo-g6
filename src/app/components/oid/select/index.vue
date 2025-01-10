@@ -9,11 +9,26 @@
           </el-option>
         </el-select>
       </div>
-  
+
       <div class="append-input">
-        <div class="button-item" @click="convertShowType">
-          <hite-button class="button-item-btn" :icon="showConvertValue? '&#xe6dc;': '&#xe6db;'" :disabled="(localValue == null || localValue === '') && convertDisabled"></hite-button>
-        </div>
+        <el-tooltip
+          effect="dark"
+          :content="showConvertValue ? '显示oid' : '显示名称'"
+          :disabled="
+            (localValue == null || localValue === '') && convertDisabled
+          "
+          placement="top"
+        >
+          <div class="button-item" @click="convertShowType">
+            <hite-button
+              class="button-item-btn"
+              :icon="showConvertValue ? '&#xe6dc;' : '&#xe6db;'"
+              :disabled="
+                (localValue == null || localValue === '') && convertDisabled
+              "
+            ></hite-button>
+          </div>
+        </el-tooltip>
         <div class="button-item" @click="openMibDialog">
           <hite-button class="button-item-btn" icon="&#xe693;"></hite-button>
         </div>

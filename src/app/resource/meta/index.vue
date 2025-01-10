@@ -89,6 +89,17 @@
                                 </hite-col>
                               </hite-row>
                               <hite-row>
+                                <hite-form-item label="禁用" prop="disabled">
+                                  <hite-switch
+                                    v-model="meta.disabled"
+                                    :active-value="true"
+                                    :inactive-value="false"
+                                    active-text="禁用"
+                                    inactive-text="启用"
+                                  ></hite-switch>
+                                </hite-form-item>
+                              </hite-row>
+                              <hite-row>
                                 <hite-form-item label="描述" prop="description">
                                   <hite-input v-model="meta.description" placeholder="请输入" type="textarea" maxlength="255"
                                     :rows="3"></hite-input>

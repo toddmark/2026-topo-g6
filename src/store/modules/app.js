@@ -32,6 +32,10 @@ const state = {
   supportAutoplayAudio: false,
   // 是否点击过已确认告警
   alarmConfirmed: false,
+  // 是否显示登录页
+  loginPageShowing: true,
+  // 是否关闭告警提示
+  alarmAudioSwitch: false,
 }
 
 const mutations = {
@@ -51,6 +55,9 @@ const mutations = {
   },
   TOGGLE_DEVICE: (state, device) => {
     state.device = device
+  },
+  SET_ALARM_AUDIO_SWITCH: (state, alarmAudioSwitch) => {
+    state.alarmAudioSwitch = alarmAudioSwitch;
   },
   SET_SIZE: (state, size) => {
     state.size = size
@@ -108,6 +115,9 @@ const mutations = {
   SET_ALARM_CONFIRMED: (state, alarmConfirmed) => {
     state.alarmConfirmed = alarmConfirmed;
   },
+  SET_LOGIN_PAGE_SHOWING: (state, loginPageShowing) => {
+    state.loginPageShowing = loginPageShowing;
+  },
 }
 
 const actions = {
@@ -119,6 +129,12 @@ const actions = {
   },
   toggleDevice({ commit }, device) {
     commit('TOGGLE_DEVICE', device)
+  },
+  openAlarmAudioSwitch({ commit }) {
+    commit("SET_ALARM_AUDIO_SWITCH", true);
+  },
+  closeAlarmAudioSwitch({ commit }) {
+    commit("SET_ALARM_AUDIO_SWITCH", false);
   },
   setSize({ commit }, size) {
     commit('SET_SIZE', size)
@@ -188,6 +204,9 @@ const actions = {
   },
   setAlarmConfirmed({ commit }, confirmed) {
     commit('SET_ALARM_CONFIRMED', confirmed);
+  },
+  setLoginPageShowing({ commit }, loginPageShowing) {
+    commit('SET_LOGIN_PAGE_SHOWING', loginPageShowing);
   },
 }
 

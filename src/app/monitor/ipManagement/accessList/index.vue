@@ -20,7 +20,7 @@
           </template>
           <template v-slot:row="data">
             <template v-if="data.column.name == 'ipStatus'">
-              <div :class="getIpStatusClass(data.row.ipStatus)">
+              <div :class="getOnlineStatusClassName(data.row.ipStatus)">
                 <hite-enum :value="data.row.ipStatus" enum="ip_monitor_status"></hite-enum>
               </div>
             </template>

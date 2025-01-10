@@ -1,5 +1,5 @@
 <template>
-  <div class="login-container" ref="loginContainer">
+  <div class="login-container" ref="loginContainer" v-show="loginPageShowing">
     <div class="login-animation-img" :style="{ width:  (ratio * 770) + 'px',  height:  (ratio * 630) + 'px', left: (ratio * 294) + 'px', top: (ratio * 200) + 'px' }">
       <img src="/static/images/login-dynamics.webp" style="width: 100%; height: 100%;">
     </div>
@@ -272,6 +272,7 @@ export default {
         return systemLogo
       },
       systemAuthorization: (state) => state.app.systemAuthorization,
+      loginPageShowing: (state) => state.app.loginPageShowing,
     }),
     licenseStatusLoaded() {
       return !this.licenseStatusLoading;

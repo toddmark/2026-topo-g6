@@ -11,7 +11,7 @@
         <checkerboard
           ref="checkerboard"
           :node="localNode"
-          @start="debounceUtil.call(reload)"
+          @start="reload"
         />
       </el-tab-pane>
       <el-tab-pane label="列表" name="list" key="list">
@@ -20,7 +20,7 @@
           v-if="ifListShown || activeTab === 'list'"
           :node="localNode"
           ref="subnetCList"
-          @start="debounceUtil.call(reload)"
+          @start="reload"
         />
       </el-tab-pane>
     </el-tabs>

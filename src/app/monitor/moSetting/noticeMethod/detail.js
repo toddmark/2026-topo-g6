@@ -4,7 +4,7 @@ import accountService from "@/api/systemSetting/account/accountService";
 import accountGroupService from "@/api/systemSetting/accountGroup/accountGroupService";
 import { splitString, tryParse } from "@/utils/index";
 import { getDefaultForm } from "./utils/index";
-import { receiverTypeOptions } from "./utils/constant";
+import { receiverTypeOptions, audioTypes, CHOOSING_AUDIO } from "./utils/constant";
 const mp3Files = require.context('/static/media/alarm', false, /\.mp3$/i);
 
 const parseParam = (value) => {
@@ -23,6 +23,8 @@ export default {
       noticeMethodOptMap: {},
       noticeTab: "", // 通知内容选中tab
       receiverTypeOptions, // 接收人员选项
+      audioTypes, // 音频类型选项
+      CHOOSING_AUDIO,
       accountOptions: [], // 账户下拉选项
       accountGroupOptions: [], // 账户组下拉选项
       audioOptions: []
@@ -122,6 +124,7 @@ export default {
             accountIds: null,
             accountGroupIds: null,
             voiceEnable: false,
+            audioType: this.CHOOSING_AUDIO,
             tipEnable: false,
             receiverType: 0, //(0：全部，1：自定义)
             noticeMethod: opt.value,
@@ -382,6 +385,9 @@ export default {
         return;
       }
       this.$refs['auditionAudio' + optValue][0].play();
+    },
+    handleAudioTypeChange({ optValue }) {
+      this.form.body[optValue].alarmAudio = "";
     },
   },
 };

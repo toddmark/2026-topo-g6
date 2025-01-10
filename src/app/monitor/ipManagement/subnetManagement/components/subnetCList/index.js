@@ -73,13 +73,12 @@ export default {
         this.page = list;
         this.tableConfig.total = total;
       } else {
-        const { list, total } = await getQueryPage({data: config});
-        console.log("🚀 ~ loadPage ~ list:", list)
+        const { list, total } = await getQueryPage({ data: config });
+        console.log("🚀 ~ loadPage ~ list:", list);
 
         this.page = list;
         this.tableConfig.total = total;
         // 全网段
-
       }
     },
     getStatusCls(data) {
@@ -141,6 +140,12 @@ export default {
       this.$refs.table.reloadData();
     },
     async exportResource() {
+      if (this.tableConfig.total > 10000) {
+        const { action } = await this.$commonHiteConfirm({
+          text: "最多导出10000条数据，确认导出吗?",
+        });
+        if (action === "cancel") return;
+      }
       this.exportResourceLoading = true;
 
       await exportResource({
@@ -230,7 +235,7 @@ export default {
           // this.moveIn([row.ip]);
           this.moveIn([row]);
         })
-        .catch(() => { });
+        .catch(() => {});
     },
     handleHistoryIconClick(row) {
       const { id, ip } = row;
@@ -354,8 +359,8 @@ export default {
         executeAnimation({ node: target, graph });
       }
     },
-    start(){
+    start() {
       this.$emit("start");
-    }
+    },
   },
 };

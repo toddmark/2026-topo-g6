@@ -6,7 +6,7 @@
           <template v-slot:row="data">
             <template v-if="data.column.name == 'ipStatus'">
               <div
-                :class="data.row.ipStatus === '1' ? 'green-column' : 'red-column'"
+                :class="getOnlineStatusClassName(data.row.ipStatus)"
               >
                 <hite-enum
                   :value="data.row.ipStatus"

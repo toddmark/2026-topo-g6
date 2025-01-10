@@ -78,17 +78,20 @@ export const getTreeData = ({
     {
       label: "告警消息",
       type: 1,
+      noticeType: "alarm",
       count: alarmUnreadCount + alarmReadCount,
       children: [
         {
           label: "未读",
           type: 1,
+          noticeType: "alarm",
           status: 2,
           count: alarmUnreadCount,
         },
         {
           label: "已读",
           type: 1,
+          noticeType: "alarm",
           status: 1,
           count: alarmReadCount,
         },
@@ -97,17 +100,20 @@ export const getTreeData = ({
     {
       label: "报表消息",
       type: 2,
+      noticeType: "report",
       count: noticeUnreadCount + noticeReadCount,
       children: [
         {
           label: "未读",
           type: 2,
+          noticeType: "report",
           status: 2,
           count: noticeUnreadCount,
         },
         {
           label: "已读",
           type: 2,
+          noticeType: "report",
           status: 1,
           count: noticeReadCount,
         },
@@ -116,17 +122,20 @@ export const getTreeData = ({
     {
       label: "配置消息",
       type: 3,
+      noticeType: "config",
       count: configUnreadCount + configReadCount,
       children: [
         {
           label: "未读",
           type: 3,
+          noticeType: "config",
           status: 2,
           count: configUnreadCount,
         },
         {
           label: "已读",
           type: 3,
+          noticeType: "config",
           status: 1,
           count: configReadCount,
         },

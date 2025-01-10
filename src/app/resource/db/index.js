@@ -3,6 +3,7 @@ import formService from '@/api/form/formService.js';
 import formDataService from "@/api/form/formDataService.js";
 import discoveryMixin from "@/app/resource/db/discoveryMixin.js"
 import { getArray } from "@/utils/index";
+import metaResource from "@/app/components/meta/resource/index.vue";
 import UploadExcel from '@/components/element-admin/UploadExcel/index.vue'
 import ImportDialog from "./components/importDialog/index.vue";
 import ChangeMetaDialog from "./components/changeMetaDialog/index.vue";
@@ -25,6 +26,7 @@ export default {
   props: {},
   mixins: [discoveryMixin],
   components: {
+    metaResource,
     UploadExcel,
     ImportDialog,
     ChangeMetaDialog,

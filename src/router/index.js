@@ -1,6 +1,7 @@
 import Vue from 'vue'
 import Router from 'vue-router'
 import { getToken } from '@/utils/auth'
+import { toLoginPage } from "@/utils/index";
 
 Vue.use(Router)
 
@@ -75,11 +76,11 @@ router.beforeEach((to, from, next) => {
     next()
   } else {
     if(to.path === '/login') {
+      // login 入口
       next()
     } else {
-      next({
-        path: '/login'
-      })
+      // login 入口
+      toLoginPage();
     }
   }
 })

@@ -119,7 +119,7 @@
           >
             <hite-col :span="24">
               <hite-form-item label="执行结果" key="result">
-                <screen :messages="messages"></screen>
+                <screen :messages="messages" :showTable="showTable"></screen>
               </hite-form-item>
             </hite-col>
           </hite-row>
@@ -202,6 +202,7 @@ export default {
       result: false,
       started: false,
       messages: [],
+      showTable: false,
     };
   },
   computed: {
@@ -309,6 +310,7 @@ export default {
       this.handleCredentialSelect(credential);
     },
     executeJDBC() {
+      this.showTable = false;
       this.validate()
         .then(() => {
           const { samplingId } = this.config.params;
@@ -330,7 +332,8 @@ export default {
       this.toolExecutor.send(this.config.params);
     },
     onMsg(msg) {
-      if(msg.includes('columnList') && msg.includes('dataList')) {
+      if (msg.includes("columnList") && msg.includes("dataList")) {
+        this.showTable = true;
         msg = JSON.parse(msg);
       }
       this.addMessage(msg);
