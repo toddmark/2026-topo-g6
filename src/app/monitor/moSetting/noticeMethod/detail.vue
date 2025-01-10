@@ -173,7 +173,7 @@
                                   ></hite-input>
                                 </hite-form-item>
                               </el-col>
-                              <el-col :span="12" v-if="optValue === 'desk'">
+                              <el-col :span="24" v-if="optValue === 'desk'">
                                 <hite-form-item
                                   label="声音"
                                   class="notice-method-form-item"
@@ -201,15 +201,41 @@
                                   </div>
                                 </hite-form-item>
                               </el-col>
-                              <el-col :span="12" v-if="optValue === 'desk' && form.body[optValue].voiceEnable">
-                                <hite-form-item label="选择音频" prop="alarmAudio">
-                                  <hite-select
-                                    v-model="form.body[optValue].alarmAudio"
-                                    :options="audioOptions"
-                                    :placeholder="ifDetailMode? '': '请选择'"
-                                  ></hite-select>
-                                </hite-form-item>
-                              </el-col>
+                              <template
+                                v-if="
+                                  optValue === 'desk' &&
+                                  form.body[optValue].voiceEnable
+                                "
+                              >
+                                <el-col :span="12">
+                                  <hite-form-item
+                                    label="音频类型"
+                                    prop="audioType"
+                                    label-width="80px"
+                                  >
+                                    <hite-radio-group
+                                      v-model="form.body[optValue].audioType"
+                                      :options="audioTypes"
+                                      @change="(val) => handleAudioTypeChange({ val, optValue })"
+                                    >
+                                    </hite-radio-group>
+                                  </hite-form-item>
+                                </el-col>
+                                <el-col :span="12" v-if="form.body[optValue].audioType === CHOOSING_AUDIO">
+                                  <hite-form-item
+                                    label="选择音频"
+                                    prop="alarmAudio"
+                                  >
+                                    <hite-select
+                                      v-model="form.body[optValue].alarmAudio"
+                                      :options="audioOptions"
+                                      :placeholder="
+                                        ifDetailMode ? '' : '请选择'
+                                      "
+                                    ></hite-select>
+                                  </hite-form-item>
+                                </el-col>
+                              </template>
                               <el-col :span="24" v-if="optValue === 'desk'">
                                 <hite-form-item
                                   label="告警提示"

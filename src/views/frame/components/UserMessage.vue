@@ -126,13 +126,15 @@
 </template>
 
 <script>
+import { mapState, mapActions } from "vuex";
 import userService from "@/api/userService";
 import * as userMessage from "@/api/requestWrapper/user/messageWrapper";
 import alarmService from "@/api/monitor/alarmService.js";
 import reportItemsService from "@/api/report/reportItems/reportItemsService.js";
 import configUpdateLogService from "@/api/operation/configUpdateLogService";
-import { getObject, getArray, tryParse } from "@/utils/index";
+import { getObject, getArray, tryParse, getUtterance, supportSpeechSynthesis } from "@/utils/index";
 import { hasClassInAncestors } from "@/utils/dom";
+import { CHOOSING_AUDIO, SPEECH_AUDIO } from "@/app/monitor/moSetting/noticeMethod/utils/constant";
 
 const ALARM_TYPE = "1";
 const REPORT_TYPE = "2";
@@ -164,6 +166,9 @@ export default {
     };
   },
   computed: {
+    ...mapState({
+      alarmAudioSwitch: (state) => state.app.alarmAudioSwitch,
+    }),
     count() {
       return this.$store.state.user.messageCount;
     },
@@ -184,6 +189,10 @@ export default {
     window.removeEventListener("click", this.windowClickHandler);
   },
   methods: {
+    ...mapActions({
+      openAlarmAudioSwitch: "app/openAlarmAudioSwitch",
+      closeAlarmAudioSwitch: "app/closeAlarmAudioSwitch",
+    }),
     setItemEventHandler(e) {
       if (e.key === "theme") {
         this.theme = e.newValue;
@@ -246,23 +255,48 @@ export default {
           console.log(err);
         });
     },
+    speakText({ text }) {
+      let utterance = getUtterance({ text });
+      let self = this;
+
+      utterance.addEventListener("start", function startHandler () {
+        self.openAlarmAudioSwitch();
+        utterance.removeEventListener("start", startHandler)
+      });
+
+      utterance.addEventListener("end", function endHandler () {
+        utterance.removeEventListener("end", endHandler);
+        utterance = null;
+        // 判断当前是否没有语音播放
+        if (!window.speechSynthesis.speaking) {
+          self.closeAlarmAudioSwitch();
+        }
+      });
+
+      window.speechSynthesis.speak(utterance); // speechSynthesis自带队列
+    },
     loadTotal(data) {
       if (data) {
         const obj = getObject(data);
         const msgList = getArray(obj[this.topic]);
         const voiceConfig = tryParse(msgList[0], {}, false);
-        const { voiceEnable, noticeType, alarmAudio } = voiceConfig;
+        const { voiceEnable, noticeType, alarmAudio, audioType, alarmLabel } =
+          voiceConfig;
 
         // 播放告警声音
-        if ( voiceEnable) {
+        if (voiceEnable) {
           try {
-            if(alarmAudio != null && alarmAudio !== '') {
-              this.$refs.codeAudio.src = '/static/media/alarm/' + alarmAudio
-              this.$nextTick(() => {
-                this.$refs.codeAudio.play();
-              })
-            } else if (noticeType === "alarm") {
-              this.$refs.alarmAudio.play();
+            if (noticeType === "alarm") {
+              if (audioType === CHOOSING_AUDIO && alarmAudio != null && alarmAudio !== '') {
+                this.$refs.codeAudio.src = '/static/media/alarm/' + alarmAudio
+                this.$nextTick(() => {
+                  this.$refs.codeAudio.play();
+                })
+              } else if (audioType === SPEECH_AUDIO && supportSpeechSynthesis) {
+                this.speakText({ text: alarmLabel });
+              } else {
+                this.$refs.alarmAudio.play();
+              }
             } else {
               this.$refs.reportAudio.play();
             }
@@ -420,13 +454,22 @@ export default {
         }
       },
     },
+    alarmAudioSwitch: {
+      handler(val) {
+        // 关闭告警声音
+        if (!val) {
+          // 停止播放语音
+          window.speechSynthesis.cancel();
+        }
+      },
+    },
   },
 };
 </script>
 
 <style lang="scss">
 .user-message-container {
-  margin-right: 30px;
+  margin-right: 26px;
   .userbar-badge {
     .el-badge__content.is-dot {
       width: 10px;
