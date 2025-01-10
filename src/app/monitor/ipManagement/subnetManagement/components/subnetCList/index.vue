@@ -190,12 +190,6 @@
       padding: 0 8px;
     }
 
-    .filter-group {
-      .el-row {
-        margin-top: 0 !important;
-      }
-    }
-
     .table-content {
       border-bottom: none;
     }
@@ -204,10 +198,6 @@
       .input-with-select {
         width: 200px
       }
-    }
-
-    .manual-scanning-btn {
-      margin-left: 4px;
     }
 
     .scan-progress {

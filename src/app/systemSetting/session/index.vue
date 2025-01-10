@@ -125,10 +125,3 @@
 
 <script src="./index.js">
 </script>
-
-<style lang="scss" scoped>
-.btn-group-form {
-  display: inline-block;
-  vertical-align: middle;
-}
-</style>
