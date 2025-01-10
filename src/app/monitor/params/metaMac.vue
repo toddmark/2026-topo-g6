@@ -38,6 +38,7 @@ export default {
       if(value === null || value === '') {
         callback(new Error('请输入mac'));
       } else {
+        // 注意此处的mac是mac前半部分，所以正则和正常的长度不一样
         var numReg = /^([0-9A-Fa-f]{2}[:-]){2}([0-9A-Fa-f]{2})$/
         var numRe = new RegExp(numReg)
         if (!numRe.test(value)) {

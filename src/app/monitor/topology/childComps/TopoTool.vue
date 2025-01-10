@@ -759,15 +759,18 @@
       <el-autocomplete
         ref="searchInput"
         class="tools-search"
-        popper-class="topo-search-suggestion"
+        :popper-class="'topo-search-suggestion ' + (searchOnlyIpOrMacBtn? 'only-ip-mac': '')"
+        value-key="label"
         v-model="searchLabel"
         :fetch-suggestions="querySearch"
         placeholder="请输入内容"
         @select="handleSelect"
         @keydown.native="onEnterInput"
+        @input="checkIfIpOrMac"
       >
         <template slot-scope="{ item }">
-          <span :title="`${item.label}`" :class="getOptionClass(item.value)">{{
+          <span v-if="item.catogory === 'hidden'" style="display: none;"></span>
+          <span :title="`${item.label}`" :class="getOptionClass(item.value)" v-else>{{
             item.label
           }}</span>
         </template>
@@ -777,11 +780,11 @@
               <hite-button icon="el-icon-search"></hite-button>
             </el-tooltip>
           </div>
-          <div class="button-item" @click="clickToolItem('ip-location')">
+          <!-- <div class="button-item" @click="clickToolItem('ip-location')">
             <el-tooltip content="IP定位" placement="bottom">
               <hite-button icon="&#xe6b3;"></hite-button>
             </el-tooltip>
-          </div>
+          </div> -->
         </div>
       </el-autocomplete>
 
@@ -791,6 +794,21 @@
         v-if="discovery.visible"
         @done="closeDiscovery"
       ></DiscoveryDialog>
+      <hite-dialog :title="searchLabelIsIp? 'IP定位': searchLabelIsMac? 'MAC定位': ''" :visible.sync="topoListLocationVisible" width="505px" @close="closeTopoListLocationDialog">
+        <div class="dialog-wrapper">
+          <div class="dialog-table">
+            <div class="tips-wrapper">
+              <i class="iconfont tips-icon">&#xe681;</i><span class="tips-desc">搜索的IP上联设备存在于多个拓扑图中，请选择要跳转的拓扑图。</span>
+            </div>
+            <hite-static-table ref="topoListLocationTable" v-model="topoListLocationPage" :config="topoListLocationTableConfig">
+            </hite-static-table>
+          </div>
+        </div>
+        <div slot="footer" class="dialog-footer">
+          <hite-button type="default" @click="closeTopoListLocationDialog">取消</hite-button>
+          <hite-button @click="goTopo">确定</hite-button>
+        </div>
+      </hite-dialog>
     </div>
   </div>
 </template>
@@ -798,6 +816,7 @@
 <script lang="ts">
 import DiscoveryDialog from "@/app/discovery/quick/dialog.vue";
 import metaResource from "@/app/components/meta/resource/index.vue";
+import utils from "@/utils/utils.js"
 
 import {
   alignOptions,
@@ -806,6 +825,7 @@ import {
   linkLabelOptions,
 } from "../constant.js";
 import { executeAnimation, isWholeNetTopo } from "../g6Assets/utils.js";
+import { getByIpOrMac } from "@/api/topology";
 
 const SPECIAL = "~special~";
 export default {
@@ -817,6 +837,7 @@ export default {
     alarmLevel: {},
     loadTopo: false,
     isSubnet: false,
+    getLeftTree: Function,
   },
   data() {
     const alarmOptions = this.__getTopoAlarmLevel();
@@ -877,6 +898,18 @@ export default {
       showAlarmSliderTip: true,
       helpVisible: false,
       disabledDagreLayout: false,
+      searchLabelIsIp: false,
+      searchLabelIsMac: false,
+      searchOnlyIpOrMacBtn: false,
+      topoListLocationVisible: false,
+      topoListLocationTableConfig: {
+        selectMode: "single",
+        columns:[
+          { name: "label", label: "拓扑图名称", width:120, sortable:false},
+        ],
+      },
+      topoListLocationPage: [],
+      locationData: null,
     };
   },
 
@@ -970,11 +1003,23 @@ export default {
       // // 调用 callback 返回建议列表的数据
       const groupResult = this.searchResult.map((item) => item.options);
       let result = groupResult.flat();
-      result = result.filter((item) => item.label.includes(this.searchLabel));
-      cb(result);
-      this.$nextTick().then(() => {
-        result && result.length > 0 && this.renderGroupTitle(result);
-      });
+      if(this.searchLabel != null && this.searchLabel !== '') {
+        result = result.filter((item) => item.label.includes(this.searchLabel));
+      }
+      // 回调参数的数组为空，Autocomplete的下拉框就不展示了。为了显示ip定位按钮，得填充一项，渲染时隐藏就行了
+      if((!result || result.length === 0) && (this.searchLabelIsIp || this.searchLabelIsMac)) {
+        result.push({
+          catogory: 'hidden'
+        })
+        cb(result);
+        this.searchOnlyIpOrMacBtn = true
+      } else {
+        cb(result);
+        this.$nextTick().then(() => {
+          result && result.length > 0 && this.renderGroupTitle(result);
+        });
+        this.searchOnlyIpOrMacBtn = false
+      }
     },
 
     renderGroupTitle(result) {
@@ -1416,6 +1461,244 @@ export default {
         this.disabledDagreLayout = false;
       }
     },
+    checkIfIpOrMac(val) {
+      if(utils.isIpAddress(val)) {
+        this.searchLabelIsIp = true
+        this.searchLabelIsMac = false
+      } else if(utils.isMac(val)) {
+        this.searchLabelIsIp = false
+        this.searchLabelIsMac = true
+      } else {
+        this.searchLabelIsIp = false
+        this.searchLabelIsMac = false
+      }
+      if(this.searchLabelIsIp || this.searchLabelIsMac) {
+        const topoSuggestionDom = document.getElementsByClassName(
+          "topo-search-suggestion "
+        )[0];
+        if(topoSuggestionDom) {
+          const locationDiv = topoSuggestionDom.querySelector('.location-div')
+          if(locationDiv) {
+            const locationSpan = locationDiv.querySelector('.location-span')
+            if(locationSpan) {
+              locationSpan.innerHTML = this.searchLabelIsIp? 'IP定位': 'MAC定位'
+            } else {
+              const span = document.createElement('span')
+              span.classList.add('location-span')
+              span.innerHTML = this.searchLabelIsIp? 'IP定位': 'MAC定位'
+              span.onclick = this.startLocationNode
+              locationDiv.appendChild(span)
+            }
+          } else {
+            const div = document.createElement('div')
+            div.classList.add('location-div')
+            const span = document.createElement('span')
+            span.classList.add('location-span')
+            span.innerHTML = this.searchLabelIsIp? 'IP定位': 'MAC定位'
+            span.onclick = this.startLocationNode
+            div.appendChild(span)
+            topoSuggestionDom.appendChild(div)
+          }
+
+        }
+      } else {
+        const topoSuggestionDom = document.getElementsByClassName(
+          "topo-search-suggestion "
+        )[0];
+        const locationDiv = topoSuggestionDom.querySelector('.location-div')
+        if(locationDiv) {
+          const locationSpan = locationDiv.querySelector('.location-span')
+          if(locationSpan) {
+            locationSpan.onclick = null
+          }
+          topoSuggestionDom.removeChild(locationDiv)
+        }
+      }
+    },
+    startLocationNode() {
+      const type = this.searchLabelIsIp? 'ip': 'mac'
+      getByIpOrMac(type, this.searchLabel).then(res => {
+        if(res.status == 200) {
+          let ips = []
+          let mac = ''
+          this.locationData = res.data
+          const isTerminal = this.locationData.terminal
+          if(isTerminal) {
+            if(this.locationData.terminalLocationModel) {
+              this.topoListLocationPage = this.locationData.terminalLocationModel.topologyList
+              ips = this.locationData.terminalLocationModel.ips
+              mac = this.locationData.terminalLocationModel.mac
+            } else {
+              this.topoListLocationPage = []
+            }
+          } else {
+            if(this.locationData.topologyLocationModel) {
+              this.topoListLocationPage = this.locationData.topologyLocationModel.topologyList
+              ips = this.locationData.topologyLocationModel.ips
+              mac = this.locationData.topologyLocationModel.mac
+            } else {
+              this.topoListLocationPage = []
+            }
+          }
+          if((ips && ips.length > 0) || (mac != null && mac !== '')) {
+            let item = this.graph.find("node", (node) => {
+              return type === 'ip'? ips.includes(node.get("model").ip): mac === node.get("model").mac;
+            });
+            if(item) {
+              this.handleSelect({
+                value: this.specialId(type === 'ip'? nodeLabelOptions[2].value.substring(0, 4): nodeLabelOptions[3].value.substring(0, 4), item.get("model").id),
+                label: type === 'ip'? item.get("model").ip: item.get("model").mac
+              })
+              this.$refs.searchInput.suggestions = []
+            } else if(this.topoListLocationPage && this.topoListLocationPage.length > 0) {
+              this.$refs.searchInput.suggestions = []
+              this.openTopoListLocationDialog()
+            } else {
+              this.$message.error("没有找到");
+            }
+          } else {
+            this.$message.error("没有找到");
+          }
+        } else {
+          this.$errorTip(res.message)
+        }
+      })
+    },
+    // 进入拓扑图时，如果searchLabel不为空，则进行定位
+    locationNodeByInitSearchLabel() {
+      if(this.searchLabel == null || this.searchLabel === '') {
+        return
+      }
+      // 终端定位（不在拓扑中）
+      if(this.locationData && this.locationData.terminal && this.locationData.terminalLocationModel) {
+        const linkResourceIds = this.locationData.terminalLocationModel.linkId.split(';')
+        let linkIndex = -1
+        const linkNode = this.graph.find('node', (node) => {
+          const idx = linkResourceIds.findIndex(linkResourceId => node.get('model').resourceId === parseInt(linkResourceId))
+          if(idx >= 0) {
+            linkIndex = idx
+            return true
+          }
+          return false
+        });
+        const linkPort = linkIndex >= 0? this.locationData.terminalLocationModel.linkPort.split(';')[linkIndex]: null
+        const linkResourceId = linkIndex >= 0? linkResourceIds[linkIndex]: null
+        this.addTerminateNode(linkNode, linkPort, linkResourceId)
+        this.addTerminateEdge(linkNode, linkPort, linkResourceId)
+      } else {
+        this.$nextTick(() => {
+          this.clickToolItem("search");
+        })
+      }
+    },
+    addTerminateNode(linkNode, linkPort, linkResourceId) {
+      let newNodeX = 0
+      let newNodeY = 0
+      if(linkNode) {
+        newNodeX = linkNode.getModel().x + 100
+        newNodeY = linkNode.getModel().y
+      } else {
+        const rightTop = { x: [], y: [] };
+        this.graph.getNodes().forEach((item) => {
+          const model = item.getModel();
+          rightTop.x.push(model.x);
+          rightTop.y.push(model.y);
+        });
+        newNodeX = Math.max(...rightTop.x);
+        newNodeY = Math.min(...rightTop.y);
+      }
+      const addModel = {
+        id: 'term_node_id',
+        label: this.searchLabel,
+        img: '/static/images/topo/resource_node.png',
+        type: "topo-node-terminal",
+        config: { 
+          linkNode: linkNode? linkNode.getModel(): null,
+          fontSize: this.topoConfig.nodeFontSize,
+          linkResourceId: linkResourceId,
+          linkPort: linkPort
+        },
+        width: this.topoConfig.nodeSize,
+        height: this.topoConfig.nodeSize,
+        x: newNodeX,
+        y: newNodeY,
+      };
+      if (this.topoConfig.labelColor) {
+        addModel.style = {
+          text: {
+            color: this.topoConfig.labelColor
+          }
+        }
+      }
+      this.graph.addItem("node", addModel);
+      let newNode = null
+      this.$nextTick(() => {
+        this.graph.getNodes().forEach(item => {
+          const model = item.getModel()
+          if(model.resourceId === parseInt(linkResourceId) || model.id === addModel.id) {
+            item.setState("selected", true);
+            if(model.id === addModel.id) {
+              newNode = item
+            }
+          } else {
+            item.setState("selected", false);
+          }
+        });
+        const node = linkNode || newNode
+        node && executeAnimation(linkNode, this.graph);
+      })
+      
+    },
+    addTerminateEdge(linkNode, linkPort, linkResourceId) {
+      let edge = {
+        id: 'term_edge_id',
+        config: { 
+          linkNode: linkNode? linkNode.getModel(): null,
+          linkPort: linkPort,
+          linkResourceId: linkResourceId,
+          linkLabelType: this.topoConfig.linkLabelType,
+          fontSize: this.topoConfig.nodeFontSize,
+        },
+        type: "topo-edge-terminal",
+        source: linkNode.get('model').id,
+        target: "term_node_id",
+        style: {
+          text: {
+            color: this.topoConfig.lineTextColor
+          }
+        },
+        labelCfg: {
+          style: {
+            fill: this.topoConfig.labelColor,
+          },
+        },
+      };
+      this.graph.addItem("edge", edge);
+    },
+    openTopoListLocationDialog() {
+      this.topoListLocationVisible = true 
+    },
+    closeTopoListLocationDialog() {
+      this.topoListLocationVisible = false
+    },
+    goTopo() {
+      let selection = this.$refs.topoListLocationTable.getSelection();
+      if(selection.id == null || selection.id === '') {
+        this.$message({
+          message: '请选择拓扑图',
+          type: 'warning'
+        });
+        return
+      }
+      const leftTree = this.getLeftTree()
+      leftTree.nodeClick({
+        id: selection.id,
+        isLeaf: true,
+        searchLabel: this.searchLabel,
+        locationData: this.locationData
+      })
+      this.closeTopoListLocationDialog()
+    }
   },
 };
 </script>
@@ -1681,6 +1964,18 @@ export default {
       content: "MAC地址";
     }
   }
+  .location-div {
+    height: 33px;
+    padding: 0 20px;
+    border-top: 1px solid #e0e3ea;
+    line-height: 32px;
+    .location-span {
+      font-size: 14px;
+      line-height: 32px;
+      color: #18AFFF;
+      cursor: pointer;
+    }
+  }
   &.el-autocomplete-suggestion {
     border: 1px solid var(--topo-search-suggestion-border);
     background: var(--topo-search-suggestion-bg);
@@ -1689,6 +1984,14 @@ export default {
       &:hover {
         background-color: var(--topo-search-hover-bg);
       }
+    }
+  }
+  &.only-ip-mac {
+    .el-scrollbar {
+      display: none;
+    }
+    .location-div {
+      border-top: 0 none;
     }
   }
 }
@@ -1851,6 +2154,25 @@ export default {
         vertical-align: 2px;
       }
     }
+  }
+}
+.tips-wrapper {
+  height: 32px;
+  background: rgba(20,137,244,0.1);
+  border-radius: 4px 4px 4px 4px;
+  padding: 0 16px;
+  margin-bottom: 7px;
+  .tips-icon {
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 32px;
+    color: #39ADFF;
+  }
+  .tips-desc {
+    color: #262626;
+    margin-left: 4px;
+    font-size: 14px;
+    line-height: 32px;
   }
 }
 </style>

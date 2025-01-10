@@ -15,6 +15,7 @@
       :alarmLevel="alarmLevel"
       :loadTopo="loadTopo"
       :isSubnet="isSubnet"
+      :getLeftTree="getLeftTree"
     />
     <!-- !注意，此DOM层级禁止改动，会影响查看态，编辑态。网格，背景色，背景图等功能正常显示 -->
     <vue-ruler-tool
@@ -270,6 +271,7 @@ import OnvifVue from "@/app/components/protocols/onvif/index.vue";
 import ResizeObserverUtil from "@/utils/resizeObserverUtil.js";
 import registryTopoNode from "../g6Assets/topoNode";
 import registryTopoNodeCard from "../g6Assets/topoNodeCard";
+import registryTopoNodeTerminal from "../g6Assets/topoNodeTerminal";
 import registryTopoCombo from "../g6Assets/topoCombo";
 import registryTopoEdge from "../g6Assets/topoEdge";
 // import tooltip from "../g6Assets/tooltip";
@@ -574,6 +576,7 @@ export default {
     // !注销带来其他问题，引起其他正在运行的拓扑节点渲染异常(历史偶发，问题可能不存在)
     registryTopoNode({}, true);
     registryTopoNodeCard({}, true);
+    registryTopoNodeTerminal({}, true);
     registryTopoCombo({}, true);
     registryTopoEdge({}, true);
 
@@ -603,9 +606,9 @@ export default {
       try {
         const node = JSON.parse(window.localStorage.getItem("currentTopoNode"));
         if (this.topologyId) {
-          this.changeCurrentTopo(this.topologyId);
+          this.changeCurrentTopo({id: this.topologyId});
         } else if (node && node.isLeaf) {
-          this.changeCurrentTopo(node.id);
+          this.changeCurrentTopo({id: node.id});
         }
       } catch (error) {
         console.error("error", error);
@@ -1120,7 +1123,7 @@ export default {
     lldpViewClose() {
       this.lldpViewVisible = false;
     },
-    changeCurrentTopo(id, isSubnet) {
+    changeCurrentTopo({id, isSubnet, searchLabel, locationData}) {
       this.loadTopo = true;
       this.currentTopoId = id;
       // if (this.graph) {
@@ -1134,7 +1137,15 @@ export default {
       this.$refs["rightAttrBox"].drawer = false;
       this.deletedNodes = [];
       if (id) {
-        this.getTopologyData(id, () => {});
+        this.getTopologyData(id, () => {}).then(() => {
+          this.$nextTick(() => {
+            this.$refs["topoTool"].searchLabel = searchLabel;
+            this.$refs["topoTool"].locationData = locationData;
+            if(searchLabel != null && searchLabel !== '') {
+              this.$refs["topoTool"].locationNodeByInitSearchLabel()
+            }
+          })
+        });
       }
     },
 
