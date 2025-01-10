@@ -245,7 +245,10 @@ export default {
       if (value < 0 || isNaN(value)) {
         value = 0;
       }
-      return value+"秒";
+      if (value === 0) {
+        value = 1;
+      }
+      return value + "秒";
     },
   },
 };
