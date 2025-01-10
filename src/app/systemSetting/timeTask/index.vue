@@ -293,10 +293,16 @@ export default {
     },
 
     delTimeTask({ id }) {
-      timeTaskService.delTaskPlan([id]).then((res) => {
-        if (res.status === 200) {
-          this.$success(res.message);
-        }
+      this.$hiteConfirm("确认删除吗?", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      }).then(() => {
+        timeTaskService.delTaskPlan([id]).then((res) => {
+          if (res.status === 200) {
+            this.$success(res.message);
+          }
+        });
       });
     },
 
