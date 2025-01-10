@@ -794,27 +794,19 @@
         v-if="discovery.visible"
         @done="closeDiscovery"
       ></DiscoveryDialog>
-      <hite-dialog :title="searchLabelIsIp? 'IP定位': searchLabelIsMac? 'MAC定位': ''" :visible.sync="topoListLocationVisible" width="505px" @close="closeTopoListLocationDialog">
-        <div class="dialog-wrapper">
-          <div class="dialog-table">
-            <div class="tips-wrapper">
-              <i class="iconfont tips-icon">&#xe681;</i><span class="tips-desc">搜索的IP上联设备存在于多个拓扑图中，请选择要跳转的拓扑图。</span>
-            </div>
-            <hite-static-table ref="topoListLocationTable" v-model="topoListLocationPage" :config="topoListLocationTableConfig">
-            </hite-static-table>
-          </div>
-        </div>
-        <div slot="footer" class="dialog-footer">
-          <hite-button type="default" @click="closeTopoListLocationDialog">取消</hite-button>
-          <hite-button @click="goTopo">确定</hite-button>
-        </div>
-      </hite-dialog>
+      <TopoListLocation 
+        :title="searchLabelIsIp? 'IP定位': searchLabelIsMac? 'MAC定位': ''" 
+        :searchLabel="searchLabel" 
+        :locationData="locationData" 
+        :getLeftTree="getLeftTree" 
+        ref="topoListLocation"/>
     </div>
   </div>
 </template>
 
 <script lang="ts">
 import DiscoveryDialog from "@/app/discovery/quick/dialog.vue";
+import TopoListLocation from "@/app/monitor/topology/childComps/TopoListLocation.vue";
 import metaResource from "@/app/components/meta/resource/index.vue";
 import utils from "@/utils/utils.js"
 
@@ -901,13 +893,6 @@ export default {
       searchLabelIsIp: false,
       searchLabelIsMac: false,
       searchOnlyIpOrMacBtn: false,
-      topoListLocationVisible: false,
-      topoListLocationTableConfig: {
-        selectMode: "single",
-        columns:[
-          { name: "label", label: "拓扑图名称", width:120, sortable:false},
-        ],
-      },
       topoListLocationPage: [],
       locationData: null,
     };
@@ -916,6 +901,7 @@ export default {
   components: {
     metaResource,
     DiscoveryDialog,
+    TopoListLocation
   },
 
   watch: {
@@ -1676,29 +1662,8 @@ export default {
       this.graph.addItem("edge", edge);
     },
     openTopoListLocationDialog() {
-      this.topoListLocationVisible = true 
+      this.$refs.topoListLocation.openTopoListLocationDialog(this.topoListLocationPage)
     },
-    closeTopoListLocationDialog() {
-      this.topoListLocationVisible = false
-    },
-    goTopo() {
-      let selection = this.$refs.topoListLocationTable.getSelection();
-      if(selection.id == null || selection.id === '') {
-        this.$message({
-          message: '请选择拓扑图',
-          type: 'warning'
-        });
-        return
-      }
-      const leftTree = this.getLeftTree()
-      leftTree.nodeClick({
-        id: selection.id,
-        isLeaf: true,
-        searchLabel: this.searchLabel,
-        locationData: this.locationData
-      })
-      this.closeTopoListLocationDialog()
-    }
   },
 };
 </script>
@@ -2154,25 +2119,6 @@ export default {
         vertical-align: 2px;
       }
     }
-  }
-}
-.tips-wrapper {
-  height: 32px;
-  background: rgba(20,137,244,0.1);
-  border-radius: 4px 4px 4px 4px;
-  padding: 0 16px;
-  margin-bottom: 7px;
-  .tips-icon {
-    font-weight: 400;
-    font-size: 14px;
-    line-height: 32px;
-    color: #39ADFF;
-  }
-  .tips-desc {
-    color: #262626;
-    margin-left: 4px;
-    font-size: 14px;
-    line-height: 32px;
   }
 }
 </style>
