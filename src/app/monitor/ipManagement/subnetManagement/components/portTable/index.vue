@@ -3,7 +3,6 @@
     <div class="btns-container">
       <div class="btns">
         <el-button type="text" @click="add">增加</el-button>
-        <el-button type="text" @click="batchDel">删除</el-button>
       </div>
     </div>
     <hite-main-table
@@ -13,15 +12,16 @@
       :searchBar="false"
       :immediate="false"
     >
-      <template v-slot:row="data">
-        <template v-if="data.column.name === 'port'">
-          <el-input-number
-            v-model="data.row.port"
+      <template v-slot:row="scope">
+        <template v-if="scope.column.name === 'port'">
+          <hite-input-number
+            v-model="scope.row.port"
             :min="1"
             :max="999999"
             :controls="false"
             placeholder="请输入"
             style="width: 100%"
+            @change="(value) => handlePortChange({ value, scope })"
           />
         </template>
       </template>
