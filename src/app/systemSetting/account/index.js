@@ -75,7 +75,7 @@ export default {
           {
             name: "unLock", label: "解锁", icon: "account-unlock", permission: "sso:account:edit", act: this.lockUnlockStatus, validate: (row, index, action) => {
               // 如果当前没有锁定或者过期，那么不需要展示解锁按钮，而应该展示锁定按钮
-              if (["1", "3"].includes(row.status)) {
+              if (["1"].includes(row.status)) {
                 action.hide = true;
               }
               return row.status == "2" && row.id !== this.$store.getters.userInfo.id;
@@ -253,10 +253,10 @@ export default {
       if (status == "1") return "green-column";
       else return "red-column";
     },
-    pwdExpiredCls({ status }) {
+    pwdExpiredCls({ pwdExpStatus }) {
       let cls = [];
 
-      if (status == "3") {
+      if (pwdExpStatus == "1") {
         cls.push("red-column");
       }
 
