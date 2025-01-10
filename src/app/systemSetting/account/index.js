@@ -253,10 +253,10 @@ export default {
       if (status == "1") return "green-column";
       else return "red-column";
     },
-    pwdExpiredCls({ pwdExpStatus }) {
+    pwdExpiredCls({ status }) {
       let cls = [];
 
-      if (pwdExpStatus == "1") {
+      if (status == "3") {
         cls.push("red-column");
       }
 
