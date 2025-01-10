@@ -40,7 +40,8 @@ function is(name, target, template) {
   }
   let meta = getMetaClass(target, template);
   if(meta == null){
-    throw new Error("找不到类型:" + target);
+    // throw new Error("找不到类型:" + target);
+    return false
   }else{
     return has(meta.children, name);
   }
