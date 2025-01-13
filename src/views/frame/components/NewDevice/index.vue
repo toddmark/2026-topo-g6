@@ -152,7 +152,7 @@ export default {
               icon: "&#xe65c;",
               act: this.addToLib,
               validate: (row, index) => {
-                return row.status == 0;
+                return row.status == 0 || row.status == 2;
               },
             },
             {
