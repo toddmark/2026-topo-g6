@@ -24,7 +24,11 @@
         content="保存"
         placement="bottom"
       >
-        <span @click="clickToolItem('save')" class="tools-item">
+        <span
+          @click="clickToolItem('save')"
+          class="tools-item"
+          :class="isSaving ? 'not-allow' : ''"
+        >
           <hite-svg-theme icon="#icon-baocun" />
         </span>
       </el-tooltip>
@@ -816,6 +820,7 @@ export default {
     alarmLevel: {},
     loadTopo: false,
     isSubnet: false,
+    isSaving: false,
   },
   data() {
     const alarmOptions = this.__getTopoAlarmLevel();
@@ -904,10 +909,15 @@ export default {
     },
   },
 
-  mounted() {},
+  mounted() {
+    console.log("this ", this.$attrs);
+  },
 
   methods: {
     clickToolItem(type, value) {
+      if(this.isSaving) {
+        return;
+      }
       this.activeType = this.activeType === type ? "" : type;
       this.$emit("emitToolsClick", this, ...arguments);
     },
@@ -1476,6 +1486,10 @@ export default {
           border: 1px solid var(--text-color);
           scale: 0.9;
         }
+      }
+      &.not-allow {
+        filter: grayscale(1);
+        cursor: wait;
       }
     }
 

@@ -11,6 +11,10 @@ export default {
       type: Array,
       default: () => [],
     },
+    port2Desc: {
+      type: Map,
+      default: () => new Map(),
+    },
   },
   watch: {
     value: {
@@ -58,30 +62,14 @@ export default {
 
       this.del([row.id]);
     },
-    async batchDel() {
-      const selection = this.$refs.portTable.getSelection();
-
-      if (selection.length === 0) {
-        this.$message({
-          message: "请至少选择一条数据，再批量删除",
-          type: "warning",
-        });
-        return;
-      }
-
-      if (selection.length === this.tableData.length) {
-        this.$message({
-          message: "至少保留一条端口数据",
-          type: "warning",
-        });
-        return;
-      }
-
-      this.del(selection.map((item) => item.id));
-    },
     add() {
       const newItem = getNewItem();
       this.tableData = [newItem, ...this.tableData];
+    },
+    handlePortChange(args = {}) {
+      const { value, scope } = args;
+      const desc = this.port2Desc.get(value);
+      scope.row.desc = desc || "";
     },
   },
 };

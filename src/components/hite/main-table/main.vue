@@ -12,21 +12,17 @@
           </el-form-item>
         </el-form>
         <!-- add form-item because of NMS2-2748 -->
-        <el-form v-if="search.mode == 'keywords'" class="btn-group-form" @submit.native.prevent>
+        <el-form v-if="search.mode == 'keywords'" class="btn-group-form btn-group-form__keywords" @submit.native.prevent>
           <el-form-item label="" style="margin-bottom: 0;" key="search.mode.keywords">
-            <div style="display: inline-block;margin-left: 4px;">
-              <el-input placeholder="关键字查询" v-model="search.keywords" class="input-with-select search-input" @keyup.enter.native="onKeywordSearch">
-                <div class="search-suffix" slot="suffix" @click="onKeywordSearch">
-                  <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
-                </div>
-              </el-input>
-            </div>
+            <el-input placeholder="关键字查询" v-model="search.keywords" class="input-with-select search-input" @keyup.enter.native="onKeywordSearch">
+              <div class="search-suffix" slot="suffix" @click="onKeywordSearch">
+                <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
+              </div>
+            </el-input>
           </el-form-item>
         </el-form>
         <div class="split-line" v-if="$slots.headers && ifShowSplitLine"></div>
-        <div class="header-wrapper clearfix">
-          <slot name="headers"></slot>
-        </div>
+        <slot name="headers"></slot>
       </div>
       <!-- add form-item because of NMS2-2748 -->
       <el-form v-if="search.mode == 'advanced'" @submit.native.prevent>
@@ -214,10 +210,3 @@
 </template>
 
 <script src="./main.js"></script>
-
-<style lang="scss" scoped>
-.btn-group-form {
-  display: inline-block;
-  vertical-align: middle;
-}
-</style>

@@ -72,10 +72,11 @@ export default {
     },
   },
   data() {
+    console.log("this", this.searchBar);
     return {
       page: [],
       tableConfig: {
-        selectMode: "multi",
+        selectMode: this.searchBar ? "multi" : false,
         refresh: {
           topics: "task_record",
         },
@@ -220,20 +221,26 @@ export default {
         ids = [ids.id];
       }
 
-      timeTaskService.delTaskRecord(ids).then((res) => {
-        if (res.status === 200) {
-          // this.$message({
-          //   message: '删除成功',
-          //   type: 'success'
-          // });
-          this.$deleteInfo(res.data);
-        } else {
-          // this.$message({
-          //   message: '删除失败:'+res.message,
-          //   type: 'error'
-          // });
-          this.$errorTip("删除失败:" + res.message);
-        }
+      this.$hiteConfirm("确认删除吗?", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      }).then(() => {
+        timeTaskService.delTaskRecord(ids).then((res) => {
+          if (res.status === 200) {
+            // this.$message({
+            //   message: '删除成功',
+            //   type: 'success'
+            // });
+            this.$deleteInfo(res.data);
+          } else {
+            // this.$message({
+            //   message: '删除失败:'+res.message,
+            //   type: 'error'
+            // });
+            this.$errorTip("删除失败:" + res.message);
+          }
+        });
       });
     },
 

@@ -15,6 +15,7 @@
       :alarmLevel="alarmLevel"
       :loadTopo="loadTopo"
       :isSubnet="isSubnet"
+      :isSaving="isSaving"
     />
     <!-- !注意，此DOM层级禁止改动，会影响查看态，编辑态。网格，背景色，背景图等功能正常显示 -->
     <vue-ruler-tool
@@ -630,7 +631,7 @@ export default {
           const initConfig = {};
           if (data.config === null) {
             initConfig.topoAlarm = this.$$hiteConfig.topo.config.topoAlarm.show;
-  
+
             if (this.$$hiteConfig.topo.config.topoAlarm.allAlarm) {
               initConfig.alarmConf = [
                 {
@@ -653,7 +654,7 @@ export default {
             data.config,
             { topoLabel: data.label }
           );
-    
+
           if (!data.config) {
             // 初始化颜色
             this.config.labelColor =
@@ -663,7 +664,7 @@ export default {
           if (data.syncIp) {
             this.config.syncIp = data.syncIp.split(",") || [];
           }
-    
+
           const { syncAll, syncElement, syncLine, syncRule, name } = data;
           this.config.name = name;
           if (
@@ -676,7 +677,7 @@ export default {
             // none port
             this.config.linkLabelType = [];
           }
-    
+
           if (isWholeNetTopo(this.config.name)) {
             if (
               !this.config.syncResourceClass ||
@@ -691,15 +692,15 @@ export default {
             }
           }
           this.lastSaveConfig = JSON.parse(JSON.stringify(this.config));
-    
+
           this.graphTitle = data.label + this.graphTitle;
-    
+
           // 通过resourceId 查找对应的名称
           const nodesResourceIds =
             data.elements.filter((item) => item.resourceId) || [];
           const linksResourceIds =
             data.lines.filter((item) => item.resourceId) || [];
-    
+
           resourceService
             .topoPeek([...nodesResourceIds, ...linksResourceIds])
             .then((res) => {
@@ -708,24 +709,24 @@ export default {
                 if (!currentObj) {
                   return;
                 }
-    
+
                 if (!currentObj.config) {
                   currentObj.config = {};
                 }
-    
+
                 // !要复写原 currentObj.config,不要产生新的
                 currentObj.config.resourceInfo = {
                   ...item,
                 };
-    
+
                 if (item.workingState) {
                   currentObj.workingState = item.workingState;
                 }
-    
+
                 if (item.stpStatus) {
                   currentObj.stpStatus = item.stpStatus;
                 }
-    
+
                 // 如果是默认图片(非用户自定义)，则需要查询上级的图片资源是否更新
                 if (!currentObj.config.hasImged) {
                   if (item.icon) {
@@ -733,12 +734,12 @@ export default {
                   }
                 }
               }
-    
+
               let list = res.data;
               list = this.__washResourceIcon(list);
-    
+
               const existedResourceIds = [];
-    
+
               list.forEach((item) => {
                 if (item.metaClass === "PhysicalLink") {
                   rewriteObjectForLabelType(data.lines, item);
@@ -747,7 +748,7 @@ export default {
                   existedResourceIds.push(item.id);
                 }
               });
-    
+
               // handele delete resource
               data.elements.forEach((element) => {
                 let deleted = false;
@@ -772,7 +773,7 @@ export default {
                 mode: this.mode,
               });
               this.topoData.combos = combosToG6(data.elements, this.config);
-    
+
               // 超过 300 的节点，强制渲染为无边框模式，因为有边框的界面会非常混乱
               if (data.elements.length > 300) {
                 data.elements = data.elements.map((item) => ({
@@ -783,7 +784,7 @@ export default {
               this.topoData.nodes = nodesToG6(data.elements, {
                 theme: this.$$theme,
               });
-    
+
               if (this.$refs["topoTool"]) {
                 this.$refs["topoTool"].showNodeStyle = data.elements.length < 300;
               }
@@ -1566,7 +1567,7 @@ export default {
     },
 
     socketGraphChange(val) {
-      // console.log("🚀 ~ socketGraphChange ~ val:", val);
+      // 网络风暴
       if (val.storm_topology_change) {
         if (this.updateHullLock) {
           return;
@@ -1827,7 +1828,7 @@ export default {
       if (this.$$hiteConfig.topo.config.topoAlarm.fixed) {
         if (this.$refs.topoAlarm) {
           const parent = this.$refs.topoAlarm.$el.parentElement;
-          if (to.path === "/topology/index") {
+          if (to.path === "/topology/index" && this.config.topoAlarm) {
             parent.style.display = "block";
           }
 

@@ -143,6 +143,7 @@ export default {
             label: "执行次数",
             width: 120,
             widthFixed: true,
+            sortable: false,
           },
           {
             name: "executeTime",
@@ -216,7 +217,7 @@ export default {
               name: "edit",
               label: "编辑",
               icon: "edit",
-              // permission: "report:rule:edit",
+              permission: "sso:timeTask:edit",
               act: this.goEdit,
               validate: (row, index) => {
                 return row.status === 0;
@@ -226,7 +227,7 @@ export default {
               name: "del",
               label: "删除",
               icon: "delete",
-              // permission: "report:rule:del",
+              permission: "sso:timeTask:del",
               act: this.delTimeTask,
               validate: (row, index) => {
                 return row.status === 0;
@@ -293,10 +294,16 @@ export default {
     },
 
     delTimeTask({ id }) {
-      timeTaskService.delTaskPlan([id]).then((res) => {
-        if (res.status === 200) {
-          this.$success(res.message);
-        }
+      this.$hiteConfirm("确认删除吗?", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      }).then(() => {
+        timeTaskService.delTaskPlan([id]).then((res) => {
+          if (res.status === 200) {
+            this.$success(res.message);
+          }
+        });
       });
     },
 

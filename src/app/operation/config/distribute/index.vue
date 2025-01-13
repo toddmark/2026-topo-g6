@@ -21,7 +21,7 @@
               @click="openRestoreDialog"
               >配置恢复</hite-button
             >
-            <hite-tip style="float: left; margin-left: 8px">
+            <hite-tip>
               必须存在备份任务的资源才可以执行配置恢复
             </hite-tip>
           </template>

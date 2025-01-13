@@ -23,7 +23,10 @@
           ref="form"
         >
           <hite-form-item prop="ports" key="ports">
-            <port-table v-model="form.ports"></port-table>
+            <port-table
+              v-model="form.ports"
+              :port2Desc="port2Desc"
+            ></port-table>
           </hite-form-item>
         </hite-form>
       </div>

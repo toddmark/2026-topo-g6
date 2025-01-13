@@ -28,7 +28,7 @@ export default {
       },
       version: PRO_VERSION,
       releaseTime: PRO_RELEASE_TIME,
-      ipDeviceUsedCount: null
+      deviceUsedCount: null
     };
   },
   computed: {
@@ -39,7 +39,7 @@ export default {
       const { total, used, remain } = this.authorizedData;
       const { samplingCount, ipDeviceCount } = this.form;
       let nodeDesc = '';
-      let ipDeviceDesc = '';
+      let deviceDesc = '';
       const licensedContentList = [];
       const usedAndRemain = [];
       const ipDeviceUsedAndRemain = [];
@@ -68,17 +68,17 @@ export default {
         licensedContentList.push(`采集器${samplingCount}个`);
       }
       if (typeof ipDeviceCount === "number") {
-        ipDeviceDesc += `IP设备${ipDeviceCount}个`
-        if(this.ipDeviceUsedCount != null) {
-          ipDeviceUsedAndRemain.push(`已用${this.ipDeviceUsedCount}个`)
-          ipDeviceUsedAndRemain.push(`剩余${ipDeviceCount - this.ipDeviceUsedCount}个`)
+        deviceDesc += `未知设备${ipDeviceCount}个`
+        if(this.deviceUsedCount != null) {
+          ipDeviceUsedAndRemain.push(`已用${this.deviceUsedCount}个`)
+          ipDeviceUsedAndRemain.push(`剩余${ipDeviceCount - this.deviceUsedCount}个`)
         }
         if (ipDeviceUsedAndRemain.length) {
-          ipDeviceDesc += `(${ipDeviceUsedAndRemain.join("，")})`
+          deviceDesc += `(${ipDeviceUsedAndRemain.join("，")})`
         }
       }
-      if(ipDeviceDesc.length) {
-        licensedContentList.push(ipDeviceDesc);
+      if(deviceDesc.length) {
+        licensedContentList.push(deviceDesc);
       }
 
 
@@ -112,7 +112,7 @@ export default {
           if (this.form?.metaCount?.children) {
             this.form.metaCount.children = this.form.metaCount.children.filter((item) => item.count > 0);
           }
-
+          this.deviceUsedCount = 0
           this.form?.metaCount?.children?.length > 0 && this.form.metaCount.children.forEach(firstItem => {
             usedCount += firstItem.count
             if(firstItem.children && firstItem.children.length > 0) {
@@ -120,9 +120,8 @@ export default {
               firstItem.children && firstItem.children.forEach(secondItem => {
                 // 如果已用节点数据不为0
                 if (secondItem.count !== 0) {
-                  if(secondItem.name === 'ipDevice') {
-                    this.ipDeviceUsedCount = secondItem.count
-                    usedCount -= this.ipDeviceUsedCount // IP设备不算在节点中
+                  if(this.__isMeta(secondItem.name, 'device')) {
+                    this.deviceUsedCount += secondItem.count
                   }
                   // 设置第一行的跨行
                   if(firstChild) {
@@ -164,6 +163,7 @@ export default {
               currIndex++
             }
           })
+          usedCount -= this.deviceUsedCount // 未知设备不算在节点中
           this.usedTableConfig.spanMethod = ({ rowIndex, columnIndex }) => {
             if (columnIndex === 0 || columnIndex === 3) {
               const item = tableRowSpan.find(r => r.rowIndex === rowIndex)
