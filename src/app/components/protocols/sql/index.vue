@@ -321,6 +321,7 @@ export default {
             onOpen: this.connected,
             onClose: this.disconnected,
             onMessage: this.onMsg,
+            onError: this.onError,
           });
           this.executing = true;
         })
@@ -338,8 +339,10 @@ export default {
       }
       this.addMessage(msg);
     },
+    onError(msg) {
+      this.addMessage(msg.content);
+    },
     disconnected(e) {
-      this.addMessage("执行完成!");
       this.executing = false;
     },
     addMessage(message) {
