@@ -1596,7 +1596,7 @@ export default {
       const addModel = {
         id: 'term_node_id',
         label: this.searchLabel,
-        img: '/static/images/topo/resource_node.png',
+        img: '/static/images/topo/terminal-location-node.svg',
         type: "topo-node-terminal",
         config: { 
           linkNode: linkNode? linkNode.getModel(): null,
