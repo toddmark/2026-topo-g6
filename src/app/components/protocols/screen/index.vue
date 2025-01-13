@@ -25,6 +25,7 @@
       v-if="showTable"
       :config="tableConfig"
       :value="tablePage"
+      class="dark-theme-screen"
     ></hite-static-table>
     <div id="message_end" style="height: 1px"></div>
   </div>
@@ -86,4 +87,37 @@ export default {
 };
 </script>
 
-<style lang="scss"></style>
+<style lang="scss" >
+// !special style
+.dark-theme-screen {
+  .hite-placeholder-value {
+    color: #fff;
+  }
+  &.static-table-container
+    > .table-wrapper
+    > .static-table-wrapper
+    .headerCellClassName
+    .cell {
+    background: #414654;
+    color: #fff;
+  }
+  &.static-table-container
+    > .table-wrapper
+    > .static-table-wrapper
+    .cellClassName {
+    background: #414654;
+  }
+  &.static-table-container
+    > .table-wrapper
+    > .static-table-wrapper:not(.no-hover)
+    > .el-table__body-wrapper
+    > .el-table__body
+    > tbody
+    > tr:not(.current-row):hover
+    > td:not(.el-table__expanded-cell) {
+    background: #414654;
+    opacity: 0.8;
+    cursor: pointer;
+  }
+}
+</style>
