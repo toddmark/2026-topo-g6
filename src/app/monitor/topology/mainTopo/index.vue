@@ -15,6 +15,7 @@
       :alarmLevel="alarmLevel"
       :loadTopo="loadTopo"
       :isSubnet="isSubnet"
+      :isSaving="isSaving"
     />
     <!-- !注意，此DOM层级禁止改动，会影响查看态，编辑态。网格，背景色，背景图等功能正常显示 -->
     <vue-ruler-tool
