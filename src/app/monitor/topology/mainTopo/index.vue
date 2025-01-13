@@ -1827,7 +1827,7 @@ export default {
       if (this.$$hiteConfig.topo.config.topoAlarm.fixed) {
         if (this.$refs.topoAlarm) {
           const parent = this.$refs.topoAlarm.$el.parentElement;
-          if (to.path === "/topology/index") {
+          if (to.path === "/topology/index" && this.config.topoAlarm) {
             parent.style.display = "block";
           }
 

@@ -143,6 +143,7 @@ export default {
             label: "执行次数",
             width: 120,
             widthFixed: true,
+            sortable: false,
           },
           {
             name: "executeTime",
