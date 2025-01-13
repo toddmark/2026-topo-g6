@@ -57,6 +57,15 @@
                     </hite-form-item>
                   </hite-col>
 
+                  <hite-col :span="12">
+                    <hite-form-item label="启用" key="status">
+                      <el-switch
+                        :disabled="ifDetailMode()"
+                        v-model="form.status"
+                      ></el-switch>
+                    </hite-form-item>
+                  </hite-col>
+
                   <hite-col :span="24">
                     <hite-form-item label="描述" prop="description">
                       <hite-input
@@ -364,6 +373,7 @@ export default {
         id: null,
         actionList: [],
         samplingAppId: "",
+        status: true,
       },
       dialogForm: {
         waitInSecond: "",
