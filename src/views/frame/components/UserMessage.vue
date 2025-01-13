@@ -279,31 +279,38 @@ export default {
       if (data) {
         const obj = getObject(data);
         const msgList = getArray(obj[this.topic]);
-        const voiceConfig = tryParse(msgList[0], {}, false);
-        const { voiceEnable, noticeType, alarmAudio, audioType, alarmLabel } =
-          voiceConfig;
 
-        // 播放告警声音
-        if (voiceEnable) {
-          try {
-            if (noticeType === "alarm") {
-              if (audioType === CHOOSING_AUDIO && alarmAudio != null && alarmAudio !== '') {
-                this.$refs.codeAudio.src = '/static/media/alarm/' + alarmAudio
-                this.$nextTick(() => {
-                  this.$refs.codeAudio.play();
-                })
-              } else if (audioType === SPEECH_AUDIO && supportSpeechSynthesis) {
-                this.speakText({ text: alarmLabel });
+        msgList.forEach((item) => {
+          const voiceConfig = tryParse(item, {}, false);
+          const { voiceEnable, noticeType, alarmAudio, audioType, alarmLabel } =
+            voiceConfig;
+
+          // 播放告警声音
+          if (voiceEnable) {
+            try {
+              if (noticeType === "alarm") {
+                if (
+                  audioType === CHOOSING_AUDIO &&
+                  alarmAudio != null &&
+                  alarmAudio !== ""
+                ) {
+                  this.$refs.codeAudio.src = "/static/media/alarm/" + alarmAudio;
+                  this.$nextTick(() => {
+                    this.$refs.codeAudio.play();
+                  });
+                } else if (audioType === SPEECH_AUDIO && supportSpeechSynthesis) {
+                  this.speakText({ text: alarmLabel });
+                } else {
+                  this.$refs.alarmAudio.play();
+                }
               } else {
-                this.$refs.alarmAudio.play();
+                this.$refs.reportAudio.play();
               }
-            } else {
-              this.$refs.reportAudio.play();
+            } catch (err) {
+              console.log(err);
             }
-          } catch (err) {
-            console.log(err);
           }
-        }
+        });
       }
 
       // 没有未读消息时，再去查询是否存在未读消息
