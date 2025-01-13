@@ -216,7 +216,7 @@ export default {
               name: "edit",
               label: "编辑",
               icon: "edit",
-              // permission: "report:rule:edit",
+              permission: "sso:timeTask:edit",
               act: this.goEdit,
               validate: (row, index) => {
                 return row.status === 0;
@@ -226,7 +226,7 @@ export default {
               name: "del",
               label: "删除",
               icon: "delete",
-              // permission: "report:rule:del",
+              permission: "sso:timeTask:del",
               act: this.delTimeTask,
               validate: (row, index) => {
                 return row.status === 0;

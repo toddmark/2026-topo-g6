@@ -1566,7 +1566,7 @@ export default {
     },
 
     socketGraphChange(val) {
-      // console.log("🚀 ~ socketGraphChange ~ val:", val);
+      console.log("🚀 ~ socketGraphChange ~ val:", val);
       // 网络风暴
       if (val.storm_topology_change) {
         if (this.updateHullLock) {
