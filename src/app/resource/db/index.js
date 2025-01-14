@@ -287,6 +287,14 @@ export default {
         newNameIndex[nn] = index
       })
       oldTreeChildren.sort((a, b) => newNameIndex[a.name] - newNameIndex[b.name])
+      // 对剩余节点数据，进行更新
+      oldTreeChildren.forEach((oldChild, index) => {
+        if(!newAddNames.includes(oldChild.name)) {
+          const newChildData = JSON.parse(JSON.stringify(newTreeChildren[index]))
+          Reflect.deleteProperty(newChildData, 'children')
+          Object.assign(oldChild, newChildData)
+        }
+      })
       oldTreeChildren.forEach((oldChild, index) => {
         this.alterTreeDataProp(oldChild.children, newTreeChildren[index].children)
       })
