@@ -93,7 +93,7 @@ export default {
   },
   mounted() {
     this.cacheHosts().then(() => {
-      this.refreshTree();
+      this.refreshTree(true);
     })
   },
   data() {
@@ -176,11 +176,15 @@ export default {
     }
   },
   methods: {
-    refreshTree() {
+    refreshTree(isInit=false) {
       resourceService.tree().then(res => {
         if (res.status == 200) {
           if (res.data != null && res.data.length > 0) {
-            this.paintTree(res.data);
+            if(isInit) {
+              this.initTree(res.data)
+            } else {
+              this.paintTree(res.data);
+            }
             if (this.current == null) {
               this.current = this.metaTree[0];
             } else if(!this.$store.getters.resourceMeta[this.current.name]) {
@@ -209,6 +213,7 @@ export default {
         this.refreshTree()
       })
     },
+    // 刷新树时，this.metaTree和里面现有节点不能被重新赋值，否则树的之前的操作状态就没了
     paintTree(data) {
       let arr = data[0].children;
       let ps = this.$store.getters.permissions;
@@ -216,7 +221,8 @@ export default {
       for (let p of ps) {
         temp[p] = true;
       }
-      this.metaTree = this.walk(arr, temp);
+      const newTreeData = this.walk(arr, temp);
+      this.alterTreeDataProp(this.metaTree, newTreeData)
     },
     walk(arr, temp) {
       let res = [];
@@ -239,6 +245,40 @@ export default {
         }
       }
       return res;
+    },
+    alterTreeDataProp(oldTreeChildren, newTreeChildren) {
+      if(!oldTreeChildren || oldTreeChildren.length == 0) {
+        oldTreeChildren = newTreeChildren
+        return
+      } else if(!newTreeChildren || newTreeChildren.length == 0) {
+        oldTreeChildren = []
+        return
+      }
+      let oldNames = oldTreeChildren.map(child => child.name) || []
+      let newNames = newTreeChildren.map(child => child.name) || []
+
+      let oldRemoveNames = oldNames.filter(oldName => !newNames.includes(oldName))
+      let newAddNames = newNames.filter(newName => !oldNames.includes(newName))
+
+      // 1、先删除
+      for(let i = oldTreeChildren.length - 1; i >= 0; i--) {
+        if(oldRemoveNames.includes(oldTreeChildren[i].name)) {
+          oldTreeChildren.splice(i, 1)
+          oldNames.splice(i, 1)
+        }
+      }
+      // 2、再新增新节点
+      newAddNames.forEach(oa => {
+        const node = newTreeChildren.find(child => child.name === oa)
+        oldTreeChildren.push(node)
+      })
+      // 3、最后按照新数据排序
+      const newNameIndex = {}
+      newNames.forEach((nn, index) => {
+        newNameIndex[nn] = index
+      })
+      oldTreeChildren.sort((a, b) => newNameIndex[a] - newNameIndex[b])
+      alterTreeDataProp(oldTreeChildren.children, newTreeChildren.children)
     },
     metaChange(data, node) {
       this.current = data;
