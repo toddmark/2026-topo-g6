@@ -93,9 +93,16 @@
                   @onManualSelectChange="selectRow"
                   @onManualSelectAllChange="selectAll"
                 >
-                  <!--
-                  :readonly="!this.settings.customEffect || isTopType"
-                -->
+                  <template v-slot:row="data">
+                    <hite-select
+                      v-if="data.column.name == 'toolType'"
+                      :value="0"
+                      :options="[
+                        { label: '工具类', value: 0 },
+                        { label: '其他', value: 1 },
+                      ]"
+                    ></hite-select>
+                  </template>
                 </hite-static-table>
               </hite-collapse-item>
             </hite-collapse>
@@ -301,6 +308,29 @@ export default {
 
     typeChange(val) {
       this.type = val;
+      if (val === "2") {
+        this.columnConfig.columns = [
+          {
+            name: "columnLabel",
+            label: "指标",
+            sortable: false,
+          },
+          {
+            name: "toolType",
+            label: "类型",
+            type: "template",
+            sortable: false,
+          },
+        ];
+      } else {
+        this.columnConfig.columns = [
+          {
+            name: "columnLabel",
+            label: "指标",
+            sortable: false,
+          },
+        ];
+      }
       this.loadSettings(this.currentTypeName);
     },
 

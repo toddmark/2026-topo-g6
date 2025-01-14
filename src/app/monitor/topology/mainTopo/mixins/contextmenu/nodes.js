@@ -177,6 +177,7 @@ async function contextEvent(mainTopo, type, model) {
 
 // 此函数控制当需要在接口返回后，重新定义右键菜单时的场景
 function showContextMenu(menuList, model, mainTopo) {
+
   // !前端特殊处理的菜单逻辑
   if (menuList) {
     if (mainTopo.$$hiteConfig.topo.config.node.deviceControl) {
@@ -206,9 +207,48 @@ function showContextMenu(menuList, model, mainTopo) {
         // })
       }
     }
+
+    let result = [];
+    const toolChildren = [];
+    const firstLevel = ['real_time_alarm', 'indicator_detail', 'config_detail'];
+
+    menuList.forEach(item => {
+      if (item.checked) {
+        if (firstLevel.includes(item.name)) {
+          result.push({
+            label: item.label,
+            onClick: () => {
+              if (model.config.hasDeleted) {
+                mainTopo.$message.error("资源已删除");
+                return;
+              }
+              contextEvent(mainTopo, item.name, model);
+            },
+          })
+        } else {
+          toolChildren.push({
+            label: item.label,
+            onClick: () => {
+              if (model.config.hasDeleted) {
+                mainTopo.$message.error("资源已删除");
+                return;
+              }
+              contextEvent(mainTopo, item.name, model);
+            },
+          })
+        }
+      }
+    })
+    result.push({
+      label: "工具管理",
+      children: toolChildren
+    })
+
+    return result;
   }
 
   setTimeout(() => {
+    const menuContainer = document.getElementsByClassName("custom-topo-context")[0];
     const { bottom, height } = menuContainer.getBoundingClientRect();
 
     if (bottom > 940) {
@@ -217,10 +257,9 @@ function showContextMenu(menuList, model, mainTopo) {
   }, 100)
 }
 
-const getNodes = (mainTopo, item) => {
-  const firstLevel = ['real_time_alarm', 'indicator_detail', 'config_detail'];
+const getNodes = (mainTopo, event) => {
 
-  const model = item.getModel();
+  const model = event.item.getModel();
 
   let { config } = model;
 
@@ -299,6 +338,13 @@ const getNodes = (mainTopo, item) => {
                 label: item.columnLabel,
                 name: item.columnValue,
                 checked: item.selected,
+                onClick: () => {
+                  if (config.hasDeleted) {
+                    mainTopo.$message.error("资源已删除");
+                    return;
+                  }
+                  contextEvent(mainTopo, item.columnValue, model);
+                },
               });
             }
 
@@ -312,80 +358,24 @@ const getNodes = (mainTopo, item) => {
             })
           }
 
-          setTimeout(() => {
-            const menuContainer = document.getElementsByClassName("custom-topo-context")[0];
-            if (menuContainer) {
-              showContextMenu(originData, model, mainTopo);
-              const menuBody = menuContainer.firstElementChild;
-              let key = Object.keys(menuBody.dataset)[0];
-              key = `data-v-${key.substring(1)}`;
-              let html = '';
-              originData.forEach(item => {
-                if (item.checked) {
-                  console.log('item', item);
-                  html += `
-            <div ${key} data-event-type="${item.name}"
-              class="contextmenu_menu_item contextmenu_menu_item_clickable menu_item menu_item__available"
-            >
-              <span ${key} data-event-type="${item.name}" class="menu_item_label">${item.label}</span>
-            <div ${key} class="menu_item_expand_icon"></div>
-            </div>
-          `;
-                }
-              })
-              menuBody.innerHTML = html;
-              menuBody.addEventListener('click', (evt) => {
-                const type = evt.target.getAttribute('data-event-type');
-                contextEvent(mainTopo, type, model);
-              })
+          originData = showContextMenu(originData, model, mainTopo);
+          mainTopo.$contextmenu({
+            items: originData,
+            event,
+            customClass: "custom-topo-context hide",
+            zIndex: 9999,
+            minWidth: 230,
+          });
 
-            }
-          }, 100)
         })
       }
 
       // 配置了右键菜单
       if (config.contextMenuInfo?.length > 0 && !config?.hasDeleted) {
-        showContextMenu(config.contextMenuInfo, model, mainTopo);
-        result = [];
-        const toolChildren = [];
-        config.contextMenuInfo.forEach(item => {
-          if (item.checked) {
-            if (firstLevel.includes(item.name)) {
-              result.push({
-                label: item.label,
-                onClick: () => {
-                  if (config.hasDeleted) {
-                    mainTopo.$message.error("资源已删除");
-                    return;
-                  }
-                  contextEvent(mainTopo, item.name, model);
-                },
-              })
-            } else {
-              toolChildren.push({
-                label: item.label,
-                onClick: () => {
-                  if (config.hasDeleted) {
-                    mainTopo.$message.error("资源已删除");
-                    return;
-                  }
-                  contextEvent(mainTopo, item.name, model);
-                },
-              })
-            }
-          }
-        })
-        result.push({
-          label: "工具管理",
-          children: toolChildren
-        })
+        result = showContextMenu(config.contextMenuInfo, model, mainTopo);
       }
     }
   }
-
-  console.log('rrr', result);
-
 
   return result;
 

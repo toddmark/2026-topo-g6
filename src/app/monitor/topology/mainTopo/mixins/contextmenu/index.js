@@ -27,7 +27,7 @@ export default {
 
         if (type === 'node') {
           // 图元右键
-          const nodes = getNodes(this, event.item);
+          const nodes = getNodes(this, event);
           items = items.concat(nodes)
         }
         if (type === 'edge') {
@@ -39,9 +39,10 @@ export default {
           const edges = getEdges(this, event.item);
           items = items.concat(edges)
         }
-        if (items.length === 0) {
+        if (items.length === 0 || items.every(item => item.label ==='')) {
           return false;
         }
+
 
         this.$contextmenu({
           items,

@@ -130,10 +130,6 @@ export default {
             name: "status",
             label: "状态",
             type: "template",
-            options: [
-              { label: "停用", value: 0 },
-              { label: "启用", value: 1 },
-            ],
             width: 80,
             widthFixed: true,
           },
