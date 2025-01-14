@@ -37,7 +37,7 @@
       </div>
     </vue-ruler-tool>
     <div
-      v-if="!loadTopo && config.topoAlarm && mode !== 'widget'"
+      v-show="!loadTopo && config.topoAlarm && mode !== 'widget'"
       :class="
         $$hiteConfig.topo.config.topoAlarm.fixed
           ? 'topo-alarm-fixed'
@@ -45,6 +45,7 @@
       "
     >
       <TopoAlarm
+        v-if="!loadTopo && config.topoAlarm && mode !== 'widget'"
         ref="topoAlarm"
         :topologyId="currentTopoId"
         :alarmConf="config.alarmConf"
