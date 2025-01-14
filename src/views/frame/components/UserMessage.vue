@@ -282,8 +282,14 @@ export default {
 
         msgList.forEach((item) => {
           const voiceConfig = tryParse(item, {}, false);
-          const { voiceEnable, noticeType, alarmAudio, audioType, alarmLabel } =
-            voiceConfig;
+          const {
+            voiceEnable,
+            noticeType,
+            alarmAudio,
+            audioType,
+            alarmLabel,
+            alarmStatus,
+          } = voiceConfig;
 
           // 播放告警声音
           if (voiceEnable) {
@@ -294,12 +300,20 @@ export default {
                   alarmAudio != null &&
                   alarmAudio !== ""
                 ) {
-                  this.$refs.codeAudio.src = "/static/media/alarm/" + alarmAudio;
+                  this.$refs.codeAudio.src =
+                    "/static/media/alarm/" + alarmAudio;
                   this.$nextTick(() => {
                     this.$refs.codeAudio.play();
                   });
-                } else if (audioType === SPEECH_AUDIO && supportSpeechSynthesis) {
-                  this.speakText({ text: alarmLabel });
+                } else if (
+                  audioType === SPEECH_AUDIO &&
+                  supportSpeechSynthesis
+                ) {
+                  let text = alarmLabel;
+                  if (alarmStatus === "RECOVER") {
+                    text = `告警已恢复${text}`;
+                  }
+                  this.speakText({ text });
                 } else {
                   this.$refs.alarmAudio.play();
                 }
