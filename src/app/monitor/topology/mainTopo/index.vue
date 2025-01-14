@@ -830,7 +830,7 @@ export default {
 
       //validate same resourid
       const groupByResourceId = Object.groupBy(
-        topologySaveData.elements,
+        topologySaveData.elements.filter((item) => item.type !== "virtualNode"),
         ({ resourceId }) => resourceId
       );
       for (let item in groupByResourceId) {
