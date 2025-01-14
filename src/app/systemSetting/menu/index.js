@@ -157,6 +157,7 @@ export default {
       dashboardPage: [],
       hasNewOrg: false,
       hasDeleteOrg: false,
+      lastForm: null
     }
 
   },
@@ -265,7 +266,7 @@ export default {
       levelOrderTraversal({
         root: this.treeData,
         cb: ({ node, level }) => {
-          if (node.name === this.form.name) {
+          if (node.name === this.lastForm.name) {
             this.form = node;
             return true;
           }
@@ -352,6 +353,9 @@ export default {
 
       //浅拷贝
       this.form = data;
+      if(data.id != null && data.id !== '') {
+        this.lastForm = data
+      }
       this.carouselTabs = [{ index: 0, title: "第1页", type: "page", url: "" }];
 
       if (this.form.type === 'dashboard' && (!this.form.parameters || !this.form.parameters.props || !this.form.parameters.props.dashboardName)) {
@@ -541,7 +545,11 @@ export default {
       return new Promise((resolve) =>
         this.$refs.form.validate((valid) => {
           if (valid) {
-            valid = validateCarouselTabs(this.carouselTabs);
+            const { form, carouselTabs } = this;
+            valid = validateCarouselTabs({
+              form,
+              carouselTabs,
+            });
 
             if (!valid) {
               this.$warn("请填写轮播标签中的页面内容!");
