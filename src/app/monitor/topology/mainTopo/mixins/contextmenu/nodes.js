@@ -209,9 +209,6 @@ function showContextMenu(menuList, model, mainTopo) {
   }
 
   setTimeout(() => {
-    const menuContainer = document.getElementsByClassName("custom-topo-context")[0];
-    menuContainer.style.opacity = 1;
-
     const { bottom, height } = menuContainer.getBoundingClientRect();
 
     if (bottom > 940) {
@@ -221,10 +218,13 @@ function showContextMenu(menuList, model, mainTopo) {
 }
 
 const getNodes = (mainTopo, item) => {
+  const firstLevel = ['real_time_alarm', 'indicator_detail', 'config_detail'];
+
   const model = item.getModel();
 
   let { config } = model;
-  let result = [{ label: "" }];
+
+  let result = [{ label: "" }]; // !必要空数据，如果没有，那么同步加载菜单逻辑不会走完，导致后续异步更新菜单也不会发生。最终导致菜单不显示
 
   const mode = mainTopo.graph.getCurrentMode();
   const nodes = mainTopo.graph.findAllByState("node", "selected").filter(item => {
@@ -322,6 +322,7 @@ const getNodes = (mainTopo, item) => {
               let html = '';
               originData.forEach(item => {
                 if (item.checked) {
+                  console.log('item', item);
                   html += `
             <div ${key} data-event-type="${item.name}"
               class="contextmenu_menu_item contextmenu_menu_item_clickable menu_item menu_item__available"
@@ -346,23 +347,44 @@ const getNodes = (mainTopo, item) => {
       // 配置了右键菜单
       if (config.contextMenuInfo?.length > 0 && !config?.hasDeleted) {
         showContextMenu(config.contextMenuInfo, model, mainTopo);
+        result = [];
+        const toolChildren = [];
         config.contextMenuInfo.forEach(item => {
           if (item.checked) {
-            result.push({
-              label: item.label,
-              onClick: () => {
-                if (config.hasDeleted) {
-                  mainTopo.$message.error("资源已删除");
-                  return;
-                }
-                contextEvent(mainTopo, item.name, model);
-              },
-            })
+            if (firstLevel.includes(item.name)) {
+              result.push({
+                label: item.label,
+                onClick: () => {
+                  if (config.hasDeleted) {
+                    mainTopo.$message.error("资源已删除");
+                    return;
+                  }
+                  contextEvent(mainTopo, item.name, model);
+                },
+              })
+            } else {
+              toolChildren.push({
+                label: item.label,
+                onClick: () => {
+                  if (config.hasDeleted) {
+                    mainTopo.$message.error("资源已删除");
+                    return;
+                  }
+                  contextEvent(mainTopo, item.name, model);
+                },
+              })
+            }
           }
+        })
+        result.push({
+          label: "工具管理",
+          children: toolChildren
         })
       }
     }
   }
+
+  console.log('rrr', result);
 
 
   return result;

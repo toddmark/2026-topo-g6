@@ -593,10 +593,7 @@
 
       <!-- 自动发现 -->
       <el-tooltip
-        v-if="
-          !isEdit &&
-          graph
-        "
+        v-if="!isEdit && graph"
         v-permission="['monitor:topology:discover']"
         content="自动发现"
         placement="bottom"
@@ -787,6 +784,16 @@
           </div>
         </div>
       </el-autocomplete>
+      <div v-if="showSaveTip && !isEdit" class="save-tip">
+        <p class="text">
+          <i class="el-icon-info icon" />
+          提示：当前拓扑图图元位置已修改，是否保存？
+        </p>
+        <hite-button class="btn" @click="qucikSave">确认</hite-button>
+        <hite-button class="btn" type="default" @click="showSaveTip = false"
+          >取消</hite-button
+        >
+      </div>
 
       <DiscoveryDialog
         :plan="discovery.plan"
@@ -881,6 +888,7 @@ export default {
       showAlarmSliderTip: true,
       helpVisible: false,
       disabledDagreLayout: false,
+      showSaveTip: false,
     };
   },
 
@@ -909,13 +917,11 @@ export default {
     },
   },
 
-  mounted() {
-    console.log("this ", this.$attrs);
-  },
+  mounted() {},
 
   methods: {
     clickToolItem(type, value) {
-      if(this.isSaving) {
+      if (this.isSaving) {
         return;
       }
       this.activeType = this.activeType === type ? "" : type;
@@ -1425,6 +1431,9 @@ export default {
         this.disabledDagreLayout = false;
       }
     },
+    qucikSave() {
+      this.clickToolItem("save");
+    },
   },
 };
 </script>
@@ -1580,8 +1589,26 @@ export default {
       background-color: var(--leftside-body-border-color);
     }
   }
+  .save-tip {
+    margin-left: 4px;
+    background: rgba(20, 137, 244, 0.1);
+    border-radius: 4px;
+    padding: 2px;
+    .icon {
+      color: #479df5;
+    }
+    .text {
+      display: inline-block;
+      font-size: 12px;
+      color: #262626;
+    }
+    .btn {
+      font-size: 12px;
+    }
+  }
 }
 </style>
+
 <style lang="scss">
 .topo-tools-align-type-style {
   margin: 2px;

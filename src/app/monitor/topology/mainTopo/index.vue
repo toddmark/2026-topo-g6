@@ -616,14 +616,14 @@ export default {
       return new Promise((resolve, reject) => {
         this.loadTopo = true;
         this.graphTitle = "_拓扑图__" + new Date().toLocaleString();
-        const { data, status, message } = getTopology(id).then(({data}) => {
+        const { data, status, message } = getTopology(id).then(({ data }) => {
           if (!data) {
             if (this.changeLoading) {
               this.changeLoading(false);
             }
             this.$refs.errNotice.open("拓扑图已被删除");
             this.$emit("isBusy", false);
-            reject()
+            reject();
             return;
           } else {
             this.$refs.errNotice.close();
@@ -660,7 +660,8 @@ export default {
             this.config.labelColor =
               this.$$theme === "dark" ? "#ffffff" : "#000000";
           }
-          this.config.syncResourceClass = data.syncResourceClass.split(",") || [];
+          this.config.syncResourceClass =
+            data.syncResourceClass.split(",") || [];
           if (data.syncIp) {
             this.config.syncIp = data.syncIp.split(",") || [];
           }
@@ -705,7 +706,9 @@ export default {
             .topoPeek([...nodesResourceIds, ...linksResourceIds])
             .then((res) => {
               function rewriteObjectForLabelType(object, item) {
-                const currentObj = object.find((obj) => obj.resourceId === item.id);
+                const currentObj = object.find(
+                  (obj) => obj.resourceId === item.id
+                );
                 if (!currentObj) {
                   return;
                 }
@@ -767,11 +770,16 @@ export default {
               });
             })
             .finally(() => {
-              this.topoData.edges = edgesToG6(data.lines, this.config, this.graph, {
-                AlarmLevel: this.__getTopoAlarmLevel(),
-                theme: this.theme,
-                mode: this.mode,
-              });
+              this.topoData.edges = edgesToG6(
+                data.lines,
+                this.config,
+                this.graph,
+                {
+                  AlarmLevel: this.__getTopoAlarmLevel(),
+                  theme: this.theme,
+                  mode: this.mode,
+                }
+              );
               this.topoData.combos = combosToG6(data.elements, this.config);
 
               // 超过 300 的节点，强制渲染为无边框模式，因为有边框的界面会非常混乱
@@ -786,19 +794,18 @@ export default {
               });
 
               if (this.$refs["topoTool"]) {
-                this.$refs["topoTool"].showNodeStyle = data.elements.length < 300;
+                this.$refs["topoTool"].showNodeStyle =
+                  data.elements.length < 300;
               }
               if (typeof fn === "function") {
                 fn();
               }
               this.initG6();
               this.loadTopo = false;
-              resolve()
+              resolve();
             });
-          })
-
         });
-
+      });
     },
 
     save(fn) {
@@ -827,7 +834,7 @@ export default {
 
       //validate same resourid
       const groupByResourceId = Object.groupBy(
-        topologySaveData.elements.filter(item => item.type !== "virtualNode"),
+        topologySaveData.elements.filter((item) => item.type !== "virtualNode"),
         ({ resourceId }) => resourceId
       );
       for (let item in groupByResourceId) {
@@ -925,6 +932,7 @@ export default {
           this.unSaveChange = false;
           this.getTopologyData(this.currentTopoId, () => {
             this.isSaving = false;
+            this.$refs.topoTool.showSaveTip = false;
             if (fn) {
               fn();
             } else {
@@ -1128,6 +1136,7 @@ export default {
       this.$refs["topoTool"].isEdit = false;
       this.$refs["topoTool"].showAddList = false;
       this.$refs["topoTool"].helpVisible = false;
+      this.$refs["topoTool"].showSaveTip = false;
       this.$refs["rightAttrBox"].drawer = false;
       this.deletedNodes = [];
       if (id) {
@@ -1567,6 +1576,7 @@ export default {
     },
 
     socketGraphChange(val) {
+      console.log("🚀 ~ socketGraphChange ~ val:", val);
       // 网络风暴
       if (val.storm_topology_change) {
         if (this.updateHullLock) {
@@ -1738,17 +1748,21 @@ export default {
 
     createLink(item) {
       this.save(() => {
-        this.getTopologyData(this.currentTopoId, () => this.initAddLineConfig(item.id)).then(() => {
-          this.save()
+        this.getTopologyData(this.currentTopoId, () =>
+          this.initAddLineConfig(item.id)
+        ).then(() => {
+          this.save();
         });
       });
     },
 
     initAddLineConfig(lineResourceId) {
-      if(this.topoData.edges && this.topoData.edges.length > 0) {
-        const findLine = this.topoData.edges.find(line => line.resourceId === lineResourceId)
-        if(findLine) {
-          findLine.config = {...findLine.config, ...this.config}
+      if (this.topoData.edges && this.topoData.edges.length > 0) {
+        const findLine = this.topoData.edges.find(
+          (line) => line.resourceId === lineResourceId
+        );
+        if (findLine) {
+          findLine.config = { ...findLine.config, ...this.config };
         }
       }
     },
@@ -1976,7 +1990,6 @@ export default {
 }
 
 .contextmenu_menu.menu.custom-topo-context {
-  opacity: 0;
   background: var(--basic-bg-color);
   .menu_item__available {
     color: var(--basic-font-color);

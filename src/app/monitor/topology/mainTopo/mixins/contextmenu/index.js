@@ -42,6 +42,7 @@ export default {
         if (items.length === 0) {
           return false;
         }
+
         this.$contextmenu({
           items,
           event,
@@ -57,7 +58,7 @@ export default {
         this.$contextmenu({
           items,
           event,
-          customClass: "custom-topo-context",
+          customClass: "custom-topo-context hide",
           zIndex: 9999,
           minWidth: 230,
         });

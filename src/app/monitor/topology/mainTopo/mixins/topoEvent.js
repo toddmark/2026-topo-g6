@@ -418,6 +418,7 @@ export default {
       graph.on("canvas:dragend", (evt) => {
         this.isDraging = false;
         // this.graph.get('canvas').set('localRefresh', true)
+        this.$refs.topoTool.showSaveTip = true;
       });
 
       graph.on("canvas:mousemove", (evt) => {
@@ -519,6 +520,7 @@ export default {
       // })
 
       graph.on("node:dragend", (evt) => {
+        this.$refs.topoTool.showSaveTip = true;
         this.isDraging = false;
         const { item } = evt;
         const { id, x, y, parentId } = item.getModel();
@@ -856,6 +858,7 @@ export default {
       })
 
       graph.on("combo:dragend", (evt) => {
+        this.$refs.topoTool.showSaveTip = true;
         // this.graph.get('canvas').set('localRefresh', true)
         const { item } = evt;
         const { x, y, id } = item.getModel();
@@ -965,20 +968,11 @@ export default {
         this.changeLoading(false);
       })
 
-      // let updatingHull = false;
-      // graph.on('afterupdateitem', (e) => {
-      //   if (this.currentHull && !updatingHull) {
-      //     setTimeout(() => {
-      //       this.currentHull = renderHull(this.graph, this.currentHull.members);
-
-      //       updatingHull = false;
-      //     }, 50);
-
-      //     updatingHull = true;
-      //   }
-      // });
+      // graph.on('afterupdateitem', debounce((e) => {
+      // }, 500));
 
       graph.on("wheelzoom", evt => {
+        this.$refs.topoTool.showSaveTip = true;
         if (tooltipDom) {
           this.mouseLeaveForTip(tooltipDom);
         }
