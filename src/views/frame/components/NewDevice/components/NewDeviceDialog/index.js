@@ -1,7 +1,6 @@
 import newDeviceDervice from "@/api/monitor/newDeviceDervice";
-import ImportedLog from "@/app/components/resource/imported/log/index.vue";
-import RequestQueue from "@/utils/requestQueue";
 import { getObject, getNumber, getString } from "@/utils/index";
+import ImportedLog from "../ImportedLog/index.vue";
 import SelectTopoDialog from "../SelectTopoDialog/index.vue";
 import {
   getTableConfig,
@@ -14,7 +13,7 @@ import {
   canBeDeleted,
   canBeIgnored,
 } from "./utils/index";
-import { queryPage } from "./utils/request";
+import { queryPage, singleAddReq, batchAddReq } from "./utils/request";
 
 export default {
   name: "NewDeviceDialog",
@@ -32,7 +31,6 @@ export default {
       tableConfig: getTableConfig({ vm: this }),
       page: [],
       selectTopoDialogCfg: getSelectTopoDialogCfg(),
-      requestQueueIns: new RequestQueue({ concurrency: 1 }),
       selectedTab: "deviceList",
     };
   },
@@ -42,9 +40,6 @@ export default {
     this.$nextTick(() => {
       this.refreshPage();
     });
-  },
-  beforeDestroy() {
-    this.requestQueueIns.resetQueue();
   },
   methods: {
     close() {
@@ -70,68 +65,28 @@ export default {
     closeSelectTopoDialog() {
       this.selectTopoDialogCfg = getSelectTopoDialogCfg();
     },
-    execAddQueue(params = {}) {
+    async execAddQueue(params = {}) {
       const { topologyList = [], selection = [] } = params;
 
-      // 计数，响应的测试
-      let responsedCount = 0;
       this.progressingCfg = getProgressingCfg();
       this.progressingCfg.loading = true;
-      const batchResult = {
-        fail: 0,
-        message: [],
-        success: 0,
-      };
 
-      selection.forEach((item, index) => {
-        const { id } = item;
-        const requestPromiseFactory = () => {
-          return newDeviceDervice
-            .importNewDeviceToDB({ id, topologyList })
-            .then((res) => {
-              if (res.status === 200) {
-                batchResult.success += 1;
-              } else {
-                batchResult.fail += 1;
-                batchResult.message.push(res.message);
-              }
-            })
-            .catch((err) => {
-              batchResult.fail += 1;
-            })
-            .finally(() => {
-              ++responsedCount;
-              const total = selection.length;
+      const ids = selection.map(({ id }) => id);
+      if (ids) {
+      }
+      const addingResult =
+        ids.length === 1
+          ? await singleAddReq({ id: ids[0], topologyList })
+          : await batchAddReq({ ids, topologyList });
 
-              this.progressingCfg.progress.percentage = +this.__toFixed({
-                value: (responsedCount / total) * 100,
-                fixed: 0,
-              });
+      if (addingResult.success) {
+        this.progressingCfg.loading = false;
+        this.$success("入库操作成功，请到入库日志中查看结果");
+      } else {
+        this.$errorTip(addingResult.message);
+      }
 
-              // 执行到最后一个
-              if (index === total - 1) {
-                this.progressingCfg.text = "执行入库完成";
-                this.progressingCfg.textDot = "false";
-                // 计时器延迟一秒，为了显示100%
-                setTimeout(() => {
-                  this.progressingCfg.loading = false;
-
-                  batchResult.message = Array.from(
-                    new Set(batchResult.message)
-                  ).join(",");
-
-                  this.$batchResult({
-                    data: batchResult,
-                    type: "入库",
-                    resultParams: { title: "结果" },
-                  });
-                }, 1000);
-              }
-            });
-        };
-
-        this.requestQueueIns.enqueue(requestPromiseFactory);
-      });
+      this.progressingCfg.loading = false;
     },
     // 设备入库
     addDevice(params = {}) {

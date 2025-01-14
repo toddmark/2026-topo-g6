@@ -188,7 +188,7 @@
     </template>
     <div class="table-content">
       <hite-static-table ref="table" :adaptive="adaptive" :forceShowOperation="forceShowOperation" v-model="page" :config="config" :readonly="readonly" @sortChange="onSortChange" :sortable="sortable"
-          @current="onCurrent" @rowClick="onRowClick" @rowDBClick="onRowDBClick" @selectionChange="onSelectionChange" :showOperation="showOperation"
+          @current="onCurrent" @current-change="onCurrentChange" @rowClick="onRowClick" @rowDBClick="onRowDBClick" @selectionChange="onSelectionChange" :showOperation="showOperation" :highlight-current-row="highlightCurrentRow"
           @rank-change="rankChange" @expand-change="expandChange"
           >
           <template v-slot:row="{ row, column, index }">
