@@ -150,5 +150,19 @@ export default {
     closeIpScanDialog() {
       this.ipScanDialogVisible = false;
     },
+    getDevStatusCls({ row }) {
+      const { devStatus } = row;
+      let cls = "";
+
+      if (devStatus === "normal") {
+        cls = "green-column";
+      } else if (devStatus === "error") {
+        cls = "red-column";
+      } else if (devStatus === "unknown") {
+        cls = "unknown-column";
+      }
+
+      return cls;
+    },
   },
 };

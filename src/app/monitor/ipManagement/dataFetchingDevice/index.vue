@@ -19,15 +19,7 @@
           <template v-slot:row="data">
             <template v-if="data.column.name == 'devStatus'">
               <template v-if="data.row.devStatus">
-                <div
-                  :class="
-                    data.row.devStatus === 'normal'
-                      ? 'green-column'
-                      : data.row.devStatus === 'error'
-                      ? 'red-column'
-                      : ''
-                  "
-                >
+                <div :class="getDevStatusCls(data)">
                   <hite-enum
                     :value="data.row.devStatus"
                     enum="dev_status"
@@ -38,9 +30,7 @@
             </template>
             <template v-else-if="data.column.name == 'ipStatus'">
               <template v-if="data.row.ipStatus">
-                <div
-                  :class="getOnlineStatusClassName(data.row.ipStatu)"
-                >
+                <div :class="getOnlineStatusClassName(data.row.ipStatus)">
                   <hite-enum
                     :value="data.row.ipStatus"
                     enum="ip_monitor_status"
