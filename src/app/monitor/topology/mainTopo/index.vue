@@ -36,7 +36,7 @@
       </div>
     </vue-ruler-tool>
     <div
-      v-show="!loadTopo && config.topoAlarm && mode !== 'widget'"
+      v-if="!loadTopo && config.topoAlarm && mode !== 'widget'"
       :class="
         $$hiteConfig.topo.config.topoAlarm.fixed
           ? 'topo-alarm-fixed'
@@ -630,7 +630,7 @@ export default {
           const initConfig = {};
           if (data.config === null) {
             initConfig.topoAlarm = this.$$hiteConfig.topo.config.topoAlarm.show;
-  
+
             if (this.$$hiteConfig.topo.config.topoAlarm.allAlarm) {
               initConfig.alarmConf = [
                 {
@@ -653,7 +653,7 @@ export default {
             data.config,
             { topoLabel: data.label }
           );
-    
+
           if (!data.config) {
             // 初始化颜色
             this.config.labelColor =
@@ -663,7 +663,7 @@ export default {
           if (data.syncIp) {
             this.config.syncIp = data.syncIp.split(",") || [];
           }
-    
+
           const { syncAll, syncElement, syncLine, syncRule, name } = data;
           this.config.name = name;
           if (
@@ -676,7 +676,7 @@ export default {
             // none port
             this.config.linkLabelType = [];
           }
-    
+
           if (isWholeNetTopo(this.config.name)) {
             if (
               !this.config.syncResourceClass ||
@@ -691,15 +691,15 @@ export default {
             }
           }
           this.lastSaveConfig = JSON.parse(JSON.stringify(this.config));
-    
+
           this.graphTitle = data.label + this.graphTitle;
-    
+
           // 通过resourceId 查找对应的名称
           const nodesResourceIds =
             data.elements.filter((item) => item.resourceId) || [];
           const linksResourceIds =
             data.lines.filter((item) => item.resourceId) || [];
-    
+
           resourceService
             .topoPeek([...nodesResourceIds, ...linksResourceIds])
             .then((res) => {
@@ -708,24 +708,24 @@ export default {
                 if (!currentObj) {
                   return;
                 }
-    
+
                 if (!currentObj.config) {
                   currentObj.config = {};
                 }
-    
+
                 // !要复写原 currentObj.config,不要产生新的
                 currentObj.config.resourceInfo = {
                   ...item,
                 };
-    
+
                 if (item.workingState) {
                   currentObj.workingState = item.workingState;
                 }
-    
+
                 if (item.stpStatus) {
                   currentObj.stpStatus = item.stpStatus;
                 }
-    
+
                 // 如果是默认图片(非用户自定义)，则需要查询上级的图片资源是否更新
                 if (!currentObj.config.hasImged) {
                   if (item.icon) {
@@ -733,12 +733,12 @@ export default {
                   }
                 }
               }
-    
+
               let list = res.data;
               list = this.__washResourceIcon(list);
-    
+
               const existedResourceIds = [];
-    
+
               list.forEach((item) => {
                 if (item.metaClass === "PhysicalLink") {
                   rewriteObjectForLabelType(data.lines, item);
@@ -747,7 +747,7 @@ export default {
                   existedResourceIds.push(item.id);
                 }
               });
-    
+
               // handele delete resource
               data.elements.forEach((element) => {
                 let deleted = false;
@@ -772,7 +772,7 @@ export default {
                 mode: this.mode,
               });
               this.topoData.combos = combosToG6(data.elements, this.config);
-    
+
               // 超过 300 的节点，强制渲染为无边框模式，因为有边框的界面会非常混乱
               if (data.elements.length > 300) {
                 data.elements = data.elements.map((item) => ({
@@ -783,7 +783,7 @@ export default {
               this.topoData.nodes = nodesToG6(data.elements, {
                 theme: this.$$theme,
               });
-    
+
               if (this.$refs["topoTool"]) {
                 this.$refs["topoTool"].showNodeStyle = data.elements.length < 300;
               }
