@@ -4,8 +4,7 @@
       <hite-scroll-box is-scroll-bottom>
         <div
           class="import-log-message">
-          <span style="overflow-wrap: break-word;
-            font-size: 14px; text-align: left; line-height: 22px;">
+          <span style="font-size: 14px; text-align: left; line-height: 22px;">
             <span :class="['log-message-row', {'log-message-row-error': message.logType === 2, 'log-message-row-warning': message.logType === 1}]" 
               v-for="(message, index) in messages" :key="index">{{
               __formatTime(message.time) }}: {{ message.message }}<br /></span>
@@ -48,19 +47,21 @@
     min-height: 200px;
     .import-log-message {
       width: 100%; 
-      padding-left:8px; 
+      padding-left:8px;
+      padding-right: 8px;
       padding-top:8px;
+      padding-bottom:8px;
       .log-message-row {
-        overflow-wrap: break-word;
         font-size: 14px; 
         text-align: left; 
         line-height: 22px;
+        word-break: normal;
         color: var(--basic-font-color);
         &.log-message-row-error {
           color: #f84040;
         }
         &.log-message-row-warning {
-          color: #f2eb40;
+          color: #FF8A00;
         }
       }
     }
