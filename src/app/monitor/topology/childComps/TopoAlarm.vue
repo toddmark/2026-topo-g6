@@ -667,7 +667,7 @@ export default {
       const oldTableHeight = tableContent.getBoundingClientRect().height;
       document.onmousemove = (documentEvent) => {
         const offset = documentEvent.y - this.dragY;
-        console.log("🚀 ~ mousedown ~ offset:", offset);
+
         tabContent.style.height = oldTabHeight - offset + "px";
         tableContent.style.height = oldTableHeight - offset + "px";
       };

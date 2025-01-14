@@ -178,6 +178,8 @@ async function contextEvent(mainTopo, type, model) {
 // 此函数控制当需要在接口返回后，重新定义右键菜单时的场景
 function showContextMenu(menuList, model, mainTopo) {
 
+  let result = [];
+
   // !前端特殊处理的菜单逻辑
   if (menuList) {
     if (mainTopo.$$hiteConfig.topo.config.node.deviceControl) {
@@ -208,13 +210,12 @@ function showContextMenu(menuList, model, mainTopo) {
       }
     }
 
-    let result = [];
     const toolChildren = [];
-    const firstLevel = ['real_time_alarm', 'indicator_detail', 'config_detail'];
+    const toolsType = ['ping', 'snmp_conn', 'ssh', 'snmp', 'web', 'telnet', 'onvif'];
 
     menuList.forEach(item => {
       if (item.checked) {
-        if (firstLevel.includes(item.name)) {
+        if (!toolsType.includes(item.name)) {
           result.push({
             label: item.label,
             onClick: () => {
@@ -244,7 +245,6 @@ function showContextMenu(menuList, model, mainTopo) {
       children: toolChildren
     })
 
-    return result;
   }
 
   setTimeout(() => {
@@ -255,6 +255,8 @@ function showContextMenu(menuList, model, mainTopo) {
       menuContainer.style.top = 940 - height + 'px';
     }
   }, 100)
+
+  return result;
 }
 
 const getNodes = (mainTopo, event) => {
@@ -263,7 +265,7 @@ const getNodes = (mainTopo, event) => {
 
   let { config } = model;
 
-  let result = [{ label: "" }]; // !必要空数据，如果没有，那么同步加载菜单逻辑不会走完，导致后续异步更新菜单也不会发生。最终导致菜单不显示
+  let result = [];
 
   const mode = mainTopo.graph.getCurrentMode();
   const nodes = mainTopo.graph.findAllByState("node", "selected").filter(item => {
@@ -289,18 +291,20 @@ const getNodes = (mainTopo, event) => {
   // 运行态
   if (mode === 'default') {
     //创建网络风暴规则
-    if (nodes.length >= 2 && mode === 'default' && mainTopo.$$hiteConfig.topo.config.node.createStorm) {
-      result.push({
-        label: "创建网络风暴规则",
-        onClick: () => {
-          mainTopo.$toPage({
-            name: "stormSettingAdd",
-            params: {
-              resourceId: nodes.map(item => item.getModel().resourceId),
-            }
-          });
-        },
-      })
+    if (nodes.length >= 2 && mode === 'default') {
+      if (mainTopo.$$hiteConfig.topo.config.node.createStorm) {
+        result.push({
+          label: "创建网络风暴规则",
+          onClick: () => {
+            mainTopo.$toPage({
+              name: "stormSettingAdd",
+              params: {
+                resourceId: nodes.map(item => item.getModel().resourceId),
+              }
+            });
+          },
+        })
+      }
       result.push({
         label: "链路识别",
         onClick: () => {
