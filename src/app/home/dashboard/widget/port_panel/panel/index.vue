@@ -1030,6 +1030,55 @@ export default {
       this.unknownCount = 0
       this.hiddenCount = 0
       this.graphData.nodes = []
+      const runPureOpticalCount = pureOpticalData.length
+      const panelOptical = this.form.panel.detailModelList.filter(dm => dm.type == 2)
+      const panelOpticalCount = panelOptical.length
+      let opticalMissingCount = 0
+      // 存在光口没有插线，识别成电口的问题。碰到这种情况，则用电口替换缺少的光口
+      if(runPureOpticalCount < panelOpticalCount) {
+        opticalMissingCount = panelOpticalCount - runPureOpticalCount
+      }
+      if(opticalMissingCount > 0) {
+        let misrecognitionIndex = 0
+        panelOptical.forEach((dm, index) => {
+          if(pureOpticalData && pureOpticalData.length >= opticalIndex + 1) {
+            const portData = pureOpticalData[opticalIndex]
+            portData.key = portData.id + this.randomName(6)
+            this.ifIndexList.push(portData.ifIndex)
+            this.graphData.nodes.push({
+              id: dm.id + '',
+              label: dm.num,
+              type: "port-node",
+              direction: dm.direction,
+              x: dm.x,
+              y: dm.y,
+              portType: dm.type,
+              portData: portData,
+              panel: this.form.panel
+            })
+            opticalIndex++
+          } else if(misrecognitionIndex < opticalMissingCount){
+            const portData = pureElectricData[misrecognitionIndex]
+            portData.key = portData.id + this.randomName(6)
+            this.ifIndexList.push(portData.ifIndex)
+            this.graphData.nodes.push({
+              id: dm.id + '',
+              label: dm.num,
+              type: "port-node",
+              direction: dm.direction,
+              x: dm.x,
+              y: dm.y,
+              portType: 2, // 强制把电口的图标显示成光口
+              portData: portData, // tooltip还是显示电口，让用户知道是识别出错了
+              panel: this.form.panel
+            })
+            misrecognitionIndex++
+            electricIndex++
+          }
+
+        })
+      }
+
       this.form.panel.detailModelList.forEach((dm, index) => {
         let portData = null
         if (dm.type == 1 && pureElectricData && pureElectricData.length >= electricIndex + 1) {
@@ -1048,7 +1097,7 @@ export default {
             panel: this.form.panel
           })
           electricIndex++
-        } else if (dm.type == 2 && pureOpticalData && pureOpticalData.length >= opticalIndex + 1) {
+        } else if (dm.type == 2 && pureOpticalData && pureOpticalData.length >= opticalIndex + 1 && opticalMissingCount <= 0) { // 如果出现光口识别成电口的，之前已经处理了，这里就不用处理了
           portData = pureOpticalData[opticalIndex]
           portData.key = portData.id + this.randomName(6)
           this.ifIndexList.push(portData.ifIndex)
@@ -1104,78 +1153,54 @@ export default {
             panel: this.form.panel
           })
           if(slot && pcb) {
-            let pcbElectricIndex = -1
-            let pcbOpticalIndex = -1
-            let pcbHybridIndex = -1
-            let pcbIndex = 0
-            slot.ports.forEach(port => {
-              const pcbData = this.findPcbDataByIfIndex(port, pcbElectricData, pcbOpticalData, pcbHybridData)
-              if(pcbData) {
-                let portData = pcbData
-                portData.key = portData.id + this.randomName(6)
-                let portInfo = null
-                if(portData.portType == 1) {
-                  portInfo = pcb.detailModelList.find((model, index) => {
-                    let flag = model.type == 1 && index > pcbElectricIndex
-                    if(flag) {
-                      pcbElectricIndex = index
-                      pcbIndex = index                
-                    }
-                    return flag
-                  })
-                } else if(portData.portType == 2) {
-                  portInfo = pcb.detailModelList.find((model, index) => {
-                    let flag = model.type == 2 && index > pcbOpticalIndex
-                    if(flag) {
-                      pcbOpticalIndex = index
-                      pcbIndex = index                
-                    }
-                    return flag
-                  })
-                } else if(portData.portType == 3) {
-                  portInfo = pcb.detailModelList.find((model, index) => {
-                    let flag = model.type == 3 && index > pcbHybridIndex
-                    if(flag) {
-                      pcbHybridIndex = index
-                      pcbIndex = index                
-                    }
-                    return flag
-                  })
+            let pcbElectricIndex = 0
+            let pcbOpticalIndex = 0
+            let pcbHybridIndex = 0
+            const runPcbOpticalData = pcbOpticalData.filter(ele => ele.slotIndex === dm.num)
+            const runPcbOpticalDataCount = runPcbOpticalData.length
+            const panelPcbOptical = pcb.detailModelList.filter(dm => dm.type == 2)
+            const panelPcbOpticalCount = panelPcbOptical.length
+            let pcbOpticalMissingCount = 0
+            if(runPcbOpticalDataCount < panelPcbOpticalCount) {
+              pcbOpticalMissingCount = panelPcbOpticalCount - runPcbOpticalDataCount
+            }
+            const pcbData = this.findPcbDatasByIfIndex(slot.ports, pcbElectricData, pcbOpticalData, pcbHybridData)
+            if(pcbOpticalMissingCount > 0) {
+              let misrecognitionPcbIndex = 0
+              panelPcbOptical.forEach(pdm => {
+                if(pcbData.optical && pcbData.optical.length >= pcbOpticalIndex + 1 ) {
+                  const pcbportData = pcbData.optical[opticalIndex]
+                  this.addPcbNodeDataByPortInfo(pdm, dm, pcb, pcbportData)
+                  this.ifIndexList.push(pcbportData.ifIndex)
+                  pcbOpticalIndex++
+                } else if(misrecognitionPcbIndex < pcbOpticalMissingCount){
+                  const pcbportData = pcbData.electric[misrecognitionPcbIndex]
+                  this.addPcbNodeDataByPortInfo(pdm, dm, pcb, pcbportData, 2)
+                  this.ifIndexList.push(pcbportData.ifIndex)
+                  misrecognitionPcbIndex++
+                  pcbElectricIndex++
                 }
-                if(portInfo) {
-                  this.ifIndexList.push(portData.ifIndex)
-                  let portX = 0
-                  let portY = 0
-                  if (dm.direction == 1) {
-                    portX = dm.x - dm.width / 2 + portInfo.x
-                    portY = dm.y - dm.height / 2 + portInfo.y
-                  } else if (dm.direction == 2) {
-                    portX = dm.x - dm.height / 2 + dm.height - portInfo.y
-                    portY = dm.y - dm.width / 2 + portInfo.x
-                  } else if (dm.direction == 3) {
-                    portX = dm.x - dm.width / 2 + dm.width - portInfo.x
-                    portY = dm.y - dm.height / 2 + dm.height - portInfo.y
-                  } else if (dm.direction == 4) {
-                    portX = dm.x - dm.height / 2 + portInfo.y
-                    portY = dm.y - dm.width / 2 + dm.width - portInfo.x
-                  }
+              })
+            }
 
-                  this.graphData.nodes.push({
-                    id: dm.id + '_' + portInfo.id,
-                    label: portInfo.num,
-                    type: "port-node",
-                    direction: portInfo.direction,
-                    x: portX,
-                    y: portY,
-                    slotData: dm,
-                    portType: portInfo.type,
-                    portData: portData,
-                    pcb: pcb,
-                    panel: this.form.panel
-                  })
-                }
+            pcb.detailModelList.forEach((pdm, index) => {
+              let pcbportData = null
+              if (pdm.type == 1 && pcbData.electric && pcbData.electric.length >= pcbElectricIndex + 1) {
+                pcbportData = pcbData.electric[pcbElectricIndex]
+                this.addPcbNodeDataByPortInfo(pdm, dm, pcb, pcbportData)
+                this.ifIndexList.push(pcbportData.ifIndex)
+                pcbElectricIndex++
+              } else if (pdm.type == 2 && pcbData.optical && pcbData.optical.length >= pcbOpticalIndex + 1 && pcbOpticalMissingCount <= 0) { // 如果出现光口识别成电口的，之前已经处理了，这里就不用处理了
+                pcbportData = pcbData.optical[pcbOpticalIndex]
+                this.addPcbNodeDataByPortInfo(pdm, dm, pcb, pcbportData)
+                this.ifIndexList.push(pcbportData.ifIndex)
+                pcbOpticalIndex++
+              } else if (dm.type == 3 && pcbData.hybrid && pcbData.hybrid.length >= pcbHybridIndex + 1) {
+                pcbportData = pcbData.hybrid[pcbHybridIndex]
+                this.addPcbNodeDataByPortInfo(pdm, dm, pcb, pcbportData)
+                this.ifIndexList.push(pcbportData.ifIndex)
+                pcbHybridIndex++
               }
-    
             })
           }
         } else {
@@ -1243,6 +1268,69 @@ export default {
           }
         })
       }
+    },
+    getPcbXY(dm, pdm) {
+      let portX = 0
+      let portY = 0
+      if (dm.direction == 1) {
+        portX = dm.x - dm.width / 2 + pdm.x
+        portY = dm.y - dm.height / 2 + pdm.y
+      } else if (dm.direction == 2) {
+        portX = dm.x - dm.height / 2 + dm.height - pdm.y
+        portY = dm.y - dm.width / 2 + pdm.x
+      } else if (dm.direction == 3) {
+        portX = dm.x - dm.width / 2 + dm.width - pdm.x
+        portY = dm.y - dm.height / 2 + dm.height - pdm.y
+      } else if (dm.direction == 4) {
+        portX = dm.x - dm.height / 2 + pdm.y
+        portY = dm.y - dm.width / 2 + dm.width - pdm.x
+      }
+      return {
+        x: portX,
+        y: portY
+      }
+    },
+    addPcbNodeDataByPortInfo(pdm, dm, pcb, pcbportData, forcePortType) {
+      pcbportData.key = pcbportData.id + this.randomName(6)
+      const pointXY = this.getPcbXY(dm, pdm)
+      const portType = forcePortType != null? forcePortType: pdm.type
+      this.graphData.nodes.push({
+        id: dm.id + '_' + pdm.id,
+        label: pdm.num,
+        type: "port-node",
+        direction: pdm.direction,
+        x: pointXY.x,
+        y: pointXY.y,
+        slotData: dm,
+        portType: portType,
+        portData: pcbportData,
+        pcb: pcb,
+        panel: this.form.panel
+      })
+    },
+    findPcbDatasByIfIndex(ports, pcbElectricData, pcbOpticalData, pcbHybridData) {
+      const pcbData = {
+        electric: [],
+        optical: [],
+        hybrid: []
+      }
+      ports.forEach(ifIndex => {
+        let ret = pcbElectricData.find(ele => ele.ifIndex === ifIndex)
+        if(ret) {
+          pcbData.electric.push(ret)
+          return
+        }
+        ret = pcbOpticalData.find(ele => ele.ifIndex === ifIndex)
+        if(ret) {
+          pcbData.optical.push(ret)
+          return
+        }
+        ret = pcbHybridData.find(ele => ele.ifIndex === ifIndex)
+        if(ret) {
+          pcbData.hybrid.push(ret)
+        }
+      })
+      return pcbData
     },
     findPcbDataByIfIndex(ifIndex, pcbElectricData, pcbOpticalData, pcbHybridData) {
       let ret = null

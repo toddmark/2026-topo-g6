@@ -39,7 +39,7 @@ export default {
               if(pcb) { // pcb不为空，说明是板卡中的端口
                 nodeWidth = portType == 1 ? pcb.portIcon['electric'].width : portType == 2 ? pcb.portIcon['optical'].width : pcb.portIcon['hybrid'].width
                 nodeHeight = portType == 1 ? pcb.portIcon['electric'].height : portType == 2 ? pcb.portIcon['optical'].height : pcb.portIcon['hybrid'].height
-                img = portType == 1 ? pcb.portIcon['electric'].working : portType == 2 ? pcb.portIcon['optical'].working : pcb.portIcon['hybrid'].working?.split(",")[0]
+                img = portType == 1 ? pcb.portIcon['electric'].blank : portType == 2 ? pcb.portIcon['optical'].blank : pcb.portIcon['hybrid'].blank
                 if (portData != null) {
                   if (portData.ifAdminStatus == 1) { // 启用
                     if (portData.ifOperStatus == 1) { // 连接
@@ -57,7 +57,7 @@ export default {
                 if (blankNode) { // 空白
                   img = portType == 1 ? panel.portIcon['electric'].blank : portType == 2 ? panel.portIcon['optical'].blank : panel.portIcon['hybrid'].blank
                 } else {
-                  img = portType == 1 ? panel.portIcon['electric'].working : portType == 2 ? panel.portIcon['optical'].working : panel.portIcon['hybrid'].working?.split(",")[0]
+                  img = portType == 1 ? panel.portIcon['electric'].blank : portType == 2 ? panel.portIcon['optical'].blank : panel.portIcon['hybrid'].blank
                   if (portData != null) {
                     if (portData.ifAdminStatus == 1) { // 启用
                       if (portData.ifOperStatus == 1) { // 连接
