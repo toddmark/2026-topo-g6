@@ -6,7 +6,7 @@
     :effect="effect"
     :arrowOffset="arrowOffset"
     :popperClass="popperClass"
-    :content="content"
+    :content="content + ''"
     :transition="transition"
     :enterable="enterable"
     :hideAfter="hideAfter"
@@ -45,7 +45,7 @@
         default: 0
       },
       popperClass: String,
-      content: String,
+      content: [String, Number],
       transition: {
         type: String,
         default: 'el-fade-in-linear'
