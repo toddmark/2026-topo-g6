@@ -350,6 +350,7 @@ export default {
       let edgeAnchor = null;
       const graph = this.graph;
       let hoverTimer = null;
+      let keyDown = null;
 
       const timerMouseEnter = (evt) => {
         if (hoverTimer) {
@@ -418,8 +419,19 @@ export default {
       graph.on("canvas:dragend", (evt) => {
         this.isDraging = false;
         // this.graph.get('canvas').set('localRefresh', true)
-        this.$refs.topoTool.showSaveTip = true;
+        if (!keyDown) {
+          // !没有按键按下时才会响应
+          this.$refs.topoTool.showSaveTip = true;
+        }
       });
+
+      graph.on("keydown", (evt) => {
+        keyDown = evt.key;
+      })
+
+      graph.on("keyup", (evt) => {
+        keyDown = null;
+      })
 
       graph.on("canvas:mousemove", (evt) => {
         const { x, y } = evt;

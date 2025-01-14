@@ -304,6 +304,7 @@ export default {
           if (renderData.nodes.length > 200) {
             this.changeLoading(true, "拓扑布局中...")
           }
+          this.$refs.topoTool.showSaveTip = true;
           // console.log("🚀 ~ emitToolsClick ~ renderData:", renderData)
 
           const selectedNodes = this.graph.findAllByState('node', 'selected');
@@ -373,6 +374,7 @@ export default {
             this.updateCurrentHull()
           }, 1000)
 
+
           break;
 
         case "alignType":
@@ -382,7 +384,7 @@ export default {
             return;
           }
           const updateNodes = getAlignType(topoToolVue.alignType, nodes);
-
+          this.$refs.topoTool.showSaveTip = true;
           updateNodes.map(item => {
             this.graph.updateItem(item.node, item.model);
           });
