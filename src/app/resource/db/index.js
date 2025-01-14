@@ -183,6 +183,8 @@ export default {
             this.paintTree(res.data);
             if (this.current == null) {
               this.current = this.metaTree[0];
+            } else if(!this.$store.getters.resourceMeta[this.current.name]) {
+              this.current = this.metaTree[0];
             }
             this.$nextTick(() => {
               this.$refs.tree.setCurrentKey(this.current.name);
@@ -200,6 +202,11 @@ export default {
     refreshPage() {
       this.cacheHosts().then(() => {
         this.$refs.table.reloadData()
+      })
+    },
+    metaTreeChanges() {
+      this.cacheHosts().then(() => {
+        this.refreshTree()
       })
     },
     paintTree(data) {
