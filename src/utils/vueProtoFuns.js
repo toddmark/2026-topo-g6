@@ -128,12 +128,14 @@ export default {
       title = "提示",
       confirmButtonText = "确定",
       cancelButtonText = "取消",
+      showCancelButton = true,
     } = params;
 
     return this.$hiteConfirm(text, title, {
       confirmButtonText,
       cancelButtonText,
       type: "warning",
+      showCancelButton,
     })
       .then(() => {
         return { action: "confirm" };
