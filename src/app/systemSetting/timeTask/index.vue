@@ -114,12 +114,12 @@ export default {
             type: "router",
             router: { name: "timeTaskView", params: "id" },
           },
-          {
-            name: "type",
-            label: "分类",
-            width: 100,
-            widthFixed: true,
-          },
+          // {
+          //   name: "type",
+          //   label: "分类",
+          //   width: 100,
+          //   widthFixed: true,
+          // },
           {
             name: "cron",
             label: "周期",

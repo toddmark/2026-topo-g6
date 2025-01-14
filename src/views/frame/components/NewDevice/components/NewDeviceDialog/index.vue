@@ -33,7 +33,7 @@
                   <template #headers>
                     <hite-button @click="batchAdd">入库</hite-button>
                     <hite-button @click="batchDel">删除</hite-button>
-                    <hite-button @click="batchIgnore">隐藏</hite-button>
+                    <hite-button @click="batchIgnore">忽略</hite-button>
                   </template>
                   <template v-slot:row="data">
                     <alarm-label
