@@ -43,7 +43,7 @@
               </hite-collapse-item>
               <hite-collapse-item title="用户登录总次数" name="2">
                 <p v-if="totalTimesCount" class="total-text">
-                  登录时长总计：{{ totalTimesCount }}
+                  登录次数总计：{{ totalTimesCount }}
                 </p>
                 <hite-static-table
                   :config="loginTimesTableConfig"
