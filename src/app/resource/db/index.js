@@ -213,6 +213,15 @@ export default {
         this.refreshTree()
       })
     },
+    initTree(data) {
+      let arr = data[0].children;
+      let ps = this.$store.getters.permissions;
+      let temp = {};
+      for (let p of ps) {
+        temp[p] = true;
+      }
+      this.metaTree = this.walk(arr, temp);
+    },
     // 刷新树时，this.metaTree和里面现有节点不能被重新赋值，否则树的之前的操作状态就没了
     paintTree(data) {
       let arr = data[0].children;
@@ -277,8 +286,10 @@ export default {
       newNames.forEach((nn, index) => {
         newNameIndex[nn] = index
       })
-      oldTreeChildren.sort((a, b) => newNameIndex[a] - newNameIndex[b])
-      alterTreeDataProp(oldTreeChildren.children, newTreeChildren.children)
+      oldTreeChildren.sort((a, b) => newNameIndex[a.name] - newNameIndex[b.name])
+      oldTreeChildren.forEach((oldChild, index) => {
+        this.alterTreeDataProp(oldChild.children, newTreeChildren[index].children)
+      })
     },
     metaChange(data, node) {
       this.current = data;
