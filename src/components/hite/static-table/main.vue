@@ -48,7 +48,7 @@
           </el-table-column>
         </template>
         <template v-for="(column, index) in config.columns">
-          <el-table-column :show-overflow-tooltip="column.type != 'input' && column.type != 'template' || column.showOverflowTooltip"
+          <el-table-column :show-overflow-tooltip="column.type != 'input' && column.type != 'template' && column.type != 'split' || column.showOverflowTooltip"
             v-if="!column.hidden || (column.hidden && typeof column.hidden == 'function' && !column.hidden())" :key="column.name"
             :sortable="sortable == 'custom' ? (column.sortable == false? false: 'custom') : (column.sortable == false ? false : true )"
             :sort-method="typeof column.sortMethod === 'function' ? column.sortMethod : void 0"
@@ -140,6 +140,25 @@
                   <hite-organization-name
                     :value="getCellValue(scope.row, column)"
                   ></hite-organization-name>
+                </hite-placeholder>
+              </span>
+              <span v-else-if="column.type === 'split'">
+                <hite-placeholder
+                  :value="getCellValue(scope.row, column)"
+                  use-default-slot
+                >
+                  <div class="split-cell">
+                    <div
+                      class="split-cell-item"
+                      v-for="(item, index) in splitString({
+                        data: getCellValue(scope.row, column),
+                        symbol: column.splitSymbol,
+                      })"
+                      :key="item + index"
+                    >
+                      <hite-cell-tooltip :value="item" />
+                    </div>
+                  </div>
                 </hite-placeholder>
               </span>
               <span v-else>
@@ -299,6 +318,21 @@
 
     .router-link {
       cursor: pointer;
+    }
+  }
+
+  .split-cell {
+    margin-left: -12px;
+    margin-right: -12px;
+    .split-cell-item {
+      padding-left: 12px;
+      padding-right: 12px;
+      height: 37px;
+      line-height: 36px;
+      border-top: 1px solid var(--header-row-class-name-border-color);
+      &:first-child {
+        border-top: none;
+      }
     }
   }
 }

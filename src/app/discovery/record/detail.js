@@ -1,7 +1,7 @@
 import recordService from "@/api/discovery/recordService.js";
 import resourceMeta from '@/app/components/meta/resource/index.vue';
 import discoveryService from "@/api/discovery/discover.js";
-import { filterTree } from "@/utils/tree";
+import { filterTree, findNodeByLevelOrder } from "@/utils/tree";
 import { getArray, getObject, getNumber } from "@/utils";
 import MonacoEditorDialog from "@/app/components/monaco/monacoEditorDialog/index.vue";
 import { getDiscParamsDlCfg } from "@/app/components/discover/paramsDialog/utils/config";
@@ -137,10 +137,21 @@ export default {
             });
           }
           this.metaTree = tree;
-          this.current = this.metaTree[0];
-          this.$nextTick(() => {
-            this.$refs.tree.setCurrentKey("Resource");
+
+          const currentMetaClass = this.current?.metaClass;
+          const target = findNodeByLevelOrder({
+            root: this.metaTree,
+            condition: ({ node }) => {
+              return node.metaClass === currentMetaClass;
+            },
           });
+
+          this.current = target ? target : this.metaTree[0];
+
+          this.current &&
+            this.$nextTick(() => {
+              this.$refs.tree.setCurrentKey(this.current.metaClass);
+            });
         } else {
           this.$error("查询失败", res);
         }
@@ -405,14 +416,7 @@ export default {
 
       this.$downloadTXT({ filename, text });
     },
-    showPlan(){
-    },
-    closeDiscoveryParamsDialog() {
-      this.discParamsDlCfg = getDiscParamsDlCfg();
-    },
-  },
-  watch: {
-    current(val) {
+    handleCurrentChange(val) {
       this.tableLoaded = false;
       this.tableConfig.columns = getTableColumns(val?.metaClass)
       this.$nextTick(() => {
@@ -421,21 +425,32 @@ export default {
         if (node != null) {
           this.tableLoaded = true;
           this.formName = this.__getMetaForm(node.data.metaClass, "RESOURCE", "config");
-          // formService.get(this.formName).then(res => {
-          //   if (res.status == 200) {
-          //     let operation = {
-          //       actions: [
-          //         { name: "delete", label: "删除", icon: "&#xe65c;", act: this.rowAction }]
-          //     };
-          //     let tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);
-          //     this.tableConfig = tableConfig;
-          //     this.tableLoaded = true;
-          //   }
-          // }).catch(err => {
-          //   console.log(err);
-          // })
         }
       });
+    },
+    showPlan(){
+    },
+    closeDiscoveryParamsDialog() {
+      this.discParamsDlCfg = getDiscParamsDlCfg();
+    },
+  },
+  watch: {
+    current(val, oldVal) {
+      oldVal = getObject(oldVal);
+      const isMetaChange = val.metaClass !== oldVal.metaClass;
+
+      // meta是否改变
+      if (isMetaChange) {
+        this.handleCurrentChange(val);
+      } else {
+        // meta没有改变，那么对比total，是否改变
+        // count改变的话请求
+        const isCountChange = val.count !== oldVal.count;
+        const isZeroCount = val.count === 0;
+        if (isCountChange || isZeroCount) {
+          this.handleCurrentChange(val);
+        }
+      }
     },
     "record.name": {
       handler: debounce(function (val) {
