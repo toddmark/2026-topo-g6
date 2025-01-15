@@ -1,7 +1,7 @@
 import Vue from "vue";
 import Sortable from "sortablejs";
 import indicatorService from '@/api/display/indicator';
-import {getArray, getObject} from "@/utils/index";
+import { splitString, getArray, getObject } from "@/utils/index";
 import meta from "@/utils/meta.js";
 import ExpandRows from "./utils/expandRows";
 
@@ -578,6 +578,11 @@ export default {
       // if(trEle && trEle.classList.contains("hover-row-new")) {
       //   trEle.classList.remove('hover-row-new')
       // }
+    },
+    splitString(args = {}) {
+      const { data, splitSymbol = ";" } = args;
+      const list = splitString({ data, symbol: splitSymbol });
+      return list;
     },
     findParentEle(node, target) {
       if(!node) {

@@ -183,9 +183,21 @@ export function getNumber(data, defaultValue = 0) {
   return typeof data === "number" && !isNaN(data) ? data : defaultValue;
 }
 
-export function splitString({ data, symbol = ",", defaultValue = [] } = {}) {
+export function splitString({
+  data,
+  symbol = ",",
+  isTrim = true,
+  defaultValue = [],
+} = {}) {
   data = getString(data);
-  data = data.length ? data.split(symbol) : defaultValue;
+  if (data.length > 0) {
+    data = data.split(symbol);
+    if (isTrim) {
+      data = data.map((item) => item.trim());
+    }
+  } else {
+    data = defaultValue;
+  }
 
   return data;
 }

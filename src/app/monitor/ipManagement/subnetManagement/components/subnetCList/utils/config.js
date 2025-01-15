@@ -64,20 +64,23 @@ export const getTableConfig = (params = {}) => {
       {
         name: "linkIp",
         label: "接入设备",
-        width: 260,
+        width: 150,
         sortable: false,
+        type: "split",
       },
       {
         name: "linkPort",
         label: "接入端口",
         width: 298,
         sortable: false,
+        type: "split",
       },
       {
         name: "linkVlan",
         label: "接入Vlan",
-        width: 150,
+        width: 120,
         sortable: false,
+        type: "split",
       },
       {
         name: "bizBusiness",
