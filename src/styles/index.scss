@@ -1261,6 +1261,20 @@ aside {
   }
 }
 
+div.common-contextmenu.menu {
+  background: var(--basic-bg-color);
+  .menu_item__available {
+    background: var(--basic-bg-color);
+    color: var(--basic-font-color);
+    &.menu_item__divided {
+      border: none;
+    }
+    &:hover {
+      background: var(--left-menu-item-hover-bg);
+    }
+  }
+}
+
 div.common-tooltip {
   &.el-tooltip__popper {
     background-color: var(--basic-bg-color);
