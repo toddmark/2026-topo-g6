@@ -90,13 +90,7 @@
                               </hite-row>
                               <hite-row>
                                 <hite-form-item label="禁用" prop="disabled">
-                                  <hite-switch
-                                    v-model="meta.disabled"
-                                    :active-value="true"
-                                    :inactive-value="false"
-                                    active-text="禁用"
-                                    inactive-text="启用"
-                                  ></hite-switch>
+                                  <el-checkbox v-model="meta.disabled" @change="checkHasResources"></el-checkbox>
                                 </hite-form-item>
                               </hite-row>
                               <hite-row>
