@@ -13,6 +13,8 @@
                       <alarm-input v-model="form.alarmLevel" multiple />
                     </hite-form-item>
                   </hite-col>
+                </hite-row>
+                <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="图形属性">
                       <hite-checkbox-group v-model="form.graphProps">
