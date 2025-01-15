@@ -268,13 +268,24 @@ const getNodes = (mainTopo, event) => {
   let result = [];
 
   const mode = mainTopo.graph.getCurrentMode();
-  const nodes = mainTopo.graph.findAllByState("node", "selected").filter(item => {
+  const allSelectedNodes = mainTopo.graph.findAllByState("node", "selected");
+  if (allSelectedNodes.length > 0) {
+    result.push({
+      label: "创建子图",
+      onClick: () => {
+        console.log('mmm', mainTopo);
+        mainTopo.$emit('createTopoGraph');
+      },
+    })
+  }
+
+  const physicsNodes = allSelectedNodes.filter(item => {
     const model = item.getModel();
     return !model?.config.isVirtualNode && model.resourceClass !== 'Subnet' && !model?.config?.hasDeleted
   });
 
-  if (nodes.length === 2) {
-    const resourceIds = nodes.map(item => {
+  if (physicsNodes.length === 2) {
+    const resourceIds = physicsNodes.map(item => {
       return item.getModel().resourceId;
     })
     result.push({
@@ -291,7 +302,7 @@ const getNodes = (mainTopo, event) => {
   // 运行态
   if (mode === 'default') {
     //创建网络风暴规则
-    if (nodes.length >= 2 && mode === 'default') {
+    if (physicsNodes.length >= 2 && mode === 'default') {
       if (mainTopo.$$hiteConfig.topo.config.node.createStorm) {
         result.push({
           label: "创建网络风暴规则",
@@ -299,7 +310,7 @@ const getNodes = (mainTopo, event) => {
             mainTopo.$toPage({
               name: "stormSettingAdd",
               params: {
-                resourceId: nodes.map(item => item.getModel().resourceId),
+                resourceId: physicsNodes.map(item => item.getModel().resourceId),
               }
             });
           },

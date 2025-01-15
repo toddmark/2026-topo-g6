@@ -19,6 +19,7 @@
           ref="mainTopo"
           :getLeftTree="getLeftTree"
           :changeLoading="changeLoading"
+          @createTopoGraph="openNameDialog"
         />
       </div>
     </left-right-template>
@@ -101,6 +102,9 @@ export default {
     },
     closeLeft() {
       this.$refs["mainTopo"].changeSize();
+    },
+    openNameDialog() {
+      this.$refs['leftTree'].openNameDialog('拓扑图');
     },
   },
 };

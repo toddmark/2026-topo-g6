@@ -1594,6 +1594,7 @@ export default {
     background: rgba(20, 137, 244, 0.1);
     border-radius: 4px;
     padding: 2px;
+    white-space: nowrap;
     .icon {
       color: #479df5;
     }
