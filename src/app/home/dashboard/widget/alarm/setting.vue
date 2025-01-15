@@ -32,6 +32,8 @@
                       <alarm-input v-model="form.alarmLevel" multiple />
                     </hite-form-item>
                   </hite-col>
+                </hite-row>
+                <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="最近恢复(小时)" :prop="form.showRecentRecoverInterval? 'recentRecoverInterval': ''">
                       <hite-input v-model="form.recentRecoverInterval" :readonly="!form.showRecentRecoverInterval" @input="intervalChange" placeholder="请输入">
