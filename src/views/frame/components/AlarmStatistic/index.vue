@@ -2,7 +2,6 @@
   <div class="alarm-statistic-msg-container" v-show="count > 0">
     <el-badge
       class="userbar-badge"
-      :class="getClassName()"
       :value="count"
       :max="99"
     >
@@ -155,18 +154,18 @@ export default {
 
           this.count = count;
           this.maxAlarmLevel = level;
+          if (this.maxAlarmLevel != null) {
+            const elBadgeContent = document.querySelector('.alarm-statistic-msg-container .userbar-badge .el-badge__content.is-fixed')
+            elBadgeContent.classList.forEach(cl => {
+              if(cl.startsWith('alarm-level-')) {
+                elBadgeContent.classList.remove(cl)
+              }
+            })
+            const maxAlarmLevelClassName = this.__getAlarmLevelBgColor(this.maxAlarmLevel)
+            elBadgeContent.classList.add(maxAlarmLevelClassName)
+          }
         }
       });
-    },
-    getClassName() {
-      if (this.maxAlarmLevel != null) {
-        const config = levelMap[this.maxAlarmLevel];
-        if (config) {
-          return config.class;
-        }
-      }
-
-      return "";
     },
 
     toMonitorAlarmPage() {

@@ -8,6 +8,15 @@
     "6": "alarm-level-6-color-thales",
     "7": "alarm-level-7-color-thales"
   },
+  "alarmLevelBgColor": {
+    "1": "alarm-level-1-bg-color-thales",
+    "2": "alarm-level-2-bg-color-thales",
+    "3": "alarm-level-3-bg-color-thales",
+    "4": "alarm-level-4-bg-color-thales",
+    "5": "alarm-level-5-bg-color-thales",
+    "6": "alarm-level-6-bg-color-thales",
+    "7": "alarm-level-7-bg-color-thales"
+  },
   "alarmLevelColorValue": {
     "1": "#9FAEC9",
     "2": "#52BC48",
