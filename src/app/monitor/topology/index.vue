@@ -19,7 +19,6 @@
           ref="mainTopo"
           :getLeftTree="getLeftTree"
           :changeLoading="changeLoading"
-          @createTopoGraph="openNameDialog"
         />
       </div>
     </left-right-template>

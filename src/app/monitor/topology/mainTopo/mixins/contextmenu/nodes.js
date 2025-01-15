@@ -269,15 +269,6 @@ const getNodes = (mainTopo, event) => {
 
   const mode = mainTopo.graph.getCurrentMode();
   const allSelectedNodes = mainTopo.graph.findAllByState("node", "selected");
-  if (allSelectedNodes.length > 0) {
-    result.push({
-      label: "创建子图",
-      onClick: () => {
-        console.log('mmm', mainTopo);
-        mainTopo.$emit('createTopoGraph');
-      },
-    })
-  }
 
   const physicsNodes = allSelectedNodes.filter(item => {
     const model = item.getModel();
@@ -331,6 +322,10 @@ const getNodes = (mainTopo, event) => {
 
 
       let originData = [];
+      if (config.isVirtualNode || (event.item.hasState('selected') && allSelectedNodes.length > 1)) {
+        // 事件在虚拟图元，或者选中多个图元时，在物理节点上右键，不做右键菜单展示
+        return false;
+      }
       // 需要去查询预置数据
       if (!config.contextMenuInfo || (config.contextMenuInfo?.length === 0 && !config?.hasDeleted)) {
         toolService.getContextMenu(model.resourceClass).then((res) => {

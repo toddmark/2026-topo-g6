@@ -1,6 +1,8 @@
 import getNodes from "./nodes";
 import getEdges from "./edges";
 import getCanvasMenu from "./canvas";
+import { createTopoGraph } from "./nodesEvent";
+
 
 export default {
   methods: {
@@ -14,21 +16,36 @@ export default {
         const model = event.item.getModel();
 
         const { config } = model;
-        if (config.isVirtualNode || config.isVirtualEdge || config.hasDeleted) {
-          return false;
-        }
 
-        if (config?.contextMenuInfo?.length > 0) {
-          const checkedLength = config.contextMenuInfo.filter(item => item.checked).length;
-          if (checkedLength === 0) {
+        const allSelectedNodes = this.graph.findAllByState("node", "selected");
+        if (allSelectedNodes.length > 1) {
+          // 选中多个图元
+          items.push({
+            label: "创建子图",
+            onClick: () => {
+              createTopoGraph(this);
+            },
+          })
+        } else {
+          // 右键单个图元的判断条件
+          if (config.isVirtualNode || config.isVirtualEdge || config.hasDeleted) {
             return false;
+          }
+
+          if (config?.contextMenuInfo?.length > 0) {
+            const checkedLength = config.contextMenuInfo.filter(item => item.checked).length;
+            if (checkedLength === 0) {
+              return false;
+            }
           }
         }
 
         if (type === 'node') {
-          // 图元右键
+          // 物理图元右键
           const nodes = getNodes(this, event);
-          items = items.concat(nodes)
+          if (nodes) {
+            items = items.concat(nodes)
+          }
         }
         if (type === 'edge') {
           // 编辑态没有右键
@@ -39,7 +56,7 @@ export default {
           const edges = getEdges(this, event.item);
           items = items.concat(edges)
         }
-        if (items.length === 0 || items.every(item => item.label ==='')) {
+        if (items.length === 0 || items.every(item => item.label === '')) {
           return false;
         }
 

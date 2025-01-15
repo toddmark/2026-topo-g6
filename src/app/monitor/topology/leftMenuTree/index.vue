@@ -242,7 +242,7 @@
       </div>
     </el-tree>
 
-    <AddTreeNodeVue ref="AddTreeNode" @createTreeNode="createTreeNode" />
+    <AddTreeNodeVue ref="AddTreeNode" @createTreeNode="createTreeNode" :treeData="treeData"/>
     <!-- <button @click="addNode">Add Node</button> -->
   </div>
 </template>
@@ -409,6 +409,7 @@ export default {
 
     //! 这个方法设计的，有点失败。谁维护，谁宽恕。
     openNameDialog(type, data = null, isEdit = false, confirmFn, ope) {
+
       // if (!data && this.currentNode) {
       //   data = this.currentNode;
       // }
@@ -568,7 +569,7 @@ export default {
     },
 
     clickDelete(data) {
-      if (data.children.length > 0) {
+      if (data.children?.length > 0) {
         this.$message.error("当前文件夹下存在子级无法删除！");
         return;
       }
@@ -577,7 +578,6 @@ export default {
         cancelButtonText: "取消",
         type: "warning",
       }).then(async () => {
-        console.log("data", data);
         // 删除拓扑图的成功回调
         const successCall = () => {
           this.$message({

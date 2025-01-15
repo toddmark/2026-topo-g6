@@ -13,6 +13,7 @@
       :rules="rules"
       ref="form"
       :model="form"
+      label-width="100px"
     >
       <hite-form-item :label="`${title}名称`" prop="fileName">
         <el-input
@@ -20,6 +21,14 @@
           class="addnode-input"
           maxlength="16"
         />
+      </hite-form-item>
+      <hite-form-item v-if="ope === '创建子图'" label="拓扑目录">
+        <el-cascader
+          :props="{ checkStrictly: true, expandTrigger: 'hover' }"
+          class="tree-select"
+          @change="treeCheck"
+          :options="treeDataState"
+        ></el-cascader>
       </hite-form-item>
     </hite-form>
     <span slot="footer" class="dialog-footer">
@@ -34,6 +43,9 @@
 <script>
 export default {
   name: "HportalAddTreeNode",
+  props: {
+    treeData: {},
+  },
 
   data() {
     return {
@@ -41,6 +53,7 @@ export default {
       title: "",
       form: {
         fileName: "",
+        treeCheck: "",
       },
       rules: {
         fileName: [{ required: true, message: "不能为空", trigger: "blur" }],
@@ -53,6 +66,38 @@ export default {
   },
 
   mounted() {},
+
+  computed: {
+    treeDataState() {
+      console.log("tree", this.treeData);
+      const resortTree = (branch, parentId) => {
+        branch.forEach((item, index) => {
+          if (item.children && item.children.length > 0) {
+            resortTree(item.children, item.id);
+          }
+          const { id, isLeaf } = item;
+          item.value = `${item.id}-${item.isLeaf}`;
+          // 只能选择目录节点
+          item.disabled = isLeaf;
+        });
+      };
+
+      resortTree(this.treeData, 0);
+      function recombineTree(data) {
+        for (let i = 0; i < data.length; i++) {
+          if (data[i].children && data[i].children.length === 0) {
+            delete data[i].children;
+          } else if (data[i].children && data[i].children.length > 0) {
+            recombineTree(data[i].children);
+          }
+        }
+      }
+
+      recombineTree(this.treeData);
+
+      return this.treeData;
+    },
+  },
 
   methods: {
     handleClose() {
@@ -80,21 +125,27 @@ export default {
       }
     },
     confirm() {
-      if (this.confirmFn) {
-        this.confirmFn(this.form.fileName);
-        this.toggleVisible();
-      } else {
-        this.$refs["form"].validate((valid) => {
-          if (valid) {
+      this.$refs["form"].validate((valid) => {
+        if (valid) {
+          if (this.confirmFn) {
+            this.confirmFn(this.form.fileName, this.form);
+          } else {
             this.$emit(
               "createTreeNode",
               { ...this.currentNodeData, label: this.form.fileName },
               this.title,
               this.isEdit
             );
-            this.toggleVisible();
           }
-        });
+          this.toggleVisible();
+        }
+      });
+    },
+
+    treeCheck(val) {
+      console.log("🚀 ~ treeCheck ~ val:", val)
+      if (val.length > 0) {
+        this.form.treeCheck = val.at(-1)[0].split("-")?.[0];
       }
     },
   },
@@ -107,6 +158,9 @@ export default {
   text-align: center;
 }
 .addnode-input {
+  width: 300px;
+}
+.tree-select {
   width: 300px;
 }
 </style>
