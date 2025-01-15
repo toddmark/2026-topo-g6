@@ -31,20 +31,28 @@
 
           <hite-col :span="24">
             <hite-collapse>
-              <hite-collapse-item title="用户登录总时长" name="1">
-                <p v-if="totalTimeCount" class="total-text">
-                  登录时长总计：{{ totalTimeCount }}
-                </p>
+              <hite-collapse-item name="1">
+                <template slot="title">
+                  用户登录总时长<!--
+                --><template v-if="totalTimeCount"
+                    ><!--
+                -->：{{ totalTimeCount }}
+                  </template>
+                </template>
                 <hite-static-table
                   :config="loginTimeCountTableConfig"
                   :value="loginTimeCountTable"
                 >
                 </hite-static-table>
               </hite-collapse-item>
-              <hite-collapse-item title="用户登录总次数" name="2">
-                <p v-if="totalTimesCount" class="total-text">
-                  登录时长总计：{{ totalTimesCount }}
-                </p>
+              <hite-collapse-item name="2">
+                <template slot="title">
+                  用户登录总次数<!--
+                  --><template v-if="totalTimesCount"
+                    ><!--
+                  -->：{{ totalTimesCount }}
+                  </template>
+                </template>
                 <hite-static-table
                   :config="loginTimesTableConfig"
                   :value="loginTimesTable"
@@ -266,7 +274,7 @@ export default {
       this.visible = true;
       this.form.timeRange[0] = moment()
         .date(moment().date())
-        .subtract(1, 'months')
+        .subtract(1, "months")
         .format("yyyy-MM-DD HH:mm:ss");
 
       this.form.timeRange[1] = moment()

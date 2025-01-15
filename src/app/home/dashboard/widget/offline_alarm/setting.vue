@@ -13,7 +13,9 @@
                       <alarm-input v-model="form.alarmLevel" multiple />
                     </hite-form-item>
                   </hite-col>
-                  <hite-col :span="12">
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="24">
                     <hite-form-item label="离线时长" prop="duration">
                       <hite-checkbox-group v-model="form.duration">
                         <hite-checkbox :label="2">2小时</hite-checkbox>

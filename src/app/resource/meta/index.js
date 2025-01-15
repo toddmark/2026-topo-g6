@@ -2,6 +2,7 @@ import imgSetting from '@/app/components/imgSetting'
 import metaService from "@/api/cmdb/metaService";
 import permissionService from "@/api/permission/permissionService";
 import componentTypeService from '@/api/cmdb/componentTypeService.js';
+import resourceService from '@/api/cmdb/resourceService.js';
 import metaSelect from '@/app/components/meta/select';
 import formSelect from '@/app/components/form/select';
 import enumSelect from '@/app/components/enum/select';
@@ -631,6 +632,30 @@ export default {
     changeUnsave2True() {
       this.unsave = true;
     },
+    checkHasResources(val) { 
+      // 资源类型下存在资源，则不能禁用
+      if(val) {
+        resourceService.page({
+          metaClass: this.meta.name,
+          pageNum: 1,
+          pageSize: 1,
+        }).then(res => {
+          if (res.status == 200) {
+            const list = res.data.rows;
+            if(list && list.length > 0) {
+              this.$message({
+                message: '资源类型['+ this.meta.label +']下已存在资源，不能禁用！',
+                type: 'warning'
+              });
+              this.meta.disabled = false
+              return
+            }
+          } else {
+            this.$errorTip("读取资源失败：" + res.message);
+          }
+        })
+      }
+    }
   },
   computed: {
     defaultDate:{

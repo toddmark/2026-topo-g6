@@ -541,7 +541,11 @@ export default {
       return new Promise((resolve) =>
         this.$refs.form.validate((valid) => {
           if (valid) {
-            valid = validateCarouselTabs(this.carouselTabs);
+            const { form, carouselTabs } = this;
+            valid = validateCarouselTabs({
+              form,
+              carouselTabs,
+            });
 
             if (!valid) {
               this.$warn("请填写轮播标签中的页面内容!");

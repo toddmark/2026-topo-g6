@@ -71,6 +71,7 @@ export default {
       this.discovery.plan.method = "refresh";
       this.discovery.plan.meta = "custom";
       this.discovery.plan.metaClasses = [data.name];
+      this.discovery.plan.discoverLink = 1;
 
       //增加特殊参数，用于对未知设备和未知交换机进行识别
       if (data.name === "ipDevice" || data.name === "unknownSwitch" || data.name === "etherSwitch") {
