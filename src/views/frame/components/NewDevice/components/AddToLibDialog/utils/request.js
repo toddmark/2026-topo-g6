@@ -15,7 +15,6 @@ export const queryCategoryTree = async () => {
 
       const tree = filterTree({
         root: getArray(res.data),
-        emptyChildrenOnCopy: false,
         condition: ({ node }) => {
           const ifTargetNode = node.name !== "subnet";
 

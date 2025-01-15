@@ -118,11 +118,9 @@ export const getSelectTopoDialogCfg = () => {
 };
 
 export const getProgressingCfg = (args = {}) => {
-  const { text = "入库中，请不要关闭弹窗" } = args;
+  const { text = "入库中" } = args;
   return {
     loading: false,
     text,
-    textDot: "true",
-    progress: { percentage: 0 },
   };
 };

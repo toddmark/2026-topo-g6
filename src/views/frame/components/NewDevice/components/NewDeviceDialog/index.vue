@@ -11,13 +11,8 @@
     >
       <div
         class="dialog-container"
-        v-hite-loading-progress="progressingCfg.loading"
+        v-loading="progressingCfg.loading"
         :element-loading-text="progressingCfg.text"
-        :element-loading-progress-attrs="
-          JSON.stringify(progressingCfg.progress)
-        "
-        :element-loading-text-dot="progressingCfg.textDot"
-        element-loading-border="true"
       >
         <div class="content-wrapper" v-loading="loading">
           <el-tabs v-model="selectedTab" type="card" @tab-click="handleTabClick">
@@ -33,7 +28,7 @@
                   <template #headers>
                     <hite-button @click="batchAdd">入库</hite-button>
                     <hite-button @click="batchDel">删除</hite-button>
-                    <hite-button @click="batchIgnore">隐藏</hite-button>
+                    <hite-button @click="batchIgnore">忽略</hite-button>
                   </template>
                   <template v-slot:row="data">
                     <alarm-label
@@ -56,7 +51,7 @@
             </el-tab-pane>
             <el-tab-pane label="入库日志" name="importedLog" lazy>
               <div class="imported-log-wrapper">
-                <imported-log ref="importedLog" recordId="newDevice" />
+                <imported-log ref="importedLog" />
               </div>
             </el-tab-pane>
           </el-tabs>
