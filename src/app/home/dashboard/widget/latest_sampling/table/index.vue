@@ -411,24 +411,8 @@ export default {
                     isKey: i.isKey
                   }
                 }))
-                this.$set(row, 'indicatorItemsKeysPage', [])
-                this.$set(row, 'indicatorItemsKeysTableConfig', {
-                  selectMode: false,
-                  columns: [
-                  ],
-                  tableHeight: undefined,
-                  sort: {},
-                })
               } else {
                 this.$set(row, 'itemPage', [])
-                this.$set(row, 'indicatorItemsKeysPage', [])
-                this.$set(row, 'indicatorItemsKeysTableConfig', {
-                  selectMode: false,
-                  columns: [
-                  ],
-                  tableHeight: undefined,
-                  sort: {},
-                })
               }
             } else { // 单实例
               if (row.items && row.items.length > 0) {
@@ -490,7 +474,17 @@ export default {
                 isKey: i.isKey
               }
             }))
-      }
+          }
+          if (row.type === 'collection') {
+            this.$set(row, 'indicatorItemsKeysPage', [])
+            this.$set(row, 'indicatorItemsKeysTableConfig', {
+              selectMode: false,
+              columns: [
+              ],
+              tableHeight: undefined,
+              sort: {},
+            })
+          }
         } else {
           this.$refs.errNotice.open(res.message)
         }
@@ -659,12 +653,16 @@ export default {
             const expandRightTableWrapper = this.$refs['expand-right-table-wrapper' + row.name]
             if(expandRightTableWrapper) {
               const tableHeight = expandRightTableWrapper.offsetHeight
-              row.indicatorItemsTableConfig.tableHeight = tableHeight
-              row.indicatorItemsKeysTableConfig.tableHeight = tableHeight
+              this.indicatorItemsTableConfig.tableHeight = tableHeight
+              if(row.type === 'collection') {
+                row.indicatorItemsKeysTableConfig.tableHeight = tableHeight
+              }
             }
           } else {
-            row.indicatorItemsTableConfig.tableHeight = undefined
-            row.indicatorItemsKeysTableConfig.tableHeight = undefined
+            this.indicatorItemsTableConfig.tableHeight = undefined
+            if(row.type === 'collection') {
+              row.indicatorItemsKeysTableConfig.tableHeight = undefined
+            }
           }
           this.refreshTable = true
         })
