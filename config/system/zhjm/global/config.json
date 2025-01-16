@@ -3,5 +3,6 @@
   "helpCenter": true,
   "loginMode": "outer",
   "loginUrl": "https://baidu.com/",
-  "rightTopCornerRing": false
+  "rightTopCornerRing": false,
+  "sysConfig": "zhjm"
 }

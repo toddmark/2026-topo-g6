@@ -1,6 +1,6 @@
 <template>
   <div class="timelineChart-container">
-    <div class="chart-wrapper">
+    <div class="chart-wrapper" :class="{'chart-wrapper-thales': sysConfig === 'thales'}">
       <div class="chart-head">
         <template v-for="option in alarmLevelOptions">
           <div class="alarm-level" :class="{active: currLevelArr.includes(option.value)}" v-if="settingData.alarmLevel.includes(option.value)"
@@ -10,7 +10,7 @@
             </div>
             <div class="alarm-level-label">
               <span>{{ option.label }}</span>
-              <i class="level-check iconfont">&#xe63a;</i>
+              <!-- <i class="level-check iconfont">&#xe63a;</i> -->
             </div>
           </div>
         </template>
@@ -21,7 +21,7 @@
           </div>
           <div class="alarm-level-label">
             <span>近{{ settingData.recentRecoverInterval }}h恢复</span>
-            <i class="level-check iconfont">&#xe63a;</i>
+            <!-- <i class="level-check iconfont">&#xe63a;</i> -->
           </div>
         </div>
       </div>
@@ -360,11 +360,13 @@ export default {
           }
         }
       ),
-      alarmLevelCount: alarmLevelCount
+      alarmLevelCount: alarmLevelCount,
+      sysConfig: ''
     }
   },
   mounted() {
     // this.initAlarmLevelCount()
+    this.sysConfig = this.$$hiteConfig.global.config.sysConfig
     this.init()
   },
   beforeDestroy() {
@@ -688,6 +690,9 @@ export default {
     min-width: 480px;
     display: flex;
     flex-direction: column;
+    &.chart-wrapper-thales {
+      min-width: 520px;
+    }
 
     .chart-head {
       padding: 5px 12px 6px 14px;
@@ -706,21 +711,21 @@ export default {
         text-align: center;
         cursor: pointer;
         // position: relative;
-        .level-check {
-          position: absolute;
-          bottom: 0;
-          right: 2px;
-          font-size: 14px;
-          color: #39ADFF;
-          opacity: 0;
-        }
+        // .level-check {
+        //   position: absolute;
+        //   bottom: 0;
+        //   right: 2px;
+        //   font-size: 14px;
+        //   color: #39ADFF;
+        //   opacity: 0;
+        // }
 
         &.active {
           background: rgba(57, 173, 255, 0.1);
 
-          .level-check {
-            opacity: 1;
-          }
+          // .level-check {
+          //   opacity: 1;
+          // }
         }
 
         .alarm-level-count {
@@ -753,9 +758,10 @@ export default {
           margin-top: 2px;
           display: inline-block;
           position: relative;
-          padding-left: 18px;
-          padding-right: 18px;
+          // padding-left: 18px;
+          // padding-right: 18px;
           max-width: 100%;
+          text-align: center;
 
           span {
             display: inline-block;

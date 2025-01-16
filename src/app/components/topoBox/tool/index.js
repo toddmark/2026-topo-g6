@@ -11,7 +11,7 @@ export default {
   data() {
     return {
       layoutOptions,
-      eagleEyeSwitch: false,
+      eagleEyeSwitch: true,
       layoutType: "",
     };
   },

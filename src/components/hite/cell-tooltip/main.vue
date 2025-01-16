@@ -1,5 +1,5 @@
 <template>
-  <hite-tooltip :content="value" effect="dark" placement="top">
+  <hite-tooltip :manual="manual" :content="value" effect="dark" placement="top">
     <div class="link-tooltip">
       <hite-placeholder :value="value" use-default-slot>
         <a
@@ -34,6 +34,10 @@ export default {
       default: false,
     },
     useDefaultSlot: {
+      type: Boolean,
+      default: false,
+    },
+    manual: {
       type: Boolean,
       default: false,
     },
