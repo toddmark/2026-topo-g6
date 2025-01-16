@@ -1200,6 +1200,25 @@ export default {
                 this.addPcbNodeDataByPortInfo(pdm, dm, pcb, pcbportData)
                 this.ifIndexList.push(pcbportData.ifIndex)
                 pcbHybridIndex++
+              } else {
+                this.unknownCount++
+                if (this.settingData.showSpace) {
+                  const pointXY = this.getPcbXY(dm, pdm)
+                  this.graphData.nodes.push({
+                    id: dm.id + '_' + pdm.id,
+                    label: pdm.num,
+                    type: "port-node",
+                    direction: pdm.direction,
+                    x: pointXY.x,
+                    y: pointXY.y,
+                    blankNode: true,
+                    slotData: dm,
+                    portType: pdm.type,
+                    portData: null,
+                    pcb: pcb,
+                    panel: this.form.panel
+                  })
+                }
               }
             })
           }
