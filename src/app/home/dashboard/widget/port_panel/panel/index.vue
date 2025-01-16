@@ -82,7 +82,7 @@
                           </hite-tooltip>
                         </span>
                       </div>
-                      <div class="count-item">
+                      <div class="count-item" v-if="unknownCount > 0">
                         <img src="/static/images/widget/wd-port-electric-unknown.svg" style="width: 16px; height: 16px;">
                         <span class="text-state-info">
                           <span style="color: #9B9B9B; margin-left: 4px; margin-right: 4px;">未知</span>
@@ -180,7 +180,7 @@
                             </hite-tooltip>
                           </span>
                         </div>
-                        <div class="count-item">
+                        <div class="count-item" v-if="unknownCount > 0">
                           <img src="/static/images/widget/wd-port-electric-unknown.svg" style="width: 16px; height: 16px;">
                           <span class="text-state-info">
                             <span style="color: #9B9B9B; margin-left: 4px; margin-right: 4px;">未知</span>
@@ -284,7 +284,7 @@
                             </hite-tooltip>
                           </span>
                         </div>
-                        <div class="count-item">
+                        <div class="count-item" v-if="unknownCount > 0">
                           <img src="/static/images/widget/wd-port-electric-unknown.svg" style="width: 16px; height: 16px;">
                           <span class="text-state-info">
                             <span style="color: #9B9B9B; margin-left: 4px; margin-right: 4px;">未知</span>
@@ -377,7 +377,7 @@
                           </hite-tooltip>
                         </span>
                       </div>
-                      <div class="count-item">
+                      <div class="count-item" v-if="unknownCount > 0">
                         <img src="/static/images/widget/wd-port-electric-unknown.svg" style="width: 16px; height: 16px;">
                         <span class="text-state-info">
                           <span style="color: #9B9B9B; margin-left: 4px; margin-right: 4px;">未知</span>
@@ -501,15 +501,6 @@
                         <span style="color: #F84040; margin-left: 4px; margin-right: 4px;">禁用</span>
                         <hite-tooltip effect="dark" :content="disabledCount" placement="top">
                           <span class="text-state-count">{{ disabledCount }}</span>
-                        </hite-tooltip>
-                      </span>
-                    </div>
-                    <div class="count-item">
-                      <img src="/static/images/widget/wd-port-electric-unknown.svg" style="width: 16px; height: 16px;">
-                      <span class="text-state-info">
-                        <span style="color: #9B9B9B; margin-left: 4px; margin-right: 4px;">未知</span>
-                        <hite-tooltip effect="dark" :content="unknownCount" placement="top">
-                          <span class="text-state-count">{{ unknownCount }}</span>
                         </hite-tooltip>
                       </span>
                     </div>
@@ -1201,7 +1192,6 @@ export default {
                 this.ifIndexList.push(pcbportData.ifIndex)
                 pcbHybridIndex++
               } else {
-                this.unknownCount++
                 if (this.settingData.showSpace) {
                   const pointXY = this.getPcbXY(dm, pdm)
                   this.graphData.nodes.push({
@@ -1223,7 +1213,6 @@ export default {
             })
           }
         } else {
-          this.unknownCount++
           if (this.settingData.showSpace) {
             this.graphData.nodes.push({
               id: dm.id + '',
@@ -1254,9 +1243,13 @@ export default {
               this.connectedCount++
             } else if (e.ifOperStatus == 2) { // 未连接
               this.disconnectedCount++
+            } else {
+              this.unknownCount++
             }
           } else if (e.ifAdminStatus == 2) { // 禁用
             this.disabledCount++
+          } else {
+            this.unknownCount++
           }
 
         })
@@ -1268,9 +1261,13 @@ export default {
               this.connectedCount++
             } else if (e.ifOperStatus == 2) { // 未连接
               this.disconnectedCount++
+            } else {
+              this.unknownCount++
             }
           } else if (e.ifAdminStatus == 2) { // 禁用
             this.disabledCount++
+          } else {
+            this.unknownCount++
           }
         })
       }
@@ -1281,9 +1278,13 @@ export default {
               this.connectedCount++
             } else if (e.ifOperStatus == 2) { // 未连接
               this.disconnectedCount++
+            } else {
+              this.unknownCount++
             }
           } else if (e.ifAdminStatus == 2) { // 禁用
             this.disabledCount++
+          } else {
+            this.unknownCount++
           }
         })
       }
