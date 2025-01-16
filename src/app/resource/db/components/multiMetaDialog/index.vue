@@ -37,6 +37,8 @@
           v-if="ifShowTable"
           :config="tableConfig"
           :value="value"
+          sortable="custom"
+          @sortChange="handleSortChange"
         >
           <template v-slot:row="scope">
             <template
