@@ -72,14 +72,15 @@ export default {
 
       if (!event.item && event.target.isCanvas()) {
         const items = getCanvasMenu(this);
-
-        this.$contextmenu({
-          items,
-          event,
-          customClass: "custom-topo-context hide",
-          zIndex: 9999,
-          minWidth: 230,
-        });
+        if (items.length > 0) {
+          this.$contextmenu({
+            items,
+            event,
+            customClass: "custom-topo-context hide",
+            zIndex: 9999,
+            minWidth: 230,
+          });
+        }
       }
 
     },

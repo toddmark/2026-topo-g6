@@ -69,7 +69,6 @@ export default {
 
   computed: {
     treeDataState() {
-      console.log("tree", this.treeData);
       const resortTree = (branch, parentId) => {
         branch.forEach((item, index) => {
           if (item.children && item.children.length > 0) {
