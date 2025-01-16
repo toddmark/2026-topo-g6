@@ -31,6 +31,7 @@ export default {
             let nodeWidth = 0
             let nodeHeight = 0
             let img = ''
+            let unknownImg = false
             if(portType === 4) {
               nodeWidth = pcbSlotWidth || 340
               nodeHeight = pcbSlotHeight || 50
@@ -41,6 +42,7 @@ export default {
                 nodeHeight = portType == 1 ? pcb.portIcon['electric'].height : portType == 2 ? pcb.portIcon['optical'].height : pcb.portIcon['hybrid'].height
                 if (blankNode) { // 空白
                   img = portType == 1 ? pcb.portIcon['electric'].blank : portType == 2 ? pcb.portIcon['optical'].blank : pcb.portIcon['hybrid'].blank
+                  unknownImg = true
                 } else {
                   img = portType == 1 ? pcb.portIcon['electric'].blank : portType == 2 ? pcb.portIcon['optical'].blank : pcb.portIcon['hybrid'].blank
                   if (portData != null) {
@@ -49,10 +51,16 @@ export default {
                         img = portType == 1 ? pcb.portIcon['electric'].working : portType == 2 ? pcb.portIcon['optical'].working : portData.type == '电口' ? pcb.portIcon['hybrid'].working?.split(",")[0] : pcb.portIcon['hybrid'].working?.split(",")[1]
                       } else if (portData.ifOperStatus == 2) { // 未连接
                         img = portType == 1 ? pcb.portIcon['electric'].notWorking : portType == 2 ? pcb.portIcon['optical'].notWorking : pcb.portIcon['hybrid'].notWorking
+                      } else {
+                        unknownImg = true
                       }
                     } else if (portData.ifAdminStatus == 2) { // 禁用
                       img = portType == 1 ? pcb.portIcon['electric'].shutDown : portType == 2 ? pcb.portIcon['optical'].shutDown : pcb.portIcon['hybrid'].shutDown
+                    } else {
+                      unknownImg = true
                     }
+                  } else {
+                    unknownImg = true
                   }
                 }
               } else {
@@ -60,6 +68,7 @@ export default {
                 nodeHeight = portType == 1 ? panel.portIcon['electric'].height : portType == 2 ? panel.portIcon['optical'].height : panel.portIcon['hybrid'].height
                 if (blankNode) { // 空白
                   img = portType == 1 ? panel.portIcon['electric'].blank : portType == 2 ? panel.portIcon['optical'].blank : panel.portIcon['hybrid'].blank
+                  unknownImg = true
                 } else {
                   img = portType == 1 ? panel.portIcon['electric'].blank : portType == 2 ? panel.portIcon['optical'].blank : panel.portIcon['hybrid'].blank
                   if (portData != null) {
@@ -68,10 +77,16 @@ export default {
                         img = portType == 1 ? panel.portIcon['electric'].working : portType == 2 ? panel.portIcon['optical'].working : portData.type == '电口' ? panel.portIcon['hybrid'].working?.split(",")[0] : panel.portIcon['hybrid'].working?.split(",")[1]
                       } else if (portData.ifOperStatus == 2) { // 未连接
                         img = portType == 1 ? panel.portIcon['electric'].notWorking : portType == 2 ? panel.portIcon['optical'].notWorking : panel.portIcon['hybrid'].notWorking
+                      } else {
+                        unknownImg = true
                       }
                     } else if (portData.ifAdminStatus == 2) { // 禁用
                       img = portType == 1 ? panel.portIcon['electric'].shutDown : portType == 2 ? panel.portIcon['optical'].shutDown : panel.portIcon['hybrid'].shutDown
+                    } else {
+                      unknownImg = true
                     }
+                  } else {
+                    unknownImg = true
                   }
                 }
               }
@@ -153,7 +168,7 @@ export default {
                 }
                 imgShape.setMatrix(newImgShapeMatrix)
               }
-              if(blankNode) {
+              if(unknownImg) {
                 group.addShape('text', {
                   attrs: {
                     x: 0,

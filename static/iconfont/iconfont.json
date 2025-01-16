@@ -6,6 +6,13 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "43160215",
+      "name": "资源统计",
+      "font_class": "ziyuantongji",
+      "unicode": "e6f5",
+      "unicode_decimal": 59125
+    },
+    {
       "icon_id": "43061595",
       "name": "播放",
       "font_class": "bofang1",
