@@ -784,6 +784,8 @@
           </div>
         </div>
       </el-autocomplete>
+
+
       <div v-if="showSaveTip && !isEdit" class="save-tip">
         <p class="text">
           <i class="el-icon-info icon" />
@@ -794,6 +796,18 @@
           >取消</hite-button
         >
       </div>
+
+      <el-tooltip
+        key="statistic"
+        class="statistic"
+        v-permission="handlePermission()"
+        content="资源统计"
+        placement="bottom"
+      >
+        <span @click="clickToolItem('ziyuantongji')" class="tools-item">
+          <hite-svg-theme icon="#icon-ziyuantongji" />
+        </span>
+      </el-tooltip>
 
       <DiscoveryDialog
         :plan="discovery.plan"
@@ -1434,6 +1448,10 @@ export default {
     qucikSave() {
       this.clickToolItem("save");
     },
+
+    getResourceStatistic() {
+
+    }
   },
 };
 </script>
@@ -1606,6 +1624,10 @@ export default {
     .btn {
       font-size: 12px;
     }
+  }
+
+  .statistic {
+    margin-left: auto;
   }
 }
 </style>
