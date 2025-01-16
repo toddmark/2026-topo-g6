@@ -66,6 +66,10 @@ export const getDefaultHistoryDialog = ({ vm } = {}) => {
       label: "告警",
       value: ENUM.alarm,
     },
+    {
+      label: "通断",
+      value: ENUM.state,
+    },
   ];
 
   const methodMap = methodOpts.reduce((map, opt) => {
@@ -151,6 +155,7 @@ export const ENUM = {
   resource: "resource",
   performance: "performance",
   alarm: "alarm",
+  state: "state",
 };
 
 export const methodOpts = [
@@ -170,6 +175,11 @@ export const methodOpts = [
     value: ENUM.alarm,
     component: "Alarm",
   },
+  {
+    label: "通断",
+    value: ENUM.state,
+    component: "State",
+  },
 ];
 
 export const methodMap = methodOpts.reduce((map, opt) => {
@@ -188,22 +198,33 @@ export const getDefaultForm = () => {
     port: "",
     userName: "",
     password: "",
+
     resourceClass: null,
     resourceEnable: true,
-    resourceTopic: "",
-    resourceFrequency: null,
+    resourceTopic: "resource",
+    resourceFrequency: 60,
     resourceNext: "",
+
     performanceEnable: false,
-    performanceTopic: "",
+    performanceTopic: "performance",
     performanceConfig: "",
-    performanceFrequency: null,
+    performanceFrequency: 5,
     performanceNext: "",
+
     alarmEnable: false,
-    alarmTopic: "",
-    alarmFrequency: null,
+    alarmSyncEnable: false,
+    alarmTopic: "alarm",
+    alarmFrequency: 1,
     alarmNext: "",
-    _alarmType: [],
+    _alarmType: ["perf"],
     _alarmStatus: ["ALARM"],
+
+    stateEnable: true,
+    stateSyncEnable: false,
+    stateTopic: "state",
+    stateResourceClass: null,
+    stateFrequency: 1,
+    stateNext: "",
   };
 };
 
@@ -222,5 +243,7 @@ export const getRules = () => {
     _alarmType: [{ required: true, type: "array", message: "不能为空" }],
     _alarmStatus: [{ required: true, type: "array", message: "不能为空" }],
     resourceClass: [{ required: true, message: "不能为空" }],
+    stateTopic: [{ required: true, message: "不能为空" }],
+    stateFrequency: [{ required: true, message: "不能为空" }],
   };
 };

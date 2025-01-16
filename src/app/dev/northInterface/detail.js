@@ -51,7 +51,7 @@ export default {
     },
     methods() {
       const methods = [];
-      const { resourceEnable, performanceEnable, alarmEnable } = this.form;
+      const { resourceEnable, performanceEnable, alarmEnable ,stateEnable} = this.form;
 
       if (resourceEnable) {
         methods.push({
@@ -71,6 +71,13 @@ export default {
         methods.push({
           label: "告警",
           value: this.ENUM.alarm,
+        });
+      }
+
+      if (stateEnable) {
+        methods.push({
+          label: "通断",
+          value: this.ENUM.state,
         });
       }
 
