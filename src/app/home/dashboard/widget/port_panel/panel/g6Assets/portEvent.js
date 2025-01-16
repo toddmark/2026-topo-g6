@@ -39,16 +39,20 @@ export default {
               if(pcb) { // pcb不为空，说明是板卡中的端口
                 nodeWidth = portType == 1 ? pcb.portIcon['electric'].width : portType == 2 ? pcb.portIcon['optical'].width : pcb.portIcon['hybrid'].width
                 nodeHeight = portType == 1 ? pcb.portIcon['electric'].height : portType == 2 ? pcb.portIcon['optical'].height : pcb.portIcon['hybrid'].height
-                img = portType == 1 ? pcb.portIcon['electric'].blank : portType == 2 ? pcb.portIcon['optical'].blank : pcb.portIcon['hybrid'].blank
-                if (portData != null) {
-                  if (portData.ifAdminStatus == 1) { // 启用
-                    if (portData.ifOperStatus == 1) { // 连接
-                      img = portType == 1 ? pcb.portIcon['electric'].working : portType == 2 ? pcb.portIcon['optical'].working : portData.type == '电口' ? pcb.portIcon['hybrid'].working?.split(",")[0] : pcb.portIcon['hybrid'].working?.split(",")[1]
-                    } else if (portData.ifOperStatus == 2) { // 未连接
-                      img = portType == 1 ? pcb.portIcon['electric'].notWorking : portType == 2 ? pcb.portIcon['optical'].notWorking : pcb.portIcon['hybrid'].notWorking
+                if (blankNode) { // 空白
+                  img = portType == 1 ? pcb.portIcon['electric'].blank : portType == 2 ? pcb.portIcon['optical'].blank : pcb.portIcon['hybrid'].blank
+                } else {
+                  img = portType == 1 ? pcb.portIcon['electric'].blank : portType == 2 ? pcb.portIcon['optical'].blank : pcb.portIcon['hybrid'].blank
+                  if (portData != null) {
+                    if (portData.ifAdminStatus == 1) { // 启用
+                      if (portData.ifOperStatus == 1) { // 连接
+                        img = portType == 1 ? pcb.portIcon['electric'].working : portType == 2 ? pcb.portIcon['optical'].working : portData.type == '电口' ? pcb.portIcon['hybrid'].working?.split(",")[0] : pcb.portIcon['hybrid'].working?.split(",")[1]
+                      } else if (portData.ifOperStatus == 2) { // 未连接
+                        img = portType == 1 ? pcb.portIcon['electric'].notWorking : portType == 2 ? pcb.portIcon['optical'].notWorking : pcb.portIcon['hybrid'].notWorking
+                      }
+                    } else if (portData.ifAdminStatus == 2) { // 禁用
+                      img = portType == 1 ? pcb.portIcon['electric'].shutDown : portType == 2 ? pcb.portIcon['optical'].shutDown : pcb.portIcon['hybrid'].shutDown
                     }
-                  } else if (portData.ifAdminStatus == 2) { // 禁用
-                    img = portType == 1 ? pcb.portIcon['electric'].shutDown : portType == 2 ? pcb.portIcon['optical'].shutDown : pcb.portIcon['hybrid'].shutDown
                   }
                 }
               } else {
@@ -148,6 +152,20 @@ export default {
                   ])
                 }
                 imgShape.setMatrix(newImgShapeMatrix)
+              }
+              if(blankNode) {
+                group.addShape('text', {
+                  attrs: {
+                    x: 0,
+                    y: 0,
+                    textAlign: 'center',
+                    textBaseline: 'middle',
+                    text: '?',
+                    fontSize: 20,
+                    fill: '#DEDEDE'
+                  },
+                  name: 'port-text-shape',
+                })
               }
             }
   
