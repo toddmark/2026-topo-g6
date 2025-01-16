@@ -321,7 +321,6 @@ export default {
       }
       this.unSaveChange = true;
       this.graph.addItem("node", tempModel);
-      this.save();
       return tempModel;
     },
 

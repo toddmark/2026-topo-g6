@@ -85,6 +85,7 @@
       :topoConfig="config"
       :createNode="this.createNode"
       :graph="graph"
+      @save="save"
     />
     <AddPhyLink ref="addPhyLink" @createLink="createLink" />
 
