@@ -557,21 +557,23 @@ export default {
       };
       image.src = 'ops/api/v1/icon/download/' + systemLogo;
     },
+    scrollHandler(event) {
+      const container = this.$refs.headerMenu;
+      if (event.deltaY !== 0) {
+        container.scrollLeft += event.deltaY;
+        event.preventDefault(); // Prevent the default vertical scroll
+      }
+    },
     addScrollListener() {
       const container = this.$refs.headerMenu;
       if(container) {
-        container.addEventListener("wheel", (event) => {
-          if (event.deltaY !== 0) {
-            container.scrollLeft += event.deltaY;
-            event.preventDefault(); // Prevent the default vertical scroll
-          }
-        });
+        container.addEventListener("wheel", this.scrollHandler);
       }
     },
     removeScrollListener() {
       const container = this.$refs.headerMenu;
       if(container) {
-        container.removeEventListener("wheel")
+        container.removeEventListener("wheel", this.scrollHandler);
       }
     }
   },
