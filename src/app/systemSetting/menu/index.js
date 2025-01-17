@@ -300,7 +300,9 @@ export default {
       });
     },
     allowDrop(draggingNode, dropNode, type) {
-      if ((dropNode.data.type === "group" && (dropNode.parent == null || dropNode.parent.parent == null)) || (dropNode.data.flag == 0 && type != "prev")) {
+      if ((dropNode.data.type === "group" && (dropNode.parent == null || dropNode.parent.parent == null))) {
+        return false
+      } else if(draggingNode.level !== 1 && dropNode.level === 1) {
         return false
       }
       return true
