@@ -141,12 +141,10 @@ export default {
       let now = new Date().getTime();
       let endTime = moment(now).format("YYYY-MM-DD HH:mm:ss");
       let startTime = moment(now - 24 * 3600 * 1000).format("YYYY-MM-DD HH:mm:ss");
-      let params = {
-        resourceId:-1,
-        detectorId:-1
-      };
       let query = {
         alarmType: alarmType,
+        resourceId:-1,
+        detectorId:-1
       };
       let filters = [{
         column: "alarmTime",
@@ -159,7 +157,6 @@ export default {
         query.filters = JSON.stringify(filters);
         this.$toPage({
           name: 'alarmHistoryPage',
-          params:params,
           query: query
         })
       } else if (alarmType === 'offline') {
@@ -173,7 +170,6 @@ export default {
         query.filters = JSON.stringify(filters);
         this.$toPage({
           name: 'alarmHistoryPage',
-          params:params,
           query: query
         })
       } else if (alarmType === 'config') {
