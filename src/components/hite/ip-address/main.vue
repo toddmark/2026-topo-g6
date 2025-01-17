@@ -10,7 +10,7 @@
         'hite-ip-address__input',
       ]"
     >
-      <li v-for="(item, index) of address" :key="index">
+      <template v-for="(item, index) of address">
         <input
           ref="inputs"
           :readonly="readonly"
@@ -30,7 +30,7 @@
         <template v-if="index < address.length - 1">
           <span class="dot">.</span>
         </template>
-      </li>
+      </template>
     </ul>
   </div>
 </template>
@@ -73,33 +73,25 @@
   &.active {
     border-color: var(--input__inner-hover-border);
   }
-  li {
+  .dot {
+    width: 4px;
+    user-select: none;
+  }
+
+  input {
+    height: calc(32px - 2px);
+  }
+
+  & > input {
+    font-size: 14px;
+    border: none;
+    text-align: center;
+    outline: 0;
+    background: 0 0;
+    color: #191919;
+    width: 32px;
     flex: 1;
-    margin: 0;
-    overflow: hidden;
-    display: inline-flex;
-    align-items: center;
-
-    .dot {
-      width: 4px;
-      user-select: none;
-    }
-
-    input {
-      height: calc(32px - 2px);
-    }
-
-    & > input {
-      font-size: 14px;
-      border: none;
-      text-align: center;
-      outline: 0;
-      background: 0 0;
-      color: #191919;
-      width: 32px;
-      flex: 1;
-      padding: 0;
-    }
+    padding: 0;
   }
 }
 </style>
