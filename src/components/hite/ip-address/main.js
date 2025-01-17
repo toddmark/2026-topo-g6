@@ -3,6 +3,7 @@ import {
   isIP4,
   isIP6,
   ipValidator,
+  extractIPAddresses,
   getCursorPosition,
   isError,
 } from "./utils/index";
@@ -353,11 +354,16 @@ export default {
       }
     },
     paste({ item, index, event }) {
+      const { type } = this;
       // 阻止默认粘贴行为
       event.preventDefault();
       // 获取粘贴板中的内容
-      const pastedData = event.clipboardData.getData('text');
-      this.setValue(pastedData);
+      const pastedData = event.clipboardData.getData("text");
+      const matchedList = extractIPAddresses({ text: pastedData, type });
+
+      if (matchedList[0]) {
+        this.setValue(matchedList[0]);
+      }
     },
   },
 };

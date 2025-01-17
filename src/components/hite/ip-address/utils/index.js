@@ -21,6 +21,38 @@ export const ipValidator = ({ value, type }) => {
 
   return result;
 };
+
+export const extractIPv4Addresses = (str) => {
+  // 提取IPv4地址
+  const ipv4Matches =
+    str.match(
+      /(\b25[0-5]|\b2[0-4][0-9]|\b1[0-9]{2}|\b[1-9]?[0-9])\.(\b25[0-5]|\b2[0-4][0-9]|\b1[0-9]{2}|\b[1-9]?[0-9])\.(\b25[0-5]|\b2[0-4][0-9]|\b1[0-9]{2}|\b[1-9]?[0-9])\.(\b25[0-5]|\b2[0-4][0-9]|\b1[0-9]{2}|\b[1-9]?[0-9])\b/g
+    ) || [];
+  return ipv4Matches;
+};
+
+export const extractIPv6Addresses = (str) => {
+  // 提取IPv6地址
+  const ipv6Matches =
+    str.match(
+      /([0-9a-fA-F]{1,4}:){7}([0-9a-fA-F]{1,4})|([0-9a-fA-F]{1,4}:){1,7}:|::([0-9a-fA-F]{1,4}:){0,6}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,6}:([0-9a-fA-F]{1,4})/g
+    ) || [];
+  return ipv6Matches;
+};
+
+export const extractIPAddresses = ({ text, type }) => {
+  let result = [];
+
+  if (type) {
+    if (isIP6(type)) {
+      result = extractIPv6Addresses(text);
+    } else if (isIP4(type)) {
+      result = extractIPv4Addresses(text);
+    }
+  }
+
+  return result;
+};
 export const getCursorPosition = (el) => {
   let cursorPos = 0;
   let selectRange = null;
