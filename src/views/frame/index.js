@@ -188,9 +188,8 @@ export default {
       }
     },
     initLeftMenuSwitch() {
-      const { isFirstLevel, isLeaf } = getObject(this.$route.meta);
-      const isFirstLevelLeaf = isFirstLevel && isLeaf;
-      store.commit("menu/SET_LEFT_MENU_SWITCH", !isFirstLevelLeaf);
+      const { isHideLeftMenu } = getObject(this.$route.meta);
+      store.commit("menu/SET_LEFT_MENU_SWITCH", !isHideLeftMenu);
     },
     // 检查是否需要打开声音提示弹窗
     async checkIfAudioOpen() {

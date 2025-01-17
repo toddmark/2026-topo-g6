@@ -53,7 +53,7 @@ export default {
 
       // 没有children，即一级叶子菜单
       if (selectable) {
-        route = setLevel1Route({ route, category: item });
+        route = await setLevel1Route({ route, category: item });
       } else {
         // 有children，则将children放置进动态路由
         await queryCategory(
@@ -95,8 +95,9 @@ export default {
   },
 };
 
-const setLevel1Route = ({ route, category }) => {
+const setLevel1Route = async ({ route, category }) => {
   route = { ...route };
+  const isHideLeftMenu = true;
 
   delete route.name;
   if(category.type === 'dashboard') {
@@ -122,6 +123,7 @@ const setLevel1Route = ({ route, category }) => {
           isLeaf: true,
           parameters: category.parameters,
           isFirstLevel: true,
+          isHideLeftMenu,
         },
         children: [],
         props: props
@@ -142,11 +144,21 @@ const setLevel1Route = ({ route, category }) => {
           isLeaf: true,
           parameters: category.parameters,
           isFirstLevel: true,
+          isHideLeftMenu,
         },
         children: [],
       },
     ];
   }
+
+  addMenuChildren({
+    category,
+    routeChildren: route.children,
+    path: route.path,
+    navs: route.meta.navs,
+    routeNames: route.meta.routeNames,
+    isHideLeftMenu,
+  });
 
 
   return route;
@@ -264,23 +276,34 @@ const queryCategory = async (route, categories, pNavs, pRouteNames) => {
         }
       }
       route.push(subRoute);
-      let children = menuChildren[category.name];
-      if (children != null && children.length > 0) {
-        children.map((item) => {
-          route.push(
-            buildChildRoute(
-              item,
-              subRoute.path,
-              subRoute.meta.navs,
-              subRoute.meta.routeNames,
-              category.name
-            )
-          );
-        });
-      }
+      addMenuChildren({
+        category,
+        routeChildren: route,
+        path: subRoute.path,
+        navs: subRoute.meta.navs,
+        routeNames: subRoute.meta.routeNames,
+      });
     }
   }
 };
+
+function addMenuChildren({ category, routeChildren, path, navs, routeNames, isHideLeftMenu }) {
+  let children = menuChildren[category.name];
+  if (children != null && children.length > 0) {
+    children.map((item) => {
+      routeChildren.push(
+        buildChildRoute(
+          item,
+          path,
+          navs,
+          routeNames,
+          category.name,
+          isHideLeftMenu,
+        )
+      );
+    });
+  }
+}
 
 function buildFormChild(route, subRoute, path, navs, pRouteNames, menuName) {
   route.push(buildAdd(subRoute, path, navs, pRouteNames, menuName));
@@ -357,7 +380,7 @@ function buildDetail(subRoute, path, navs, pRouteNames, menuName) {
   };
 }
 
-function buildChildRoute(item, path, navs, pRouteNames, menuName) {
+function buildChildRoute(item, path, navs, pRouteNames, menuName, isHideLeftMenu) {
   return {
     path: path + "/" + item.path,
     // component: () => import(`@/app/${item.url}`),
@@ -371,6 +394,7 @@ function buildChildRoute(item, path, navs, pRouteNames, menuName) {
       routeNames: [...pRouteNames, item.name],
       isLeaf: true,
       menuName,
+      isHideLeftMenu,
     },
     props: (route) => {
       let sysProps = {};
