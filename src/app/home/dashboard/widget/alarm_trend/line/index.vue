@@ -298,7 +298,8 @@ export default {
             if(maxValue == 0) {
               maxValue = 1
             }
-            this.options.legend.selected = params.selected
+            Object.assign(this.options.legend.selected, params.selected)
+            // this.options.legend.selected = params.selected
             this.options.yAxis.interval = Math.ceil(maxValue / 5)
             this.options.yAxis.max = Math.ceil(maxValue / 5) * 5
             this.myChart.setOption(this.options, true)
