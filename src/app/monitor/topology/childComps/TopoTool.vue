@@ -423,7 +423,12 @@
         </el-tooltip>
 
         <!-- 清空已删除 -->
-        <el-tooltip key="cleanDelete" content="清空已删除" placement="bottom">
+        <el-tooltip
+          v-if="hasDeletedNodes"
+          key="cleanDelete"
+          content="清空已删除"
+          placement="bottom"
+        >
           <span @click="clickToolItem('cleanDelete')" class="tools-item">
             <hite-svg-theme :icon="'#icon-qingkongyishanchu'" />
           </span>
@@ -785,7 +790,6 @@
         </div>
       </el-autocomplete>
 
-
       <div v-if="showSaveTip && !isEdit" class="save-tip">
         <p class="text">
           <i class="el-icon-info icon" />
@@ -804,9 +808,33 @@
         content="资源统计"
         placement="bottom"
       >
-        <span @click="clickToolItem('ziyuantongji')" class="tools-item">
-          <hite-svg-theme icon="#icon-ziyuantongji" />
-        </span>
+        <el-popover placement="bottom-start" trigger="click">
+          <span
+            slot="reference"
+            @click="clickToolItem('statistic')"
+            class="tools-item"
+          >
+            <hite-svg-theme icon="#icon-ziyuantongji" />
+          </span>
+          <el-table
+            :data="tableData"
+            border
+            height="200"
+            :summary-method="getSummaries"
+            show-summary
+            style="width: 100%; margin-top: 20px"
+          >
+            <el-table-column prop="id" label="ID" width="180">
+            </el-table-column>
+            <el-table-column prop="name" label="姓名"> </el-table-column>
+            <el-table-column prop="amount1" label="数值 1（元）">
+            </el-table-column>
+            <el-table-column prop="amount2" label="数值 2（元）">
+            </el-table-column>
+            <el-table-column prop="amount3" label="数值 3（元）">
+            </el-table-column>
+          </el-table>
+        </el-popover>
       </el-tooltip>
 
       <DiscoveryDialog
@@ -903,6 +931,43 @@ export default {
       helpVisible: false,
       disabledDagreLayout: false,
       showSaveTip: false,
+      tableData: [
+        {
+          id: "12987122",
+          name: "王小虎",
+          amount1: "234",
+          amount2: "3.2",
+          amount3: 10,
+        },
+        {
+          id: "12987123",
+          name: "王小虎",
+          amount1: "165",
+          amount2: "4.43",
+          amount3: 12,
+        },
+        {
+          id: "12987124",
+          name: "王小虎",
+          amount1: "324",
+          amount2: "1.9",
+          amount3: 9,
+        },
+        {
+          id: "12987125",
+          name: "王小虎",
+          amount1: "621",
+          amount2: "2.2",
+          amount3: 17,
+        },
+        {
+          id: "12987126",
+          name: "王小虎",
+          amount1: "539",
+          amount2: "4.1",
+          amount3: 15,
+        },
+      ],
     };
   },
 
@@ -928,6 +993,22 @@ export default {
         this.alarmLevelRadio = 1;
         this.alarmLevelSlider = newVal.alarmLevel;
       }
+    },
+  },
+
+  computed: {
+    hasDeletedNodes() {
+      const deletedNodes = this.graph.getNodes().filter((item) => {
+        const model = item.getModel();
+        if (model) {
+          if (model.config.hasDeleted) {
+            return true;
+          } else {
+            return false;
+          }
+        }
+      });
+      return deletedNodes.length > 0;
     },
   },
 
@@ -1449,9 +1530,20 @@ export default {
       this.clickToolItem("save");
     },
 
-    getResourceStatistic() {
+    getResourceStatistic() {},
 
-    }
+    showStatistic() {
+      let nodeList = this.graph
+        .getNodes()
+        .map((item) => item.getModel().config.resourceInfo);
+      // 找出有效metaClass
+      nodeList = nodeList.filter((item) => item.metaClass);
+      console.log(
+        "🚀 ~ showStatistic ~ nodeList:",
+        nodeList,
+        this.__getMetaLabel(nodeList[0].metaClass)
+      );
+    },
   },
 };
 </script>
