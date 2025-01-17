@@ -21,6 +21,7 @@
           @blur="(event) => blur({ item, index, event })"
           @keyup="(event) => keyup({ item, index, event })"
           @keydown="(event) => keydown({ item, index, event })"
+          @paste="(event) => paste({ item, index, event })"
           tabindex="1"
         />
         <template v-if="index < address.length - 1">

@@ -352,5 +352,12 @@ export default {
         return false;
       }
     },
+    paste({ item, index, event }) {
+      // 阻止默认粘贴行为
+      event.preventDefault();
+      // 获取粘贴板中的内容
+      const pastedData = event.clipboardData.getData('text');
+      this.setValue(pastedData);
+    },
   },
 };
