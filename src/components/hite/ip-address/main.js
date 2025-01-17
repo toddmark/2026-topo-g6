@@ -254,7 +254,7 @@ export default {
           ].includes(keyCode) &&
           value
         ) {
-          api.select({ index: nextIndex });
+          this.select({ index: nextIndex });
           return false;
         }
 
