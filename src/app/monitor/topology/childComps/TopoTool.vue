@@ -808,7 +808,7 @@
         content="资源统计"
         placement="bottom"
       >
-        <el-popover placement="bottom-start" trigger="click">
+        <el-popover placement="bottom-start" v-model="statisVisible">
           <span
             slot="reference"
             @click="clickToolItem('statistic')"
@@ -817,21 +817,21 @@
             <hite-svg-theme icon="#icon-ziyuantongji" />
           </span>
           <el-table
+            class="statistic-table"
+            header-row-class-name="table-header"
             :data="tableData"
             border
-            height="200"
+            height="300"
             :summary-method="getSummaries"
             show-summary
-            style="width: 100%; margin-top: 20px"
           >
-            <el-table-column prop="id" label="ID" width="180">
+            <el-table-column prop="metaClass" label="资源类型" width="150">
             </el-table-column>
-            <el-table-column prop="name" label="姓名"> </el-table-column>
-            <el-table-column prop="amount1" label="数值 1（元）">
+            <el-table-column prop="count" sortable label="数量">
             </el-table-column>
-            <el-table-column prop="amount2" label="数值 2（元）">
+            <el-table-column prop="onLine" sortable label="在线">
             </el-table-column>
-            <el-table-column prop="amount3" label="数值 3（元）">
+            <el-table-column prop="offLine" sortable label="离线">
             </el-table-column>
           </el-table>
         </el-popover>
@@ -929,45 +929,10 @@ export default {
       addResource: null,
       showAlarmSliderTip: true,
       helpVisible: false,
+      statisVisible: false,
       disabledDagreLayout: false,
       showSaveTip: false,
-      tableData: [
-        {
-          id: "12987122",
-          name: "王小虎",
-          amount1: "234",
-          amount2: "3.2",
-          amount3: 10,
-        },
-        {
-          id: "12987123",
-          name: "王小虎",
-          amount1: "165",
-          amount2: "4.43",
-          amount3: 12,
-        },
-        {
-          id: "12987124",
-          name: "王小虎",
-          amount1: "324",
-          amount2: "1.9",
-          amount3: 9,
-        },
-        {
-          id: "12987125",
-          name: "王小虎",
-          amount1: "621",
-          amount2: "2.2",
-          amount3: 17,
-        },
-        {
-          id: "12987126",
-          name: "王小虎",
-          amount1: "539",
-          amount2: "4.1",
-          amount3: 15,
-        },
-      ],
+      tableData: [],
     };
   },
 
@@ -1533,16 +1498,67 @@ export default {
     getResourceStatistic() {},
 
     showStatistic() {
+      this.tableData = [];
+
       let nodeList = this.graph
         .getNodes()
         .map((item) => item.getModel().config.resourceInfo);
       // 找出有效metaClass
       nodeList = nodeList.filter((item) => item.metaClass);
-      console.log(
-        "🚀 ~ showStatistic ~ nodeList:",
-        nodeList,
-        this.__getMetaLabel(nodeList[0].metaClass)
+
+      const metaClassArr = Object.entries(
+        Object.groupBy(nodeList, (item) => item.metaClass)
       );
+
+      metaClassArr.forEach((item) => {
+        let row = {
+          metaClass: this.__getMetaLabel(item[0]),
+          count: item[1].length,
+          onLine: 0,
+          offLine: 0,
+        };
+
+        item[1].forEach((device) => {
+          if (device.workingState === "online") {
+            row.onLine++;
+          } else {
+            row.offLine++;
+          }
+        });
+
+        this.tableData.push(row);
+      });
+
+      this.tableData.sort((a, b) => {
+        return b.count - a.count;
+      });
+    },
+
+    getSummaries(param) {
+      const { columns, data } = param;
+      const sums = [];
+      columns.forEach((column, index) => {
+        if (index === 0) {
+          sums[index] = "合计";
+          return;
+        }
+        const values = data.map((item) => Number(item[column.property]));
+        if (!values.every((value) => isNaN(value))) {
+          sums[index] = values.reduce((prev, curr) => {
+            const value = Number(curr);
+            if (!isNaN(value)) {
+              return prev + curr;
+            } else {
+              return prev;
+            }
+          }, 0);
+          sums[index] += "";
+        } else {
+          sums[index] = "N/A";
+        }
+      });
+
+      return sums;
     },
   },
 };
@@ -1725,6 +1741,39 @@ export default {
 </style>
 
 <style lang="scss">
+.statistic-table.el-table {
+  .table-header {
+    background-color: var(--basic-bg-color);
+    th.el-table__cell {
+      background-color: var(--basic-bg-color);
+      color: var(--text-color);
+      border-bottom: 1px solid var(--header-row-class-name-border-color);
+      border-right: 1px solid var(--header-row-class-name-border-color);
+    }
+  }
+  &.el-table--enable-row-hover .el-table__body tr:hover > td.el-table__cell {
+    background-color: var(--basic-bg-color);
+  }
+  .el-table__body td.el-table__cell {
+    background-color: var(--basic-bg-color);
+    color: var(--text-color);
+    border-bottom: 1px solid var(--header-row-class-name-border-color);
+    border-right: 1px solid var(--header-row-class-name-border-color);
+  }
+
+  .el-table__footer-wrapper tr td.el-table__cell,
+  .el-table__footer-wrapper tr th.el-table__cell {
+    background-color: var(--basic-bg-color);
+    color: var(--text-color);
+    border-top: 1px solid var(--header-row-class-name-border-color);
+    border-right: 1px solid var(--header-row-class-name-border-color);
+    border-bottom: 1px solid var(--header-row-class-name-border-color);
+  }
+
+  tr {
+    background-color: var(--basic-bg-color);
+  }
+}
 .topo-tools-align-type-style {
   margin: 2px;
   &.float-left {
