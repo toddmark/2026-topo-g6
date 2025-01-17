@@ -2,36 +2,35 @@
   <div v-if="readonly" class="hite-ip-address-readonly">
     <hite-input :value="value" ref="readOnlyInput" readonly />
   </div>
-  <div v-else class="hite-ip-address">
-    <ul
-      :class="[
-        active ? 'active' : '',
-        disabledState ? 'disabled' : '',
-        'hite-ip-address__input',
-      ]"
-    >
-      <template v-for="(item, index) of address">
-        <input
-          ref="inputs"
-          :readonly="readonly"
-          :disabled="disabledState"
-          v-model="item.value"
-          type="text"
-          @select="(event) => select({ value: item, index, event })"
-          @focus="(event) => focus({ index, event })"
-          @input="(event) => inputEvent({ item, index, event })"
-          @change="change"
-          @blur="(event) => blur({ item, index, event })"
-          @keyup="(event) => keyup({ item, index, event })"
-          @keydown="(event) => keydown({ item, index, event })"
-          @paste="(event) => paste({ item, index, event })"
-          tabindex="1"
-        />
-        <template v-if="index < address.length - 1">
-          <span class="dot">.</span>
-        </template>
+  <div
+    v-else
+    :class="[
+      active ? 'active' : '',
+      disabledState ? 'disabled' : '',
+      'hite-ip-address__input',
+    ]"
+  >
+    <template v-for="(item, index) of address">
+      <input
+        ref="inputs"
+        :readonly="readonly"
+        :disabled="disabledState"
+        v-model="item.value"
+        type="text"
+        @select="(event) => select({ value: item, index, event })"
+        @focus="(event) => focus({ index, event })"
+        @input="(event) => inputEvent({ item, index, event })"
+        @change="change"
+        @blur="(event) => blur({ item, index, event })"
+        @keyup="(event) => keyup({ item, index, event })"
+        @keydown="(event) => keydown({ item, index, event })"
+        @paste="(event) => paste({ item, index, event })"
+        tabindex="1"
+      />
+      <template v-if="index < address.length - 1">
+        <div class="dot">.</div>
       </template>
-    </ul>
+    </template>
   </div>
 </template>
 
@@ -41,17 +40,9 @@
 .hite-ip-address-readonly {
   height: 32px;
 }
-.hite-ip-address {
-  height: 32px;
-  width: 100%;
-  outline: 0;
-  display: inline-table;
-  text-align: left;
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box;
-}
 .hite-ip-address__input {
   position: relative;
+  height: 32px;
   width: 100%;
   color: #191919;
   border-radius: 6px;
@@ -60,7 +51,6 @@
   font-size: 14px;
   display: flex;
   align-items: center;
-  justify-content: center;
   white-space: nowrap;
   background-image: none;
   user-select: auto;
@@ -69,13 +59,16 @@
   box-sizing: border-box;
   padding: 0 6px;
   margin: 0;
+  overflow: auto;
   &:hover,
   &.active {
     border-color: var(--input__inner-hover-border);
   }
   .dot {
     width: 4px;
+    text-align: center;
     user-select: none;
+    line-height: 30px;
   }
 
   input {
