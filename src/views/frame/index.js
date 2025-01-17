@@ -188,9 +188,8 @@ export default {
       }
     },
     initLeftMenuSwitch() {
-      const { isFirstLevel, isLeaf } = getObject(this.$route.meta);
-      const isFirstLevelLeaf = isFirstLevel && isLeaf;
-      store.commit("menu/SET_LEFT_MENU_SWITCH", !isFirstLevelLeaf);
+      const { isHideLeftMenu } = getObject(this.$route.meta);
+      store.commit("menu/SET_LEFT_MENU_SWITCH", !isHideLeftMenu);
     },
     // 检查是否需要打开声音提示弹窗
     async checkIfAudioOpen() {
@@ -557,21 +556,23 @@ export default {
       };
       image.src = 'ops/api/v1/icon/download/' + systemLogo;
     },
+    scrollHandler(event) {
+      const container = this.$refs.headerMenu;
+      if (event.deltaY !== 0) {
+        container.scrollLeft += event.deltaY;
+        event.preventDefault(); // Prevent the default vertical scroll
+      }
+    },
     addScrollListener() {
       const container = this.$refs.headerMenu;
       if(container) {
-        container.addEventListener("wheel", (event) => {
-          if (event.deltaY !== 0) {
-            container.scrollLeft += event.deltaY;
-            event.preventDefault(); // Prevent the default vertical scroll
-          }
-        });
+        container.addEventListener("wheel", this.scrollHandler);
       }
     },
     removeScrollListener() {
       const container = this.$refs.headerMenu;
       if(container) {
-        container.removeEventListener("wheel")
+        container.removeEventListener("wheel", this.scrollHandler);
       }
     }
   },

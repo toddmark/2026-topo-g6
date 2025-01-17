@@ -237,10 +237,6 @@ export default {
         //   nodeItem.setState("selected", true);
         // });
 
-        this.graph.focusItem(graphNodes.at(-1).id, true, {
-          easing: "easeCubic",
-          duration: 400,
-        });
 
         // render link
         this.createLink();
@@ -261,6 +257,14 @@ export default {
             this.graph.updateComboTree(node, combos.getModel().id);
           });
         }
+
+        this.graph.focusItem(graphNodes.at(-1).id, true, {
+          easing: "easeCubic",
+          duration: 400,
+          callback: () => {
+            this.$emit("save");
+          },
+        });
       });
     },
 
