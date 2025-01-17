@@ -254,7 +254,7 @@ export default {
           ].includes(keyCode) &&
           value
         ) {
-          api.select({ index: nextIndex });
+          this.select({ index: nextIndex });
           return false;
         }
 
@@ -363,6 +363,7 @@ export default {
 
       if (matchedList[0]) {
         this.setValue(matchedList[0]);
+        this.inputEvent({ item, index, event });
       }
     },
   },

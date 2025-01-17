@@ -117,8 +117,7 @@ export const isError = ({
     checkError1({ Tab, Space, NumpadDecimal, NumpadComma, keyCode, value }) ||
     checkError2(newValue) ||
     checkError3({ isfilterKeyCodes, isSelected, value }) ||
-    checkError4({ isfilterKeyCodes, isSelected, value, key })
-    //  ||
-    // checkError5({ key, isfilterKeyCodes, value, ctrlKey, keyCode, KeyV })
+    checkError4({ isfilterKeyCodes, isSelected, value, key }) ||
+    checkError5({ key, isfilterKeyCodes, value, ctrlKey, keyCode, KeyV })
   );
 };

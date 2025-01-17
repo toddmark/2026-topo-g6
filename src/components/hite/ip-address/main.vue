@@ -1,5 +1,8 @@
 <template>
-  <div class="hite-ip-address">
+  <div v-if="readonly" class="hite-ip-address-readonly">
+    <hite-input :value="value" ref="readOnlyInput" readonly />
+  </div>
+  <div v-else class="hite-ip-address">
     <ul
       :class="[
         active ? 'active' : '',
@@ -7,7 +10,7 @@
         'hite-ip-address__input',
       ]"
     >
-      <li v-for="(item, index) of address" :key="index">
+      <template v-for="(item, index) of address">
         <input
           ref="inputs"
           :readonly="readonly"
@@ -27,7 +30,7 @@
         <template v-if="index < address.length - 1">
           <span class="dot">.</span>
         </template>
-      </li>
+      </template>
     </ul>
   </div>
 </template>
@@ -35,10 +38,12 @@
 <script src="./main.js"></script>
 
 <style lang="scss" scoped>
+.hite-ip-address-readonly {
+  height: 32px;
+}
 .hite-ip-address {
   height: 32px;
-  width: 152px;
-  max-width: 100%;
+  width: 100%;
   outline: 0;
   display: inline-table;
   text-align: left;
@@ -62,38 +67,31 @@
   transition: border 0.3s;
   outline: 0;
   box-sizing: border-box;
-  padding: 0;
+  padding: 0 6px;
   margin: 0;
-  &:hover, &.active {
+  &:hover,
+  &.active {
     border-color: var(--input__inner-hover-border);
   }
-  li {
-    margin: 0;
-    float: left;
-    overflow: hidden;
-    display: inline-flex;
-    align-items: center;
+  .dot {
+    width: 4px;
+    user-select: none;
+  }
 
-    .dot {
-      width: 4px;
-      user-select: none;
-    }
+  input {
+    height: calc(32px - 2px);
+  }
 
-    input {
-      height: calc(32px - 2px);
-    }
-
-    & > input {
-      font-size: 14px;
-      border: none;
-      text-align: center;
-      outline: 0;
-      background: 0 0;
-      color: #191919;
-      width: 32px;
-      float: left;
-      padding: 0;
-    }
+  & > input {
+    font-size: 14px;
+    border: none;
+    text-align: center;
+    outline: 0;
+    background: 0 0;
+    color: #191919;
+    width: 32px;
+    flex: 1;
+    padding: 0;
   }
 }
 </style>
