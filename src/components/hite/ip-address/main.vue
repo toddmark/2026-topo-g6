@@ -1,5 +1,8 @@
 <template>
-  <div class="hite-ip-address">
+  <div v-if="readonly" class="hite-ip-address-readonly">
+    <hite-input :value="value" ref="readOnlyInput" readonly />
+  </div>
+  <div v-else class="hite-ip-address">
     <ul
       :class="[
         active ? 'active' : '',
@@ -35,10 +38,12 @@
 <script src="./main.js"></script>
 
 <style lang="scss" scoped>
+.hite-ip-address-readonly {
+  height: 32px;
+}
 .hite-ip-address {
   height: 32px;
-  width: 152px;
-  max-width: 100%;
+  width: 100%;
   outline: 0;
   display: inline-table;
   text-align: left;
@@ -62,14 +67,15 @@
   transition: border 0.3s;
   outline: 0;
   box-sizing: border-box;
-  padding: 0;
+  padding: 0 6px;
   margin: 0;
-  &:hover, &.active {
+  &:hover,
+  &.active {
     border-color: var(--input__inner-hover-border);
   }
   li {
+    flex: 1;
     margin: 0;
-    float: left;
     overflow: hidden;
     display: inline-flex;
     align-items: center;
@@ -91,7 +97,7 @@
       background: 0 0;
       color: #191919;
       width: 32px;
-      float: left;
+      flex: 1;
       padding: 0;
     }
   }

@@ -363,6 +363,7 @@ export default {
 
       if (matchedList[0]) {
         this.setValue(matchedList[0]);
+        this.inputEvent({ item, index, event });
       }
     },
   },
