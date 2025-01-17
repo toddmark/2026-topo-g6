@@ -654,6 +654,8 @@ export default {
         source: 'timeline',
         resourceClass: this.settingData.resourceClass != null && this.settingData.resourceClass.length > 0 ? this.settingData.resourceClass.join(',') : null,
         alarmType: this.currTypeArr && this.currTypeArr.length > 0 ? this.currTypeArr.join(',') : this.alarmType,
+        resourceId: this.settingData.resourceId != null && this.settingData.resourceId.length > 0 ? this.settingData.resourceId.join(',') : -1,
+        detectorId: -1,
       }
       if (hasRecentRecover) {
         queryParams.recentRecoverInterval = this.settingData.recentRecoverInterval
@@ -665,10 +667,6 @@ export default {
 
       this.$toPage({
         name: 'alarmHistoryPage',
-        params: {
-          resourceId: this.settingData.resourceId != null && this.settingData.resourceId.length > 0 ? this.settingData.resourceId.join(',') : -1,
-          detectorId: -1,
-        },
         query: queryParams,
       })
     }
