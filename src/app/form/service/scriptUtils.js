@@ -1,5 +1,6 @@
 import resourceService from "@/api/cmdb/resourceService";
 import store from "@/store/index.js";
+import { Message } from 'element-ui';
 
 function beforeLoad(form, data, mode) {
   return new Promise((resolve, reject) => {
@@ -45,7 +46,7 @@ function beforeValidate(form, data, mode) {
 }
 
 function getUtils() {
-  return { findElementByName: findElementByName, findElementByProperty: findElementByProperty, getEnum: getEnum };
+  return { findElementByName: findElementByName, findElementByProperty: findElementByProperty, getEnum: getEnum, showWarning };
 }
 
 function findElementByName(form, name) {
@@ -60,6 +61,12 @@ function getEnum(name) {
   return dictionaryCache[name];
 }
 
+function showWarning(msg) {
+  Message({
+    message: msg,
+    type: 'warning'
+  });
+}
 function find(arr, name) {
   if (arr != null && arr.length > 0) {
     for (let item of arr) {

@@ -1,7 +1,6 @@
 <template>
   <section>
     <hite-form
-      v-if="ifModifiableMode"
       label-position="right"
       label-width="120px"
       ref="topForm"
@@ -13,6 +12,7 @@
             <hite-checkbox-group
               class="check-list"
               v-model="checkList"
+              :disabled="!ifModifiableMode"
               @change="checkListChange"
             >
               <el-checkbox
