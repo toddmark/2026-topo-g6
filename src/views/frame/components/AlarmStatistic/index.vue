@@ -172,11 +172,13 @@ export default {
       this.$toPage({
         name: "alarmHistoryPage",
         params: {
-          resourceId: -1,
-          detectorId: -1,
           alarmLevelRingConfig: this.alarmLevelRingConfig,
         },
-        query: { source: "alarmStatistic" },
+        query: { 
+          source: "alarmStatistic",
+          resourceId: -1,
+          detectorId: -1,
+        },
       });
     },
 

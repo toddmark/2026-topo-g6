@@ -45,12 +45,12 @@
           </hite-button>
         </div>
         <div class="dropdown-menu-main-body">
-          <hite-ip
+          <hite-ip-address
             ref="begin"
             v-model="_begin"
-            :ifValidateOnChange="false"
-            :ifValidateOnBlur="false"
-          ></hite-ip>
+            :isDispatchChange="false"
+            :isDispatchBlur="false"
+          ></hite-ip-address>
           <span class="ip-split" v-if="_mode == 'subnet'">/</span>
           <hite-radio-group
             v-model="_end"
@@ -64,14 +64,13 @@
             ]"
           ></hite-radio-group>
           <span class="ip-split" v-if="_mode == 'range'">-</span>
-          <hite-ip
-            ref="end"
-            :readonlys="[false, false, false, false]"
-            v-model="_end"
+          <hite-ip-address
             v-if="_mode == 'range'"
-            :ifValidateOnChange="false"
-            :ifValidateOnBlur="false"
-          ></hite-ip>
+            ref="end"
+            v-model="_end"
+            :isDispatchChange="false"
+            :isDispatchBlur="false"
+          ></hite-ip-address>
         </div>
       </div>
     </el-dropdown-menu>
@@ -107,10 +106,8 @@
       margin: 10px 8px 0;
       font-size: 14px;
 
-      .ips-wrapper {
+      .hite-ip-address__input {
         width: 168px;
-        padding: 0 10px;
-        font-size: 14px;
       }
 
       .ip-split {

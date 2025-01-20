@@ -356,7 +356,7 @@
     },
     {
       "name": "alarmHistoryPage",
-      "path": "alarmHistoryPage/:resourceId/:detectorId",
+      "path": "alarmHistoryPage",
       "url": "monitor/alarm/alarmHistoryPage.vue",
       "title": "告警信息"
     },

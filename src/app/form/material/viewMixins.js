@@ -1,6 +1,6 @@
 export default {
   data() {
-    return { 
+    return {
       propertyValue: null,
       dirty: false
     };

@@ -38,6 +38,14 @@ export default {
       type: Boolean,
       default: false,
     },
+    isDispatchChange: {
+      type: Boolean,
+      default: true,
+    },
+    isDispatchBlur: {
+      type: Boolean,
+      default: true,
+    },
   },
   data() {
     const formDisabled = (this.elForm || {}).disabled;
@@ -71,7 +79,7 @@ export default {
           // 设置内部val
           this.setValue(value);
           // 触发校验
-          this.dispatch("ElFormItem", "el.form.change", [value]);
+          this.dispatchChange({ value });
         }
       },
       immediate: true,
@@ -118,7 +126,7 @@ export default {
 
       if (value) {
         // 验证value是否符合IPv4 or IPv6
-        if (ipValidator({ value, type })) {
+        if (this.validate({ value })) {
           // 如果类型是IPv6
           if (isIP6(type)) {
             // 同步value至address
@@ -191,7 +199,7 @@ export default {
       // 如果是IPv4
       if (isIP4(type)) {
         // 如果是第一项
-        if (!index && ipValidator({ value: val, type })) {
+        if (!index && this.validate({ value })) {
           this.setValue(val);
         } else if (
           // 如果是后面的项
@@ -204,7 +212,7 @@ export default {
       } else {
         // IPv6
         // 第一项
-        if (!index && ipValidator({ value: val, type })) {
+        if (!index && this.validate({ value })) {
           this.setValue(val);
         } else if (val.length > 4) {
           item.value = item.value.slice(0, 4);
@@ -215,7 +223,7 @@ export default {
 
       this.$emit("change", value, index);
       this.$emit("input", value, index);
-      this.dispatch("ElFormItem", "el.form.change", [value]);
+      this.dispatchChange({ value });
     },
     change() {
       const value = this.getValue();
@@ -231,7 +239,7 @@ export default {
       }
 
       this.$emit("blur", item.value, index);
-      this.dispatch("ElFormItem", "el.form.change", [item.value]);
+      this.dispatchBlur({ value: item.value });
     },
     keyup({ item, index, event }) {
       const { type } = this;
@@ -254,7 +262,7 @@ export default {
           ].includes(keyCode) &&
           value
         ) {
-          api.select({ index: nextIndex });
+          this.select({ index: nextIndex });
           return false;
         }
 
@@ -363,7 +371,24 @@ export default {
 
       if (matchedList[0]) {
         this.setValue(matchedList[0]);
+        this.inputEvent({ item, index, event });
       }
+    },
+    dispatchChange({ value }) {
+      if (this.isDispatchChange) {
+        this.dispatch("ElFormItem", "el.form.change", [value]);
+      }
+    },
+    dispatchBlur({ value }) {
+      if (this.isDispatchBlur) {
+        this.dispatch("ElFormItem", "el.form.blur", [value]);
+      }
+    },
+    validate(args = {}) {
+      const { type } = this;
+      const { value = this.value } = args;
+
+      return ipValidator({ value, type });
     },
   },
 };

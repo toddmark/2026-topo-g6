@@ -716,7 +716,7 @@ export default {
                 }
 
                 if (!currentObj.config) {
-                  currentObj.config = {};
+                  currentObj.config = {...this.config};
                 }
 
                 // !要复写原 currentObj.config,不要产生新的
@@ -747,9 +747,9 @@ export default {
 
               list.forEach((item) => {
                 if (item.metaClass === "PhysicalLink") {
-                  rewriteObjectForLabelType(data.lines, item);
+                  rewriteObjectForLabelType.call(this, data.lines, item);
                 } else {
-                  rewriteObjectForLabelType(data.elements, item);
+                  rewriteObjectForLabelType.call(this, data.elements, item);
                   existedResourceIds.push(item.id);
                 }
               });
@@ -772,16 +772,12 @@ export default {
               });
             })
             .finally(() => {
-              this.topoData.edges = edgesToG6(
-                data.lines,
-                this.config,
-                this.graph,
-                {
-                  AlarmLevel: this.__getTopoAlarmLevel(),
-                  theme: this.theme,
-                  mode: this.mode,
-                }
-              );
+              this.topoData.edges = edgesToG6(data.lines, this.config, this.graph, {
+                AlarmLevel: this.__getTopoAlarmLevel(),
+                theme: this.theme,
+                mode: this.mode,
+              });
+              console.log('this.topoData.edges:', this.topoData.edges);
               this.topoData.combos = combosToG6(data.elements, this.config);
 
               // 超过 300 的节点，强制渲染为无边框模式，因为有边框的界面会非常混乱

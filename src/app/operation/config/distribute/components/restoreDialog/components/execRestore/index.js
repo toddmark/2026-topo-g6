@@ -135,6 +135,9 @@ export default {
                   this.executing = false;
                   this.batchCfg.loading = false;
                   this.$success("下发操作完成，请查看下发状态");
+                  setTimeout(() => {
+                    this.$commonHiteConfirm({ text: "恢复成功后需重启交换机", showCancelButton: false });
+                  }, 500);
                 }, 1000);
               }
             });

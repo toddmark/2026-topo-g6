@@ -420,20 +420,20 @@
                     :value="form.configStaticRoute"
                   >
                     <template v-slot:row="scope">
-                      <hite-ip
+                      <hite-ip-address
                         v-if="scope.column.name == 'targetIp'"
                         v-model="scope.row.targetIp"
-                      ></hite-ip>
+                      ></hite-ip-address>
 
-                      <hite-ip
+                      <hite-ip-address
                         v-if="scope.column.name == 'mask'"
                         v-model="scope.row.mask"
-                      ></hite-ip>
+                      ></hite-ip-address>
 
-                      <hite-ip
+                      <hite-ip-address
                         v-if="scope.column.name == 'gateway'"
                         v-model="scope.row.gateway"
-                      ></hite-ip>
+                      ></hite-ip-address>
                     </template>
                   </hite-static-table>
                 </el-tab-pane>
@@ -455,10 +455,10 @@
                     <hite-row>
                       <hite-col :span="12">
                         <hite-form-item label="IP" key="IP">
-                          <hite-ip
+                          <hite-ip-address
                             style="width: 300px"
                             v-model="form.syncNTP[0].ntpServerIp"
-                          ></hite-ip>
+                          ></hite-ip-address>
                         </hite-form-item>
                       </hite-col>
                     </hite-row>
@@ -481,7 +481,7 @@
                     :value="form.configTrap"
                   >
                     <template v-slot:row="scope">
-                      <hite-ip
+                      <hite-ip-address
                         style="width: 300px"
                         v-if="scope.column.name === 'trapIp'"
                         v-model="scope.row.trapIp"
@@ -599,7 +599,7 @@
                         v-if="scope.column.name == 'aclNum'"
                         v-model="scope.row.aclNum"
                       ></hite-input>
-                      <hite-ip
+                      <hite-ip-address
                         v-if="scope.column.name == 'startIp'"
                         v-model="scope.row.startIp"
                       />
@@ -607,7 +607,7 @@
                         v-if="scope.column.name == 'startPort'"
                         v-model="scope.row.startPort"
                       ></hite-input>
-                      <hite-ip
+                      <hite-ip-address
                         v-if="scope.column.name == 'targetIp'"
                         v-model="scope.row.targetIp"
                       />
