@@ -22,7 +22,7 @@ export default function registryEdge(options = {}, unregister) {
     const mode = 'default';
 
     let { config, labelCfg, showLabel, stpStatus, workingState,
-      alarmCount, maxLevel, style } = cfg;
+      alarmCount, maxLevel, style, showPortName } = cfg;
 
     // alarmCount = 10;
     // maxLevel = 4;
@@ -64,6 +64,77 @@ export default function registryEdge(options = {}, unregister) {
         },
         name: "block-line-shape",
       });
+    }
+
+    if (showPortName) {
+      if (fromPortAbbr || fromPortName) {
+
+        const fromPortText = group.addShape('text', {
+          zIndex: 99,
+          attrs: {
+            x: fromPoint.x + 2,
+            y: fromPoint.y,
+            textAlign: 'center',
+            textBaseline: 'middle',
+            text: fromPortAbbr || fromPortName,
+            fill: style?.text?.color || labelColor,
+            fontSize: config?.fontSize || 12,
+          },
+          // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+          name: 'fromPortName-text-shape',
+        });
+
+        const fromPortTextSize = fromPortText.getBBox();
+        const textColor = fromPortText.attr('fill');
+        group.addShape('rect', {
+          attrs: {
+            width: fromPortTextSize.width + 4,
+            height: fromPortTextSize.height + 4,
+            x: fromPoint.x - fromPortTextSize.width / 2,
+            y: fromPoint.y - fromPortTextSize.height / 2 - 3,
+            fill: '#ffffff',
+            stroke: result.stroke || '#66bc57',
+            opacity: 0.4
+          },
+          name: "fromPortName-text-rect"
+        })
+      }
+
+      if (toPortAbbr || toPortName) {
+
+        const toPoint = shape.getPoint(1 - pointValue);
+
+        const toPointText = group.addShape('text', {
+          zIndex: 99,
+          attrs: {
+            x: toPoint.x + 2,
+            y: toPoint.y,
+            textAlign: 'center',
+            textBaseline: 'middle',
+            text: toPortAbbr || toPortName,
+            fill: style?.text?.color || labelColor,
+            fontSize: config?.fontSize || 12,
+          },
+          // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+          name: 'toPortName-text-shape',
+        });
+
+        const toPointTextSize = toPointText.getBBox();
+        const textColor = toPointText.attr('fill');
+        group.addShape('rect', {
+          attrs: {
+            width: toPointTextSize.width + 4,
+            height: toPointTextSize.height + 4,
+            x: toPoint.x - toPointTextSize.width / 2,
+            y: toPoint.y - toPointTextSize.height / 2 - 3,
+            fill: '#ffffff',
+            stroke: result.stroke || '#66bc57',
+            opacity: 0.4,
+          },
+          name: "toPortName-text-rect"
+        })
+      }
+
     }
 
 

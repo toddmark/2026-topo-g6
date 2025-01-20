@@ -421,7 +421,7 @@ export default {
         // this.graph.get('canvas').set('localRefresh', true)
         if (!keyDown) {
           // !没有按键按下时才会响应
-          this.$refs.topoTool.showSaveTip = true;
+          // this.$refs.topoTool.showSaveTip = true;
         }
       });
 
@@ -984,7 +984,7 @@ export default {
       // }, 500));
 
       graph.on("wheelzoom", evt => {
-        this.$refs.topoTool.showSaveTip = true;
+        // this.$refs.topoTool.showSaveTip = true;
         if (tooltipDom) {
           this.mouseLeaveForTip(tooltipDom);
         }

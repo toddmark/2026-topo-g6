@@ -82,6 +82,8 @@ const edgesToG6 = (edges, AlarmLevel) => {
     edge._label = edge.label;
     edge.label = "";
 
+    edge.showPortName = true;
+
     return edge;
   });
 };
@@ -191,6 +193,7 @@ export default {
             nodes: nodesToG6(nodeList),
             edges: edgesToG6(linkList, this.alarmLevel),
           };
+          console.log('this',this.topo.data);
 
           this.getLinkTalble();
         } else {

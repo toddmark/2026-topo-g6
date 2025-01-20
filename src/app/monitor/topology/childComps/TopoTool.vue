@@ -1499,39 +1499,45 @@ export default {
 
     showStatistic() {
       this.tableData = [];
+      try {
+        // ! this code may carsh because of config is null or undefined, so using trycatch in case of this situation.
+        let nodeList = this.graph
+          .getNodes()
+          .filter((item) => item.getModel().config.resourceInfo)
+          .map((item) => item.getModel().config.resourceInfo);
 
-      let nodeList = this.graph
-        .getNodes()
-        .map((item) => item.getModel().config.resourceInfo);
-      // 找出有效metaClass
-      nodeList = nodeList.filter((item) => item.metaClass);
+        // 找出有效metaClass
+        nodeList = nodeList.filter((item) => item.metaClass);
 
-      const metaClassArr = Object.entries(
-        Object.groupBy(nodeList, (item) => item.metaClass)
-      );
+        const metaClassArr = Object.entries(
+          Object.groupBy(nodeList, (item) => item.metaClass)
+        );
 
-      metaClassArr.forEach((item) => {
-        let row = {
-          metaClass: this.__getMetaLabel(item[0]),
-          count: item[1].length,
-          onLine: 0,
-          offLine: 0,
-        };
+        metaClassArr.forEach((item) => {
+          let row = {
+            metaClass: this.__getMetaLabel(item[0]),
+            count: item[1].length,
+            onLine: 0,
+            offLine: 0,
+          };
 
-        item[1].forEach((device) => {
-          if (device.workingState === "online") {
-            row.onLine++;
-          } else {
-            row.offLine++;
-          }
+          item[1].forEach((device) => {
+            if (device.workingState === "online") {
+              row.onLine++;
+            } else {
+              row.offLine++;
+            }
+          });
+
+          this.tableData.push(row);
         });
 
-        this.tableData.push(row);
-      });
-
-      this.tableData.sort((a, b) => {
-        return b.count - a.count;
-      });
+        this.tableData.sort((a, b) => {
+          return b.count - a.count;
+        });
+      } catch (error) {
+        console.error(error);
+      }
     },
 
     getSummaries(param) {
