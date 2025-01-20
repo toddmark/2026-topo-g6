@@ -1,8 +1,8 @@
 <template>
   <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
     <hite-form-item :label="label" prop="currentValue">
-      <hite-ip v-model="shell.currentValue" :readonlys="[localReadonly, localReadonly, localReadonly, localReadonly]"
-        @change="onChange" :style="localStyle"></hite-ip>
+      <hite-ip-address v-model="shell.currentValue" :readonlys="[localReadonly, localReadonly, localReadonly, localReadonly]"
+        @change="onChange" :style="localStyle"></hite-ip-address>
     </hite-form-item>
   </hite-form>
 </template>

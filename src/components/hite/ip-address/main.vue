@@ -13,7 +13,7 @@
     <template v-for="(item, index) of address">
       <input
         ref="inputs"
-        :readonly="readonly"
+        :readonly="readonlys[index]"
         :disabled="disabledState"
         v-model="item.value"
         type="text"

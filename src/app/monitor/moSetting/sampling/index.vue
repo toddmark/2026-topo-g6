@@ -64,7 +64,7 @@
             </el-col>
             <el-col :span="12">
               <hite-form-item label="IP地址" prop="ip">
-                <hite-ip v-model="add.data.ip"></hite-ip>
+                <hite-ip-address v-model="add.data.ip"></hite-ip-address>
               </hite-form-item>
             </el-col>
             <el-col :span="24">
@@ -106,7 +106,7 @@
             </el-col>
             <el-col :span="12">
               <hite-form-item label="IP地址" prop="ip">
-                <hite-ip v-model="edit.data.ip"></hite-ip>
+                <hite-ip-address v-model="edit.data.ip"></hite-ip-address>
               </hite-form-item>
             </el-col>
             <el-col :span="22">

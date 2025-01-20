@@ -99,7 +99,7 @@
                       label="主机"
                       prop="host"
                     >
-                      <hite-ip
+                      <hite-ip-address
                         v-model="form.host"
                         :readonlys="[
                           ifDetailMode,

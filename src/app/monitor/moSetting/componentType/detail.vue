@@ -129,7 +129,7 @@
                 :options="[{ value: '0', label: 'FALSE(0)' }, { value: '1', label: 'TRUE(1)' }]" disabled></hite-radio-group>
             </hite-form-item>
             <hite-form-item label="默认值" v-if="propDetailData.dataType == 'IP'">
-              <hite-ip v-model="propDetailData.defaultValue" :readonlys="[true, true, true, true]"></hite-ip>
+              <hite-ip-address v-model="propDetailData.defaultValue" :readonlys="[true, true, true, true]"></hite-ip-address>
             </hite-form-item>
             <hite-form-item label="默认值" v-if="propDetailData.dataType == 'TIMESTAMP'">
               <hite-row>

@@ -99,8 +99,9 @@ const checkError5 = ({
   ctrlKey,
   keyCode,
   KeyV,
-}) =>
-  isNaN(key) && !isfilterKeyCodes && !(!value && ctrlKey && keyCode === KeyV);
+}) => {
+  return isNaN(key) && !isfilterKeyCodes && !(ctrlKey && keyCode === KeyV);
+}
 
 export const isError = ({
   key,
@@ -112,12 +113,25 @@ export const isError = ({
   newValue,
 }) => {
   const { Tab, Space, NumpadDecimal, NumpadComma, KeyV } = KEY_CODE;
+  const error1 = checkError1({
+    Tab,
+    Space,
+    NumpadDecimal,
+    NumpadComma,
+    keyCode,
+    value,
+  });
+  const error2 = checkError2(newValue);
+  const error3 = checkError3({ isfilterKeyCodes, isSelected, value });
+  const error4 = checkError4({ isfilterKeyCodes, isSelected, value, key });
+  const error5 = checkError5({
+    key,
+    isfilterKeyCodes,
+    value,
+    ctrlKey,
+    keyCode,
+    KeyV,
+  });
 
-  return (
-    checkError1({ Tab, Space, NumpadDecimal, NumpadComma, keyCode, value }) ||
-    checkError2(newValue) ||
-    checkError3({ isfilterKeyCodes, isSelected, value }) ||
-    checkError4({ isfilterKeyCodes, isSelected, value, key }) ||
-    checkError5({ key, isfilterKeyCodes, value, ctrlKey, keyCode, KeyV })
-  );
+  return error1 || error2 || error3 || error4 || error5;
 };

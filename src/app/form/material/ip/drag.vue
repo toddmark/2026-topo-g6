@@ -1,7 +1,7 @@
 <template>
   <hite-form ref="control_view" :label-width="labelWidth" :labelPosition="labelPosition">
     <hite-form-item :label="label">
-      <hite-ip v-model="value"></hite-ip>
+      <hite-ip-address v-model="value"></hite-ip-address>
     </hite-form-item>
   </hite-form>
 </template>
