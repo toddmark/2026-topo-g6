@@ -105,6 +105,14 @@
         <hite-button type="default" @click="closeIpTableDialog">关闭</hite-button>
       </div>
     </hite-dialog>
+
+    <result-dialog
+      v-if="resultCfg.visible"
+      key="resultDialog"
+      :visible="resultCfg.visible"
+      :id="resultCfg.id"
+      @close="closeResultDialog"
+    ></result-dialog>
   </div>
 </template>
 
@@ -130,8 +138,8 @@
     overflow: hidden;
     text-overflow: ellipsis;
     vertical-align: middle;
-  } 
-  
+  }
+
   ::v-deep {
     .custom-tree-node {
       flex: 1;
@@ -169,7 +177,7 @@
     padding: 0 5px;
     margin: 2px 0 2px 6px;
   }
-} 
+}
 .ip-table-pagination {
   height: 41px;
   padding-top: 1px;

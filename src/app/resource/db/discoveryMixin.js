@@ -1,10 +1,13 @@
 import discoveryDialog from "@/app/discovery/quick/dialog.vue";
-import deviceRefresh from "@/app/monitor/topology/childComps/deviceRefresh/index.vue"
+import deviceRefresh from "@/app/monitor/topology/childComps/deviceRefresh/index.vue";
+import ResultDialog from "@/app/components/discover/resultDialog/index.vue";
+import { getResultCfg } from "./utils/config";
 
 export default {
   components: {
     discoveryDialog,
-    deviceRefresh
+    deviceRefresh,
+    ResultDialog,
   },
   data() {
     return {
@@ -13,39 +16,53 @@ export default {
         plan: {},
         disableItems: {},
       },
-    }
+      resultCfg: getResultCfg(),
+    };
   },
   methods: {
     hasDiscovery(metaName) {
       //权限控制
-      const permissions = this.$store.getters.permissions
+      const permissions = this.$store.getters.permissions;
       if (permissions) {
         if (!permissions.includes(`cmdb:resource:${metaName}:discover`)) {
           return false;
         }
       }
       //ipDevice和unknownSwitch特殊处理，
-      if (metaName === "ipDevice" || metaName === 'unknownSwitch') {
+      if (metaName === "ipDevice" || metaName === "unknownSwitch") {
         return true;
       }
 
-      return !this.__isMeta(metaName, 'Link') && !this.__isMeta(metaName, 'Subnet') && !this.__isMeta(metaName, 'device');
+      return (
+        !this.__isMeta(metaName, "Link") &&
+        !this.__isMeta(metaName, "Subnet") &&
+        !this.__isMeta(metaName, "device")
+      );
     },
     renderNode(h, { node, data, store }) {
       let res = (
         <span class="custom-tree-node">
-          <span>{data.label} ({data.count})</span>
-          <span class="node-btns">
+          <span>
+            {data.label} ({data.count})
           </span>
+          <span class="node-btns"></span>
         </span>
       );
       if (this.hasDiscovery(data.name)) {
         res = (
           <span class="custom-tree-node">
-            <span>{data.label} ({data.count})</span>
+            <span>
+              {data.label} ({data.count})
+            </span>
             <span class="node-btns">
-              <i style="width: 28px;height: 32px;padding: 4px 2px;" class="iconfont" title="发现"
-                on-click={(e) => this.openMetaDiscovery(e, data)}>&#xe67b;</i>
+              <i
+                style="width: 28px;height: 32px;padding: 4px 2px;"
+                class="iconfont"
+                title="发现"
+                on-click={(e) => this.openMetaDiscovery(e, data)}
+              >
+                &#xe67b;
+              </i>
             </span>
           </span>
         );
@@ -62,7 +79,7 @@ export default {
       if (meta.parent !== "Resource") {
         label = label + this.__getMetaLabel(meta.parent) + "-";
       }
-      label = label + meta.label + "]"
+      label = label + meta.label + "]";
       return label;
     },
     openMetaDiscovery(e, data) {
@@ -74,7 +91,11 @@ export default {
       this.discovery.plan.discoverLink = 1;
 
       //增加特殊参数，用于对未知设备和未知交换机进行识别
-      if (data.name === "ipDevice" || data.name === "unknownSwitch" || data.name === "etherSwitch") {
+      if (
+        data.name === "ipDevice" ||
+        data.name === "unknownSwitch" ||
+        data.name === "etherSwitch"
+      ) {
         this.discovery.plan.flushMetaClass = true;
       }
 
@@ -91,19 +112,23 @@ export default {
       let selection = this.$refs.table.getSelection();
       if (selection.length === 0) {
         this.$message({
-          message: '请至少选择一条记录，再批量刷新',
-          type: 'warning'
+          message: "请至少选择一条记录，再批量刷新",
+          type: "warning",
         });
         return;
       }
       this.discovery.plan.label = this.metaDiscoveryLabel(metaName);
-      this.discovery.plan.ipRanges = selection.map(row => row.ip);
+      this.discovery.plan.ipRanges = selection.map((row) => row.ip);
       this.discovery.plan.method = "refresh";
       this.discovery.plan.meta = "custom";
       this.discovery.plan.metaClasses = [metaName];
 
       //增加特殊参数，用于对未知设备和未知交换机进行识别
-      if (metaName === "ipDevice" || metaName === "unknownSwitch" || metaName === "etherSwitch") {
+      if (
+        metaName === "ipDevice" ||
+        metaName === "unknownSwitch" ||
+        metaName === "etherSwitch"
+      ) {
         this.discovery.plan.flushMetaClass = true;
       }
 
@@ -118,7 +143,11 @@ export default {
       this.discovery.plan.metaClasses = [row.metaClass];
 
       //增加特殊参数，用于对未知设备和未知交换机进行识别
-      if (row.metaClass === "ipDevice" || row.metaClass === "unknownSwitch" || row.metaClass === "etherSwitch") {
+      if (
+        row.metaClass === "ipDevice" ||
+        row.metaClass === "unknownSwitch" ||
+        row.metaClass === "etherSwitch"
+      ) {
         this.discovery.plan.flushMetaClass = true;
       }
 
@@ -129,8 +158,15 @@ export default {
       this.discovery.visible = false;
       this.discovery.plan = {};
       if (id != null) {
-        this.$toPage({ name: "discoveryRecordDetail", params: { id: id } });
+        this.openResultDialog({ id });
       }
+    },
+    openResultDialog({ id }) {
+      this.resultCfg.visible = true;
+      this.resultCfg.id = id;
+    },
+    closeResultDialog() {
+      this.resultCfg = getResultCfg();
     },
     validateDiscovery(data) {
       return this.hasDiscovery(data.metaClass, true);
@@ -139,11 +175,11 @@ export default {
       // 由于默认从拓扑进入，所以需要处理兼容数据
       const model = {
         config: {
-          resourceInfo: {...row}
+          resourceInfo: { ...row },
         },
-        resourceId: row.id
-      }
+        resourceId: row.id,
+      };
       this.$refs.deviceRefresh.showDialog(model);
-    }
+    },
   },
 };

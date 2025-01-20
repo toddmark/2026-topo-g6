@@ -90,6 +90,13 @@
       :resourceClass="current.name"
       @close="closeImportManagementInfoDialog"
     />
+    <result-dialog
+      v-if="resultCfg.visible"
+      key="resultDialog"
+      :visible="resultCfg.visible"
+      :id="resultCfg.id"
+      @close="closeResultDialog"
+    ></result-dialog>
     <import-dialog
       v-if="importDialogConfig.visible"
       :dialog="importDialogConfig"

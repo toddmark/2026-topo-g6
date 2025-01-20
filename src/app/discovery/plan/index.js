@@ -2,12 +2,15 @@ import discoveryService from "@/api/discovery/discover.js";
 import planService from "@/api/discovery/planService.js";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
 import newDeviceDervice from "@/api/monitor/newDeviceDervice.js";
+import ResultDialog from "@/app/components/discover/resultDialog/index.vue";
+import { getResultCfg } from "./utils/config";
 
 export default {
   props: {
   },
   components: {
-    samplingSelect
+    samplingSelect,
+    ResultDialog,
   },
   computed: {
   },
@@ -76,6 +79,7 @@ export default {
         },
         loading: false,
       },
+      resultCfg: getResultCfg(),
       importModeOptions: [{
         value: 1,
         label: '人工确认'
@@ -107,7 +111,7 @@ export default {
           this.$success("启动成功");
           this.$refs.table.reloadData();
           this.closeSampling();
-          this.$toPage({ name: "discoveryRecordDetail", params: { id: res.data } });
+          this.openResultDialog({ id: res.data });
         } else {
           this.$errorTip("启动失败:" + res.message);
         }
@@ -119,6 +123,13 @@ export default {
       this.sampling.visible = false;
       this.sampling.id = 0;
       this.sampling.samplingAppId = null;
+    },
+    openResultDialog({ id }) {
+      this.resultCfg.visible = true;
+      this.resultCfg.id = id;
+    },
+    closeResultDialog() {
+      this.resultCfg = getResultCfg();
     },
     stop(row, index) {
       discoveryService.stopPlan(row.id).then(res => {
