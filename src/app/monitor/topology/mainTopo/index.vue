@@ -1741,9 +1741,7 @@ export default {
 
     createLink(item) {
       this.save(() => {
-        this.getTopologyData(this.currentTopoId, () => this.initAddLineConfig(item.id)).then(() => {
-          this.save()
-        });
+        this.getTopologyData(this.currentTopoId);
       });
     },
 
