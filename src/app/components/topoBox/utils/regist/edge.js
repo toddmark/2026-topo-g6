@@ -22,7 +22,7 @@ export default function registryEdge(options = {}, unregister) {
     const mode = 'default';
 
     let { config, labelCfg, showLabel, stpStatus, workingState,
-      alarmCount, maxLevel, style, showPortName } = cfg;
+      alarmCount, maxLevel, style, showPortName, fromPortAbbr, toPortAbbr } = cfg;
 
     // alarmCount = 10;
     // maxLevel = 4;
@@ -67,8 +67,9 @@ export default function registryEdge(options = {}, unregister) {
     }
 
     if (showPortName) {
-      if (fromPortAbbr || fromPortName) {
-
+      const pointValue = 0.2;
+      const fromPoint = shape.getPoint(pointValue);
+      if (fromPortAbbr) {
         const fromPortText = group.addShape('text', {
           zIndex: 99,
           attrs: {
@@ -76,9 +77,9 @@ export default function registryEdge(options = {}, unregister) {
             y: fromPoint.y,
             textAlign: 'center',
             textBaseline: 'middle',
-            text: fromPortAbbr || fromPortName,
-            fill: style?.text?.color || labelColor,
-            fontSize: config?.fontSize || 12,
+            text: fromPortAbbr,
+            fill: labelColor,
+            fontSize: 12,
           },
           // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
           name: 'fromPortName-text-shape',
@@ -93,14 +94,14 @@ export default function registryEdge(options = {}, unregister) {
             x: fromPoint.x - fromPortTextSize.width / 2,
             y: fromPoint.y - fromPortTextSize.height / 2 - 3,
             fill: '#ffffff',
-            stroke: result.stroke || '#66bc57',
+            stroke: '#66bc57',
             opacity: 0.4
           },
           name: "fromPortName-text-rect"
         })
       }
 
-      if (toPortAbbr || toPortName) {
+      if (toPortAbbr) {
 
         const toPoint = shape.getPoint(1 - pointValue);
 
@@ -111,9 +112,9 @@ export default function registryEdge(options = {}, unregister) {
             y: toPoint.y,
             textAlign: 'center',
             textBaseline: 'middle',
-            text: toPortAbbr || toPortName,
-            fill: style?.text?.color || labelColor,
-            fontSize: config?.fontSize || 12,
+            text: toPortAbbr,
+            fill: labelColor,
+            fontSize: 12,
           },
           // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
           name: 'toPortName-text-shape',
@@ -128,7 +129,7 @@ export default function registryEdge(options = {}, unregister) {
             x: toPoint.x - toPointTextSize.width / 2,
             y: toPoint.y - toPointTextSize.height / 2 - 3,
             fill: '#ffffff',
-            stroke: result.stroke || '#66bc57',
+            stroke: '#66bc57',
             opacity: 0.4,
           },
           name: "toPortName-text-rect"
@@ -155,6 +156,7 @@ export default function registryEdge(options = {}, unregister) {
 
     // toBack 非常重要 @antv/g6-pc/es/behavior/create-edge.js 130 行，因为groupByTypes = false,创建边的时候，需要将边放在最底部
     group.toBack();
+    group.sort();
   }
 
   G6.registerEdge(TOPO_EDGE, {

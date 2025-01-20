@@ -168,7 +168,7 @@
     ></DownLinkDialog>
     <DeviceControlVue ref="deviceControl" />
     <DeviceRefresh ref="deviceRefresh" />
-    <LinkRefresh ref="linkRefresh" @refreshTopo="refreshTopo" />
+    <LinkRefresh ref="linkRefresh" @refreshTopo="refreshTopo" :graph="graph" />
     <ResourcePerformanceView ref="resourcePerformanceView" />
     <CurrAlarmDialog ref="currAlarmDialog" />
 
@@ -777,7 +777,6 @@ export default {
                 theme: this.theme,
                 mode: this.mode,
               });
-              console.log('this.topoData.edges:', this.topoData.edges);
               this.topoData.combos = combosToG6(data.elements, this.config);
 
               // 超过 300 的节点，强制渲染为无边框模式，因为有边框的界面会非常混乱

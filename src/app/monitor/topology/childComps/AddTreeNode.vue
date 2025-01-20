@@ -22,7 +22,7 @@
           maxlength="16"
         />
       </hite-form-item>
-      <hite-form-item v-if="ope === '创建子图'" label="拓扑目录">
+      <hite-form-item v-if="ope === '创建子图'" label="文件夹">
         <el-cascader
           :props="{ checkStrictly: true, expandTrigger: 'hover' }"
           class="tree-select"

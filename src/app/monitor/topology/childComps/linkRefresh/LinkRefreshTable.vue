@@ -39,16 +39,16 @@ export default {
           { name: "toIp", label: "终点IP", width: 120 },
         ],
 
-        operation: {
-          width: 80,
-          actions: [
-            {
-              label: "生成链路",
-              icon: "&#xe6a0",
-              act: this.createLink,
-            },
-          ],
-        },
+        // operation: {
+        //   width: 80,
+        //   actions: [
+        //     {
+        //       label: "生成链路",
+        //       icon: "&#xe6a0",
+        //       act: this.createLink,
+        //     },
+        //   ],
+        // },
       },
     };
   },
@@ -161,4 +161,10 @@ export default {
   padding: 2px 4px;
 }
 
+.batch-link-btn {
+  position: absolute;
+  right: 10px;
+  z-index: 99;
+  top: -30px;
+}
 </style>

@@ -15,21 +15,17 @@
         :resourceIds="resourceIds"
         @getTopo="getTopo"
       />
-      <hite-dialog
-        v-if="isTopoMode()"
-        title="链路列表"
-        :visible.sync="drawer.visible"
-        :append-to-body="true"
-        size="70%"
-      >
+      <div v-if="isTopoMode()" class="linkRefresh-right-drawer">
         <div class="drawer-container">
           <LinkRefreshTableVue
+            v-if="linkTableGet"
+            ref="linkTable"
             :list="linkTable"
             :resourceIds="resourceIds"
             @getTopo="getTopo"
           />
         </div>
-      </hite-dialog>
+      </div>
       <TopoBox
         v-if="!loading && isTopoMode()"
         ref="topoBox"
@@ -41,9 +37,6 @@
       <err-notice ref="errNotice"></err-notice>
     </div>
     <div slot="footer" class="dialog-footer">
-      <hite-button v-if="isTopoMode()" type="default" @click="showDrawer"
-        >链路列表</hite-button
-      >
       <hite-button type="default" @click="closeDialog">关闭</hite-button>
     </div>
   </hite-dialog>
@@ -60,7 +53,9 @@ import utils from "@/utils/utils";
 import { formatEdgeColor } from "../../g6Assets/utils";
 const { uuid } = utils;
 
-const edgesToG6 = (edges, AlarmLevel) => {
+const edgesToG6 = (edges, AlarmLevel, edgeIds = []) => {
+  let existedIds = Array.from(new Set(edgeIds));
+
   return edges.map((edge) => {
     edge._data = { ...edge };
     edge.source = edge.fromId ? `${edge.fromId}` : `${edge.fromIp}`;
@@ -83,6 +78,17 @@ const edgesToG6 = (edges, AlarmLevel) => {
     edge.label = "";
 
     edge.showPortName = true;
+    if (edge.config?.resourceInfo?.fromPortAbbr) {
+      edge.fromPortAbbr = edge.config.resourceInfo.fromPortAbbr;
+    }
+    if (edge.config?.resourceInfo?.toPortAbbr) {
+      edge.toPortAbbr = edge.config.resourceInfo.toPortAbbr;
+    }
+
+    if (!existedIds.includes(edge.resourceId)) {
+      edge.ifShowAdd = true;
+    }
+    // edge.ifShowQuestMark = true;
 
     return edge;
   });
@@ -105,6 +111,7 @@ const nodesToG6 = (nodes) => {
 export default {
   name: "LinkRefresh",
   props: {
+    graph: null,
     mode: {
       default: "topo",
       type: String,
@@ -139,10 +146,8 @@ export default {
         },
         layoutMap: {},
       },
-      drawer: {
-        visible: false,
-      },
       linkTable: [],
+      linkTableGet: false,
     };
   },
 
@@ -158,7 +163,8 @@ export default {
 
     closeDialog() {
       this.visible = false;
-      this.$emit("refreshTopo")
+      this.$emit("refreshTopo");
+      this.linkTableGet = false;
     },
 
     async getTopo() {
@@ -191,9 +197,13 @@ export default {
           this.topo.layoutMap = getLayoutMap();
           this.topo.data = {
             nodes: nodesToG6(nodeList),
-            edges: edgesToG6(linkList, this.alarmLevel),
+            edges: edgesToG6(
+              linkList,
+              this.alarmLevel,
+              this.graph &&
+                this.graph.save().edges.map((item) => item.resourceId)
+            ),
           };
-          console.log('this',this.topo.data);
 
           this.getLinkTalble();
         } else {
@@ -212,14 +222,14 @@ export default {
       // console.log("graph loaded");
     },
 
-    showDrawer() {
-      this.drawer.visible = true;
-    },
-
     getLinkTalble() {
       this.linkTable = this.topo.data.edges.filter(
         (edge) => edge.id == undefined
       );
+      this.linkTableGet = true;
+      this.$nextTick(() => {
+        this.$refs.linkTable.$refs.linkTable.$refs.table.toggleAllSelection();
+      })
     },
   },
 };
@@ -251,5 +261,16 @@ export default {
 
 .link-refresh-content {
   position: relative;
+  overflow: hidden;
+}
+
+.linkRefresh-right-drawer {
+  position: absolute;
+  top: 32px;
+  right: 0;
+  width: 650px;
+  height: 90%;
+  background: var(--basic-bg-color);
+  z-index: 999;
 }
 </style>
