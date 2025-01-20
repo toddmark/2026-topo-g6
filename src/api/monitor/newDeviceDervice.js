@@ -33,6 +33,16 @@ const importNewDeviceToDB = (params = {}) => {
   });
 }
 
+const batchImportNewDeviceToDB = (data = {}) => {
+  const { ids, topologyList = [] } = data;
+
+  return monitorRequest({
+    url: "api/v1/monitor/newDevice/confirm/batch",
+    method: "post",
+    data: { newDeviceIdList: ids, topologyList },
+  });
+}
+
 const queryNewDeviceList = (params) => {
   return monitorRequest({
     url: '/api/v1/monitor/newDevice/page',
@@ -54,6 +64,7 @@ export default {
   getNewDeviceCount,
   saveNewDeviceConfig,
   importNewDeviceToDB,
+  batchImportNewDeviceToDB,
   queryNewDeviceList,
   deleteNewDevice
 }

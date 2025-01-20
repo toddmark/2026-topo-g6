@@ -174,7 +174,7 @@ export const filterTree = ({
   root,
   condition = () => true,
   rootLevel = 1,
-  emptyChildrenOnCopy = true,
+  ifDeleteEmptyChildren = true,
 }) => {
   if (!root) return null;
 
@@ -182,11 +182,7 @@ export const filterTree = ({
   const arrayRoot = rootIsArray ? root : [root];
   const copy = ({ node = {} } = {}) => {
     const copiedNode = { ...node };
-
-    if (emptyChildrenOnCopy) {
-      copiedNode.children = [];
-    }
-
+    copiedNode.children = [];
     return copiedNode;
   };
 
@@ -231,6 +227,13 @@ export const filterTree = ({
           });
           stack.push({ node: child, level: level + 1, parent: node });
         }
+      }
+    }
+
+    if (ifDeleteEmptyChildren) {
+      // 在这里检查是否需要删除空的 children 属性
+      if (filteredNode?.children?.length === 0) {
+        delete filteredNode.children;
       }
     }
   }

@@ -115,6 +115,16 @@ const queryNewDeviceMessages = (args = {}) => {
   })
 }
 
+// 获取新设备同步信息
+const queryNewDeviceByDataId = (args = {}) => {
+  const { path: { recordId, orderId, dataId }, data } = args;
+  return monitorRequest({
+    url: `/api/v1/discovery/record/sync/message/newDevice/${recordId}/${orderId}/${dataId}`,
+    method: 'post',
+    data,
+  })
+}
+
 
 export default {
   page,
@@ -129,4 +139,5 @@ export default {
   queryMessages,
   queryNewDeviceOrders,
   queryNewDeviceMessages,
+  queryNewDeviceByDataId,
 }

@@ -43,6 +43,10 @@ export default {
         return true;
       }
     },
+    highlightCurrentRow: {
+      type: Boolean,
+      default: false,
+    },
     paginationBrief: {
       type: Boolean,
       default() {
@@ -212,6 +216,9 @@ export default {
     },
     onRowClick(val) {
       this.$emit('rowClick', val);
+    },
+    onCurrentChange(val) {
+      this.$emit('currentChange', val);
     },
     onRowDBClick(val) {
       this.$emit('rowDBClick', val);
