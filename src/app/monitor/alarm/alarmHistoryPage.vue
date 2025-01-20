@@ -22,6 +22,7 @@
           <hite-main-table ref="table" :config="whichTable[currTreeType]" v-if="showTable" :page="page" @load="loadPage">
             <template #headers>
               <hite-button @click="exportAlarm" v-if="$$hiteConfig.alarm.config.perfExport">导出</hite-button>
+              <hite-button @click="fullExportAlarm" v-if="$$hiteConfig.alarm.config.fullExport">导出</hite-button>
             </template>
             <template v-slot:row="data">
               <alarm-label v-if="data.column.name === 'alarmLevel'" :value="data.row.alarmLevel"></alarm-label>
@@ -96,6 +97,37 @@
         </div>
       </div>
     </left-right-template>
+    <hite-dialog class="common-dialog" title="导出" :visible.sync="dialogFullExportVisible" width="680px" @close="closeFullExportDialog" v-loading="fullExportLoading">
+      <div class="dialog-wrapper">
+        <hite-form :model="fullExportForm" :rules="fullExportRules" label-position="left" label-width="80px" ref="fullExportForm"
+          class="dialog-form">
+          <hite-row>
+            <hite-form-item label="告警类型" prop="alarmTypes">
+              <hite-select v-model="fullExportForm.alarmTypes" enum="monitor_detector_type" multiple></hite-select>
+            </hite-form-item>
+          </hite-row>
+          <hite-row>
+            <hite-form-item label="时间范围" prop="dateTimeRange">
+              <el-date-picker
+                v-model="fullExportForm.dateTimeRange"
+                type="datetimerange"
+                range-separator="至"
+                start-placeholder="开始日期"
+                end-placeholder="结束日期"
+                :picker-options="pickerOptions"
+                :default-time="['00:00:00', '00:00:00']"
+                format="yyyy-MM-dd HH:mm:ss"
+                >
+              </el-date-picker>
+            </hite-form-item>
+          </hite-row>
+        </hite-form>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="default" @click="closeFullExportDialog">取消</hite-button>
+        <hite-button @click="confirmFullExport">确定</hite-button>
+      </div>
+    </hite-dialog>
     <hite-dialog title="留言" :visible.sync="dialogConfirmVisible" width="30%" @close="dialogConfirmVisible = false">
       <hite-form :model="confirmForm" :rules="confirmRules" label-position="right" label-width="80px" ref="confirmForm"
         class="dialog-form">
