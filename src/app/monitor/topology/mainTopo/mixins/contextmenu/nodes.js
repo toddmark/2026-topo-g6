@@ -3,6 +3,7 @@ import toolService from "@/api/operation/toolService";
 import { name2Config } from "@/app/components/protocols/utils/config.js"
 
 import credentialService from '@/api/monitor/credentialService.js';
+import { alignOptions, layoutOptions } from "../../../constant";
 
 // this: mainTopo
 
@@ -286,8 +287,31 @@ const getNodes = (mainTopo, event) => {
       },
     })
 
-    showContextMenu();
+    // showContextMenu();
     // return result;
+  }
+
+  if (allSelectedNodes.length > 1) {
+    const layoutBtns = [{
+      label: "对齐方式",
+      children: alignOptions.map(item => ({
+        label: item.label,
+        onClick: () => {
+          mainTopo.$refs.topoTool.changeAlignType(item);
+        },
+      }))
+    }, {
+      label: "布局方式",
+      children: layoutOptions.map(item => ({
+        label: item.label,
+        onClick: () => {
+          mainTopo.$refs.topoTool.changeLayoutType(item);
+        },
+      }))
+
+    }]
+
+    result.push(...layoutBtns);
   }
 
   // 运行态
@@ -374,7 +398,7 @@ const getNodes = (mainTopo, event) => {
             event,
             customClass: "custom-topo-context hide",
             zIndex: 9999,
-            minWidth: 230,
+            minWidth: 150,
           });
 
         })

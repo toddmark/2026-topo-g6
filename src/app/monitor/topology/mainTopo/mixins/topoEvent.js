@@ -122,13 +122,13 @@ export default {
                     let numValue = '';
                     if (isNumber) {
                       numValue = parseInt(res.data[name]);
-                      progressHTML = `<div style="width: 170px;position: absolute; right: 116px; top: -42px;"
+                      progressHTML = `<div style="width: 130px;position: absolute; right: 116px; top: -42px;"
                           class="el-progress el-progress--line is-success el-progress--text-inside"
                         >
                           <div class="el-progress-bar">
                             <div class="el-progress-bar__outer" style="height: 16px; background-color: rgb(235, 238, 245);">
                               <div class="el-progress-bar__inner"
-                                style="width: ${!isNaN(numValue) ? numValue + '%' : numValue};max-width: 100%;"
+                                style="width: ${!isNaN(numValue) ? numValue + '%' : numValue};min-width: 20%; max-width: 100%;"
                               >
                                 <div class="el-progress-bar__innerText">
                                   ${!isNaN(numValue) ? numValue + '%' : numValue}

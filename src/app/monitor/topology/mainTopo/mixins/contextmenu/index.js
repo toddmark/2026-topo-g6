@@ -66,7 +66,7 @@ export default {
           event,
           customClass: "custom-topo-context",
           zIndex: 9999,
-          minWidth: 230,
+          minWidth: 150,
         });
       }
 

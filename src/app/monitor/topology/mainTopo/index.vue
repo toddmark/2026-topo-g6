@@ -1917,7 +1917,7 @@ export default {
 
 .topo-graph .g6-component-tooltip {
   padding: 10px;
-  width: 316px;
+  width: 270px;
   background-color: var(--basic-bg-color);
   box-shadow: 2px 2px 10px 0px rgba(0, 0, 0, 0.25);
   border-radius: 4px 4px 4px 4px;
@@ -1946,9 +1946,10 @@ export default {
         width: 110px;
         overflow: hidden;
         text-overflow: ellipsis;
+        font-weight: bold;
       }
       .value {
-        margin-left: 10px;
+        margin-left: 2px;
         width: 150px;
         text-overflow: ellipsis;
         white-space: pre;
@@ -1969,7 +1970,7 @@ export default {
     }
     .el-progress-bar__innerText {
       // color: var(--basic-font-color);
-      color: #000;
+      color: #fff;
     }
   }
 }
