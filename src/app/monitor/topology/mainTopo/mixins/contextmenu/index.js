@@ -28,7 +28,15 @@ export default {
           })
         } else {
           // 右键单个图元的判断条件
-          if (config.isVirtualNode || config.isVirtualEdge || config.hasDeleted) {
+          if (config.isVirtualNode) {
+            items.push({
+              label: "删除图元",
+              onClick: () => {
+                this.graph.removeItem(event.item);
+              },
+            })
+          }
+          if (config.isVirtualEdge || config.hasDeleted) {
             return false;
           }
 

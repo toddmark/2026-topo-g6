@@ -560,7 +560,6 @@ const TopoNode = (options, unregister) => {
           mode === 'default' &&
           config.resourceInfo?.workingState?.toUpperCase() !== 'OFFLINE'
         ) {
-
           if (alarmLevel) {
             // alarmLevel > 0 动画闪烁
             if (maxLevel && maxLevel >= alarmLevel) {
