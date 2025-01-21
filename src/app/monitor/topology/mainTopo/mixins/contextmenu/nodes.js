@@ -179,7 +179,7 @@ async function contextEvent(mainTopo, type, model) {
 }
 
 // 此函数控制当需要在接口返回后，重新定义右键菜单时的场景
-function showContextMenu(menuList, model, mainTopo) {
+function showContextMenu(menuList, model, mainTopo, event) {
 
   let result = [];
 
@@ -382,7 +382,7 @@ const getNodes = (mainTopo, event) => {
               })
             }
 
-            originData = showContextMenu(originData, model, mainTopo);
+            originData = showContextMenu(originData, model, mainTopo, event);
 
             // !到这里右键菜单已经渲染完毕了
             mainTopo.$contextmenu({

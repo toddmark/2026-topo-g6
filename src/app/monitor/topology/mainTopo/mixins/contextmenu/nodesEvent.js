@@ -87,7 +87,7 @@ const createTopoGraph = (self) => {
   );
 }
 
-const deleteEventHandle = (allSelectedNodes,allSelectedEdges, mainTopo, event) => {
+const deleteEventHandle = (allSelectedNodes, allSelectedEdges, mainTopo, event) => {
   return {
     label: "删除资源",
     onClick: () => {
@@ -111,9 +111,13 @@ const deleteEventHandle = (allSelectedNodes,allSelectedEdges, mainTopo, event) =
         deleteItems.push(item);
       })
 
-      if (event.item && model.resourceId) {
-        // 右键物理资源的场景
-        deleteGroup.push(model.resourceId)
+      if (event && event.item) {
+        const model = event.item.getModel();
+        if (model.resourceId) {
+          // 右键物理资源的场景
+          deleteGroup.push(model.resourceId)
+          deleteItems.push(event.item);
+        }
       }
 
       mainTopo.$hiteConfirm('确认删除选中的资源吗?', '提示', {
@@ -124,8 +128,6 @@ const deleteEventHandle = (allSelectedNodes,allSelectedEdges, mainTopo, event) =
         resourceService.deletes(deleteGroup.join(',')).then(res => {
           if (res.status == 200) {
             mainTopo.$deleteInfo(res.data);
-            const item = mainTopo.graph.findById(model.id);
-            mainTopo.graph.removeItem(item);
             deleteItems.forEach(item => {
               mainTopo.graph.removeItem(item);
             })

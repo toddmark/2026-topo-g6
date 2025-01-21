@@ -1,23 +1,37 @@
 <template>
   <div>
     <!-- -->
-    <hite-dialog :title="'选择资源类型'" :visible.sync="selectMetaAdd.visible" width="500px" height="50%" :append-to-body="false" @close="closeSelectMetaAdd">
+    <hite-dialog
+      :title="'选择资源类型'"
+      :visible.sync="selectMetaAdd.visible"
+      width="500px"
+      height="50%"
+      :append-to-body="false"
+      @close="closeSelectMetaAdd"
+    >
       <div class="dialog-wrapper" :v-if="selectMetaAdd.visible">
-        <hite-form label-width="100px"
+        <hite-form
+          label-width="100px"
           :model="selectMetaAdd"
           :rules="selectMetaAddRules"
           ref="selectMetaAddForm"
           class="dialog-form"
-          >
+        >
           <hite-row>
             <hite-form-item label="资源类型" prop="meta">
-              <meta-resource v-model="selectMetaAdd.meta" :root="'Resource'" disabledAbstraction></meta-resource>
+              <meta-resource
+                v-model="selectMetaAdd.meta"
+                :root="'Resource'"
+                disabledAbstraction
+              ></meta-resource>
             </hite-form-item>
           </hite-row>
         </hite-form>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button  type="default" @click="closeSelectMetaAdd">取消</hite-button>
+        <hite-button type="default" @click="closeSelectMetaAdd"
+          >取消</hite-button
+        >
         <hite-button @click="confirmSelectMetaAdd">确认</hite-button>
       </div>
     </hite-dialog>
@@ -29,7 +43,7 @@
       top="10vh"
       @close="closeDialog"
     >
-      <div class="container" v-if="resource">
+      <div class="container" v-if="stateResource">
         <form-body
           v-if="form != null"
           v-model="object"
@@ -40,7 +54,8 @@
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeDialog">取消</hite-button>
-        <hite-button @click="confirm">确认</hite-button>
+        <hite-button @click="confirm">仅添加资源</hite-button>
+        <hite-button @click="confirmAndRefresh">添加且刷新资源</hite-button>
       </div>
     </hite-dialog>
   </div>
@@ -51,6 +66,7 @@ import formService from "@/api/form/formService.js";
 import formDataService from "@/api/form/formDataService.js";
 import formBody from "@/app/form/running/body.vue";
 import metaResource from "@/app/components/meta/resource/index.vue";
+import { fn } from "clipboard";
 
 export default {
   name: "HportalAddResource",
@@ -60,6 +76,7 @@ export default {
   },
   props: {
     resource: null,
+    parent: null,
   },
 
   data() {
@@ -72,14 +89,14 @@ export default {
       object: {},
       selectMetaAdd: {
         visible: false,
-        meta: '',
-        formName: ''
+        meta: "",
+        formName: "",
       },
       selectMetaAddRules: {
-        meta: [
-          { required: true, message: '不能为空', trigger: 'change' }
-        ],
+        meta: [{ required: true, message: "不能为空", trigger: "change" }],
       },
+      stateResource: null,
+      model: {},
     };
   },
 
@@ -87,6 +104,7 @@ export default {
     resource(newVal) {
       if (newVal) {
         this.meta = newVal;
+        this.stateResource = newVal;
         this.init();
       }
     },
@@ -107,6 +125,7 @@ export default {
     closeDialog() {
       this.visible = false;
       this.object = {};
+      this.stateResource = null;
       this.$emit("closeAddResource");
     },
 
@@ -124,7 +143,14 @@ export default {
           .catch((err) => {});
     },
 
-    confirm() {
+    confirmAndRefresh() {
+      this.confirm(() => {
+        // 这里调用资源刷新
+        this.parent.$refs.deviceRefresh.showDialog(this.model);
+      });
+    },
+
+    confirm(fn) {
       this.$refs.form
         .$validate()
         .then((valid) => {
@@ -138,8 +164,22 @@ export default {
                   this.$emit("addResourceNode", res.data);
                   // 为了保存访问凭据
                   this.$refs.form.$afterSave(res.data.id);
-
+                  const {ip, label, mac, metaClass} = res.data;
+                  this.model = {
+                    config: {
+                      resourceInfo: {
+                        ip,
+                        label,
+                        mac,
+                        metaClass,
+                      },
+                    },
+                    resourceId: res.data.id,
+                  };
                   this.visible = false;
+                  if (fn) {
+                    fn();
+                  }
                 } else {
                   this.$errorTip(res.message);
                 }
@@ -154,19 +194,26 @@ export default {
 
     closeSelectMetaAdd() {
       this.selectMetaAdd.visible = false;
-      this.selectMetaAdd.meta = '';
-      this.selectMetaAdd.formName = '';
+      this.selectMetaAdd.meta = "";
+      this.selectMetaAdd.formName = "";
     },
     confirmSelectMetaAdd() {
-      this.$refs.selectMetaAddForm.validate(valid => {
+      this.$refs.selectMetaAddForm.validate((valid) => {
         if (valid) {
-          this.selectMetaAdd.formName = this.__getMetaForm(this.selectMetaAdd.meta, "RESOURCE", "config");
+          this.selectMetaAdd.formName = this.__getMetaForm(
+            this.selectMetaAdd.meta,
+            "RESOURCE",
+            "config"
+          );
           this.selectMetaAdd.visible = false;
-          this.$toPage({ name: "resourceAdd", params: { meta: this.selectMetaAdd.meta }, query: { form: this.selectMetaAdd.formName } });
+          this.visible = true;
+          this.stateResource = this.selectMetaAdd.meta;
+          this.meta = this.selectMetaAdd.meta;
+          this.init();
         } else {
           return false;
         }
-      })
+      });
     },
   },
 };

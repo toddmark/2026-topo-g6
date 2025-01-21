@@ -103,6 +103,7 @@
     <AddResource
       ref="addResource"
       :resource="addResource"
+      :parent="this"
       @addResourceNode="addResourceNode"
       @closeAddResource="closeAddResource"
     />
