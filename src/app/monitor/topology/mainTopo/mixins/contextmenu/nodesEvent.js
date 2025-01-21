@@ -4,6 +4,8 @@ import {
   topologySave,
 } from "@/api/topology";
 
+import resourceService from "@/api/cmdb/resourceService";
+
 const createTopoGraph = (self) => {
   // self: mainTopo 的 this
   const leftTreeVue = self.getLeftTree();
@@ -85,6 +87,59 @@ const createTopoGraph = (self) => {
   );
 }
 
+const deleteEventHandle = (allSelectedNodes,allSelectedEdges, mainTopo, event) => {
+  return {
+    label: "删除资源",
+    onClick: () => {
+      const deleteGroup = [];
+      const deleteItems = [];
+      allSelectedNodes.forEach(item => {
+        const model = item.getModel();
+        // 示意图元
+        if (model.resourceId) {
+          deleteGroup.push(model.resourceId)
+        }
+        deleteItems.push(item);
+      })
+
+      allSelectedEdges.forEach(item => {
+        const model = item.getModel();
+        // 示意图元
+        if (model.resourceId) {
+          deleteGroup.push(model.resourceId)
+        }
+        deleteItems.push(item);
+      })
+
+      if (event.item && model.resourceId) {
+        // 右键物理资源的场景
+        deleteGroup.push(model.resourceId)
+      }
+
+      mainTopo.$hiteConfirm('确认删除选中的资源吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        resourceService.deletes(deleteGroup.join(',')).then(res => {
+          if (res.status == 200) {
+            mainTopo.$deleteInfo(res.data);
+            const item = mainTopo.graph.findById(model.id);
+            mainTopo.graph.removeItem(item);
+            deleteItems.forEach(item => {
+              mainTopo.graph.removeItem(item);
+            })
+          } else {
+            mainTopo.$error("删除失败", res);
+          }
+        })
+      })
+
+    },
+  }
+}
+
 export {
   createTopoGraph,
+  deleteEventHandle
 }

@@ -1,9 +1,9 @@
-import resourceService from "@/api/cmdb/resourceService";
 import toolService from "@/api/operation/toolService";
 import { name2Config } from "@/app/components/protocols/utils/config.js"
 
 import credentialService from '@/api/monitor/credentialService.js';
 import { alignOptions, layoutOptions } from "../../../constant";
+import { deleteEventHandle } from "./nodesEvent";
 
 
 
@@ -244,32 +244,14 @@ function showContextMenu(menuList, model, mainTopo) {
       }
     })
 
-    result.push(...[{
+    result.push({
       label: "常用工具",
       children: toolChildren
-    }, {
-      label: "删除资源",
-      onClick: () => {
-        mainTopo.$hiteConfirm('确认删除选中的资源吗?', '提示', {
-          confirmButtonText: '确定',
-          cancelButtonText: '取消',
-          type: 'warning'
-        }).then(() => {
-          resourceService.deletes(model.resourceId).then(res => {
-            if (res.status == 200) {
-              mainTopo.$deleteInfo(res.data);
-              const item = mainTopo.graph.findById(model.id);
-              mainTopo.graph.removeItem(item);
-            } else {
-              mainTopo.$error("删除失败", res);
-            }
-          }).catch(err => {
-            mainTopo.$error("删除失败", err);
-          })
-        }).catch(() => {
-        })
-      }
-    }])
+    })
+
+    const allSelectedNodes = mainTopo.graph.findAllByState("node", "selected");
+    const allSelectedEdges = mainTopo.graph.findAllByState("edge", "selected");
+    result.push(deleteEventHandle(allSelectedNodes, allSelectedEdges, mainTopo, event))
 
   }
 
@@ -322,8 +304,9 @@ const getNodes = (mainTopo, event) => {
 
   // 运行态
   if (mode === 'default') {
-    //创建网络风暴规则
+    // 运行态选中多个物理图元
     if (physicsNodes.length >= 2 && mode === 'default') {
+      //创建网络风暴规则
       if (mainTopo.$$hiteConfig.topo.config.node.createStorm) {
         result.push({
           label: "创建网络风暴规则",
@@ -400,6 +383,8 @@ const getNodes = (mainTopo, event) => {
             }
 
             originData = showContextMenu(originData, model, mainTopo);
+
+            // !到这里右键菜单已经渲染完毕了
             mainTopo.$contextmenu({
               items: originData,
               event,
@@ -436,45 +421,13 @@ const getNodes = (mainTopo, event) => {
           mainTopo.$refs.topoTool.changeLayoutType(item);
         },
       }))
-    }, {
-      label: "删除资源",
-      onClick: () => {
-        const deleteGroup = [];
-        const deleteItems = [];
-        allSelectedNodes.forEach(item => {
-          const model = item.getModel();
-          // 示意图元
-          if (model.resourceId) {
-            deleteGroup.push(model.resourceId)
-          }
-          deleteItems.push(item);
-        })
-
-        allSelectedEdges.forEach(item => {
-          const model = item.getModel();
-          // 示意图元
-          if (model.resourceId) {
-            deleteGroup.push(model.resourceId)
-          }
-          deleteItems.push(item);
-        })
-
-        resourceService.deletes(deleteGroup.join(',')).then(res => {
-          if (res.status == 200) {
-            mainTopo.$deleteInfo(res.data);
-            const item = mainTopo.graph.findById(model.id);
-            mainTopo.graph.removeItem(item);
-            deleteItems.forEach(item => {
-              mainTopo.graph.removeItem(item);
-            })
-          } else {
-            mainTopo.$error("删除失败", res);
-          }
-        })
-      },
     }]
 
     result.push(...layoutBtns);
+  }
+
+  if (allSelectedNodes.length > 1) {
+    result.push(deleteEventHandle(allSelectedNodes, allSelectedEdges, mainTopo))
   }
 
   return result;
