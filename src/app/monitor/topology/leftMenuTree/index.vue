@@ -786,7 +786,11 @@ export default {
     },
 
     hasSubnetAuth() {
-      return this.$store.getters.roles.includes("subnetTopology");
+      return (
+        this.$store.getters.roles.includes("subnetTopology") ||
+        // admin == '1';
+        this.$store.getters.userInfo.type == "1"
+      );
     },
 
     getCustomTreeNode(data) {
