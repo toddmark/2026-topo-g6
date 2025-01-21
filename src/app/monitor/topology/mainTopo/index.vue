@@ -716,7 +716,7 @@ export default {
                 }
 
                 if (!currentObj.config) {
-                  currentObj.config = {...this.config};
+                  currentObj.config = { ...this.config };
                 }
 
                 // !要复写原 currentObj.config,不要产生新的
@@ -772,11 +772,16 @@ export default {
               });
             })
             .finally(() => {
-              this.topoData.edges = edgesToG6(data.lines, this.config, this.graph, {
-                AlarmLevel: this.__getTopoAlarmLevel(),
-                theme: this.theme,
-                mode: this.mode,
-              });
+              this.topoData.edges = edgesToG6(
+                data.lines,
+                this.config,
+                this.graph,
+                {
+                  AlarmLevel: this.__getTopoAlarmLevel(),
+                  theme: this.theme,
+                  mode: this.mode,
+                }
+              );
               this.topoData.combos = combosToG6(data.elements, this.config);
 
               // 超过 300 的节点，强制渲染为无边框模式，因为有边框的界面会非常混乱
@@ -1043,6 +1048,7 @@ export default {
       needToDelete.forEach((item) => {
         this.graph.removeItem(item);
       });
+
       // 所有线再移除一遍，防止出现NMS2-5168的问题
       this.deleteLineIds.forEach((lineId) => {
         this.graph.removeItem(lineId);
@@ -1616,6 +1622,30 @@ export default {
           }
           this.updateHullLock = false;
         }
+      }
+
+      if (val.topology_element_delete) {
+        const { nodes } = this.graph.save();
+        nodes.forEach((item) => {
+          if (item.resourceId) {
+            if (val.topology_element_delete.includes(item.resourceId)) {
+              const findItem = this.graph.findById(item.id);
+              this.graph.removeItem(findItem);
+            }
+          }
+        });
+      }
+
+      if (val.topology_line_delete) {
+        const { edges } = this.graph.save();
+        edges.forEach((item) => {
+          if (item.resourceId) {
+            if (val.topology_line_delete.includes(item.resourceId)) {
+              const findItem = this.graph.findById(item.id);
+              this.graph.removeItem(findItem);
+            }
+          }
+        });
       }
     },
 
