@@ -221,7 +221,23 @@ export default {
       isExport: false,
       source: '',
       onlyAlarmOrHistory: null, // 节点数只显示实时还是历史告警，默认null，都显示
-      hasTriggedActivated: false // 是否触发过acticated生命周期函数
+      hasTriggedActivated: false, // 是否触发过acticated生命周期函数
+      dialogFullExportVisible: false,
+      fullExportLoading: false,
+      fullExportForm: {
+        alarmTypes: this.$$hiteConfig.alarm.config.fullExportAlarmTypes,
+        dateTimeRange: null,
+      },
+      fullExportRules: {
+        alarmTypes: [
+          { required: true, message: '不能为空', trigger: 'change' }
+        ],
+      },
+      pickerOptions: {
+        disabledDate(time) {
+          return time.getTime() > Date.now();
+        },
+      },
     };
   },
   computed: {
@@ -501,6 +517,61 @@ export default {
     exportAlarm() {
       this.isExport = true
       this.$refs.table.reloadData()
+    },
+    fullExportAlarm() {
+      this.dialogFullExportVisible = true
+    },
+    closeFullExportDialog() {
+      this.fullExportForm.alarmTypes = this.$$hiteConfig.alarm.config.fullExportAlarmTypes
+      this.fullExportForm.dateTimeRange = null
+      this.dialogFullExportVisible = false
+    },
+    confirmFullExport() {
+      this.$refs.fullExportForm.validate(valid => {
+        if(valid) {
+          this.fullExportLoading = true
+          const model = {
+            filters: [
+                {
+                  column: "alarmType",
+                  comparison: "IN",
+                  condition: "AND",
+                  params: this.fullExportForm.alarmTypes,
+                  type: "STRING"
+                }
+              ],
+              pageNum: 1,
+              pageSize: 100000,
+              sort: {
+                column: "alarmTime",
+                order: "desc",
+                type: "DATETIME"
+              }
+            }
+          let beginTime = null
+          let endTime = null
+          if(this.fullExportForm.dateTimeRange && this.fullExportForm.dateTimeRange.length > 0) {
+            beginTime = new Date(this.fullExportForm.dateTimeRange[0]).getTime()
+            endTime = new Date(this.fullExportForm.dateTimeRange[1]).getTime()
+          }
+          if(beginTime && endTime) {
+            const params = this.__formatTime(beginTime, 'yyyy-MM-DD HH:mm:ss') + ',' + this.__formatTime(endTime, 'yyyy-MM-DD HH:mm:ss')
+            model.filters.push({
+              column: "alarmTime",
+              comparison: "BT",
+              params: params,
+              condition: "AND",
+              type: "Date"
+            })
+          }
+          alarmService.downloadAlarm(model, true).finally(() => {
+            this.fullExportLoading = false
+            this.closeFullExportDialog()
+          })
+        } else {
+          return false
+        }
+      })
     },
     initQueryCondition() {
       return new Promise((resolve, reject) => {

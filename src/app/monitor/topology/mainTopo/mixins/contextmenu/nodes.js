@@ -306,12 +306,14 @@ const getNodes = (mainTopo, event) => {
     const resourceIds = physicsNodes.map(item => {
       return item.getModel().resourceId;
     })
-    result.push({
-      label: "创建物理链路",
-      onClick: () => {
-        mainTopo.$refs["addPhyLink"].toggleVisible({ fromId: resourceIds[0], toId: resourceIds[1] });
-      },
-    })
+    if (mainTopo.$store.getters.resourceMeta.PhysicalLink) {
+      result.push({
+        label: "创建物理链路",
+        onClick: () => {
+          mainTopo.$refs["addPhyLink"].toggleVisible({ fromId: resourceIds[0], toId: resourceIds[1] });
+        },
+      })
+    }
 
     // showContextMenu();
     // return result;

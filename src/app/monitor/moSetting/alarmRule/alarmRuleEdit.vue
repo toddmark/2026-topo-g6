@@ -139,6 +139,17 @@
                       ></hite-select>
                     </hite-form-item>
                   </hite-col>
+                  <hite-col v-if="isVideoInspect" :span="12">
+                    <hite-form-item label="告警驱动">
+                      <hite-select
+                        v-model="form.alarmEvent"
+                        enum="perf_video_alarm_event"
+                        placeholder="请选择"
+                        is-null-on-empty
+                        clearable
+                      ></hite-select>
+                    </hite-form-item>
+                  </hite-col>
                 </hite-row>
               </main>
             </hite-collapse-item>

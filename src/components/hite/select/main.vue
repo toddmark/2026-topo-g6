@@ -1,5 +1,5 @@
 <template>
-  <el-select v-model="selValue" :placeholder="placeholder" :size="size" @change="onChange" :multiple="multiple"
+  <el-select v-model="selValue" :placeholder="placeholder" :size="size" @change="onChange" @clear="clear" :multiple="multiple"
     :collapse-tags="collapseTags" :disabled="disabled" :clearable="clearable" :allow-create="allowCreate"
     :default-first-option="defaultFirstOption" ref="selectEnum" :filterable="filterable" :remote="remote"
     :class="['hite-select', { 'no-clear': !clearable  }]" :popper-class="popperClass ? popperClass + ' hite-select-popper' : 'hite-select-popper'
@@ -26,6 +26,10 @@ export default {
       default: false,
     },
     clearable: {
+      type: Boolean,
+      default: false,
+    },
+    isNullOnEmpty: {
       type: Boolean,
       default: false,
     },
@@ -124,6 +128,11 @@ export default {
   methods: {
     onChange(val) {
       this.dispatch('ElFormItem', 'el.form.change', [val]);
+    },
+    clear() {
+      if (this.isNullOnEmpty) {
+        this.selValue = null;
+      }
     },
     listDict() {
       //读不到enum属性，暂时没加key属性

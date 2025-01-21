@@ -1,5 +1,5 @@
 <template>
-  <hite-dialog :title="title" :visible="visible" width="500px" @close="close">
+  <hite-dialog :title="title" :visible="visible" :width="Object.keys($$hiteConfig.alarm.config.alarmLevelColorValue).length === 7? '710px': '500px'" @close="close">
     <div class="dialog-wrapper" v-loading="loading">
       <hite-form
         :model="form"

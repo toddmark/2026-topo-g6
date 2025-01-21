@@ -25,3 +25,10 @@ export const getAutoDiscoveryDialogCfg = () => {
     visible: false,
   };
 };
+
+export const getResultCfg = () => {
+  return {
+    visible: false,
+    id: null,
+  };
+};

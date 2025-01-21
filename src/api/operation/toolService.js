@@ -3,7 +3,7 @@ import { monitorRequest } from "@/api/restful-api";
 
 const getTools = (meta) => {
   return monitorRequest({
-    url: "/api/v1/tool/getByMeta?meta=" + meta,
+    url: "/api/v1/tool/getByMeta",
     method: "get",
   });
 };

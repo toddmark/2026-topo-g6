@@ -843,6 +843,13 @@
         v-if="discovery.visible"
         @done="closeDiscovery"
       ></DiscoveryDialog>
+      <result-dialog
+        v-if="resultCfg.visible"
+        key="resultDialog"
+        :visible="resultCfg.visible"
+        :id="resultCfg.id"
+        @close="closeResultDialog"
+      ></result-dialog>
     </div>
   </div>
 </template>
@@ -850,6 +857,7 @@
 <script lang="ts">
 import DiscoveryDialog from "@/app/discovery/quick/dialog.vue";
 import metaResource from "@/app/components/meta/resource/index.vue";
+import ResultDialog from "@/app/components/discover/resultDialog/index.vue";
 
 import {
   alignOptions,
@@ -933,12 +941,17 @@ export default {
       disabledDagreLayout: false,
       showSaveTip: false,
       tableData: [],
+      resultCfg: {
+        visible: false,
+        id: null,
+      },
     };
   },
 
   components: {
     metaResource,
     DiscoveryDialog,
+    ResultDialog,
   },
 
   watch: {
@@ -1254,8 +1267,18 @@ export default {
     closeDiscovery(id) {
       this.discovery.visible = false;
       if (id != null) {
-        this.$toPage({ name: "discoveryRecordDetail", params: { id: id } });
+        this.openResultDialog({ id });
       }
+    },
+    openResultDialog({ id }) {
+      this.resultCfg.visible = true;
+      this.resultCfg.id = id;
+    },
+    closeResultDialog() {
+      this.resultCfg = {
+        visible: false,
+        id: null,
+      };
     },
 
     changeNodeLabelType(val) {

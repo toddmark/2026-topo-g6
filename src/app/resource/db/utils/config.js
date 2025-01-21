@@ -165,3 +165,10 @@ export const filterColumns = ({ columns, label2Key }) => {
 
   return filteredColumns;
 };
+
+export const getResultCfg = () => {
+  return {
+    visible: false,
+    id: null,
+  };
+};
