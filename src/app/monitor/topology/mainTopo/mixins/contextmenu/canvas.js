@@ -17,6 +17,14 @@ const getCanvasMenu = (mainTopo) => {
     }, 100)
   }
 
+  result.push({
+    label: "新增资源",
+    name: "add-new-resource",
+    onClick: () => {
+      mainTopo.$refs.addResource.selectMetaAdd.visible = true;
+    }
+  })
+
   return result;
 }
 

@@ -1,6 +1,27 @@
 <template>
   <div>
     <!-- -->
+    <hite-dialog :title="'选择资源类型'" :visible.sync="selectMetaAdd.visible" width="500px" height="50%" :append-to-body="false" @close="closeSelectMetaAdd">
+      <div class="dialog-wrapper" :v-if="selectMetaAdd.visible">
+        <hite-form label-width="100px"
+          :model="selectMetaAdd"
+          :rules="selectMetaAddRules"
+          ref="selectMetaAddForm"
+          class="dialog-form"
+          >
+          <hite-row>
+            <hite-form-item label="资源类型" prop="meta">
+              <meta-resource v-model="selectMetaAdd.meta" :root="'Resource'" disabledAbstraction></meta-resource>
+            </hite-form-item>
+          </hite-row>
+        </hite-form>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button  type="default" @click="closeSelectMetaAdd">取消</hite-button>
+        <hite-button @click="confirmSelectMetaAdd">确认</hite-button>
+      </div>
+    </hite-dialog>
+
     <hite-dialog
       title="添加资源"
       :visible.sync="visible"
@@ -29,10 +50,13 @@
 import formService from "@/api/form/formService.js";
 import formDataService from "@/api/form/formDataService.js";
 import formBody from "@/app/form/running/body.vue";
+import metaResource from "@/app/components/meta/resource/index.vue";
+
 export default {
   name: "HportalAddResource",
   components: {
     formBody,
+    metaResource,
   },
   props: {
     resource: null,
@@ -46,6 +70,16 @@ export default {
       form: null,
       visible: false,
       object: {},
+      selectMetaAdd: {
+        visible: false,
+        meta: '',
+        formName: ''
+      },
+      selectMetaAddRules: {
+        meta: [
+          { required: true, message: '不能为空', trigger: 'change' }
+        ],
+      },
     };
   },
 
@@ -116,6 +150,23 @@ export default {
         .catch((ex) => {
           console.log(ex);
         });
+    },
+
+    closeSelectMetaAdd() {
+      this.selectMetaAdd.visible = false;
+      this.selectMetaAdd.meta = '';
+      this.selectMetaAdd.formName = '';
+    },
+    confirmSelectMetaAdd() {
+      this.$refs.selectMetaAddForm.validate(valid => {
+        if (valid) {
+          this.selectMetaAdd.formName = this.__getMetaForm(this.selectMetaAdd.meta, "RESOURCE", "config");
+          this.selectMetaAdd.visible = false;
+          this.$toPage({ name: "resourceAdd", params: { meta: this.selectMetaAdd.meta }, query: { form: this.selectMetaAdd.formName } });
+        } else {
+          return false;
+        }
+      })
     },
   },
 };
