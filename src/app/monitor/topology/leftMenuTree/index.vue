@@ -262,6 +262,7 @@ import {
   deleteBySubnetId,
 } from "@/api/topology";
 import AddTreeNodeVue from "../childComps/AddTreeNode.vue";
+import roleService from "@/api/systemSetting/role/roleService";
 
 export default {
   components: {
@@ -292,6 +293,7 @@ export default {
       ) || { id: null, isLeaf: null },
       expandedTree: [],
       alarmLevelOptions: alarmOpsTemp,
+      hasSubnetTopology: false,
     };
   },
   watch: {
@@ -301,9 +303,36 @@ export default {
   },
   mounted() {
     this.getCategoryTree();
+    this.getSystemRoles();
   },
   updated() {},
   methods: {
+    getSystemRoles() {
+      const config = {
+        pageNum: 1,
+        pageSize: 15,
+        filters: [
+          {
+            column: "label",
+            comparison: "EQ",
+            params: "子网拓扑",
+            condition: "AND",
+            enumMultiple: false,
+            meta: false,
+            type: "router",
+          },
+        ],
+        order: "",
+        sort: { column: "updatedTime", order: "desc" },
+      };
+      roleService.queryRole(config).then((res) => {
+        if (res.status === 200) {
+          if (res.data.total >= 1) {
+            this.hasSubnetTopology = true;
+          }
+        }
+      });
+    },
     allowDrop(draggingNode, dropNode, type) {
       if (dropNode.data.name === "subnet") {
         return false;
@@ -786,7 +815,10 @@ export default {
     },
 
     hasSubnetAuth() {
-      return this.$store.getters.roles.includes("subnetTopology");
+      return (
+        this.$store.getters.roles.includes("subnetTopology") ||
+        (this.$store.getters.userInfo.type == "1" && this.hasSubnetTopology)
+      );
     },
 
     getCustomTreeNode(data) {
