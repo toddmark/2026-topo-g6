@@ -43,6 +43,7 @@ export default {
         flag: "1",
         description: "",
         noticeMethodId: null,
+        alarmEvent: null,
       },
       delayOptions: [{value:0, label:"0次"},{value:1, label:"1次"},{value:2, label:"2次"},{value:3, label:"3次"}],
       columns: [],
@@ -62,6 +63,12 @@ export default {
       templateOptions: [],
       noticeMethodOptions: []
     }
+  },
+  computed: {
+    // 指标名称是视频质量分析
+    isVideoInspect() {
+      return this.form.indicator?.name === "video_inspect";
+    },
   },
   watch: {
     "form.label": {

@@ -2,18 +2,20 @@
   <div class="container alarmDetail-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button @click="goback">返回</hite-button>
-        <hite-button @click="ensureAlarm" permission="monitor:alarm:recover" v-if="form.alarmStatus === 'ALARM'"
+        <hite-button key="back" @click="goback">返回</hite-button>
+        <hite-button key="confirm" @click="ensureAlarm" permission="monitor:alarm:recover" v-if="form.alarmStatus === 'ALARM'"
           >确认</hite-button
         >
         <hite-button
           v-if="form.alarmType === 'storm'"
+          key="storm"
           type="primary"
           @click="showStormAlarmPlay"
           >风暴播放</hite-button
         >
-        <hite-button type="primary" @click="showSnapshotData" v-if="form.alarmType == 'perf' && snapshotData">快照数据</hite-button>
-        <hite-button type="primary" @click="openTrapRuleDialog" v-if="form.alarmType == 'trap'">{{ trapRuleForm.flag == '1' && !noTrapRule? '编辑': '新增'}}Trap告警规则</hite-button>
+        <hite-button key="snapshot" type="primary" @click="showSnapshotData" v-if="form.alarmType == 'perf' && snapshotData">快照数据</hite-button>
+        <hite-button key="playVideo" type="primary" @click="openVideoPlayDialog" v-if="form.alarmType == 'perf' && form.videoCode">播放画面</hite-button>
+        <hite-button key="trapRule" type="primary" @click="openTrapRuleDialog" v-if="form.alarmType == 'trap'">{{ trapRuleForm.flag == '1' && !noTrapRule? '编辑': '新增'}}Trap告警规则</hite-button>
       </div>
       <detail-ip v-if="form.alarmType == 'ip'" ref="detail"/>
       <detail-perf v-if="form.alarmType == 'perf'" ref="detail" @refreshAlarmStatus="refreshAlarmStatus"/>
@@ -436,6 +438,12 @@
       :timeout="1"
       @beep="refreshDuration"
     ></hite-beeper>
+    <video-play-dialog
+      v-if="videoDialogCfg.visible"
+      :visible="videoDialogCfg.visible"
+      :code="form.videoCode"
+      @close="closeVideoPlayDialog"
+    />
   </div>
 </template>
 
