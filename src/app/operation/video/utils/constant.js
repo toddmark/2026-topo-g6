@@ -1,3 +1,5 @@
+import store from "@/store/index";
+
 export const getTableConfig = (config = {}) => {
   const { vueComp } = config;
 
@@ -70,10 +72,13 @@ export const getTableConfig = (config = {}) => {
 };
 
 export const getVideoReportStyle = () => {
+  const globalCfg = store.state.app.config;
+  const videoRuleConfig = globalCfg.video.config.videoRule;
+
   return [
     {
       label: "标题",
-      value: "海得工业智能网管软件视频质量诊断报告",
+      value: videoRuleConfig.title,
       enable: true,
       sort: 0,
     },
@@ -85,26 +90,26 @@ export const getVideoReportStyle = () => {
     },
     {
       label: "水印",
-      value: "上海海得控制系统股份有限公司",
-      enable: true,
+      value: videoRuleConfig.watermark,
+      enable: !!videoRuleConfig.watermark,
       sort: 2,
     },
     {
       label: "技术支持",
-      value: "400-996-7557转4",
-      enable: true,
+      value: videoRuleConfig.hotline,
+      enable: !!videoRuleConfig.hotline,
       sort: 3,
     },
     {
       label: "报告出品",
-      value: "上海海得控制系统股份有限公司",
-      enable: true,
+      value: videoRuleConfig.company,
+      enable: !!videoRuleConfig.company,
       sort: 4,
     },
     {
       label: "二维码",
-      value: "health_hite_qrcode",
-      enable: true,
+      value: videoRuleConfig.qrcode,
+      enable: !!videoRuleConfig.qrcode,
       sort: 5,
     },
   ]

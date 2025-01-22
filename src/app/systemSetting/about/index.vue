@@ -9,7 +9,7 @@
               <hite-col :span="12">
                 <div class="content-text">
                   <div class="label">授权版本：</div>
-                  <div class="value">海得工业智能网管软件{{ version ? ' V' + version : '' }}</div>
+                  <div class="value">{{ aboutConfig.software }}{{ version ? ' V' + version : '' }}</div>
                 </div>
               </hite-col>
               <hite-col :span="12">
@@ -73,7 +73,7 @@
                 <hite-col :span="24">
                   <div class="content-text">
                     <div class="label">服务单位：</div>
-                    <div class="value">上海海得控制系统股份有限公司</div>
+                    <div class="value">{{ aboutConfig.providerCompany }}</div>
                   </div>
                 </hite-col>
               </hite-row>
@@ -81,7 +81,7 @@
                 <hite-col :span="24">
                   <div class="content-text">
                     <div class="label">公司电话：</div>
-                    <div class="value">400-996-7557转4</div>
+                    <div class="value">{{ aboutConfig.companyPhone }}</div>
                   </div>
                 </hite-col>
               </hite-row>
@@ -89,14 +89,14 @@
                 <hite-col :span="24">
                   <div class="content-text">
                     <div class="label">公司网址：</div>
-                    <div class="value">www.hite.com.cn</div>
+                    <div class="value">{{ aboutConfig.companyWebsite }}</div>
                   </div>
                 </hite-col>
               </hite-row>
             </div>
           </div>
-          <div class="content-right">
-            <img class="qr-code" src="@/icons/img/hite-qrcode.png" alt="海得控制" style="height: 140px; width: 140px;" />
+          <div v-if="aboutConfig.qrcode" class="content-right">
+            <img class="qr-code" :src="aboutConfig.qrcode" style="height: 140px; width: 140px;" />
           </div>
         </div>
       </div>
