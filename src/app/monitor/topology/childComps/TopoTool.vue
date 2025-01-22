@@ -598,7 +598,7 @@
 
       <!-- 自动发现 -->
       <el-tooltip
-        v-if="!isEdit && graph"
+        v-if="graph"
         v-permission="['monitor:topology:discover']"
         content="自动发现"
         placement="bottom"

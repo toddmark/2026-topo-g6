@@ -172,6 +172,7 @@
     <LinkRefresh ref="linkRefresh" @refreshTopo="refreshTopo" :graph="graph" />
     <ResourcePerformanceView ref="resourcePerformanceView" />
     <CurrAlarmDialog ref="currAlarmDialog" />
+    <RightMenuDiscoverEntry ref="RightMenuDiscoverEntry" />
 
     <!-- ↑ 右键菜单组件 ↑ -->
 
@@ -261,6 +262,7 @@ import DeviceRefresh from "../childComps/deviceRefresh/index.vue";
 import LinkRefresh from "../childComps/linkRefresh/index.vue";
 
 import CurrAlarmDialog from "../childComps/CurrAlarmDialog.vue";
+import RightMenuDiscoverEntry from "../childComps/rightMenuDiscoveryEntry/index.vue";
 
 import PingVue from "@/app/components/protocols/ping/index.vue";
 import SnmpConnVue from "@/app/components/protocols/snmpConn/index.vue";
@@ -412,6 +414,7 @@ export default {
     ResourcePerformanceView,
     CurrAlarmDialog,
     errNotice,
+    RightMenuDiscoverEntry,
   },
   computed: {
     isEdit() {
