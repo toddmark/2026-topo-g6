@@ -21,7 +21,7 @@ export default {
     created() {
       this.init().then(() => {
         this.$nextTick(() => {
-          this.$watchPropsChange(['form'] )
+          this.$watchPropsChange(['form', 'treeData'] )
         })
       });
     },
