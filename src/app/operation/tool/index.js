@@ -48,6 +48,7 @@ export default {
       const config = name2Config(tool.name);
       if (!config) return;
 
+      config.tool.label = tool.label;
       config.visible = true;
       this.act = config;
     },
