@@ -579,9 +579,13 @@ export default {
       //   trEle.classList.remove('hover-row-new')
       // }
     },
-    splitString(args = {}) {
+    getList(args = {}) {
       const { data, splitSymbol = ";" } = args;
-      const list = splitString({ data, symbol: splitSymbol });
+      const list =
+        typeof data === "string"
+          ? splitString({ data, symbol: splitSymbol })
+          : getArray(data);
+
       return list;
     },
     findParentEle(node, target) {
