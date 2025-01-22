@@ -1,0 +1,49 @@
+'use strict';
+import {monitorRequest} from '@/api/restful-api'
+
+const queryFaultAnalyzerPage = (params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/fa_pkg/page',
+    method: 'post',
+    data: params
+  })
+}
+
+const deleteFaultAnalyzer = (ids) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/fa_pkg/' + ids,
+    method: 'delete',
+  })
+}
+
+
+const saveFaultAnalyzer = (params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/fa_pkg',
+    method: 'post',
+    data: params
+  })
+}
+
+const editFaultAnalyzer = (id, params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/fa_pkg/' + id,
+    method: 'put',
+    data: params
+  })
+}
+
+const getFaultAnalyzer = (id) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/fa_pkg/'+id,
+    method: 'get',
+  })
+}
+
+export default {
+  queryFaultAnalyzerPage,
+  deleteFaultAnalyzer,
+  saveFaultAnalyzer,
+  editFaultAnalyzer,
+  getFaultAnalyzer,
+}
