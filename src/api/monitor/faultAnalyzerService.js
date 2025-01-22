@@ -9,6 +9,14 @@ const queryFaultAnalyzerPage = (params) => {
   })
 }
 
+const queryFaultAnalyzerPageByResourceClass = (resourceClass,params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/fa_pkg/resource_class/'+resourceClass,
+    method: 'post',
+    data: params
+  })
+}
+
 const deleteFaultAnalyzer = (ids) => {
   return monitorRequest({
     url: '/api/v1/monitor/fa_pkg/' + ids,
@@ -42,6 +50,7 @@ const getFaultAnalyzer = (id) => {
 
 export default {
   queryFaultAnalyzerPage,
+  queryFaultAnalyzerPageByResourceClass,
   deleteFaultAnalyzer,
   saveFaultAnalyzer,
   editFaultAnalyzer,

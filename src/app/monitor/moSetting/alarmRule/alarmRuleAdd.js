@@ -1,3 +1,4 @@
+import faultAnalyzerService from '@/api/monitor/faultAnalyzerService.js';
 import metricsService from '@/api/monitor/metricsService.js';
 import alarmRuleService from '@/api/monitor/alarmRuleService.js';
 import moTemplateService from "@/api/monitor/moTemplateService.js";
@@ -76,6 +77,21 @@ export default {
         sort: { column: 'updatedTime', order: 'desc' },
       },
       indicatorPage: [],
+
+      dialogFaPkgVisible: false,
+      faPkgTableConfig: {
+        selectMode: "single",
+        columns: [
+          { name: "label", label: "分析器名称", width:120},
+          { name: "resourceClass", label: "资源类型", type: 'meta', search: false, width:80},
+          { name: "description", label: "描述", width:150, sortable:false },
+          { name: "lastTime", label: "最后执行时间", type: Date, width:180, widthFixed: true},
+          { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true}
+        ],
+        sort: { column: 'updatedTime', order: 'desc' },
+      },
+      faPkgPage: [],
+
       initialData: null,
       templateOptions: [],
       noticeMethodOptions: [],
@@ -212,6 +228,12 @@ export default {
             form.noticeMethodId = null;
           }
 
+          if(form.faPkg){
+            form.faPkgId = form.faPkg.id;
+          }else{
+            form.faPkgId = null;
+          }
+
           alarmRuleService.saveAlarmRule(form).then(res => {
             if (res.status === 200) {
               this.$message({
@@ -280,6 +302,38 @@ export default {
     openSnapshotIndicatorDialog() {
       this.indicatorTableConfig.pageNum = 1
       this.dialogSnapshotIndicatorVisible=true
-    }
+    },
+    closeFaPkg() {
+      this.form.faPkg = null
+    },
+    openFaPkgDialog() {
+      this.faPkgTableConfig.pageNum = 1
+      this.dialogFaPkgVisible=true
+    },
+    getFaPkgList(config) {
+      if(!config) {
+        config = {filters: []}
+      }
+      faultAnalyzerService.queryFaultAnalyzerPageByResourceClass(this.form.resourceClass,config).then(res => {
+        if(res.status == 200) {
+          this.faPkgPage = res.data.rows
+          this.faPkgTableConfig.total = res.data.total
+        } else {
+          this.$errorTip(res.message)
+        }
+      })
+    },
+    confirmFaPkg () {
+      const selectedFaPkg = this.$refs.faPkgTable.getSelection()
+      if (selectedFaPkg == null) {
+        this.$message({
+          message: '请选择故障分析器',
+          type: 'warning'
+        });
+        return
+      }
+      this.form.faPkg = selectedFaPkg
+      this.dialogFaPkgVisible = false
+    },
   },
 };
