@@ -10,51 +10,65 @@
       @close="close"
     >
       <div
-        class="dialog-container"
-        v-loading="progressingCfg.loading"
-        :element-loading-text="progressingCfg.text"
+        v-hite-loading-progress="delProgressingCfg.loading"
+        :element-loading-text="delProgressingCfg.text"
+        :element-loading-progress-attrs="
+          JSON.stringify(delProgressingCfg.progress)
+        "
+        :element-loading-text-dot="delProgressingCfg.textDot"
+        element-loading-border="true"
       >
-        <div class="content-wrapper" v-loading="loading">
-          <el-tabs v-model="selectedTab" type="card" @tab-click="handleTabClick">
-            <el-tab-pane label="设备列表" name="deviceList">
-              <div class="dialog-table-wrapper">
-                <hite-main-table
-                  ref="newDeviceTable"
-                  :config="tableConfig"
-                  :page="page"
-                  :immediate="false"
-                  @load="loadPage"
-                >
-                  <template #headers>
-                    <hite-button @click="batchAdd">入库</hite-button>
-                    <hite-button @click="batchDel">删除</hite-button>
-                    <hite-button @click="batchIgnore">忽略</hite-button>
-                  </template>
-                  <template v-slot:row="data">
-                    <alarm-label
-                      v-if="data.column.name === 'level'"
-                      :value="data.row.level"
-                    />
-                    <hite-checkbox
-                      v-if="data.column.name == 'manualRecover'"
-                      v-model="data.row.manualRecover"
-                      disabled
-                    ></hite-checkbox>
-                    <template v-if="data.column.name == 'indicator'">
-                      <span v-if="data.row.indicator">
-                        {{ data.row.indicator.label }}
-                      </span>
+        <div
+          class="dialog-container"
+          v-loading="progressingCfg.loading"
+          :element-loading-text="progressingCfg.text"
+        >
+          <div class="content-wrapper" v-loading="loading">
+            <el-tabs
+              v-model="selectedTab"
+              type="card"
+              @tab-click="handleTabClick"
+            >
+              <el-tab-pane label="设备列表" name="deviceList">
+                <div class="dialog-table-wrapper">
+                  <hite-main-table
+                    ref="newDeviceTable"
+                    :config="tableConfig"
+                    :page="page"
+                    :immediate="false"
+                    @load="loadPage"
+                  >
+                    <template #headers>
+                      <hite-button @click="batchAdd">入库</hite-button>
+                      <hite-button @click="batchDel">删除</hite-button>
+                      <hite-button @click="batchIgnore">忽略</hite-button>
                     </template>
-                  </template>
-                </hite-main-table>
-              </div>
-            </el-tab-pane>
-            <el-tab-pane label="入库日志" name="importedLog" lazy>
-              <div class="imported-log-wrapper">
-                <imported-log ref="importedLog" />
-              </div>
-            </el-tab-pane>
-          </el-tabs>
+                    <template v-slot:row="data">
+                      <alarm-label
+                        v-if="data.column.name === 'level'"
+                        :value="data.row.level"
+                      />
+                      <hite-checkbox
+                        v-if="data.column.name == 'manualRecover'"
+                        v-model="data.row.manualRecover"
+                        disabled
+                      ></hite-checkbox>
+                      <template v-if="data.column.name == 'indicator'">
+                        <span v-if="data.row.indicator">
+                          {{ data.row.indicator.label }}
+                        </span>
+                      </template>
+                    </template>
+                  </hite-main-table>
+                </div>
+              </el-tab-pane>
+              <el-tab-pane label="入库日志" name="importedLog" lazy>
+                <div class="imported-log-wrapper">
+                  <imported-log ref="importedLog" />
+                </div>
+              </el-tab-pane>
+            </el-tabs>
+          </div>
         </div>
       </div>
       <div

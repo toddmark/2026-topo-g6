@@ -124,3 +124,13 @@ export const getProgressingCfg = (args = {}) => {
     text,
   };
 };
+
+export const getDelProgressingCfg = (args = {}) => {
+  const { text = "入库中，请不要关闭弹窗" } = args;
+  return {
+    loading: false,
+    text,
+    textDot: "true",
+    progress: { percentage: 0 },
+  };
+};

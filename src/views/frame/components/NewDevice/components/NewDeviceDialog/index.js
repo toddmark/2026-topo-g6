@@ -1,4 +1,5 @@
 import newDeviceDervice from "@/api/monitor/newDeviceDervice";
+import RequestQueue from "@/utils/requestQueue";
 import { getObject, getNumber, getString } from "@/utils/index";
 import ImportedLog from "../ImportedLog/index.vue";
 import SelectTopoDialog from "../SelectTopoDialog/index.vue";
@@ -6,6 +7,7 @@ import {
   getTableConfig,
   getSelectTopoDialogCfg,
   getProgressingCfg,
+  getDelProgressingCfg,
 } from "./utils/config";
 import {
   isLinkMeta,
@@ -28,9 +30,11 @@ export default {
     return {
       loading: false,
       progressingCfg: getProgressingCfg(),
+      delProgressingCfg: getDelProgressingCfg(),
       tableConfig: getTableConfig({ vm: this }),
       page: [],
       selectTopoDialogCfg: getSelectTopoDialogCfg(),
+      requestQueueIns: new RequestQueue({ concurrency: 1 }),
       selectedTab: "deviceList",
     };
   },
@@ -40,6 +44,9 @@ export default {
     this.$nextTick(() => {
       this.refreshPage();
     });
+  },
+  beforeDestroy() {
+    this.requestQueueIns.resetQueue();
   },
   methods: {
     close() {
@@ -153,10 +160,10 @@ export default {
 
       // 计数，响应的测试
       let responsedCount = 0;
-      this.progressingCfg = getProgressingCfg({
+      this.delProgressingCfg = getDelProgressingCfg({
         text: `正在进行${title}操作，请不要关闭弹窗`,
       });
-      this.progressingCfg.loading = true;
+      this.delProgressingCfg.loading = true;
       const batchResult = {
         fail: 0,
         message: [],
@@ -192,18 +199,18 @@ export default {
               ++responsedCount;
               const total = selection.length;
 
-              this.progressingCfg.progress.percentage = +this.__toFixed({
+              this.delProgressingCfg.progress.percentage = +this.__toFixed({
                 value: (responsedCount / total) * 100,
                 fixed: 0,
               });
 
               // 执行到最后一个
               if (index === total - 1) {
-                this.progressingCfg.text = `${title}执行完成`;
-                this.progressingCfg.textDot = "false";
+                this.delProgressingCfg.text = `${title}执行完成`;
+                this.delProgressingCfg.textDot = "false";
                 // 计时器延迟一秒，为了显示100%
                 setTimeout(() => {
-                  this.progressingCfg.loading = false;
+                  this.delProgressingCfg.loading = false;
 
                   batchResult.message = Array.from(
                     new Set(batchResult.message)
@@ -214,6 +221,8 @@ export default {
                     type: title,
                     resultParams: { title: "结果" },
                   });
+
+                  this.refreshPage();
                 }, 1000);
               }
             });
@@ -254,10 +263,10 @@ export default {
       const ifSomeCantBeIgnored = selection.some((row) => !canBeIgnored(row));
 
       if (ifSomeCantBeIgnored) {
-        return this.$warn("请选择未确认的设备再进行隐藏");
+        return this.$warn("请选择未确认的设备再进行忽略");
       }
 
-      this.execDeleteQuene({ selection, title: "隐藏" });
+      this.execDeleteQuene({ selection, title: "忽略" });
     },
     singleIgnore(row) {
       this.ignore({ selection: [row] });
