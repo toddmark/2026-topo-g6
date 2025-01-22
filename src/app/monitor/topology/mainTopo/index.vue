@@ -1869,7 +1869,7 @@ export default {
       this.$refs.currAlarmDialog.openDialog(resourceId);
     },
     reactLoginDiscovery() {
-      if (true || this.$route.params.openDiscovery) {
+      if (this.$route.params.openDiscovery) {
         this.$refs.RightMenuDiscoverEntry.visible = true;
       }
     },
