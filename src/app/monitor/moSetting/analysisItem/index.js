@@ -31,7 +31,6 @@ export default {
         sort: {column: 'updatedTime', order: 'desc'},
       },
       page: [],
-      multipleSelection: [],
     }
   },
   created() {
@@ -66,7 +65,7 @@ export default {
         cancelButtonText: '取消',
         type: 'warning'
       }).then(() => {
-        trapSettingService.deleteTrap([row.id]).then(res => {
+        analysisItemService.deleteAnalysisItem(row.id).then(res => {
           if (res.status === 200) {
             this.$deleteInfo(res.data);
             this.$refs.table.reloadData();
@@ -95,32 +94,10 @@ export default {
         cancelButtonText: '取消',
         type: 'warning'
       }).then(() => {
-        this.multipleSelection = selection.map(item => item.id);
-        trapSettingService.deleteTrap(this.multipleSelection).then(res => {
+        const ids = selection.map(item => item.id).join(',');
+        analysisItemService.deleteAnalysisItem(ids).then(res => {
           if (res.status === 200) {
             this.$deleteInfo(res.data);
-
-            const selectionLength = selection.length;
-            const pageLength = this.page.length;
-            const ifDeleteAllInCurrentPage = selectionLength === pageLength;
-            if(this.config.resourceClass == null || this.config.resourceClass == '') {
-              const ifNotFirstPage = this.otherTableConfig.pageNum > 1;
-              const totalPage = Math.ceil(this.otherTableConfig.total / this.otherTableConfig.pageSize);
-              const ifLastPage = this.otherTableConfig.pageNum === totalPage;
-  
-              if (ifDeleteAllInCurrentPage && ifLastPage && ifNotFirstPage) {
-                this.otherTableConfig.pageNum--;
-              }
-            } else {
-              const ifNotFirstPage = this.tableConfig.pageNum > 1;
-              const totalPage = Math.ceil(this.tableConfig.total / this.tableConfig.pageSize);
-              const ifLastPage = this.tableConfig.pageNum === totalPage;
-  
-              if (ifDeleteAllInCurrentPage && ifLastPage && ifNotFirstPage) {
-                this.tableConfig.pageNum--;
-              }
-            }
-
             this.$refs.table.reloadData();
           } else {
             this.$errorTip("删除失败:" + res.message);
@@ -133,21 +110,5 @@ export default {
         })
       })
     },
-    async toResourceView(row) {
-      const formName = this.__getMetaForm(row.resourceClass, "RESOURCE", "config");
-
-      const { resourceStatus, res } = await this.$isResourceDeleted({
-        form: formName,
-        id: row.resourceId,
-      });
-
-      if (resourceStatus === "exist") {
-        this.$toPage({name: 'resourceView', params:{meta: row.resourceClass, template: 'resource', id: row.resourceId}});
-      } else if (resourceStatus === "deleted") {
-        this.$message.warning("该资源已删除");
-      } else if (resourceStatus === "requestFailed") {
-        this.$error("读取资源失败", res);
-      }
-    }
   },
 };

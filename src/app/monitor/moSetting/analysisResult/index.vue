@@ -19,14 +19,14 @@
                 :is-link="data.row.state == 'SUCCESS'"
                 @click="$toPage({name: 'analysisResultDetail', params:{id: data.row.id}})"
               /> -->
-              <a @click="$toPage({name: 'analysisResultDetail', params:{id: data.row.id}})" style="color:#18AFFF">{{ scope.row.label }}</a>
+              <a @click="$toPage({name: 'analysisResultDetail', params:{id: data.row.id}})" style="color:#18AFFF">{{ data.row.label }}</a>
             </template>
             <template v-if="data.column.name == 'sourceLabel'">
               <!-- <hite-cell-tooltip
                 :value="data.row.sourceLabel"
                 @click="$toPage({name: 'alarmDetail', params:{id: data.row.sourceId}})"
               /> -->
-              <a @click="$toPage({name: 'alarmDetail', params:{id: data.row.sourceId}})" style="color:#18AFFF">{{ scope.row.sourceLabel }}</a>
+              <a @click="$toPage({name: 'alarmDetail', params:{id: data.row.sourceId}})" style="color:#18AFFF">{{ data.row.sourceLabel }}</a>
             </template>
             <span v-if="data.column.name == 'costTime'">{{ data.row.costTime != null && data.row.costTime !== ''? __formatDiff(data.row.costTime): '' }}</span>
           </template>

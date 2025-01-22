@@ -33,7 +33,7 @@ export default {
           { name: "state", label: "执行状态", type:"template", enum: "fa_report_state", width:100, widthFixed: true},
           { name: "beginTime", label: "触发时间", type: Date, width: 180, widthFixed: true},
           { name: "endTime", label: "完成时间", type: Date, width: 180, widthFixed: true},
-          { name: "costTime", label: "总耗时(秒)", width:110, widthFixed: true},
+          { name: "costTime", label: "耗时", type:"template", width:180, widthFixed: true},
         ],
         operation:{
           actions: [

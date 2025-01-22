@@ -26,9 +26,9 @@ export default {
         ],
         operation: {
           actions: [
-            { name: "review", label: "分析结果", icon: "&#xe6cf;", act: this.goAnalysisResultDetail, validate: (row, index) => {
-              return row.state == "DONE";
-            } }, 
+            // { name: "review", label: "分析结果", icon: "&#xe6cf;", act: this.goAnalysisResultDetail, validate: (row, index) => {
+            //   return row.state == "DONE";
+            // } }, 
             { name: "edit", label: "编辑", icon: "edit", act: this.goEdit }, 
             {
               name: "del", label: "删除", icon: "delete", act: this.delFaultAnalyzer, validate: (row, index) => {
