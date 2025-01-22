@@ -172,7 +172,10 @@
     <LinkRefresh ref="linkRefresh" @refreshTopo="refreshTopo" :graph="graph" />
     <ResourcePerformanceView ref="resourcePerformanceView" />
     <CurrAlarmDialog ref="currAlarmDialog" />
-    <RightMenuDiscoverEntry ref="RightMenuDiscoverEntry" />
+    <RightMenuDiscoverEntry
+      ref="RightMenuDiscoverEntry"
+      :currentTopoId="currentTopoId"
+    />
 
     <!-- ↑ 右键菜单组件 ↑ -->
 
@@ -1148,7 +1151,9 @@ export default {
       this.$refs["rightAttrBox"].drawer = false;
       this.deletedNodes = [];
       if (id) {
-        this.getTopologyData(id, () => {});
+        this.getTopologyData(id, () => {
+          this.reactLoginDiscovery();
+        });
       }
     },
 
@@ -1862,6 +1867,11 @@ export default {
     },
     openCurrAlarmDialog(resourceId) {
       this.$refs.currAlarmDialog.openDialog(resourceId);
+    },
+    reactLoginDiscovery() {
+      if (true || this.$route.params.openDiscovery) {
+        this.$refs.RightMenuDiscoverEntry.visible = true;
+      }
     },
   },
 

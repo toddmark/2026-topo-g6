@@ -1,14 +1,26 @@
 <template>
   <div class="login-container" ref="loginContainer" v-show="loginPageShowing">
-    <div class="login-animation-img" :style="{ width:  (ratio * 770) + 'px',  height:  (ratio * 630) + 'px', left: (ratio * 294) + 'px', top: (ratio * 200) + 'px' }">
-      <video autoplay loop muted style="width: 100%; height: 100%;">
-        <source src="/static/images/login-dynamics.webm" type="video/webm">
+    <div
+      class="login-animation-img"
+      :style="{
+        width: ratio * 770 + 'px',
+        height: ratio * 630 + 'px',
+        left: ratio * 294 + 'px',
+        top: ratio * 200 + 'px',
+      }"
+    >
+      <video autoplay loop muted style="width: 100%; height: 100%">
+        <source src="/static/images/login-dynamics.webm" type="video/webm" />
       </video>
     </div>
     <div class="login-logo">
       <img
         v-if="systemLogo"
-        :style="'width: '+ systemLogoWidth +'px; height: 45px; vertical-align: middle;'"
+        :style="
+          'width: ' +
+          systemLogoWidth +
+          'px; height: 45px; vertical-align: middle;'
+        "
         :src="'ops/api/v1/icon/download/' + systemLogo"
       />
       <svg-icon
@@ -154,7 +166,9 @@
                   <div class="step-item-line-ball">2</div>
                 </div>
                 <div class="step-item-text">
-                  <a style="color: #46a0fc; line-height: 24px" @click="uploadFile"
+                  <a
+                    style="color: #46a0fc; line-height: 24px"
+                    @click="uploadFile"
                     >点击</a
                   ><span style="line-height: 24px">上传License证书</span>
                   <form ref="fileform" style="display: none">
@@ -226,6 +240,8 @@ import utils from "@/utils/utils.js";
 const { trim } = utils;
 import { getDefaultErrorMsg } from "./utils/config";
 import { getToken } from "@/utils/auth";
+import recordService from "@/api/discovery/recordService";
+import resourceService from "@/api/cmdb/resourceService";
 
 export default {
   name: "Login",
@@ -259,7 +275,7 @@ export default {
       },
       certificateSuccess: false,
       systemLogoWidth: 44,
-      resizeObserver:null,
+      resizeObserver: null,
       ratio: 1,
     };
   },
@@ -267,11 +283,11 @@ export default {
     ...mapState({
       systemName: (state) => state.app.systemName,
       systemLogo(state) {
-        const systemLogo = state.app.systemLogo
-        if(systemLogo) {
-          this.measureSystemLogoWidth(systemLogo)
+        const systemLogo = state.app.systemLogo;
+        if (systemLogo) {
+          this.measureSystemLogoWidth(systemLogo);
         }
-        return systemLogo
+        return systemLogo;
       },
       systemAuthorization: (state) => state.app.systemAuthorization,
       loginPageShowing: (state) => state.app.loginPageShowing,
@@ -307,10 +323,9 @@ export default {
     this.loginForm.name = Cookies.get("userName");
 
     this.licenseStatusLoading = true;
-    this.checkLicenseStatus()
-      .finally(() => {
-        this.licenseStatusLoading = false;
-      });
+    this.checkLicenseStatus().finally(() => {
+      this.licenseStatusLoading = false;
+    });
   },
   mounted() {
     if (this.loginForm.name === "") {
@@ -319,21 +334,21 @@ export default {
       this.$refs.password.focus();
     }
     if (!this.resizeObserver) {
-      this.resizeObserver = new ResizeObserver(items => {
+      this.resizeObserver = new ResizeObserver((items) => {
         items.forEach(() => {
-          this.resizeLoginImg()
-        })
+          this.resizeLoginImg();
+        });
       });
       this.$nextTick(() => {
         if (!this.$refs.loginContainer) return;
         this.resizeObserver.observe(this.$refs.loginContainer);
-      })
+      });
     }
   },
   beforeDestroy() {
     if (this.resizeObserver) {
       this.resizeObserver.disconnect();
-      this.resizeObserver = null
+      this.resizeObserver = null;
     }
     // window.removeEventListener('storage', this.afterQRScan)
   },
@@ -407,7 +422,7 @@ export default {
               Cookies.set("userName", this.loginForm.name);
 
               p4.then((res) => {
-                const nowSkin = res.skin || 'light';
+                const nowSkin = res.skin || "light";
                 window.localStorage.setItem("theme", nowSkin);
                 this.$store.dispatch("app/setTheme", nowSkin);
 
@@ -417,6 +432,8 @@ export default {
                 });
                 document.body.classList.add(nowSkin);
               });
+
+              this.detectDiscoverySituation();
             })
             .catch((errObj) => {
               console.log("handleLogin err:", errObj.msg);
@@ -452,6 +469,35 @@ export default {
           return false;
         }
       });
+    },
+    async detectDiscoverySituation() {
+      // 判断发现结果
+      let isShowTopoDiscovery = false;
+      const recordRes = await recordService.page({
+        pageNum: 1,
+        pageSize: 15,
+        filters: [],
+        order: "",
+        sort: { column: "startTime", order: "desc" },
+      });
+
+      const resourceRes = await resourceService.tree();
+
+      if (recordRes.status === 200 && resourceRes.status === 200) {
+        if (recordRes.data.total === 0 && resourceRes.data[0].count === 0) {
+          this.$hiteConfirm("检测到没有资源，是否开始自动发现？", "提示", {
+            confirmButtonText: "确定",
+            cancelButtonText: "取消",
+            type: "warning",
+          }).then(() => {
+            this.$toPage({
+              name: "topology",
+              params: { openDiscovery: true },
+            });
+          });
+        }
+      }
+      // 判断资源结果
     },
     getOtherQuery(query) {
       return Object.keys(query).reduce((acc, cur) => {
@@ -511,21 +557,21 @@ export default {
     measureSystemLogoWidth(systemLogo) {
       let image = new Image();
       image.onload = () => {
-        const w = image.width
-        const h = image.height
-        this.systemLogoWidth = w / h * 45
+        const w = image.width;
+        const h = image.height;
+        this.systemLogoWidth = (w / h) * 45;
       };
-      image.src = 'ops/api/v1/icon/download/' + systemLogo;
+      image.src = "ops/api/v1/icon/download/" + systemLogo;
     },
     resizeLoginImg() {
       let nowWidth = this.$refs.loginContainer.offsetWidth;
       let nowHeight = this.$refs.loginContainer.offsetHeight;
-      if(nowWidth / nowHeight > 1920 / 1086) {
-        this.ratio = nowHeight / 1086
+      if (nowWidth / nowHeight > 1920 / 1086) {
+        this.ratio = nowHeight / 1086;
       } else {
-        this.ratio = nowWidth / 1920
+        this.ratio = nowWidth / 1920;
       }
-    }
+    },
   },
 };
 </script>
