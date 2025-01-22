@@ -310,14 +310,21 @@ export default {
     this.checkLicenseStatus()
       .finally(() => {
         this.licenseStatusLoading = false;
+
+        if (!this.showCertificate) {
+          if (this.loginForm.name === "") {
+            setTimeout(() => {
+              this.$refs.name?.focus();
+            }, 0);
+          } else if (this.loginForm.password === "") {
+            setTimeout(() => {
+              this.$refs.password?.focus();
+            }, 0);
+          }
+        }
       });
   },
   mounted() {
-    if (this.loginForm.name === "") {
-      this.$refs.name.focus();
-    } else if (this.loginForm.password === "") {
-      this.$refs.password.focus();
-    }
     if (!this.resizeObserver) {
       this.resizeObserver = new ResizeObserver(items => {
         items.forEach(() => {
