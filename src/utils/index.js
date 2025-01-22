@@ -322,10 +322,19 @@ export function objectMerge(target, source) {
   return target
 }
 
+function preprocessTextForSpeech({ text }) {
+  // 针对大写字母串进行处理，防止它们被当作一个单词
+  return text.replace(/[A-Z]+/g, (match) => {
+    return match.split("").join(" "); // 将大写字母分开处理
+  });
+}
+
 export function getUtterance(args = {}) {
   const { text, lang = "zh-CN", volume = 5, rate = 1, pitch = 1 } = args;
 
-  const utterance = new SpeechSynthesisUtterance(text);
+  const utterance = new SpeechSynthesisUtterance(
+    preprocessTextForSpeech({ text })
+  );
   utterance.lang = lang; // 设置语言
   utterance.volume = volume; // 设置音量
   utterance.rate = rate; // 设置速率

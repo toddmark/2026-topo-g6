@@ -122,6 +122,7 @@ export default {
       this.discovery.plan.method = "refresh";
       this.discovery.plan.meta = "custom";
       this.discovery.plan.metaClasses = [metaName];
+      this.discovery.plan.discoverLink = 1;
 
       //增加特殊参数，用于对未知设备和未知交换机进行识别
       if (
@@ -141,6 +142,7 @@ export default {
       this.discovery.plan.method = "refresh";
       this.discovery.plan.meta = "custom";
       this.discovery.plan.metaClasses = [row.metaClass];
+      this.discovery.plan.discoverLink = 1;
 
       //增加特殊参数，用于对未知设备和未知交换机进行识别
       if (

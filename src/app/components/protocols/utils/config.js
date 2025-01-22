@@ -306,7 +306,7 @@ export const getSqlConfig = () => {
     tool: {
       name: "sql",
       type: "sql_execute",
-      label: "SQL连接",
+      label: "SQL执行",
     },
     params: {
       ipAddress: "",
@@ -460,7 +460,7 @@ export const getJdbcConfig = () => {
     tool: {
       name: "jdbc",
       type: "jdbc",
-      label: "JDBC连接",
+      label: "JDBC测试",
     },
     params: {
       ipAddress: "",

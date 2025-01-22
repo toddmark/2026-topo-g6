@@ -142,15 +142,15 @@
                   ></hite-organization-name>
                 </hite-placeholder>
               </span>
-              <span v-else-if="column.type === 'split'">
+              <span v-else-if="column.type === 'list'">
                 <hite-placeholder
                   :value="getCellValue(scope.row, column)"
                   use-default-slot
                 >
-                  <div class="split-cell">
+                  <div class="list-cell">
                     <div
-                      class="split-cell-item"
-                      v-for="(item, index) in splitString({
+                      class="list-cell-item"
+                      v-for="(item, index) in getList({
                         data: getCellValue(scope.row, column),
                         symbol: column.splitSymbol,
                       })"
@@ -321,10 +321,10 @@
     }
   }
 
-  .split-cell {
+  .list-cell {
     margin-left: -12px;
     margin-right: -12px;
-    .split-cell-item {
+    .list-cell-item {
       padding-left: 12px;
       padding-right: 12px;
       height: 37px;
