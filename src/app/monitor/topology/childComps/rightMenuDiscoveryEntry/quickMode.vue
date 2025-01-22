@@ -71,7 +71,7 @@
 
 <script>
 import samplingSelect from "@/app/components/sampling-select/index.vue";
-import topoSelect from "@/app/components/topo/select/index.vue";
+// import topoSelect from "@/app/components/topo/select/index.vue";
 
 export default {
   name: "HportalQuickMode",
@@ -82,7 +82,7 @@ export default {
   },
   components: {
     samplingSelect,
-    topoSelect,
+    topoSelect: () => import('@/app/components/topo/select/index.vue'),
   },
   data() {
     return {
