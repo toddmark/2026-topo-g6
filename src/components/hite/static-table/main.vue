@@ -150,13 +150,19 @@
                   <div class="list-cell">
                     <div
                       class="list-cell-item"
-                      v-for="(item, index) in getList({
+                      v-for="(cell, index) in getList({
                         data: getCellValue(scope.row, column),
                         symbol: column.splitSymbol,
                       })"
-                      :key="item + index"
+                      :key="index"
+                      @click="
+                        (event) =>
+                          listCellClick({ event, cell, scope, column, index })
+                      "
                     >
-                      <hite-cell-tooltip :value="item" />
+                      <hite-cell-tooltip
+                        :value="getListCellVal({ cell, column })"
+                      />
                     </div>
                   </div>
                 </hite-placeholder>

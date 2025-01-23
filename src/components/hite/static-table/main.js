@@ -1,7 +1,7 @@
 import Vue from "vue";
 import Sortable from "sortablejs";
 import indicatorService from '@/api/display/indicator';
-import { splitString, getArray, getObject } from "@/utils/index";
+import { splitString, getArray, getObject, isObject } from "@/utils/index";
 import meta from "@/utils/meta.js";
 import ExpandRows from "./utils/expandRows";
 
@@ -581,12 +581,34 @@ export default {
     },
     getList(args = {}) {
       const { data, splitSymbol = ";" } = args;
-      const list =
-        typeof data === "string"
-          ? splitString({ data, symbol: splitSymbol })
-          : getArray(data);
+      let list = [];
+
+      if (typeof data === "string") {
+        list = splitString({ data, symbol: splitSymbol });
+      } else {
+        list = getArray(data);
+      }
 
       return list;
+    },
+    getListCellVal({ cell, column }) {
+      if (isObject(cell)) {
+        const { path } = column;
+
+        if (typeof path === "string" && path.length > 0) {
+          return this.path2Value({ obj: cell, path });
+        } else {
+          return null;
+        }
+      } else {
+        return cell;
+      }
+    },
+    listCellClick({ event, cell, scope, column, index }) {
+      const { clickable } = column;
+      if (!clickable) return;
+
+      this.$emit("list-cell-click", { event, cell, scope, column, cellIndex: index });
     },
     findParentEle(node, target) {
       if(!node) {

@@ -1,4 +1,5 @@
 import utils from '@/utils/utils';
+import { path2Value } from "@/utils/index";
 import filterUtils from "@/utils/filterUtils";
 import formUtils from "@/app/form/service/formUtils";
 import axios from 'axios';
@@ -14,6 +15,7 @@ import trapOidJson from "@/app/monitor/trap/trapOidJson.json"
 import mibOidService from '@/api/monitor/mibOidService.js';
 
 export default {
+  path2Value,
   $hiteConfirm(message, title, options) {
     return MessageBox.confirm(message, title, options)
   },

@@ -185,7 +185,7 @@
     <div class="table-content">
       <hite-static-table ref="table" :adaptive="adaptive" :forceShowOperation="forceShowOperation" v-model="page" :config="config" :readonly="readonly" @sortChange="onSortChange" :sortable="sortable"
           @current="onCurrent" @current-change="onCurrentChange" @rowClick="onRowClick" @rowDBClick="onRowDBClick" @selectionChange="onSelectionChange" :showOperation="showOperation" :highlight-current-row="highlightCurrentRow"
-          @rank-change="rankChange" @expand-change="expandChange"
+          @rank-change="rankChange" @expand-change="expandChange" @list-cell-click="listCellClick"
           >
           <template v-slot:row="{ row, column, index }">
             <slot name="row" v-bind:row="row" v-bind:column="column" v-bind:index="index"></slot>

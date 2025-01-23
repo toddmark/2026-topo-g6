@@ -322,6 +322,12 @@ export function objectMerge(target, source) {
   return target
 }
 
+export function path2Value({ obj, path }) {
+  return path.split(".").reduce((acc, key) => {
+    return acc && acc[key] != null ? acc[key] : null;
+  }, obj);
+}
+
 function preprocessTextForSpeech({ text }) {
   // 针对大写字母串进行处理，防止它们被当作一个单词
   return text.replace(/[A-Z]+/g, (match) => {
