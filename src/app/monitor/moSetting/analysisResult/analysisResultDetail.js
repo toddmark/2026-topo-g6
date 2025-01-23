@@ -136,7 +136,16 @@ export default {
         width,
         height,
         modes: {
-          default: ['zoom-canvas', 'drag-canvas'],
+          default: [
+            {
+              type: "zoom-canvas",
+              enableOptimize: true,
+            },
+            {
+              type: "drag-canvas",
+              enableOptimize: true,
+            }
+          ],
         },
         linkCenter: true,
         // fitView: true,
@@ -189,8 +198,8 @@ export default {
               };
 
               const nodeOrigin = {
-                x: -rectConfig.width / 2,
-                y: -rectConfig.height / 2,
+                x: parseInt(-rectConfig.width / 2),
+                y: parseInt(-rectConfig.height / 2),
               };
 
               const textConfig = {
@@ -209,6 +218,7 @@ export default {
                   fill: reportLevelColor[nodeInfo.alarmLevel].bgColor,
                   stroke: reportLevelColor[nodeInfo.alarmLevel].bdColor,
                 },
+                name: 'main-rect-shape'
               });
 
               const rectBBox = rect.getBBox();
@@ -530,6 +540,13 @@ export default {
           } else {
             this.$refs.indicatorTable.showTable(tableData, nodeInfo);
           }
+        });
+        graph.on("canvas:dragstart", (evt) => {
+          graph.get('canvas').set('localRefresh', false)
+        });
+  
+        graph.on("canvas:dragend", (evt) => {
+          graph.get('canvas').set('localRefresh', true)
         });
       };
 
