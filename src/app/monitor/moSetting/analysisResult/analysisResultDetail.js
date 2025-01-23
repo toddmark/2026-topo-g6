@@ -127,9 +127,9 @@ export default {
         },
       };
 
-      const container = this.$refs.g6Container;
-      const width = container.scrollWidth;
-      const height = container.scrollHeight || 500;
+      const topoContainer = this.$refs.topoContainer;
+      const width = topoContainer.clientWidth || 1200;
+      const height = topoContainer.clientHeight || 500;
 
       // 默认配置
       const defaultConfig = {
@@ -198,8 +198,8 @@ export default {
               };
 
               const nodeOrigin = {
-                x: parseInt(-rectConfig.width / 2),
-                y: parseInt(-rectConfig.height / 2),
+                x: 0,
+                y: 0,
               };
 
               const textConfig = {
@@ -231,7 +231,7 @@ export default {
                 attrs: {
                   ...textConfig,
                   x: 12 + nodeOrigin.x,
-                  y: (nodeInfo.nodeLevel === 1 || nodeInfo.nodeLevel === 2 || nodeInfo.nodeLevel === 3)? 0: nodeOrigin.y + 16,
+                  y: (nodeInfo.nodeLevel === 1 || nodeInfo.nodeLevel === 2 || nodeInfo.nodeLevel === 3)? rectBBox.height / 2: nodeOrigin.y + 16,
                   text: labelTitle,
                   fontSize: 12,
                   // opacity: 0.85,
@@ -262,7 +262,7 @@ export default {
                     attrs: {
                       ...textConfig,
                       x: nodeOrigin.x + rectBBox.width - 20,
-                      y: 0,
+                      y: rectBBox.height / 2,
                       text: text,
                       textAlign: 'right',
                       fontSize: 12,
@@ -278,7 +278,7 @@ export default {
                     attrs: {
                       ...textConfig,
                       x: nodeOrigin.x + rectBBox.width - 20,
-                      y: 0,
+                      y: rectBBox.height / 2,
                       text: text,
                       textAlign: 'right',
                       fontSize: 12,
@@ -366,8 +366,8 @@ export default {
               if (cfg.children && cfg.children.length) {
                 group.addShape('rect', {
                   attrs: {
-                    x: rectConfig.width / 2 - 8,
-                    y: -8,
+                    x: rectConfig.width - 8,
+                    y: rectBBox.height / 2 -8,
                     width: 16,
                     height: 16,
                     stroke: 'rgba(0, 0, 0, 0.25)',
@@ -382,8 +382,8 @@ export default {
                 // collpase text
                 group.addShape('text', {
                   attrs: {
-                    x: rectConfig.width / 2,
-                    y: 1,
+                    x: rectConfig.width,
+                    y: rectBBox.height / 2 + 1,
                     textAlign: 'center',
                     textBaseline: 'middle',
                     text: collapsed ? '+' : '-',
@@ -504,7 +504,7 @@ export default {
           },
         });
         graph = new G6.TreeGraph({
-          container: container,
+          container: this.$refs.g6Container,
           ...defaultConfig,
           ...config,
           plugins: [tooltip],
@@ -654,8 +654,8 @@ export default {
       }
       return res;
     },
-    get5LevelChildren() {
-
+    chartFullscreen() {
+      this.$refs.g6Container.requestFullscreen();
     }
   },
 };

@@ -1,6 +1,6 @@
 <template>
   <div class="container analysisResultDetail-container">
-    <section class="main-collapse-wrapper">
+    <section class="main-collapse-wrapper" ref="topoContainer">
       <div class="btns-wrapper">
         <hite-button @click="goback">返回</hite-button>
       </div>
@@ -56,10 +56,13 @@
               </main>
             </hite-collapse-item>
             <hite-collapse-item title="分析结果" name="2" class="flex-collapse-item">
-              <main class="content" style="height: 100%; padding: 15px 15px 0px 15px;">
+              <main class="content" style="position: relative; height: 100%; padding: 15px 15px 0px 15px;">
+                <span @click="chartFullscreen" class="btn-action-btn" v-show="form.state === 'SUCCESS'">
+                  <hite-svg-theme :icon="'#icon-quanping-1'" />
+                </span>
                 <el-tabs v-model="selectedTab" @tab-click="handleTabClick" type="card" class="analysis-result-tabs">
                   <el-tab-pane label="分析结果" name="analysisResult" v-show="form.state === 'SUCCESS'">
-                    <div ref="g6Container" key="3" style="display: flex; justify-content: flex-start; align-items: center; width: 100%; height: 100%; min-height: 400px; overflow: hidden; position: absolute; left: 0px; top: 0px;"></div>
+                    <div ref="g6Container" key="3" class="mount-node"></div>
                   </el-tab-pane>
                   <el-tab-pane label="分析日志" name="executeLog" lazy>
                     <div class="execute-log"
@@ -142,6 +145,26 @@
           height: 100%;
         }
       }
+    }
+    .btn-action-btn {
+      position: absolute;
+      left: 190px;
+      top: 10px;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      z-index: 9999;
+    }
+    .mount-node {
+      position: relative;
+      &:fullscreen {
+        background-color: #ffff;
+      }
+      padding: 8px;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
     }
   }
 </style>
