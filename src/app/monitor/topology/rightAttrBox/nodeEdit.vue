@@ -181,6 +181,8 @@
               :controls="false"
               size="mini"
               :disabled="form.config.isLock"
+              :min="-999999"
+              :max="999999"
             ></el-input-number>
           </div>
           <div class="pos-input">
@@ -192,6 +194,8 @@
               :controls="false"
               size="mini"
               :disabled="form.config.isLock"
+              :min="-999999"
+              :max="999999"
             ></el-input-number>
           </div>
         </hite-form-item>

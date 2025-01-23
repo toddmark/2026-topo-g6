@@ -72,7 +72,6 @@ export default {
     },
   },
   data() {
-    console.log("this", this.searchBar);
     return {
       page: [],
       tableConfig: {
