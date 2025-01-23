@@ -32,25 +32,25 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="执行状态">                    
+                    <hite-form-item label="执行状态">
                       <el-input :value="form.status" :class="form.status === 1? 'green-column': 'gray-column'" readonly></el-input>
-                    </hite-form-item>          
-                  </hite-col> 
+                    </hite-form-item>
+                  </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="触发时间" prop="triggerTime">
                       <hite-input :value="formatterTime(form.triggerTime)" readonly="readonly"></hite-input>
                     </hite-form-item>
-                  </hite-col> 
+                  </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="完成时间" prop="endTime">
                       <hite-input :value="formatterTime(form.endTime)" readonly="readonly"></hite-input>
                     </hite-form-item>
-                  </hite-col> 
+                  </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="耗时" prop="duration">
                       <hite-input :value="__formatDiff(this.form.duration * 1000)" readonly="readonly"></hite-input>
                     </hite-form-item>
-                  </hite-col> 
+                  </hite-col>
                 </hite-row>
               </main>
             </hite-collapse-item>
@@ -84,6 +84,8 @@
           </hite-collapse>
         </hite-form>
       </section>
+      <el-button type="primary" @click="testIndicatorTable">测试指标项弹窗</el-button>
+      <indicatorTable ref="indicatorTable" />
     </section>
   </div>
 </template>

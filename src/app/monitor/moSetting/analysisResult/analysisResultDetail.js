@@ -4,13 +4,16 @@ import utils from '@/utils/utils.js'
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 import resourcePicker from "@/app/components/resource/picker/index.vue";
 import { debounce } from "lodash";
+import indicatorTable from './indicatorTable.vue';
 import G6 from "@antv/g6";
+import { tableMock } from './tablemock';
 
 export default {
   name: 'analysisResultDetail',
   components: {
     resourceMeta,
-    resourcePicker
+    resourcePicker,
+    indicatorTable
   },
   data() {
     return {
@@ -419,10 +422,10 @@ export default {
       });
     },
     goAlarmDetail() {
-      this.$toPage({name: 'alarmDetail', params: {id: this.form.alarmId}})
+      this.$toPage({ name: 'alarmDetail', params: { id: this.form.alarmId } })
     },
     formatterTime(time) {
-      if(!time) {
+      if (!time) {
         return ''
       }
       return utils.timestampToString(time, 'YYYY-MM-dd HH:mm:ss')
@@ -682,7 +685,7 @@ export default {
                 // must be assigned in G6 3.3 and later versions. it can be any string you want, but should be unique in a custom item type
                 name: 'name-shape',
               });
-              if(dataType === '4') {
+              if (dataType === '4') {
                 group.addShape('text', {
                   attrs: {
                     ...textConfig,
@@ -870,6 +873,11 @@ export default {
       };
 
       initGraph(data);
+    },
+
+    testIndicatorTable() {
+      const mockNodeData = tableMock;
+      this.$refs.indicatorTable.showTable(mockNodeData);
     }
   },
 };
