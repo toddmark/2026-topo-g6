@@ -538,7 +538,7 @@ export default {
             this.graph.getNodes()?.map(item => {
               item.setState("selected", false);
             });
-  
+
             this.graph.getEdges()?.map(item => {
               item.setState("selected", false);
             });
@@ -575,6 +575,9 @@ export default {
             let labels = [];
             // NMS2-5101，要求不管是否显示IP，都能搜索IP
             labels.push(ip);
+            // 2025.1.23 要求 mac 跟 ip一致，无论是否显示，均支持搜索
+            labels.push(mac);
+
             for (let i = 0; i < config.nodeLabelType.length; i++) {
               const whichLabel = config.nodeLabelType[i];
               switch (whichLabel) {
