@@ -356,6 +356,13 @@ export default {
         let name = column.name;
         // 如果name的组成形式是 A.B，则先要判断row.A是否为null，否则直接获取，容易报错Cannot read properties of null
         const ns = name.split('.')
+
+        if (column.type === "list") {
+          if (column.listKey) {
+            name = column.listKey;
+          }
+        }
+
         let result = null
         if (ns.length > 1) {
           let nsJoint = ns[0]
