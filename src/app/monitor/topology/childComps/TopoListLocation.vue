@@ -54,7 +54,7 @@ export default {
   methods: {
     openTopoListLocationDialog(topoListLocationPage) {
       this.topoListLocationPage = topoListLocationPage
-      this.topoListLocationVisible = true 
+      this.topoListLocationVisible = true
     },
     closeTopoListLocationDialog() {
       this.topoListLocationVisible = false

@@ -794,11 +794,11 @@
         v-if="discovery.visible"
         @done="closeDiscovery"
       ></DiscoveryDialog>
-      <TopoListLocation 
-        :title="searchLabelIsIp? 'IP定位': searchLabelIsMac? 'MAC定位': ''" 
-        :searchLabel="searchLabel" 
-        :locationData="locationData" 
-        :getLeftTree="getLeftTree" 
+      <TopoListLocation
+        :title="searchLabelIsIp? 'IP定位': searchLabelIsMac? 'MAC定位': ''"
+        :searchLabel="searchLabel"
+        :locationData="locationData"
+        :getLeftTree="getLeftTree"
         ref="topoListLocation"/>
     </div>
   </div>
@@ -1598,7 +1598,7 @@ export default {
         label: this.searchLabel,
         img: '/static/images/topo/terminal-location-node.svg',
         type: "topo-node-terminal",
-        config: { 
+        config: {
           linkNode: linkNode? linkNode.getModel(): null,
           fontSize: this.topoConfig.nodeFontSize,
           linkResourceId: linkResourceId,
@@ -1633,12 +1633,12 @@ export default {
         const node = linkNode || newNode
         node && executeAnimation(linkNode, this.graph);
       })
-      
+
     },
     addTerminateEdge(linkNode, linkPort, linkResourceId) {
       let edge = {
         id: 'term_edge_id',
-        config: { 
+        config: {
           linkNode: linkNode? linkNode.getModel(): null,
           linkPort: linkPort,
           linkResourceId: linkResourceId,
@@ -1648,6 +1648,7 @@ export default {
         type: "topo-edge-terminal",
         source: linkNode.get('model').id,
         target: "term_node_id",
+        label: linkPort,
         style: {
           text: {
             color: this.topoConfig.lineTextColor
