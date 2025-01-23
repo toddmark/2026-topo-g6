@@ -57,7 +57,7 @@
             </hite-collapse-item>
             <hite-collapse-item title="分析结果" name="2" class="flex-collapse-item">
               <main class="content" style="position: relative; height: 100%; padding: 15px 15px 0px 15px;">
-                <span @click="chartFullscreen" class="btn-action-btn" v-show="form.state === 'SUCCESS'">
+                <span @click="chartFullscreen" class="btn-action-btn" v-show="form.state === 'SUCCESS' && selectedTab === 'analysisResult'">
                   <hite-svg-theme :icon="'#icon-quanping-1'" />
                 </span>
                 <el-tabs v-model="selectedTab" @tab-click="handleTabClick" type="card" class="analysis-result-tabs">
@@ -149,9 +149,9 @@
     .btn-action-btn {
       position: absolute;
       left: 190px;
-      top: 10px;
-      width: 40px;
-      height: 40px;
+      top: 17px;
+      width: 30px;
+      height: 30px;
       cursor: pointer;
       z-index: 9999;
     }

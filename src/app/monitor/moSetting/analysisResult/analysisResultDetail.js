@@ -127,7 +127,8 @@ export default {
         },
       };
 
-      const topoContainer = this.$refs.topoContainer;
+      // const topoContainer = this.$refs.topoContainer;
+      const topoContainer = document.getElementById("app");
       const width = topoContainer.clientWidth || 1200;
       const height = topoContainer.clientHeight || 500;
 
