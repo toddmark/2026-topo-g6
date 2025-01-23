@@ -85,9 +85,10 @@
           </hite-collapse>
         </hite-form>
       </section>
-      <el-button type="primary" @click="testIndicatorTable">测试指标项弹窗</el-button>
-      <indicatorTable ref="indicatorTable" />
     </section>
+    <indicatorTable ref="indicatorTable"/>
+    <arpTable ref="arpTable"/>
+    <LinkageDialog ref="linkageDialog"/>
   </div>
 </template>
 

@@ -4,16 +4,19 @@ import resourceMeta from '@/app/components/meta/resource/index.vue'
 import resourcePicker from "@/app/components/resource/picker/index.vue";
 import { reportLevelColor } from '@/app/monitor/moSetting/analysisResult/utils/index.js'
 import { debounce } from "lodash";
-import indicatorTable from './indicatorTable.vue';
+import indicatorTable from './components/indicatorTable.vue';
+import arpTable from './components/arpTable.vue';
+import LinkageDialog from './components/LinkageDialog/index.vue';
 import G6 from "@antv/g6";
-import { tableMock } from './tablemock';
 
 export default {
   name: 'analysisResultDetail',
   components: {
     resourceMeta,
     resourcePicker,
-    indicatorTable
+    indicatorTable,
+    arpTable,
+    LinkageDialog
   },
   data() {
     return {
@@ -39,6 +42,7 @@ export default {
         type: "ALARM",
       },
       selectedTab: "executeLog",
+      linkageDialogVisible: false
     }
   },
   watch: {
@@ -110,136 +114,6 @@ export default {
       }
     },
     initG6() {
-      // mocked data
-      // const mockData = {
-      //   id: 'g1',
-      //   name: '分析器名称，一个很长很长很长的分析器',
-      //   count: 123456,
-      //   label: '538.90',
-      //   status: 'B',
-      //   dataType: '1',
-      //   children: [
-      //     {
-      //       id: 'g12',
-      //       name: '进程分析',
-      //       count: 123456,
-      //       label: '338.00',
-      //       status: 'R',
-      //       dataType: '2',
-      //       children: [
-      //         {
-      //           id: 'g121',
-      //           name: '进程计数',
-      //           collapsed: false,
-      //           count: 123456,
-      //           label: '138.00',
-      //           status: 'B',
-      //           dataType: '3',
-      //           children: [
-      //             {
-      //               id: 'g1211',
-      //               name: '50',
-      //               count: 123456,
-      //               label: '138.00',
-      //               status: 'B',
-      //               dataType: '4',
-      //               children: [],
-      //             },
-      //           ],
-      //         },
-      //         {
-      //           id: 'g122',
-      //           name: 'cpu使用率',
-      //           collapsed: false,
-      //           count: 123456,
-      //           label: '100.00',
-      //           status: 'G',
-      //           dataType: '3',
-      //           children: [
-      //             {
-      //               id: 'g1221',
-      //               name: '5',
-      //               count: 123456,
-      //               label: '40.00',
-      //               status: 'G',
-      //               dataType: '4',
-      //             }
-      //           ],
-      //         },
-      //       ],
-      //     },
-      //     {
-      //       id: 'g13',
-      //       name: '端口分析',
-      //       count: 123456,
-      //       label: '100.90',
-      //       status: 'B',
-      //       dataType: '2',
-      //       children: [
-      //         {
-      //           id: 'g131',
-      //           name: '端口流量',
-      //           count: 123456,
-      //           label: '33.90',
-      //           status: 'R',
-      //           dataType: '3',
-      //           children: [{
-      //             id: 'g132',
-      //             name: '5',
-      //             count: 123456,
-      //             label: '67.00',
-      //             status: 'G',
-      //             dataType: '4',
-      //             children: [],
-      //           }],
-      //         },
-      //         {
-      //           id: 'g133',
-      //           name: '入广播包',
-      //           count: 123456,
-      //           label: '33.90',
-      //           status: 'R',
-      //           dataType: '3',
-      //           children: [{
-      //             id: 'g134',
-      //             name: '5',
-      //             count: 123456,
-      //             label: '67.00',
-      //             status: 'G',
-      //             dataType: '4',
-      //             children: [],
-      //           }],
-      //         }
-      //       ],
-      //     },
-      //     {
-      //       id: 'g14',
-      //       name: '会话分析',
-      //       count: 123456,
-      //       label: '100.00',
-      //       status: 'G',
-      //       dataType: '2',
-      //       children: [{
-      //         id: 'g141',
-      //         name: '会话计数',
-      //         count: 123456,
-      //         label: '33.90',
-      //         status: 'R',
-      //         dataType: '3',
-      //         children: [{
-      //           id: 'g142',
-      //           name: '20',
-      //           count: 123456,
-      //           label: '67.00',
-      //           status: 'G',
-      //           dataType: '4',
-      //           children: [],
-      //         }],
-      //       }],
-      //     },
-      //   ],
-      // };
-
       const mockData = this.genG6Data()
 
       //  组件props
@@ -265,7 +139,7 @@ export default {
           default: ['zoom-canvas', 'drag-canvas'],
         },
         linkCenter: true,
-        fitView: true,
+        // fitView: true,
         animate: true,
         defaultNode: {
           type: 'flow-rect',
@@ -339,13 +213,16 @@ export default {
 
               const rectBBox = rect.getBBox();
 
-              // label title
+              let labelTitle = name
+              if(nodeInfo.nodeLevel === 1 || nodeInfo.nodeLevel === 2 || nodeInfo.nodeLevel === 3) {
+                labelTitle = name.length > 10 ? name.substr(0, 10) + '...' : name
+              }
               group.addShape('text', {
                 attrs: {
                   ...textConfig,
                   x: 12 + nodeOrigin.x,
                   y: (nodeInfo.nodeLevel === 1 || nodeInfo.nodeLevel === 2 || nodeInfo.nodeLevel === 3)? 0: nodeOrigin.y + 16,
-                  text: name.length > 10 ? name.substr(0, 10) + '...' : name,
+                  text: labelTitle,
                   fontSize: 12,
                   // opacity: 0.85,
                   fill: '#262626',
@@ -360,23 +237,54 @@ export default {
                   text = nodeInfo.value
                 } else if(nodeInfo.type === 'SINGLE') {
                   text = nodeInfo.value + nodeInfo.unit
+                } else if(nodeInfo.isDataFlow) {
+                  text = nodeInfo.value
                 }
-                group.addShape('text', {
-                  attrs: {
-                    ...textConfig,
-                    x: nodeOrigin.x + rectBBox.width - 40,
-                    y: 0,
-                    text: text,
-                    fontSize: 12,
-                    opacity: 0.85,
-                    fill: nodeInfo.type === 'SINGLE'? '#262626': '#39ADFF',
-                    cursor: nodeInfo.type === 'SINGLE'? 'default': 'pointer',
-                  },
-                  // must be assigned in G6 3.3 and later versions. it can be any string you want, but should be unique in a custom item type
-                  name: 'data-list-shape',
-                });
+                let hasChildren = true
+                if(nodeInfo.isDataFlow) {
+                  hasChildren = nodeInfo.flowData && Object.keys(nodeInfo.flowData).length > 0
+                } else {
+                  hasChildren = nodeInfo.instances && nodeInfo.instances.length > 0
+                }
+                nodeInfo.isDataFlow? (nodeInfo.flowData || {}): (nodeInfo.instances || [])
+                if(nodeInfo.type === 'SINGLE' || nodeInfo.type === 'COUNT' || !hasChildren) {
+                  group.addShape('text', {
+                    attrs: {
+                      ...textConfig,
+                      x: nodeOrigin.x + rectBBox.width - 20,
+                      y: 0,
+                      text: text,
+                      textAlign: 'right',
+                      fontSize: 12,
+                      opacity: 0.85,
+                      fill: '#262626',
+                      cursor: 'default',
+                    },
+                    // must be assigned in G6 3.3 and later versions. it can be any string you want, but should be unique in a custom item type
+                    name: 'data-list-text-shape',
+                  });
+                } else {
+                  group.addShape('text', {
+                    attrs: {
+                      ...textConfig,
+                      x: nodeOrigin.x + rectBBox.width - 20,
+                      y: 0,
+                      text: text,
+                      textAlign: 'right',
+                      fontSize: 12,
+                      opacity: 0.85,
+                      fill: '#39ADFF',
+                      cursor: 'pointer',
+                    },
+                    // must be assigned in G6 3.3 and later versions. it can be any string you want, but should be unique in a custom item type
+                    name: 'data-list-shape',
+                    tableData: nodeInfo.isDataFlow? (nodeInfo.flowData || {}): (nodeInfo.instances || []),
+                    nodeInfo: nodeInfo
+                  });
+
+                }
               }
-              if(nodeInfo.nodeLevel === 4 || nodeInfo.nodeLevel === 5) {
+              if(nodeInfo.nodeLevel === 4) {
                 group.addShape('text', {
                   attrs: {
                     ...textConfig,
@@ -393,6 +301,55 @@ export default {
                   name: 'left-data-shape',
                 });
 
+              } else if(nodeInfo.nodeLevel === 5) {
+                const cols = nodeInfo.columns.filter(col => col.name !== 'ip')
+                if(cols && cols.length > 0) {
+                  let val = nodeInfo.data[cols[0].name]
+                  if(val != null && val !== '') {
+                    val += cols[0].unit
+                  }
+                  const leftText = cols[0].label + '：' + val
+                  group.addShape('text', {
+                    attrs: {
+                      ...textConfig,
+                      x: 12 + nodeOrigin.x,
+                      y: nodeOrigin.y + rectBBox.height - 8,
+                      text: leftText,
+                      textBaseline: 'bottom',
+                      fontSize: 12,
+                      // opacity: 0.85,
+                      fill: '#262626',
+                      cursor: 'pointer',
+                    },
+                    // must be assigned in G6 3.3 and later versions. it can be any string you want, but should be unique in a custom item type
+                    name: 'left-data-shape',
+                  });
+
+                  if(cols.length > 1) {
+                    let val2 = nodeInfo.data[cols[1].name]
+                    if(val2 != null && val2 !== '') {
+                      val2 += cols[1].unit
+                    }
+                    const rightText = cols[1].label + '：' + val2
+                    group.addShape('text', {
+                      attrs: {
+                        ...textConfig,
+                        x: nodeOrigin.x + rectBBox.width - 20,
+                        y: nodeOrigin.y + rectBBox.height - 8,
+                        text: rightText,
+                        textAlign: 'right',
+                        textBaseline: 'bottom',
+                        fontSize: 12,
+                        // opacity: 0.85,
+                        fill: '#262626',
+                        cursor: 'pointer',
+                      },
+                      // must be assigned in G6 3.3 and later versions. it can be any string you want, but should be unique in a custom item type
+                      name: 'right-data-shape',
+                    });
+                  }
+
+                }
               }
 
               // collapse rect
@@ -563,6 +520,17 @@ export default {
         graph.on('collapse-back:click', (e) => {
           handleCollapse(e);
         });
+        graph.on('data-list-shape:click', (e) => {
+          const tableData = e.target.get('tableData')
+          const nodeInfo = e.target.get('nodeInfo')
+          if(nodeInfo.isDataFlow) {
+            this.$refs.arpTable.showTable(tableData, nodeInfo);
+          } else if(nodeInfo.flow) { // 左右两表格弹框
+            this.$refs.linkageDialog.showTable(tableData, nodeInfo);
+          } else {
+            this.$refs.indicatorTable.showTable(tableData, nodeInfo);
+          }
+        });
       };
 
       initGraph(data);
@@ -615,7 +583,12 @@ export default {
                 value: item.value,
                 unit: item.unit,
                 type: item.type,
-                instances: item.instances
+                instances: item.instances,
+                item: item.item,
+                label: item.label,
+                flowData: item.flowData,
+                isDataFlow: params.type === 'DATA_FLOW',
+                flow: item.flow
               },
               children: []
             }
@@ -624,7 +597,7 @@ export default {
               nodeData.children = this.recursiveData(item.instances, nodeLevel + 1, {...item, indicator: params.indicator})
             }
           } else if(nodeLevel === 4) {
-            if(item.level === params.level) {
+            if(item.level === params.level) { // 取等于上级最高等级的数据渲染
               const nodeData = {
                 id: nodeLevel + '#' + params.indicator + '_' + params.item + '_' + item.seq,
                 name: item.index,
@@ -639,19 +612,32 @@ export default {
                 children: []
               }
               res.push(nodeData)
-              // if(item.instances && item.instances.length > 0) {
-              //   nodeData.children = this.recursiveData(item.instances, nodeLevel + 1, item.level)
-              // }
+              if(item.flowData && Object.keys(item.flowData).length > 0) {
+                nodeData.children = this.recursiveData(item.flowData.data, nodeLevel + 1, {...item, parentId: nodeData.id})
+              }
 
             }
+          } else if(nodeLevel === 5) {
+            const nodeData = {
+              id: params.parentId + '#' + i,
+              name: item.ip,
+              collapsed: false,
+              nodeInfo: {
+                nodeLevel: nodeLevel,
+                alarmLevel: params.level,
+                columns: params.flowData.columns,
+                data: item,
+                params: params
+              },
+              children: []
+            }
+            res.push(nodeData)
           }
         }
       }
       return res;
     },
-    testIndicatorTable() {
-      const mockNodeData = tableMock;
-      this.$refs.indicatorTable.showTable(mockNodeData);
+    get5LevelChildren() {
 
     }
   },
