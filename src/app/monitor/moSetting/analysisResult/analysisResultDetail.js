@@ -1,40 +1,48 @@
-import trapSettingService from '@/api/monitor/trapSettingService.js';
-import resourceService from "@/api/cmdb/resourceService.js";
+import analysisResultService from '@/api/monitor/analysisResultService.js';
 import utils from '@/utils/utils.js'
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 import resourcePicker from "@/app/components/resource/picker/index.vue";
+import { reportLevelColor } from '@/app/monitor/moSetting/analysisResult/utils/index.js'
 import { debounce } from "lodash";
+import indicatorTable from './components/indicatorTable.vue';
+import arpTable from './components/arpTable.vue';
+import LinkageDialog from './components/LinkageDialog/index.vue';
 import G6 from "@antv/g6";
 
 export default {
   name: 'analysisResultDetail',
   components: {
     resourceMeta,
-    resourcePicker
+    resourcePicker,
+    indicatorTable,
+    arpTable,
+    LinkageDialog
   },
   data() {
     return {
       root: "",
       form: {
-        id: null,
-        label: '',
-        alarmId: null,
-        alarmLabel: '',
-        source: '',
-        triggerTime: null,
+        beginTime: null,
+        costTime: null,
         endTime: null,
-        duration: '',
-        status: null
+        faPkg: null,
+        faPkgId: null,
+        faPkgLabel: '',
+        id: null,
+        items: [],
+        label: "",
+        level: "HIGH",
+        logs: [],
+        resourceClass: "",
+        resourceId: null,
+        source: {},
+        sourceId: null,
+        sourceLabel: "",
+        state: "",
+        type: "ALARM",
       },
-      statusOptions: [{
-        label: '成功',
-        value: 1
-      }, {
-        label: '失败',
-        value: 2
-      }],
-      selectedTab: "analysisResult",
-      messages: [],
+      selectedTab: "executeLog",
+      linkageDialogVisible: false
     }
   },
   watch: {
@@ -55,360 +63,21 @@ export default {
   },
   methods: {
     getAnalysisResultDetail() {
-      setTimeout(() => {
-        this.form = {
-          id: 1,
-          label: '性能告警分析',
-          alarmId: 27789,
-          alarmLabel: '192.168.200.13端口丢包率高',
-          source: '性能',
-          triggerTime: 1735833629000,
-          endTime: 1735833629000,
-          duration: 7,
-          status: 1
-        }
-        this.messages = [
-          {
-            "id": 9534,
-            "message": "开始网络发现",
-            "recordId": 170,
-            "time": 1736421282000
-          },
-          {
-            "id": 9535,
-            "message": "开始IP扫描",
-            "recordId": 170,
-            "time": 1736421282000
-          },
-          {
-            "id": 9536,
-            "message": "IP扫描:[192.168.200.4, 192.168.200.2] 网段，共发现:2个节点",
-            "recordId": 170,
-            "time": 1736421283000
-          },
-          {
-            "id": 9537,
-            "message": "IP扫描结束，发现2个IP",
-            "recordId": 170,
-            "time": 1736421283000
-          },
-          {
-            "id": 9538,
-            "message": "开始分析资源类型",
-            "recordId": 170,
-            "time": 1736421283000
-          },
-          {
-            "id": 9539,
-            "message": "IP地址:192.168.200.2  :(sysObjectId:1.3.6.1.4.1.31258.17)的资源类型为:3onedata",
-            "recordId": 170,
-            "time": 1736421287000
-          },
-          {
-            "id": 9540,
-            "message": "IP地址:192.168.200.4  :(sysObjectId:1.3.6.1.4.1.248.11.2.1.15)的资源类型为:hirschmann",
-            "recordId": 170,
-            "time": 1736421287000
-          },
-          {
-            "id": 9541,
-            "message": "收集ARP数据开始",
-            "recordId": 170,
-            "time": 1736421287000
-          },
-          {
-            "id": 9542,
-            "message": "192.168.200.2  :获取ARP数据,共67条,耗时2076 ms",
-            "recordId": 170,
-            "time": 1736421290000
-          },
-          {
-            "id": 9543,
-            "message": "192.168.200.4  :获取ARP数据,共0条,耗时2153 ms",
-            "recordId": 170,
-            "time": 1736421290000
-          },
-          {
-            "id": 9544,
-            "message": "收集ARP数据结束",
-            "recordId": 170,
-            "time": 1736421290000
-          },
-          {
-            "id": 9545,
-            "message": "分析资源类型结束",
-            "recordId": 170,
-            "time": 1736421290000
-          },
-          {
-            "id": 9546,
-            "message": "开始对发现的资源获取资源信息",
-            "recordId": 170,
-            "time": 1736421290000
-          },
-          {
-            "id": 9547,
-            "message": "开始执行发现前置程序",
-            "recordId": 170,
-            "time": 1736421290000
-          },
-          {
-            "id": 9548,
-            "message": "192.168.200.4  :获取IP地址表,共1条,耗时92 ms",
-            "recordId": 170,
-            "time": 1736421290000
-          },
-          {
-            "id": 9549,
-            "message": "192.168.200.2  :获取IP地址表,共2条,耗时675 ms",
-            "recordId": 170,
-            "time": 1736421291000
-          },
-          {
-            "id": 9550,
-            "message": "发现子网：192.168.200.0/24",
-            "recordId": 170,
-            "time": 1736421291000
-          },
-          {
-            "id": 9551,
-            "message": "共发现1个子网",
-            "recordId": 170,
-            "time": 1736421291000
-          },
-          {
-            "id": 9552,
-            "message": "开始执行发现中置程序",
-            "recordId": 170,
-            "time": 1736421291000
-          },
-          {
-            "id": 9553,
-            "message": "192.168.200.2  :获取根桥地址:0022-6f28-d7e0",
-            "recordId": 170,
-            "time": 1736421291000
-          },
-          {
-            "id": 9554,
-            "message": "192.168.200.4  :获取根桥地址:94:ae:e3:45:a3:e0",
-            "recordId": 170,
-            "time": 1736421291000
-          },
-          {
-            "id": 9555,
-            "message": "192.168.200.4  :获取部件数据,共2条,耗时113 ms",
-            "recordId": 170,
-            "time": 1736421291000
-          },
-          {
-            "id": 9556,
-            "message": "192.168.200.4  :获取温度数据,共1条,耗时31 ms",
-            "recordId": 170,
-            "time": 1736421291000
-          },
-          {
-            "id": 9557,
-            "message": "192.168.200.2  :获取部件数据,共2条,耗时222 ms",
-            "recordId": 170,
-            "time": 1736421291000
-          },
-          {
-            "id": 9558,
-            "message": "192.168.200.2  :获取端口表,共29条,光口表,共2条,耗时297 ms",
-            "recordId": 170,
-            "time": 1736421292000
-          },
-          {
-            "id": 9559,
-            "message": "192.168.200.2  :获取汇聚端口数据,共0条,耗时22 ms",
-            "recordId": 170,
-            "time": 1736421292000
-          },
-          {
-            "id": 9560,
-            "message": "192.168.200.4  :获取端口表,共14条,光口表,共2条,耗时476 ms",
-            "recordId": 170,
-            "time": 1736421292000
-          },
-          {
-            "id": 9561,
-            "message": "192.168.200.2  :获取端口VLAN数据,耗时187 ms",
-            "recordId": 170,
-            "time": 1736421292000
-          },
-          {
-            "id": 9562,
-            "message": "192.168.200.2  :获取环网数据,共0条,耗时53 ms",
-            "recordId": 170,
-            "time": 1736421292000
-          },
-          {
-            "id": 9563,
-            "message": "192.168.200.2  :获取STP阻塞口数据,共0条,耗时31 ms",
-            "recordId": 170,
-            "time": 1736421292000
-          },
-          {
-            "id": 9564,
-            "message": "192.168.200.2  :获取LLDP数据,共计0条,耗时:73 ms",
-            "recordId": 170,
-            "time": 1736421292000
-          },
-          {
-            "id": 9565,
-            "message": "192.168.200.4  :获取ARP数据,共0条,耗时171 ms",
-            "recordId": 170,
-            "time": 1736421292000
-          },
-          {
-            "id": 9566,
-            "message": "192.168.200.2  :获取转发表数据,共计64条,耗时:60 ms",
-            "recordId": 170,
-            "time": 1736421292000
-          },
-          {
-            "id": 9567,
-            "message": "192.168.200.2  :获取数据完成,累计耗时:996 ms",
-            "recordId": 170,
-            "time": 1736421292000
-          },
-          {
-            "id": 9568,
-            "message": "192.168.200.4  :获取汇聚端口数据,共1条,耗时153 ms",
-            "recordId": 170,
-            "time": 1736421292000
-          },
-          {
-            "id": 9569,
-            "message": "192.168.200.4  :获取端口VLAN数据,耗时113 ms",
-            "recordId": 170,
-            "time": 1736421292000
-          },
-          {
-            "id": 9570,
-            "message": "192.168.200.4  :获取环网数据,共2条,耗时107 ms",
-            "recordId": 170,
-            "time": 1736421293000
-          },
-          {
-            "id": 9571,
-            "message": "192.168.200.4  :获取STP阻塞口数据,共0条,耗时41 ms",
-            "recordId": 170,
-            "time": 1736421293000
-          },
-          {
-            "id": 9572,
-            "message": "192.168.200.4  :获取LLDP数据,共计0条,耗时:82 ms",
-            "recordId": 170,
-            "time": 1736421293000
-          },
-          {
-            "id": 9573,
-            "message": "192.168.200.4  :获取转发表数据,共计136条,耗时:126 ms",
-            "recordId": 170,
-            "time": 1736421293000
-          },
-          {
-            "id": 9574,
-            "message": "192.168.200.4  :获取数据完成,累计耗时:1550 ms",
-            "recordId": 170,
-            "time": 1736421293000
-          },
-          {
-            "id": 9575,
-            "message": "发现三旺交换机：switch",
-            "recordId": 170,
-            "time": 1736421294000
-          },
-          {
-            "id": 9576,
-            "message": "发现赫思曼交换机：BRS-2",
-            "recordId": 170,
-            "time": 1736421295000
-          },
-          {
-            "id": 9577,
-            "message": "共发现1个赫思曼交换机设备",
-            "recordId": 170,
-            "time": 1736421295000
-          },
-          {
-            "id": 9578,
-            "message": "共发现1个三旺交换机设备",
-            "recordId": 170,
-            "time": 1736421296000
-          },
-          {
-            "id": 9579,
-            "message": "开始执行发现后置程序",
-            "recordId": 170,
-            "time": 1736421296000
-          },
-          {
-            "id": 9580,
-            "message": "发现额外设备：数量:0",
-            "recordId": 170,
-            "time": 1736421296000
-          },
-          {
-            "id": 9581,
-            "message": "发现物理链路：192.168.200.3[1-1 ]-BRS-2[1-1 ]",
-            "recordId": 170,
-            "time": 1736421296000
-          },
-          {
-            "id": 9582,
-            "message": "发现物理链路：BRS-2[1-2 ]-192.168.200.5[1-2 ]",
-            "recordId": 170,
-            "time": 1736421296000
-          },
-          {
-            "id": 9583,
-            "message": "发现物理链路：BRS-2[1-6 ]-192.168.200.6[1-1 ]",
-            "recordId": 170,
-            "time": 1736421297000
-          },
-          {
-            "id": 9584,
-            "message": "发现物理链路：switch[ge1/1]-BRS-2[1-11]",
-            "recordId": 170,
-            "time": 1736421297000
-          },
-          {
-            "id": 9585,
-            "message": "发现物理链路：switch[ge1/2]-BRS-2[1-12]",
-            "recordId": 170,
-            "time": 1736421297000
-          },
-          {
-            "id": 9586,
-            "message": "发现物理链路：BRS-2[1-5 ]-192.168.200.10[6-3 ]",
-            "recordId": 170,
-            "time": 1736421297000
-          },
-          {
-            "id": 9587,
-            "message": "发现6个物理链路",
-            "recordId": 170,
-            "time": 1736421297000
-          },
-          {
-            "id": 9588,
-            "message": "获取资源信息结束",
-            "recordId": 170,
-            "time": 1736421297000
-          },
-          {
-            "id": 9589,
-            "message": "网络发现完成",
-            "recordId": 170,
-            "time": 1736421297000
+      analysisResultService.getAnalysisResult(this.form.id).then(res => {
+        if(res.status == 200) {
+          this.form = res.data
+          if(this.form.state === 'SUCCESS') {
+            this.selectedTab = 'analysisResult'
+          } else {
+            this.selectedTab = 'executeLog'
           }
-        ]
-        this.$nextTick(() => {
-          this.initG6()
-        })
-      }, 1000)
+          this.$nextTick(() => {
+            this.initG6()
+          })
+        } else {
+          this.$errorTip(res.message)
+        }
+      })
     },
     goback() {
       this.$backPage({
@@ -419,10 +88,10 @@ export default {
       });
     },
     goAlarmDetail() {
-      this.$toPage({name: 'alarmDetail', params: {id: this.form.alarmId}})
+      this.$toPage({name: 'alarmDetail', params: {id: this.form.sourceId}})
     },
     formatterTime(time) {
-      if(!time) {
+      if (!time) {
         return ''
       }
       return utils.timestampToString(time, 'YYYY-MM-dd HH:mm:ss')
@@ -433,144 +102,19 @@ export default {
     handleTabClick() {
 
     },
+    getExecStatusColor(status) {
+      if (status == "WAITING") {
+        return { color: "#67C8FF" }
+      } else if (status == "RUNNING") {
+        return { color: "#FFF84F" }
+      } else if (status == "SUCCESS") {
+        return { color: "#59E443" }
+      } else if (status == "FAILED") {
+        return { color: "#E46043" }
+      }
+    },
     initG6() {
-      // mocked data
-      const mockData = {
-        id: 'g1',
-        name: '分析器名称，一个很长很长很长的分析器',
-        count: 123456,
-        label: '538.90',
-        status: 'B',
-        dataType: '1',
-        children: [
-          {
-            id: 'g12',
-            name: '进程分析',
-            count: 123456,
-            label: '338.00',
-            status: 'R',
-            dataType: '2',
-            children: [
-              {
-                id: 'g121',
-                name: '进程计数',
-                collapsed: false,
-                count: 123456,
-                label: '138.00',
-                status: 'B',
-                dataType: '3',
-                children: [
-                  {
-                    id: 'g1211',
-                    name: '50',
-                    count: 123456,
-                    label: '138.00',
-                    status: 'B',
-                    dataType: '4',
-                    children: [],
-                  },
-                ],
-              },
-              {
-                id: 'g122',
-                name: 'cpu使用率',
-                collapsed: false,
-                count: 123456,
-                label: '100.00',
-                status: 'G',
-                dataType: '3',
-                children: [
-                  {
-                    id: 'g1221',
-                    name: '5',
-                    count: 123456,
-                    label: '40.00',
-                    status: 'G',
-                    dataType: '4',
-                  }
-                ],
-              },
-            ],
-          },
-          {
-            id: 'g13',
-            name: '端口分析',
-            count: 123456,
-            label: '100.90',
-            status: 'B',
-            dataType: '2',
-            children: [
-              {
-                id: 'g131',
-                name: '端口流量',
-                count: 123456,
-                label: '33.90',
-                status: 'R',
-                dataType: '3',
-                children: [{
-                  id: 'g132',
-                  name: '5',
-                  count: 123456,
-                  label: '67.00',
-                  status: 'G',
-                  dataType: '4',
-                  children: [],
-                }],
-              },
-              {
-                id: 'g133',
-                name: '入广播包',
-                count: 123456,
-                label: '33.90',
-                status: 'R',
-                dataType: '3',
-                children: [{
-                  id: 'g134',
-                  name: '5',
-                  count: 123456,
-                  label: '67.00',
-                  status: 'G',
-                  dataType: '4',
-                  children: [],
-                }],
-              }
-            ],
-          },
-          {
-            id: 'g14',
-            name: '会话分析',
-            count: 123456,
-            label: '100.00',
-            status: 'G',
-            dataType: '2',
-            children: [{
-              id: 'g141',
-              name: '会话计数',
-              count: 123456,
-              label: '33.90',
-              status: 'R',
-              dataType: '3',
-              children: [{
-                id: 'g142',
-                name: '20',
-                count: 123456,
-                label: '67.00',
-                status: 'G',
-                dataType: '4',
-                children: [],
-              }],
-            }],
-          },
-        ],
-      };
-
-      const colors = {
-        B: '#5B8FF9',
-        R: '#F46649',
-        Y: '#EEBC20',
-        G: '#5BD8A6',
-        DI: '#A7A7A7',
-      };
+      const mockData = this.genG6Data()
 
       //  组件props
       const props = {
@@ -595,7 +139,7 @@ export default {
           default: ['zoom-canvas', 'drag-canvas'],
         },
         linkCenter: true,
-        fitView: true,
+        // fitView: true,
         animate: true,
         defaultNode: {
           type: 'flow-rect',
@@ -628,22 +172,19 @@ export default {
             shapeType: 'flow-rect',
             draw(cfg, group) {
               const {
+                id,
                 name = '',
-                label,
                 collapsed,
-                status,
-                dataType
+                nodeInfo,
               } = cfg;
-
-              const grey = '#CED4D9';
               const rectConfig = {
-                width: 202,
-                height: 60,
+                width: 200,
+                height: 50,
                 lineWidth: 1,
                 fontSize: 12,
-                fill: '#fff',
+                // fill: '#fff',
                 radius: 4,
-                stroke: grey,
+                // stroke: grey,
                 opacity: 1,
               };
 
@@ -656,47 +197,159 @@ export default {
                 textAlign: 'left',
                 textBaseline: 'middle',
               };
-
+              const rectWidth = nodeInfo.nodeLevel === 5? 280: rectConfig.width
+              const rectHeight = (nodeInfo.nodeLevel === 4 || nodeInfo.nodeLevel === 5)? 64: rectConfig.height
               const rect = group.addShape('rect', {
                 attrs: {
                   x: nodeOrigin.x,
                   y: nodeOrigin.y,
                   ...rectConfig,
+                  width: rectWidth,
+                  height: rectHeight,
+                  fill: reportLevelColor[nodeInfo.alarmLevel].bgColor,
+                  stroke: reportLevelColor[nodeInfo.alarmLevel].bdColor,
                 },
               });
 
               const rectBBox = rect.getBBox();
 
-              // label title
+              let labelTitle = name
+              if(nodeInfo.nodeLevel === 1 || nodeInfo.nodeLevel === 2 || nodeInfo.nodeLevel === 3) {
+                labelTitle = name.length > 10 ? name.substr(0, 10) + '...' : name
+              }
               group.addShape('text', {
                 attrs: {
                   ...textConfig,
                   x: 12 + nodeOrigin.x,
-                  y: 0,
-                  text: name.length > 10 ? name.substr(0, 10) + '...' : name,
+                  y: (nodeInfo.nodeLevel === 1 || nodeInfo.nodeLevel === 2 || nodeInfo.nodeLevel === 3)? 0: nodeOrigin.y + 16,
+                  text: labelTitle,
                   fontSize: 12,
-                  opacity: 0.85,
-                  fill: '#000',
+                  // opacity: 0.85,
+                  fill: '#262626',
                   cursor: 'pointer',
                 },
                 // must be assigned in G6 3.3 and later versions. it can be any string you want, but should be unique in a custom item type
                 name: 'name-shape',
               });
-              if(dataType === '4') {
+              if(nodeInfo.nodeLevel === 3) {
+                let text = '详情'
+                if(nodeInfo.type === 'COUNT') {
+                  text = nodeInfo.value
+                } else if(nodeInfo.type === 'SINGLE') {
+                  text = nodeInfo.value + nodeInfo.unit
+                } else if(nodeInfo.isDataFlow) {
+                  text = nodeInfo.value
+                }
+                let hasChildren = true
+                if(nodeInfo.isDataFlow) {
+                  hasChildren = nodeInfo.flowData && Object.keys(nodeInfo.flowData).length > 0
+                } else {
+                  hasChildren = nodeInfo.instances && nodeInfo.instances.length > 0
+                }
+                nodeInfo.isDataFlow? (nodeInfo.flowData || {}): (nodeInfo.instances || [])
+                if(nodeInfo.type === 'SINGLE' || nodeInfo.type === 'COUNT' || !hasChildren) {
+                  group.addShape('text', {
+                    attrs: {
+                      ...textConfig,
+                      x: nodeOrigin.x + rectBBox.width - 20,
+                      y: 0,
+                      text: text,
+                      textAlign: 'right',
+                      fontSize: 12,
+                      opacity: 0.85,
+                      fill: '#262626',
+                      cursor: 'default',
+                    },
+                    // must be assigned in G6 3.3 and later versions. it can be any string you want, but should be unique in a custom item type
+                    name: 'data-list-text-shape',
+                  });
+                } else {
+                  group.addShape('text', {
+                    attrs: {
+                      ...textConfig,
+                      x: nodeOrigin.x + rectBBox.width - 20,
+                      y: 0,
+                      text: text,
+                      textAlign: 'right',
+                      fontSize: 12,
+                      opacity: 0.85,
+                      fill: '#39ADFF',
+                      cursor: 'pointer',
+                    },
+                    // must be assigned in G6 3.3 and later versions. it can be any string you want, but should be unique in a custom item type
+                    name: 'data-list-shape',
+                    tableData: nodeInfo.isDataFlow? (nodeInfo.flowData || {}): (nodeInfo.instances || []),
+                    nodeInfo: nodeInfo
+                  });
+
+                }
+              }
+              if(nodeInfo.nodeLevel === 4) {
                 group.addShape('text', {
                   attrs: {
                     ...textConfig,
-                    x: nodeOrigin.x + rectBBox.width - 40,
-                    y: 0,
-                    text: '详情',
+                    x: 12 + nodeOrigin.x,
+                    y: nodeOrigin.y + rectBBox.height - 8,
+                    text: nodeInfo.params.label + '：' + nodeInfo.value + nodeInfo.params.unit,
+                    textBaseline: 'bottom',
                     fontSize: 12,
-                    opacity: 0.85,
-                    fill: '#39ADFF',
+                    // opacity: 0.85,
+                    fill: '#262626',
                     cursor: 'pointer',
                   },
                   // must be assigned in G6 3.3 and later versions. it can be any string you want, but should be unique in a custom item type
-                  name: 'name-shape',
+                  name: 'left-data-shape',
                 });
+
+              } else if(nodeInfo.nodeLevel === 5) {
+                const cols = nodeInfo.columns.filter(col => col.name !== 'ip')
+                if(cols && cols.length > 0) {
+                  let val = nodeInfo.data[cols[0].name]
+                  if(val != null && val !== '') {
+                    val += cols[0].unit
+                  }
+                  const leftText = cols[0].label + '：' + val
+                  group.addShape('text', {
+                    attrs: {
+                      ...textConfig,
+                      x: 12 + nodeOrigin.x,
+                      y: nodeOrigin.y + rectBBox.height - 8,
+                      text: leftText,
+                      textBaseline: 'bottom',
+                      fontSize: 12,
+                      // opacity: 0.85,
+                      fill: '#262626',
+                      cursor: 'pointer',
+                    },
+                    // must be assigned in G6 3.3 and later versions. it can be any string you want, but should be unique in a custom item type
+                    name: 'left-data-shape',
+                  });
+
+                  if(cols.length > 1) {
+                    let val2 = nodeInfo.data[cols[1].name]
+                    if(val2 != null && val2 !== '') {
+                      val2 += cols[1].unit
+                    }
+                    const rightText = cols[1].label + '：' + val2
+                    group.addShape('text', {
+                      attrs: {
+                        ...textConfig,
+                        x: nodeOrigin.x + rectBBox.width - 20,
+                        y: nodeOrigin.y + rectBBox.height - 8,
+                        text: rightText,
+                        textAlign: 'right',
+                        textBaseline: 'bottom',
+                        fontSize: 12,
+                        // opacity: 0.85,
+                        fill: '#262626',
+                        cursor: 'pointer',
+                      },
+                      // must be assigned in G6 3.3 and later versions. it can be any string you want, but should be unique in a custom item type
+                      name: 'right-data-shape',
+                    });
+                  }
+
+                }
               }
 
               // collapse rect
@@ -713,14 +366,14 @@ export default {
                   },
                   // must be assigned in G6 3.3 and later versions. it can be any string you want, but should be unique in a custom item type
                   name: 'collapse-back',
-                  modelId: cfg.id,
+                  modelId: id,
                 });
 
                 // collpase text
                 group.addShape('text', {
                   attrs: {
                     x: rectConfig.width / 2,
-                    y: -1,
+                    y: 1,
                     textAlign: 'center',
                     textBaseline: 'middle',
                     text: collapsed ? '+' : '-',
@@ -730,7 +383,7 @@ export default {
                   },
                   // must be assigned in G6 3.3 and later versions. it can be any string you want, but should be unique in a custom item type
                   name: 'collapse-text',
-                  modelId: cfg.id,
+                  modelId: id,
                 });
               }
               this.drawLinkPoints(cfg, group);
@@ -836,7 +489,7 @@ export default {
             return outDiv;
           },
           shouldBegin: (e) => {
-            if (e.target.get('name') === 'name-shape' || e.target.get('name') === 'mask-label-shape') return true;
+            if (e.target.get('name') === 'name-shape') return true;
             return false;
           },
         });
@@ -867,9 +520,125 @@ export default {
         graph.on('collapse-back:click', (e) => {
           handleCollapse(e);
         });
+        graph.on('data-list-shape:click', (e) => {
+          const tableData = e.target.get('tableData')
+          const nodeInfo = e.target.get('nodeInfo')
+          if(nodeInfo.isDataFlow) {
+            this.$refs.arpTable.showTable(tableData, nodeInfo);
+          } else if(nodeInfo.flow) { // 左右两表格弹框
+            this.$refs.linkageDialog.showTable(tableData, nodeInfo);
+          } else {
+            this.$refs.indicatorTable.showTable(tableData, nodeInfo);
+          }
+        });
       };
 
       initGraph(data);
+    },
+    genG6Data() {
+      const treeData = {
+        id: '1#1',
+        name: this.form.faPkgLabel,
+        nodeInfo: {
+          nodeLevel: 1,
+          alarmLevel: this.form.level,
+        },
+        children: []
+      }
+      const children = this.recursiveData(this.form.items, 2)
+      treeData.children = children
+      return treeData
+    },
+    recursiveData(datas, nodeLevel, params) {
+      const res = []
+      if(datas && datas.length > 0) {
+        for(let i = 0; i < datas.length; i++) {
+          const item = datas[i]
+          if(nodeLevel === 2) {
+            const nodeData = {
+              id: nodeLevel + '#' + item.indicator,
+              name: item.alias || item.label,
+              nodeInfo: {
+                nodeLevel: nodeLevel,
+                alarmLevel: item.level,
+              },
+              children: []
+            }
+            res.push(nodeData)
+            if(item.items && item.items.length > 0) {
+              nodeData.children = this.recursiveData(item.items, nodeLevel + 1, item)
+            }
+          } else if(nodeLevel === 3) {
+            let collapsed = true
+            if(item.instances && item.instances.length > 0 && item.type === 'MULTI' && item.level !== 'NONE') {
+              collapsed = false
+            }
+            const nodeData = {
+              id: nodeLevel + '#' + params.indicator + '_' + item.item,
+              name: item.label,
+              collapsed: collapsed,
+              nodeInfo: {
+                nodeLevel: nodeLevel,
+                alarmLevel: item.level,
+                value: item.value,
+                unit: item.unit,
+                type: item.type,
+                instances: item.instances,
+                item: item.item,
+                label: item.label,
+                flowData: item.flowData,
+                isDataFlow: params.type === 'DATA_FLOW',
+                flow: item.flow
+              },
+              children: []
+            }
+            res.push(nodeData)
+            if(item.instances && item.instances.length > 0 && item.type === 'MULTI') {
+              nodeData.children = this.recursiveData(item.instances, nodeLevel + 1, {...item, indicator: params.indicator})
+            }
+          } else if(nodeLevel === 4) {
+            if(item.level === params.level) { // 取等于上级最高等级的数据渲染
+              const nodeData = {
+                id: nodeLevel + '#' + params.indicator + '_' + params.item + '_' + item.seq,
+                name: item.index,
+                collapsed: false,
+                nodeInfo: {
+                  nodeLevel: nodeLevel,
+                  alarmLevel: item.level,
+                  value: item.value,
+                  // instance: item.instance,
+                  params: params
+                },
+                children: []
+              }
+              res.push(nodeData)
+              if(item.flowData && Object.keys(item.flowData).length > 0) {
+                nodeData.children = this.recursiveData(item.flowData.data, nodeLevel + 1, {...item, parentId: nodeData.id})
+              }
+
+            }
+          } else if(nodeLevel === 5) {
+            const nodeData = {
+              id: params.parentId + '#' + i,
+              name: item.ip,
+              collapsed: false,
+              nodeInfo: {
+                nodeLevel: nodeLevel,
+                alarmLevel: params.level,
+                columns: params.flowData.columns,
+                data: item,
+                params: params
+              },
+              children: []
+            }
+            res.push(nodeData)
+          }
+        }
+      }
+      return res;
+    },
+    get5LevelChildren() {
+
     }
   },
 };

@@ -91,10 +91,6 @@ export default {
         label: '低级',
         value: 'LOW',
         color: '#39ADFF '
-      }, {
-        label: '正常',
-        value: 'NONE',
-        color: '#34982A '
       }],
       indicatorOptions: [],
       formItemsObj: {},

@@ -91,10 +91,6 @@ export default {
         label: '低级',
         value: 'LOW',
         color: '#39ADFF '
-      }, {
-        label: '正常',
-        value: 'NONE',
-        color: '#34982A '
       }],
       indicatorOptions: [],
       formItemsObj: {},
@@ -360,70 +356,72 @@ export default {
     save() {
       this.$refs.form.validate(valid => {
         if(valid) {
-          for(let i = 0; i < this.form.items.length; i++) {
-            const analysisItemConfig = this.form.items[i]
-            if(!analysisItemConfig.enable) {
-              continue
-            }
-            if(!this.formItemsObj[analysisItemConfig.item].levels || this.formItemsObj[analysisItemConfig.item].levels.length === 0) {
-              this.$message({
-                message: '请勾选告警等级[' + analysisItemConfig.label + ']',
-                type: 'warning'
-              });
-              return
-            }
-            for(let k = 0; k < analysisItemConfig.levels.length; k++) {
-              const currLevel = analysisItemConfig.levels[k]
-              if(!currLevel.enable) {
+          if(this.form.type === 'INDICATOR') {
+            for(let i = 0; i < this.form.items.length; i++) {
+              const analysisItemConfig = this.form.items[i]
+              if(!analysisItemConfig.enable) {
                 continue
               }
-              const p = currLevel.params
-              if(p == null || p === '') {
+              if(!this.formItemsObj[analysisItemConfig.item].levels || this.formItemsObj[analysisItemConfig.item].levels.length === 0) {
                 this.$message({
-                  message: '请输入阈值[' + analysisItemConfig.label + ']',
+                  message: '请勾选告警等级[' + analysisItemConfig.label + ']',
                   type: 'warning'
                 });
                 return
               }
-            }
-            if(analysisItemConfig.dataType !== 'enum') {
-              const desc = analysisItemConfig.desc
-              const params = analysisItemConfig.levels.filter(level => level.enable).map(p => p.params)
-              if(params.length > 1) {
-                let wrongCheck = false
-                if(desc) {
-                  wrongCheck = params.some((val, index) => {
-                    let flag = false
-                    if(index > 0) {
-                      flag = (val <= params[index - 1])
-                    } else if(index < params.length - 1) {
-                      flag = (val >= params[index + 1])
-                    }
-                    return flag
-                  })
-                } else {
-                  wrongCheck = params.some((val, index) => {
-                    let flag = true
-                    if(index > 0) {
-                      flag = (val >= params[index - 1])
-                    } else if(index < params.length - 1) {
-                      flag = (val <= params[index + 1])
-                    }
-                    return flag
-                  })
+              for(let k = 0; k < analysisItemConfig.levels.length; k++) {
+                const currLevel = analysisItemConfig.levels[k]
+                if(!currLevel.enable) {
+                  continue
                 }
-                if(wrongCheck) {
+                const p = currLevel.params
+                if(p == null || p === '') {
                   this.$message({
-                    message: '阈值和级别的顺序不一致[' + analysisItemConfig.label + ']',
+                    message: '请输入阈值[' + analysisItemConfig.label + ']',
                     type: 'warning'
                   });
                   return
                 }
               }
+              if(analysisItemConfig.dataType !== 'enum') {
+                const desc = analysisItemConfig.desc
+                const params = analysisItemConfig.levels.filter(level => level.enable).map(p => p.params)
+                if(params.length > 1) {
+                  let wrongCheck = false
+                  if(desc) {
+                    wrongCheck = params.some((val, index) => {
+                      let flag = false
+                      if(index > 0) {
+                        flag = (val <= params[index - 1])
+                      } else if(index < params.length - 1) {
+                        flag = (val >= params[index + 1])
+                      }
+                      return flag
+                    })
+                  } else {
+                    wrongCheck = params.some((val, index) => {
+                      let flag = true
+                      if(index > 0) {
+                        flag = (val >= params[index - 1])
+                      } else if(index < params.length - 1) {
+                        flag = (val <= params[index + 1])
+                      }
+                      return flag
+                    })
+                  }
+                  if(wrongCheck) {
+                    this.$message({
+                      message: '阈值和级别的顺序不一致[' + analysisItemConfig.label + ']',
+                      type: 'warning'
+                    });
+                    return
+                  }
+                }
+              }
             }
-          }
-          if(this.indicatorFiltersExpression) {
-            this.form.multiIndicatorFilters = this.indicatorFiltersExpression.filters
+            if(this.indicatorFiltersExpression) {
+              this.form.multiIndicatorFilters = this.indicatorFiltersExpression.filters
+            }
           }
           analysisItemService.editAnalysisItem(this.form.id, this.form).then(res => {
             if (res.status === 200) {
