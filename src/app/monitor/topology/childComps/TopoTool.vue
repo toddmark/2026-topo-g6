@@ -1514,6 +1514,7 @@ export default {
         if (res.status == 200) {
           let ips = [];
           let mac = "";
+          let resourceId = null
           this.locationData = res.data;
           const isTerminal = this.locationData.terminal;
           if (isTerminal) {
@@ -1522,6 +1523,7 @@ export default {
                 this.locationData.terminalLocationModel.topologyList;
               ips = this.locationData.terminalLocationModel.ips;
               mac = this.locationData.terminalLocationModel.mac;
+              resourceId = this.locationData.terminalLocationModel.resourceId
             } else {
               this.topoListLocationPage = [];
             }
@@ -1531,16 +1533,22 @@ export default {
                 this.locationData.topologyLocationModel.topologyList;
               ips = this.locationData.topologyLocationModel.ips;
               mac = this.locationData.topologyLocationModel.mac;
+              resourceId = this.locationData.topologyLocationModel.resourceId
             } else {
               this.topoListLocationPage = [];
             }
           }
-          if ((ips && ips.length > 0) || (mac != null && mac !== "")) {
+          if ((ips && ips.length > 0) || (mac != null && mac !== "") || (resourceId != null && resourceId !== '')) {
             let item = this.graph.find("node", (node) => {
               return type === "ip"
                 ? ips.includes(node.get("model").ip)
                 : mac === node.get("model").mac;
             });
+            if(!item) {
+              item = this.graph.find("node", (node) => {
+                return node.get("model").resourceId === resourceId;
+              });
+            }
             if (item) {
               this.handleSelect({
                 value: this.specialId(
