@@ -9,13 +9,7 @@
     class="link-refresh-dialog"
   >
     <div class="dialog-wrapper link-refresh-content" v-loading="loading">
-      <LinkRefreshTableVue
-        v-if="!isTopoMode()"
-        :list="linkTable"
-        :resourceIds="resourceIds"
-        @getTopo="getTopo"
-      />
-      <div v-if="isTopoMode()" class="linkRefresh-right-drawer">
+      <div :class="isTopoMode() ? 'linkRefresh-right-drawer' : ''">
         <div class="drawer-container">
           <LinkRefreshTableVue
             v-if="linkTableGet"
@@ -23,6 +17,7 @@
             :list="linkTable"
             :resourceIds="resourceIds"
             @getTopo="getTopo"
+            :mode="mode"
           />
         </div>
       </div>
@@ -229,7 +224,7 @@ export default {
       this.linkTableGet = true;
       this.$nextTick(() => {
         this.$refs.linkTable.$refs.linkTable.$refs.table.toggleAllSelection();
-      })
+      });
     },
   },
 };

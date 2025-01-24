@@ -944,7 +944,7 @@ export default {
         white-space: nowrap;
         text-overflow: ellipsis;
         &.is-thales {
-          width: calc(100% - 190px);
+          width: calc(100% - 226px);
         }
       }
     }

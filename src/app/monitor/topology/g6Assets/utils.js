@@ -939,10 +939,6 @@ const formatEdgeColor = (edgeModel, options) => {
     result.stroke = AlarmLevel[maxLevel]?.color;
   }
 
-  // 一端离线
-  if (deviceOff) {
-    result.stroke = "#ec3f3f";
-  }
 
   // 离线状态
   if (stpStatus && stpStatus !== "0") {
@@ -954,6 +950,11 @@ const formatEdgeColor = (edgeModel, options) => {
     result.lineDash = 1;
   } else {
     // result.stroke = "#5dbc50"; // green
+  }
+
+  // 一端离线
+  if (deviceOff) {
+    result.stroke = "#ec3f3f";
   }
 
   return result;

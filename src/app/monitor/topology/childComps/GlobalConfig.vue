@@ -446,9 +446,11 @@ export default {
 
         configNew.fontSize = lineFontSize;
         configNew.linkLabelType = linkLabelType;
-        if (lineShape === "topo-quadratic") {
+
+        if (lineShape === "topo-quadratic" && config.disableLineShape === undefined) {
           configNew.curveOffset = 60;
         }
+
         modelNew.config = {
           ...model.config,
           ...configNew,

@@ -697,7 +697,7 @@ export default {
                 })
               }
 
-              const linkRefresh = ['host', 'terminal', 'ipDevice', 'macDevice', 'unknownSwitch'];
+              const linkRefresh = ['network', 'host', 'terminal', 'ipDevice', 'macDevice', 'unknownSwitch'];
               if (linkRefresh.includes(this.current.name) || this.__isMeta(this.current.name, 'host') || this.__isMeta(this.current.name, 'terminal')) {
                 actions.splice(1, 0, {
                   name: "linkRefresh",

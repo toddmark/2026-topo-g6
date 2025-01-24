@@ -1,6 +1,8 @@
 <template>
   <div class="container">
-    <hite-button class="batch-link-btn" @click="batchCreateLink"
+    <hite-button
+      :class="mode ==='topo' ? 'batch-link-btn': 'btn-group'"
+      @click="batchCreateLink"
       >批量生成链路</hite-button
     >
     <hite-static-table
@@ -21,6 +23,7 @@ export default {
   props: {
     list: Array,
     resourceIds: Array,
+    mode: String,
   },
 
   data() {
@@ -166,5 +169,8 @@ export default {
   right: 10px;
   z-index: 99;
   top: -30px;
+}
+
+.btn-group {
 }
 </style>

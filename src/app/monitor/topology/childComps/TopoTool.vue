@@ -649,11 +649,17 @@
                     <img src="/static/images/topo/help/offline.svg" alt="" />
                     <span>资源离线状态</span>
                   </div>
-                  <div class="item">
+                  <div
+                    v-if="$$hiteConfig.topo.config.node.createStorm"
+                    class="item"
+                  >
                     <img src="/static/images/topo/help/hasDeleted.svg" alt="" />
                     <span>资源已被删除</span>
                   </div>
-                  <div class="item">
+                  <div
+                    v-if="$$hiteConfig.topo.config.node.createStorm"
+                    class="item"
+                  >
                     <img
                       src="/static/images/topo/help/performance.svg"
                       alt=""
@@ -707,7 +713,10 @@
                 </div>
               </div>
 
-              <div class="card-panel top-box">
+              <div
+                v-if="$$hiteConfig.topo.config.node.createStorm"
+                class="card-panel top-box"
+              >
                 <div class="col-one">
                   <div class="item">
                     <div class="title">红色包裹内为网络风暴波及的设备</div>
@@ -1978,11 +1987,11 @@ export default {
         z-index: 1;
       }
     }
-    // .hint {
-    //   border-top-left-radius: 4px;
-    //   border-bottom-left-radius: 4px;
-    //   background-color: #44b2ff;
-    // }
+    .hint {
+      border-top-left-radius: 50%;
+      border-bottom-left-radius: 50%;
+      // background-color: #44b2ff;
+    }
     // .general {
     //   background-color: #f2eb40;
     // }
