@@ -103,7 +103,7 @@
                     <hite-form-item label="动作">
                       <div v-if="!ifDetailMode()" class="btns">
                         <el-button type="text" @click="addAction"
-                          >增加</el-button
+                          >新增</el-button
                         >
                         <el-button @click="batchDeleteAction" type="text"
                           >删除</el-button
