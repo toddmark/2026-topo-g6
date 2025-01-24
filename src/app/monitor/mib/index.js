@@ -599,6 +599,8 @@ export default {
                 // this.$message.error(res.message);
                 this.$errorTip(res.message)
               }
+            }).catch(err => {
+              this.$error("导入失败", err);
             }).finally(() => {
               this.importMibLoading = false
             })
