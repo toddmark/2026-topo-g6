@@ -126,9 +126,8 @@ export default {
           modes: { default: ['zoom-canvas', 'drag-canvas'] },
         },
       };
-
-      // const topoContainer = this.$refs.topoContainer;
-      const topoContainer = document.getElementById("app");
+      
+      const topoContainer = document.body;
       const width = topoContainer.clientWidth || 1200;
       const height = topoContainer.clientHeight || 500;
 
@@ -656,7 +655,7 @@ export default {
       return res;
     },
     chartFullscreen() {
-      this.$refs.g6Container.requestFullscreen();
+      this.$refs.g6ContainerWrapper.requestFullscreen();
     }
   },
 };

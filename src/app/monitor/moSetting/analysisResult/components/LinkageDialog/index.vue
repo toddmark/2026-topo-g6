@@ -7,6 +7,7 @@
       top="10vh"
       width="1200px"
       @close="close"
+      :append-to-body="false"
     >
       <div class="content-wrapper" v-if="list.length > 0" height="100%">
         <div class="left-container" style="width: 500px">

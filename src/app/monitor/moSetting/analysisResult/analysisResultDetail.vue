@@ -62,7 +62,12 @@
                 </span>
                 <el-tabs v-model="selectedTab" @tab-click="handleTabClick" type="card" class="analysis-result-tabs">
                   <el-tab-pane label="分析结果" name="analysisResult" v-show="form.state === 'SUCCESS'">
-                    <div ref="g6Container" key="3" class="mount-node"></div>
+                    <div class="mount-node-wrapper" ref="g6ContainerWrapper">
+                      <div ref="g6Container" key="3" class="mount-node"></div>
+                      <indicatorTable ref="indicatorTable"/>
+                      <arpTable ref="arpTable"/>
+                      <LinkageDialog ref="linkageDialog"/>
+                    </div>
                   </el-tab-pane>
                   <el-tab-pane label="分析日志" name="executeLog" lazy>
                     <div class="execute-log"
@@ -89,9 +94,6 @@
         </hite-form>
       </section>
     </section>
-    <indicatorTable ref="indicatorTable"/>
-    <arpTable ref="arpTable"/>
-    <LinkageDialog ref="linkageDialog"/>
   </div>
 </template>
 
@@ -155,16 +157,19 @@
       cursor: pointer;
       z-index: 9999;
     }
-    .mount-node {
-      position: relative;
+    .mount-node-wrapper {
+      width: 100%;
       &:fullscreen {
         background-color: #ffff;
       }
-      padding: 8px;
-      height: 100%;
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
+      .mount-node {
+        position: relative;
+        padding: 8px;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
     }
   }
 </style>

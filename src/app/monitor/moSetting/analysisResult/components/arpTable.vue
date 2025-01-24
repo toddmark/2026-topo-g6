@@ -4,6 +4,7 @@
     :visible.sync="visible"
     width="800px"
     @close="visible = false"
+    :appendToBody="false"
   >
     <div class="dialog-wrapper">
       <div class="dialog-table">
