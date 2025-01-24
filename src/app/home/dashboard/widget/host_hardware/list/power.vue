@@ -115,15 +115,14 @@ export default {
       }
     },
     getStatusColor(status) {
-      if(status == 1) {
-        return 'normal'
-      } else if(status == 0) {
-        return 'exception'
-      } else if(status == 3) {
-        return 'uninstalled'
-      } else {
+      if(status == 0) {
         return 'unknown'
+      } else if(status == 1) {
+        return 'normal'
+      } else if(status == 2 || status == 3 ||status == 5) {
+        return 'exception'
       }
+      return ''
     }
   },
 };

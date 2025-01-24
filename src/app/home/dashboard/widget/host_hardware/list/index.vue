@@ -9,9 +9,7 @@
   </div>
 </template>
 <script>
-import cpu from "./cpu.vue"
 import disk from "./disk.vue"
-import memory from "./memory.vue"
 import fan from "./fan.vue"
 import power from "./power.vue"
 import temperature from "./temperature.vue"
@@ -19,9 +17,7 @@ import temperature from "./temperature.vue"
 export default {
   name: "formChart",
   components: {
-    cpu,
     disk,
-    memory,
     fan,
     power,
     temperature,
