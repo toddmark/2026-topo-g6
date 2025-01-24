@@ -18,7 +18,7 @@
 			<el-radio v-model='radioValue' :label="3">
 				从
 				<el-input-number v-model='average01' :min="0" :max="60" /> 秒开始，每
-				<el-input-number v-model='average02' :min="0" :max="60" /> 秒执行一次
+				<el-input-number v-model='average02' :min="0" :max="60 - average01" /> 秒执行一次
 			</el-radio>
 		</el-form-item>
 
@@ -86,7 +86,7 @@ export default {
 			}
 		},
 		othChange() {
-			//反解析 
+			//反解析
 			let ins = this.cron.second
 			('反解析 second', ins);
 			if (ins === '*') {

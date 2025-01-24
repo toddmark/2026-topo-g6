@@ -16,6 +16,8 @@ import { setAudioDetectFlag, getAudioDetectFlag } from "@/utils/checkAutoplaySup
 import { getObject, getArray, toLoginPage } from "@/utils/index";
 import { levelOrderTraversal } from "@/utils/tree";
 import { queryDeskChannel } from "./utils/request";
+import { ignoreMenu } from "./constant";
+
 
 const homePageMenu = {
   name: 'pandect',
@@ -70,7 +72,7 @@ export default {
       systemName: state => state.app.systemName,
       systemLogo(state) {
         const systemLogo = state.app.systemLogo
-        if(systemLogo) {
+        if (systemLogo) {
           this.measureSystemLogoWidth(systemLogo)
         }
         return systemLogo
@@ -290,8 +292,14 @@ export default {
     // 默认选中二级菜单
     getSecendMenus(item) {
       if (!item.children[0].children || item.children[0].children.length === 0) {
+        let index = 0;
+        let goWhere = item.children[index].name;
+
+        while (ignoreMenu.includes(item.children[index].name)) {
+          goWhere = item.children[index].name;
+        };
         return this.$toPage({
-          name: item.children[0].name
+          name: goWhere
         });
       } else {
         return this.getSecendMenus(item.children[0])
@@ -318,7 +326,7 @@ export default {
       const loginMode = this.$$hiteConfig.global.config.loginMode
       const loginUrl = this.$$hiteConfig.global.config.loginUrl
       const loginSwitch = sessionStorage.getItem('loginSwitch')
-      if(loginMode === 'outer' && (!loginSwitch || loginSwitch != 'inner')) {
+      if (loginMode === 'outer' && (!loginSwitch || loginSwitch != 'inner')) {
         // login入口
         window.location.replace(loginUrl)
       } else {
@@ -332,7 +340,7 @@ export default {
       const loginMode = this.$$hiteConfig.global.config.loginMode
       const loginUrl = this.$$hiteConfig.global.config.loginUrl
       const loginSwitch = sessionStorage.getItem('loginSwitch')
-      if(loginMode === 'outer' && (!loginSwitch || loginSwitch != 'inner')) {
+      if (loginMode === 'outer' && (!loginSwitch || loginSwitch != 'inner')) {
         // login入口
         window.location.replace(loginUrl)
       } else {
@@ -565,13 +573,13 @@ export default {
     },
     addScrollListener() {
       const container = this.$refs.headerMenu;
-      if(container) {
+      if (container) {
         container.addEventListener("wheel", this.scrollHandler);
       }
     },
     removeScrollListener() {
       const container = this.$refs.headerMenu;
-      if(container) {
+      if (container) {
         container.removeEventListener("wheel", this.scrollHandler);
       }
     }

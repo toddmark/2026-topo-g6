@@ -150,6 +150,7 @@ export default {
               label: "删除",
               icon: "delete",
               permission: "sso:timeTaskRecord:del",
+              disabled: this.onlyLast,
               act: this.deleteItem,
             },
           ],

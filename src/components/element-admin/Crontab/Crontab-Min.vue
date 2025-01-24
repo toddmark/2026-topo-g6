@@ -18,7 +18,7 @@
 			<el-radio v-model='radioValue' :label="3">
 				从
 				<el-input-number v-model='average01' :min="0" :max="60" /> 分钟开始，每
-				<el-input-number v-model='average02' :min="0" :max="60" /> 分钟执行一次
+				<el-input-number v-model='average02' :min="0" :max="60 - average01" /> 分钟执行一次
 			</el-radio>
 		</el-form-item>
 
