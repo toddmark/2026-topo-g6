@@ -1510,6 +1510,32 @@ export default {
     },
     startLocationNode() {
       const type = this.searchLabelIsIp ? "ip" : "mac";
+      const term_node = this.graph.findById('term_node_id');
+      this.graph.removeItem(term_node);
+      const term_edge = this.graph.findById('term_edge_id');
+      this.graph.removeItem(term_edge);
+
+      const nodes = this.graph.getNodes();
+      if (nodes.length > 0) {
+        nodes.forEach((item) => {
+          item.setState("selected", false);
+        });
+      }
+
+      const edges = this.graph.getEdges();
+      if (edges.length > 0) {
+        edges.forEach((item) => {
+          item.setState("selected", false);
+        });
+      }
+
+      const combos = this.graph.getCombos();
+      if (combos.length > 0) {
+        combos.forEach((item) => {
+          item.setState("selected", false);
+        });
+      }
+
       getByIpOrMac(type, this.searchLabel).then((res) => {
         if (res.status == 200) {
           let ips = [];
@@ -1519,6 +1545,10 @@ export default {
           const isTerminal = this.locationData.terminal;
           if (isTerminal) {
             if (this.locationData.terminalLocationModel) {
+              if(this.locationData.terminalLocationModel.topologyList && this.locationData.terminalLocationModel.topologyList.findIndex(item => item.id === this.currentTopoId) >= 0) {
+                this.locationNodeByInitSearchLabel()
+                return
+              }
               this.topoListLocationPage =
                 this.locationData.terminalLocationModel.topologyList;
               ips = this.locationData.terminalLocationModel.ips;
@@ -1529,6 +1559,10 @@ export default {
             }
           } else {
             if (this.locationData.topologyLocationModel) {
+              if(this.locationData.topologyLocationModel.topologyList && this.locationData.topologyLocationModel.topologyList.findIndex(item => item.id === this.currentTopoId) >= 0) {
+                this.locationNodeByInitSearchLabel()
+                return
+              }
               this.topoListLocationPage =
                 this.locationData.topologyLocationModel.topologyList;
               ips = this.locationData.topologyLocationModel.ips;
@@ -1614,7 +1648,7 @@ export default {
           linkIndex >= 0 ? linkResourceIds[linkIndex] : null;
         this.addTerminateNode(linkNode, linkPort, linkResourceId);
         this.addTerminateEdge(linkNode, linkPort, linkResourceId);
-      } else if (!this.locationData.terminal) {
+      } else if (this.locationData && !this.locationData.terminal && this.locationData.topologyLocationModel) {
         const resourceId = this.locationData.topologyLocationModel.resourceId;
         const currentNode = this.graph.getNodes().filter((item) => {
           return item.getModel().resourceId === resourceId;
