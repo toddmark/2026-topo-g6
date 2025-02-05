@@ -1510,6 +1510,32 @@ export default {
     },
     startLocationNode() {
       const type = this.searchLabelIsIp ? "ip" : "mac";
+      const term_node = this.graph.findById('term_node_id');
+      this.graph.removeItem(term_node);
+      const term_edge = this.graph.findById('term_edge_id');
+      this.graph.removeItem(term_edge);
+
+      const nodes = this.graph.getNodes();
+      if (nodes.length > 0) {
+        nodes.forEach((item) => {
+          item.setState("selected", false);
+        });
+      }
+
+      const edges = this.graph.getEdges();
+      if (edges.length > 0) {
+        edges.forEach((item) => {
+          item.setState("selected", false);
+        });
+      }
+
+      const combos = this.graph.getCombos();
+      if (combos.length > 0) {
+        combos.forEach((item) => {
+          item.setState("selected", false);
+        });
+      }
+
       getByIpOrMac(type, this.searchLabel).then((res) => {
         if (res.status == 200) {
           let ips = [];
