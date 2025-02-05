@@ -1,6 +1,7 @@
 import G6 from "@antv/g6";
 import registryTopoNode from "../../g6Assets/topoNode";
 import registryTopoNodeCard from "../../g6Assets/topoNodeCard";
+import registryTopoNodeTerminal from "../../g6Assets/topoNodeTerminal";
 import registryTopoCombo from "../../g6Assets/topoCombo";
 import registryTopoEdge from "../../g6Assets/topoEdge";
 import tooltip from "../../g6Assets/tooltip";
@@ -35,6 +36,10 @@ export default {
         alarmLevel: this.config.alarmLevel,
         ALARMLEVEL: this.__getTopoAlarmLevel(),
         theme: this.$$theme,
+        ref: this,
+      });
+      registryTopoNodeTerminal({
+        labelColor: this.config.labelColor,
         ref: this,
       });
       registryTopoCombo({
@@ -376,6 +381,12 @@ export default {
               stroke: "#00B5FF",
             },
             "card-node-rect-key-shape": {
+              fill: "rgba(0,179,254,0.6)",
+              lineWidth: 2,
+              radius: 3,
+              stroke: "#00B5FF",
+            },
+            "node-terminal-rect-shape": {
               fill: "rgba(0,179,254,0.6)",
               lineWidth: 2,
               radius: 3,

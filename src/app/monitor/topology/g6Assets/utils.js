@@ -7,6 +7,9 @@ const nodesToServer = (g6NodesData) => {
   g6NodesData.forEach((item) => {
     const notTrueNodeIds = ["floatImgNode"];
     const { x, y, width, height, img, label, type, id } = item.getModel();
+    if(type === 'topo-node-terminal') {
+      return
+    }
 
     // 过滤悬浮背景节点
     if (notTrueNodeIds.includes(id)) {
@@ -138,14 +141,17 @@ const edgesToServer = (g6EdgesData, clearId = true) => {
   const result = [];
   g6EdgesData.forEach(item => {
     const { id, source, target, type, style, config } = item.getModel();
-    let tempLine = {
-      ...item.getModel(),
+    if(type === 'topo-edge-terminal') {
+      return
     }
-
+    
     if (!source || !target) {
       return;
     }
-
+    
+    let tempLine = {
+      ...item.getModel(),
+    }
     // source
     if (!isNaN(parseInt(source))) {
       tempLine.fromId = Number(source);
@@ -298,7 +304,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
       },
     }
 
-    if (config?.disableLineDash) {
+    if (config && config.disableLineDash) {
       edge.style.lineDash = edge.style.lineDash[0];
     }
 
@@ -669,6 +675,7 @@ const executeAnimation = (node, graph, focus = true) => {
   // graph.stopAnimate();
   let targetImg = node.get('group').findAll(() => true);
   const { type } = node.getModel();
+
   // normal style
 
   if (focus) {
@@ -737,9 +744,7 @@ const executeAnimation = (node, graph, focus = true) => {
         );
       }
     })
-  }
-
-  if (type === 'topo-node-card') {
+  } else if (type === 'topo-node-card') {
     const hideItems = []
     targetImg.forEach(item => {
       const { width, height, r, x, y, fontSize } = item.attrs;
@@ -804,6 +809,51 @@ const executeAnimation = (node, graph, focus = true) => {
               y: parseInt(y - diff / 2),
               width: parseInt(width + diff),
               height: parseInt(height + diff / sizeRatio),
+            };
+          },
+          {
+            duration: 2000,
+            easing: 'easeCubic',
+            callback: () => {
+              hideItems.forEach(item => {
+                item.show();
+              })
+            }
+          },
+        );
+      }
+    })
+  } else if (type === 'topo-node-terminal') {
+    const hideItems = []
+    targetImg.forEach(item => {
+      const { width, height, r, x, y, fontSize } = item.attrs;
+      const name = item.get('name');
+
+      if (name.includes("node-terminal-text-shape")) {
+        item.animate(
+          (ratio) => {
+            const diff = ratio <= 0.5 ? ratio * 100 : (1 - ratio) * 100;
+            return {
+              x: x - diff / 10,
+              y: y + diff / 2,
+              fontSize: fontSize + diff / 8,
+            };
+          },
+          {
+            duration: 2000,
+            easing: 'easeCubic',
+          },
+        );
+      } else {
+        const sizeRatio = width / height;
+        item.animate(
+          (ratio) => {
+            const diff = ratio <= 0.5 ? ratio * 100 : (1 - ratio) * 100;
+            return {
+              x: x - diff / 2,
+              y: y - diff / 2,
+              width: width + diff,
+              height: height + diff / sizeRatio,
             };
           },
           {

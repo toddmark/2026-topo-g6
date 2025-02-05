@@ -7,6 +7,7 @@ export const getCategoryTree = () => {
   return monitorRequest({
     url: '/api/v1/monitor/topology/category/tree',
     method: 'GET',
+    timeout: 0,
   })
 }
 
@@ -252,5 +253,18 @@ export const queryTopologyByName = (name) => {
   return monitorRequest({
     url: 'api/v1/monitor/topology/queryByName/' + name,
     method: 'get',
+  })
+}
+
+// 通过ip或者mac，查询ip列表或者mac，以及有此ip或者mac的拓扑图列表
+export const getByIpOrMac = (type, value) => {
+  return monitorRequest({
+    url: 'api/v1/monitor/topology/getByIpOrMac',
+    method: 'get',
+    params: {
+      type,
+      value
+    }
+
   })
 }

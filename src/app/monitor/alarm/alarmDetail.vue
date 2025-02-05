@@ -16,6 +16,7 @@
         <hite-button key="snapshot" type="primary" @click="showSnapshotData" v-if="form.alarmType == 'perf' && snapshotData">快照数据</hite-button>
         <hite-button key="playVideo" type="primary" @click="openVideoPlayDialog" v-if="form.alarmType == 'perf' && form.videoCode">播放画面</hite-button>
         <hite-button key="trapRule" type="primary" @click="openTrapRuleDialog" v-if="form.alarmType == 'trap'">{{ trapRuleForm.flag == '1' && !noTrapRule? '编辑': '新增'}}Trap告警规则</hite-button>
+        <hite-button @click="goFaReport(form.faReportId)" v-if="form.faReportId">故障分析</hite-button>
       </div>
       <detail-ip v-if="form.alarmType == 'ip'" ref="detail"/>
       <detail-perf v-if="form.alarmType == 'perf'" ref="detail" @refreshAlarmStatus="refreshAlarmStatus"/>

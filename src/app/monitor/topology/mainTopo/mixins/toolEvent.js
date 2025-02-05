@@ -65,7 +65,7 @@ export default {
               this.graph.changeData(saveData);
               fullCall();
             }).catch(res => {
-              this.changeCurrentTopo(this.currentTopoId);
+              this.changeCurrentTopo({id: this.currentTopoId});
               this.graph.changeData(this.lastSaveData);
               fullCall();
             })
@@ -374,7 +374,6 @@ export default {
             this.updateCurrentHull()
           }, 1000)
 
-
           break;
 
         case "alignType":
@@ -520,9 +519,41 @@ export default {
           if (this.lastSearchItem) {
             this.lastSearchItem.setState("selected", false);
           }
+          // 先判断是否能完整匹配终端定位节点，如果匹配了，则只选中终端和它的关联设备
+          let terminalLinkNode = this.graph.find('node', node => {
+            const model = node.getModel();
+            if(model.type === 'topo-node-terminal') {
+              if(model.label === topoToolVue.searchLabel) {
+                return true
+              } else {
+                return false
+              }
+            }
+          })
+          if(terminalLinkNode) {
+            const model = terminalLinkNode.getModel()
+            const linkResourceId = model.config.linkResourceId
+            const linkNode = this.graph.find('node', node => {
+              return node.getModel().resourceId === parseInt(linkResourceId);
+            })
+            this.graph.getNodes()?.map(item => {
+              item.setState("selected", false);
+            });
 
+            this.graph.getEdges()?.map(item => {
+              item.setState("selected", false);
+            });
+            terminalLinkNode.setState("selected", true);
+            linkNode && linkNode.setState("selected", true);
+            const node = linkNode || terminalLinkNode
+            executeAnimation(node, this.graph);
+            break
+          }
           let items = this.graph.findAll('node', (node) => {
             const model = node.getModel();
+            if(model.type === 'topo-node-terminal') {
+              return
+            }
             const { config } = model;
             let customLabel = ""
             let resourceLabel = ""
@@ -531,9 +562,9 @@ export default {
 
             if (!config.isVirtualNode) {
               customLabel = config.customLabel || '';
-              resourceLabel = config.resourceInfo.label || model.label;
-              ip = config.resourceInfo.ip || model.ip;
-              mac = config.resourceInfo.mac || model.mac;
+              resourceLabel = config.resourceInfo && config.resourceInfo.label || model.label;
+              ip = config.resourceInfo && config.resourceInfo.ip || model.ip;
+              mac = config.resourceInfo && config.resourceInfo.mac || model.mac;
             } else {
               customLabel = config.customLabel;
               // resourceLabel = model.label;
@@ -545,6 +576,9 @@ export default {
             let labels = [];
             // NMS2-5101，要求不管是否显示IP，都能搜索IP
             labels.push(ip);
+            // 2025.1.23 要求 mac 跟 ip一致，无论是否显示，均支持搜索
+            labels.push(mac);
+
             for (let i = 0; i < config.nodeLabelType.length; i++) {
               const whichLabel = config.nodeLabelType[i];
               switch (whichLabel) {
@@ -596,7 +630,6 @@ export default {
             this.$message.error("没有找到");
             break;
           };
-
           this.graph.getNodes()?.map(item => {
             item.setState("selected", false);
             item.update({});

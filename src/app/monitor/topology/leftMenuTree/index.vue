@@ -395,7 +395,7 @@ export default {
                 this.currentNode = {
                   ...item,
                 };
-                this.$emit("changeCurrentTopo", item.id);
+                this.$emit("changeCurrentTopo", {id: item.id});
               }
             });
           };
@@ -613,7 +613,6 @@ export default {
             type: "success",
             message: "删除成功!",
           });
-          // this.$emit("changeCurrentTopo", null);
           if (data.id === this.currentNode.id) {
             const result = this.searchTree(this.treeData);
             this.nodeClick(result);
@@ -713,7 +712,7 @@ export default {
           isSubnet = true;
         }
         // 更新拓扑图的逻辑
-        this.$emit("changeCurrentTopo", data.id, isSubnet);
+        this.$emit("changeCurrentTopo", {id: data.id, isSubnet: isSubnet, searchLabel: data.searchLabel, locationData: data.locationData});
       } else {
         this.$refs.tree.setCurrentKey(
           `${this.currentNode.id}-${this.currentNode.isLeaf}`

@@ -389,6 +389,9 @@ export default {
     goback() {
       this.$backPage({ to: { name: "alarm" }, close: true });
     },
+    goFaReport(reportId) {
+      this.$toPage({ name: 'analysisResultDetail', params: { id: reportId } })
+    },
     alarmClick(item) {
       if (item.id === this.form.id) { // 该条历史数据就是本详情页的数据，就不用跳转了
         return

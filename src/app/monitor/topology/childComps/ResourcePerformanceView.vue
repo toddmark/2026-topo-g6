@@ -105,6 +105,7 @@ export default {
     save() {
       this.$refs.resourceEdit.save().then(() => {
         this.closeIpTableDialog()
+        this.$emit("refreshTopo");
       })
     }
   },
