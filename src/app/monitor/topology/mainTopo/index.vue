@@ -168,7 +168,7 @@
     <DeviceControlVue ref="deviceControl" />
     <DeviceRefresh ref="deviceRefresh" />
     <LinkRefresh ref="linkRefresh" @refreshTopo="refreshTopo" />
-    <ResourcePerformanceView ref="resourcePerformanceView" />
+    <ResourcePerformanceView ref="resourcePerformanceView" @refreshTopo="refreshTopo" />
     <CurrAlarmDialog ref="currAlarmDialog" />
 
     <!-- ↑ 右键菜单组件 ↑ -->
