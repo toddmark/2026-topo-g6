@@ -7,6 +7,7 @@ export const getCategoryTree = () => {
   return monitorRequest({
     url: '/api/v1/monitor/topology/category/tree',
     method: 'GET',
+    timeout: 0,
   })
 }
 
