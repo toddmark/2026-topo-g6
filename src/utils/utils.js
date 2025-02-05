@@ -920,6 +920,14 @@ function isIpAddress(ipString) {
   return ipAddressPattern.test(ipString);
 }
 
+function isMac(macString) {
+  // 定义MAC的正则表达式
+  const macPattern = /^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$/;
+
+  // 使用正则表达式进行匹配
+  return macPattern.test(macString);
+}
+
 function parseIp(ipString) {
   if (!isIpAddress(ipString)) {
     return null;
@@ -2007,6 +2015,7 @@ export  default {
   fitWidth,
   ipLike,
   isIpAddress,
+  isMac,
   parseIp,
   isEndIPGreaterThanStartIP,
   trimInstanceSystemProperties,

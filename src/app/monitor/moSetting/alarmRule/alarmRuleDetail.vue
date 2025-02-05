@@ -123,7 +123,18 @@
                 </hite-form-item>
               </main>
             </hite-collapse-item>
-            <hite-collapse-item title="通知方式" name="4">
+            <hite-collapse-item title="故障分析" name="4">
+              <main class="content">
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="故障分析器" prop="faPkg">
+                      <hite-input :value="form.faPkg?form.faPkg.label: ''" readonly="readonly"></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+              </main>
+            </hite-collapse-item>
+            <hite-collapse-item title="通知方式" name="5">
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">

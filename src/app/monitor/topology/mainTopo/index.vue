@@ -15,6 +15,7 @@
       :alarmLevel="alarmLevel"
       :loadTopo="loadTopo"
       :isSubnet="isSubnet"
+      :getLeftTree="getLeftTree"
     />
     <!-- !注意，此DOM层级禁止改动，会影响查看态，编辑态。网格，背景色，背景图等功能正常显示 -->
     <vue-ruler-tool
@@ -270,6 +271,7 @@ import OnvifVue from "@/app/components/protocols/onvif/index.vue";
 import ResizeObserverUtil from "@/utils/resizeObserverUtil.js";
 import registryTopoNode from "../g6Assets/topoNode";
 import registryTopoNodeCard from "../g6Assets/topoNodeCard";
+import registryTopoNodeTerminal from "../g6Assets/topoNodeTerminal";
 import registryTopoCombo from "../g6Assets/topoCombo";
 import registryTopoEdge from "../g6Assets/topoEdge";
 // import tooltip from "../g6Assets/tooltip";
@@ -574,6 +576,7 @@ export default {
     // !注销带来其他问题，引起其他正在运行的拓扑节点渲染异常(历史偶发，问题可能不存在)
     registryTopoNode({}, true);
     registryTopoNodeCard({}, true);
+    registryTopoNodeTerminal({}, true);
     registryTopoCombo({}, true);
     registryTopoEdge({}, true);
 
@@ -603,206 +606,202 @@ export default {
       try {
         const node = JSON.parse(window.localStorage.getItem("currentTopoNode"));
         if (this.topologyId) {
-          this.changeCurrentTopo(this.topologyId);
+          this.changeCurrentTopo({id: this.topologyId});
         } else if (node && node.isLeaf) {
-          this.changeCurrentTopo(node.id);
+          this.changeCurrentTopo({id: node.id});
         }
       } catch (error) {
         console.error("error", error);
       }
     },
 
-    async getTopologyData(id, fn) {
-      this.loadTopo = true;
-      this.graphTitle = "_拓扑图__" + new Date().toLocaleString();
-      const { data, status, message } = await getTopology(id);
-
-      if (!data) {
-        if (this.changeLoading) {
-          this.changeLoading(false);
-        }
-        this.$refs.errNotice.open("拓扑图已被删除");
-        this.$emit("isBusy", false);
-        return;
-      } else {
-        this.$refs.errNotice.close();
-      }
-
-      const initConfig = {};
-      if (data.config === null) {
-        initConfig.topoAlarm = this.$$hiteConfig.topo.config.topoAlarm.show;
-
-        if (this.$$hiteConfig.topo.config.topoAlarm.allAlarm) {
-          initConfig.alarmConf = [
-            {
-              index: "0",
-              title: "当前告警",
-              alarmLevel: [],
-              alarmStatus: "",
-              alarmType: [],
-            },
-          ];
-        }
-      }
-
-      // 三步合并
-      this.config = Object.assign(
-        // 原始数据
-        { ...originConfigInit },
-        // 初始化后数据
-        initConfig,
-        // 操作数据
-        data.config,
-        { topoLabel: data.label }
-      );
-
-      if (!data.config) {
-        // 初始化颜色
-        this.config.labelColor =
-          this.$$theme === "dark" ? "#ffffff" : "#000000";
-      }
-
-      this.config.syncResourceClass = data.syncResourceClass.split(",") || [];
-      if (data.syncIp) {
-        this.config.syncIp = data.syncIp.split(",") || [];
-      }
-
-      const { syncAll, syncElement, syncLine, syncRule, name } = data;
-      this.config.name = name;
-      if (
-        !this.config.nodeLabelType ||
-        typeof this.config.nodeLabelType === "string"
-      ) {
-        this.config.nodeLabelType = [nodeLabelOptions[1].value];
-      }
-      if (!this.config.linkLabelType) {
-        // none port
-        this.config.linkLabelType = [];
-      }
-
-      if (isWholeNetTopo(this.config.name)) {
-        if (
-          !this.config.syncResourceClass ||
-          this.config.syncResourceClass.length === 0
-        ) {
-          this.config.syncResourceClass = [
-            "network",
-            "host",
-            "terminal",
-            "Link",
-          ];
-        }
-      }
-      this.lastSaveConfig = JSON.parse(JSON.stringify(this.config));
-      // this.syncSet = {
-      //   syncAll,
-      //   syncElement,
-      //   syncLine,
-      //   syncRule,
-      // };
-
-      this.graphTitle = data.label + this.graphTitle;
-
-      // 通过resourceId 查找对应的名称
-      const nodesResourceIds =
-        data.elements.filter((item) => item.resourceId) || [];
-      const linksResourceIds =
-        data.lines.filter((item) => item.resourceId) || [];
-
-      resourceService
-        .topoPeek([...nodesResourceIds, ...linksResourceIds])
-        .then((res) => {
-          function rewriteObjectForLabelType(object, item) {
-            const currentObj = object.find((obj) => obj.resourceId === item.id);
-            if (!currentObj) {
-              return;
+    getTopologyData(id, fn) {
+      return new Promise((resolve, reject) => {
+        this.loadTopo = true;
+        this.graphTitle = "_拓扑图__" + new Date().toLocaleString();
+        const { data, status, message } = getTopology(id).then(({data}) => {
+          if (!data) {
+            if (this.changeLoading) {
+              this.changeLoading(false);
             }
+            this.$refs.errNotice.open("拓扑图已被删除");
+            this.$emit("isBusy", false);
+            reject()
+            return;
+          } else {
+            this.$refs.errNotice.close();
+          }
+          const initConfig = {};
+          if (data.config === null) {
+            initConfig.topoAlarm = this.$$hiteConfig.topo.config.topoAlarm.show;
 
-            if (!currentObj.config) {
-              currentObj.config = {};
-            }
-
-            // !要复写原 currentObj.config,不要产生新的
-            currentObj.config.resourceInfo = {
-              ...item,
-            };
-
-            if (item.workingState) {
-              currentObj.workingState = item.workingState;
-            }
-
-            if (item.stpStatus) {
-              currentObj.stpStatus = item.stpStatus;
-            }
-
-            // 如果是默认图片(非用户自定义)，则需要查询上级的图片资源是否更新
-            if (!currentObj.config.hasImged) {
-              if (item.icon) {
-                currentObj.img = item.icon;
-              }
+            if (this.$$hiteConfig.topo.config.topoAlarm.allAlarm) {
+              initConfig.alarmConf = [
+                {
+                  index: "0",
+                  title: "当前告警",
+                  alarmLevel: [],
+                  alarmStatus: "",
+                  alarmType: [],
+                },
+              ];
             }
           }
+          // 三步合并
+          this.config = Object.assign(
+            // 原始数据
+            { ...originConfigInit },
+            // 初始化后数据
+            initConfig,
+            // 操作数据
+            data.config,
+            { topoLabel: data.label }
+          );
 
-          let list = res.data;
-          list = this.__washResourceIcon(list);
+          if (!data.config) {
+            // 初始化颜色
+            this.config.labelColor =
+              this.$$theme === "dark" ? "#ffffff" : "#000000";
+          }
+          this.config.syncResourceClass = data.syncResourceClass.split(",") || [];
+          if (data.syncIp) {
+            this.config.syncIp = data.syncIp.split(",") || [];
+          }
 
-          const existedResourceIds = [];
+          const { syncAll, syncElement, syncLine, syncRule, name } = data;
+          this.config.name = name;
+          if (
+            !this.config.nodeLabelType ||
+            typeof this.config.nodeLabelType === "string"
+          ) {
+            this.config.nodeLabelType = [nodeLabelOptions[1].value];
+          }
+          if (!this.config.linkLabelType) {
+            // none port
+            this.config.linkLabelType = [];
+          }
 
-          list.forEach((item) => {
-            if (item.metaClass === "PhysicalLink") {
-              rewriteObjectForLabelType(data.lines, item);
-            } else {
-              rewriteObjectForLabelType(data.elements, item);
-              existedResourceIds.push(item.id);
+          if (isWholeNetTopo(this.config.name)) {
+            if (
+              !this.config.syncResourceClass ||
+              this.config.syncResourceClass.length === 0
+            ) {
+              this.config.syncResourceClass = [
+                "network",
+                "host",
+                "terminal",
+                "Link",
+              ];
             }
-          });
+          }
+          this.lastSaveConfig = JSON.parse(JSON.stringify(this.config));
 
-          // handele delete resource
-          data.elements.forEach((element) => {
-            let deleted = false;
-            if (!isVirtualNode(element)) {
-              if (!existedResourceIds.includes(element.resourceId)) {
-                // 资源被删除
-                if (!element.config) {
-                  element.config = {
-                    hasDeleted: true,
-                  };
-                } else {
-                  element.config.hasDeleted = true;
+          this.graphTitle = data.label + this.graphTitle;
+
+          // 通过resourceId 查找对应的名称
+          const nodesResourceIds =
+            data.elements.filter((item) => item.resourceId) || [];
+          const linksResourceIds =
+            data.lines.filter((item) => item.resourceId) || [];
+
+          resourceService
+            .topoPeek([...nodesResourceIds, ...linksResourceIds])
+            .then((res) => {
+              function rewriteObjectForLabelType(object, item) {
+                const currentObj = object.find((obj) => obj.resourceId === item.id);
+                if (!currentObj) {
+                  return;
+                }
+
+                if (!currentObj.config) {
+                  currentObj.config = {...this.config};
+                }
+
+                // !要复写原 currentObj.config,不要产生新的
+                currentObj.config.resourceInfo = {
+                  ...item,
+                };
+
+                if (item.workingState) {
+                  currentObj.workingState = item.workingState;
+                }
+
+                if (item.stpStatus) {
+                  currentObj.stpStatus = item.stpStatus;
+                }
+
+                // 如果是默认图片(非用户自定义)，则需要查询上级的图片资源是否更新
+                if (!currentObj.config.hasImged) {
+                  if (item.icon) {
+                    currentObj.img = item.icon;
+                  }
                 }
               }
-            }
-          });
-        })
-        .finally(() => {
-          this.topoData.edges = edgesToG6(data.lines, this.config, this.graph, {
-            AlarmLevel: this.__getTopoAlarmLevel(),
-            theme: this.theme,
-            mode: this.mode,
-          });
-          this.topoData.combos = combosToG6(data.elements, this.config);
 
-          // 超过 300 的节点，强制渲染为无边框模式，因为有边框的界面会非常混乱
-          if (data.elements.length > 300) {
-            data.elements = data.elements.map((item) => ({
-              ...item,
-              type: item.type === "node" ? "topo-node" : item.type,
-            }));
-          }
-          this.topoData.nodes = nodesToG6(data.elements, {
-            theme: this.$$theme,
-          });
+              let list = res.data;
+              list = this.__washResourceIcon(list);
 
-          if (this.$refs["topoTool"]) {
-            this.$refs["topoTool"].showNodeStyle = data.elements.length < 300;
-          }
+              const existedResourceIds = [];
 
-          if (typeof fn === "function") {
-            fn();
-          }
-          this.initG6();
-          this.loadTopo = false;
+              list.forEach((item) => {
+                if (item.metaClass === "PhysicalLink") {
+                  rewriteObjectForLabelType.call(this, data.lines, item);
+                } else {
+                  rewriteObjectForLabelType.call(this, data.elements, item);
+                  existedResourceIds.push(item.id);
+                }
+              });
+
+              // handele delete resource
+              data.elements.forEach((element) => {
+                let deleted = false;
+                if (!isVirtualNode(element)) {
+                  if (!existedResourceIds.includes(element.resourceId)) {
+                    // 资源被删除
+                    if (!element.config) {
+                      element.config = {
+                        hasDeleted: true,
+                      };
+                    } else {
+                      element.config.hasDeleted = true;
+                    }
+                  }
+                }
+              });
+            })
+            .finally(() => {
+              this.topoData.edges = edgesToG6(data.lines, this.config, this.graph, {
+                AlarmLevel: this.__getTopoAlarmLevel(),
+                theme: this.theme,
+                mode: this.mode,
+              });
+              this.topoData.combos = combosToG6(data.elements, this.config);
+
+              // 超过 300 的节点，强制渲染为无边框模式，因为有边框的界面会非常混乱
+              if (data.elements.length > 300) {
+                data.elements = data.elements.map((item) => ({
+                  ...item,
+                  type: item.type === "node" ? "topo-node" : item.type,
+                }));
+              }
+              this.topoData.nodes = nodesToG6(data.elements, {
+                theme: this.$$theme,
+              });
+
+              if (this.$refs["topoTool"]) {
+                this.$refs["topoTool"].showNodeStyle = data.elements.length < 300;
+              }
+              if (typeof fn === "function") {
+                fn();
+              }
+              this.initG6();
+              this.loadTopo = false;
+              resolve()
+            });
+          })
+
         });
+
     },
 
     save(fn) {
@@ -1120,7 +1119,7 @@ export default {
     lldpViewClose() {
       this.lldpViewVisible = false;
     },
-    changeCurrentTopo(id, isSubnet) {
+    changeCurrentTopo({id, isSubnet, searchLabel, locationData}) {
       this.loadTopo = true;
       this.currentTopoId = id;
       // if (this.graph) {
@@ -1134,7 +1133,15 @@ export default {
       this.$refs["rightAttrBox"].drawer = false;
       this.deletedNodes = [];
       if (id) {
-        this.getTopologyData(id, () => {});
+        this.getTopologyData(id, () => {}).then(() => {
+          this.$nextTick(() => {
+            this.$refs["topoTool"].searchLabel = searchLabel;
+            this.$refs["topoTool"].locationData = locationData;
+            if(searchLabel != null && searchLabel !== '') {
+              this.$refs["topoTool"].locationNodeByInitSearchLabel()
+            }
+          })
+        });
       }
     },
 
@@ -1720,39 +1727,20 @@ export default {
     },
 
     createLink(item) {
-      let edge = {
-        ...item,
-        id: `temp_${item.id}`,
-        config: { resourceInfo: item, isVirtualEdge: false },
-        source: "",
-        target: "",
-        label: "",
-        resourceClass: item.metaClass,
-        resourceId: item.id,
-        style: {},
-        labelCfg: {
-          style: {
-            fill: this.config.labelColor,
-          },
-        },
-        fromResourceId: item.fromId,
-        toResourceId: item.toId,
-      };
-      const allNodes = this.graph.getNodes();
-      const source = allNodes.filter(
-        (node) => node.getModel().resourceId === item.fromId
-      )[0];
-      const target = allNodes.filter(
-        (node) => node.getModel().resourceId === item.toId
-      )[0];
-      edge.source = source.getModel().id;
-      edge.target = target.getModel().id;
-      // this.graph.addItem("edge", edge);
       this.save(() => {
-        setTimeout(() => {
-          this.refreshTopo();
-        }, 200);
+        this.getTopologyData(this.currentTopoId, () => this.initAddLineConfig(item.id)).then(() => {
+          this.save()
+        });
       });
+    },
+
+    initAddLineConfig(lineResourceId) {
+      if(this.topoData.edges && this.topoData.edges.length > 0) {
+        const findLine = this.topoData.edges.find(line => line.resourceId === lineResourceId)
+        if(findLine) {
+          findLine.config = {...findLine.config, ...this.config}
+        }
+      }
     },
 
     updateTopoConfig(name, newVal) {

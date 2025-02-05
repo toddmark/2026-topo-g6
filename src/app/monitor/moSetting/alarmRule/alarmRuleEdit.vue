@@ -124,6 +124,21 @@
                 </hite-form-item>
               </main>
             </hite-collapse-item>
+            <hite-collapse-item title="故障分析" name="4">
+              <main class="content">
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="故障分析器" prop="faPkg">
+                      <hite-reference :items="form.faPkg" paramKey="id" paramLabel="label" @closeItem="closeFaPkg" placeholder="请选择">
+                        <div class="append-icon" @click="openFaPkgDialog">
+                          <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
+                        </div>
+                      </hite-reference>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+              </main>
+            </hite-collapse-item>
             <hite-collapse-item title="通知方式" name="4">
               <main class="content">
                 <hite-row>
@@ -159,6 +174,17 @@
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="dialogIndicatorVisible = false">取消</hite-button>
         <hite-button @click="confirmIndicator">确定</hite-button>
+      </div>
+    </hite-dialog>
+    <hite-dialog title="故障分析器" :visible.sync="dialogFaPkgVisible" width="1275px" height="80%" @close="dialogFaPkgVisible = false">
+      <div class="dialog-wrapper">
+        <div class="dialog-table">
+          <hite-main-table ref="faPkgTable" v-model="faPkgTableConfig" :page="faPkgPage" @load="getFaPkgList" />
+        </div>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="default" @click="dialogFaPkgVisible = false">取消</hite-button>
+        <hite-button @click="confirmFaPkg">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="快照指标" :visible.sync="dialogSnapshotIndicatorVisible" width="1275px" height="80%" @close="dialogSnapshotIndicatorVisible = false">
