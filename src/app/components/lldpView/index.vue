@@ -386,14 +386,7 @@ export default {
           if(this.lldpTopoData.edges && this.lldpTopoData.edges.length > 0) {
             lldpEdges = [...this.lldpTopoData.edges]
           }
-          // if(this.lldpTopoData && Object.keys(this.lldpTopoData).length > 0) {
-          //   lldpEdges = []
-          //   lldpNodes = []
-          //   for(let key of Object.keys(this.lldpTopoData)) {
-          //     lldpEdges.push(...this.lldpTopoData[key].edges)
-          //     lldpNodes.push(...this.lldpTopoData[key].nodes)
-          //   }
-          // }
+
           if(lldpEdges) {
             this.topoData.edges.push(...lldpEdgesToG6(lldpEdges, this.config, this.graph, {
               AlarmLevel: this.__getTopoAlarmLevel(),
@@ -543,8 +536,9 @@ export default {
 
         groupByTypes: false,
         linkCenter: true,
-        fitView: true,
-        fitViewPadding: 20,
+        // fitView: true,
+        // fitViewPadding: 20,
+        fitCenter: true,
         modes: {
           default: [
             {
@@ -768,29 +762,6 @@ export default {
       }
       this.$emit("isBusy", false);
 
-      // 风暴hull不要了
-      // alarmService.getTopologyAlarm().then((res) => {
-      //   const combosId = [];
-      //   const resourceIds = res.data;
-      //   const nodesIds = this.graph
-      //     .getNodes()
-      //     .filter((item) => {
-      //       const model = item.getModel();
-      //       if (resourceIds.includes(model.resourceId)) {
-      //         return true;
-      //       }
-      //     })
-      //     .map((item) => {
-      //       const model = item.getModel();
-      //       if (model.parentId > 0) {
-      //         combosId.push(model.parentId);
-      //       }
-      //       return model.id;
-      //     });
-
-      //   this.currentHull = renderHull(this.graph, nodesIds, combosId);
-      // });
-
       //! this is a stupid code, but can't find a better solution.
       setTimeout(() => {
         readyToSort.forEach((item) => {
@@ -846,48 +817,6 @@ export default {
       })
     },
     lldpNodeLayout() {
-      // if(this.lldpTopoData && Object.keys(this.lldpTopoData).length > 0) {
-      //   for(let key of Object.keys(this.lldpTopoData)) {
-      //     const lldpItemData = this.lldpTopoData[key]
-      //     const x = lldpItemData.topoNodeInfo.x
-      //     const y = lldpItemData.topoNodeInfo.y
-      //     const subgraphLayout = new G6.Layout['concentric']({
-      //       type: "concentric",
-      //       focusNode: lldpItemData.topoNodeInfo.id+"",
-      //       equidistant: true,
-      //       linkDistance: 1,
-      //       nodeStrength: 10000,
-      //       factor: 5,
-      //       gravity: 200,
-      //       radius: null,
-      //       center: [x, y],
-      //       nodeSize: 200,
-      //       preventOverlap: true,     // 可选，必须配合 nodeSize
-      //       nodeSpacing: 20,
-      //       sortStrength: 1000,
-      //       strictRadial: false,       // 可选
-      //       workerEnabled: true,
-      //       clustering: true,
-      //       nodeClusterBy: "linkTopoNodeResourceId",
-      //       clusterNodeStrength: 2000
-      //     });
-      //     const layoutNodes = this.graph.findAll('node', (node) => {
-      //       return node.getModel().linkTopoNodeResourceId == key || node.getModel().resourceId == key
-      //     });
-      //     const layoutEdges = this.graph.findAll('edge', (edge) => {
-      //       return edge.getModel().fromResourceId == key && edge.getModel().isLLDPEdge
-      //     });
-      //     // 初始化布局，灌入子图数据
-      //     subgraphLayout.init({
-      //       nodes: layoutNodes.map(item => item.getModel()),
-      //       edges: layoutEdges.map(item => item.getModel()),
-      //     });
-      //     // 执行布局
-      //     subgraphLayout.execute();
-      //   }
-      //   // 图实例根据数据更新节点位置
-      //   this.graph.positionsAnimate();
-      // }
       if(this.lldpNodeKeys && this.lldpNodeKeys.length > 0 && this.lldpTopoData && this.lldpTopoData.nodes.length > 0) {
         for(let key of this.lldpNodeKeys) {
           const currNodes = this.lldpTopoData.nodes.filter(node => node.linkTopoNodeResourceId[0] == key)
@@ -930,46 +859,6 @@ export default {
             subgraphLayout.execute();
           }
         }
-        // this.lldpTopoData.nodes.forEach(node => {
-        //   const topoNodeInfoKeys = Object.keys(node.topoNodeInfo)
-        //   // 如果一个lldp节点出现在多个拓扑图节点上，则布局在第一个拓扑图节点上
-        //   const topoNode = node.topoNodeInfo[topoNodeInfoKeys[0]]
-        //   const x = topoNode.x
-        //   const y = topoNode.y
-        //   const subgraphLayout = new G6.Layout['concentric']({
-        //     type: "concentric",
-        //     focusNode: topoNode.id+"",
-        //     equidistant: true,
-        //     linkDistance: 1,
-        //     nodeStrength: 10000,
-        //     factor: 5,
-        //     gravity: 200,
-        //     radius: null,
-        //     center: [x, y],
-        //     nodeSize: 200,
-        //     preventOverlap: true,     // 可选，必须配合 nodeSize
-        //     nodeSpacing: 20,
-        //     sortStrength: 1000,
-        //     strictRadial: false,       // 可选
-        //     workerEnabled: true,
-        //     clustering: true,
-        //     nodeClusterBy: "linkTopoNodeResourceId",
-        //     clusterNodeStrength: 2000
-        //   });
-        //   const layoutNodes = this.graph.findAll('node', (node) => {
-        //     return node.getModel().linkTopoNodeResourceId == key || node.getModel().resourceId == key
-        //   });
-        //   const layoutEdges = this.graph.findAll('edge', (edge) => {
-        //     return edge.getModel().fromResourceId == key && edge.getModel().isLLDPEdge
-        //   });
-        //   // 初始化布局，灌入子图数据
-        //   subgraphLayout.init({
-        //     nodes: layoutNodes.map(item => item.getModel()),
-        //     edges: layoutEdges.map(item => item.getModel()),
-        //   });
-        //   // 执行布局
-        //   subgraphLayout.execute();
-        // })
         // 图实例根据数据更新节点位置
         this.graph.positionsAnimate();
       }
@@ -986,11 +875,12 @@ export default {
         return;
       }
       const container = this.$refs.mountNode;
-      const width = Math.round(container.getBoundingClientRect().width)
-      const height = Math.round(container.getBoundingClientRect().height)
+      const width = container && container.clientWidth 
+      const height = container && container.clientHeight
       if (!container || !width || !height) return;
       this.graph.changeSize(width, height);
-      this.graph.positionsAnimate();
+      this.graph.fitCenter()
+      // this.graph.positionsAnimate();
     }, 300)
   },
 };
