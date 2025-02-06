@@ -1288,6 +1288,10 @@ button.el-picker-panel__icon-btn {
       }
     }
   }
+
+  &.el-tabs--top .el-tabs__header .el-tabs__nav-wrap::after {
+    background-color: var(--el-tabs-nav-underline);
+  }
 }
 
 // ####### element tab组件样式结束 ##########
