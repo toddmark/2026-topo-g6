@@ -26,7 +26,7 @@
       </div>
     </div>
     <div slot="footer" class="dialog-footer">
-      <hite-button type="default" @click="visible = false">取消</hite-button>
+      <hite-button type="default" @click="visible = false">关闭</hite-button>
     </div>
   </hite-dialog>
 </template>

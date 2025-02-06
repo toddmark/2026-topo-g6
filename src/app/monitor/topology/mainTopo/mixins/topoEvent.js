@@ -360,7 +360,7 @@ export default {
         hoverTimer = setTimeout(() => {
           this.isHover = true;
           this.getTipInfo(evt);
-        }, 200)
+        }, 500)
       }
 
       const timerMouseLeave = () => {

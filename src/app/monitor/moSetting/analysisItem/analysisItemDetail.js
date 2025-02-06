@@ -296,7 +296,7 @@ export default {
         return
       }
       this.form.items.splice(index, 1)
-      this.form.items.splice(this.form.items.length - 1, 0, item)
+      this.form.items.splice(this.form.items.length, 0, item)
     },
     findLevelOption(level) {
       return this.levelOptions.find(l => l.value === level)
