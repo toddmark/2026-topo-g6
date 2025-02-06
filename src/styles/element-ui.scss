@@ -1122,6 +1122,7 @@ button.el-picker-panel__icon-btn {
     margin-left: 0;
     font-size: 12px !important;
     color: var(--basic-font-color);
+    white-space: nowrap;
   }
 
   &.no-animation {
