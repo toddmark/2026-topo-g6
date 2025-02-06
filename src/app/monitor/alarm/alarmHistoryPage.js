@@ -251,6 +251,15 @@ export default {
       }
     },
   },
+  watch: {
+    $route(to, from) {
+      this.isExport = false
+      this.initQueryCondition().then(() => {
+        this.initTreeSelected()
+        this.$refs.table.reloadData()
+      })
+    }
+  },
   activated() {
     if (!this.hasTriggedActivated) { //首次触发activated生命周期，不查询列表
       this.hasTriggedActivated = true
