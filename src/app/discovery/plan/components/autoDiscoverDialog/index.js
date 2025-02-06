@@ -15,6 +15,10 @@ export default {
       default: false,
     },
     id: {},
+    useDialog: {
+      type: Boolean,
+      default: true,
+    },
   },
   watch: {
     visible: {
@@ -58,7 +62,12 @@ export default {
           if (res.status == 200) {
             this.$success("启动成功");
             this.innerVisible = false;
-            this.openResultDialog({ id: res.data });
+
+            if (this.useDialog) {
+              this.openResultDialog({ id: res.data });
+            } else {
+              this.$toPage({ name: "discoveryRecordDetail", params: { id: res.data } });
+            }
           } else {
             this.$error("启动失败", res);
           }
