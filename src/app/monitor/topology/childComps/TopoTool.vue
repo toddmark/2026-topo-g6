@@ -1594,8 +1594,10 @@ export default {
             offLine: 0,
           };
 
+
+
           item[1].forEach((device) => {
-            if (device.workingState === "online") {
+            if (device.workingState === "online" || device.metaClass === 'hubDevice') {
               row.onLine++;
             } else {
               row.offLine++;
