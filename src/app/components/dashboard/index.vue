@@ -29,6 +29,7 @@
                 <span
                   class="btn-action-btn"
                   @click="zoomWidget(item)"
+                  v-if="!$$dialogOpen"
                 >
                   <i class="iconfont zoom" :title="item.zoom? '缩小': '放大'">{{ item.zoom? '&#xe6ac;': '&#xe6ab;' }}</i>
                 </span>
@@ -45,7 +46,7 @@
               </div>
             </div>
             <div class="widget-item-header-hide" v-else>
-              <div class="header-hide-btn" @click="zoomWidget(item)">
+              <div class="header-hide-btn" @click="zoomWidget(item)" v-if="!$$dialogOpen">
                 <i class="iconfont zoom" :title="item.zoom? '缩小': '放大'">{{ item.zoom? '&#xe6ac;': '&#xe6ab;' }}</i>
               </div>
               <div class="header-hide-btn" @click="refreshWidget(item)">
