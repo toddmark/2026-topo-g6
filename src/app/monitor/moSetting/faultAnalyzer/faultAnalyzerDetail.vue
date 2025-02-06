@@ -65,7 +65,7 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <hite-row>
+                <hite-row v-if="form.resourceClass != null && form.resourceClass !== ''">
                   <hite-form-item label="分析项" prop="analyzers">
                     <div>
                       <hite-static-table
