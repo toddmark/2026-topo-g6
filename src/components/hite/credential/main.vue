@@ -754,6 +754,7 @@ export default {
           "jmx",
           "mqtt",
           "jdbc",
+          "ipmi",
         ].includes(option.value)
       ) {
         protocolInputType[`${option.value}User`] = "password";
