@@ -111,6 +111,7 @@ export default {
             type: "template",
             label: "耗时",
             width: 150,
+            search: false,
           },
           {
             name: "result",
