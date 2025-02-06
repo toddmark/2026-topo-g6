@@ -237,9 +237,17 @@ export default {
         //   nodeItem.setState("selected", true);
         // });
 
-
         // render link
-        this.createLink();
+        this.createLink().then((res) => {
+          console.log("🚀 ~ this.createLink ~ res:", res)
+          this.graph.focusItem(graphNodes.at(-1).id, true, {
+            easing: "easeCubic",
+            duration: 400,
+            callback: () => {
+              this.$emit("save");
+            },
+          });
+        });
         this.createHostToSoftwareLink();
 
         // 检查是否选中唯一combo
@@ -257,111 +265,107 @@ export default {
             this.graph.updateComboTree(node, combos.getModel().id);
           });
         }
-
-        this.graph.focusItem(graphNodes.at(-1).id, true, {
-          easing: "easeCubic",
-          duration: 400,
-          callback: () => {
-            this.$emit("save");
-          },
-        });
       });
     },
 
     createLink() {
-      const allNodes = this.graph.getNodes();
-      const resourceIds = allNodes
-        ?.filter((item) => item.getModel().resourceId)
-        .map((item) => item.getModel().resourceId);
+      return new Promise((resolve, reject) => {
+        const allNodes = this.graph.getNodes();
+        const resourceIds = allNodes
+          ?.filter((item) => item.getModel().resourceId)
+          .map((item) => item.getModel().resourceId);
 
-      const allEdgesResourceIds = this.graph
-        .getEdges()
-        ?.filter((item) => item.getModel().resourceId)
-        .map((item) => item.getModel().resourceId);
+        const allEdgesResourceIds = this.graph
+          .getEdges()
+          ?.filter((item) => item.getModel().resourceId)
+          .map((item) => item.getModel().resourceId);
 
-      //* 根据资源 id 查找资源上的链路
-      resourceService.listResourceLinks(resourceIds).then((res) => {
-        const allLinks = res.data.rows;
-        let createEdge = [];
-        allLinks.forEach((item) => {
-          if (
-            resourceIds.includes(item.toId) &&
-            resourceIds.includes(item.fromId)
-          ) {
-            // 资源都存在于拓扑图中，就可以划线
+        //* 根据资源 id 查找资源上的链路
+        resourceService.listResourceLinks(resourceIds).then((res) => {
+          const allLinks = res.data.rows;
+          let createEdge = [];
+          allLinks.forEach((item) => {
+            if (
+              resourceIds.includes(item.toId) &&
+              resourceIds.includes(item.fromId)
+            ) {
+              // 资源都存在于拓扑图中，就可以划线
 
-            let edge = {
-              ...item,
-              id: `temp_${item.id}`,
-              config: { resourceInfo: null, arrow: "topo-line" },
-              source: "",
-              target: "",
-              label: item.label,
-              resourceClass: item.metaClass,
-              resourceId: item.id,
-              style: {},
-              labelCfg: {
-                style: {
-                  fill: this.topoConfig.labelColor,
+              let edge = {
+                ...item,
+                id: `temp_${item.id}`,
+                config: { resourceInfo: null, arrow: "topo-line" },
+                source: "",
+                target: "",
+                label: item.label,
+                resourceClass: item.metaClass,
+                resourceId: item.id,
+                style: {},
+                labelCfg: {
+                  style: {
+                    fill: this.topoConfig.labelColor,
+                  },
                 },
-              },
-              fromResourceId: item.fromId,
-              toResourceId: item.toId,
-            };
-            const source = allNodes.filter(
-              (node) => node.getModel().resourceId === item.fromId
-            )[0];
-            const target = allNodes.filter(
-              (node) => node.getModel().resourceId === item.toId
-            )[0];
-            edge.source = source.getModel().id;
-            edge.target = target.getModel().id;
+                fromResourceId: item.fromId,
+                toResourceId: item.toId,
+              };
+              const source = allNodes.filter(
+                (node) => node.getModel().resourceId === item.fromId
+              )[0];
+              const target = allNodes.filter(
+                (node) => node.getModel().resourceId === item.toId
+              )[0];
+              edge.source = source.getModel().id;
+              edge.target = target.getModel().id;
 
-            let isExist = this.graph.findById(edge.id);
-            if (allEdgesResourceIds.includes(item.id)) {
-              isExist = true;
-            }
+              let isExist = this.graph.findById(edge.id);
+              if (allEdgesResourceIds.includes(item.id)) {
+                isExist = true;
+              }
 
-            if (!isExist) {
-              createEdge.push(edge);
+              if (!isExist) {
+                createEdge.push(edge);
+              }
             }
+          });
+
+          const edgesResourceIds = createEdge.map((item) => ({
+            resourceId: item.resourceId,
+          }));
+
+          const newEdgeId = edgesResourceIds.map((item) => item.resourceId);
+
+          // 获取资源当前最大告警
+          // alarmService.getMaxLevel(newEdgeId).then((res) => {
+          //   console.log("🚀 ~ alarmService.getMaxLevel ~ res:", res);
+          //   createEdge = createEdge.map((item) => {
+          //     item.alarmLevel = 123;
+          //     return item;
+          //   });
+          // });
+
+          if (edgesResourceIds.length === 0) {
+            return;
           }
-        });
+          resourceService.topoPeek(edgesResourceIds).then((res) => {
+            createEdge.forEach((item) => {
+              const newModel = { ...item };
+              const resourceInfo =
+                res.data.filter((dItem) => dItem.id === item.resourceId)[0] ||
+                {};
+              newModel.config.resourceInfo = { ...resourceInfo };
+              if (resourceInfo.stpStatus) {
+                newModel.stpStatus = resourceInfo.stpStatus;
+              }
 
-        const edgesResourceIds = createEdge.map((item) => ({
-          resourceId: item.resourceId,
-        }));
+              // 默认链路名称处理
+              newModel.config.linkLabelType = this.topoConfig.linkLabelType;
+              newModel.label = formatEdgeLabel(newModel);
 
-        const newEdgeId = edgesResourceIds.map((item) => item.resourceId);
+              this.graph.addItem("edge", newModel);
+              this.graph.emit("aftercreateedge");
 
-        // 获取资源当前最大告警
-        // alarmService.getMaxLevel(newEdgeId).then((res) => {
-        //   console.log("🚀 ~ alarmService.getMaxLevel ~ res:", res);
-        //   createEdge = createEdge.map((item) => {
-        //     item.alarmLevel = 123;
-        //     return item;
-        //   });
-        // });
-
-        if (edgesResourceIds.length === 0) {
-          return;
-        }
-        resourceService.topoPeek(edgesResourceIds).then((res) => {
-          createEdge.forEach((item) => {
-            const newModel = { ...item };
-            const resourceInfo =
-              res.data.filter((dItem) => dItem.id === item.resourceId)[0] || {};
-            newModel.config.resourceInfo = { ...resourceInfo };
-            if (resourceInfo.stpStatus) {
-              newModel.stpStatus = resourceInfo.stpStatus;
-            }
-
-            // 默认链路名称处理
-            newModel.config.linkLabelType = this.topoConfig.linkLabelType;
-            newModel.label = formatEdgeLabel(newModel);
-
-            this.graph.addItem("edge", newModel);
-            this.graph.emit("aftercreateedge");
+            });
           });
         });
       });

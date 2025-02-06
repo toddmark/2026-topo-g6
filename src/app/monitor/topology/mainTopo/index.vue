@@ -176,6 +176,7 @@
     <RightMenuDiscoverEntry
       ref="RightMenuDiscoverEntry"
       :currentTopoId="currentTopoId"
+      :graph="graph"
     />
 
     <!-- ↑ 右键菜单组件 ↑ -->
