@@ -222,17 +222,13 @@ export default {
               });
 
               const rectBBox = rect.getBBox();
-
-              let labelTitle = name
-              if(nodeInfo.nodeLevel === 1 || nodeInfo.nodeLevel === 2 || nodeInfo.nodeLevel === 3) {
-                labelTitle = name.length > 10 ? name.substr(0, 10) + '...' : name
-              }
+              let nameLength = nodeInfo.nodeLevel === 5? 32: nodeInfo.nodeLevel === 3? 10: (nodeInfo.nodeLevel === 1 || nodeInfo.nodeLevel === 2)? 13: 28
               group.addShape('text', {
                 attrs: {
                   ...textConfig,
                   x: 12 + nodeOrigin.x,
                   y: (nodeInfo.nodeLevel === 1 || nodeInfo.nodeLevel === 2 || nodeInfo.nodeLevel === 3)? rectBBox.height / 2: nodeOrigin.y + 16,
-                  text: labelTitle,
+                  text: name.length > nameLength ? name.substr(0, nameLength) + '...' : name,
                   fontSize: 12,
                   // opacity: 0.85,
                   fill: '#262626',
