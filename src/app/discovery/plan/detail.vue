@@ -49,6 +49,7 @@
       v-if="sampling.visible"
       :visible="sampling.visible"
       :id="this.id"
+      :useDialog="false"
       @close="closeAutoDiscoverDialog"
     />
   </div>
