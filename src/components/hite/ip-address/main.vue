@@ -44,7 +44,7 @@
   position: relative;
   height: 32px;
   width: 100%;
-  color: #191919;
+  color: var(--text-color);
   border-radius: 6px;
   background: var(--input-bg-color);
   border: 1px solid var(--basic-border-color);
@@ -81,7 +81,7 @@
     text-align: center;
     outline: 0;
     background: 0 0;
-    color: #191919;
+    color: var(--text-color);
     width: 32px;
     flex: 1;
     padding: 0;

@@ -23,7 +23,7 @@
                   (checked) =>
                     handleCheckboxChange({ checked, protocol: item.value })
                 "
-                >{{ item.value }}</el-checkbox
+                >{{ item.label }}</el-checkbox
               >
             </hite-checkbox-group>
           </hite-form-item>
@@ -754,6 +754,7 @@ export default {
           "jmx",
           "mqtt",
           "jdbc",
+          "ipmi",
         ].includes(option.value)
       ) {
         protocolInputType[`${option.value}User`] = "password";

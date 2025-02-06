@@ -150,7 +150,7 @@ export default {
 
           this.current &&
             this.$nextTick(() => {
-              this.$refs.tree.setCurrentKey(this.current.metaClass);
+              this.$refs.tree?.setCurrentKey(this.current.metaClass);
             });
         } else {
           this.$error("查询失败", res);

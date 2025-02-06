@@ -34,7 +34,7 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="执行状态">                    
-                      <hite-enum :value="form.state" enum="fa_report_state" :style="getExecStatusColor(form.state)"/>
+                      <hite-enum :value="form.state" enum="fa_report_state" style="line-height: 32px;" :style="getExecStatusColor(form.state)"/>
                     </hite-form-item>          
                   </hite-col> 
                   <hite-col :span="12">

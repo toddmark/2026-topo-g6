@@ -1122,6 +1122,7 @@ button.el-picker-panel__icon-btn {
     margin-left: 0;
     font-size: 12px !important;
     color: var(--basic-font-color);
+    white-space: nowrap;
   }
 
   &.no-animation {
@@ -1287,6 +1288,10 @@ button.el-picker-panel__icon-btn {
         padding-right: 12px;
       }
     }
+  }
+
+  &.el-tabs--top .el-tabs__header .el-tabs__nav-wrap::after {
+    background-color: var(--el-tabs-nav-underline);
   }
 }
 

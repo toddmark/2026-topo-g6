@@ -77,13 +77,6 @@
         <hite-button @click="confirmNewDeviceSetting">保存</hite-button>
       </div>
     </hite-dialog>
-    <result-dialog
-      v-if="resultCfg.visible"
-      key="resultDialog"
-      :visible="resultCfg.visible"
-      :id="resultCfg.id"
-      @close="closeResultDialog"
-    ></result-dialog>
   </div>
 </template>
 

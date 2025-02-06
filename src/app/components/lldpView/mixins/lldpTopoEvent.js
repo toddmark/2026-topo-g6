@@ -741,32 +741,6 @@ export default {
         }
       });
 
-      // 全局动画完成后触发
-      graph.on("afteranimate", (evt) => {
-        this.graph.fitView(20, false, true);
-        this.topoToolLoading = false;
-      })
-
-      let updatingHull = false;
-      graph.on('afterupdateitem', (e) => {
-        // console.log("🚀 ~ graph.on ~ e:", e)
-        if (this.currentHull && !updatingHull) {
-          setTimeout(() => {
-            this.currentHull = renderHull(this.graph, this.currentHull.members?.map(m => m.getModel().id) || []);
-            updatingHull = false;
-          }, 50);
-
-          updatingHull = true;
-        }
-      });
-
-      window.onresize = () => {
-        if (!graph || graph.get('destroyed')) return;
-        const container = document.getElementById("mountNode");
-        if (!container || !container.scrollWidth || !container.scrollHeight) return;
-        graph.changeSize(container.scrollWidth, container.scrollHeight);
-      };
-
       this.sortLayerOrder();
     },
 
