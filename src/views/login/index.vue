@@ -492,7 +492,7 @@ export default {
       const resourceRes = await resourceService.tree();
 
       if (recordRes.status === 200 && resourceRes.status === 200) {
-        if (true || recordRes.data.total === 0 && resourceRes.data[0].count === 0) {
+        if (recordRes.data.total === 0 && resourceRes.data[0].count === 0) {
           window.localStorage.setItem('noResource', true);
           this.$hiteConfirm("检测到没有资源，是否开始自动发现？", "提示", {
             confirmButtonText: "确定",

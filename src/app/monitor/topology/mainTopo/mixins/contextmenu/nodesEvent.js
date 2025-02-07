@@ -83,7 +83,7 @@ const createTopoGraph = (self) => {
         }
       });
     },
-    '创建子图'
+    '创建'
   );
 }
 

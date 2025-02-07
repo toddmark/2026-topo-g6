@@ -21,7 +21,7 @@ export default {
         if (allSelectedNodes.length > 1) {
           // 选中多个图元
           items.push({
-            label: "创建子图",
+            label: "创建拓扑图",
             onClick: () => {
               createTopoGraph(this);
             },
