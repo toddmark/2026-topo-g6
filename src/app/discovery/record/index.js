@@ -1,6 +1,7 @@
 import discoveryService from "@/api/discovery/discover.js";
 import recordService from "@/api/discovery/recordService.js";
 import { getDiscParamsDlCfg } from "@/app/components/discover/paramsDialog/utils/config";
+import jsonData from "@/app/monitor/topology/g6Assets/loading.json";
 
 export default {
   props: {
@@ -42,6 +43,10 @@ export default {
       },
       page: [],
       discParamsDlCfg: getDiscParamsDlCfg(),
+      deleting: false,
+      lottieOptions: {
+        jsonData,
+      },
     }
   },
   methods: {
@@ -84,12 +89,15 @@ export default {
         cancelButtonText: '取消',
         type: 'warning'
       }).then(() => {
+        this.deleting = true
         recordService.deletes(ids).then(res => {
           if (res.status == 200) {
             this.$deleteInfo(res.data);
           } else {
             this.$error("删除失败", res);
           }
+        }).finally(() => {
+          this.deleting = false
         })
       }).catch(() => {
         this.$message({

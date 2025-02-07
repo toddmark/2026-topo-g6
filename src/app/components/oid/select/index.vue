@@ -11,26 +11,17 @@
       </div>
 
       <div class="append-input">
-        <el-tooltip
-          effect="dark"
-          :content="showConvertValue ? '显示oid' : '显示名称'"
-          :disabled="
-            (localValue == null || localValue === '') && convertDisabled
-          "
-          placement="top"
-        >
-          <div class="button-item" @click="convertShowType">
-            <hite-button
-              class="button-item-btn"
-              :icon="showConvertValue ? '&#xe6dc;' : '&#xe6db;'"
-              :disabled="
-                (localValue == null || localValue === '') && convertDisabled
-              "
-            ></hite-button>
-          </div>
-        </el-tooltip>
-        <div class="button-item" @click="openMibDialog">
-          <hite-button class="button-item-btn" icon="&#xe693;"></hite-button>
+        <div class="button-item" @click="convertShowType" :title="nmBtnTip">
+          <hite-button
+            class="button-item-btn"
+            :icon="showConvertValue ? '&#xe6dc;' : '&#xe6db;'"
+            :disabled="nmBtnDisabled"
+            :label="nmBtnTip"
+          >
+          </hite-button>
+        </div>
+        <div class="button-item" @click="openMibDialog" title="选择OID">
+          <hite-button class="button-item-btn" icon="&#xe693;" label="选择OID"></hite-button>
         </div>
       </div>
 
@@ -82,6 +73,21 @@ export default {
     this.commonlyUsedOidOptionsCopy.forEach(option => {
       this.$set(option, 'visible', true)
     })
+  },
+  computed: {
+    nmBtnDisabled() {
+      const { localValue, convertDisabled } = this;
+      return (localValue == null || localValue === "") && convertDisabled;
+    },
+    nmBtnTip() {
+      const { nmBtnDisabled, showConvertValue } = this;
+
+      if (nmBtnDisabled) {
+        return "";
+      } else {
+        return showConvertValue ? "显示oid" : "显示名称";
+      }
+    },
   },
   watch: {
     value: {
