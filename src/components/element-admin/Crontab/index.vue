@@ -1,32 +1,66 @@
 <template>
   <div>
-    <el-tabs type="border-card">
+    <el-tabs type="border-card" class="cron-tab">
       <el-tab-pane label="秒" v-if="shouldHide('second')">
-        <CrontabSecond @update="updateContabValue" :check="checkNumber" ref="cronsecond" />
+        <CrontabSecond
+          @update="updateContabValue"
+          :check="checkNumber"
+          ref="cronsecond"
+        />
       </el-tab-pane>
 
       <el-tab-pane label="分钟" v-if="shouldHide('min')">
-        <CrontabMin @update="updateContabValue" :check="checkNumber" :cron="contabValueObj" ref="cronmin" />
+        <CrontabMin
+          @update="updateContabValue"
+          :check="checkNumber"
+          :cron="contabValueObj"
+          ref="cronmin"
+        />
       </el-tab-pane>
 
       <el-tab-pane label="小时" v-if="shouldHide('hour')">
-        <CrontabHour @update="updateContabValue" :check="checkNumber" :cron="contabValueObj" ref="cronhour" />
+        <CrontabHour
+          @update="updateContabValue"
+          :check="checkNumber"
+          :cron="contabValueObj"
+          ref="cronhour"
+        />
       </el-tab-pane>
 
       <el-tab-pane label="日" v-if="shouldHide('day')">
-        <CrontabDay @update="updateContabValue" :check="checkNumber" :cron="contabValueObj" ref="cronday" />
+        <CrontabDay
+          @update="updateContabValue"
+          :check="checkNumber"
+          :cron="contabValueObj"
+          ref="cronday"
+        />
       </el-tab-pane>
 
       <el-tab-pane label="月" v-if="shouldHide('mouth')">
-        <CrontabMouth @update="updateContabValue" :check="checkNumber" :cron="contabValueObj" ref="cronmouth" />
+        <CrontabMouth
+          @update="updateContabValue"
+          :check="checkNumber"
+          :cron="contabValueObj"
+          ref="cronmouth"
+        />
       </el-tab-pane>
 
       <el-tab-pane label="周" v-if="shouldHide('week')">
-        <CrontabWeek @update="updateContabValue" :check="checkNumber" :cron="contabValueObj" ref="cronweek" />
+        <CrontabWeek
+          @update="updateContabValue"
+          :check="checkNumber"
+          :cron="contabValueObj"
+          ref="cronweek"
+        />
       </el-tab-pane>
 
-      <el-tab-pane label="年" v-if="shouldHide('year')">
-        <CrontabYear @update="updateContabValue" :check="checkNumber" :cron="contabValueObj" ref="cronyear" />
+      <el-tab-pane label="年" v-if="shouldHide('year')" class="pr16">
+        <CrontabYear
+          @update="updateContabValue"
+          :check="checkNumber"
+          :cron="contabValueObj"
+          ref="cronyear"
+        />
       </el-tab-pane>
     </el-tabs>
 
@@ -36,7 +70,9 @@
         <div class="popup-result">
           <table>
             <thead>
-              <th v-for="item of tabTitles" width="40" :key="item">{{ item }}</th>
+              <th v-for="item of tabTitles" width="40" :key="item">
+                {{ item }}
+              </th>
               <th>crontab完整表达式</th>
             </thead>
             <tbody>
@@ -71,8 +107,12 @@
       <CrontabResult :ex="contabValueString"></CrontabResult>
 
       <div class="pop_btn">
-        <hite-button size="small" type="default" @click="hidePopup">取消</hite-button>
-        <hite-button size="small" type="warning" @click="clearCron">重置</hite-button>
+        <hite-button size="small" type="default" @click="hidePopup"
+          >取消</hite-button
+        >
+        <hite-button size="small" type="warning" @click="clearCron"
+          >重置</hite-button
+        >
         <hite-button size="small" @click="submitFill">确定</hite-button>
       </div>
     </div>
@@ -380,7 +420,6 @@ export default {
           }
         }
       }
-
     }
 
     .pop_btn {
@@ -393,7 +432,7 @@ export default {
 }
 
 ::v-deep {
-  .el-tabs {
+  .cron-tab.el-tabs {
     &.el-tabs--top {
       border: none;
       background: var(--el-dialog__body-bg);
@@ -442,6 +481,7 @@ export default {
               background-color: var(--text-color-hover);
             }
           }
+
         }
       }
 
@@ -460,7 +500,7 @@ export default {
     }
 
     .el-radio__input {
-      &.is-checked+.el-radio__label {
+      &.is-checked + .el-radio__label {
         color: var(--basic-font-color) !important;
       }
     }

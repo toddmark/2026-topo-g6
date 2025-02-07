@@ -28,6 +28,7 @@
           class="tree-select"
           @change="treeCheck"
           :options="treeDataState"
+          clearable
         ></el-cascader>
       </hite-form-item>
     </hite-form>
@@ -75,6 +76,8 @@ export default {
             if (item.children && item.children.length > 0) {
               item.children = getNotLeaf(item.children, []);
             }
+            const { id, isLeaf } = item;
+            item.value = `${item.id}-${item.isLeaf}`;
             arr.push(item);
           }
         });
