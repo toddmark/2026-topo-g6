@@ -45,15 +45,15 @@
             </hite-col>
             <hite-col :span="12">
               <hite-form-item label="用户名" prop="userName" key="userName">
-                <div class="credential-container">
+                <div class="un-ipt-container">
                   <hite-input
-                    class="username-ipt"
+                    class="un-ipt"
                     v-model="config.params.userName"
                     placeholder="请输入"
                     :maxlength="50"
                   >
                   </hite-input>
-                  <div class="append">
+                  <div class="append" title="选择用户名">
                     <div class="append-icon">
                       <i class="iconfont" @click="openCredencial">&#xe693;</i>
                     </div>
@@ -314,9 +314,9 @@ export default {
   padding: 15px;
 }
 
-.credential-container {
+.un-ipt-container {
   display: flex;
-  .username-ipt {
+  .un-ipt {
     flex: 1;
     ::v-deep {
       .el-input__inner {
@@ -335,13 +335,9 @@ export default {
     display: table-cell;
     position: relative;
     border-radius: 0 4px 4px 0;
-    padding: 0 20px 0 20px;
+    width: 32px;
     white-space: nowrap;
     .append-icon {
-      margin-left: -20px;
-      margin-right: -20px;
-      padding-left: 12px;
-      padding-right: 12px;
       height: 30px;
       display: -webkit-box;
       display: -ms-flexbox;

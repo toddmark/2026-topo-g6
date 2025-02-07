@@ -34,7 +34,7 @@
               <hite-form-item label="协议类型" prop="version">
                 <div class="version-wrapper">
                   <hite-select v-model="config.params.version" :options="versionOpts" />
-                  <div class="visitKey-btn" @click="dialogVisitKeyVisible = true;">
+                  <div class="visitKey-btn" @click="dialogVisitKeyVisible = true;" title="选择协议类型">
                     <i class="iconfont">&#xe693;</i>
                   </div>
                 </div>
@@ -501,7 +501,7 @@ export default {
       }
     }
     .visitKey-btn {
-      width: 32px;
+      width: 34px;
       height: 32px;
       line-height: 30px;
       border-top: 1px solid var(--input__inner-disabled-border);
