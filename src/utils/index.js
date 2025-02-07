@@ -207,6 +207,13 @@ export function trimString(data) {
   return data.trim();
 }
 
+export function insertString({ index, originalStr, insertStr }) {
+  // 将字符串转换为数组，然后在指定位置插入新字符串
+  const arr = [...originalStr];
+  arr.splice(index, 0, insertStr);
+  return arr.join("");
+}
+
 export function callFunction(func, defaultValue) {
   if (typeof func === "function") {
     defaultValue = func();

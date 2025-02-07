@@ -346,17 +346,18 @@ export default {
         return false;
       }
 
-      if (
-        isError({
-          key,
-          value,
-          isSelected,
-          isfilterKeyCodes,
-          ctrlKey,
-          keyCode,
-          newValue,
-        })
-      ) {
+      const errorBool = isError({
+        key,
+        value,
+        isSelected,
+        isfilterKeyCodes,
+        ctrlKey,
+        keyCode,
+        newValue,
+        cursorPosition,
+      });
+
+      if (errorBool) {
         event.preventDefault();
         return false;
       }
