@@ -48,21 +48,22 @@
                       ></hite-input>
                     </hite-form-item>
                   </hite-col> -->
+
+                  <hite-col :span="12">
+                    <hite-form-item label="任务状态" key="status">
+                      <el-switch
+                        :disabled="ifDetailMode()"
+                        v-model="form.status"
+                      ></el-switch>
+                    </hite-form-item>
+                  </hite-col>
+
                   <hite-col :span="12">
                     <hite-form-item label="采集器" key="samplingId">
                       <sampling-select
                         :disabled="ifDetailMode()"
                         v-model="form.samplingAppId"
                       ></sampling-select>
-                    </hite-form-item>
-                  </hite-col>
-
-                  <hite-col :span="12">
-                    <hite-form-item label="启用" key="status">
-                      <el-switch
-                        :disabled="ifDetailMode()"
-                        v-model="form.status"
-                      ></el-switch>
                     </hite-form-item>
                   </hite-col>
 

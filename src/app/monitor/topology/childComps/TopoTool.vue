@@ -2126,6 +2126,7 @@ export default {
 
 <style lang="scss">
 .statistic-table.el-table {
+  background-color: var(--basic-bg-color);
   .table-header {
     background-color: var(--basic-bg-color);
     th.el-table__cell {

@@ -182,6 +182,7 @@
     <!-- ↑ 右键菜单组件 ↑ -->
 
     <hite-beeper
+      id="topology_alarm"
       type="websocket"
       topics="topology_alarm"
       @beep="listenWebsocket"
@@ -197,6 +198,7 @@
       @beep="listenLineDashStyle"
     ></hite-beeper>
     <hite-beeper
+      id="topology_line_working_state_change"
       type="websocket"
       topics="topology_line_working_state_change"
       @beep="listenLineColorStyle"
@@ -526,14 +528,14 @@ export default {
     //     ],
     //     topology_line_working_state_change: [
     //       {
-    //         resourceId: 2986,
-    //         workingState: "offline",
+    //         resourceId: 16881,
+    //         workingState: "online",
     //       },
     //     ],
     //     storm_topology_change: ["{\"alarmResourceIds\":[6,7,8,9,10,11,107,108,77,78,79,80,81,83,84,539,540,541,542,543]}"],
     //   };
-    //   this.listenWebsocket(mock);
-    //   // this.listenLineColorStyle(mock);
+    //   // this.listenWebsocket(mock);
+    //   this.listenLineColorStyle(mock);
     //   // this.listenLineDashStyle(mock);
     //   // this.socketGraphChange(mock);
     // }, 4000);
@@ -1409,6 +1411,7 @@ export default {
     },
 
     listenWebsocket(val) {
+      console.log("🚀 ~ ws line ~ val:", val)
       // topology_alarm  告警topic
       // {"elementId":3,"resourceId":3,"count":2}
 
@@ -1572,6 +1575,7 @@ export default {
     },
 
     listenLineColorStyle(val) {
+      console.log("🚀 ~ ws line ~ val:", val)
       if (val.topology_line_working_state_change) {
         const linesChange = val.topology_line_working_state_change?.reduce(
           (acc, cur, i) => {
@@ -1596,7 +1600,6 @@ export default {
     },
 
     socketGraphChange(val) {
-      console.log("🚀 ~ socketGraphChange ~ val:", val);
       // 网络风暴
       if (val.storm_topology_change) {
         if (this.updateHullLock) {

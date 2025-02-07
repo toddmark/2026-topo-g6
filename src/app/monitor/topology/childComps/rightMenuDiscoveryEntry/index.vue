@@ -64,6 +64,18 @@ export default {
       if (newVal) {
         this.findSnmpPublic();
         this.discovery.plan.topologyList = [parseInt(this.currentTopoId)];
+      } else {
+        this.discovery.plan = {
+          label: "拓扑发现",
+          ipRanges: [],
+          metaClasses: [],
+          method: "direct",
+          meta: "all",
+          mode: "",
+          importMode: "auto",
+          discoverLink: 1,
+          topologyList: [],
+        };
       }
     },
   },
@@ -144,17 +156,14 @@ export default {
     },
 
     closeResultDialog() {
-
       if (window.localStorage.getItem("noResource") === "true") {
-        console.log("🚀 ~ closeResultDialog ~ path:", this.$route)
         const { path } = this.$route;
         this.$updateVisitedView({
           path,
-          subTitle: '',
+          subTitle: "",
         });
         this.graph.fitView([20, 20, 20, 20]);
-        console.log("🚀 ~ closeResultDialog ~ this.graph:", this.graph)
-        // window.localStorage.removeItem('noResource');
+        window.localStorage.removeItem("noResource");
       }
       this.resultCfg = {
         visible: false,
