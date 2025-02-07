@@ -1,3 +1,4 @@
+import { insertString } from "@/utils/index";
 import { KEY_CODE, IPTHRESHOLD } from "./config";
 
 export const isIP6 = (str) => /^IPv6$/i.test(str);
@@ -88,8 +89,23 @@ const checkError3 = ({ isfilterKeyCodes, isSelected, value }) =>
   !isfilterKeyCodes && !isSelected && value === "0";
 
 // NEXT 当内容加输入的数字大于255时，屏蔽输入
-const checkError4 = ({ isfilterKeyCodes, isSelected, value, key }) =>
-  !isfilterKeyCodes && !isSelected && value + key > IPTHRESHOLD.Max;
+const checkError4 = ({
+  isfilterKeyCodes,
+  isSelected,
+  value,
+  key,
+  cursorPosition,
+}) => {
+  const newValue = insertString({
+    index: cursorPosition,
+    originalStr: value,
+    insertStr: key,
+  });
+
+  // console.log(value, newValue);
+
+  return !isfilterKeyCodes && !isSelected && newValue > IPTHRESHOLD.Max;
+};
 
 // NEXT 屏蔽非数字键
 const checkError5 = ({
@@ -101,7 +117,7 @@ const checkError5 = ({
   KeyV,
 }) => {
   return isNaN(key) && !isfilterKeyCodes && !(ctrlKey && keyCode === KeyV);
-}
+};
 
 export const isError = ({
   key,
@@ -111,6 +127,7 @@ export const isError = ({
   ctrlKey,
   keyCode,
   newValue,
+  cursorPosition,
 }) => {
   const { Tab, Space, NumpadDecimal, NumpadComma, KeyV } = KEY_CODE;
   const error1 = checkError1({
@@ -123,7 +140,13 @@ export const isError = ({
   });
   const error2 = checkError2(newValue);
   const error3 = checkError3({ isfilterKeyCodes, isSelected, value });
-  const error4 = checkError4({ isfilterKeyCodes, isSelected, value, key });
+  const error4 = checkError4({
+    isfilterKeyCodes,
+    isSelected,
+    value,
+    key,
+    cursorPosition,
+  });
   const error5 = checkError5({
     key,
     isfilterKeyCodes,
@@ -132,6 +155,8 @@ export const isError = ({
     keyCode,
     KeyV,
   });
+
+  // console.log(error1, error2, error3, error4, error5);
 
   return error1 || error2 || error3 || error4 || error5;
 };
