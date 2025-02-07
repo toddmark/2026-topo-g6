@@ -56,6 +56,7 @@ export default {
   },
   props: {
     currentTopoId: null,
+    graph: Object,
   },
 
   watch: {
@@ -143,6 +144,18 @@ export default {
     },
 
     closeResultDialog() {
+
+      if (window.localStorage.getItem("noResource") === "true") {
+        console.log("🚀 ~ closeResultDialog ~ path:", this.$route)
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: '',
+        });
+        this.graph.fitView([20, 20, 20, 20]);
+        console.log("🚀 ~ closeResultDialog ~ this.graph:", this.graph)
+        // window.localStorage.removeItem('noResource');
+      }
       this.resultCfg = {
         visible: false,
         id: null,

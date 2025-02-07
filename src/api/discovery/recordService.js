@@ -31,7 +31,8 @@ const deletes = (ids) => {
   return monitorRequest({
     url: '/api/v1/discovery/record',
     method: 'delete',
-    data: data
+    data: data,
+    timeout: 0
   })
 }
 
