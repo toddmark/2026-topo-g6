@@ -536,6 +536,10 @@ export default {
     },
 
     getTable(id, config) {
+      if (!this.topoAlarm) {
+        // 如果底部告警关闭，那么不继续调用接口查询
+        return;
+      }
       if (!config) {
         config = {
           pageNum: 1,
