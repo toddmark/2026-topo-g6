@@ -116,11 +116,7 @@ export default {
       })
     },
     onDirty() {
-      if (this.ifAfterFirstTimeDirty) {
-        this.unsave = true;
-      } else {
-        this.ifAfterFirstTimeDirty = true;
-      }
+      this.unsave = true;
     },
   },
 };
