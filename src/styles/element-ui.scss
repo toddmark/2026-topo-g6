@@ -936,6 +936,14 @@ button.el-picker-panel__icon-btn {
   color: var(--basic-font-color);
 }
 
+.el-table-filter {
+  .el-table-filter__bottom {
+    button:nth-child(n + 2) {
+      margin-left: 8px;
+    }
+  }
+}
+
 // ######### el-tooltip start #########
 .el-tooltip__popper {
   max-width: 800px;
