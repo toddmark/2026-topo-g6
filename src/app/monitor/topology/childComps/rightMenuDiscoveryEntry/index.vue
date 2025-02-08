@@ -37,6 +37,7 @@
       :visible="resultCfg.visible"
       :id="resultCfg.id"
       @close="closeResultDialog"
+      :title="mode ==='quick' ? '123快速发现' : '高级发现'"
     ></result-dialog>
   </el-dialog>
 </template>
