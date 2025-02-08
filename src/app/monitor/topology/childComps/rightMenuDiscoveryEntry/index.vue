@@ -20,6 +20,7 @@
         <advance-mode
           v-if="mode === 'advance'"
           ref="advanceMode"
+          @changeMode="changeMode"
           :plan="discovery.plan"
           :disableMap="disableMap"
         />
@@ -157,14 +158,16 @@ export default {
 
     closeResultDialog() {
       if (window.localStorage.getItem("noResource") === "true") {
-        const { path } = this.$route;
-        this.$updateVisitedView({
-          path,
-          subTitle: "",
-        });
         this.graph.fitView([20, 20, 20, 20]);
         window.localStorage.removeItem("noResource");
       }
+
+      const { path } = this.$route;
+      this.$updateVisitedView({
+        path,
+        subTitle: "",
+      });
+
       this.resultCfg = {
         visible: false,
         id: null,
