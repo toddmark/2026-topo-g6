@@ -16,6 +16,7 @@ export default {
       rules: getRules(),
       tcpPortOptions: [],
       loading: false,
+      cfmBtnLoading: false,
     };
   },
   created() {
@@ -40,7 +41,9 @@ export default {
     save() {
       this.$refs.form.validate(async (valid) => {
         if (valid) {
+          this.cfmBtnLoading = true;
           const { success, message } = await saveSettings(this.settings);
+          this.cfmBtnLoading = false;
 
           if (success) {
             this.$success("保存成功");

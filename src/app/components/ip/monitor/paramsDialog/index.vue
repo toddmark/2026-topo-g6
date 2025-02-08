@@ -100,7 +100,7 @@
       element-loading-spinner=" "
     >
       <hite-button type="default" @click="close">关闭</hite-button>
-      <hite-button @click="save">保存</hite-button>
+      <hite-button :loading="cfmBtnLoading" @click="save">保存</hite-button>
     </div>
   </hite-dialog>
 </template>
