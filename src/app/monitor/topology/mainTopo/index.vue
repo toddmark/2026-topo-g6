@@ -791,7 +791,7 @@ export default {
                 this.graph,
                 {
                   AlarmLevel: this.__getTopoAlarmLevel(),
-                  theme: this.theme,
+                  theme: this.$$theme,
                   mode: this.mode,
                 }
               );

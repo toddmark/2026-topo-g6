@@ -85,7 +85,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="周期" prop="cron">
-                      <hite-input v-model="form.cron" />
+                      <hite-input v-model="form.cron" @blur="checkCron" />
                     </hite-form-item>
                   </hite-col>
                   <hite-col v-if="ifEditMode() || ifAddMode()" :span="3">
@@ -110,11 +110,11 @@
                           >删除</el-button
                         >
                       </div>
-                      <hite-main-table
+                      <hite-static-table
                         ref="actionListTable"
                         :searchBar="false"
-                        :page="form.actionList"
-                        v-model="actionsTableConfig"
+                        v-model="form.actionList"
+                        :config="actionsTableConfig"
                       >
                         <template v-slot:row="data">
                           <div v-if="data.column.name === 'param'">
@@ -126,7 +126,7 @@
                             >
                           </div>
                         </template>
-                      </hite-main-table>
+                      </hite-static-table>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -255,6 +255,7 @@
                         <hite-select
                           v-model="dialogForm.param.resource"
                           enum="credential_jdbc_type"
+                          :first="true"
                         ></hite-select>
                       </hite-form-item>
                     </hite-col>
@@ -324,7 +325,7 @@ export default {
     return {
       actionsTableConfig: {
         selectMode: "multi",
-        propHeight: "300px",
+        propHeight: 300,
         columns: [
           {
             name: "label",
@@ -422,17 +423,45 @@ export default {
         label: [{ required: true, message: "不能为空", trigger: "blur" }],
         type: [{ required: true, message: "不能为空", trigger: "change" }],
         subType: [{ required: true, message: "不能为空", trigger: "change" }],
-        waitInSecond: [{ required: true, message: "不能为空", trigger: "change" }],
-        "param.ipAddress": [{ required: true, message: "不能为空", trigger: "change" }],
-        "param.port": [{ required: true, message: "不能为空", trigger: "change" }],
-        "param.username": [{ required: true, message: "不能为空", trigger: "change" }],
-        "param.password": [{ required: true, message: "不能为空", trigger: "change" }],
-        "param.database": [{ required: true, message: "不能为空", trigger: "change" }],
-        "param.resource": [{ required: true, message: "不能为空", trigger: "change" }],
-        "param.sql": [{ required: true, message: "不能为空", trigger: "change" }],
+        waitInSecond: [
+          { required: true, message: "不能为空", trigger: "change" },
+        ],
+        "param.ipAddress": [
+          { required: true, message: "不能为空", trigger: "change" },
+        ],
+        "param.port": [
+          { required: true, message: "不能为空", trigger: "change" },
+        ],
+        "param.username": [
+          { required: true, message: "不能为空", trigger: "change" },
+        ],
+        "param.password": [
+          { required: true, message: "不能为空", trigger: "change" },
+        ],
+        "param.database": [
+          { required: true, message: "不能为空", trigger: "change" },
+        ],
+        "param.sql": [
+          { required: true, message: "不能为空", trigger: "change" },
+        ],
       },
+      lastCron: "",
     };
   },
+
+  // watch: {
+  //   "form.cron": {
+  //     handler(val, oldVal) {
+  //       const cronReg = /^\s*($|#|\w+\s*=|(\?|\*|(?:[0-5]?\d)(?:(?:-|\/|\,)(?:[0-5]?\d))?(?:,(?:[0-5]?\d)(?:(?:-|\/|\,)(?:[0-5]?\d))?)*)\s+(\?|\*|(?:[0-5]?\d)(?:(?:-|\/|\,)(?:[0-5]?\d))?(?:,(?:[0-5]?\d)(?:(?:-|\/|\,)(?:[0-5]?\d))?)*)\s+(\?|\*|(?:[01]?\d|2[0-3])(?:(?:-|\/|\,)(?:[01]?\d|2[0-3]))?(?:,(?:[01]?\d|2[0-3])(?:(?:-|\/|\,)(?:[01]?\d|2[0-3]))?)*)\s+(\?|\*|(?:0?[1-9]|[12]\d|3[01])(?:(?:-|\/|\,)(?:0?[1-9]|[12]\d|3[01]))?(?:,(?:0?[1-9]|[12]\d|3[01])(?:(?:-|\/|\,)(?:0?[1-9]|[12]\d|3[01]))?)*)\s+(\?|\*|(?:[1-9]|1[012])(?:(?:-|\/|\,)(?:[1-9]|1[012]))?(?:L|W)?(?:,(?:[1-9]|1[012])(?:(?:-|\/|\,)(?:[1-9]|1[012]))?(?:L|W)?)*|\?|\*|(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)(?:(?:-)(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC))?(?:,(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)(?:(?:-)(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC))?)*)\s+(\?|\*|(?:[0-6])(?:(?:-|\/|\,|#)(?:[0-6]))?(?:L)?(?:,(?:[0-6])(?:(?:-|\/|\,|#)(?:[0-6]))?(?:L)?)*|\?|\*|(?:MON|TUE|WED|THU|FRI|SAT|SUN)(?:(?:-)(?:MON|TUE|WED|THU|FRI|SAT|SUN))?(?:,(?:MON|TUE|WED|THU|FRI|SAT|SUN)(?:(?:-)(?:MON|TUE|WED|THU|FRI|SAT|SUN))?)*)(|\s)+(\?|\*|(?:|\d{4})(?:(?:-|\/|\,)(?:|\d{4}))?(?:,(?:|\d{4})(?:(?:-|\/|\,)(?:|\d{4}))?)*))$/;
+  //       console.log("val", cronReg.test(val));
+  //       if(cronReg.test(val)) {
+  //         this.form.cron = val;
+  //       } else {
+  //         this.form.cron = oldVal;
+  //       }
+  //     },
+  //   },
+  // },
 
   created() {
     if (this.$route.params.id) {
@@ -440,6 +469,9 @@ export default {
       timeTaskService.getTaskPlan(taskId).then((res) => {
         if (res.status === 200) {
           this.form = res.data;
+          if (this.form.cron) {
+            this.lastCron = this.form.cron;
+          }
           this.initialData = JSON.stringify(this.form);
         }
       });
@@ -586,6 +618,16 @@ export default {
     },
     delActionOperate(row, index) {
       this.form.actionList.splice(index, 1);
+    },
+    checkCron() {
+      const cronReg = /^\s*($|#|\w+\s*=|(\?|\*|(?:[0-5]?\d)(?:(?:-|\/|\,)(?:[0-5]?\d))?(?:,(?:[0-5]?\d)(?:(?:-|\/|\,)(?:[0-5]?\d))?)*)\s+(\?|\*|(?:[0-5]?\d)(?:(?:-|\/|\,)(?:[0-5]?\d))?(?:,(?:[0-5]?\d)(?:(?:-|\/|\,)(?:[0-5]?\d))?)*)\s+(\?|\*|(?:[01]?\d|2[0-3])(?:(?:-|\/|\,)(?:[01]?\d|2[0-3]))?(?:,(?:[01]?\d|2[0-3])(?:(?:-|\/|\,)(?:[01]?\d|2[0-3]))?)*)\s+(\?|\*|(?:0?[1-9]|[12]\d|3[01])(?:(?:-|\/|\,)(?:0?[1-9]|[12]\d|3[01]))?(?:,(?:0?[1-9]|[12]\d|3[01])(?:(?:-|\/|\,)(?:0?[1-9]|[12]\d|3[01]))?)*)\s+(\?|\*|(?:[1-9]|1[012])(?:(?:-|\/|\,)(?:[1-9]|1[012]))?(?:L|W)?(?:,(?:[1-9]|1[012])(?:(?:-|\/|\,)(?:[1-9]|1[012]))?(?:L|W)?)*|\?|\*|(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)(?:(?:-)(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC))?(?:,(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)(?:(?:-)(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC))?)*)\s+(\?|\*|(?:[0-6])(?:(?:-|\/|\,|#)(?:[0-6]))?(?:L)?(?:,(?:[0-6])(?:(?:-|\/|\,|#)(?:[0-6]))?(?:L)?)*|\?|\*|(?:MON|TUE|WED|THU|FRI|SAT|SUN)(?:(?:-)(?:MON|TUE|WED|THU|FRI|SAT|SUN))?(?:,(?:MON|TUE|WED|THU|FRI|SAT|SUN)(?:(?:-)(?:MON|TUE|WED|THU|FRI|SAT|SUN))?)*)(|\s)+(\?|\*|(?:|\d{4})(?:(?:-|\/|\,)(?:|\d{4}))?(?:,(?:|\d{4})(?:(?:-|\/|\,)(?:|\d{4}))?)*))$/;
+      console.log("val", cronReg.test(this.form.cron), this.form.cron);
+      if (cronReg.test(this.form.cron)) {
+        this.form.cron = this.form.cron;
+        this.lastCron = this.form.cron;
+      } else {
+        this.form.cron = this.lastCron;
+      }
     },
   },
 };

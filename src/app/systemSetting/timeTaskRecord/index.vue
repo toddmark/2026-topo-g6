@@ -8,6 +8,7 @@
           :page="page"
           :searchBar="searchBar"
           @load="getTaskRecordList"
+          v-loading="loading"
         >
           <template #headers>
             <hite-button
@@ -158,6 +159,7 @@ export default {
         },
         sort: { column: "finishedTime", order: "desc" },
       },
+      loading: false,
     };
   },
 
@@ -173,12 +175,14 @@ export default {
       };
       return result[value];
     },
+
     getTaskRecordList(config) {
-      console.log("🚀 ~ getTaskRecordList ~ config:", config);
+      this.loading = true;
       if (this.filter) {
         config.filters.push({ ...this.filter });
       }
       timeTaskService.getTaskRecordPage(config).then((res) => {
+        this.loading = false;
         if (res.status === 200) {
           this.page = res.data.rows;
           this.tableConfig.total = res.data.total;
