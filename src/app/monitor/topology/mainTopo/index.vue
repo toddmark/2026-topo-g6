@@ -1818,6 +1818,7 @@ export default {
         const nodes = this.graph.findAllByState("node", "selected");
         this.config.nodeStyle = newVal.nodeStyle;
         if (typeof newVal === "object" && nodes.length === 0) {
+          // 仅当没有选择节点是，触发全局配置更新
           this.config = {
             ...this.config,
             ...newVal,
