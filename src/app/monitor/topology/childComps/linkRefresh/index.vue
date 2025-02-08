@@ -9,26 +9,32 @@
     class="link-refresh-dialog"
   >
     <div class="dialog-wrapper link-refresh-content" v-loading="loading">
-      <div :class="isTopoMode() ? 'linkRefresh-right-drawer' : ''">
-        <div class="drawer-container">
-          <LinkRefreshTableVue
-            v-if="linkTableGet"
-            ref="linkTable"
-            :list="linkTable"
-            :resourceIds="resourceIds"
-            @getTopo="getTopo"
-            :mode="mode"
+      <hite-row>
+        <hite-col :span="12">
+          <TopoBox
+            v-if="!loading && isTopoMode()"
+            ref="topoBox"
+            :data="topo.data"
+            :initParams="topo.initParams"
+            :layoutMap="topo.layoutMap"
+            @afterFirstLayout="afterFirstLayout"
           />
-        </div>
-      </div>
-      <TopoBox
-        v-if="!loading && isTopoMode()"
-        ref="topoBox"
-        :data="topo.data"
-        :initParams="topo.initParams"
-        :layoutMap="topo.layoutMap"
-        @afterFirstLayout="afterFirstLayout"
-      />
+        </hite-col>
+        <hite-col :span="12">
+          <div :class="isTopoMode() ? 'linkRefresh-right-drawer' : ''">
+            <div class="drawer-container">
+              <LinkRefreshTableVue
+                v-if="linkTableGet"
+                ref="linkTable"
+                :list="linkTable"
+                :resourceIds="resourceIds"
+                @getTopo="getTopo"
+                :mode="mode"
+              />
+            </div>
+          </div>
+        </hite-col>
+      </hite-row>
       <err-notice ref="errNotice"></err-notice>
     </div>
     <div slot="footer" class="dialog-footer">
@@ -260,10 +266,10 @@ export default {
 }
 
 .linkRefresh-right-drawer {
-  position: absolute;
-  top: 32px;
-  right: 0;
-  width: 650px;
+  // position: absolute;
+  // top: 32px;
+  // right: 0;
+  // width: 650px;
   height: 90%;
   background: var(--basic-bg-color);
   z-index: 999;
