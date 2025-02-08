@@ -431,6 +431,9 @@ export default {
     alarmConf: {
       type: Array,
     },
+    topoAlarm: {
+      type: Boolean,
+    },
   },
 
   watch: {
@@ -472,6 +475,10 @@ export default {
     },
 
     getConfig() {
+      if (!this.topoAlarm) {
+        // 如果底部告警关闭，那么不继续调用接口查询
+        return;
+      }
       this.tabs = this.alarmConf.map((item) => ({
         ...item,
         index: item.index.toString(),

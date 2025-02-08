@@ -50,6 +50,7 @@
         ref="topoAlarm"
         :topologyId="currentTopoId"
         :alarmConf="config.alarmConf"
+        :topoAlarm="config.topoAlarm"
       />
     </div>
     <err-notice ref="errNotice"></err-notice>
