@@ -448,6 +448,12 @@ export default {
         this.getConfig();
       }
     },
+
+    topoAlarm(newVal) {
+      if (newVal) {
+        this.getConfig();
+      }
+    },
   },
 
   mounted() {
