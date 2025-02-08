@@ -155,15 +155,39 @@
       </div>
     </hite-dialog>
 
-    <hite-dialog title="告警确认" :visible.sync="dialogEnsureVisible" width="600px" @close="closeEnsure">
-      <hite-form :model="ensureForm" :rules="ensureRules" label-position="right" label-width="100px" ref="ensureForm"
-        class="dialog-form leave-message-entry-form">
-        <hite-form-item label="再次告警提醒" prop="delay" v-if="ensureForm.alarmType !== 'storm'">
-          <hite-radio-group v-model="ensureForm.delayTime" :options="delayTimeOptions">
+    <hite-dialog
+      title="告警确认"
+      :visible.sync="dialogEnsureVisible"
+      width="600px"
+      @close="closeEnsure"
+    >
+      <hite-form
+        :model="ensureForm"
+        :rules="ensureRules"
+        label-position="right"
+        label-width="100px"
+        ref="ensureForm"
+        class="dialog-form leave-message-entry-form"
+      >
+        <hite-form-item
+          label="再次告警提醒"
+          prop="delay"
+          v-if="ensureForm.alarmType !== 'storm'"
+        >
+          <hite-radio-group
+            v-model="ensureForm.delayTime"
+            :options="delayTimeOptions"
+          >
           </hite-radio-group>
         </hite-form-item>
         <hite-form-item label="确认信息" prop="confirmData.confirmInfo">
-          <hite-input v-model="ensureForm.confirmData.confirmInfo" placeholder="请输入" type="textarea" maxlength="1000" :rows="4"></hite-input>
+          <hite-input
+            v-model="ensureForm.confirmData.confirmInfo"
+            placeholder="请输入"
+            type="textarea"
+            maxlength="1000"
+            :rows="4"
+          ></hite-input>
         </hite-form-item>
       </hite-form>
       <div slot="footer" class="dialog-footer">
@@ -363,33 +387,40 @@ export default {
         alarmType: "",
         confirmData: {
           confirmInfo: "",
-        }
+        },
       },
       ensureRules: {
-        'confirmData.confirmInfo': [
-          { required: true, message: '不能为空', trigger: 'blur' }
-        ]
+        "confirmData.confirmInfo": [
+          { required: true, message: "不能为空", trigger: "blur" },
+        ],
       },
       dialogEnsureVisible: false,
-      delayTimeOptions: [{
-        label: "不延迟",
-        value: 0
-      }, {
-        label: "10分钟",
-        value: 600
-      }, {
-        label: "30分钟",
-        value: 1800
-      }, {
-        label: "1小时",
-        value: 3600
-      }, {
-        label: "6小时",
-        value: 21600
-      }, {
-        label: "12小时",
-        value: 43200
-      }],
+      delayTimeOptions: [
+        {
+          label: "不延迟",
+          value: 0,
+        },
+        {
+          label: "10分钟",
+          value: 600,
+        },
+        {
+          label: "30分钟",
+          value: 1800,
+        },
+        {
+          label: "1小时",
+          value: 3600,
+        },
+        {
+          label: "6小时",
+          value: 21600,
+        },
+        {
+          label: "12小时",
+          value: 43200,
+        },
+      ],
     };
   },
 
@@ -399,6 +430,9 @@ export default {
     },
     alarmConf: {
       type: Array,
+    },
+    topoAlarm: {
+      type: Boolean,
     },
   },
 
@@ -413,7 +447,7 @@ export default {
       if (newVal) {
         this.getConfig();
       }
-    }
+    },
   },
 
   mounted() {
@@ -441,6 +475,10 @@ export default {
     },
 
     getConfig() {
+      if (!this.topoAlarm) {
+        // 如果底部告警关闭，那么不继续调用接口查询
+        return;
+      }
       this.tabs = this.alarmConf.map((item) => ({
         ...item,
         index: item.index.toString(),
@@ -546,44 +584,46 @@ export default {
       }
     },
     closeEnsure() {
-      this.dialogEnsureVisible = false
-      this.ensureForm.alarmIds = []
-      this.ensureForm.delayTime = 0
-      this.ensureForm.alarmType = ""
-      this.ensureForm.confirmData.confirmInfo = ""
+      this.dialogEnsureVisible = false;
+      this.ensureForm.alarmIds = [];
+      this.ensureForm.delayTime = 0;
+      this.ensureForm.alarmType = "";
+      this.ensureForm.confirmData.confirmInfo = "";
     },
     ensureAlarm({ id, alarmType }) {
-      this.ensureForm.alarmIds = [id]
-      this.ensureForm.alarmType = alarmType
-      this.dialogEnsureVisible = true
+      this.ensureForm.alarmIds = [id];
+      this.ensureForm.alarmType = alarmType;
+      this.dialogEnsureVisible = true;
     },
     confirmEnsureAlarm() {
-      this.$refs.ensureForm.validate(valid => {
-        if(valid) {
-          const params = JSON.parse(JSON.stringify(this.ensureForm))
-          if(this.ensureForm.alarmType === 'storm') {
-            Reflect.deleteProperty(params, 'delayTime')
+      this.$refs.ensureForm.validate((valid) => {
+        if (valid) {
+          const params = JSON.parse(JSON.stringify(this.ensureForm));
+          if (this.ensureForm.alarmType === "storm") {
+            Reflect.deleteProperty(params, "delayTime");
           } else {
-            params.delayTime = params.delayTime <= 0? null: params.delayTime
+            params.delayTime = params.delayTime <= 0 ? null : params.delayTime;
           }
-          const delayLabel = this.delayTimeOptions.find(item => item.value === this.ensureForm.delayTime).label
-          params.confirmData.confirmInfo += '[告警延迟' + delayLabel + ']'
-          alarmService.ensureDelayAlarm(params).then(res => {
+          const delayLabel = this.delayTimeOptions.find(
+            (item) => item.value === this.ensureForm.delayTime
+          ).label;
+          params.confirmData.confirmInfo += "[告警延迟" + delayLabel + "]";
+          alarmService.ensureDelayAlarm(params).then((res) => {
             if (res.status === 200) {
               this.$message({
-                message: '确认成功',
-                type: 'success',
+                message: "确认成功",
+                type: "success",
               });
               this.$store.dispatch("app/setAlarmConfirmed", true);
-              this.closeEnsure()
+              this.closeEnsure();
             } else {
-              this.$errorTip(res.message)
+              this.$errorTip(res.message);
             }
-          })
+          });
         } else {
-          return false
+          return false;
         }
-      })
+      });
     },
     popConfirmAlarm({ id }) {
       this.confirmForm.alarmId = id;
@@ -651,7 +691,7 @@ export default {
       this.getConfig();
     },
     removeFile() {
-      this.$refs.fileInput.value = ""
+      this.$refs.fileInput.value = "";
       this.confirmForm.fileCode = "";
       this.confirmForm.fileName = "";
     },
