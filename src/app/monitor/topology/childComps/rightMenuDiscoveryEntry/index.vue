@@ -1,7 +1,7 @@
 <template>
   <el-dialog
     class="common-dialog"
-    :title="'自动发现'"
+    :title="'自动发现' + mode"
     :visible="visible"
     width="1000px"
     height="80%"
@@ -141,7 +141,6 @@ export default {
     },
     close(id) {
       this.visible = false;
-      this.mode = "quick";
       if (id != null) {
         this.$nextTick(() => {
           this.$emit("done", id);
@@ -169,6 +168,7 @@ export default {
         subTitle: "",
       });
 
+      this.mode = "quick";
       this.resultCfg = {
         visible: false,
         id: null,
@@ -214,7 +214,7 @@ export default {
     },
 
     setCredentialDetail() {
-      console.log(this.discovery.plan, this.credential.conditions);
+      // console.log(this.discovery.plan, this.credential.conditions);
       this.discovery.plan.ipRanges.forEach((item) => {
         if (!this.credential.conditions.includes(item)) {
           this.credential.conditions.push(item);
