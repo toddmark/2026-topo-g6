@@ -1806,7 +1806,6 @@ export default {
         return;
       }
       // 终端定位（不在拓扑中）
-      console.log("111", this.locationData);
       if (
         this.locationData &&
         this.locationData.terminal &&
@@ -1836,6 +1835,9 @@ export default {
           linkIndex >= 0 ? linkResourceIds[linkIndex] : null;
         this.addTerminateNode(linkNode, linkPort, linkResourceId);
         this.addTerminateEdge(linkNode, linkPort, linkResourceId);
+        if(this.locationData.terminalLocationModel.linkIp != null && this.locationData.terminalLocationModel.linkIp !== '' && this.locationData.terminalLocationModel.linkIp !== linkNode.getModel().ip) {
+          this.addLinkIp(linkNode, this.locationData.terminalLocationModel.linkIp, linkResourceId)
+        }
       } else if (this.locationData && !this.locationData.terminal && this.locationData.topologyLocationModel) {
         const resourceId = this.locationData.topologyLocationModel.resourceId;
         const currentNode = this.graph.getNodes().filter((item) => {
@@ -1938,6 +1940,43 @@ export default {
         },
       };
       this.graph.addItem("edge", edge);
+    },
+    addLinkIp(linkNode, linkIp, linkResourceId) {
+      if(!linkNode) {
+        return
+      }
+      const group = linkNode.getContainer()
+      const linkModel = linkNode.getModel()
+      const linkConfig = linkModel.config
+      const boxWidth = linkModel.width
+      const boxHeight = linkModel.height
+      console.log(linkConfig);
+      const textFontSize = linkConfig.fontSize || 12 || Math.round(boxWidth * 12 / 50)
+      let indexHeight = 16 * textFontSize / 16;
+      if(linkConfig.nodeLabelType && linkConfig.nodeLabelType.length > 0) {
+        const labelShapes = linkConfig.nodeLabelType.map(label => `node-text-shape-${label}`)
+        const shapes = group.findAll(() => true)
+        shapes.forEach(item => {
+          const shapeName = item.get('name')
+          if(labelShapes.includes(shapeName)) {
+            indexHeight += 16 * textFontSize / 16;
+          }
+        })
+      }
+      group.addShape('text', {
+        attrs: {
+          text: linkIp,
+          x: boxWidth / 2,
+          y: Math.round(boxHeight + indexHeight - 8),
+
+          fontSize: textFontSize,
+          textAlign: 'center',
+          textBaseline: 'middle',
+          fill: '#34982A',
+        },
+        // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+        name: 'link-ip-shape',
+      });
     },
     openTopoListLocationDialog() {
       this.$refs.topoListLocation.openTopoListLocationDialog(

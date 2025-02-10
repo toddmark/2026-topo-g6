@@ -11,6 +11,9 @@
         <main class="content">
           <hite-row>
             <hite-col :span="12">
+              <!-- 子组件表单 -->
+              <slot name="formItem"></slot>
+              <!-- end 子组件表单 -->
               <hite-form-item label="发现名称" prop="label" key="label">
                 <hite-input
                   v-model="plan.label"
@@ -131,7 +134,7 @@
               ></meta-resource>
             </hite-form-item>
           </hite-col>
-          <hite-col :span="24" :gutter="20"  v-if="!hideMap.excludeMetaClasses">
+          <hite-col :span="24" :gutter="20" v-if="!hideMap.excludeMetaClasses">
             <hite-form-item
               label="排除类型"
               prop="excludeMetaClasses"
@@ -146,7 +149,15 @@
             </hite-form-item>
           </hite-col>
           <hite-col
-            v-if="plan.importMode === 'auto' && plan.method === 'direct' && !hideMap.topologyList && (mode !== 'component' || (mode === 'component' && topoName !== 'subnet' && topoName !== 'default_topology') )"
+            v-if="
+              plan.importMode === 'auto' &&
+              plan.method === 'direct' &&
+              !hideMap.topologyList &&
+              (mode !== 'component' ||
+                (mode === 'component' &&
+                  topoName !== 'subnet' &&
+                  topoName !== 'default_topology'))
+            "
             :span="12"
           >
             <hite-form-item

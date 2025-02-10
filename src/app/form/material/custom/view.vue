@@ -78,7 +78,15 @@ export default {
     },
     $validate() {
       return new Promise((resolve, reject) => {
-        resolve(true);
+        if (this.element.parameters.mode == "component" && this.$refs.custom.$validate != null) {
+          this.$refs.custom.$validate().then(valid => {
+            resolve(valid)
+          }).catch(err => {
+            reject(err)
+          })
+        } else {
+          resolve(true);
+        }
       });
     },
   },

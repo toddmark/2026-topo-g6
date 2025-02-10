@@ -588,9 +588,12 @@ aside {
       }
       .el-table__column-filter-trigger {
         position: absolute;
-        right: 6px;
+        right: 8px;
         top: 50%;
         transform: translateY(-50%);
+        i {
+          transform: scale(1);
+        }
       }
 
       &.is-sortable {
@@ -598,7 +601,7 @@ aside {
           padding-right: 26px;
         }
         .el-table__column-filter-trigger {
-          right: 20px;
+          right: 21px;
         }
       }
     }
@@ -896,9 +899,12 @@ aside {
 
       .el-table__column-filter-trigger {
         position: absolute;
-        right: 6px;
+        right: 8px;
         top: 50%;
         transform: translateY(-50%);
+        i {
+          transform: scale(1);
+        }
       }
 
       &.is-sortable {
@@ -906,7 +912,7 @@ aside {
           padding-right: 26px;
         }
         .el-table__column-filter-trigger {
-          right: 20px;
+          right: 21px;
         }
       }
     }

@@ -78,7 +78,10 @@ export default {
             }
             const { id, isLeaf } = item;
             item.value = `${item.id}-${item.isLeaf}`;
-            arr.push(item);
+            if (item.flag === "1") {
+              /// 非系统目录
+              arr.push(item);
+            }
           }
         });
         return arr;
@@ -127,6 +130,7 @@ export default {
         this.currentNodeData = null;
       }
     },
+
     confirm() {
       this.$refs["form"].validate((valid) => {
         if (valid) {
@@ -146,9 +150,9 @@ export default {
     },
 
     treeCheck(val) {
-      console.log("🚀 ~ treeCheck ~ val:", val);
+      console.log("🚀 ~ treeCheck ~ val:", val)
       if (val.length > 0) {
-        this.form.treeCheck = val.at(-1)[0].split("-")?.[0];
+        this.form.treeCheck = val.at(-1).split("-")?.[0];
       }
     },
   },
