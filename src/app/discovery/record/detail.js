@@ -21,6 +21,10 @@ export default {
       type: String,
       default: 'router'
     },
+    paramsDlgDisabled: {
+      type: Boolean,
+      default: true,
+    },
     discoveryDetailId: {
       type: Number
     },

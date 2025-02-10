@@ -19,7 +19,7 @@
                   v-model="plan.label"
                   maxlength="50"
                   placeholder="请输入"
-                  :disabled="disableMap.label"
+                  :disabled="disableMap.label || disabled"
                 />
               </hite-form-item>
               <hite-form-item
@@ -28,7 +28,10 @@
                 prop="samplingAppId"
                 key="samplingAppId"
               >
-                <sampling-select v-model="plan.samplingAppId" />
+                <sampling-select
+                  v-model="plan.samplingAppId"
+                  :disabled="disableMap.samplingAppId || disabled"
+                />
               </hite-form-item>
               <hite-form-item
                 label="入库方式"
@@ -38,7 +41,7 @@
                 <hite-radio-group
                   v-model="plan.importMode"
                   :enum="'discovery_import_mode'"
-                  :disabled="disableMap.importMode"
+                  :disabled="disableMap.importMode || disabled"
                 />
               </hite-form-item>
             </hite-col>
@@ -58,7 +61,7 @@
               <hite-radio-group
                 v-model="plan.method"
                 :enum="'discovery_method'"
-                :disabled="disableMap.method"
+                :disabled="disableMap.method || disabled"
                 @change="handleMethodChange"
               />
             </hite-form-item>
@@ -75,7 +78,7 @@
                 :min="2"
                 :max="5"
                 controls-position="right"
-                :disabled="disableMap.depthLimit"
+                :disabled="disableMap.depthLimit || disabled"
               />
             </hite-form-item>
           </hite-col>
@@ -89,7 +92,7 @@
               <hite-ip-range
                 v-model="plan.ipRanges"
                 :multiple="true"
-                :disabled="disabled || disableMap.ipRanges"
+                :disabled="disableMap.ipRanges || disabled"
               ></hite-ip-range>
             </hite-form-item>
             <hite-form-item
@@ -101,7 +104,7 @@
               <hite-ip-range
                 v-model="plan.excludeIpRanges"
                 :multiple="true"
-                :disabled="disabled || disableMap.excludeIpRanges"
+                :disabled="disableMap.excludeIpRanges || disabled"
               ></hite-ip-range>
             </hite-form-item>
           </hite-col>
@@ -113,7 +116,7 @@
                   { value: 'all', label: '所有' },
                   { value: 'custom', label: '自定义' },
                 ]"
-                :disabled="disableMap.meta"
+                :disabled="disableMap.meta || disabled"
                 @change="handleMetaChange"
               >
               </hite-radio-group>
@@ -130,7 +133,7 @@
                 v-model="plan.metaClasses"
                 :multiple="true"
                 ignore="Link"
-                :disabled="disableMap.metaClasses"
+                :disabled="disableMap.metaClasses || disabled"
               ></meta-resource>
             </hite-form-item>
           </hite-col>
@@ -144,7 +147,7 @@
                 v-model="plan.excludeMetaClasses"
                 :multiple="true"
                 ignore="Link"
-                :disabled="disableMap.excludeMetaClasses"
+                :disabled="disableMap.excludeMetaClasses || disabled"
               ></meta-resource>
             </hite-form-item>
           </hite-col>
@@ -190,7 +193,7 @@
                 v-model="plan.discoverLink"
                 :trueLabel="1"
                 :falseLabel="0"
-                :disabled="disableMap.discoverLink"
+                :disabled="disableMap.discoverLink || disabled"
               />
             </hite-form-item>
           </hite-col>
@@ -209,8 +212,8 @@
               >
                 <credential-table
                   v-model="plan.credentialList"
-                  :disabled="disabled || disableMap.credentialList"
-                  :ifShowSelection="!disabled"
+                  :disabled="disableMap.credentialList || disabled"
+                  :ifShowSelection="!disabled && !disableMap.credentialList"
                 />
               </hite-form-item>
             </hite-col>
