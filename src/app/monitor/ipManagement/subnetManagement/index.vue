@@ -52,7 +52,7 @@
               class="iconfont el-icon-setting"
               style="font-size: 20px; color: #39adff"
               @click="toggleSubnetSum"
-              title="IP汇总"
+              title="网段配置"
             >
             </i>
           </span>

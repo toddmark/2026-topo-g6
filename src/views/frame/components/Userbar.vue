@@ -153,7 +153,9 @@
               </form>
               <div class="file-list" v-if="confirmForm.fileName">
                 <i class="el-icon-document"></i>
-                <span class="file-name">{{ confirmForm.fileName }}</span>
+                <span class="file-name" :title="confirmForm.fileName">
+                  {{ confirmForm.fileName }}
+                </span>
                 <i class="file-success iconfont">&#xe63a;</i>
               </div>
             </div>
