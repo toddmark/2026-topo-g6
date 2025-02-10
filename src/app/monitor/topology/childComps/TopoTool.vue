@@ -1831,30 +1831,30 @@ export default {
                 linkIndex
               ]
             : null;
-        const linkResourceId =
-          linkIndex >= 0 ? linkResourceIds[linkIndex] : null;
-        this.addTerminateNode(linkNode, linkPort, linkResourceId);
+        const linkResourceId = linkIndex >= 0 ? linkResourceIds[linkIndex] : null;
+        this.addTerminateNode(linkNode, linkPort, linkResourceId, this.locationData.terminalLocationModel.linkIp);
         this.addTerminateEdge(linkNode, linkPort, linkResourceId);
-        if(this.locationData.terminalLocationModel.linkIp != null && this.locationData.terminalLocationModel.linkIp !== '' && this.locationData.terminalLocationModel.linkIp !== linkNode.getModel().ip) {
-          this.addLinkIp(linkNode, this.locationData.terminalLocationModel.linkIp, linkResourceId)
-        }
       } else if (this.locationData && !this.locationData.terminal && this.locationData.topologyLocationModel) {
         const resourceId = this.locationData.topologyLocationModel.resourceId;
-        const currentNode = this.graph.getNodes().filter((item) => {
-          return item.getModel().resourceId === resourceId;
+        const currentNode = this.graph.find('node', node => {
+          return node.getModel().resourceId === resourceId;
+        })
+        if(this.searchLabel !== currentNode.getModel().ip) {
+          this.addLinkIp(currentNode, this.searchLabel, resourceId)
+        } else {
+          this.removeLinkIp(currentNode)
+        }
+        this.$nextTick(() => {
+          currentNode.setState("selected", true);
+          executeAnimation(currentNode, this.graph);
         });
-        // !延时定位，
-        setTimeout(() => {
-          currentNode[0].setState("selected", true);
-          executeAnimation(currentNode[0], this.graph);
-        }, 2000);
       } else {
         this.$nextTick(() => {
           this.clickToolItem("search");
         });
       }
     },
-    addTerminateNode(linkNode, linkPort, linkResourceId) {
+    addTerminateNode(linkNode, linkPort, linkResourceId, linkIp) {
       let newNodeX = 0;
       let newNodeY = 0;
       if (linkNode) {
@@ -1911,7 +1911,14 @@ export default {
           }
         });
         const node = linkNode || newNode;
-        node && executeAnimation(linkNode, this.graph);
+        if(linkIp != null && linkIp !== '' && linkIp !== linkNode.getModel().ip) {
+          this.addLinkIp(linkNode, linkIp, linkResourceId)
+        } else {
+          this.removeLinkIp(linkNode)
+        }
+        this.$nextTick(() => {
+          node && executeAnimation(linkNode, this.graph);
+        })
       });
     },
     addTerminateEdge(linkNode, linkPort, linkResourceId) {
@@ -1950,7 +1957,6 @@ export default {
       const linkConfig = linkModel.config
       const boxWidth = linkModel.width
       const boxHeight = linkModel.height
-      console.log(linkConfig);
       const textFontSize = linkConfig.fontSize || 12 || Math.round(boxWidth * 12 / 50)
       let indexHeight = 16 * textFontSize / 16;
       if(linkConfig.nodeLabelType && linkConfig.nodeLabelType.length > 0) {
@@ -1977,6 +1983,15 @@ export default {
         // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
         name: 'link-ip-shape',
       });
+    },
+    removeLinkIp(linkNode) {
+      const group = linkNode.getContainer()
+      const linkIpShape = group.find(function (item) {
+        return item.get('name') === 'link-ip-shape'; // 找到首个填充为红色的图形
+      });
+      if(linkIpShape) {
+        group.removeChild(linkIpShape);
+      }
     },
     openTopoListLocationDialog() {
       this.$refs.topoListLocation.openTopoListLocationDialog(

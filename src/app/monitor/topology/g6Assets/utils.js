@@ -705,7 +705,7 @@ const executeAnimation = (node, graph, focus = true) => {
         return;
       }
 
-      if (name.includes("node-text-shape")) {
+      if (name.includes("node-text-shape") || name === 'link-ip-shape') {
         item.animate(
           (ratio) => {
             const diff = ratio <= 0.5 ? ratio * 100 : (1 - ratio) * 100;
@@ -763,7 +763,7 @@ const executeAnimation = (node, graph, focus = true) => {
         return;
       }
 
-      if (name.includes("card-node-text-rect-shape")) {
+      if (name.includes("card-node-text-rect-shape") || name === 'link-ip-shape') {
         // 卡片模式文字底图色块
         const textHeight = item.attr('height');
 
