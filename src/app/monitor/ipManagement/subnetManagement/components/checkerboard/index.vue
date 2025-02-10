@@ -60,10 +60,7 @@
           </div>
         </div>
       </div>
-      <scan-tip
-        :node="node"
-        @start="start"
-      ></scan-tip>
+      <scan-tip :node="node" @start="start"></scan-tip>
     </div>
     <div class="ip-address-status-list-container" v-if="ipList.length > 0">
       <div class="ip-address-status-list-wrapper">
@@ -205,9 +202,10 @@
               </template>
               <template v-else>
                 <div
-                  class="ip-address-status-item"
+                  class="ip-address-status-item ip-address-status-item-useful"
                   :class="getItemClass(item)"
                   @contextmenu.prevent="(e) => showContextMenu({ e, item })"
+                  @click="() => openMonitorStatusDialog({ data: item })"
                 >
                   <div class="ip-address-status-item-label">{{ index }}</div>
                   <div
@@ -237,6 +235,14 @@
       :list="ipAllocateDialogConfig.list"
       @close="closeIpAllocateDialog"
     ></ip-allocate-dialog>
+
+    <monitor-status-dialog
+      v-if="monitorStatusDialogCfg.visible"
+      :visible="monitorStatusDialogCfg.visible"
+      :ip="monitorStatusDialogCfg.ip"
+      :title="`${monitorStatusDialogCfg.ip} 最近状态`"
+      @close="closeMonitorStatusDialog"
+    />
 
     <position-tooltip
       :show="menuProps.visible"
@@ -462,6 +468,10 @@
           justify-content: center;
           position: relative;
           user-select: none;
+
+          &.ip-address-status-item-useful {
+            cursor: pointer;
+          }
 
           &.ip-address-status-item-online {
             background: var(--ip-online-unused-url) no-repeat;

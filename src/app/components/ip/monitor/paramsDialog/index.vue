@@ -1,7 +1,7 @@
 <template>
   <hite-dialog
     title="IP监控参数"
-    :visible.sync="visible"
+    :visible="visible"
     width="1000px"
     height="80%"
     :append-to-body="false"
@@ -11,11 +11,11 @@
       <hite-form
         ref="form"
         :model="settings"
-        label-width="120px"
+        label-width="150px"
         :rules="rules"
         class="dialog-form"
       >
-        <hite-row :span="24" :gutter="20" style="margin-right: 25px">
+        <hite-row :span="24" :gutter="0">
           <hite-col :span="12">
             <hite-form-item label="资源监控间隔(s)" prop="interval">
               <el-input-number
@@ -89,6 +89,29 @@
               ></hite-select>
             </hite-form-item>
           </hite-col>
+          <hite-col :span="12">
+            <hite-form-item label="是否开启ARP" prop="arpEnable">
+              <hite-switch
+                v-model="settings.arpEnable"
+                :active-value="true"
+                :inactive-value="false"
+                active-text="开启"
+                inactive-text="关闭">
+              </hite-switch>
+            </hite-form-item>
+          </hite-col>
+          <hite-col :span="12">
+            <hite-form-item label="ARP状态超时时间(s)" prop="arpTimeout">
+              <el-input-number
+                v-model="settings.arpTimeout"
+                :min="1"
+                :max="10000"
+                :controls="false"
+                placeholder="请输入"
+                style="width: 100%"
+              />
+            </hite-form-item>
+          </hite-col>
         </hite-row>
       </hite-form>
     </div>
@@ -107,4 +130,13 @@
 
 <script src="./index.js"></script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.dialog-form {
+  padding: 20px 24px 10px 44px;
+  ::v-deep {
+    .el-form-item {
+      padding-right: 20px !important;
+    }
+  }
+}
+</style>

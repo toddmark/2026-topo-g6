@@ -1,4 +1,6 @@
 import PositionTooltip from "@/app/components/positionTooltip/index.vue";
+import MonitorStatusDialog from "@/app/components/ip/monitor/statusDialog/index.vue";
+import { getMonitorStatusDialogCfg } from "@/app/components/ip/monitor/statusDialog/utils/config";
 import ScanTip from "../scanTip/index.vue";
 import IpAllocateDialog from "../ipAllocateDialog/index.vue";
 import Description from "../description/index.vue";
@@ -13,7 +15,13 @@ import { querySubnetIp } from "./utils/request";
 
 export default {
   name: "Checkerboard",
-  components: { ScanTip, PositionTooltip, IpAllocateDialog, Description },
+  components: {
+    ScanTip,
+    PositionTooltip,
+    IpAllocateDialog,
+    Description,
+    MonitorStatusDialog,
+  },
   props: {
     node: {
       type: Object,
@@ -44,6 +52,7 @@ export default {
         x: 0,
         y: 0,
       },
+      monitorStatusDialogCfg: getMonitorStatusDialogCfg(),
     };
   },
   computed: {
@@ -183,8 +192,15 @@ export default {
     closeIpAllocateDialog() {
       this.ipAllocateDialogConfig.visible = false;
     },
-    start(){
+    openMonitorStatusDialog({ data }) {
+      this.monitorStatusDialogCfg.visible = true;
+      this.monitorStatusDialogCfg.ip = data.ip;
+    },
+    closeMonitorStatusDialog() {
+      this.monitorStatusDialogCfg = getMonitorStatusDialogCfg();
+    },
+    start() {
       this.$emit("start");
-    }
+    },
   },
 };

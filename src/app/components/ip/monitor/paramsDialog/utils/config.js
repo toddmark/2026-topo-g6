@@ -12,6 +12,8 @@ export const getSettings = () => {
     packageCount: 3,
     packageSize: 50,
     tcpPorts: ["80", "22"],
+    arpTimeout: 1,
+    arpEnable: true,
   };
 };
 
