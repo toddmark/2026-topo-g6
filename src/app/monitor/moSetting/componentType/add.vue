@@ -67,7 +67,12 @@
                     >
                       <template v-slot:row="scope">
                         <hite-checkbox v-if="scope.column.name =='notNull'" v-model="scope.row.notNull" disabled></hite-checkbox>
-                        <hite-link v-if="scope.column.name =='label'" type="primary" @click="openPropDialog(scope.row)">{{ scope.row.label }}</hite-link>
+                        <hite-cell-tooltip
+                          v-if="scope.column.name =='label'"
+                          :value="scope.row.label"
+                          is-link
+                          @click="openPropDialog(scope.row)"
+                        />
                         <!-- <hite-enum v-if="scope.column.name == 'dataType'" :value="scope.row.dataType" enum="monitor_indicator_data_type" /> -->
                       </template>
                     </hite-static-table>

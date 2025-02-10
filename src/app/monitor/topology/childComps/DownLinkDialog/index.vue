@@ -4,7 +4,7 @@
       class="common-dialog downLink-dialog"
       key="downLinkDialog"
       :visible.sync="config.visible"
-      title="下挂设备"
+      title="连接设备"
       width="80%"
       top="7vh"
       :show-close="true"

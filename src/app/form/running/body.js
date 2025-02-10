@@ -100,7 +100,7 @@ export default {
                     });
                   })
                 } else {
-                  reject(err)
+                  reject()
                 }
               }
             }).catch((err) => {

@@ -91,22 +91,22 @@
                           </div>
                           <div class="header-right">
                             <el-tooltip content="上移">
-                              <div class="item-move" :class="{disabled: index === 0}" @click="moveUp(item, index)">
+                              <div class="item-move" :class="{disabled: index === form.items.findIndex(im => im.enable)}" @click="moveUp(item, index)">
                                 <i class="iconfont iconfont-move">&#xe670;</i>
                               </div>
                             </el-tooltip>
                             <el-tooltip content="置顶">
-                              <div class="item-move" :class="{disabled: index === 0}" @click="toTop(item, index)">
+                              <div class="item-move" :class="{disabled: index === form.items.findIndex(im => im.enable)}" @click="toTop(item, index)">
                                 <i class="iconfont iconfont-move">&#xe66d;</i>
                               </div>
                             </el-tooltip>
                             <el-tooltip content="下移">
-                              <div class="item-move" :class="{disabled: index === form.items.length - 1}" @click="moveDown(item, index)">
+                              <div class="item-move" :class="{disabled: index === form.items.findLastIndex(im => im.enable)}" @click="moveDown(item, index)">
                                 <i class="iconfont iconfont-move">&#xe672;</i>
                               </div>
                             </el-tooltip>
                             <el-tooltip content="置底">
-                              <div class="item-move" :class="{disabled: index === form.items.length - 1}" @click="toBottom(item, index)">
+                              <div class="item-move" :class="{disabled: index === form.items.findLastIndex(im => im.enable)}" @click="toBottom(item, index)">
                                 <i class="iconfont iconfont-move">&#xe66e;</i>
                               </div>
                             </el-tooltip>

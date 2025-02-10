@@ -1,5 +1,5 @@
 import ipManagementService from "@/api/monitor/ipManagementService.js";
-import { getArray } from "@/utils/index";
+import { getArray, getObject, getNumber } from "@/utils/index";
 import UploadExcel from "@/components/element-admin/UploadExcel/index.vue";
 
 import { getByIp } from "../../utils/request";
@@ -66,7 +66,10 @@ export default {
         const res = await batchUpdate(ipList);
 
         if (res.status === 200) {
-          this.$success("导入成功");
+          const resData = getObject(res.data);
+          const success = getNumber(resData.successCount);
+          const fail = getNumber(resData.failCount);
+          this.$batchInfo({ data: { success, fail }, type: "导入" });
           this.close();
         } else {
           this.$errorTip(res.message || "导入失败");

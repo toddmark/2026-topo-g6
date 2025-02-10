@@ -1,4 +1,4 @@
-//! 这个列表记载节点的复杂事件
+//! 记载节点的复杂事件
 import {
   addTopology,
   topologySave,
@@ -12,6 +12,8 @@ const createTopoGraph = (self) => {
   leftTreeVue.openNameDialog('拓扑图', null, false,
     (label, form) => {
       const currentTopoNode = JSON.parse(window.localStorage.getItem("currentTopoNode"));
+      console.log('cate',form.treeCheck, form);
+      // return;
       addTopology({
         label,
         categoryId: parseInt(form.treeCheck) || 0,

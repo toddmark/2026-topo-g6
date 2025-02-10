@@ -6,7 +6,7 @@
         <hite-button @click="save" :disabled="!unsave">保存</hite-button>
       </div>
       <section class="main-content">
-        <form-body v-model="object" :form="form" :mode="mode" ref="form"></form-body>
+        <form-body v-model="object" :form="form" :mode="mode" ref="form" @dirty="unsave=true"></form-body>
       </section>
     </section>
   </div>

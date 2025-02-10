@@ -549,7 +549,7 @@
                   :label="isCurrent('qosControl', 'QOS转发')"
                   name="qosControl"
                   class="control-tab"
-                  v-if="this.model && this.model.resourceClass !== 'hiscom'"
+                  v-if="qosSwitch"
                 >
                   <hite-tip class="control-tip">
                     <span>高级QOS,通过标记流量，进行优先级转发</span>
@@ -580,7 +580,7 @@
                   :label="isCurrent('aclControl', 'ACL控制')"
                   name="aclControl"
                   class="control-tab"
-                  v-if="this.model && this.model.resourceClass !== 'hiscom'"
+                  v-if="aclSwitch"
                 >
                   <hite-tip class="control-tip">
                     <span>定义基于源目IP，源目端口号的ACL控制策略。</span>

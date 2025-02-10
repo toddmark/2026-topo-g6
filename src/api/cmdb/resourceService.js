@@ -161,7 +161,8 @@ const topoPeek = (elements) => {
   return cmdbRequest({
     url: '/api/v1/resource/object/peekByIds',
     method: 'post',
-    data: ids
+    data: ids,
+    timeout: 600000
   })
 }
 
