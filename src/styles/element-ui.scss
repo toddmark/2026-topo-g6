@@ -1905,6 +1905,14 @@ button.el-picker-panel__icon-btn {
   }
 }
 
+.hite-date-picker {
+  &.hite-date-picker--hidden-now-btn {
+    .el-button--text {
+      display: none;
+    }
+  }
+}
+
 .popper__arrow {
   border-bottom-color: var(--basic-border-color);
   border-top-color: var(--basic-border-color);
