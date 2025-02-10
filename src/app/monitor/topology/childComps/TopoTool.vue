@@ -781,7 +781,7 @@
         v-model="searchLabel"
         :fetch-suggestions="querySearch"
         placeholder="请输入内容"
-        @select="handleSelect"
+        @select="autocompleteSelect"
         @keydown.native="onEnterInput"
         @input="checkIfIpOrMac"
       >
@@ -795,7 +795,7 @@
           >
         </template>
         <div slot="append" class="search-append">
-          <div class="button-item" @click="clickToolItem('search')">
+          <div class="button-item" @click="autocompleteSearch">
             <el-tooltip content="查询" placement="bottom">
               <hite-button icon="el-icon-search"></hite-button>
             </el-tooltip>
@@ -1035,6 +1035,10 @@ export default {
       this.activeType = this.activeType === type ? "" : type;
       this.$emit("emitToolsClick", this, ...arguments);
     },
+    autocompleteSearch() {
+      this.removeLinkIp()
+      this.clickToolItem('search')
+    },
     activeChangeColor(val) {
       this.toolConfig.labelColor = val;
       this.clickToolItem("labelColor");
@@ -1170,7 +1174,10 @@ export default {
         return result;
       };
     },
-
+    autocompleteSelect(e) {
+      this.removeLinkIp()
+      this.handleSelect(e)
+    },
     handleSelect(e) {
       let val = "";
       let nodeId = null;
@@ -1231,6 +1238,7 @@ export default {
     onEnterInput(e) {
       if (e.keyCode === 13) {
         // enter
+        this.removeLinkIp()
         this.handleSelect(e);
       }
     },
@@ -1723,7 +1731,7 @@ export default {
           item.setState("selected", false);
         });
       }
-
+      this.removeLinkIp()
       getByIpOrMac(type, this.searchLabel).then((res) => {
         if (res.status == 200) {
           let ips = [];
@@ -1841,8 +1849,6 @@ export default {
         })
         if(this.searchLabel !== currentNode.getModel().ip) {
           this.addLinkIp(currentNode, this.searchLabel, resourceId)
-        } else {
-          this.removeLinkIp(currentNode)
         }
         this.$nextTick(() => {
           currentNode.setState("selected", true);
@@ -1913,8 +1919,6 @@ export default {
         const node = linkNode || newNode;
         if(linkIp != null && linkIp !== '' && linkIp !== linkNode.getModel().ip) {
           this.addLinkIp(linkNode, linkIp, linkResourceId)
-        } else {
-          this.removeLinkIp(linkNode)
         }
         this.$nextTick(() => {
           node && executeAnimation(linkNode, this.graph);
@@ -1984,13 +1988,13 @@ export default {
         name: 'link-ip-shape',
       });
     },
-    removeLinkIp(linkNode) {
-      const group = linkNode.getContainer()
+    removeLinkIp() {
+      const group = this.graph.getGroup()
       const linkIpShape = group.find(function (item) {
-        return item.get('name') === 'link-ip-shape'; // 找到首个填充为红色的图形
+        return item.get('name') === 'link-ip-shape';
       });
       if(linkIpShape) {
-        group.removeChild(linkIpShape);
+        linkIpShape.getParent().removeChild(linkIpShape);
       }
     },
     openTopoListLocationDialog() {
