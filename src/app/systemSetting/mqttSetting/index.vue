@@ -23,7 +23,7 @@
               <hite-col :span="12">
                 <hite-form-item label="接收地址">
                   <!-- <hite-checkbox v-model="form.name"></hite-checkbox> -->
-                  网管系统
+                  <!-- 网管系统 -->
                   <hite-input
                     class="input-width"
                     v-model="form.fromUrl"
@@ -42,7 +42,7 @@
               <hite-col :span="12">
                 <hite-form-item label="目的地址">
                   <!-- <hite-checkbox v-model="form.name"></hite-checkbox> -->
-                  网管系统
+                  <!-- 网管系统 -->
                   <hite-input
                     class="input-width"
                     v-model="form.toUrl"
@@ -54,7 +54,7 @@
         </hite-collapse-item>
 
         <hite-collapse-item title="转发记录" name="2">
-          <main class="content">
+          <main class="content" style="height: 500px;">
             <hite-main-table
               ref="table"
               v-model="tableConfig"
@@ -94,6 +94,7 @@ export default {
 
       tableConfig: {
         selectMode: false,
+        propHeight: 300,
         refresh: {
           topics: "mqtt_log",
         },
@@ -156,6 +157,7 @@ export default {
       mqttService.getLog(config).then((res) => {
         if (res.status === 200) {
           this.page = res.data.rows;
+          this.tableConfig.total = res.data.total;
         }
       });
     },
