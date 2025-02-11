@@ -2,6 +2,8 @@ import ipManagementService from "@/api/monitor/ipManagementService.js";
 import UploadExcel from "@/components/element-admin/UploadExcel/index.vue";
 import TopoBox from "@/app/components/topoBox/index.vue";
 import { executeAnimation } from "@/app/components/topoBox/utils/index";
+import MonitorStatusDialog from "@/app/components/ip/monitor/statusDialog/index.vue";
+import { getMonitorStatusDialogCfg } from "@/app/components/ip/monitor/statusDialog/utils/config";
 import ScanTip from "../scanTip/index.vue";
 import IpAllocateDialog from "../ipAllocateDialog/index.vue";
 import ImportResInfoDialog from "../importResInfoDialog/index.vue";
@@ -31,6 +33,7 @@ export default {
     IpAllocateDialog,
     ImportResInfoDialog,
     TopoBox,
+    MonitorStatusDialog,
   },
   props: {
     node: {
@@ -52,6 +55,7 @@ export default {
       ipAllocateDialogConfig: getIpAllocateDialogConfig(),
       ipHistoryDialog: getDefaultIpHistoryDialog(),
       locationDialog: getDefaultLocationDialog(),
+      monitorStatusDialogCfg: getMonitorStatusDialogCfg(),
       currentSearchModel: null,
     };
   },
@@ -166,6 +170,13 @@ export default {
     },
     closeIpAllocateDialog() {
       this.ipAllocateDialogConfig.visible = false;
+    },
+    openMonitorStatusDialog({ data }) {
+      this.monitorStatusDialogCfg.visible = true;
+      this.monitorStatusDialogCfg.ip = data.ip;
+    },
+    closeMonitorStatusDialog() {
+      this.monitorStatusDialogCfg = getMonitorStatusDialogCfg();
     },
     async singleAllocate(row) {
       this.openIpAllocateDialog([row]);
