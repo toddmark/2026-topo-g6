@@ -1,11 +1,18 @@
 <template>
-  <hite-dialog title="画面播放" :visible="visible" width="900px" top="7vh" @close="close">
+  <hite-dialog
+    title="画面播放"
+    :visible="visible"
+    width="900px"
+    top="7vh"
+    @close="close"
+  >
     <div class="dialog-wrapper">
       <video
         ref="videoElement"
         muted
         controls
         autoplay
+        controlslist="noplaybackrate"
         width="100%"
       ></video>
     </div>
@@ -21,5 +28,9 @@
 .dialog-wrapper {
   min-height: 400px;
   font-size: 0;
+}
+video {
+  appearance: none;
+  controls: none;
 }
 </style>
