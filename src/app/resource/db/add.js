@@ -73,6 +73,7 @@ export default {
           console.log(err);
         })
       }).catch(err => {
+        this.$message.error('有校验项不通过');
         if(typeof err === 'object' && err.noticeMode && err.noticeMode === 'form') {
           this.$errorTip("保存失败：" + err.message);
         }

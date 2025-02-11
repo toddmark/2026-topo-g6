@@ -60,16 +60,24 @@
           </div>
         </div>
       </div>
-      <scan-tip
-        :node="node"
-        @start="start"
-      ></scan-tip>
+      <div class="not-used-switch-container">
+        未使用过IP
+        <hite-switch
+          v-model="form.isShowNeverUsed"
+          class="not-used-switch"
+          :active-value="true"
+          :inactive-value="false"
+          @change="changeNeverUsed"
+        >
+        </hite-switch>
+      </div>
+      <scan-tip :node="node" @start="start"></scan-tip>
     </div>
     <div class="ip-address-status-list-container" v-if="ipList.length > 0">
       <div class="ip-address-status-list-wrapper">
         <div class="ip-address-status-list">
           <div
-            class="ip-address-status-item-container"
+            :class="getIpAddressStatusItemContainerCls({ data: item, index })"
             v-for="(item, index) in ipList"
             :key="index"
           >
@@ -375,6 +383,16 @@
       }
     }
 
+    .not-used-switch-container {
+      display: flex;
+      align-items: center;
+      margin-left: 8px;
+      margin-right: 8px;
+      .not-used-switch {
+        margin-left: 4px;
+      }
+    }
+
     .divide-line {
       width: 1px;
       height: 20px;
@@ -457,6 +475,9 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        &.ip-address-status-item-container__ever-online {
+          opacity: 0.3;
+        }
 
         .ip-address-status-item {
           width: 100%;
