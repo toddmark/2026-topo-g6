@@ -1,18 +1,21 @@
-import utils from "@/utils/utils.js";
+import { tryParse } from "@/utils/index";
+import {
+  getAlarmLabelItem,
+  getAlarmLevelItem,
+  getAlarmTimeItem,
+  getAlarmTypeItem,
+  getTrapLabel,
+  getSyslogContent,
+  getIndicatorLabelItem,
+} from "./config";
 
-const formatterTime = (time) => {
-  if (!time) {
-    return "";
-  }
-  return utils.timestampToString(time, "YYYY-MM-dd HH:mm:ss");
-};
-
-export const openNotify = ({ vm, data }) => {
+const openTrapNotify = ({ vm, data }) => {
   // 下次循环执行
   setTimeout(() => {
     const h = vm.$createElement;
+    const scope = {};
 
-    let notifyIns = vm.$hiteNotify({
+    scope.notifyIns = vm.$hiteNotify({
       customClass: "hite-notification__alarm-tip",
       title: "当前告警",
       message: h(
@@ -21,96 +24,23 @@ export const openNotify = ({ vm, data }) => {
         [
           h("hite-row", {}, [
             h("hite-col", { props: { span: 24 } }, [
-              h("hite-form-item", { props: { label: "告警名称：" } }, [
-                h(
-                  "hite-placeholder",
-                  {
-                    props: { value: data.alarmLabel, useDefaultSlot: true },
-                    on: {
-                      click: () => {
-                        notifyIns.close();
-                        notifyIns = null;
-
-                        vm.$toPage({
-                          name: "alarmDetail",
-                          params: { id: data.alarmId },
-                        });
-                      },
-                    },
-                  },
-                  [
-                    h(
-                      "div",
-                      {
-                        class: "alarm-tip-content alarm-label",
-                      },
-                      [data.alarmLabel]
-                    ),
-                  ]
-                ),
-              ]),
+              getAlarmLabelItem({ vm, data, scope }),
             ]),
           ]),
           h("hite-row", {}, [
             h("hite-col", { props: { span: 11 } }, [
-              h("hite-form-item", { props: { label: "告警等级：" } }, [
-                h(
-                  "hite-placeholder",
-                  {
-                    props: { value: data.alarmLevelCode, useDefaultSlot: true },
-                  },
-                  [
-                    h("alarm-label", {
-                      class: "alarm-level-label",
-                      props: {
-                        value: data.alarmLevelCode,
-                      },
-                    }),
-                  ]
-                ),
-              ]),
+              getAlarmLevelItem({ vm, data, scope }),
             ]),
             h("hite-col", { props: { span: 13 } }, [
-              h("hite-form-item", { props: { label: "告警时间：" } }, [
-                h(
-                  "hite-placeholder",
-                  {
-                    props: { value: data.alarmTime, useDefaultSlot: true },
-                  },
-                  [h("div", [formatterTime(data.alarmTime)])]
-                ),
-              ]),
+              getAlarmTimeItem({ vm, data, scope }),
             ]),
           ]),
           h("hite-row", {}, [
             h("hite-col", { props: { span: 11 } }, [
-              h("hite-form-item", { props: { label: "指标名称：" } }, [
-                h(
-                  "hite-placeholder",
-                  {
-                    props: { value: data.indicatorLabel, useDefaultSlot: true },
-                  },
-                  [h("div", [data.indicatorLabel])]
-                ),
-              ]),
+              getAlarmTypeItem({ vm, data, scope }),
             ]),
             h("hite-col", { props: { span: 13 } }, [
-              h("hite-form-item", { props: { label: "告警类型：" } }, [
-                h(
-                  "hite-placeholder",
-                  {
-                    props: { value: data.alarmType, useDefaultSlot: true },
-                  },
-                  [
-                    h("hite-enum", {
-                      props: {
-                        enum: "monitor_detector_type",
-                        value: data.alarmType,
-                      },
-                    }),
-                  ]
-                ),
-              ]),
+              getTrapLabel({ vm, data, scope }),
             ]),
           ]),
         ]
@@ -119,4 +49,102 @@ export const openNotify = ({ vm, data }) => {
       duration: 5000,
     });
   }, 0);
+};
+
+const openSyslogNotify = ({ vm, data }) => {
+  // 下次循环执行
+  setTimeout(() => {
+    const h = vm.$createElement;
+    const scope = {};
+
+    scope.notifyIns = vm.$hiteNotify({
+      customClass: "hite-notification__alarm-tip",
+      title: "当前告警",
+      message: h(
+        "hite-form",
+        { props: { labelPosition: "right", labelWidth: "70px" } },
+        [
+          h("hite-row", {}, [
+            h("hite-col", { props: { span: 24 } }, [
+              getAlarmLabelItem({ vm, data, scope }),
+            ]),
+          ]),
+          h("hite-row", {}, [
+            h("hite-col", { props: { span: 11 } }, [
+              getAlarmLevelItem({ vm, data, scope }),
+            ]),
+            h("hite-col", { props: { span: 13 } }, [
+              getAlarmTimeItem({ vm, data, scope }),
+            ]),
+          ]),
+          h("hite-row", {}, [
+            h("hite-col", { props: { span: 11 } }, [
+              getAlarmTypeItem({ vm, data, scope }),
+            ]),
+            h("hite-col", { props: { span: 13 } }, [
+              getSyslogContent({ vm, data, scope }),
+            ]),
+          ]),
+        ]
+      ),
+      position: "bottom-right",
+      duration: 5000,
+    });
+  }, 0);
+};
+
+const openCommonNotify = ({ vm, data }) => {
+  // 下次循环执行
+  setTimeout(() => {
+    const h = vm.$createElement;
+    const scope = {};
+
+    scope.notifyIns = vm.$hiteNotify({
+      customClass: "hite-notification__alarm-tip",
+      title: "当前告警",
+      message: h(
+        "hite-form",
+        { props: { labelPosition: "right", labelWidth: "70px" } },
+        [
+          h("hite-row", {}, [
+            h("hite-col", { props: { span: 24 } }, [
+              getAlarmLabelItem({ vm, data, scope }),
+            ]),
+          ]),
+          h("hite-row", {}, [
+            h("hite-col", { props: { span: 11 } }, [
+              getAlarmLevelItem({ vm, data, scope }),
+            ]),
+            h("hite-col", { props: { span: 13 } }, [
+              getAlarmTimeItem({ vm, data, scope }),
+            ]),
+          ]),
+          h("hite-row", {}, [
+            h("hite-col", { props: { span: 11 } }, [
+              getAlarmTypeItem({ vm, data, scope }),
+            ]),
+            h("hite-col", { props: { span: 13 } }, [
+              getIndicatorLabelItem({ vm, data, scope }),
+            ]),
+          ]),
+        ]
+      ),
+      position: "bottom-right",
+      duration: 5000,
+    });
+  }, 0);
+};
+
+export const openNotify = ({ vm, data }) => {
+  data = JSON.parse(JSON.stringify(data));
+  data.alarmValue = tryParse(data.alarmValue);
+  const { alarmType } = data;
+
+  if (alarmType === "trap") {
+    openTrapNotify({ vm, data });
+  } else if (alarmType === "syslog") {
+    openSyslogNotify({ vm, data });
+  } else {
+    openCommonNotify({ vm, data });
+  }
 };
