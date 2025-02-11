@@ -56,7 +56,7 @@
                 <template slot="title">
                   <div class="discover-info-header" @click="clickDiscoverHeader">
                     <div class="discover-info-header-text">发现信息</div>
-                    <div class="discover-info-header-btns" @click.stop.prevent>
+                    <div v-if="mode === 'router'" class="discover-info-header-btns" @click.stop.prevent>
                       <i
                         v-if="this.discoverInfoZoom"
                         class="iconfont zoom"
