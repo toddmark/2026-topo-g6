@@ -276,7 +276,7 @@ export default {
           const item = datas[i]
           if(nodeLevel === 2) {
             const nodeData = {
-              id: nodeLevel + '#' + item.indicator,
+              id: nodeLevel + '#' + item.indicator + '#' + item.seq,
               name: item.alias || item.label,
               nodeInfo: {
                 nodeLevel: nodeLevel,
@@ -294,7 +294,7 @@ export default {
               collapsed = false
             }
             const nodeData = {
-              id: nodeLevel + '#' + params.indicator + '_' + item.item,
+              id: nodeLevel + '#' + params.indicator + '_' + item.item + '#' + item.seq,
               name: item.label,
               collapsed: collapsed,
               nodeInfo: {
