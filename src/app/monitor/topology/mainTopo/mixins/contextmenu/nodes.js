@@ -190,8 +190,6 @@ function showContextMenu(menuList, model, mainTopo, event) {
       const includeCls = [
         "hirschmann",
         "hiscom",
-        "moxa_switch",
-        "3onedata",
         "cisco",
       ];
       if (includeCls.includes(model.resourceClass)) {
