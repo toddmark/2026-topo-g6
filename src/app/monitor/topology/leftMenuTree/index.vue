@@ -351,7 +351,7 @@ export default {
     //   this.treeData.addChildren(node);
     // },
 
-    getCategoryTree() {
+    getCategoryTree(fn) {
       getCategoryTree().then((res) => {
         if (res.data.length > 0) {
           const resortTree = (branch, parentId, level) => {
@@ -429,6 +429,9 @@ export default {
                 `${this.currentNode.id}-${this.currentNode.isLeaf}`
               );
             });
+          }
+          if(fn) {
+            fn();
           }
         } else {
           window.localStorage.removeItem("currentTopoNode");
@@ -642,9 +645,9 @@ export default {
               deleteBySubnetId(subnetId).then((res) => {
                 if (res.status === 200) {
                   this.$success("删除成功");
-                  successCall();
+                  // successCall();
                   setTimeout(() => {
-                    this.getCategoryTree();
+                    this.getCategoryTree(successCall);
                   }, 500);
                 }
               });

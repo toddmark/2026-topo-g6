@@ -1576,7 +1576,6 @@ export default {
     },
 
     listenLineColorStyle(val) {
-      console.log("🚀 ~ ws line ~ val:", val)
       if (val.topology_line_working_state_change) {
         const linesChange = val.topology_line_working_state_change?.reduce(
           (acc, cur, i) => {
