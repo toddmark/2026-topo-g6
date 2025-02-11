@@ -2169,7 +2169,7 @@ export default {
     .text {
       display: inline-block;
       font-size: 12px;
-      color: #262626;
+      color: var(--basic-font-color);
     }
     .btn {
       font-size: 12px;

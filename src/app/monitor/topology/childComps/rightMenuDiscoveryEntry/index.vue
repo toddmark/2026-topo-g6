@@ -1,7 +1,7 @@
 <template>
   <el-dialog
     class="common-dialog"
-    :title="'自动发现' + mode"
+    :title="'自动发现'"
     :visible="visible"
     width="1000px"
     height="80%"
@@ -37,7 +37,7 @@
       :visible="resultCfg.visible"
       :id="resultCfg.id"
       @close="closeResultDialog"
-      :title="mode ==='quick' ? '123快速发现' : '高级发现'"
+      :title="mode ==='quick' ? '快速发现' : '高级发现'"
     ></result-dialog>
   </el-dialog>
 </template>
