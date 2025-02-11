@@ -11,6 +11,7 @@ export const getTableConfig = () => {
           { value: 0, label: "断开" },
         ],
         width: 100,
+        sortable: false,
       },
       {
         name: "method",
@@ -23,14 +24,16 @@ export const getTableConfig = () => {
           { value: "ARP", label: "ARP问询" },
         ],
         width: 100,
+        sortable: false,
       },
-      { name: "params", label: "检测参数", width: 200 },
+      { name: "params", label: "检测参数", width: 200, sortable: false },
       {
         name: "updated",
         label: "时间",
         type: "Date",
         width: 200,
         widthFixed: true,
+        sortable: false,
       },
     ],
   };
