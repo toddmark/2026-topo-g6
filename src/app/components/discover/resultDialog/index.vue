@@ -16,6 +16,7 @@
           :disableMap="disableMap"
           :hideMap="hideMap"
           mode="component"
+          :paramsDlgDisabled="paramsDlgDisabled"
           ref="discoveryRecordDetail"
         >
         </discovery-record-detail>

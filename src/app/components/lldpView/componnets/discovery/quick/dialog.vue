@@ -3,14 +3,15 @@
     <div class="dialog-tabs" v-if="viewSwitch === 'quick'">
       <discover-form ref="discoverForm" :plan="params" :disableMap="disableMap" :hideMap="hideMap" :topoLabel="topoLabel"/>
     </div>
-    <discovery-record-detail v-else 
-      :discoveryDetailId="discoveryDetailId" 
-      @recordStatus="recordStatusChange" 
+    <discovery-record-detail v-else
+      :discoveryDetailId="discoveryDetailId"
+      @recordStatus="recordStatusChange"
       :topoLabel="topoLabel"
       :topoName="topoName"
       :disableMap="disableMap"
       :hideMap="hideMap"
       mode="component"
+      :paramsDlgDisabled="false"
       ref="discoveryRecordDetail">
     </discovery-record-detail>
     <div slot="footer" class="dialog-footer">

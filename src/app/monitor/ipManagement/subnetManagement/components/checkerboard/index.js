@@ -2,7 +2,7 @@ import PositionTooltip from "@/app/components/positionTooltip/index.vue";
 import ScanTip from "../scanTip/index.vue";
 import IpAllocateDialog from "../ipAllocateDialog/index.vue";
 import Description from "../description/index.vue";
-import { getGroupName } from "./utils/index";
+import { getGroupName, formatDuration } from "./utils/index";
 import {
   ONLINE_STATUS,
   OFFLINE_STATUS,
@@ -85,6 +85,7 @@ export default {
     document.removeEventListener("click", this.handleOutsideClick);
   },
   methods: {
+    formatDuration,
     async querySubnetIp() {
       this.loading = true;
 

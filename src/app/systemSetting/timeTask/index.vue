@@ -26,11 +26,8 @@
             <hite-enum
               v-if="data.column.name == 'status'"
               :class="getExecStatusColor(data.row.status)"
+              enum="monitor_state"
               :value="data.row.status"
-              :options="[
-                { label: '停用', value: 0 },
-                { label: '启用', value: 1 },
-              ]"
             ></hite-enum>
             <div v-if="data.column.name === 'executeTimes'">
               <p>成功{{ data.row.succeedTime }}</p>
@@ -168,6 +165,7 @@ export default {
             name: "status",
             label: "状态",
             type: "template",
+            enum: "monitor_state",
             width: 80,
             widthFixed: true,
           },
@@ -394,7 +392,7 @@ export default {
     getTaskPlanList(config) {
       timeTaskService.getPlanPage(config).then((res) => {
         if (res.status) {
-          this.page = res.data.rows;
+          this.page = res.data.rows.map(item => ({...item, status: item.status.toString()}));
           this.tableConfig.total = res.data.total;
         }
       });

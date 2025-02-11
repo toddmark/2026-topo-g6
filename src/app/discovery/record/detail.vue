@@ -177,17 +177,18 @@
           </hite-form>
         </hite-collapse>
       </div>
-      <discovery-params-dialog
+      <discover-params-dialog
         v-if="discParamsDlCfg.visible"
         :visible="discParamsDlCfg.visible"
         :topoLabel="topoLabel"
         :topoName="topoName"
         :data="record.param"
         :mode="mode"
+        :disabled="paramsDlgDisabled"
         :disableMap="disableMap"
         :hideMap="hideMap"
         @close="closeDiscoveryParamsDialog"
-      ></discovery-params-dialog>
+      ></discover-params-dialog>
       <monaco-editor-dialog
         v-if="monacoEditorConfig.visible"
         :visible="monacoEditorConfig.visible"
