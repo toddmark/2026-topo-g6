@@ -18,7 +18,7 @@ export const getTableConfig = () => {
         label: "检测方法",
         type: "enum",
         options: [
-          { value: "PING", label: "Ping" },
+          { value: "PING", label: "IP扫描" },
           { value: "SCAN_PORT", label: "端口扫描" },
           { value: "FROM", label: "多IP设备" },
           { value: "ARP", label: "ARP问询" },
