@@ -36,6 +36,7 @@
       key="resultDialog"
       :visible="resultCfg.visible"
       :id="resultCfg.id"
+      :hideMap="{}"
       @close="closeResultDialog"
       :title="mode ==='quick' ? '快速发现' : '高级发现'"
     ></result-dialog>

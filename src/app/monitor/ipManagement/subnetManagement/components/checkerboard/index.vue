@@ -189,6 +189,14 @@
                       <hite-placeholder :value="item.bizUser" />
                     </div>
                   </div>
+                  <div v-if="item.ipStatus === '0'" class="tooltip-form-item">
+                    <div class="tooltip-form-label">离线时长：</div>
+                    <div class="tooltip-form-value">
+                      <hite-placeholder
+                        :value="formatDuration(item.offlineTime, Date.now())"
+                      />
+                    </div>
+                  </div>
                 </div>
               </div>
               <template v-if="index === 0">
@@ -563,7 +571,7 @@
 
 .tooltip-form {
   width: 300px;
-  max-height: 400px;
+  max-height: 450px;
   overflow-y: auto;
   padding: 12px 18px;
 

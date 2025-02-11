@@ -14,22 +14,27 @@ export default {
       default: "资源刷新",
     },
     id: {},
-  },
-  data() {
-    return {
-      disableMap: {
+    paramsDlgDisabled: {
+      type: Boolean,
+      default: true,
+    },
+    disableMap: {
+      type: Object,
+      default: () => ({
         importMode: true,
         method: true,
         depthLimit: true,
         ipRanges: true,
         topologyList: true,
-      },
-      hideMap: {
-        samplingAppId: false,
-        excludeIpRanges: true,
-        meta: true,
-        excludeMetaClasses: true,
-      },
+      }),
+    },
+    hideMap: {
+      type: Object,
+      default: () => ({}),
+    },
+  },
+  data() {
+    return {
       recordStatus: "",
     };
   },
