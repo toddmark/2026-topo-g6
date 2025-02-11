@@ -1131,7 +1131,7 @@ export default {
           resolve(false)
         } else { // 此项校验通过
           if(index < validateOptions.length - 1) {
-            this.$validateItem(index+1, resolve)
+            this.$validateItem(index+1, validateOptions, resolve)
           } else { //如果是最后一项，则说明全部通过，直接返回true
             resolve(true)
           }
