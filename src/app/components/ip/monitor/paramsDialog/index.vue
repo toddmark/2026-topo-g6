@@ -93,8 +93,8 @@
             <hite-form-item label="是否开启ARP" prop="arpEnable">
               <hite-switch
                 v-model="settings.arpEnable"
-                :active-value="true"
-                :inactive-value="false"
+                :active-value="1"
+                :inactive-value="0"
                 active-text="开启"
                 inactive-text="关闭">
               </hite-switch>
