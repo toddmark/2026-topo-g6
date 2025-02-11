@@ -94,7 +94,6 @@
                               @load="loadPage">
                               <template #headers>
                                 <hite-button
-                                  v-if="mode === 'router'"
                                   :loading="importProgressData.loading"
                                   @click="batchImport"
                                   >入库</hite-button
