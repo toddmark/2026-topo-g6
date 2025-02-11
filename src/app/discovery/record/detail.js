@@ -55,11 +55,6 @@ export default {
   },
   created() {
     this.id = this.mode === 'component'? this.discoveryDetailId: this.$route.params.id
-    if(this.mode !== 'component') {
-      this.tableConfig.operation = { actions: [{ name: "import", label: "入库", icon: "&#xe65c;", act: this.importResult }]}
-    } else {
-      this.tableConfig.operation = null
-    }
     this.topic = "monitor_discovery_result_" + this.id
     this.load();
   },
@@ -83,7 +78,7 @@ export default {
       tableLoaded:false,
       tableConfig: {
         columns: getTableColumns(),
-        operation: null,
+        operation: { actions: [{ name: "import", label: "入库", icon: "&#xe65c;", act: this.importResult }]},
         sort: { column: 'updatedTime', order: 'desc' },
       },
       page: [],
