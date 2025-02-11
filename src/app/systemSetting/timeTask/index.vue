@@ -176,6 +176,7 @@ export default {
             width: 120,
             widthFixed: true,
             sortable: false,
+            search: false,
           },
           {
             name: "executeTime",
@@ -392,7 +393,10 @@ export default {
     getTaskPlanList(config) {
       timeTaskService.getPlanPage(config).then((res) => {
         if (res.status) {
-          this.page = res.data.rows.map(item => ({...item, status: item.status.toString()}));
+          this.page = res.data.rows.map((item) => ({
+            ...item,
+            status: item.status.toString(),
+          }));
           this.tableConfig.total = res.data.total;
         }
       });
