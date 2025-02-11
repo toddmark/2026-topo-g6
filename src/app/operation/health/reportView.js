@@ -80,7 +80,7 @@ export default {
             this.report.healthReportStyle.forEach(item => item.enable = false);
           }
           this.report.score = Math.ceil(this.report.score);
-          this.report.title = this.report.title || ((this.report.healthReportStyle && this.report.healthReportStyle.length && this.report.healthReportStyle[0].enable && this.report.healthReportStyle[0].value) ? this.report.healthReportStyle[0].value : "海得工业智能网管软件网络健康检测报告")
+          this.report.title = this.report.title || ((this.report.healthReportStyle && this.report.healthReportStyle.length && this.report.healthReportStyle[0].enable && this.report.healthReportStyle[0].value) ? this.report.healthReportStyle[0].value : "网络健康检测报告")
           this.updateChart();
         } else {
           this.$errorTip(res.message)

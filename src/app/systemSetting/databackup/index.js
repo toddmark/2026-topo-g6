@@ -1,3 +1,4 @@
+import { mapState } from "vuex";
 import backupService from "@/api/systemSetting/database/backupService.js";
 import aboutService from "@/api/systemSetting/about/aboutService.js";
 
@@ -57,6 +58,11 @@ export default {
       restoreForm: {},
       manualBackupLoading: false
     };
+  },
+  computed: {
+    ...mapState({
+      aboutConfig: state => state.app.config.about.config,
+    }),
   },
   methods: {
     loadPage(config) {
