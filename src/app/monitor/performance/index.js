@@ -435,7 +435,7 @@ export default {
                   {
                     name: "discovery",
                     label: "刷新",
-                    icon: "&#xe67b;",
+                    icon: "&#xe6ec;",
                     hide: true,
                     act: this.rowAction,
                     validate: this.validateDiscovery
