@@ -85,6 +85,7 @@ export default {
     confirmBackupDialog(data) {
       this.backupDialogConfig.data.config = data.content;
       this.backupDialogConfig.data.fileName = "";
+      this.backupDialogConfig.data.taskId = data.taskId;
       this.refresh();
       this.closeBackupDialog();
     },
