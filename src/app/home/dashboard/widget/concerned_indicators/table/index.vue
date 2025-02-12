@@ -287,8 +287,8 @@
                   }
                 })
                 this.pagableCopy = JSON.parse(JSON.stringify(data))
-                this.tableConfig.total = this.pagableCopy.length
               }
+              this.tableConfig.total = this.pagableCopy.length
             } else {
               this.nopageCopy = JSON.parse(JSON.stringify(this.page))
             }
