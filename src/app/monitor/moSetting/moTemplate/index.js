@@ -31,6 +31,7 @@ export default {
       callback();
     };
     return {
+      loading: false,
       filterText: '',
       root: "",
       mode: 'review',
@@ -319,11 +320,11 @@ export default {
 
   },
   computed: {
-    loading() {
-      if(this.mode == 'review' && this.form.id == null) {
-        return true
+    isShowNoTemp() {
+      if (!this.loading && this.mode == "review" && this.form.id == null) {
+        return true;
       }
-      return false
+      return false;
     },
     ifSelectDefaultTemplate() {
       const target = this.templateOptions.find((item) => item.value === this.form.id);
@@ -422,16 +423,38 @@ export default {
       this.dialogSetAlarmRuleVisible = true
       this.tempAlarmRuleData = JSON.parse(JSON.stringify(row))
     },
-    getFirstAbstractionNode(data) {
+    async getFirstAbstractionNode(data) {
       this.nodeName = data.name
       this.form.resourceClass = data.name
-      this.getDefaultForm().then(() => {
-        this.$nextTick(() => {
-          this.$watchPropsChange(['form', 'indicatorPage', 'alarmRulePage'] )
-        })
-      })
-      this.getNodeTemplateList()
-      this.getOfflineRuleList()
+
+      this.loading = true;
+      const promiseList = [];
+
+      promiseList.push(
+        this.getDefaultForm()
+          .then(() => {
+            this.$nextTick(() => {
+              this.$watchPropsChange([
+                "form",
+                "indicatorPage",
+                "alarmRulePage",
+              ]);
+            });
+          })
+          .catch((err) => console.error(err))
+      );
+
+      promiseList.push(
+        this.getNodeTemplateList().catch((err) => console.error(err))
+      );
+      promiseList.push(
+        this.getOfflineRuleList().catch((err) => console.error(err))
+      );
+
+      await Promise.all(promiseList).catch((err) => console.error(err));
+
+      this.loading = false;
+
       this.$nextTick(() => {
         this.$refs.resourceTree && this.$refs.resourceTree.setCurrentKey(data.name)
       })
