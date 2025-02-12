@@ -1195,6 +1195,7 @@ aside {
     display: flex;
     align-items: center;
     justify-content: flex-end;
+    position: relative;
 
     &::before {
       content: '';
@@ -1216,6 +1217,7 @@ aside {
     display: flex;
     align-items: center;
     justify-content: flex-end;
+    position: relative;
 
     &::before {
       content: '';
