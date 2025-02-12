@@ -58,7 +58,7 @@ export default {
               <i
                 style="width: 28px;height: 32px;padding: 4px 2px;"
                 class="iconfont"
-                title="发现"
+                title="刷新"
                 on-click={(e) => this.openMetaDiscovery(e, data)}
               >
                 &#xe67b;
