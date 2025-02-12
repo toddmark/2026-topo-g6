@@ -96,7 +96,7 @@ export default {
           },
           { name: "enable", label: "规则状态", type:"template", options:[{value: 1, label: "启用"}, {value: 0, label: "停用"}], width:100, widthFixed: true },
           {name: "indicator", label: "指标名称", width: 120, type: "template", search: false},
-          {name: "type", label: "告警类型", type: "enum", enum: "monitor_detector_type", width: 80},
+          // {name: "type", label: "告警类型", type: "enum", enum: "monitor_detector_type", width: 80},
           {name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true},
           {name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true}],
         operation: {
