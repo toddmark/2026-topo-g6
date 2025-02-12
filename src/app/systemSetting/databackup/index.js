@@ -196,7 +196,7 @@ export default {
         backupService.manualBackup().then(res => {
           if (res.status === 200) {
             this.$message({
-              message: "备份成功",
+              message: "开始备份",
               type: 'success'
             });
           } else {
