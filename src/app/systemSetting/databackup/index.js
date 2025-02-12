@@ -25,7 +25,8 @@ export default {
         columns: [{ name: "version", label: "版本号", width: 180, widthFixed: true },
         { name: "time", label: "数据备份时间",type: Date, width: 180, widthFixed: true },
         { name: "name", label: "文件存放路径", width: 120, sortable: false },
-        { name: "size", label: "占用空间", type: "template",  width: 200, widthFixed: true }],
+        { name: "size", label: "占用空间", type: "template",  width: 200, widthFixed: true },
+        { name: "state", label: "状态", type: "template", options:[{label: '成功', value: 'SUCCEED'},{label: '失败', value: 'FAILED'},{label: '进行中', value: 'RUNNING'}], width: 150, widthFixed: true }],
         operation:{
           width: 90,
           actions: [

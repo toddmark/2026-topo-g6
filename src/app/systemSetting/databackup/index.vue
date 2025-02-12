@@ -17,6 +17,12 @@
             <template v-if="data.column.name === 'size'">
               {{ __tFormatNumber({ value: data.row.size, unit: 'Byte', divisor: 1024 }) }}
             </template>
+            <template v-if="data.column.name === 'state'">
+              <span>
+                {{data.column.options.find(op => op.value===data.row.state).label}}
+                <hite-tip v-if="data.row.state==='FAILED'" class="control-tip">{{data.row.msg}}</hite-tip>
+              </span>
+            </template>
           </template>
         </hite-main-table>
       </div>
