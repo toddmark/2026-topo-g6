@@ -262,6 +262,7 @@ export default {
           this.expandRows.forEach(row => {
             let expandRow = this.indicatorPage.find(r=>r.id===row.id);
             if(expandRow) {
+              this.$set(expandRow, 'showType', false)
               this.loadExpandData(expandRow);
             }
           });
