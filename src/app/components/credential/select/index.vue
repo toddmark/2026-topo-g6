@@ -173,7 +173,6 @@ export default {
 ::v-deep {
   .el-input-group__append {
     width: 32px;
-    padding: 0;
   }
 }
 </style>
