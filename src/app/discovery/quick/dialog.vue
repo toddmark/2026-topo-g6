@@ -1,7 +1,7 @@
 <template>
   <el-dialog
     class="common-dialog"
-    :title="'自动发现'"
+    :title="'资源刷新'"
     :visible="visible"
     width="1000px"
     height="80%"
