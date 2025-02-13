@@ -1786,7 +1786,7 @@ export default {
                 ? ips.includes(node.get("model").ip)
                 : mac === node.get("model").mac;
             });
-            if (!item) {
+            if (!item && resourceId != null && resourceId !== "") {
               item = this.graph.find("node", (node) => {
                 return node.get("model").resourceId === resourceId;
               });
