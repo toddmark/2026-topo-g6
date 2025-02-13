@@ -11,9 +11,9 @@
       <div
         class="dialog-wrapper"
         v-hite-loading-progress="progressCfg.loading"
-        :element-loading-text="progressCfg.text"
-        :element-loading-progress-attrs="JSON.stringify(progressCfg.progress)"
-        :element-loading-text-dot="progressCfg.textDot"
+        :element-progress-loading-text="progressCfg.text"
+        :element-progress-loading-attrs="JSON.stringify(progressCfg.progress)"
+        :element-progress-loading-text-dot="progressCfg.textDot"
       >
         <hite-form
           :model="form"

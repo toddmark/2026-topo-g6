@@ -2,9 +2,9 @@
   <div
     class="select-resource"
     v-hite-loading-progress="testingCfg.loading"
-    :element-loading-text="testingCfg.text"
-    :element-loading-progress-attrs="JSON.stringify(testingCfg.progress)"
-    :element-loading-text-dot="testingCfg.textDot"
+    :element-progress-loading-text="testingCfg.text"
+    :element-progress-loading-attrs="JSON.stringify(testingCfg.progress)"
+    :element-progress-loading-text-dot="testingCfg.textDot"
   >
     <div class="btn-container">
       <hite-button @click="openResourceDialog">增加</hite-button>
