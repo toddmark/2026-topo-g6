@@ -5,14 +5,16 @@
       <div class="properties">
         <div v-for="prop in properties" class="property">
           <div class="label">{{ prop.label }}：</div>
-          <div v-if="prop.type === 'enum'" class="value">
-            <hite-enum
-              :value="statusData[prop.key]"
-              :enum="prop.enum"
-              :options="prop.options"
-            ></hite-enum>
-          </div>
-          <div v-else class="value">{{ statusData[prop.key] }}</div>
+          <hite-placeholder :value="statusData[prop.key]" use-default-slot>
+            <div v-if="prop.type === 'enum'" class="value">
+              <hite-enum
+                :value="statusData[prop.key]"
+                :enum="prop.enum"
+                :options="prop.options"
+              ></hite-enum>
+            </div>
+            <div v-else class="value">{{ statusData[prop.key] }}</div>
+          </hite-placeholder>
         </div>
       </div>
     </div>
@@ -28,7 +30,7 @@
   display: flex;
   justify-content: space-between;
   padding: 7px 16px;
-  border: 1px solid var(--basic-border-color);
+  border: 1px solid var(--header-row-class-name-border-color);
   border-bottom: none;
   .title {
     font-weight: 600;
@@ -40,6 +42,7 @@
     .property {
       display: flex;
       margin-left: 24px;
+      color: var(--basic-font-color);
     }
   }
 }
