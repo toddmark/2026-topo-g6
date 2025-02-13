@@ -84,10 +84,10 @@ export default {
       let responsedCount = 0;
 
       selection.forEach((item, index) => {
-        const { config, ip, label, metaClass, id, taskId } = item;
+        const { config, ip, label, metaClass, id, taskKey } = item;
         const data = {
           config,
-          taskId,
+          taskKey,
           ip,
           label,
           metaClass,
