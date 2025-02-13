@@ -61,7 +61,7 @@
                   <hite-svg-theme :icon="'#icon-quanping-1'" />
                 </span>
                 <el-tabs v-model="selectedTab" @tab-click="handleTabClick" type="card" class="analysis-result-tabs">
-                  <el-tab-pane label="分析结果" name="analysisResult" v-show="form.state === 'SUCCESS'">
+                  <el-tab-pane label="分析结果" name="analysisResult" v-if="form.state === 'SUCCESS'">
                     <div class="mount-node-wrapper" ref="g6ContainerWrapper">
                       <div ref="g6Container" key="3" class="mount-node"></div>
                       <indicatorTable ref="indicatorTable"/>

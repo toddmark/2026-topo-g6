@@ -25,9 +25,7 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="类型" prop="type">
-                      <hite-radio-group v-model="form.type">
-                        <el-radio label="INDICATOR">指标</el-radio>
-                        <el-radio label="DATA_FLOW">数据流</el-radio>
+                      <hite-radio-group v-model="form.type" enum="fa_analyzer_type" disabled>
                       </hite-radio-group>
                     </hite-form-item>
                   </hite-col>

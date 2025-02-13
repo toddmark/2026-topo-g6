@@ -115,7 +115,7 @@ export const registerG6NodeAndEdge = function () {
             hasChildren = nodeInfo.instances && nodeInfo.instances.length > 0
           }
           nodeInfo.isDataFlow? (nodeInfo.flowData || {}): (nodeInfo.instances || [])
-          if(nodeInfo.type === 'SINGLE' || nodeInfo.type === 'COUNT' || !hasChildren) {
+          if(nodeInfo.type === 'SINGLE' || !hasChildren) {
             group.addShape('text', {
               attrs: {
                 ...textConfig,

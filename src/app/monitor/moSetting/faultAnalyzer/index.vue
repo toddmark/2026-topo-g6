@@ -18,6 +18,14 @@
               >删除</hite-button
             >
           </template>
+          <template v-slot:row="data">
+            <span
+              v-if="data.column.name === 'state'"
+              :style="'color:' + getStateColor(data.row.state)"
+            >
+              {{ data.row.state === 'NEVER'? '未分析': data.row.state === 'DONE'? '已分析': '分析中(' + data.row.runningCount + ')'}}
+            </span>
+          </template>
         </hite-main-table>
       </div>
     </div>

@@ -17,7 +17,7 @@ export default {
         },
         columns: [
           {name: "label", label: "名称", type: "router", width: 120, router: {name: "analysisItemDetail", params: "id"}},
-          {name: "type", label: "类型", type: "enum", options: [{label: "指标", value: "INDICATOR"}, {label: "数据流", value: "DATA_FLOW"}], width: 120, widthFixed: true},
+          {name: "type", label: "类型", type: "enum", enum: "fa_analyzer_type", width: 120, widthFixed: true},
           {name: "resourceClass", label: "资源类型", type: "meta", width: 120, widthFixed: true},
           {name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true},
         ],
