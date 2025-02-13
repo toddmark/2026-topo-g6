@@ -2,9 +2,9 @@
   <div
     class="exec-restore"
     v-hite-loading-progress="batchCfg.loading"
-    :element-loading-text="batchCfg.text"
-    :element-loading-progress-attrs="JSON.stringify(batchCfg.progress)"
-    :element-loading-text-dot="batchCfg.textDot"
+    :element-progress-loading-text="batchCfg.text"
+    :element-progress-loading-attrs="JSON.stringify(batchCfg.progress)"
+    :element-progress-loading-text-dot="batchCfg.textDot"
   >
     <div class="content">
       <div class="table-container">

@@ -107,12 +107,12 @@ loadingDirective.install = (Vue) => {
 
   Vue.directive("hite-loading-progress", {
     bind: function (el, binding, vnode) {
-      const textExr = el.getAttribute("element-loading-text");
-      const textDotExr = el.getAttribute("element-loading-text-dot");
-      const progressAttrs = el.getAttribute("element-loading-progress-attrs");
-      const backgroundExr = el.getAttribute("element-loading-background");
-      const customClassExr = el.getAttribute("element-loading-custom-class");
-      const borderExr = el.getAttribute("element-loading-border");
+      const textExr = el.getAttribute("element-progress-loading-text");
+      const textDotExr = el.getAttribute("element-progress-loading-text-dot");
+      const progressAttrs = el.getAttribute("element-progress-loading-attrs");
+      const backgroundExr = el.getAttribute("element-progress-loading-background");
+      const customClassExr = el.getAttribute("element-progress-loading-custom-class");
+      const borderExr = el.getAttribute("element-progress-loading-border");
       const vm = vnode.context;
       const mask = new Mask({
         el: document.createElement("div"),
@@ -135,9 +135,9 @@ loadingDirective.install = (Vue) => {
     },
 
     update: function (el, binding, vnode) {
-      const textExr = el.getAttribute("element-loading-text");
-      const textDotExr = el.getAttribute("element-loading-text-dot");
-      const progressAttrs = el.getAttribute("element-loading-progress-attrs");
+      const textExr = el.getAttribute("element-progress-loading-text");
+      const textDotExr = el.getAttribute("element-progress-loading-text-dot");
+      const progressAttrs = el.getAttribute("element-progress-loading-attrs");
       const vm = vnode.context;
 
       el.instance.setText((vm && vm[textExr]) || textExr);
