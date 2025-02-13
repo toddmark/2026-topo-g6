@@ -20,7 +20,7 @@
 
 <script>
 import warehouse from "@/app/form/material/warehouse.js";
-import editor from "vue-contextmenujs/vue2-ace-editor";
+import editor from "vue2-ace-editor";
 
 export default {
   components: { editor },
