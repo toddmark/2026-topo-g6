@@ -295,8 +295,8 @@ export default {
         let index = 0;
         let goWhere = item.children[index].name;
 
-        while (ignoreMenu.includes(item.children[index].name)) {
-          goWhere = item.children[index].name;
+        while (ignoreMenu.includes(goWhere)) {
+          goWhere = item.children[++index].name;
         };
         return this.$toPage({
           name: goWhere
