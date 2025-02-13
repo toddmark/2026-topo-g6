@@ -147,6 +147,8 @@ export default {
     this.initLeftMenuSwitch()
   },
   mounted() {
+    console.log('test',)
+
     this.updateWidth()
     this.registerTheme()
 
