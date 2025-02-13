@@ -1,5 +1,5 @@
 import scriptService from "@/api/discovery/scriptService.js";
-import editor from "vue2-ace-editor";
+import editor from "vue-contextmenujs/vue2-ace-editor";
 import metaResource from "@/app/components/meta/resource/index.vue";
 import { debounce } from "lodash";
 
@@ -91,7 +91,7 @@ export default {
         } else {
           return false;
         }
-      }); 
+      });
     },
     editorInit: function () {
       require("brace/ext/language_tools");

@@ -115,6 +115,10 @@ export default {
       this.confirmFn = confirmFn;
       if (this.dialogVisible === false) {
         this.$refs["form"].$refs.elForm.resetFields;
+        this.form = {
+          fileName: "",
+          treeCheck: "",
+        };
       } else {
         this.form.fileName = "";
         this.title = type;
@@ -150,7 +154,7 @@ export default {
     },
 
     treeCheck(val) {
-      console.log("🚀 ~ treeCheck ~ val:", val)
+      console.log("🚀 ~ treeCheck ~ val:", val);
       if (val.length > 0) {
         this.form.treeCheck = val.at(-1).split("-")?.[0];
       }
