@@ -55,7 +55,7 @@
 <script>
 import stormService from "@/api/monitor/netStormSetting.js";
 import settingService from "@/api/monitor/settingService.js";
-import editor from "vue2-ace-editor";
+import editor from "vue-contextmenujs/vue2-ace-editor";
 
 export default {
   components: {

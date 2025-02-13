@@ -1,6 +1,6 @@
 <template>
   <hite-dialog
-    title="链路识别"
+    title="链路发现"
     :visible.sync="visible"
     width="80%"
     top="10vh"
@@ -12,6 +12,7 @@
       <hite-row>
         <hite-col :span="12">
           <TopoBox
+            style="height: 740px;"
             v-if="!loading && isTopoMode()"
             ref="topoBox"
             :data="topo.data"
@@ -164,7 +165,7 @@ export default {
 
     closeDialog() {
       this.visible = false;
-      this.$emit("refreshTopo");
+      // this.$emit("refreshTopo");
       this.linkTableGet = false;
     },
 

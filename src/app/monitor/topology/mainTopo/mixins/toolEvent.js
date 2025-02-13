@@ -66,13 +66,11 @@ export default {
               fullCall();
             }).catch(res => {
               this.changeCurrentTopo({ id: this.currentTopoId });
-              this.graph.changeData(this.lastSaveData);
               fullCall();
             })
             this.unSaveChange = false;
           } else {
             this.config = this.lastSaveConfig
-            this.graph.changeData(this.lastSaveData);
             fullCall();
           }
           this.updateCurrentHull()
@@ -305,6 +303,7 @@ export default {
             this.changeLoading(true, "拓扑布局中...")
           }
           this.$refs.topoTool.showSaveTip = true;
+          this.unSaveChange = true;
           // console.log("🚀 ~ emitToolsClick ~ renderData:", renderData)
 
           const selectedNodes = this.graph.findAllByState('node', 'selected');
@@ -384,6 +383,7 @@ export default {
           }
           const updateNodes = getAlignType(topoToolVue.alignType, nodes);
           this.$refs.topoTool.showSaveTip = true;
+          this.unSaveChange = true;
           updateNodes.map(item => {
             this.graph.updateItem(item.node, item.model);
           });
@@ -660,6 +660,10 @@ export default {
         case "statistic":
           topoToolVue.showStatistic();
           break;
+        case "gotoLastSaveData":
+          this.updatePosition({ id: this.currentTopoId });
+          break;
+
         default:
           break;
       }

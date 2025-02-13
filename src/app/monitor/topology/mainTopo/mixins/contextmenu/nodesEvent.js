@@ -12,7 +12,7 @@ const createTopoGraph = (self) => {
   leftTreeVue.openNameDialog('拓扑图', null, false,
     (label, form) => {
       const currentTopoNode = JSON.parse(window.localStorage.getItem("currentTopoNode"));
-      console.log('cate',form.treeCheck, form);
+      console.log('cate', form.treeCheck, form);
       // return;
       addTopology({
         label,
@@ -28,7 +28,6 @@ const createTopoGraph = (self) => {
           // *1. 刷新树
           // !一定要先去获取用户数据，因为要更新拓扑权限
           self.$store.dispatch("user/getUserInfo").finally(() => {
-            leftTreeVue.getCategoryTree()
             // *2. 保存数据
             const allSelectedNodes = self.graph.findAllByState("node", "selected");
             const getAllEdge = [];
@@ -78,8 +77,10 @@ const createTopoGraph = (self) => {
             const treeId = res.data;
             topologySave(topologySaveData).then((res) => {
               // *3. 切换到新图
-              leftTreeVue.nodeClick({ id: treeId, isLeaf: true });
-              self.$success("子图创建，切换成功！")
+              leftTreeVue.getCategoryTree(() => {
+                // leftTreeVue.nodeClick({ id: treeId, isLeaf: true });
+                self.$success("子图创建，切换成功！")
+              })
             })
           });
         }

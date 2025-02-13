@@ -172,7 +172,10 @@
     <DeviceControlVue ref="deviceControl" />
     <DeviceRefresh ref="deviceRefresh" />
     <LinkRefresh ref="linkRefresh" @refreshTopo="refreshTopo" :graph="graph" />
-    <ResourcePerformanceView ref="resourcePerformanceView" @refreshTopo="refreshTopo" />
+    <ResourcePerformanceView
+      ref="resourcePerformanceView"
+      @refreshTopo="refreshTopo"
+    />
     <CurrAlarmDialog ref="currAlarmDialog" />
     <RightMenuDiscoverEntry
       ref="RightMenuDiscoverEntry"
@@ -475,8 +478,6 @@ export default {
       deletedNodes: [],
       addResource: null,
       alarmLevel: this.__getTopoAlarmLevel(),
-      lastSaveData: null,
-      lastSaveConfig: null,
       isSubnet: false,
       observerUtil: new ResizeObserverUtil(),
       currentHull: null,
@@ -619,9 +620,9 @@ export default {
       try {
         const node = JSON.parse(window.localStorage.getItem("currentTopoNode"));
         if (this.topologyId) {
-          this.changeCurrentTopo({id: this.topologyId});
+          this.changeCurrentTopo({ id: this.topologyId });
         } else if (node && node.isLeaf) {
-          this.changeCurrentTopo({id: node.id});
+          this.changeCurrentTopo({ id: node.id });
         }
       } catch (error) {
         console.error("error", error);
@@ -1142,7 +1143,7 @@ export default {
     lldpViewClose() {
       this.lldpViewVisible = false;
     },
-    changeCurrentTopo({id, isSubnet, searchLabel, locationData}) {
+    changeCurrentTopo({ id, isSubnet, searchLabel, locationData }) {
       this.loadTopo = true;
       this.currentTopoId = id;
       // if (this.graph) {
@@ -1163,10 +1164,10 @@ export default {
             this.reactLoginDiscovery();
             this.$refs["topoTool"].searchLabel = searchLabel;
             this.$refs["topoTool"].locationData = locationData;
-            if(searchLabel != null && searchLabel !== '') {
-              this.$refs["topoTool"].locationNodeByInitSearchLabel()
+            if (searchLabel != null && searchLabel !== "") {
+              this.$refs["topoTool"].locationNodeByInitSearchLabel();
             }
-          })
+          });
         });
       }
     },
@@ -1412,7 +1413,7 @@ export default {
     },
 
     listenWebsocket(val) {
-      console.log("🚀 ~ ws line ~ val:", val)
+      console.log("🚀 ~ ws line ~ val:", val);
       // topology_alarm  告警topic
       // {"elementId":3,"resourceId":3,"count":2}
 
@@ -1446,7 +1447,6 @@ export default {
             });
           }
         });
-
 
         this.graph?.getEdges()?.forEach((item) => {
           const { resourceId } = item.getModel();
@@ -1879,10 +1879,20 @@ export default {
     openCurrAlarmDialog(resourceId) {
       this.$refs.currAlarmDialog.openDialog(resourceId);
     },
+
     reactLoginDiscovery() {
       if (this.$route.params.openDiscovery) {
         this.$refs.RightMenuDiscoverEntry.visible = true;
       }
+    },
+
+    updatePosition(options) {
+      const { data, status, message } = getTopology(id).then(({ data }) => {
+        console.log(
+          "🚀 ~ const{data,status,message}=getTopology ~ data:",
+          data
+        );
+      });
     },
   },
 

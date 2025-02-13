@@ -533,6 +533,7 @@ export default {
 
       graph.on("node:dragend", (evt) => {
         this.$refs.topoTool.showSaveTip = true;
+        this.unSaveChange = true;
         this.isDraging = false;
         const { item } = evt;
         const { id, x, y, parentId } = item.getModel();
@@ -877,6 +878,7 @@ export default {
 
       graph.on("combo:dragend", (evt) => {
         this.$refs.topoTool.showSaveTip = true;
+        this.unSaveChange = true;
         // this.graph.get('canvas').set('localRefresh', true)
         const { item } = evt;
         const { x, y, id } = item.getModel();
