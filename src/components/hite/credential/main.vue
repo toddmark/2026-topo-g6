@@ -795,9 +795,9 @@ export default {
       finishInitData: false,
       collapseValue: [],
       checkListRules: {
-        checkList: [
-          { required: true, message: '不能为空', trigger: 'change' }
-        ],
+        // checkList: [
+        //   { required: true, message: '不能为空', trigger: 'change' }
+        // ],
       },
       rules: {
         name: [
@@ -1118,7 +1118,11 @@ export default {
             resolve(false)
           } else {
             const validateOptions = this.options.filter(option => this.checkListForm.checkList.includes(option.value))
-            this.$validateItem(0, validateOptions, resolve)
+            if(validateOptions && validateOptions.length > 0) {
+              this.$validateItem(0, validateOptions, resolve)
+            } else {
+              resolve(true)
+            }
           }
         })
 
