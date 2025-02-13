@@ -91,7 +91,7 @@ export const getAlarmTimeItem = ({ vm, data }) => {
     h(
       "hite-cell-tooltip",
       {
-        props: { value: data.alarmTime, useDefaultSlot: true },
+        props: { value: formatterTime(data.alarmTime), useDefaultSlot: true },
       },
       [h("div", [formatterTime(data.alarmTime)])]
     ),
