@@ -19,10 +19,10 @@
     "overContextMenu": false
   },
   "toolbar": {
-    "syncDialog": false,
-    "showAddResource":true,
-    "lldpView": false,
-    "alarmCallBack": false
+    "syncDialog": true,
+    "showAddResource": true,
+    "lldpView": true,
+    "alarmCallBack": true
   },
   "currAlarmType": ["perf", "trap", "syslog", "ip"]
 }
