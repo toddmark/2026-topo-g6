@@ -15,6 +15,17 @@ export default {
         visible: false,
         plan: {},
         disableItems: {},
+        hideMap: {
+          label: true,
+          samplingAppId: true,
+          importMode: true,
+          method: true,
+          depthLimit: true,
+          excludeIpRanges: true,
+          meta: true,
+          excludeMetaClasses: true,
+          topologyList: true,
+        },
       },
       resultCfg: getResultCfg(),
     };

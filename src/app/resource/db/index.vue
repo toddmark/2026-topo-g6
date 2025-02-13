@@ -51,7 +51,15 @@
         </section>
       </div>
     </left-right-template>
-    <discovery-dialog :plan="discovery.plan" :mode="discovery.mode" v-if="discovery.visible" @done="closeDiscovery" :disableItems="discovery.disableItems"></discovery-dialog>
+
+    <discovery-dialog
+      v-if="discovery.visible"
+      :plan="discovery.plan"
+      :mode="discovery.mode"
+      @done="closeDiscovery"
+      :disableItems="discovery.disableItems"
+      :hideMap="discovery.hideMap"
+    ></discovery-dialog>
 
     <change-meta-dialog
       v-if="changeMetaDialogConfig.visible"
@@ -95,6 +103,7 @@
       key="resultDialog"
       :visible="resultCfg.visible"
       :id="resultCfg.id"
+      :hideMap="discovery.hideMap"
       @close="closeResultDialog"
     ></result-dialog>
     <import-dialog

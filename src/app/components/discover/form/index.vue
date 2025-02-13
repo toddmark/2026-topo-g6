@@ -7,14 +7,19 @@
     :disabled="disabled"
   >
     <hite-collapse>
-      <hite-collapse-item title="基本信息" name="1">
+      <hite-collapse-item v-show="isShowBaseInfo" title="基本信息" name="1">
         <main class="content">
           <hite-row>
             <hite-col :span="12">
               <!-- 子组件表单 -->
               <slot name="formItem"></slot>
               <!-- end 子组件表单 -->
-              <hite-form-item label="发现名称" prop="label" key="label">
+              <hite-form-item
+                v-if="!hideMap.label"
+                label="发现名称"
+                prop="label"
+                key="label"
+              >
                 <hite-input
                   v-model="plan.label"
                   maxlength="50"
@@ -23,7 +28,7 @@
                 />
               </hite-form-item>
               <hite-form-item
-                v-if="!hideMap.samplingAppId"
+                v-show="!hideMap.samplingAppId"
                 label="采集器"
                 prop="samplingAppId"
                 key="samplingAppId"
@@ -34,6 +39,7 @@
                 />
               </hite-form-item>
               <hite-form-item
+                v-if="!hideMap.importMode"
                 label="入库方式"
                 prop="importMode"
                 key="importMode"
@@ -54,9 +60,9 @@
         </main>
       </hite-collapse-item>
 
-      <hite-collapse-item title="发现范围" name="2">
+      <hite-collapse-item v-if="isShowDiscoveryRange" title="发现范围" name="2">
         <main class="content">
-          <hite-col :span="12">
+          <hite-col v-if="!hideMap.method" :span="12">
             <hite-form-item label="发现方式" prop="method" key="method">
               <hite-radio-group
                 v-model="plan.method"
@@ -66,7 +72,7 @@
               />
             </hite-form-item>
           </hite-col>
-          <hite-col :span="12">
+          <hite-col v-if="!hideMap.depthLimit" :span="12">
             <hite-form-item
               v-if="plan.method == 'recursion'"
               label="发现深度"
@@ -82,8 +88,13 @@
               />
             </hite-form-item>
           </hite-col>
-          <hite-col :span="24" :gutter="20">
+          <hite-col
+            v-if="!hideMap.ipRanges || !hideMap.excludeIpRanges"
+            :span="24"
+            :gutter="20"
+          >
             <hite-form-item
+              v-if="!hideMap.ipRanges"
               label="生效IP网段"
               prop="ipRanges"
               key="ipRanges"
@@ -96,10 +107,10 @@
               ></hite-ip-range>
             </hite-form-item>
             <hite-form-item
+              v-if="!hideMap.excludeIpRanges"
               label="排除IP网段"
               prop="excludeIpRanges"
               key="excludeIpRanges"
-              v-if="!hideMap.excludeIpRanges"
             >
               <hite-ip-range
                 v-model="plan.excludeIpRanges"
@@ -182,7 +193,7 @@
               ></topo-select>
             </hite-form-item>
           </hite-col>
-          <hite-col :span="24" :gutter="20">
+          <hite-col :span="24" :gutter="20" v-if="!hideMap.discoverLink">
             <hite-form-item
               label="链路识别"
               prop="discoverLink"
@@ -200,7 +211,7 @@
         </main>
       </hite-collapse-item>
 
-      <hite-collapse-item title="访问凭据" name="3">
+      <hite-collapse-item v-if="isShowCredential" title="访问凭据" name="3">
         <main class="content">
           <hite-row>
             <hite-col :span="24">
