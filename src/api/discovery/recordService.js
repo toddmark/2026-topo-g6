@@ -117,9 +117,9 @@ const queryNewDeviceMessages = (args = {}) => {
 
 // 获取新设备同步信息
 const queryNewDeviceByDataId = (args = {}) => {
-  const { path: { recordId, orderId, dataId }, data } = args;
+  const { path: { recordId, orderId, newDeviceId }, data = {} } = args;
   return monitorRequest({
-    url: `/api/v1/discovery/record/sync/message/newDevice/${recordId}/${orderId}/${dataId}`,
+    url: `/api/v1/discovery/record/sync/message/newDevice/${recordId}/${orderId}/${newDeviceId}`,
     method: 'post',
     data,
   })

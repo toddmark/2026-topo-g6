@@ -64,7 +64,7 @@
               </el-tab-pane>
               <el-tab-pane label="入库日志" name="importedLog" lazy>
                 <div class="imported-log-wrapper">
-                  <imported-log ref="importedLog" />
+                  <imported-log ref="importedLog" @setLoading="setLoading" />
                 </div>
               </el-tab-pane>
             </el-tabs>

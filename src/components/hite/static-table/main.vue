@@ -150,6 +150,10 @@
                   <div class="list-cell">
                     <div
                       class="list-cell-item"
+                      :class="{
+                        'list-cell-item__highlight':
+                          column.highlight && cell === crtListCell,
+                      }"
                       v-for="(cell, index) in getList({
                         data: getCellValue(scope.row, column),
                         symbol: column.splitSymbol,
@@ -338,6 +342,15 @@
       border-top: 1px solid var(--header-row-class-name-border-color);
       &:first-child {
         border-top: none;
+        line-height: 37px;
+      }
+
+      &.list-cell-item__highlight {
+        border: 1px solid var(--hite-static-table-list-cell-hl-border-color);
+        background-color: var(--hite-static-table-list-cell-hl-bg-color);
+        padding-left: 11px;
+        padding-right: 11px;
+        line-height: 35px;
       }
     }
   }

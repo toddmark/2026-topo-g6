@@ -94,6 +94,8 @@ export default {
       indicators: [],
       resourceId2Indicator: {},
       resizeObserver: null,
+      // 多行格子的点击项
+      crtListCell: null,
       // tableData是value的copy，目的是可以在内部操作数据，刷新el-table
       tableData: [],
       currentIndex: null,
@@ -196,6 +198,7 @@ export default {
       this.$emit('current', val);
     },
     rowClick(index, row) {
+      this.crtListCell = null;
       this.$emit('rowClick', index, row);
     },
     headerClick(column, event) {
@@ -614,6 +617,8 @@ export default {
     listCellClick({ event, cell, scope, column, index }) {
       const { clickable } = column;
       if (!clickable) return;
+
+      this.crtListCell = cell;
 
       this.$emit("list-cell-click", { event, cell, scope, column, cellIndex: index });
     },

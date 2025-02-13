@@ -64,6 +64,10 @@ export default {
       this.page = page;
       this.$set(this.tableConfig, "total", total);
     },
+    setLoading({ value }) {
+      this.progressingCfg = getProgressingCfg();
+      this.progressingCfg.loading = value;
+    },
     openSelectTopoDialog(params = {}) {
       const { selection } = params;
       this.selectTopoDialogCfg.visible = true;
@@ -75,25 +79,22 @@ export default {
     async execAddQueue(params = {}) {
       const { topologyList = [], selection = [] } = params;
 
-      this.progressingCfg = getProgressingCfg();
-      this.progressingCfg.loading = true;
+      this.setLoading({ value: true });
 
       const ids = selection.map(({ id }) => id);
-      if (ids) {
-      }
       const addingResult =
         ids.length === 1
           ? await singleAddReq({ id: ids[0], topologyList })
           : await batchAddReq({ ids, topologyList });
 
       if (addingResult.success) {
-        this.progressingCfg.loading = false;
+        this.setLoading({ value: false });
         this.$success("入库操作成功，请到入库日志中查看结果");
       } else {
         this.$errorTip(addingResult.message);
       }
 
-      this.progressingCfg.loading = false;
+      this.setLoading({ value: false });
     },
     // 设备入库
     addDevice(params = {}) {
