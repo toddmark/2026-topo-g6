@@ -671,10 +671,7 @@ export default {
 
       // 画布渲染
       graph.render();
-
-      if (this.config.zoom) {
-        graph.zoomTo(this.config.zoom);
-      }
+      this.initAdjustZoom()
 
       this.renderBackgroundImg(this.config.backgroundSet);
 
@@ -768,6 +765,38 @@ export default {
           item.node.toBack();
         });
       }, 1000);
+    },
+    // 调整缩放比例，如果渲染范围比画布大，则缩小，但不放大
+    initAdjustZoom() {
+      const group = this.graph.getGroup();
+      const bbox = group.getCanvasBBox();
+      
+      // 计算图的尺寸
+      const graphWidth = bbox.maxX - bbox.minX;
+      const graphHeight = bbox.maxY - bbox.minY;
+      
+      // 容器尺寸
+      const containerWidth = this.graph.getWidth();
+      const containerHeight = this.graph.getHeight();
+      
+      // 计算所需缩放比例
+      const scaleX = (containerWidth) / graphWidth;
+      const scaleY = (containerHeight) / graphHeight;
+      const targetScale = Math.min(scaleX, scaleY);
+      
+      // 当前缩放比例
+      const currentScale = this.graph.getZoom();
+      
+      // 仅当需要缩小时调整
+      if (targetScale < currentScale) {
+        this.graph.zoomTo(targetScale);
+        // 居中显示
+        const center = {
+          x: containerWidth / 2 - (bbox.minX + bbox.maxX) * targetScale / 2,
+          y: containerHeight / 2 - (bbox.minY + bbox.maxY) * targetScale / 2,
+        };
+        this.graph.moveTo(center.x, center.y);
+      }
     },
     dialogCloseHandler() {
       this.$emit('close')
