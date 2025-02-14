@@ -34,6 +34,24 @@ export default {
       type: Array,
       default: () => [false, false, false, false],
     },
+    min: {
+      type: Array,
+      default: () => [
+        IPTHRESHOLD.Min,
+        IPTHRESHOLD.Min,
+        IPTHRESHOLD.Min,
+        IPTHRESHOLD.Min,
+      ],
+    },
+    max: {
+      type: Array,
+      default: () => [
+        IPTHRESHOLD.Max,
+        IPTHRESHOLD.Max,
+        IPTHRESHOLD.Max,
+        IPTHRESHOLD.Max,
+      ],
+    },
     disabled: {
       type: Boolean,
       default: false,
@@ -373,6 +391,8 @@ export default {
         keyCode,
         newValue,
         cursorPosition,
+        Min: this.min[index],
+        Max: this.max[index],
       });
 
       if (errorBool) {

@@ -22,6 +22,8 @@ export default {
           },
         ],
       },
+      min: [0, 0, 0, 1],
+      max: [255, 255, 255, 254],
       statusIp: "",
       debounceUtil: new DebounceUtil(),
       setting: getMonitorParamsDialogCfg(),

@@ -95,6 +95,8 @@ const checkError4 = ({
   value,
   key,
   cursorPosition,
+  Min = IPTHRESHOLD.Min,
+  Max = IPTHRESHOLD.Max,
 }) => {
   const newValue = insertString({
     index: cursorPosition,
@@ -104,7 +106,7 @@ const checkError4 = ({
 
   // console.log(value, newValue);
 
-  return !isfilterKeyCodes && !isSelected && newValue > IPTHRESHOLD.Max;
+  return !isfilterKeyCodes && !isSelected && (newValue < Min || newValue > Max);
 };
 
 // NEXT 屏蔽非数字键
@@ -128,6 +130,8 @@ export const isError = ({
   keyCode,
   newValue,
   cursorPosition,
+  Min,
+  Max,
 }) => {
   const { Tab, Space, NumpadDecimal, NumpadComma, KeyV } = KEY_CODE;
   const error1 = checkError1({
@@ -146,6 +150,8 @@ export const isError = ({
     value,
     key,
     cursorPosition,
+    Min,
+    Max,
   });
   const error5 = checkError5({
     key,

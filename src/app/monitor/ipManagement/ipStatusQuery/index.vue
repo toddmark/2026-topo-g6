@@ -26,6 +26,8 @@
                   <hite-ip-address
                     v-model="form.ip"
                     ref="ipAddress"
+                    :min="min"
+                    :max="max"
                     @change="(val) => debounceUtil.call(ipAddressChange, val)"
                     @enter="submit"
                   ></hite-ip-address>
