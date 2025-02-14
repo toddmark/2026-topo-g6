@@ -99,6 +99,7 @@ export default {
           importMode: "auto",
           discoverLink: 1,
           topologyList: [],
+          depthLimit: 3,
         },
       },
       disableMap: {
@@ -142,6 +143,7 @@ export default {
     },
     close(id) {
       this.visible = false;
+      this.mode = 'quick';
       if (id != null) {
         this.$nextTick(() => {
           this.$emit("done", id);

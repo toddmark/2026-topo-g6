@@ -47,7 +47,7 @@ export default {
   methods: {
     onMethodChange(val) {
       if (val == "recursion") {
-        this.discovery.plan.depthLimit = 3;
+        this.plan.depthLimit = 3;
       }
     },
 

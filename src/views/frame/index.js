@@ -603,7 +603,6 @@ export default {
         return M.join(' ');
       })();
       const [browser, version] = sayswho.split(' ');
-      console.log("🚀 ~ checkBrowser ~ browser, version:", browser, version)
       if (browser === 'Chrome' && Number(version) < 100) {
         alert("todo: not support version")
       }

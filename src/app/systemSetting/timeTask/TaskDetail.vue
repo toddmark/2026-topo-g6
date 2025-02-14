@@ -80,11 +80,11 @@
                 </hite-row>
               </main>
             </hite-collapse-item>
-            <hite-collapse-item title="周期" name="2">
+            <hite-collapse-item title="周期信息" name="2">
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="" prop="cron">
+                    <hite-form-item label="周期" prop="cron">
                       <hite-input v-model="form.cron" @blur="checkCron" />
                     </hite-form-item>
                   </hite-col>
@@ -97,11 +97,11 @@
                 </hite-row>
               </main>
             </hite-collapse-item>
-            <hite-collapse-item title="动作" name="3">
+            <hite-collapse-item title="动作信息" name="3">
               <main class="content">
                 <hite-row>
                   <hite-col>
-                    <hite-form-item label="">
+                    <hite-form-item label="动作">
                       <div v-if="!ifDetailMode()" class="btns">
                         <el-button type="text" @click="addAction"
                           >新增</el-button

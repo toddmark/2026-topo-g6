@@ -1887,11 +1887,21 @@ export default {
     },
 
     updatePosition(options) {
-      const { data, status, message } = getTopology(id).then(({ data }) => {
-        console.log(
-          "🚀 ~ const{data,status,message}=getTopology ~ data:",
-          data
-        );
+      getTopology(this.currentTopoId).then(({ data }) => {
+        const positionMap = {};
+        if (data.elements.length > 0) {
+          data.elements.forEach((item) => {
+            positionMap[item.id] = { x: item.x, y: item.y };
+          });
+
+          this.graph.getNodes().forEach(item => {
+            const model = item.getModel();
+            if(positionMap[model.id]) {
+              this.graph.updateItem(item, {...positionMap[model.id] })
+            }
+          })
+
+        }
       });
     },
   },

@@ -111,7 +111,7 @@ export default {
           service.getData(resourceId, params).then((res) => {
             const liItems = tooltipDom.children[0]?.children;
             if (res.data) {
-              liItems && liItems.forEach(item => {
+              liItems && Array.from(liItems).forEach(item => {
                 const name = item.getAttribute('data-attr');
                 const valueDom = item.getElementsByClassName('value')[0];
                 if (tipObj[name]) {
