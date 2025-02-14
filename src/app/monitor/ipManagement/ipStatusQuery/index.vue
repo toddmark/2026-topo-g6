@@ -26,6 +26,7 @@
                   <hite-ip-address
                     v-model="form.ip"
                     ref="ipAddress"
+                    @change="(val) => debounceUtil.call(ipAddressChange, val)"
                     @enter="submit"
                   ></hite-ip-address>
                   <div class="append" @click="submit">
@@ -40,7 +41,7 @@
       <div class="result-container">
         <monitor-status-table
           ref="statusTable"
-          :ip="form.ip"
+          :ip="statusIp"
           hidden-on-empty
           @loading-change="loadingChange"
         />
