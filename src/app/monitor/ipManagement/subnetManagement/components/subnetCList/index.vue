@@ -78,6 +78,7 @@
       :visible="importResInfoDialogConfig.visible"
       :model="currentSearchModel"
       :subnet="subnet"
+      :total="tableConfig.total"
       @close="closeImportResInfoDialog"
     ></import-res-info-dialog>
 

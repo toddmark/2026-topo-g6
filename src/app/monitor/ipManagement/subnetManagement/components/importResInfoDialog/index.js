@@ -23,6 +23,10 @@ export default {
       type: String,
       default: "Resource",
     },
+    total: {
+      type: Number,
+      default: 0,
+    },
   },
   data() {
     return {
@@ -36,7 +40,14 @@ export default {
     close() {
       this.$emit("close");
     },
-    exportResource() {
+    async exportResource() {
+      if (this.total > 10000) {
+        const { action } = await this.$commonHiteConfirm({
+          text: "最多下载10000条数据，确认下载吗?",
+        });
+        if (action === "cancel") return;
+      }
+
       this.exportResourceLoading = true;
 
       const config = {
