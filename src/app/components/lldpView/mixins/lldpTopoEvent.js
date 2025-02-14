@@ -691,23 +691,6 @@ export default {
       graph.on("viewportchange", (evt) => {
         let matrix = evt.matrix;
 
-        let rulerScale = 5 * (matrix[0].toFixed(2));
-        if (rulerScale < 1) {
-          rulerScale = 1;
-        }
-
-        const vueHDom = document.getElementsByClassName('vue-ruler-h')[0];
-        const hChildren = vueHDom.children;
-        hChildren.forEach((span, index) => {
-          span.innerHTML = Math.round(index * rulerScale);
-        })
-
-        const vueVDom = document.getElementsByClassName("vue-ruler-v")[0];
-        const vChildren = vueVDom.children;
-        vChildren.forEach((span, index) => {
-          span.innerHTML = Math.round(index * rulerScale);
-        })
-
         if (this.config) {
           this.config.zoom = matrix[0];
           this.config.canvasX = matrix[6];
