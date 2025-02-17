@@ -158,7 +158,7 @@
                     :scope="scope"
                     :key="index"
                     :crtListCell="crtListCell"
-                    @listCellClick="listCellClick"
+                    @list-cell-click="listCellClick"
                   />
                 </hite-placeholder>
               </span>

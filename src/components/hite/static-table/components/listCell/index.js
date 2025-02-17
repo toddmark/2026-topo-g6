@@ -20,12 +20,6 @@ export default {
       type: Array,
       default: () => [],
     },
-    // 当前选中Listcell
-    selected: {
-      type: Boolean,
-      default: false,
-    },
-    value: {},
   },
   data() {
     return {};
@@ -33,10 +27,13 @@ export default {
   methods: {
     listCellClick({ event, cell, index }) {
       const { scope, column } = this;
-      const { clickable } = column;
+      const { clickable, onlyChildClickable = false } = column;
       if (!clickable) return;
 
-      this.$emit("listCellClick", {
+      const isOnlyChild = this.list.length === 1;
+      if (isOnlyChild && !onlyChildClickable) return;
+
+      this.$emit("list-cell-click", {
         event,
         cell,
         scope,
@@ -44,8 +41,9 @@ export default {
         cellIndex: index,
       });
     },
-    getListCellVal({ cell, column }) {
+    getListCellVal({ cell }) {
       if (isObject(cell)) {
+        const { column } = this;
         const { path } = column;
 
         if (typeof path === "string" && path.length > 0) {
