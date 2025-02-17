@@ -662,6 +662,7 @@ export default {
           break;
         case "gotoLastSaveData":
           this.updatePosition({ id: this.currentTopoId });
+          this.$refs.topoTool.showSaveTip = false;
           break;
 
         default:

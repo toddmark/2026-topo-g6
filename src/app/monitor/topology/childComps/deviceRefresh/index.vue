@@ -869,6 +869,23 @@ export default {
         credentialList: this.getReqCredentialList(),
       };
 
+      // 使用 reduce 方法模拟 groupBy
+      const groupedData = Object.values(this.data).reduce((acc, item) => {
+        if (item.id != null) {
+          if (item.id) {
+            acc.push(item.id);
+          }
+        }
+        return acc;
+      }, []);
+
+      if (groupedData.length === 0) {
+        this.$errorTip("请至少选择一种协议");
+        return;
+      }
+
+      return;
+
       discoveryService
         .start(params)
         .then((res) => {
@@ -910,12 +927,12 @@ export default {
       this.form.manageIP = ip;
       this.form.MACaddress = mac;
       this.form.metaClass = metaClass;
-      if(this.form.metaClass === 'bmc') {
-        this.checkList = ["snmp", "ssh", "telnet", "ipmi"]
-      } else if(this.__isMeta(this.form.metaClass, 'webcam')) {
-        this.checkList = ["snmp", "ssh", "telnet", "onvif"]
+      if (this.form.metaClass === "bmc") {
+        this.checkList = ["snmp", "ssh", "telnet", "ipmi"];
+      } else if (this.__isMeta(this.form.metaClass, "webcam")) {
+        this.checkList = ["snmp", "ssh", "telnet", "onvif"];
       } else {
-        this.checkList = ["snmp", "ssh", "telnet"]
+        this.checkList = ["snmp", "ssh", "telnet"];
       }
       this.getCredential();
       this.visible = true;
