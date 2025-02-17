@@ -23,6 +23,7 @@
                 v-model="selectMetaAdd.meta"
                 :root="'Resource'"
                 disabledAbstraction
+                  ignore="Link,Subnet"
               ></meta-resource>
             </hite-form-item>
           </hite-row>

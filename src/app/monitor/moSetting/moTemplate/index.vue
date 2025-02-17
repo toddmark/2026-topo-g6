@@ -4,8 +4,8 @@
       <div class="leftsideBody" slot="leftside">
         <resource-tree :nodeClick="moNodeClick" ref="resourceTree" @getFirstAbstractionNode="getFirstAbstractionNode" />
       </div>
-      <div class="rightsideCollapseBody" slot="rightside">
-        <div class="main-mask" v-if="loading">
+      <div class="rightsideCollapseBody" slot="rightside" v-loading="loading">
+        <div class="main-mask" v-if="isShowNoTemp">
           <p>没有模板</p>
         </div>
         <div class="right-top">

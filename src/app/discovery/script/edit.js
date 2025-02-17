@@ -91,7 +91,7 @@ export default {
         } else {
           return false;
         }
-      }); 
+      });
     },
     editorInit: function () {
       require("brace/ext/language_tools");

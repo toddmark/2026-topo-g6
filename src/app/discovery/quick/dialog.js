@@ -22,6 +22,12 @@ export default {
       type: Object,
       default: () => ({}),
     },
+    hideMap: {
+      type: Object,
+      default: () => ({
+        samplingAppId: false,
+      }),
+    },
   },
   data() {
     let params = JSON.parse(JSON.stringify(this.plan));
@@ -34,9 +40,6 @@ export default {
       rules:{
         ipRanges: [{ type: "array", required: true, message: "不能为空", trigger: "change" }],
         label: [{ required: true, message: "不能为空", trigger: "blur" }]
-      },
-      hideMap: {
-        samplingAppId: false,
       },
     };
   },

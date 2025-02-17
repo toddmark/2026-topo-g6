@@ -215,6 +215,14 @@ export default {
         })
       }
     },
+    filterSystemComparison(type) {
+      const dictionaryCache = this.$store.getters.dictionaryInfo;
+      let options = dictionaryCache['system_comparison'].options;
+      if(!type || type !== 'NUMBER') {
+        options = options.filter(option => !['GT', 'LT', 'GE', 'LE', 'BT'].includes(option.value))
+      }
+      return options
+    }
   },
   watch: {
     currentValue: {

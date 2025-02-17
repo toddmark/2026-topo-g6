@@ -10,14 +10,14 @@ const init = () => {
   return new Promise((resolve, reject) => {
     Promise.all(
       [
-        loadDictionary(),
-        loadResourceMeta(),
-        loadComponentMeta(),
-        loadAssetMeta(),
-        loadOrganization(),
+        loadDictionary().catch((err) => console.error(err)),
+        loadResourceMeta().catch((err) => console.error(err)),
+        loadComponentMeta().catch((err) => console.error(err)),
+        loadAssetMeta().catch((err) => console.error(err)),
+        loadOrganization().catch((err) => console.error(err)),
       ],
-      loadAllUserInfo(),
-      loadMM(),
+      loadAllUserInfo().catch((err) => console.error(err)),
+      loadMM().catch((err) => console.error(err))
     )
       .then((res) => {
         resolve(res);

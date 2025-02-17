@@ -5,13 +5,15 @@
       label-width="120px"
       ref="topForm"
       class="top-form"
+      :rules="checkListRules"
+      :model="checkListForm"
     >
       <hite-row>
         <hite-col :span="24">
-          <hite-form-item label="协议类型" key="checkList">
+          <hite-form-item label="协议类型" key="checkList" prop="checkList">
             <hite-checkbox-group
               class="check-list"
-              v-model="checkList"
+              v-model="checkListForm.checkList"
               :disabled="!ifModifiableMode"
               @change="checkListChange"
             >
@@ -30,24 +32,24 @@
         </hite-col>
       </hite-row>
     </hite-form>
-    <hite-form
-      label-position="right"
-      label-width="120px"
-      ref="form"
-      class="content-form"
-    >
-      <hite-collapse v-model="collapseValue">
-        <hite-collapse-item
-          :key="index"
-          v-for="(item, index) in options"
-          :title="`${item.value} 访问凭据`"
-          :name="item.value"
-          :style="`display: ${showTab(item.value)}`"
-        >
-          <!-- {{ data[data[item.value].protocol] }} -->
-          <main class="content">
+    <hite-collapse v-model="collapseValue">
+      <hite-collapse-item
+        :key="index"
+        v-for="(item, index) in options"
+        :title="`${item.value} 访问凭据`"
+        :name="item.value"
+        :style="`display: ${showTab(item.value)}`">
+        <main class="content">
+          <hite-form
+            label-position="right"
+            label-width="120px"
+            :ref="'form_' + item.value"
+            class="content-form"
+            :rules="rules"
+            :model="data[item.value]"
+          >
             <hite-row>
-              <hite-col :span="12" v-if="data[item.value].id">
+              <hite-col :span="24" v-if="data[item.value].id">
                 <hite-form-item label="连接状态" prop="name" key="status">
                   <el-link
                     :underline="false"
@@ -67,10 +69,6 @@
                     v-if="data[item.value].status === 0"
                     >未知</el-link
                   >
-                </hite-form-item>
-              </hite-col>
-              <hite-col :span="12" v-if="data[item.value].id">
-                <hite-form-item label=" " prop="name" key="status">
                 </hite-form-item>
               </hite-col>
 
@@ -688,10 +686,10 @@
                 </hite-form-item>
               </hite-col>
             </hite-row>
-          </main>
-        </hite-collapse-item>
-      </hite-collapse>
-    </hite-form>
+          </hite-form>
+        </main>
+      </hite-collapse-item>
+    </hite-collapse>
 
     <credential-select
       hidden
@@ -754,6 +752,7 @@ export default {
           "jmx",
           "mqtt",
           "jdbc",
+          "ipmi",
         ].includes(option.value)
       ) {
         protocolInputType[`${option.value}User`] = "password";
@@ -790,9 +789,22 @@ export default {
       data: data,
       currentClick: {},
       protocolInputType,
-      checkList: [],
+      checkListForm: {
+        checkList: [],
+      },
       finishInitData: false,
       collapseValue: [],
+      checkListRules: {
+        // checkList: [
+        //   { required: true, message: '不能为空', trigger: 'change' }
+        // ],
+      },
+      rules: {
+        name: [
+          { required: true, message: '不能为空', trigger: 'change' }
+        ],
+      },
+      afterInitCheckList: false
     };
   },
   watch: {
@@ -801,8 +813,10 @@ export default {
         this.$emit("dirty", true);
       }
     },
-    checkList() {
-      this.$emit("dirty");
+    'checkListForm.checkList'() {
+      if(this.afterInitCheckList) {
+        this.$emit("dirty", true);
+      }
     },
   },
   computed: {
@@ -833,7 +847,7 @@ export default {
 
   methods: {
     showTab(type) {
-      return this.checkList.includes(type) ? "block;" : "none";
+      return this.checkListForm.checkList.includes(type) ? "block;" : "none";
     },
     getCredential() {
       credentialService
@@ -846,7 +860,7 @@ export default {
                 this.$set(this.set, key, true);
                 this.$set(this.data, key, { ...res.data[key], parameters: {} });
                 if (res.data[key].id) {
-                  this.checkList.push(key);
+                  this.checkListForm.checkList.push(key);
                   this.collapseValue.push(key);
                 }
                 const credentialObj = res.data[key];
@@ -873,6 +887,9 @@ export default {
           } else {
             this.finishInitData = true;
           }
+          this.$nextTick(() => {
+            this.afterInitCheckList = true
+          })
         })
         .catch((err) => {});
     },
@@ -1094,9 +1111,40 @@ export default {
         }
       }
     },
+    $validate() {
+      return new Promise(resolve => {
+        this.$refs.topForm.validate(valid => {
+          if(!valid) {
+            resolve(false)
+          } else {
+            const validateOptions = this.options.filter(option => this.checkListForm.checkList.includes(option.value))
+            if(validateOptions && validateOptions.length > 0) {
+              this.$validateItem(0, validateOptions, resolve)
+            } else {
+              resolve(true)
+            }
+          }
+        })
+
+      })
+    },
+    $validateItem(index, validateOptions, resolve) {
+      const item = validateOptions[index]
+      this.$refs['form_' + item.value][0].validate(valid => {
+        if(!valid) { // 如果有个校验不通过的，就返回false
+          resolve(false)
+        } else { // 此项校验通过
+          if(index < validateOptions.length - 1) {
+            this.$validateItem(index+1, validateOptions, resolve)
+          } else { //如果是最后一项，则说明全部通过，直接返回true
+            resolve(true)
+          }
+        }
+      })
+    },
     $afterSave(id) {
       const paramsData = {};
-      this.checkList.forEach((item) => {
+      this.checkListForm.checkList.forEach((item) => {
         paramsData[item] = this.data[item];
       });
       let credentialId = this.mode.id != null? this.mode.id: id

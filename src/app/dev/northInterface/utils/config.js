@@ -206,6 +206,7 @@ export const getDefaultForm = () => {
     resourceNext: "",
 
     performanceEnable: false,
+    performanceSyncEnable: false,
     performanceTopic: "performance",
     performanceConfig: "",
     performanceFrequency: 5,

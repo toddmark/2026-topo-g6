@@ -48,21 +48,22 @@
                       ></hite-input>
                     </hite-form-item>
                   </hite-col> -->
+
+                  <hite-col :span="12">
+                    <hite-form-item label="任务状态" key="status">
+                      <el-switch
+                        :disabled="ifDetailMode()"
+                        v-model="form.status"
+                      ></el-switch>
+                    </hite-form-item>
+                  </hite-col>
+
                   <hite-col :span="12">
                     <hite-form-item label="采集器" key="samplingId">
                       <sampling-select
                         :disabled="ifDetailMode()"
                         v-model="form.samplingAppId"
                       ></sampling-select>
-                    </hite-form-item>
-                  </hite-col>
-
-                  <hite-col :span="12">
-                    <hite-form-item label="启用" key="status">
-                      <el-switch
-                        :disabled="ifDetailMode()"
-                        v-model="form.status"
-                      ></el-switch>
                     </hite-form-item>
                   </hite-col>
 
@@ -79,12 +80,12 @@
                 </hite-row>
               </main>
             </hite-collapse-item>
-            <hite-collapse-item title="周期" name="2">
+            <hite-collapse-item title="周期信息" name="2">
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="周期" prop="cron">
-                      <hite-input v-model="form.cron" />
+                      <hite-input v-model="form.cron" @blur="checkCron" />
                     </hite-form-item>
                   </hite-col>
                   <hite-col v-if="ifEditMode() || ifAddMode()" :span="3">
@@ -96,7 +97,7 @@
                 </hite-row>
               </main>
             </hite-collapse-item>
-            <hite-collapse-item title="动作" name="3">
+            <hite-collapse-item title="动作信息" name="3">
               <main class="content">
                 <hite-row>
                   <hite-col>
@@ -109,11 +110,11 @@
                           >删除</el-button
                         >
                       </div>
-                      <hite-main-table
+                      <hite-static-table
                         ref="actionListTable"
                         :searchBar="false"
-                        :page="form.actionList"
-                        v-model="actionsTableConfig"
+                        v-model="form.actionList"
+                        :config="actionsTableConfig"
                       >
                         <template v-slot:row="data">
                           <div v-if="data.column.name === 'param'">
@@ -125,7 +126,7 @@
                             >
                           </div>
                         </template>
-                      </hite-main-table>
+                      </hite-static-table>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -254,6 +255,7 @@
                         <hite-select
                           v-model="dialogForm.param.resource"
                           enum="credential_jdbc_type"
+                          :first="true"
                         ></hite-select>
                       </hite-form-item>
                     </hite-col>
@@ -305,6 +307,7 @@
 </template>
 
 <script>
+import { debounce } from "lodash";
 import ipPicker from "@/app/components/ip-picker/index.vue";
 import vcrontab from "@/components/element-admin/Crontab";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
@@ -323,7 +326,7 @@ export default {
     return {
       actionsTableConfig: {
         selectMode: "multi",
-        propHeight: "300px",
+        // propHeight: 300,
         columns: [
           {
             name: "label",
@@ -421,16 +424,43 @@ export default {
         label: [{ required: true, message: "不能为空", trigger: "blur" }],
         type: [{ required: true, message: "不能为空", trigger: "change" }],
         subType: [{ required: true, message: "不能为空", trigger: "change" }],
-        waitInSecond: [{ required: true, message: "不能为空", trigger: "change" }],
-        "param.ipAddress": [{ required: true, message: "不能为空", trigger: "change" }],
-        "param.port": [{ required: true, message: "不能为空", trigger: "change" }],
-        "param.username": [{ required: true, message: "不能为空", trigger: "change" }],
-        "param.password": [{ required: true, message: "不能为空", trigger: "change" }],
-        "param.database": [{ required: true, message: "不能为空", trigger: "change" }],
-        "param.resource": [{ required: true, message: "不能为空", trigger: "change" }],
-        "param.sql": [{ required: true, message: "不能为空", trigger: "change" }],
+        waitInSecond: [
+          { required: true, message: "不能为空", trigger: "change" },
+        ],
+        "param.ipAddress": [
+          { required: true, message: "不能为空", trigger: "change" },
+        ],
+        "param.port": [
+          { required: true, message: "不能为空", trigger: "change" },
+        ],
+        "param.username": [
+          { required: true, message: "不能为空", trigger: "change" },
+        ],
+        "param.password": [
+          { required: true, message: "不能为空", trigger: "change" },
+        ],
+        "param.database": [
+          { required: true, message: "不能为空", trigger: "change" },
+        ],
+        "param.sql": [
+          { required: true, message: "不能为空", trigger: "change" },
+        ],
       },
+      lastCron: "",
     };
+  },
+
+  watch: {
+    "form.label": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
   },
 
   created() {
@@ -439,13 +469,21 @@ export default {
       timeTaskService.getTaskPlan(taskId).then((res) => {
         if (res.status === 200) {
           this.form = res.data;
+          if (this.form.cron) {
+            this.lastCron = this.form.cron;
+          }
           this.initialData = JSON.stringify(this.form);
         }
       });
     }
   },
 
-  mounted() {},
+
+  mounted() {
+    if(this.ifDetailMode()) {
+      this.actionsTableConfig.operation = {};
+    }
+  },
 
   methods: {
     // 是否是新增模式
@@ -585,6 +623,16 @@ export default {
     },
     delActionOperate(row, index) {
       this.form.actionList.splice(index, 1);
+    },
+    checkCron() {
+      const cronReg = /^\s*($|#|\w+\s*=|(\?|\*|(?:[0-5]?\d)(?:(?:-|\/|\,)(?:[0-5]?\d))?(?:,(?:[0-5]?\d)(?:(?:-|\/|\,)(?:[0-5]?\d))?)*)\s+(\?|\*|(?:[0-5]?\d)(?:(?:-|\/|\,)(?:[0-5]?\d))?(?:,(?:[0-5]?\d)(?:(?:-|\/|\,)(?:[0-5]?\d))?)*)\s+(\?|\*|(?:[01]?\d|2[0-3])(?:(?:-|\/|\,)(?:[01]?\d|2[0-3]))?(?:,(?:[01]?\d|2[0-3])(?:(?:-|\/|\,)(?:[01]?\d|2[0-3]))?)*)\s+(\?|\*|(?:0?[1-9]|[12]\d|3[01])(?:(?:-|\/|\,)(?:0?[1-9]|[12]\d|3[01]))?(?:,(?:0?[1-9]|[12]\d|3[01])(?:(?:-|\/|\,)(?:0?[1-9]|[12]\d|3[01]))?)*)\s+(\?|\*|(?:[1-9]|1[012])(?:(?:-|\/|\,)(?:[1-9]|1[012]))?(?:L|W)?(?:,(?:[1-9]|1[012])(?:(?:-|\/|\,)(?:[1-9]|1[012]))?(?:L|W)?)*|\?|\*|(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)(?:(?:-)(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC))?(?:,(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)(?:(?:-)(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC))?)*)\s+(\?|\*|(?:[0-6])(?:(?:-|\/|\,|#)(?:[0-6]))?(?:L)?(?:,(?:[0-6])(?:(?:-|\/|\,|#)(?:[0-6]))?(?:L)?)*|\?|\*|(?:MON|TUE|WED|THU|FRI|SAT|SUN)(?:(?:-)(?:MON|TUE|WED|THU|FRI|SAT|SUN))?(?:,(?:MON|TUE|WED|THU|FRI|SAT|SUN)(?:(?:-)(?:MON|TUE|WED|THU|FRI|SAT|SUN))?)*)(|\s)+(\?|\*|(?:|\d{4})(?:(?:-|\/|\,)(?:|\d{4}))?(?:,(?:|\d{4})(?:(?:-|\/|\,)(?:|\d{4}))?)*))$/;
+      console.log("val", cronReg.test(this.form.cron), this.form.cron);
+      if (cronReg.test(this.form.cron)) {
+        this.form.cron = this.form.cron;
+        this.lastCron = this.form.cron;
+      } else {
+        this.form.cron = this.lastCron;
+      }
     },
   },
 };

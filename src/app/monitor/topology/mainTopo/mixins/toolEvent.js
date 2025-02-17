@@ -43,8 +43,6 @@ export default {
           }
           topoToolVue.isEdit = false;
           topoToolVue.showAddList = false;
-          this.deleteElementIds = [];
-          this.deleteLineIds = [];
           this.$refs["rightAttrBox"].toggleVisible(false);
           this.graph.setMode("default");
 
@@ -52,6 +50,8 @@ export default {
             Grid.hide();
             this.renderBackgroundImg();
             this.sortLayerOrder();
+            this.deleteElementIds = [];
+            this.deleteLineIds = [];
           }
 
           const saveData = this.graph.save();
@@ -65,14 +65,12 @@ export default {
               this.graph.changeData(saveData);
               fullCall();
             }).catch(res => {
-              this.changeCurrentTopo({id: this.currentTopoId});
-              this.graph.changeData(this.lastSaveData);
+              this.changeCurrentTopo({ id: this.currentTopoId });
               fullCall();
             })
             this.unSaveChange = false;
           } else {
             this.config = this.lastSaveConfig
-            this.graph.changeData(this.lastSaveData);
             fullCall();
           }
           this.updateCurrentHull()
@@ -82,7 +80,7 @@ export default {
           topoToolVue.isEdit = true;
           this.graph.setMode("editNode");
           Grid.show();
-          this.graph.changeData();
+          this.graph.changeData(this.graph.save());
           this.graph.getCombos().forEach(item => {
             item.update({});
           })
@@ -305,6 +303,7 @@ export default {
             this.changeLoading(true, "拓扑布局中...")
           }
           this.$refs.topoTool.showSaveTip = true;
+          this.unSaveChange = true;
           // console.log("🚀 ~ emitToolsClick ~ renderData:", renderData)
 
           const selectedNodes = this.graph.findAllByState('node', 'selected');
@@ -384,6 +383,7 @@ export default {
           }
           const updateNodes = getAlignType(topoToolVue.alignType, nodes);
           this.$refs.topoTool.showSaveTip = true;
+          this.unSaveChange = true;
           updateNodes.map(item => {
             this.graph.updateItem(item.node, item.model);
           });
@@ -522,15 +522,15 @@ export default {
           // 先判断是否能完整匹配终端定位节点，如果匹配了，则只选中终端和它的关联设备
           let terminalLinkNode = this.graph.find('node', node => {
             const model = node.getModel();
-            if(model.type === 'topo-node-terminal') {
-              if(model.label === topoToolVue.searchLabel) {
+            if (model.type === 'topo-node-terminal') {
+              if (model.label === topoToolVue.searchLabel) {
                 return true
               } else {
                 return false
               }
             }
           })
-          if(terminalLinkNode) {
+          if (terminalLinkNode) {
             const model = terminalLinkNode.getModel()
             const linkResourceId = model.config.linkResourceId
             const linkNode = this.graph.find('node', node => {
@@ -551,7 +551,7 @@ export default {
           }
           let items = this.graph.findAll('node', (node) => {
             const model = node.getModel();
-            if(model.type === 'topo-node-terminal') {
+            if (model.type === 'topo-node-terminal') {
               return
             }
             const { config } = model;
@@ -660,6 +660,10 @@ export default {
         case "statistic":
           topoToolVue.showStatistic();
           break;
+        case "gotoLastSaveData":
+          this.updatePosition({ id: this.currentTopoId });
+          break;
+
         default:
           break;
       }

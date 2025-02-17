@@ -147,6 +147,7 @@ export default {
     this.initLeftMenuSwitch()
   },
   mounted() {
+
     this.updateWidth()
     this.registerTheme()
 
@@ -170,6 +171,7 @@ export default {
 
     this.checkIfAudioOpen();
     this.addScrollListener();
+    this.checkBrowser();
   },
   methods: {
     initLeftMenu() {
@@ -295,8 +297,8 @@ export default {
         let index = 0;
         let goWhere = item.children[index].name;
 
-        while (ignoreMenu.includes(item.children[index].name)) {
-          goWhere = item.children[index].name;
+        while (ignoreMenu.includes(goWhere)) {
+          goWhere = item.children[++index].name;
         };
         return this.$toPage({
           name: goWhere
@@ -581,6 +583,28 @@ export default {
       const container = this.$refs.headerMenu;
       if (container) {
         container.removeEventListener("wheel", this.scrollHandler);
+      }
+    },
+    checkBrowser() {
+      const sayswho = (function () {
+        var ua = navigator.userAgent;
+        var tem;
+        var M = ua.match(/(opera|chrome|safari|firefox|msie|trident(?=\/))\/?\s*(\d+)/i) || [];
+        if (/trident/i.test(M[1])) {
+          tem = /\brv[ :]+(\d+)/g.exec(ua) || [];
+          return 'IE ' + (tem[1] || '');
+        }
+        if (M[1] === 'Chrome') {
+          tem = ua.match(/\b(OPR|Edge)\/(\d+)/);
+          if (tem != null) return tem.slice(1).join(' ').replace('OPR', 'Opera');
+        }
+        M = M[2] ? [M[1], M[2]] : [navigator.appName, navigator.appVersion, '-?'];
+        if ((tem = ua.match(/version\/(\d+)/i)) != null) M.splice(1, 1, tem[1]);
+        return M.join(' ');
+      })();
+      const [browser, version] = sayswho.split(' ');
+      if (browser === 'Chrome' && Number(version) < 100) {
+        alert("todo: not support version")
       }
     }
   },

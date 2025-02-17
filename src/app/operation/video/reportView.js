@@ -83,7 +83,7 @@ export default {
             this.report.styleConfig[0].enable &&
             this.report.styleConfig[0].value
               ? this.report.styleConfig[0].value
-              : "海得工业智能网管软件视频质量检测报告";
+              : "视频质量检测报告";
           this.updateChart();
         } else {
           this.$errorTip(res.message);

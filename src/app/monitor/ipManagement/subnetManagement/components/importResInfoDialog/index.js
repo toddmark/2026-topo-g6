@@ -1,5 +1,5 @@
 import ipManagementService from "@/api/monitor/ipManagementService.js";
-import { getArray } from "@/utils/index";
+import { getArray, getObject, getNumber } from "@/utils/index";
 import UploadExcel from "@/components/element-admin/UploadExcel/index.vue";
 
 import { getByIp } from "../../utils/request";
@@ -23,6 +23,10 @@ export default {
       type: String,
       default: "Resource",
     },
+    total: {
+      type: Number,
+      default: 0,
+    },
   },
   data() {
     return {
@@ -36,7 +40,14 @@ export default {
     close() {
       this.$emit("close");
     },
-    exportResource() {
+    async exportResource() {
+      if (this.total > 10000) {
+        const { action } = await this.$commonHiteConfirm({
+          text: "最多下载10000条数据，确认下载吗?",
+        });
+        if (action === "cancel") return;
+      }
+
       this.exportResourceLoading = true;
 
       const config = {
@@ -66,7 +77,10 @@ export default {
         const res = await batchUpdate(ipList);
 
         if (res.status === 200) {
-          this.$success("导入成功");
+          const resData = getObject(res.data);
+          const success = getNumber(resData.successCount);
+          const fail = getNumber(resData.failCount);
+          this.$batchInfo({ data: { success, fail }, type: "导入" });
           this.close();
         } else {
           this.$errorTip(res.message || "导入失败");

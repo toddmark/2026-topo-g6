@@ -3,7 +3,7 @@
     class="common-dialog"
     :title="title"
     :visible="visible"
-    width="1000px"
+    width="1200px"
     height="80%"
     top="10vh"
     :showClose="false"
@@ -16,6 +16,7 @@
           :disableMap="disableMap"
           :hideMap="hideMap"
           mode="component"
+          :paramsDlgDisabled="paramsDlgDisabled"
           ref="discoveryRecordDetail"
         >
         </discovery-record-detail>

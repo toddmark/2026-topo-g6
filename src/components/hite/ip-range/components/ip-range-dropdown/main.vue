@@ -78,7 +78,7 @@
 </template>
 <script src="./main.js"></script>
 <style lang="scss" scoped>
-.ip-range-dropdown-menu {
+.el-popper.el-dropdown-menu.ip-range-dropdown-menu {
   background: var(--el-dialog__body-bg);
   border: 1px solid var(--el-collapse-item-border-color);
   padding-top: 0;
@@ -179,6 +179,7 @@
       color: var(--basic-font-color);
       background-color: var(--basic-bg-color);
       border-color: var(--basic-border-color);
+      min-width: 36px;
     }
 
     .el-radio-button__orig-radio:checked + .el-radio-button__inner {

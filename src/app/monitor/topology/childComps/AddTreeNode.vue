@@ -22,12 +22,13 @@
           maxlength="16"
         />
       </hite-form-item>
-      <hite-form-item v-if="ope === '创建子图'" label="文件夹">
+      <hite-form-item v-if="ope === '创建'" label="文件夹">
         <el-cascader
           :props="{ checkStrictly: true, expandTrigger: 'hover' }"
           class="tree-select"
           @change="treeCheck"
           :options="treeDataState"
+          clearable
         ></el-cascader>
       </hite-form-item>
     </hite-form>
@@ -69,19 +70,25 @@ export default {
 
   computed: {
     treeDataState() {
-      const resortTree = (branch, parentId) => {
-        branch.forEach((item, index) => {
-          if (item.children && item.children.length > 0) {
-            resortTree(item.children, item.id);
+      const getNotLeaf = (tree, arr) => {
+        tree.forEach((item) => {
+          if (!item.isLeaf) {
+            if (item.children && item.children.length > 0) {
+              item.children = getNotLeaf(item.children, []);
+            }
+            const { id, isLeaf } = item;
+            item.value = `${item.id}-${item.isLeaf}`;
+            if (item.flag === "1") {
+              /// 非系统目录
+              arr.push(item);
+            }
           }
-          const { id, isLeaf } = item;
-          item.value = `${item.id}-${item.isLeaf}`;
-          // 只能选择目录节点
-          item.disabled = isLeaf;
         });
+        return arr;
       };
 
-      resortTree(this.treeData, 0);
+      const result = getNotLeaf(this.treeData, []);
+
       function recombineTree(data) {
         for (let i = 0; i < data.length; i++) {
           if (data[i].children && data[i].children.length === 0) {
@@ -92,9 +99,9 @@ export default {
         }
       }
 
-      recombineTree(this.treeData);
+      recombineTree(result);
 
-      return this.treeData;
+      return result;
     },
   },
 
@@ -108,6 +115,10 @@ export default {
       this.confirmFn = confirmFn;
       if (this.dialogVisible === false) {
         this.$refs["form"].$refs.elForm.resetFields;
+        this.form = {
+          fileName: "",
+          treeCheck: "",
+        };
       } else {
         this.form.fileName = "";
         this.title = type;
@@ -123,6 +134,7 @@ export default {
         this.currentNodeData = null;
       }
     },
+
     confirm() {
       this.$refs["form"].validate((valid) => {
         if (valid) {
@@ -142,9 +154,9 @@ export default {
     },
 
     treeCheck(val) {
-      console.log("🚀 ~ treeCheck ~ val:", val)
+      console.log("🚀 ~ treeCheck ~ val:", val);
       if (val.length > 0) {
-        this.form.treeCheck = val.at(-1)[0].split("-")?.[0];
+        this.form.treeCheck = val.at(-1).split("-")?.[0];
       }
     },
   },

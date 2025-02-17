@@ -20,6 +20,7 @@
         <advance-mode
           v-if="mode === 'advance'"
           ref="advanceMode"
+          @changeMode="changeMode"
           :plan="discovery.plan"
           :disableMap="disableMap"
         />
@@ -35,7 +36,9 @@
       key="resultDialog"
       :visible="resultCfg.visible"
       :id="resultCfg.id"
+      :hideMap="{}"
       @close="closeResultDialog"
+      :title="mode ==='quick' ? '快速发现' : '高级发现'"
     ></result-dialog>
   </el-dialog>
 </template>
@@ -56,6 +59,7 @@ export default {
   },
   props: {
     currentTopoId: null,
+    graph: Object,
   },
 
   watch: {
@@ -63,6 +67,18 @@ export default {
       if (newVal) {
         this.findSnmpPublic();
         this.discovery.plan.topologyList = [parseInt(this.currentTopoId)];
+      } else {
+        this.discovery.plan = {
+          label: "拓扑发现",
+          ipRanges: [],
+          metaClasses: [],
+          method: "direct",
+          meta: "all",
+          mode: "",
+          importMode: "auto",
+          discoverLink: 1,
+          topologyList: [],
+        };
       }
     },
   },
@@ -83,6 +99,7 @@ export default {
           importMode: "auto",
           discoverLink: 1,
           topologyList: [],
+          depthLimit: 3,
         },
       },
       disableMap: {
@@ -126,7 +143,7 @@ export default {
     },
     close(id) {
       this.visible = false;
-      this.mode = "quick";
+      this.mode = 'quick';
       if (id != null) {
         this.$nextTick(() => {
           this.$emit("done", id);
@@ -143,6 +160,18 @@ export default {
     },
 
     closeResultDialog() {
+      if (window.localStorage.getItem("noResource") === "true") {
+        this.graph.fitView([20, 20, 20, 20]);
+        window.localStorage.removeItem("noResource");
+      }
+
+      const { path } = this.$route;
+      this.$updateVisitedView({
+        path,
+        subTitle: "",
+      });
+
+      this.mode = "quick";
       this.resultCfg = {
         visible: false,
         id: null,
@@ -188,7 +217,7 @@ export default {
     },
 
     setCredentialDetail() {
-      console.log(this.discovery.plan, this.credential.conditions);
+      // console.log(this.discovery.plan, this.credential.conditions);
       this.discovery.plan.ipRanges.forEach((item) => {
         if (!this.credential.conditions.includes(item)) {
           this.credential.conditions.push(item);

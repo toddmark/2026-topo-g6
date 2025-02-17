@@ -145,7 +145,7 @@ const TopoNode = (options, unregister) => {
 
             let fill = style.text?.color || labelColor || '#263238';
             if (ref.mode === 'widget') {
-              fill = ref.theme === 'dark' ? "#ffffff" : "#000000";
+              fill = ref.$$theme === 'dark' ? "#ffffff" : "#000000";
             }
             group.addShape('text', {
               attrs: {
@@ -206,7 +206,7 @@ const TopoNode = (options, unregister) => {
 
               let fill = style.text?.color || labelColor || '#263238';
               if (ref.mode === 'widget') {
-                fill = ref.theme === 'dark' ? "#ffffff" : "#000000";
+                fill = ref.$$theme === 'dark' ? "#ffffff" : "#000000";
               }
               group.addShape('text', {
                 attrs: {

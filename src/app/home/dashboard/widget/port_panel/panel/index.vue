@@ -846,6 +846,7 @@ export default {
             _this.dialogEditDescVisible = true
           }
         },
+        itemTypes: ['node', 'canvas'],
       });
       this.graph = new G6.Graph({
         container: this.mountNodeId, // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
@@ -1726,6 +1727,7 @@ export default {
       document.body.appendChild(div)
     },
     opPortStatus(data) {
+      this.hideCustomMenu()
       const title = data.ifAdminStatus == 1? '禁用': '启用'
       this.$hiteConfirm('确认'+ title +'此端口吗?', '提示', {
         confirmButtonText: '确定',
@@ -1790,6 +1792,7 @@ export default {
       })
     },
     opEditVlan(item) {
+      this.hideCustomMenu()
       this.editPortForm.type = 'vlan'
       this.editPortForm.portIndex = item.index
       this.editPortForm.value = item.vlan
@@ -1797,6 +1800,7 @@ export default {
       this.dialogEditVlanVisible = true
     },
     opEditDesc(item) {
+      this.hideCustomMenu()
       this.editPortForm.type = 'alias'
       this.editPortForm.portIndex = item.index
       this.editPortForm.value = item.description
@@ -1807,7 +1811,9 @@ export default {
       const menus = document.body.querySelectorAll(".port-panel-context-menu-custom");
       if(menus && menus.length > 0) {
         for(const _menu of menus) {
-          if(!_menu.contains(e.target)) {
+          if(e && !_menu.contains(e.target)) {
+            _menu.parentNode.removeChild(_menu);
+          } else if(!e) {
             _menu.parentNode.removeChild(_menu);
           }
         }

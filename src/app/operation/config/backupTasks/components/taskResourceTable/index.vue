@@ -2,10 +2,10 @@
   <el-form
     class="task-resource-table"
     v-hite-loading-progress="testingCfg.loading"
-    :element-loading-text="testingCfg.text"
-    :element-loading-progress-attrs="JSON.stringify(testingCfg.progress)"
-    :element-loading-text-dot="testingCfg.textDot"
-    element-loading-border="true"
+    :element-progress-loading-text="testingCfg.text"
+    :element-progress-loading-attrs="JSON.stringify(testingCfg.progress)"
+    :element-progress-loading-text-dot="testingCfg.textDot"
+    element-progress-loading-border="true"
   >
     <div v-if="!disabled" class="btns-container">
       <div class="btns">

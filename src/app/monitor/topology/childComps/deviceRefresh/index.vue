@@ -1,7 +1,7 @@
 <template>
   <div>
     <hite-dialog
-      title="设备刷新"
+      title="资源刷新"
       :visible.sync="visible"
       width="80%"
       top="10vh"
@@ -68,7 +68,6 @@
             :name="item.value"
             :style="`display: ${showTab(item.value)}`"
           >
-            <!-- {{ data[data[item.value].protocol] }} -->
             <main class="content">
               <hite-row>
                 <hite-col :span="12" v-if="data[item.value].id">
@@ -178,6 +177,7 @@
                       'jmx',
                       'mqtt',
                       'jdbc',
+                      'ipmi',
                     ].includes(data[item.value].protocol)
                   "
                 >
@@ -205,6 +205,7 @@
                         'jmx',
                         'mqtt',
                         'jdbc',
+                        'ipmi',
                       ].includes(data[item.value].protocol)
                     "
                   >
@@ -679,7 +680,7 @@ import ResultDialog from "@/app/components/discover/resultDialog/index.vue";
 import { getResultCfg } from "./utils/config";
 import Util from "./util";
 
-const onlyProtocol = ["snmp", "ssh", "telnet"];
+const onlyProtocol = ["snmp", "ssh", "telnet", "ipmi", "onvif"];
 
 export default {
   name: "DeviceRefresh",
@@ -720,6 +721,7 @@ export default {
           "jmx",
           "mqtt",
           "jdbc",
+          "ipmi",
         ].includes(option.value)
       ) {
         protocolInputType[`${option.value}User`] = "password";
@@ -745,7 +747,7 @@ export default {
 
     options = [...sshItem, ...telnetItem, ...tempOptions];
 
-    // 这个页面只需要 snmp ssh telnet, 所以过滤一下
+    // 这个页面只需要 snmp ssh telnet, "ipmi", "onvif" 所以过滤一下
     let newOptions = onlyProtocol.map((item) => {
       return options.find((optionItem) => optionItem.value === item);
     });
@@ -908,6 +910,13 @@ export default {
       this.form.manageIP = ip;
       this.form.MACaddress = mac;
       this.form.metaClass = metaClass;
+      if(this.form.metaClass === 'bmc') {
+        this.checkList = ["snmp", "ssh", "telnet", "ipmi"]
+      } else if(this.__isMeta(this.form.metaClass, 'webcam')) {
+        this.checkList = ["snmp", "ssh", "telnet", "onvif"]
+      } else {
+        this.checkList = ["snmp", "ssh", "telnet"]
+      }
       this.getCredential();
       this.visible = true;
     },

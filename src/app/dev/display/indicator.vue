@@ -98,7 +98,7 @@
                       v-if="data.column.name == 'toolType'"
                       :value="0"
                       :options="[
-                        { label: '工具类', value: 0 },
+                        { label: '操作工具', value: 0 },
                         { label: '其他', value: 1 },
                       ]"
                     ></hite-select>
@@ -242,6 +242,11 @@ export default {
               { value: false, label: "继承父级定义" },
               { value: true, label: "自定义" },
             ];
+          }
+          if (this.type === "2") {
+            this.configTable = this.configTable.filter(
+              (item) => !["downLinkNode", "resourceRefresh", "deviceLink"].includes(item.columnValue)
+            );
           }
         } else {
           this.loading = false;

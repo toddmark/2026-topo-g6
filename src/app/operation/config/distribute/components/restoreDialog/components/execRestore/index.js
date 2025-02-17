@@ -84,9 +84,10 @@ export default {
       let responsedCount = 0;
 
       selection.forEach((item, index) => {
-        const { config, ip, label, metaClass, id } = item;
+        const { config, ip, label, metaClass, id, taskKey } = item;
         const data = {
           config,
+          taskKey,
           ip,
           label,
           metaClass,
@@ -136,7 +137,10 @@ export default {
                   this.batchCfg.loading = false;
                   this.$success("下发操作完成，请查看下发状态");
                   setTimeout(() => {
-                    this.$commonHiteConfirm({ text: "恢复成功后需重启交换机", showCancelButton: false });
+                    this.$commonHiteConfirm({
+                      text: "恢复成功后需重启交换机",
+                      showCancelButton: false,
+                    });
                   }, 500);
                 }, 1000);
               }

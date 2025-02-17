@@ -11,12 +11,12 @@
     >
       <div
         v-hite-loading-progress="delProgressingCfg.loading"
-        :element-loading-text="delProgressingCfg.text"
-        :element-loading-progress-attrs="
+        :element-progress-loading-text="delProgressingCfg.text"
+        :element-progress-loading-attrs="
           JSON.stringify(delProgressingCfg.progress)
         "
-        :element-loading-text-dot="delProgressingCfg.textDot"
-        element-loading-border="true"
+        :element-progress-loading-text-dot="delProgressingCfg.textDot"
+        element-progress-loading-border="true"
       >
         <div
           class="dialog-container"

@@ -1,6 +1,11 @@
 import ipManagementService from "@/api/monitor/ipManagementService.js";
 import { getObject, getArray, isEmptyStrOrNull } from "@/utils/index";
-import { ONLINE_STATUS, OFFLINE_STATUS, UNKNOWN_STATUS } from "./config";
+import {
+  ONLINE_STATUS,
+  OFFLINE_STATUS,
+  UNKNOWN_STATUS,
+  NEVER_ONLINE_STATUS,
+} from "./config";
 
 export const querySubnetIp = async ({ data, vm }) => {
   const config = {
@@ -51,7 +56,10 @@ export const querySubnetIp = async ({ data, vm }) => {
             } else {
               result.counts.online.unused++;
             }
-          } else if (item.ipStatus === OFFLINE_STATUS) {
+          } else if (
+            [OFFLINE_STATUS, NEVER_ONLINE_STATUS].includes(item.ipStatus)
+          ) {
+            // 从未在线过也是离线
             if (item._used) {
               result.counts.offline.used++;
             } else {

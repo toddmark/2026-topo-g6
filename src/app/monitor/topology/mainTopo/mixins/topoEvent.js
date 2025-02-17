@@ -111,7 +111,7 @@ export default {
           service.getData(resourceId, params).then((res) => {
             const liItems = tooltipDom.children[0]?.children;
             if (res.data) {
-              liItems && liItems.forEach(item => {
+              liItems && Array.from(liItems).forEach(item => {
                 const name = item.getAttribute('data-attr');
                 const valueDom = item.getElementsByClassName('value')[0];
                 if (tipObj[name]) {
@@ -533,6 +533,7 @@ export default {
 
       graph.on("node:dragend", (evt) => {
         this.$refs.topoTool.showSaveTip = true;
+        this.unSaveChange = true;
         this.isDraging = false;
         const { item } = evt;
         const { id, x, y, parentId } = item.getModel();
@@ -613,7 +614,13 @@ export default {
             }
           }
 
-          if (resourceId) {
+          // 数据库、中间件先去掉“性能详情”按钮，外加未知设备
+          const ifTargetMeta = ["database", "middleware", "device"].some(
+            (target) =>
+              this.__isMeta(resourceClass, target)
+          );
+
+          if (resourceId && !ifTargetMeta) {
             this.openResourcePerformanceDialog(resourceClass, resourceId, 'performance')
           }
         } else if (mode === 'editNode') {
@@ -871,6 +878,7 @@ export default {
 
       graph.on("combo:dragend", (evt) => {
         this.$refs.topoTool.showSaveTip = true;
+        this.unSaveChange = true;
         // this.graph.get('canvas').set('localRefresh', true)
         const { item } = evt;
         const { x, y, id } = item.getModel();

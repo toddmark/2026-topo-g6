@@ -60,16 +60,24 @@
           </div>
         </div>
       </div>
-      <scan-tip
-        :node="node"
-        @start="start"
-      ></scan-tip>
+      <div class="not-used-switch-container">
+        未使用过IP
+        <hite-switch
+          v-model="form.isShowNeverUsed"
+          class="not-used-switch"
+          :active-value="true"
+          :inactive-value="false"
+          @change="changeNeverUsed"
+        >
+        </hite-switch>
+      </div>
+      <scan-tip :node="node" @start="start"></scan-tip>
     </div>
     <div class="ip-address-status-list-container" v-if="ipList.length > 0">
       <div class="ip-address-status-list-wrapper">
         <div class="ip-address-status-list">
           <div
-            class="ip-address-status-item-container"
+            :class="getIpAddressStatusItemContainerCls({ data: item, index })"
             v-for="(item, index) in ipList"
             :key="index"
           >
@@ -189,6 +197,14 @@
                       <hite-placeholder :value="item.bizUser" />
                     </div>
                   </div>
+                  <div v-if="item.ipStatus === '0'" class="tooltip-form-item">
+                    <div class="tooltip-form-label">离线时长：</div>
+                    <div class="tooltip-form-value">
+                      <hite-placeholder
+                        :value="formatDuration(item.offlineTime, Date.now())"
+                      />
+                    </div>
+                  </div>
                 </div>
               </div>
               <template v-if="index === 0">
@@ -205,9 +221,10 @@
               </template>
               <template v-else>
                 <div
-                  class="ip-address-status-item"
+                  class="ip-address-status-item ip-address-status-item-useful"
                   :class="getItemClass(item)"
                   @contextmenu.prevent="(e) => showContextMenu({ e, item })"
+                  @click="() => openMonitorStatusDialog({ data: item })"
                 >
                   <div class="ip-address-status-item-label">{{ index }}</div>
                   <div
@@ -237,6 +254,14 @@
       :list="ipAllocateDialogConfig.list"
       @close="closeIpAllocateDialog"
     ></ip-allocate-dialog>
+
+    <monitor-status-dialog
+      v-if="monitorStatusDialogCfg.visible"
+      :visible="monitorStatusDialogCfg.visible"
+      :ip="monitorStatusDialogCfg.ip"
+      :title="`${monitorStatusDialogCfg.ip} 最近状态`"
+      @close="closeMonitorStatusDialog"
+    />
 
     <position-tooltip
       :show="menuProps.visible"
@@ -367,6 +392,16 @@
       }
     }
 
+    .not-used-switch-container {
+      display: flex;
+      align-items: center;
+      margin-left: 8px;
+      margin-right: 8px;
+      .not-used-switch {
+        margin-left: 4px;
+      }
+    }
+
     .divide-line {
       width: 1px;
       height: 20px;
@@ -449,6 +484,9 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        &.ip-address-status-item-container__ever-online {
+          opacity: 0.3;
+        }
 
         .ip-address-status-item {
           width: 100%;
@@ -462,6 +500,10 @@
           justify-content: center;
           position: relative;
           user-select: none;
+
+          &.ip-address-status-item-useful {
+            cursor: pointer;
+          }
 
           &.ip-address-status-item-online {
             background: var(--ip-online-unused-url) no-repeat;
@@ -563,7 +605,7 @@
 
 .tooltip-form {
   width: 300px;
-  max-height: 400px;
+  max-height: 450px;
   overflow-y: auto;
   padding: 12px 18px;
 

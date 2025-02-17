@@ -86,11 +86,11 @@
                       <span class="content-item-title">
                         指标名称：
                       </span>
-                      <hite-tooltip effect="dark" :content="item.indicatorLabel"
-                                    :disabled="item.indicatorLabel == null || item.indicatorLabel == ''"
+                      <hite-tooltip effect="dark" :content="getIndicatorKeyLabel(item.indicatorKey, item.indicatorLabel)"
+                                    :disabled="getIndicatorKeyLabel(item.indicatorKey, item.indicatorLabel) == null || getIndicatorKeyLabel(item.indicatorKey, item.indicatorLabel) == ''"
                                     placement="top-start">
                         <span class="content-item-text">
-                          {{ item.indicatorLabel }}
+                          {{ getIndicatorKeyLabel(item.indicatorKey, item.indicatorLabel) }}
                         </span>
                       </hite-tooltip>
                     </div>
@@ -669,6 +669,9 @@ export default {
         name: 'alarmHistoryPage',
         query: queryParams,
       })
+    },
+    getIndicatorKeyLabel(indicatorKey, indicatorLabel) {
+      return (indicatorKey != null && indicatorKey !== ''? indicatorKey.split(':').slice(1).join(':'): '') + indicatorLabel
     }
   },
 }

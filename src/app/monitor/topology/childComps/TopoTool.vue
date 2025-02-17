@@ -781,7 +781,7 @@
         v-model="searchLabel"
         :fetch-suggestions="querySearch"
         placeholder="请输入内容"
-        @select="handleSelect"
+        @select="autocompleteSelect"
         @keydown.native="onEnterInput"
         @input="checkIfIpOrMac"
       >
@@ -795,7 +795,7 @@
           >
         </template>
         <div slot="append" class="search-append">
-          <div class="button-item" @click="clickToolItem('search')">
+          <div class="button-item" @click="autocompleteSearch">
             <el-tooltip content="查询" placement="bottom">
               <hite-button icon="el-icon-search"></hite-button>
             </el-tooltip>
@@ -813,9 +813,9 @@
           <i class="el-icon-info icon" />
           提示：当前拓扑图图元位置已修改，是否保存？
         </p>
-        <hite-button class="btn" @click="qucikSave">确认</hite-button>
-        <hite-button class="btn" type="default" @click="showSaveTip = false"
-          >取消</hite-button
+        <hite-button class="btn" @click="clickToolItem('save')">确认</hite-button>
+        <hite-button class="btn" type="default" @click="clickToolItem('gotoLastSaveData')"
+          >还原</hite-button
         >
       </div>
 
@@ -1035,6 +1035,10 @@ export default {
       this.activeType = this.activeType === type ? "" : type;
       this.$emit("emitToolsClick", this, ...arguments);
     },
+    autocompleteSearch() {
+      this.removeLinkIp();
+      this.clickToolItem("search");
+    },
     activeChangeColor(val) {
       this.toolConfig.labelColor = val;
       this.clickToolItem("labelColor");
@@ -1170,7 +1174,10 @@ export default {
         return result;
       };
     },
-
+    autocompleteSelect(e) {
+      this.removeLinkIp();
+      this.handleSelect(e);
+    },
     handleSelect(e) {
       let val = "";
       let nodeId = null;
@@ -1231,6 +1238,7 @@ export default {
     onEnterInput(e) {
       if (e.keyCode === 13) {
         // enter
+        this.removeLinkIp();
         this.handleSelect(e);
       }
     },
@@ -1564,9 +1572,6 @@ export default {
         this.disabledDagreLayout = false;
       }
     },
-    qucikSave() {
-      this.clickToolItem("save");
-    },
 
     getResourceStatistic() {},
 
@@ -1594,10 +1599,11 @@ export default {
             offLine: 0,
           };
 
-
-
           item[1].forEach((device) => {
-            if (device.workingState === "online" || device.metaClass === 'hubDevice') {
+            if (
+              device.workingState === "online" ||
+              device.metaClass === "hubDevice"
+            ) {
               row.onLine++;
             } else {
               row.offLine++;
@@ -1698,9 +1704,9 @@ export default {
     },
     startLocationNode() {
       const type = this.searchLabelIsIp ? "ip" : "mac";
-      const term_node = this.graph.findById('term_node_id');
+      const term_node = this.graph.findById("term_node_id");
       this.graph.removeItem(term_node);
-      const term_edge = this.graph.findById('term_edge_id');
+      const term_edge = this.graph.findById("term_edge_id");
       this.graph.removeItem(term_edge);
 
       const nodes = this.graph.getNodes();
@@ -1723,50 +1729,64 @@ export default {
           item.setState("selected", false);
         });
       }
-
+      this.removeLinkIp();
       getByIpOrMac(type, this.searchLabel).then((res) => {
         if (res.status == 200) {
           let ips = [];
           let mac = "";
-          let resourceId = null
+          let resourceId = null;
           this.locationData = res.data;
           const isTerminal = this.locationData.terminal;
           if (isTerminal) {
             if (this.locationData.terminalLocationModel) {
-              if(this.locationData.terminalLocationModel.topologyList && this.locationData.terminalLocationModel.topologyList.findIndex(item => item.id === this.currentTopoId) >= 0) {
-                this.locationNodeByInitSearchLabel()
-                return
+              if (
+                this.locationData.terminalLocationModel.topologyList &&
+                this.locationData.terminalLocationModel.topologyList.findIndex(
+                  (item) => item.id === this.currentTopoId
+                ) >= 0
+              ) {
+                this.locationNodeByInitSearchLabel();
+                return;
               }
               this.topoListLocationPage =
                 this.locationData.terminalLocationModel.topologyList;
               ips = this.locationData.terminalLocationModel.ips;
               mac = this.locationData.terminalLocationModel.mac;
-              resourceId = this.locationData.terminalLocationModel.resourceId
+              resourceId = this.locationData.terminalLocationModel.resourceId;
             } else {
               this.topoListLocationPage = [];
             }
           } else {
             if (this.locationData.topologyLocationModel) {
-              if(this.locationData.topologyLocationModel.topologyList && this.locationData.topologyLocationModel.topologyList.findIndex(item => item.id === this.currentTopoId) >= 0) {
-                this.locationNodeByInitSearchLabel()
-                return
+              if (
+                this.locationData.topologyLocationModel.topologyList &&
+                this.locationData.topologyLocationModel.topologyList.findIndex(
+                  (item) => item.id === this.currentTopoId
+                ) >= 0
+              ) {
+                this.locationNodeByInitSearchLabel();
+                return;
               }
               this.topoListLocationPage =
                 this.locationData.topologyLocationModel.topologyList;
               ips = this.locationData.topologyLocationModel.ips;
               mac = this.locationData.topologyLocationModel.mac;
-              resourceId = this.locationData.topologyLocationModel.resourceId
+              resourceId = this.locationData.topologyLocationModel.resourceId;
             } else {
               this.topoListLocationPage = [];
             }
           }
-          if ((ips && ips.length > 0) || (mac != null && mac !== "") || (resourceId != null && resourceId !== '')) {
+          if (
+            (ips && ips.length > 0) ||
+            (mac != null && mac !== "") ||
+            (resourceId != null && resourceId !== "")
+          ) {
             let item = this.graph.find("node", (node) => {
               return type === "ip"
                 ? ips.includes(node.get("model").ip)
                 : mac === node.get("model").mac;
             });
-            if(!item) {
+            if (!item && resourceId != null && resourceId !== "") {
               item = this.graph.find("node", (node) => {
                 return node.get("model").resourceId === resourceId;
               });
@@ -1806,7 +1826,6 @@ export default {
         return;
       }
       // 终端定位（不在拓扑中）
-      console.log("111", this.locationData);
       if (
         this.locationData &&
         this.locationData.terminal &&
@@ -1834,25 +1853,36 @@ export default {
             : null;
         const linkResourceId =
           linkIndex >= 0 ? linkResourceIds[linkIndex] : null;
-        this.addTerminateNode(linkNode, linkPort, linkResourceId);
+        this.addTerminateNode(
+          linkNode,
+          linkPort,
+          linkResourceId,
+          this.locationData.terminalLocationModel.linkIp
+        );
         this.addTerminateEdge(linkNode, linkPort, linkResourceId);
-      } else if (this.locationData && !this.locationData.terminal && this.locationData.topologyLocationModel) {
+      } else if (
+        this.locationData &&
+        !this.locationData.terminal &&
+        this.locationData.topologyLocationModel
+      ) {
         const resourceId = this.locationData.topologyLocationModel.resourceId;
-        const currentNode = this.graph.getNodes().filter((item) => {
-          return item.getModel().resourceId === resourceId;
+        const currentNode = this.graph.find("node", (node) => {
+          return node.getModel().resourceId === resourceId;
         });
-        // !延时定位，
-        setTimeout(() => {
-          currentNode[0].setState("selected", true);
-          executeAnimation(currentNode[0], this.graph);
-        }, 2000);
+        if (this.searchLabel !== currentNode.getModel().ip) {
+          this.addLinkIp(currentNode, this.searchLabel, resourceId);
+        }
+        this.$nextTick(() => {
+          currentNode.setState("selected", true);
+          executeAnimation(currentNode, this.graph);
+        });
       } else {
         this.$nextTick(() => {
           this.clickToolItem("search");
         });
       }
     },
-    addTerminateNode(linkNode, linkPort, linkResourceId) {
+    addTerminateNode(linkNode, linkPort, linkResourceId, linkIp) {
       let newNodeX = 0;
       let newNodeY = 0;
       if (linkNode) {
@@ -1909,7 +1939,16 @@ export default {
           }
         });
         const node = linkNode || newNode;
-        node && executeAnimation(linkNode, this.graph);
+        if (
+          linkIp != null &&
+          linkIp !== "" &&
+          linkIp !== linkNode.getModel().ip
+        ) {
+          this.addLinkIp(linkNode, linkIp, linkResourceId);
+        }
+        this.$nextTick(() => {
+          node && executeAnimation(linkNode, this.graph);
+        });
       });
     },
     addTerminateEdge(linkNode, linkPort, linkResourceId) {
@@ -1939,11 +1978,60 @@ export default {
       };
       this.graph.addItem("edge", edge);
     },
+    addLinkIp(linkNode, linkIp, linkResourceId) {
+      if (!linkNode) {
+        return;
+      }
+      const group = linkNode.getContainer();
+      const linkModel = linkNode.getModel();
+      const linkConfig = linkModel.config;
+      const boxWidth = linkModel.width;
+      const boxHeight = linkModel.height;
+      const textFontSize =
+        linkConfig.fontSize || 12 || Math.round((boxWidth * 12) / 50);
+      let indexHeight = (16 * textFontSize) / 16;
+      if (linkConfig.nodeLabelType && linkConfig.nodeLabelType.length > 0) {
+        const labelShapes = linkConfig.nodeLabelType.map(
+          (label) => `node-text-shape-${label}`
+        );
+        const shapes = group.findAll(() => true);
+        shapes.forEach((item) => {
+          const shapeName = item.get("name");
+          if (labelShapes.includes(shapeName)) {
+            indexHeight += (16 * textFontSize) / 16;
+          }
+        });
+      }
+      group.addShape("text", {
+        attrs: {
+          text: linkIp,
+          x: boxWidth / 2,
+          y: Math.round(boxHeight + indexHeight - 8),
+
+          fontSize: textFontSize,
+          textAlign: "center",
+          textBaseline: "middle",
+          fill: "#34982A",
+        },
+        // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+        name: "link-ip-shape",
+      });
+    },
+    removeLinkIp() {
+      const group = this.graph.getGroup();
+      const linkIpShape = group.find(function (item) {
+        return item.get("name") === "link-ip-shape";
+      });
+      if (linkIpShape) {
+        linkIpShape.getParent().removeChild(linkIpShape);
+      }
+    },
     openTopoListLocationDialog() {
       this.$refs.topoListLocation.openTopoListLocationDialog(
         this.topoListLocationPage
       );
     },
+
   },
 };
 </script>
@@ -2111,7 +2199,7 @@ export default {
     .text {
       display: inline-block;
       font-size: 12px;
-      color: #262626;
+      color: var(--basic-font-color);
     }
     .btn {
       font-size: 12px;
@@ -2126,6 +2214,7 @@ export default {
 
 <style lang="scss">
 .statistic-table.el-table {
+  background-color: var(--basic-bg-color);
   .table-header {
     background-color: var(--basic-bg-color);
     th.el-table__cell {
@@ -2433,11 +2522,11 @@ export default {
     }
     .dot {
       display: inline-block;
-      width: 14px;
-      height: 14px;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
       color: #fff;
-      line-height: 1;
+      line-height: 16px;
       text-align: center;
       font-size: 12px;
     }
@@ -2452,8 +2541,8 @@ export default {
   .full-columns {
     .card-panel {
       img {
-        width: 14px;
-        height: 14px;
+        width: 16px;
+        height: 16px;
       }
       span {
         vertical-align: 2px;

@@ -363,9 +363,13 @@ Vue.mixin({
       }
       if (data.success == 0) {
         if (data.fail > 0) {
-          this.$errorTip(
-            `${type}失败 ${data.fail} 条。失败原因：[${data.message}]`
-          );
+          const tip = [`${type}失败 ${data.fail} 条`];
+
+          if (data.message) {
+            tip.push(`失败原因：[${data.message}`);
+          }
+
+          this.$errorTip(tip.join("。"));
         } else {
           this.$success(`${type}成功`);
         }
@@ -373,9 +377,15 @@ Vue.mixin({
         if (data.fail == 0) {
           this.$errorTip(`成功${type} ${data.success} 条`);
         } else {
-          this.$errorTip(
-            `${type}完成, 成功 ${data.success} 条, 失败 ${data.fail} 条。失败原因: [${data.message}]`
-          );
+          const tip = [
+            `${type}完成, 成功 ${data.success} 条, 失败 ${data.fail} 条`,
+          ];
+
+          if (data.message) {
+            tip.push(`失败原因：[${data.message}`);
+          }
+
+          this.$errorTip(tip.join("。"));
         }
       }
     },

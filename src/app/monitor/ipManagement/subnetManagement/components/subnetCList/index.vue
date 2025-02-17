@@ -43,7 +43,11 @@
       <template v-slot:row="data">
         <template v-if="data.column.name == 'ipStatus'">
           <template v-if="data.row.ipStatus">
-            <div :class="getOnlineStatusClassName(data.row.ipStatus)">
+            <div
+              class="ip-status-cell"
+              :class="getOnlineStatusClassName(data.row.ipStatus)"
+              @click="() => openMonitorStatusDialog({ data: data.row })"
+            >
               <hite-enum
                 :value="data.row.ipStatus"
                 enum="ip_monitor_status"
@@ -74,6 +78,7 @@
       :visible="importResInfoDialogConfig.visible"
       :model="currentSearchModel"
       :subnet="subnet"
+      :total="tableConfig.total"
       @close="closeImportResInfoDialog"
     ></import-res-info-dialog>
 
@@ -83,6 +88,14 @@
       :list="ipAllocateDialogConfig.list"
       @close="closeIpAllocateDialog"
     ></ip-allocate-dialog>
+
+    <monitor-status-dialog
+      v-if="monitorStatusDialogCfg.visible"
+      :visible="monitorStatusDialogCfg.visible"
+      :ip="monitorStatusDialogCfg.ip"
+      :title="`${monitorStatusDialogCfg.ip} 最近状态`"
+      @close="closeMonitorStatusDialog"
+    />
 
     <hite-dialog
       class="common-dialog ip-management-history-dialog"
@@ -243,4 +256,8 @@
   }
 }
 
+.ip-status-cell {
+  cursor: pointer;
+  text-decoration: underline;
+}
 </style>

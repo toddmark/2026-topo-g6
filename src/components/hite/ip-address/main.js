@@ -34,6 +34,24 @@ export default {
       type: Array,
       default: () => [false, false, false, false],
     },
+    min: {
+      type: Array,
+      default: () => [
+        IPTHRESHOLD.Min,
+        IPTHRESHOLD.Min,
+        IPTHRESHOLD.Min,
+        IPTHRESHOLD.Min,
+      ],
+    },
+    max: {
+      type: Array,
+      default: () => [
+        IPTHRESHOLD.Max,
+        IPTHRESHOLD.Max,
+        IPTHRESHOLD.Max,
+        IPTHRESHOLD.Max,
+      ],
+    },
     disabled: {
       type: Boolean,
       default: false,
@@ -64,6 +82,7 @@ export default {
       disabledState: this.disabled || formDisabled,
       address: [],
       isDel: false,
+      crtIptIdx: 0,
     };
   },
   computed: {
@@ -189,7 +208,20 @@ export default {
       this.activeEvent({ event, index, type: "select" });
     },
     focus({ event, index }) {
+      this.crtIptIdx = index;
       this.activeEvent({ event, index, type: "focus" });
+    },
+    // 外部使用
+    focusFirstIpt() {
+      this.focus({ index: 0 });
+    },
+    // 外部使用
+    focusCrtIpt() {
+      this.focus({ index: this.crtIptIdx });
+    },
+    // 外部使用
+    focusLastIpt() {
+      this.focus({ index: this.address.length - 1 });
     },
     inputEvent({ item, index, event }) {
       const val = item.value.trim();
@@ -346,17 +378,24 @@ export default {
         return false;
       }
 
-      if (
-        isError({
-          key,
-          value,
-          isSelected,
-          isfilterKeyCodes,
-          ctrlKey,
-          keyCode,
-          newValue,
-        })
-      ) {
+      if (keyCode === KEY_CODE.Enter) {
+        this.$emit("enter");
+      }
+
+      const errorBool = isError({
+        key,
+        value,
+        isSelected,
+        isfilterKeyCodes,
+        ctrlKey,
+        keyCode,
+        newValue,
+        cursorPosition,
+        Min: this.min[index],
+        Max: this.max[index],
+      });
+
+      if (errorBool) {
         event.preventDefault();
         return false;
       }

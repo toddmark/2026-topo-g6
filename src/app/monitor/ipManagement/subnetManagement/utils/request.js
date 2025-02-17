@@ -16,8 +16,12 @@ export const querySubnet = async (params) => {
     if (res.status === 200) {
       const data = res.data ? [res.data] : [];
       const firstNode = data[0];
-      if (firstNode && firstNode.id == null) {
-        firstNode.id = -1;
+      if (firstNode) {
+        if (firstNode.id == null) {
+          firstNode.id = -1;
+        }
+
+        firstNode.subnet = "所有IP";
       }
 
       result.tree = markNodeLevel({ root: data });

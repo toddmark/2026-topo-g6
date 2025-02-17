@@ -3,10 +3,10 @@
     <div
       class="main-wrapper"
       v-hite-loading-progress="exportingCfg.loading"
-      :element-loading-text="exportingCfg.text"
-      :element-loading-progress-attrs="JSON.stringify(exportingCfg.progress)"
-      :element-loading-text-dot="exportingCfg.textDot"
-      element-loading-border="true"
+      :element-progress-loading-text="exportingCfg.text"
+      :element-progress-loading-attrs="JSON.stringify(exportingCfg.progress)"
+      :element-progress-loading-text-dot="exportingCfg.textDot"
+      element-progress-loading-border="true"
     >
       <div class="main-content">
         <hite-main-table

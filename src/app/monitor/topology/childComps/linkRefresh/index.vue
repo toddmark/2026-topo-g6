@@ -1,6 +1,6 @@
 <template>
   <hite-dialog
-    title="链路识别"
+    title="链路发现"
     :visible.sync="visible"
     width="80%"
     top="10vh"
@@ -9,26 +9,33 @@
     class="link-refresh-dialog"
   >
     <div class="dialog-wrapper link-refresh-content" v-loading="loading">
-      <div :class="isTopoMode() ? 'linkRefresh-right-drawer' : ''">
-        <div class="drawer-container">
-          <LinkRefreshTableVue
-            v-if="linkTableGet"
-            ref="linkTable"
-            :list="linkTable"
-            :resourceIds="resourceIds"
-            @getTopo="getTopo"
-            :mode="mode"
+      <hite-row>
+        <hite-col :span="12">
+          <TopoBox
+            style="height: 740px;"
+            v-if="!loading && isTopoMode()"
+            ref="topoBox"
+            :data="topo.data"
+            :initParams="topo.initParams"
+            :layoutMap="topo.layoutMap"
+            @afterFirstLayout="afterFirstLayout"
           />
-        </div>
-      </div>
-      <TopoBox
-        v-if="!loading && isTopoMode()"
-        ref="topoBox"
-        :data="topo.data"
-        :initParams="topo.initParams"
-        :layoutMap="topo.layoutMap"
-        @afterFirstLayout="afterFirstLayout"
-      />
+        </hite-col>
+        <hite-col :span="12">
+          <div :class="isTopoMode() ? 'linkRefresh-right-drawer' : ''">
+            <div class="drawer-container">
+              <LinkRefreshTableVue
+                v-if="linkTableGet"
+                ref="linkTable"
+                :list="linkTable"
+                :resourceIds="resourceIds"
+                @getTopo="getTopo"
+                :mode="mode"
+              />
+            </div>
+          </div>
+        </hite-col>
+      </hite-row>
       <err-notice ref="errNotice"></err-notice>
     </div>
     <div slot="footer" class="dialog-footer">
@@ -158,7 +165,7 @@ export default {
 
     closeDialog() {
       this.visible = false;
-      this.$emit("refreshTopo");
+      // this.$emit("refreshTopo");
       this.linkTableGet = false;
     },
 
@@ -260,10 +267,10 @@ export default {
 }
 
 .linkRefresh-right-drawer {
-  position: absolute;
+  position: relative;
   top: 32px;
-  right: 0;
-  width: 650px;
+  // right: 0;
+  // width: 650px;
   height: 90%;
   background: var(--basic-bg-color);
   z-index: 999;

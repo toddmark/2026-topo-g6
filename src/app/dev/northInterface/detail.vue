@@ -194,7 +194,11 @@
                                     <hite-input v-model="form.performanceTopic" :maxlength="200"
                                                 placeholder="请输入"></hite-input>
                                   </hite-form-item>
-                                  <hite-form-item label="发送频率(分钟)" class="northInterface-form-item"
+                                  <hite-form-item label="实时发送" class="northInterface-form-item" label-width="120px"
+                                                  prop="performanceSyncEnable" key="performanceSyncEnable">
+                                    <el-checkbox v-model="form.performanceSyncEnable"></el-checkbox>
+                                  </hite-form-item>
+                                  <hite-form-item v-if="!form.performanceSyncEnable" label="发送频率(分钟)" class="northInterface-form-item"
                                                   label-width="120px" prop="performanceFrequency"
                                                   key="performanceFrequency">
                                     <el-input-number :min="1" :precision="0" class="interface-number"

@@ -174,7 +174,7 @@ export default {
         params: {
           alarmLevelRingConfig: this.alarmLevelRingConfig,
         },
-        query: { 
+        query: {
           source: "alarmStatistic",
           resourceId: -1,
           detectorId: -1,
@@ -441,9 +441,16 @@ div.hite-notification__alarm-tip {
           text-overflow: ellipsis;
         }
         .hite-placeholder {
-          cursor: pointer;
           .alarm-label {
             color: #39adff;
+            cursor: pointer;
+          }
+          .link-tooltip-text {
+            div {
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
+            }
           }
         }
       }

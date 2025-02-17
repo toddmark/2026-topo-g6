@@ -219,6 +219,8 @@
     display: flex;
     align-items: center;
     justify-content: flex-end;
+    position: relative;
+    
     &::before {
       content: '';
       height: 1px;

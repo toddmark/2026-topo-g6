@@ -2,7 +2,7 @@
   <div class="ip-picker-wrapper">
     <div class="ip-picker">
       <hite-ip-address v-model="currentValue" :readonlys="readonlys" style="flex: 1; overflow: hidden;"></hite-ip-address>
-      <div v-if="showOperation" class="append">
+      <div v-if="showOperation" class="append" title="选择资源">
         <div class="append-icon">
           <i class="iconfont" @click="openResourceDialog">&#xe693;</i>
         </div>

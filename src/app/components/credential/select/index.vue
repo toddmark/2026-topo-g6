@@ -2,7 +2,7 @@
   <el-col :span="24">
     <hite-reference :items="credential" paramKey="name" paramLabel="name" :closable="false" :clickable="false"
       @closeItem="deleteCredential" placeholder="请选择" v-if="!readonly">
-      <div class="append-icon">
+      <div class="append-icon" title="选择访问凭据">
         <i
           class="iconfont"
           style="font-size: 16px; color: #39adff"
@@ -169,5 +169,10 @@ export default {
   margin-left: 12px;
   border-left: 1px solid var(--basic-border-color);
   padding-left: 12px;
+}
+::v-deep {
+  .el-input-group__append {
+    width: 32px;
+  }
 }
 </style>

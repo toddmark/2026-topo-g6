@@ -84,6 +84,7 @@
                   />
                   <div
                     class="visitKey-btn"
+                    title="选择协议类型"
                     @click="dialogVisitKeyVisible = true"
                   >
                     <i class="iconfont">&#xe693;</i>
@@ -660,13 +661,22 @@ export default {
     display: flex;
     justify-content: flex-start;
     align-items: center;
+    ::v-deep {
+      &>.hite-select {
+        .el-input__inner {
+          border-top-right-radius: 0;
+          border-bottom-right-radius: 0;
+        }
+      }
+    }
     .visitKey-btn {
-      width: 32px;
+      width: 34px;
       height: 32px;
-      border: 1px solid var(--basic-border-color);
+      border-top: 1px solid var(--input__inner-disabled-border);
+      border-right: 1px solid var(--input__inner-disabled-border);
+      border-bottom: 1px solid var(--input__inner-disabled-border);
       text-align: center;
-      margin-left: 2px;
-      border-radius: 4px;
+      border-radius: 0 4px 4px 0;
       display: flex;
       align-items: center;
       justify-content: center;

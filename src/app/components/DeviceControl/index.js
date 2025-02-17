@@ -247,6 +247,19 @@ export default {
       const ip = getString(model.ip);
       return `设备管控${ip}`;
     },
+    aclSwitch() {
+      if (this.model) {
+        // 海斯科、Moxa、三旺、思科
+        const excludeCls = ["hiscom", "moxa_switch", "3onedata", "cisco"];
+        return !excludeCls.includes(this.model.resourceClass);
+      } else {
+        return false;
+      }
+    },
+    qosSwitch() {
+      // same with aclSwitch
+      return this.aclSwitch;
+    },
   },
 
   mounted() {},
@@ -330,12 +343,12 @@ export default {
 
     confirmDialog() {
       const { parameters, id } = this.credentialData[this.tabValue];
-      if(id == null || id === '') {
+      if (id == null || id === "") {
         this.$message({
-          message: '请选择访问凭据',
-          type: 'warning'
+          message: "请选择访问凭据",
+          type: "warning",
         });
-        return
+        return;
       }
       const { username, password, port, enablePassword } = parameters;
       const params = {

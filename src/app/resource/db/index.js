@@ -698,7 +698,7 @@ export default {
               }
 
               const linkRefresh = ['network', 'host', 'terminal', 'ipDevice', 'macDevice', 'unknownSwitch'];
-              if (linkRefresh.includes(this.current.name) || this.__isMeta(this.current.name, 'host') || this.__isMeta(this.current.name, 'terminal')) {
+              if (linkRefresh.some(item => this.__isMeta(this.current.name, item))) {
                 actions.splice(1, 0, {
                   name: "linkRefresh",
                   label: "链路识别",

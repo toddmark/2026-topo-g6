@@ -9,9 +9,9 @@
   >
     <div
       v-hite-loading-progress="processCfg.loading"
-      :element-loading-text="processCfg.text"
-      :element-loading-progress-attrs="JSON.stringify(processCfg.progress)"
-      :element-loading-text-dot="processCfg.textDot"
+      :element-progress-loading-text="processCfg.text"
+      :element-progress-loading-attrs="JSON.stringify(processCfg.progress)"
+      :element-progress-loading-text-dot="processCfg.textDot"
     >
       <div class="dialog-wrapper" v-loading="loading">
         <hite-form

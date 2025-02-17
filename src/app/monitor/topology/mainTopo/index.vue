@@ -50,6 +50,7 @@
         ref="topoAlarm"
         :topologyId="currentTopoId"
         :alarmConf="config.alarmConf"
+        :topoAlarm="config.topoAlarm"
       />
     </div>
     <err-notice ref="errNotice"></err-notice>
@@ -171,16 +172,21 @@
     <DeviceControlVue ref="deviceControl" />
     <DeviceRefresh ref="deviceRefresh" />
     <LinkRefresh ref="linkRefresh" @refreshTopo="refreshTopo" :graph="graph" />
-    <ResourcePerformanceView ref="resourcePerformanceView" @refreshTopo="refreshTopo" />
+    <ResourcePerformanceView
+      ref="resourcePerformanceView"
+      @refreshTopo="refreshTopo"
+    />
     <CurrAlarmDialog ref="currAlarmDialog" />
     <RightMenuDiscoverEntry
       ref="RightMenuDiscoverEntry"
       :currentTopoId="currentTopoId"
+      :graph="graph"
     />
 
     <!-- ↑ 右键菜单组件 ↑ -->
 
     <hite-beeper
+      id="topology_alarm"
       type="websocket"
       topics="topology_alarm"
       @beep="listenWebsocket"
@@ -196,6 +202,7 @@
       @beep="listenLineDashStyle"
     ></hite-beeper>
     <hite-beeper
+      id="topology_line_working_state_change"
       type="websocket"
       topics="topology_line_working_state_change"
       @beep="listenLineColorStyle"
@@ -471,8 +478,6 @@ export default {
       deletedNodes: [],
       addResource: null,
       alarmLevel: this.__getTopoAlarmLevel(),
-      lastSaveData: null,
-      lastSaveConfig: null,
       isSubnet: false,
       observerUtil: new ResizeObserverUtil(),
       currentHull: null,
@@ -525,14 +530,14 @@ export default {
     //     ],
     //     topology_line_working_state_change: [
     //       {
-    //         resourceId: 2986,
-    //         workingState: "offline",
+    //         resourceId: 16881,
+    //         workingState: "online",
     //       },
     //     ],
     //     storm_topology_change: ["{\"alarmResourceIds\":[6,7,8,9,10,11,107,108,77,78,79,80,81,83,84,539,540,541,542,543]}"],
     //   };
-    //   this.listenWebsocket(mock);
-    //   // this.listenLineColorStyle(mock);
+    //   // this.listenWebsocket(mock);
+    //   this.listenLineColorStyle(mock);
     //   // this.listenLineDashStyle(mock);
     //   // this.socketGraphChange(mock);
     // }, 4000);
@@ -615,9 +620,9 @@ export default {
       try {
         const node = JSON.parse(window.localStorage.getItem("currentTopoNode"));
         if (this.topologyId) {
-          this.changeCurrentTopo({id: this.topologyId});
+          this.changeCurrentTopo({ id: this.topologyId });
         } else if (node && node.isLeaf) {
-          this.changeCurrentTopo({id: node.id});
+          this.changeCurrentTopo({ id: node.id });
         }
       } catch (error) {
         console.error("error", error);
@@ -788,7 +793,7 @@ export default {
                 this.graph,
                 {
                   AlarmLevel: this.__getTopoAlarmLevel(),
-                  theme: this.theme,
+                  theme: this.$$theme,
                   mode: this.mode,
                 }
               );
@@ -820,7 +825,7 @@ export default {
       });
     },
 
-    save(fn) {
+    save(fn, options) {
       const topologySaveData = {
         id: this.currentTopoId,
         config: this.config,
@@ -928,6 +933,7 @@ export default {
       topologySaveData.deleteElementIds = this.deleteElementIds.map((item) =>
         parseInt(item)
       );
+      console.log("this.deleteLineIds", new Set(this.deleteLineIds));
       topologySaveData.deleteLineIds = new Set(
         this.deleteLineIds.map((item) => parseInt(item))
       ).toJSON();
@@ -971,7 +977,7 @@ export default {
       }
     },
 
-    async delete() {
+    async delete(options) {
       // 查询所有选中的元素
       const nodes = this.graph.findAllByState("node", "selected");
       const edges = this.graph.findAllByState("edge", "selected");
@@ -1075,8 +1081,11 @@ export default {
       });
 
       if (isDelete) {
-        this.unSaveChange = true;
-        this.$message.success("删除成功,请点击【保存】!");
+        if (!options?.callback) {
+          this.$message.success("删除成功,请点击【保存】!");
+        } else {
+          options?.callback();
+        }
         // this.aftercreateedge();
       }
     },
@@ -1138,7 +1147,7 @@ export default {
     lldpViewClose() {
       this.lldpViewVisible = false;
     },
-    changeCurrentTopo({id, isSubnet, searchLabel, locationData}) {
+    changeCurrentTopo({ id, isSubnet, searchLabel, locationData }) {
       this.loadTopo = true;
       this.currentTopoId = id;
       // if (this.graph) {
@@ -1159,10 +1168,10 @@ export default {
             this.reactLoginDiscovery();
             this.$refs["topoTool"].searchLabel = searchLabel;
             this.$refs["topoTool"].locationData = locationData;
-            if(searchLabel != null && searchLabel !== '') {
-              this.$refs["topoTool"].locationNodeByInitSearchLabel()
+            if (searchLabel != null && searchLabel !== "") {
+              this.$refs["topoTool"].locationNodeByInitSearchLabel();
             }
-          })
+          });
         });
       }
     },
@@ -1408,6 +1417,7 @@ export default {
     },
 
     listenWebsocket(val) {
+      console.log("🚀 ~ ws line ~ val:", val);
       // topology_alarm  告警topic
       // {"elementId":3,"resourceId":3,"count":2}
 
@@ -1441,7 +1451,6 @@ export default {
             });
           }
         });
-
 
         this.graph?.getEdges()?.forEach((item) => {
           const { resourceId } = item.getModel();
@@ -1595,7 +1604,6 @@ export default {
     },
 
     socketGraphChange(val) {
-      console.log("🚀 ~ socketGraphChange ~ val:", val);
       // 网络风暴
       if (val.storm_topology_change) {
         if (this.updateHullLock) {
@@ -1814,6 +1822,7 @@ export default {
         const nodes = this.graph.findAllByState("node", "selected");
         this.config.nodeStyle = newVal.nodeStyle;
         if (typeof newVal === "object" && nodes.length === 0) {
+          // 仅当没有选择节点是，触发全局配置更新
           this.config = {
             ...this.config,
             ...newVal,
@@ -1874,10 +1883,29 @@ export default {
     openCurrAlarmDialog(resourceId) {
       this.$refs.currAlarmDialog.openDialog(resourceId);
     },
+
     reactLoginDiscovery() {
       if (this.$route.params.openDiscovery) {
         this.$refs.RightMenuDiscoverEntry.visible = true;
       }
+    },
+
+    updatePosition(options) {
+      getTopology(this.currentTopoId).then(({ data }) => {
+        const positionMap = {};
+        if (data.elements.length > 0) {
+          data.elements.forEach((item) => {
+            positionMap[item.id] = { x: item.x, y: item.y };
+          });
+
+          this.graph.getNodes().forEach((item) => {
+            const model = item.getModel();
+            if (positionMap[model.id]) {
+              this.graph.updateItem(item, { ...positionMap[model.id] });
+            }
+          });
+        }
+      });
     },
   },
 
@@ -2038,6 +2066,7 @@ export default {
   background: var(--basic-bg-color);
   .menu_item__available {
     color: var(--basic-font-color);
+    background: var(--basic-bg-color);
     &:hover {
       background: var(--left-menu-item-hover-bg);
     }

@@ -1,9 +1,9 @@
 <template>
   <div class="resource-picker">
-    <hite-reference :items="data" paramKey="id" paramLabel="label" @closeItem="deleteData" @clickItem="toDetail"
+    <hite-reference class="res-picker-reference" :items="data" paramKey="id" paramLabel="label" @closeItem="deleteData" @clickItem="toDetail"
       :placeholder="!readonly? '请选择': ''" :readonly="readonly || para" :multiple="multiple" :validate="validate" ref="reference">
       <template v-if="!readonly">
-        <span class="append-icon">
+        <span class="append-icon" title="选择资源">
           <i v-if="para == false" class="iconfont open-icon" style="font-size: 16px; color: #39ADFF;" @click="openSelect">&#xe693;</i>
           <hite-checkbox
             v-if="showPara"

@@ -119,7 +119,7 @@ export default {
       this.form.tableConfig.columns.splice(index, 1)
     },
     loadPage() {
-      
+
     },
     openTypeDialog(column, parameters) {
       this.currColumn = column
@@ -163,7 +163,7 @@ export default {
   },
   watch: {
     'form.tableConfig': {
-      handler(val) {        
+      handler(val) {
         this.tableConfig = this.__parseTableConfig(val, {});
         this.config.columns = val
         this.showTable = false
@@ -174,7 +174,7 @@ export default {
       deep: true
     },
     tableConfig: {
-      handler(val) {        
+      handler(val) {
         this.$emit("change", val);
       },
       deep: true

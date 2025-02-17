@@ -2,7 +2,7 @@
   "userMessage": true,
   "helpCenter": true,
   "loginMode": "outer",
-  "loginUrl": "https://baidu.com/",
-  "rightTopCornerRing": false,
+  "loginUrl": "http://10.21.103.15?redirect_uri=http://10.21.102.95",
+  "rightTopCornerRing": true,
   "sysConfig": "zhjm"
 }

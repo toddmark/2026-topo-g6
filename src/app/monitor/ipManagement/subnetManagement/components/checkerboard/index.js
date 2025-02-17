@@ -1,19 +1,28 @@
 import PositionTooltip from "@/app/components/positionTooltip/index.vue";
+import MonitorStatusDialog from "@/app/components/ip/monitor/statusDialog/index.vue";
+import { getMonitorStatusDialogCfg } from "@/app/components/ip/monitor/statusDialog/utils/config";
 import ScanTip from "../scanTip/index.vue";
 import IpAllocateDialog from "../ipAllocateDialog/index.vue";
 import Description from "../description/index.vue";
-import { getGroupName } from "./utils/index";
+import { getGroupName, formatDuration } from "./utils/index";
 import {
   ONLINE_STATUS,
   OFFLINE_STATUS,
   UNKNOWN_STATUS,
+  NEVER_ONLINE_STATUS,
   getIpAllocateDialogConfig,
 } from "./utils/config";
 import { querySubnetIp } from "./utils/request";
 
 export default {
   name: "Checkerboard",
-  components: { ScanTip, PositionTooltip, IpAllocateDialog, Description },
+  components: {
+    ScanTip,
+    PositionTooltip,
+    IpAllocateDialog,
+    Description,
+    MonitorStatusDialog,
+  },
   props: {
     node: {
       type: Object,
@@ -35,8 +44,12 @@ export default {
       ONLINE_STATUS,
       OFFLINE_STATUS,
       UNKNOWN_STATUS,
+      NEVER_ONLINE_STATUS,
       groupName: getGroupName(),
       loading: false,
+      form: {
+        isShowNeverUsed: false,
+      },
       ipAllocateDialogConfig: getIpAllocateDialogConfig(),
       contextMenuItem: null,
       menuProps: {
@@ -44,6 +57,7 @@ export default {
         x: 0,
         y: 0,
       },
+      monitorStatusDialogCfg: getMonitorStatusDialogCfg(),
     };
   },
   computed: {
@@ -85,6 +99,7 @@ export default {
     document.removeEventListener("click", this.handleOutsideClick);
   },
   methods: {
+    formatDuration,
     async querySubnetIp() {
       this.loading = true;
 
@@ -113,7 +128,10 @@ export default {
         } else {
           itemClass["ip-address-status-item-online"] = true;
         }
-      } else if (item.ipStatus === this.OFFLINE_STATUS) {
+      } else if (
+        [this.OFFLINE_STATUS, this.NEVER_ONLINE_STATUS].includes(item.ipStatus)
+      ) {
+        // 从未在线过也是离线
         // 判断是否已分配
         if (item._used) {
           itemClass["ip-address-status-item-offline-used"] = true;
@@ -138,7 +156,10 @@ export default {
       if (whitelisted) {
         if (ipStatus === this.ONLINE_STATUS) {
           className.push("ip-address-status-item-online-whitelisted");
-        } else if (ipStatus === this.OFFLINE_STATUS) {
+        } else if (
+          [this.OFFLINE_STATUS, this.NEVER_ONLINE_STATUS].includes(ipStatus)
+        ) {
+          // 从未在线过也是离线
           className.push("ip-address-status-item-offline-whitelisted");
         } else if (ipStatus === this.UNKNOWN_STATUS) {
           className.push("ip-address-status-item-unknown-whitelisted");
@@ -147,13 +168,29 @@ export default {
 
       return className;
     },
+    getIpAddressStatusItemContainerCls({ data, index }) {
+      const start = index === 0;
+      const end = index === 255;
+      const isStartOrEnd = start && end;
+
+      return {
+        "ip-address-status-item-container": true,
+        "ip-address-status-item-container__ever-online":
+          isStartOrEnd ||
+          (data.ipStatus !== this.NEVER_ONLINE_STATUS &&
+            this.form.isShowNeverUsed),
+      };
+    },
     getTooltipIpStatusCls(item) {
       const className = [];
       const { ipStatus } = item;
 
       if (ipStatus === this.ONLINE_STATUS) {
         className.push("tooltip-form-value-green");
-      } else if (ipStatus === this.OFFLINE_STATUS) {
+      } else if (
+        [this.OFFLINE_STATUS, this.NEVER_ONLINE_STATUS].includes(ipStatus)
+      ) {
+        // 从未在线过也是离线
         className.push("tooltip-form-value-red");
       } else if (ipStatus === this.UNKNOWN_STATUS) {
         className.push("tooltip-form-value-unknown");
@@ -183,8 +220,26 @@ export default {
     closeIpAllocateDialog() {
       this.ipAllocateDialogConfig.visible = false;
     },
-    start(){
+    changeNeverUsed() {
+      if (this.form.isShowNeverUsed) {
+        const isSomeNeverOnline = this.ipList
+          .slice(1, -1)
+          .some((item) => item.ipStatus === this.NEVER_ONLINE_STATUS);
+
+        if (this.ipList.length > 0 && !isSomeNeverOnline) {
+          this.$warn("当前子网没有未使用过的IP");
+        }
+      }
+    },
+    openMonitorStatusDialog({ data }) {
+      this.monitorStatusDialogCfg.visible = true;
+      this.monitorStatusDialogCfg.ip = data.ip;
+    },
+    closeMonitorStatusDialog() {
+      this.monitorStatusDialogCfg = getMonitorStatusDialogCfg();
+    },
+    start() {
       this.$emit("start");
-    }
+    },
   },
 };
