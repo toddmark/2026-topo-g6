@@ -39,7 +39,7 @@
                 :panelMode="true"
                 checkedChildren
                 class="sync-setting-resource"
-                ignore="Link,Subnet"
+                ignore="Link,Subnet,hubDevice"
               ></meta-resource>
             </hite-form-item>
           </hite-col>

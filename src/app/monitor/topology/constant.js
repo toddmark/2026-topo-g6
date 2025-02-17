@@ -145,3 +145,5 @@ export const topoNodeData = {
   // "topologyId": 0,
 
 }
+
+export const lightCable = ["link_sfp.fromTxPowerBm", "link_sfp.fromRxPowerBm", "link_sfp.toTxPowerBm", "link_sfp.toRxPowerBm"];

@@ -1,6 +1,6 @@
 import G6 from "@antv/g6";
 import service from "@/api/display/indicator.js";
-import { topoNodeData } from "../../constant";
+import { lightCable, topoNodeData } from "../../constant";
 import { edgesToServer, formatBytes, getPosIndex, isFloatImgById, isVirtualNode, renderHull } from "../../g6Assets/utils";
 import { debounce, throttle } from "lodash";
 import { getTopology } from "@/api/topology";
@@ -57,6 +57,9 @@ export default {
 
           getTipValue(this);
         } else {
+          // 铜缆 0 光缆 1
+          const cableType = model?.config?.resourceInfo?.cableType || '0';
+
           service.getIndicatorConfig(model.resourceClass, "0").then((res) => {
             if (res.data) {
               const serverData = res.data.map((item) => ({
@@ -66,7 +69,12 @@ export default {
                 checked: item.selected,
                 element: item.element,
                 dict: item.dict,
-              }));
+              })).filter(item => {
+                if (lightCable.includes(item.name)) {
+                  return cableType === '1';
+                }
+                return true;
+              });
 
               params = serverData.map(item => {
                 tipObj[item.name] = { ...item };
@@ -677,56 +685,54 @@ export default {
         const mode = this.graph.getCurrentMode();
         const targetName = evt.target.get('name');
 
-        // 双击链路的特殊逻辑
-        if (model.type.includes("polyline") && mode === 'editNode') {
-
-          // 根据实际节点位置更新posindex
-          const group = item.getContainer();
-          const shape = group.get('children').filter(item => item.get('name') === 'edge-shape')[0];
-          const lineDash = model.style.lineDash === 1 ? 1 : [4];
-
-          controlPoints = controlPoints.map(item => {
-            const posIndex = getPosIndex(item, shape);
-            return {
-              ...item,
-              posIndex,
-            }
-          })
-
-
-          if (targetName === 'edge-shape') {
-
+        // 编辑态
+        if (mode === 'editNode') {
+          // 双击链路的特殊逻辑
+          if (model.type.includes("polyline")) {
+            // 根据实际节点位置更新posindex
             const group = item.getContainer();
             const shape = group.get('children').filter(item => item.get('name') === 'edge-shape')[0];
-            const posIndex = getPosIndex(evt, shape);
+            const lineDash = model.style.lineDash === 1 ? 1 : [4];
 
-            controlPoints.push({ x: evt.x, y: evt.y, posIndex });
-            controlPoints.sort((a, b) => {
-              return a.posIndex - b.posIndex;
-            })
-            item.update({
-              controlPoints
+            controlPoints = controlPoints.map(item => {
+              const posIndex = getPosIndex(item, shape);
+              return {
+                ...item,
+                posIndex,
+              }
             })
 
 
-          } else {
-            //exist anchor and remove. eg: parseInt("0-pointer-anchor")
-            const index = parseInt(evt.target.get('name'))
-            controlPoints.splice(index, 1);
-            item.update({
-              style: {
-                ...model.style,
-                lineDash
-              },
-              controlPoints,
-            })
+            if (targetName === 'edge-shape') {
+
+              const group = item.getContainer();
+              const shape = group.get('children').filter(item => item.get('name') === 'edge-shape')[0];
+              const posIndex = getPosIndex(evt, shape);
+
+              controlPoints.push({ x: evt.x, y: evt.y, posIndex });
+              controlPoints.sort((a, b) => {
+                return a.posIndex - b.posIndex;
+              })
+              item.update({
+                controlPoints
+              })
+
+
+            } else {
+              //exist anchor and remove. eg: parseInt("0-pointer-anchor")
+              const index = parseInt(evt.target.get('name'))
+              controlPoints.splice(index, 1);
+              item.update({
+                style: {
+                  ...model.style,
+                  lineDash
+                },
+                controlPoints,
+              })
+            }
+
           }
-
-        }
-
-        // 双击链路的一般逻辑
-        if (this.$refs["topoTool"].isEdit) {
-          // 编辑态
+          // 双击链路的一般逻辑
           if (model.isComboEdge) {
             this.$message.warning("分组连线不可编辑");
             return;
@@ -734,7 +740,12 @@ export default {
           const result = edgesToServer([item], false)[0];
           this.$refs["rightAttrBox"].toggleVisible(result, this.config);
           this.editId = model.id;
+
+        } else {
+          // 运行态
+          this.openResourcePerformanceDialog(model.resourceClass, model.resourceId, 'performance')
         }
+
       });
 
       graph.on("edge:mouseenter", (evt) => {

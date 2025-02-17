@@ -479,19 +479,10 @@ export default {
       });
     },
     async detectDiscoverySituation() {
-      // 判断发现结果
-      let isShowTopoDiscovery = false;
-      const recordRes = await recordService.page({
-        pageNum: 1,
-        pageSize: 15,
-        filters: [],
-        order: "",
-        sort: { column: "startTime", order: "desc" },
-      });
 
       const resourceRes = await resourceService.tree();
 
-      if (recordRes.status === 200 && resourceRes.status === 200) {
+      if (resourceRes.status === 200) {
         if (recordRes.data.total === 0 && resourceRes.data[0].count === 0) {
           window.localStorage.setItem('noResource', true);
           this.$hiteConfirm("检测到没有资源，是否开始自动发现？", "提示", {

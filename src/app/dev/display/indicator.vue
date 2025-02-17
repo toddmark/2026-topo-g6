@@ -96,10 +96,10 @@
                   <template v-slot:row="data">
                     <hite-select
                       v-if="data.column.name == 'toolType'"
-                      :value="0"
+                      :value="data.row.type"
                       :options="[
-                        { label: '操作工具', value: 0 },
-                        { label: '其他', value: 1 },
+                        { label: '操作工具', value: 'tool' },
+                        { label: '其他', value: 'others' },
                       ]"
                     ></hite-select>
                   </template>
@@ -243,11 +243,11 @@ export default {
               { value: true, label: "自定义" },
             ];
           }
-          if (this.type === "2") {
-            this.configTable = this.configTable.filter(
-              (item) => !["downLinkNode", "resourceRefresh", "deviceLink"].includes(item.columnValue)
-            );
-          }
+          // if (this.type === "2") {
+          //   this.configTable = this.configTable.filter(
+          //     (item) => !["downLinkNode", "resourceRefresh", "deviceLink"].includes(item.columnValue)
+          //   );
+          // }
         } else {
           this.loading = false;
           this.$errorTip(res.message);
