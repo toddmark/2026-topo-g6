@@ -93,6 +93,11 @@ export default {
   .hite-placeholder-value {
     color: #fff;
   }
+  &.static-table-container {
+    .el-table {
+      overflow: auto;
+    }
+  }
   &.static-table-container
     > .table-wrapper
     > .static-table-wrapper

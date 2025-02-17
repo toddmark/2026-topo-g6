@@ -825,7 +825,7 @@ export default {
       });
     },
 
-    save(fn) {
+    save(fn, options) {
       const topologySaveData = {
         id: this.currentTopoId,
         config: this.config,
@@ -933,6 +933,7 @@ export default {
       topologySaveData.deleteElementIds = this.deleteElementIds.map((item) =>
         parseInt(item)
       );
+      console.log("this.deleteLineIds", new Set(this.deleteLineIds));
       topologySaveData.deleteLineIds = new Set(
         this.deleteLineIds.map((item) => parseInt(item))
       ).toJSON();
@@ -976,7 +977,7 @@ export default {
       }
     },
 
-    async delete() {
+    async delete(options) {
       // 查询所有选中的元素
       const nodes = this.graph.findAllByState("node", "selected");
       const edges = this.graph.findAllByState("edge", "selected");
@@ -1080,8 +1081,11 @@ export default {
       });
 
       if (isDelete) {
-        this.unSaveChange = true;
-        this.$message.success("删除成功,请点击【保存】!");
+        if (!options?.callback) {
+          this.$message.success("删除成功,请点击【保存】!");
+        } else {
+          options?.callback();
+        }
         // this.aftercreateedge();
       }
     },
@@ -1894,13 +1898,12 @@ export default {
             positionMap[item.id] = { x: item.x, y: item.y };
           });
 
-          this.graph.getNodes().forEach(item => {
+          this.graph.getNodes().forEach((item) => {
             const model = item.getModel();
-            if(positionMap[model.id]) {
-              this.graph.updateItem(item, {...positionMap[model.id] })
+            if (positionMap[model.id]) {
+              this.graph.updateItem(item, { ...positionMap[model.id] });
             }
-          })
-
+          });
         }
       });
     },
@@ -2063,6 +2066,7 @@ export default {
   background: var(--basic-bg-color);
   .menu_item__available {
     color: var(--basic-font-color);
+    background: var(--basic-bg-color);
     &:hover {
       background: var(--left-menu-item-hover-bg);
     }

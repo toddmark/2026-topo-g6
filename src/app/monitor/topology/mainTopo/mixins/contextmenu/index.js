@@ -29,11 +29,17 @@ export default {
         } else {
           // 右键单个图元的判断条件
           const mode = this.graph.getCurrentMode();
-          if (mode ==='default' && config.isVirtualNode) {
+          if (mode === 'default' && config.isVirtualNode) {
             items.push({
               label: "删除图元",
               onClick: () => {
-                this.graph.removeItem(event.item);
+                console.log('this', this);
+                this.graph.setItemState(event.item, 'selected', true);
+                this.delete({
+                  callback: () => {
+                    this.save();
+                  }
+                });
               },
             })
           }

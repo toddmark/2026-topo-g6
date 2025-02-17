@@ -98,7 +98,6 @@ const deleteEventHandle = (allSelectedNodes, allSelectedEdges, mainTopo, event) 
       const deleteItems = [];
       allSelectedNodes.forEach(item => {
         const model = item.getModel();
-        // 示意图元
         if (model.resourceId) {
           deleteGroup.push(model.resourceId)
         }
@@ -107,7 +106,6 @@ const deleteEventHandle = (allSelectedNodes, allSelectedEdges, mainTopo, event) 
 
       allSelectedEdges.forEach(item => {
         const model = item.getModel();
-        // 示意图元
         if (model.resourceId) {
           deleteGroup.push(model.resourceId)
         }

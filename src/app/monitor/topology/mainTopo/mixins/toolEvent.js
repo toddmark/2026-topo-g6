@@ -80,7 +80,7 @@ export default {
           topoToolVue.isEdit = true;
           this.graph.setMode("editNode");
           Grid.show();
-          this.graph.changeData();
+          this.graph.changeData(this.graph.save());
           this.graph.getCombos().forEach(item => {
             item.update({});
           })
