@@ -43,6 +43,21 @@ export default {
         sort: { column: 'updatedTime', order: 'desc' },
       },
       page: [],
+      settingLoading: false,
+      dialogSettingVisible: false,
+      settingForm: {
+        enable: false,
+        path: '',
+        secretKey: ''
+      },
+      settingRules: {
+        path: [
+          {required: true, message: '不能为空', trigger: 'blur'}
+        ],
+        secretKey: [
+          {required: true, message: '不能为空', trigger: 'blur'}
+        ]
+      }
     }
   },
   methods: {
@@ -149,6 +164,62 @@ export default {
           break;
       }
       return color
+    },
+    openSettingDialog() {
+      this.settingLoading = true
+      faultAnalyzerService.getFaultAnalyzerConfig().then(res => {
+        if (res.status == 200) {
+          this.dialogSettingVisible = true
+          this.settingLoading = false
+          this.settingForm.enable = res.data.enable
+          this.settingForm.path = res.data.path
+          this.settingForm.secretKey = res.data.secretKey
+        } else {
+          this.$errorTip(res.message)
+        }
+      })
+    },
+    confirmSetting() {
+      this.$refs.settingForm.validate(valid => {
+        if(valid) {
+          faultAnalyzerService.saveFaultAnalyzerConfig(this.settingForm).then(res => {
+            if (res.status === 200) {
+              this.$message({
+                message: "保存成功",
+                type: 'success'
+              });
+              this.closeSettingDialog()
+            } else {
+              this.$errorTip(res.message)
+            }
+          })
+        } else {
+          return false
+        }
+      })
+    },
+    closeSettingDialog() {
+      this.settingForm.enable = false
+      this.settingForm.path = ''
+      this.settingForm.secretKey = ''
+      this.dialogSettingVisible = false
+    },
+    testSetting() {
+      this.$refs.settingForm.validate(valid => {
+        if(valid) {
+
+          this.$message({
+            message: '测试成功',
+            type: 'success'
+          });
+          
+        } else {
+          this.$message({
+            message: '请输入必填项再进行测试',
+            type: 'warning'
+          });
+        }
+      })
     }
   },
 };

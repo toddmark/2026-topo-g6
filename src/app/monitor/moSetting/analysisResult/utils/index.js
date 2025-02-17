@@ -105,16 +105,8 @@ export const registerG6NodeAndEdge = function () {
             text = nodeInfo.value
           } else if(nodeInfo.type === 'SINGLE') {
             text = nodeInfo.value + nodeInfo.unit
-          } else if(nodeInfo.isDataFlow) {
-            text = nodeInfo.value
           }
-          let hasChildren = true
-          if(nodeInfo.isDataFlow) {
-            hasChildren = nodeInfo.flowData && Object.keys(nodeInfo.flowData).length > 0
-          } else {
-            hasChildren = nodeInfo.instances && nodeInfo.instances.length > 0
-          }
-          nodeInfo.isDataFlow? (nodeInfo.flowData || {}): (nodeInfo.instances || [])
+          const hasChildren = nodeInfo.instances && nodeInfo.instances.length > 0
           if(nodeInfo.type === 'SINGLE' || !hasChildren) {
             group.addShape('text', {
               attrs: {
@@ -146,7 +138,7 @@ export const registerG6NodeAndEdge = function () {
               },
               // must be assigned in G6 3.3 and later versions. it can be any string you want, but should be unique in a custom item type
               name: 'data-list-shape',
-              tableData: nodeInfo.isDataFlow? (nodeInfo.flowData || {}): (nodeInfo.instances || []),
+              tableData: nodeInfo.instances || [],
               nodeInfo: nodeInfo
             });
 
@@ -221,7 +213,7 @@ export const registerG6NodeAndEdge = function () {
         }
 
         // collapse rect
-        if (cfg.children && cfg.children.length) {
+        if ((cfg.children && cfg.children.length) || (nodeInfo.nodeLevel === 4 && nodeInfo.hasFlow && nodeInfo.flowData == null)) {
           group.addShape('rect', {
             attrs: {
               x: rectConfig.width - 8,

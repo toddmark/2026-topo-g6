@@ -25,8 +25,11 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="类型" prop="type">
-                      <hite-radio-group v-model="form.type" enum="fa_analyzer_type" disabled>
-                      </hite-radio-group>
+                      <hite-select
+                        v-model="form.type"
+                        enum="fa_analyzer_type"
+                        :disabled="true"
+                      ></hite-select>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>

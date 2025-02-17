@@ -5,7 +5,7 @@ import resourcePicker from "@/app/components/resource/picker/index.vue";
 import { registerG6NodeAndEdge} from '@/app/monitor/moSetting/analysisResult/utils/index.js'
 import { debounce } from "lodash";
 import indicatorTable from './components/indicatorTable.vue';
-import arpTable from './components/arpTable.vue';
+import countTable from './components/countTable.vue';
 import LinkageDialog from './components/LinkageDialog/index.vue';
 import G6 from "@antv/g6";
 
@@ -15,7 +15,7 @@ export default {
     resourceMeta,
     resourcePicker,
     indicatorTable,
-    arpTable,
+    countTable,
     LinkageDialog
   },
   data() {
@@ -223,9 +223,46 @@ export default {
           const id = target.get('modelId');
           const item = graph.findById(id);
           const nodeModel = item.getModel();
-          nodeModel.collapsed = !nodeModel.collapsed;
-          graph.layout();
-          graph.setItemState(item, 'collapse', nodeModel.collapsed);
+          nodeModel.children = nodeModel.children || [];
+          if(nodeModel.nodeInfo && nodeModel.nodeInfo.hasFlow && nodeModel.nodeInfo.flowData == null && nodeModel.nodeInfo.uuid != null) {
+            analysisResultService.getFlowByUuid(this.form.id, nodeModel.nodeInfo.uuid).then(res => {
+              if (res.status === 200) {
+                nodeModel.nodeInfo.flowData = res.data
+                if(nodeModel.nodeInfo.flowData && nodeModel.nodeInfo.flowData.data.length > 0) {
+                  for(let i = 0; i < nodeModel.nodeInfo.flowData.data.length; i++) {
+                    const nodeItem = nodeModel.nodeInfo.flowData.data[i]
+                    const childModel = {
+                      id: id + '#' + i,
+                      name: nodeItem.ip,
+                      collapsed: false,
+                      nodeInfo: {
+                        nodeLevel: nodeModel.nodeInfo.nodeLevel + 1,
+                        alarmLevel: nodeModel.nodeInfo.alarmLevel,
+                        columns: nodeModel.nodeInfo.flowData.columns,
+                        data: nodeItem,
+                        params: nodeModel.nodeInfo.params
+                      },
+                      children: []
+                    }
+                    nodeModel.children.push(childModel)
+                  }
+                  nodeModel.collapsed = !nodeModel.collapsed;
+                  graph.setItemState(item, 'collapse', nodeModel.collapsed);
+                  graph.layout();
+                } else {
+                  nodeModel.collapsed = !nodeModel.collapsed;
+                  graph.setItemState(item, 'collapse', nodeModel.collapsed);
+                  graph.layout();
+                }
+              } else {
+                this.$errorTip(res.message)
+              }
+            })
+          } else {
+            nodeModel.collapsed = !nodeModel.collapsed;
+            graph.setItemState(item, 'collapse', nodeModel.collapsed);
+            graph.layout();
+          }
         };
         graph.on('collapse-text:click', (e) => {
           handleCollapse(e);
@@ -236,10 +273,10 @@ export default {
         graph.on('data-list-shape:click', (e) => {
           const tableData = e.target.get('tableData')
           const nodeInfo = e.target.get('nodeInfo')
-          if(nodeInfo.isDataFlow) {
-            this.$refs.arpTable.showTable(tableData, nodeInfo);
-          } else if(nodeInfo.flow) { // 左右两表格弹框
+          if(nodeInfo.flow) { // 左右两表格弹框
             this.$refs.linkageDialog.showTable(tableData, nodeInfo);
+          } else if(nodeInfo.type === 'COUNT') {
+            this.$refs.countTable.showTable(nodeInfo);
           } else {
             this.$refs.indicatorTable.showTable(tableData, nodeInfo);
           }
@@ -307,8 +344,8 @@ export default {
                 item: item.item,
                 label: item.label,
                 flowData: item.flowData,
-                isDataFlow: params.type === 'DATA_FLOW',
-                flow: item.flow
+                flow: item.flow,
+                params: params,
               },
               children: []
             }
@@ -321,21 +358,23 @@ export default {
               const nodeData = {
                 id: nodeLevel + '#' + params.indicator + '_' + params.item + '_' + item.seq,
                 name: item.index,
-                collapsed: false,
+                collapsed: item.hasFlow && item.flowData != null && item.flowData.data.length > 0? false: true ,
                 nodeInfo: {
                   nodeLevel: nodeLevel,
                   alarmLevel: item.level,
                   value: item.value,
                   // instance: item.instance,
-                  params: params
+                  params: params,
+                  hasFlow: item.hasFlow,
+                  flowData: item.flowData,
+                  uuid: item.uuid
                 },
                 children: []
               }
               res.push(nodeData)
-              if(item.flowData && Object.keys(item.flowData).length > 0) {
+              if(item.hasFlow && item.flowData != null && item.flowData.data.length > 0) {
                 nodeData.children = this.recursiveData(item.flowData.data, nodeLevel + 1, {...item, parentId: nodeData.id})
               }
-
             }
           } else if(nodeLevel === 5) {
             const nodeData = {

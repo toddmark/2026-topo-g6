@@ -65,8 +65,8 @@
                     <div class="mount-node-wrapper" ref="g6ContainerWrapper">
                       <div ref="g6Container" key="3" class="mount-node"></div>
                       <indicatorTable ref="indicatorTable"/>
-                      <arpTable ref="arpTable"/>
-                      <LinkageDialog ref="linkageDialog"/>
+                      <countTable ref="countTable"/>
+                      <LinkageDialog ref="linkageDialog" :formId="form.id"/>
                     </div>
                   </el-tab-pane>
                   <el-tab-pane label="分析日志" name="executeLog" lazy>
@@ -155,7 +155,7 @@
       width: 30px;
       height: 30px;
       cursor: pointer;
-      z-index: 9999;
+      z-index: 999;
     }
     .mount-node-wrapper {
       width: 100%;
