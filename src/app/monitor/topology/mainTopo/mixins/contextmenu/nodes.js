@@ -4,6 +4,7 @@ import { name2Config } from "@/app/components/protocols/utils/config.js"
 import credentialService from '@/api/monitor/credentialService.js';
 import { alignOptions, layoutOptions } from "../../../constant";
 import { deleteEventHandle } from "./nodesEvent";
+import resourceService from "@/api/cmdb/resourceService";
 
 
 
