@@ -47,6 +47,8 @@ export default {
         return "green-column";
       } else if (type === 1) {
         return "red-column";
+      } else if (type === 2) {
+        return "skyblue-column";
       }
     },
     getStatusText(type) {
@@ -54,6 +56,8 @@ export default {
         return "成功";
       } else if (type === 1) {
         return "失败";
+      } else if (type === 2) {
+        return "资源已存在";
       }
     },
     openMonacoDialog({ row }) {

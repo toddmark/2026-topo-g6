@@ -1,13 +1,14 @@
 import Vue from "vue";
 import Sortable from "sortablejs";
 import indicatorService from '@/api/display/indicator';
-import { splitString, getArray, getObject, isObject } from "@/utils/index";
+import { splitString, getArray, getObject } from "@/utils/index";
+import ListCell from "./components/listCell/index.vue";
 import meta from "@/utils/meta.js";
 import ExpandRows from "./utils/expandRows";
 
 export default {
   name: "HiteStaticTable",
-  components: {},
+  components: { ListCell },
   model: {
     prop: 'value',
     event: ['action', 'rowClick', 'change']
@@ -601,26 +602,10 @@ export default {
 
       return list;
     },
-    getListCellVal({ cell, column }) {
-      if (isObject(cell)) {
-        const { path } = column;
-
-        if (typeof path === "string" && path.length > 0) {
-          return this.path2Value({ obj: cell, path });
-        } else {
-          return null;
-        }
-      } else {
-        return cell;
-      }
-    },
-    listCellClick({ event, cell, scope, column, index }) {
-      const { clickable } = column;
-      if (!clickable) return;
-
+    listCellClick(...args) {
+      const { cell } = args[0];
       this.crtListCell = cell;
-
-      this.$emit("list-cell-click", { event, cell, scope, column, cellIndex: index });
+      this.$emit("list-cell-click", ...args);
     },
     findParentEle(node, target) {
       if(!node) {
