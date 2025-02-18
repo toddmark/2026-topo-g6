@@ -1,6 +1,6 @@
 <template>
   <div>
-    <hite-dialog :title="type === 'performance'? '性能详情': type === 'resource'? '资源详情': '详情'" :visible.sync="ipTableVisible" width="1200px" @close="closeIpTableDialog">
+    <hite-dialog :title="type === 'performance'? '性能详情': type === 'resource'? '资源详情': '详情'" :visible.sync="ipTableVisible" width="1200px" :before-close="beforeCloseDialog">
       <div class="dialog-wrapper">
         <performance-detail v-if="type === 'performance'" :meta="meta" :id="id"/>
         <!-- <resource-view v-else-if="type === 'resource' && mode === 'readonly'" :meta="meta" :id="id"/> -->
@@ -56,8 +56,57 @@ export default {
       this.ipTableVisible = true
     },
     closeIpTableDialog() {
-      this.ipTableVisible = false
-      this.mode = 'readonly'
+      if(this.type === 'resource') {
+        if(this.$refs.resourceEdit.unsave) {
+          this.$hiteConfirm('有数据未保存，确定要关闭吗?', '提示', {
+            confirmButtonText: '确定',
+            cancelButtonText: '取消',
+            type: 'warning'
+          }).then(() => {
+            this.ipTableVisible = false
+            this.mode = 'readonly'
+          }).catch(() => {
+            this.$message({
+              type: 'info',
+              message: '已取消操作'
+            })
+          })
+        } else {
+          this.ipTableVisible = false
+          this.mode = 'readonly'
+        }
+      } else {
+        this.ipTableVisible = false
+        this.mode = 'readonly'
+      }
+    },
+    beforeCloseDialog(done) {
+      if(this.type === 'resource') {
+        if(this.$refs.resourceEdit.unsave) {
+          this.$hiteConfirm('有数据未保存，确定要关闭吗?', '提示', {
+            confirmButtonText: '确定',
+            cancelButtonText: '取消',
+            type: 'warning'
+          }).then(() => {
+            // this.ipTableVisible = false
+            done()
+            this.mode = 'readonly'
+          }).catch(() => {
+            this.$message({
+              type: 'info',
+              message: '已取消操作'
+            })
+          })
+        } else {
+          // this.ipTableVisible = false
+          done()
+          this.mode = 'readonly'
+        }
+      } else {
+        // this.ipTableVisible = false
+        done()
+        this.mode = 'readonly'
+      }
     },
     async toResourceView(row) {
       const formName = this.__getMetaForm(row.metaClass, "RESOURCE", "performance");
