@@ -7,8 +7,8 @@ import {
   getMonacoEditorConfig,
   getResourceListDialogCfg,
   getResourceDetailDialogCfg,
-  getSelectTopoDialogCfg,
 } from "./utils/config";
+import { addResource } from "./utils/request";
 
 export default {
   name: "ImportedNewDeviceTable",
@@ -24,7 +24,6 @@ export default {
       monacoEditorConfig: getMonacoEditorConfig(),
       resourceListDialogCfg: getResourceListDialogCfg(),
       resourceDetailDialogCfg: getResourceDetailDialogCfg(),
-      selectTopoDialogCfg: getSelectTopoDialogCfg(),
     };
   },
   computed: {
@@ -113,48 +112,27 @@ export default {
         options: { top: "20vh" },
       });
     },
-    openSelectTopoDialog(params = {}) {
-      const { selection } = params;
-      this.selectTopoDialogCfg.visible = true;
-      this.selectTopoDialogCfg.selection = selection;
-    },
-    closeSelectTopoDialog() {
-      this.selectTopoDialogCfg = getSelectTopoDialogCfg();
-    },
     async execAddQueue(params = {}) {
-      const { topologyList = [], selection = [] } = params;
+      const { selection = [] } = params;
 
       this.$emit("setLoading", { value: true });
 
       const ids = selection.map(({ id }) => id);
-      const addingResult =
-        ids.length === 1
-          ? await singleAddReq({
-              id: selection[0].id,
-              discoveryResultId: selection[0].discoveryResultId,
-              topologyList,
-            })
-          : await batchAddReq({ ids, topologyList });
+      const { success, message } = await addResource(ids);
 
-      if (addingResult.success) {
+      if (success) {
         this.$emit("setLoading", { value: false });
         this.$success("入库操作成功，请到入库日志中查看结果");
       } else {
-        this.$errorTip(addingResult.message);
+        this.$errorTip(message);
       }
 
       this.$emit("setLoading", { value: false });
     },
-    // 设备入库
-    addDevice(params = {}) {
-      this.closeSelectTopoDialog();
-      const { topologyList, selection } = params;
-      this.execAddQueue({ topologyList, selection });
-    },
     // 链路入库
-    async addLink(args = {}) {
+    async addResource(args = {}) {
       const { action } = await this.$commonHiteConfirm({
-        text: "是否需要将链路入库?",
+        text: "是否需要将资源入库?",
       });
 
       if (action !== "confirm") return;
@@ -166,30 +144,10 @@ export default {
       const { selection = [] } = args;
 
       if (selection.length === 0) {
-        return this.$warn("请选择设备");
+        return this.$warn("请选择资源");
       }
 
-      // 选择的全都是链路
-      const ifAllLink = selection.every((row) =>
-        this.__isMeta(row.metaClass, "Link")
-      );
-
-      if (ifAllLink) {
-        this.addLink({ selection });
-        return;
-      }
-
-      // 如果选择了link，提示link不能和设备混合批量入库
-      const ifIncludeLink = selection.some((row) =>
-        this.__isMeta(row.metaClass, "Link")
-      );
-
-      if (ifIncludeLink) {
-        return this.$warn("链路与设备不能同时批量入库");
-      }
-
-      // 设备入库，ps：设备入库可以选择拓扑图
-      this.openSelectTopoDialog({ selection });
+      this.addResource({ selection });
     },
     singleAdd(row) {
       this.add({ selection: [row] });

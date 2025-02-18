@@ -1,29 +1,10 @@
-import newDeviceDervice from "@/api/monitor/newDeviceDervice";
+import recordService from "@/api/discovery/recordService";
 
-export const singleAddReq = async (data) => {
+export const addResource = async (data) => {
   const result = { success: false, res: null, message: "" };
 
   try {
-    const res = await newDeviceDervice.importNewDeviceToDB(data);
-
-    if (res.status === 200) {
-      result.success = true;
-    }
-
-    result.res = res;
-    result.message = res.message;
-  } catch (err) {
-    result.message = err;
-  }
-
-  return result;
-};
-
-export const batchAddReq = async (data) => {
-  const result = { success: false, res: null, message: "" };
-
-  try {
-    const res = await newDeviceDervice.batchImportNewDeviceToDB(data);
+    const res = await recordService.importBySyncMessageStatus(data);
 
     if (res.status === 200) {
       result.success = true;

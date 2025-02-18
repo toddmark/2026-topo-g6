@@ -126,6 +126,15 @@ const queryNewDeviceByDataId = (args = {}) => {
   })
 }
 
+// 入库失败再次入库
+const importBySyncMessageStatus = (data = []) => {
+  return monitorRequest({
+    url: `/api/v1/discovery/record/importBySyncMessageStatus`,
+    method: "post",
+    data,
+  });
+};
+
 
 export default {
   page,
@@ -136,6 +145,7 @@ export default {
   getMessages,
   imports,
   importProgress,
+  importBySyncMessageStatus,
   queryOrders,
   queryMessages,
   queryNewDeviceOrders,

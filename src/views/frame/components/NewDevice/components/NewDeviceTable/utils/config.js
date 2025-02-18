@@ -35,7 +35,7 @@ export const getMessageTableConfig = ({ vm }) => {
         widthFixed: true,
       },
       {
-        name: "time",
+        name: "createTime",
         label: "入库时间",
         type: Date,
         width: 180,
@@ -127,12 +127,5 @@ export const getResourceDetailDialogCfg = () => {
     visible: false,
     meta: "",
     id: "",
-  };
-};
-
-export const getSelectTopoDialogCfg = () => {
-  return {
-    visible: false,
-    selection: [],
   };
 };
