@@ -24,8 +24,8 @@ export default {
         operation: {
           width: 80,
           actions: [
-            {name: "edit", label: "编辑", icon: "edit", act: this.analysisItemEdit},
-            {name: "del", label: "删除", icon: "delete", act: this.delAnalysisItem}
+            {name: "edit", label: "编辑", icon: "edit", permission: "monitor:faAnalyzer:edit", act: this.analysisItemEdit},
+            {name: "del", label: "删除", icon: "delete", permission: "monitor:faAnalyzer:del", act: this.delAnalysisItem}
           ]
         },
         sort: {column: 'updatedTime', order: 'desc'},

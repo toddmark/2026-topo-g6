@@ -29,12 +29,12 @@ export default {
             // { name: "review", label: "分析结果", icon: "&#xe6cf;", act: this.goAnalysisResultDetail, validate: (row, index) => {
             //   return row.state == "DONE";
             // } }, 
-            { name: "edit", label: "编辑", icon: "edit", act: this.goEdit, validate: (row, index) => {
+            { name: "edit", label: "编辑", icon: "edit", act: this.goEdit, permission: "monitor:faPkg:edit", validate: (row, index) => {
                 return row.state !== "RUNNING";
               }
             }, 
             {
-              name: "del", label: "删除", icon: "delete", act: this.delFaultAnalyzer, validate: (row, index) => {
+              name: "del", label: "删除", icon: "delete", act: this.delFaultAnalyzer, permission: "monitor:faPkg:del", validate: (row, index) => {
                 return row.state !== "NEVER" || row.state !== "RUNNING";
               }
             }
@@ -207,12 +207,16 @@ export default {
     testSetting() {
       this.$refs.settingForm.validate(valid => {
         if(valid) {
-
-          this.$message({
-            message: '测试成功',
-            type: 'success'
-          });
-          
+          faultAnalyzerService.testFaultAnalyzerConfig(this.settingForm).then(res => {
+            if (res.status === 200) {
+              this.$message({
+                message: "测试成功",
+                type: 'success'
+              });
+            } else {
+              this.$errorTip(res.message)
+            }
+          })
         } else {
           this.$message({
             message: '请输入必填项再进行测试',

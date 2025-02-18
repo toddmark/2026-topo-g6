@@ -63,6 +63,14 @@ const saveFaultAnalyzerConfig = (params) => {
   })
 }
 
+const testFaultAnalyzerConfig = (params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/fa_pkg/config/test',
+    method: 'post',
+    data: params
+  })
+}
+
 export default {
   queryFaultAnalyzerPage,
   queryFaultAnalyzerPageByResourceClass,
@@ -72,4 +80,5 @@ export default {
   getFaultAnalyzer,
   getFaultAnalyzerConfig,
   saveFaultAnalyzerConfig,
+  testFaultAnalyzerConfig,
 }

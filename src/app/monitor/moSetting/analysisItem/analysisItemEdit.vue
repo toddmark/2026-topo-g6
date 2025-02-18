@@ -3,7 +3,7 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button @click="goback">返回</hite-button>
-        <hite-button @click="save" :disabled="!unsave">保存</hite-button>
+        <hite-button @click="save" :disabled="!unsave" permission="monitor:faAnalyzer:edit">保存</hite-button>
       </div>
       <section class="main-content">
         <hite-form

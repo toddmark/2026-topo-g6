@@ -11,14 +11,17 @@
           <template #headers>
             <hite-button
               @click="goAdd"
+              permission="monitor:faPkg:add"
               >新增</hite-button
             >
             <hite-button
               @click="batchDelFaultAnalyzer"
+              permission="monitor:faPkg:del"
               >删除</hite-button
             >
             <hite-button
               @click="openSettingDialog"
+              permission="monitor:faPkg:config"
               >设置</hite-button
             >
           </template>
