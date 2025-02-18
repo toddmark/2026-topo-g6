@@ -1,24 +1,14 @@
 export const getResourceDialog = () => {
-  const resourceDialog = {
+  return {
     show: false,
-    loading: false,
-    selectedResourceIds: [],
-    metaClass: "",
-    config: {
-      selectMode: "multi",
-      columns: [],
-      sort: { column: "updatedTime", order: "desc" },
-    },
-    page: [],
   };
-
-  return resourceDialog;
 };
 
 export const getCredentialDialog = () => {
   const credentialDialog = {
     visible: false,
     resourceId: null,
+    resource: null,
   };
 
   return credentialDialog;

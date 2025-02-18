@@ -156,7 +156,10 @@ export default {
       });
 
       if (success) {
+        const { checkedProtocol } = this;
+
         this.$message.success("设置凭据成功");
+        this.$emit("confirm", { selectedProtocol: credentials[checkedProtocol] });
         this.close();
       } else {
         const errorMessages = results.reduce((errorMessages, result) => {

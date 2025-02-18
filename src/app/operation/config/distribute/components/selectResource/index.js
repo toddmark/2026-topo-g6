@@ -2,8 +2,8 @@ import CredentialDialog from "@/app/components/credential/dialog/index.vue";
 import configDistributeService from "@/api/operation/configDistributeService";
 import RequestQueue from "@/utils/requestQueue";
 import { timeoutPromise } from "@/utils/index";
-import { getSelectResourceTableConfig } from "../../utils/config";
-import SelectResourceDialog from "../../../selectResourceDialog/index.vue";
+import { getSelectResourceTableConfig } from "../distributeScriptDialog/utils/config";
+import SelectResourceDialog from "../selectResourceDialog/index.vue";
 import {
   getResourceDialog,
   getCredentialDialog,
@@ -78,8 +78,15 @@ export default {
     openResourceDialog() {
       this.resourceDialog.show = true;
     },
-    confirmSelect({ selection }) {
+    async confirmSelect({ selection }) {
       this.data.resourceList = [...this.data.resourceList, ...selection];
+
+      // const { action } = await this.$commonHiteConfirm({
+      //   text: "要测试当前添加的数据吗?",
+      // });
+      // if (action === "cancel") return;
+
+      this.batchTest({ selection });
     },
     closeSelect() {
       this.resourceDialog = getResourceDialog();
@@ -90,9 +97,13 @@ export default {
     openCredentialDialog(row) {
       this.credentialDialog.visible = true;
       this.credentialDialog.resourceId = row.id;
+      this.credentialDialog.resource = row;
     },
     closeCredentialDialog() {
       this.credentialDialog = getCredentialDialog();
+    },
+    confirmCredential({ selectedProtocol }) {
+      this.batchTest({ selection: [this.credentialDialog.resource] });
     },
     async handleResourceMetaChange(val) {
       if (this.selectedMetaClass && this.selectedMetaClass != val) {
@@ -137,25 +148,32 @@ export default {
 
       this.deleteItem(selection.map((item) => item.id));
     },
-    async batchTest() {
-      if (this.testing) return;
-
+    async handleTest() {
       let selection = this.data.resourceSelection;
 
-      if (selection.length == 0) {
+      if (selection.length === 0) {
         if (this.data.resourceList.length > 0) {
           const { action } = await this.$commonHiteConfirm({
             text: "要测试全部数据吗?",
           });
           if (action === "cancel") return;
           selection = this.data.resourceList;
-        } else {
-          this.$message({
-            message: "当前没有数据，无法批量测试",
-            type: "warning",
-          });
-          return;
         }
+      }
+
+      this.batchTest({ selection });
+    },
+    async batchTest(args = {}) {
+      if (this.testing) return;
+
+      const { selection = [] } = args;
+
+      if (selection.length == 0) {
+        this.$message({
+          message: "请至少选择一条数据，再批量测试",
+          type: "warning",
+        });
+        return;
       }
 
       this.testing = true;
@@ -209,7 +227,7 @@ export default {
                 setTimeout(() => {
                   this.testing = false;
                   this.testingCfg.loading = false;
-                  this.$success("测试完成，请查看测试结果");
+                  this.$success("测试完成，请查看通道状态");
                 }, 1000);
               }
             });
@@ -223,7 +241,6 @@ export default {
       // 触发dom更新，渲染测试结果
       const resourceList = [...this.data.resourceList];
       this.data.resourceList = [];
-
       this.$nextTick(() => {
         if (this.$refs.table) {
           // 回显选中项

@@ -9,7 +9,7 @@
     <div class="btn-container">
       <hite-button @click="openResourceDialog">增加</hite-button>
       <hite-button @click="batchDel">删除</hite-button>
-      <hite-button :loading="testing" @click="batchTest">测试</hite-button>
+      <hite-button :loading="testing" @click="handleTest">测试</hite-button>
     </div>
     <div class="table-container">
       <hite-static-table
@@ -69,6 +69,7 @@
       :credentialsSwitch="['ssh', 'telnet']"
       checkbox-visible
       is-auto-check
+      @confirm="confirmCredential"
       @close="closeCredentialDialog"
     ></credential-dialog>
   </div>
