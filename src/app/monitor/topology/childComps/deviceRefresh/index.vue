@@ -1059,7 +1059,7 @@ export default {
             // this.test.message = "测试失败:" + res.message;
             // this.test.result = -1;
             this.data[type].status = -1;
-            this.$errorTip(res.message + "&gt;bold>123</bold>");
+            this.$errorTip(res.message);
           }
         })
         .catch((err) => {
