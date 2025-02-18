@@ -1,7 +1,7 @@
 import CredentialDialog from "@/app/components/credential/dialog/index.vue";
 import configDistributeService from "@/api/operation/configDistributeService";
 import RequestQueue from "@/utils/requestQueue";
-import { timeoutPromise } from "@/utils/index";
+import { timeoutPromise, getObject } from "@/utils/index";
 import { getSelectResourceTableConfig } from "../distributeScriptDialog/utils/config";
 import SelectResourceDialog from "../selectResourceDialog/index.vue";
 import {
@@ -103,7 +103,9 @@ export default {
       this.credentialDialog = getCredentialDialog();
     },
     confirmCredential({ selectedProtocol }) {
+      this.credentialDialog.resource.selectedCredential = selectedProtocol;
       this.batchTest({ selection: [this.credentialDialog.resource] });
+      this.closeCredentialDialog();
     },
     async handleResourceMetaChange(val) {
       if (this.selectedMetaClass && this.selectedMetaClass != val) {
@@ -235,6 +237,10 @@ export default {
 
         this.requestQueueIns.enqueue(requestPromiseFactory);
       });
+    },
+    getSelectedCredentialVal({ data }) {
+      const { credential, protocol } = getObject(data.row.selectedCredential);
+      return protocol && credential ? `${protocol}: ${credential}` : "";
     },
     refresh() {
       const selection = this.data.resourceSelection;

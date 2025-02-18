@@ -93,6 +93,12 @@ export const getSelectResourceTableConfig = (params = {}) => {
         type: "template",
       },
       {
+        name: "_selectedCredential",
+        label: "当前凭据",
+        type: "template",
+        width: 150,
+      },
+      {
         name: "channelSuccess",
         label: "通道状态",
         width: 80,

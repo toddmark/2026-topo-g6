@@ -31,6 +31,9 @@
             :value="data.row.workingState"
             :enum="data.column.parameters.enum"
           ></hite-enum>
+          <span v-if="data.column.name === '_selectedCredential'">
+            <hite-cell-tooltip :value="getSelectedCredentialVal({ data })" />
+          </span>
           <span v-if="data.column.name === '_hasBackupTask'">
             <span :class="getStatusColor(data.row._hasBackupTask)">{{
               data.row._hasBackupTask ? "有" : "无"
@@ -69,6 +72,7 @@
       :credentialsSwitch="['ssh', 'telnet']"
       checkbox-visible
       is-auto-check
+      :close-on-confirm="false"
       @confirm="confirmCredential"
       @close="closeCredentialDialog"
     ></credential-dialog>

@@ -1,6 +1,11 @@
 import formDataService from "@/api/form/formDataService.js";
 import resourceMeta from "@/app/components/meta/resource/index.vue";
-import { getResourceColumns, getSelectedResourceIdList } from "./utils/request";
+import RequestQueue from "@/utils/requestQueue";
+import {
+  getResourceColumns,
+  getSelectedResourceIdList,
+  querySelectedCredential,
+} from "./utils/request";
 import { getTableConfig } from "./utils/config";
 
 export default {
@@ -27,10 +32,14 @@ export default {
       config: getTableConfig(),
       page: [],
       metaClass: this.selectedMetaClass,
+      requestQueueIns: new RequestQueue({ concurrency: 6 }),
     };
   },
   created() {
     this.init();
+  },
+  beforeDestroy() {
+    this.requestQueueIns.resetQueue();
   },
   methods: {
     async init() {
@@ -109,6 +118,37 @@ export default {
         this.metaClass = firstLeafNode.name;
       }
     },
+    addCredentials(args = {}) {
+      return new Promise(async (resolve) => {
+        const { selection = [] } = args;
+
+        // 计数，响应的测试
+        let responsedCount = 0;
+
+        selection.forEach((item, index) => {
+          const requestPromiseFactory = async () => {
+            const { success, selectedCredential, message } =
+              await querySelectedCredential({ resourceId: item.id });
+
+            if (success) {
+              item.selectedCredential = selectedCredential;
+            } else {
+              console.log(message);
+            }
+
+            ++responsedCount;
+            const total = selection.length;
+
+            // 执行到最后一个
+            if (responsedCount === total) {
+              resolve();
+            }
+          };
+
+          this.requestQueueIns.enqueue(requestPromiseFactory);
+        });
+      });
+    },
     async confirmSelect() {
       let selection = this.$refs.resourceTableInDialog
         .getSelection()
@@ -138,6 +178,8 @@ export default {
 
         return item;
       });
+
+      await this.addCredentials({ selection });
 
       this.confirmBtnLoading = false;
 

@@ -1,6 +1,7 @@
 import formService from "@/api/form/formService.js";
+import credentialService from "@/api/monitor/credentialService.js";
 import configBackupRuleService from "@/api/operation/configBackupRuleService";
-import { getArray } from "@/utils/index";
+import { getObject, getArray } from "@/utils/index";
 
 export const getSelectedResourceIdList = () => {
   const result = {
@@ -45,6 +46,75 @@ export const getResourceColumns = async (params = {}) => {
 
     result.res = res;
     result.message = res.message;
+  } catch (err) {
+    result.message = err;
+  }
+
+  return result;
+};
+
+export const fetchCredentials = async ({ resourceId }) => {
+  const result = { success: false, res: null, credentials: null, message: "" };
+  try {
+    const res = await credentialService.getResourceCredential(resourceId);
+
+    if (res.status === 200 && res.data) {
+      result.success = true;
+      result.credentials = res.data;
+    }
+
+    result.res = res;
+    result.message = res.message;
+  } catch (err) {
+    console.error(err);
+    result.message = err;
+  }
+
+  return result;
+};
+
+export const getChannel = async (args = {}) => {
+  const { resourceId } = args;
+  const result = { success: false, res: null, name: "", message: "" };
+
+  try {
+    const res = await credentialService.getChannel({ resourceId });
+    const resData = getObject(res.data);
+    const name = Object.keys(resData).find((name) => Boolean(resData[name]));
+
+    if (res.status === 200 && name) {
+      result.success = true;
+      result.name = name;
+    }
+
+    result.res = res;
+    result.message = res.message;
+  } catch (err) {
+    result.message = err;
+  }
+
+  return result;
+};
+
+export const querySelectedCredential = async (params = {}) => {
+  const result = { success: false, selectedCredential: null, message: "" };
+  const { resourceId } = params;
+
+  try {
+    const credsResult = await fetchCredentials({ resourceId });
+
+    if (credsResult.success) {
+      const channelResult = await getChannel({ resourceId });
+
+      if (channelResult.success) {
+        result.success = true;
+        result.selectedCredential = credsResult.credentials[channelResult.name];
+      } else {
+        result.message = channelResult.message;
+      }
+    } else {
+      result.message = credsResult.message;
+    }
   } catch (err) {
     result.message = err;
   }
