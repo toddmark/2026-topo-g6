@@ -182,8 +182,10 @@ export default {
     confirmSetting() {
       this.$refs.settingForm.validate(valid => {
         if(valid) {
+          this.settingLoading = true
           faultAnalyzerService.saveFaultAnalyzerConfig(this.settingForm).then(res => {
             if (res.status === 200) {
+              this.settingLoading = false
               this.$message({
                 message: "保存成功",
                 type: 'success'
@@ -207,8 +209,10 @@ export default {
     testSetting() {
       this.$refs.settingForm.validate(valid => {
         if(valid) {
+          this.settingLoading = true
           faultAnalyzerService.testFaultAnalyzerConfig(this.settingForm).then(res => {
             if (res.status === 200) {
+              this.settingLoading = false
               this.$message({
                 message: "测试成功",
                 type: 'success'
