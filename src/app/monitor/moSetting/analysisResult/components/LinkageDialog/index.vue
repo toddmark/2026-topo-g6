@@ -14,7 +14,7 @@
           <left-table :list="list" @row-click="rowClick"  :column="leftColumn" v-if="visible"/>
         </div>
         <div class="middle"></div>
-        <div class="right-container">
+        <div class="right-container" v-loading="rightLoading">
           <right-table :list="subList"  :column="rightColumn" v-if="visible" />
         </div>
       </div>

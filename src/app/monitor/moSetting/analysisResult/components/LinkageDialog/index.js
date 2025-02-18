@@ -20,12 +20,14 @@ export default {
 	    leftColumn: [],
       rightColumn: [],
       title: '',
-      visible: false
+      visible: false,
+      rightLoading: false
     };
   },
   methods: {
     rowClick({ row }) {
       if(row.hasFlow && row.flowData == null) {
+        this.rightLoading = true
         analysisResultService.getFlowByUuid(this.formId, row.uuid).then(res => {
           if (res.status === 200) {
             const page = res.data.data
@@ -33,6 +35,8 @@ export default {
           } else {
             this.$errorTip(res.message)
           }
+        }).finally(() => {
+          this.rightLoading = false
         })
       } else {
         if(row.flowData == null || row.flowData.data == null) {

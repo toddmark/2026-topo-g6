@@ -107,7 +107,7 @@ export const registerG6NodeAndEdge = function () {
             text = nodeInfo.value + nodeInfo.unit
           }
           const hasChildren = nodeInfo.instances && nodeInfo.instances.length > 0
-          if(nodeInfo.type === 'SINGLE' || !hasChildren) {
+          if(nodeInfo.type === 'SINGLE' || (nodeInfo.type !== 'COUNT' && !hasChildren)) {
             group.addShape('text', {
               attrs: {
                 ...textConfig,
