@@ -27,7 +27,7 @@ export default {
       testingCfg: getTestingCfg(),
       tableConfig: getSelectResourceTableConfig({ vm: this }),
       resourceDialog: getResourceDialog(),
-      requestQueueIns: new RequestQueue({ concurrency: 1 }),
+      requestQueueIns: new RequestQueue({ concurrency: 6 }),
       testing: false,
       confirmBtnLoading: false,
       credentialDialog: getCredentialDialog(),
@@ -140,14 +140,22 @@ export default {
     async batchTest() {
       if (this.testing) return;
 
-      const selection = this.data.resourceSelection;
+      let selection = this.data.resourceSelection;
 
       if (selection.length == 0) {
-        this.$message({
-          message: "请至少选择一条数据，再批量测试",
-          type: "warning",
-        });
-        return;
+        if (this.data.resourceList.length > 0) {
+          const { action } = await this.$commonHiteConfirm({
+            text: "要测试全部数据吗?",
+          });
+          if (action === "cancel") return;
+          selection = this.data.resourceList;
+        } else {
+          this.$message({
+            message: "当前没有数据，无法批量测试",
+            type: "warning",
+          });
+          return;
+        }
       }
 
       this.testing = true;
@@ -194,7 +202,7 @@ export default {
               });
 
               // 执行到最后一个
-              if (index === total - 1) {
+              if (responsedCount === total) {
                 this.testingCfg.text = "测试完成";
                 this.testingCfg.textDot = "false";
                 // 计时器延迟一秒，为了显示100%
