@@ -1,21 +1,18 @@
 import CredentialDialog from "@/app/components/credential/dialog/index.vue";
-import resourceMeta from "@/app/components/meta/resource/index.vue";
 import configDistributeService from "@/api/operation/configDistributeService";
-import formDataService from "@/api/form/formDataService.js";
 import RequestQueue from "@/utils/requestQueue";
 import { timeoutPromise } from "@/utils/index";
-import { getSelectedResourceIdList } from "../../utils/request";
 import { getSelectResourceTableConfig } from "../../utils/config";
+import SelectResourceDialog from "../../../selectResourceDialog/index.vue";
 import {
   getResourceDialog,
   getCredentialDialog,
   getTestingCfg,
 } from "./utils/config";
-import { getColumnsInfo } from "../../utils/request";
 
 export default {
   name: "SelectResource",
-  components: { CredentialDialog, resourceMeta },
+  components: { CredentialDialog, SelectResourceDialog },
   props: {
     data: {
       type: Object,
@@ -43,6 +40,9 @@ export default {
       } else {
         return this.data.resourceList[0].metaClass;
       }
+    },
+    selectedResIds() {
+      return this.data.resourceList.map((item) => item.id);
     },
   },
   mounted() {
@@ -77,106 +77,12 @@ export default {
     },
     openResourceDialog() {
       this.resourceDialog.show = true;
-      this.resourceDialog.loading = true;
-
-      const meta = "Resource";
-      const formName = this.__getMetaForm(meta, "RESOURCE", "config");
-      const currentSelectedResourceIds = this.data.resourceList.map(
-        (item) => item.id
-      );
-      getColumnsInfo({
-        vm: this,
-        formName,
-        currentSelectedResourceIds,
-      })
-        .then(() => {
-          this.resourceDialog.config.columns =
-            this.resourceDialog.config.columns.map((column) => {
-              if (column.name === "metaClass") {
-                column.search = false;
-              }
-
-              return column;
-            });
-          this.$refs.resourceTableInDialog.reloadData();
-        })
-        .catch((err) => {
-          this.$error(err);
-        })
-        .finally(() => {
-          this.resourceDialog.loading = false;
-        });
     },
-    loadPage(config) {
-      let model = JSON.parse(JSON.stringify(config));
-      let meta = "network";
-      let formName = this.__getMetaForm(meta, "RESOURCE", "config");
-      if (formName == null || formName == "") {
-        return;
-      }
-      const currentSelectedResourceIds = this.data.resourceList.map(
-        (item) => item.id
-      );
-
-      model.filters = this.__andFilter(model.filters, {
-        column: "id",
-        comparison: "N_I",
-        params: currentSelectedResourceIds,
-      });
-
-      model.filters = this.__andFilter(model.filters, {
-        column: "metaClass",
-        comparison: "EQ",
-        params: this.resourceDialog.metaClass,
-      });
-
-      formDataService.page(formName, model, meta).then((res) => {
-        if (res.status == 200) {
-          this.resourceDialog.page = res.data.rows;
-          this.resourceDialog.config.total = res.data.total;
-        } else {
-          this.$error("读取失败", res.message);
-        }
-      });
-    },
-    async confirmSelect() {
-      let selection = this.$refs.resourceTableInDialog
-        .getSelection()
-        .map((item) => {
-          item.resourceLabel = item.label;
-          return item;
-        });
-
-      if (selection.length === 0) {
-        return this.$message.warning("请选择资源");
-      }
-
-      this.confirmBtnLoading = true;
-      const { selectedResourceIdList } = await getSelectedResourceIdList();
-      const backupResourceMap = selectedResourceIdList.reduce(
-        (idMap, resourceId) => {
-          idMap.set(resourceId, true);
-          return idMap;
-        },
-        new Map()
-      );
-
-      selection = selection.map((item) => {
-        if (backupResourceMap.has(item.id)) {
-          item._hasBackupTask = true;
-        }
-
-        return item;
-      });
-
-      this.confirmBtnLoading = false;
-
+    confirmSelect({ selection }) {
       this.data.resourceList = [...this.data.resourceList, ...selection];
-
-      this.closeSelect();
     },
     closeSelect() {
-      this.resourceDialog = getResourceDialog({ vm: this });
+      this.resourceDialog = getResourceDialog();
     },
     selectResourceChange(selection) {
       this.data.resourceSelection = selection;
