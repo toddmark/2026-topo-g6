@@ -95,7 +95,7 @@ export default {
       color: #39ADFF;
     }
     .tips-desc {
-      color: #262626;
+      color: var(--basic-font-color);
       margin-left: 4px;
       font-size: 14px;
       line-height: 32px;
