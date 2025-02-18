@@ -238,7 +238,7 @@ export default {
                       nodeInfo: {
                         nodeLevel: nodeModel.nodeInfo.nodeLevel + 1,
                         alarmLevel: nodeModel.nodeInfo.alarmLevel,
-                        columns: nodeModel.nodeInfo.flowData.columns,
+                        columns: nodeModel.nodeInfo.flowColumns,
                         data: nodeItem,
                         params: nodeModel.nodeInfo.params
                       },
@@ -341,9 +341,9 @@ export default {
                 unit: item.unit,
                 type: item.type,
                 instances: item.instances,
+                flowColumns: item.flowColumns,
                 item: item.item,
                 label: item.label,
-                flowData: item.flowData,
                 flow: item.flow,
                 params: params,
               },
@@ -364,6 +364,7 @@ export default {
                   alarmLevel: item.level,
                   value: item.value,
                   // instance: item.instance,
+                  flowColumns: params.flowColumns,
                   params: params,
                   hasFlow: item.hasFlow,
                   flowData: item.flowData,
@@ -373,7 +374,7 @@ export default {
               }
               res.push(nodeData)
               if(item.hasFlow && item.flowData != null && item.flowData.data.length > 0) {
-                nodeData.children = this.recursiveData(item.flowData.data, nodeLevel + 1, {...item, parentId: nodeData.id})
+                nodeData.children = this.recursiveData(item.flowData.data, nodeLevel + 1, {...item, parentId: nodeData.id, flowColumns: params.flowColumns})
               }
             }
           } else if(nodeLevel === 5) {
@@ -384,7 +385,7 @@ export default {
               nodeInfo: {
                 nodeLevel: nodeLevel,
                 alarmLevel: params.level,
-                columns: params.flowData.columns,
+                columns: params.flowColumns,
                 data: item,
                 params: params
               },

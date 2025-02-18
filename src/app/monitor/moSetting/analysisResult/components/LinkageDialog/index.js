@@ -71,8 +71,8 @@ export default {
         hasFlow: d.hasFlow,
         uuid: d.uuid
       }))
-      this.rightColumn = data[0].flowData.columns
-      this.subList = Array.isArray(data[0].flowData.data) ? data[0].flowData.data : []
+      this.rightColumn = nodeInfo.flowColumns
+      this.subList = Array.isArray(data[0].flowData && data[0].flowData.data) ? data[0].flowData.data : []
       this.visible = true;
     },
   },
