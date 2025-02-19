@@ -158,7 +158,7 @@ export const registerG6NodeAndEdge = function () {
               cursor: 'pointer',
             },
             // must be assigned in G6 3.3 and later versions. it can be any string you want, but should be unique in a custom item type
-            name: 'left-data-shape',
+            name: 'text-data-4-shape',
           });
 
         } else if(nodeInfo.nodeLevel === 5) {
@@ -262,6 +262,43 @@ export const registerG6NodeAndEdge = function () {
               collapseText.attr({
                 text: '+',
               });
+            }
+          }
+        } else if (name === 'data-loading' && value) {
+          const group = item.getContainer();
+          const rectShape = group.find((e) => e.get('name') === 'main-rect-shape');
+          const textShapes = group.findAll((e) => (e.get('name') === 'text-data-4-shape' || e.get('name') === 'name-shape'));
+          const rectBBox = rectShape.getBBox();
+          if(rectShape) {
+            rectShape.attr({
+                fill: 'rgb(252,252,252)',
+                fillOpacity: 0.7,
+                radius: 4,
+                cursor: 'wait'
+            })
+            const textConfig = {
+              textAlign: 'center',
+              textBaseline: 'middle',
+            };
+            group.addShape('text', {
+              attrs: {
+                ...textConfig,
+                x: rectBBox.width / 2,
+                y: rectBBox.height / 2,
+                text: '读取中...',
+                fontSize: 14,
+                opacity: 0.85,
+                fill: '#262626',
+              },
+              // must be assigned in G6 3.3 and later versions. it can be any string you want, but should be unique in a custom item type
+              name: 'data-loading-text-shape',
+            });
+            if(textShapes && textShapes.length > 0) {
+              textShapes.forEach(textShape => {
+                textShape.attr({
+                  opacity: 0.7
+                })
+              })
             }
           }
         }

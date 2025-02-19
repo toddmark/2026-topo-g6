@@ -67,8 +67,8 @@ export default {
     init() {
       this.page = getArray(this.list);
 
-      const firstIndex = 0;
-      this.rowClick({ row: this.page[firstIndex], index: firstIndex });
+      // const firstIndex = 0;
+      // this.rowClick({ row: this.page[firstIndex], index: firstIndex });
     },
     getLevelColor(value) {
       return this.levelSettings[value]?.color;

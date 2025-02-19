@@ -99,9 +99,6 @@ export default {
     getDefaultResource() {
       return this.__getDefaultResourceLabel(this.form);
     },
-    handleTabClick() {
-
-    },
     getExecStatusColor(status) {
       if (status == "WAITING") {
         return { color: "#30B0C7" }
@@ -123,7 +120,6 @@ export default {
           padding: [20, 50],
           defaultLevel: 3,
           defaultZoom: 0.8,
-          modes: { default: ['zoom-canvas', 'drag-canvas'] },
         },
       };
       
@@ -149,6 +145,7 @@ export default {
         },
         linkCenter: false,
         animate: true,
+        enabledStack: true,
         defaultNode: {
           type: 'flow-rect',
         },
@@ -225,39 +222,46 @@ export default {
           const nodeModel = item.getModel();
           nodeModel.children = nodeModel.children || [];
           if(nodeModel.nodeInfo && nodeModel.nodeInfo.hasFlow && nodeModel.nodeInfo.flowData == null && nodeModel.nodeInfo.uuid != null) {
-            analysisResultService.getFlowByUuid(this.form.id, nodeModel.nodeInfo.uuid).then(res => {
-              if (res.status === 200) {
-                nodeModel.nodeInfo.flowData = res.data
-                if(nodeModel.nodeInfo.flowData && nodeModel.nodeInfo.flowData.data.length > 0) {
-                  for(let i = 0; i < nodeModel.nodeInfo.flowData.data.length; i++) {
-                    const nodeItem = nodeModel.nodeInfo.flowData.data[i]
-                    const childModel = {
-                      id: id + '#' + i,
-                      name: nodeItem.ip,
-                      collapsed: false,
-                      nodeInfo: {
-                        nodeLevel: nodeModel.nodeInfo.nodeLevel + 1,
-                        alarmLevel: nodeModel.nodeInfo.alarmLevel,
-                        columns: nodeModel.nodeInfo.flowColumns,
-                        data: nodeItem,
-                        params: nodeModel.nodeInfo.params
-                      },
-                      children: []
+            const hasFlag = item.hasState('data-loading')
+            if(!hasFlag) {
+              graph.setItemState(item, 'data-loading', true);
+  
+              analysisResultService.getFlowByUuid(this.form.id, nodeModel.nodeInfo.uuid).then(res => {
+                if (res.status === 200) {
+                  nodeModel.nodeInfo.flowData = res.data
+                  if(nodeModel.nodeInfo.flowData && nodeModel.nodeInfo.flowData.data.length > 0) {
+                    for(let i = 0; i < nodeModel.nodeInfo.flowData.data.length; i++) {
+                      const nodeItem = nodeModel.nodeInfo.flowData.data[i]
+                      const childModel = {
+                        id: id + '#' + i,
+                        name: nodeItem.ip,
+                        collapsed: false,
+                        nodeInfo: {
+                          nodeLevel: nodeModel.nodeInfo.nodeLevel + 1,
+                          alarmLevel: nodeModel.nodeInfo.alarmLevel,
+                          columns: nodeModel.nodeInfo.flowColumns,
+                          data: nodeItem,
+                          params: nodeModel.nodeInfo.params
+                        },
+                        children: []
+                      }
+                      nodeModel.children.push(childModel)
                     }
-                    nodeModel.children.push(childModel)
+                    nodeModel.collapsed = !nodeModel.collapsed;
+                    graph.setItemState(item, 'collapse', nodeModel.collapsed);
+                    graph.layout();
+                  } else {
+                    nodeModel.collapsed = !nodeModel.collapsed;
+                    graph.setItemState(item, 'collapse', nodeModel.collapsed);
+                    graph.layout();
                   }
-                  nodeModel.collapsed = !nodeModel.collapsed;
-                  graph.setItemState(item, 'collapse', nodeModel.collapsed);
-                  graph.layout();
                 } else {
-                  nodeModel.collapsed = !nodeModel.collapsed;
-                  graph.setItemState(item, 'collapse', nodeModel.collapsed);
-                  graph.layout();
+                  this.$errorTip(res.message)
                 }
-              } else {
-                this.$errorTip(res.message)
-              }
-            })
+              }).finally(() => {
+                graph.setItemState(item, 'data-loading', false);
+              })
+            }
           } else {
             nodeModel.collapsed = !nodeModel.collapsed;
             graph.setItemState(item, 'collapse', nodeModel.collapsed);

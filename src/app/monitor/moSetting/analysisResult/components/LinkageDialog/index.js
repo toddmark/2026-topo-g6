@@ -76,8 +76,23 @@ export default {
         uuid: d.uuid
       }))
       this.rightColumn = nodeInfo.flowColumns
-      this.subList = Array.isArray(data[0].flowData && data[0].flowData.data) ? data[0].flowData.data : []
-      this.visible = true;
+      if(data[0].flowData == null) {
+        this.rightLoading = true
+        this.visible = true;
+        analysisResultService.getFlowByUuid(this.formId, data[0].uuid).then(res => {
+          if (res.status === 200) {
+            const page = res.data.data
+            this.subList = Array.isArray(page) ? page : [];
+          } else {
+            this.$errorTip(res.message)
+          }
+        }).finally(() => {
+          this.rightLoading = false
+        })
+      } else {
+        this.subList = Array.isArray(data[0].flowData && data[0].flowData.data) ? data[0].flowData.data : []
+        this.visible = true;
+      }
     },
   },
 };
