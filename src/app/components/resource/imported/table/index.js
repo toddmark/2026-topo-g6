@@ -1,5 +1,6 @@
 import MonacoEditorDialog from "@/app/components/monaco/monacoEditorDialog/index.vue";
 import ResourceDetailDialog from "@/app/components/resource/detailDialog/index.vue";
+import { addResource } from "@/views/frame/components/NewDevice/components/NewDeviceTable/utils/request";
 import { getByName } from "../utils/request";
 import {
   getMessageTableConfig,
@@ -88,7 +89,7 @@ export default {
       this.resourceDetailDialogCfg.loading = false;
 
       if (!success || !data) {
-        return this.$errorTip(success?'资源已不存在':message);
+        return this.$errorTip(success ? "资源已不存在" : message);
       }
 
       this.resourceDetailDialogCfg.visible = true;
@@ -100,6 +101,47 @@ export default {
     },
     showReason(row) {
       return this.$showResults({ title: "失败原因", msgs: [row.reason] });
+    },
+    async execAddQueue(params = {}) {
+      const { selection = [] } = params;
+
+      this.$emit("setLoading", { value: true });
+
+      const ids = selection.map(({ id }) => id);
+      const { success, message } = await addResource(ids);
+
+      if (success) {
+        this.$emit("setLoading", { value: false });
+        this.reloadData();
+        this.$success("入库操作成功，请在入库日志中查看结果");
+      } else {
+        this.$errorTip(message);
+      }
+
+      this.$emit("setLoading", { value: false });
+    },
+    // 链路入库
+    async addResource(args = {}) {
+      const { action } = await this.$commonHiteConfirm({
+        text: "是否需要将资源入库?",
+      });
+
+      if (action !== "confirm") return;
+
+      const { selection = [] } = args;
+      this.execAddQueue({ selection });
+    },
+    async add(args = {}) {
+      const { selection = [] } = args;
+
+      if (selection.length === 0) {
+        return this.$warn("请选择资源");
+      }
+
+      this.addResource({ selection });
+    },
+    singleAdd(row) {
+      this.add({ selection: [row] });
     },
   },
 };

@@ -43,6 +43,7 @@
                 key="newDeviceTable"
                 ref="messagesTable"
                 :value="messages"
+                @refresh="refreshImportedDeviceTable"
                 @setLoading="setLoading"
               />
             </div>

@@ -54,6 +54,9 @@ export default {
       this.messageLoading = true;
       this.selectedLog = { ...line };
     },
+    refreshImportedDeviceTable() {
+      this.queryMessages();
+    },
     async queryMessages() {
       const { recordId } = this;
       const { orderId } = this.selectedLog;

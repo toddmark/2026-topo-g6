@@ -32,9 +32,6 @@ export default {
     },
   },
   methods: {
-    reloadData() {
-      this.$refs.mainTable.reloadData();
-    },
     setPageNum({ pageNum }) {
       this.tableConfig.pageNum = pageNum;
     },
@@ -122,7 +119,8 @@ export default {
 
       if (success) {
         this.$emit("setLoading", { value: false });
-        this.$success("入库操作成功，请到入库日志中查看结果");
+        this.$emit("refresh")
+        this.$success("入库操作成功，请在入库日志中查看结果");
       } else {
         this.$errorTip(message);
       }
