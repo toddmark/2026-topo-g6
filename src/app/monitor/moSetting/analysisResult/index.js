@@ -16,13 +16,13 @@ export default {
         cellStyleFun: ({row, column}) => {
           if(column.property == 'state') {
             if (row.state == "WAITING") {
-              return { color: "#30B0C7" }
+              return { color: "#67C8FF" }
             } else if (row.state == "RUNNING") {
-              return { color: "#F2AE00" }
+              return { color: "#FFF84F" }
             } else if (row.state == "SUCCESS") {
-              return { color: "#52BC47" }
+              return { color: "#59E443" }
             } else if (row.state == "FAILED") {
-              return { color: "#F84040" }
+              return { color: "#E46043" }
             }
           }
         },
@@ -63,13 +63,13 @@ export default {
     },
     getExecStatusColor(status) {
       if (status == "WAITING") {
-        return "#30B0C7"
+        return "#67C8FF"
       } else if (status == "RUNNING") {
-        return "#F2AE00"
+        return "#FFF84F"
       } else if (status == "SUCCESS") {
-        return "#52BC47"
+        return "#59E443"
       } else if (status == "FAILED") {
-        return "#F84040"
+        return "#E46043"
       }
     },
     batchDelAnalysisResult() {

@@ -104,13 +104,13 @@ export default {
     },
     getExecStatusColor(status) {
       if (status == "WAITING") {
-        return { color: "#30B0C7" }
+        return { color: "#67C8FF" }
       } else if (status == "RUNNING") {
-        return { color: "#F2AE00" }
+        return { color: "#FFF84F" }
       } else if (status == "SUCCESS") {
-        return { color: "#52BC47" }
+        return { color: "#59E443" }
       } else if (status == "FAILED") {
-        return { color: "#F84040" }
+        return { color: "#E46043" }
       }
     },
     initG6() {
