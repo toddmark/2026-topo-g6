@@ -212,7 +212,6 @@ export default {
           this.settingLoading = true
           faultAnalyzerService.testFaultAnalyzerConfig(this.settingForm).then(res => {
             if (res.status === 200) {
-              this.settingLoading = false
               this.$message({
                 message: "测试成功",
                 type: 'success'
@@ -220,6 +219,8 @@ export default {
             } else {
               this.$errorTip(res.message)
             }
+          }).finally(() => {
+            this.settingLoading = false
           })
         } else {
           this.$message({
