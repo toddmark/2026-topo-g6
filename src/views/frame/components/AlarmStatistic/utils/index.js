@@ -17,7 +17,7 @@ const openTrapNotify = ({ vm, data }) => {
 
     scope.notifyIns = vm.$hiteNotify({
       customClass: "hite-notification__alarm-tip",
-      title: "当前告警",
+      title: data.alarmStatus === "RECOVER" ? "恢复告警" : "产生告警",
       message: h(
         "hite-form",
         { props: { labelPosition: "right", labelWidth: "70px" } },
@@ -59,7 +59,7 @@ const openSyslogNotify = ({ vm, data }) => {
 
     scope.notifyIns = vm.$hiteNotify({
       customClass: "hite-notification__alarm-tip",
-      title: "当前告警",
+      title: data.alarmStatus === "RECOVER" ? "恢复告警" : "产生告警",
       message: h(
         "hite-form",
         { props: { labelPosition: "right", labelWidth: "70px" } },
@@ -101,7 +101,7 @@ const openCommonNotify = ({ vm, data }) => {
 
     scope.notifyIns = vm.$hiteNotify({
       customClass: "hite-notification__alarm-tip",
-      title: "当前告警",
+      title: data.alarmStatus === "RECOVER" ? "恢复告警" : "产生告警",
       message: h(
         "hite-form",
         { props: { labelPosition: "right", labelWidth: "70px" } },

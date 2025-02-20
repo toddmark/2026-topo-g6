@@ -1,7 +1,7 @@
 <template>
   <div style="display: contents;" v-if="showLeft">
     <menu-item :icon="item.icon" :item="item" :level="level" :activeName="activeName" v-if="item.type !== 'group' && (item.children == null || item.children.length == 0)"/>
-    <el-submenu :index="item.name" v-else-if="item.type === 'group' && item.children && item.children.length > 0 && item.children.filter(child => (!child.permission || $store.getters.permissions.includes(child.permission))).length > 0">
+    <el-submenu :index="item.name" v-else-if="item.children && item.children.length > 0 && item.children.filter(child => (!child.permission || $store.getters.permissions.includes(child.permission))).length > 0">
       <div slot="title">
         <hite-img :code="item.icon" class="menu-text text-svg"
           style="transform: translateX(-200px);"

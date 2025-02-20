@@ -85,6 +85,7 @@
               popper-class="common-tooltip ip-address-tooltip"
               :key="item.ip"
               :disabled="item.disabled"
+              :enterable="false"
               placement="bottom-start"
               visibleArrow
             >
