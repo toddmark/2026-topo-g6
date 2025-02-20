@@ -54,7 +54,7 @@
         </hite-collapse-item>
 
         <hite-collapse-item title="转发记录" name="2">
-          <main class="content" style="height: 500px;">
+          <main class="content" style="height: 423px">
             <hite-main-table
               ref="table"
               v-model="tableConfig"
@@ -67,10 +67,14 @@
                   :class="getExecStatusColor(data.row.status)"
                   :value="data.row.status"
                   :options="[
-                    { label: '停用', value: 0 },
-                    { label: '启用', value: 1 },
+                    { label: '失败', value: 0 },
+                    { label: '成功', value: 1 },
                   ]"
                 ></hite-enum>
+                <span
+                  v-if="data.column.name == 'status' && data.row.status === 0"
+                  >{{ data.row.failCause }}</span
+                >
               </template>
             </hite-main-table>
           </main>
@@ -101,23 +105,27 @@ export default {
         columns: [
           {
             name: "time",
-            label: "名称",
-            width: 120,
-          },
-          {
-            name: "topic",
-            label: "topic",
-            width: 150,
+            label: "时间",
+            type: Date,
+            width: 220,
             widthFixed: true,
           },
-          { name: "fromUrl", label: "接收地址", width: 200, widthFixed: true },
-          { name: "toUrl", label: "目的地址", width: 200, widthFixed: true },
+          {
+            name: "topics",
+            label: "topic",
+            width: 150,
+          },
+          { name: "fromUrl", label: "接收地址", width: 200 },
+          { name: "toUrl", label: "目的地址", width: 200 },
           {
             name: "status",
             label: "状态",
             type: "template",
+            options: [
+              { label: "成功", value: 1 },
+              { label: "失败", value: 0 },
+            ],
             width: 80,
-            widthFixed: true,
           },
         ],
       },
@@ -129,7 +137,6 @@ export default {
   },
 
   methods: {
-
     getExecStatusColor(status) {
       if (status == "0") {
         return "red-column";
