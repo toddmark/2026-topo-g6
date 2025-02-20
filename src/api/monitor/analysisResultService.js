@@ -22,9 +22,16 @@ const getAnalysisResult = (id) => {
     method: 'get',
   })
 }
+const getFlowByUuid = (reportId, instanceUuid) => {
+  return monitorRequest({
+    url: 'api/v1/monitor/fa_report/' + reportId + '/flow/'+instanceUuid,
+    method: 'get',
+  })
+}
 
 export default {
   queryAnalysisResultPage,
   deleteAnalysisResult,
   getAnalysisResult,
+  getFlowByUuid
 }

@@ -105,17 +105,9 @@ export const registerG6NodeAndEdge = function () {
             text = nodeInfo.value
           } else if(nodeInfo.type === 'SINGLE') {
             text = nodeInfo.value + nodeInfo.unit
-          } else if(nodeInfo.isDataFlow) {
-            text = nodeInfo.value
           }
-          let hasChildren = true
-          if(nodeInfo.isDataFlow) {
-            hasChildren = nodeInfo.flowData && Object.keys(nodeInfo.flowData).length > 0
-          } else {
-            hasChildren = nodeInfo.instances && nodeInfo.instances.length > 0
-          }
-          nodeInfo.isDataFlow? (nodeInfo.flowData || {}): (nodeInfo.instances || [])
-          if(nodeInfo.type === 'SINGLE' || nodeInfo.type === 'COUNT' || !hasChildren) {
+          const hasChildren = nodeInfo.instances && nodeInfo.instances.length > 0
+          if(nodeInfo.type === 'SINGLE' || (nodeInfo.type !== 'COUNT' && !hasChildren)) {
             group.addShape('text', {
               attrs: {
                 ...textConfig,
@@ -146,7 +138,7 @@ export const registerG6NodeAndEdge = function () {
               },
               // must be assigned in G6 3.3 and later versions. it can be any string you want, but should be unique in a custom item type
               name: 'data-list-shape',
-              tableData: nodeInfo.isDataFlow? (nodeInfo.flowData || {}): (nodeInfo.instances || []),
+              tableData: nodeInfo.instances || [],
               nodeInfo: nodeInfo
             });
 
@@ -166,7 +158,7 @@ export const registerG6NodeAndEdge = function () {
               cursor: 'pointer',
             },
             // must be assigned in G6 3.3 and later versions. it can be any string you want, but should be unique in a custom item type
-            name: 'left-data-shape',
+            name: 'text-data-4-shape',
           });
 
         } else if(nodeInfo.nodeLevel === 5) {
@@ -221,7 +213,7 @@ export const registerG6NodeAndEdge = function () {
         }
 
         // collapse rect
-        if (cfg.children && cfg.children.length) {
+        if ((cfg.children && cfg.children.length) || (nodeInfo.nodeLevel === 4 && nodeInfo.hasFlow && nodeInfo.flowData == null)) {
           group.addShape('rect', {
             attrs: {
               x: rectConfig.width - 8,
@@ -270,6 +262,64 @@ export const registerG6NodeAndEdge = function () {
               collapseText.attr({
                 text: '+',
               });
+            }
+          }
+        } else if (name === 'data-loading') {
+          const group = item.getContainer();
+          const rectShape = group.find((e) => e.get('name') === 'main-rect-shape');
+          const textShapes = group.findAll((e) => (e.get('name') === 'text-data-4-shape' || e.get('name') === 'name-shape'));
+          if(value) {
+            const rectBBox = rectShape.getBBox();
+            if(rectShape) {
+              rectShape.attr({
+                  // fill: 'rgb(252,252,252)',
+                  opacity: 0.7,
+                  // radius: 4,
+                  cursor: 'wait'
+              })
+              const textConfig = {
+                textAlign: 'center',
+                textBaseline: 'middle',
+              };
+              group.addShape('text', {
+                attrs: {
+                  ...textConfig,
+                  x: rectBBox.width / 2,
+                  y: rectBBox.height / 2,
+                  text: '读取中...',
+                  fontSize: 14,
+                  opacity: 0.85,
+                  fill: '#000',
+                },
+                // must be assigned in G6 3.3 and later versions. it can be any string you want, but should be unique in a custom item type
+                name: 'data-loading-text-shape',
+              });
+              if(textShapes && textShapes.length > 0) {
+                textShapes.forEach(textShape => {
+                  textShape.attr({
+                    opacity: 0.7
+                  })
+                })
+              }
+            }
+
+          } else {
+            const loadingTextShape = group.find((e) => e.get('name') === 'data-loading-text-shape');
+            if(rectShape) {
+              rectShape.attr({
+                opacity: 1,
+                cursor: 'default'
+              })
+            }
+            if(loadingTextShape) {
+              group.removeChild(loadingTextShape);
+            }
+            if(textShapes && textShapes.length > 0) {
+              textShapes.forEach(textShape => {
+                textShape.attr({
+                  opacity: 1
+                })
+              })
             }
           }
         }
