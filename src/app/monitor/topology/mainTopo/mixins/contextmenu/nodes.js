@@ -258,6 +258,8 @@ function showContextMenu(menuList, model, mainTopo, event) {
 
     const allSelectedNodes = mainTopo.graph.findAllByState("node", "selected");
     const allSelectedEdges = mainTopo.graph.findAllByState("edge", "selected");
+
+    // 删除资源
     result.push(deleteEventHandle(allSelectedNodes, allSelectedEdges, mainTopo, event))
 
   }

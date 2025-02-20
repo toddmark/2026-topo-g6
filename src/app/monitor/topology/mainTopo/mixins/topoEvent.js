@@ -743,7 +743,9 @@ export default {
 
         } else {
           // 运行态
-          this.openResourcePerformanceDialog(model.resourceClass, model.resourceId, 'performance')
+          if (model.resourceId && model.resourceClass) {
+            this.openResourcePerformanceDialog(model.resourceClass, model.resourceId, 'performance')
+          }
         }
 
       });

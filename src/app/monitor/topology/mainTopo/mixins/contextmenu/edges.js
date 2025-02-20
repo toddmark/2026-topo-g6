@@ -1,7 +1,9 @@
 import { EDGE_RIGHT_MENU } from "../../utils/config";
+import { deleteEventHandle } from "./nodesEvent";
 
 
-const getNodes = (mainTopo, item) => {
+const getEdgeClickItems = (mainTopo, item) => {
+  const edgeItem = item;
   const model = item.getModel();
   let { config } = model;
 
@@ -46,6 +48,9 @@ const getNodes = (mainTopo, item) => {
               case 3:
                 // toDetail.call(mainTopo, model.resourceId, model.resourceClass, 3)
                 mainTopo.openResourcePerformanceDialog(model.resourceClass, model.resourceId, 'resource')
+                break;
+              case 4:
+                deleteEventHandle([], [], mainTopo, {item: edgeItem}).onClick();
                 break;
               default:
                 mainTopo.$message.info('click ' + item.label);
@@ -108,4 +113,4 @@ const getNodes = (mainTopo, item) => {
 //   }
 // }
 
-export default getNodes;
+export default getEdgeClickItems;

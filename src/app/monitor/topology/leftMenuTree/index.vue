@@ -614,7 +614,7 @@ export default {
         const successCall = () => {
           this.$message({
             type: "success",
-            message: "删除成功!",
+            message: "删除成功",
           });
           if (data.id === this.currentNode.id) {
             const result = this.searchTree(this.treeData);
@@ -644,7 +644,6 @@ export default {
               subnetId = subnetData.data.rows[0].id;
               deleteBySubnetId(subnetId).then((res) => {
                 if (res.status === 200) {
-                  this.$success("删除成功");
                   // successCall();
                   setTimeout(() => {
                     this.getCategoryTree(successCall);

@@ -344,9 +344,9 @@ export default {
             this.graph.fitView(20);
             setTimeout(() => {
               this.graph.positionsAnimate();
-            }, 0)
-
+            }, 200)
           } else {
+            this.graph.destroyLayout();
             const subgraphLayout = new G6.Layout[layoutConfig[topoToolVue.layoutType].type](layoutConfig[topoToolVue.layoutType]);
             const lockedCombos = renderData.combos.filter(item => item.config.isLock).map(item => item.id);
 
@@ -370,6 +370,7 @@ export default {
 
           // 动画执行完差不多1s左右，就这样吧，累了
           setTimeout(() => {
+            this.graph.changeData();
             this.updateCurrentHull()
           }, 1000)
 
@@ -578,27 +579,31 @@ export default {
             labels.push(ip);
             // 2025.1.23 要求 mac 跟 ip一致，无论是否显示，均支持搜索
             labels.push(mac);
+            // abc: 2025.2.18 要求 label, resourceLabel 跟 mac, ip 一致，无论是否显示，均支持搜索
+            labels.push(resourceLabel);
+            labels.push(customLabel);
 
-            for (let i = 0; i < config.nodeLabelType.length; i++) {
-              const whichLabel = config.nodeLabelType[i];
-              switch (whichLabel) {
-                case nodeLabelOptions[0].value:
-                  labels.push(customLabel);
-                  break;
-                case nodeLabelOptions[1].value:
-                  // resourceName
-                  labels.push(resourceLabel);
-                  break;
-                // case nodeLabelOptions[2].value:
-                //   // ip
-                //   labels.push(ip || "");
-                //   break;
-                case nodeLabelOptions[3].value:
-                  // mac
-                  labels.push(mac);
-                  break;
-              }
-            }
+            // 由上 abc 可知，下面的代码就没有用了暂时注释
+            // for (let i = 0; i < config.nodeLabelType.length; i++) {
+            //   const whichLabel = config.nodeLabelType[i];
+            //   switch (whichLabel) {
+            //     case nodeLabelOptions[0].value:
+            //       labels.push(customLabel);
+            //       break;
+            //     case nodeLabelOptions[1].value:
+            //       // resourceName
+            //       labels.push(resourceLabel);
+            //       break;
+            //     case nodeLabelOptions[2].value:
+            //       // ip
+            //       labels.push(ip || "");
+            //       break;
+            //     case nodeLabelOptions[3].value:
+            //       // mac
+            //       labels.push(mac);
+            //       break;
+            //   }
+            // }
 
             if (labels.some(item => item.includes(topoToolVue.searchLabel))) {
               result = true;

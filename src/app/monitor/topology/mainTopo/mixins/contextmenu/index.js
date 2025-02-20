@@ -1,5 +1,5 @@
 import getNodes from "./nodes";
-import getEdges from "./edges";
+import getEdgeClickItems from "./edges";
 import getCanvasMenu from "./canvas";
 import { createTopoGraph } from "./nodesEvent";
 
@@ -33,7 +33,6 @@ export default {
             items.push({
               label: "删除图元",
               onClick: () => {
-                console.log('this', this);
                 this.graph.setItemState(event.item, 'selected', true);
                 this.delete({
                   callback: () => {
@@ -68,7 +67,7 @@ export default {
             return;
           }
           // 链路右键
-          const edges = getEdges(this, event.item);
+          const edges = getEdgeClickItems(this, event.item);
           items = items.concat(edges)
         }
         if (items.length === 0 || items.every(item => item.label === '')) {

@@ -2065,7 +2065,8 @@ export default {
       margin-top: 3px;
       margin-left: 2px;
       margin-right: 2px;
-      width: 26px;
+      min-width: 26px;
+      max-width: 26px;
       height: 26px;
       transition: all 0.2s;
       text-align: center;
@@ -2101,6 +2102,7 @@ export default {
     }
 
     &-divider {
+      min-width: 1px;
       height: 32px;
       background-color: var(--leftside-body-border-color);
     }

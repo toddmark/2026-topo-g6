@@ -7,7 +7,7 @@ const nodesToServer = (g6NodesData) => {
   g6NodesData.forEach((item) => {
     const notTrueNodeIds = ["floatImgNode"];
     const { x, y, width, height, img, label, type, id } = item.getModel();
-    if(type === 'topo-node-terminal') {
+    if (type === 'topo-node-terminal') {
       return
     }
 
@@ -141,14 +141,14 @@ const edgesToServer = (g6EdgesData, clearId = true) => {
   const result = [];
   g6EdgesData.forEach(item => {
     const { id, source, target, type, style, config } = item.getModel();
-    if(type === 'topo-edge-terminal') {
+    if (type === 'topo-edge-terminal') {
       return
     }
-    
+
     if (!source || !target) {
       return;
     }
-    
+
     let tempLine = {
       ...item.getModel(),
     }
@@ -1167,6 +1167,10 @@ const formatUptime = (timeStamp) => {
   return str;
 }
 
+const getDefaultColor = () => {
+  return window.localStorage.getItem('theme') === 'dark' ? "#ffffff" : "#000000";
+}
+
 export {
   nodesToServer,
   nodesToG6,
@@ -1187,4 +1191,5 @@ export {
   formatBytes,
   renderHull,
   formatUptime,
+  getDefaultColor,
 }

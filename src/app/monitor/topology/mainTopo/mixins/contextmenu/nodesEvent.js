@@ -136,6 +136,8 @@ const deleteEventHandle = (allSelectedNodes, allSelectedEdges, mainTopo, event) 
             mainTopo.$error("删除失败", res);
           }
         })
+      }).catch(res => {
+
       })
 
     },

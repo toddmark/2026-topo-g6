@@ -55,6 +55,11 @@
                         :disabled="ifDetailMode()"
                         v-model="form.status"
                       ></el-switch>
+
+                      <span v-if="!form.status" class="red-column">停用</span>
+                      <span v-else-if="form.status" class="green-column"
+                        >启用</span
+                      >
                     </hite-form-item>
                   </hite-col>
 

@@ -305,6 +305,7 @@ import {
   isWholeNetTopo,
   renderHull,
   executeAnimation,
+  getDefaultColor,
 } from "../g6Assets/utils";
 
 // mixins
@@ -345,8 +346,8 @@ const originConfigInit = {
     floatImg: { img: "" },
     bgStyle: "",
   },
-  labelColor: "#000000",
-  lineTextColor: "#000000",
+  labelColor: getDefaultColor(),
+  lineTextColor: getDefaultColor(),
   eagleEye: true,
   topoAlarm: false,
   name: "",
@@ -933,10 +934,10 @@ export default {
       topologySaveData.deleteElementIds = this.deleteElementIds.map((item) =>
         parseInt(item)
       );
-      console.log("this.deleteLineIds", new Set(this.deleteLineIds));
-      topologySaveData.deleteLineIds = new Set(
+
+      topologySaveData.deleteLineIds = Array.from(new Set(
         this.deleteLineIds.map((item) => parseInt(item))
-      ).toJSON();
+      ));
 
       this.isSaving = true;
       topologySave(topologySaveData).then((res) => {
