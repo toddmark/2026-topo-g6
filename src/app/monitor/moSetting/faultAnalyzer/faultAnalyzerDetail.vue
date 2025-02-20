@@ -3,7 +3,7 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button @click="goback">返回</hite-button>
-        <hite-button @click="faultAnalyzerAdd">新增</hite-button>
+        <hite-button @click="faultAnalyzerAdd" permission="monitor:faPkg:add">新增</hite-button>
       </div>
       <section class="main-content">
         <hite-form

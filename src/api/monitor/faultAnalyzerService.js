@@ -48,6 +48,29 @@ const getFaultAnalyzer = (id) => {
   })
 }
 
+const getFaultAnalyzerConfig = () => {
+  return monitorRequest({
+    url: '/api/v1/monitor/fa_pkg/config',
+    method: 'get',
+  })
+}
+
+const saveFaultAnalyzerConfig = (params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/fa_pkg/config',
+    method: 'post',
+    data: params
+  })
+}
+
+const testFaultAnalyzerConfig = (params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/fa_pkg/config/test',
+    method: 'post',
+    data: params
+  })
+}
+
 export default {
   queryFaultAnalyzerPage,
   queryFaultAnalyzerPageByResourceClass,
@@ -55,4 +78,7 @@ export default {
   saveFaultAnalyzer,
   editFaultAnalyzer,
   getFaultAnalyzer,
+  getFaultAnalyzerConfig,
+  saveFaultAnalyzerConfig,
+  testFaultAnalyzerConfig,
 }

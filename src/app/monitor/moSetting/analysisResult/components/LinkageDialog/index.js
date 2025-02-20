@@ -1,5 +1,6 @@
 import LeftTable from "../LeftTable/index.vue";
 import RightTable from "../RightTable/index.vue";
+import analysisResultService from '@/api/monitor/analysisResultService.js';
 
 export default {
   name: "LinkageDialog",
@@ -8,6 +9,9 @@ export default {
     RightTable,
   },
   props: {
+    formId: {
+      type: Number
+    }
   },
   data() {
     return {
@@ -16,12 +20,31 @@ export default {
 	    leftColumn: [],
       rightColumn: [],
       title: '',
-      visible: false
+      visible: false,
+      rightLoading: false
     };
   },
   methods: {
     rowClick({ row }) {
-      this.subList = Array.isArray(row.flowData.data) ? row.flowData.data : [];
+      if(row.hasFlow && row.flowData == null) {
+        this.rightLoading = true
+        analysisResultService.getFlowByUuid(this.formId, row.uuid).then(res => {
+          if (res.status === 200) {
+            const page = res.data.data
+            this.subList = Array.isArray(page) ? page : [];
+          } else {
+            this.$errorTip(res.message)
+          }
+        }).finally(() => {
+          this.rightLoading = false
+        })
+      } else {
+        if(row.flowData == null || row.flowData.data == null) {
+          this.subList = []
+        } else {
+          this.subList = Array.isArray(row.flowData.data) ? row.flowData.data : [];
+        }
+      }
     },
     close() {
       this.visible = false
@@ -48,11 +71,28 @@ export default {
         [nodeInfo.item]: d.index,
         value: d.value,
         unit: nodeInfo.unit,
-        flowData: d.flowData
+        flowData: d.flowData,
+        hasFlow: d.hasFlow,
+        uuid: d.uuid
       }))
-      this.rightColumn = data[0].flowData.columns
-      this.subList = Array.isArray(data[0].flowData.data) ? data[0].flowData.data : []
-      this.visible = true;
+      this.rightColumn = nodeInfo.flowColumns
+      if(data[0].flowData == null) {
+        this.rightLoading = true
+        this.visible = true;
+        analysisResultService.getFlowByUuid(this.formId, data[0].uuid).then(res => {
+          if (res.status === 200) {
+            const page = res.data.data
+            this.subList = Array.isArray(page) ? page : [];
+          } else {
+            this.$errorTip(res.message)
+          }
+        }).finally(() => {
+          this.rightLoading = false
+        })
+      } else {
+        this.subList = Array.isArray(data[0].flowData && data[0].flowData.data) ? data[0].flowData.data : []
+        this.visible = true;
+      }
     },
   },
 };

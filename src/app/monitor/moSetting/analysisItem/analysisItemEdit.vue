@@ -3,7 +3,7 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button @click="goback">返回</hite-button>
-        <hite-button @click="save" :disabled="!unsave">保存</hite-button>
+        <hite-button @click="save" :disabled="!unsave" permission="monitor:faAnalyzer:edit">保存</hite-button>
       </div>
       <section class="main-content">
         <hite-form
@@ -25,10 +25,11 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="类型" prop="type">
-                      <hite-radio-group v-model="form.type" disabled>
-                        <el-radio label="INDICATOR">指标</el-radio>
-                        <el-radio label="DATA_FLOW">数据流</el-radio>
-                      </hite-radio-group>
+                      <hite-select
+                        v-model="form.type"
+                        enum="fa_analyzer_type"
+                        :disabled="true"
+                      ></hite-select>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
