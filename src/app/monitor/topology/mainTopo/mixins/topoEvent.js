@@ -4,6 +4,7 @@ import { lightCable, topoNodeData } from "../../constant";
 import { edgesToServer, formatBytes, getPosIndex, isFloatImgById, isVirtualNode, renderHull } from "../../g6Assets/utils";
 import { debounce, throttle } from "lodash";
 import { getTopology } from "@/api/topology";
+import alarmService from "@/api/monitor/alarmService";
 
 export default {
   beforeDestroy() {
@@ -20,13 +21,41 @@ export default {
       dom.style.opacity = 0;
     },
 
-    amendTooltipPos() {
+    amendTooltipPos(model) {
       const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
       const height = parseInt(tooltipDom.getBoundingClientRect().height);
       const top = parseInt(tooltipDom.style.top);
 
       if (height + top > 770) {
         tooltipDom.style.top = 770 - height + 'px';
+      }
+
+      if (model?.resourceId) {
+        alarmService.getAlarmByResourceId(model.resourceId).then(res => {
+          if (res.data.length > 0) {
+            const li = document.createElement('li');
+            li.className = 'tip-item';
+            let valueStr = "";
+            const order = Object.keys(this.__getTopoAlarmLevel()).map(item => parseInt(item));
+            console.log('order', order);
+            order.forEach(item => {
+              const span = document.createElement('span');
+              span.className = 'alarm-item';
+              const findItem = res.data.filter(resItem => resItem.level === item)[0] || { level: item, count: 0 };
+              const color = this.__getAlarmLevelColorValue(findItem.level.toString());
+              if (findItem.count) {
+                span.innerHTML = `<i style="background: ${color}"> </i>${findItem.count || 0}`;
+                valueStr += span.outerHTML;
+              }
+            })
+            li.innerHTML = `<span class="label">当前告警：</span><span class="value">${valueStr}</span>`;
+            const alarmHTML = `
+              <li class="tip-item" >
+              </li>
+                `;
+            tooltipDom.children[0]?.appendChild(li);
+          }
+        })
       }
     },
 
@@ -114,7 +143,7 @@ export default {
           const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
           tooltipDom.style.opacity = 1;
 
-          outerSelf.amendTooltipPos();
+          outerSelf.amendTooltipPos(model);
 
           service.getData(resourceId, params).then((res) => {
             const liItems = tooltipDom.children[0]?.children;

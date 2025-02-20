@@ -2064,6 +2064,18 @@ export default {
         .red-value {
           color: #ec3f3f;
         }
+        .alarm-item {
+          i {
+            display: inline-block;
+            margin-left: 4px;
+            margin-right: 4px;
+            position: relative;
+            top: 3px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+          }
+        }
       }
       .tooltip-loading {
         position: absolute;
