@@ -151,9 +151,27 @@ async function contextEvent(mainTopo, type, model) {
       onvifNewConfig.props.autoFetchCredential = true;
       onvifNewConfig.props.defaultResourceId = model.resourceId;
       onvifNewConfig.visible = true;
-
       mainTopo.onvifConfig = onvifNewConfig;
       break;
+
+    case "jdbc":
+      const jdbcNewConfig = name2Config("jdbc");
+      jdbcNewConfig.params.ipAddress = model.config.resourceInfo.ip;
+      jdbcNewConfig.props.autoFetchCredential = true;
+      jdbcNewConfig.props.defaultResourceId = model.resourceId;
+      jdbcNewConfig.visible = true;
+      mainTopo.jdbcConfig = jdbcNewConfig;
+      break;
+
+    case "sql_execute":
+      const sqlNewConfig = name2Config("sql_execute");
+      sqlNewConfig.params.ipAddress = model.config.resourceInfo.ip;
+      sqlNewConfig.props.autoFetchCredential = true;
+      sqlNewConfig.props.defaultResourceId = model.resourceId;
+      sqlNewConfig.visible = true;
+      mainTopo.sqlConfig = sqlNewConfig;
+      break;
+
 
     case "downLinkNode":
       const { resourceId: id } = model;
@@ -173,7 +191,9 @@ async function contextEvent(mainTopo, type, model) {
     case "deviceLink":
       mainTopo.$refs.linkRefresh.showDialog([model.resourceId]);
       break;
+
     default:
+      console.log('type', type);
       // mainTopo.$message.info('click ' + type);
       break;
   }
@@ -221,7 +241,7 @@ function showContextMenu(menuList, model, mainTopo, event) {
     }
 
     const toolChildren = [];
-    const toolsType = ['ping', 'snmp_conn', 'ssh', 'snmp', 'web', 'telnet', 'onvif'];
+    const toolsType = menuList.filter(item => item.toolType === 'tool').map(item => item.name);
 
     menuList.forEach(item => {
       if (item.checked) {
@@ -371,6 +391,7 @@ const getNodes = (mainTopo, event) => {
                   label: item.columnLabel,
                   name: item.columnValue,
                   checked: item.selected,
+                  toolType: item.type,
                   onClick: () => {
                     if (config.hasDeleted) {
                       mainTopo.$message.error("资源已删除");

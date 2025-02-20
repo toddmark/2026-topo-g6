@@ -151,6 +151,7 @@
       :topoRef="this"
       @searchNode="searchNode"
     />
+
     <!-- ↓ 右键菜单组件 ↓ -->
     <PingVue v-if="pingConfig && pingConfig.visible" :config="pingConfig" />
     <SnmpConnVue
@@ -161,6 +162,10 @@
     <SnmpVue v-if="snmpConfig && snmpConfig.visible" :config="snmpConfig" />
     <TelnetVue v-show="telnetConfig" :config="telnetConfig" />
     <OnvifVue v-if="onvifConfig && onvifConfig.visible" :config="onvifConfig" />
+    <JdbcVue v-if="jdbcConfig && jdbcConfig.visible" :config="jdbcConfig" />
+    <SqlVue v-if="sqlConfig && sqlConfig.visible" :config="sqlConfig" />
+    <!--end: ↓ 右键菜单组件 ↓ -->
+
     <DownLinkDialog
       v-if="downLinkConfig.visible"
       :id="downLinkConfig.id"
@@ -281,6 +286,8 @@ import SshVue from "@/app/components/protocols/ssh/index.vue";
 import SnmpVue from "@/app/components/protocols/snmp/index.vue";
 import TelnetVue from "@/app/components/protocols/telnet/index.vue";
 import OnvifVue from "@/app/components/protocols/onvif/index.vue";
+import JdbcVue from "@/app/components/protocols/jdbc/index.vue";
+import SqlVue from "@/app/components/protocols/sql/index.vue";
 
 // 工具
 import ResizeObserverUtil from "@/utils/resizeObserverUtil.js";
@@ -326,10 +333,12 @@ import resourceService from "@/api/cmdb/resourceService";
 
 import { linkLabelOptions, nodeLabelOptions } from "../constant";
 import {
+  getJdbcConfig,
   getOnvifConfig,
   getPingConfig,
   getSnmpConfig,
   getSnmpConnConfig,
+  getSqlConfig,
   getSSHConfig,
   getTelnetConfig,
 } from "@/app/components/protocols/utils/config";
@@ -415,6 +424,8 @@ export default {
     SnmpVue,
     TelnetVue,
     OnvifVue,
+    JdbcVue,
+    SqlVue,
     CleanDeletedVue,
     DownLinkDialog,
     DeviceControlVue,
@@ -468,6 +479,8 @@ export default {
       snmpConfig: getSnmpConfig(),
       telnetConfig: getTelnetConfig(),
       onvifConfig: getOnvifConfig(),
+      jdbcConfig: getJdbcConfig(),
+      sqlConfig: getSqlConfig(),
       downLinkConfig: {
         visible: false,
         id: null,
@@ -488,6 +501,7 @@ export default {
   },
 
   mounted() {
+    this.detectDiscoverySituation();
     this.observerUtil.addResizeListener({
       dom: this.$refs.topoContainer,
       handler: () => this.changeSize(),
@@ -935,9 +949,9 @@ export default {
         parseInt(item)
       );
 
-      topologySaveData.deleteLineIds = Array.from(new Set(
-        this.deleteLineIds.map((item) => parseInt(item))
-      ));
+      topologySaveData.deleteLineIds = Array.from(
+        new Set(this.deleteLineIds.map((item) => parseInt(item)))
+      );
 
       this.isSaving = true;
       topologySave(topologySaveData).then((res) => {
@@ -1166,7 +1180,6 @@ export default {
       if (id) {
         this.getTopologyData(id, () => {}).then(() => {
           this.$nextTick(() => {
-            this.reactLoginDiscovery();
             this.$refs["topoTool"].searchLabel = searchLabel;
             this.$refs["topoTool"].locationData = locationData;
             if (searchLabel != null && searchLabel !== "") {
@@ -1885,12 +1898,6 @@ export default {
       this.$refs.currAlarmDialog.openDialog(resourceId);
     },
 
-    reactLoginDiscovery() {
-      if (this.$route.params.openDiscovery) {
-        this.$refs.RightMenuDiscoverEntry.visible = true;
-      }
-    },
-
     updatePosition(options) {
       getTopology(this.currentTopoId).then(({ data }) => {
         const positionMap = {};
@@ -1908,6 +1915,24 @@ export default {
         }
       });
     },
+
+    async detectDiscoverySituation() {
+      const resourceRes = await resourceService.tree();
+
+      if (resourceRes.status === 200) {
+        if (resourceRes.data[0].count === 0) {
+          window.localStorage.setItem("noResource", true);
+          this.$hiteConfirm("检测到没有资源，是否开始自动发现？", "提示", {
+            confirmButtonText: "确定",
+            cancelButtonText: "取消",
+            type: "warning",
+          }).then(() => {
+            this.$refs.RightMenuDiscoverEntry.visible = true;
+          });
+        }
+      }
+      // 判断资源结果
+    },
   },
 
   watch: {
@@ -1923,7 +1948,10 @@ export default {
             parent.style.display = "none";
           }
         }
-        // this.$refs.topoAlarm
+      }
+
+      if (to.path === "/monitor/topology") {
+        this.detectDiscoverySituation();
       }
     },
   },

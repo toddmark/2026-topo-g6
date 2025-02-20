@@ -241,7 +241,6 @@ const { trim } = utils;
 import { getDefaultErrorMsg } from "./utils/config";
 import { getToken } from "@/utils/auth";
 import recordService from "@/api/discovery/recordService";
-import resourceService from "@/api/cmdb/resourceService";
 
 export default {
   name: "Login",
@@ -441,7 +440,6 @@ export default {
                 document.body.classList.add(nowSkin);
               });
 
-              this.detectDiscoverySituation();
             })
             .catch((errObj) => {
               console.log("handleLogin err:", errObj.msg);
@@ -477,27 +475,6 @@ export default {
           return false;
         }
       });
-    },
-    async detectDiscoverySituation() {
-
-      const resourceRes = await resourceService.tree();
-
-      if (resourceRes.status === 200) {
-        if (recordRes.data.total === 0 && resourceRes.data[0].count === 0) {
-          window.localStorage.setItem('noResource', true);
-          this.$hiteConfirm("检测到没有资源，是否开始自动发现？", "提示", {
-            confirmButtonText: "确定",
-            cancelButtonText: "取消",
-            type: "warning",
-          }).then(() => {
-            this.$toPage({
-              name: "topology",
-              params: { openDiscovery: true },
-            });
-          });
-        }
-      }
-      // 判断资源结果
     },
     getOtherQuery(query) {
       return Object.keys(query).reduce((acc, cur) => {

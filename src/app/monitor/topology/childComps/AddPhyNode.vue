@@ -239,7 +239,6 @@ export default {
 
         // render link
         this.createLink().then((res) => {
-          console.log("🚀 ~ this.createLink ~ res:", res)
           this.graph.focusItem(graphNodes.at(-1).id, true, {
             easing: "easeCubic",
             duration: 400,
@@ -271,23 +270,30 @@ export default {
     createLink() {
       return new Promise((resolve, reject) => {
         const allNodes = this.graph.getNodes();
-        const resourceIds = allNodes
-          ?.filter((item) => item.getModel().resourceId)
-          .map((item) => item.getModel().resourceId);
-
+        const allResourceIds = [];
+        const newResourceIds = [];
+        allNodes.forEach((item) => {
+          const model = item.getModel();
+          if (model.resourceId) {
+            allResourceIds.push(model.resourceId);
+            if (model.id.includes("temp")) {
+              newResourceIds.push(model.resourceId);
+            }
+          }
+        });
         const allEdgesResourceIds = this.graph
           .getEdges()
           ?.filter((item) => item.getModel().resourceId)
           .map((item) => item.getModel().resourceId);
 
         //* 根据资源 id 查找资源上的链路
-        resourceService.listResourceLinks(resourceIds).then((res) => {
+        resourceService.listResourceLinks(newResourceIds).then((res) => {
           const allLinks = res.data.rows;
           let createEdge = [];
           allLinks.forEach((item) => {
             if (
-              resourceIds.includes(item.toId) &&
-              resourceIds.includes(item.fromId)
+              allResourceIds.includes(item.toId) &&
+              allResourceIds.includes(item.fromId)
             ) {
               // 资源都存在于拓扑图中，就可以划线
 
@@ -364,7 +370,6 @@ export default {
 
               this.graph.addItem("edge", newModel);
               this.graph.emit("aftercreateedge");
-
             });
           });
         });

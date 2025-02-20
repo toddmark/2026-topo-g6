@@ -583,7 +583,7 @@ export default {
             labels.push(resourceLabel);
             labels.push(customLabel);
 
-            // 由上 abc 可知，下面的代码就没有用了暂时注释
+            // 由上 abc 可知，下面的代码就没有用,了暂时注释
             // for (let i = 0; i < config.nodeLabelType.length; i++) {
             //   const whichLabel = config.nodeLabelType[i];
             //   switch (whichLabel) {
