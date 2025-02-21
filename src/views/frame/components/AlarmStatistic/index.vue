@@ -105,7 +105,7 @@ export default {
       );
       if (historyPageVue.length > 0) {
         historyPageVue = historyPageVue[0];
-        this.$route.query.alarmLevelRingConfig = val;
+        this.$route.params.alarmLevelRingConfig = val;
         historyPageVue.instances.default.initQueryCondition().then(() => {
           historyPageVue.instances.default.$refs.table.reloadData();
         })
@@ -171,11 +171,13 @@ export default {
     toMonitorAlarmPage() {
       this.$toPage({
         name: "alarmHistoryPage",
+        params: {
+          alarmLevelRingConfig: this.alarmLevelRingConfig,
+        },
         query: {
           source: "alarmStatistic",
           resourceId: -1,
           detectorId: -1,
-          alarmLevelRingConfig: this.alarmLevelRingConfig,
         },
       });
     },
