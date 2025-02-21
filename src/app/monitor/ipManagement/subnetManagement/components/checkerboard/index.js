@@ -1,5 +1,6 @@
 import PositionTooltip from "@/app/components/positionTooltip/index.vue";
 import MonitorStatusDialog from "@/app/components/ip/monitor/statusDialog/index.vue";
+import { SOURCE_IP } from "@/app/components/ip/monitor/statusTable/utils/config";
 import { getMonitorStatusDialogCfg } from "@/app/components/ip/monitor/statusDialog/utils/config";
 import ScanTip from "../scanTip/index.vue";
 import IpAllocateDialog from "../ipAllocateDialog/index.vue";
@@ -35,6 +36,7 @@ export default {
   },
   data() {
     return {
+      SOURCE_IP,
       ipList: [],
       counts: {
         online: { used: 0, unused: 0 },

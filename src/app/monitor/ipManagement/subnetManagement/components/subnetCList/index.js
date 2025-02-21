@@ -3,6 +3,7 @@ import UploadExcel from "@/components/element-admin/UploadExcel/index.vue";
 import TopoBox from "@/app/components/topoBox/index.vue";
 import { executeAnimation } from "@/app/components/topoBox/utils/index";
 import MonitorStatusDialog from "@/app/components/ip/monitor/statusDialog/index.vue";
+import { SOURCE_IP } from "@/app/components/ip/monitor/statusTable/utils/config";
 import { getMonitorStatusDialogCfg } from "@/app/components/ip/monitor/statusDialog/utils/config";
 import ScanTip from "../scanTip/index.vue";
 import IpAllocateDialog from "../ipAllocateDialog/index.vue";
@@ -47,6 +48,7 @@ export default {
   },
   data() {
     return {
+      SOURCE_IP,
       tableConfig: getTableConfig({ vm: this }),
       page: [],
       exportResourceLoading: false,

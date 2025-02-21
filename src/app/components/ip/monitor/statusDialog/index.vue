@@ -11,6 +11,7 @@
       <monitor-status-table
         ref="statusTable"
         :ip="ip"
+        :defaultSource="defaultSource"
         @loading-change="loadingChange"
       />
     </div>

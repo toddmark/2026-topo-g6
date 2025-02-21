@@ -12,6 +12,10 @@ export default {
       type: Boolean,
       default: false,
     },
+    defaultSource: {
+      type: String,
+      default: "",
+    },
   },
   data() {
     return {
@@ -59,8 +63,10 @@ export default {
       this.$emit("loading-change", value);
     },
     async queryRecentStatus() {
+      const { ip, defaultSource } = this;
       const { success, message, data } = await queryRecentStatus({
-        ip: this.ip,
+        ip,
+        defaultSource,
       });
 
       if (success) {
@@ -79,6 +85,32 @@ export default {
       } else {
         this.$errorTip(`查询失败：${message}`);
       }
+    },
+    getStatusColor(state) {
+      let cls = "";
+
+      if (state === 1) {
+        cls = "green-column";
+      } else if (state === 0) {
+        cls = "red-column";
+      } else if (state === -1) {
+        cls = "unknown-column";
+      }
+
+      return cls;
+    },
+    getStatusText(state) {
+      let text = "";
+
+      if (state === 1) {
+        text = "连接";
+      } else if (state === 0) {
+        text = "断开";
+      } else if (state === -1) {
+        text = "未知";
+      }
+
+      return text;
     },
   },
 };

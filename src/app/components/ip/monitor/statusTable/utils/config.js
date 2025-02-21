@@ -5,11 +5,7 @@ export const getTableConfig = () => {
       {
         name: "state",
         label: "状态",
-        type: "enum",
-        options: [
-          { value: 1, label: "连接" },
-          { value: 0, label: "断开" },
-        ],
+        type: "template",
         width: 100,
         sortable: false,
       },
@@ -54,3 +50,6 @@ export const getProperties = () => [
     key: "sources",
   },
 ];
+
+export const SOURCE_IP = "IP";
+export const SOURCE_RESOURCE = "RESOURCE";
