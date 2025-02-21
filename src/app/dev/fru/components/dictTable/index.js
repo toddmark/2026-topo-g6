@@ -82,6 +82,7 @@ export default {
       }
       this.tableData.splice(index, 1);
       this.tableData.splice(0, 0, row);
+      this.updateOuterValue();
     },
     moveUp(row, index) {
       if (index == 0) {
@@ -89,6 +90,7 @@ export default {
       }
       this.tableData.splice(index, 1);
       this.tableData.splice(index - 1, 0, row);
+      this.updateOuterValue();
     },
     moveDown(row, index) {
       if (index == this.tableData.length - 1) {
@@ -96,6 +98,7 @@ export default {
       }
       this.tableData.splice(index, 1);
       this.tableData.splice(index + 1, 0, row);
+      this.updateOuterValue();
     },
     toBottom(row, index) {
       if (index == this.tableData.length - 1) {
@@ -103,6 +106,7 @@ export default {
       }
       this.tableData.splice(index, 1);
       this.tableData.splice(this.tableData.length, 0, row);
+      this.updateOuterValue();
     },
     onIptChange() {
       this.updateOuterValue();

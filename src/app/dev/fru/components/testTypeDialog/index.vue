@@ -44,6 +44,7 @@
                 v-model="formData.input"
                 class="type-input"
                 placeholder="请输入"
+                :maxlength="999999"
               >
               </hite-input>
             </hite-form-item>

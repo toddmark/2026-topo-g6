@@ -58,7 +58,7 @@ export default {
       if (success) {
         this.$success("测试完成，请查看测试结果");
       } else {
-        this.$error("测试失败");
+        this.$error(message);
       }
 
       this.result = result;

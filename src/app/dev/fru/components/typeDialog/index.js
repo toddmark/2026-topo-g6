@@ -34,11 +34,23 @@ export default {
       testTypeDialogCfg: getTestTypeDialogCfg(),
       loading: false,
       saving: false,
+      imgCategory: "",
     };
   },
   computed: {
     noImageIconClass() {
       return this.$$theme === "dark" ? "close-white" : "close";
+    },
+  },
+  watch: {
+    "formData.fruType": {
+      handler() {
+        this.imgCategory = this.__translateByEnum(
+          "fru_category_enum",
+          this.formData.fruType
+        );
+      },
+      immediate: true,
     },
   },
   methods: {
@@ -105,6 +117,9 @@ export default {
     },
     closeTestDialog() {
       this.testTypeDialogCfg = getTestTypeDialogCfg();
+    },
+    onFruTypeChange() {
+      this.formData.fruFileCode = "";
     },
   },
 };
