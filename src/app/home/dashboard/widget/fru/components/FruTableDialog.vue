@@ -1,6 +1,6 @@
 <template>
   <div>
-    <hite-dialog title="FRU" :visible.sync="tableVisible" width="1200px" @close="closeTableDialog">
+    <hite-dialog title="FRU" :visible.sync="tableVisible" width="1000px" @close="closeTableDialog">
       <div class="dialog-wrapper">
         <concerned-indicators :params="params" :settingData="settingData" v-if="tableVisible"/>
       </div>

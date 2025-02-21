@@ -251,7 +251,6 @@ export default {
         display: flex;
         justify-content: flex-start;
         align-items: flex-start;
-        background: #F2F2F2;
         .fru-icon {
           width: 64px;
           height: 64px;
