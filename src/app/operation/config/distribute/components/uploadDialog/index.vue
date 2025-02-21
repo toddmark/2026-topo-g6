@@ -7,7 +7,7 @@
     top="9vh"
     @close="close"
   >
-    <div class="dialog-wrapper">
+    <div class="dialog-wrapper" v-loading="loading">
       <hite-form
         :model="form"
         :rules="rules"
@@ -20,7 +20,7 @@
           <a
             class="upload-file"
             style="color: #46a0fc; line-height: 32px"
-            @click="uploadFile"
+            @click="onClickUpload"
             >点击上传</a
           >
           <form ref="fileform" style="display: none">
@@ -51,7 +51,13 @@
         </hite-form-item>
       </hite-form>
     </div>
-    <div slot="footer" class="dialog-footer">
+    <div
+      slot="footer"
+      class="dialog-footer"
+      v-loading="loading"
+      element-loading-text=" "
+      element-loading-spinner=" "
+    >
       <hite-button type="default" @click="close">取消</hite-button>
       <hite-button @click="confirm">确定</hite-button>
     </div>
