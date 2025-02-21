@@ -190,12 +190,7 @@ export default {
             const outDiv = document.createElement('div');
             //outDiv.style.padding = '0px 0px 20px 0px';
             const nodeName = e.item.getModel().name;
-            let formatedNodeName = '';
-            for (let i = 0; i < nodeName.length; i++) {
-              formatedNodeName = `${formatedNodeName}${nodeName[i]}`;
-              if (i !== 0 && i % 20 === 0) formatedNodeName = `${formatedNodeName}<br/>`;
-            }
-            outDiv.innerHTML = `${formatedNodeName}`;
+            outDiv.innerHTML = `${nodeName}`;
             return outDiv;
           },
           shouldBegin: (e) => {
