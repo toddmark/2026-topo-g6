@@ -271,14 +271,14 @@ export default {
       }
     },
     toTop(item, index) {
-      if (index == 0) {
+      if (index == this.form.items.findIndex(im => im.enable)) {
         return
       }
       this.form.items.splice(index, 1)
       this.form.items.splice(0, 0, item)
     },
     moveUp(item, index) {
-      if (index == 0) {
+      if (index == this.form.items.findIndex(im => im.enable)) {
         return
       }
       let idx = index - 1
@@ -297,7 +297,7 @@ export default {
       }
     },
     moveDown(item, index) {
-      if (index == this.form.items.length - 1) {
+      if (index == this.form.items.findLastIndex(im => im.enable)) {
         return
       }
       let idx = index + 1
@@ -316,7 +316,7 @@ export default {
       }
     },
     toBottom(item, index) {
-      if (index == this.form.items.length - 1) {
+      if (index == this.form.items.findLastIndex(im => im.enable)) {
         return
       }
       this.form.items.splice(index, 1)
