@@ -246,58 +246,6 @@ export default {
         })
       }
     },
-    toTop(item, index) {
-      if (index == 0) {
-        return
-      }
-      this.form.items.splice(index, 1)
-      this.form.items.splice(0, 0, item)
-    },
-    moveUp(item, index) {
-      if (index == 0) {
-        return
-      }
-      let idx = index - 1
-      while(idx >= 0) {
-        if(this.form.items[idx].enable) {
-          break
-        }
-        idx--
-      }
-      if(idx < 0) {
-        this.form.items.splice(index, 1)
-        this.form.items.splice(0, 0, item)
-      } else {
-        this.form.items.splice(index, 1)
-        this.form.items.splice(idx, 0, item)
-      }
-    },
-    moveDown(item, index) {
-      if (index == this.form.items.length - 1) {
-        return
-      }
-      let idx = index + 1
-      while(idx <=  this.form.items.length - 1) {
-        if(this.form.items[idx].enable) {
-          break
-        }
-        idx++
-      }
-      if(idx > this.form.items.length - 1) {
-        this.form.items.splice(index, 1)
-        this.form.items.splice(this.form.items.length - 1, 0, item)
-      } else {
-        this.form.items.splice(index, 1)
-        this.form.items.splice(idx, 0, item)
-      }
-    },
-    toBottom(item, index) {
-      if (index == this.form.items.length - 1) {
-        return
-      }
-      this.form.items.splice(index, 1)
-      this.form.items.splice(this.form.items.length, 0, item)
-    },
     findLevelOption(level) {
       return this.levelOptions.find(l => l.value === level)
     },
