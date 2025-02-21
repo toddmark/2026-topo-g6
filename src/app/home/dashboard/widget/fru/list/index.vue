@@ -197,7 +197,9 @@ export default {
         display: flex;
         justify-content: center;
         align-items: center;
-        background: #FAFAFA;
+        background: var(--filter-panel-el-tree-node-bg);
+        margin-top: -10px;
+        margin-bottom: -10px;
         .collapse-icon {
           transform-origin: center;
           transition: transform 0.2s ease-in-out;
