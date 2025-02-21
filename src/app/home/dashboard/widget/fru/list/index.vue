@@ -179,7 +179,6 @@ export default {
   margin-left: -4px;
   margin-right: -4px;
   background: var(--dashboard-chart-bg);
-  position: relative;
   .fru-list {
     width: 100%;
     min-width: 440px;
@@ -317,6 +316,7 @@ export default {
     font-size: 14px;
     text-align: center;
     color: var(--basic-font-color);
+    background: var(--basic-bg-color);
     line-height: 30px;
     border-radius: 4px 4px 4px 4px;
     border: 1px solid var(--basic-border-color);
