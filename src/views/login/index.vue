@@ -573,6 +573,7 @@ export default {
     position: absolute;
     top: 30px;
     left: 40px;
+    right: 0;
     height: 40px;
     display: flex;
     justify-content: flex-start;
@@ -585,6 +586,9 @@ export default {
       font-weight: 500;
       color: #262626;
       line-height: 40px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
   }
   .copy-right {
@@ -598,6 +602,9 @@ export default {
       font-weight: 400;
       color: #262626;
       line-height: 22px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
   }
   .login-block {
