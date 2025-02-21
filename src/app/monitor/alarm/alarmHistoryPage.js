@@ -238,6 +238,7 @@ export default {
           return time.getTime() > Date.now();
         },
       },
+      alarmLevelRingConfig: null,
     };
   },
   computed: {
@@ -537,33 +538,33 @@ export default {
     },
     confirmFullExport() {
       this.$refs.fullExportForm.validate(valid => {
-        if(valid) {
+        if (valid) {
           this.fullExportLoading = true
           const model = {
             filters: [
-                {
-                  column: "alarmType",
-                  comparison: "IN",
-                  condition: "AND",
-                  params: this.fullExportForm.alarmTypes,
-                  type: "STRING"
-                }
-              ],
-              pageNum: 1,
-              pageSize: 100000,
-              sort: {
-                column: "alarmTime",
-                order: "desc",
-                type: "DATETIME"
+              {
+                column: "alarmType",
+                comparison: "IN",
+                condition: "AND",
+                params: this.fullExportForm.alarmTypes,
+                type: "STRING"
               }
+            ],
+            pageNum: 1,
+            pageSize: 100000,
+            sort: {
+              column: "alarmTime",
+              order: "desc",
+              type: "DATETIME"
             }
+          }
           let beginTime = null
           let endTime = null
-          if(this.fullExportForm.dateTimeRange && this.fullExportForm.dateTimeRange.length > 0) {
+          if (this.fullExportForm.dateTimeRange && this.fullExportForm.dateTimeRange.length > 0) {
             beginTime = new Date(this.fullExportForm.dateTimeRange[0]).getTime()
             endTime = new Date(this.fullExportForm.dateTimeRange[1]).getTime()
           }
-          if(beginTime && endTime) {
+          if (beginTime && endTime) {
             const params = this.__formatTime(beginTime, 'yyyy-MM-DD HH:mm:ss') + ',' + this.__formatTime(endTime, 'yyyy-MM-DD HH:mm:ss')
             model.filters.push({
               column: "alarmTime",
@@ -707,9 +708,26 @@ export default {
           this.targetTypes = ['perf'];
           this.onlyAlarmOrHistory = 'ALARM'
         } else if (this.source == 'alarmStatistic') { // 从导航栏右上角的告警按钮跳过来
-          this.alarmTimeLineConfig.filters.push(this.__newFilter({ column: 'alarmStatus', comparison: 'EQ', params: 'ALARM', condition: 'AND' }))
-          if (this.$route.query.alarmLevelRingConfig) {
-            this.alarmTimeLineConfig.filters.push(this.__newFilter({ column: 'alarmLevel', comparison: 'GE', params: this.$route.query.alarmLevelRingConfig, condition: 'AND' }))
+          this.alarmTimeLineConfig.filters.push(
+            this.__newFilter({
+              column: 'alarmStatus',
+              comparison: 'EQ',
+              params: 'ALARM',
+              condition: 'AND'
+            })
+          )
+
+          const alarmLevelRingConfig = this.$route.params.alarmLevelRingConfig || window.sessionStorage.getItem('alarmLevelRingConfig');
+          if (alarmLevelRingConfig) {
+            window.sessionStorage.setItem('alarmLevelRingConfig', alarmLevelRingConfig);
+            this.alarmTimeLineConfig.filters.push(
+              this.__newFilter({
+                column: 'alarmLevel',
+                comparison: 'GE',
+                params: alarmLevelRingConfig,
+                condition: 'AND'
+              })
+            )
           }
 
           this.onlyAlarmOrHistory = 'ALARM'

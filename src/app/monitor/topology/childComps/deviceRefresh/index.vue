@@ -884,8 +884,6 @@ export default {
         return;
       }
 
-      return;
-
       discoveryService
         .start(params)
         .then((res) => {
