@@ -9,6 +9,7 @@ export const getRules = ({ disabled }) => {
         { required: true, message: "不能为空", trigger: "change" },
       ],
       typeContent: [{ required: true, message: "不能为空", trigger: "change" }],
+      fruFileCode: [{ required: true, message: "请上传图片", trigger: "change" }],
     };
   }
 };

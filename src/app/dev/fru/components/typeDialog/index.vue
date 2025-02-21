@@ -25,6 +25,7 @@
                   v-model="formData.fruType"
                   enum="fru_type_enum"
                   first
+                  @change="onFruTypeChange"
                 ></hite-select>
               </hite-form-item>
             </hite-col>
@@ -71,12 +72,12 @@
                 </hite-input>
               </hite-form-item>
             </hite-col>
-            <hite-col :span="24">
-              <hite-form-item label="图标">
+            <hite-col v-if="imgCategory" :span="5">
+              <hite-form-item label="图标" prop="fruFileCode">
                 <div class="avater">
                   <img-setting
                     v-model="formData.fruFileCode"
-                    category="fru.type"
+                    :category="imgCategory"
                     :auto-commit="true"
                     :disabled="disabled"
                   >
