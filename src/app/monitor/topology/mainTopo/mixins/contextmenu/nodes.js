@@ -207,10 +207,13 @@ function showContextMenu(menuList, model, mainTopo, event) {
   // !前端特殊处理的菜单逻辑
   if (menuList) {
     if (mainTopo.$$hiteConfig.topo.config.node.deviceControl) {
-      // 赫斯曼、海斯科、Moxa、三旺、思科
+      // 赫斯曼、海斯科、Moxa、东土、三旺、思科
       const includeCls = [
         "hirschmann",
         "hiscom",
+        "moxa_switch",
+        "kyland",
+        "3onedata",
         "cisco",
       ];
       if (includeCls.includes(model.resourceClass)) {

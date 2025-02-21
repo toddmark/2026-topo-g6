@@ -249,15 +249,21 @@ export default {
     },
     aclSwitch() {
       if (this.model) {
-        // 海斯科、Moxa、三旺、思科
-        const excludeCls = ["hiscom", "moxa_switch", "3onedata", "cisco"];
+        // 海斯科、Moxa、东土、三旺、思科
+        const excludeCls = [
+          "hiscom",
+          "moxa_switch",
+          "kyland",
+          "3onedata",
+          "cisco",
+        ];
         return !excludeCls.includes(this.model.resourceClass);
       } else {
         return false;
       }
     },
     qosSwitch() {
-      // same with aclSwitch
+      // same with aclSwitch currently
       return this.aclSwitch;
     },
   },
