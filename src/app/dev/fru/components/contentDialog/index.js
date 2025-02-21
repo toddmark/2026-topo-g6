@@ -5,6 +5,7 @@ import {
   getRules,
   getDefaultForm,
   getTestContentDialogCfg,
+  VALUE_TYPE_DICT,
 } from "./utils/config";
 import { save } from "./utils/request";
 
@@ -72,8 +73,12 @@ export default {
     validate() {
       return new Promise((resolve) =>
         this.$refs.form.validate(async (valid) => {
-          const valueExtraConfig = await this.validateValueExtraConfig();
-          resolve(valid && valueExtraConfig);
+          if (this.formData.valueType === VALUE_TYPE_DICT) {
+            const valueExtraConfig = await this.validateValueExtraConfig();
+            resolve(valid && valueExtraConfig);
+          } else {
+            resolve(valid);
+          }
         })
       );
     },

@@ -35,3 +35,5 @@ export const getTestContentDialogCfg = () => {
     hideMap: void 0,
   };
 };
+
+export const VALUE_TYPE_DICT = 2;
