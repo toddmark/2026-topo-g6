@@ -45,18 +45,13 @@ export const getMessageTableConfig = ({ vm }) => {
           label: "资源详情",
           icon: "&#xe6ef;",
           act: vm.openResourceDetailDialog,
-          hide: false,
+          hide: true,
           validate: (row, index, action) => {
-            action.hide = false;
             let result = false;
 
             if (row.type === 0) {
               const hasChildren = row.subList && row.subList.length > 0;
-
-              if (hasChildren) {
-                action.hide = true;
-              }
-
+              // 没有children，直接显示详情
               result = !hasChildren;
             }
 
@@ -78,6 +73,16 @@ export const getMessageTableConfig = ({ vm }) => {
             }
 
             return result;
+          },
+        },
+        {
+          name: "import",
+          label: "入库",
+          icon: "&#xe65c;",
+          act: vm.singleAdd,
+          hide: true,
+          validate: (row) => {
+            return row.type === 1;
           },
         },
         {

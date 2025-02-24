@@ -52,7 +52,7 @@ export default {
     return this.$notify(config);
   },
   $showResults(args = {}) {
-    const { title = "警告", msgs = [], unicode = "&#xe696;" } = args;
+    const { title = "警告", msgs = [], unicode = "&#xe696;", options = {} } = args;
     const h = this.$createElement;
     return MessageBox({
       title,
@@ -66,7 +66,7 @@ export default {
           "div",
           {
             style:
-              "color: var(--basic-font-color); font-size: 14px; font-weight: 400; margin-left: 10px;",
+              "color: var(--basic-font-color); font-size: 14px; font-weight: 400; margin-left: 10px; max-height: 300px; overflow: auto;",
           },
           msgs.map((msg) => {
             return h("div", {}, msg);
@@ -77,6 +77,7 @@ export default {
       customClass: "hite-error-box",
       showCancelButton: false,
       confirmButtonText: "确定",
+      ...options,
     })
       .then(() => {
         return { action: "confirm" };

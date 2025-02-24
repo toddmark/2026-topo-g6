@@ -17,21 +17,9 @@
             >
               <div class="timeline-item-header">
                 <span class="date">{{ line.title }}</span>
-                <el-tooltip
-                  v-if="line.duration"
-                  effect="dark"
-                  content="耗时"
-                  placement="top"
-                >
-                  <span class="duration">
-                    <i class="iconfont">&#xe6ee;</i>{{ line.duration }}
-                  </span>
-                </el-tooltip>
-              </div>
-              <div class="count">
-                <div class="total">执行：{{ line.total }}</div>
-                <div class="success">成功：{{ line.succeedCount }}</div>
-                <div class="fail">失败：{{ line.failedCount }}</div>
+                <span class="count">
+                  <span class="total">执行：{{ line.total }}</span>
+                </span>
               </div>
             </div>
           </div>
@@ -55,6 +43,8 @@
                 key="newDeviceTable"
                 ref="messagesTable"
                 :value="messages"
+                @refresh="refreshImportedDeviceTable"
+                @setLoading="setLoading"
               />
             </div>
           </div>
@@ -116,28 +106,12 @@
         font-weight: 600;
         line-height: 22px;
       }
-      .duration {
-        margin-left: 14px;
-        .iconfont {
-          margin-right: 2px;
+      .count {
+        margin-left: 22px;
+        & > div {
+          min-width: 68px;
+          white-space: nowrap;
         }
-      }
-    }
-    .count {
-      display: flex;
-      flex-wrap: wrap;
-      margin-top: 2px;
-      margin-left: -14px;
-      & > div {
-        min-width: 68px;
-        margin-left: 14px;
-        white-space: nowrap;
-      }
-      .success {
-        color: #339f28;
-      }
-      .fail {
-        color: #f84040;
       }
     }
   }
