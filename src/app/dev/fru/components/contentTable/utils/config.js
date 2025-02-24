@@ -9,7 +9,7 @@ export const getTableConfig = (params = {}) => {
     },
     columns: [
       {
-        name: "fruType",
+        name: "propertyExpression",
         label: "字段",
         type: "template",
         width: 180,
