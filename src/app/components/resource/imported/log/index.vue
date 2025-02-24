@@ -43,21 +43,13 @@
       <div class="rightsideBody" slot="rightside">
         <section class="right-flexible-wrapper">
           <div class="imported-result-log">
-            <imported-new-device-table
-              v-if="recordId === 'newDevice'"
-              key="newDeviceTable"
-              ref="messagesTable"
-              :page="messages"
-              :immediate="false"
-              @load="queryMessages"
-            ></imported-new-device-table>
             <imported-table
-              v-else
               key="importedTable"
               ref="messagesTable"
               :page="messages"
               :immediate="false"
               @load="queryMessages"
+              @setLoading="setLoading"
             ></imported-table>
           </div>
         </section>
@@ -132,10 +124,10 @@
         white-space: nowrap;
       }
       .success {
-        color: #339F28;
+        color: #339f28;
       }
       .fail {
-        color: #F84040;
+        color: #f84040;
       }
     }
   }

@@ -45,7 +45,7 @@
           <template v-if="data.row.ipStatus">
             <div
               class="ip-status-cell"
-              :class="getOnlineStatusClassName(data.row.ipStatus)"
+              :class="getStatusCls(data.row.ipStatus)"
               @click="() => openMonitorStatusDialog({ data: data.row })"
             >
               <hite-enum
@@ -94,6 +94,7 @@
       :visible="monitorStatusDialogCfg.visible"
       :ip="monitorStatusDialogCfg.ip"
       :title="`${monitorStatusDialogCfg.ip} 最近状态`"
+      :defaultSource="SOURCE_IP"
       @close="closeMonitorStatusDialog"
     />
 

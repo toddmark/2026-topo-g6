@@ -1,13 +1,14 @@
 import Vue from "vue";
 import Sortable from "sortablejs";
 import indicatorService from '@/api/display/indicator';
-import { splitString, getArray, getObject, isObject } from "@/utils/index";
+import { splitString, getArray, getObject } from "@/utils/index";
+import ListCell from "./components/listCell/index.vue";
 import meta from "@/utils/meta.js";
 import ExpandRows from "./utils/expandRows";
 
 export default {
   name: "HiteStaticTable",
-  components: {},
+  components: { ListCell },
   model: {
     prop: 'value',
     event: ['action', 'rowClick', 'change']
@@ -94,6 +95,8 @@ export default {
       indicators: [],
       resourceId2Indicator: {},
       resizeObserver: null,
+      // 多行格子的点击项
+      crtListCell: null,
       // tableData是value的copy，目的是可以在内部操作数据，刷新el-table
       tableData: [],
       currentIndex: null,
@@ -196,6 +199,7 @@ export default {
       this.$emit('current', val);
     },
     rowClick(index, row) {
+      this.crtListCell = null;
       this.$emit('rowClick', index, row);
     },
     headerClick(column, event) {
@@ -598,24 +602,10 @@ export default {
 
       return list;
     },
-    getListCellVal({ cell, column }) {
-      if (isObject(cell)) {
-        const { path } = column;
-
-        if (typeof path === "string" && path.length > 0) {
-          return this.path2Value({ obj: cell, path });
-        } else {
-          return null;
-        }
-      } else {
-        return cell;
-      }
-    },
-    listCellClick({ event, cell, scope, column, index }) {
-      const { clickable } = column;
-      if (!clickable) return;
-
-      this.$emit("list-cell-click", { event, cell, scope, column, cellIndex: index });
+    listCellClick(...args) {
+      const { cell } = args[0];
+      this.crtListCell = cell;
+      this.$emit("list-cell-click", ...args);
     },
     findParentEle(node, target) {
       if(!node) {

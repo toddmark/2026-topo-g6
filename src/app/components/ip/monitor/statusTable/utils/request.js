@@ -1,6 +1,7 @@
 import ipManagementService from "@/api/ip/ipManagementService.js";
 import ipRuleService from "@/api/monitor/ipRuleService.js";
 import { getObject, getArray } from "@/utils/index";
+import { SOURCE_IP, SOURCE_RESOURCE } from "./config";
 
 export const queryPage = async ({ data }) => {
   const result = { success: false, res: null, data: [], message: "" };
@@ -9,41 +10,21 @@ export const queryPage = async ({ data }) => {
     const res = await ipManagementService.queryIpStatusHistory(data);
 
     if (res.status == 200) {
-      const resData = getArray(res.data);
-
-      result.data = getArray(resData).map((item) => {
-        const sources = getArray(item.sources);
-
-        if (sources.length === 0) {
-          item.sources = "";
-        } else {
-          let sourceCN = "";
-          sources.forEach((source) => {
-            if (source && source.toUpperCase() === "IP") {
-              sourceCN += "，IP管理";
-            } else if (source && source.toUpperCase() === "RESOURCE") {
-              sourceCN += "，资源管理";
-            }
-          });
-          item.sources = sourceCN.slice(1);
-        }
-
-        return item;
-      });
-
+      result.data = getArray(res.data);
       result.success = true;
     }
 
     result.message = res.message;
     result.res = res;
   } catch (err) {
+    console.error(err);
     result.message = err;
   }
 
   return result;
 };
 
-export const queryRecentStatus = async ({ ip }) => {
+export const queryRecentStatus = async ({ ip, defaultSource }) => {
   const config = {
     pageNum: 1,
     pageSize: 15,
@@ -69,25 +50,42 @@ export const queryRecentStatus = async ({ ip }) => {
 
     if (res.status == 200) {
       const resData = getObject(res.data);
-      const rows = getArray(resData.rows);
+      let rows = getArray(resData.rows);
+
+      if (rows.length === 0) {
+        // add default
+        rows = [{ sources: [defaultSource] }];
+      } else {
+        // limit length to 1
+        rows = rows.slice(0, 1);
+      }
 
       rows.forEach((item) => {
         const sources = getArray(item.sources);
 
-        if (sources.length === 0) {
-          item.sources = "";
-        } else {
-          let sourceCN = "";
-          sources.forEach((source) => {
-            if (source && source.toUpperCase() === "IP") {
-              sourceCN += "，IP管理";
-            } else if (source && source.toUpperCase() === "RESOURCE") {
-              sourceCN += "，资源管理";
-            }
+        if (sources.length > 0) {
+          const isIncludeDefault = sources.some((source) => {
+            return source && source.toUpperCase() === defaultSource;
           });
+          const isExcludeDefault = !isIncludeDefault;
 
-          item.sources = sourceCN.slice(1);
+          if (isExcludeDefault) {
+            sources.unshift(defaultSource);
+          }
+        } else {
+          sources.push(defaultSource);
         }
+
+        const cnList = sources.reduce((cnList, source) => {
+          if (source && source.toUpperCase() === SOURCE_IP) {
+            cnList.push("IP管理");
+          } else if (source && source.toUpperCase() === SOURCE_RESOURCE) {
+            cnList.push("资源管理");
+          }
+          return cnList;
+        }, []);
+
+        item.sources = cnList.join("，");
 
         return item;
       });
@@ -99,6 +97,7 @@ export const queryRecentStatus = async ({ ip }) => {
     result.message = res.message;
     result.res = res;
   } catch (err) {
+    console.error(err);
     result.message = err;
   }
 

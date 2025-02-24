@@ -6,7 +6,8 @@
       :page="page"
       :immediate="false"
       highlight-current-row
-      @currentChange="handleCurrentChange"
+      @rowClick="(row) => rowClick({ selectedRow: row })"
+      @listCellClick="listCellClick"
       @load="loadPage"
     >
       <template v-slot:row="data"> </template>
@@ -37,6 +38,15 @@
     .link-tooltip-text {
       color: #f84040 !important;
     }
+  }
+}
+
+::v-deep {
+  .static-table-container
+    > .table-wrapper
+    > .static-table-wrapper
+    .el-table__row {
+    cursor: pointer;
   }
 }
 </style>

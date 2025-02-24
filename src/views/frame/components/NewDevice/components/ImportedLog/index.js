@@ -1,4 +1,5 @@
 import MonacoEditorDialog from "@/app/components/monaco/monacoEditorDialog/index.vue";
+import DebounceUtil from "@/utils/lodash/debounceUtil";
 import ImportedNewDeviceTable from "../NewDeviceTable/index.vue";
 import LogOriginTable from "../LogOriginTable/index.vue";
 import { queryOrders, queryMessages } from "./utils/request";
@@ -15,14 +16,23 @@ export default {
       timelines: [],
       messages: [],
       selectedLog: null,
+      // 当前选中行（可能是合并单元格中的某一项）
       selectedRow: null,
+      // 当前高亮行
+      highlightRow: null,
       logLoading: false,
       messageLoading: false,
+      debounceUtil: new DebounceUtil(),
       recordId: "newDevice",
     };
   },
   created() {
     this.checkFirstOrder();
+    this.debounceUtil.add(this.queryMessages, 200);
+  },
+  beforeDestroy() {
+    this.debounceUtil.removeAll();
+    this.debounceUtil = null;
   },
   methods: {
     async queryOrders() {
@@ -44,29 +54,40 @@ export default {
       this.messageLoading = true;
       this.selectedLog = { ...line };
     },
+    refreshImportedDeviceTable() {
+      this.queryMessages();
+    },
     async queryMessages() {
       const { recordId } = this;
       const { orderId } = this.selectedLog;
-      const { dataId } = this.selectedRow;
+      const { id: newDeviceId } = this.highlightRow;
+      // 是否请求合并单元格中的一项
+      const isQuerySubCell = this.selectedRow.newDeviceId != null;
+      const dataId = isQuerySubCell ? this.selectedRow.id : void 0;
 
       const { data: messages } = await queryMessages({
         path: {
           recordId,
           orderId,
+          newDeviceId,
+        },
+        data: {
           dataId,
         },
       });
 
+      this.messageLoading = false;
+
       // orderId 和 selectedLog.orderId 不等，说明不是同一次请求
       if (
         orderId !== this.selectedLog.orderId ||
-        dataId !== this.selectedRow.dataId
+        newDeviceId !== this.highlightRow.id ||
+        (isQuerySubCell && dataId !== this.selectedRow.id)
       ) {
         return;
       }
 
       this.messages = messages;
-      this.messageLoading = false;
     },
     getTimelineItemCls({ line }) {
       const { selectedLog } = this;
@@ -102,9 +123,13 @@ export default {
       const { selectedLog } = this;
       this.refreshOrders({ selectedLog });
     },
-    handleSelectRow(row) {
-      this.selectedRow = row;
-      this.queryMessages();
+    handleSelectRow({ selectedRow, highlightRow }) {
+      this.highlightRow = highlightRow;
+      this.selectedRow = selectedRow;
+      this.debounceUtil.call(this.queryMessages);
+    },
+    setLoading(...args) {
+      this.$emit("setLoading", ...args);
     },
   },
 };

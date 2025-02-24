@@ -98,6 +98,7 @@ export default {
       focusAfterClosed: null,
       isOnComposition: false,
       distinguishCancelAndClose: false,
+      top: "35vh",
     };
   },
   computed: {

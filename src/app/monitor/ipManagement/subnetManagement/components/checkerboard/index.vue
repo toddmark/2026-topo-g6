@@ -261,6 +261,7 @@
       :visible="monitorStatusDialogCfg.visible"
       :ip="monitorStatusDialogCfg.ip"
       :title="`${monitorStatusDialogCfg.ip} 最近状态`"
+      :defaultSource="SOURCE_IP"
       @close="closeMonitorStatusDialog"
     />
 

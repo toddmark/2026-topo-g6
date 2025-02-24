@@ -2,7 +2,7 @@
   <a>
     <hite-button @click="openSetting" label="关联资源">
     </hite-button>
-    <hite-dialog title="关联资源" :visible.sync="show" width="1300px" height="70%" top="9vh" :append-to-body="false" showClose @close="closeSetting">
+    <hite-dialog title="关联资源" class="resource-dialog" :visible.sync="show" width="1300px" height="70%" top="9vh" :append-to-body="false" showClose @close="closeSetting">
       <div class="dialog-wrapper" v-if="show">
         <div class="dialog-tabs">
           <el-tabs type="card" class="value-table" v-model="current" tab-position="top">
@@ -97,16 +97,6 @@ export default {
   computed: {
   },
   watch: {
-    template: {
-      handler(val) {
-        this.hits = 0;
-        this.other = 0;
-        if (val != null && val.id != null) {
-          this.count();
-        }
-      },
-      immediate: true
-    },
     templates: {
       handler(val) {
         if (!val) return;
@@ -124,6 +114,13 @@ export default {
   created() {
   },
   methods: {
+    refetchCount() {
+      this.hits = 0;
+      this.other = 0;
+      if (this.template != null && this.template.id != null) {
+        this.count();
+      }
+    },
     count() {
       let id = this.template.id;
       let hits = 0;
@@ -224,6 +221,7 @@ export default {
     },
     openSetting() {
       this.show = true;
+      this.refetchCount();
     },
     closeSetting() {
       this.show = false;
@@ -268,3 +266,14 @@ export default {
   },
 };
 </script>
+
+<style lang="scss" scoped>
+.resource-dialog {
+  ::v-deep {
+    .el-dialog__body {
+      border-bottom-left-radius: 8px;
+      border-bottom-right-radius: 8px;
+    }
+  }
+}
+</style>

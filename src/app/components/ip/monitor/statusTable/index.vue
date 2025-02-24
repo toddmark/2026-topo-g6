@@ -20,6 +20,14 @@
     </div>
     <div class="table-container">
       <hite-static-table ref="table" :value="list" :config="tableConfig">
+        <template v-slot:row="scope">
+          <span v-if="scope.column.name === 'state'">
+            <hite-cell-tooltip
+              :class="getStatusColor(scope.row.state)"
+              :value="getStatusText(scope.row.state)"
+            />
+          </span>
+        </template>
       </hite-static-table>
     </div>
   </div>
@@ -45,5 +53,9 @@
       color: var(--basic-font-color);
     }
   }
+}
+
+.unknown-column {
+  color: #979797;
 }
 </style>

@@ -64,6 +64,7 @@ export default {
     confirmUploadDialog(config) {
       this.uploadDialogConfig.form.fileName = config.fileName;
       this.uploadDialogConfig.form.config = config.config;
+      this.uploadDialogConfig.form.uploadCode = config.uploadCode;
       this.refresh();
       this.closeUploadDialog();
     },

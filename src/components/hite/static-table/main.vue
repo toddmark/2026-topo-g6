@@ -147,24 +147,19 @@
                   :value="getCellValue(scope.row, column)"
                   use-default-slot
                 >
-                  <div class="list-cell">
-                    <div
-                      class="list-cell-item"
-                      v-for="(cell, index) in getList({
+                  <list-cell
+                    :column="column"
+                    :list="
+                      getList({
                         data: getCellValue(scope.row, column),
                         symbol: column.splitSymbol,
-                      })"
-                      :key="index"
-                      @click="
-                        (event) =>
-                          listCellClick({ event, cell, scope, column, index })
-                      "
-                    >
-                      <hite-cell-tooltip
-                        :value="getListCellVal({ cell, column })"
-                      />
-                    </div>
-                  </div>
+                      })
+                    "
+                    :scope="scope"
+                    :key="index"
+                    :crtListCell="crtListCell"
+                    @list-cell-click="listCellClick"
+                  />
                 </hite-placeholder>
               </span>
               <span v-else>
@@ -324,21 +319,6 @@
 
     .router-link {
       cursor: pointer;
-    }
-  }
-
-  .list-cell {
-    margin-left: -12px;
-    margin-right: -12px;
-    .list-cell-item {
-      padding-left: 12px;
-      padding-right: 12px;
-      height: 37px;
-      line-height: 36px;
-      border-top: 1px solid var(--header-row-class-name-border-color);
-      &:first-child {
-        border-top: none;
-      }
     }
   }
 }

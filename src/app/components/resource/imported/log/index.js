@@ -1,6 +1,5 @@
 import MonacoEditorDialog from "@/app/components/monaco/monacoEditorDialog/index.vue";
 import ImportedTable from "../table/index.vue";
-import ImportedNewDeviceTable from "../newDeviceTable/index.vue";
 import { queryOrders, queryMessages } from "./utils/request";
 
 export default {
@@ -8,7 +7,6 @@ export default {
   components: {
     MonacoEditorDialog,
     ImportedTable,
-    ImportedNewDeviceTable,
   },
   props: {
     recordId: {},
@@ -104,6 +102,9 @@ export default {
     reloadTable() {
       this.messageLoading = true;
       this.$refs.messagesTable.reloadData();
+    },
+    setLoading({ value }) {
+      this.messageLoading = value;
     },
   },
 };

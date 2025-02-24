@@ -16,6 +16,10 @@ export default {
       type: String,
       default: "",
     },
+    defaultSource: {
+      type: String,
+      default: "",
+    },
   },
   data() {
     return {

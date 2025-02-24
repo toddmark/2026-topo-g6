@@ -1,5 +1,6 @@
 import PositionTooltip from "@/app/components/positionTooltip/index.vue";
 import MonitorStatusDialog from "@/app/components/ip/monitor/statusDialog/index.vue";
+import { SOURCE_IP } from "@/app/components/ip/monitor/statusTable/utils/config";
 import { getMonitorStatusDialogCfg } from "@/app/components/ip/monitor/statusDialog/utils/config";
 import ScanTip from "../scanTip/index.vue";
 import IpAllocateDialog from "../ipAllocateDialog/index.vue";
@@ -35,6 +36,7 @@ export default {
   },
   data() {
     return {
+      SOURCE_IP,
       ipList: [],
       counts: {
         online: { used: 0, unused: 0 },
@@ -128,9 +130,7 @@ export default {
         } else {
           itemClass["ip-address-status-item-online"] = true;
         }
-      } else if (
-        [this.OFFLINE_STATUS, this.NEVER_ONLINE_STATUS].includes(item.ipStatus)
-      ) {
+      } else if ([this.OFFLINE_STATUS].includes(item.ipStatus)) {
         // 从未在线过也是离线
         // 判断是否已分配
         if (item._used) {
@@ -138,7 +138,9 @@ export default {
         } else {
           itemClass["ip-address-status-item-offline"] = true;
         }
-      } else if (item.ipStatus === this.UNKNOWN_STATUS) {
+      } else if (
+        [this.UNKNOWN_STATUS, this.NEVER_ONLINE_STATUS].includes(item.ipStatus)
+      ) {
         // 判断是否已分配
         if (item._used) {
           itemClass["ip-address-status-item-unknown-used"] = true;
@@ -156,12 +158,12 @@ export default {
       if (whitelisted) {
         if (ipStatus === this.ONLINE_STATUS) {
           className.push("ip-address-status-item-online-whitelisted");
-        } else if (
-          [this.OFFLINE_STATUS, this.NEVER_ONLINE_STATUS].includes(ipStatus)
-        ) {
+        } else if ([this.OFFLINE_STATUS].includes(ipStatus)) {
           // 从未在线过也是离线
           className.push("ip-address-status-item-offline-whitelisted");
-        } else if (ipStatus === this.UNKNOWN_STATUS) {
+        } else if (
+          [this.UNKNOWN_STATUS, this.NEVER_ONLINE_STATUS].includes(ipStatus)
+        ) {
           className.push("ip-address-status-item-unknown-whitelisted");
         }
       }
@@ -187,12 +189,12 @@ export default {
 
       if (ipStatus === this.ONLINE_STATUS) {
         className.push("tooltip-form-value-green");
-      } else if (
-        [this.OFFLINE_STATUS, this.NEVER_ONLINE_STATUS].includes(ipStatus)
-      ) {
-        // 从未在线过也是离线
+      } else if ([this.OFFLINE_STATUS].includes(ipStatus)) {
         className.push("tooltip-form-value-red");
-      } else if (ipStatus === this.UNKNOWN_STATUS) {
+      } else if (
+        [this.UNKNOWN_STATUS, this.NEVER_ONLINE_STATUS].includes(ipStatus)
+      ) {
+        // 从未在线过也是未知
         className.push("tooltip-form-value-unknown");
       }
 

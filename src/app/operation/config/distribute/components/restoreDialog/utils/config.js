@@ -309,7 +309,8 @@ export const getUploadDialogConfig = () => {
     visible: false,
     form: {
       fileName: "",
-      content: "",
+      config: "",
+      uploadCode: "",
     },
   };
 };

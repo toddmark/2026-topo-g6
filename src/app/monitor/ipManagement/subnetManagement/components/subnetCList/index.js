@@ -3,10 +3,17 @@ import UploadExcel from "@/components/element-admin/UploadExcel/index.vue";
 import TopoBox from "@/app/components/topoBox/index.vue";
 import { executeAnimation } from "@/app/components/topoBox/utils/index";
 import MonitorStatusDialog from "@/app/components/ip/monitor/statusDialog/index.vue";
+import { SOURCE_IP } from "@/app/components/ip/monitor/statusTable/utils/config";
 import { getMonitorStatusDialogCfg } from "@/app/components/ip/monitor/statusDialog/utils/config";
 import ScanTip from "../scanTip/index.vue";
 import IpAllocateDialog from "../ipAllocateDialog/index.vue";
 import ImportResInfoDialog from "../importResInfoDialog/index.vue";
+import {
+  ONLINE_STATUS,
+  OFFLINE_STATUS,
+  UNKNOWN_STATUS,
+  NEVER_ONLINE_STATUS,
+} from "../checkerboard/utils/config";
 import {
   getTableConfig,
   getImportResInfoDialogConfig,
@@ -47,6 +54,11 @@ export default {
   },
   data() {
     return {
+      SOURCE_IP,
+      ONLINE_STATUS,
+      OFFLINE_STATUS,
+      UNKNOWN_STATUS,
+      NEVER_ONLINE_STATUS,
       tableConfig: getTableConfig({ vm: this }),
       page: [],
       exportResourceLoading: false,
@@ -85,14 +97,16 @@ export default {
         // 全网段
       }
     },
-    getStatusCls(data) {
+    getStatusCls(ipStatus) {
       let cls = "";
 
-      if (data.row.ipStatus === "1") {
+      if (ipStatus === this.ONLINE_STATUS) {
         cls = "green-column";
-      } else if (data.row.ipStatus === "0") {
+      } else if (ipStatus === this.OFFLINE_STATUS) {
         cls = "red-column";
-      } else if (data.row.ipStatus === "-1") {
+      } else if (
+        [this.UNKNOWN_STATUS, this.NEVER_ONLINE_STATUS].includes(ipStatus)
+      ) {
         cls = "unknown-column";
       }
 
