@@ -604,7 +604,7 @@ export default {
       })();
       const [browser, version] = sayswho.split(' ');
       if (browser === 'Chrome' && Number(version) < 100) {
-        this.$errorTip("浏览器版本过低，请重新安装");
+        this.$warn("浏览器版本过低，请重新安装");
       }
     }
   },
