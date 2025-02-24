@@ -24,7 +24,6 @@ export default {
       },
       min: [0, 0, 0, 1],
       max: [255, 255, 255, 254],
-      statusIp: "",
       debounceUtil: new DebounceUtil(),
       setting: getMonitorParamsDialogCfg(),
       loading: false,
@@ -32,7 +31,6 @@ export default {
   },
   created() {
     this.debounceUtil.add(this.search, 250);
-    this.debounceUtil.add(this.ipAddressChange, 800);
   },
   mounted() {
     this.$refs.ipAddress.focusFirstIpt();
@@ -58,9 +56,6 @@ export default {
     },
     search() {
       this.$refs.statusTable.reloadData();
-    },
-    ipAddressChange(val) {
-      this.statusIp = val;
     },
     async submit() {
       const valid = await this.validate();

@@ -28,7 +28,6 @@
                     ref="ipAddress"
                     :min="min"
                     :max="max"
-                    @change="(val) => debounceUtil.call(ipAddressChange, val)"
                     @enter="submit"
                   ></hite-ip-address>
                   <div class="append" @click="submit">
@@ -43,7 +42,7 @@
       <div class="result-container">
         <monitor-status-table
           ref="statusTable"
-          :ip="statusIp"
+          :ip="form.ip"
           hidden-on-empty
           @loading-change="loadingChange"
         />

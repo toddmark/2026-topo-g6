@@ -36,19 +36,15 @@ export default {
       }
     },
   },
-  watch: {
-    ip: {
-      handler(val) {
-        if (val) {
-          this.$nextTick(() => {
-            this.reloadData();
-          });
-        }
-      },
-      immediate: true,
-    },
+  created() {
+    this.init();
   },
   methods: {
+    init() {
+      if (this.ip) {
+        this.reloadData();
+      }
+    },
     async reloadData() {
       const promiseList = [];
 
@@ -76,7 +72,7 @@ export default {
       }
     },
     async queryPage() {
-      const { success, message, data, total } = await queryPage({
+      const { success, message, data } = await queryPage({
         data: [this.ip],
       });
 

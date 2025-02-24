@@ -72,6 +72,8 @@ export const queryRecentStatus = async ({ ip, defaultSource }) => {
           if (isExcludeDefault) {
             sources.unshift(defaultSource);
           }
+        } else {
+          sources.push(defaultSource);
         }
 
         const cnList = sources.reduce((cnList, source) => {
