@@ -1877,7 +1877,7 @@ export default {
         const currentNode = this.graph.find("node", (node) => {
           return node.getModel().resourceId === resourceId;
         });
-        if (this.searchLabel !== currentNode.getModel().ip) {
+        if (utils.isIpAddress(this.searchLabel) && this.searchLabel !== currentNode.getModel().ip) {
           this.addLinkIp(currentNode, this.searchLabel, resourceId);
         }
         this.$nextTick(() => {
