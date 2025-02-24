@@ -30,7 +30,7 @@ export const getMessageTableConfig = ({ vm }) => {
         widthFixed: true,
       },
       {
-        name: "time",
+        name: "updatedTime",
         label: "入库时间",
         type: Date,
         width: 180,

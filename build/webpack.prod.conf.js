@@ -30,24 +30,11 @@ const nameLength = 4
 const webpackConfig = merge(baseWebpackConfig, {
   mode: 'production',
   module: {
-    rules: [
-      // 添加缓存配置到原有的 rules 中
-      {
-        test: /\.js$/,
-        use: ['cache-loader', 'babel-loader'], // 启用缓存
-        exclude: /node_modules/,
-      },
-      {
-        test: /\.vue$/,
-        use: ['cache-loader', 'vue-loader'], // 启用缓存
-      },
-      // 将原有的 styleLoaders 配置合并进来
-      ...utils.styleLoaders({
+    rules: utils.styleLoaders({
         sourceMap: config.build.productionSourceMap,
         extract: true,
         usePostCSS: true
       })
-    ]
   },
   performance: {
     hints: false
@@ -68,8 +55,7 @@ const webpackConfig = merge(baseWebpackConfig, {
     // extract css into its own file
     new MiniCssExtractPlugin({
       filename: utils.assetsPath('css/[name].[contenthash:8].css'),
-      chunkFilename: utils.assetsPath('css/[name].[contenthash:8].css'),
-      cache: true,
+      chunkFilename: utils.assetsPath('css/[name].[contenthash:8].css')
     }),
     // generate dist index.html with correct asset hash for caching.
     // you can customize output by editing /index.html
