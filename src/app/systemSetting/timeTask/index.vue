@@ -252,9 +252,6 @@ export default {
               icon: "edit",
               permission: "sso:timeTask:edit",
               act: this.goEdit,
-              validate: (row, index) => {
-                return row.status === 0;
-              },
             },
             {
               name: "del",
@@ -262,9 +259,6 @@ export default {
               icon: "delete",
               permission: "sso:timeTask:del",
               act: this.delTimeTask,
-              validate: (row, index) => {
-                return row.status === 0;
-              },
             },
           ],
         },
@@ -551,6 +545,35 @@ export default {
     closeRecord() {
       this.dialogRecord = false;
       this.recordPage = [];
+    },
+
+    deleteItem(row) {
+      this.$hiteConfirm("确认删除吗?", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      }).then(() => {
+        timeTaskService.delTaskRecord([row.id]).then((res) => {
+          if (res.status === 200) {
+            // this.$message({
+            //   message: '删除成功',
+            //   type: 'success'
+            // });
+            this.$deleteInfo(res.data);
+            this.checkRecord(this.currentTaskRow);
+          } else {
+            // this.$message({
+            //   message: '删除失败:'+res.message,
+            //   type: 'error'
+            // });
+            this.$errorTip("删除失败:" + res.message);
+          }
+        });
+      });
+    },
+
+    download(row) {
+      timeTaskService.downloadRecord(row.id);
     },
   },
 };
