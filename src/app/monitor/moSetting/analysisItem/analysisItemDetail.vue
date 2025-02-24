@@ -10,7 +10,7 @@
           :model="form"
           :rules="rules"
           label-position="right"
-          label-width="120px"
+          label-width="140px"
           ref="form"
           class="content-form"
         >
