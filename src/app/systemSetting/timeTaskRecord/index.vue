@@ -67,10 +67,6 @@ export default {
         return null;
       },
     },
-    onlyLast: {
-      type: Boolean,
-      default: false,
-    },
   },
   data() {
     return {
@@ -152,7 +148,6 @@ export default {
               label: "删除",
               icon: "delete",
               permission: "sso:timeTaskRecord:del",
-              disabled: this.onlyLast,
               act: this.deleteItem,
             },
           ],
@@ -186,9 +181,6 @@ export default {
         if (res.status === 200) {
           this.page = res.data.rows;
           this.tableConfig.total = res.data.total;
-          if (this.onlyLast) {
-            this.page = [this.page[0]];
-          }
         }
       });
     },
