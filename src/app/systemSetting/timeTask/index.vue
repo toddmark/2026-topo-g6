@@ -252,9 +252,6 @@ export default {
               icon: "edit",
               permission: "sso:timeTask:edit",
               act: this.goEdit,
-              validate: (row, index) => {
-                return row.status === 0;
-              },
             },
             {
               name: "del",
@@ -262,9 +259,6 @@ export default {
               icon: "delete",
               permission: "sso:timeTask:del",
               act: this.delTimeTask,
-              validate: (row, index) => {
-                return row.status === 0;
-              },
             },
           ],
         },
@@ -575,6 +569,10 @@ export default {
           }
         });
       });
+    },
+
+    download(row) {
+      timeTaskService.downloadRecord(row.id);
     },
   },
 };
