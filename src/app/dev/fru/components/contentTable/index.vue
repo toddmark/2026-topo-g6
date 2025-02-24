@@ -11,14 +11,17 @@
         <hite-button key="delete" @click="batchDelete">删除</hite-button>
       </template>
       <template v-slot:row="scope">
-        <template v-if="scope.column.name == 'fruType'">
+        <template v-if="scope.column.name == 'propertyExpression'">
           <hite-cell-tooltip
-            :value="scope.row.fruType"
+            :value="scope.row.propertyExpression"
             is-link
             use-default-slot
             @click="() => look(scope.row)"
           >
-            <hite-enum :value="scope.row.fruType" :enum="fru_type_enum" />
+            <hite-enum
+              :value="scope.row.propertyExpression"
+              :enum="fru_type_enum"
+            />
           </hite-cell-tooltip>
         </template>
       </template>
