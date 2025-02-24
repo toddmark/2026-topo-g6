@@ -386,7 +386,12 @@ export default {
           this.$refs.topoTool.showSaveTip = true;
           this.unSaveChange = true;
           updateNodes.map(item => {
-            this.graph.updateItem(item.node, item.model);
+            const model = item.node.getModel();
+            const { isLock } = model.config;
+            // 没有锁定才更新
+            if (!isLock) {
+              this.graph.updateItem(item.node, item.model);
+            }
           });
 
           // this.$nextTick(() => {

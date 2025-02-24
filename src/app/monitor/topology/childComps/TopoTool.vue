@@ -290,7 +290,7 @@
                   v-model="alarmLevelSlider"
                   :step="1"
                   :min="1"
-                  :max="Object.keys(__getTopoAlarmLevel()).length + 1"
+                  :max="Object.keys(__getTopoAlarmLevel()).length"
                   @input="alarmLevelChange"
                   :show-tooltip="showAlarmSliderTip"
                 >
@@ -813,8 +813,13 @@
           <i class="el-icon-info icon" />
           提示：当前拓扑图图元位置已修改，是否保存？
         </p>
-        <hite-button class="btn" @click="clickToolItem('save')">确认</hite-button>
-        <hite-button class="btn" type="default" @click="clickToolItem('gotoLastSaveData')"
+        <hite-button class="btn" @click="clickToolItem('save')"
+          >确认</hite-button
+        >
+        <hite-button
+          class="btn"
+          type="default"
+          @click="clickToolItem('gotoLastSaveData')"
           >还原</hite-button
         >
       </div>
@@ -1274,7 +1279,7 @@ export default {
         "custom-slider-masker"
       )[0];
       const SilderLength = alarmLength || 5;
-      const singleSpanWidth = (100 / SilderLength).toFixed(2);
+      const singleSpanWidth = (100 / (SilderLength - 1)).toFixed(2);
       if (rangeMasker) {
         const max =
           this.toolConfig.alarmLevel - 1 < SilderLength
@@ -1294,7 +1299,7 @@ export default {
 
       const isExist = sliderContainer.getElementsByClassName("custom-range")[0];
       const SilderLength = Object.keys(this.__getTopoAlarmLevel()).length || 5;
-      const singleSpanWidth = (100 / SilderLength).toFixed(2);
+      const singleSpanWidth = (100 / (SilderLength - 1)).toFixed(2);
 
       if (!isExist) {
         const customRange = document.createElement("div");
@@ -1304,6 +1309,9 @@ export default {
           if (index > 0) {
             const span = document.createElement("span");
             span.className = item.class;
+            if (index === this.alarmTypes.length - 1) {
+              span.className += " last";
+            }
             span.style.background = item.color;
             span.style.width = `${singleSpanWidth}%`;
             fragment.appendChild(span);
@@ -2031,7 +2039,6 @@ export default {
         this.topoListLocationPage
       );
     },
-
   },
 };
 </script>
@@ -2434,6 +2441,10 @@ export default {
       display: inline-block;
       width: 25%;
       height: 8px;
+      &.last {
+        position: absolute;
+        top: 7px;
+      }
       &:after {
         content: "";
         display: block;
