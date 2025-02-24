@@ -242,7 +242,11 @@
       </div>
     </el-tree>
 
-    <AddTreeNodeVue ref="AddTreeNode" @createTreeNode="createTreeNode" :treeData="treeData"/>
+    <AddTreeNodeVue
+      ref="AddTreeNode"
+      @createTreeNode="createTreeNode"
+      :treeData="treeData"
+    />
     <!-- <button @click="addNode">Add Node</button> -->
   </div>
 </template>
@@ -395,7 +399,7 @@ export default {
                 this.currentNode = {
                   ...item,
                 };
-                this.$emit("changeCurrentTopo", {id: item.id});
+                this.$emit("changeCurrentTopo", { id: item.id });
               }
             });
           };
@@ -430,7 +434,7 @@ export default {
               );
             });
           }
-          if(fn) {
+          if (fn) {
             fn();
           }
         } else {
@@ -441,7 +445,6 @@ export default {
 
     //! 这个方法设计的，有点失败。谁维护，谁宽恕。
     openNameDialog(type, data = null, isEdit = false, confirmFn, ope) {
-
       // if (!data && this.currentNode) {
       //   data = this.currentNode;
       // }
@@ -528,7 +531,11 @@ export default {
           }).then((res) => {
             if (res.data === null) {
               // this.$message.error(res.message);
-              this.$errorTip(res.message);
+              this.$errorTip(res.message, {
+                confirmFn: () => {
+                  this.openNameDialog("文件夹", null, false);
+                },
+              });
               return;
             }
 
@@ -714,7 +721,12 @@ export default {
           isSubnet = true;
         }
         // 更新拓扑图的逻辑
-        this.$emit("changeCurrentTopo", {id: data.id, isSubnet: isSubnet, searchLabel: data.searchLabel, locationData: data.locationData});
+        this.$emit("changeCurrentTopo", {
+          id: data.id,
+          isSubnet: isSubnet,
+          searchLabel: data.searchLabel,
+          locationData: data.locationData,
+        });
       } else {
         this.$refs.tree.setCurrentKey(
           `${this.currentNode.id}-${this.currentNode.isLeaf}`

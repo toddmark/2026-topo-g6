@@ -604,7 +604,7 @@ export default {
       })();
       const [browser, version] = sayswho.split(' ');
       if (browser === 'Chrome' && Number(version) < 100) {
-        alert("todo: not support version")
+        this.$errorTip("浏览器版本过低，请重新安装");
       }
     }
   },
