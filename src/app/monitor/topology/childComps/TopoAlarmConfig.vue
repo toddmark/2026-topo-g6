@@ -197,7 +197,7 @@ export default {
           index: this.forms.dataArray.length.toString(),
           title: "",
           alarmLevel: [],
-          alarmType: null,
+          alarmType: 'perf',
           alarmStatus: "",
         });
       }

@@ -19,7 +19,7 @@ export default {
   $hiteConfirm(message, title, options) {
     return MessageBox.confirm(message, title, options)
   },
-  $errorTip(msg) {
+  $errorTip(msg, options) {
     const h = this.$createElement;
     return MessageBox({
       title: '警告',
@@ -31,6 +31,11 @@ export default {
       customClass: 'hite-error-box',
       showCancelButton: false,
       confirmButtonText: '确定',
+      callback: (action) => {
+        if(action === 'confirm' && options?.confirmFn) {
+          options.confirmFn();
+        }
+      },
     })
     .then(() => {
       return { action: "confirm" };

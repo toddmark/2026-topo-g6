@@ -103,7 +103,6 @@ export default {
   computed: {
     icon() {
       const { type, iconClass } = this;
-      console.log(iconClass, type, typeMap[type]);
       return (
         iconClass || (type && typeMap[type] ? `el-icon-${typeMap[type]}` : "")
       );

@@ -6,13 +6,12 @@ import {
 
 import resourceService from "@/api/cmdb/resourceService";
 
+
 const createTopoGraph = (self) => {
-  // self: mainTopo 的 this
   const leftTreeVue = self.getLeftTree();
   leftTreeVue.openNameDialog('拓扑图', null, false,
     (label, form) => {
       const currentTopoNode = JSON.parse(window.localStorage.getItem("currentTopoNode"));
-      console.log('cate', form.treeCheck, form);
       // return;
       addTopology({
         label,
@@ -21,7 +20,11 @@ const createTopoGraph = (self) => {
       }).then((res) => {
         if (res.data === null) {
           // this.$message.error(res.message);
-          self.$errorTip(res.message);
+          self.$errorTip(res.message, {
+            confirmFn: () => {
+              createTopoGraph(self);
+            }
+          });
           return;
         }
         if (res.data) {

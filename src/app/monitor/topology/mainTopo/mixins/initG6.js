@@ -422,7 +422,8 @@ export default {
       this.aftercreateedge();
 
       // 数据初始化
-      graph.data(this.topoData); // 读取 Step 2 中的数据源到图上
+      // graph.data(this.topoData); // 读取 Step 2 中的数据源到图上
+      graph.data(JSON.parse(JSON.stringify(this.topoData))); // 读取 Step 2 中的数据源到图上
 
       // 保存之后会重新走 initG6 逻辑需要处理编辑态
       if (this.$refs["topoTool"]?.isEdit) {
