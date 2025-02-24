@@ -102,11 +102,11 @@ export default {
 
       if (ipStatus === this.ONLINE_STATUS) {
         cls = "green-column";
-      } else if (ipStatus === this.OFFLINE_STATUS) {
-        cls = "red-column";
       } else if (
-        [this.UNKNOWN_STATUS, this.NEVER_ONLINE_STATUS].includes(ipStatus)
+        [this.OFFLINE_STATUS, this.NEVER_ONLINE_STATUS].includes(ipStatus)
       ) {
+        cls = "red-column";
+      } else if ([this.UNKNOWN_STATUS].includes(ipStatus)) {
         cls = "unknown-column";
       }
 

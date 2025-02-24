@@ -252,9 +252,6 @@ export default {
               icon: "edit",
               permission: "sso:timeTask:edit",
               act: this.goEdit,
-              validate: (row, index) => {
-                return row.status === 0;
-              },
             },
             {
               name: "del",
@@ -262,9 +259,6 @@ export default {
               icon: "delete",
               permission: "sso:timeTask:del",
               act: this.delTimeTask,
-              validate: (row, index) => {
-                return row.status === 0;
-              },
             },
           ],
         },
@@ -273,7 +267,6 @@ export default {
       page: [],
       dialogRecord: false,
       filter: null,
-      onlyLast: false,
       recordTableConfig: {
         selectMode: this.searchBar ? "multi" : false,
         refresh: {
@@ -346,20 +339,19 @@ export default {
                 return !!row.resultAtt;
               },
             },
-            // {
-            //   name: "del",
-            //   label: "删除",
-            //   icon: "delete",
-            //   permission: "sso:timeTaskRecord:del",
-            //   disabled: this.onlyLast,
-            //   act: this.deleteItem,
-            // },
+            {
+              name: "del",
+              label: "删除",
+              icon: "delete",
+              permission: "sso:timeTaskRecord:del",
+              act: this.deleteItem,
+            },
           ],
         },
         sort: { column: "finishedTime", order: "desc" },
       },
       recordPage: [],
-
+      currentTaskRow: null,
       loading: false,
     };
   },
@@ -490,6 +482,7 @@ export default {
     },
 
     checkRecord(row) {
+      this.currentTaskRow = row;
       this.dialogRecord = true;
       this.filter = {
         pageNum: 1,
@@ -551,6 +544,35 @@ export default {
     closeRecord() {
       this.dialogRecord = false;
       this.recordPage = [];
+    },
+
+    deleteItem(row) {
+      this.$hiteConfirm("确认删除吗?", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      }).then(() => {
+        timeTaskService.delTaskRecord([row.id]).then((res) => {
+          if (res.status === 200) {
+            // this.$message({
+            //   message: '删除成功',
+            //   type: 'success'
+            // });
+            this.$deleteInfo(res.data);
+            this.checkRecord(this.currentTaskRow);
+          } else {
+            // this.$message({
+            //   message: '删除失败:'+res.message,
+            //   type: 'error'
+            // });
+            this.$errorTip("删除失败:" + res.message);
+          }
+        });
+      });
+    },
+
+    download(row) {
+      timeTaskService.downloadRecord(row.id);
     },
   },
 };

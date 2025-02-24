@@ -86,6 +86,7 @@ export const queryRecentStatus = async ({ ip, defaultSource }) => {
         }, []);
 
         item.sources = cnList.join("，");
+        item.enabled = Boolean(item.enabled);
 
         return item;
       });

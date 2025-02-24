@@ -1,254 +1,270 @@
 <template>
   <div class="ip-address-container" v-loading="loading">
-    <div class="ip-address-statistics">
-      <div class="ip-address-count">
-        <div class="ip-address-count-item ip-address-count-item-online">
-          <div class="ip-address-count-desc">在线</div>
-          <div class="ip-address-count-detail">
-            （
-            <div class="ip-address-count-used">
-              <div class="ip-address-count-icon"></div>
-              <div class="ip-address-count-text">已分配</div>
-              <div class="ip-address-count-num">{{ counts.online.used }}</div>
-            </div>
-            <div class="ip-address-count-unused">
-              <div class="ip-address-count-icon"></div>
-              <div class="ip-address-count-text">未分配</div>
-              <div class="ip-address-count-num">
-                {{ counts.online.unused }}
+    <div
+      class="loading-container"
+      v-loading="loading"
+      element-loading-text=" "
+      element-loading-spinner=" "
+    >
+      <div class="ip-address-statistics">
+        <div class="ip-address-count">
+          <div class="ip-address-count-item ip-address-count-item-online">
+            <div class="ip-address-count-desc">在线</div>
+            <div class="ip-address-count-detail">
+              （
+              <div class="ip-address-count-used">
+                <div class="ip-address-count-icon"></div>
+                <div class="ip-address-count-text">已分配</div>
+                <div class="ip-address-count-num">{{ counts.online.used }}</div>
               </div>
+              <div class="ip-address-count-unused">
+                <div class="ip-address-count-icon"></div>
+                <div class="ip-address-count-text">未分配</div>
+                <div class="ip-address-count-num">
+                  {{ counts.online.unused }}
+                </div>
+              </div>
+              ）
             </div>
-            ）
+          </div>
+          <div class="ip-address-count-item ip-address-count-item-offline">
+            <div class="ip-address-count-desc">离线</div>
+            <div class="ip-address-count-detail">
+              （
+              <div class="ip-address-count-used">
+                <div class="ip-address-count-icon"></div>
+                <div class="ip-address-count-text">已分配</div>
+                <div class="ip-address-count-num">
+                  {{ counts.offline.used }}
+                </div>
+              </div>
+              <div class="ip-address-count-unused">
+                <div class="ip-address-count-icon"></div>
+                <div class="ip-address-count-text">未分配</div>
+                <div class="ip-address-count-num">
+                  {{ counts.offline.unused }}
+                </div>
+              </div>
+              ）
+            </div>
+          </div>
+          <div class="ip-address-count-item ip-address-count-item-unknown">
+            <div class="ip-address-count-desc">未检测</div>
+            <div class="ip-address-count-detail">
+              （
+              <div class="ip-address-count-used">
+                <div class="ip-address-count-icon"></div>
+                <div class="ip-address-count-text">已分配</div>
+                <div class="ip-address-count-num">
+                  {{ counts.unknown.used }}
+                </div>
+              </div>
+              <div class="ip-address-count-unused">
+                <div class="ip-address-count-icon"></div>
+                <div class="ip-address-count-text">未分配</div>
+                <div class="ip-address-count-num">
+                  {{ counts.unknown.unused }}
+                </div>
+              </div>
+              ）
+            </div>
           </div>
         </div>
-        <div class="ip-address-count-item ip-address-count-item-offline">
-          <div class="ip-address-count-desc">离线</div>
-          <div class="ip-address-count-detail">
-            （
-            <div class="ip-address-count-used">
-              <div class="ip-address-count-icon"></div>
-              <div class="ip-address-count-text">已分配</div>
-              <div class="ip-address-count-num">{{ counts.offline.used }}</div>
-            </div>
-            <div class="ip-address-count-unused">
-              <div class="ip-address-count-icon"></div>
-              <div class="ip-address-count-text">未分配</div>
-              <div class="ip-address-count-num">
-                {{ counts.offline.unused }}
-              </div>
-            </div>
-            ）
-          </div>
-        </div>
-        <div class="ip-address-count-item ip-address-count-item-unknown">
-          <div class="ip-address-count-desc">未检测</div>
-          <div class="ip-address-count-detail">
-            （
-            <div class="ip-address-count-used">
-              <div class="ip-address-count-icon"></div>
-              <div class="ip-address-count-text">已分配</div>
-              <div class="ip-address-count-num">{{ counts.unknown.used }}</div>
-            </div>
-            <div class="ip-address-count-unused">
-              <div class="ip-address-count-icon"></div>
-              <div class="ip-address-count-text">未分配</div>
-              <div class="ip-address-count-num">
-                {{ counts.unknown.unused }}
-              </div>
-            </div>
-            ）
-          </div>
-        </div>
-      </div>
-      <div class="not-used-switch-container">
-        未使用过IP
-        <hite-switch
-          v-model="form.isShowNeverUsed"
-          class="not-used-switch"
-          :active-value="true"
-          :inactive-value="false"
-          @change="changeNeverUsed"
-        >
-        </hite-switch>
-      </div>
-      <scan-tip :node="node" @start="start"></scan-tip>
-    </div>
-    <div class="ip-address-status-list-container" v-if="ipList.length > 0">
-      <div class="ip-address-status-list-wrapper">
-        <div class="ip-address-status-list">
-          <div
-            :class="getIpAddressStatusItemContainerCls({ data: item, index })"
-            v-for="(item, index) in ipList"
-            :key="index"
+        <div class="not-used-switch-container">
+          未使用过IP
+          <hite-switch
+            v-model="form.isShowNeverUsed"
+            class="not-used-switch"
+            :active-value="true"
+            :inactive-value="false"
+            @change="changeNeverUsed"
           >
-            <hite-tooltip
-              popper-class="common-tooltip ip-address-tooltip"
-              :key="item.ip"
-              :disabled="item.disabled"
-              :enterable="false"
-              placement="bottom-start"
-              visibleArrow
+          </hite-switch>
+        </div>
+        <scan-tip :node="node" @start="start"></scan-tip>
+      </div>
+      <div class="ip-address-status-list-container" v-if="ipList.length > 0">
+        <div class="ip-address-status-list-wrapper">
+          <div class="ip-address-status-list">
+            <div
+              :class="getIpAddressStatusItemContainerCls({ data: item, index })"
+              v-for="(item, index) in ipList"
+              :key="index"
             >
-              <div slot="content">
-                <div class="tooltip-form">
-                  <div class="tooltip-form-item">
-                    <div class="tooltip-form-label">IP地址：</div>
-                    <div class="tooltip-form-value">
-                      <hite-placeholder :value="item.ip" />
+              <hite-tooltip
+                popper-class="common-tooltip ip-address-tooltip"
+                :key="item.ip"
+                :disabled="item.disabled"
+                :enterable="false"
+                placement="bottom-start"
+                visibleArrow
+              >
+                <div slot="content">
+                  <div class="tooltip-form">
+                    <div class="tooltip-form-item">
+                      <div class="tooltip-form-label">IP地址：</div>
+                      <div class="tooltip-form-value">
+                        <hite-placeholder :value="item.ip" />
+                      </div>
                     </div>
-                  </div>
-                  <div class="tooltip-form-item">
-                    <div class="tooltip-form-label">MAC地址：</div>
-                    <div class="tooltip-form-value">
-                      <hite-placeholder :value="item.mac" />
+                    <div class="tooltip-form-item">
+                      <div class="tooltip-form-label">MAC地址：</div>
+                      <div class="tooltip-form-value">
+                        <hite-placeholder :value="item.mac" />
+                      </div>
                     </div>
-                  </div>
-                  <div class="tooltip-form-item">
-                    <div class="tooltip-form-label">MAC地址厂商：</div>
-                    <div class="tooltip-form-value">
-                      <hite-placeholder :value="item.macManufacturer" />
+                    <div class="tooltip-form-item">
+                      <div class="tooltip-form-label">MAC地址厂商：</div>
+                      <div class="tooltip-form-value">
+                        <hite-placeholder :value="item.macManufacturer" />
+                      </div>
                     </div>
-                  </div>
-                  <div class="tooltip-form-item">
-                    <div class="tooltip-form-label">资源类型：</div>
-                    <div class="tooltip-form-value">
+                    <div class="tooltip-form-item">
+                      <div class="tooltip-form-label">资源类型：</div>
+                      <div class="tooltip-form-value">
+                        <hite-placeholder
+                          :value="__getMetaLabel(item.metaClass)"
+                        />
+                      </div>
+                    </div>
+                    <div class="tooltip-form-item">
+                      <div class="tooltip-form-label">资源名称：</div>
+                      <div class="tooltip-form-value">
+                        <hite-placeholder :value="item.resourceLabel" />
+                      </div>
+                    </div>
+                    <div class="tooltip-form-item">
+                      <div class="tooltip-form-label">接入设备：</div>
+                      <div class="tooltip-form-value">
+                        <hite-placeholder :value="item.linkIp" />
+                      </div>
+                    </div>
+                    <div class="tooltip-form-item">
+                      <div class="tooltip-form-label">接入端口：</div>
+                      <div class="tooltip-form-value">
+                        <hite-placeholder :value="item.linkPort" />
+                      </div>
+                    </div>
+                    <div class="tooltip-form-item">
+                      <div class="tooltip-form-label">接入Vlan：</div>
+                      <div class="tooltip-form-value">
+                        <hite-placeholder :value="item.linkVlan" />
+                      </div>
+                    </div>
+                    <div class="tooltip-form-item">
+                      <div class="tooltip-form-label">准入：</div>
                       <hite-placeholder
-                        :value="__getMetaLabel(item.metaClass)"
-                      />
-                    </div>
-                  </div>
-                  <div class="tooltip-form-item">
-                    <div class="tooltip-form-label">资源名称：</div>
-                    <div class="tooltip-form-value">
-                      <hite-placeholder :value="item.resourceLabel" />
-                    </div>
-                  </div>
-                  <div class="tooltip-form-item">
-                    <div class="tooltip-form-label">接入设备：</div>
-                    <div class="tooltip-form-value">
-                      <hite-placeholder :value="item.linkIp" />
-                    </div>
-                  </div>
-                  <div class="tooltip-form-item">
-                    <div class="tooltip-form-label">接入端口：</div>
-                    <div class="tooltip-form-value">
-                      <hite-placeholder :value="item.linkPort" />
-                    </div>
-                  </div>
-                  <div class="tooltip-form-item">
-                    <div class="tooltip-form-label">接入Vlan：</div>
-                    <div class="tooltip-form-value">
-                      <hite-placeholder :value="item.linkVlan" />
-                    </div>
-                  </div>
-                  <div class="tooltip-form-item">
-                    <div class="tooltip-form-label">准入：</div>
-                    <hite-placeholder
-                      :value="item.whitelisted"
-                      use-default-slot
-                    >
-                      <div
-                        class="tooltip-form-value"
-                        :class="{
-                          'tooltip-form-value-green': item.whitelisted,
-                          'tooltip-form-value-red': !item.whitelisted,
-                        }"
+                        :value="item.whitelisted"
+                        use-default-slot
                       >
-                        {{ item.whitelisted ? "是" : "否" }}
-                      </div>
-                    </hite-placeholder>
-                  </div>
-                  <div class="tooltip-form-item">
-                    <div class="tooltip-form-label">在线状态：</div>
-                    <hite-placeholder
-                      :value="
-                        __translateByEnum('ip_monitor_status', item.ipStatus)
-                      "
-                      use-default-slot
-                    >
-                      <div
-                        class="tooltip-form-value"
-                        :class="getTooltipIpStatusCls(item)"
-                      >
-                        {{
-                          __translateByEnum("ip_monitor_status", item.ipStatus)
-                        }}
-                      </div>
-                    </hite-placeholder>
-                  </div>
-                  <div class="tooltip-form-item">
-                    <div class="tooltip-form-label">业务分类：</div>
-                    <div class="tooltip-form-value">
+                        <div
+                          class="tooltip-form-value"
+                          :class="{
+                            'tooltip-form-value-green': item.whitelisted,
+                            'tooltip-form-value-red': !item.whitelisted,
+                          }"
+                        >
+                          {{ item.whitelisted ? "是" : "否" }}
+                        </div>
+                      </hite-placeholder>
+                    </div>
+                    <div class="tooltip-form-item">
+                      <div class="tooltip-form-label">在线状态：</div>
                       <hite-placeholder
                         :value="
-                          __translateByEnum('business_type', item.bizBusiness)
+                          __translateByEnum('ip_monitor_status', item.ipStatus)
                         "
-                      />
+                        use-default-slot
+                      >
+                        <div
+                          class="tooltip-form-value"
+                          :class="getTooltipIpStatusCls(item)"
+                        >
+                          {{
+                            __translateByEnum(
+                              "ip_monitor_status",
+                              item.ipStatus
+                            )
+                          }}
+                        </div>
+                      </hite-placeholder>
                     </div>
-                  </div>
-                  <div class="tooltip-form-item">
-                    <div class="tooltip-form-label">使用部门：</div>
-                    <div class="tooltip-form-value">
-                      <hite-placeholder :value="item.bizDepartment" />
+                    <div class="tooltip-form-item">
+                      <div class="tooltip-form-label">业务分类：</div>
+                      <div class="tooltip-form-value">
+                        <hite-placeholder
+                          :value="
+                            __translateByEnum('business_type', item.bizBusiness)
+                          "
+                        />
+                      </div>
                     </div>
-                  </div>
-                  <div class="tooltip-form-item">
-                    <div class="tooltip-form-label">使用人员：</div>
-                    <div class="tooltip-form-value">
-                      <hite-placeholder :value="item.bizUser" />
+                    <div class="tooltip-form-item">
+                      <div class="tooltip-form-label">使用部门：</div>
+                      <div class="tooltip-form-value">
+                        <hite-placeholder :value="item.bizDepartment" />
+                      </div>
                     </div>
-                  </div>
-                  <div v-if="item.ipStatus === '0'" class="tooltip-form-item">
-                    <div class="tooltip-form-label">离线时长：</div>
-                    <div class="tooltip-form-value">
-                      <hite-placeholder
-                        :value="formatDuration(item.offlineTime, Date.now())"
-                      />
+                    <div class="tooltip-form-item">
+                      <div class="tooltip-form-label">使用人员：</div>
+                      <div class="tooltip-form-value">
+                        <hite-placeholder :value="item.bizUser" />
+                      </div>
+                    </div>
+                    <div v-if="item.ipStatus === '0'" class="tooltip-form-item">
+                      <div class="tooltip-form-label">离线时长：</div>
+                      <div class="tooltip-form-value">
+                        <hite-placeholder
+                          :value="formatDuration(item.offlineTime, Date.now())"
+                        />
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-              <template v-if="index === 0">
-                <div
-                  class="ip-address-status-item ip-address-status-item-broadcasting"
-                >
-                  <div class="ip-address-status-item-label">{{ index }}</div>
-                </div>
-              </template>
-              <template v-else-if="index === 255">
-                <div class="ip-address-status-item ip-address-status-item-net">
-                  <div class="ip-address-status-item-label">{{ index }}</div>
-                </div>
-              </template>
-              <template v-else>
-                <div
-                  class="ip-address-status-item ip-address-status-item-useful"
-                  :class="getItemClass(item)"
-                  @contextmenu.prevent="(e) => showContextMenu({ e, item })"
-                  @click="() => openMonitorStatusDialog({ data: item })"
-                >
-                  <div class="ip-address-status-item-label">{{ index }}</div>
+                <template v-if="index === 0">
                   <div
-                    class="ip-address-status-item-whitelisted"
-                    :class="getItemWhitelistedClass(item)"
-                  ></div>
-                </div>
-              </template>
-            </hite-tooltip>
+                    class="ip-address-status-item ip-address-status-item-broadcasting"
+                  >
+                    <div class="ip-address-status-item-label">{{ index }}</div>
+                  </div>
+                </template>
+                <template v-else-if="index === 255">
+                  <div
+                    class="ip-address-status-item ip-address-status-item-net"
+                  >
+                    <div class="ip-address-status-item-label">{{ index }}</div>
+                  </div>
+                </template>
+                <template v-else>
+                  <div
+                    class="ip-address-status-item ip-address-status-item-useful"
+                    :class="getItemClass(item)"
+                    @contextmenu.prevent="(e) => showContextMenu({ e, item })"
+                    @click="() => openMonitorStatusDialog({ data: item })"
+                  >
+                    <div class="ip-address-status-item-label">{{ index }}</div>
+                    <div
+                      class="ip-address-status-item-whitelisted"
+                      :class="getItemWhitelistedClass(item)"
+                    ></div>
+                  </div>
+                </template>
+              </hite-tooltip>
+            </div>
+          </div>
+        </div>
+        <div class="ip-address-status-list-sidebar">
+          <div
+            class="ip-address-status-list-sidebar-label"
+            v-for="sidebarItem in subNetGroup"
+            :key="sidebarItem.id"
+          >
+            {{ sidebarItem.label }}
           </div>
         </div>
       </div>
-      <div class="ip-address-status-list-sidebar">
-        <div
-          class="ip-address-status-list-sidebar-label"
-          v-for="sidebarItem in subNetGroup"
-          :key="sidebarItem.id"
-        >
-          {{ sidebarItem.label }}
-        </div>
-      </div>
+      <description v-show="!loading" />
     </div>
-    <description v-show="!loading" />
     <ip-allocate-dialog
       v-if="ipAllocateDialogConfig.visible"
       :visible="ipAllocateDialogConfig.visible"
@@ -285,6 +301,16 @@
 .ip-address-container {
   overflow: auto;
   height: 100%;
+
+  ::v-deep {
+    & > .el-loading-mask {
+      background-color: unset;
+    }
+  }
+
+  .loading-container {
+    width: fit-content;
+  }
 
   .ip-address-statistics {
     display: flex;

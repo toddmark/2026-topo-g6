@@ -2505,6 +2505,9 @@ export default {
     background: var(--topo-search-suggestion-bg);
     li {
       color: var(--basic-font-color);
+      &.highlighted {
+        background-color: var(--topo-search-suggestion-border);
+      }
       &:hover {
         background-color: var(--topo-search-hover-bg);
       }
