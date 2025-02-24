@@ -1,7 +1,7 @@
 <template>
   <el-select v-model="selValue" :placeholder="placeholder" :size="size" @change="onChange" @clear="clear" :multiple="multiple"
     :collapse-tags="collapseTags" :disabled="disabled" :clearable="clearable" :allow-create="allowCreate"
-    :default-first-option="defaultFirstOption" ref="selectEnum" :filterable="filterable" :remote="remote"
+    :default-first-option="defaultFirstOption" ref="selectEnum" :filterable="filterable" :remote="remote" :popper-append-to-body="popperAppendToBody"
     :class="['hite-select', { 'no-clear': !clearable  }]" :popper-class="popperClass ? popperClass + ' hite-select-popper' : 'hite-select-popper'
       ">
     <el-option v-for="item in finalOptions" :key="item.value" :label="item.label" :value="item.value" :disabled="item.disabled"></el-option>
@@ -88,6 +88,10 @@ export default {
     diabledEnumValues: { // 不可选的枚举值
       type: Array,
       default: () => [],
+    },
+    popperAppendToBody: {
+      type: Boolean,
+      default: true,
     }
   },
 
