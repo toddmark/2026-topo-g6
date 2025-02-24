@@ -76,7 +76,10 @@ export default {
         uuid: d.uuid
       }))
       this.rightColumn = nodeInfo.flowColumns
-      if(data[0].flowData == null) {
+      if(data.length === 0) {
+        this.subList = []
+        this.visible = true;
+      } else if(data[0].hasFlow && data[0].flowData == null) {
         this.rightLoading = true
         this.visible = true;
         analysisResultService.getFlowByUuid(this.formId, data[0].uuid).then(res => {
