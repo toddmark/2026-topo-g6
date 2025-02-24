@@ -9,12 +9,6 @@ import ScanTip from "../scanTip/index.vue";
 import IpAllocateDialog from "../ipAllocateDialog/index.vue";
 import ImportResInfoDialog from "../importResInfoDialog/index.vue";
 import {
-  ONLINE_STATUS,
-  OFFLINE_STATUS,
-  UNKNOWN_STATUS,
-  NEVER_ONLINE_STATUS,
-} from "../checkerboard/utils/config";
-import {
   getTableConfig,
   getImportResInfoDialogConfig,
   getIpAllocateDialogConfig,
@@ -55,10 +49,6 @@ export default {
   data() {
     return {
       SOURCE_IP,
-      ONLINE_STATUS,
-      OFFLINE_STATUS,
-      UNKNOWN_STATUS,
-      NEVER_ONLINE_STATUS,
       tableConfig: getTableConfig({ vm: this }),
       page: [],
       exportResourceLoading: false,
@@ -97,16 +87,14 @@ export default {
         // 全网段
       }
     },
-    getStatusCls(ipStatus) {
+    getStatusCls(data) {
       let cls = "";
 
-      if (ipStatus === this.ONLINE_STATUS) {
+      if (data.row.ipStatus === "1") {
         cls = "green-column";
-      } else if (ipStatus === this.OFFLINE_STATUS) {
+      } else if (data.row.ipStatus === "0") {
         cls = "red-column";
-      } else if (
-        [this.UNKNOWN_STATUS, this.NEVER_ONLINE_STATUS].includes(ipStatus)
-      ) {
+      } else if (data.row.ipStatus === "-1") {
         cls = "unknown-column";
       }
 
