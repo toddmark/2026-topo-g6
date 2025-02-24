@@ -30,6 +30,7 @@ export default {
         indicator: "",
         multiIndicator: false,
         items: [],
+        checkedIndicatorItems: [],
       },
       columns: [],
       rules: {
@@ -42,7 +43,7 @@ export default {
         indicator: [
           { required: true, message: '不能为空', trigger: 'change' }
         ],
-        items: [
+        checkedIndicatorItems: [
           { required: true, message: '不能为空', trigger: 'change' }
         ],
         // multiIndicatorFilters: [
@@ -50,7 +51,6 @@ export default {
         // ],
       },
       indicatorItemsOptions: [],
-      checkedIndicatorItems: [],
       showfilterPanel: true,
       ascComparisonOptions: [{
         label: '大于',
@@ -119,7 +119,7 @@ export default {
   methods: {
     indicatorChange(val) {
       if(!val) {
-        this.checkedIndicatorItems = []
+        this.form.checkedIndicatorItems = []
         this.formItemsObj = {}
         this.form.items = []
         this.form.multiIndicatorFilters = []
@@ -135,7 +135,7 @@ export default {
       const indicator = this.indicatorOptions.find(ind => ind.value === val)
       this.form.multiIndicator = indicator.indicator.type === 'collection'
       this.columns = indicator.indicator.items
-      this.checkedIndicatorItems = []
+      this.form.checkedIndicatorItems = []
       this.formItemsObj = {}
       this.form.items = []
       this.form.multiIndicatorFilters = []
@@ -162,7 +162,7 @@ export default {
               levels: item.levels.filter(level => level.enable).map(level => level.level)
             })
             if(item.enable) {
-              this.checkedIndicatorItems.push(item.item)
+              this.form.checkedIndicatorItems.push(item.item)
             }
           })
           this.indicatorItemsOptions = data.map(item => ({
@@ -180,7 +180,7 @@ export default {
       this.form.multiIndicator = false
       this.form.multiIndicatorFilters = []
       this.form.items = []
-      this.checkedIndicatorItems = []
+      this.form.checkedIndicatorItems = []
       this.formItemsObj = {}
       this.columns = []
       this.indicatorFiltersExpression = null

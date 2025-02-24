@@ -1894,8 +1894,9 @@ export default {
       let newNodeX = 0;
       let newNodeY = 0;
       if (linkNode) {
-        newNodeX = linkNode.getModel().x + 100;
-        newNodeY = linkNode.getModel().y;
+        const xy = this.calcBlankSpace(linkNode)
+        newNodeX = xy[0];
+        newNodeY = xy[1];
       } else {
         const rightTop = { x: [], y: [] };
         this.graph.getNodes().forEach((item) => {
@@ -2039,6 +2040,134 @@ export default {
         this.topoListLocationPage
       );
     },
+    calcBlankSpace(linkNode) {
+      // 在linkNode的周围画一个距离linkNode 400到400+nodeSize的正方形环，然后看这个环内是否有空间能容纳终端图标
+      const nodeSize = this.toolConfig.nodeSize + 40
+      const lx = linkNode.getModel().x
+      const ly = linkNode.getModel().y
+      const points = this.graph.getNodes().map(node => {
+        return [node.getModel().x, node.getModel().y]
+      })
+      const rightRange = {
+        x: [lx + 400, lx + 400  + nodeSize],
+        y: [ly - 400 - nodeSize, ly + 400 + nodeSize],
+        nodes: []
+      }
+      const leftRange = {
+        x: [lx - 400 - nodeSize, lx - 400],
+        y: [ly - 400 - nodeSize, ly + 400 + nodeSize],
+        nodes: []
+      }
+      const topRange = {
+        x: [lx - 400, lx + 400],
+        y: [ly - 400 - nodeSize, ly - 400],
+        nodes: []
+      }
+      const bottomRange = {
+        x: [lx - 400, lx + 400],
+        y: [ly + 400, ly + 400 + nodeSize],
+        nodes: []
+      }
+      for(let i = 0; i < points.length; i++) {
+        const point = points[i]
+        const nodex = point[0]
+        const nodey = point[1]
+        if(nodex >= lx + 400 && nodex <= lx + 400  + nodeSize && nodey >= ly - 400 - nodeSize && nodey <= ly + 400 + nodeSize) {
+          rightRange.nodes.push(point)
+        } else if(nodex >= lx - 400 - nodeSize && nodex <= lx - 400 && nodey >= ly - 400 - nodeSize && nodey <= ly + 400 + nodeSize) {
+          leftRange.nodes.push(point)
+        } else if(nodex >= lx - 400 && nodex <= lx + 400 && nodey >= ly - 400 - nodeSize && nodey <= ly - 400) {
+          topRange.nodes.push(point)
+        } else if(nodex >= lx - 400 && nodex <= lx + 400 && nodey >= ly + 400 && nodey <= ly + 400 + nodeSize) {
+          bottomRange.nodes.push(point)
+        }
+      }
+      rightRange.nodes.sort((a, b) => {
+        const ay = a[1]
+        const by = b[1]
+        return ay - by;
+      });
+      leftRange.nodes.sort((a, b) => {
+        const ay = a[1]
+        const by = b[1]
+        return ay - by;
+      });
+      topRange.nodes.sort((a, b) => {
+        const ax = a[0]
+        const bx = b[0]
+        return ax - bx;
+      });
+      bottomRange.nodes.sort((a, b) => {
+        const ax = a[0]
+        const bx = b[0]
+        return ax - bx;
+      });
+      if(rightRange.nodes.length == 0) {
+        return [rightRange.x[0] + nodeSize / 2, ly]
+      }
+      if(rightRange.y[0] + nodeSize < rightRange.nodes[0][1]) {
+        return [rightRange.x[0] + nodeSize / 2, (rightRange.y[0] + rightRange.nodes[0][1]) / 2 ]
+      }
+      if(rightRange.nodes[rightRange.nodes.length - 1][1] + nodeSize < rightRange.y[1]) {
+        return [rightRange.x[0] + nodeSize / 2, (rightRange.nodes[rightRange.nodes.length - 1][1] + rightRange.y[1]) / 2 ]
+      }
+      for(let i = 0; i < rightRange.nodes.length - 1; i++) {
+        const preNode = rightRange.nodes[i]
+        const nextNode = rightRange.nodes[i+1]
+        if(preNode[1] + nodeSize <= nextNode[1]) {
+          return [rightRange.x[0] + nodeSize / 2, (preNode[1] + nextNode[1]) / 2 ]
+        }
+      }
+      if(leftRange.nodes.length == 0) {
+        return [leftRange.x[0] + nodeSize / 2, ly]
+      }
+      if(leftRange.y[0] + nodeSize < leftRange.nodes[0][1]) {
+        return [leftRange.x[0] + nodeSize / 2, (leftRange.y[0] + leftRange.nodes[0][1]) / 2 ]
+      }
+      if(leftRange.nodes[leftRange.nodes.length - 1][1] + nodeSize < leftRange.y[1]) {
+        return [leftRange.x[0] + nodeSize / 2, (leftRange.nodes[leftRange.nodes.length - 1][1] + leftRange.y[1]) / 2 ]
+      }
+      for(let i = 0; i < leftRange.nodes.length - 1; i++) {
+        const preNode = leftRange.nodes[i]
+        const nextNode = leftRange.nodes[i+1]
+        if(preNode[1] + nodeSize <= nextNode[1]) {
+          return [leftRange.x[0] + nodeSize / 2, (preNode[1] + nextNode[1]) / 2 ]
+        }
+      }
+      if(topRange.nodes.length == 0) {
+        return [lx, topRange.y[0] + nodeSize / 2]
+      }
+      if(topRange.x[0] + nodeSize < topRange.nodes[0][0]) {
+        return [(topRange.x[0] + topRange.nodes[0][0]) / 2, topRange.y[0] + nodeSize / 2 ]
+      }
+      if(topRange.nodes[topRange.nodes.length - 1][0] + nodeSize < topRange.x[1]) {
+        return [(topRange.x[1] + topRange.nodes[topRange.nodes.length - 1][0]) / 2, topRange.y[0] + nodeSize / 2 ]
+      }
+      for(let i = 0; i < topRange.nodes.length - 1; i++) {
+        const preNode = topRange.nodes[i]
+        const nextNode = topRange.nodes[i+1]
+        if(preNode[0] + nodeSize <= nextNode[0]) {
+          return [(preNode[0] + nextNode[0]) / 2, topRange.y[0] + nodeSize / 2 ]
+        }
+      }
+      if(bottomRange.nodes.length == 0) {
+        return [lx, bottomRange.y[0] + nodeSize / 2]
+      }
+      if(bottomRange.x[0] + nodeSize < bottomRange.nodes[0][0]) {
+        return [(bottomRange.x[0] + bottomRange.nodes[0][0]) / 2, bottomRange.y[0] + nodeSize / 2 ]
+      }
+      if(bottomRange.nodes[bottomRange.nodes.length - 1][0] + nodeSize < bottomRange.x[1]) {
+        return [(bottomRange.x[1] + bottomRange.nodes[bottomRange.nodes.length - 1][0]) / 2, bottomRange.y[0] + nodeSize / 2 ]
+      }
+      for(let i = 0; i < bottomRange.nodes.length - 1; i++) {
+        const preNode = bottomRange.nodes[i]
+        const nextNode = bottomRange.nodes[i+1]
+        if(preNode[0] + nodeSize <= nextNode[0]) {
+          return [(preNode[0] + nextNode[0]) / 2, bottomRange.y[0] + nodeSize / 2 ]
+        }
+      }
+      return [lx, ly]
+    }
   },
 };
 </script>

@@ -10,7 +10,7 @@
           :model="form"
           :rules="rules"
           label-position="right"
-          label-width="120px"
+          label-width="140px"
           ref="form"
           class="content-form"
         >
@@ -58,8 +58,8 @@
                 </hite-row>
                 <template v-if="form.type === 'INDICATOR'">
                   <hite-row v-if="form.indicator !=null && form.indicator != ''">
-                    <hite-form-item label="指标分析" prop="items">
-                      <hite-checkbox-group v-model="checkedIndicatorItems" @change="indicatorItemsChange" style="white-space:normal;">
+                    <hite-form-item label="指标分析" prop="checkedIndicatorItems">
+                      <hite-checkbox-group v-model="form.checkedIndicatorItems" @change="indicatorItemsChange" style="white-space:normal;">
                         <hite-checkbox v-for="item in indicatorItemsOptions"
                             :label="item.name" :key="item.name">
                             {{ item.label }}
