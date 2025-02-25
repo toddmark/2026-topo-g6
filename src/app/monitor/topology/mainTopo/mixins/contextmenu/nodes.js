@@ -313,7 +313,7 @@ const getNodes = (mainTopo, event) => {
 
   const physicsNodes = allSelectedNodes.filter(item => {
     const model = item.getModel();
-    return !model?.config.isVirtualNode && model.resourceClass !== 'Subnet' && !model?.config?.hasDeleted
+    return !model?.config.isVirtualNode && model.resourceClass !== 'Subnet' && !model?.config?.hasDeleted && model.type !== 'topo-node-terminal'
   });
 
   if (physicsNodes.length === 2) {

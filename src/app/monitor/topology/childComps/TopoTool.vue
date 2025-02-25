@@ -2106,7 +2106,6 @@ export default {
         const bx = b[0]
         return ax - bx;
       });
-      debugger
       if(rightRange.nodes.length == 0) {
         return [rightRange.x[0] + nodeSize / 2, ly]
       }
