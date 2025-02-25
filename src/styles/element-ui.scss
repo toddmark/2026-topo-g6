@@ -1248,12 +1248,12 @@ button.el-picker-panel__icon-btn {
         color: var(--basic-font-color);
         padding-left: 16px;
         padding-right: 16px;
-        // &.is-top:last-child {
-        //   padding-right: 0;
-        // }
-        // &.is-top:nth-child(2) {
-        //   padding-left: 0;
-        // }
+        &.is-top:last-child {
+          padding-right: 0;
+        }
+        &.is-top:nth-child(2) {
+          padding-left: 0;
+        }
 
         &.is-active {
           color: #39ADFF;
