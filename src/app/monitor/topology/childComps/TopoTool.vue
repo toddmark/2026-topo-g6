@@ -1877,6 +1877,10 @@ export default {
         const currentNode = this.graph.find("node", (node) => {
           return node.getModel().resourceId === resourceId;
         });
+        if(!currentNode) {
+          this.$message.error("没有找到");
+          return;
+        }
         if (utils.isIpAddress(this.searchLabel) && this.searchLabel !== currentNode.getModel().ip) {
           this.addLinkIp(currentNode, this.searchLabel, resourceId);
         }
@@ -2102,9 +2106,20 @@ export default {
         const bx = b[0]
         return ax - bx;
       });
+      debugger
       if(rightRange.nodes.length == 0) {
         return [rightRange.x[0] + nodeSize / 2, ly]
       }
+      if(leftRange.nodes.length == 0) {
+        return [leftRange.x[0] + nodeSize / 2, ly]
+      }
+      if(topRange.nodes.length == 0) {
+        return [lx, topRange.y[0] + nodeSize / 2]
+      }
+      if(bottomRange.nodes.length == 0) {
+        return [lx, bottomRange.y[0] + nodeSize / 2]
+      }
+
       if(rightRange.y[0] + nodeSize < rightRange.nodes[0][1]) {
         return [rightRange.x[0] + nodeSize / 2, (rightRange.y[0] + rightRange.nodes[0][1]) / 2 ]
       }
@@ -2117,9 +2132,6 @@ export default {
         if(preNode[1] + nodeSize <= nextNode[1]) {
           return [rightRange.x[0] + nodeSize / 2, (preNode[1] + nextNode[1]) / 2 ]
         }
-      }
-      if(leftRange.nodes.length == 0) {
-        return [leftRange.x[0] + nodeSize / 2, ly]
       }
       if(leftRange.y[0] + nodeSize < leftRange.nodes[0][1]) {
         return [leftRange.x[0] + nodeSize / 2, (leftRange.y[0] + leftRange.nodes[0][1]) / 2 ]
@@ -2134,9 +2146,6 @@ export default {
           return [leftRange.x[0] + nodeSize / 2, (preNode[1] + nextNode[1]) / 2 ]
         }
       }
-      if(topRange.nodes.length == 0) {
-        return [lx, topRange.y[0] + nodeSize / 2]
-      }
       if(topRange.x[0] + nodeSize < topRange.nodes[0][0]) {
         return [(topRange.x[0] + topRange.nodes[0][0]) / 2, topRange.y[0] + nodeSize / 2 ]
       }
@@ -2149,9 +2158,6 @@ export default {
         if(preNode[0] + nodeSize <= nextNode[0]) {
           return [(preNode[0] + nextNode[0]) / 2, topRange.y[0] + nodeSize / 2 ]
         }
-      }
-      if(bottomRange.nodes.length == 0) {
-        return [lx, bottomRange.y[0] + nodeSize / 2]
       }
       if(bottomRange.x[0] + nodeSize < bottomRange.nodes[0][0]) {
         return [(bottomRange.x[0] + bottomRange.nodes[0][0]) / 2, bottomRange.y[0] + nodeSize / 2 ]
