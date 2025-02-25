@@ -442,7 +442,11 @@ export default {
       renderContent(h, { node, data, store }) {
         return (
           <span class="custom-tree-node">
-            <span>{node.label}</span>
+            <hite-tooltip content={node.label}>
+              <div class="label-icon">
+                <span>{node.label}</span>
+              </div>
+            </hite-tooltip>
             {
               this.edite && (
                 <span class="node-btns">
