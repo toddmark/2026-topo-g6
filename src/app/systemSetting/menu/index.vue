@@ -394,6 +394,7 @@
             v-model="dashboardTableConfig"
             :page="dashboardPage"
             @load="getDashboardList"
+            v-if="dialogDashBoardVisible"
           >
           </hite-main-table>
         </div>

@@ -703,7 +703,9 @@ export default {
       }
     },
     getDashboardList(config) {
-      dashboardService.queryDashboardList(config).then(res => {
+      const model = JSON.parse(JSON.stringify(config));
+      model.filters = this.__andFilter(model.filters, this.__newFilter({ column: 'type', comparison: 'EQ', params: 'dashboard', condition: 'AND' }))
+      dashboardService.queryDashboardList(model).then(res => {
         if (res.status == 200) {
           this.dashboardPage = res.data.rows
           this.dashboardTableConfig.total = res.data.total

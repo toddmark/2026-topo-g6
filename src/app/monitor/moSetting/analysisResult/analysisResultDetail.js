@@ -122,10 +122,8 @@ export default {
           defaultZoom: 0.8,
         },
       };
-      
-      const topoContainer = document.body;
-      const width = topoContainer.clientWidth || 1200;
-      const height = topoContainer.clientHeight || 500;
+      const width = window.outerWidth || 1200;
+      const height = window.outerHeight || 500;
 
       // 默认配置
       const defaultConfig = {
