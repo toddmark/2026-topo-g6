@@ -202,6 +202,52 @@ export function splitString({
   return data;
 }
 
+export function filterBetweenArrays(params = {}) {
+  const { array, excludeArrays, key = "id" } = params;
+  const excludeMap = list2Map({ list: excludeArrays, key });
+  const filteredArray = array.filter((item) => !excludeMap.has(item[key]));
+
+  return filteredArray;
+}
+
+export function deduplicate ({ list, key = "value" }) {
+  const map = new Map();
+
+  return list.filter((item) => {
+    const isExist = map.get(item[key]);
+
+    if (!isExist) {
+      map.set(item[key], true);
+    }
+
+    return !isExist;
+  });
+}
+
+export const addIdToArrayItem = (arr, key = "_id") => {
+  return arr.map((item) => {
+    return {
+      ...item,
+      ...{
+        [key]: uuid(),
+      },
+    };
+  });
+};
+
+export const deleteIdToArrayItem = (arr, key = "_id") => {
+  return arr.map((item) => {
+    const { ...newItem } = item;
+    delete newItem[key];
+    return newItem;
+  });
+};
+
+export const getEnum = (name) => {
+  const dictionaryCache = store.getters.dictionaryInfo;
+  return dictionaryCache[name];
+}
+
 export function trimString(data) {
   data = getString(data);
   return data.trim();

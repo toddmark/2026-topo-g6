@@ -8,13 +8,7 @@
       top="9vh"
       @close="close"
     >
-      <div
-        class="dialog-wrapper"
-        v-hite-loading-progress="progressCfg.loading"
-        :element-progress-loading-text="progressCfg.text"
-        :element-progress-loading-attrs="JSON.stringify(progressCfg.progress)"
-        :element-progress-loading-text-dot="progressCfg.textDot"
-      >
+      <div class="dialog-wrapper" v-loading="loading">
         <hite-form
           :model="form"
           :rules="rules"
@@ -23,17 +17,14 @@
           ref="form"
         >
           <hite-form-item prop="ports" key="ports">
-            <port-table
-              v-model="form.ports"
-              :port2Desc="port2Desc"
-            ></port-table>
+            <port-table v-model="form.ports" :options="options"></port-table>
           </hite-form-item>
         </hite-form>
       </div>
       <span
         slot="footer"
         class="dialog-footer"
-        v-loading="progressCfg.loading"
+        v-loading="loading"
         element-loading-text=" "
         element-loading-spinner=" "
       >
