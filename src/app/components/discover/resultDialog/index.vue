@@ -25,7 +25,7 @@
     <div slot="footer" class="dialog-footer">
       <hite-button
         type="default"
-        v-if="['interrupted', 'succeed'].includes(recordStatus)"
+        v-if="['interrupted', 'succeed', 'failed'].includes(recordStatus)"
         @click="close"
       >
         关闭
