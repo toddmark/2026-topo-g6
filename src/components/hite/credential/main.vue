@@ -762,21 +762,22 @@ export default {
       }
     }
     // // 排个序
-    let tempOptions = JSON.parse(JSON.stringify(options));
-    let sshItem = tempOptions.findIndex((item) => item.value === "ssh");
-    if (sshItem > -1) {
-      const sshIndex = sshItem;
-      sshItem = tempOptions.slice(sshItem, sshItem + 1);
-      tempOptions.splice(sshIndex, 1);
-    }
-    let telnetItem = tempOptions.findIndex((item) => item.value === "telnet");
-    if (telnetItem > -1) {
-      const telnetIndex = telnetItem;
-      telnetItem = tempOptions.slice(telnetItem, telnetItem + 1);
-      tempOptions.splice(telnetIndex, 1);
-    }
+    // let tempOptions = JSON.parse(JSON.stringify(options));
+    // let sshItem = tempOptions.findIndex((item) => item.value === "ssh");
+    // if (sshItem > -1) {
+    //   const sshIndex = sshItem;
+    //   sshItem = tempOptions.slice(sshItem, sshItem + 1);
+    //   tempOptions.splice(sshIndex, 1);
+    // }
+    // let telnetItem = tempOptions.findIndex((item) => item.value === "telnet");
+    // if (telnetItem > -1) {
+    //   const telnetIndex = telnetItem;
+    //   telnetItem = tempOptions.slice(telnetItem, telnetItem + 1);
+    //   tempOptions.splice(telnetIndex, 1);
+    // }
 
-    options = [...sshItem, ...telnetItem, ...tempOptions];
+    // options = [...sshItem, ...telnetItem, ...tempOptions];
+    // 去掉头部排序
 
     return {
       options,

@@ -37,7 +37,6 @@ export default {
             li.className = 'tip-item';
             let valueStr = "";
             const order = Object.keys(this.__getTopoAlarmLevel()).map(item => parseInt(item));
-            console.log('order', order);
             order.forEach(item => {
               const span = document.createElement('span');
               span.className = 'alarm-item';

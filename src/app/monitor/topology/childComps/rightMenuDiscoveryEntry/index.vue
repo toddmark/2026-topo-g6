@@ -77,7 +77,9 @@ export default {
           mode: "",
           importMode: "auto",
           discoverLink: 1,
+          depthLimit: 3,
           topologyList: [],
+          credentialList: []
         };
       }
     },
@@ -98,8 +100,9 @@ export default {
           mode: "",
           importMode: "auto",
           discoverLink: 1,
-          topologyList: [],
           depthLimit: 3,
+          topologyList: [],
+          credentialList: []
         },
       },
       disableMap: {
@@ -203,10 +206,7 @@ export default {
       credentialService.page(config).then((res) => {
         if (res.data.total > 0) {
           this.credential = res.data.rows[0];
-          console.log(
-            "🚀 ~ credentialService.page ~ this.credential:",
-            this.credential
-          );
+          this.discovery.plan.credentialList = [this.credential.id];
           if (!this.credential.parameters) {
             this.credential.parameters = {
               communityRead: "public",
