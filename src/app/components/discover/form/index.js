@@ -31,9 +31,6 @@ export default {
       type: Object,
       default: () => ({}),
     },
-    topoLabel: {
-      type: String,
-    },
     topoName: {
       type: String,
     },
