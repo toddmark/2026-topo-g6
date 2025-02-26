@@ -78,6 +78,7 @@ export default {
     warehouseOptions() {
       return {
         animation: 0,
+        sort: false,
         ghostClass: "ghost",
         group: {
           name: "warehouse",
@@ -89,6 +90,7 @@ export default {
     designerOptions() {
       return {
         animation: 0,
+        sort: true,
         ghostClass: "ghost",
         group: {
           name: "designer",
