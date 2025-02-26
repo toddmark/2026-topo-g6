@@ -773,7 +773,7 @@ export default {
       protocolInputType,
       mode: { id: 16 },
       checkList: ["snmp", "ssh", "telnet"],
-      collapseValue: ["1", "snmp"],
+      collapseValue: ["1"],
     };
   },
 
@@ -792,7 +792,9 @@ export default {
             if (res.data != null) {
               let len = res.data.length;
               let needClear = [...onlyProtocol];
+              this.collapseValue = ["1"]
               for (let key in res.data) {
+                this.collapseValue.push(key)
                 needClear = needClear.filter((item) => {
                   return item !== key;
                 });
