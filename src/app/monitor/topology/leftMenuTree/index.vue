@@ -36,7 +36,7 @@
     </div>
     <el-tree
       class="menu-tree"
-      :default-expanded-keys="expandedTree"
+      :default-expanded-keys="currentNode? [`${currentNode.id}-${currentNode.isLeaf}`]: []"
       :data="treeData"
       :filter-node-method="
         (value, data, node) => this.$filterNode(value, data, node)
