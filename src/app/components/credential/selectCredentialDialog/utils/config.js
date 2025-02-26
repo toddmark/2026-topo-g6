@@ -1,6 +1,7 @@
 export const getTableConfig = () => {
   return {
     selectMode: "multi",
+    height: 600,
     refresh: {
       topics: "monitor_credential",
     },

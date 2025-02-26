@@ -4,6 +4,7 @@
     :visible="visible"
     width="1000px"
     height="80%"
+    top="7vh"
     @close="close"
   >
     <div class="dialog-wrapper">
