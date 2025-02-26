@@ -10,6 +10,7 @@ const material = {
       validator: "none",
       category: "",
       defaultValue: "",
+      labelWidth: 120
     },
     style: {
     },

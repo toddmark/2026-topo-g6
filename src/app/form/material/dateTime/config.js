@@ -11,6 +11,7 @@ const material = {
       type:"dateTime",//是日期加时间or单独日期
       dataType:"string",//选择的property对应的datatype是什么
       defaultValue: "",
+      labelWidth: 120
     },
     style: {
     },

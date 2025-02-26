@@ -179,17 +179,9 @@
               prop="topologyList"
               key="topologyList"
             >
-              <el-input
-                placeholder="请选择"
-                readonly
-                :value="topoLabel"
-                v-if="disableMap.topologyList"
-              >
-              </el-input>
               <topo-select
                 v-model="plan.topologyList"
                 :readonly="disabled"
-                v-else
               ></topo-select>
             </hite-form-item>
           </hite-col>

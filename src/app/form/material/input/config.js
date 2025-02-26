@@ -13,7 +13,8 @@ const material = {
       defaultValue: "",
       max: 200,
       unit: null,
-      unitConvert: false
+      unitConvert: false,
+      labelWidth: 120
     },
     style: {
     },

@@ -37,7 +37,7 @@ export const getTableConfig = (args = {}) => {
         widthFixed: true,
       },
       {
-        name: "ips",
+        name: "sourceIp",
         label: "接入设备IP",
         width: 150,
         type: "list",
@@ -46,7 +46,7 @@ export const getTableConfig = (args = {}) => {
         widthFixed: true,
       },
       {
-        name: "ports",
+        name: "portName",
         label: "接入端口",
         width: 150,
         type: "list",
