@@ -13,7 +13,8 @@ const material = {
         update: true,
         delete: true
       },
-      limit: -1
+      limit: -1,
+      labelWidth: 120
     },
     style: {
     },

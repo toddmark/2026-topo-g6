@@ -13,6 +13,7 @@ const material = {
       dataType:"",//string,number,enum
       validator: "none",
       defaultValue: "",
+      labelWidth: 120
     },
     style: {
     },

@@ -7,7 +7,8 @@ const material = {
   data: {
     parameters: {
       template: "resource",
-      add: false
+      add: false,
+      labelWidth: 120
     },
     style: {
     },

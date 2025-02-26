@@ -9,6 +9,7 @@ const material = {
     parameters: {
       validator: "none",
       defaultValue: "",
+      labelWidth: 120
     },
     style: {
     },

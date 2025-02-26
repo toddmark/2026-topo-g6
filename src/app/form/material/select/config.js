@@ -11,6 +11,7 @@ const material = {
       options:[],
       dataType:"",//string,number,enum
       validator: "none",
+      labelWidth: 120
     },
     style: {
     },

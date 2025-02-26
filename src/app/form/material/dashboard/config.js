@@ -10,6 +10,7 @@ const material = {
       labelPosition:"hidden",
       dashboardName: '',
       dashboardLabel: '',
+      labelWidth: 120
     },
     style: {
     },
