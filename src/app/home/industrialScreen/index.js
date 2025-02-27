@@ -7,10 +7,12 @@ import IndustrialScreenAlarm from "@/app/home/industrialScreen/alarm/index.vue";
 import IndustrialScreenTopo from "@/app/home/industrialScreen/topo/index.vue";
 import IndustrialScreenTopoRef from "@/app/home/industrialScreen/topoRef/index.vue";
 import IndustrialScreenTopoGt from "@/app/home/industrialScreen/topoGt/index.vue";
+import IndustrialScreenTopoFengJiaTa from "@/app/home/industrialScreen/topoFengJiaTa/index.vue";
 import industrialScreenService from '@/api/home/industrialScreenService.js';
 import { debounce } from "lodash";
 
 // import './mock.js';
+import fengJiaTaMock from "./topoFengJiaTa/mock.json";
 import midLeftJson from "./midLeft.json"
 import midRightJson from "./midRight.json"
 import midTopJson from "./midTop.json"
@@ -31,16 +33,17 @@ export default {
     industrialScreenResourceCount,
     industrialScreenPerformanceTop5,
     industrialScreenPerformance2Top10,
-    IndustrialScreenTopoGt
+    IndustrialScreenTopoGt,
+    IndustrialScreenTopoFengJiaTa,
   },
   computed: {},
   data() {
     return {
-      imageJson:{
-        midLeftImage:{jsonData:midLeftJson},
-        midRightImage:{jsonData:midRightJson},
-        midTopImage:{jsonData:midTopJson},
-        topImage:{jsonData:topJson},
+      imageJson: {
+        midLeftImage: { jsonData: midLeftJson },
+        midRightImage: { jsonData: midRightJson },
+        midTopImage: { jsonData: midTopJson },
+        topImage: { jsonData: topJson },
       },
       containerWidth: 0,
       containerHeight: 0,
@@ -49,15 +52,17 @@ export default {
       containerScaleY: 1,
       date: this.dateStr(),
       config: null,
-      refreshKey:0,
-      resizeObserver:null
+      refreshKey: 0,
+      resizeObserver: null
     }
   },
   mounted() {
     industrialScreenService.getSettings().then(res => {
       if (res.status === 200) {
         this.config = res.data;
-        this.$nextTick(()=>{
+        // this.config = fengJiaTaMock;
+
+        this.$nextTick(() => {
           this.handleResize();
           // window.addEventListener('resize', this.handleResize);
           this.resizeObserver = new ResizeObserver(items => {
@@ -78,10 +83,10 @@ export default {
     }
   },
   methods: {
-    forceRefreshPage(){
+    forceRefreshPage() {
       this.refreshKey++;
     },
-    updateDate(){
+    updateDate() {
       this.date = this.dateStr()
     },
     dateStr() {
@@ -95,7 +100,7 @@ export default {
       const seconds = String(now.getSeconds()).padStart(2, '0'); // 用'0'填充至两位数
       return `${year}年${month}月${day}日 \xa0 星期${weekDay} \xa0 ${hours}:${minutes}:${seconds}`;
     },
-    handleResize: debounce(function() {
+    handleResize: debounce(function () {
       let nowWidth = this.$refs.containerWrapper.offsetWidth;
       let calcHeightByNowWidth = nowWidth / $designWidth * $designHeight;
       let nowHeight = this.$refs.containerWrapper.offsetHeight;
