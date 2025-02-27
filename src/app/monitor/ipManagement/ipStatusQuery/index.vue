@@ -1,7 +1,7 @@
 <template>
   <div class="ip-status-query-page">
     <div class="ip-status-query" v-loading="loading">
-      <div class="monitor-params-btn">
+      <div class="monitor-params-btn" v-permission="['monitor:ipStatusQuery:setting']">
         <i class="el-icon-setting" @click="openSetting"></i>
       </div>
       <div class="search-container">
