@@ -8,6 +8,9 @@
               <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
             </div>
           </hite-input>
+          <div class="btn-wrapper" :title="hideZeroLeafNode? '显示所有': '隐藏无数据节点'" @click="showSwitchChange" slot="actions">
+            <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe6e3;</i>
+          </div>
         </div>
         <div class="left-flexible-wrapper">
           <el-tree ref="tree" class="filter-tree" :data="metaTree" :props="treeProps"
@@ -190,6 +193,36 @@
     .col-ip {
       white-space: nowrap;
       color: var(--basic-font-color);
+    }
+  }
+
+  .search-wrapper {
+    display: flex;
+    align-items: center;
+
+    .search-input {
+      flex-grow: 1;
+      width: 0;
+    }
+
+    .btn-wrapper {
+      width: 32px;
+      height: 32px;
+      text-align: center;
+      line-height: 32px;
+      border: 1px solid var(--basic-border-color);
+      background: rgba(199, 208, 229, 0.1);
+      border-radius: 4px 4px 4px 4px;
+      margin-left: 8px;
+      user-select: none;
+      cursor: pointer;
+      &.disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        .iconfont {
+          opacity: 0.6;
+        }
+      }
     }
   }
 
