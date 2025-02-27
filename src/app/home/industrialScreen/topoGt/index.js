@@ -94,12 +94,8 @@ export default {
         }
         this.topoData = this.config.topos
         this.topoData.links.forEach((link, index) => {
-          if(link.data && link.data.stpStatus && link.data.stpStatus !== "0") {
-            link.jsonData = jsonData[5][index];
-          } else {
-            const lv = this.linkAlarmLv(link, alarmList)
-            link.jsonData = jsonData[lv-1][index];
-          }
+          const lv = this.linkAlarmLv(link, alarmList)
+          link.jsonData = jsonData[lv-1][index];
         });
         this.topoData.nodes.forEach(node => {
           if(node.type && node.type === 'topo') {
