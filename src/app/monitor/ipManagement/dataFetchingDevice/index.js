@@ -131,6 +131,12 @@ export default {
               row[key] = row[key] == null ? "-" : row[key];
             });
 
+            row._originMetaClass = row.metaClass;
+
+            if (row.metaClass === "moxa_switch") {
+              row.metaClass = "moxa";
+            }
+
             return row;
           });
 

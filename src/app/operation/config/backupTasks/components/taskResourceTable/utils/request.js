@@ -103,6 +103,8 @@ const topoPeek = async (params = {}) => {
           const { id, label, ip, manufacturer, model } = item;
           return { id, label, ip, manufacturer, model };
         });
+      } else {
+        console.error(res.message);
       }
 
       return originResourceList;
