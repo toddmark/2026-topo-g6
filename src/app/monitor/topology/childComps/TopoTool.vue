@@ -2276,6 +2276,7 @@ export default {
             : node.get("model").mac === this.searchLabelIsIp;
         })
         if(item) {
+          this.removeLocationButtonDom()
           const nodes = this.graph.getNodes();
           if (nodes.length > 0) {
             nodes.forEach((item) => {
