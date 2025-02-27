@@ -1404,7 +1404,6 @@ export default {
                   label = mac;
                   break;
               }
-                console.log("🚀 ~ nodes.map ~ label:", label)
               if (label) {
                 nodesOptions[index].options.push({
                   category: nodesOptions[index].name,
@@ -1657,60 +1656,36 @@ export default {
 
       return sums;
     },
-    checkIfIpOrMac(val) {
+    checkIfIpOrMac(val) { // 返回true，代表本拓扑图有此ip或者mac
+      let searchLabelIsIp = false;
+      let searchLabelIsMac = false;
       if (utils.isIpAddress(val)) {
-        this.searchLabelIsIp = true;
-        this.searchLabelIsMac = false;
+        searchLabelIsIp = true;
       } else if (utils.isMac(val)) {
-        this.searchLabelIsIp = false;
-        this.searchLabelIsMac = true;
-      } else {
-        this.searchLabelIsIp = false;
-        this.searchLabelIsMac = false;
+        searchLabelIsMac = true;
       }
-      if (this.searchLabelIsIp || this.searchLabelIsMac) {
-        const topoSuggestionDom = document.getElementsByClassName(
-          "topo-search-suggestion "
-        )[0];
-        if (topoSuggestionDom) {
-          const locationDiv = topoSuggestionDom.querySelector(".location-div");
-          if (locationDiv) {
-            const locationSpan = locationDiv.querySelector(".location-span");
-            if (locationSpan) {
-              locationSpan.innerHTML = this.searchLabelIsIp
-                ? "IP定位"
-                : "MAC定位";
-            } else {
-              const span = document.createElement("span");
-              span.classList.add("location-span");
-              span.innerHTML = this.searchLabelIsIp ? "IP定位" : "MAC定位";
-              span.onclick = this.startLocationNode;
-              locationDiv.appendChild(span);
-            }
-          } else {
-            const div = document.createElement("div");
-            div.classList.add("location-div");
-            const span = document.createElement("span");
-            span.classList.add("location-span");
-            span.innerHTML = this.searchLabelIsIp ? "IP定位" : "MAC定位";
-            span.onclick = this.startLocationNode;
-            div.appendChild(span);
-            topoSuggestionDom.appendChild(div);
+      this.searchLabelIsIp = searchLabelIsIp
+      this.searchLabelIsMac = searchLabelIsMac
+      // 如果此拓扑图有此IP或者MAC，则不出现定位按钮
+      if (searchLabelIsIp || searchLabelIsMac) {
+        if(searchLabelIsIp) {
+          const ipOptions = this.searchResult.find(s => s.name === 'manageIP').options
+          if(ipOptions.findIndex(io => io.label === val) >= 0) {
+            this.removeLocationButtonDom()
+            return true
+          }
+        } else if(searchLabelIsMac) {
+          const macOptions = this.searchResult.find(s => s.name === 'MACaddress').options
+          if(macOptions.findIndex(io => io.label === val) >= 0) {
+            this.removeLocationButtonDom()
+            return true
           }
         }
+        this.createLocationButtonDom()
       } else {
-        const topoSuggestionDom = document.getElementsByClassName(
-          "topo-search-suggestion "
-        )[0];
-        const locationDiv = topoSuggestionDom.querySelector(".location-div");
-        if (locationDiv) {
-          const locationSpan = locationDiv.querySelector(".location-span");
-          if (locationSpan) {
-            locationSpan.onclick = null;
-          }
-          topoSuggestionDom.removeChild(locationDiv);
-        }
+        this.removeLocationButtonDom()
       }
+      return false
     },
     startLocationNode() {
       const type = this.searchLabelIsIp ? "ip" : "mac";
@@ -2246,6 +2221,90 @@ export default {
       }
       return [lx, ly];
     },
+    createLocationButtonDom() {
+      const topoSuggestionDom = document.getElementsByClassName(
+        "topo-search-suggestion "
+      )[0];
+      if (topoSuggestionDom) {
+        const locationDiv = topoSuggestionDom.querySelector(".location-div");
+        if (locationDiv) {
+          const locationSpan = locationDiv.querySelector(".location-span");
+          if (locationSpan) {
+            locationSpan.innerHTML = this.searchLabelIsIp
+              ? "IP定位"
+              : "MAC定位";
+          } else {
+            const span = document.createElement("span");
+            span.classList.add("location-span");
+            span.innerHTML = this.searchLabelIsIp ? "IP定位" : "MAC定位";
+            span.onclick = this.startLocationNode;
+            locationDiv.appendChild(span);
+          }
+        } else {
+          const div = document.createElement("div");
+          div.classList.add("location-div");
+          const span = document.createElement("span");
+          span.classList.add("location-span");
+          span.innerHTML = this.searchLabelIsIp ? "IP定位" : "MAC定位";
+          span.onclick = this.startLocationNode;
+          div.appendChild(span);
+          topoSuggestionDom.appendChild(div);
+        }
+      }
+    },
+    removeLocationButtonDom() {
+      const topoSuggestionDom = document.getElementsByClassName(
+        "topo-search-suggestion "
+      )[0];
+      if(topoSuggestionDom) {
+        const locationDiv = topoSuggestionDom.querySelector(".location-div");
+        if (locationDiv) {
+          const locationSpan = locationDiv.querySelector(".location-span");
+          if (locationSpan) {
+            locationSpan.onclick = null;
+          }
+          topoSuggestionDom.removeChild(locationDiv);
+        }
+      }
+    },
+    jumpInFromLocationTable() {
+      const flag = this.checkIfIpOrMac(this.searchLabel)
+      if(flag) {
+        let item = this.graph.find("node", (node) => {
+          return this.searchLabelIsIp
+            ? node.get("model").ip === this.searchLabelIsIp
+            : node.get("model").mac === this.searchLabelIsIp;
+        })
+        if(item) {
+          const nodes = this.graph.getNodes();
+          if (nodes.length > 0) {
+            nodes.forEach((item) => {
+              item.setState("selected", false);
+            });
+          }
+
+          const edges = this.graph.getEdges();
+          if (edges.length > 0) {
+            edges.forEach((item) => {
+              item.setState("selected", false);
+            });
+          }
+
+          const combos = this.graph.getCombos();
+          if (combos.length > 0) {
+            combos.forEach((item) => {
+              item.setState("selected", false);
+            });
+          }
+          item.setState("selected", true);
+          executeAnimation(item, this.graph);
+        } else {
+          this.startLocationNode()
+        }
+      } else {
+        this.startLocationNode()
+      }
+    }
   },
 };
 </script>

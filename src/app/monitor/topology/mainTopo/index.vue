@@ -1183,7 +1183,7 @@ export default {
             this.$refs["topoTool"].searchLabel = searchLabel;
             this.$refs["topoTool"].locationData = locationData;
             if (searchLabel != null && searchLabel !== "") {
-              this.$refs["topoTool"].locationNodeByInitSearchLabel();
+              this.$refs["topoTool"].jumpInFromLocationTable();
             }
           });
         });
