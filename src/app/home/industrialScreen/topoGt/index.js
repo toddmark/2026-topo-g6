@@ -82,7 +82,7 @@ export default {
       return lv;
     },
     loadData() {
-      const linkIds = this.topoData.links.filter(link => link.data && link.data.stpStatus && link.data.stpStatus === "0").map(item => item.id)
+      const linkIds = this.topoData.links.filter(link => link.data && link.data.stpStatus && link.data.stpStatus === "0").map(link => link.data.id)
       const model = { alarmStatus: "ALARM", filters: [], pageNum:1, pageSize: 10000 }
       model.filters.push(this.__newFilter({column: 'resourceId', comparison: 'IN', params: linkIds, condition: 'AND'}))
       return alarmService.queryAlarmList(model).then((res) => {
