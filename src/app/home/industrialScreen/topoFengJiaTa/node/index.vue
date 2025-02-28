@@ -29,6 +29,8 @@
   }
 
   .node-label, .node-label-top {
+    position: relative;
+    z-index: 1;
     height: 22px;
     overflow-wrap: break-word;
     color: #FFFFFF;
