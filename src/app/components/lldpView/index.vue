@@ -792,8 +792,8 @@ export default {
         this.graph.zoomTo(targetScale);
         // 居中显示
         const center = {
-          x: containerWidth / 2 - (bbox.minX + bbox.maxX) * targetScale / 2,
-          y: containerHeight / 2 - (bbox.minY + bbox.maxY) * targetScale / 2,
+          x: containerWidth / 2 - (bbox.maxX - bbox.minX) * targetScale / 2,
+          y: containerHeight / 2 - (bbox.maxY - bbox.minY) * targetScale / 2,
         };
         this.graph.moveTo(center.x, center.y);
       }
