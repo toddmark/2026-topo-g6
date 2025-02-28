@@ -25,11 +25,11 @@
         <tr class="tr">
           <th>起点资源</th>
           <td>
-            <resource-picker v-model="form.fromId" :meta="'Resource'" :readonly="true"></resource-picker>
+            <resource-label v-model="form.fromId"></resource-label>
           </td>
           <th>终点资源</th>
           <td>
-            <resource-picker v-model="form.toId" :meta="'Resource'" :readonly="true"></resource-picker>
+            <resource-label v-model="form.toId"></resource-label>
           </td>
         </tr>
         <tr class="tr">
@@ -120,7 +120,7 @@
 </template>
 <script>
 import widgetService from '@/api/home/widget/widgetService.js';
-import resourcePicker from "@/app/components/resource/picker/index.vue";
+import resourceLabel from "@/app/components/resource/label/index.vue";
 import resourceMeta from "@/app/components/meta/resource/index.vue";
 import errNotice from "@/app/home/components/err-notice/index.vue"
 import onSizeChanged from "@/app/home/mixins/onSizeChanged.js"
@@ -129,7 +129,7 @@ export default {
   name: "serverForm",
   mixins: [onSizeChanged],
   components: {
-    resourcePicker,
+    resourceLabel,
     resourceMeta,
     errNotice,
   },
