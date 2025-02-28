@@ -64,7 +64,7 @@
           </hite-tooltip>
           <th>取数资源</th>
           <td>
-            <resource-picker :value="form.getDataDirection == 'to'? form.toId: form.fromId" :meta="'Resource'" :readonly="true"></resource-picker>
+            <hite-radio-group v-model="form.getDataDirection" :options="dataDirectionOptions" disabled />
           </td>
         </tr>
         <tr class="tr">
@@ -155,7 +155,17 @@ export default {
       isBeeper: false,
       lineClampNum: 1,
       borderBottom: 0,
-      showTooltip: false
+      showTooltip: false,
+      dataDirectionOptions: [{
+        value: 'from',
+        label: '起点'
+      }, {
+        value: 'to',
+        label: '终点'
+      }, {
+        value: 'both',
+        label: '双向'
+      }]
     };
   },
   mounted() {
