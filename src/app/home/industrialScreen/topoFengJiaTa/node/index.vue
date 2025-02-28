@@ -1,10 +1,22 @@
 <template>
-  <div :class="['node-container', { 'node-topo' : node.type === 'topo'}]" :style="'top:'+node.top+'px;left:'+node.left+'px'">
+  <div
+    :class="[
+      'node-container',
+      {
+        'node-topo': node.type === 'topo',
+        'scaleUp': node.ip === '192.168.200.1',
+      },
+    ]"
+    :style="'top:' + node.top + 'px;left:' + node.left + 'px'"
+  >
     <div class="node-label-top" v-if="node.titlePosition === 'top'">
       {{ node.label }}
     </div>
     <img :src="node.image" class="node-image" />
-    <div class="node-label"  v-if="!node.titlePosition || node.titlePosition !== 'top'">
+    <div
+      class="node-label"
+      v-if="!node.titlePosition || node.titlePosition !== 'top'"
+    >
       {{ node.label }}
     </div>
   </div>
@@ -23,22 +35,26 @@
   justify-content: flex-start;
   align-items: center;
 
+  &.scaleUp {
+    transform: scale(1.2);
+  }
   .node-image {
     width: 66px;
     height: 42px;
   }
 
-  .node-label, .node-label-top {
+  .node-label,
+  .node-label-top {
     position: relative;
     z-index: 1;
     height: 22px;
     overflow-wrap: break-word;
-    color: #FFFFFF;
+    color: #ffffff;
     font-size: 12px;
     text-align: center;
     white-space: nowrap;
     line-height: 22px;
-    margin-top: 3px;
+    margin-top: -4px;
     &.node-label-top {
       margin-top: 0;
       margin-bottom: 2px;
@@ -51,7 +67,8 @@
       width: 100px;
       height: 90px;
     }
-    .node-label, .node-label-top {
+    .node-label,
+    .node-label-top {
       margin-top: 2px;
       &.node-label-top {
         margin-top: 0;
@@ -59,6 +76,5 @@
       }
     }
   }
-
 }
 </style>
