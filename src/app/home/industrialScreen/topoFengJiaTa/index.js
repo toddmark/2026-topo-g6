@@ -111,7 +111,11 @@ export default {
           node.label = node.name || node.ip;
           // 开发定位用
           // node.label = node.top + ', ' + node.left;
-          node.image = '/static/images/industrialScreen/' + 'node-gt-' + this.nodeAlarmLv(node, alarmList) + '.png';
+          if(node.ip ==='192.168.200.1') {
+            node.image = '/static/images/industrialScreen/fengJiaTa/' + 'node-' + this.nodeAlarmLv(node, alarmList) + '.png';
+          } else {
+            node.image = '/static/images/industrialScreen/' + 'node-gt-' + this.nodeAlarmLv(node, alarmList) + '.png';
+          }
         });
       })
 

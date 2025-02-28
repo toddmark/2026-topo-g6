@@ -4,7 +4,6 @@
       'node-container',
       {
         'node-topo': node.type === 'topo',
-        'scaleUp': node.ip === '192.168.200.1',
       },
     ]"
     :style="'top:' + node.top + 'px;left:' + node.left + 'px'"
@@ -12,7 +11,10 @@
     <div class="node-label-top" v-if="node.titlePosition === 'top'">
       {{ node.label }}
     </div>
-    <img :src="node.image" class="node-image" />
+    <img
+      :src="node.image"
+      :class="['node-image', { scaleUp: node.ip === '192.168.200.1' }]"
+    />
     <div
       class="node-label"
       v-if="!node.titlePosition || node.titlePosition !== 'top'"
@@ -35,12 +37,14 @@
   justify-content: flex-start;
   align-items: center;
 
-  &.scaleUp {
-    transform: scale(1.2);
-  }
   .node-image {
     width: 66px;
     height: 42px;
+
+    &.scaleUp {
+      width: 134px;
+      height: 86px;
+    }
   }
 
   .node-label,

@@ -10,7 +10,7 @@
 <style lang="scss" scoped>
 .link-container {
   position: absolute;
-  width: 800px;
-  height: 500px;
+  width: 930px;
+  left: -70px;
 }
 </style>
