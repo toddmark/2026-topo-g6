@@ -34,7 +34,7 @@
     height: 22px;
     overflow-wrap: break-word;
     color: #FFFFFF;
-    font-size: 14px;
+    font-size: 12px;
     text-align: center;
     white-space: nowrap;
     line-height: 22px;
