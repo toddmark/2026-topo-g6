@@ -52,7 +52,6 @@
     height: 500px;
     top: 30px;
     left: 4px;
-    transform: scale(1.2);
   }
 }
 </style>
