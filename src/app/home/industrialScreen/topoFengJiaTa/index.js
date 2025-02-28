@@ -3,6 +3,7 @@ import { jsonData } from './json/json.js';
 import IndustrialScreenTopoLink from "@/app/home/industrialScreen/topoFengJiaTa/link/index.vue";
 import IndustrialScreenTopoNode from "@/app/home/industrialScreen/topoFengJiaTa/node/index.vue";
 import alarmService from '@/api/monitor/alarmService.js'
+import { node } from 'clipboard';
 
 export default {
   name: "industrialScreenTopo",
@@ -43,7 +44,8 @@ export default {
     },
     init() {
       this.lock = true
-      this.loadTopoTree().then(() => {
+      // 回调地狱，垃圾代码
+      this.loadNetworkByIP().then(() => {
         this.loadLinksByIP().then(() => {
           this.loadData().then(() => {
             this.lock = false
@@ -53,23 +55,40 @@ export default {
     },
     linkAlarmLv(link, alarmList) {
       let lv = 1
-      if (alarmList.some(alarm => alarm.alarmLevel === 5 && alarm.resourceId === link?.data?.id)) {
-        lv = 2
+      if(alarmList.some(alarm=> alarm.alarmLevel===5 && alarm.resourceId === link.data.id)) {
+        lv = 5
+      // } else if(alarmList.some(alarm=> alarm.alarmLevel===4 && alarm.resourceId === link.data.id)) {
+      //   lv = 4
+      // } else if(alarmList.some(alarm=> alarm.alarmLevel===3 && alarm.resourceId === link.data.id)) {
+      //   lv = 3
+      // } else if(alarmList.some(alarm=> alarm.alarmLevel===2 && alarm.resourceId === link.data.id)) {
+      //   lv = 2
+      // } else if(alarmList.some(alarm=> alarm.alarmLevel===1 && alarm.resourceId === link.data.id)) {
+      //   lv = 1
       }
       return lv
     },
     nodeAlarmLv(node, alarmList) {
       let lv = 1
-      if (alarmList.some(alarm => alarm.alarmLevel === 5 && alarm.resourceIp === node.ip)) {
-        lv = 2
+      if(alarmList.some(alarm=> alarm.alarmLevel===5 && alarm.resourceIp===node.ip)) {
+        lv = 5
+      // } else if(alarmList.some(alarm=> alarm.alarmLevel===4 && alarm.resourceIp===node.ip)) {
+      //   lv = 4
+      // } else if(alarmList.some(alarm=> alarm.alarmLevel===3 && alarm.resourceIp===node.ip)) {
+      //   lv = 3
+      // } else if(alarmList.some(alarm=> alarm.alarmLevel===2 && alarm.resourceIp===node.ip)) {
+      //   lv = 2
+      // } else if(alarmList.some(alarm=> alarm.alarmLevel===1 && alarm.resourceIp===node.ip)) {
+      //   lv = 1
       }
       return lv;
     },
     loadData() {
-
-      const linkIds = this.topoData.links.filter(link => link.data && link.data.stpStatus && link.data.stpStatus === "0").map(item => item.data.id)
+      const nodeResourceId = this.config.topos.nodes.filter(node => node.data).map(item => item.data.id);
+      const linkIds = this.config.topos.links.filter(link => link.data && link.data.stpStatus && link.data.stpStatus === "0").map(item => item.data.id)
       const model = { alarmStatus: "ALARM", filters: [], pageNum: 1, pageSize: 10000 }
-      model.filters.push(this.__newFilter({ column: 'resourceId', comparison: 'IN', params: linkIds, condition: 'AND' }))
+      const allIds = [...nodeResourceId, ...linkIds];
+      model.filters.push(this.__newFilter({ column: 'resourceId', comparison: 'IN', params: allIds, condition: 'AND' }))
       return alarmService.queryAlarmList(model).then((res) => {
         let alarmList = []
         if (res.status === 200) {
@@ -89,23 +108,10 @@ export default {
         });
 
         this.topoData.nodes.forEach(node => {
-          node.label = node.ip;
+          node.label = node.name || node.ip;
           // 开发定位用
           // node.label = node.top + ', ' + node.left;
-          if (node.type && node.type === 'topo') {
-            let found = this.findTopoByLabelOrId(this.topoTree, node.label, node.id)
-            let level = 1
-            if (found) {
-              if (found.alarmCount.length > 0) {
-                level = Math.max(
-                  ...found.alarmCount.map((item) => item.level)
-                );
-              }
-            }
-            node.image = '/static/images/industrialScreen/' + 'topo-gt-' + level + '.webp';
-          } else {
-            node.image = '/static/images/industrialScreen/' + 'node-gt-' + this.nodeAlarmLv(node, alarmList) + '.png';
-          }
+          node.image = '/static/images/industrialScreen/' + 'node-gt-' + this.nodeAlarmLv(node, alarmList) + '.png';
         });
       })
 
@@ -119,10 +125,25 @@ export default {
         }
       })
     },
+    loadNetworkByIP() {
+      const allIps = this.config.topos.nodes.map(node => node.ip);
+      return industrialScreenService.queryNetworkByIp(allIps).then(res => {
+        if (res.status === 200) {
+          const rows = res.data.rows
+          this.config.topos.nodes.forEach((node, index) => {
+            const ret = rows.find(row => (row.ip === node.ip))
+            if (ret) {
+              node.data = ret
+            }
+          })
+        }
+      })
+    },
     loadLinksByIP() {
-      const fromIps = Array.from(new Set(this.config.topos.links.filter(topo => topo.fromIp !== null && topo.fromIp !== '').map(topo => topo.fromIp)))
-      const toIps = Array.from(new Set(this.config.topos.links.filter(topo => topo.toIp !== null && topo.toIp !== '').map(topo => topo.toIp)))
-      return industrialScreenService.queryLinksByFromIpsAndToIps(fromIps, toIps).then(res => {
+      const allIps = this.config.topos.nodes.map(node => node.ip);
+      // const fromIps = Array.from(new Set(this.config.topos.links.filter(topo => topo.fromIp !== null && topo.fromIp !== '').map(topo => topo.fromIp)))
+      // const toIps = Array.from(new Set(this.config.topos.links.filter(topo => topo.toIp !== null && topo.toIp !== '').map(topo => topo.toIp)))
+      return industrialScreenService.queryLinksByFromIpsAndToIps(allIps, allIps).then(res => {
         if (res.status === 200) {
           const rows = res.data.rows
           this.config.topos.links.forEach((link, index) => {
@@ -131,7 +152,6 @@ export default {
               link.data = ret
             }
           })
-          this.topoData.links = this.config.topos.links;
         }
       })
     },

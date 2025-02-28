@@ -91,6 +91,30 @@ const queryLinksByFromIpsAndToIps = (fromIps, toIps) => {
   })
 }
 
+const queryNetworkByIp = (ips) => {
+  let model = {
+    metaClass: "network",
+    pageNum: 1,
+    pageSize: 9999,
+    filters: [
+      {
+        "column": "ip",
+        "comparison": "IN",
+        "params": ips,
+        "condition": "AND",
+        "enumMultiple": false,
+        "meta": false,
+      }
+    ],
+  };
+
+  return cmdbRequest({
+    url: '/api/v1/resource/object/page',
+    method: 'post',
+    data: model
+  })
+}
+
 export default {
   getTopoTree,
   queryResourceCount,
@@ -101,5 +125,6 @@ export default {
   queryHealthCount,
   queryIpCount,
   getSettings,
-  queryLinksByFromIpsAndToIps
+  queryLinksByFromIpsAndToIps,
+  queryNetworkByIp,
 }

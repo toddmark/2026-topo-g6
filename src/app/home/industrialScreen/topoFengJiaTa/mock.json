@@ -115,24 +115,28 @@
       "nodes": [
         {
           "seq": 1,
+          "name": "WanZhaoWangHeXin",
           "ip": "192.168.200.1",
           "top": 254,
           "left": 360
         },
         {
           "seq": 2,
+          "name": "ZhongYangBian",
           "ip": "192.168.200.2",
           "top": 228,
           "left": 274
         },
         {
           "seq": 3,
+          "name": "YiCaiQvErHao",
           "ip": "192.168.200.3",
           "top": 196,
           "left": 180
         },
         {
           "seq": 4,
+          "name": "ErCaiQv",
           "ip": "192.168.200.4",
           "top": 137,
           "left": 85,
@@ -140,6 +144,7 @@
         },
         {
           "seq": 5,
+          "name": "YiCaiQvSanHao",
           "ip": "192.168.200.5",
           "top": 100,
           "left": 192,
@@ -147,6 +152,7 @@
         },
         {
           "seq": 6,
+          "name": "SanCaiQvYiHao",
           "ip": "192.168.200.6",
           "top": 60,
           "left": 304,
@@ -154,6 +160,7 @@
         },
         {
           "seq": 7,
+          "name": "SanCaiQvErHao",
           "ip": "192.168.200.7",
           "top": 60,
           "left": 410,
@@ -161,6 +168,7 @@
         },
         {
           "seq": 8,
+          "name": "SanCaiQvYiHaoShuiBengFang",
           "ip": "192.168.200.8",
           "top": 100,
           "left": 510,
@@ -168,6 +176,7 @@
         },
         {
           "seq": 9,
+          "name": "SanCaiQvErHaoShuiBengFang",
           "ip": "192.168.200.9",
           "top": 137,
           "left": 630,
@@ -175,72 +184,84 @@
         },
         {
           "seq": 10,
+          "name": "SanCaiQvXiBuZhuYun",
           "ip": "192.168.200.10",
           "top": 196,
           "left": 550
         },
         {
           "seq": 11,
+          "name": "ErBuPiDaiJiTuo",
           "ip": "192.168.200.11",
           "top": 228,
           "left": 450
         },
         {
           "seq": 12,
+          "name": "Jingxia-3405fujingkou",
           "ip": "192.168.200.12",
           "top": 120,
           "left": 360
         },
         {
           "seq": 13,
+          "name": "DiMian-35KV",
           "ip": "192.168.200.30",
           "top": 300,
           "left": 470
         },
         {
           "seq": 14,
+          "name": "JingKouJiKongShiYiCeng",
           "ip": "192.168.200.31",
           "top": 370,
           "left": 440
         },
         {
           "seq": 15,
+          "name": "ShuMeiLou",
           "ip": "192.168.200.32",
           "top": 370,
           "left": 294
         },
         {
           "seq": 16,
+          "name": "WuShuiZhan",
           "ip": "192.168.200.33",
           "top": 300,
           "left": 250
         },
         {
           "seq": 17,
+          "name": "LianJianLou",
           "ip": "192.168.200.34",
           "top": 174,
           "left": 420
         },
         {
           "seq": 18,
+          "name": "ZhuTongFengFang",
           "ip": "192.168.200.35",
           "top": 266,
           "left": 580
         },
         {
           "seq": 19,
+          "name": "dongmenwanzhao",
           "ip": "192.168.200.41",
           "top": 264,
           "left": 168
         },
         {
           "seq": 20,
+          "name": "ximenwanzhao",
           "ip": "192.168.200.42",
           "top": 304,
           "left": 68
         },
         {
           "seq": 21,
+          "name": "nanmenwanzhao",
           "ip": "192.168.200.43",
           "top": 174,
           "left": 300
