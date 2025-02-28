@@ -42,8 +42,8 @@
     height: 42px;
 
     &.scaleUp {
-      width: 134px;
-      height: 86px;
+      width: 85px;
+      height: 55px;
     }
   }
 
