@@ -543,7 +543,7 @@
 
           &.ip-address-status-item-offline {
             background: var(--ip-offline-unused) no-repeat;
-            color: #ffffff;
+            // color: #ffffff;
           }
 
           &.ip-address-status-item-offline-used {
