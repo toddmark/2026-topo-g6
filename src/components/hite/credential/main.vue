@@ -828,6 +828,9 @@ export default {
     //   });
     //   return result;
     // },
+    routeName() {
+      return this.$route.name || "";
+    },
     ifModifiableMode() {
       if(this.$attrs.readonly != null) {
         if(!this.$attrs.readonly || this.$attrs.readonly === 'false') {
@@ -836,7 +839,7 @@ export default {
           return false
         }
       }
-      return this.$route.name.includes("Edit") || this.$route.name.includes("Add");
+      return this.routeName.includes("Edit") || this.routeName.includes("Add");
     },
   },
 

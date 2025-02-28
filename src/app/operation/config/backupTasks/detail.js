@@ -50,17 +50,20 @@ export default {
     };
   },
   computed: {
+    routeName() {
+      return this.$route.name || "";
+    },
     // 是否是新增模式
     ifAddMode() {
-      return this.$route.name.includes("Add");
+      return this.routeName.includes("Add");
     },
     // 是否是编辑模式
     ifEditMode() {
-      return this.$route.name.includes("Edit");
+      return this.routeName.includes("Edit");
     },
     // 是否是详情只读模式
     ifDetailMode() {
-      return this.$route.name.includes("Detail");
+      return this.routeName.includes("Detail");
     },
   },
   watch: {

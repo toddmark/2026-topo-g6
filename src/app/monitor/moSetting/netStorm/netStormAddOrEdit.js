@@ -85,17 +85,20 @@ export default {
     vlan() {
       return this.allVlanList.length;
     },
+    routeName() {
+      return this.$route.name || "";
+    },
     // 是否是新增模式
     ifAddMode() {
-      return this.$route.name?.includes("Add");
+      return this.routeName.includes("Add");
     },
     // 是否是编辑模式
     ifEditMode() {
-      return this.$route.name?.includes("Edit");
+      return this.routeName.includes("Edit");
     },
     // 是否是详情只读模式
     ifDetailMode() {
-      return this.$route.name?.includes("Preview");
+      return this.routeName.includes("Preview");
     },
     ifShowResourceIndicator() {
       return resourceIndicatorKeys.some((key) => Boolean(this.form[key]));

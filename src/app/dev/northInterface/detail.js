@@ -34,17 +34,20 @@ export default {
     };
   },
   computed: {
+    routeName() {
+      return this.$route.name || "";
+    },
     ifAddMode() {
       // 是否是新增模式
-      return this.$route.name.includes("Add");
+      return this.routeName.includes("Add");
     },
     ifEditMode() {
       // 是否是编辑模式
-      return this.$route.name.includes("Edit");
+      return this.routeName.includes("Edit");
     },
     ifDetailMode() {
       // 是否是详情只读模式
-      return this.$route.name.includes("Detail");
+      return this.routeName.includes("Detail");
     },
     ifSystemFlag() {
       return this.form.flag === "0";
