@@ -55,8 +55,8 @@ export default {
     },
     linkAlarmLv(link, alarmList) {
       let lv = 1
-      if(alarmList.some(alarm=> alarm.alarmLevel===5 && alarm.resourceId === link.data.id)) {
-        lv = 5
+      if(alarmList.some(alarm=> alarm.alarmLevel===5 && alarm.resourceId === link?.data?.id)) {
+        lv = 2
       // } else if(alarmList.some(alarm=> alarm.alarmLevel===4 && alarm.resourceId === link.data.id)) {
       //   lv = 4
       // } else if(alarmList.some(alarm=> alarm.alarmLevel===3 && alarm.resourceId === link.data.id)) {
