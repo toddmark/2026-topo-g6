@@ -1,5 +1,6 @@
 import MonacoEditorDialog from "@/app/components/monaco/monacoEditorDialog/index.vue";
 import DebounceUtil from "@/utils/lodash/debounceUtil";
+import { getObject } from "@/utils/index";
 import ImportedNewDeviceTable from "../NewDeviceTable/index.vue";
 import LogOriginTable from "../LogOriginTable/index.vue";
 import { queryOrders, queryMessages } from "./utils/request";
@@ -124,8 +125,8 @@ export default {
       this.refreshOrders({ selectedLog });
     },
     handleSelectRow({ selectedRow, highlightRow }) {
-      this.highlightRow = highlightRow;
-      this.selectedRow = selectedRow;
+      this.highlightRow = getObject(highlightRow);
+      this.selectedRow = getObject(selectedRow);
       this.debounceUtil.call(this.queryMessages);
     },
     setLoading(...args) {
