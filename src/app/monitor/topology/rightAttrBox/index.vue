@@ -70,7 +70,7 @@ export default {
         // 节点和链路的判断
         this.editType = item.type.includes("topo-node") ? "node" : "edge";
         // 浮动背景（地图）判断
-        if (item.id === "floatImgNode") {
+        if (item.id.includes("floatBg"))  {
           this.editType = "floatImg";
           this.scale = item.width / item.height;
         }

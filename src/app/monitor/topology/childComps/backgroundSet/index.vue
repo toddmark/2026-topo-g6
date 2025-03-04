@@ -8,9 +8,14 @@
     <div class="background-set-content">
       <hite-form :inline="true">
         <hite-form-item label="形式">
-          <hite-select class="select" v-model="bgType">
+          <hite-select
+            class="select"
+            v-model="bgType"
+            @change="changeUploadCategory"
+          >
             <el-option label="图片" value="0"></el-option>
             <el-option label="纯色" value="1"></el-option>
+            <el-option label="浮动背景" value="2"></el-option>
           </hite-select>
         </hite-form-item>
         <hite-form-item label="模式" v-if="bgType === '0'">
@@ -49,6 +54,24 @@
             @change="renderBackgroundImg"
           ></hite-color-picker>
         </hite-form-item>
+        <hite-form-item label="上传背景" v-if="bgType === '2'">
+          <el-link
+            style="position: relative; top: 1px"
+            type="primary"
+            @click="openUpload"
+            >点击上传</el-link
+          >
+          <input
+            type="file"
+            ref="fileInput"
+            style="display: none"
+            @change="uploaded"
+            accept=".png,.jpg,.svg"
+          />
+          <span class="uploadBg-text-info"
+            >(支持png、jpg、svg格式，建议分辨率：1920*1080)</span
+          >
+        </hite-form-item>
       </hite-form>
       <BgImgListVue
         v-if="bgType === '0'"
@@ -56,6 +79,13 @@
         :imgList="bgImgList"
         @change="changeImg"
         @refresh="getTopologyBg"
+      />
+      <BgImgListVue
+        v-if="bgType === '2'"
+        v-model="backgroundSet.floatImg.img"
+        :imgList="floatImgList"
+        @change="changeImg"
+        @refresh="getTopologyBg('topology.floatBg')"
       />
     </div>
     <!-- <el-tabs
@@ -131,6 +161,11 @@
 import iconService from "@/api/icon/iconService.js";
 import BgImgListVue from "./BgImgList.vue";
 
+const imgCategory = {
+  bg: "topology.bg",
+  float: "topology.floatBg",
+};
+
 export default {
   name: "BackgroundSet",
   props: ["value", "renderBackgroundImg"],
@@ -140,7 +175,7 @@ export default {
   data() {
     return {
       dialogVisible: false,
-      uploadCategory: "topology.bg",
+      uploadCategory: imgCategory.bg,
       bgImgList: [],
       floatImgList: [],
       backgroundSet: {
@@ -152,6 +187,7 @@ export default {
       currentTab: "bg",
       bgType: "0",
       bgStyle: "0",
+      imgCategory,
     };
   },
   watch: {
@@ -210,11 +246,11 @@ export default {
 
   methods: {
     getTopologyBg(type) {
-      this.bgType = this.backgroundSet.usePureColor ? "1" : "0";
+      // this.bgType = this.backgroundSet.usePureColor ? "1" : "0";
       const whichType = type || this.uploadCategory;
       iconService.queryIconList(whichType).then((res) => {
         if (res.data) {
-          if (whichType === "topology.bg") {
+          if (whichType === imgCategory.bg) {
             this.bgImgList = res.data.rows;
           } else {
             this.floatImgList = res.data.rows;
@@ -259,18 +295,34 @@ export default {
     changeSelect(val) {
       this.uploadCategory = val;
     },
+    changeUploadCategory(val) {
+      switch (val) {
+        case "0":
+          this.uploadCategory = this.imgCategory.bg;
+          break;
+        case "2":
+          this.uploadCategory = this.imgCategory.float;
+          break;
+      }
+      this.getTopologyBg();
+    },
     openUpload() {
       this.$refs.fileInput.click();
     },
     changeImg(item) {
       const { code, fileName } = item;
-      if (this.currentTab === "bg") {
-        this.backgroundSet.bgImg = code;
-        // this.$emit("renderBackgroundImg", this.backgroundSet);
-      } else if (this.currentTab === "float") {
-        // this.backgroundSet.floatImg.img = code;
-        // this.backgroundSet.floatImg.label = fileName;
-        // this.$emit("renderFloatImg", { img: code, label: fileName });
+      switch (this.uploadCategory) {
+        case this.imgCategory.bg:
+          this.backgroundSet.bgImg = code;
+          break;
+        case this.imgCategory.float:
+          console.log('!!', this.backgroundSet.floatImg)
+          if (this.backgroundSet.floatImg?.length === 0 || this.backgroundSet.floatImg instanceof Object) {
+            this.backgroundSet.floatImg = [{ img: code, label: fileName }]
+          } else {
+            this.backgroundSet.floatImg.push({ img: code, label: fileName });
+          }
+          break;
       }
     },
     tabClick(val) {

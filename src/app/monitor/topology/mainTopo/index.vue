@@ -352,7 +352,7 @@ const originConfigInit = {
     usePureColor: false,
     color: "#eee",
     bgImg: "",
-    floatImg: { img: "" },
+    floatImg: [],
     bgStyle: "",
   },
   labelColor: getDefaultColor(),
@@ -1288,61 +1288,54 @@ export default {
     //   });
     // },
 
-    // renderFloatImg(item) {
-    //   const attrbox = this.$refs["rightAttrBox"].$refs;
-    //   if (attrbox["floatImgNode"]) {
-    //     this.$refs["rightAttrBox"].toggleVisible(false);
-    //   }
+    renderFloatImg(imgList) {
+      const attrbox = this.$refs["rightAttrBox"].$refs;
+      if (attrbox["floatImgNode"]) {
+        this.$refs["rightAttrBox"].toggleVisible(false);
+      }
 
-    //   const { img, label, width, height, x, y, isLock } = item;
-    //   const id = "floatImgNode";
-    //   let node = this.graph.findById(id);
+      for (let i = 0; i < imgList.length; i++) {
+        // const { img, label, width, height, x, y, isLock } = item;
+        const img = imgList[i].img;
+        const id = img + '_floatBg';
+        let node = this.graph.findById(id);
 
-    //   if (!img) {
-    //     if (node) {
-    //       this.graph.removeItem(node);
-    //     }
-    //     return;
-    //   }
-    //   const imgDom = document.createElement("img");
-    //   const src = "ops/api/v1/icon/download/" + img;
-    //   imgDom.src = src;
-    //   imgDom.onload = () => {
-    //     const model = {
-    //       id,
-    //       type: "topo-node",
-    //       x: x || 0,
-    //       y: y || 0,
-    //       width: width || imgDom.width,
-    //       height: height || imgDom.height,
-    //       img,
-    //       label,
-    //       isLock: isLock || false,
-    //     };
+        const imgDom = document.createElement("img");
+        const src = "ops/api/v1/icon/download/" + img;
+        imgDom.src = src;
+        imgDom.onload = () => {
+          const model = {
+            id,
+            type: "topo-node",
+            x: 0,
+            y: 0,
+            width: imgDom.width,
+            height: imgDom.height,
+            img,
+            label: imgList[i].label,
+            isLock: false,
+            config: {},
+          };
 
-    //     if (node) {
-    //       this.graph.updateItem(node, model);
-    //       node.toBack();
-    //     } else {
-    //       node = this.graph.addItem("node", model);
-    //       setTimeout(() => {
-    //         this.graph.getEdges().forEach((item) => {
-    //           item.toBack();
-    //         });
-    //         node.toBack();
-    //       }, 1000);
-    //     }
+          if (node) {
+            this.graph.updateItem(node, model);
+            node.toBack();
+          } else {
+            node = this.graph.addItem("node", model);
+            setTimeout(() => {
+              node.toBack();
+            }, 500);
+          }
 
-    //     if (item.isLock) {
-    //       node.lock();
-    //     } else {
-    //       node.unlock();
-    //     }
+          // if (item.isLock) {
+          //   node.lock();
+          // } else {
+          //   node.unlock();
+          // }
 
-    //     // 更新需要提交的数据
-    //     this.config.backgroundSet.floatImg = model;
-    //   };
-    // },
+        };
+      }
+    },
 
     renderBackgroundImg(backgroundSet) {
       // console.log("🚀 ~ renderBackgroundImg ~ backgroundSet:", backgroundSet)
@@ -1422,6 +1415,8 @@ export default {
           }
         }
       }
+
+      this.renderFloatImg(backgroundSet.floatImg);
     },
 
     renderSizeSet(size) {
@@ -1431,7 +1426,6 @@ export default {
     },
 
     listenWebsocket(val) {
-      console.log("🚀 ~ ws line ~ val:", val);
       // topology_alarm  告警topic
       // {"elementId":3,"resourceId":3,"count":2}
 

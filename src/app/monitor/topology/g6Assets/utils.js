@@ -5,14 +5,13 @@ import G6 from "@antv/g6";
 const nodesToServer = (g6NodesData) => {
   const result = [];
   g6NodesData.forEach((item) => {
-    const notTrueNodeIds = ["floatImgNode"];
     const { x, y, width, height, img, label, type, id } = item.getModel();
     if (type === 'topo-node-terminal') {
       return
     }
 
     // 过滤悬浮背景节点
-    if (notTrueNodeIds.includes(id)) {
+    if (id.includes('floatBg')) {
       return;
     }
 

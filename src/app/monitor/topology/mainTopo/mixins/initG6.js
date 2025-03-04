@@ -452,9 +452,9 @@ export default {
       this.renderBackgroundImg(this.config.backgroundSet);
 
       // floatimg
-      // if (this.config.backgroundSet.floatImg) {
-      //   this.renderFloatImg(this.config.backgroundSet.floatImg);
-      // }
+      if (this.config.backgroundSet.floatImg) {
+        this.renderFloatImg(this.config.backgroundSet.floatImg);
+      }
 
       // minimap
       if (this.mode !== "widget") {

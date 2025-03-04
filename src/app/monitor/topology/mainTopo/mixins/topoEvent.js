@@ -528,7 +528,7 @@ export default {
         // edges.forEach((edge) => {
         //   edge.toBack();
         // });
-        this.sortLayerOrder();
+        // this.sortLayerOrder();
       });
 
       const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
@@ -1061,10 +1061,6 @@ export default {
         if (!this.isDraging && combosCount > 0) {
           this.graph.updateCombos();
         }
-        // const floatImg = this.graph.findById("floatImgNode");
-        // if (floatImg) {
-        //   floatImg.toBack();
-        // }
         if (fn) {
           fn();
         }
@@ -1074,6 +1070,14 @@ export default {
         })
         this.graph.getCombos()?.forEach(item => {
           item.toBack();
+        })
+
+        this.graph.getNodes()?.forEach(item => {
+          const model = item.getModel();
+          if(model.id.includes("floatBg")) {
+            console.log("🚀 ~ this.graph.getNodes ~ item:", item)
+            item.toBack();
+          }
         })
       }, 500)
     },
