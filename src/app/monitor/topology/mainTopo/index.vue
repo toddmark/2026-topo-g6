@@ -912,9 +912,9 @@ export default {
       topologySaveData.deleteElementIds = this.deleteElementIds.map((item) =>
         parseInt(item)
       );
-      topologySaveData.deleteLineIds = new Set(
+      topologySaveData.deleteLineIds = Array.from(new Set(
         this.deleteLineIds.map((item) => parseInt(item))
-      ).toJSON();
+      ));
 
       this.isSaving = true;
       topologySave(topologySaveData).then((res) => {
