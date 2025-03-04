@@ -109,7 +109,7 @@ export default {
           outerSelf.amendTooltipPos();
 
           service.getData(resourceId, params).then((res) => {
-            const liItems = tooltipDom.children[0]?.children;
+            const liItems = Array.from(tooltipDom.children[0]?.children);
             if (res.data) {
               liItems && liItems.forEach(item => {
                 const name = item.getAttribute('data-attr');
