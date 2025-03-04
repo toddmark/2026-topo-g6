@@ -1,4 +1,4 @@
-import { linkLabelOptions, topoNodeData } from "../constant";
+import { linkLabelOptions, topoNodeData, floatBg } from "../constant";
 import G6 from "@antv/g6";
 
 // 节点对象到表结构
@@ -11,7 +11,7 @@ const nodesToServer = (g6NodesData) => {
     }
 
     // 过滤悬浮背景节点
-    if (id.includes('floatBg')) {
+    if (id.includes(floatBg)) {
       return;
     }
 

@@ -1,6 +1,6 @@
 import G6 from "@antv/g6";
 import service from "@/api/display/indicator.js";
-import { lightCable, topoNodeData } from "../../constant";
+import { lightCable, topoNodeData, floatBg } from "../../constant";
 import { edgesToServer, formatBytes, getPosIndex, isFloatImgById, isVirtualNode, renderHull } from "../../g6Assets/utils";
 import { debounce, throttle } from "lodash";
 import { getTopology } from "@/api/topology";
@@ -517,7 +517,7 @@ export default {
 
         const { item } = evt;
         const { id } = item.getModel();
-        if (!isVirtualNode(item.getModel())) {
+        if (!isVirtualNode(item.getModel()) && !id.includes(floatBg)) {
           item.toFront();
         }
         graph.setItemState(item, "hover", true);
@@ -1074,8 +1074,7 @@ export default {
 
         this.graph.getNodes()?.forEach(item => {
           const model = item.getModel();
-          if(model.id.includes("floatBg")) {
-            console.log("🚀 ~ this.graph.getNodes ~ item:", item)
+          if(model.id.includes(floatBg)) {
             item.toBack();
           }
         })

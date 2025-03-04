@@ -82,6 +82,7 @@
       />
       <BgImgListVue
         v-if="bgType === '2'"
+        :category="uploadCategory"
         v-model="backgroundSet.floatImg.img"
         :imgList="floatImgList"
         @change="changeImg"
@@ -160,6 +161,8 @@
 <script>
 import iconService from "@/api/icon/iconService.js";
 import BgImgListVue from "./BgImgList.vue";
+import { floatBg } from "../../constant.js";
+import { uniqueId } from "lodash";
 
 const imgCategory = {
   bg: "topology.bg",
@@ -168,7 +171,7 @@ const imgCategory = {
 
 export default {
   name: "BackgroundSet",
-  props: ["value", "renderBackgroundImg"],
+  props: ["value", "renderBackgroundImg", "renderFloatImg"],
   components: {
     BgImgListVue,
   },
@@ -316,12 +319,13 @@ export default {
           this.backgroundSet.bgImg = code;
           break;
         case this.imgCategory.float:
-          console.log('!!', this.backgroundSet.floatImg)
-          if (this.backgroundSet.floatImg?.length === 0 || this.backgroundSet.floatImg instanceof Object) {
-            this.backgroundSet.floatImg = [{ img: code, label: fileName }]
-          } else {
-            this.backgroundSet.floatImg.push({ img: code, label: fileName });
-          }
+          this.floatImgObj = {
+            id: code.substr(0,4) + `_${uniqueId('whatever')}_${floatBg}`,
+            img: code,
+            label: fileName,
+            x: 0,
+            y: 0,
+          };
           break;
       }
     },
@@ -332,7 +336,13 @@ export default {
     },
     confirm() {
       this.dialogVisible = false;
+      if (this.backgroundSet.floatImg.length === 0) {
+        this.backgroundSet.floatImg = [this.floatImgObj];
+      } else {
+        this.backgroundSet.floatImg.push(this.floatImgObj);
+      }
       this.$emit("renderBackgroundImg", this.backgroundSet);
+      this.$emit("renderFloatImg", this.backgroundSet.floatImg);
     },
   },
 };

@@ -78,6 +78,7 @@
       ref="backgroundSetDialog"
       :value="config.backgroundSet"
       @renderBackgroundImg="renderBackgroundImg"
+      @renderFloatImg="renderFloatImg"
     />
     <SizeSetVue
       ref="sizeSetDialog"
@@ -331,7 +332,7 @@ import {
 
 import resourceService from "@/api/cmdb/resourceService";
 
-import { linkLabelOptions, nodeLabelOptions } from "../constant";
+import { floatBg, linkLabelOptions, nodeLabelOptions } from "../constant";
 import {
   getJdbcConfig,
   getOnvifConfig,
@@ -902,11 +903,6 @@ export default {
       const edges = this.graph.getEdges();
       topologySaveData.lines = edgesToServer(edges);
 
-      const floatImg = this.graph.findById("floatImgNode");
-      if (!floatImg) {
-        topologySaveData.config.backgroundSet.floatImg = {};
-      }
-
       if (topologySaveData.config.syncResourceClass) {
         topologySaveData.syncResourceClass =
           topologySaveData.config.syncResourceClass.join();
@@ -1050,17 +1046,22 @@ export default {
       }
 
       const needToDelete = [];
+      isDelete = true;
       nodes.forEach((item) => {
         const model = item.getModel();
-        isDelete = true;
-        const allNodeEdge = item.getEdges();
-        allNodeEdge.map((item) => {
-          const model = item.getModel();
-          this.deleteLineIds.push(model.id);
-        });
+        if (!model.id.includes(floatBg)) {
+          const allNodeEdge = item.getEdges();
+          allNodeEdge.map((item) => {
+            const model = item.getModel();
+            this.deleteLineIds.push(model.id);
+          });
 
-        if (!model.id.includes("temp")) {
-          this.deleteElementIds.push(model.id);
+          if (!model.id.includes("temp")) {
+            this.deleteElementIds.push(model.id);
+          }
+        } else {
+          const restBg = this.config.backgroundSet.floatImg.filter(item => item.id !== model.id);
+          this.config.backgroundSet.floatImg = restBg;
         }
 
         needToDelete.push(item);
@@ -1068,7 +1069,6 @@ export default {
 
       edges.forEach((item) => {
         const model = item.getModel();
-        isDelete = true;
         if (!model.id.includes("temp")) {
           this.deleteLineIds.push(model.id);
         }
@@ -1087,7 +1087,6 @@ export default {
 
       combos.forEach((item) => {
         const model = item.getModel();
-        isDelete = true;
         this.graph.expandCombo(item);
         this.graph.uncombo(item);
         if (!model.id.includes("temp")) {
@@ -1296,9 +1295,15 @@ export default {
 
       for (let i = 0; i < imgList.length; i++) {
         // const { img, label, width, height, x, y, isLock } = item;
-        const img = imgList[i].img;
-        const id = img + '_floatBg';
-        let node = this.graph.findById(id);
+        const { id, img, label, x, y } = imgList[i];
+        // 先清空再添加
+        let nodeList = this.graph.getNodes();
+        nodeList.forEach((item) => {
+          const model = item.getModel();
+          if (model.id.includes(floatBg)) {
+            this.graph.removeItem(item);
+          }
+        });
 
         const imgDom = document.createElement("img");
         const src = "ops/api/v1/icon/download/" + img;
@@ -1307,32 +1312,26 @@ export default {
           const model = {
             id,
             type: "topo-node",
-            x: 0,
-            y: 0,
+            x,
+            y,
             width: imgDom.width,
             height: imgDom.height,
             img,
-            label: imgList[i].label,
+            label,
             isLock: false,
             config: {},
           };
 
-          if (node) {
-            this.graph.updateItem(node, model);
+          let node = this.graph.addItem("node", model);
+          setTimeout(() => {
             node.toBack();
-          } else {
-            node = this.graph.addItem("node", model);
-            setTimeout(() => {
-              node.toBack();
-            }, 500);
-          }
+          }, 500);
 
           // if (item.isLock) {
           //   node.lock();
           // } else {
           //   node.unlock();
           // }
-
         };
       }
     },
@@ -1415,8 +1414,6 @@ export default {
           }
         }
       }
-
-      this.renderFloatImg(backgroundSet.floatImg);
     },
 
     renderSizeSet(size) {

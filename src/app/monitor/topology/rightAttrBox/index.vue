@@ -1,6 +1,10 @@
 <template>
   <transition name="panel-right">
-    <div v-if="drawer" class="right-attr-box" :class="!leftMenuSwitch && 'no-breadcrum'">
+    <div
+      v-if="drawer"
+      class="right-attr-box"
+      :class="!leftMenuSwitch && 'no-breadcrum'"
+    >
       <NodeEditVue
         v-if="editType === 'node'"
         ref="nodeEdit"
@@ -36,6 +40,7 @@ import NodeEditVue from "./nodeEdit.vue";
 import EdgeEditVue from "./edgeEdit.vue";
 import FloatImgVue from "./floatImg.vue";
 import ComboEditVue from "./comboEdit.vue";
+import { floatBg } from "../constant.js";
 
 export default {
   name: "RightAttrBoxIndex",
@@ -59,8 +64,7 @@ export default {
     };
   },
 
-  mounted() {
-  },
+  mounted() {},
 
   methods: {
     toggleVisible(item, topoConfig) {
@@ -70,7 +74,7 @@ export default {
         // 节点和链路的判断
         this.editType = item.type.includes("topo-node") ? "node" : "edge";
         // 浮动背景（地图）判断
-        if (item.id.includes("floatBg"))  {
+        if (item.id.includes(floatBg)) {
           this.editType = "floatImg";
           this.scale = item.width / item.height;
         }

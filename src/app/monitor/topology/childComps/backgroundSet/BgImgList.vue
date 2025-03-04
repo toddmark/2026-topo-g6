@@ -1,13 +1,14 @@
 <template>
   <div class="imglist-container">
     <el-radio
+      v-if="category !== 'topology.floatBg'"
       key="no-img"
       v-model="stateValue"
       label=""
       @change="change({code: ''})"
     >
       <div class="img-item">
-      <p class="img-filename">无图片</p>
+      <p  class="img-filename">无图片</p>
       </div>
     </el-radio>
     </el-radio>
@@ -45,7 +46,7 @@
 import iconService from "@/api/icon/iconService";
 export default {
   name: "BgImgList",
-  props: ["imgList", "value"],
+  props: ["imgList", "value", "category"],
   data() {
     return {
       backgroundSet: {},
@@ -55,7 +56,7 @@ export default {
 
   watch: {
     value(newVal) {
-      if(!newVal) {
+      if (!newVal) {
         newVal = "";
       }
       this.stateValue = newVal;
@@ -77,10 +78,10 @@ export default {
         iconService.deleteIcon(code).then((res) => {
           if (res.status === 200) {
             this.$message.success(res.message);
-            this.change({code: ''})
+            this.change({ code: "" });
           } else {
             // this.$message.error(res.message);
-            this.$errorTip(res.message)
+            this.$errorTip(res.message);
           }
           this.$emit("refresh");
         });

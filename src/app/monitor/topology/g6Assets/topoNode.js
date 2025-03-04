@@ -143,19 +143,21 @@ const TopoNode = (options, unregister) => {
               text = ip;
             }
 
+            // ? todo alhpa function
             let fill = style.text?.color || labelColor || '#263238';
             if (ref.mode === 'widget') {
               fill = ref.$$theme === 'dark' ? "#ffffff" : "#000000";
             }
             if (ref.config.backgroundSet.bgImg === '') {
               const themeColor = ref.$$theme === 'dark' ? "#000000" : "#ffffff";
-              if(fill === themeColor && ref.$$theme === 'dark') {
+              if (fill === themeColor && ref.$$theme === 'dark') {
                 fill = '#ffffff';
               }
-              if(fill === themeColor && ref.$$theme === 'light') {
+              if (fill === themeColor && ref.$$theme === 'light') {
                 fill = '#000000';
               }
             }
+            // ? todo alhpa function end
 
             group.addShape('text', {
               attrs: {
@@ -214,6 +216,7 @@ const TopoNode = (options, unregister) => {
               let ruleStrLen = regStr.test(label) ? 8 : 15;
               ruleStrLen = Math.round(width * ruleStrLen / 50);
 
+              // ? todo alhpa function
               let fill = style.text?.color || labelColor || '#263238';
               if (ref.mode === 'widget') {
                 fill = ref.$$theme === 'dark' ? "#ffffff" : "#000000";
@@ -221,13 +224,14 @@ const TopoNode = (options, unregister) => {
 
               if (ref.config.backgroundSet.bgImg === '') {
                 const themeColor = ref.$$theme === 'dark' ? "#000000" : "#ffffff";
-                if(fill === themeColor && ref.$$theme === 'dark') {
+                if (fill === themeColor && ref.$$theme === 'dark') {
                   fill = '#ffffff';
                 }
-                if(fill === themeColor && ref.$$theme === 'light') {
+                if (fill === themeColor && ref.$$theme === 'light') {
                   fill = '#000000';
                 }
               }
+              // ? todo alhpa function end
 
               group.addShape('text', {
                 attrs: {
