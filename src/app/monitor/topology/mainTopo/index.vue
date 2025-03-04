@@ -57,6 +57,7 @@
     <RightAttrBox
       ref="rightAttrBox"
       @updateNodeInfo="updateNodeInfo"
+      @updateFloatImg="updateFloatImg"
       :autoConnectEdge="autoConnectEdge"
       :currentTopoId="currentTopoId"
       :graph="graph"
@@ -1060,7 +1061,9 @@ export default {
             this.deleteElementIds.push(model.id);
           }
         } else {
-          const restBg = this.config.backgroundSet.floatImg.filter(item => item.id !== model.id);
+          const restBg = this.config.backgroundSet.floatImg.filter(
+            (item) => item.id !== model.id
+          );
           this.config.backgroundSet.floatImg = restBg;
         }
 
@@ -1240,6 +1243,10 @@ export default {
 
         this.graph.updateItem(item, newModel);
       }
+    },
+
+    updateFloatImg(info) {
+      console.log("🚀 ~ updateFloatImg ~ info:", info)
     },
 
     // changeLabelColor(val) {

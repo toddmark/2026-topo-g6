@@ -875,7 +875,7 @@ const executeAnimation = (node, graph, focus = true) => {
 };
 
 const isFloatImgById = (id) => {
-  return id === "floatImgNode";
+  return id.includes(floatBg);
 };
 
 const isVirtualNode = (model) => {

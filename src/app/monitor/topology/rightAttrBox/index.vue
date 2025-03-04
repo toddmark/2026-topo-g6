@@ -20,7 +20,7 @@
       <FloatImgVue
         v-if="editType === 'floatImg'"
         ref="floatImgNode"
-        @updateNodeInfo="updateNodeInfo"
+        @updateFloatImg="updateFloatImg"
         :scale="scale"
       />
       <ComboEditVue
@@ -105,6 +105,9 @@ export default {
     },
     updateNodeInfo(nodeInfo) {
       this.$emit("updateNodeInfo", nodeInfo);
+    },
+    updateFloatImg(info) {
+      this.$emit("updateFloatImg", nodeInfo);
     },
   },
 };

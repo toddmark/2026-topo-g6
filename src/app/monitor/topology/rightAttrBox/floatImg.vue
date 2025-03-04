@@ -10,14 +10,14 @@
               v-model="form.label"
             ></el-input>
           </el-form-item>
-          <!-- <el-form-item label="图片大小">
+          <el-form-item label="图片大小">
             <el-slider
               v-model="form.width"
               @change="updateNodeInfo"
               :min="50"
               :max="2000"
             ></el-slider>
-          </el-form-item> -->
+          </el-form-item>
           <el-form-item label="节点坐标">
             <div class="pos-input">
               <span class="label">X</span>
@@ -85,7 +85,7 @@ export default {
       if (this.form.width) {
         this.form.height = this.form.width / this.scale;
       }
-      this.$emit("updateNodeInfo", this.form);
+      this.$emit("updateFloatImg", this.form);
     },
   },
 };

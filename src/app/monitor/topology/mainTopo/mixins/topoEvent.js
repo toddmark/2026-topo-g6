@@ -145,7 +145,7 @@ export default {
           outerSelf.amendTooltipPos(model);
 
           service.getData(resourceId, params).then((res) => {
-            const liItems = Array.from(tooltipDom.children[0]?.children);
+            const liItems = tooltipDom.children[0]?.children;
             if (res.data) {
               liItems && Array.from(liItems).forEach(item => {
                 const name = item.getAttribute('data-attr');
@@ -557,6 +557,7 @@ export default {
         item.toFront();
         this.sortLayerOrder();
         this.graph.getEdges().map(item => {
+          // 是否拾取及触发该元素的交互事件。
           item.enableCapture(false);
         })
       })
@@ -579,12 +580,16 @@ export default {
 
         // 这里设计不好，如果节点种类很多，需要考虑给节点注册 updateForm 事件，这样直接触发就可以，不用 if else 了
         if (isFloatImgById(id)) {
-          this.config.backgroundSet.floatImg.x = x;
-          this.config.backgroundSet.floatImg.y = y;
-          // this.$refs["rightAttrBox"]?.$refs["floatImgNode"]?.updateForm(item.getModel());
-          // if (this.$refs["rightAttrBox"]?.$refs["floatImgNode"]) {
-          //   this.editId = id;
-          // }
+          this.$refs["rightAttrBox"]?.$refs["floatImgNode"]?.updateForm(item.getModel());
+          const floatImgList = this.config.backgroundSet.floatImg;
+          const currentImg = floatImgList.filter(item => item.id === id)[0];
+          if (currentImg) {
+            currentImg.x = x;
+            currentImg.y = y;
+          }
+          if (this.$refs["rightAttrBox"]?.$refs["floatImgNode"]) {
+            this.editId = id;
+          }
           setTimeout(() => {
             item.toBack();
           }, 100)
@@ -1074,7 +1079,7 @@ export default {
 
         this.graph.getNodes()?.forEach(item => {
           const model = item.getModel();
-          if(model.id.includes(floatBg)) {
+          if (model.id.includes(floatBg)) {
             item.toBack();
           }
         })
