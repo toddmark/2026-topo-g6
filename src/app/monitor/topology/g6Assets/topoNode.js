@@ -148,7 +148,7 @@ const TopoNode = (options, unregister) => {
             if (ref.mode === 'widget') {
               fill = ref.$$theme === 'dark' ? "#ffffff" : "#000000";
             }
-            if (ref.config.backgroundSet.bgImg === '') {
+            if (ref.config?.backgroundSet.bgImg === '') {
               const themeColor = ref.$$theme === 'dark' ? "#000000" : "#ffffff";
               if (fill === themeColor && ref.$$theme === 'dark') {
                 fill = '#ffffff';
@@ -222,7 +222,7 @@ const TopoNode = (options, unregister) => {
                 fill = ref.$$theme === 'dark' ? "#ffffff" : "#000000";
               }
 
-              if (ref.config.backgroundSet.bgImg === '') {
+              if (ref.config?.backgroundSet.bgImg === '') {
                 const themeColor = ref.$$theme === 'dark' ? "#000000" : "#ffffff";
                 if (fill === themeColor && ref.$$theme === 'dark') {
                   fill = '#ffffff';
