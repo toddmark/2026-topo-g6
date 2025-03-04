@@ -147,6 +147,16 @@ const TopoNode = (options, unregister) => {
             if (ref.mode === 'widget') {
               fill = ref.$$theme === 'dark' ? "#ffffff" : "#000000";
             }
+            if (ref.config.backgroundSet.bgImg === '') {
+              const themeColor = ref.$$theme === 'dark' ? "#000000" : "#ffffff";
+              if(fill === themeColor && ref.$$theme === 'dark') {
+                fill = '#ffffff';
+              }
+              if(fill === themeColor && ref.$$theme === 'light') {
+                fill = '#000000';
+              }
+            }
+
             group.addShape('text', {
               attrs: {
                 // ...style,
@@ -208,6 +218,17 @@ const TopoNode = (options, unregister) => {
               if (ref.mode === 'widget') {
                 fill = ref.$$theme === 'dark' ? "#ffffff" : "#000000";
               }
+
+              if (ref.config.backgroundSet.bgImg === '') {
+                const themeColor = ref.$$theme === 'dark' ? "#000000" : "#ffffff";
+                if(fill === themeColor && ref.$$theme === 'dark') {
+                  fill = '#ffffff';
+                }
+                if(fill === themeColor && ref.$$theme === 'light') {
+                  fill = '#000000';
+                }
+              }
+
               group.addShape('text', {
                 attrs: {
                   // ...style,
