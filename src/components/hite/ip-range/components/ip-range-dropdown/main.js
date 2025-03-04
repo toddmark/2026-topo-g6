@@ -186,6 +186,16 @@ export default {
       this._begin = "";
       this._end = "";
     },
+    beginIpCursorAtEnd() {
+      if (this._mode === "range") {
+        this.$refs.end.focusFirstIpt();
+      }
+    },
+    endIpCursorAtStart() {
+      if (this._mode === "range") {
+        this.$refs.begin.focusLastIpt();
+      }
+    },
     handleModeTabClick() {
       // 重新渲染dropdown-menu的位置
       this.$nextTick(() => {

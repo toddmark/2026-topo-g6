@@ -51,6 +51,7 @@
             v-model="_begin"
             :isDispatchChange="false"
             :isDispatchBlur="false"
+            @ip-cursor-at-end="beginIpCursorAtEnd"
           ></hite-ip-address>
           <span class="ip-split" v-if="_mode == 'subnet'" key="ipSplit">/</span>
           <hite-form class="subnet-form" inline>
@@ -82,6 +83,7 @@
             v-model="_end"
             :isDispatchChange="false"
             :isDispatchBlur="false"
+            @ip-cursor-at-start="endIpCursorAtStart"
           ></hite-ip-address>
         </div>
       </div>
