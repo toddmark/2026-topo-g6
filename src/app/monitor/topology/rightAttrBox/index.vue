@@ -106,7 +106,7 @@ export default {
     updateNodeInfo(nodeInfo) {
       this.$emit("updateNodeInfo", nodeInfo);
     },
-    updateFloatImg(info) {
+    updateFloatImg(nodeInfo) {
       this.$emit("updateFloatImg", nodeInfo);
     },
   },

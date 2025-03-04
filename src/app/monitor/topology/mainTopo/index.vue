@@ -1246,7 +1246,24 @@ export default {
     },
 
     updateFloatImg(info) {
-      console.log("🚀 ~ updateFloatImg ~ info:", info)
+      // 浮动节点是一种特殊节点，常用于背景展示，浮动节点的数据并不会直接存储在 elements 对象里。
+      // 而是存储在 config.backgroundSet.floatImg 里。
+      // 所以需要更新 currenImg 的数据
+      const { id, isLock, width, height } = info;
+      const floatImgList = this.config.backgroundSet.floatImg;
+      const currentImg = floatImgList.filter((item) => item.id === id)[0];
+      const currentNode = this.graph.findById(id);
+      const model = currentNode.getModel();
+      currentImg.width = width;
+      currentImg.height = height;
+      currentImg.isLock = isLock;
+      let newModel = { ...model, ...info };
+      this.graph.updateItem(currentNode, newModel);
+      if (info.isLock) {
+        currentNode.lock();
+      } else {
+        currentNode.unlock();
+      }
     },
 
     // changeLabelColor(val) {
@@ -1302,7 +1319,7 @@ export default {
 
       for (let i = 0; i < imgList.length; i++) {
         // const { img, label, width, height, x, y, isLock } = item;
-        const { id, img, label, x, y } = imgList[i];
+        const { id, img, label, x, y, width, height, isLock } = imgList[i];
         // 先清空再添加
         let nodeList = this.graph.getNodes();
         nodeList.forEach((item) => {
@@ -1321,11 +1338,11 @@ export default {
             type: "topo-node",
             x,
             y,
-            width: imgDom.width,
-            height: imgDom.height,
+            width: width || imgDom.width,
+            height: height || imgDom.height,
             img,
             label,
-            isLock: false,
+            isLock: isLock || false,
             config: {},
           };
 
@@ -1334,11 +1351,11 @@ export default {
             node.toBack();
           }, 500);
 
-          // if (item.isLock) {
-          //   node.lock();
-          // } else {
-          //   node.unlock();
-          // }
+          if (isLock) {
+            node.lock();
+          } else {
+            node.unlock();
+          }
         };
       }
     },
