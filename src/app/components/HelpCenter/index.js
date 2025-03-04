@@ -30,6 +30,7 @@ export default {
       },
       selectedCategory: null,
       categoryList: [],
+      isSearchBtnLoading: false,
     };
   },
   computed: {
@@ -91,11 +92,14 @@ export default {
         selectedCategory === ALL_KNOWLEDGE
           ? getAllCategoryList({ categoryList: this.categoryList })
           : [selectedCategory];
+
+      this.isSearchBtnLoading = true;
       const { list } = await search({
         word,
         categoryList,
         size: targetCategory.size,
       });
+      this.isSearchBtnLoading = false;
 
       targetCategory.list = list;
       this.categoryList.splice(targetCategoryIndex, 1, { ...targetCategory });

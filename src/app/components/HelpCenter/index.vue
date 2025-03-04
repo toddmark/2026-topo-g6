@@ -18,14 +18,10 @@
               @keyup.enter.native="search"
             >
               <div class="search-wrapper" slot="suffix" @click="search">
+                <i v-if="isSearchBtnLoading" class="el-icon-loading"> </i>
                 <i
-                  class="iconfont"
-                  style="
-                    width: 14px;
-                    height: 14px;
-                    opacity: 0.6;
-                    filter: alpha(opacity=60);
-                  "
+                  v-else
+                  class="search-icon iconfont"
                   :style="
                     $$theme == 'dark' ? 'color: #FFFFFF' : 'color: #8C8C8C'
                   "
@@ -70,6 +66,14 @@
   .help-center-form {
     margin-left: 24px;
     margin-right: 36px;
+    .search-wrapper {
+      .search-icon {
+        width: 14px;
+        height: 14px;
+        opacity: 0.6;
+        filter: alpha(opacity=60);
+      }
+    }
   }
 
   .word {
@@ -113,7 +117,8 @@
       .el-tabs__header {
         margin: 0 32px 0 24px;
 
-        .el-tabs__nav-next, .el-tabs__nav-prev {
+        .el-tabs__nav-next,
+        .el-tabs__nav-prev {
           line-height: 36px;
         }
 
