@@ -49,54 +49,59 @@
       </div>
     </div>
     <hite-dialog
-      title="执行结果"
+      title="执行记录"
       :visible.sync="dialogRecord"
-      width="80%"
-      height="60%"
+      width="1000px"
+      height="80%"
+      @close="closeRecord"
     >
-      <hite-main-table
-        ref="recordTable"
-        v-model="recordTableConfig"
-        :page="recordPage"
-        :searchBar="false"
-        v-loading="loading"
-      >
-        <template #headers>
-          <hite-button
-            permission="sso:timeTaskRecord:del"
-            @click="batchDelTimeTask"
-            >删除</hite-button
+      <div class="dialog-wrapper">
+        <div class="dialog-table">
+          <hite-main-table
+            ref="recordTable"
+            v-model="recordTableConfig"
+            :page="recordPage"
+            :searchBar="false"
+            v-loading="loading"
           >
-        </template>
-        <template v-slot:row="data">
-          <hite-enum
-            v-if="data.column.name === 'enable'"
-            :class="getRuleStatusColor(data.row.enable)"
-            :value="data.row.enable"
-            enum="report_rule_status"
-          ></hite-enum>
-          <div
-            v-if="data.column.name === 'result'"
-            class="white-space"
-            danger
-            v-html="data.row.result"
-          ></div>
-          <hite-enum
-            v-if="data.column.name == 'status'"
-            :class="getResultExec(data.row.status)"
-            :value="data.row.status"
-            :options="[
-              { label: '执行中', value: 0 },
-              { label: '成功', value: 1 },
-              { label: '中断', value: 2 },
-              { label: '失败', value: 3 },
-            ]"
-          ></hite-enum>
-          <div v-if="data.column.name === 'duration'">
-            {{ durationTime(data.row.finishedTime, data.row.executeTime) }}
-          </div>
-        </template>
-      </hite-main-table>
+            <template #headers>
+              <hite-button
+                permission="sso:timeTaskRecord:del"
+                @click="batchDelTimeTask"
+                >删除</hite-button
+              >
+            </template>
+            <template v-slot:row="data">
+              <hite-enum
+                v-if="data.column.name === 'enable'"
+                :class="getRuleStatusColor(data.row.enable)"
+                :value="data.row.enable"
+                enum="report_rule_status"
+              ></hite-enum>
+              <div
+                v-if="data.column.name === 'result'"
+                class="white-space"
+                danger
+                v-html="data.row.result"
+              ></div>
+              <hite-enum
+                v-if="data.column.name == 'status'"
+                :class="getResultExec(data.row.status)"
+                :value="data.row.status"
+                :options="[
+                  { label: '执行中', value: 0 },
+                  { label: '成功', value: 1 },
+                  { label: '中断', value: 2 },
+                  { label: '失败', value: 3 },
+                ]"
+              ></hite-enum>
+              <div v-if="data.column.name === 'duration'">
+                {{ durationTime(data.row.finishedTime, data.row.executeTime) }}
+              </div>
+            </template>
+          </hite-main-table>
+        </div>
+      </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="closeRecord">关闭</hite-button>
       </div>
@@ -106,7 +111,6 @@
 
 <script>
 import timeTaskService from "@/api/systemSetting/timetTask/timeTaskService";
-import { template } from "lodash";
 import TimeTaskRecord from "../timeTaskRecord/index.vue";
 
 export default {
@@ -219,8 +223,8 @@ export default {
             },
             {
               name: "recordList",
-              label: "执行列表",
-              icon: "list",
+              label: "执行记录",
+              icon: "&#xe6cf;",
               permission: "sso:timeTaskRecord:view",
               act: this.checkRecord,
             },
