@@ -253,7 +253,7 @@
 // 组件
 import VueRulerTool from "vue-ruler-tool";
 
-import AddPhyNode from "../childComps/AddPhyNode.vue";
+import AddPhyNode from "../childComps/addPhyNode/index.vue";
 import AddPhyLink from "../childComps/AddPhyLink.vue";
 import TopoTool from "../childComps/TopoTool.vue";
 import RightAttrBox from "../rightAttrBox/index.vue";
@@ -1248,7 +1248,7 @@ export default {
     updateFloatImg(info) {
       // 浮动节点是一种特殊节点，常用于背景展示，浮动节点的数据并不会直接存储在 elements 对象里。
       // 而是存储在 config.backgroundSet.floatImg 里。
-      // 所以需要更新 currenImg 的数据
+      // 所以需要更新 currentImg 的数据
       const { id, isLock, width, height } = info;
       const floatImgList = this.config.backgroundSet.floatImg;
       const currentImg = floatImgList.filter((item) => item.id === id)[0];

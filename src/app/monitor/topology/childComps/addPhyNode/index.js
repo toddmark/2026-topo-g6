@@ -1,51 +1,12 @@
-<template>
-  <div>
-    <hite-dialog
-      title="资源"
-      :visible.sync="visible"
-      width="70%"
-      top="10vh"
-      @close="visible = false"
-    >
-      <hite-main-table
-        class="addphynode-table"
-        v-if="visible"
-        ref="table"
-        v-model="tableConfig"
-        :page="page"
-        @load="queryList"
-      >
-        <template v-slot:row="data">
-          <hite-enum
-            v-if="data.column.name === 'monitorState'"
-            :class="getMonitorStateColor(data.row.monitorState)"
-            :value="data.row.monitorState"
-            :enum="data.column.enum"
-          ></hite-enum>
-          <hite-enum
-            v-if="data.column.name === 'workingState'"
-            :class="getWorkingStateColor(data.row.workingState)"
-            :value="data.row.workingState"
-            :enum="data.column.enum"
-          ></hite-enum>
-        </template>
-      </hite-main-table>
-      <div slot="footer" class="dialog-footer">
-        <hite-button type="default" @click="visible = false">取消</hite-button>
-        <hite-button @click="confirm">确定</hite-button>
-      </div>
-    </hite-dialog>
-  </div>
-</template>
-
-<script>
 import resourceService from "@/api/cmdb/resourceService";
 import ItemVue from "@/views/frame/components/LeftMenu/Item.vue";
-import { topoNodeData } from "../constant";
+import { topoNodeData } from "../../constant";
 import recordService from "@/api/discovery/recordService";
-import { formatEdgeLabel } from "../g6Assets/utils";
+import { formatEdgeLabel } from "../../g6Assets/utils";
 import alarmService from "@/api/monitor/alarmService";
-import check from "@/app/operation/config/check";
+import { getHubLink } from "@/api/topology/index";
+import { handleHubPath } from "./hubPathAlgorithm";
+
 export default {
   name: "AddPhyNode",
   props: ["topoConfig", "createNode", "graph"],
@@ -112,7 +73,7 @@ export default {
     };
   },
 
-  mounted() {},
+  mounted() { },
 
   watch: {
     visible(newVal) {
@@ -247,7 +208,9 @@ export default {
             },
           });
         });
+
         this.createHostToSoftwareLink();
+        this.checkifHasHublink(createNodes);
 
         // 检查是否选中唯一combo
         const combos = this.graph.getCombos().filter((item) => {
@@ -474,6 +437,22 @@ export default {
 
       this.graph.emit("aftercreateedge");
     },
+    checkifHasHublink(nodes) {
+      const newAddResourceIds = this.graph.getNodes().map((item) => item.getModel().id.includes('temp') && item.getModel().resourceId);
+      const currentNode = JSON.parse(
+        window.localStorage.getItem("currentTopoNode")
+      ) || { id: null, isLeaf: null };
+
+      if (currentNode.id) {
+        getHubLink(currentNode.id, newAddResourceIds).then((res) => {
+          if (res.status === 200) {
+            const { hubList, linkList } = res.data;
+            const readyToDraw = handleHubPath({nodes, linkList, hubList, graph: this.graph});
+            console.log("🚀 ~ getHubLink ~ readyToDraw:", readyToDraw)
+          }
+        });
+      }
+    },
 
     getMonitorStateColor(status) {
       if (status == "1") {
@@ -493,12 +472,3 @@ export default {
     },
   },
 };
-</script>
-
-<style lang="scss" scoped>
-.addphynode-table {
-  padding-top: 10px;
-  padding-left: 15px;
-  padding-right: 15px;
-}
-</style>

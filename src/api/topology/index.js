@@ -268,3 +268,10 @@ export const getByIpOrMac = (type, value) => {
 
   })
 }
+export const getHubLink = (topologyId, params) => {
+  return monitorRequest({
+    url: `/api/v1/monitor/topology/hubLink/${topologyId}`,
+    method: 'post',
+    data: params
+  })
+}
