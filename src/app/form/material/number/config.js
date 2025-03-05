@@ -15,7 +15,6 @@ const material = {
       controlsPosition: "right",
       validator: "none",
       defaultValue: 0,
-      labelWidth: 120,
       unit: null,
       unitConvert: false
     },

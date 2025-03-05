@@ -14,7 +14,6 @@ const material = {
       max: 200,
       unit: null,
       unitConvert: false,
-      labelWidth: 120
     },
     style: {
     },

@@ -4,8 +4,7 @@
       <el-input v-model="element.name"></el-input>
     </el-form-item>
     <el-form-item label="名称">
-      <el-input v-model="element.label"></el-input>
-      <el-slider v-model="element.parameters.labelWidth" :step="10" :min="120" :max="200"></el-slider>
+      <label-setting v-model="element" :form="form"></label-setting>
     </el-form-item>
     <el-form-item label="权限">
       <el-checkbox v-model="element.readonly">只读</el-checkbox>
@@ -28,17 +27,19 @@
 </template>
 
 <script>
+import labelSetting from "../../item/labelSetting.vue";
 import propertySelect from "../../item/propertySelect.vue";
 import mixins from "../settingMixins.js";
 export default {
   mixins: [mixins],
-  components: { propertySelect },
+  components: { propertySelect, labelSetting },
   props: {
     element: {
       type: Object,
     },
     metaTemplate: {},
     metaClass: {},
+    form: {},
   },
   data() {
     return {

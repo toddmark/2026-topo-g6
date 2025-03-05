@@ -30,7 +30,7 @@
       </div>
       <div class="rightsideBody" slot="rightside">
         <section class="right-flexible-wrapper">
-          <div class="imported-result-log">
+          <div v-if="isShowImportedResult" class="imported-result-log">
             <div class="original-device-container">
               <log-origin-table
                 :selectedLog="selectedLog"

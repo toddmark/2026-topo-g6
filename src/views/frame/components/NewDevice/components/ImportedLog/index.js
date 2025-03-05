@@ -16,6 +16,7 @@ export default {
     return {
       timelines: [],
       messages: [],
+      isShowImportedResult: true,
       selectedLog: null,
       // 当前选中行（可能是合并单元格中的某一项）
       selectedRow: null,
@@ -96,8 +97,15 @@ export default {
         selected: selectedLog && line.orderId === selectedLog.orderId,
       };
     },
+    reRenderImportedResult() {
+      this.isShowImportedResult = false;
+      this.$nextTick(() => {
+        this.isShowImportedResult = true;
+      });
+    },
     handleTimelineClick({ line }) {
       this.setSeletedLog({ line });
+      this.reRenderImportedResult();
     },
     refreshOrders({ selectedLog } = {}) {
       this.messageLoading = true;
