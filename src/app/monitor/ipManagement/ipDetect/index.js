@@ -30,16 +30,16 @@ export default {
           topics: "ip_detect_task_change"
         },
         columns: [
-          { name: "label", label: "名称", width: 100 },
+          { name: "label", label: "名称", type:"template", width: 100 },
           { name: "description", label: "描述", width: 130},
           { name: "beginTime", label: "上次执行时间", type: Date, width: 180, widthFixed: true },
           { name: "costTime", label: "耗时", type:"template", width:180, widthFixed: true},
-          { name: "state", label: "状态", type: "template", options: this.stateOptions, width: 100, widthFixed: true },
+          { name: "state", label: "状态", type: "template", options: this.stateOptions, width: 90, widthFixed: true },
         ],
         operation: {
           width: 150,
           actions: [
-            { label: "查看", icon: "eye-open", act: this.openReviewScannerDialog
+            { label: "查看扫描结果", icon: "eye-open", act: this.openReviewResultListDialog
             }, 
             { label: "下载", icon: "&#xe654;", act: this.downloadScanner, validate: (row, index) => {
                 return row.state === "SUCCESS";
@@ -319,9 +319,7 @@ export default {
             if (res.status === 200) {
               this.addScanForm = res.data
               this.dialogAddScanVisible = false
-              this.openScanTableDialog()
-              this.progressTopic = 'ip_detect_task_change_' + this.addScanForm.id
-              this.resultListTopic = 'ip_detect_result_change_' + this.addScanForm.id
+              this.openScanTableDialog(this.addScanForm.id)
             } else {
               this.$errorTip(res.message)
             }
@@ -337,17 +335,37 @@ export default {
       this.addScanForm = getInitAddScanData()
       this.dialogAddScanVisible = false
     },
-    openScanTableDialog() {
+    openReviewResultListDialog(row) {
+      this.addScanForm = row
+      this.openScanTableDialog(this.addScanForm.id)
+    },
+    openScanTableDialog(taskId) {
+      this.progressTopic = 'ip_detect_task_change_' + taskId
+      this.resultListTopic = 'ip_detect_result_change_' + taskId
       this.dialogScanTableVisible = true
-      this.getScanTableList()
+      this.getScanTableList(taskId)
     },
     closeScanTableDialog() {
       this.dialogScanTableVisible = false
       this.closeAddScanDialog()
     },
+    refreshRunningListCost() {
+      if(this.page && this.page.length > 0) {
+        const now = new Date().getTime()
+        this.page.forEach(item => {
+          if(item.state === 'RUNNING') {
+            item.costTime = now - item.beginTime
+          }
+        })
+      }
+    },
     refreshCost() {
-      if (this.addScanForm.state == "RUNNING") {
-        this.cost = this.__formatDuration(this.addScanForm.beginTime);
+      if (this.addScanForm.state !== "WAITING") {
+        if(this.addScanForm.state === 'RUNNING') {
+          this.cost = this.__formatDuration(this.addScanForm.beginTime);
+        } else {
+          this.cost = this.__formatDiff(this.addScanForm.costTime);
+        }
       }
     },
     refreshProgress(data) {
@@ -383,12 +401,12 @@ export default {
       }
       return res;
     },
-    getScanTableList() {
+    getScanTableList(taskId) {
       const config = {
         pageNum: 1,
         pageSize: 100000,
       }
-      ipDetectService.getDetectResultList(this.addScanForm.id, config).then(res => {
+      ipDetectService.getDetectResultList(taskId, config).then(res => {
         if(res.status == 200) {
           this.scanPage = res.data.rows
           this.scanTableConfig.total = res.data.total

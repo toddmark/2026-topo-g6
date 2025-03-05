@@ -19,6 +19,11 @@
             >
           </template>
           <template v-slot:row="data">
+            <a
+              @click="openReviewScannerDialog(data.row)"
+              style="color:#18AFFF" v-if="data.column.name === 'label'">
+              {{ data.row.label}}
+            </a>
             <span
               v-if="data.column.name === 'state'"
               :style="'color:' + getStateColor(data.row.state)"
@@ -124,6 +129,8 @@
         <hite-button @click="closeScanTableDialog">关闭</hite-button>
       </div>
     </hite-dialog>
+    <hite-beeper :type="'timer'"
+      :timeout="1" @beep="refreshRunningListCost"></hite-beeper>
     <hite-beeper v-if="addScanForm.id != null && addScanForm.state === 'RUNNING'" :type="'timer'"
       :timeout="1" @beep="refreshCost"></hite-beeper>
     <hite-beeper v-if="addScanForm.id != null && (addScanForm.state === 'WAITING' || addScanForm.state === 'RUNNING') && dialogScanTableVisible" :topics="progressTopic"
