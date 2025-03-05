@@ -102,8 +102,8 @@ export const drawHubPath = ({ needToDraw, linkList, hubList, self }) => {
                 ? "topo-node"
                 : "topo-node-card",
             config: { ...topoNodeData.config, resourceInfo: { ...newHub } },
-            x: startPoint.x + 125 * col * (groupIndex + 2),
-            y: startPoint.y + 100 * row * (groupIndex + 2),
+            x: startPoint.x + 125 * col + (groupIndex + 1) * 100,
+            y: startPoint.y + 100 * row + (groupIndex + 1) * 100,
           };
 
           const node = self.createNode(newHub, null, addModel);
