@@ -137,6 +137,7 @@ export default {
       ipDetectService.queryIpDetectList(config).then(res => {
         if (res.status == 200) {
           this.page = res.data.rows;
+          this.refreshRunningListCost()
           this.tableConfig.total = res.data.total;
         } else {
           this.$errorTip(res.message)
