@@ -5,7 +5,7 @@ import recordService from "@/api/discovery/recordService";
 import { formatEdgeLabel } from "../../g6Assets/utils";
 import alarmService from "@/api/monitor/alarmService";
 import { getHubLink } from "@/api/topology/index";
-import { handleHubPath } from "./hubPathAlgorithm";
+import { drawHubPath, handleHubPath } from "./hubPathAlgorithm";
 
 export default {
   name: "AddPhyNode",
@@ -447,8 +447,9 @@ export default {
         getHubLink(currentNode.id, newAddResourceIds).then((res) => {
           if (res.status === 200) {
             const { hubList, linkList } = res.data;
-            const readyToDraw = handleHubPath({nodes, linkList, hubList, graph: this.graph});
-            console.log("🚀 ~ getHubLink ~ readyToDraw:", readyToDraw)
+            const needToDraw = handleHubPath({nodes, linkList, hubList, graph: this.graph});
+            // console.log("🚀 ~ getHubLink ~ readyToDraw:", readyToDraw)
+            drawHubPath({needToDraw, linkList, hubList, self: this})
           }
         });
       }
