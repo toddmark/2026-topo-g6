@@ -4,7 +4,7 @@
       <el-input v-model="element.name"></el-input>
     </el-form-item>
     <el-form-item label="名称">
-      <label-setting v-model="element"></label-setting>
+      <label-setting v-model="element" :form="form"></label-setting>
     </el-form-item>
     <el-form-item label="样式">
       <el-radio-group v-model="element.parameters.type">
@@ -88,6 +88,7 @@ export default {
     },
     metaTemplate: {},
     metaClass: {},
+    form: {},
   },
   data() {
     return {

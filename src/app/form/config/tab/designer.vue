@@ -109,7 +109,7 @@
         <hite-button v-if="selectElement != null" style="float: right; height: 40px; line-height: 40px; padding: 0 8px;" type="text" @click="toFormSetting">返回</hite-button>
       </template>
       <template>
-        <setting v-if="selectElement != null" v-model="selectElement" :meta-class="form.dataSource.name" :meta-template="form.category">
+        <setting v-if="selectElement != null" v-model="selectElement" :meta-class="form.dataSource.name" :meta-template="form.category" :form="form">
         </setting>
         <form-setting v-else v-model="form"></form-setting>
       </template>

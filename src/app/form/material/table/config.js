@@ -14,7 +14,6 @@ const material = {
         delete: true
       },
       limit: -1,
-      labelWidth: 120
     },
     style: {
     },

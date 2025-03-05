@@ -8,7 +8,6 @@ const material = {
     parameters: {
       template: "resource",
       add: false,
-      labelWidth: 120
     },
     style: {
     },

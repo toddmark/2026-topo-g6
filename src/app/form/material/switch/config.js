@@ -9,8 +9,6 @@ const material = {
     parameters: {
       type:"switch",
       defaultValue: true,
-      labelWidth: 120,
-      labelWidth: 120
     },
     style: {
     },

@@ -9,7 +9,6 @@ const material = {
     parameters: {
       mode: "inner",
       html: "",
-      labelWidth: 120
     },
     style: {
     },

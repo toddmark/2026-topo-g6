@@ -10,7 +10,6 @@ const material = {
       validator: "none",
       rows: 3,
       defaultValue: "",
-      labelWidth: 120
     },
     style: {
     },
