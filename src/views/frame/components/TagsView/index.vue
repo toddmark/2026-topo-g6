@@ -941,12 +941,16 @@ export default {
 .tag-group-dropmenu {
   overflow: auto;
   max-height: 300px;
-  li.el-dropdown-menu__item.active {
-    color: var(--tags-view-item-active-color);
-  }
-  .tab-group-item-btn {
-    margin-left: 5px;
-    float: right;
+  li.el-dropdown-menu__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    &.active {
+      color: var(--tags-view-item-active-color);
+    }
+    .tab-group-item-btn {
+      margin-left: 5px;
+    }
   }
 }
 
