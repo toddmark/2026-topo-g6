@@ -330,9 +330,12 @@ export default {
               // 默认链路名称处理
               newModel.config.linkLabelType = this.topoConfig.linkLabelType;
               newModel.label = formatEdgeLabel(newModel);
-
-              this.graph.addItem("edge", newModel);
-              this.graph.emit("aftercreateedge");
+              const getCurrentId = this.graph.getEdges().map(item => item.getModel().id);
+              // ！必须判断当前绘制了哪些temp的链路，因为此处的绘制与hubPathAlgorithm的绘制有逻辑重叠之处，无法彻底避免，或者说没有避免的必要
+              if (!getCurrentId.includes(newModel.id)) {
+                this.graph.addItem("edge", newModel);
+                this.graph.emit("aftercreateedge");
+              }
             });
           });
         });
@@ -447,9 +450,9 @@ export default {
         getHubLink(currentNode.id, newAddResourceIds).then((res) => {
           if (res.status === 200) {
             const { hubList, linkList } = res.data;
-            const needToDraw = handleHubPath({nodes, linkList, hubList, graph: this.graph});
+            const needToDraw = handleHubPath({ nodes, linkList, hubList, graph: this.graph });
             // console.log("🚀 ~ getHubLink ~ readyToDraw:", readyToDraw)
-            drawHubPath({needToDraw, linkList, hubList, self: this})
+            drawHubPath({ needToDraw, linkList, hubList, self: this })
           }
         });
       }
