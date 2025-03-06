@@ -34,7 +34,7 @@ export default {
           { name: "description", label: "描述", width: 130},
           { name: "beginTime", label: "上次执行时间", type: Date, width: 180, widthFixed: true },
           { name: "costTime", label: "耗时", type:"template", width:180, widthFixed: true},
-          { name: "state", label: "状态", type: "template", options: this.stateOptions, width: 90, widthFixed: true },
+          { name: "state", label: "状态", type: "template", enum: 'ip_detect_state', width: 90, widthFixed: true },
         ],
         operation: {
           width: 150,
@@ -42,7 +42,7 @@ export default {
             { label: "查看扫描结果", icon: "eye-open", act: this.openReviewResultListDialog
             }, 
             { label: "下载", icon: "&#xe654;", act: this.downloadScanner, validate: (row, index) => {
-                return row.state === "SUCCESS";
+                return row.state !== "RUNNING" && row.state !== "WAITING";
               }
             },
             {
@@ -114,20 +114,13 @@ export default {
         height: 500,
         columns:[
           { name: "ip", label: "IP", type: 'ip', width: 160, widthFixed: true,}, 
-          { name: "state", label: "状态", type: "template", options: this.stateOptions, width: 100, widthFixed: true },
+          { name: "state", label: "状态", type: "template", enum: 'ip_detect_state', width: 100, widthFixed: true },
           { name: "pingState", label: "PING通断", width: 90, widthFixed: true, type: 'template', sortable: false},
           { name: "openTcpPorts", label: "开启的TCP端口", type:"template", width:80, sortable: false }, 
           { name: "openUdpPorts", label: "开启的UDP端口", type:"template", width:80, sortable: false }, 
         ],
         sort: { column: 'updatedTime',order: 'desc'}
       },
-      stateOptions: [
-        {value:"WAITING", label:"等待中"}, 
-        {value:"RUNNING", label:"扫描中"}, 
-        {value:"SUCCESS", label:"成功"}, 
-        {value:"CANCELLED", label:"已取消"}, 
-        {value:"FAILED", label:"失败"}
-      ],
       scanPage: [],
       mode: 'add'
     }
@@ -226,8 +219,8 @@ export default {
         })
       })
     },
-    downloadScanner(row) {
-      ipDetectService.downloadDetect(row.id)
+    downloadScanner({id}) {
+      ipDetectService.downloadDetect(id)
     },
     stop({id}) {
       return ipDetectService.cancelDetect(id).then(res => {
@@ -374,6 +367,9 @@ export default {
       if(list && list.length > 0) {
         const result = JSON.parse(list[0])
         this.addScanForm.state = result.state
+        if(this.addScanForm.state === 'RUNNING') {
+          this.getScanTableList(this.addScanForm.id)
+        }
       }
     },
     refreshResultList(data) {
@@ -391,11 +387,7 @@ export default {
 
     },
     format(v) {
-      let res = this.addScanForm.state;
-      const option = this.stateOptions.find(option => option.value === this.addScanForm.state)
-      if(option) {
-        res = option.label
-      }
+      let res = this.__translateByEnum('ip_detect_state', this.addScanForm.state)
       if(this.addScanForm.state != null && this.addScanForm.state != '' && this.addScanForm.state !== "WAITING") {
         this.refreshCost();
         res = res + " 耗时:" + this.cost;

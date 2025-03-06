@@ -24,12 +24,12 @@
               style="color:#18AFFF" v-if="data.column.name === 'label'">
               {{ data.row.label}}
             </a>
-            <span
+            <hite-enum 
               v-if="data.column.name === 'state'"
               :style="'color:' + getStateColor(data.row.state)"
-            >
-              {{ stateOptions.find(op => op.value === data.row.state) && stateOptions.find(op => op.value === data.row.state).label || ''}}
-            </span>
+              enum="ip_detect_state"
+              v-model="data.row.state"
+            />
             <span v-if="data.column.name == 'costTime'">{{ data.row.costTime != null && data.row.costTime !== ''? __formatDiff(data.row.costTime): '' }}</span>
           </template>
         </hite-main-table>
@@ -108,16 +108,16 @@
         </hite-form>
         <div class="table-section">
           <div class="table-header">
-            <hite-button @click="downloadScanner" :disabled="addScanForm.state === 'RUNNING'">导出</hite-button>
+            <hite-button @click="downloadScanner({id: addScanForm.id})" :disabled="addScanForm.state === 'RUNNING' || addScanForm.state === 'WAITING'">导出</hite-button>
           </div>
           <hite-static-table ref="scanTable" :config="scanTableConfig" :value="scanPage">
             <template v-slot:row="data">
-              <span
+              <hite-enum 
                 v-if="data.column.name === 'state'"
                 :style="'color:' + getStateColor(data.row.state)"
-              >
-                {{ stateOptions.find(op => op.value === data.row.state) && stateOptions.find(op => op.value === data.row.state).label || ''}}
-              </span>
+                enum="ip_detect_state"
+                v-model="data.row.state"
+              />
               <hite-checkbox v-if="data.column.name =='pingState'" v-model="data.row.pingState" disabled></hite-checkbox>
               <span v-if="data.column.name === 'openTcpPorts'">{{ data.row.openTcpPorts }}</span>
               <span v-if="data.column.name === 'openUdpPorts'">{{ data.row.openUdpPorts }}</span>
