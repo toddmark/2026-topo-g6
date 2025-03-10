@@ -322,7 +322,11 @@
                   name="openSTP"
                 >
                   <hite-tip class="control-tip">
-                    <span>
+                    <span v-if="isCisco">
+                      打开交换机指定端口的STP(生成树协议),
+                      请输入需要开启的交换机Vlan。
+                    </span>
+                    <span v-else>
                       打开交换机指定端口的STP(生成树协议),
                       请选择需要开启的交换机端口。
                     </span>
@@ -335,7 +339,15 @@
                   >
                     <hite-row>
                       <hite-col :span="12">
-                        <hite-form-item label="端口号" key="status">
+                        <hite-form-item v-if="isCisco" label="Vlan" key="openSTP-cisco">
+                          <hite-input-number
+                            v-model="form.openSTP"
+                            :controls="false"
+                            placeholder="请输入"
+                            style="width: 100%"
+                          />
+                        </hite-form-item>
+                        <hite-form-item v-else label="端口号" key="openSTP">
                           <hite-select
                             v-model="form.openSTP"
                             :options="ports"
@@ -352,7 +364,11 @@
                   class="control-tab"
                 >
                   <hite-tip class="control-tip">
-                    <span>
+                    <span v-if="isCisco">
+                      关闭交换机指定端口的STP(生成树协议),
+                      请输入需要开启的交换机Vlan。
+                    </span>
+                    <span v-else>
                       关闭交换机指定端口的STP(生成树协议),
                       请选择需要关闭的交换机端口。
                     </span>
@@ -365,7 +381,15 @@
                   >
                     <hite-row>
                       <hite-col :span="12">
-                        <hite-form-item label="端口号" key="status">
+                        <hite-form-item v-if="isCisco" label="Vlan" key="closeSTP-cisco">
+                          <hite-input-number
+                            v-model="form.closeSTP"
+                            :controls="false"
+                            placeholder="请输入"
+                            style="width: 100%"
+                          />
+                        </hite-form-item>
+                        <hite-form-item v-else label="端口号" key="closeSTP">
                           <hite-select
                             v-model="form.closeSTP"
                             :options="ports"

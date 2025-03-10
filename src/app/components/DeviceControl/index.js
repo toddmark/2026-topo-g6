@@ -266,6 +266,9 @@ export default {
       // same with aclSwitch currently
       return this.aclSwitch;
     },
+    isCisco() {
+      return "cisco" === this.model?.resourceClass;
+    },
   },
 
   mounted() {},
@@ -377,11 +380,15 @@ export default {
           this.controlTab
         )
       ) {
-        params.params = [
-          {
-            portName: this.formatPortName(this.form[this.controlTab]),
-          },
-        ];
+        let portName = "";
+
+        if (this.isCisco && ["closeSTP", "openSTP"].includes(this.controlTab)) {
+          portName = String(this.form[this.controlTab]);
+        } else {
+          portName = this.formatPortName(this.form[this.controlTab]);
+        }
+
+        params.params = [{ portName }];
       } else {
         params.params = JSON.parse(
           JSON.stringify(this.form[`${this.controlTab}`])
