@@ -343,6 +343,7 @@
                           <hite-input-number
                             v-model="form.openSTP"
                             :controls="false"
+                            :min="1"
                             placeholder="请输入"
                             style="width: 100%"
                           />
@@ -385,6 +386,7 @@
                           <hite-input-number
                             v-model="form.closeSTP"
                             :controls="false"
+                            :min="1"
                             placeholder="请输入"
                             style="width: 100%"
                           />
