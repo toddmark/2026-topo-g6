@@ -179,7 +179,7 @@ export default {
         "ip-address-status-item-container": true,
         "ip-address-status-item-container__ever-online":
           isStartOrEnd ||
-          (data.ipStatus !== this.NEVER_ONLINE_STATUS &&
+          (data.ipStatus !== this.NEVER_ONLINE_STATUS && data.ipStatus !== this.UNKNOWN_STATUS &&
             this.form.isShowNeverUsed),
       };
     },
@@ -226,7 +226,7 @@ export default {
       if (this.form.isShowNeverUsed) {
         const isSomeNeverOnline = this.ipList
           .slice(1, -1)
-          .some((item) => item.ipStatus === this.NEVER_ONLINE_STATUS);
+          .some((item) => item.ipStatus === this.NEVER_ONLINE_STATUS || item.ipStatus === this.UNKNOWN_STATUS);
 
         if (this.ipList.length > 0 && !isSomeNeverOnline) {
           this.$warn("当前子网没有未使用过的IP");
