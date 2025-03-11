@@ -7,7 +7,7 @@ export const getName = ({ subnet }) => {
 
 export const reduceScanPorts = (ports) => {
   const map = ports.reduce((map, row) => {
-    map.set(row.port, true);
+    map.set(row.value, true);
     return map;
   }, new Map());
 

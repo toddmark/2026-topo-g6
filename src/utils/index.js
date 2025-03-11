@@ -3,6 +3,8 @@
  */
 import router from "@/router/index";
 import store from "@/store/index";
+import utils from "@/utils/utils";
+const { uuid } = utils;
 export const supportSpeechSynthesis = "speechSynthesis" in window;
 
 /**
