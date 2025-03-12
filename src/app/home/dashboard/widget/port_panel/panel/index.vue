@@ -875,8 +875,8 @@ export default {
         clearTimeout(this.loadingTimer.timer);
       }
       this.loadingTimer.timer = null
-      this.lock = false
-      this.count = 0
+      this.loadingTimer.lock = false
+      this.loadingTimer.count = 0
     },
     comparePortStatus(portIndex, value, portType, loadingTimer) {
       return new Promise((resolve, reject) => {
