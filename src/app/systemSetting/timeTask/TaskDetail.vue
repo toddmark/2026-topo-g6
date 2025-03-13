@@ -54,6 +54,8 @@
                       <el-switch
                         :disabled="ifDetailMode()"
                         v-model="form.status"
+                        :active-value="1"
+                        :inactive-value="0"
                       ></el-switch>
 
                       <span v-if="!form.status" class="red-column">停用</span>
@@ -496,15 +498,15 @@ export default {
     },
     // 是否是新增模式
     ifAddMode() {
-      return this.routeName.includes("Add");
+      return this.routeName().includes("Add");
     },
     // 是否是编辑模式
     ifEditMode() {
-      return this.routeName.includes("Edit");
+      return this.routeName().includes("Edit");
     },
     // 是否是详情只读模式
     ifDetailMode() {
-      return this.routeName.includes("View");
+      return this.routeName().includes("View");
     },
     goback() {
       if (JSON.stringify(this.form) !== this.initialData) {

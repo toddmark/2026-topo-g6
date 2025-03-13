@@ -25,8 +25,8 @@
 		<el-form-item>
 			<el-radio v-model='radioValue' :label="4">
 				指定
-				<hite-select clearable v-model="checkboxList" placeholder="可多选" multiple style="width:100%">
-					<el-option v-for="item in 12" :key="item" :value="item">{{item}}</el-option>
+				<hite-select clearable v-model="checkboxList" placeholder="可多选" multiple style="width:100%"
+          :options="getStringNumber(1, 12)">
 				</hite-select>
 			</el-radio>
 		</el-form-item>
@@ -34,6 +34,8 @@
 </template>
 
 <script>
+import { getStringNumber } from './utils';
+
 export default {
 	data() {
 		return {
@@ -49,6 +51,9 @@ export default {
 	name: 'crontab-mouth',
 	props: ['check', 'cron'],
 	methods: {
+    getStringNumber(from, to) {
+      return getStringNumber(from, to);
+    },
 		// 单选按钮值变化时
 		radioChange() {
 			if (this.radioValue === 1) {

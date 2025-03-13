@@ -71,6 +71,7 @@ export default {
             this.unSaveChange = false;
           } else {
             this.config = this.lastSaveConfig
+            this.graph.changeData(saveData);
             fullCall();
           }
           this.updateCurrentHull()

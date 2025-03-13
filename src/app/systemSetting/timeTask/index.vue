@@ -236,7 +236,7 @@ export default {
               act: this.updateStatus,
               hide: true,
               validate: (row, index) => {
-                return row.status === 0;
+                return row.status === '0';
               },
             },
             {
@@ -247,7 +247,7 @@ export default {
               act: this.updateStatus,
               hide: true,
               validate: (row, index) => {
-                return row.status === 1;
+                return row.status === '1';
               },
             },
             {
@@ -436,7 +436,7 @@ export default {
         return;
       }
 
-      selection = selection.filter((sel) => sel.status === 0);
+      selection = selection.filter((sel) => sel.status === '0');
       if (selection.length === 0) {
         this.$message({
           message: "没有停用规则，不能进行删除",
@@ -517,7 +517,7 @@ export default {
 
     updateStatus(row) {
       timeTaskService
-        .updateStatusTaskPlan(row.id, { status: row.status === 0 ? 1 : 0 })
+        .updateStatusTaskPlan(row.id, { status: row.status === '0' ? 1 : 0 })
         .then((res) => {
           if (res.status === 200) {
             this.$success(res.message);

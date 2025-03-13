@@ -33,10 +33,11 @@ export default {
       if (model?.resourceId) {
         alarmService.getAlarmByResourceId(model.resourceId).then(res => {
           if (res.data.length > 0) {
+            // res.data = [{count: 999, level: 1},{count: 123, level: 2}, {count: 321, level: 3}, {count: 7899, level: 4}]
             const li = document.createElement('li');
             li.className = 'tip-item';
             let valueStr = "";
-            const order = Object.keys(this.__getTopoAlarmLevel()).map(item => parseInt(item));
+            const order = Object.keys(this.__getTopoAlarmLevel()).map(item => parseInt(item)).reverse();
             order.forEach(item => {
               const span = document.createElement('span');
               span.className = 'alarm-item';
@@ -158,7 +159,7 @@ export default {
                     let numValue = '';
                     if (isNumber) {
                       numValue = parseInt(res.data[name]);
-                      progressHTML = `<div style="width: 130px;position: absolute; right: 116px; top: -42px;"
+                      progressHTML = `<div style="width: 130px;position: absolute; left: 6px; top: -42px;"
                           class="el-progress el-progress--line is-success el-progress--text-inside"
                         >
                           <div class="el-progress-bar">
@@ -661,7 +662,7 @@ export default {
               this.__isMeta(resourceClass, target)
           );
 
-          if (resourceId && !ifTargetMeta) {
+          if (resourceId && !ifTargetMeta && !config?.hasDeleted) {
             this.openResourcePerformanceDialog(resourceClass, resourceId, 'performance')
           }
         } else if (mode === 'editNode') {
