@@ -359,7 +359,7 @@ export default {
             value: parseInt(option.value)
           }
         }
-      ),
+      ).sort((a, b) => b.value - a.value),
       alarmLevelCount: alarmLevelCount,
       sysConfig: ''
     }
