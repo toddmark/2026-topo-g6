@@ -169,7 +169,7 @@
             @size-change="tableSizeChange"
             @current-change="tableCurrentChange"
             :current-page.sync="tableConfig.pageNum"
-            :page-sizes="[10, 20, 50, 100]"
+            :page-sizes="[15, 30, 50, 100]"
             :page-size="tableConfig.pageSize"
             small
             layout="total, sizes, prev, pager, next, jumper"
@@ -310,7 +310,7 @@ export default {
           },
         ],
         pageNum: 1,
-        pageSize: 10,
+        pageSize: 15,
         sort: { column: "alarmTime", order: "desc" },
       },
       page: [],

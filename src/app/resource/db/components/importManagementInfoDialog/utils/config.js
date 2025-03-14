@@ -61,7 +61,7 @@ export const label2Key = {
         cb: ({ node, parentList }) => {
           // excel中的部门名称可以是一个路径，如：总公司/部门1/部门1.1
           const pathname = [...parentList, node]
-            .map((node) => node.name)
+            .map((node) => node.name.trim())
             .join("/");
 
           // 如果pathname等于originalValue 或者 node的name直接等于originalValue

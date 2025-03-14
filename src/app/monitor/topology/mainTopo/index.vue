@@ -748,7 +748,7 @@ export default {
                 }
 
                 if (!currentObj.config) {
-                  currentObj.config = { ...this.config };
+                  currentObj.config = {linkLabelType: this.config.linkLabelType };
                 }
 
                 // !要复写原 currentObj.config,不要产生新的
@@ -2035,7 +2035,6 @@ export default {
 
 .topo-graph .g6-component-tooltip {
   padding: 10px;
-  width: 270px;
   background-color: var(--basic-bg-color);
   box-shadow: 2px 2px 10px 0px rgba(0, 0, 0, 0.25);
   border-radius: 4px 4px 4px 4px;
@@ -2068,7 +2067,8 @@ export default {
       }
       .value {
         margin-left: 2px;
-        width: 150px;
+        min-width: 150px;
+        max-width: 300px;
         text-overflow: ellipsis;
         white-space: pre;
         text-overflow: ellipsis;
