@@ -24,7 +24,7 @@
                 </hite-row>
                 <hite-row>
                   <hite-col :span="24">
-                    <hite-form-item label="类型" prop="fruType">
+                    <hite-form-item label="类型" prop="fruType" class="fru-type-item">
                       <hite-checkbox-group-enum v-model="form.fruType" enum="fru_type_enum" />
                     </hite-form-item>
                   </hite-col>
@@ -41,4 +41,7 @@
 <script src="./setting.js"></script>
 
 <style lang="scss" scoped>
+.fru-type-item {
+  width: fit-content;
+}
 </style>
