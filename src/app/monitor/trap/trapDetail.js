@@ -195,6 +195,7 @@ export default {
           oid: this.form.oid,
           version: this.form.version,
           manageIp: this.form.manageIp,
+          specificTrap: this.form.specificTrap,
           params: JSON.stringify({
             oid: row.key,
             value: row.originValue
