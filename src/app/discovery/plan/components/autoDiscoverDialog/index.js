@@ -67,6 +67,7 @@ export default {
               this.openResultDialog({ id: res.data });
             } else {
               this.$toPage({ name: "discoveryRecordDetail", params: { id: res.data } });
+              this.close();
             }
           } else {
             this.$error("启动失败", res);
