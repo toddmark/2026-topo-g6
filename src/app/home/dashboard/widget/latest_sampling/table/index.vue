@@ -13,7 +13,7 @@
           <template v-slot:expand="expand">
             <div  :id="'expand-row-parent' + expand.row.name">
               <div :class="['expand-content', {'expand-content-absolute': expand.row.zoom}]" :id="'expand-row' + expand.row.name">
-                <div class="expand-left" v-if="dashboardMetaId != null && !$$dialogOpen">
+                <div class="expand-left" v-if="dashboardMetaId != null && (!$$dialogOpen || showHistoryChartVisible || showRealTimeChartVisible)">
                   <span
                       class="expand-left-btn"
                       @click="zoomExpand(expand.row)"
