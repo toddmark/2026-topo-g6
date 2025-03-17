@@ -85,7 +85,11 @@ export default {
             widthFixed: true,
             type: "template",
             sortable: false,
-            search: false,
+            options: [
+              { label: "进行中", value: "1" },
+              { label: "成功", value: "2" },
+              { label: "失败", value: "3" },
+            ],
           },
           {
             name: "updatedTime",
