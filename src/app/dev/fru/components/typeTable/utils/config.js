@@ -18,7 +18,6 @@ export const getTableConfig = (params = {}) => {
       {
         name: "typeExpression",
         label: "表达式",
-        type: "IP",
         width: 150,
       },
       {
