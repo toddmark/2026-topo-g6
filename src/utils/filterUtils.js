@@ -63,6 +63,7 @@ function translateColumn(column) {
     case 'LONG':
     case 'FLOAT':
     case 'DOUBLE':
+    case 'PERCENT':
       type = 'NUMBER';
       break;
     case 'META':
