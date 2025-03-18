@@ -1,5 +1,5 @@
 <template>
-  <div :class="['panelChart-container', {'html-container': form.panel == null}]" v-loading="loading">
+  <div :class="['panelChart-container', {'html-container': form.panel == null}]"  v-loading="loading">
     <div class="panel-wrapper">
       <section class="designer-content" ref="designerContent" v-if="form.panel != null">
         <div class="canvas"
@@ -406,16 +406,22 @@
                   <div class="port-node port-node-top" :key="2*(colIndex-1)+ index" v-if="index % 2 == 0"
                       @mouseenter="popTooltip(item, $event)" @mousemove="tooltipMove(item, $event)" @mouseleave="closeTooltip(item, $event)" @contextmenu.prevent="openMenu(item, $event)">
                     <div class="node-index">{{ 2 * (colIndex - 1) + index + 1 }}</div>
-                    <div class="node-icon" style="width: 40px; height: 40px;">
+                    <div class="node-icon" style="width: 40px; height: 40px; position: relative;">
                       <svg-icon :icon-class="item.img"
                                 style="width: 100%; height: 100%; vertical-align: middle;"></svg-icon>
+                      <div class="unknown-symbol" v-if="item.isUnknownState">
+                        <i class="unknown-symbol-icon">?</i>
+                      </div>
                     </div>
                   </div>
                   <div class="port-node port-node-bottom" :key="2*(colIndex-1)+ index" v-if="index % 2 != 0"
                        @mouseover="popTooltip(item, $event)" @mousemove="tooltipMove(item, $event)" @mouseleave="closeTooltip(item, $event)" @contextmenu.prevent="openMenu(item, $event)">
-                    <div class="node-icon" style="width: 40px; height: 40px; transform: rotate(180deg);">
+                    <div class="node-icon" style="width: 40px; height: 40px; position: relative;">
                       <svg-icon :icon-class="item.img"
-                                style="width: 100%; height: 100%; vertical-align: middle;"></svg-icon>
+                                style="width: 100%; height: 100%; vertical-align: middle; transform: rotate(180deg);"></svg-icon>
+                      <div class="unknown-symbol" v-if="item.isUnknownState">
+                        <i class="unknown-symbol-icon">?</i>
+                      </div>
                     </div>
                     <div class="node-index">{{ 2 * (colIndex - 1) + index + 1 }}</div>
                   </div>
@@ -504,6 +510,15 @@
                         </hite-tooltip>
                       </span>
                     </div>
+                    <div class="count-item" v-if="unknownCount > 0">
+                      <img src="/static/images/widget/wd-port-electric-unknown.svg" style="width: 16px; height: 16px;">
+                      <span class="text-state-info">
+                        <span style="color: #9B9B9B; margin-left: 4px; margin-right: 4px;">未知</span>
+                        <hite-tooltip effect="dark" :content="unknownCount" placement="top">
+                          <span class="text-state-count">{{ unknownCount }}</span>
+                        </hite-tooltip>
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -572,7 +587,7 @@
     <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency"
                  @beep="repaintChart"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
-    
+
     <position-tooltip :show="show" :x="x" :y="y" :offsetX="offsetX" :offsetY="offsetY">
       <div class="html-port-detail-tooltip" ref="htmlPortDetailTooltip">
       </div>
@@ -605,9 +620,7 @@ export default {
     return {
       form: {
         baseInfo: {
-          electric: [],
-          optical: [],
-          hybrid: [],
+          portList: [],
           mac: '',
           manufacturer: '',
           model: '',
@@ -638,10 +651,6 @@ export default {
       disabledCount: 0,
       unknownCount: 0,
       hiddenCount: 0,
-      tooltipPortData: {
-        portType: 1,
-        data: {}
-      },
       backgroundImg: '',
       mountNodeId: this.randomName(12),
       isBeeper: false,
@@ -655,8 +664,7 @@ export default {
         columns:[
           { name: "index", label: "端口索引", width: 100 },
           { name: "name", label: "端口名称", width: 100 },
-          { name: "portType", label: "端口类型", type: 'enum', options: [{label: '电口', value: 1}, {label: '光口', value: 2},{label: '广电混合', value: 3}], width: 100 },
-          { name: "vlan", label: "VLAN", width: 100 },
+          { name: "portType", label: "端口类型", type: 'enum', options: [{label: '电口', value: 1}, {label: '光口', value: 2},{label: '光电混合', value: 3}], width: 100 },
           { name: "slotIndex", label: "插槽", width: 100 },
           { name: "ifAdminStatus", label: "管理状态", type: "template", enum: "port_admin_status", width: 100 },
           { name: "ifOperStatus", label: "运行状态", type: "template", enum: "port_status", width: 100 },
@@ -762,7 +770,7 @@ export default {
             '</ul>'
           return ul
         },
-        handleMenuClick(target, item)  {
+        handleMenuClick(target, item) {
           const portType = item.getModel().portType
           const opType = target.dataset['opType']
           if (opType != null && opType == 'editVlan') {
@@ -785,7 +793,7 @@ export default {
               _this.editPortForm.portIndex = data.index
               _this.editPortForm.value = data.ifAdminStatus == 1? 2: 1
               _this.editPortForm.currItem = model.portData
-              const params = {..._this.editPortForm, indicatorName: 'ifstream'}
+              const params = {..._this.editPortForm, indicatorName: 'iftable'}
               //调用端口禁用/启用接口
               _this.loading = true
               resourceService.updatePort(params).then(res => {
@@ -888,26 +896,10 @@ export default {
           if(loadingTimer) {
             loadingTimer.lock = false
           }
-          if(portType == 1) {
-            const ele = this.form.baseInfo.electric.find(ele => ele.index === portIndex)
-            if(ele && ele.index === portIndex) {
-              if(ele.ifAdminStatus === value) {
-                resolve(true)
-              }
-            }
-          } else if(portType == 2) {
-            const ele = this.form.baseInfo.optical.find(ele => ele.index === portIndex)
-            if(ele && ele.index === portIndex) {
-              if(ele.ifAdminStatus === value) {
-                resolve(true)
-              }
-            }
-          } else if(portType == 3) {
-            const ele = this.form.baseInfo.hybrid.find(ele => ele.index === portIndex)
-            if(ele && ele.index === portIndex) {
-              if(ele.ifAdminStatus === value) {
-                resolve(true)
-              }
+          const ele = this.form.baseInfo.portList.find(ele => ele.index === portIndex)
+          if(ele && ele.index === portIndex) {
+            if(ele.ifAdminStatus === value) {
+              resolve(true)
             }
           }
           resolve(false)
@@ -926,13 +918,6 @@ export default {
     confirmEditVlan() {
       this.$refs.editVlanForm.validate(valid => {
         if (valid) {
-          if(this.editPortForm.value.split(',').length > 1 || this.editPortForm.value.split('，').length > 1) {
-            this.$message({
-              message: '不支持多Vlan',
-              type: 'warning'
-            });
-            return
-          }
           resourceService.updatePort(this.editPortForm).then(res => {
             if (res.status === 200) {
               this.closeEditVlanDialog()
@@ -940,7 +925,14 @@ export default {
                 message: '修改Vlan成功',
                 type: 'success'
               });
-              this.repaintChart()
+              this.getPortPanelData().then(() => {
+                if (this.form.panel != null) {
+                  this.processPanelData()
+                  this.repaintG6WidthData()
+                } else {
+                  this.processHtmlData()
+                }
+              })
             } else {
               this.$errorTip('修改Vlan失败:' + res.message);
             }
@@ -967,7 +959,14 @@ export default {
                 message: '修改端口描述成功',
                 type: 'success'
               });
-              this.repaintChart()
+              this.getPortPanelData().then(() => {
+                if (this.form.panel != null) {
+                  this.processPanelData()
+                  this.repaintG6WidthData()
+                } else {
+                  this.processHtmlData()
+                }
+              })
             } else {
               this.$errorTip('修改端口描述失败:' + res.message);
             }
@@ -984,14 +983,14 @@ export default {
       }).then(res => {
         if (res.status == 200) {
           this.form = res.data[0]
-          if(this.form.baseInfo.electric && this.form.baseInfo.electric.length > 0) {
-            this.form.baseInfo.electric.forEach(item => item.portType = 1)
-          }
-          if(this.form.baseInfo.optical && this.form.baseInfo.optical.length > 0) {
-            this.form.baseInfo.optical.forEach(item => item.portType = 2)
-          }
-          if(this.form.baseInfo.hybrid && this.form.baseInfo.hybrid.length > 0) {
-            this.form.baseInfo.hybrid.forEach(item => item.portType = 3)
+          if(this.form.baseInfo.portList && this.form.baseInfo.portList.length > 0) {
+            this.form.baseInfo.portList.forEach(item => {
+              if(item.type === '电口') {
+                item.portType = 1
+              } else if(item.type === '光口') {
+                item.portType = 2
+              }
+            })
           }
           this.zoom = (this.form.panel?.scalingRate / 100) || 1
           this.backgroundImg = this.form.panel ? this.form.panel.background : ''
@@ -1002,79 +1001,20 @@ export default {
     },
     processPanelData() {
       this.ifIndexList = []
-      let electricData = this.form.baseInfo.electric ? this.form.baseInfo.electric : []
-      let opticalData = this.form.baseInfo.optical ? this.form.baseInfo.optical : []
-      let hybridData = this.form.baseInfo.hybrid ? this.form.baseInfo.hybrid : []
-
-      let pureElectricData = electricData.filter(ele => ele.slotIndex == null || ele.slotIndex === '' || ele.panelBoardsModel == null || ele.panelBoardsModel === '' || !this.form.panel.detailModelList ||  this.form.panel.detailModelList.findIndex(d => d.num === ele.slotIndex) < 0)
-      let pureOpticalData = opticalData.filter(ele => ele.slotIndex == null || ele.slotIndex === '' || ele.panelBoardsModel == null || ele.panelBoardsModel === '' || !this.form.panel.detailModelList ||  this.form.panel.detailModelList.findIndex(d => d.num === ele.slotIndex) < 0)
-      let pureHybridData = hybridData.filter(ele => ele.slotIndex == null || ele.slotIndex === '' || ele.panelBoardsModel == null || ele.panelBoardsModel === '' || !this.form.panel.detailModelList ||  this.form.panel.detailModelList.findIndex(d => d.num === ele.slotIndex) < 0)
-
-      let pcbElectricData = electricData.filter(ele => ele.slotIndex != null && ele.slotIndex !== '' && ele.panelBoardsModel != null && ele.panelBoardsModel !== '' && this.form.panel.detailModelList && this.form.panel.detailModelList.findIndex(d => d.num === ele.slotIndex) >= 0)
-      let pcbOpticalData = opticalData.filter(ele => ele.slotIndex != null && ele.slotIndex !== '' && ele.panelBoardsModel != null && ele.panelBoardsModel !== '' && this.form.panel.detailModelList && this.form.panel.detailModelList.findIndex(d => d.num === ele.slotIndex) >= 0)
-      let pcbHybridData = hybridData.filter(ele => ele.slotIndex != null && ele.slotIndex !== '' && ele.panelBoardsModel != null && ele.panelBoardsModel !== '' && this.form.panel.detailModelList && this.form.panel.detailModelList.findIndex(d => d.num === ele.slotIndex) >= 0)
-      let electricIndex = 0
-      let opticalIndex = 0
-      let hybridIndex = 0
+      const portList = this.form.baseInfo.portList || []
+      const purePortList = portList.filter(portItem => this.filterPurePort(portItem))
+      const pcbPortList = portList.filter(portItem => this.filterPcbPort(portItem))
+      let portItemIndex = 0
       this.connectedCount = 0
       this.disconnectedCount = 0
       this.disabledCount = 0
       this.unknownCount = 0
       this.hiddenCount = 0
       this.graphData.nodes = []
-      const runPureOpticalCount = pureOpticalData.length
-      const panelOptical = this.form.panel.detailModelList.filter(dm => dm.type == 2)
-      const panelOpticalCount = panelOptical.length
-      let opticalMissingCount = 0
-      // 存在光口没有插线，识别成电口的问题。碰到这种情况，则用电口替换缺少的光口
-      if(runPureOpticalCount < panelOpticalCount) {
-        opticalMissingCount = panelOpticalCount - runPureOpticalCount
-      }
-      if(opticalMissingCount > 0) {
-        let misrecognitionIndex = 0
-        panelOptical.forEach((dm, index) => {
-          if(pureOpticalData && pureOpticalData.length >= opticalIndex + 1) {
-            const portData = pureOpticalData[opticalIndex]
-            portData.key = portData.id + this.randomName(6)
-            this.ifIndexList.push(portData.ifIndex)
-            this.graphData.nodes.push({
-              id: dm.id + '',
-              label: dm.num,
-              type: "port-node",
-              direction: dm.direction,
-              x: dm.x,
-              y: dm.y,
-              portType: dm.type,
-              portData: portData,
-              panel: this.form.panel
-            })
-            opticalIndex++
-          } else if(misrecognitionIndex < opticalMissingCount){
-            const portData = pureElectricData[misrecognitionIndex]
-            portData.key = portData.id + this.randomName(6)
-            this.ifIndexList.push(portData.ifIndex)
-            this.graphData.nodes.push({
-              id: dm.id + '',
-              label: dm.num,
-              type: "port-node",
-              direction: dm.direction,
-              x: dm.x,
-              y: dm.y,
-              portType: 2, // 强制把电口的图标显示成光口
-              portData: portData, // tooltip还是显示电口，让用户知道是识别出错了
-              panel: this.form.panel
-            })
-            misrecognitionIndex++
-            electricIndex++
-          }
-
-        })
-      }
-
       this.form.panel.detailModelList.forEach((dm, index) => {
         let portData = null
-        if (dm.type == 1 && pureElectricData && pureElectricData.length >= electricIndex + 1) {
-          portData = pureElectricData[electricIndex]
+        if((dm.type == 1 || dm.type == 2 || dm.type == 3) && purePortList && purePortList.length >= portItemIndex + 1) {
+          portData = purePortList[portItemIndex]
           portData.key = portData.id + this.randomName(6)
           this.ifIndexList.push(portData.ifIndex)
           this.graphData.nodes.push({
@@ -1088,45 +1028,13 @@ export default {
             portData: portData,
             panel: this.form.panel
           })
-          electricIndex++
-        } else if (dm.type == 2 && pureOpticalData && pureOpticalData.length >= opticalIndex + 1 && opticalMissingCount <= 0) { // 如果出现光口识别成电口的，之前已经处理了，这里就不用处理了
-          portData = pureOpticalData[opticalIndex]
-          portData.key = portData.id + this.randomName(6)
-          this.ifIndexList.push(portData.ifIndex)
-          this.graphData.nodes.push({
-            id: dm.id + '',
-            label: dm.num,
-            type: "port-node",
-            direction: dm.direction,
-            x: dm.x,
-            y: dm.y,
-            portType: dm.type,
-            portData: portData,
-            panel: this.form.panel
-          })
-          opticalIndex++
-        } else if (dm.type == 3 && pureHybridData && pureHybridData.length >= hybridIndex + 1) {
-          portData = pureHybridData[hybridIndex]
-          portData.key = portData.id + this.randomName(6)
-          this.ifIndexList.push(portData.ifIndex)
-          this.graphData.nodes.push({
-            id: dm.id + '',
-            label: dm.num,
-            type: "port-node",
-            direction: dm.direction,
-            x: dm.x,
-            y: dm.y,
-            portType: dm.type,
-            portData: portData,
-            panel: this.form.panel
-          })
-          hybridIndex++
+          portItemIndex++
         } else if (dm.type == 4) {
           const slot = this.form.slots && this.form.slots.find(slot => slot.slotIndex == dm.num && slot.model != null && slot.model !== '')
           let img = ''
           let pcb = null
           if(slot && this.form.panel && this.form.panel.panelBoardsModelList) {
-            pcb = this.form.panel.panelBoardsModelList.find(item => item.model === slot.model) 
+            pcb = this.form.panel.panelBoardsModelList.find(item => item.model === slot.model)
             if(pcb) {
               img = pcb.background
             }
@@ -1145,72 +1053,59 @@ export default {
             panel: this.form.panel
           })
           if(slot && pcb) {
-            let pcbElectricIndex = 0
-            let pcbOpticalIndex = 0
-            let pcbHybridIndex = 0
-            const runPcbOpticalData = pcbOpticalData.filter(ele => ele.slotIndex === dm.num)
-            const runPcbOpticalDataCount = runPcbOpticalData.length
-            const panelPcbOptical = pcb.detailModelList.filter(dm => dm.type == 2)
-            const panelPcbOpticalCount = panelPcbOptical.length
-            let pcbOpticalMissingCount = 0
-            if(runPcbOpticalDataCount < panelPcbOpticalCount) {
-              pcbOpticalMissingCount = panelPcbOpticalCount - runPcbOpticalDataCount
-            }
-            const pcbData = this.findPcbDatasByIfIndex(slot.ports, pcbElectricData, pcbOpticalData, pcbHybridData)
-            if(pcbOpticalMissingCount > 0) {
-              let misrecognitionPcbIndex = 0
-              panelPcbOptical.forEach(pdm => {
-                if(pcbData.optical && pcbData.optical.length >= pcbOpticalIndex + 1 ) {
-                  const pcbportData = pcbData.optical[opticalIndex]
-                  this.addPcbNodeDataByPortInfo(pdm, dm, pcb, pcbportData)
-                  this.ifIndexList.push(pcbportData.ifIndex)
-                  pcbOpticalIndex++
-                } else if(misrecognitionPcbIndex < pcbOpticalMissingCount){
-                  const pcbportData = pcbData.electric[misrecognitionPcbIndex]
-                  this.addPcbNodeDataByPortInfo(pdm, dm, pcb, pcbportData, 2)
-                  this.ifIndexList.push(pcbportData.ifIndex)
-                  misrecognitionPcbIndex++
-                  pcbElectricIndex++
+            // let pcbElectricIndex = -1
+            // let pcbOpticalIndex = -1
+            // let pcbHybridIndex = -1
+            let pcbIndex = -1
+            slot.ports.forEach(port => {
+              const pcbData = this.findPcbDataByIfIndex(port, pcbPortList)
+              if(pcbData) {
+                let portData = pcbData
+                portData.key = portData.id + this.randomName(6)
+                let portInfo = null
+                if(portData.portType == 1 || portData.portType == 2 || portData.portType == 3) {
+                  portInfo = pcb.detailModelList.find((model, index) => {
+                    let flag = index > pcbIndex
+                    if(flag) {
+                      pcbIndex = index
+                    }
+                    return flag
+                  })
                 }
-              })
-            }
+                if(portInfo) {
+                  this.ifIndexList.push(portData.ifIndex)
+                  let portX = 0
+                  let portY = 0
+                  if (dm.direction == 1) {
+                    portX = dm.x - dm.width / 2 + portInfo.x
+                    portY = dm.y - dm.height / 2 + portInfo.y
+                  } else if (dm.direction == 2) {
+                    portX = dm.x - dm.height / 2 + dm.height - portInfo.y
+                    portY = dm.y - dm.width / 2 + portInfo.x
+                  } else if (dm.direction == 3) {
+                    portX = dm.x - dm.width / 2 + dm.width - portInfo.x
+                    portY = dm.y - dm.height / 2 + dm.height - portInfo.y
+                  } else if (dm.direction == 4) {
+                    portX = dm.x - dm.height / 2 + portInfo.y
+                    portY = dm.y - dm.width / 2 + dm.width - portInfo.x
+                  }
 
-            pcb.detailModelList.forEach((pdm, index) => {
-              let pcbportData = null
-              if (pdm.type == 1 && pcbData.electric && pcbData.electric.length >= pcbElectricIndex + 1) {
-                pcbportData = pcbData.electric[pcbElectricIndex]
-                this.addPcbNodeDataByPortInfo(pdm, dm, pcb, pcbportData)
-                this.ifIndexList.push(pcbportData.ifIndex)
-                pcbElectricIndex++
-              } else if (pdm.type == 2 && pcbData.optical && pcbData.optical.length >= pcbOpticalIndex + 1 && pcbOpticalMissingCount <= 0) { // 如果出现光口识别成电口的，之前已经处理了，这里就不用处理了
-                pcbportData = pcbData.optical[pcbOpticalIndex]
-                this.addPcbNodeDataByPortInfo(pdm, dm, pcb, pcbportData)
-                this.ifIndexList.push(pcbportData.ifIndex)
-                pcbOpticalIndex++
-              } else if (dm.type == 3 && pcbData.hybrid && pcbData.hybrid.length >= pcbHybridIndex + 1) {
-                pcbportData = pcbData.hybrid[pcbHybridIndex]
-                this.addPcbNodeDataByPortInfo(pdm, dm, pcb, pcbportData)
-                this.ifIndexList.push(pcbportData.ifIndex)
-                pcbHybridIndex++
-              } else {
-                if (this.settingData.showSpace) {
-                  const pointXY = this.getPcbXY(dm, pdm)
                   this.graphData.nodes.push({
-                    id: dm.id + '_' + pdm.id,
-                    label: pdm.num,
+                    id: dm.id + '_' + portInfo.id,
+                    label: portInfo.num,
                     type: "port-node",
-                    direction: pdm.direction,
-                    x: pointXY.x,
-                    y: pointXY.y,
-                    blankNode: true,
+                    direction: portInfo.direction,
+                    x: portX,
+                    y: portY,
                     slotData: dm,
-                    portType: pdm.type,
-                    portData: null,
+                    portType: portInfo.type,
+                    portData: portData,
                     pcb: pcb,
                     panel: this.form.panel
                   })
                 }
               }
+
             })
           }
         } else {
@@ -1224,21 +1119,19 @@ export default {
               y: dm.y,
               blankNode: true,
               portType: dm.type,
-              portData: null,
-              panel: this.form.panel
+              portData: null
             })
           }
         }
       })
-      if(electricData.length + opticalData.length + hybridData.length > this.ifIndexList.length) {
+      if(portList.length > this.ifIndexList.length) {
         this.showMore = true
-        this.hiddenCount = electricData.length + opticalData.length + hybridData.length - this.ifIndexList.length
+        this.hiddenCount = portList.length - this.ifIndexList.length
       } else {
         this.showMore = false
       }
-
-      if (electricData.length > 0) {
-        electricData.forEach(e => {
+      if (portList.length > 0) {
+        portList.forEach(e => {
           if (e.ifAdminStatus == 1) { // 启用
             if (e.ifOperStatus == 1) { // 连接
               this.connectedCount++
@@ -1255,207 +1148,105 @@ export default {
 
         })
       }
-      if (opticalData.length > 0) {
-        opticalData.forEach(e => {
-          if (e.ifAdminStatus == 1) { // 启用
-            if (e.ifOperStatus == 1) { // 连接
-              this.connectedCount++
-            } else if (e.ifOperStatus == 2) { // 未连接
-              this.disconnectedCount++
-            } else {
-              this.unknownCount++
-            }
-          } else if (e.ifAdminStatus == 2) { // 禁用
-            this.disabledCount++
-          } else {
-            this.unknownCount++
+    },
+    filterPurePort(portItem) {
+      if(portItem.slotIndex == null || portItem.slotIndex === '' || portItem.panelBoardsModel == null || portItem.panelBoardsModel === '' || !this.form.panel.detailModelList) {
+        return true
+      }
+      const findModel = this.form.panel.detailModelList.find(d => d.num === portItem.slotIndex && d.type === 4)
+      if(findModel) {
+        if(this.form.panel.panelBoardsModelList && this.form.panel.panelBoardsModelList.findIndex(item => item.model === portItem.panelBoardsModel) >= 0) {
+          return false
+        }
+        return true
+      } else {
+        return true
+      }
+    },
+    filterPcbPort(portItem) {
+      if(portItem.slotIndex != null && portItem.slotIndex !== '' && portItem.panelBoardsModel != null && portItem.panelBoardsModel !== '' && this.form.panel.detailModelList) {
+        const findModel = this.form.panel.detailModelList.find(d => d.num === portItem.slotIndex && d.type === 4)
+        if(findModel) {
+          if(this.form.panel.panelBoardsModelList && this.form.panel.panelBoardsModelList.findIndex(item => item.model === portItem.panelBoardsModel) >= 0) {
+            return true
           }
-        })
-      }
-      if (hybridData.length > 0) {
-        hybridData.forEach(e => {
-          if (e.ifAdminStatus == 1) { // 启用
-            if (e.ifOperStatus == 1) { // 连接
-              this.connectedCount++
-            } else if (e.ifOperStatus == 2) { // 未连接
-              this.disconnectedCount++
-            } else {
-              this.unknownCount++
-            }
-          } else if (e.ifAdminStatus == 2) { // 禁用
-            this.disabledCount++
-          } else {
-            this.unknownCount++
-          }
-        })
-      }
-    },
-    getPcbXY(dm, pdm) {
-      let portX = 0
-      let portY = 0
-      if (dm.direction == 1) {
-        portX = dm.x - dm.width / 2 + pdm.x
-        portY = dm.y - dm.height / 2 + pdm.y
-      } else if (dm.direction == 2) {
-        portX = dm.x - dm.height / 2 + dm.height - pdm.y
-        portY = dm.y - dm.width / 2 + pdm.x
-      } else if (dm.direction == 3) {
-        portX = dm.x - dm.width / 2 + dm.width - pdm.x
-        portY = dm.y - dm.height / 2 + dm.height - pdm.y
-      } else if (dm.direction == 4) {
-        portX = dm.x - dm.height / 2 + pdm.y
-        portY = dm.y - dm.width / 2 + dm.width - pdm.x
-      }
-      return {
-        x: portX,
-        y: portY
-      }
-    },
-    addPcbNodeDataByPortInfo(pdm, dm, pcb, pcbportData, forcePortType) {
-      pcbportData.key = pcbportData.id + this.randomName(6)
-      const pointXY = this.getPcbXY(dm, pdm)
-      const portType = forcePortType != null? forcePortType: pdm.type
-      this.graphData.nodes.push({
-        id: dm.id + '_' + pdm.id,
-        label: pdm.num,
-        type: "port-node",
-        direction: pdm.direction,
-        x: pointXY.x,
-        y: pointXY.y,
-        slotData: dm,
-        portType: portType,
-        portData: pcbportData,
-        pcb: pcb,
-        panel: this.form.panel
-      })
-    },
-    findPcbDatasByIfIndex(ports, pcbElectricData, pcbOpticalData, pcbHybridData) {
-      const pcbData = {
-        electric: [],
-        optical: [],
-        hybrid: []
-      }
-      ports.forEach(ifIndex => {
-        let ret = pcbElectricData.find(ele => ele.ifIndex === ifIndex)
-        if(ret) {
-          pcbData.electric.push(ret)
-          return
+          return false
+        } else {
+          return false
         }
-        ret = pcbOpticalData.find(ele => ele.ifIndex === ifIndex)
-        if(ret) {
-          pcbData.optical.push(ret)
-          return
-        }
-        ret = pcbHybridData.find(ele => ele.ifIndex === ifIndex)
-        if(ret) {
-          pcbData.hybrid.push(ret)
-        }
-      })
-      return pcbData
+      }
     },
-    findPcbDataByIfIndex(ifIndex, pcbElectricData, pcbOpticalData, pcbHybridData) {
-      let ret = null
-      ret = pcbElectricData.find(ele => ele.ifIndex === ifIndex)
-      if(!ret) {
-        ret = pcbOpticalData.find(ele => ele.ifIndex === ifIndex)
-      }
-      if(!ret) {
-        ret = pcbHybridData.find(ele => ele.ifIndex === ifIndex)
-      }
+    findPcbDataByIfIndex(ifIndex, pcbPortList) {
+      const ret = pcbPortList.find(ele => ele.ifIndex === ifIndex)
       return ret
     },
     processHtmlData() {
-      let electricData = this.form.baseInfo.electric ? this.form.baseInfo.electric : []
-      let opticalData = this.form.baseInfo.optical ? this.form.baseInfo.optical : []
-      let hybridData = this.form.baseInfo.hybrid ? this.form.baseInfo.hybrid : []
+      const portList = this.form.baseInfo.portList || []
       this.htmlData = []
       this.connectedCount = 0
       this.disconnectedCount = 0
       this.disabledCount = 0
       this.unknownCount = 0
-      let electricDataLen = electricData.length
-      let opticalDataLen = opticalData.length
-      let hybridDataLen = hybridData.length
-      for (let i = 0; i < electricDataLen; i++) {
-        const electricItem = electricData[i]
-        let img = 'wd-port-panel-electric-working'
-        if (electricItem.ifAdminStatus == 1) { // 启用
-          if (electricItem.ifOperStatus == 1) { // 连接
-            img = 'wd-port-panel-electric-working'
-          } else if (electricItem.ifOperStatus == 2) { // 未连接
+      const portListLen = portList.length
+      for (let i = 0; i < portListLen; i++) {
+        const portItem = portList[i]
+        if(portItem.portType === 1) {
+          let img = 'wd-port-panel-electric-working'
+          let isUnknownState = false
+          if (portItem.ifAdminStatus == 1) { // 启用
+            if (portItem.ifOperStatus == 1) { // 连接
+              img = 'wd-port-panel-electric-working'
+            } else if (portItem.ifOperStatus == 2) { // 未连接
+              img = 'wd-port-panel-electric-notWorking'
+            } else {
+              img = 'wd-port-panel-electric-notWorking'
+              isUnknownState = true
+            }
+          } else if (portItem.ifAdminStatus == 2) { // 禁用
+            img = 'wd-port-panel-electric-shutDown'
+          } else {
             img = 'wd-port-panel-electric-notWorking'
+            isUnknownState = true
           }
-        } else if (electricItem.ifAdminStatus == 2) { // 禁用
-          img = 'wd-port-panel-electric-shutDown'
-        }
-        this.htmlData.push({...electricItem, img: img, key: electricItem.id + this.randomName(6), typeKey: 1})
-      }
-      for (let i = 0; i < opticalDataLen; i++) {
-        const opticalItem = opticalData[i]
-        let img = 'wd-port-panel-optical-working'
-        if (opticalItem.ifAdminStatus == 1) { // 启用
-          if (opticalItem.ifOperStatus == 1) { // 连接
-            img = 'wd-port-panel-optical-working'
-          } else if (opticalItem.ifOperStatus == 2) { // 未连接
+          this.htmlData.push({...portItem, img: img, isUnknownState: isUnknownState, key: portItem.id + this.randomName(6), typeKey: 1})
+        } else if(portItem.portType === 2) {
+          let img = 'wd-port-panel-optical-working'
+          let isUnknownState = false
+          if (portItem.ifAdminStatus == 1) { // 启用
+            if (portItem.ifOperStatus == 1) { // 连接
+              img = 'wd-port-panel-optical-working'
+            } else if (portItem.ifOperStatus == 2) { // 未连接
+              img = 'wd-port-panel-optical-notWorking'
+            } else {
+              img = 'wd-port-panel-optical-notWorking'
+              isUnknownState = true
+            }
+          } else if (portItem.ifAdminStatus == 2) { // 禁用
+            img = 'wd-port-panel-optical-shutDown'
+          } else {
             img = 'wd-port-panel-optical-notWorking'
+            isUnknownState = true
           }
-        } else if (opticalItem.ifAdminStatus == 2) { // 禁用
-          img = 'wd-port-panel-optical-shutDown'
+          this.htmlData.push({...portItem, img: img, isUnknownState: isUnknownState, key: portItem.id + this.randomName(6), typeKey: 2})
         }
-        this.htmlData.push({...opticalItem, img: img, key: opticalItem.id + this.randomName(6), typeKey: 2})
       }
-      for (let i = 0; i < hybridDataLen; i++) {
-        const hybridItem = hybridData[i]
-        let img = hybridItem.type == '电口' ? 'wd-port-panel-hybrid-electric-working' : 'wd-port-panel-hybrid-optical-working'
-        if (hybridItem.ifAdminStatus == 1) { // 启用
-          if (hybridItem.ifOperStatus == 1) { // 连接
-            hybridItem.type == '电口' ? 'wd-port-panel-hybrid-electric-working' : 'wd-port-panel-hybrid-optical-working'
-          } else if (hybridItem.ifOperStatus == 2) { // 未连接
-            img = 'wd-port-panel-hybrid-notWorking'
-          }
-        } else if (hybridItem.ifAdminStatus == 2) { // 禁用
-          img = 'wd-port-panel-hybrid-shutDown'
-        }
-        this.htmlData.push({...hybridItem, img: img, key: hybridItem.id + this.randomName(6), typeKey: 3})
-      }
-      this.htmlData.sort((a, b) => a.ifIndex - b.ifIndex)
-      if (electricData.length > 0) {
-        electricData.forEach(e => {
+
+      if (portList.length > 0) {
+        portList.forEach(e => {
           if (e.ifAdminStatus == 1) { // 启用
             if (e.ifOperStatus == 1) { // 连接
               this.connectedCount++
             } else if (e.ifOperStatus == 2) { // 未连接
               this.disconnectedCount++
+            } else {
+              this.unknownCount++
             }
           } else if (e.ifAdminStatus == 2) { // 禁用
             this.disabledCount++
+          } else {
+            this.unknownCount++
           }
-        })
-      }
-      if (opticalData.length > 0) {
-        opticalData.forEach(e => {
-          if (e.ifAdminStatus == 1) { // 启用
-            if (e.ifOperStatus == 1) { // 连接
-              this.connectedCount++
-            } else if (e.ifOperStatus == 2) { // 未连接
-              this.disconnectedCount++
-            }
-          } else if (e.ifAdminStatus == 2) { // 禁用
-            this.disabledCount++
-          }
-        })
-      }
-      if (hybridData.length > 0) {
-        hybridData.forEach(e => {
-          if (e.ifAdminStatus == 1) { // 启用
-            if (e.ifOperStatus == 1) { // 连接
-              this.connectedCount++
-            } else if (e.ifOperStatus == 2) { // 未连接
-              this.disconnectedCount++
-            }
-          } else if (e.ifAdminStatus == 2) { // 禁用
-            this.disabledCount++
-          }
+
         })
       }
     },
@@ -1469,18 +1260,14 @@ export default {
     popTooltip(item, e) {
       let html = this.getHtmlTooltipText(item)
       this.$refs.htmlPortDetailTooltip.innerHTML = html
-      this.x = e.clientX 
-      this.y = e.clientY 
+      this.x = e.clientX
+      this.y = e.clientY
       this.offsetX = 10
       this.offsetY = 10
       this.show = true
       if (this.timer) clearTimeout(this.timer);
       this.timer = window.setTimeout(() => {
         this.timer = null;
-        this.tooltipPortData = {
-          portType: 1,
-          data: {}
-        }
         devicePanelService.getPortData(this.settingData.resourceId, item.index).then(res => {
           if (res.status == 200) {
             const data = res.data
@@ -1558,8 +1345,8 @@ export default {
       }, 5000)
     },
     tooltipMove(item, e) {
-      this.x = e.clientX 
-      this.y = e.clientY 
+      this.x = e.clientX
+      this.y = e.clientY
     },
     getHtmlTooltipText(item) {
       let html = ''
@@ -1569,6 +1356,10 @@ export default {
               <li>
                 <span class="label">端口名称：</span>
                 <span class="text">${item.name != null ? item.name : ''}</span>
+              </li>
+              <li>
+                <span class="label">端口索引：</span>
+                <span class="text">${item.ifIndex != null ? item.ifIndex : ''}</span>
               </li>
               <li>
                 <span class="label">端口描述：</span>
@@ -1624,6 +1415,10 @@ export default {
                 <span class="text">${item.name != null ? item.name : ''}</span>
               </li>
               <li>
+                <span class="label">端口索引：</span>
+                <span class="text">${item.ifIndex != null ? item.ifIndex : ''}</span>
+              </li>
+              <li>
                 <span class="label">端口描述：</span>
                 <span class="text">${item.description != null ? item.description : ''}</span>
               </li>
@@ -1677,21 +1472,9 @@ export default {
       // this.resetPosition()
     },
     openHiddenPortDialog() {
-      let electricData = this.form.baseInfo.electric ? this.form.baseInfo.electric : []
-      let opticalData = this.form.baseInfo.optical ? this.form.baseInfo.optical : []
-      let hybridData = this.form.baseInfo.hybrid ? this.form.baseInfo.hybrid : []
+      const portList = this.form.baseInfo.portList || []
       this.hiddenPortTableData = []
-      electricData.forEach(item => {
-        if(!this.ifIndexList.includes(item.ifIndex)) {
-          this.hiddenPortTableData.push(item)
-        }
-      })
-      opticalData.forEach(item => {
-        if(!this.ifIndexList.includes(item.ifIndex)) {
-          this.hiddenPortTableData.push(item)
-        }
-      })
-      hybridData.forEach(item => {
+      portList.forEach(item => {
         if(!this.ifIndexList.includes(item.ifIndex)) {
           this.hiddenPortTableData.push(item)
         }
@@ -1727,7 +1510,6 @@ export default {
       document.body.appendChild(div)
     },
     opPortStatus(data) {
-      this.hideCustomMenu()
       const title = data.ifAdminStatus == 1? '禁用': '启用'
       this.$hiteConfirm('确认'+ title +'此端口吗?', '提示', {
         confirmButtonText: '确定',
@@ -1738,7 +1520,7 @@ export default {
         this.editPortForm.portIndex = data.index
         this.editPortForm.value = data.ifAdminStatus == 1? 2: 1
         this.editPortForm.currItem = data
-        const params = {...this.editPortForm, indicatorName: 'ifstream'}
+        const params = {...this.editPortForm, indicatorName: 'iftable'}
         //调用端口禁用/启用接口
         this.loading = true
         resourceService.updatePort(params).then(res => {
@@ -1792,7 +1574,6 @@ export default {
       })
     },
     opEditVlan(item) {
-      this.hideCustomMenu()
       this.editPortForm.type = 'vlan'
       this.editPortForm.portIndex = item.index
       this.editPortForm.value = item.vlan
@@ -1800,7 +1581,6 @@ export default {
       this.dialogEditVlanVisible = true
     },
     opEditDesc(item) {
-      this.hideCustomMenu()
       this.editPortForm.type = 'alias'
       this.editPortForm.portIndex = item.index
       this.editPortForm.value = item.description
@@ -1811,9 +1591,7 @@ export default {
       const menus = document.body.querySelectorAll(".port-panel-context-menu-custom");
       if(menus && menus.length > 0) {
         for(const _menu of menus) {
-          if(e && !_menu.contains(e.target)) {
-            _menu.parentNode.removeChild(_menu);
-          } else if(!e) {
+          if(!_menu.contains(e.target)) {
             _menu.parentNode.removeChild(_menu);
           }
         }
@@ -1948,6 +1726,24 @@ export default {
               color: var(--basic-font-color);
               line-height: 22px;
             }
+            .unknown-symbol {
+              position: absolute;
+              width: 100%;
+              height: 100%;
+              left: 50%;
+              top: 50%;
+              transform: translate(-50%, -50%);
+              text-align: center;
+              background: rgba(0,0,0,0.2);
+              .unknown-symbol-icon {
+                font-size: 20px;
+                font-style: normal;
+                color: #DEDEDE;
+                font-weight: 700;
+                line-height: 40px;
+                vertical-align: middle;
+              }
+            }
           }
         }
       }
@@ -2007,7 +1803,7 @@ export default {
           // display: flex;
           // white-space: nowrap;
           line-height: 26px;
-          
+
           > label {
             height: 26px;
             line-height: 26px;
@@ -2024,7 +1820,7 @@ export default {
             vertical-align: top;
             cursor: pointer;
           }
-          
+
           .text-ellipsis-wrapper {
             // flex: 1;
             // overflow: hidden;
@@ -2062,7 +1858,7 @@ export default {
             }
           }
         }
-       
+
       }
     }
 

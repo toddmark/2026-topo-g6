@@ -297,7 +297,15 @@ export default {
         if (model.portData == null) {
           return
         }
-        const liHtml = this.fetchTooltipMenu(model.portType, model.portData);
+        let portType = model.portType
+        if(model.portType === 3) {
+          if (model.portData.type == '电口') {
+            portType = 1
+          } else if(model.portData.type == '光口') {
+            portType = 2
+          }
+        }
+        const liHtml = this.fetchTooltipMenu(portType, model.portData);
         this.$refs.htmlPortDetailTooltip.innerHTML = liHtml
         this.x = evt.clientX
         this.y = evt.clientY
@@ -308,15 +316,11 @@ export default {
         if (this.timer) clearTimeout(this.timer);
         this.timer = window.setTimeout(() => {
           this.timer = null;
-          this.tooltipPortData = {
-            portType: 1,
-            data: {}
-          }
           devicePanelService.getPortData(this.settingData.resourceId, model.portData.index).then(res => {
             if (res.status == 200) {
               const data = res.data
               let portData = {}
-              let portType = null
+              portType = model.portType
               if (model.portType == 1) { // 电口
                 // portData = {...model.portData, ...{ifSpeed: data.ifSpeed}, ...{bwUsage: data.bwUsage}, ...{flowRate: data.flowRate}, ...{per: data.per}, ...{ber: data.ber}}
                 portType = 1
@@ -428,6 +432,10 @@ export default {
             <span class="text">${data.name != null ? data.name : ''}</span>
           </li>
           <li>
+            <span class="label">端口索引：</span>
+            <span class="text">${data.ifIndex != null ? data.ifIndex : ''}</span>
+          </li>
+          <li>
             <span class="label">端口描述：</span>
             <span class="text">${data.description != null ? data.description : ''}</span>
           </li>
@@ -479,6 +487,10 @@ export default {
           <li>
             <span class="label">端口名称：</span>
             <span class="text">${data.name != null ? data.name : ''}</span>
+          </li>
+          <li>
+            <span class="label">端口索引：</span>
+            <span class="text">${data.ifIndex != null ? data.ifIndex : ''}</span>
           </li>
           <li>
             <span class="label">端口描述：</span>
