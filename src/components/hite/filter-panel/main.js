@@ -1,15 +1,13 @@
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 import indicatorItem from '@/app/components/indicator/cascader/index.vue'
-import params from './params.vue'
-import rangeParams from './components/rangeParams/index.vue'
+import paramsBox from './components/paramsBox/index.vue'
 
 export default {
   name: "HiteFilterPanel",
   components: {
     resourceMeta,
     indicatorItem,
-    params,
-    rangeParams,
+    paramsBox,
   },
   model: {
     prop: 'value',
@@ -52,6 +50,14 @@ export default {
       default() {
         return false;
       }
+    },
+    useParamsSelect: {
+      type: Boolean,
+      default: false,
+    },
+    resourceClass: {
+      type: String,
+      default: "",
     },
     forceShowHeader: {
       type: Boolean,
@@ -134,6 +140,7 @@ export default {
     },
     indicatorChange(data) {
       data.params = null;
+      data.compareType = null;
     },
     addFilter(data, level) {
       this.cIndex++;
@@ -193,7 +200,7 @@ export default {
     },
     setColumnInFilter() {
       const val = this.columns;
-      
+
       if(this.columnType == "select"){
         this.currentValue.filters.forEach(data => {
           let $$column = null;

@@ -4,6 +4,7 @@ import alarmRuleService from '@/api/monitor/alarmRuleService.js';
 import moTemplateService from "@/api/monitor/moTemplateService.js";
 import noticeMethodService from "@/api/monitor/noticeMethodService";
 import AlarmInput from '@/app/components/alarm/input';
+import { CMDB_VALUE } from "@/components/hite/filter-panel/components/utils/config";
 
 export default {
   name: 'alarmRuleAdd',
@@ -251,6 +252,11 @@ export default {
           }else{
             form.faPkgId = null;
           }
+
+          // 选择资源信息，containCMDB为true，其他选项传false
+          form.containCMDB = form.expressions.filters.some(
+            (item) => item.compareType === CMDB_VALUE
+          );
 
           alarmRuleService.saveAlarmRule(form).then(res => {
             if (res.status === 200) {

@@ -1,5 +1,5 @@
 <template>
-  <div v-if="comparison != 'IS_N' && comparison != 'IS_NN'">
+  <div v-if="comparison != 'IS_N' && comparison != 'IS_NN'" class="params">
     <template v-if="calcColumn.type === 'ENUM'">
       <hite-select v-model="current" :enum="calcColumn.enum" :options="calcColumn.options" v-if="!readonly" first></hite-select>
       <hite-enum v-model="current" :enum="calcColumn.enum" v-else> </hite-enum>
@@ -28,81 +28,5 @@
   </div>
 </template>
 
-<script>
-import resourceMeta from '@/app/components/meta/resource/index.vue'
-import { getObject } from "@/utils/index";
-
-export default {
-  name: "HiteFilterParam",
-  inheritAttrs: false,
-  components: {
-    resourceMeta
-  },
-  model: {
-    prop: ["value"],
-    event: ["input"],
-  },
-  props: {
-    value: {
-    },
-    comparison: {
-      required: true
-    },
-    column: {
-      type: Object,
-    },
-    readonly: {
-      type: Boolean,
-      default() {
-        return false;
-      }
-    },
-  },
-  data() {
-    return {
-    }
-  },
-  created() {
-  },
-  mounted() {
-  },
-  methods: {
-    refresh() {
-      console.log("param refresh:" + this.column);
-    }
-  },
-  watch: {
-    column: {
-      handler(val) {
-        this.refresh();
-      },
-      immediate: true
-    },
-    comparison: {
-      handler(val) {
-        this.refresh();
-      },
-      immediate: true
-    },
-  },
-  computed: {
-    current: {
-      get() {
-        return this.value
-      },
-      set(value) {
-        this.$emit('input', value);
-      }
-    },
-    calcColumn: {
-      get() {
-        const column = getObject(this.column);
-        return column;
-      },
-      set(value) {
-      },
-    },
-  }
-}
-
-</script>
+<script src="./params.js"></script>
+<style lang="scss" scoped></style>

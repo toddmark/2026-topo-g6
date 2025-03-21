@@ -176,6 +176,8 @@
                       '阈值',
                       '关联条件',
                     ]"
+                    :resourceClass="form.resourceClass"
+                    use-params-select
                     readonly
                   ></hite-filter-panel>
                 </hite-form-item>

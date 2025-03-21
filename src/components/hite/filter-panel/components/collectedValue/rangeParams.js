@@ -1,15 +1,4 @@
-<template>
-  <fragment class="range-params">
-    <params v-bind="$attrs" v-model="calcValue[0]" style="width: 100%"></params>
-    <params
-      v-bind="$attrs"
-      v-model="calcValue[1]"
-      style="width: 100%; margin-left: 12px"
-    ></params>
-  </fragment>
-</template>
-<script>
-import Params from "../../params";
+import Params from "./params.vue";
 import { splitString, joinArray } from "@/utils/index";
 
 export default {
@@ -46,5 +35,3 @@ export default {
   },
   methods: {},
 };
-</script>
-<style lang="scss" scoped></style>

@@ -99,7 +99,20 @@
                 </hite-row>
                 <hite-row v-if="form.indicator !=null && form.indicator != ''">
                   <hite-form-item label="参数设置" prop="expressions">
-                    <hite-filter-panel v-model="form.expressions" :columns="columns" v-if="showfilterPanel" :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']"></hite-filter-panel>
+                    <hite-filter-panel
+                      v-if="showfilterPanel"
+                      v-model="form.expressions"
+                      :columns="columns"
+                      :headerTitles="[
+                        '参数',
+                        '指标项名称',
+                        '比较符',
+                        '阈值',
+                        '关联条件',
+                      ]"
+                      :resourceClass="form.resourceClass"
+                      use-params-select
+                    ></hite-filter-panel>
                   </hite-form-item>
                 </hite-row>
                 <hite-row v-if="form.indicator !=null && form.indicator != '' && form.resourceClass != 'Link' && form.resourceClass != 'PhysicalLink'">
