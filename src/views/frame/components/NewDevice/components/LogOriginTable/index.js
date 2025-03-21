@@ -51,6 +51,8 @@ export default {
       this.selectedRow = row;
       if (this.selectedRow) {
         this.$refs.table.setCurrentRow(this.selectedRow);
+      } else {
+        this.$emit("cancel-loading");
       }
     },
     handleCurrentChange(row) {

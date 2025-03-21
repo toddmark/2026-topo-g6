@@ -106,5 +106,8 @@ export default {
       this.selectedRow = row;
       this.queryMessages();
     },
+    cancelLoading() {
+      this.messageLoading = false;
+    },
   },
 };
