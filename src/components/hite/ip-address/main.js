@@ -89,6 +89,12 @@ export default {
     readonly() {
       return this.readonlys.every((item) => item === true);
     },
+    focusingFirstIpt() {
+      return 0 === this.crtIptIdx;
+    },
+    focusingLastIpt() {
+      return this.address.length - 1 === this.crtIptIdx;
+    },
   },
   watch: {
     value: {
@@ -211,6 +217,26 @@ export default {
       this.crtIptIdx = index;
       this.activeEvent({ event, index, type: "focus" });
     },
+    focusNext({ event, index }) {
+      if (this.focusingLastIpt) {
+        this.ipCursorAtEnd();
+      } else {
+        this.focus({ event, index });
+      }
+    },
+    focusLast({ event, index }) {
+      if (this.focusingFirstIpt) {
+        this.ipCursorAtStart();
+      } else {
+        this.focus({ event, index });
+      }
+    },
+    ipCursorAtStart() {
+      this.$emit("ip-cursor-at-start");
+    },
+    ipCursorAtEnd() {
+      this.$emit("ip-cursor-at-end");
+    },
     // 外部使用
     focusFirstIpt() {
       this.focus({ index: 0 });
@@ -304,7 +330,7 @@ export default {
             value.length === 3) &&
           !isNaN(event.key)
         ) {
-          this.focus({ index: nextIndex });
+          this.focusNext({ index: nextIndex });
           this.select({ index: nextIndex });
 
           return false;
@@ -329,7 +355,7 @@ export default {
           (!isNaN(event.key) ||
             (keyCode >= KEY_CODE.KeyA && keyCode <= KEY_CODE.KeyF))
         ) {
-          this.focus({ index: nextIndex });
+          this.focusNext({ index: nextIndex });
           this.select({ index: nextIndex });
 
           return false;
@@ -364,7 +390,7 @@ export default {
       }
 
       if (keyCode === KEY_CODE.ArrowLeft && cursorPosition === 0) {
-        this.focus({ index: lastIndex });
+        this.focusLast({ index: lastIndex });
         event.preventDefault();
 
         return false;
@@ -372,7 +398,7 @@ export default {
 
       // NEXT 光标在最后位置时，按右方向键跳到下一个输入框
       if (keyCode === KEY_CODE.ArrowRight && cursorPosition === value.length) {
-        this.focus({ index: nextIndex });
+        this.focusNext({ index: nextIndex });
         event.preventDefault();
 
         return false;

@@ -4,12 +4,19 @@
       class="el-select__tags"
       ref="tags"
       v-if="showText"
-      :style="{ 'max-width': (inputWidth || inputMaxWidth) - 40 + 'px', width: '100%' }"
+      :style="{
+        'max-width': (inputWidth || inputMaxWidth) - 40 + 'px',
+        width: '100%',
+      }"
     >
       <template v-if="data.length > 0">
         <div class="tag-item" v-for="(range, index) in data" :key="index">
           <span :title="range" class="tag-item-text">{{ range }}</span>
-          <span class="close-tag" v-if="!disabled || (disabled && !disabledHideClose)" @click="remove(index)">
+          <span
+            class="close-tag"
+            v-if="!disabled || (disabled && !disabledHideClose)"
+            @click="remove(index)"
+          >
             <i class="el-input__icon el-icon-circle-close"></i>
           </span>
         </div>
@@ -100,10 +107,11 @@ export default {
       type: Number,
       default: 0,
     },
-    disabledHideClose: { // 只读模式，是否隐藏关闭按钮
+    disabledHideClose: {
+      // 只读模式，是否隐藏关闭按钮
       type: Boolean,
       default: true,
-    }
+    },
   },
   data() {
     let modes = this.modes;
@@ -268,10 +276,16 @@ export default {
     // flex: 1;
     display: flex;
     padding-left: 8px;
-    padding-right: 8px;
-    height: 30px;
-    line-height: 30px;
+    padding-right: 4px;
+    height: 24px;
+    line-height: 22px;
     overflow: hidden;
+    background: var(--select-el-tag_bg);
+    border: 1px solid var(--select-el-tag_border);
+    border-radius: 4px;
+    margin-right: 4px;
+    margin-top: 2px;
+    margin-bottom: 2px;
 
     .tag-item-text {
       display: inline-block;
@@ -292,11 +306,15 @@ export default {
       text-align: center;
       vertical-align: middle;
       cursor: pointer;
+      margin-left: 6px;
 
       ::v-deep .el-input__icon {
-        line-height: 30px;
+        line-height: 24px;
         font-size: 12px;
         color: #909399;
+        width: 12px;
+        height: 12px;
+        line-height: 1;
       }
     }
   }
@@ -309,6 +327,13 @@ export default {
     ::v-deep .el-input__inner {
       background: var(--date-editor-bg);
       border: 1px solid var(--date-editor-border-color);
+    }
+  }
+
+  ::v-deep {
+    .el-select__tags {
+      padding-left: 12px;
+      padding-right: 43px;
     }
   }
 }
