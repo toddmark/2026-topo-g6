@@ -268,7 +268,7 @@ export default {
       loginMsg: null,
       errorMsg: getDefaultErrorMsg(),
       lockAccountVisible: false,
-      showCertificate: false,
+      showCertificate: true,
       confirmForm: {
         fileName: "",
       },
@@ -368,6 +368,8 @@ export default {
               code: res.data,
             };
             this.showCertificate = true;
+          } else {
+            this.showCertificate = false;
           }
         } else {
           // this.$message.error(res.message);
