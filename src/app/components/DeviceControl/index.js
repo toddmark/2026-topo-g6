@@ -5,6 +5,20 @@ import resourceService from "@/api/cmdb/resourceService.js";
 import resourceMeta from "@/app/components/meta/resource/index.vue";
 import credentialSelect from "@/app/components/credential/select/index.vue";
 import { getObject, getString } from "@/utils/index";
+import {
+  isShowOpenPort,
+  isShowClosePort,
+  isShowOpenSTP,
+  isShowCloseSTP,
+  isShowPortBindMac,
+  isShowConfigStaticRoute,
+  isShowSyncNTP,
+  isShowConfigTrap,
+  isShowCreateUser,
+  isShowConfigSNMP,
+  isShowAcl,
+  isShowQos,
+} from "./utils/index";
 
 const initForm = {
   openPort: "",
@@ -504,7 +518,18 @@ export default {
           }
         });
     },
-
+    isShowOpenPort,
+    isShowClosePort,
+    isShowOpenSTP,
+    isShowCloseSTP,
+    isShowPortBindMac,
+    isShowConfigStaticRoute,
+    isShowSyncNTP,
+    isShowConfigTrap,
+    isShowCreateUser,
+    isShowConfigSNMP,
+    isShowAcl,
+    isShowQos,
     isCurrent(field, label) {
       return label;
     },

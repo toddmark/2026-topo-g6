@@ -59,7 +59,7 @@ export default {
       model.filters = this.__andFilter(model.filters, {
         column: "metaClass",
         comparison: "IN",
-        params: ["hirschmann", "hiscom"],
+        params: ["hirschmann", "hiscom", "fiberroad"],
       });
 
       const { result, message, page, total } = await queryPage({
