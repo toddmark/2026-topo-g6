@@ -20,7 +20,7 @@
                     >
                     <i class="iconfont zoom" :title="expand.row.zoom? '缩小': '放大'">{{ expand.row.zoom? '&#xe6ac;': '&#xe6ab;' }}</i>
                   </span>
-  
+
                 </div>
                 <div class="expand-right" :style="'margin-left:' + (dashboardMetaId == null? '47px': 0)">
                   <div class="collction-select" v-if="expand.row.type === 'collection'">
@@ -87,7 +87,7 @@
                           <template v-if="scope.column.name !== 'keyValue'">
                             <hite-tooltip effect="dark" placement="top"
                               :content="__formatDiff(scope.row[scope.column.name] * 10)+''"
-                              v-if="(scope.column.indicatorName == 'system' && scope.column.itemName == 'upTime') || (scope.column.indicatorName == 'host_info' && scope.column.itemName == 'uptime')"  
+                              v-if="(scope.column.indicatorName == 'system' && scope.column.itemName == 'upTime') || (scope.column.indicatorName == 'host_info' && scope.column.itemName == 'uptime')"
                             >
                               <span class="key-col-data">
                                 {{ __formatDiff(scope.row[scope.column.name] * 10) }}
@@ -366,7 +366,7 @@ export default {
             this.$set(row, 'indicatorItemsKeysTableConfig', {
               selectMode: false,
               columns: [
-                {name: "keyValue", label: "键值", width: 100, widthFixed:true},
+                {name: "keyValue", label: "键值", width: 200, widthFixed:true},
               ],
               tableHeight: undefined,
               sort: {},
@@ -384,7 +384,7 @@ export default {
               if (row.items && row.items.length > 0) {
                 row.items.forEach(item => {
                   row.indicatorItemsKeysTableConfig.columns.push({
-                    name: item.name, 
+                    name: item.name,
                     label: item.label,
                     width: 100,
                     resourceClass: this.settingData.resourceClass,
@@ -470,7 +470,7 @@ export default {
               if (row.items && row.items.length > 0) {
                 row.items.forEach(item => {
                   row.indicatorItemsKeysTableConfig.columns.push({
-                    name: item.name, 
+                    name: item.name,
                     label: item.label,
                     width: 100,
                     resourceClass: this.settingData.resourceClass,
@@ -586,11 +586,11 @@ export default {
     },
     valueTypeChange(row) {
       row.indicatorItemsKeysTableConfig.columns = [
-        {name: "keyValue", label: "键值", width: 100, widthFixed: true},
+        {name: "keyValue", label: "键值", width: 200, widthFixed: true},
       ]
       row.items.forEach(item => {
         row.indicatorItemsKeysTableConfig.columns.push({
-          name: item.name, 
+          name: item.name,
           label: item.label,
           width: 100,
           resourceClass: this.settingData.resourceClass,
@@ -701,7 +701,7 @@ export default {
       flex: 1;
       overflow: hidden;
       .key-col-data {
-        display: inline-block; 
+        display: inline-block;
         width: 100%;
         white-space: nowrap;
         overflow: hidden;
@@ -746,7 +746,7 @@ export default {
       background: var(--basic-bg-color);
       border: 1px solid var(--header-row-class-name-border-color);
       border-bottom: 0 none;
-  
+
       .title {
         margin-right: 8px;
         white-space: nowrap;
@@ -754,16 +754,16 @@ export default {
         font-size: 14px;
         line-height: 36px;
       }
-  
+
       .select-btn {
         width: 360px;
       }
-  
+
       .change-table {
-        width: 16px; 
-        height: 16px; 
-        font-size: 16px; 
-        color: #39ADFF; 
+        width: 16px;
+        height: 16px;
+        font-size: 16px;
+        color: #39ADFF;
         cursor: pointer;
         margin-left: 14px;
         margin-right: 8px;
