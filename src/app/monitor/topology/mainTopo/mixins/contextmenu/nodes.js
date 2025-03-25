@@ -180,7 +180,8 @@ function showContextMenu(menuList, model, mainTopo) {
   // !前端特殊处理的菜单逻辑
   if (menuList) {
     if (mainTopo.$$hiteConfig.topo.config.node.deviceControl) {
-      if (model.resourceClass === "hirschmann" || model.resourceClass === "hiscom") {
+      const includeClass = ["hirschmann", "hiscom", "fiberroad"];
+      if (includeClass.includes(model.resourceClass)) {
         if (menuList.every(item => item.name !== "deviceControl")) {
           menuList.push({
             "id": "deviceControl",
