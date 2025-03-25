@@ -24,7 +24,7 @@
               style="color:#18AFFF" v-if="data.column.name === 'label'">
               {{ data.row.label}}
             </a>
-            <hite-enum 
+            <hite-enum
               v-if="data.column.name === 'state'"
               :style="'color:' + getStateColor(data.row.state)"
               enum="ip_detect_state"
@@ -67,7 +67,7 @@
             <hite-col :span="24">
               <hite-form-item label="TCP端口" class="item-group">
                 <hite-checkbox v-model="addScanForm.useTcpPort" :disabled="mode === 'review'"></hite-checkbox>
-                <hite-select v-model="addScanForm.tcpPorts" :options="tcpOptions" allow-create filterable default-first-option multiple 
+                <hite-select v-model="addScanForm.tcpPorts" :options="tcpOptions" allow-create filterable default-first-option multiple
                   placeholder="请选择" @change="changeTcpPortsOptions" :disabled="mode === 'review'" style="margin-left: 8px;"></hite-select>
               </hite-form-item>
             </hite-col>
@@ -76,7 +76,7 @@
             <hite-col :span="24">
               <hite-form-item label="UDP端口" class="item-group">
                 <hite-checkbox v-model="addScanForm.useUdpPort" :disabled="mode === 'review'"></hite-checkbox>
-                <hite-select v-model="addScanForm.udpPorts" :options="udpOptions" allow-create filterable default-first-option multiple 
+                <hite-select v-model="addScanForm.udpPorts" :options="udpOptions" allow-create filterable default-first-option multiple
                   placeholder="请选择" @change="changeUdpPortsOptions" :disabled="mode === 'review'" style="margin-left: 8px;"></hite-select>
               </hite-form-item>
             </hite-col>
@@ -112,7 +112,7 @@
           </div>
           <hite-static-table ref="scanTable" :config="scanTableConfig" :value="scanPage">
             <template v-slot:row="data">
-              <hite-enum 
+              <hite-enum
                 v-if="data.column.name === 'state'"
                 :style="'color:' + getStateColor(data.row.state)"
                 enum="ip_detect_state"
