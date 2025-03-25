@@ -28,6 +28,7 @@ export default {
       tablePage: [],
       tableConfig: {
         selectMode: false,
+        propHeight: 210,
         columns: [
           {
             label: "id",
@@ -74,9 +75,7 @@ export default {
     color: #fff;
   }
   &.static-table-container {
-    .el-table {
-      overflow: auto;
-    }
+    height: fit-content;
   }
   &.static-table-container
     > .table-wrapper
