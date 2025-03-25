@@ -78,6 +78,7 @@ export default {
       tableLoaded:false,
       tableConfig: {
         columns: getTableColumns(),
+        propHeight: "100%",
         operation: { actions: [{ name: "import", label: "入库", icon: "&#xe65c;", act: this.importResult }]},
         sort: { column: 'updatedTime', order: 'desc' },
       },
