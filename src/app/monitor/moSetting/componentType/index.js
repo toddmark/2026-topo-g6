@@ -11,12 +11,12 @@ export default {
       tableConfig: {
         selectMode: "multi",
         refresh: {
-          topics: "meta_class_component"
+          topics: "meta_component"
         },
         columns:[
-          { name: "name", label: "标识", width:120, type:"router", router: {name: "componentTypeDetail", params: "name"}}, 
-          { name: "label", label: "名称", width:120}, 
-          { name: "description", label: "描述", width:150, sortable:false}, 
+          { name: "name", label: "标识", width:120, type:"router", router: {name: "componentTypeDetail", params: "name"}},
+          { name: "label", label: "名称", width:120},
+          { name: "description", label: "描述", width:150, sortable:false},
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
           { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true},
         ],
@@ -76,7 +76,7 @@ export default {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
-      }).then(() => {    
+      }).then(() => {
         componentTypeService.delComponentType(row.name).then(res => {
           if(res.status === 200) {
             this.$deleteInfo(res.data);
@@ -89,7 +89,7 @@ export default {
         this.$message({
           type: 'info',
           message: '已取消操作'
-        })        
+        })
       })
     },
     batchDelComponentType() {
