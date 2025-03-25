@@ -250,7 +250,8 @@ export default {
       this.focus({ index: this.address.length - 1 });
     },
     inputEvent({ item, index, event }) {
-      const val = item.value.trim();
+      let val = item.value.trim();
+      val = val ? parseInt(val) : val;
       const { type } = this;
       let value = "";
 
