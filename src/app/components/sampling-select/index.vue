@@ -41,11 +41,13 @@ export default {
     };
   },
   created() {
-    this.querySamplings();
+    this.querySamplings().then(() => {
+      this.$emit("init-query");
+    });
   },
   methods: {
     querySamplings() {
-      appAccoutService.page({ pageSize: 100, type: "sampling" }).then((res) => {
+      return appAccoutService.page({ pageSize: 100, type: "sampling" }).then((res) => {
         if (res.status == 200) {
           for (let row of res.data.rows) {
             if (row.ip != null && row.ip != "" && row.lastTime != null) {

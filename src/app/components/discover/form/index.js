@@ -106,5 +106,8 @@ export default {
     validate() {
       return new Promise((resolve) => this.$refs.form.validate(resolve));
     },
+    initQuerySampling() {
+      this.$emit("init-query-sampling");
+    },
   },
 };

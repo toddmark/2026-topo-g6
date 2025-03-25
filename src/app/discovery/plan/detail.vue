@@ -42,6 +42,7 @@
           :plan="plan"
           :disabled="ifViewMode"
           :hideMap="hideMap"
+          @init-query-sampling="initQuerySampling"
         />
       </div>
     </div>
