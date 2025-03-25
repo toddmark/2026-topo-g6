@@ -40,7 +40,7 @@ export default {
           width: 150,
           actions: [
             { label: "查看扫描结果", icon: "eye-open", act: this.openReviewResultListDialog
-            }, 
+            },
             { label: "下载", icon: "&#xe654;", act: this.downloadScanner, validate: (row, index) => {
                 return row.state !== "RUNNING" && row.state !== "WAITING";
               }
@@ -113,11 +113,11 @@ export default {
         selectMode: null,
         height: 500,
         columns:[
-          { name: "ip", label: "IP", type: 'ip', width: 160, widthFixed: true,}, 
+          { name: "ip", label: "IP", type: 'ip', width: 160, widthFixed: true,},
           { name: "state", label: "状态", type: "template", enum: 'ip_detect_state', width: 100, widthFixed: true },
           { name: "pingState", label: "PING通断", width: 90, widthFixed: true, type: 'template', sortable: false},
-          { name: "openTcpPorts", label: "开启的TCP端口", type:"template", width:80, sortable: false }, 
-          { name: "openUdpPorts", label: "开启的UDP端口", type:"template", width:80, sortable: false }, 
+          { name: "openTcpPorts", label: "开启的TCP端口", type:"template", width:80, sortable: false },
+          { name: "openUdpPorts", label: "开启的UDP端口", type:"template", width:80, sortable: false },
         ],
         sort: { column: 'updatedTime',order: 'desc'}
       },
@@ -353,11 +353,26 @@ export default {
         })
       }
     },
-    refreshCost() {
+    async refreshCost() {
       if (this.addScanForm.state !== "WAITING") {
         if(this.addScanForm.state === 'RUNNING') {
           this.cost = this.__formatDuration(this.addScanForm.beginTime);
         } else {
+          // 在 success 时，如果不存在costTime，那么需要重新获取一次
+          if (!this.addScanForm.costTime) {
+            try {
+              const res = await ipDetectService.getIpDetect(this.addScanForm.id);
+
+              if (res.status === 200) {
+                this.addScanForm = res.data;
+              } else {
+                this.$errorTip(res.message);
+              }
+            } catch(err) {
+              this.$errorTip(err.message)
+            }
+          }
+
           this.cost = this.__formatDiff(this.addScanForm.costTime);
         }
       }
