@@ -222,6 +222,9 @@ export default {
   },
   mounted() {
     this.init()
+    window.repaintTable = () => {
+      this.repaintTable();
+    }
   },
   methods: {
     init() {
@@ -252,6 +255,11 @@ export default {
 
           this.expandRows.forEach(row => {
             let expandRow = this.indicatorPage.find(r=>r.id===row.id);
+
+            if (row.valueType) {
+              this.$set(expandRow, 'valueType', row.valueType)
+            }
+
             if(expandRow) {
               if(expandRow.type === 'collection') {
                 this.$set(expandRow, 'showType', true)
@@ -584,7 +592,17 @@ export default {
         this.$set(row, 'itemPage', [])
       }
     },
+    // 更新对应展开行的 valueType，使其在刷新时生效
+    updateValueTypeInExpanedRows({ row }) {
+      const targetExpandedRow = this.expandRows.find(er => er.id == row.id);
+
+      if (targetExpandedRow) {
+        targetExpandedRow.valueType = row.valueType;
+      }
+    },
     valueTypeChange(row) {
+      this.updateValueTypeInExpanedRows({ row });
+
       row.indicatorItemsKeysTableConfig.columns = [
         {name: "keyValue", label: "键值", width: 200, widthFixed: true},
       ]
