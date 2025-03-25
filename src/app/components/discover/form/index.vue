@@ -36,6 +36,7 @@
                 <sampling-select
                   v-model="plan.samplingAppId"
                   :disabled="disableMap.samplingAppId || disabled"
+                  @init-query="initQuerySampling"
                 />
               </hite-form-item>
               <hite-form-item

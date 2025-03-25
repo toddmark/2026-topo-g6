@@ -18,6 +18,8 @@ export default {
       plan: {},
       sampling: getAutoDiscoveryDialogCfg(),
       hideMap: { samplingAppId: true },
+      initQuerySamplingFinished: false,
+      queryPlanFinished: false,
     };
   },
   computed: {
@@ -36,6 +38,9 @@ export default {
       // 是否是详情只读模式
       return this.routeName.includes("View");
     },
+    planDataLoaded() {
+      return this.queryPlanFinished && this.initQuerySamplingFinished;
+    },
   },
   watch: {
     "plan.label": {
@@ -48,6 +53,13 @@ export default {
       }, 300),
       immediate: true,
     },
+    planDataLoaded: {
+      handler(val) {
+        if (this.ifEditMode && val) {
+          this.$watchPropsChange(["plan"]);
+        }
+      },
+    },
   },
   created() {
     this.plan = getDefaultPlan({ vm: this });
@@ -55,9 +67,7 @@ export default {
     if (this.ifViewMode || this.ifEditMode) {
       this.get().then(() => {
         this.$nextTick(() => {
-          if (this.ifEditMode) {
-            this.$watchPropsChange(["plan"]);
-          }
+          this.queryPlanFinished = true;
         });
       });
     }
@@ -129,7 +139,7 @@ export default {
               );
             } else if (this.ifEditMode) {
               this.plan = res.data;
-              this.$nextTick(() => {
+              setTimeout(() => {
                 this.unsave = false;
               });
             }
@@ -141,6 +151,9 @@ export default {
           this.$error("保存失败", err);
           console.log(err);
         });
+    },
+    initQuerySampling() {
+      this.initQuerySamplingFinished = true;
     },
     openAutoDiscoverDialog() {
       this.sampling.visible = true;
