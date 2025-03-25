@@ -137,6 +137,7 @@
     <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
+
 <script>
 import widgetService from '@/api/home/widget/widgetService.js';
 import HistoryChart from "./historyChart.vue";
@@ -503,6 +504,31 @@ export default {
         this.$emit('isBusy', false)
       })
     },
+    refreshExpandedRow({ row }) {
+      widgetService.queryWidgetByName.call(this, 'latest_sampling', {
+        resourceClass: this.settingData.resourceClass,
+        resourceId: this.settingData.resourceId,
+        config: this.settingData,
+        indicator: this.settingData.indicator.join(','),
+      }).then(res => {
+        if (res.status == 200) {
+          const list = res.data.map((item) => {
+            item.selectClass = this.settingData.resourceClass;
+            item.zoom = false
+            return item;
+          });
+
+          const newRow = list.find(item => item.id === row.id);
+          const oldRow = this.indicatorPage.find(item => item.id === row.id);
+
+          if (newRow && oldRow) {
+            Object.keys(newRow).forEach((key) => {
+              this.$set(oldRow, key, newRow[key]);
+            });
+          }
+        }
+      })
+    },
     expandChange(row, expandedRows) {
       this.expandRows = expandedRows;
       if(!Reflect.has(row, 'showType')) {
@@ -525,6 +551,7 @@ export default {
       }
       const index = expandedRows.findIndex(er => er.id == row.id)
       if (index >= 0) {
+        this.refreshExpandedRow({ row });
         this.loadExpandData(row)
       }
     },
