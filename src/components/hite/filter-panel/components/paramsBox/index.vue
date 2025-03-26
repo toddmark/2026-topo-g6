@@ -37,7 +37,7 @@
           v-model="data.compareType"
           enum="detector_compare_type"
           first
-          @change="handleTypeChange"
+          @handle-change="handleTypeChange"
         ></hite-select>
       </div>
     </template>
