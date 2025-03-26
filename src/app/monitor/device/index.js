@@ -66,6 +66,7 @@ export default {
           "kyland",
           "3onedata",
           "cisco",
+          "fiberroad"
         ],
       });
 
