@@ -34,6 +34,15 @@ const editTrapAlarm = (params) => {
   })
 }
 
+// 修改告警等级
+const updateAlarmLevel = (params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/trap/alarm/config/updateAlarmLevel',
+    method: 'put',
+    data: params
+  })
+}
+
 const enDisableTrapAlarm = (id) => {
   return monitorRequest({
     url: 'api/v1/monitor/trap/alarm/config/enable/' + id,
@@ -113,6 +122,7 @@ export default {
   deleteTrapAlarm,
   saveTrapAlarm,
   editTrapAlarm,
+  updateAlarmLevel,
   enDisableTrapAlarm,
   getTrapAlarm,
   editTrapSetting,
