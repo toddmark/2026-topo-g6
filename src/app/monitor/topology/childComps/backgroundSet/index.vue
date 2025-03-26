@@ -1,18 +1,9 @@
 <template>
-  <hite-dialog
-    title="背景"
-    :visible.sync="dialogVisible"
-    width="50%"
-    @close="dialogVisible = false"
-  >
+  <hite-dialog title="背景" :visible.sync="dialogVisible" width="50%" @close="dialogVisible = false">
     <div class="background-set-content">
       <hite-form :inline="true">
         <hite-form-item label="形式">
-          <hite-select
-            class="select"
-            v-model="bgType"
-            @change="changeUploadCategory"
-          >
+          <hite-select class="select" v-model="bgType" @change="changeUploadCategory">
             <el-option label="图片" value="0"></el-option>
             <el-option label="纯色" value="1"></el-option>
             <el-option label="浮动背景" value="2"></el-option>
@@ -28,66 +19,24 @@
           </hite-select>
         </hite-form-item>
         <hite-form-item label="上传背景" v-if="bgType === '0'">
-          <el-link
-            style="position: relative; top: 1px"
-            type="primary"
-            @click="openUpload"
-            >点击上传</el-link
-          >
-          <input
-            type="file"
-            ref="fileInput"
-            style="display: none"
-            @change="uploaded"
-            accept=".png,.jpg,.svg"
-          />
-          <span class="uploadBg-text-info"
-            >(支持png、jpg、svg格式，建议分辨率：1920*1080)</span
-          >
+          <el-link style="position: relative; top: 1px" type="primary" @click="openUpload">点击上传</el-link>
+          <input type="file" ref="fileInput" style="display: none" @change="uploaded" accept=".png,.jpg,.svg" />
+          <span class="uploadBg-text-info">(支持png、jpg、svg格式，建议分辨率：1920*1080)</span>
         </hite-form-item>
         <hite-form-item label="颜色" v-if="bgType === '1'">
-          <hite-color-picker
-            v-model="backgroundSet.color"
-            show-alpha
-            popper-class="bg-set-popper"
-            class="bg-set-picker"
-            @change="renderBackgroundImg"
-          ></hite-color-picker>
+          <hite-color-picker v-model="backgroundSet.color" show-alpha popper-class="bg-set-popper" class="bg-set-picker"
+            @change="renderBackgroundImg"></hite-color-picker>
         </hite-form-item>
         <hite-form-item label="上传背景" v-if="bgType === '2'">
-          <el-link
-            style="position: relative; top: 1px"
-            type="primary"
-            @click="openUpload"
-            >点击上传</el-link
-          >
-          <input
-            type="file"
-            ref="fileInput"
-            style="display: none"
-            @change="uploaded"
-            accept=".png,.jpg,.svg"
-          />
-          <span class="uploadBg-text-info"
-            >(支持png、jpg、svg格式，建议分辨率：1920*1080)</span
-          >
+          <el-link style="position: relative; top: 1px" type="primary" @click="openUpload">点击上传</el-link>
+          <input type="file" ref="fileInput" style="display: none" @change="uploaded" accept=".png,.jpg,.svg" />
+          <span class="uploadBg-text-info">(支持png、jpg、svg格式，建议分辨率：1920*1080)</span>
         </hite-form-item>
       </hite-form>
-      <BgImgListVue
-        v-if="bgType === '0'"
-        v-model="backgroundSet.bgImg"
-        :imgList="bgImgList"
-        @change="changeImg"
-        @refresh="getTopologyBg"
-      />
-      <BgImgListVue
-        v-if="bgType === '2'"
-        :category="uploadCategory"
-        v-model="backgroundSet.floatImg.img"
-        :imgList="floatImgList"
-        @change="changeImg"
-        @refresh="getTopologyBg('topology.floatBg')"
-      />
+      <BgImgListVue v-if="bgType === '0'" v-model="backgroundSet.bgImg" :imgList="bgImgList" @change="changeImg"
+        @refresh="getTopologyBg" />
+      <BgImgListVue v-if="bgType === '2'" :category="uploadCategory" v-model="backgroundSet.floatImg.img"
+        :imgList="floatImgList" @change="changeImg" @refresh="getTopologyBg('topology.floatBg')" />
     </div>
     <!-- <el-tabs
       v-model="currentTab"
@@ -150,9 +99,7 @@
       </el-tab-pane>
     </el-tabs> -->
     <span slot="footer" class="dialog-footer">
-      <hite-button @click="dialogVisible = false" type="plain"
-        >取消</hite-button
-      >
+      <hite-button @click="dialogVisible = false" type="plain">取消</hite-button>
       <hite-button @click="confirm">确认</hite-button>
     </span>
   </hite-dialog>
@@ -245,7 +192,7 @@ export default {
     },
   },
 
-  mounted() {},
+  mounted() { },
 
   methods: {
     getTopologyBg(type) {
@@ -320,7 +267,7 @@ export default {
           break;
         case this.imgCategory.float:
           this.floatImgObj = {
-            id: code.substr(0,4) + `_${uniqueId('whatever')}_${floatBg}`,
+            id: code.substr(0, 4) + `_${uniqueId('whatever')}_${floatBg}`,
             img: code,
             label: fileName,
             x: 0,
@@ -336,10 +283,10 @@ export default {
     },
     confirm() {
       this.dialogVisible = false;
-      if (this.backgroundSet.floatImg.length === 0) {
-        this.backgroundSet.floatImg = [this.floatImgObj];
-      } else {
+      if (this.backgroundSet.floatImg instanceof Array) {
         this.backgroundSet.floatImg.push(this.floatImgObj);
+      } else {
+        this.backgroundSet.floatImg = [this.floatImgObj];
       }
       this.$emit("renderBackgroundImg", this.backgroundSet);
       this.$emit("renderFloatImg", this.backgroundSet.floatImg);
@@ -352,35 +299,44 @@ export default {
 .bg-set-picker {
   position: relative;
   top: 6px;
+
   ::v-deep .el-color-picker__trigger {
     width: 180px;
   }
+
   ::v-deep .el-icon-arrow-down {
     display: none;
   }
 }
+
 .background-set-content {
   padding: 20px;
+
   .select {
     width: 100px;
   }
 }
+
 .background-set {
   height: 500px;
 }
+
 .color-picker {
   position: relative;
   top: 2px;
 }
+
 .tab-content {
   padding-top: 20px;
   padding-left: 16px;
   height: 500px;
   overflow: auto;
 }
+
 .upload-form {
   width: 400px;
 }
+
 .uploadBg-text-info {
   position: relative;
   top: 2px;

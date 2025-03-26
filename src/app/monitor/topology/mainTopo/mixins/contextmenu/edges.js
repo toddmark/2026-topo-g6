@@ -1,7 +1,6 @@
 import { EDGE_RIGHT_MENU } from "../../utils/config";
 import { deleteEventHandle } from "./nodesEvent";
 
-
 const getEdgeClickItems = (mainTopo, item) => {
   const edgeItem = item;
   const model = item.getModel();

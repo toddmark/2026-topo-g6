@@ -74,7 +74,9 @@ export default {
       }
     },
     setItems({ value, id2Label }) {
-      this.items = value.map((id) => ({ id, label: id2Label.get(id) }));
+      // 会存在 123-true,123-false 这种情况
+      // 123-true 表示拓扑图，123-false表示文件夹
+      this.items = value.map((id) => ({ id, label: id2Label.get(`${id}-true`) }));
     },
     handleCloseItem(item) {
       const value = [...this.value];
