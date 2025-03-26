@@ -215,6 +215,7 @@ function showContextMenu(menuList, model, mainTopo, event) {
         "kyland",
         "3onedata",
         "cisco",
+        "fiberroad"
       ];
       if (includeCls.includes(model.resourceClass)) {
         if (menuList.every(item => item.name !== "deviceControl")) {

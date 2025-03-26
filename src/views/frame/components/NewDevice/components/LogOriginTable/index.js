@@ -51,6 +51,8 @@ export default {
       this.selectedRow = selectedRow;
       if (highlightRow) {
         this.$refs.table.setCurrentRow(highlightRow);
+      } else {
+        this.$emit("cancel-loading");
       }
     },
     listCellClick(args) {

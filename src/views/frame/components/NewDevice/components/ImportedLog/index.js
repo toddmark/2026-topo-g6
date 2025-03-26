@@ -140,5 +140,8 @@ export default {
     setLoading(...args) {
       this.$emit("setLoading", ...args);
     },
+    cancelLoading() {
+      this.messageLoading = false;
+    },
   },
 };
