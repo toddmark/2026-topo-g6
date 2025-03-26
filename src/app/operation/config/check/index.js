@@ -66,9 +66,9 @@ export default {
     },
     getEnableStatusColor(status) {
       if (status) {
-        return "red-column";
-      } else {
         return "green-column";
+      } else {
+        return "red-column";
       }
     },
     refreshData() {
