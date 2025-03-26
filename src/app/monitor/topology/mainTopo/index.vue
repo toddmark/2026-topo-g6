@@ -1602,6 +1602,21 @@ export default {
                 },
               },
             });
+            const relativeEdge = item.getEdges();
+            if (nodesChange[model.resourceId].onOffStatusEnum === 'OFFLINE') {
+              // 如果设备掉线了，那么与之相连的链路均为疑似告警
+              relativeEdge.forEach((item) => {
+                item.update({
+                  deviceOff: true
+                })
+              });
+            } else {
+              relativeEdge.forEach((item) => {
+                item.update({
+                  deviceOff: false
+                })
+              });
+            }
           }
         });
       }

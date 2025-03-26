@@ -393,6 +393,7 @@ export default {
                     parentId: item.parentId,
                     sort: item.sort,
                     label: item.label,
+                    name: data.name,
                   })
                 );
 
@@ -711,6 +712,7 @@ export default {
             parentId: data.parentId,
             sort: data.sort,
             label: data.label,
+            name: data.name,
           })
         );
 

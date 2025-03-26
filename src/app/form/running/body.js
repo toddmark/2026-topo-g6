@@ -127,14 +127,15 @@ export default {
         });
       });
     },
-    $afterSave(id) {
+    $afterSave(id, options) {
+      console.log("🚀form body ~ $afterSave ~ options:", options)
       if (this.formInstance.elements != null && this.formInstance.elements.length > 0) {
         for (let element of this.formInstance.elements) {
           // WTF
           // 官方解释： 当 v-for 用于元素或组件的时候，引用信息将是包含 DOM 节点或组件实例的数组
           let arr = this.$refs[element.name];
           let item = arr[0];
-          item.$afterSave(id);
+          item.$afterSave(id, options);
         }
       }
     },
