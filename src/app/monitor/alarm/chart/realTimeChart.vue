@@ -85,10 +85,20 @@ export default {
         }]
       });
     },
+    emitClose() {
+      this.$emit("close");
+    },
     disconnected(e) {
-
+      this.$errorTip("连接错误！");
+      this.loading = false;
+      this.emitClose();
     },
     onMsg(msg) {
+      if (msg.errMsg) {
+        this.$errorTip(msg.errMsg);
+        this.emitClose();
+        return;
+      }
       this.chartData = msg
       this.initChart()
       this.$nextTick(() => {
