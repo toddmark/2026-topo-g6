@@ -86,6 +86,7 @@ export default {
 
 <style lang="scss" scoped>
 .net-storm-global-notify {
+  height: 100vh;
   position: fixed;
   padding-top: 30vh;
   top: 0;

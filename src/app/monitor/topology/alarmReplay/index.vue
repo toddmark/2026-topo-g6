@@ -101,7 +101,7 @@
             </hite-select>
           </div>
         </div>
-        <div class="play-control-item" style="flex: 1">
+        <div class="play-control-item">
           <label>告警类型</label>
           <div class="item-content">
             <hite-checkbox-group
@@ -884,9 +884,11 @@ export default {
           font-weight: 400;
           color: var(--basic-font-color);
           margin-right: 8px;
+          width: 80px;
         }
         .item-content {
           flex: 1;
+          min-width: 100px;
         }
         &:nth-child(n + 2) {
           margin-left: 30px;
