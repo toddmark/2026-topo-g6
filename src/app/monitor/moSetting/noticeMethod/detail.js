@@ -5,6 +5,7 @@ import accountGroupService from "@/api/systemSetting/accountGroup/accountGroupSe
 import { splitString, tryParse } from "@/utils/index";
 import { getDefaultForm } from "./utils/index";
 import { receiverTypeOptions, audioTypes, CHOOSING_AUDIO } from "./utils/constant";
+import { validateReceiveAccounts } from "./utils/validate";
 const mp3Files = require.context('/static/media/alarm', false, /\.mp3$/i);
 
 const parseParam = (value) => {
@@ -18,6 +19,20 @@ export default {
       form: {},
       rules: {
         label: [{ required: true, message: "不能为空", trigger: "blur" }],
+        accountIds: [
+          {
+            trigger: "change",
+            validator: (rule, value, callback) =>
+              validateReceiveAccounts({ rule, value, callback, vm: this }),
+          },
+        ],
+        accountGroupIds: [
+          {
+            trigger: "change",
+            validator: (rule, value, callback) =>
+              validateReceiveAccounts({ rule, value, callback, vm: this }),
+          },
+        ],
       },
       noticeMethodOptions: [], // 通知方式选项
       noticeMethodOptMap: {},
