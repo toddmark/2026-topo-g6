@@ -263,6 +263,9 @@ export default {
               icon: "delete",
               permission: "sso:timeTask:del",
               act: this.delTimeTask,
+              validate: (row, index) => {
+                return row.status.toString() === '0';
+              },
             },
           ],
         },
