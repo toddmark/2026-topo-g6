@@ -229,7 +229,7 @@ export default {
         pageNum: 1,
         pageSize: 100,
         status: "2",
-        sort: { column: "updatedTime", order: "desc" },
+        sort: { column: "id", order: "desc" },
       };
       return userService
         .pageMessage(params)
