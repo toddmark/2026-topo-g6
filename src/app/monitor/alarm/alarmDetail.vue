@@ -314,7 +314,7 @@
                       <hite-row v-if="trapRuleForm.version == 'V1'">
                         <hite-col :span="12">
                           <hite-form-item label="Trap类型">
-                            <hite-select v-model="trapRuleForm.trapType" enum="generic_trap" placeholder="请选择"></hite-select>
+                            <hite-select v-model="trapRuleForm.trapType" enum="generic_trap" placeholder="请选择" first></hite-select>
                           </hite-form-item>
                         </hite-col>
                         <hite-col :span="12">
