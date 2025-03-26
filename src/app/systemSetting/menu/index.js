@@ -6,6 +6,7 @@ import imgSetting from '@/app/components/imgSetting'
 import formSelect from '@/app/components/form/select'
 import { getCategoryTree } from "@/api/topology";
 import dashboardService from '@/api/home/dashboard/dashboardService.js';
+import { getString } from "@/utils/index";
 import { handleFilterData, levelOrderTraversal } from "@/utils/tree";
 import { validateCarouselTabs } from "./utils/index";
 
@@ -300,12 +301,46 @@ export default {
       });
     },
     allowDrop(draggingNode, dropNode, type) {
-      if ((dropNode.data.type === "group" && (dropNode.parent == null || dropNode.parent.parent == null))) {
-        return false
-      } else if(draggingNode.level !== 1 && dropNode.level === 1) {
-        return false
+      if (
+        dropNode.data.type === "group" &&
+        (dropNode.parent == null || dropNode.parent.parent == null)
+      ) {
+        return false;
       }
-      return true
+
+      // 如果是插入至目标节点
+      if (type === "inner") {
+        // 判断目标节点是否是inner
+        const isInnerDrop = "inner" === dropNode.data.type;
+        // 判断url是否是以.vue结尾
+        const isDropEndsWidthVue = getString(dropNode.data.url).endsWith(
+          ".vue"
+        );
+        // 判断是否是总览页面
+        const isOverviewDrop =
+          dropNode.data.type === "dashboard" ||
+          dropNode.data.name === "overview";
+        // 判断是否是page页面
+        const isPageDrop =
+          (isInnerDrop && isDropEndsWidthVue) || isOverviewDrop;
+
+        if (isPageDrop) {
+          return false;
+        }
+      }
+
+      // 获取当前拖拽的节点的层级
+      const draggingLevel = draggingNode.level;
+      // 获取目标节点的层级
+      const dropLevel = dropNode.level;
+
+      // 禁止二级节点拖拽到一级节点
+      if (draggingLevel > 1 && dropLevel === 1) {
+        return false;
+      }
+
+      // 其他情况允许拖拽
+      return true;
     },
     allowDrag(node) {
       if (node.level === 1) {
