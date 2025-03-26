@@ -48,6 +48,7 @@
                 :selectedLog="selectedLog"
                 :recordId="recordId"
                 @select-row="handleSelectRow"
+                @cancel-loading="cancelLoading"
               />
             </div>
             <div class="imported-device-container">
