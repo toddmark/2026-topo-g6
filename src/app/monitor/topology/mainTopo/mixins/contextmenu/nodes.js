@@ -371,7 +371,7 @@ const getNodes = (mainTopo, event) => {
       //   // 事件在虚拟图元，或者选中多个图元时，在物理节点上右键，不做右键菜单展示
       //   return false;
       // }
-      if (allSelectedNodes < 2) {
+      if (allSelectedNodes.length < 2) {
         // 需要去查询预置数据
         if (!config.contextMenuInfo || (config.contextMenuInfo?.length === 0 && !config?.hasDeleted)) {
           toolService.getContextMenu(model.resourceClass).then((res) => {

@@ -1,67 +1,28 @@
 <template>
-  <div
-    class="main-topo-container"
-    :class="mode === 'widget' && 'widget'"
-    ref="topoContainer"
-  >
-    <TopoTool
-      v-show="mode !== 'widget'"
-      ref="topoTool"
-      @emitToolsClick="emitToolsClick"
-      v-bind="$attrs"
-      :topoConfig="config"
-      :graph="graph"
-      :currentTopoId="currentTopoId"
-      :alarmLevel="alarmLevel"
-      :loadTopo="loadTopo"
-      :isSubnet="isSubnet"
-      :isSaving="isSaving"
-      :getLeftTree="getLeftTree"
-    />
+  <div class="main-topo-container" :class="mode === 'widget' && 'widget'" ref="topoContainer">
+    <TopoTool v-show="mode !== 'widget'" ref="topoTool" @emitToolsClick="emitToolsClick" v-bind="$attrs"
+      :topoConfig="config" :graph="graph" :currentTopoId="currentTopoId" :alarmLevel="alarmLevel" :loadTopo="loadTopo"
+      :isSubnet="isSubnet" :isSaving="isSaving" :getLeftTree="getLeftTree" />
     <!-- !注意，此DOM层级禁止改动，会影响查看态，编辑态。网格，背景色，背景图等功能正常显示 -->
-    <vue-ruler-tool
-      :content-layout="{ left: -18, top: -18 }"
-      :is-scale-revise="false"
-      :visible.sync="isEdit"
-      :step-length="50"
-      :isHotKey="false"
-      class="no-ruler"
-    >
-      <div
-        class="topo-graph"
-        :style="{
-          width: config.width ? config.width + 'px' : '100%',
-          height: config.height ? config.height + 'px' : null,
-        }"
-      >
+    <vue-ruler-tool :content-layout="{ left: -18, top: -18 }" :is-scale-revise="false" :visible.sync="isEdit"
+      :step-length="50" :isHotKey="false" class="no-ruler">
+      <div class="topo-graph" :style="{
+        width: config.width ? config.width + 'px' : '100%',
+        height: config.height ? config.height + 'px' : null,
+      }">
         <div ref="mountNode" class="mount-node" :id="mountNodeId"></div>
       </div>
     </vue-ruler-tool>
-    <div
-      v-show="!loadTopo && config.topoAlarm && mode !== 'widget'"
-      :class="
-        $$hiteConfig.topo.config.topoAlarm.fixed
-          ? 'topo-alarm-fixed'
-          : 'topo-alarm'
-      "
-    >
-      <TopoAlarm
-        v-if="!loadTopo && config.topoAlarm && mode !== 'widget'"
-        ref="topoAlarm"
-        :topologyId="currentTopoId"
-        :alarmConf="config.alarmConf"
-        :topoAlarm="config.topoAlarm"
-      />
+    <div v-show="!loadTopo && config.topoAlarm && mode !== 'widget'" :class="$$hiteConfig.topo.config.topoAlarm.fixed
+      ? 'topo-alarm-fixed'
+      : 'topo-alarm'
+      ">
+      <TopoAlarm v-if="!loadTopo && config.topoAlarm && mode !== 'widget'" ref="topoAlarm" :topologyId="currentTopoId"
+        :alarmConf="config.alarmConf" :topoAlarm="config.topoAlarm" />
     </div>
     <err-notice ref="errNotice"></err-notice>
-    <RightAttrBox
-      ref="rightAttrBox"
-      @updateNodeInfo="updateNodeInfo"
-      @updateFloatImg="updateFloatImg"
-      :autoConnectEdge="autoConnectEdge"
-      :currentTopoId="currentTopoId"
-      :graph="graph"
-    />
+    <RightAttrBox ref="rightAttrBox" @updateNodeInfo="updateNodeInfo" @updateFloatImg="updateFloatImg"
+      :autoConnectEdge="autoConnectEdge" :currentTopoId="currentTopoId" :graph="graph" />
 
     <!-- 弹窗组件 -->
     <!-- <SyncSetVue ref="syncSetDialog" v-model="syncSet" /> -->
@@ -75,91 +36,36 @@
       }"
       @add="setDiffCount"
     /> -->
-    <BackgroundSetVue
-      ref="backgroundSetDialog"
-      :value="config.backgroundSet"
-      @renderBackgroundImg="renderBackgroundImg"
-      @renderFloatImg="renderFloatImg"
-    />
-    <SizeSetVue
-      ref="sizeSetDialog"
-      :topoConfig="config"
-      @renderSizeSet="renderSizeSet"
-    />
-    <AddPhyNode
-      ref="addPhyNode"
-      :topoConfig="config"
-      :createNode="this.createNode"
-      :graph="graph"
-      @save="save"
-    />
+    <BackgroundSetVue ref="backgroundSetDialog" :value="config.backgroundSet" @renderBackgroundImg="renderBackgroundImg"
+      @renderFloatImg="renderFloatImg" />
+    <SizeSetVue ref="sizeSetDialog" :topoConfig="config" @renderSizeSet="renderSizeSet" />
+    <AddPhyNode ref="addPhyNode" :topoConfig="config" :createNode="this.createNode" :graph="graph" @save="save" />
     <AddPhyLink ref="addPhyLink" @createLink="createLink" />
 
-    <TopoAlarmConfigVue
-      ref="topoAlarmConfig"
-      :topologyId="currentTopoId"
-      :parent="this"
-      :alarmConf="config.alarmConf"
-      :alarmLevel="__getTopoAlarmLevel()"
-      @updateTopoConfig="(params) => updateTopoConfig('alarmConf', params)"
-    />
+    <TopoAlarmConfigVue ref="topoAlarmConfig" :topologyId="currentTopoId" :parent="this" :alarmConf="config.alarmConf"
+      :alarmLevel="__getTopoAlarmLevel()" @updateTopoConfig="(params) => updateTopoConfig('alarmConf', params)" />
 
-    <AddResource
-      ref="addResource"
-      :resource="addResource"
-      :parent="this"
-      @addResourceNode="addResourceNode"
-      @closeAddResource="closeAddResource"
-    />
+    <AddResource ref="addResource" :resource="addResource" :parent="this" @addResourceNode="addResourceNode"
+      @closeAddResource="closeAddResource" />
 
-    <CleanDeletedVue
-      ref="cleanDeleted"
-      :deletedNodes="deletedNodes"
-      @batchDelete="batchDelete"
-    />
+    <CleanDeletedVue ref="cleanDeleted" :deletedNodes="deletedNodes" @batchDelete="batchDelete" />
 
-    <SyncDialog
-      v-if="$$hiteConfig.topo.config.toolbar.syncDialog"
-      ref="syncDialog"
-      :config="{
-        syncResourceClass: config.syncResourceClass,
-        syncIp: config.syncIp,
-      }"
-      @updateTopoConfig="
-        (params) => updateTopoConfig(['syncResourceClass', 'syncIp'], params)
-      "
-    />
+    <SyncDialog v-if="$$hiteConfig.topo.config.toolbar.syncDialog" ref="syncDialog" :config="{
+      syncResourceClass: config.syncResourceClass,
+      syncIp: config.syncIp,
+    }" @updateTopoConfig="
+      (params) => updateTopoConfig(['syncResourceClass', 'syncIp'], params)
+    " />
 
-    <GlobalConfigVue
-      v-if="!loadTopo"
-      ref="globalConfigDialog"
-      :config="config"
-      :graph="graph"
-      :topoRef="this"
-      @updateTopoConfig="updateTopoConfig"
-    />
-    <LldpViewVue
-      v-if="!loadTopo && lldpViewVisible"
-      ref="lldpView"
-      :topologyId="currentTopoId"
-      :topoRef="this"
-      :topoConfig="config"
-      @close="lldpViewClose"
-      @refreshTopo="refreshTopo"
-    />
-    <IpLocation
-      v-if="!loadTopo"
-      ref="ipLocation"
-      :topoRef="this"
-      @searchNode="searchNode"
-    />
+    <GlobalConfigVue v-if="!loadTopo" ref="globalConfigDialog" :config="config" :graph="graph" :topoRef="this"
+      @updateTopoConfig="updateTopoConfig" />
+    <LldpViewVue v-if="!loadTopo && lldpViewVisible" ref="lldpView" :topologyId="currentTopoId" :topoRef="this"
+      :topoConfig="config" @close="lldpViewClose" @refreshTopo="refreshTopo" />
+    <IpLocation v-if="!loadTopo" ref="ipLocation" :topoRef="this" @searchNode="searchNode" />
 
     <!-- ↓ 右键菜单组件 ↓ -->
     <PingVue v-if="pingConfig && pingConfig.visible" :config="pingConfig" />
-    <SnmpConnVue
-      v-if="snmpConnConfig && snmpConnConfig.visible"
-      :config="snmpConnConfig"
-    />
+    <SnmpConnVue v-if="snmpConnConfig && snmpConnConfig.visible" :config="snmpConnConfig" />
     <SshVue v-show="sshConfig" :config="sshConfig" />
     <SnmpVue v-if="snmpConfig && snmpConfig.visible" :config="snmpConfig" />
     <TelnetVue v-show="telnetConfig" :config="telnetConfig" />
@@ -168,82 +74,28 @@
     <SqlVue v-if="sqlConfig && sqlConfig.visible" :config="sqlConfig" />
     <!--end: ↓ 右键菜单组件 ↓ -->
 
-    <DownLinkDialog
-      v-if="downLinkConfig.visible"
-      :id="downLinkConfig.id"
-      :model="downLinkConfig.model"
-      :topoConfig="config"
-      @refreshTopo="refreshTopo"
-      @close="handleDownLinkDialogClose"
-    ></DownLinkDialog>
+    <DownLinkDialog v-if="downLinkConfig.visible" :id="downLinkConfig.id" :model="downLinkConfig.model"
+      :topoConfig="config" @refreshTopo="refreshTopo" @close="handleDownLinkDialogClose"></DownLinkDialog>
     <DeviceControlVue ref="deviceControl" />
     <DeviceRefresh ref="deviceRefresh" />
     <LinkRefresh ref="linkRefresh" @refreshTopo="refreshTopo" :graph="graph" />
-    <ResourcePerformanceView
-      ref="resourcePerformanceView"
-      @refreshTopo="refreshTopo"
-    />
+    <ResourcePerformanceView ref="resourcePerformanceView" @refreshTopo="refreshTopo" />
     <CurrAlarmDialog ref="currAlarmDialog" />
-    <RightMenuDiscoverEntry
-      ref="RightMenuDiscoverEntry"
-      :currentTopoId="currentTopoId"
-      :graph="graph"
-    />
+    <RightMenuDiscoverEntry ref="RightMenuDiscoverEntry" :currentTopoId="currentTopoId" :graph="graph" />
 
     <!-- ↑ 右键菜单组件 ↑ -->
 
-    <hite-beeper
-      id="topology_alarm"
-      type="websocket"
-      topics="topology_alarm"
-      @beep="listenWebsocket"
-    ></hite-beeper>
-    <hite-beeper
-      type="websocket"
-      topics="topology_indicator"
-      @beep="listenWebsocket"
-    ></hite-beeper>
-    <hite-beeper
-      type="websocket"
-      topics="topology_line_stp_status_change"
-      @beep="listenLineDashStyle"
-    ></hite-beeper>
-    <hite-beeper
-      id="topology_line_working_state_change"
-      type="websocket"
-      topics="topology_line_working_state_change"
-      @beep="listenLineColorStyle"
-    ></hite-beeper>
-    <hite-beeper
-      type="websocket"
-      topics="topology_element_add"
-      @beep="socketGraphChange"
-    ></hite-beeper>
-    <hite-beeper
-      type="websocket"
-      topics="topology_element_delete"
-      @beep="socketGraphChange"
-    ></hite-beeper>
-    <hite-beeper
-      type="websocket"
-      topics="topology_line_add"
-      @beep="socketGraphChange"
-    ></hite-beeper>
-    <hite-beeper
-      type="websocket"
-      topics="topology_line_delete"
-      @beep="socketGraphChange"
-    ></hite-beeper>
-    <hite-beeper
-      type="websocket"
-      topics="topology_resource_working_state_change"
-      @beep="listenNodeState"
-    ></hite-beeper>
-    <hite-beeper
-      type="websocket"
-      topics="storm_topology_change"
-      @beep="socketGraphChange"
-    ></hite-beeper>
+    <hite-beeper id="topology_alarm" type="websocket" topics="topology_alarm" @beep="listenWebsocket"></hite-beeper>
+    <hite-beeper type="websocket" topics="topology_indicator" @beep="listenWebsocket"></hite-beeper>
+    <hite-beeper type="websocket" topics="topology_line_stp_status_change" @beep="listenLineDashStyle"></hite-beeper>
+    <hite-beeper id="topology_line_working_state_change" type="websocket" topics="topology_line_working_state_change"
+      @beep="listenLineColorStyle"></hite-beeper>
+    <hite-beeper type="websocket" topics="topology_element_add" @beep="socketGraphChange"></hite-beeper>
+    <hite-beeper type="websocket" topics="topology_element_delete" @beep="socketGraphChange"></hite-beeper>
+    <hite-beeper type="websocket" topics="topology_line_add" @beep="socketGraphChange"></hite-beeper>
+    <hite-beeper type="websocket" topics="topology_line_delete" @beep="socketGraphChange"></hite-beeper>
+    <hite-beeper type="websocket" topics="topology_resource_working_state_change" @beep="listenNodeState"></hite-beeper>
+    <hite-beeper type="websocket" topics="storm_topology_change" @beep="socketGraphChange"></hite-beeper>
   </div>
 </template>
 
@@ -628,7 +480,7 @@ export default {
     }
   },
 
-  updated() {},
+  updated() { },
 
   methods: {
     initTopo() {
@@ -736,6 +588,7 @@ export default {
           const linksResourceIds =
             data.lines.filter((item) => item.resourceId) || [];
 
+          const self = this;
           resourceService
             .topoPeek([...nodesResourceIds, ...linksResourceIds])
             .then((res) => {
@@ -748,7 +601,11 @@ export default {
                 }
 
                 if (!currentObj.config) {
-                  currentObj.config = {linkLabelType: this.config.linkLabelType };
+                  if (item.metaClass === 'PhysicalLink') {
+                    currentObj.config = { linkLabelType: self.config.linkLabelType };
+                  } else {
+                    currentObj.config = { nodeLabelType: self.config.nodeLabelType };
+                  }
                 }
 
                 // !要复写原 currentObj.config,不要产生新的
@@ -1180,7 +1037,7 @@ export default {
       this.$refs["rightAttrBox"].drawer = false;
       this.deletedNodes = [];
       if (id) {
-        this.getTopologyData(id, () => {}).then(() => {
+        this.getTopologyData(id, () => { }).then(() => {
           this.$nextTick(() => {
             this.$refs["topoTool"].searchLabel = searchLabel;
             this.$refs["topoTool"].locationData = locationData;
@@ -1318,6 +1175,9 @@ export default {
       }
 
       for (let i = 0; i < imgList.length; i++) {
+        if (!imgList[i]) {
+          continue;
+        }
         // const { img, label, width, height, x, y, isLock } = item;
         const { id, img, label, x, y, width, height, isLock } = imgList[i];
         // 先清空再添加
@@ -1978,25 +1838,31 @@ export default {
   &.widget {
     height: 100%;
   }
+
   position: relative;
   width: 100%;
   height: calc(100vh - 120px);
   overflow: hidden;
+
   .topo-graph {
     position: relative;
     width: 100%;
     height: calc(100vh - 160px);
   }
+
   .mount-node {
     position: relative;
+
     &:fullscreen {
       background-color: var(--basic-bg-color);
     }
+
     height: 100%;
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
   }
+
   .topo-alarm {
     position: absolute;
     bottom: 0;
@@ -2004,6 +1870,7 @@ export default {
     width: 100%;
     height: 300px;
   }
+
   .topo-alarm-fixed {
     position: fixed;
     width: 100%;
@@ -2011,11 +1878,14 @@ export default {
     left: 0;
     z-index: 999;
   }
+
   ::v-deep .no-ruler {
+
     .vue-ruler-ref-dot-h,
     .vue-ruler-ref-dot-v {
       display: none;
     }
+
     .ruler-container .ruler-scale,
     .ruler-container .ruler-scale-text {
       display: none;
@@ -2040,9 +1910,11 @@ export default {
   border-radius: 4px 4px 4px 4px;
   opacity: 0;
   border: 1px solid #cdcdcd;
+
   ul {
     margin: 0;
     padding: 0;
+
     .tip-item {
       margin: 0;
       margin-top: 5px;
@@ -2056,6 +1928,7 @@ export default {
       position: relative;
       height: 20px;
       justify-content: flex-start;
+
       .label {
         display: inline-block;
         white-space: pre;
@@ -2065,6 +1938,7 @@ export default {
         text-overflow: ellipsis;
         font-weight: bold;
       }
+
       .value {
         margin-left: 2px;
         min-width: 150px;
@@ -2073,12 +1947,15 @@ export default {
         white-space: pre;
         text-overflow: ellipsis;
         overflow: hidden;
+
         .green-value {
           color: #52bc47;
         }
+
         .red-value {
           color: #ec3f3f;
         }
+
         .alarm-item {
           i {
             display: inline-block;
@@ -2092,24 +1969,28 @@ export default {
           }
         }
       }
+
       .tooltip-loading {
         position: absolute;
         right: 0;
         top: 0;
       }
     }
+
     .el-progress-bar__innerText {
       // color: var(--basic-font-color);
       color: #fff;
     }
   }
 }
+
 .g6-grid-container {
   display: none;
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
 }
+
 .g6-grid {
   opacity: 0.5;
 }
@@ -2120,9 +2001,11 @@ export default {
 
 .contextmenu_menu.menu.custom-topo-context {
   background: var(--basic-bg-color);
+
   .menu_item__available {
     color: var(--basic-font-color);
     background: var(--basic-bg-color);
+
     &:hover {
       background: var(--left-menu-item-hover-bg);
     }
@@ -2135,6 +2018,7 @@ export default {
       display: none;
     }
   }
+
   .vue-ruler-v {
     span {
       display: none;

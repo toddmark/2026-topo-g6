@@ -22,6 +22,7 @@ export default {
      */
     emitToolsClick(topoToolVue, type, value) {
       const renderData = this.graph?.save() || {};
+      console.log("🚀 ~ emitToolsClick ~ renderData:", renderData)
       if (!this.graph) {
         return;
       }
@@ -371,7 +372,6 @@ export default {
 
           // 动画执行完差不多1s左右，就这样吧，累了
           setTimeout(() => {
-            this.graph.changeData();
             this.updateCurrentHull()
           }, 1000)
 
