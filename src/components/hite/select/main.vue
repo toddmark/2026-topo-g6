@@ -102,6 +102,16 @@ export default {
     };
   },
 
+  computed: {
+    selOption() {
+      const selOption = this.finalOptions.find((item) => {
+        return item.value == this.selValue;
+      });
+
+      return selOption;
+    },
+  },
+
   watch: {
     //1.监听v-model的值有变化，就随之变化，2.防止父组件的v-model是异步值
     value(val) {
@@ -123,6 +133,9 @@ export default {
     },
     ignore(val) {
       this.listDict();
+    },
+    selOption(val) {
+      this.$emit("change-option", val);
     },
   },
   mounted() {

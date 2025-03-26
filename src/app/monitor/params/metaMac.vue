@@ -13,7 +13,11 @@
           <hite-input v-model="add.data.name" placeholder="请输入"></hite-input>
         </hite-form-item>
         <hite-form-item label="厂商" prop="value">
-          <hite-select v-model="add.data.value" :options="modelOptions"/>
+          <hite-select
+            v-model="add.data.value"
+            enum="meta_2_manufacturer"
+            @change-option="changeManuf"
+          />
         </hite-form-item>
       </hite-form>
       <div slot="footer" class="dialog-footer">
@@ -27,6 +31,7 @@
 <script>
 import paramService from "@/api/monitor/paramService.js";
 import modelService from "@/api/monitor/modelService.js";
+import { tryParse } from "@/utils/index";
 
 export default {
   components: {
@@ -68,6 +73,7 @@ export default {
         value: [{ required: true, message: "不能为空", trigger: "blur" }],
       },
       modelOptions: [],
+      selectedManufacturerOption: null,
       showTable: false
     };
   },
@@ -94,6 +100,9 @@ export default {
         this.$error("读取失败", err);
       })
     },
+    changeManuf(option) {
+      this.selectedManufacturerOption = option;
+    },
     openAdd() {
       this.add.visible = true;
       this.add.data = { type: "mac" };
@@ -112,6 +121,10 @@ export default {
             requestMethod = paramService.edit;
             type = "编辑"
           }
+
+          const { label: manufacturerInCn, value: manufacturerInEn } =
+            this.selectedManufacturerOption;
+          this.add.data.value = { manufacturerInCn, manufacturerInEn };
 
           requestMethod(this.add.data).then(res => {
             if (res.status == 200) {
@@ -193,12 +206,13 @@ export default {
       })
     },
     editRow(row) {
-      const { name, value, id } = row;
+      let { name, value, id } = row;
+      value = tryParse(value);
       this.add.visible = true;
       this.add.data = {
         id,
         name,
-        value,
+        value: value.manufacturerInEn,
         type: "mac",
       };
     },
