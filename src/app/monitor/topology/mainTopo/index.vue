@@ -184,11 +184,8 @@
       @refreshTopo="refreshTopo"
     />
     <CurrAlarmDialog ref="currAlarmDialog" />
-    <RightMenuDiscoverEntry
-      ref="RightMenuDiscoverEntry"
-      :currentTopoId="currentTopoId"
-      :graph="graph"
-    />
+    <RightMenuDiscoverEntry ref="RightMenuDiscoverEntry" :currentTopoId="currentTopoId" :graph="graph"
+      @refreshTopo="refreshTopo" />
 
     <!-- ↑ 右键菜单组件 ↑ -->
 
