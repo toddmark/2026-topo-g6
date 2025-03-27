@@ -93,6 +93,45 @@ const openSyslogNotify = ({ vm, data }) => {
   }, 0);
 };
 
+const openIpNotify = ({ vm, data }) => {
+  // 下次循环执行
+  setTimeout(() => {
+    const h = vm.$createElement;
+    const scope = {};
+
+    scope.notifyIns = vm.$hiteNotify({
+      customClass: "hite-notification__alarm-tip",
+      title: data.alarmStatus === "RECOVER" ? "恢复告警" : "产生告警",
+      message: h(
+        "hite-form",
+        { props: { labelPosition: "right", labelWidth: "70px" } },
+        [
+          h("hite-row", {}, [
+            h("hite-col", { props: { span: 24 } }, [
+              getAlarmLabelItem({ vm, data, scope }),
+            ]),
+          ]),
+          h("hite-row", {}, [
+            h("hite-col", { props: { span: 11 } }, [
+              getAlarmLevelItem({ vm, data, scope }),
+            ]),
+            h("hite-col", { props: { span: 13 } }, [
+              getAlarmTimeItem({ vm, data, scope }),
+            ]),
+          ]),
+          h("hite-row", {}, [
+            h("hite-col", { props: { span: 11 } }, [
+              getAlarmTypeItem({ vm, data, scope }),
+            ]),
+          ]),
+        ]
+      ),
+      position: "bottom-right",
+      duration: 5000,
+    });
+  }, 0);
+};
+
 const openCommonNotify = ({ vm, data }) => {
   // 下次循环执行
   setTimeout(() => {
@@ -144,6 +183,8 @@ export const openNotify = ({ vm, data }) => {
     openTrapNotify({ vm, data });
   } else if (alarmType === "syslog") {
     openSyslogNotify({ vm, data });
+  } else if (alarmType === "ip") {
+    openIpNotify({ vm, data });
   } else {
     openCommonNotify({ vm, data });
   }

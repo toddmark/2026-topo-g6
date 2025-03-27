@@ -441,7 +441,9 @@ export default {
       this.graph.emit("aftercreateedge");
     },
     checkifHasHublink(nodes) {
-      const newAddResourceIds = this.graph.getNodes().map((item) => item.getModel().id.includes('temp') && item.getModel().resourceId);
+      const newAddResourceIds = this.graph.getNodes()
+        .filter((item) => item.getModel().id.includes('temp') && item.getModel().resourceId)
+        .map(item => item.getModel().resourceId);
       const currentNode = JSON.parse(
         window.localStorage.getItem("currentTopoNode")
       ) || { id: null, isLeaf: null };
@@ -450,8 +452,11 @@ export default {
         getHubLink(currentNode.id, newAddResourceIds).then((res) => {
           if (res.status === 200) {
             const { hubList, linkList } = res.data;
+            // http://192.168.7.24:8585/browse/NMS2-6788
+            if (nodes.length === 1 && hubList.length === 1) {
+              return;
+            }
             const needToDraw = handleHubPath({ nodes, linkList, hubList, graph: this.graph });
-            // console.log("🚀 ~ getHubLink ~ readyToDraw:", readyToDraw)
             drawHubPath({ needToDraw, linkList, hubList, self: this })
           }
         });

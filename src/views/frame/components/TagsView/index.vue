@@ -823,6 +823,7 @@ export default {
         color: var(--basic-font-color);
         height: 100%;
         line-height: 34px;
+        user-select: none;
       }
       .tab-item-subTitle {
         max-width: 56px;

@@ -122,12 +122,12 @@ export default {
         console.log('this.tabsValidateResult:', this.tabsValidateResult)
       });
     },
-    $afterSave(id) {
+    $afterSave(id, options) {
       for (let child of this.element.children) {
         // WTF 官方解释： 当 v-for 用于元素或组件的时候，引用信息将是包含 DOM 节点或组件实例的数组
         if(child.hidden != true) {
           let item = this.$refs[child.name][0];
-          item.$afterSave(id);
+          item.$afterSave(id, options);
         }
       }
     },

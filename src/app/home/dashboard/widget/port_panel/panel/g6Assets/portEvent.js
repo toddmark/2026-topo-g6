@@ -23,10 +23,10 @@ export default {
            * 关于 keyShape 可参考文档 核心概念-节点/边/Combo-图形 Shape 与 keyShape
            */
           draw(cfg, group) {
-            let { 
-              label, portType, blankNode, direction, 
-              portData, pcbSlotWidth, pcbSlotHeight, pcbSlotImg, 
-              pcb, slotData, panel 
+            let {
+              label, portType, blankNode, direction,
+              portData, pcbSlotWidth, pcbSlotHeight, pcbSlotImg,
+              pcb, slotData, panel
             } = cfg;
             let nodeWidth = 0
             let nodeHeight = 0
@@ -91,7 +91,7 @@ export default {
                 }
               }
             }
-  
+
             const transform = ext.transform;
             const keyShape = group.addShape('rect', {
               attrs: {
@@ -107,7 +107,7 @@ export default {
             let keyShapeMatrix = keyShape.getMatrix();
             if (!keyShapeMatrix) keyShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
             let newKeyShapeMatrix = null
-            if(pcb) { 
+            if(pcb) {
               newKeyShapeMatrix = transform(keyShapeMatrix, [
                ['r', Math.PI / 2 * (slotData.direction - 1 + direction - 1)]
              ])
@@ -117,7 +117,7 @@ export default {
               ])
             }
             keyShape.setMatrix(newKeyShapeMatrix)
-            
+
             if(img) {
               let imgShape = null
               if(portType === 4) {
@@ -183,7 +183,7 @@ export default {
                 })
               }
             }
-  
+
             if (panel.showType != 3 && portType !== 4) {
               if(pcb) {
                 const textShape = group.addShape('text', {
@@ -222,10 +222,10 @@ export default {
                 });
                 let textShapeMatrix = textShape.getMatrix();
                 if (!textShapeMatrix) textShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
-    
+
                 const offsetX = (direction == 1 || direction == 3) ? 0 : direction == 2 ? (nodeHeight / 2) : (-nodeHeight / 2)
                 const offsetY = (direction == 2 || direction == 4) ? 0 : direction == 1 ? (-nodeHeight / 2 - 6) : (nodeHeight / 2 + 9)
-    
+
                 const newTextShapeMatrix = transform(textShapeMatrix, [
                   // ['r', Math.PI / 2 * (direction - 1) ],
                   ['t', offsetX, offsetY]
