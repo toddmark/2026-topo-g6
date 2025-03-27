@@ -232,11 +232,13 @@ Vue.mixin({
       }
       const visitedViewsGroup = this.$store.state.tagsView.visitedViewsGroup;
       for (let [path, arr] of visitedViewsGroup) {
-        arr.forEach(route => {
-          if (!route.path.includes(path)) {
-            this.__deleteCache(route)
-          }
-        })
+        if(arr) {
+          arr.forEach(route => {
+            if (!route.path.includes(path)) {
+              this.__deleteCache(route)
+            }
+          })
+        }
       }
       this.$store.dispatch("tagsView/clearGroup");
 
