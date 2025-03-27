@@ -31,12 +31,13 @@
           :readonly="readonly"
         />
       </div>
-      <div class="select" v-if="!readonly && data.column">
+      <div class="select" v-if="data.column">
         <hite-select
           class="type-select"
           v-model="data.compareType"
           enum="detector_compare_type"
           first
+          :disabled="readonly"
           @handle-change="handleTypeChange"
         ></hite-select>
       </div>
@@ -63,7 +64,7 @@
     width: 100px;
   }
 
-  &:not(.params-box-readonly) {
+  & {
     ::v-deep {
       .collected-value-cls {
         & > .params:last-child {

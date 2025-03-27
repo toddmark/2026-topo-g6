@@ -12,16 +12,17 @@
     </template>
     <template v-else-if="columnType == 'input'">
       <hite-input
-        v-if="!readonly && data.column"
+        v-if="data.column"
         v-model="data.params"
+        :readonly="readonly"
       ></hite-input>
-      <span v-else>{{ data.params }}</span>
     </template>
     <template v-else>
       <hite-select
-        v-if="!readonly && data.column"
+        v-if="data.column"
         v-model="data.params"
         :options="filteredColumns"
+        :disabled="readonly"
       ></hite-select>
       <hite-enum v-else v-model="data.params" :options="filteredColumns">
       </hite-enum>

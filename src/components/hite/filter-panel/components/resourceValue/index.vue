@@ -18,14 +18,5 @@
   width: 100%;
   display: flex;
   align-items: center;
-  &.resource-value-readonly {
-    ::v-deep {
-      .el-input .el-input__inner[disabled] {
-        padding: 0;
-        border: none;
-        background-color: var(--filter-panel-el-tree-node-bg);
-      }
-    }
-  }
 }
 </style>
