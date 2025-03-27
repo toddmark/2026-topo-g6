@@ -166,7 +166,7 @@
                             </img-setting>
                             <div
                               class="avater-word"
-                              v-if="form.icon == '' && !isReadonly"
+                              v-if="!isReadonly"
                             >
                               <span
                                 >(请上传透明背景的svg图片,尺寸16*16像素)</span
