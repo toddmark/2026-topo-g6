@@ -19,8 +19,17 @@
             </template>
             <template v-if="data.column.name === 'state'">
               <span>
-                {{data.column.options.find(op => op.value===data.row.state).label}}
-                <hite-tip v-if="data.row.state==='FAILED'" class="control-tip">{{data.row.msg}}</hite-tip>
+                <el-tooltip
+                  :manual="data.row.state !== 'FAILED'"
+                  effect="dark"
+                  :content="data.row.msg"
+                  placement="top"
+                >
+                  <hite-enum
+                    v-model="data.row.state"
+                    :options="data.column.options"
+                  ></hite-enum>
+                </el-tooltip>
               </span>
             </template>
           </template>
