@@ -147,7 +147,7 @@ export default {
             } else {
               // add
               const addParams = {
-                "conditions": [],
+                "conditions": this.discovery.plan.ipRanges,
                 "description": "",
                 "flag": "1",
                 "name": this.snmpChanged,
