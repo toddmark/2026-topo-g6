@@ -654,6 +654,9 @@
 
     .tooltip-form-value {
       word-break: break-all;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
 
       &.tooltip-form-value-green {
         color: var(--el-progress-bar-green);
