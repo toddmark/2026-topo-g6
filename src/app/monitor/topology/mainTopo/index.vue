@@ -1307,139 +1307,143 @@ export default {
     },
 
     listenWebsocket(val) {
-      // topology_alarm  告警topic
-      // {"elementId":3,"resourceId":3,"count":2}
+      try {
+        // topology_alarm  告警topic
+        // {"elementId":3,"resourceId":3,"count":2}
 
-      // topology_indicator 指标topic
-      // {"elementId":3,"resourceId":3,"指标名称":""}
+        // topology_indicator 指标topic
+        // {"elementId":3,"resourceId":3,"指标名称":""}
 
-      // @ApiModelProperty("当前告警值") private Integer alarmCount;
-      // @ApiModelProperty("当前配置的性能指标值") private String performanceValue;
-      if (!val) {
-        return;
-      }
-
-      if (val.topology_alarm) {
-        const allResource = val.topology_alarm?.reduce((acc, cur, i) => {
-          acc[cur.resourceId] = { count: cur.count, maxLevel: cur.maxLevel };
-          return acc;
-        }, {});
-
-        let updateTree = false;
-        this.graph?.getNodes()?.forEach((item) => {
-          const { resourceId } = item.getModel();
-          const condition = Object.keys(allResource).includes(
-            resourceId?.toString()
-          );
-
-          if (condition) {
-            updateTree = true;
-            item.update({
-              alarmCount: allResource[resourceId].count,
-              maxLevel: allResource[resourceId].maxLevel,
-            });
-          }
-        });
-
-        this.graph?.getEdges()?.forEach((item) => {
-          const { resourceId } = item.getModel();
-          const condition = Object.keys(allResource).includes(
-            resourceId?.toString()
-          );
-
-          if (condition) {
-            updateTree = true;
-            item.update({
-              alarmCount: allResource[resourceId].count,
-              maxLevel: allResource[resourceId].maxLevel,
-            });
-          }
-        });
-
-        if (updateTree) {
-          // 更新子图告警数量
-          this.getLeftTree().getCategoryTree();
+        // @ApiModelProperty("当前告警值") private Integer alarmCount;
+        // @ApiModelProperty("当前配置的性能指标值") private String performanceValue;
+        if (!val) {
+          return;
         }
-      }
 
-      if (val.topology_indicator) {
-        const allPerformance = val.topology_indicator?.reduce((acc, cur, i) => {
-          acc[cur.resourceId] = cur;
-          return acc;
-        }, {});
+        if (val.topology_alarm) {
+          const allResource = val.topology_alarm?.reduce((acc, cur, i) => {
+            acc[cur.resourceId] = { count: cur.count, maxLevel: cur.maxLevel };
+            return acc;
+          }, {});
 
-        this.graph?.getNodes()?.forEach((item) => {
-          const { resourceId, config } = item.getModel();
-          const condition = Object.keys(allPerformance).includes(
-            resourceId?.toString()
-          );
-          if (condition) {
-            const { performance } = config;
-            if (performance) {
+          let updateTree = false;
+          this.graph?.getNodes()?.forEach((item) => {
+            const { resourceId } = item.getModel();
+            const condition = Object.keys(allResource).includes(
+              resourceId?.toString()
+            );
+
+            if (condition) {
+              updateTree = true;
+              item.update({
+                alarmCount: allResource[resourceId].count,
+                maxLevel: allResource[resourceId].maxLevel,
+              });
+            }
+          });
+
+          this.graph?.getEdges()?.forEach((item) => {
+            const { resourceId } = item.getModel();
+            const condition = Object.keys(allResource).includes(
+              resourceId?.toString()
+            );
+
+            if (condition) {
+              updateTree = true;
+              item.update({
+                alarmCount: allResource[resourceId].count,
+                maxLevel: allResource[resourceId].maxLevel,
+              });
+            }
+          });
+
+          if (updateTree) {
+            // 更新子图告警数量
+            this.getLeftTree().getCategoryTree();
+          }
+        }
+
+        if (val.topology_indicator) {
+          const allPerformance = val.topology_indicator?.reduce((acc, cur, i) => {
+            acc[cur.resourceId] = cur;
+            return acc;
+          }, {});
+
+          this.graph?.getNodes()?.forEach((item) => {
+            const { resourceId, config } = item.getModel();
+            const condition = Object.keys(allPerformance).includes(
+              resourceId?.toString()
+            );
+            if (condition) {
+              const { performance } = config;
+              if (performance) {
+                const { type, option } = performance;
+                const name = performance.name;
+                const val = allPerformance[resourceId][performance.name];
+                if (performance.name && val) {
+                  if (type === "range") {
+                    item.update({ performanceValue: val });
+                  }
+                  if (type === "options" && Number(option.val) === Number(val)) {
+                    item.update({ performanceValue: val });
+                  }
+                }
+              }
+            }
+          });
+
+          this.graph?.getEdges()?.forEach((item) => {
+            const { style, resourceId, config } = item.getModel();
+
+            const condition = Object.keys(allPerformance).includes(
+              resourceId?.toString()
+            );
+            if (condition) {
+              const { performance } = config;
               const { type, option } = performance;
-              const name = performance.name;
-              const val = allPerformance[resourceId][performance.name];
-              if (performance.name && val) {
-                if (type === "range") {
-                  item.update({ performanceValue: val });
-                }
-                if (type === "options" && Number(option.val) === Number(val)) {
-                  item.update({ performanceValue: val });
-                }
-              }
-            }
-          }
-        });
+              let val = Number(allPerformance[resourceId][performance.name]);
 
-        this.graph?.getEdges()?.forEach((item) => {
-          const { style, resourceId, config } = item.getModel();
-
-          const condition = Object.keys(allPerformance).includes(
-            resourceId?.toString()
-          );
-          if (condition) {
-            const { performance } = config;
-            const { type, option } = performance;
-            let val = Number(allPerformance[resourceId][performance.name]);
-
-            let color = "";
-            if (!type || type === "range") {
-              const defaultColors = ["#66bc57", "#f1cc3d", "#ec343e"];
-              let colorList = [
-                defaultColors[0],
-                defaultColors[1],
-                defaultColors[2],
-              ];
-              if (config.performance.reverse) {
-                colorList = [
-                  defaultColors[2],
-                  defaultColors[1],
+              let color = "";
+              if (!type || type === "range") {
+                const defaultColors = ["#66bc57", "#f1cc3d", "#ec343e"];
+                let colorList = [
                   defaultColors[0],
+                  defaultColors[1],
+                  defaultColors[2],
                 ];
-              }
+                if (config.performance.reverse) {
+                  colorList = [
+                    defaultColors[2],
+                    defaultColors[1],
+                    defaultColors[0],
+                  ];
+                }
 
-              color = colorList[0];
-              if (config.performance.range) {
-                const [min, max] = config.performance.range;
-                if (val > min && val < max) {
-                  color = colorList[1];
-                } else if (val >= max) {
-                  color = colorList[2];
+                color = colorList[0];
+                if (config.performance.range) {
+                  const [min, max] = config.performance.range;
+                  if (val > min && val < max) {
+                    color = colorList[1];
+                  } else if (val >= max) {
+                    color = colorList[2];
+                  }
                 }
               }
-            }
-            if (type === "options" && Number(option?.value) === val) {
-              color = option?.color || "#66bc57";
-            }
+              if (type === "options" && Number(option?.value) === val) {
+                color = option?.color || "#66bc57";
+              }
 
-            item.update({
-              style: {
-                ...style,
-                stroke: color,
-              },
-            });
-          }
-        });
+              item.update({
+                style: {
+                  ...style,
+                  stroke: color,
+                },
+              });
+            }
+          });
+        }
+      } catch (error) {
+        console.trace('error', error)
       }
     },
 
