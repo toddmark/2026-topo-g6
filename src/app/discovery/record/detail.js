@@ -97,6 +97,7 @@ export default {
       collapseValue: getDefaultNames(),
       monacoEditorConfig: getMonacoEditorConfig(),
       discParamsDlCfg: getDiscParamsDlCfg(),
+      recordId: null, // 入库记录id
       selectedTab: "importProgress",
     };
   },
@@ -265,7 +266,13 @@ export default {
     getImportProgress() {
       recordService.importProgress()
         .then(res => {
+
           const data = getObject(res.data);
+
+          // 判断目前的入库记录id和当前的id是否一致，一致则说明是本次操作，才进行进度展示
+          if (this.recordId !== data.recordId) {
+            return;
+          }
 
           if (data.status === "processing") {
             this.importProgressData.showProgress = true;
@@ -297,6 +304,8 @@ export default {
       this.importProgressData.loading = true;
       recordService.imports(row.id).then(res => {
         if(res.status == 200){
+          const resData = getObject(res.data);
+          this.recordId = resData.id;
           this.$success(`操作成功`);
           this.getImportProgress();
         }else{
@@ -368,6 +377,8 @@ export default {
       recordService.imports(arr).then(res => {
         if(res.status == 200){
           this.$success(`操作成功`);
+          const resData = getObject(res.data);
+          this.recordId = resData.id;
           this.getImportProgress();
         }else{
           this.importProgressData.loading = false;
