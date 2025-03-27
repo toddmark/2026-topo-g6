@@ -1756,7 +1756,17 @@ export default {
       this.addResource = null;
       this.$refs.topoTool.addResource = null;
       const confirm = this.$refs.addPhyNode.confirm;
-      confirm([data]);
+      if (this.isEdit) {
+        confirm([data]);
+      } else {
+        confirm([data], {
+          cb: () => {
+            this.save(() => {
+              //nothing just for hide message
+            });
+          }
+        });
+      }
     },
 
     closeAddResource() {
