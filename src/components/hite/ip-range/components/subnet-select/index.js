@@ -31,12 +31,19 @@ export default {
     },
     finalOptions() {
       const keywords = trimUpperCase(this.keywords);
+      let filteredOptions =
+        keywords.length > 0
+          ? this.subnetOptions.filter((item) =>
+              trimUpperCase(item.networkAddress).includes(keywords)
+            )
+          : this.subnetOptions;
 
-      return keywords.length > 0
-        ? this.subnetOptions.filter((item) =>
-            trimUpperCase(item.networkAddress).includes(keywords)
-          )
-        : this.subnetOptions;
+      // 空态数据
+      if (filteredOptions.length === 0) {
+        filteredOptions = [{ label: "无数据", value: "empty", disabled: true }];
+      }
+
+      return filteredOptions;
     },
   },
   created() {

@@ -16,6 +16,7 @@
         :key="item.id"
         :label="item.label"
         :value="item.networkAddress"
+        :disabled="item.disabled"
       >
       </el-option>
     </hite-select>
