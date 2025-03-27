@@ -242,7 +242,7 @@ export default {
       const ifSomeCantBeDeleted = selection.some((row) => !canBeDeleted(row));
 
       if (ifSomeCantBeDeleted) {
-        return this.$warn("请选择已确认的设备再进行删除");
+        return this.$warn("请选择状态是已确认的设备，再进行删除");
       }
 
       this.execDeleteQuene({ selection, title: "删除" });
