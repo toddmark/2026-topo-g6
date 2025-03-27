@@ -1,23 +1,14 @@
 <template>
   <div>
     <!-- -->
-    <discover-form
-      ref="discoverForm"
-      :plan="plan"
-      :hideMap="hideMap"
-      :disableMap="disableMap"
-      @method-change="onMethodChange"
-    >
+    <discover-form ref="discoverForm" :plan="plan" :hideMap="hideMap" :disableMap="disableMap"
+      @method-change="onMethodChange">
       <div slot="formItem">
         <hite-form-item label="发现模式" key="label">
-          <hite-radio-group
-            value="advance"
-            :options="[
-              { label: '快速发现', value: 'quick' },
-              { label: '高级发现', value: 'advance' },
-            ]"
-            @change="changeMode"
-          />
+          <hite-radio-group value="advance" :options="[
+            { label: '快速发现', value: 'quick' },
+            { label: '高级发现', value: 'advance' },
+          ]" @change="changeMode" />
         </hite-form-item>
       </div>
     </discover-form>
@@ -42,7 +33,7 @@ export default {
     };
   },
 
-  mounted() {},
+  mounted() { },
 
   methods: {
     onMethodChange(val) {

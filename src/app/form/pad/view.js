@@ -116,9 +116,9 @@ export default {
         });
       }
     },
-    $afterSave(id) {
+    $afterSave(id, options) {
       if (this.$refs.viewpad != null && this.$refs.viewpad.$afterSave != null && this.localHidden != true) {
-        this.$refs.viewpad.$afterSave(id);
+        this.$refs.viewpad.$afterSave(id, options);
       }
     },
     getMode(action) {

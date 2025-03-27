@@ -1146,7 +1146,8 @@ export default {
         }
       })
     },
-    $afterSave(id) {
+    $afterSave(id, options) {
+      console.trace("🚀 credential ~ $afterSave ~ options:", options)
       const paramsData = {};
       this.checkListForm.checkList.forEach((item) => {
         paramsData[item] = this.data[item];
@@ -1154,7 +1155,13 @@ export default {
       let credentialId = this.mode.id != null? this.mode.id: id
       credentialService
         .setResourceCredential(credentialId, paramsData)
-        .then((res) => {});
+        .then((res) => {
+          if(options) {
+            if(typeof options.successFn === 'function') {
+              options.successFn();
+            }
+          }
+        });
     },
 
     handleCheckboxChange({ checked, protocol }) {

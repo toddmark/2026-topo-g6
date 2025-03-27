@@ -1,48 +1,26 @@
 <template>
-  <el-dialog
-    class="common-dialog"
-    :title="'自动发现'"
-    :visible="visible"
-    width="1000px"
-    height="80%"
-    top="10vh"
-    @close="close"
-  >
+  <el-dialog class="common-dialog" :title="'自动发现'" :visible="visible" width="1000px" height="80%" top="10vh"
+    @close="close">
     <div class="wrapper">
       <main class="content" style="padding: 12px 1px 1px 1px">
-        <quick-mode
-          v-if="mode === 'quick' && currentTopoId"
-          ref="quickMode"
-          @changeMode="changeMode"
-          :plan="discovery.plan"
-          :snmpValue="credential.parameters.communityRead"
-        />
-        <advance-mode
-          v-if="mode === 'advance'"
-          ref="advanceMode"
-          @changeMode="changeMode"
-          :plan="discovery.plan"
-          :disableMap="disableMap"
-        />
+        <quick-mode v-if="mode === 'quick' && currentTopoId" ref="quickMode" @changeMode="changeMode"
+          :plan="discovery.plan" :snmpValue="credential.parameters.communityRead" @updateForm="updateForm"
+          :mode="mode" />
+        <advance-mode v-if="mode === 'advance'" ref="advanceMode" @changeMode="changeMode" :plan="discovery.plan"
+          :disableMap="disableMap" />
       </main>
     </div>
     <div slot="footer" class="dialog-footer">
       <hite-button type="default" @click="close()">取消</hite-button>
-      <hite-button @click="start">开始发现</hite-button>
+      <hite-button @click="clickStart">开始发现</hite-button>
     </div>
 
-    <result-dialog
-      v-if="resultCfg.visible"
-      key="resultDialog"
-      :visible="resultCfg.visible"
-      :id="resultCfg.id"
-      :hideMap="{}"
-      @close="closeResultDialog"
-      :title="mode ==='quick' ? '快速发现' : '高级发现'"
-    ></result-dialog>
+    <result-dialog v-if="resultCfg.visible" key="resultDialog" :visible="resultCfg.visible" :id="resultCfg.id"
+      :hideMap="{}" @close="closeResultDialog" :title="mode === 'quick' ? '快速发现' : '高级发现'"></result-dialog>
   </el-dialog>
 </template>
 <script>
+
 import discoveryService from "@/api/discovery/discover.js";
 import credentialService from "@/api/monitor/credentialService";
 import quickMode from "./quickMode.vue";
@@ -59,6 +37,7 @@ export default {
   },
   props: {
     currentTopoId: null,
+    // defaultTopoId: null,
     graph: Object,
   },
 
@@ -66,8 +45,13 @@ export default {
     visible(newVal) {
       if (newVal) {
         this.findSnmpPublic();
-        this.discovery.plan.topologyList = [parseInt(this.currentTopoId)];
+        this.discovery.plan.topologyList = [
+          parseInt(this.currentTopoId),
+          // parseInt(this.defaultTopoId)
+        ];
       } else {
+        this.credential = { parameters: {} };
+        this.snmpChanged = false;
         this.discovery.plan = {
           label: "拓扑发现",
           ipRanges: [],
@@ -113,23 +97,83 @@ export default {
         id: null,
       },
       credential: { parameters: {} },
+      snmpChanged: false,
     };
   },
   computed: {},
-  created() {},
+  created() { },
   methods: {
-    async start() {
+    async clickStart() {
       let result = true;
       if (this.mode === "quick") {
         result = await this.$refs.quickMode.$refs.discoverForm
           .validate()
-          .catch(() => {});
+          .catch(() => { });
       } else {
         result = await this.$refs.advanceMode.$refs.discoverForm.validate();
       }
 
       if (!result) return;
 
+      // snmp 修改了，去查找自定义snmp里是否有这条记录
+      if (this.snmpChanged) {
+        const config = {
+          pageNum: 1,
+          pageSize: 15,
+          filters: [{
+            column: "flag", comparison: "EQ", params: "1", condition: "AND",
+            enumMultiple: false, meta: false, type: "enum",
+          },
+          {
+            column: "protocol", comparison: "IN", condition: "AND",
+            enumMultiple: false, meta: false, params: ["snmp"], type: "enum"
+          }],
+          order: "",
+          sort: { column: "updatedTime", order: "desc" },
+        };
+        credentialService.page(config).then((res) => {
+          if (res.status === 200) {
+            const allSnmpValue = res.data.rows.filter((item) => {
+              return item?.parameters?.communityRead === this.snmpChanged;
+            });
+
+            // 说明匹配到了系统值，那么需要更新操作
+            if (allSnmpValue.length > 0) {
+              // update
+              this.credential = allSnmpValue[0];
+              this.discovery.plan.credentialList = [this.credential.id];
+              this.setCredentialDetail();
+              this.start();
+            } else {
+              // add
+              const addParams = {
+                "conditions": this.discovery.plan.ipRanges,
+                "description": "",
+                "flag": "1",
+                "name": this.snmpChanged,
+                "parameters": {
+                  "snmpVersion": "2c",
+                  "port": 161,
+                  "communityRead": this.snmpChanged
+                },
+                "protocol": "snmp", "resourceClass": "Resource"
+              }
+              credentialService.create(addParams).then((res) => {
+                if (res.status === 200) {
+                  this.credential = res.data;
+                  this.discovery.plan.credentialList = [this.credential.id];
+                  this.start();
+                }
+              })
+            }
+          }
+        })
+      } else {
+        this.start();
+      }
+    },
+
+    start() {
       discoveryService
         .start(this.discovery.plan)
         .then((res) => {
@@ -144,6 +188,7 @@ export default {
           this.$errorTip("启动失败:" + err);
         });
     },
+
     close(id) {
       this.visible = false;
       this.mode = 'quick';
@@ -159,7 +204,6 @@ export default {
     openResultDialog({ id }) {
       this.resultCfg.visible = true;
       this.resultCfg.id = id;
-      this.setCredentialDetail();
     },
 
     closeResultDialog() {
@@ -179,6 +223,7 @@ export default {
         visible: false,
         id: null,
       };
+      this.$emit('refreshTopo');
     },
 
     changeMode(mode) {
@@ -218,6 +263,7 @@ export default {
 
     setCredentialDetail() {
       // console.log(this.discovery.plan, this.credential.conditions);
+      // 找到已经存在的要把 ip 加入到存在的凭据中
       this.discovery.plan.ipRanges.forEach((item) => {
         if (!this.credential.conditions.includes(item)) {
           this.credential.conditions.push(item);
@@ -229,6 +275,25 @@ export default {
           console.log("res", res);
         });
     },
+
+    updateForm(type, value) {
+      if (type === 'credential') {
+        if (this.credential.parameters.communityRead !== value) {
+          this.snmpChanged = value;
+        } else {
+          this.snmpChanged = false;
+        }
+      }
+
+      // // 仅高铁逻辑
+      // if (type === 'topologyList') {
+      //   if (!this.discovery.plan.topologyList.includes(this.defaultTopoId)) {
+      //     this.$message.error("默认拓扑图不可删除!");
+      //     this.discovery.plan.topologyList.push(this.defaultTopoId);
+      //   }
+      // }
+
+    }
   },
 };
 </script>

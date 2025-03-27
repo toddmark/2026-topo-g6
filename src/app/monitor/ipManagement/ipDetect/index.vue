@@ -96,7 +96,7 @@
       </div>
     </hite-dialog>
     <hite-dialog title="扫描结果" :visible.sync="dialogScanTableVisible" width="700px" @close="closeScanTableDialog">
-      <div class="dialog-wrapper scan-table-dialog">
+      <div class="dialog-wrapper scan-table-dialog" v-loading="dialogScanLoading">
         <hite-form :model="addScanForm" label-position="right" label-width="100px"
           ref="scanTableForm" class="dialog-form">
           <hite-row>
@@ -125,7 +125,13 @@
           </hite-static-table>
         </div>
       </div>
-      <div slot="footer" class="dialog-footer">
+      <div
+        slot="footer"
+        class="dialog-footer"
+        v-loading="dialogScanLoading"
+        element-loading-text=" "
+        element-loading-spinner=" "
+      >
         <hite-button @click="closeScanTableDialog">关闭</hite-button>
       </div>
     </hite-dialog>

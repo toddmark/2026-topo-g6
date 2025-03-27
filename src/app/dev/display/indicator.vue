@@ -96,7 +96,7 @@
                   <template v-slot:row="data">
                     <hite-select
                       v-if="data.column.name == 'toolType'"
-                      :value="data.row.type"
+                      v-model="data.row.type"
                       :options="[
                         { label: '操作工具', value: 'tool' },
                         { label: '其他', value: 'others' },

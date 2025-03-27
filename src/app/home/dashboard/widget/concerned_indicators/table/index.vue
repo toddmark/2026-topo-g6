@@ -229,7 +229,7 @@
             } else {
               label = metricsItem.label
               if(metricsItem && metricsItem.unit && !metricsItem.unitConverter) { // 如果要进行单位转换，则单位不加在表头，而是拼在数值后面
-                label += '('+ metricsItem.unit +')'              
+                label += '('+ metricsItem.unit +')'
               }
             }
             let divisor
@@ -622,8 +622,8 @@
       position: absolute;
       top: 0;
       left: 0;
-      width: 100%; 
-      height: 100%; 
+      width: 100%;
+      height: 100%;
       background: rgba(0, 0, 0, 0.5);
       z-index: 999;
       display: flex;
@@ -631,7 +631,7 @@
       align-items: center;
       user-select: none;
       .cover-modal-main {
-        background: var(--el-dialog__body-bg); 
+        background: var(--el-dialog__body-bg);
         border-radius: 8px;
         color: var(--basic-font-color);
         padding: 2px 16px;

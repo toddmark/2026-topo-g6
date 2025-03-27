@@ -67,12 +67,13 @@ export default {
     bubbling(action, info) {
       this.$emit("action", action, info);
     },
-    $afterSave(id) {
+    $afterSave(id, options) {
+      console.log("🚀view.vue ~ $afterSave ~ options:", options)
       console.log(0)
       if (this.element.parameters.mode == "component") {
         if (this.$refs.custom.$afterSave != null) {
           console.log(1)
-          this.$refs.custom.$afterSave(id);
+          this.$refs.custom.$afterSave(id, options);
         }
       }
     },
@@ -115,7 +116,7 @@ export default {
       var component = new MyComponent().$mount();
       document.getElementById(this.customId).appendChild(component.$el);
     }else{
-      
+
     }
   },
   computed: {

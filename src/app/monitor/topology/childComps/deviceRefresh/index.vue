@@ -793,6 +793,7 @@ export default {
               let len = res.data.length;
               let needClear = [...onlyProtocol];
               this.collapseValue = ["1"]
+              console.log('res.dta',this.mode.id, this.mode, res.data);
               for (let key in res.data) {
                 this.collapseValue.push(key)
                 needClear = needClear.filter((item) => {

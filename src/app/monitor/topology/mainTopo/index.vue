@@ -14,8 +14,8 @@
       </div>
     </vue-ruler-tool>
     <div v-show="!loadTopo && config.topoAlarm && mode !== 'widget'" :class="$$hiteConfig.topo.config.topoAlarm.fixed
-        ? 'topo-alarm-fixed'
-        : 'topo-alarm'
+      ? 'topo-alarm-fixed'
+      : 'topo-alarm'
       ">
       <TopoAlarm v-if="!loadTopo && config.topoAlarm && mode !== 'widget'" ref="topoAlarm" :topologyId="currentTopoId"
         :alarmConf="config.alarmConf" :topoAlarm="config.topoAlarm" />
@@ -54,8 +54,8 @@
       syncResourceClass: config.syncResourceClass,
       syncIp: config.syncIp,
     }" @updateTopoConfig="
-        (params) => updateTopoConfig(['syncResourceClass', 'syncIp'], params)
-      " />
+      (params) => updateTopoConfig(['syncResourceClass', 'syncIp'], params)
+    " />
 
     <GlobalConfigVue v-if="!loadTopo" ref="globalConfigDialog" :config="config" :graph="graph" :topoRef="this"
       @updateTopoConfig="updateTopoConfig" />
@@ -589,6 +589,7 @@ export default {
           const linksResourceIds =
             data.lines.filter((item) => item.resourceId) || [];
 
+          const self = this;
           resourceService
             .topoPeek([...nodesResourceIds, ...linksResourceIds])
             .then((res) => {
@@ -601,7 +602,11 @@ export default {
                 }
 
                 if (!currentObj.config) {
-                  currentObj.config = { linkLabelType: this.config.linkLabelType };
+                  if (item.metaClass === 'PhysicalLink') {
+                    currentObj.config = { linkLabelType: self.config.linkLabelType };
+                  } else {
+                    currentObj.config = { nodeLabelType: self.config.nodeLabelType };
+                  }
                 }
 
                 // !要复写原 currentObj.config,不要产生新的
@@ -1171,6 +1176,9 @@ export default {
       }
 
       for (let i = 0; i < imgList.length; i++) {
+        if (!imgList[i]) {
+          continue;
+        }
         // const { img, label, width, height, x, y, isLock } = item;
         const { id, img, label, x, y, width, height, isLock } = imgList[i];
         // 先清空再添加
@@ -1597,6 +1605,21 @@ export default {
                 },
               },
             });
+            const relativeEdge = item.getEdges();
+            if (nodesChange[model.resourceId].onOffStatusEnum === 'OFFLINE') {
+              // 如果设备掉线了，那么与之相连的链路均为疑似告警
+              relativeEdge.forEach((item) => {
+                item.update({
+                  deviceOff: true
+                })
+              });
+            } else {
+              relativeEdge.forEach((item) => {
+                item.update({
+                  deviceOff: false
+                })
+              });
+            }
           }
         });
       }
@@ -1736,7 +1759,17 @@ export default {
       this.addResource = null;
       this.$refs.topoTool.addResource = null;
       const confirm = this.$refs.addPhyNode.confirm;
-      confirm([data]);
+      if (this.isEdit) {
+        confirm([data]);
+      } else {
+        confirm([data], {
+          cb: () => {
+            this.save(() => {
+              //nothing just for hide message
+            });
+          }
+        });
+      }
     },
 
     closeAddResource() {

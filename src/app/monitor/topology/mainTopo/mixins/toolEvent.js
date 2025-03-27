@@ -22,6 +22,7 @@ export default {
      */
     emitToolsClick(topoToolVue, type, value) {
       const renderData = this.graph?.save() || {};
+      console.log("🚀 ~ emitToolsClick ~ renderData:", renderData)
       if (!this.graph) {
         return;
       }
@@ -371,7 +372,6 @@ export default {
 
           // 动画执行完差不多1s左右，就这样吧，累了
           setTimeout(() => {
-            this.graph.changeData();
             this.updateCurrentHull()
           }, 1000)
 
@@ -523,7 +523,7 @@ export default {
           if (topoToolVue.searchLabel == null || topoToolVue.searchLabel === '') {
             break
           }
-          if (this.lastSearchItem) {
+          if (this.lastSearchItem && !this.lastSearchItem.destroyed) {
             this.lastSearchItem.setState("selected", false);
           }
           // 先判断是否能完整匹配终端定位节点，如果匹配了，则只选中终端和它的关联设备
@@ -569,11 +569,11 @@ export default {
 
             if (!config.isVirtualNode) {
               customLabel = config.customLabel || '';
-              resourceLabel = config.resourceInfo && config.resourceInfo.label || model.label;
-              ip = config.resourceInfo && config.resourceInfo.ip || model.ip;
-              mac = config.resourceInfo && config.resourceInfo.mac || model.mac;
+              resourceLabel = config.resourceInfo && config.resourceInfo.label || model.label || "";
+              ip = config.resourceInfo && config.resourceInfo.ip || model.ip || "";
+              mac = config.resourceInfo && config.resourceInfo.mac || model.mac || "";
             } else {
-              customLabel = config.customLabel;
+              customLabel = config.customLabel || "";
               // resourceLabel = model.label;
               // ip = model.ip;
               // mac = model.mac;
@@ -610,7 +610,7 @@ export default {
             //       break;
             //   }
             // }
-
+            console.log('labels',labels);
             if (labels.some(item => item.includes(topoToolVue.searchLabel))) {
               result = true;
             }

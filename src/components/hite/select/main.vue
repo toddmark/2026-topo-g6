@@ -146,6 +146,7 @@ export default {
     onChange(val) {
       this.dispatch('ElFormItem', 'el.form.change', [val]);
       this.$emit("change", val);
+      this.$emit("handle-change", val);
     },
     clear() {
       if (this.isNullOnEmpty) {

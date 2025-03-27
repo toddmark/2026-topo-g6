@@ -234,7 +234,7 @@ export default {
     }
     .fru-row {
       min-height: 74px;
-      max-height: 204px;
+      // max-height: 204px;
       overflow-y: overlay;
       scrollbar-gutter: stable;
       overflow-x: hidden;

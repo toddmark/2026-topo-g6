@@ -58,19 +58,21 @@ export default {
     closeIpTableDialog() {
       if(this.type === 'resource') {
         if(this.$refs.resourceEdit.unsave) {
-          this.$hiteConfirm('有数据未保存，确定要关闭吗?', '提示', {
-            confirmButtonText: '确定',
-            cancelButtonText: '取消',
-            type: 'warning'
-          }).then(() => {
-            this.ipTableVisible = false
-            this.mode = 'readonly'
-          }).catch(() => {
-            this.$message({
-              type: 'info',
-              message: '已取消操作'
-            })
-          })
+          this.ipTableVisible = false
+          this.mode = 'readonly'
+          // this.$hiteConfirm('有数据未保存，确定要关闭吗?', '提示', {
+          //   confirmButtonText: '确定',
+          //   cancelButtonText: '取消',
+          //   type: 'warning'
+          // }).then(() => {
+          //   this.ipTableVisible = false
+          //   this.mode = 'readonly'
+          // }).catch(() => {
+          //   this.$message({
+          //     type: 'info',
+          //     message: '已取消操作'
+          //   })
+          // })
         } else {
           this.ipTableVisible = false
           this.mode = 'readonly'
