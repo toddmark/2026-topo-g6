@@ -1710,7 +1710,10 @@ export default {
       let edge = {
         ...item,
         id: `temp_${item.id}`,
-        config: { resourceInfo: item, isVirtualEdge: false },
+        config: {
+          resourceInfo: item, isVirtualEdge: false,
+          linkLabelType: this.config.linkLabelType
+        },
         source: "",
         target: "",
         label: "",
