@@ -6,6 +6,27 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "43549955",
+      "name": "还原拓扑图",
+      "font_class": "huanyuanweizhi",
+      "unicode": "e6f7",
+      "unicode_decimal": 59127
+    },
+    {
+      "icon_id": "43549954",
+      "name": "备份拓扑图",
+      "font_class": "beifenweizhi",
+      "unicode": "e6f8",
+      "unicode_decimal": 59128
+    },
+    {
+      "icon_id": "43269076",
+      "name": "MQTT转发",
+      "font_class": "a-MQTTzhuanfa1",
+      "unicode": "e6f6",
+      "unicode_decimal": 59126
+    },
+    {
       "icon_id": "43160215",
       "name": "资源统计",
       "font_class": "ziyuantongji",
