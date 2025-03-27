@@ -817,6 +817,10 @@ export default {
                   message: "保存成功",
                   type: 'success'
                 });
+
+                setTimeout(() => {
+                  this.getAlarm();
+                }, 2000)
               } else {
                 this.$errorTip(res.message)
               }
