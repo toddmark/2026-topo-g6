@@ -89,9 +89,20 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="指标名称" prop="indicator">
-                      <hite-reference :items="form.indicator" paramKey="id" paramLabel="label" @closeItem="closeIndicator" placeholder="请选择">
+                      <hite-reference
+                        :items="form.indicator"
+                        paramKey="id"
+                        paramLabel="label"
+                        @clickItem="clickIndicator"
+                        @closeItem="closeIndicator"
+                        placeholder="请选择"
+                      >
                         <div class="append-icon" @click="openIndicatorDialog">
-                          <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
+                          <i
+                            class="iconfont"
+                            style="font-size: 16px; color: #39adff"
+                            >&#xe693;</i
+                          >
                         </div>
                       </hite-reference>
                     </hite-form-item>
