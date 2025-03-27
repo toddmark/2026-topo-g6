@@ -80,7 +80,7 @@
         v-for="[path, item] in visitedViewsGroup"
       >
         <el-dropdown
-          v-if="item.length > 1"
+          v-if="item && item.length > 1"
           @command="handleCommand"
           :show-timeout="0"
         >
