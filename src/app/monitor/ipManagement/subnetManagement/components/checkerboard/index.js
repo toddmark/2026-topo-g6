@@ -193,7 +193,7 @@ export default {
         [this.OFFLINE_STATUS, this.NEVER_ONLINE_STATUS].includes(ipStatus)
       ) {
         // 从未在线过也是离线
-        className.push("tooltip-form-value-red");
+        className.push("tooltip-form-value-offline");
       } else if (ipStatus === this.UNKNOWN_STATUS) {
         className.push("tooltip-form-value-unknown");
       }
