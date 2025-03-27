@@ -131,14 +131,6 @@ export default {
         metricsService.getMetrics(this.form.id).then(res => {
           if(res.status == 200) {
             this.form = res.data
-            if(this.form.resourceClass != this.queryResourceClass) {
-              this.form.flag = '1'
-              if(this.form.items && this.form.items.length > 0) {
-                this.form.items.forEach(item => {
-                  item.flag = '1'
-                })
-              }
-            }
             programService.getProgramByResourceClassAndName(this.queryResourceClass, this.form.name).then(res => {
               if (res.status === 200) {
                 this.programData = res.data

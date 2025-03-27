@@ -39,7 +39,7 @@
                   <hite-col :span="12">
                     <hite-form-item label="来源" prop="resourceClass">
                       <resource-meta
-                        v-model="queryResourceClass"
+                        v-model="form.resourceClass"
                         disabled
                       ></resource-meta>
                     </hite-form-item>
@@ -100,7 +100,7 @@
                     <hite-static-table ref="table" v-model="programData" :config="programTableConfig">
                     </hite-static-table>
                   </div>
-                </hite-form-item> 
+                </hite-form-item>
               </main>
             </hite-collapse-item>
           </hite-collapse>
@@ -136,6 +136,6 @@
     display: flex;
     flex-direction: column;
   }
-  
+
 }
 </style>

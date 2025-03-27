@@ -39,7 +39,7 @@
                   <hite-col :span="12">
                     <hite-form-item label="来源" prop="resourceClass">
                       <resource-meta
-                        v-model="queryResourceClass"
+                        v-model="form.resourceClass"
                         :root="root"
                         disabled
                       ></resource-meta>
@@ -108,7 +108,7 @@
                     <hite-static-table ref="table" v-model="programData" :config="programTableConfig">
                     </hite-static-table>
                   </div>
-                </hite-form-item> 
+                </hite-form-item>
               </main>
             </hite-collapse-item>
           </hite-collapse>
@@ -136,8 +136,8 @@
   .enum-col {
     display: flex;
     .col-required {
-      color: #F56C6C; 
-      margin-right: 4px; 
+      color: #F56C6C;
+      margin-right: 4px;
       font-style: normal;
       line-height: 32px;
     }
