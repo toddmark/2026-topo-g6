@@ -259,7 +259,6 @@
 
   .import-btn, .export-btn {
     float: left;
-    margin-left: 4px;
   }
 }
 ::v-deep {

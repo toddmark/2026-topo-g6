@@ -74,7 +74,7 @@ export default {
             "div",
             {
               style:
-                "color: var(--basic-font-color); font-size: 14px; font-weight: 400; margin-left: 10px;",
+                "color: var(--basic-font-color); font-size: 14px; font-weight: 400; margin-left: 10px;max-height: 300px;overflow: auto;flex: 1;",
             },
             msgs.map((msg) => {
               return h("div", {}, msg);
