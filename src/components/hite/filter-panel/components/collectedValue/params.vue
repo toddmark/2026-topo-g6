@@ -9,7 +9,6 @@
     <template v-else-if="calcColumn.type === 'BOOLEAN'">
       <hite-select v-model="current" :options="[{ value: true, label: '是' }, { value: false, label: '否' }]" :disabled="readonly" :first="!readonly">
       </hite-select>
-      </hite-enum>
     </template>
     <template v-else-if="calcColumn.type === 'DATE'">
       <el-date-picker v-if="comparison == 'BT'" v-model="current" range-separator="至" :disabled="readonly"
