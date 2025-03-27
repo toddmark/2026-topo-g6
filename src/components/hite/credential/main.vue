@@ -1204,6 +1204,9 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.content {
+  margin-top: 20px;
+}
 .show-button {
   position: absolute;
   right: 2px;
