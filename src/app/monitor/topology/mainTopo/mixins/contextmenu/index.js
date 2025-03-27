@@ -14,7 +14,7 @@ export default {
       if (event.item) {
         const type = event.item.getType();
         const model = event.item.getModel();
-        if(model.type === 'topo-node-terminal') {
+        if (model.type === 'topo-node-terminal' || ["float-node"].includes(model.config.nodeType)) {
           return false;
         }
 
