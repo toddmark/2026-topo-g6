@@ -326,6 +326,11 @@ export default {
       return false;
     },
     toDetail(item) {
+      // 如果已删除，则不跳转
+      if (!this.validate(item)) {
+        return false;
+      }
+
       // NMS2-4157
       resourceService.topoPeek([{ resourceId: item.id }]).then(res => {
         if (res?.data.length > 0) {
@@ -500,6 +505,7 @@ export default {
       this.select.visible = false;
     },
     validate(item) {
+      // 判断是否没有删除 或 删除了但是有删除提示
       return item.__deleted != true || (item.__deleted && item.deletedTip);
     },
     initObjectValue(object, elements) {
