@@ -67,12 +67,12 @@ export default {
             </span>
             <span class="node-btns">
               <i
-                style="width: 28px;height: 32px;padding: 4px 2px;"
+                style="width: 28px;height: 32px;padding: 4px 2px;color: #39ADFF;"
                 class="iconfont"
                 title="刷新"
                 on-click={(e) => this.openMetaDiscovery(e, data)}
               >
-                &#xe67b;
+                &#xe680;
               </i>
             </span>
           </span>
