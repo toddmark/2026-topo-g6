@@ -122,6 +122,7 @@ export default {
         sort: { column: 'updatedTime',order: 'desc'}
       },
       scanPage: [],
+      dialogScanLoading: false,
       mode: 'add'
     }
   },
@@ -327,7 +328,9 @@ export default {
     },
     closeAddScanDialog() {
       this.addScanForm = getInitAddScanData()
+      this.scanPage = [];
       this.dialogAddScanVisible = false
+      this.dialogScanLoading = false;
     },
     openReviewResultListDialog(row) {
       this.addScanForm = row
@@ -337,7 +340,11 @@ export default {
       this.progressTopic = 'ip_detect_task_change_' + taskId
       this.resultListTopic = 'ip_detect_result_change_' + taskId
       this.dialogScanTableVisible = true
+      this.dialogScanLoading = true;
       this.getScanTableList(taskId)
+        .finally(() => {
+          this.dialogScanLoading = false;
+        })
     },
     closeScanTableDialog() {
       this.dialogScanTableVisible = false
@@ -414,7 +421,7 @@ export default {
         pageNum: 1,
         pageSize: 100000,
       }
-      ipDetectService.getDetectResultList(taskId, config).then(res => {
+      return ipDetectService.getDetectResultList(taskId, config).then(res => {
         if(res.status == 200) {
           this.scanPage = res.data.rows
           this.scanTableConfig.total = res.data.total
