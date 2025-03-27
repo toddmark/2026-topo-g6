@@ -1855,6 +1855,7 @@ export default {
           return node.getModel().resourceId === resourceId;
         });
         if (!currentNode) {
+          console.trace('!!!');
           this.$message.error("没有找到");
           return;
         }
