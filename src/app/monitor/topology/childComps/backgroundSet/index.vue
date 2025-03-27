@@ -37,6 +37,12 @@
         @refresh="getTopologyBg" />
       <BgImgListVue v-if="bgType === '2'" :category="uploadCategory" v-model="backgroundSet.floatImg.img"
         :imgList="floatImgList" @change="changeImg" @refresh="getTopologyBg('topology.floatBg')" />
+      <div class="selected-list" v-if="bgType === '2' && selectedFloatImgList.length > 0">
+        <p>已选背景</p>
+        <el-upload class="background-set-upload-list" action="https://jsonplaceholder.typicode.com/posts/" :on-remove="handleRemove"
+          :file-list="selectedFloatImgList">
+        </el-upload>
+      </div>
     </div>
     <!-- <el-tabs
       v-model="currentTab"
@@ -138,6 +144,7 @@ export default {
       bgType: "0",
       bgStyle: "0",
       imgCategory,
+      selectedFloatImgList: [],
     };
   },
   watch: {
@@ -147,6 +154,8 @@ export default {
     dialogVisible(newValue) {
       if (newValue) {
         this.getTopologyBg();
+      } else {
+        this.selectedFloatImgList = [];
       }
     },
     backgroundSet: {
@@ -160,7 +169,6 @@ export default {
     },
     bgStyle(newVal) {
       let bgStyle = "";
-
       switch (newVal) {
         case "0":
           // 填充
@@ -266,13 +274,14 @@ export default {
           this.backgroundSet.bgImg = code;
           break;
         case this.imgCategory.float:
-          this.floatImgObj = {
+          this.selectedFloatImgList.push({
             id: code.substr(0, 4) + `_${uniqueId('whatever')}_${floatBg}`,
             img: code,
             label: fileName,
+            name: fileName,
             x: 0,
             y: 0,
-          };
+          })
           break;
       }
     },
@@ -284,13 +293,18 @@ export default {
     confirm() {
       this.dialogVisible = false;
       if (this.backgroundSet.floatImg instanceof Array) {
-        this.backgroundSet.floatImg.push(this.floatImgObj);
+        this.backgroundSet.floatImg.push(...this.selectedFloatImgList);
       } else {
-        this.backgroundSet.floatImg = [this.floatImgObj];
+        this.backgroundSet.floatImg = this.selectedFloatImgList;
       }
+      this.selectedFloatImgList = [];
       this.$emit("renderBackgroundImg", this.backgroundSet);
       this.$emit("renderFloatImg", this.backgroundSet.floatImg);
     },
+
+    handleRemove(file, fileList) {
+      this.selectedFloatImgList = fileList;
+    }
   },
 };
 </script>
@@ -342,10 +356,18 @@ export default {
   top: 2px;
   color: #8c8c8c;
 }
+.selected-list {
+  margin-top: 20px;
+}
 </style>
 <style lang="scss">
 .bg-set-popper {
   .el-color-dropdown__link-btn {
+    display: none;
+  }
+}
+.background-set-upload-list {
+  .el-upload.el-upload--text {
     display: none;
   }
 }

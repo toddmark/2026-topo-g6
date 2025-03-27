@@ -2,7 +2,7 @@
 const getCanvasMenu = (mainTopo) => {
 
   let result = [];
-  if (!mainTopo.isEdit) {
+  if (!mainTopo.isEdit && mainTopo.getLeftTree().currentNode.name !== 'subnet') {
     result.push({
       label: "拓扑发现",
       name: "topo-discover",
