@@ -4,13 +4,13 @@ export const getList = () => {
       className: "online",
       title: "在线：",
       description:
-        "自网管服务器（采集器）向目标IP地址发起ICMP（Ping）检测，目标IP地址响应正常",
+        "Ping成功、网络ARP包含本IP、TCP端口握手成功，任一满足即为IP在线",
     },
     {
       className: "offline",
       title: "离线：",
       description:
-        "自网管服务器（采集器）向目标IP地址发起ICMP（Ping）检测，目标IP地址响应超时",
+        "Ping失败、网络ARP不包含本IP、TCP端口握手失败，以上全部满足即为IP离线",
     },
     {
       className: "unknown",
