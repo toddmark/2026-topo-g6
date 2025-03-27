@@ -315,6 +315,9 @@ export default {
               this.addScanForm = res.data
               this.dialogAddScanVisible = false
               this.openScanTableDialog(this.addScanForm.id)
+              // 为了防止在socket建立之前扫描结束，所以需要先查询一下当前状态
+              this.refreshProgress();
+              this.refreshResultList();
             } else {
               this.$errorTip(res.message)
             }
