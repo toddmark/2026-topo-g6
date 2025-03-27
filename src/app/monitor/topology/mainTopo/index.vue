@@ -1706,9 +1706,38 @@ export default {
     },
 
     createLink(item) {
-      this.save(() => {
-        this.getTopologyData(this.currentTopoId);
-      });
+      // http://192.168.7.24:8585/browse/NMS2-6820
+      let edge = {
+        ...item,
+        id: `temp_${item.id}`,
+        config: { resourceInfo: item, isVirtualEdge: false },
+        source: "",
+        target: "",
+        label: "",
+        resourceClass: item.metaClass,
+        resourceId: item.id,
+        style: {},
+        labelCfg: {
+          style: {
+            fill: this.config.labelColor,
+          },
+        },
+        fromResourceId: item.fromId,
+        toResourceId: item.toId,
+      };
+      const allNodes = this.graph.getNodes();
+      const source = allNodes.filter(
+        (node) => node.getModel().resourceId === item.fromId
+      )[0];
+      const target = allNodes.filter(
+        (node) => node.getModel().resourceId === item.toId
+      )[0];
+      edge.source = source.getModel().id;
+      edge.target = target.getModel().id;
+      this.graph.addItem("edge", edge);
+      // this.save(() => {
+      //   this.getTopologyData(this.currentTopoId);
+      // });
     },
 
     initAddLineConfig(lineResourceId) {

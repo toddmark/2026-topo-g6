@@ -30,8 +30,7 @@
               :value="data.row.status"
             ></hite-enum>
             <div v-if="data.column.name === 'executeTimes'">
-              <p>成功{{ data.row.succeedTime }}</p>
-              <p>失败{{ data.row.failedTime }}</p>
+              <p>成功{{ data.row.succeedTime }} &emsp; 失败{{ data.row.failedTime }}</p>
             </div>
             <hite-enum
               v-if="data.column.name == 'executeStatus'"
@@ -177,7 +176,7 @@ export default {
             name: "executeTimes",
             type: "template",
             label: "执行次数",
-            width: 120,
+            width: 140,
             widthFixed: true,
             sortable: false,
             search: false,

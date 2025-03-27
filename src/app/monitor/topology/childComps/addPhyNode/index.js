@@ -342,10 +342,19 @@ export default {
       });
     },
 
-    createHostToSoftwareLink() {
+    createHostToSoftwareLink(options) {
       // *该方法创建的均为示意链路，表示主机与软件之间的关联关系
       // *无需考虑重复划线。因为基于新建图元的处理
       const allNodes = this.graph.getNodes();
+
+      if (options) {
+        if (options.event === 'initG6') {
+          if (this.addNewSoftware.length === 0) {
+            // 拓扑图初始化线路补充逻辑
+            console.log('aadll',allNodes.map(item => item.getModel().config.hostId));
+          }
+        }
+      }
 
       if (this.addNewSoftware.length > 0) {
         // 根据 hostId 查找 host（resourceId）并画线
