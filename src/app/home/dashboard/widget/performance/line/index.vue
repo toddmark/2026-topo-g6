@@ -843,7 +843,7 @@ export default {
               }
             })
           }
-          
+
           if(min == 0 && max == 0) {
             max = 1
           }
@@ -889,7 +889,7 @@ export default {
           })
           leftYAxisIndexs.forEach(i => {
             const lineData = this.form[i].data.map(im => ({
-              value: [im.time, im.value, im.unit, this.form[i].indicatorName, this.form[i].indicatorItemName],
+              value: [im.time, im.value, this.form[i].unit, this.form[i].indicatorName, this.form[i].indicatorItemName],
             }))
             let linearY = -1
             if(lineData.find(ld => ld.value[1] > 0)) {

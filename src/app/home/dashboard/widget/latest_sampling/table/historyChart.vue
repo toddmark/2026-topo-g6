@@ -409,7 +409,7 @@ export default {
             }
           })
           const lineData = this.chartData.data.map(im => ({
-            value: [im.time, im.value, im.unit],
+            value: [im.time, im.value, this.chartData.unit],
             label: {
               show: false,
             },
