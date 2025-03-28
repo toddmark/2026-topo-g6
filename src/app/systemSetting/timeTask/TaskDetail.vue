@@ -284,6 +284,7 @@
                       <hite-form-item label="sql" key="sql" prop="param.sql">
                         <hite-input
                           type="textarea"
+                          :autosize="{ minRows: 2, maxRows: 8 }"
                           v-model="dialogForm.param.sql"
                         ></hite-input>
                       </hite-form-item>
