@@ -412,13 +412,18 @@ export default {
         ) {
           params.params = params.params.map((portItem) => {
             if (this.controlTab === "portBindMac") {
-              portItem.vlan = this.ports.filter(
+              const target = this.ports.find(
                 (item) => portItem.portName === item.name
-              )[0].vlan;
+              )
+
+              if (target) {
+                portItem.vlan = target.vlan;
+              }
+
               const regMac = /^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$/;
-              // if (!regMac.test(portItem.bindMac)) {
-              //   validateMac = false;
-              // }
+              if (!regMac.test(portItem.bindMac)) {
+                validateMac = false;
+              }
             }
             portItem.portName = this.formatPortName(portItem.portName);
             return portItem;
@@ -426,10 +431,10 @@ export default {
         }
       }
 
-      // if (!validateMac) {
-      //   this.$errorTip("MAC 地址不合法！");
-      //   return;
-      // }
+      if (!validateMac) {
+        this.$errorTip("MAC 地址不合法！");
+        return;
+      }
 
       this.btnLoading = true;
       resourceService.securityConfig(params).then((res) => {

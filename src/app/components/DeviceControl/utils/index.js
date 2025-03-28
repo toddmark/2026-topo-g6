@@ -100,9 +100,9 @@ export const isShowQos = ({ model }) => {
   }
 
   const { resourceClass } = model;
-  const excludeClass = ["hiscom", "fiberroad"];
+  const includeClass = ["hirschmann"];
 
-  return !excludeClass.includes(resourceClass);
+  return includeClass.includes(resourceClass);
 };
 
 export const isShowAcl = ({ model }) => {
@@ -111,7 +111,7 @@ export const isShowAcl = ({ model }) => {
   }
 
   const { resourceClass } = model;
-  const excludeClass = ["hiscom", "fiberroad"];
+  const includeClass = ["hirschmann"];
 
-  return !excludeClass.includes(resourceClass);
+  return includeClass.includes(resourceClass);
 };
