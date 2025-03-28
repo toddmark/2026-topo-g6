@@ -321,7 +321,10 @@ export default {
               // 如果是未开始状态，那么提示后关闭
               if (res.data.state === "WAITING") {
                 this.closeAddScanDialog();
-                return this.$showResults({ title: "提示", msgs: ["已有扫描正在运行，当前扫描未开始，请等待"] });
+                return this.$showResults({
+                  title: "提示",
+                  msgs: ["已有扫描正在运行，当前扫描处于排队中，请等待"],
+                });
               }
               this.addScanForm = res.data
 
