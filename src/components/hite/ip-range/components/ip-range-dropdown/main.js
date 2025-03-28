@@ -84,13 +84,18 @@ export default {
         const { _mode, _begin, _end } = this;
         if (_mode === "subnet" && _begin && _end) {
           return _begin + "/" + _end;
+        } else {
+          return "";
         }
       },
       set(val) {
         const networkAddress = val;
         const [begin, end] = networkAddress.split("/");
         this._begin = begin;
-        this._end = end;
+
+        if (end) {
+          this._end = end;
+        }
       },
     },
   },
