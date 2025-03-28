@@ -255,6 +255,9 @@ export default {
               icon: "edit",
               permission: "sso:timeTask:edit",
               act: this.goEdit,
+              validate: (row, index) => {
+                return row.status.toString() === '0';
+              },
             },
             {
               name: "del",

@@ -437,6 +437,12 @@ export default {
             timeTaskService.addTaskPlan(this.form).then((res) => {
               if (res.status === 200) {
                 this.$success(res.message);
+                this.$toPage({
+                  name: 'timeTaskEdit',
+                  params: {
+                    id: res.data.id
+                  }
+                }, true)
               } else {
                 this.$errorTip(res.message);
               }
