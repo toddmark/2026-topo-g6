@@ -6,7 +6,7 @@
       ref="subnetSelect"
       :popper-append-to-body="false"
       @blur="handleBlur"
-      @change="handleChange"
+      @handle-change="handleChange"
     >
       <div class="keywords-container">
         <hite-input v-model="keywords" clearable placeholder="搜索子网" />
