@@ -330,9 +330,9 @@ export default {
 
               this.dialogAddScanVisible = false
               this.openScanTableDialog(this.addScanForm.id)
+
               // 为了防止在socket建立之前扫描结束，所以需要先查询一下当前状态
-              this.refreshProgress();
-              this.refreshResultList();
+              this.getIpDetect({ id: this.addScanForm.id });
             } else {
               this.$errorTip(res.message)
             }
@@ -378,6 +378,19 @@ export default {
         })
       }
     },
+    async getIpDetect({ id }) {
+      try {
+        const res = await ipDetectService.getIpDetect(id);
+
+        if (res.status === 200) {
+          this.addScanForm = res.data;
+        } else {
+          this.$errorTip(res.message);
+        }
+      } catch(err) {
+        this.$errorTip(err.message)
+      }
+    },
     async refreshCost() {
       if (this.addScanForm.state !== "WAITING") {
         if(this.addScanForm.state === 'RUNNING') {
@@ -385,17 +398,7 @@ export default {
         } else {
           // 在 success 时，如果不存在costTime，那么需要重新获取一次
           if (!this.addScanForm.costTime) {
-            try {
-              const res = await ipDetectService.getIpDetect(this.addScanForm.id);
-
-              if (res.status === 200) {
-                this.addScanForm = res.data;
-              } else {
-                this.$errorTip(res.message);
-              }
-            } catch(err) {
-              this.$errorTip(err.message)
-            }
+            await this.getIpDetect({ id: this.addScanForm.id });
           }
 
           this.cost = this.__formatDiff(this.addScanForm.costTime);
@@ -430,7 +433,10 @@ export default {
       let res = this.__translateByEnum('ip_detect_state', this.addScanForm.state)
       if(this.addScanForm.state != null && this.addScanForm.state != '' && this.addScanForm.state !== "WAITING") {
         this.refreshCost();
-        res = res + " 耗时:" + this.cost;
+
+        if (this.cost) {
+          res = res + " 耗时:" + this.cost;
+        }
       }
       return res;
     },
