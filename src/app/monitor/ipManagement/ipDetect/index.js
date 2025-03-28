@@ -39,7 +39,13 @@ export default {
         operation: {
           width: 150,
           actions: [
-            { label: "查看扫描结果", icon: "eye-open", act: this.openReviewResultListDialog
+            {
+              label: "查看扫描结果",
+              icon: "eye-open",
+              validate: (row) => {
+                return row.state !== "WAITING";
+              },
+              act: this.openReviewResultListDialog,
             },
             { label: "下载", icon: "&#xe654;", act: this.downloadScanner, validate: (row, index) => {
                 return row.state !== "RUNNING" && row.state !== "WAITING";
@@ -312,7 +318,13 @@ export default {
           this.addScanLoading = true
           ipDetectService.saveIpDetect(this.addScanForm).then(res => {
             if (res.status === 200) {
+              // 如果是未开始状态，那么提示后关闭
+              if (res.data.state === "WAITING") {
+                this.closeAddScanDialog();
+                return this.$showResults({ title: "提示", msgs: ["已有扫描正在运行，当前扫描未开始，请等待"] });
+              }
               this.addScanForm = res.data
+
               this.dialogAddScanVisible = false
               this.openScanTableDialog(this.addScanForm.id)
               // 为了防止在socket建立之前扫描结束，所以需要先查询一下当前状态
