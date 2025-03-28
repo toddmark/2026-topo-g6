@@ -593,6 +593,7 @@ export default {
             .topoPeek([...nodesResourceIds, ...linksResourceIds])
             .then((res) => {
               function rewriteObjectForLabelType(object, item) {
+                //currentobj 与 node.getModel() 的数据结构相同
                 const currentObj = object.find(
                   (obj) => obj.resourceId === item.id
                 );
@@ -612,6 +613,10 @@ export default {
                 currentObj.config.resourceInfo = {
                   ...item,
                 };
+
+                if (item.hostId) {
+                  currentObj.config.hostId = item.hostId;
+                }
 
                 if (item.workingState) {
                   currentObj.workingState = item.workingState;
@@ -728,6 +733,7 @@ export default {
         topologySaveData.elements.filter((item) => item.type !== "virtualNode"),
         ({ resourceId }) => resourceId
       );
+
       for (let item in groupByResourceId) {
         if (item && groupByResourceId[item].length > 1) {
           console.error(
@@ -742,12 +748,12 @@ export default {
             const node = this.graph.findById(nodeData.id);
             if (index > 0) {
               // 同资源有一个以上的图元，说明资源有重复
-              needRemoveDuplicate.push(nodeData.id);
+              needRemoveDuplicate.push(nodeData.id || nodeData.tempId);
             }
           });
           // 默认删除 id 数字比较大的
           topologySaveData.elements = topologySaveData.elements.filter(
-            (item) => !needRemoveDuplicate.includes(item.id)
+            (item) => !needRemoveDuplicate.includes(item.id || item.tempId)
           );
           this.deleteElementIds.push(...needRemoveDuplicate);
         }
