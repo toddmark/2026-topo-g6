@@ -884,6 +884,7 @@ export default {
               label: item.columnLabel,
               name: item.columnValue,
               checked: item.selected,
+              type: item.type
             };
           })
           .filter((item) => item.label);

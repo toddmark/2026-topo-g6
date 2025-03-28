@@ -245,7 +245,8 @@ function showContextMenu(menuList, model, mainTopo, event) {
     }
 
     const toolChildren = [];
-    const toolsType = menuList.filter(item => item.toolType === 'tool').map(item => item.name);
+    const toolsType = menuList.filter(item => item.type === 'tool').map(item => item.name);
+    console.log("🚀 ~ showContextMenu ~ menuList:", menuList)
 
     menuList.forEach(item => {
       if (item.checked) {
@@ -275,10 +276,12 @@ function showContextMenu(menuList, model, mainTopo, event) {
       }
     })
 
-    result.push({
-      label: "常用工具",
-      children: toolChildren
-    })
+    if (toolChildren.length > 0) {
+      result.push({
+        label: "常用工具",
+        children: toolChildren
+      })
+    }
 
     const allSelectedNodes = mainTopo.graph.findAllByState("node", "selected");
     const allSelectedEdges = mainTopo.graph.findAllByState("edge", "selected");
@@ -395,7 +398,7 @@ const getNodes = (mainTopo, event) => {
                   label: item.columnLabel,
                   name: item.columnValue,
                   checked: item.selected,
-                  toolType: item.type,
+                  type: item.type,
                   onClick: () => {
                     if (config.hasDeleted) {
                       mainTopo.$message.error("资源已删除");
