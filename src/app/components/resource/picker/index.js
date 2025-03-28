@@ -167,6 +167,11 @@ export default {
         } else {
           if (!this.first) {
             let id = val == null? null:val.id;
+
+            if (typeof id === "undefined") {
+              id = null;
+            }
+
             if(!this.isSame(this.value)) {
               this.$emit("change", id, val);
               this.$parent.$emit('el.form.change')
