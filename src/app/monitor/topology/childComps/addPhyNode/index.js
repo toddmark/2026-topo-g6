@@ -351,12 +351,16 @@ export default {
         if (options.event === 'initG6') {
           if (this.addNewSoftware.length === 0) {
             // 拓扑图初始化线路补充逻辑
-            console.log('aadll',allNodes.map(item => item.getModel().config.hostId));
+            const initNewSoftware = allNodes.filter(item => item.getModel().config?.hostId)
+              .map(item => item.getModel());
+            const allEdges = this.graph.getEdges().map(item => item.getModel());
+            this.addNewSoftware = initNewSoftware;
           }
         }
       }
 
       if (this.addNewSoftware.length > 0) {
+        const allEdges = this.graph.getEdges().map(item => item.getModel());
         // 根据 hostId 查找 host（resourceId）并画线
         this.addNewSoftware.forEach((softwareItem) => {
           const currentHostId = softwareItem.config.hostId;
@@ -386,13 +390,17 @@ export default {
                 },
               },
             };
-            const model = targetNode.getModel();
+            // const model = targetNode.getModel();
             edge.source = sourceNode.getModel().id;
             edge.target = targetNode.getModel().id;
             edge.id = `temp_${(Math.random() + 1)
               .toString(36)
               .substring(7)}_${new Date().getSeconds()}`;
-            this.graph.addItem("edge", edge);
+              // 如果画的线已经存在，那么不画
+            let ifExist = allEdges.find(item => item.source === edge.source && item.target === edge.target);
+            if(!ifExist) {
+              this.graph.addItem("edge", edge);
+            }
           }
         });
       }
