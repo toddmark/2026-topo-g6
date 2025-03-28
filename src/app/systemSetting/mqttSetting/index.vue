@@ -128,6 +128,7 @@ export default {
             width: 80,
           },
         ],
+        sort: { column: "time", order: "desc" },
       },
     };
   },
