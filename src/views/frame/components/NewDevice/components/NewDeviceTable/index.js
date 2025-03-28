@@ -1,6 +1,9 @@
 import MonacoEditorDialog from "@/app/components/monaco/monacoEditorDialog/index.vue";
 import ResourceDetailDialog from "@/app/components/resource/detailDialog/index.vue";
-import { getByName } from "@/app/components/resource/imported/utils/request";
+import {
+  getByName,
+  getResourceById,
+} from "@/app/components/resource/imported/utils/request";
 import SelectTopoDialog from "../SelectTopoDialog/index.vue";
 import {
   getMessageTableConfig,
@@ -85,10 +88,28 @@ export default {
     async openResourceDetailDialog(row) {
       if (this.resourceDetailDialogCfg.loading) return;
 
-      const { name } = row;
+      const { name, dataId } = row;
 
       this.resourceDetailDialogCfg.loading = true;
-      const { success, data, message } = await getByName({ name });
+
+      let success = false;
+      let data = null;
+      let message = "";
+
+      const byNameResult = await getByName({ name });
+
+      // 如果通过name获取到数据，则使用name，否则使用dataId
+      if (byNameResult.success && byNameResult.data) {
+        success = true;
+        data = byNameResult.data;
+      } else if (this.__isNotEmpty(dataId)) {
+        const byIdResult = await getResourceById(dataId);
+
+        success = byIdResult.success;
+        data = byIdResult.data;
+        message = byIdResult.message;
+      }
+
       this.resourceDetailDialogCfg.loading = false;
 
       if (!success || !data) {
@@ -119,7 +140,7 @@ export default {
 
       if (success) {
         this.$emit("setLoading", { value: false });
-        this.$emit("refresh")
+        this.$emit("refresh");
         this.$success("入库操作成功，请在入库日志中查看结果");
       } else {
         this.$errorTip(message);
