@@ -1,3 +1,5 @@
+import { UNKNOWN_STATUS, NEVER_ONLINE_STATUS } from "./config";
+
 export const getGroupName = ({ total = 255, groupSize = 21 } = {}) => {
   const groupName = [];
   let count = 0;
@@ -68,4 +70,15 @@ export const formatDuration = (time1, time2) => {
     result += s + "秒";
   }
   return result;
+};
+
+export const getIsUsed = (data) => {
+  const statusIsUsed = ![NEVER_ONLINE_STATUS, UNKNOWN_STATUS].includes(
+    data.ipStatus
+  );
+
+  // 未分配
+  const { _used } = data;
+
+  return statusIsUsed || _used;
 };
