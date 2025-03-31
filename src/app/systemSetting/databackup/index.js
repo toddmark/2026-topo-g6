@@ -26,7 +26,7 @@ export default {
         { name: "time", label: "数据备份时间",type: Date, width: 180, widthFixed: true },
         { name: "name", label: "文件存放路径", width: 120, sortable: false },
         { name: "size", label: "占用空间", type: "template",  width: 200, widthFixed: true },
-        { name: "state", label: "状态", type: "template", options:[{label: '成功', value: 'SUCCEED', color: 'green'},{label: '失败', value: 'FAILED', color: 'red'},{label: '进行中', value: 'RUNNING', color: 'yellow'}], width: 150, widthFixed: true }],
+        { name: "state", label: "状态", type: "template", options:[{label: '成功', value: 'SUCCEED', color: 'green'},{label: '失败', value: 'FAILED', color: 'red'},{label: '进行中', value: 'RUNNING', color: 'orange'}], width: 150, widthFixed: true }],
         operation:{
           width: 90,
           actions: [
