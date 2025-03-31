@@ -19,16 +19,19 @@
           </hite-tree>
         </div>
       </div>
-      <div slot="rightside" class="rightsideBody">
+      <div slot="rightside" class="rightsideBody" v-loading="tableLoading">
         <div class="right-flexible-wrapper">
           <hite-main-table ref="table" :config="whichTable[currTreeType]" v-if="showTable" :page="page" @load="loadPage">
             <template #headers>
-              <hite-button @click="batchEnsureAlarm" v-if="(currTreeId < 0 || (currTreeId > 0 && currTreeId % 2 == 1)) && $hasPermission('monitor:alarm:recover')">确认</hite-button>
-              <hite-button @click="exportAlarm" v-if="$$hiteConfig.alarm.config.perfExport" :loading="isExport">导出</hite-button>
-              <hite-button @click="fullExportAlarm" v-if="$$hiteConfig.alarm.config.fullExport">导出</hite-button>
-              <hite-button @click="openTrapBackupList" v-if="currTreeType == 'trap' && currTreeId < 0 && $$hiteConfig.alarm.config.trapBackupExport">备份告警</hite-button>
-              <hite-button @click="openDelayAlarm" v-if="currTreeType !== 'storm' && (currTreeId < 0 || (currTreeId > 0 && currTreeId % 2 == 1)) && hasDelayAlarm">延迟告警</hite-button>
-              <hite-button @click="allRecover" v-if="(currTreeId > 0 && currTreeId % 2 == 1) && selectAlarmCount > 0 && $hasPermission('monitor:alarm:recover')">全部恢复</hite-button>
+              <hite-button key="batchCfmBtn" @click="batchEnsureAlarm" v-if="(currTreeId < 0 || (currTreeId > 0 && currTreeId % 2 == 1)) && $hasPermission('monitor:alarm:recover')">确认</hite-button>
+              <hite-button key="recoverBtn" @click="batchRecoverAlarm" v-if="(currTreeId < 0 || (currTreeId > 0 && currTreeId % 2 == 1)) && $hasPermission('monitor:alarm:recover')">恢复</hite-button>
+              <hite-button key="perfExportBtn" @click="exportAlarm" v-if="$$hiteConfig.alarm.config.perfExport" :loading="isExport">导出</hite-button>
+              <hite-button key="fullExportBtn" @click="fullExportAlarm" v-if="$$hiteConfig.alarm.config.fullExport">导出</hite-button>
+              <hite-button key="backupBtn" @click="openTrapBackupList" v-if="currTreeType == 'trap' && currTreeId < 0 && $$hiteConfig.alarm.config.trapBackupExport">备份告警</hite-button>
+              <hite-button key="delayBtn" @click="openDelayAlarm" v-if="currTreeType !== 'storm' && (currTreeId < 0 || (currTreeId > 0 && currTreeId % 2 == 1)) && hasDelayAlarm">延迟告警</hite-button>
+              <hite-button key="allRecoverBtn" @click="allRecover" v-if="(currTreeId > 0 && currTreeId % 2 == 1) && selectAlarmCount > 0 && $hasPermission('monitor:alarm:recover')">全部恢复</hite-button>
+              <hite-button v-if="isSelectHistoryNode" key="batchDelBtn" @click="batchDel">删除</hite-button>
+              <hite-button v-if="isSelectHistoryNode" key="delAllBtn" @click="delAll">清空</hite-button>
             </template>
             <template v-slot:row="data">
               <alarm-label v-if="data.column.name === 'alarmLevel'" :value="data.row.alarmLevel"></alarm-label>
@@ -239,6 +242,15 @@
         <hite-button @click="closeDelayAlarmDialog">关闭</hite-button>
       </div>
     </hite-dialog>
+    <recover-dialog
+      v-if="recoverDialogCfg.visible"
+      :visible="recoverDialogCfg.visible"
+      :ids="recoverDialogCfg.ids"
+      :tip="recoverDialogCfg.tip"
+      :recoverAll="recoverDialogCfg.recoverAll"
+      :alarmType="recoverDialogCfg.alarmType"
+      @close="closeRecoverDialog"
+    />
     <hite-beeper type="websocket" topics="alarm_change" @beep="initAlarmCount"></hite-beeper>
     <hite-beeper type="websocket" topics="alarm_delay_change" @beep="detectDelayAlarm"></hite-beeper>
     <hite-beeper v-if="isBeeper" type="timer" :timeout="1" @beep="refreshDuration"></hite-beeper>

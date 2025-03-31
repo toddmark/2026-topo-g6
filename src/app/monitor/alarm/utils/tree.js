@@ -2,6 +2,7 @@ import alarmService from "@/api/monitor/alarmService";
 import store from "@/store/index.js";
 import { levelOrderTraversal } from "@/utils/tree.js";
 import { getArray } from "@/utils/index.js";
+import { CURRENT, HISTORY } from "./constant";
 
 export const getAllCount = async (params) => {
   try {
@@ -146,12 +147,14 @@ export const getTreeData = ({
           id: 11,
           label: "当前告警",
           count: perfCurrCount,
+          tag: CURRENT,
         })
       } else if(onlyAlarmOrHistory == 'RECOVER') {
         perfData.children.push({
           id: 12,
           label: "历史告警",
           count: perfHisCount,
+          tag: HISTORY,
         })
       }
     } else {
@@ -159,11 +162,13 @@ export const getTreeData = ({
         id: 11,
         label: "当前告警",
         count: perfCurrCount,
+        tag: CURRENT,
       })
       perfData.children.push({
         id: 12,
         label: "历史告警",
         count: perfHisCount,
+        tag: HISTORY,
       })
     }
     treeData.push(perfData)
@@ -182,12 +187,14 @@ export const getTreeData = ({
           id: 21,
           label: "当前告警",
           count: netStormCurrCount,
+          tag: CURRENT,
         })
       } else if(onlyAlarmOrHistory == 'RECOVER') {
         stormData.children.push({
           id: 22,
           label: "历史告警",
           count: netStormHisCount,
+          tag: HISTORY,
         })
       }
     } else {
@@ -195,11 +202,13 @@ export const getTreeData = ({
         id: 21,
         label: "当前告警",
         count: netStormCurrCount,
+        tag: CURRENT,
       })
       stormData.children.push({
         id: 22,
         label: "历史告警",
         count: netStormHisCount,
+        tag: HISTORY,
       })
     }
     treeData.push(stormData)
@@ -218,12 +227,14 @@ export const getTreeData = ({
           id: 31,
           label: "当前告警",
           count: trapCurrCount,
+          tag: CURRENT,
         })
       } else if(onlyAlarmOrHistory == 'RECOVER') {
         trapData.children.push({
           id: 32,
           label: "历史告警",
           count: trapHisCount,
+          tag: HISTORY,
         })
       }
     } else {
@@ -231,11 +242,13 @@ export const getTreeData = ({
         id: 31,
         label: "当前告警",
         count: trapCurrCount,
+        tag: CURRENT,
       })
       trapData.children.push({
         id: 32,
         label: "历史告警",
         count: trapHisCount,
+        tag: HISTORY,
       })
     }
     treeData.push(trapData)
@@ -254,12 +267,14 @@ export const getTreeData = ({
           id: 41,
           label: "当前告警",
           count: syslogCurrCount,
+          tag: CURRENT,
         })
       } else if(onlyAlarmOrHistory == 'RECOVER') {
         syslogData.children.push({
           id: 42,
           label: "历史告警",
           count: syslogHisCount,
+          tag: HISTORY,
         })
       }
     } else {
@@ -267,11 +282,13 @@ export const getTreeData = ({
         id: 41,
         label: "当前告警",
         count: syslogCurrCount,
+        tag: CURRENT,
       })
       syslogData.children.push({
         id: 42,
         label: "历史告警",
         count: syslogHisCount,
+        tag: HISTORY,
       })
     }
     treeData.push(syslogData)
@@ -290,12 +307,14 @@ export const getTreeData = ({
           id: 51,
           label: "当前告警",
           count: ipCurrCount,
+          tag: CURRENT,
         })
       } else if(onlyAlarmOrHistory == 'RECOVER') {
         ipData.children.push({
           id: 52,
           label: "历史告警",
           count: ipHisCount,
+          tag: HISTORY,
         })
       }
     } else {
@@ -303,11 +322,13 @@ export const getTreeData = ({
         id: 51,
         label: "当前告警",
         count: ipCurrCount,
+        tag: CURRENT,
       })
       ipData.children.push({
         id: 52,
         label: "历史告警",
         count: ipHisCount,
+        tag: HISTORY,
       })
     }
     treeData.push(ipData)
@@ -348,7 +369,7 @@ export const getAllKeys = () => {
     root: treeData,
     cb: ({ node }) => {
       const children = getArray(node.children);
-      
+
       if (children.length > 0) {
         keys.push(node.id);
       }

@@ -4,16 +4,22 @@ import { getString, tryParse, getObject } from "@/utils/index";
 import { getTreeDataWithCount, getTreeData, getAllKeys } from "./utils/tree";
 import AlarmLabel from '@/app/components/alarm/label';
 import DebounceUtil from "@/utils/lodash/debounceUtil";
+import { HISTORY } from "./utils/constant";
+import { deleteAlarm, deleteAllAlarms } from "./utils/request";
+import RecoverDialog from "./components/recoverDialog/index.vue";
+import { getRecoverDialogCfg } from "./utils/config";
 
 export default {
   name: 'alarm',
   components: {
-    AlarmLabel
+    AlarmLabel,
+    RecoverDialog,
   },
   data() {
     const { treeData } = getTreeData();
     return {
       treeData,
+      selectedData: null,
       defaultProps: {
         children: 'children',
         label: 'label'
@@ -32,6 +38,7 @@ export default {
       currTreeId: -1,
       currTreeType: 'perf',
       multipleSelection: [],
+      tableLoading: false,
 
       tableConfig: {
         selectMode: "multi",
@@ -62,7 +69,7 @@ export default {
             }
           }],
         operation: {
-          width: 72,
+          width: 100,
           actions: [
             {
               label: "确认", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index) => {
@@ -70,6 +77,25 @@ export default {
               }
             },
             { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm, permission: "monitor:alarm:message" },
+            {
+              label: "恢复告警",
+              icon: "&#xe6d6;",
+              permission: "monitor:alarm:recover",
+              act: this.recoverAlarm,
+              validate: (row, index, action) => {
+                action.hide = this.isSelectHistoryNode;
+                return row.alarmStatus == "ALARM";
+              },
+            },
+            {
+              label: "删除",
+              icon: "delete",
+              act: this.singleDel,
+              hide: true,
+              validate: (row, index) => {
+                return this.isSelectHistoryNode;
+              },
+            },
           ]
         },
         sort: { column: 'alarmTime', order: 'desc' },
@@ -136,7 +162,7 @@ export default {
             }
           }],
         operation: {
-          width: 72,
+          width: 100,
           actions: [
             {
               label: "确认", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index) => {
@@ -144,6 +170,25 @@ export default {
               }
             },
             { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm, permission: "monitor:alarm:message" },
+            {
+              label: "恢复告警",
+              icon: "&#xe6d6;",
+              permission: "monitor:alarm:recover",
+              act: this.recoverAlarm,
+              validate: (row, index, action) => {
+                action.hide = this.isSelectHistoryNode;
+                return row.alarmStatus == "ALARM";
+              },
+            },
+            {
+              label: "删除",
+              icon: "delete",
+              act: this.singleDel,
+              hide: true,
+              validate: (row, index) => {
+                return this.isSelectHistoryNode;
+              },
+            },
           ]
         },
         sort: { column: 'alarmTime', order: 'desc' },
@@ -196,7 +241,7 @@ export default {
           },
         ],
         operation: {
-          width: 72,
+          width: 100,
           actions: [
             {
               label: "确认", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index) => {
@@ -204,6 +249,25 @@ export default {
               }
             },
             { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm, permission: "monitor:alarm:message" },
+            {
+              label: "恢复告警",
+              icon: "&#xe6d6;",
+              permission: "monitor:alarm:recover",
+              act: this.recoverAlarm,
+              validate: (row, index, action) => {
+                action.hide = this.isSelectHistoryNode;
+                return row.alarmStatus == "ALARM";
+              },
+            },
+            {
+              label: "删除",
+              icon: "delete",
+              act: this.singleDel,
+              hide: true,
+              validate: (row, index) => {
+                return this.isSelectHistoryNode;
+              },
+            },
           ]
         },
         sort: { column: 'alarmTime', order: 'desc' },
@@ -232,7 +296,7 @@ export default {
           }},
         ],
         operation:{
-          width: 72,
+          width: 100,
           actions: [
             {
               label: "确认", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index) => {
@@ -240,6 +304,25 @@ export default {
               }
             },
             {label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm, permission: "monitor:alarm:message"},
+            {
+              label: "恢复告警",
+              icon: "&#xe6d6;",
+              permission: "monitor:alarm:recover",
+              act: this.recoverAlarm,
+              validate: (row, index, action) => {
+                action.hide = this.isSelectHistoryNode;
+                return row.alarmStatus == "ALARM";
+              },
+            },
+            {
+              label: "删除",
+              icon: "delete",
+              act: this.singleDel,
+              hide: true,
+              validate: (row, index) => {
+                return this.isSelectHistoryNode;
+              },
+            },
           ]
         },
         sort: { column: 'alarmTime', order: 'desc'},
@@ -300,6 +383,7 @@ export default {
           { required: true, message: '不能为空', trigger: 'blur' }
         ]
       },
+      recoverDialogCfg: getRecoverDialogCfg(),
       dialogEnsureVisible: false,
       dialogDelayAlarmVisible: false,
       delayTimeOptions: [{
@@ -361,6 +445,10 @@ export default {
         'storm': this.tableConfigNetstorm,
         'ip': this.tableConfigIp,
       }
+    },
+    isSelectHistoryNode() {
+      const selectedData = getObject(this.selectedData);
+      return selectedData.tag === HISTORY;
     },
   },
   watch: {
@@ -428,6 +516,7 @@ export default {
         })
         .finally(() => {
           this.$store.dispatch("app/setAlarmConfirmed", false);
+          this.tableLoading = false;
         });
       } else {
         alarmService.downloadAlarm(config).finally(() => {
@@ -456,6 +545,7 @@ export default {
       );
     },
     nodeClick(data, node) {
+      this.selectedData = data;
       this.selectAlarmCount = data.count
       this.currTreeId = data.id
       this.config.filters = []
@@ -482,6 +572,8 @@ export default {
       this.$nextTick(() => {
         this.showTable = true
       })
+
+      this.tableLoading = true;
     },
     nodeExpand(data, node, comp) {
       this.defaultExpandedKeys.push(data.id);
@@ -591,6 +683,32 @@ export default {
           return false
         }
       })
+    },
+    recoverAlarm({id}) {
+      this.openRecoverDialog({ ids: [ id ] });
+    },
+    batchRecoverAlarm() {
+      let selection = this.$refs.table.getSelection();
+      if (selection.length == 0) {
+        this.$message({
+          message: '请至少选择一条记录，再批量恢复',
+          type: 'warning'
+        });
+        return
+      }
+      this.openRecoverDialog({ ids: selection.map(item => item.id) });
+    },
+    openRecoverDialog(args = {}) {
+      const { ids, tip, recoverAll = false, alarmType } = args;
+      const defaultTip = this.recoverDialogCfg.tip;
+      this.recoverDialogCfg.visible = true;
+      this.recoverDialogCfg.ids = ids;
+      this.recoverDialogCfg.tip = tip || defaultTip;
+      this.recoverDialogCfg.recoverAll = recoverAll;
+      this.recoverDialogCfg.alarmType = alarmType;
+    },
+    closeRecoverDialog() {
+      this.recoverDialogCfg = getRecoverDialogCfg();
     },
     uploadFile() {
       this.$refs.fileInput.click()
@@ -800,27 +918,11 @@ export default {
       })
     },
     allRecover() {
-      this.$hiteConfirm('确认全部恢复吗?', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        type: 'warning'
-      }).then(() => {
-        alarmService.recoverAllAlarm(this.currTreeType).then(res => {
-          if(res.status === 200) {
-            this.$message({
-              message: '操作成功',
-              type: 'success',
-            });
-          } else {
-            this.$errorTip(res.message);
-          }
-        }).catch(() => {
-          this.$message({
-            type: 'info',
-            message: '已取消操作'
-          })
-        })
-      })
+      this.openRecoverDialog({
+        alarmType: this.currTreeType,
+        recoverAll: true,
+        tip: "确认全部恢复吗?",
+      });
     },
     refreshAll() {
       this.initAlarmCount();
@@ -828,6 +930,50 @@ export default {
     },
     reloadTable() {
       this.$refs.table.reloadData();
+    },
+    async deleteAlarm(ids) {
+      const { action } = await this.$commonHiteConfirm({ text: "确认删除吗?" });
+      if (action === "cancel") return;
+
+      const { success, data, message } = await deleteAlarm({ ids });
+
+      if (success) {
+        this.$deleteInfo(data);
+        this.reloadTable();
+      } else {
+        this.$errorTip(`删除失败:${message}`);
+      }
+    },
+    singleDel(row) {
+      this.deleteAlarm([row.id]);
+    },
+    async batchDel() {
+      const selection = this.$refs.table.getSelection();
+
+      if (selection.length === 0) {
+        this.$message({
+          message: "请至少选择一条数据，再批量删除",
+          type: "warning",
+        });
+        return;
+      }
+
+      this.deleteAlarm(selection.map((item) => item.id));
+    },
+    async delAll() {
+      const { action } = await this.$commonHiteConfirm({ text: "确认清空吗?" });
+      if (action === "cancel") return;
+
+      const { success, data, message } = await deleteAllAlarms({
+        alarmType: this.currTreeType,
+      });
+
+      if (success) {
+        this.$deleteInfo(data);
+        this.refresh();
+      } else {
+        this.$errorTip(`删除失败:${message}`);
+      }
     },
   },
 };

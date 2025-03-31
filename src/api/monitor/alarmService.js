@@ -17,6 +17,15 @@ const deleteAlarm = (ids) => {
   })
 }
 
+// 删除全部已恢复告警
+const deleteAllAlarms = (args = {}) => {
+  const { alarmType } = args;
+  return monitorRequest({
+    url: `/api/v1/alarm/deleteAll/${alarmType}`,
+    method: 'delete',
+  })
+}
+
 const getAlarm = (id) => {
   return monitorRequest({
     url: '/api/v1/alarm/' + id,
@@ -70,10 +79,11 @@ const confirmAlarm = (params) => {
   })
 }
 
-const recoverAlarm = (ids) => {
+const recoverAlarm = (data) => {
   return monitorRequest({
-    url: '/api/v1/alarm/recover/' + ids,
+    url: '/api/v1/alarm/recover',
     method: 'post',
+    data,
   })
 }
 
@@ -107,10 +117,11 @@ const queryAlarmDealyList = (params) => {
   })
 }
 
-const recoverAllAlarm = (alarmType) => {
+const recoverAllAlarm = (data) => {
   return monitorRequest({
-    url: '/api/v1/alarm/recoverAll/' + alarmType,
+    url: '/api/v1/alarm/recoverAll',
     method: 'post',
+    data,
   })
 }
 
@@ -236,6 +247,7 @@ const getAlarmByResourceId = (resourceId) => {
 export default {
   queryAlarmList,
   deleteAlarm,
+  deleteAllAlarms,
   getAlarm,
   getAlarmCount,
   getAlarmStatistic,
