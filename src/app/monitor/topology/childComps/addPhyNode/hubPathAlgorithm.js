@@ -85,7 +85,7 @@ export const handleHubPath = ({ nodes, linkList, hubList, graph }) => {
         // 2 {id: 2773, type: 'node'}
         // 3 {id: 2871, type: 'link', from: 2773, to: 2732}
         // 如 tag alpha 的数据，属于脏数据，需要删除
-        if ((prevLink.from === nextLink.form && prevLink.to === nextLink.to)
+        if ((prevLink.from === nextLink.from && prevLink.to === nextLink.to)
           || (prevLink.from === nextLink.to && prevLink.to === nextLink.from)) {
           // 这种回环链路是脏数据需要删除
           needToDraw[key].splice(index - 1, 3);

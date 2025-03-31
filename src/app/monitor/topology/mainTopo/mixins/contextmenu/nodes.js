@@ -245,7 +245,7 @@ function showContextMenu(menuList, model, mainTopo, event) {
     }
 
     const toolChildren = [];
-    const toolsType = menuList.filter(item => item.toolType === 'tool').map(item => item.name);
+    const toolsType = menuList.filter(item => item.type === 'tool').map(item => item.name);
 
     menuList.forEach(item => {
       if (item.checked) {
@@ -395,7 +395,7 @@ const getNodes = (mainTopo, event) => {
                   label: item.columnLabel,
                   name: item.columnValue,
                   checked: item.selected,
-                  toolType: item.type,
+                  type: item.type,
                   onClick: () => {
                     if (config.hasDeleted) {
                       mainTopo.$message.error("资源已删除");
