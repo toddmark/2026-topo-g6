@@ -88,6 +88,14 @@
                   </hite-col>
                 </hite-row>
                 <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="绑定IP" prop="bindIpAddress">
+                      <hite-ip-address
+                        v-model="form.bindIpAddress"
+                        :readonlys="[true, true, true, true]"
+                      />
+                    </hite-form-item>
+                  </hite-col>
                 </hite-row>
                 <hite-row>
                   <hite-col :span="24">

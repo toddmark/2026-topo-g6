@@ -11,6 +11,7 @@ export default {
         description: "",
         ding: "",
         email: "",
+        bindIpAddress: "",
         flag: "",
         id: null,
         mobile: "",

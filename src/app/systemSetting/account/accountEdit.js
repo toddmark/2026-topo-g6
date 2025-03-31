@@ -14,6 +14,7 @@ export default {
         description: "",
         ding: "",
         email: "",
+        bindIpAddress: "",
         flag: "",
         id: null,
         mobile: "",
@@ -35,6 +36,7 @@ export default {
         description: null,
         ding: null,
         email: null,
+        bindIpAddress: null,
         flag: null,
         id: null,
         mobile: null,
@@ -350,6 +352,7 @@ export default {
       this.tableDataBackToAccount["wechat"] = this.form.wechat;
 
       this.tableDataBackToAccount["id"] = parseInt(this.$route.params.id)
+      this.tableDataBackToAccount["bindIpAddress"] = this.form.bindIpAddress;
       this.tableDataBackToAccount["email"] = this.form.email;
       this.tableDataBackToAccount["description"] = this.form.description;
       this.tableDataBackToAccount["status"] = this.form.status;

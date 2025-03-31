@@ -100,6 +100,13 @@
                   </hite-col>
                 </hite-row>
                 <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="绑定IP" prop="bindIpAddress">
+                      <hite-ip-address v-model="form.bindIpAddress" />
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
                   <hite-col :span="24">
                     <hite-form-item label="描述" prop="description">
                       <hite-input

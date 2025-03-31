@@ -14,6 +14,7 @@ export default {
         description: "",
         ding: "",
         email: "",
+        bindIpAddress: "",
         flag: "1",
         id: null,
         mobile: "",
@@ -35,6 +36,7 @@ export default {
         description: null,
         ding: null,
         email: null,
+        bindIpAddress: null,
         flag: null,
         mobile: null,
         name: null,
@@ -287,6 +289,7 @@ export default {
       this.tableDataBackToAccount["wechat"] = this.form.wechat;
 
       this.tableDataBackToAccount["email"] = this.form.email;
+      this.tableDataBackToAccount["bindIpAddress"] = this.form.bindIpAddress;
       this.tableDataBackToAccount["description"] = this.form.description;
       this.tableDataBackToAccount["status"] = this.form.status;
       this.tableDataBackToAccount["flag"] = this.form.flag;
