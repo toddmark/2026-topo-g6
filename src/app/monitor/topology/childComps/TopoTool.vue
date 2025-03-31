@@ -2747,10 +2747,10 @@ export default {
     .custom-slider-masker {
       position: absolute;
       left: 0;
-      top: 7px;
+      top: 6px;
       width: 25%;
       background: #e5e7ec;
-      height: 8px;
+      height: 10px;
       border-radius: 4px;
     }
   }
