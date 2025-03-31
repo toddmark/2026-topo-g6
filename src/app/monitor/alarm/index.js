@@ -44,15 +44,15 @@ export default {
           }
         },
         columns: [
-          { name: "alarmLabel", label: "告警名称", width: 100, type: "router", router: { name: "alarmDetail", params: "id" } },
-          { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width: 115, widthFixed: true },
+          { name: "alarmLabel", label: "告警名称", width: 120, type: "router", router: { name: "alarmDetail", params: "id" } },
+          { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width: 100, widthFixed: true },
           {
             name: "indicatorLabel", label: "指标名称", type: 'template', width: 100
           },
-          { name: "alarmTime", label: "告警时间", type: Date, width: 180, widthFixed: true },
+          { name: "alarmTime", label: "告警时间", type: Date, width: 170, widthFixed: true },
           { name: "duration", label: "持续时长", width: 150, widthFixed: true, search: false, sortable: false },
           {
-            name: "recoverTime", label: "恢复时间", type: Date, width: 180, widthFixed: true, hidden: () => {
+            name: "recoverTime", label: "恢复时间", type: Date, width: 170, widthFixed: true, hidden: () => {
               return this.config.alarmStatus == 'ALARM'
             }
           },
@@ -85,15 +85,15 @@ export default {
           }
         },
         columns: [
-          { name: "alarmLabel", label: "告警名称", width: 100, type: "router", router: { name: "alarmDetail", params: "id" } },
-          { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width: 115, widthFixed: true },
+          { name: "alarmLabel", label: "告警名称", width: 120, type: "router", router: { name: "alarmDetail", params: "id" } },
+          { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width: 100, widthFixed: true },
           {
-            name: "_content", label: "日志内容", search: false, hidden: () => {
+            name: "_content", label: "日志内容", width: 150, search: false, hidden: () => {
               return this.currTreeType !== 'syslog'
             }
           },
           {
-            name: "resourceLabel", label: "资源名称", width: 120, type: "template", hidden: () => {
+            name: "resourceLabel", label: "资源名称", width: 100, type: "template", hidden: () => {
               return this.currTreeType !== 'trap'
             }
           },
@@ -102,10 +102,10 @@ export default {
               return this.currTreeType !== 'trap'
             }
           },
-          { name: "alarmTime", label: "告警时间", type: Date, width: 180, widthFixed: true },
+          { name: "alarmTime", label: "告警时间", type: Date, width: 170, widthFixed: true },
           { name: "duration", label: "持续时长", width: 150, widthFixed: true, search: false, sortable: false },
           {
-            name: "recoverTime", label: "恢复时间", type: Date, width: 180, widthFixed: true, hidden: () => {
+            name: "recoverTime", label: "恢复时间", type: Date, width: 170, widthFixed: true, hidden: () => {
               return this.config.alarmStatus == 'ALARM'
             }
           },
@@ -159,12 +159,12 @@ export default {
           }
         },
         columns: [
-          { name: "alarmLabel", label: "告警规则", width: 200, type: "router", router: { name: "alarmDetail", params: "id" } },
-          { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width: 115, widthFixed: true },
-          { name: "alarmTime", label: "告警时间", type: Date, width: 380, widthFixed: true },
+          { name: "alarmLabel", label: "告警规则", width: 120, type: "router", router: { name: "alarmDetail", params: "id" } },
+          { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width: 100, widthFixed: true },
+          { name: "alarmTime", label: "告警时间", type: Date, width: 170, widthFixed: true },
           { name: "duration", label: "持续时长", width: 150, widthFixed: true, search: false, sortable: false },
           {
-            name: "recoverTime", label: "恢复时间", type: Date, width: 180, widthFixed: true, hidden: () => {
+            name: "recoverTime", label: "恢复时间", type: Date, width: 170, widthFixed: true, hidden: () => {
               return this.config.alarmStatus == 'ALARM'
             }
           },
@@ -219,12 +219,12 @@ export default {
           }
         },
         columns:[
-          { name: "alarmLabel", label: "告警名称", width:100, type:"router", router: {name: "alarmDetail", params: "id"}},
-          { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width:115, widthFixed: true},
+          { name: "alarmLabel", label: "告警名称", width:120, type:"router", router: {name: "alarmDetail", params: "id"}},
+          { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width:100, widthFixed: true},
           { name: "resourceMac", label: "MAC地址", width:100 },
-          { name: "alarmTime", label: "告警时间", type: Date, width:180, widthFixed: true},
+          { name: "alarmTime", label: "告警时间", type: Date, width:170, widthFixed: true},
           { name: "duration", label: "持续时长", width:150, widthFixed: true, search: false, sortable: false },
-          { name: "recoverTime", label: "恢复时间", type: Date, width:180, widthFixed: true, hidden: () => {
+          { name: "recoverTime", label: "恢复时间", type: Date, width:170, widthFixed: true, hidden: () => {
             return this.config.alarmStatus == 'ALARM'
           }},
           { name: "recoverReason", label: "恢复原因", type: 'enum', enum: "alarm_recover_reason", width:100, widthFixed: true, hidden: () => {
