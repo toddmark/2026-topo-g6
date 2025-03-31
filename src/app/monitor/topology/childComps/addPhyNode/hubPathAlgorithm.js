@@ -99,7 +99,6 @@ export const handleHubPath = ({ nodes, linkList, hubList, graph }) => {
 }
 
 export const drawHubPath = ({ needToDraw, linkList, hubList, self }) => {
-
   const center = self.graph.getViewPortCenterPoint();
   const graphCenter = self.graph.getCanvasByPoint(center.x, center.y);
   const startPoint = {
@@ -108,7 +107,9 @@ export const drawHubPath = ({ needToDraw, linkList, hubList, self }) => {
   };
 
 
-  const currentDrawResource = [];
+  const currentDrawResource = self.graph.getNodes().map(item => item.getModel().resourceId);
+  const edgeIds = self.graph.getEdges().map(item => item.getModel().resourceId);
+  currentDrawResource.push(...edgeIds);
   Object.keys(needToDraw).forEach((key, groupIndex) => {
     if (needToDraw[key]) {
       const elements = needToDraw[key];
@@ -140,8 +141,10 @@ export const drawHubPath = ({ needToDraw, linkList, hubList, self }) => {
             y: startPoint.y + 100 * row + (groupIndex + 1) * 100,
           };
 
-          const node = self.createNode(newHub, null, addModel);
-          currentDrawResource.push(newHub.id);
+          if(!currentDrawResource.includes(newHub.id)) {
+            self.createNode(newHub, null, addModel);
+            currentDrawResource.push(newHub.id);
+          }
         }
       })
 
@@ -192,9 +195,11 @@ export const drawHubPath = ({ needToDraw, linkList, hubList, self }) => {
           edge.config.linkLabelType = self.topoConfig.linkLabelType;
           edge.label = formatEdgeLabel(edge);
 
-          self.graph.addItem("edge", edge);
-          self.graph.emit("aftercreateedge");
-          currentDrawResource.push(newLink.id);
+          if (!currentDrawResource.includes(newLink.id)) {
+            self.graph.addItem("edge", edge);
+            self.graph.emit("aftercreateedge");
+            currentDrawResource.push(newLink.id);
+          }
         }
       })
     }

@@ -140,8 +140,8 @@ const edgesToServer = (g6EdgesData, clearId = true) => {
   const result = [];
   g6EdgesData.forEach(item => {
     const { id, source, target, type, style, config } = item.getModel();
-    if (type === 'topo-edge-terminal') {
-      return
+    if (type === 'topo-edge-terminal' || config?.notSave) {
+      return;
     }
 
     if (!source || !target) {
@@ -973,21 +973,16 @@ const formatEdgeColor = (edgeModel, options) => {
   }
 
 
-  //!颜色优先级： 离线状态 > 一端离线 > 告警等级
+  //!颜色优先级： 一端离线 < 离线状态 < 告警等级
 
   if (!alarmFilter) {
     alarmFilter = 1;
   }
 
-
-  // 告警等级
-  if (
-    AlarmLevel[maxLevel]?.color
-    && maxLevel >= alarmFilter
-  ) {
-    result.stroke = AlarmLevel[maxLevel]?.color;
+  // 一端离线
+  if (deviceOff) {
+    result.stroke = "#ec3f3f";
   }
-
 
   // 离线状态
   if (stpStatus && stpStatus !== "0") {
@@ -1001,9 +996,12 @@ const formatEdgeColor = (edgeModel, options) => {
     // result.stroke = "#5dbc50"; // green
   }
 
-  // 一端离线
-  if (deviceOff) {
-    result.stroke = "#ec3f3f";
+  // 告警等级
+  if (
+    AlarmLevel[maxLevel]?.color
+    && maxLevel >= alarmFilter
+  ) {
+    result.stroke = AlarmLevel[maxLevel]?.color;
   }
 
   return result;

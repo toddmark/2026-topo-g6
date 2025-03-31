@@ -22,7 +22,6 @@ export default {
      */
     emitToolsClick(topoToolVue, type, value) {
       const renderData = this.graph?.save() || {};
-      console.log("🚀 ~ emitToolsClick ~ renderData:", renderData)
       if (!this.graph) {
         return;
       }

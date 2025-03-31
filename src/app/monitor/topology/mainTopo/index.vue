@@ -362,6 +362,7 @@ export default {
     });
     this.initTopo();
 
+    // mock code
     // setTimeout(() => {
     //   const mock = {
     //     topology_alarm: [
@@ -399,8 +400,8 @@ export default {
     //     ],
     //     topology_line_working_state_change: [
     //       {
-    //         resourceId: 16881,
-    //         workingState: "online",
+    //         resourceId: 2237,
+    //         workingState: "unknow",
     //       },
     //     ],
     //     storm_topology_change: ["{\"alarmResourceIds\":[6,7,8,9,10,11,107,108,77,78,79,80,81,83,84,539,540,541,542,543]}"],
@@ -515,6 +516,7 @@ export default {
             this.$refs.errNotice.close();
           }
           const initConfig = {};
+
           if (data.config === null) {
             initConfig.topoAlarm = this.$$hiteConfig.topo.config.topoAlarm.show;
 
@@ -1454,6 +1456,7 @@ export default {
     },
 
     listenLineDashStyle(val) {
+      // 阻塞端口绘制
       if (val.topology_line_stp_status_change) {
         const linesChange = val.topology_line_stp_status_change?.reduce(
           (acc, cur, i) => {
@@ -1492,10 +1495,19 @@ export default {
 
         this.graph?.getEdges()?.forEach((item) => {
           const model = item.getModel();
+          const source = item.getSource();
+          const target = item.getTarget();
           if (linesChangeResourceIds.includes(model.resourceId)) {
+            let deviceOff = model.deviceOff || false;
+            if (linesChange[model.resourceId].workingState === 'unknow') {
+              if (source.getModel().workingState === 'offline' || target.getModel().workingState === 'offline') {
+                deviceOff = true;
+              }
+            }
             // 画布更新
             item.update({
               workingState: linesChange[model.resourceId].workingState,
+              deviceOff,
             });
           }
         });
@@ -1612,21 +1624,21 @@ export default {
                 },
               },
             });
-            const relativeEdge = item.getEdges();
-            if (nodesChange[model.resourceId].onOffStatusEnum === 'OFFLINE') {
-              // 如果设备掉线了，那么与之相连的链路均为疑似告警
-              relativeEdge.forEach((item) => {
-                item.update({
-                  deviceOff: true
-                })
-              });
-            } else {
-              relativeEdge.forEach((item) => {
-                item.update({
-                  deviceOff: false
-                })
-              });
-            }
+            // const relativeEdge = item.getEdges();
+            // if (nodesChange[model.resourceId].onOffStatusEnum === 'OFFLINE') {
+            //   // 如果设备掉线了，那么与之相连的链路均为疑似告警
+            //   relativeEdge.forEach((item) => {
+            //     item.update({
+            //       deviceOff: true
+            //     })
+            //   });
+            // } else {
+            //   relativeEdge.forEach((item) => {
+            //     item.update({
+            //       deviceOff: false
+            //     })
+            //   });
+            // }
           }
         });
       }

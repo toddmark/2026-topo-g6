@@ -423,7 +423,8 @@ export default {
 
       // 数据初始化
       // graph.data(this.topoData); // 读取 Step 2 中的数据源到图上
-      graph.data(JSON.parse(JSON.stringify(this.topoData))); // 读取 Step 2 中的数据源到图上
+      const data = JSON.parse(JSON.stringify(this.topoData));
+      graph.data(data); // 读取 Step 2 中的数据源到图上
 
       // 保存之后会重新走 initG6 逻辑需要处理编辑态
       if (this.$refs["topoTool"]?.isEdit) {
@@ -433,7 +434,6 @@ export default {
       } else {
         Grid.hide(this.$refs.topoContainer);
       }
-
       // 画布渲染
       graph.render();
 
@@ -614,7 +614,7 @@ export default {
         readyToSort.forEach((item) => {
           item.node.toBack();
         });
-      }, 1000);
+      }, 500);
     },
   }
 }

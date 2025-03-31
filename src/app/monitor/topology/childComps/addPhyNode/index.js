@@ -203,9 +203,9 @@ export default {
           this.graph.focusItem(graphNodes.at(-1).id, true, {
             easing: "easeCubic",
             duration: 400,
-            callback: () => {
-              this.$emit("save");
-            },
+            // callback: () => {
+            //   this.$emit("save");
+            // },
           });
         });
 
@@ -312,8 +312,8 @@ export default {
           //     return item;
           //   });
           // });
-
           if (edgesResourceIds.length === 0) {
+            resolve();
             return;
           }
           resourceService.topoPeek(edgesResourceIds).then((res) => {
@@ -337,6 +337,7 @@ export default {
                 this.graph.emit("aftercreateedge");
               }
             });
+            resolve();
           });
         });
       });
@@ -345,18 +346,16 @@ export default {
     createHostToSoftwareLink(options) {
       try {
         // *该方法创建的均为示意链路，表示主机与软件之间的关联关系
-        // *无需考虑重复划线。因为基于新建图元的处理
+        // *无需考虑重复划线。因为基于新建图元的处理且该链路不做存储
         const allNodes = this.graph.getNodes();
 
         if (options) {
           if (options.event === 'initG6') {
-            if (this.addNewSoftware.length === 0) {
-              // 拓扑图初始化线路补充逻辑
-              const initNewSoftware = allNodes.filter(item => item.getModel().config?.hostId)
-                .map(item => item.getModel());
-              const allEdges = this.graph.getEdges().map(item => item.getModel());
-              this.addNewSoftware = initNewSoftware;
-            }
+            // 拓扑图初始化线路补充逻辑
+            const initNewSoftware = allNodes.filter(item => item.getModel().config?.hostId)
+              .map(item => item.getModel());
+            const allEdges = this.graph.getEdges().map(item => item.getModel());
+            this.addNewSoftware = initNewSoftware;
           }
         }
 
@@ -375,6 +374,7 @@ export default {
             if (sourceNode && targetNode) {
               let edge = {
                 config: {
+                  notSave: true,
                   resourceInfo: null,
                   arrow: "topo-line",
                   isVirtualEdge: true,
