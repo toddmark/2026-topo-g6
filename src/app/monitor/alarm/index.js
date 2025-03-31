@@ -661,6 +661,9 @@ export default {
     closeRecoverDialog() {
       this.recoverDialogCfg = getRecoverDialogCfg();
     },
+    recoverDialogSuccess() {
+      this.$store.dispatch("app/setAlarmConfirmed", true);
+    },
     uploadFile() {
       this.$refs.fileInput.click()
     },

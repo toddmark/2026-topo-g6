@@ -23,7 +23,7 @@
         <div class="right-flexible-wrapper">
           <hite-main-table ref="table" :config="whichTable[currTreeType]" v-if="showTable" :page="page" @load="loadPage">
             <template #headers>
-              <hite-button key="batchCfmBtn" @click="batchEnsureAlarm" v-if="(currTreeId < 0 || (currTreeId > 0 && currTreeId % 2 == 1)) && $hasPermission('monitor:alarm:recover')">人工恢复</hite-button>
+              <hite-button key="batchCfmBtn" @click="batchEnsureAlarm" v-if="(currTreeId < 0 || (currTreeId > 0 && currTreeId % 2 == 1)) && $hasPermission('monitor:alarm:recover')">恢复</hite-button>
               <hite-button key="perfExportBtn" @click="exportAlarm" v-if="$$hiteConfig.alarm.config.perfExport" :loading="isExport">导出</hite-button>
               <hite-button key="fullExportBtn" @click="fullExportAlarm" v-if="$$hiteConfig.alarm.config.fullExport">导出</hite-button>
               <hite-button key="backupBtn" @click="openTrapBackupList" v-if="currTreeType == 'trap' && currTreeId < 0 && $$hiteConfig.alarm.config.trapBackupExport">备份告警</hite-button>
@@ -255,6 +255,7 @@
       :tip="recoverDialogCfg.tip"
       :recoverAll="recoverDialogCfg.recoverAll"
       :alarmType="recoverDialogCfg.alarmType"
+      @success="recoverDialogSuccess"
       @close="closeRecoverDialog"
     />
     <hite-beeper type="websocket" topics="alarm_change" @beep="initAlarmCount"></hite-beeper>
