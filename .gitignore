@@ -21,3 +21,4 @@ selenium-debug.log
 *.local
 
 yarn.lock
+package-lock.json
