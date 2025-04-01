@@ -90,7 +90,6 @@ export default {
         this.tableConfig.total = total;
       } else {
         const { list, total } = await getQueryPage({ data: config });
-        console.log("🚀 ~ loadPage ~ list:", list);
 
         this.page = list;
         this.tableConfig.total = total;

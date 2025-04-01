@@ -26,23 +26,23 @@
         </el-form>
         <div class="split-line" v-if="$slots.headers && ifShowSplitLine"></div>
         <slot name="headers"></slot>
-        <div class="float-right">
+        <div v-if="search.mode === 'keywords'" class="float-right">
           <el-popover popper-class="float-right-pop" v-model="quickFilterVisible" placement="bottom" width="240">
             <div class="quick-filter-content">
               <div v-for="(item, index) in quickFilterCondition">
                 <p>{{ item[0].label }}</p>
-                <!-- <hite-checkbox-group v-if="quickFilterForm[item.name]" v-model="quickFilterForm[item.name]"> -->
-                <!-- <hite-checkbox-group v-model="quickFilterForm">
-                  <span v-for="(option, optionIndex) in item[1]" >
-                    <hite-checkbox :key="option.id" :label="option.label"></hite-checkbox>
-                    <br v-if="optionIndex % 2 !== 0" />
-                  </span>
-                </hite-checkbox-group> -->
+                <hite-checkbox-group v-model="quickFilterForm[item[0].name]">
+                  <hite-row>
+                    <hite-col :key="option.id" v-for="(option, optionIndex) in item[1]" :span="12">
+                      <hite-checkbox :label="option.value">{{ option.label }}</hite-checkbox>
+                    </hite-col>
+                  </hite-row>
+                </hite-checkbox-group>
                 <el-divider v-if="index !== quickFilterCondition.length - 1" class="divider"></el-divider>
               </div>
             </div>
             <hite-button-group slot="reference">
-              <el-button @click.stop="openQuickFilter" type="primary">筛选(5)<i
+              <el-button @click.stop="openQuickFilter" type="primary">筛选({{ quickFilterNums }})<i
                   class="el-icon-arrow-down el-icon--right"></i></el-button>
               <el-button @click.stop="clearQuickFilter" type="primary" icon="el-icon-close"></el-button>
             </hite-button-group>

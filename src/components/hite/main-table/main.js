@@ -103,28 +103,48 @@ export default {
       }
       return true
     },
+
     quickFilterCondition() {
+      console.log('111', this.config.columns);
       const columns = this.config.columns.filter(item => {
         if (item.enum) {
+          if (item.hideQuickFilter) {
+            return false;
+          }
           if (typeof item.hidden === 'function') {
             return !item.hidden();
           } else {
             return true;
           }
         } else {
+          if (item.type === 'template' && item.options?.length > 0) {
+            return true;
+          }
           return false;
         }
       });
 
       let columnGroup = [];
       columns.forEach(item => {
-        const enumsOptions = this.__getOptions(item.enum)
-        this.quickFilterForm[item.name] = [];
-        columnGroup.push([item, enumsOptions]);
+        if (item.enum) {
+          const enumsOptions = this.__getOptions(item.enum)
+          columnGroup.push([item, enumsOptions]);
+        } else if(item.options) {
+          columnGroup.push([item, item.options])
+        }
+        this.$set(this.quickFilterForm, item.name, [])
       });
-      console.log("🚀 ~ qucikFilterCondition ~ this.quickFilterForm:", this.quickFilterForm)
       return columnGroup;
+    },
+
+    quickFilterNums() {
+      let result = 0;
+      for (let key in this.quickFilterForm) {
+        result += this.quickFilterForm[key].length;
+      }
+      return result;
     }
+
   },
   created() {
     this.init();
@@ -459,6 +479,9 @@ export default {
           }
         }
       }
+
+      this.combineQuickFilter(config);
+
       if (this.sort != null) {
         config.sort = this.sort;
       }
@@ -468,6 +491,23 @@ export default {
       }
       this.$emit("load", config);
     },
+
+    combineQuickFilter(config) {
+      // 组装快捷筛选参数
+      if (this.quickFilterNums > 0) {
+        const filters = [];
+        for (let key in this.quickFilterForm) {
+          const selected = this.quickFilterForm[key];
+          if (selected.length > 0) {
+            filters.push(this.__newFilter({
+              "column": key, "comparison": "IN", "params": selected, "condition": "AND",
+            }));
+          }
+        }
+        config.filters = this.__andFilters(config.filters, filters);
+      }
+    },
+
     changeHandle(index, val, filter) {
       //介于和在列表中的paramsFR等暂时不清空
       this.changeCom({ index, filter })
@@ -570,7 +610,7 @@ export default {
       this.quickFilterVisible = true;
     },
     clearQuickFilter() {
-      console.log('clear',);
+      this.quickFilterForm = {};
     }
   },
   watch: {
@@ -582,6 +622,7 @@ export default {
         } else {
           this.search.filters.push({ column: "", comparison: "EQ", params: "", condition: "AND" });
           this.search.keywords = "";
+          this.quickFilterForm = {};
         }
         this.advancedSearched = false
       }
