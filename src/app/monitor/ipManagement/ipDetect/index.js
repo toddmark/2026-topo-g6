@@ -117,7 +117,7 @@ export default {
       progressTopic: "",
       resultListTopic: "",
       scanTableConfig: {
-        selectMode: null,
+        selectMode: false,
         height: 500,
         columns:[
           { name: "ip", label: "IP", type: 'ip', width: 160, widthFixed: true,},
