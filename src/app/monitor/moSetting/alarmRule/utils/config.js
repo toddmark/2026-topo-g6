@@ -71,6 +71,7 @@ export const getTableConfig = (args = {}) => {
         enum: "system_flag",
         width: 80,
         widthFixed: true,
+        hideQuickFilter: true,
       },
       {
         name: "updatedTime",

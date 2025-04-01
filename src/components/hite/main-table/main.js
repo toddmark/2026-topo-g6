@@ -117,7 +117,7 @@ export default {
             return true;
           }
         } else {
-          if (item.type === 'template' && item.options?.length > 0) {
+          if (['template','enum'].includes(item.type) && item.options?.length > 0) {
             return true;
           }
           return false;
