@@ -77,7 +77,7 @@
     <DownLinkDialog v-if="downLinkConfig.visible" :id="downLinkConfig.id" :model="downLinkConfig.model"
       :topoConfig="config" @refreshTopo="refreshTopo" @close="handleDownLinkDialogClose"></DownLinkDialog>
     <DeviceControlVue ref="deviceControl" />
-    <DeviceRefresh ref="deviceRefresh" />
+    <DeviceRefresh ref="deviceRefresh" @refreshTopo="refreshTopo"/>
     <LinkRefresh ref="linkRefresh" @refreshTopo="refreshTopo" :graph="graph" />
     <ResourcePerformanceView ref="resourcePerformanceView" @refreshTopo="refreshTopo" />
     <CurrAlarmDialog ref="currAlarmDialog" />
@@ -965,6 +965,7 @@ export default {
 
       if (isDelete) {
         if (!options?.callback) {
+          this.unSaveChange = true;
           this.$message.success("删除成功,请点击【保存】!");
         } else {
           options?.callback();
