@@ -22,7 +22,6 @@ export default {
      */
     emitToolsClick(topoToolVue, type, value) {
       const renderData = this.graph?.save() || {};
-      console.log("🚀 ~ emitToolsClick ~ renderData:", renderData)
       if (!this.graph) {
         return;
       }
@@ -239,7 +238,7 @@ export default {
             // label: "环形",
             "circular": {
               type: 'circular',
-              radius: this.topoData.nodes.length * 10 + 100,
+              radius: renderData.nodes.length * 10 + 100,
             },
             // label: "树形",
             "dagre": {
@@ -270,6 +269,9 @@ export default {
               preventOverlap: true,
               nodeSize: 600,
             },
+            "tree-layout": {
+              type: "tree-layout"
+            }
             // "force2": {
             //   type: 'force2',
             //   linkDistance: 150,
@@ -309,7 +311,7 @@ export default {
           // console.log("🚀 ~ emitToolsClick ~ renderData:", renderData)
 
           const selectedNodes = this.graph.findAllByState('node', 'selected');
-          if (selectedNodes.length > 1 && !['dagre'].includes(topoToolVue.layoutType)) {
+          if (selectedNodes.length > 1) {
             const layoutItem = layoutConfig[topoToolVue.layoutType];
             if (topoToolVue.layoutType === 'grid') {
               this.layoutCount++;
@@ -334,41 +336,26 @@ export default {
           }
 
 
-          if (['dagre', 'force'].includes(topoToolVue.layoutType)) {
-            // !布局树形特殊处理 http://192.168.7.24:8585/browse/NMS2-2017
-            if (!layoutConfig[topoToolVue.layoutType]) {
-              layoutConfig = { type: topoToolVue.layoutType };
-              this.graph.updateLayout(layoutConfig);
-            } else {
-              this.graph.updateLayout(layoutConfig[topoToolVue.layoutType]);
-            }
+          this.graph.destroyLayout();
+          const subgraphLayout = new G6.Layout[layoutConfig[topoToolVue.layoutType].type](layoutConfig[topoToolVue.layoutType]);
+          const lockedCombos = renderData.combos.filter(item => item.config.isLock).map(item => item.id);
 
-            this.graph.fitView(20);
-            setTimeout(() => {
-              this.graph.positionsAnimate();
-            }, 200)
-          } else {
-            this.graph.destroyLayout();
-            const subgraphLayout = new G6.Layout[layoutConfig[topoToolVue.layoutType].type](layoutConfig[topoToolVue.layoutType]);
-            const lockedCombos = renderData.combos.filter(item => item.config.isLock).map(item => item.id);
+          const renderDataNodes = renderData.nodes.filter(item =>
+            !item.config.isLock &&
+            (item.comboId ? !lockedCombos.includes(item.comboId) : true)
+          );
 
-            const renderDataNodes = renderData.nodes.filter(item =>
-              !item.config.isLock &&
-              (item.comboId ? !lockedCombos.includes(item.comboId) : true)
-            );
+          subgraphLayout.init({
+            nodes: renderDataNodes,
+            combos: renderData.combos.filter(item => !item.config.isLock),
+            // edges: renderData.edges,
+          });
 
-            subgraphLayout.init({
-              nodes: renderDataNodes,
-              combos: renderData.combos.filter(item => !item.config.isLock),
-              // edges: renderData.edges,
-            });
+          // 执行布局
+          subgraphLayout.execute();
 
-            // 执行布局
-            subgraphLayout.execute();
-
-            // 图实例根据数据更新节点位置
-            this.graph.positionsAnimate();
-          }
+          // 图实例根据数据更新节点位置
+          this.graph.positionsAnimate();
 
           // 动画执行完差不多1s左右，就这样吧，累了
           setTimeout(() => {
@@ -610,7 +597,7 @@ export default {
             //       break;
             //   }
             // }
-            console.log('labels',labels);
+            console.log('labels', labels);
             if (labels.some(item => item.includes(topoToolVue.searchLabel))) {
               result = true;
             }
