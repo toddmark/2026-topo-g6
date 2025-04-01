@@ -81,7 +81,8 @@
     <LinkRefresh ref="linkRefresh" @refreshTopo="refreshTopo" :graph="graph" />
     <ResourcePerformanceView ref="resourcePerformanceView" @refreshTopo="refreshTopo" />
     <CurrAlarmDialog ref="currAlarmDialog" />
-    <RightMenuDiscoverEntry ref="RightMenuDiscoverEntry" :currentTopoId="currentTopoId" :graph="graph" />
+    <RightMenuDiscoverEntry ref="RightMenuDiscoverEntry" :currentTopoId="currentTopoId" :graph="graph"
+      @refreshTopo="refreshTopo" />
 
     <!-- ↑ 右键菜单组件 ↑ -->
 
@@ -401,7 +402,7 @@ export default {
     //     topology_line_working_state_change: [
     //       {
     //         resourceId: 2237,
-    //         workingState: "unknow",
+    //         workingState: "unknown",
     //       },
     //     ],
     //     storm_topology_change: ["{\"alarmResourceIds\":[6,7,8,9,10,11,107,108,77,78,79,80,81,83,84,539,540,541,542,543]}"],
