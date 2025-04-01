@@ -92,7 +92,7 @@
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeAddScanDialog">{{ mode !== 'review'? '取消': '关闭'}}</hite-button>
-        <hite-button @click="confirmAddScan" :loading="addScanLoading" v-if="mode !== 'review'">确定</hite-button>
+        <hite-button @click="confirmAddScan" :loading="addScanLoading" v-if="mode !== 'review'">执行</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="扫描结果" :visible.sync="dialogScanTableVisible" width="700px" @close="closeScanTableDialog">
