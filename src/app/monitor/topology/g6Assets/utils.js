@@ -989,7 +989,7 @@ const formatEdgeColor = (edgeModel, options) => {
     // 环网链路阻塞，灰色
     result.stroke = "#a8a8a8";
     result.lineDash = 1;
-  } else if (workingState === "offline") {
+  } else if (workingState?.toUpperCase() === "OFFLINE") {
     result.stroke = "#EC3F3F"; //red
     result.lineDash = 1;
   } else {

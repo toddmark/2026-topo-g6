@@ -1499,8 +1499,9 @@ export default {
           const target = item.getTarget();
           if (linesChangeResourceIds.includes(model.resourceId)) {
             let deviceOff = false;
-            if (linesChange[model.resourceId].workingState === 'unknown') {
-              if (source.getModel().workingState === 'offline' || target.getModel().workingState === 'offline') {
+            if (linesChange[model.resourceId].workingState?.toUpperCase() === 'UNKNOWN') {
+              if (source.getModel().workingState?.toUpperCase() === 'OFFLINE'
+                || target.getModel().workingState?.toUpperCase() === 'OFFLINE') {
                 deviceOff = true;
               }
             }
