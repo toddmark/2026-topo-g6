@@ -473,10 +473,6 @@ export default {
         getHubLink(currentNode.id, newAddResourceIds).then((res) => {
           if (res.status === 200) {
             const { hubList, linkList } = res.data;
-            // http://192.168.7.24:8585/browse/NMS2-6788
-            if (nodes.length === 1 && hubList.length === 1) {
-              return;
-            }
             const needToDraw = handleHubPath({ nodes, linkList, hubList, graph: this.graph });
             drawHubPath({ needToDraw, linkList, hubList, self: this })
           }
