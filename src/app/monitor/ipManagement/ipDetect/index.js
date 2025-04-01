@@ -69,6 +69,7 @@ export default {
           ]
         },
         sort: { column: 'updatedTime', order: 'desc' },
+        total: 0,
       },
       page: [],
       addScanLoading: false,
@@ -144,6 +145,9 @@ export default {
         }
       })
     },
+    refreshTable() {
+      this.$refs.table.reloadData();
+    },
     batchDelIpDetect() {
       let selection = this.$refs.table.getSelection();
       if(selection.length == 0) {
@@ -169,6 +173,7 @@ export default {
         ipDetectService.deleteIpDetects(ids).then(res => {
           if (res.status === 200) {
             this.$deleteInfo(res.data);
+            this.refreshTable();
           } else {
             this.$errorTip(res.message);
           }
@@ -215,6 +220,7 @@ export default {
         ipDetectService.deleteIpDetects(row.id).then(res => {
           if (res.status === 200) {
             this.$deleteInfo(res.data);
+            this.refreshTable();
           } else {
             this.$errorTip(res.message);
           }
