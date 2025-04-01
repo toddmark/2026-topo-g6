@@ -840,6 +840,13 @@ export default {
             config.selectedItem.setState("selected", true)
           }
           const collapsed = !config.collapsed
+
+          setTimeout(() => {
+            //NMS2-1885 组收缩后鹰眼效果不同步
+            const saveData = this.graph.save();
+            this.graph.changeData(saveData);
+          }, 0)
+
           item.update({
             config: {
               ...config,
