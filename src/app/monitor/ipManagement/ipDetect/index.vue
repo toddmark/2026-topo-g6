@@ -35,7 +35,7 @@
         </hite-main-table>
       </div>
     </div>
-    <hite-dialog :title="(mode === 'edit'? '编辑': mode === 'add'? '新增': '查看') + 'IP扫描'" :visible.sync="dialogAddScanVisible" width="600px" @close="closeAddScanDialog">
+    <hite-dialog :title="(mode === 'edit'? '执行': mode === 'add'? '新增': '查看') + 'IP扫描'" :visible.sync="dialogAddScanVisible" width="600px" @close="closeAddScanDialog">
       <div class="dialog-wrapper add-scan-dialog" v-loading="addScanLoading">
         <hite-form :model="addScanForm" :rules="addScanRules" label-position="right" label-width="100px"
           ref="addScanForm" class="dialog-form">
