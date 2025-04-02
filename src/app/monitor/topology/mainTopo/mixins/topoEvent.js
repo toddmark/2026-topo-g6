@@ -518,8 +518,10 @@ export default {
 
         const { item } = evt;
         const { id } = item.getModel();
-        if (!isVirtualNode(item.getModel()) && !id.includes(floatBg)) {
-          item.toFront();
+        if (id) {
+          if (!isVirtualNode(item.getModel()) && !id.includes(floatBg)) {
+            item.toFront();
+          }
         }
         graph.setItemState(item, "hover", true);
 
