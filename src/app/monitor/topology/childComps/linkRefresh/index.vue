@@ -205,9 +205,10 @@ export default {
     },
 
     getLinkTalble() {
-      this.linkTable = this.topo.data.edges.filter(
+      const links = this.topo.data.edges.filter(
         (edge) => edge.id == undefined
       );
+      this.linkTable = JSON.parse(JSON.stringify(links));
       this.linkTableGet = true;
       this.$nextTick(() => {
         this.$refs.linkTable.$refs.linkTable.$refs.table.toggleAllSelection();
