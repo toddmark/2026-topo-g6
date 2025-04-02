@@ -329,8 +329,9 @@ export default {
           if (valid) {
             // 根节点校验平台信息
             if (this.form.parentId == null) {
+              this.form.systemName = this.form.systemName.trim();
               const { systemName, systemTitle, systemLogo, systemFavicon } = this.form;
-              const ifHasSystemInfo = systemName.trim().length || systemLogo;
+              const ifHasSystemInfo = systemName.length || systemLogo;
 
               if (!ifHasSystemInfo) {
                 return this.$message.error("请填写系统名称或配置系统LOGO");
