@@ -604,8 +604,17 @@ export default {
             model.style.endArrow.fill = '#ec3f3f';
             model.style.endArrow.stroke = '#ec3f3f';
           }
+
           item.update(model);
         } else {
+          item.update({
+            deviceOff: false,
+          });
+        }
+
+        // 停用不处理线路
+        if (model.config?.resourceInfo?.monitorState.toString() === "0") {
+          model.deviceOff = false;
           item.update({
             deviceOff: false,
           });
