@@ -105,7 +105,7 @@ export default {
       } else if (
         [this.OFFLINE_STATUS, this.NEVER_ONLINE_STATUS].includes(ipStatus)
       ) {
-        cls = "red-column";
+        cls = "ip-offline-column";
       } else if ([this.UNKNOWN_STATUS].includes(ipStatus)) {
         cls = "unknown-column";
       }

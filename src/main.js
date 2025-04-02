@@ -52,7 +52,8 @@ import '@/styles/theme/index.scss';
 import "./mixins";
 
 import "./icons"; // icon
-import "./utils/error-log"; // error log
+//NMS2-6215 在拓扑图上操作，console报错后系统卡死
+// import "./utils/error-log"; // error log
 import { getQueryObject } from "./utils"; // error log
 
 import * as filters from "./filters"; // global filters

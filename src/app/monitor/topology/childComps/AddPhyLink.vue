@@ -94,7 +94,7 @@ export default {
           }
         })
         .catch((ex) => {
-          // this.$error("保存失败", ex);
+          this.$error("保存失败", ex);
           console.log(ex);
         });
     },

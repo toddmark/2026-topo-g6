@@ -999,7 +999,6 @@ export default {
 
     reconnectOnView({ id, credentialId, type }) {
       this.data[type].status = 0;
-      console.log("ddd", this.data[type]);
       toolService
         .testConnection(id, credentialId)
         .then((res) => {
@@ -1087,7 +1086,6 @@ export default {
     },
 
     changeRule(protocol, id) {
-      console.log("🚀 ~ changeRule ~ protocol, id:", protocol, id);
       this.currentClick = {
         protocol,
         id,
@@ -1147,7 +1145,6 @@ export default {
       })
     },
     $afterSave(id, options) {
-      console.trace("🚀 credential ~ $afterSave ~ options:", options)
       const paramsData = {};
       this.checkListForm.checkList.forEach((item) => {
         paramsData[item] = this.data[item];

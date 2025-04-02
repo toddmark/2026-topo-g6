@@ -389,7 +389,7 @@
 
       .ip-address-count-item-offline {
         .ip-address-count-desc {
-          color: var(--el-progress-bar-red);
+          color: var(--ip-offline-font-color);
         }
         .ip-address-count-used {
           .ip-address-count-icon {
@@ -662,8 +662,8 @@
         color: var(--el-progress-bar-green);
       }
 
-      &.tooltip-form-value-red {
-        color: var(--el-progress-bar-red);
+      &.tooltip-form-value-offline {
+        color: var(--ip-offline-font-color);
       }
 
       &.tooltip-form-value-unknown {

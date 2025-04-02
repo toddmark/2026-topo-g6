@@ -203,9 +203,9 @@ export default {
           this.graph.focusItem(graphNodes.at(-1).id, true, {
             easing: "easeCubic",
             duration: 400,
-            callback: () => {
-              this.$emit("save");
-            },
+            // callback: () => {
+            //   this.$emit("save");
+            // },
           });
         });
 
@@ -312,8 +312,8 @@ export default {
           //     return item;
           //   });
           // });
-
           if (edgesResourceIds.length === 0) {
+            resolve();
             return;
           }
           resourceService.topoPeek(edgesResourceIds).then((res) => {
@@ -337,83 +337,48 @@ export default {
                 this.graph.emit("aftercreateedge");
               }
             });
+            resolve();
           });
         });
       });
     },
 
-    createHostToSoftwareLink() {
-      // *该方法创建的均为示意链路，表示主机与软件之间的关联关系
-      // *无需考虑重复划线。因为基于新建图元的处理
-      const allNodes = this.graph.getNodes();
+    createHostToSoftwareLink(options) {
+      try {
+        // *该方法创建的均为示意链路，表示主机与软件之间的关联关系
+        // *无需考虑重复划线。因为基于新建图元的处理且该链路不做存储
+        const allNodes = this.graph.getNodes();
 
-      if (this.addNewSoftware.length > 0) {
-        // 根据 hostId 查找 host（resourceId）并画线
-        this.addNewSoftware.forEach((softwareItem) => {
-          const currentHostId = softwareItem.config.hostId;
-          const sourceNode = allNodes?.filter(
-            (item) => item.getModel().resourceId === softwareItem.resourceId
-          )[0];
-          const targetNode = allNodes?.filter(
-            (item) => item.getModel().resourceId === currentHostId
-          )[0];
-
-          if (sourceNode && targetNode) {
-            let edge = {
-              config: {
-                resourceInfo: null,
-                arrow: "topo-line",
-                isVirtualEdge: true,
-                disableLineDash: true,
-              },
-              source: "",
-              target: "",
-              label: "",
-              resourceClass: "",
-              style: { lineDash: [10, 2, 2, 4] },
-              labelCfg: {
-                style: {
-                  fill: this.topoConfig.labelColor,
-                },
-              },
-            };
-            const model = targetNode.getModel();
-            edge.source = sourceNode.getModel().id;
-            edge.target = targetNode.getModel().id;
-            edge.id = `temp_${(Math.random() + 1)
-              .toString(36)
-              .substring(7)}_${new Date().getSeconds()}`;
-            this.graph.addItem("edge", edge);
+        if (options) {
+          if (options.event === 'initG6') {
+            // 拓扑图初始化线路补充逻辑
+            const initNewSoftware = allNodes.filter(item => item.getModel().config?.hostId)
+              .map(item => item.getModel());
+            const allEdges = this.graph.getEdges().map(item => item.getModel());
+            this.addNewSoftware = initNewSoftware;
           }
-        });
-      }
+        }
 
-      if (this.addNewHost.length > 0) {
-        this.addNewHost.forEach((hostItem) => {
-          const currentHostId = hostItem.resourceId;
-          const sourceNode = allNodes?.filter(
-            (item) => item.getModel().resourceId === hostItem.resourceId
-          )[0];
-          const targetNode = allNodes?.filter(
-            (item) => item.getModel().config.hostId === currentHostId
-          );
+        if (this.addNewSoftware.length > 0) {
+          const allEdges = this.graph.getEdges().map(item => item.getModel());
+          // 根据 hostId 查找 host（resourceId）并画线
+          this.addNewSoftware.forEach((softwareItem) => {
+            const currentHostId = softwareItem.config.hostId;
+            const sourceNode = allNodes?.filter(
+              (item) => item.getModel().resourceId === softwareItem.resourceId
+            )[0];
+            const targetNode = allNodes?.filter(
+              (item) => item.getModel().resourceId === currentHostId
+            )[0];
 
-          if (sourceNode && targetNode.length > 0) {
-            targetNode.forEach((targetItem) => {
-              if (
-                this.addNewSoftware.some(
-                  (softwareItem) =>
-                    softwareItem.resourceId === targetItem.getModel().resourceId
-                )
-              ) {
-                return;
-              }
-              // !crazy: 这个地方一定要用新对象，因为g6 的 getModel 竟然依赖创建前的新对象
+            if (sourceNode && targetNode) {
               let edge = {
                 config: {
+                  notSave: true,
                   resourceInfo: null,
                   arrow: "topo-line",
                   isVirtualEdge: true,
+                  disableLineDash: true,
                 },
                 source: "",
                 target: "",
@@ -426,19 +391,75 @@ export default {
                   },
                 },
               };
+              // const model = targetNode.getModel();
               edge.source = sourceNode.getModel().id;
-              edge.target = targetItem.getModel().id;
+              edge.target = targetNode.getModel().id;
               edge.id = `temp_${(Math.random() + 1)
                 .toString(36)
                 .substring(7)}_${new Date().getSeconds()}`;
+                // 如果画的线已经存在，那么不画
+              let ifExist = allEdges.find(item => item.source === edge.source && item.target === edge.target);
+              if(!ifExist) {
+                this.graph.addItem("edge", edge);
+              }
+            }
+          });
+        }
 
-              this.graph.addItem("edge", edge);
-            });
-          }
-        });
+        if (this.addNewHost.length > 0) {
+          this.addNewHost.forEach((hostItem) => {
+            const currentHostId = hostItem.resourceId;
+            const sourceNode = allNodes?.filter(
+              (item) => item.getModel().resourceId === hostItem.resourceId
+            )[0];
+            const targetNode = allNodes?.filter(
+              (item) => item.getModel().config.hostId === currentHostId
+            );
+
+            if (sourceNode && targetNode.length > 0) {
+              targetNode.forEach((targetItem) => {
+                if (
+                  this.addNewSoftware.some(
+                    (softwareItem) =>
+                      softwareItem.resourceId === targetItem.getModel().resourceId
+                  )
+                ) {
+                  return;
+                }
+                // !crazy: 这个地方一定要用新对象，因为g6 的 getModel 竟然依赖创建前的新对象
+                let edge = {
+                  config: {
+                    resourceInfo: null,
+                    arrow: "topo-line",
+                    isVirtualEdge: true,
+                  },
+                  source: "",
+                  target: "",
+                  label: "",
+                  resourceClass: "",
+                  style: { lineDash: [10, 2, 2, 4] },
+                  labelCfg: {
+                    style: {
+                      fill: this.topoConfig.labelColor,
+                    },
+                  },
+                };
+                edge.source = sourceNode.getModel().id;
+                edge.target = targetItem.getModel().id;
+                edge.id = `temp_${(Math.random() + 1)
+                  .toString(36)
+                  .substring(7)}_${new Date().getSeconds()}`;
+
+                this.graph.addItem("edge", edge);
+              });
+            }
+          });
+        }
+
+        this.graph.emit("aftercreateedge");
+      } catch (error) {
+        console.error(error);
       }
-
-      this.graph.emit("aftercreateedge");
     },
     checkifHasHublink(nodes) {
       const newAddResourceIds = this.graph.getNodes()
@@ -452,10 +473,6 @@ export default {
         getHubLink(currentNode.id, newAddResourceIds).then((res) => {
           if (res.status === 200) {
             const { hubList, linkList } = res.data;
-            // http://192.168.7.24:8585/browse/NMS2-6788
-            if (nodes.length === 1 && hubList.length === 1) {
-              return;
-            }
             const needToDraw = handleHubPath({ nodes, linkList, hubList, graph: this.graph });
             drawHubPath({ needToDraw, linkList, hubList, self: this })
           }
