@@ -1591,9 +1591,7 @@ export default {
       const menus = document.body.querySelectorAll(".port-panel-context-menu-custom");
       if(menus && menus.length > 0) {
         for(const _menu of menus) {
-          if(!_menu.contains(e.target)) {
-            _menu.parentNode.removeChild(_menu);
-          }
+          _menu.parentNode.removeChild(_menu);
         }
       }
     },
