@@ -1,4 +1,5 @@
 import ipDetectService from '@/api/monitor/ipDetectService.js';
+import { getArray } from "@/utils/index";
 
 const getInitAddScanData = () => {
   return {
@@ -6,8 +7,7 @@ const getInitAddScanData = () => {
     label: '',
     ipRanges: [],
     skipOnPingFail: true,
-    tcpPorts: [80, 8080, 443, 21, 22, 23],
-    udpPorts: [161, 162, 69],
+    tcpPorts: [80, 8080, 443, 21, 22, 23, 161, 162, 69],
     usePing: true,
     useTcpPort: true,
     useUdpPort: false,
@@ -83,7 +83,7 @@ export default {
           {required: true, message: '不能为空', trigger: 'change'}
         ],
       },
-      tcpOptions: [{
+      portOptions: [{
         label: 80,
         value: 80
       }, {
@@ -101,8 +101,7 @@ export default {
       }, {
         label: 23,
         value: 23
-      }],
-      udpOptions: [{
+      }, {
         label: 161,
         value: 161
       }, {
@@ -188,15 +187,14 @@ export default {
     openEditDialog(row) {
       ipDetectService.getIpDetect(row.id).then(res => {
         if (res.status === 200) {
-          this.addScanForm = res.data
-          this.tcpOptions = res.data.tcpPorts.map(port => ({
+          const tcpPorts = getArray(res.data.tcpPorts);
+          const udpPorts = getArray(res.data.udpPorts);
+          res.data.tcpPorts = [...tcpPorts, ...udpPorts];
+          this.addScanForm = res.data;
+          this.portOptions = this.addScanForm.tcpPorts.map((port) => ({
             value: port,
-            label: port
-          }))
-          this.udpOptions = res.data.udpPorts.map(port => ({
-            value: port,
-            label: port
-          }))
+            label: port,
+          }));
           this.dialogAddScanVisible = true
           this.mode = 'edit'
         } else {
@@ -271,22 +269,9 @@ export default {
     changeTcpPortsOptions(param) {
       if(param != null && param.length > 0) {
         param.forEach(p => {
-          const index = this.tcpOptions.findIndex(po => po.value == p)
+          const index = this.portOptions.findIndex(po => po.value == p)
           if(index < 0) {
-            this.tcpOptions.push({
-              label: p,
-              value: p
-            })
-          }
-        })
-      }
-    },
-    changeUdpPortsOptions(param) {
-      if(param != null && param.length > 0) {
-        param.forEach(p => {
-          const index = this.udpOptions.findIndex(po => po.value == p)
-          if(index < 0) {
-            this.udpOptions.push({
+            this.portOptions.push({
               label: p,
               value: p
             })
@@ -302,15 +287,14 @@ export default {
     openReviewScannerDialog(row) {
       ipDetectService.getIpDetect(row.id).then(res => {
         if (res.status === 200) {
-          this.addScanForm = res.data
-          this.tcpOptions = res.data.tcpPorts.map(port => ({
+          const tcpPorts = getArray(res.data.tcpPorts);
+          const udpPorts = getArray(res.data.udpPorts);
+          res.data.tcpPorts = [...tcpPorts, ...udpPorts];
+          this.addScanForm = res.data;
+          this.portOptions = this.addScanForm.tcpPorts.map((port) => ({
             value: port,
-            label: port
-          }))
-          this.udpOptions = res.data.udpPorts.map(port => ({
-            value: port,
-            label: port
-          }))
+            label: port,
+          }));
           this.dialogAddScanVisible = true
           this.mode = 'review'
         } else {
@@ -357,7 +341,14 @@ export default {
       this.dialogScanLoading = false;
     },
     openReviewResultListDialog(row) {
-      this.addScanForm = row
+      const tcpPorts = getArray(row.tcpPorts);
+      const udpPorts = getArray(row.udpPorts);
+      row.tcpPorts = [...tcpPorts, ...udpPorts];
+      this.addScanForm = row;
+      this.portOptions = this.addScanForm.tcpPorts.map((port) => ({
+        value: port,
+        label: port,
+      }));
       this.openScanTableDialog(this.addScanForm.id)
     },
     openScanTableDialog(taskId) {

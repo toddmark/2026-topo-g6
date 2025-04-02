@@ -72,22 +72,11 @@
           </hite-row>
           <hite-row>
             <hite-col :span="24">
-              <hite-form-item label="TCP端口" class="item-group">
+              <hite-form-item label="端口" class="item-group">
                 <hite-checkbox v-model="addScanForm.useTcpPort" :disabled="mode === 'review'"></hite-checkbox>
-                <hite-select v-model="addScanForm.tcpPorts" :options="tcpOptions" allow-create filterable
+                <hite-select v-model="addScanForm.tcpPorts" :options="portOptions" allow-create filterable
                              default-first-option multiple
                              placeholder="请选择" @change="changeTcpPortsOptions" :disabled="mode === 'review'"
-                             style="margin-left: 8px;"></hite-select>
-              </hite-form-item>
-            </hite-col>
-          </hite-row>
-          <hite-row>
-            <hite-col :span="24">
-              <hite-form-item label="UDP端口" class="item-group">
-                <hite-checkbox v-model="addScanForm.useUdpPort" :disabled="mode === 'review'"></hite-checkbox>
-                <hite-select v-model="addScanForm.udpPorts" :options="udpOptions" allow-create filterable
-                             default-first-option multiple
-                             placeholder="请选择" @change="changeUdpPortsOptions" :disabled="mode === 'review'"
                              style="margin-left: 8px;"></hite-select>
               </hite-form-item>
             </hite-col>
