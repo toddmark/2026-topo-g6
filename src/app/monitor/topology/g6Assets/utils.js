@@ -973,16 +973,12 @@ const formatEdgeColor = (edgeModel, options) => {
   }
 
 
-  //!颜色优先级： 一端离线 < 离线状态 < 告警等级
+  //!颜色优先级： 一端离线 = 离线状态 < 告警等级
 
   if (!alarmFilter) {
     alarmFilter = 1;
   }
 
-  // 一端离线
-  if (deviceOff) {
-    result.stroke = "#ec3f3f";
-  }
 
   // 离线状态
   if (stpStatus && stpStatus !== "0") {
@@ -994,6 +990,11 @@ const formatEdgeColor = (edgeModel, options) => {
     result.lineDash = 1;
   } else {
     // result.stroke = "#5dbc50"; // green
+  }
+
+  // 一端离线
+  if (deviceOff) {
+    result.stroke = "#ec3f3f";
   }
 
   // 告警等级

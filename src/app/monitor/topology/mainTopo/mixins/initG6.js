@@ -467,6 +467,10 @@ export default {
             domEagleEye.style.display = "none";
           }
         }
+        if (this.neetToFitview) {
+          this.graph.zoomTo(1);
+          this.graph.fitCenter();
+        }
       } else {
         if (!this.config.width || !this.config.height) {
           this.graph.fitView(20);
@@ -586,7 +590,7 @@ export default {
         const model = item.getModel();
         if (
           (sourceModel.workingState?.toUpperCase() === "OFFLINE" || targetModel.workingState?.toUpperCase() === "OFFLINE")
-          && model.workingState?.toUpperCase() === "UNKNOWN"
+          && model.workingState?.toUpperCase() === "ONLINE"
         ) {
           model.deviceOff = true;
 

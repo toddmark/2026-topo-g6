@@ -77,7 +77,7 @@
     <DownLinkDialog v-if="downLinkConfig.visible" :id="downLinkConfig.id" :model="downLinkConfig.model"
       :topoConfig="config" @refreshTopo="refreshTopo" @close="handleDownLinkDialogClose"></DownLinkDialog>
     <DeviceControlVue ref="deviceControl" />
-    <DeviceRefresh ref="deviceRefresh" @refreshTopo="refreshTopo"/>
+    <DeviceRefresh ref="deviceRefresh" @refreshTopo="refreshTopo" />
     <LinkRefresh ref="linkRefresh" @refreshTopo="refreshTopo" :graph="graph" />
     <ResourcePerformanceView ref="resourcePerformanceView" @refreshTopo="refreshTopo" />
     <CurrAlarmDialog ref="currAlarmDialog" />
@@ -352,6 +352,7 @@ export default {
       currentHull: null,
       lldpViewVisible: false,
       updateHullLock: false,
+      neetToFitview: false,
     };
   },
 
@@ -688,6 +689,11 @@ export default {
                   type: item.type === "node" ? "topo-node" : item.type,
                 }));
               }
+
+              if (data.elements.every(item => item.x === null && item.y === null)) {
+                this.neetToFitview = true;
+              }
+
               this.topoData.nodes = nodesToG6(data.elements, {
                 theme: this.$$theme,
               });
@@ -1497,11 +1503,12 @@ export default {
 
         this.graph?.getEdges()?.forEach((item) => {
           const model = item.getModel();
-          const source = item.getSource();
-          const target = item.getTarget();
           if (linesChangeResourceIds.includes(model.resourceId)) {
             let deviceOff = false;
+            // 当且仅当链路状态为 unknown 时，且有一端设备掉线，此链路被认为疑似掉线
             if (linesChange[model.resourceId].workingState?.toUpperCase() === 'UNKNOWN') {
+              const source = item.getSource();
+              const target = item.getTarget();
               if (source.getModel().workingState?.toUpperCase() === 'OFFLINE'
                 || target.getModel().workingState?.toUpperCase() === 'OFFLINE') {
                 deviceOff = true;
@@ -1627,21 +1634,35 @@ export default {
                 },
               },
             });
-            // const relativeEdge = item.getEdges();
-            // if (nodesChange[model.resourceId].onOffStatusEnum === 'OFFLINE') {
-            //   // 如果设备掉线了，那么与之相连的链路均为疑似告警
-            //   relativeEdge.forEach((item) => {
-            //     item.update({
-            //       deviceOff: true
-            //     })
-            //   });
-            // } else {
-            //   relativeEdge.forEach((item) => {
-            //     item.update({
-            //       deviceOff: false
-            //     })
-            //   });
-            // }
+
+            const relativeEdge = item.getEdges();
+            const onOffStatusEnum = nodesChange[model.resourceId].onOffStatusEnum?.toUpperCase();
+            if (onOffStatusEnum === 'OFFLINE') {
+              // 如果设备掉线了，与之相连的链路为 online 时处理为疑似告警
+              relativeEdge.forEach((item) => {
+                const model = item.getModel();
+                if (model.workingState?.toUpperCase() === "ONLINE") {
+                  item.update({
+                    deviceOff: true
+                  })
+                }
+              });
+            } else if (onOffStatusEnum === 'ONLINE') {
+              // 当设备恢复在线时，需要查找相关链路，或许相关链路的两端状态，均为在线，且链路本身也在线时，关闭疑似告警状态(deviceOff)
+              relativeEdge.forEach((item) => {
+                const model = item.getModel();
+                if (model.workingState?.toUpperCase() === "ONLINE") {
+                  const source = item.getSource();
+                  const target = item.getTarget();
+                  if (source.getModel().workingState?.toUpperCase() === 'ONLINE'
+                    && target.getModel().workingState?.toUpperCase() === 'ONLINE') {
+                    item.update({
+                      deviceOff: false
+                    })
+                  }
+                }
+              });
+            }
           }
         });
       }
