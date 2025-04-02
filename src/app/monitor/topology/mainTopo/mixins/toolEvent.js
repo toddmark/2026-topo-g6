@@ -149,6 +149,7 @@ export default {
           this.graph.zoom(0.9, { x: inX, y: inY });
           break;
         case "restore":
+          // 自适应
           this.graph.zoomTo(1);
           this.graph.fitCenter();
           break;
