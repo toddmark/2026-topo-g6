@@ -263,7 +263,7 @@
               width: 100,
               sortable: metricsItem.sortable,
               unit: metricsItem.unitConverter? metricsItem.unit: null,
-              type: colInfo && colInfo.dataType === 'enum'? 'enum': 'String',
+              type: colInfo && colInfo.dataType && colInfo.dataType.toUpperCase() === 'ENUM'? 'enum': 'String',
               enum: colInfo && colInfo.dict? colInfo.dict: '',
               divisor: divisor,
               filtrate: metricsItem.filtrate,

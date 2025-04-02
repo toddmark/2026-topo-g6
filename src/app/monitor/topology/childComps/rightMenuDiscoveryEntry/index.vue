@@ -163,6 +163,8 @@ export default {
                   this.credential = res.data;
                   this.discovery.plan.credentialList = [this.credential.id];
                   this.start();
+                } else {
+                  this.$errorTip("启动失败: SNMP" + res.message);
                 }
               })
             }

@@ -28,6 +28,7 @@
                   <hite-enum
                     v-model="data.row.state"
                     :options="data.column.options"
+                    :style="'color: ' + (data.column.options.find(op=>op.value===data.row.state).color)"
                   ></hite-enum>
                 </el-tooltip>
               </span>

@@ -33,7 +33,7 @@ export default {
           { name: "label", label: "名称", type:"template", width: 100 },
           { name: "description", label: "描述", width: 130},
           { name: "beginTime", label: "上次执行时间", type: Date, width: 180, widthFixed: true },
-          { name: "costTime", label: "耗时", type:"template", width:180, widthFixed: true},
+          { name: "costTime", label: "耗时", type:"template", width:180, widthFixed: true,search: false},
           { name: "state", label: "状态", type: "template", enum: 'ip_detect_state', width: 90, widthFixed: true },
         ],
         operation: {
@@ -416,9 +416,7 @@ export default {
       if(list && list.length > 0) {
         const result = JSON.parse(list[0])
         this.addScanForm.state = result.state
-        if(this.addScanForm.state === 'RUNNING') {
-          this.getScanTableList(this.addScanForm.id)
-        }
+        this.getScanTableList(this.addScanForm.id)
       }
     },
     refreshResultList(data) {
@@ -447,14 +445,11 @@ export default {
       return res;
     },
     getScanTableList(taskId) {
-      const config = {
-        pageNum: 1,
-        pageSize: 100000,
-      }
-      return ipDetectService.getDetectResultList(taskId, config).then(res => {
+      return ipDetectService.getIpDetect(taskId).then(res => {
         if(res.status == 200) {
-          this.scanPage = res.data.rows
-          this.scanTableConfig.total = res.data.total
+          this.addScanForm = res.data;
+          this.scanPage = res.data.results
+          this.scanTableConfig.total = res.data.results.length
         } else {
           this.$error("读取失败", res);
         }

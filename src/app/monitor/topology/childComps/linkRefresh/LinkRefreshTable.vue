@@ -153,7 +153,8 @@ export default {
     },
 
     refreshTopo() {
-      this.$emit("getTopo");
+      // this.$emit("getTopo");
+      this.$emit("refreshTopo");
     },
   },
 };
