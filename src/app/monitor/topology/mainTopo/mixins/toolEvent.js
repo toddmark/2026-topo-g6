@@ -6,10 +6,13 @@ import { nodeLabelOptions, linkLabelOptions } from "../../constant";
 export default {
 
   data() {
-    return { lastSearchItem: null, layoutCount: 0, };
+    return {
+      lastSearchItem: null, layoutCount: 0,
+    };
   },
 
-  mounted() { },
+  mounted() {
+  },
 
   methods: {
 
@@ -150,10 +153,20 @@ export default {
           this.graph.fitCenter();
           break;
         case "fullscreen":
-          document.getElementById("mountNode").requestFullscreen();
+          const mountedDom = document.getElementById("mountNode");
+          mountedDom.requestFullscreen();
+          const fullscreenchangeEvent = (e) => {
+            console.log(e)
+          }
+          mountedDom.removeEventListener("fullscreenchange", fullscreenchangeEvent);
+
+          mountedDom.addEventListener("fullscreenchange", fullscreenchangeEvent);
           break;
         case "adjust":
           // this.graph.fitView(0);
+          // 自适应
+          // NMS2-6940 点击全屏后再点击自适应，会有部分图元放到了默认画布之外
+          this.graph.changeSize(this.currentGraphSize.width, this.currentGraphSize.height);
           this.graph.fitView([20, 20, 20, 20]);
           break;
         case "eagleEye":
@@ -597,7 +610,7 @@ export default {
             //       break;
             //   }
             // }
-            console.log('labels', labels);
+            // console.log('labels', labels);
             if (labels.some(item => item.includes(topoToolVue.searchLabel))) {
               result = true;
             }

@@ -19,7 +19,7 @@ import { alarmStatistic } from "@/api/topology";
 export default {
   data() {
     return {
-
+      currentGraphSize: { width: null, height: null }
     }
   },
 
@@ -554,6 +554,11 @@ export default {
         this.changeLoading(false);
       }
 
+      this.currentGraphSize = {
+        width: this.graph.getWidth(),
+        height: this.graph.getHeight(),
+      }
+
       this.$emit("isBusy", false);
       this.lastSaveData = this.graph.save();
 
@@ -591,7 +596,6 @@ export default {
         const sourceModel = item.getSource().getModel();
         const targetModel = item.getTarget().getModel();
         const model = item.getModel();
-        console.log('mode.',model.workingState, sourceModel.workingState, targetModel.workingState);
         if (
           (sourceModel.workingState?.toUpperCase() === "OFFLINE" || targetModel.workingState?.toUpperCase() === "OFFLINE")
           && ["UNKNOWN", "ONLINE"].includes(model.workingState?.toUpperCase())
