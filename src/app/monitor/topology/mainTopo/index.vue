@@ -1509,10 +1509,10 @@ export default {
             let deviceOff = false;
             // 当且仅当链路状态为 unknown 或 online 时，且有一端设备掉线，此链路被认为疑似掉线
             if (["UNKNOWN", "ONLINE"].includes(linesChange[model.resourceId].workingState?.toUpperCase())) {
-              const source = item.getSource();
-              const target = item.getTarget();
-              if (source.getModel().workingState?.toUpperCase() === 'OFFLINE'
-                || target.getModel().workingState?.toUpperCase() === 'OFFLINE') {
+              const source = item.getSource().getModel();
+              const target = item.getTarget().getModel();
+              if (source.config?.resourceInfo?.workingState?.toUpperCase() === 'OFFLINE'
+                || target.config?.resourceInfo?.workingState?.toUpperCase() === 'OFFLINE') {
                 deviceOff = true;
               }
             }
