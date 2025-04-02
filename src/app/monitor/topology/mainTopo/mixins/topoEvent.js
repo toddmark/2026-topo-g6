@@ -619,13 +619,12 @@ export default {
       graph.on("node:click", (evt) => {
         const currentMode = graph.getCurrentMode();
         const { item: node } = evt;
-        if (currentMode === "default") {
-          // graph.setItemState(node, "selected", !node.hasState("selected")); // 切换选中
-        }
 
         if (evt.target.get('name').includes('alarm-')) {
           const model = node.getModel();
           this.openCurrAlarmDialog(model.resourceId)
+
+          // graph.setItemState(node, "selected", !node.hasState("selected")); // 切换选中
         }
       });
 
