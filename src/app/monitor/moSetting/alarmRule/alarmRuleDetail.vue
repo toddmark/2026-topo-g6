@@ -155,7 +155,7 @@
                       <hite-select
                         v-model="form.noticeMethodId"
                         :options="noticeMethodOptions"
-                        placeholder="请选择"
+                        placeholder=""
                         disabled
                         clearable
                         filterable
