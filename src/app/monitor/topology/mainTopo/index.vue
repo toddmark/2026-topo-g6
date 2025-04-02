@@ -1516,6 +1516,14 @@ export default {
                 deviceOff = true;
               }
             }
+
+            const currentLine = linesChange[model.resourceId];
+            if (currentLine?.monitorState.toString() === "0"
+              || model.config?.resourceInfo?.monitorState.toString() === "0") {
+              deviceOff = false;
+              linesChange[model.resourceId].workingState = 'ONLINE';
+            }
+
             // 画布更新
             item.update({
               workingState: linesChange[model.resourceId].workingState,
