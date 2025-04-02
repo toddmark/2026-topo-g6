@@ -1,5 +1,5 @@
 <template>
-  <div class="mibtree-container">
+  <div class="mibtree-container" v-loading="loading">
     <div class="search-wrapper">
       <hite-input placeholder="关键字查询" v-model="filterText" class="search-input">
         <div class="search-suffix" slot="suffix">
@@ -10,28 +10,29 @@
     </div>
     <div class="tree-wrapper">
       <hite-tree
+        v-if="showTree"
         class="filter-tree mib-tree"
+        :data="treeData"
         :props="defaultProps"
         :highlight-current="true"
         :expand-on-click-node="false"
-        lazy
-        :load="loadNode"
         node-key="nodeId"
         :default-expand-all="false"
         :filter-node-method="filterNode"
         :render-content="renderContent"
         @node-click="nodeClick"
-        @node-expand="nodeExpand"
         ref="tree"
-        v-if="showTree"
       >
       </hite-tree>
     </div>
     <hite-beeper type="websocket" topics="mib_change" @beep="reload"></hite-beeper>
   </div>
 </template>
+
 <script>
 import mibService from "@/api/monitor/mibService.js";
+import DebounceUtil from "@/utils/lodash/debounceUtil";
+import { queryAllMibTree } from "./utils/request";
 
 
 export default {
@@ -50,6 +51,8 @@ export default {
         }
       },
       showTree: true,
+      loading: false,
+      debounceUtil: new DebounceUtil(),
       manufacturerOptions: {}
     };
   },
@@ -64,21 +67,46 @@ export default {
   },
   watch: {
     filterText(val) {
-      this.$refs.tree.filter(val);
+      this.debounceUtil.call(this.triggerFilter, val);
     },
     currNodeId(val) {
       this.$refs.tree.setCurrentKey(val);
     }
   },
   created() {
+    this.debounceUtil.add(this.triggerFilter, 500);
+
     const dictionaryManufacturer = this.$store.getters.dictionaryInfo.network_manufacturer
     this.manufacturerOptions['common'] = '公共MIB库'
     dictionaryManufacturer.options.forEach(op => {
       this.manufacturerOptions[op.value] = op.label
     })
     // this.reload();
+
+    this.queryAllMibTree();
+  },
+  beforeDestroy() {
+    this.debounceUtil.removeAll();
+    this.debounceUtil = null;
   },
   methods: {
+    async queryAllMibTree() {
+      const { manufacturerOptions } = this;
+
+      this.loading = true;
+
+      const { success, data, message } = await queryAllMibTree({
+        manufacturerOptions,
+      });
+
+      this.loading = false;
+
+      if (!success) {
+        return this.$errorTip(message);
+      }
+
+      this.treeData = data;
+    },
     nodeClick(data, node) {
       if(data.iconType === 'manufacturer') {
         this.$refs.tree.setCurrentKey(null)
@@ -94,6 +122,13 @@ export default {
         return this.getFirstLeafId(data.children[0]);
       }
     },
+    triggerFilter(val) {
+      this.loading = true;
+      setTimeout(() => {
+        this.$refs.tree.filter(val);
+        this.loading = false;
+      }, 0);
+    },
     filterNode(value, data) {
       if (!value) return true;
       if(data.id == 'common') {
@@ -103,101 +138,6 @@ export default {
       //   return true;
       // }
       return data.label != null && data.label != '' && data.label.toUpperCase().indexOf(value.toUpperCase()) !== -1;
-    },
-    nodeExpand() {
-      this.$nextTick(() => {
-        if(this.filterText != null && this.filterText !== '') {
-          this.$refs.tree.filter(this.filterText);
-        }
-      })
-    },
-    loadNode(node, resolve) {
-      if (node.level === 0) {
-          mibService.queryMibManufacture().then(res => {
-          this.treeData = []
-          if(res.data) {
-            let commonManufacturer = null
-            for(const entry of Object.entries(res.data)) {
-              if(entry[0] != 'common') {
-                this.treeData.push({
-                  nodeId: entry[0],
-                  iconType: "manufacturer",
-                  id: entry[0],
-                  label: this.manufacturerOptions[entry[0]] != null? this.manufacturerOptions[entry[0]]: entry[0],
-                  isLeaf: entry[1] && entry[1].length > 0? false: true,
-                  childModels: entry[1] && entry[1].length > 0? entry[1].map(e => ({
-                    manufacturerId: entry[0],
-                    nodeId: e.id,
-                    id: e.id,
-                    label: e.mibName,
-                    iconType: 'document',
-                    isLeaf: e.containsChild? false: true
-                  })): []
-                })
-              } else {
-                commonManufacturer = entry
-              }
-            }
-            if(commonManufacturer != null) {
-              this.treeData.unshift({
-                nodeId: commonManufacturer[0],
-                iconType: "manufacturer",
-                id: commonManufacturer[0],
-                label: this.manufacturerOptions[commonManufacturer[0]] != null? this.manufacturerOptions[commonManufacturer[0]]: commonManufacturer[0],
-                isLeaf: commonManufacturer[1] && commonManufacturer[1].length > 0? false: true,
-                childModels: commonManufacturer[1] && commonManufacturer[1].length > 0? commonManufacturer[1].map(e => ({
-                  manufacturerId: commonManufacturer[0],
-                  nodeId: e.id,
-                  id: e.id,
-                  label: e.mibName,
-                  iconType: 'document',
-                  isLeaf: e.containsChild? false: true
-                })): []
-              })
-            }
-          }
-          resolve(this.treeData)
-        })
-      } else if (node.level === 1 || node.level > 2) {
-        if(node.data && node.data.childModels && node.data.childModels.length > 0) {
-          resolve(node.data.childModels)
-        } else {
-          resolve([])
-        }
-      } else if (node.level === 2){
-        mibService.queryMibTree(node.data.id).then(res => {
-          if(res.status == 200) {
-            if(res.data != null) {
-              this.recursionNodes([res.data], node.data.id, node.parent.data.id)
-              resolve([res.data])
-              this.$nextTick(() => {
-                if(this.filterText != null && this.filterText !== '') {
-                  this.$refs.tree.filter(this.filterText);
-                }
-              })
-            } else {
-              resolve([])
-            }
-          } else {
-            resolve([])
-            // this.$message.error(res.message);
-            this.$errorTip(res.message)
-          }
-        })
-      }
-    },
-    recursionNodes(arr, baseId, manufacturerId) {
-      arr.forEach(item => {
-        item.manufacturerId = manufacturerId
-        item.nodeId = baseId + '#' + item.id
-        if (item.smiType == 'OBJECT-IDENTIFIER' || (item.childModels && item.childModels.length > 0)) {
-          item.iconType = 1
-        } else {
-          item.iconType = 2
-        }
-        item.isLeaf = item.childModels && item.childModels.length > 0? false: true,
-        item.childModels && item.childModels.length > 0 && this.recursionNodes(item.childModels, baseId, manufacturerId)
-      })
     },
     remove(data) {
       this.$refs.tree.remove(data);
