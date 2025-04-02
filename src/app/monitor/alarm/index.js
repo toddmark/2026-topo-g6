@@ -628,8 +628,14 @@ export default {
           if (params.deleted) {
             params.confirmData.confirmInfo = "";
           } else {
-            const delayLabel = this.delayTimeOptions.find(item => item.value === this.ensureForm.delayTime).label
-            params.confirmData.confirmInfo += '[告警延迟' + delayLabel + ']'
+            const delayLabel = this.delayTimeOptions.find(item => item.value === this.ensureForm.delayTime).label;
+
+            // 如果延迟时间是0，修改前缀
+            if (this.ensureForm.delayTime === 0) {
+              params.confirmData.confirmInfo += '[再次告警：' + delayLabel + ']'
+            } else {
+              params.confirmData.confirmInfo += '[告警延迟' + delayLabel + ']'
+            }
           }
 
           alarmService.ensureDelayAlarm(params).then(res => {
