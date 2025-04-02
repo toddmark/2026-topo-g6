@@ -1518,8 +1518,7 @@ export default {
             }
 
             const currentLine = linesChange[model.resourceId];
-            if (currentLine?.monitorState.toString() === "0"
-              || model.config?.resourceInfo?.monitorState.toString() === "0") {
+            if (currentLine?.monitorState.toString() === "0") {
               deviceOff = false;
               linesChange[model.resourceId].workingState = 'ONLINE';
             }
@@ -1528,6 +1527,7 @@ export default {
             item.update({
               workingState: linesChange[model.resourceId].workingState,
               deviceOff,
+              monitorState: currentLine?.monitorState
             });
           }
         });
@@ -1653,7 +1653,7 @@ export default {
               // 如果设备掉线了，与之相连的链路为 online 时处理为疑似告警
               relativeEdge.forEach((item) => {
                 const model = item.getModel();
-                if (model.workingState?.toUpperCase() === "ONLINE") {
+                if (model.workingState?.toUpperCase() === "ONLINE" && model.monitorState !== '0') {
                   item.update({
                     deviceOff: true
                   })
