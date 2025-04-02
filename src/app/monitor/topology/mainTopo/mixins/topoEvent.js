@@ -625,10 +625,6 @@ export default {
         if (evt.target.get('name').includes('alarm-')) {
           const model = node.getModel();
           this.openCurrAlarmDialog(model.resourceId)
-
-          console.log('!!!', this.selectedNodes)
-
-          graph.setItemState(node, "selected", !node.hasState("selected")); // 切换选中
         }
       });
 
