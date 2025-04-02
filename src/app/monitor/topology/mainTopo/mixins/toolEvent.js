@@ -156,12 +156,6 @@ export default {
         case "fullscreen":
           const mountedDom = document.getElementById("mountNode");
           mountedDom.requestFullscreen();
-          const fullscreenchangeEvent = (e) => {
-            console.log(e)
-          }
-          mountedDom.removeEventListener("fullscreenchange", fullscreenchangeEvent);
-
-          mountedDom.addEventListener("fullscreenchange", fullscreenchangeEvent);
           break;
         case "adjust":
           // this.graph.fitView(0);

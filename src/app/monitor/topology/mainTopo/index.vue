@@ -353,6 +353,7 @@ export default {
       lldpViewVisible: false,
       updateHullLock: false,
       neetToFitview: false,
+      selectedNodes: [],
     };
   },
 

@@ -626,7 +626,9 @@ export default {
           const model = node.getModel();
           this.openCurrAlarmDialog(model.resourceId)
 
-          // graph.setItemState(node, "selected", !node.hasState("selected")); // 切换选中
+          console.log('!!!', this.selectedNodes)
+
+          graph.setItemState(node, "selected", !node.hasState("selected")); // 切换选中
         }
       });
 
