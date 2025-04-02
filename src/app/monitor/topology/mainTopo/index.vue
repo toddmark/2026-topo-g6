@@ -1619,6 +1619,8 @@ export default {
             (item) => item.resourceId
           );
 
+
+
         this.graph?.getNodes()?.forEach((item) => {
           const model = item.getModel();
           if (nodesChangeResourceIds.includes(model.resourceId)) {
@@ -1653,11 +1655,11 @@ export default {
               // 当设备恢复在线时，需要查找相关链路，或许相关链路的两端状态，均为在线，且链路本身也在线时，关闭疑似告警状态(deviceOff)
               relativeEdge.forEach((item) => {
                 const model = item.getModel();
-                if (model.workingState?.toUpperCase() === "ONLINE") {
-                  const source = item.getSource();
-                  const target = item.getTarget();
-                  if (source.getModel().workingState?.toUpperCase() === 'ONLINE'
-                    && target.getModel().workingState?.toUpperCase() === 'ONLINE') {
+                if (model.deviceOff) {
+                  const source = item.getSource().getModel();
+                  const target = item.getTarget().getModel();
+                  if (source.config?.resourceInfo?.workingState?.toUpperCase() === 'ONLINE'
+                    && target.config?.resourceInfo?.workingState?.toUpperCase() === 'ONLINE') {
                     item.update({
                       deviceOff: false
                     })
