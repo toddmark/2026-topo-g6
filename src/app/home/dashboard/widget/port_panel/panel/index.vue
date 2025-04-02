@@ -565,7 +565,7 @@
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeEditVlanDialog">取消</hite-button>
-        <hite-button @click="confirmEditVlan" :disabled="editPortForm.currItem == null || (editPortForm.value == editPortForm.currItem.vlan)">确定</hite-button>
+        <hite-button :loading="vlanCfmBtnLoading" @click="confirmEditVlan" :disabled="editPortForm.currItem == null || (editPortForm.value == editPortForm.currItem.vlan)">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="修改端口描述" :visible.sync="dialogEditDescVisible" width="560px" height="336px" @close="closeEditDescDialog">
@@ -581,7 +581,7 @@
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeEditDescDialog">取消</hite-button>
-        <hite-button @click="confirmEditDesc" :disabled="editPortForm.currItem == null || (editPortForm.value == editPortForm.currItem.description)">确定</hite-button>
+        <hite-button :loading="descCfmBtnLoading" @click="confirmEditDesc" :disabled="editPortForm.currItem == null || (editPortForm.value == editPortForm.currItem.description)">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency"
@@ -690,6 +690,8 @@ export default {
       y: 0,
       offsetX: 0,
       offsetY: 0,
+      vlanCfmBtnLoading: false,
+      descCfmBtnLoading: false,
       loading: false,
       loadingTimer: {
         timer: null,
@@ -914,10 +916,12 @@ export default {
       this.editPortForm.value = null
       this.editPortForm.currItem = null
       this.dialogEditVlanVisible = false
+      this.vlanCfmBtnLoading = false;
     },
     confirmEditVlan() {
       this.$refs.editVlanForm.validate(valid => {
         if (valid) {
+          this.vlanCfmBtnLoading = true;
           resourceService.updatePort(this.editPortForm).then(res => {
             if (res.status === 200) {
               this.closeEditVlanDialog()
@@ -937,6 +941,9 @@ export default {
               this.$errorTip('修改Vlan失败:' + res.message);
             }
           })
+          .finally(() => {
+            this.vlanCfmBtnLoading = false;
+          });
         } else {
           return false
         }
@@ -948,10 +955,12 @@ export default {
       this.editPortForm.value = ''
       this.editPortForm.currItem = null
       this.dialogEditDescVisible = false
+      this.descCfmBtnLoading = false;
     },
     confirmEditDesc() {
       this.$refs.editDescForm.validate(valid => {
         if (valid) {
+          this.descCfmBtnLoading = true;
           resourceService.updatePort(this.editPortForm).then(res => {
             if (res.status === 200) {
               this.closeEditDescDialog()
@@ -971,6 +980,9 @@ export default {
               this.$errorTip('修改端口描述失败:' + res.message);
             }
           })
+          .finally(() => {
+            this.descCfmBtnLoading = false;
+          });
         } else {
           return false
         }
