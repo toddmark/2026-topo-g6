@@ -1505,8 +1505,8 @@ export default {
           const model = item.getModel();
           if (linesChangeResourceIds.includes(model.resourceId)) {
             let deviceOff = false;
-            // 当且仅当链路状态为 unknown 时，且有一端设备掉线，此链路被认为疑似掉线
-            if (linesChange[model.resourceId].workingState?.toUpperCase() === 'UNKNOWN') {
+            // 当且仅当链路状态为 unknown 或 online 时，且有一端设备掉线，此链路被认为疑似掉线
+            if (["UNKNOWN", "ONLINE"].includes(linesChange[model.resourceId].workingState?.toUpperCase())) {
               const source = item.getSource();
               const target = item.getTarget();
               if (source.getModel().workingState?.toUpperCase() === 'OFFLINE'
@@ -1781,11 +1781,14 @@ export default {
       edge.target = target.getModel().id;
       this.graph.addItem("edge", edge);
       this.$nextTick(() => {
-        this.getTopologyData(this.currentTopoId);
+        if (this.isEdit) {
+          this.save(() => {
+            this.getTopologyData(this.currentTopoId);
+          });
+        } else {
+          this.getTopologyData(this.currentTopoId);
+        }
       })
-      // this.save(() => {
-      //   this.getTopologyData(this.currentTopoId);
-      // });
     },
 
     initAddLineConfig(lineResourceId) {
