@@ -5,7 +5,12 @@
  * @returns {Array|Object}
  */
 
-export const levelOrderTraversal = ({ root, cb, rootLevel = 1 } = {}) => {
+export const levelOrderTraversal = ({
+  root,
+  cb,
+  rootLevel = 1,
+  children = "children",
+} = {}) => {
   // 空树,直接返回
   if (!root) return;
 
@@ -29,9 +34,9 @@ export const levelOrderTraversal = ({ root, cb, rootLevel = 1 } = {}) => {
 
     if (breakLoop) break;
 
-    if (Array.isArray(node.children) && node.children.length) {
+    if (Array.isArray(node[children]) && node[children].length) {
       const parent = node;
-      node.children.forEach((node) => {
+      node[children].forEach((node) => {
         queue.push({
           node,
           level: level + 1,
