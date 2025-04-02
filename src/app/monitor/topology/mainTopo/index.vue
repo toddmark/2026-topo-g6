@@ -1375,7 +1375,9 @@ export default {
 
           if (updateTree) {
             // 更新子图告警数量
-            this.getLeftTree().getCategoryTree();
+            this.$nextTick(() => {
+              this.getLeftTree().getCategoryTree();
+            })
           }
         }
 

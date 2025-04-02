@@ -588,7 +588,6 @@ export default {
         const sourceModel = item.getSource().getModel();
         const targetModel = item.getTarget().getModel();
         const model = item.getModel();
-        console.log('mode.',model.workingState, sourceModel.workingState, targetModel.workingState);
         if (
           (sourceModel.workingState?.toUpperCase() === "OFFLINE" || targetModel.workingState?.toUpperCase() === "OFFLINE")
           && ["UNKNOWN", "ONLINE"].includes(model.workingState?.toUpperCase())
