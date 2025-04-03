@@ -161,10 +161,6 @@ export default {
 </script>
 
 <style lang="scss">
-.container {
-  padding: 2px 4px;
-}
-
 .batch-link-btn {
   position: absolute;
   right: 10px;
