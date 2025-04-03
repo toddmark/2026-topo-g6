@@ -1,6 +1,7 @@
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 import indicatorItem from '@/app/components/indicator/cascader/index.vue'
 import paramsBox from './components/paramsBox/index.vue'
+import { SAMPLING_VALUE } from "./components/utils/config";
 
 export default {
   name: "HiteFilterPanel",
@@ -40,6 +41,12 @@ export default {
         return []
       },
       required: false
+    },
+    headerTitlesMap: {
+      type: Object,
+      default() {
+        return {};
+      },
     },
     levelLimit: {
       type: Number,
@@ -222,6 +229,15 @@ export default {
         })
       }
     },
+
+    getThresholdSourceValue(args = {}) {
+      const { data = {} } = args;
+      const { compareType } = data;
+
+      // 展示“阈值来源”，默认是采集值
+      return compareType || SAMPLING_VALUE;
+    },
+
     filterSystemComparison(type) {
       const dictionaryCache = this.$store.getters.dictionaryInfo;
       let options = dictionaryCache['system_comparison'].options;
