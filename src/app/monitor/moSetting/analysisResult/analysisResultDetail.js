@@ -4,6 +4,9 @@ import resourceMeta from '@/app/components/meta/resource/index.vue'
 import resourcePicker from "@/app/components/resource/picker/index.vue";
 import { registerG6NodeAndEdge} from '@/app/monitor/moSetting/analysisResult/utils/index.js'
 import { debounce } from "lodash";
+import ResizeObserverUtil, {
+  widthOrHeightChangingCondition,
+} from "@/utils/resizeObserverUtil.js";
 import indicatorTable from './components/indicatorTable.vue';
 import countTable from './components/countTable.vue';
 import LinkageDialog from './components/LinkageDialog/index.vue';
@@ -21,6 +24,7 @@ export default {
   data() {
     return {
       root: "",
+      observerUtil: new ResizeObserverUtil(),
       form: {
         beginTime: null,
         costTime: null,
@@ -41,6 +45,7 @@ export default {
         state: "",
         type: "ALARM",
       },
+      graph: null,
       selectedTab: "executeLog",
       linkageDialogVisible: false
     }
@@ -59,11 +64,38 @@ export default {
   },
   created() {
     this.form.id = this.$route.params.id
+  },
+  mounted() {
+    // 等待请求完成，dom生成
     this.getAnalysisResultDetail()
+      .then(() => {
+        if (this.$refs.g6Container) {
+          this.observerUtil.addResizeListener({
+            dom: this.$refs.g6Container,
+            handler: this.changeSize,
+            condition: widthOrHeightChangingCondition,
+            timeout: 300,
+          });
+        }
+      });
+  },
+  beforeDestroy() {
+    this.observerUtil.removeResizeListener();
   },
   methods: {
+    changeSize() {
+      const container = this.$refs.g6Container;
+      const graph = this.graph;
+
+      if (!graph || graph.get("destroyed")) return;
+
+      if (!container || !container.scrollWidth || !container.scrollHeight)
+        return;
+
+      graph.changeSize(container.scrollWidth, container.scrollHeight);
+    },
     getAnalysisResultDetail() {
-      analysisResultService.getAnalysisResult(this.form.id).then(res => {
+      return analysisResultService.getAnalysisResult(this.form.id).then(res => {
         if(res.status == 200) {
           this.form = res.data
           if(this.form.state === 'SUCCESS') {
@@ -122,8 +154,8 @@ export default {
           defaultZoom: 0.8,
         },
       };
-      const width = window.outerWidth || 1200;
-      const height = window.outerHeight || 500;
+      const width = this.$refs.g6Container.scrollWidth;
+      const height = this.$refs.g6Container.scrollHeight;
 
       // 默认配置
       const defaultConfig = {
@@ -168,7 +200,6 @@ export default {
       registerG6NodeAndEdge();
 
       const { data } = props;
-      let graph = null;
 
       const initGraph = (data) => {
         if (!data) {
@@ -196,12 +227,15 @@ export default {
             return false;
           },
         });
-        graph = new G6.TreeGraph({
+        const graph = new G6.TreeGraph({
           container: this.$refs.g6Container,
           ...defaultConfig,
           ...config,
           plugins: [tooltip],
         });
+
+        this.graph = graph;
+
         if (typeof onInit === 'function') {
           onInit(graph);
         }
@@ -218,7 +252,7 @@ export default {
             const hasFlag = item.hasState('data-loading')
             if(!hasFlag) {
               graph.setItemState(item, 'data-loading', true);
-  
+
               analysisResultService.getFlowByUuid(this.form.id, nodeModel.nodeInfo.uuid).then(res => {
                 if (res.status === 200) {
                   nodeModel.nodeInfo.flowData = res.data
@@ -281,7 +315,7 @@ export default {
         graph.on("canvas:dragstart", (evt) => {
           graph.get('canvas').set('localRefresh', false)
         });
-  
+
         graph.on("canvas:dragend", (evt) => {
           graph.get('canvas').set('localRefresh', true)
         });
