@@ -1791,7 +1791,7 @@ export default {
       )[0];
       edge.source = source.getModel().id;
       edge.target = target.getModel().id;
-      this.graph.addItem("edge", edge);
+      //this.graph.addItem("edge", edge);
       this.$nextTick(() => {
         if (this.isEdit) {
           this.save(() => {
