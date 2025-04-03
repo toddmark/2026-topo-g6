@@ -625,9 +625,54 @@
         <span class="tools-item">
           <el-popover placement="bottom-start" v-model="helpVisible">
             <div class="help-topo">
+              <div class="full-columns">
+                <div class="card-panel">
+                  <div class="item">
+                    <span v-for="item in alarmLevelOptions">
+                      <span class="dot" :style="`background: ${item.color};`"
+                      ></span
+                      >
+                      {{ item.text }}
+                    </span>
+                  </div>
+                  <div class="offset-left item">
+                    <img
+                      class="special-num"
+                      src="/static/images/topo/help2/alarmDes.svg"
+                      alt=""
+                    />
+                    <span>数字：资源实时告警数量</span><br/>
+                    <span>颜色：资源实时告警的最高异常等级颜色</span>
+                  </div>
+                </div>
+              </div>
               <div class="card-panel top-box">
                 <div class="col-one">
                   <div class="item">
+                    <img src="/static/images/topo/help2/bubble.svg" alt="" />
+                    <span>告警气泡效果</span>
+                  </div>
+                  <div class="item">
+                    <img src="/static/images/topo/help2/animation.svg" alt="" />
+                    <span>告警闪烁效果</span>
+                  </div>
+                  <div class="item">
+                    <img src="/static/images/topo/help2/offline.svg" alt="" />
+                    <span>资源离线状态</span>
+                  </div>
+                  <div class="item">
+                    <img src="/static/images/topo/help2/performance.svg" alt="" />
+                    <span>性能光圈效果</span>
+                  </div>
+                  <div class="item">
+                    <img src="/static/images/topo/help2/rm.svg" alt="" />
+                    <span>环网管理器</span>
+                  </div>
+                  <div class="item">
+                    <img src="/static/images/topo/help2/childRm.svg" alt="" />
+                    <span>子环网管理器</span>
+                  </div>
+<!--                  <div class="item">
                     <img src="/static/images/topo/help/normal.svg" alt="" />
                     <span>经典风格</span>
                   </div>
@@ -642,10 +687,10 @@
                   <div class="item">
                     <img src="/static/images/topo/help/animation.svg" alt="" />
                     <span>动画闪烁</span>
-                  </div>
+                  </div>-->
                 </div>
                 <div class="col-two">
-                  <div class="item">
+<!--                  <div class="item">
                     <img src="/static/images/topo/help/offline.svg" alt="" />
                     <span>资源离线状态</span>
                   </div>
@@ -669,9 +714,34 @@
                   <div class="item">
                     <img src="/static/images/topo/help/rm.svg" alt="" />
                     <span>环网管理设备</span>
+                  </div>-->
+
+                  <div class="item">
+                    <img src="/static/images/topo/help2/normalLink.svg" alt="" />
+                    <span>正常链路</span>
+                  </div>
+                  <div class="item">
+                    <img src="/static/images/topo/help2/errorLink.svg" alt="" />
+                    <span>告警链路</span>
+                  </div>
+                  <div class="item">
+                    <img src="/static/images/topo/help2/deviceOff.svg" alt="" />
+                    <span>疑似掉线链路</span>
+                  </div>
+                  <div class="item">
+                    <img src="/static/images/topo/help2/rBlockPort.svg" alt="" />
+                    <span>阻塞链路与端口</span>
+                  </div>
+                  <div class="item">
+                    <img src="/static/images/topo/help2/softLink.svg" alt="" />
+                    <span>软件连接链路</span>
+                  </div>
+                  <div class="item">
+                    <img src="/static/images/topo/help2/logicalLink.svg" alt="" />
+                    <span>示意链路</span>
                   </div>
                 </div>
-                <div class="col-three">
+<!--                <div class="col-three">
                   <div class="item">
                     <img src="/static/images/topo/help/normalLink.svg" alt="" />
                     <span>正常链路</span>
@@ -689,29 +759,10 @@
                     <img src="/static/images/topo/help/deviceOff.svg" alt="" />
                     <span>疑似掉线链路</span>
                   </div>
-                </div>
+                </div>-->
               </div>
 
-              <div class="full-columns">
-                <div class="card-panel">
-                  <div class="item">
-                    <span v-for="item in alarmLevelOptions">
-                      <span class="dot" :style="`background: ${item.color};`"
-                        >3</span
-                      >
-                      {{ item.text }}
-                    </span>
-                  </div>
-                  <div class="offset-left item">
-                    <img
-                      class="special-num"
-                      src="/static/images/topo/help/alarmLevel5.svg"
-                      alt=""
-                    />
-                    数字：资源实时告警数量 颜色：资源实时告警的最高异常等级颜色
-                  </div>
-                </div>
-              </div>
+
 
               <div
                 v-if="$$hiteConfig.topo.config.node.createStorm"
@@ -722,7 +773,7 @@
                     <div class="title">红色包裹内为网络风暴波及的设备</div>
                     <img
                       class="net-storm"
-                      src="/static/images/topo/help/netStorm.svg"
+                      src="/static/images/topo/help2/netStorm.svg"
                       alt=""
                     />
                   </div>
@@ -925,6 +976,7 @@ export default {
         level: Number(item),
       });
     });
+    alarmOpsTemp.reverse();
 
     return {
       activeType: false,
@@ -2774,9 +2826,8 @@ export default {
       width: 160px;
     }
     .col-one,
-    .col-two,
-    .col-three {
-      margin-right: 10px;
+    .col-two {
+      margin-right: 20px;
     }
   }
   .card-panel {
@@ -2829,7 +2880,21 @@ export default {
         height: 16px;
       }
       span {
-        vertical-align: 2px;
+        vertical-align: -2px;
+        padding: 8px;
+      }
+      .offset-left {
+        span {
+          padding-left:60px
+        }
+      }
+      .special-num {
+        width: 60px;
+        height: 40px;
+      }
+      img {
+        width: 60px;
+        height: 40px;
       }
     }
   }
