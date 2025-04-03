@@ -625,79 +625,12 @@
         <span class="tools-item">
           <el-popover placement="bottom-start" v-model="helpVisible">
             <div class="help-topo">
-              <div class="card-panel top-box">
-                <div class="col-one">
-                  <div class="item">
-                    <img src="/static/images/topo/help/normal.svg" alt="" />
-                    <span>经典风格</span>
-                  </div>
-                  <div class="item">
-                    <img src="/static/images/topo/help/card.svg" alt="" />
-                    <span>卡片风格</span>
-                  </div>
-                  <div class="item">
-                    <img src="/static/images/topo/help/bubble.svg" alt="" />
-                    <span>气泡效果</span>
-                  </div>
-                  <div class="item">
-                    <img src="/static/images/topo/help/animation.svg" alt="" />
-                    <span>动画闪烁</span>
-                  </div>
-                </div>
-                <div class="col-two">
-                  <div class="item">
-                    <img src="/static/images/topo/help/offline.svg" alt="" />
-                    <span>资源离线状态</span>
-                  </div>
-                  <div
-                    v-if="$$hiteConfig.topo.config.node.createStorm"
-                    class="item"
-                  >
-                    <img src="/static/images/topo/help/hasDeleted.svg" alt="" />
-                    <span>资源已被删除</span>
-                  </div>
-                  <div
-                    v-if="$$hiteConfig.topo.config.node.createStorm"
-                    class="item"
-                  >
-                    <img
-                      src="/static/images/topo/help/performance.svg"
-                      alt=""
-                    />
-                    <span>性能光圈</span>
-                  </div>
-                  <div class="item">
-                    <img src="/static/images/topo/help/rm.svg" alt="" />
-                    <span>环网管理设备</span>
-                  </div>
-                </div>
-                <div class="col-three">
-                  <div class="item">
-                    <img src="/static/images/topo/help/normalLink.svg" alt="" />
-                    <span>正常链路</span>
-                  </div>
-                  <div class="item">
-                    <img src="/static/images/topo/help/errorLink.svg" alt="" />
-                    <span>故障链路</span>
-                  </div>
-
-                  <div class="item">
-                    <img src="/static/images/topo/help/rBlockPort.svg" alt="" />
-                    <span>阻塞链路与端口</span>
-                  </div>
-                  <div class="item">
-                    <img src="/static/images/topo/help/deviceOff.svg" alt="" />
-                    <span>疑似掉线链路</span>
-                  </div>
-                </div>
-              </div>
-
               <div class="full-columns">
                 <div class="card-panel">
                   <div class="item">
                     <span v-for="item in alarmLevelOptions">
                       <span class="dot" :style="`background: ${item.color};`"
-                        >3</span
+                      ></span
                       >
                       {{ item.text }}
                     </span>
@@ -705,14 +638,68 @@
                   <div class="offset-left item">
                     <img
                       class="special-num"
-                      src="/static/images/topo/help/alarmLevel5.svg"
+                      src="/static/images/topo/help/alarmDes.svg"
                       alt=""
                     />
-                    数字：资源实时告警数量 颜色：资源实时告警的最高异常等级颜色
+                    <span>数字含义：资源实时告警数量</span><br/>
+                    <span>颜色含义：资源实时告警的最高异常等级颜色</span>
                   </div>
                 </div>
               </div>
-
+              <div class="card-panel top-box">
+                <div class="col-one">
+                  <div class="item">
+                    <img src="/static/images/topo/help/bubble.svg" alt="" />
+                    <span>告警气泡效果</span>
+                  </div>
+                  <div class="item">
+                    <img src="/static/images/topo/help/animation.svg" alt="" />
+                    <span>告警闪烁效果</span>
+                  </div>
+                  <div class="item">
+                    <img src="/static/images/topo/help/offline.svg" alt="" />
+                    <span>资源离线状态</span>
+                  </div>
+                  <div class="item">
+                    <img src="/static/images/topo/help/performance.svg" alt="" />
+                    <span>性能光圈效果</span>
+                  </div>
+                  <div class="item">
+                    <img src="/static/images/topo/help/rm.svg" alt="" />
+                    <span>环网管理器</span>
+                  </div>
+                  <div class="item">
+                    <img src="/static/images/topo/help/childRm.svg" alt="" />
+                    <span>子环网管理器</span>
+                  </div>
+                </div>
+                <div class="col-two">
+                  <div class="item">
+                    <img src="/static/images/topo/help/normalLink.svg" alt="" />
+                    <span>正常链路</span>
+                  </div>
+                  <div class="item">
+                    <img src="/static/images/topo/help/errorLink.svg" alt="" />
+                    <span>告警链路</span>
+                  </div>
+                  <div class="item">
+                    <img src="/static/images/topo/help/deviceOff.svg" alt="" />
+                    <span>疑似掉线链路</span>
+                  </div>
+                  <div class="item">
+                    <img src="/static/images/topo/help/rBlockPort.svg" alt="" />
+                    <span>阻塞链路与端口</span>
+                  </div>
+                  <div class="item">
+                    <img src="/static/images/topo/help/softLink.svg" alt="" />
+                    <span>软件连接链路</span>
+                  </div>
+                  <div class="item">
+                    <img src="/static/images/topo/help/logicalLink.svg" alt="" />
+                    <span>示意链路</span>
+                  </div>
+                </div>
+              </div>
               <div
                 v-if="$$hiteConfig.topo.config.node.createStorm"
                 class="card-panel top-box"
@@ -726,13 +713,10 @@
                       alt=""
                     />
                   </div>
-                </div>
-                <div class="col-two">
                   <div class="item">
-                    <div class="title">快捷键</div>
                     <div>
-                      <p>框选 Shift + 鼠标左键拖拽</p>
-                      <p>连选 Ctrl + 鼠标左键点击</p>
+                      <p>框选 &nbsp; Shift + 鼠标左键拖拽</p>
+                      <p>连选 &nbsp; Ctrl + 鼠标左键点击</p>
                     </div>
                   </div>
                 </div>
@@ -925,6 +909,7 @@ export default {
         level: Number(item),
       });
     });
+    alarmOpsTemp.reverse();
 
     return {
       activeType: false,
@@ -2774,9 +2759,11 @@ export default {
       width: 160px;
     }
     .col-one,
-    .col-two,
-    .col-three {
-      margin-right: 10px;
+    .col-two {
+      margin-right: 30px;
+      img {
+        padding-right: 10px;
+      }
     }
   }
   .card-panel {
@@ -2829,7 +2816,22 @@ export default {
         height: 16px;
       }
       span {
-        vertical-align: 2px;
+        vertical-align: -2px;
+        padding: 8px;
+      }
+      .offset-left {
+        padding-top:5px;
+        span {
+          padding-left:60px
+        }
+      }
+      .special-num {
+        width: 60px;
+        height: 40px;
+      }
+      img {
+        width: 60px;
+        height: 40px;
       }
     }
   }
