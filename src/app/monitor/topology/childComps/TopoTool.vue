@@ -641,8 +641,8 @@
                       src="/static/images/topo/help2/alarmDes.svg"
                       alt=""
                     />
-                    <span>数字：资源实时告警数量</span><br/>
-                    <span>颜色：资源实时告警的最高异常等级颜色</span>
+                    <span>数字含义：资源实时告警数量</span><br/>
+                    <span>颜色含义：资源实时告警的最高异常等级颜色</span>
                   </div>
                 </div>
               </div>
@@ -672,50 +672,8 @@
                     <img src="/static/images/topo/help2/childRm.svg" alt="" />
                     <span>子环网管理器</span>
                   </div>
-<!--                  <div class="item">
-                    <img src="/static/images/topo/help/normal.svg" alt="" />
-                    <span>经典风格</span>
-                  </div>
-                  <div class="item">
-                    <img src="/static/images/topo/help/card.svg" alt="" />
-                    <span>卡片风格</span>
-                  </div>
-                  <div class="item">
-                    <img src="/static/images/topo/help/bubble.svg" alt="" />
-                    <span>气泡效果</span>
-                  </div>
-                  <div class="item">
-                    <img src="/static/images/topo/help/animation.svg" alt="" />
-                    <span>动画闪烁</span>
-                  </div>-->
                 </div>
                 <div class="col-two">
-<!--                  <div class="item">
-                    <img src="/static/images/topo/help/offline.svg" alt="" />
-                    <span>资源离线状态</span>
-                  </div>
-                  <div
-                    v-if="$$hiteConfig.topo.config.node.createStorm"
-                    class="item"
-                  >
-                    <img src="/static/images/topo/help/hasDeleted.svg" alt="" />
-                    <span>资源已被删除</span>
-                  </div>
-                  <div
-                    v-if="$$hiteConfig.topo.config.node.createStorm"
-                    class="item"
-                  >
-                    <img
-                      src="/static/images/topo/help/performance.svg"
-                      alt=""
-                    />
-                    <span>性能光圈</span>
-                  </div>
-                  <div class="item">
-                    <img src="/static/images/topo/help/rm.svg" alt="" />
-                    <span>环网管理设备</span>
-                  </div>-->
-
                   <div class="item">
                     <img src="/static/images/topo/help2/normalLink.svg" alt="" />
                     <span>正常链路</span>
@@ -741,29 +699,7 @@
                     <span>示意链路</span>
                   </div>
                 </div>
-<!--                <div class="col-three">
-                  <div class="item">
-                    <img src="/static/images/topo/help/normalLink.svg" alt="" />
-                    <span>正常链路</span>
-                  </div>
-                  <div class="item">
-                    <img src="/static/images/topo/help/errorLink.svg" alt="" />
-                    <span>故障链路</span>
-                  </div>
-
-                  <div class="item">
-                    <img src="/static/images/topo/help/rBlockPort.svg" alt="" />
-                    <span>阻塞链路与端口</span>
-                  </div>
-                  <div class="item">
-                    <img src="/static/images/topo/help/deviceOff.svg" alt="" />
-                    <span>疑似掉线链路</span>
-                  </div>
-                </div>-->
               </div>
-
-
-
               <div
                 v-if="$$hiteConfig.topo.config.node.createStorm"
                 class="card-panel top-box"
@@ -777,13 +713,10 @@
                       alt=""
                     />
                   </div>
-                </div>
-                <div class="col-two">
                   <div class="item">
-                    <div class="title">快捷键</div>
                     <div>
-                      <p>框选 Shift + 鼠标左键拖拽</p>
-                      <p>连选 Ctrl + 鼠标左键点击</p>
+                      <p>框选 &nbsp; Shift + 鼠标左键拖拽</p>
+                      <p>连选 &nbsp; Ctrl + 鼠标左键点击</p>
                     </div>
                   </div>
                 </div>
@@ -2827,7 +2760,10 @@ export default {
     }
     .col-one,
     .col-two {
-      margin-right: 20px;
+      margin-right: 30px;
+      img {
+        padding-right: 10px;
+      }
     }
   }
   .card-panel {
@@ -2884,6 +2820,7 @@ export default {
         padding: 8px;
       }
       .offset-left {
+        padding-top:5px;
         span {
           padding-left:60px
         }
