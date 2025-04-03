@@ -242,6 +242,9 @@ export default {
         graph.data(data);
         graph.render();
 
+        // 四周padding
+        graph.translate(10, 10);
+
         const handleCollapse = (e) => {
           const target = e.target;
           const id = target.get('modelId');
