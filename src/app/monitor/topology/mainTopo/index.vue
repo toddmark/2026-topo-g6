@@ -1795,10 +1795,14 @@ export default {
       this.$nextTick(() => {
         if (this.isEdit) {
           this.save(() => {
-            this.getTopologyData(this.currentTopoId);
+            setTimeout(() => {
+              this.getTopologyData(this.currentTopoId);
+            }, 1000);
           });
         } else {
-          this.getTopologyData(this.currentTopoId);
+          setTimeout(() => {
+            this.getTopologyData(this.currentTopoId);
+          }, 1000);
         }
       })
     },
