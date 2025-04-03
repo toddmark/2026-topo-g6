@@ -1,34 +1,32 @@
 <template>
-  <fragment>
-    <hite-dialog
-      class="common-dialog scan-dialog"
-      :visible="visible"
-      title="手动扫描进度"
-      width="800px"
-      top="9vh"
-      @close="close"
-    >
-      <div class="dialog-wrapper">
-        <div class="dialog-content">
-          <p class="dialog-content-title">{{ title }}</p>
-          <hite-progress
-            class="dialog-content-value"
-            :stroke-width="22"
-            :percentage="percentage"
-            :showAnimation="false"
-          ></hite-progress>
-        </div>
+  <hite-dialog
+    class="common-dialog scan-dialog"
+    :visible="visible"
+    title="手动扫描进度"
+    width="800px"
+    top="9vh"
+    @close="close"
+  >
+    <div class="dialog-wrapper">
+      <div class="dialog-content">
+        <p class="dialog-content-title">{{ title }}</p>
+        <hite-progress
+          class="dialog-content-value"
+          :stroke-width="22"
+          :percentage="percentage"
+          :showAnimation="false"
+        ></hite-progress>
       </div>
-      <span slot="footer" class="dialog-footer">
-        <hite-button type="default" @click="close">关闭</hite-button>
-      </span>
-    </hite-dialog>
+    </div>
+    <span slot="footer" class="dialog-footer">
+      <hite-button type="default" @click="close">关闭</hite-button>
+    </span>
     <hite-beeper
       type="websocket"
       :topics="topics"
       @beep="handleBeeping"
     ></hite-beeper>
-  </fragment>
+  </hite-dialog>
 </template>
 <script src="./index.js"></script>
 <style lang="scss" scoped>

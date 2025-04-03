@@ -1,12 +1,12 @@
 <template>
   <svg class="hite-iconfont">
-    <fragment v-if="typeof icon === 'object'">
+    <template v-if="typeof icon === 'object'">
       <use v-if="$$theme === 'light'" :xlink:href="icon.light"></use>
       <use v-if="$$theme === 'dark'" :xlink:href="icon.dark"></use>
-    </fragment>
-    <fragment v-else>
+    </template>
+    <template v-else>
       <use :xlink:href="icon"></use>
-    </fragment>
+    </template>
   </svg>
 </template>
 

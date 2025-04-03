@@ -66,7 +66,7 @@
   &:not(.params-box-readonly) {
     ::v-deep {
       .collected-value-cls {
-        & > .params:last-child {
+        & .params:last-child {
           .el-input .el-input__inner {
             border-top-right-radius: 0;
             border-bottom-right-radius: 0;
