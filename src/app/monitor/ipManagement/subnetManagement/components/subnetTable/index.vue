@@ -40,9 +40,22 @@
           v-else-if="data.column.name == 'onlineRate'"
         >
           <hite-progress
+            v-if="data.row.scanning"
             :stroke-width="14"
             :percentage="getPercentage(data.row[data.column.name])"
           ></hite-progress>
+          <hite-cell-tooltip v-else value="" />
+        </div>
+        <div
+          v-else-if="
+            ['onlineCount', 'offlineCount', 'unknownCount'].includes(
+              data.column.name
+            )
+          "
+        >
+          <hite-cell-tooltip
+            :value="data.row.scanning ? data.row[data.column.name] : ''"
+          />
         </div>
       </template>
     </hite-main-table>

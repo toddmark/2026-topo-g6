@@ -2,10 +2,20 @@ import PositionTooltip from "@/app/components/positionTooltip/index.vue";
 import MonitorStatusDialog from "@/app/components/ip/monitor/statusDialog/index.vue";
 import { SOURCE_IP } from "@/app/components/ip/monitor/statusTable/utils/config";
 import { getMonitorStatusDialogCfg } from "@/app/components/ip/monitor/statusDialog/utils/config";
+import ToolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
+import {
+  getDefaultConfig,
+  name2Config,
+} from "@/app/components/protocols/utils/config";
 import ScanTip from "../scanTip/index.vue";
 import IpAllocateDialog from "../ipAllocateDialog/index.vue";
 import Description from "../description/index.vue";
-import { getGroupName, formatDuration } from "./utils/index";
+import {
+  getGroupName,
+  formatDuration,
+  isShowLastType,
+  getIpStatusValue,
+} from "./utils/index";
 import {
   ONLINE_STATUS,
   OFFLINE_STATUS,
@@ -22,6 +32,7 @@ export default {
     PositionTooltip,
     IpAllocateDialog,
     Description,
+    ToolsDialog,
     MonitorStatusDialog,
   },
   props: {
@@ -60,6 +71,7 @@ export default {
         y: 0,
       },
       monitorStatusDialogCfg: getMonitorStatusDialogCfg(),
+      act: getDefaultConfig(),
     };
   },
   computed: {
@@ -102,6 +114,10 @@ export default {
   },
   methods: {
     formatDuration,
+    isShowLastType,
+    getIpStatusValue({ data }) {
+      return getIpStatusValue({ data, vm: this });
+    },
     async querySubnetIp() {
       this.loading = true;
 
@@ -179,7 +195,8 @@ export default {
         "ip-address-status-item-container": true,
         "ip-address-status-item-container__ever-online":
           isStartOrEnd ||
-          (data.ipStatus !== this.NEVER_ONLINE_STATUS && data.ipStatus !== this.UNKNOWN_STATUS &&
+          (data.ipStatus !== this.NEVER_ONLINE_STATUS &&
+            data.ipStatus !== this.UNKNOWN_STATUS &&
             this.form.isShowNeverUsed),
       };
     },
@@ -222,11 +239,25 @@ export default {
     closeIpAllocateDialog() {
       this.ipAllocateDialogConfig.visible = false;
     },
+    openPingDialog() {
+      const toolName = "ping";
+      const config = name2Config(toolName);
+      if (!config) return;
+
+      config.params.ipAddress = this.contextMenuItem.ip;
+      config.tool.label = "Ping测试";
+      config.visible = true;
+      this.act = config;
+    },
     changeNeverUsed() {
       if (this.form.isShowNeverUsed) {
         const isSomeNeverOnline = this.ipList
           .slice(1, -1)
-          .some((item) => item.ipStatus === this.NEVER_ONLINE_STATUS || item.ipStatus === this.UNKNOWN_STATUS);
+          .some(
+            (item) =>
+              item.ipStatus === this.NEVER_ONLINE_STATUS ||
+              item.ipStatus === this.UNKNOWN_STATUS
+          );
 
         if (this.ipList.length > 0 && !isSomeNeverOnline) {
           this.$warn("当前子网没有未使用过的IP");

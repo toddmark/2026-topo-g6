@@ -1,3 +1,5 @@
+import { ONLINE_STATUS } from "./config";
+
 export const getGroupName = ({ total = 255, groupSize = 21 } = {}) => {
   const groupName = [];
   let count = 0;
@@ -68,4 +70,23 @@ export const formatDuration = (time1, time2) => {
     result += s + "秒";
   }
   return result;
+};
+
+export const isShowLastType = (args = {}) => {
+  const { data } = args;
+  const { ipStatus, lastType } = data;
+
+  return ipStatus === ONLINE_STATUS && lastType != null;
+};
+
+export const getIpStatusValue = (args = {}) => {
+  const { data, vm } = args;
+  const { ipStatus, lastType } = data;
+  let value = vm.__translateByEnum("ip_monitor_status", ipStatus);
+
+  if (isShowLastType({ data })) {
+    value += vm.__translateByEnum("ip_check_type", lastType);
+  }
+
+  return value;
 };

@@ -1,4 +1,4 @@
-import { getArray, getObject } from "@/utils/index.js";
+import { getArray, getObject, getNumber } from "@/utils/index.js";
 import { levelOrderTraversal } from "@/utils/tree";
 import {
   querySubnet,
@@ -27,7 +27,6 @@ export default {
       subnetResourceMap: new Map(),
       treeLoading: false,
       showSubnetSum: false,
-
     };
   },
   computed: {
@@ -78,6 +77,11 @@ export default {
     renderContent(h, { data }) {
       // 是否是 “IP汇总”
       const ifTotal = data.id === -1;
+      const isShowAll = this.hiddenSwitchVal === ALL;
+      const isShowBtns = isShowAll && !ifTotal;
+      const onlineCount = getNumber(data.onlineCount);
+      // 是否大于0
+      const isGreaterThan0 = onlineCount > 0;
 
       return (
         <div class="custom-tree-node">
@@ -85,7 +89,14 @@ export default {
             {data.subnet}
           </div>
 
-          {this.hiddenSwitchVal === ALL && !ifTotal && (
+          {!ifTotal && isGreaterThan0 ? (
+            <span class="count-wrapper">
+              <svg-icon class="online-count" icon-class="subnet-online" />
+              <div class="number">{onlineCount}</div>
+            </span>
+          ) : null}
+
+          {isShowBtns ? (
             <span class="node-btns">
               {data.hide ? (
                 <i
@@ -107,7 +118,7 @@ export default {
                 </i>
               )}
             </span>
-          )}
+          ) : null}
         </div>
       );
     },
@@ -144,7 +155,7 @@ export default {
     },
 
     toggleSubnetSum() {
-      this.setCurrentNode(this.tree[0])
+      this.setCurrentNode(this.tree[0]);
       this.showSubnetSum = true;
     },
 
