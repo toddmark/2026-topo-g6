@@ -1,5 +1,5 @@
 <template>
-  <fragment>
+  <div>
     <hite-dialog
       class="common-dialog downLink-dialog"
       key="downLinkDialog"
@@ -52,7 +52,7 @@
         <hite-button @click="closeLinkDialog">关闭</hite-button>
       </span>
     </hite-dialog>
-  </fragment>
+  </div>
 </template>
 <script>
 import TopoBox from "@/app/components/topoBox/index.vue";
