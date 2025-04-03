@@ -8,6 +8,7 @@ import { getTreeDataWithCount, getTreeData } from "./util";
 import { patchResourceInfo } from "./utils/request";
 import { getConfigTableConfig } from "./utils/config";
 import { debounce } from "lodash";
+import { clearAllMessage } from "./utils/request";
 
 export default {
   components: {
@@ -238,6 +239,19 @@ export default {
       }).catch(err => {
         console.log(err);
       })
+    },
+    async clearAllMessage() {
+      const { action } = await this.$commonHiteConfirm({ text: "确认清空吗?" });
+      if (action === "cancel") return;
+
+      const { type } = this.selectedData;
+      const { success, message } = await clearAllMessage({ type });
+
+      if (success) {
+        this.$refs.table.reloadData();
+      } else {
+        this.$errorTip("清空失败：" + message);
+      }
     },
     batchRead() {
       const selection = this.$refs.table.getSelection();

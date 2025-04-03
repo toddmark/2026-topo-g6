@@ -79,6 +79,14 @@ const readAllMessage = (data = {}) => {
   })
 }
 
+const clearAllMessage = (data) => {
+  return opsRequest({
+    url: 'api/v1/notice/message/clearAllMessage',
+    method: 'delete',
+    data,
+  })
+}
+
 const delMessage = (idList) => {
   return opsRequest({
     url: 'api/v1/notice/message',
@@ -120,6 +128,7 @@ export default {
   pageMessage,
   readMessage,
   readAllMessage,
+  clearAllMessage,
   delMessage,
   queryAllUserInfo,
   setSkin,
