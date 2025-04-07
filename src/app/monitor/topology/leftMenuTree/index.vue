@@ -265,6 +265,7 @@ import {
   findSubnetId,
   deleteBySubnetId,
 } from "@/api/topology";
+import { getDefaultSelectNode } from "./utils/index";
 import AddTreeNodeVue from "../childComps/AddTreeNode.vue";
 import roleService from "@/api/systemSetting/role/roleService";
 
@@ -633,7 +634,7 @@ export default {
             message: "删除成功",
           });
           if (data.id === this.currentNode.id) {
-            const result = this.searchTree(this.treeData);
+            const result = getDefaultSelectNode({ root: this.treeData });
             this.nodeClick(result);
           }
         };
