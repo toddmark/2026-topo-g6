@@ -11,6 +11,7 @@ import indicatorTable from './components/indicatorTable.vue';
 import countTable from './components/countTable.vue';
 import LinkageDialog from './components/LinkageDialog/index.vue';
 import Tool from "./components/Tool/index.vue";
+import { getLevel3Text } from "./utils/util";
 import G6 from "@antv/g6";
 
 export default {
@@ -221,14 +222,25 @@ export default {
           // 自定义 tooltip 内容
           getContent: (e) => {
             const outDiv = document.createElement('div');
+            const model = e.item.getModel();
+            const valueText = getLevel3Text({ vm: this, nodeInfo: model.nodeInfo });
+
             //outDiv.style.padding = '0px 0px 20px 0px';
-            const nodeName = e.item.getModel().name;
-            outDiv.innerHTML = `${nodeName}`;
+            const nodeName = model.name;
+            let innerHTML = `${nodeName}`;
+
+            if (valueText) {
+              innerHTML += ` ${valueText}`;
+            }
+
+            outDiv.innerHTML = innerHTML;
+
             return outDiv;
           },
           shouldBegin: (e) => {
-            if (e.target.get('name') === 'name-shape') return true;
-            return false;
+            return ["name-shape", "data-list-text-shape"].includes(
+              e.target.get("name")
+            );
           },
         });
 

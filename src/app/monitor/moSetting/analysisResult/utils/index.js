@@ -1,5 +1,5 @@
 import G6 from "@antv/g6";
-import { formatUnit } from "./util";
+import { getLevel3EllipsisText } from "./util";
 
 let isRegister = false
 export const reportLevelColor = {
@@ -104,18 +104,7 @@ export const registerG6NodeAndEdge = function (args = {}) {
           name: 'name-shape',
         });
         if(nodeInfo.nodeLevel === 3) {
-          let text = '详情'
-          if(nodeInfo.type === 'COUNT') {
-            text = nodeInfo.value
-          } else if(nodeInfo.type === 'SINGLE') {
-            const {
-              value,
-              unit,
-              item: itemName,
-              params: { indicator: indicatorName },
-            } = nodeInfo;
-            text = formatUnit({ vm, indicatorName, itemName, value, unit });
-          }
+          const text = getLevel3EllipsisText({ vm, nodeInfo });
           const hasChildren = nodeInfo.instances && nodeInfo.instances.length > 0
           if(nodeInfo.type === 'SINGLE' || (nodeInfo.type !== 'COUNT' && !hasChildren)) {
             group.addShape('text', {
@@ -128,7 +117,7 @@ export const registerG6NodeAndEdge = function (args = {}) {
                 fontSize: 12,
                 opacity: 0.85,
                 fill: '#262626',
-                cursor: 'default',
+                cursor: 'pointer',
               },
               // must be assigned in G6 3.3 and later versions. it can be any string you want, but should be unique in a custom item type
               name: 'data-list-text-shape',
