@@ -273,11 +273,15 @@ function showContextMenu(menuList, model, mainTopo, event) {
       }
     })
 
-    if (toolChildren.length > 0) {
-      result.push({
-        label: "常用工具",
-        children: toolChildren
-      })
+    const commonToolExcludeClass = ["hubDevice"];
+
+    if (!commonToolExcludeClass.includes(model.resourceClass)) {
+      if (toolChildren.length > 0) {
+        result.push({
+          label: "常用工具",
+          children: toolChildren
+        })
+      }
     }
 
     const allSelectedNodes = mainTopo.graph.findAllByState("node", "selected");
