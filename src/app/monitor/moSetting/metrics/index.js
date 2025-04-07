@@ -1,5 +1,5 @@
 import metricsService from '@/api/monitor/metricsService.js';
-import ResourceTree from '@/app/components/resource/tree';
+import ResourceTree from './components/resourceTree/index.vue';
 
 export default {
   name: 'metrics',
@@ -21,7 +21,7 @@ export default {
       tableConfig: {
         selectMode: "multi",
         refresh: {
-          topics: "monitor_indicator"
+          topics: ""
         },
         cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
           if(column.property == 'label') {
@@ -30,10 +30,10 @@ export default {
         },
         columns:[
           { name: "name", label: "指标标识", width:100},
-          { name: "label", label: "指标名称", width:120, type:"template" }, 
-          { name: "type", label: "指标分类", type:"enum", enum: "monitor_indicator_type", width:80}, 
-          { name: "resourceClass", label: "来源", type: 'meta', search: false, width:80}, 
-          // { name: "description", label: "描述", width:150, sortable:false }, 
+          { name: "label", label: "指标名称", width:120, type:"template" },
+          { name: "type", label: "指标分类", type:"enum", enum: "monitor_indicator_type", width:80},
+          { name: "resourceClass", label: "来源", type: 'meta', search: false, width:80},
+          // { name: "description", label: "描述", width:150, sortable:false },
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
           { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true}],
         operation:{
@@ -52,21 +52,20 @@ export default {
 
   },
   methods: {
-    getFirstLeaf(data) {
-      this.config.selectClass = data.name
-      this.rightId = data.id
+    getResourceMetrics({ data }) {
+      // 如果切换类型，请求第一页的数据
+      if (this.config.selectClass !== data.metaClass) {
+        this.tableConfig.pageNum = 1;
+      }
+
+      this.config.selectClass = data.metaClass;
+
       this.$nextTick(() => {
-        this.$refs.resourceTree.setCurrentKey(data.name)
-      })
-    },
-    getResourceMetrics(data) {
-      this.config.selectClass = data.name
-      this.tableConfig.pageNum = 1
-      this.rightId = data.id
-      this.$nextTick(() => {
-        this.$refs.resourceTree.setCurrentKey(data.name)
-      })
-      this.$refs.table.reloadData();
+        if (this.$refs.table) {
+          this.$refs.table.search.mode = "keywords";
+          this.$refs.table.reloadData();
+        }
+      });
     },
     getMetricsList(config) {
       if(!config) {
@@ -142,7 +141,7 @@ export default {
           this.$message({
             type: 'info',
             message: '已取消操作'
-          })        
+          })
         })
       })
     },
@@ -193,7 +192,7 @@ export default {
           this.$message({
             type: 'info',
             message: '已取消操作'
-          })        
+          })
         })
       })
     },

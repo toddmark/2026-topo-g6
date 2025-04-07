@@ -2,16 +2,15 @@
   <div class="container metrics-container">
     <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
-        <resource-tree 
-          :nodeClick="getResourceMetrics"
+        <resource-tree
           ref="resourceTree"
-          @getFirstLeaf="getFirstLeaf"
-          ignore="Subnet,device"
+          :ignore="['Subnet', 'device']"
+          @nodeClick="getResourceMetrics"
         />
       </div>
       <div class="rightsideBody" slot="rightside">
         <div class="right-flexible-wrapper">
-          <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="getMetricsList">
+          <hite-main-table ref="table" v-model="tableConfig" :page="page" :immediate="false" @load="getMetricsList">
             <template #headers>
               <hite-button permission="monitor:metrics:add" @click="addMetrics">新增</hite-button>
               <hite-button permission="monitor:metrics:del" @click="batchDelMetrics">删除</hite-button>
@@ -23,7 +22,7 @@
         </div>
       </div>
     </left-right-template>
-    <hite-beeper type="websocket" topics="meta_class_resource" @beep="getResourceTreeData"></hite-beeper>
+    <hite-beeper type="websocket" :topics="['meta_class_resource','monitor_indicator']" @beep="getResourceTreeData"></hite-beeper>
   </div>
 </template>
 
