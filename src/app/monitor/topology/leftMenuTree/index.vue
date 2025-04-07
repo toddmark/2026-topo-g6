@@ -517,7 +517,11 @@ export default {
           }).then((res) => {
             if (res.data === null) {
               // this.$message.error(res.message);
-              this.$errorTip(res.message);
+              this.$errorTip(res.message,{
+                confirmFn: () => {
+                  this.openNameDialog("文件夹", paramsTreeNode, false);
+                },
+              });
               return;
             }
             this.getCategoryTree();

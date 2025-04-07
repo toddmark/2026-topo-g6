@@ -196,6 +196,7 @@ export default {
                       }
                     }
                   });
+                  this.closeDialog()
                 } else {
                   this.$errorTip(res.message);
                 }
