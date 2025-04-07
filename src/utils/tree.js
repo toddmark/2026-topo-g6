@@ -74,7 +74,10 @@ export const postOrderTraversal = ({ root, cb, rootLevel = 1 } = {}) => {
       node.children.length === 0 ||
       node.children.every((child) => visited.has(child))
     ) {
-      typeof cb === "function" && cb({ node, level, parent });
+      // 调用回调
+      const breakLoop = typeof cb === "function" && cb({ node, level, parent });
+
+      if (breakLoop) break;
 
       stack.pop();
       visited.add(node);
