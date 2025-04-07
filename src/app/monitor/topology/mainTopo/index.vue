@@ -616,6 +616,11 @@ export default {
                   }
                 }
 
+                // todo: 需要在这里更新 fromId 和 toId 的数据逻辑
+                if (item.metaClass === 'PhysicalLink') {
+                  console.log('currentObj', currentObj, item);
+                }
+
                 // !要复写原 currentObj.config,不要产生新的
                 currentObj.config.resourceInfo = {
                   ...item,

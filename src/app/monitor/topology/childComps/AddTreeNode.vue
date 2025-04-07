@@ -87,7 +87,7 @@ export default {
         return arr;
       };
 
-      const result = getNotLeaf(this.treeData, []);
+      const result = getNotLeaf(JSON.parse(JSON.stringify(this.treeData)), []);
 
       function recombineTree(data) {
         for (let i = 0; i < data.length; i++) {
@@ -154,7 +154,6 @@ export default {
     },
 
     treeCheck(val) {
-      console.log("🚀 ~ treeCheck ~ val:", val);
       if (val.length > 0) {
         this.form.treeCheck = val.at(-1).split("-")?.[0];
       }
