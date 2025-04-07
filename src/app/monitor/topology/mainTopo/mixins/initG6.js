@@ -631,7 +631,7 @@ export default {
 
       //! this is a stupid code, but can't find a better solution.
       setTimeout(() => {
-        this.$refs.addPhyNode.createHostToSoftwareLink({ event: "initG6" });
+        this.$refs.addPhyNode?.createHostToSoftwareLink({ event: "initG6" });
         readyToSort.forEach((item) => {
           item.node.toBack();
         });
