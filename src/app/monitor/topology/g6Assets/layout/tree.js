@@ -20,104 +20,67 @@ const registerLayoutTree = () => {
     },
     // 执行布局
     execute: function execute() {
+      // !该方法由豆包AI实现，本人水平远低于AI，所以我不写
+      // 定义节点类
+      class TreeNode {
+        constructor(value) {
+          this.value = value;
+          this.left = null;
+          this.right = null;
+        }
+      }
+
+      // 构建二叉树
+      function buildBinaryTree(values) {
+        if (values.length === 0) return null;
+        const nodes = values.map(val => val !== null ? new TreeNode(val) : null);
+        let i = 0, j = 1;
+        while (j < nodes.length) {
+          if (nodes[i] !== null) {
+            nodes[i].left = nodes[j];
+            j++;
+            if (j < nodes.length) {
+              nodes[i].right = nodes[j];
+              j++;
+            }
+          }
+          i++;
+        }
+        return nodes[0];
+      }
+
+
+      // 计算树的最大深度
+      function maxDepth(root) {
+        if (!root) return 0;
+        return Math.max(maxDepth(root.left), maxDepth(root.right)) + 1;
+      }
+
+      // 计算二叉树节点的坐标
+      function calculateCoordinates(root) {
+        const depth = maxDepth(root);
+        const levels = new Array(depth).fill(0);
+
+        function assignCoordinates(node, level, x) {
+          if (!node) return x;
+          const nodesOnLevel = 2 ** level;
+          const gap = 100 * (2 ** (depth - level - 1));
+          node.value.x = x;
+          node.value.y = level * 100;
+          x = assignCoordinates(node.left, level + 1, x - gap);
+          x = assignCoordinates(node.right, level + 1, x + gap);
+          return x;
+        }
+
+        assignCoordinates(root, 0, 0);
+      }
+
+      // 示例使用
       var self = this;
-      var center = self.center;
-      var biSep = self.biSep;
-      var nodeSep = self.nodeSep;
-      var nodeSize = self.nodeSize;
-      var part1Pos = 0,
-        part2Pos = 0;
-      // 若指定为横向分布
-      if (self.direction === 'horizontal') {
-        part1Pos = center[0] - biSep / 2;
-        part2Pos = center[0] + biSep / 2;
-      }
-      var nodes = self.nodes;
-      var edges = self.edges;
-      var part1Nodes = [];
-      var part2Nodes = [];
-      var part1NodeMap = new Map();
-      var part2NodeMap = new Map();
-      // separate the nodes and init the positions
-      nodes.forEach(function (node, i) {
-        if (Math.random() > 0.5) {
-          part1Nodes.push(node);
-          part1NodeMap.set(node.id, i);
-        } else {
-          part2Nodes.push(node);
-          part2NodeMap.set(node.id, i);
-        }
-      });
+      const values = self.nodes;
+      const root = buildBinaryTree(values);
+      calculateCoordinates(root);
 
-      // 对 part1 的节点进行排序
-      part1Nodes.forEach(function (p1n) {
-        var index = 0;
-        var adjCount = 0;
-        edges.forEach(function (edge) {
-          var sourceId = edge.source;
-          var targetId = edge.target;
-          if (sourceId === p1n.id) {
-            index += part2NodeMap.get(targetId);
-            adjCount++;
-          } else if (targetId === p1n.id) {
-            index += part2NodeMap.get(sourceId);
-            adjCount++;
-          }
-        });
-        index /= adjCount;
-        p1n.index = index;
-      });
-      part1Nodes.sort(function (a, b) {
-        return a.index - b.index;
-      });
-
-      // 对 part2 的节点进行排序
-      part2Nodes.forEach(function (p2n) {
-        var index = 0;
-        var adjCount = 0;
-        edges.forEach(function (edge) {
-          var sourceId = edge.source;
-          var targetId = edge.target;
-          if (sourceId === p2n.id) {
-            index += part1NodeMap.get(targetId);
-            adjCount++;
-          } else if (targetId === p2n.id) {
-            index += part1NodeMap.get(sourceId);
-            adjCount++;
-          }
-        });
-        index /= adjCount;
-        p2n.index = index;
-      });
-      part2Nodes.sort(function (a, b) {
-        return a.index - b.index;
-      });
-
-      // 放置节点
-      var hLength = part1Nodes.length > part2Nodes.length ? part1Nodes.length : part2Nodes.length;
-      var height = hLength * (nodeSep + nodeSize);
-      var begin = center[1] - height / 2;
-      if (self.direction === 'vertical') {
-        begin = center[0] - height / 2;
-      }
-      part1Nodes.forEach(function (p1n, i) {
-        if (self.direction === 'horizontal') {
-          p1n.x = part1Pos;
-          p1n.y = begin + i * (nodeSep + nodeSize);
-        } else {
-          p1n.x = begin + i * (nodeSep + nodeSize);
-          p1n.y = part1Pos;
-        }
-      });
-      part2Nodes.forEach(function (p2n, i) {
-        if (self.direction === 'horizontal') {
-          p2n.x = part2Pos;
-          p2n.y = begin + i * (nodeSep + nodeSize);
-        } else {
-          p2n.x = begin + i * (nodeSep + nodeSize);
-          p2n.y = part2Pos;
-        }
-      });
     },
   });
 }

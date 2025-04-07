@@ -191,7 +191,7 @@ export default {
                     successFn: () => {
                       this.visible = false;
                       this.initUIFace();
-                      if (fn) {
+                      if (typeof fn === 'function') {
                         fn();
                       }
                     }

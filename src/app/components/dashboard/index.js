@@ -62,6 +62,8 @@ export default {
     this.init()
   },
   mounted() {
+
+console.log('!')
   },
   watch: {
     dashboardName(v) {
