@@ -275,6 +275,11 @@ export default {
 
       window.speechSynthesis.speak(utterance); // speechSynthesis自带队列
     },
+    cancelSpeak() {
+      // 停止播放语音
+      window.speechSynthesis.cancel();
+      this.closeAlarmAudioSwitch();
+    },
     loadTotal(data) {
       if (data) {
         const obj = getObject(data);
@@ -302,6 +307,7 @@ export default {
                 ) {
                   this.$refs.codeAudio.src =
                     "/static/media/alarm/" + alarmAudio;
+                  this.cancelSpeak();
                   this.$nextTick(() => {
                     this.$refs.codeAudio.play();
                   });
@@ -315,14 +321,18 @@ export default {
                   }
                   this.speakText({ text });
                 } else {
+                  this.cancelSpeak();
                   this.$refs.alarmAudio.play();
                 }
               } else {
+                this.cancelSpeak();
                 this.$refs.reportAudio.play();
               }
             } catch (err) {
               console.log(err);
             }
+          } else {
+            this.cancelSpeak();
           }
         });
       }
@@ -479,8 +489,7 @@ export default {
       handler(val) {
         // 关闭告警声音
         if (!val) {
-          // 停止播放语音
-          window.speechSynthesis.cancel();
+          this.cancelSpeak();
         }
       },
     },
