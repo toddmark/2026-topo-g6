@@ -170,7 +170,7 @@
                     <hite-link :border="true" @click="popAlarmRuleDetail" style="flex: 1;">{{
                       form.detectorLabel
                     }}</hite-link>
-                    <svg-icon icon-class="setting" style="width: 16px; height: 16px; margin-left: 8px;" @click="updateAlarmRuleDialog"  v-if="form.alarmStatus == 'ALARM'"/>
+                    <svg-icon title="修改告警规则" icon-class="setting" style="width: 16px; height: 16px; margin-left: 8px; cursor: pointer;" @click="updateAlarmRuleDialog"  v-if="form.alarmStatus == 'ALARM'"/>
                   </hite-form-item>
                 </hite-col>
                 <hite-col :span="12">
