@@ -1,4 +1,5 @@
 import ipDetectService from '@/api/monitor/ipDetectService.js';
+import { getArray } from "@/utils/index";
 
 const getInitAddScanData = () => {
   return {
@@ -6,8 +7,7 @@ const getInitAddScanData = () => {
     label: '',
     ipRanges: [],
     skipOnPingFail: true,
-    tcpPorts: [80, 8080, 443, 21, 22, 23],
-    udpPorts: [161, 162, 69],
+    tcpPorts: [80, 8080, 443, 21, 22, 23, 161, 162, 69],
     usePing: true,
     useTcpPort: true,
     useUdpPort: false,
@@ -33,7 +33,7 @@ export default {
           { name: "label", label: "名称", type:"template", width: 100 },
           { name: "description", label: "描述", width: 130},
           { name: "beginTime", label: "上次执行时间", type: Date, width: 180, widthFixed: true },
-          { name: "costTime", label: "耗时", type:"template", width:180, widthFixed: true},
+          { name: "costTime", label: "耗时", type:"template", width:180, widthFixed: true,search: false},
           { name: "state", label: "状态", type: "template", enum: 'ip_detect_state', width: 90, widthFixed: true },
         ],
         operation: {
@@ -69,6 +69,7 @@ export default {
           ]
         },
         sort: { column: 'updatedTime', order: 'desc' },
+        total: 0,
       },
       page: [],
       addScanLoading: false,
@@ -82,7 +83,7 @@ export default {
           {required: true, message: '不能为空', trigger: 'change'}
         ],
       },
-      tcpOptions: [{
+      portOptions: [{
         label: 80,
         value: 80
       }, {
@@ -100,8 +101,7 @@ export default {
       }, {
         label: 23,
         value: 23
-      }],
-      udpOptions: [{
+      }, {
         label: 161,
         value: 161
       }, {
@@ -116,7 +116,7 @@ export default {
       progressTopic: "",
       resultListTopic: "",
       scanTableConfig: {
-        selectMode: null,
+        selectMode: false,
         height: 500,
         columns:[
           { name: "ip", label: "IP", type: 'ip', width: 160, widthFixed: true,},
@@ -144,6 +144,9 @@ export default {
         }
       })
     },
+    refreshTable() {
+      this.$refs.table.reloadData();
+    },
     batchDelIpDetect() {
       let selection = this.$refs.table.getSelection();
       if(selection.length == 0) {
@@ -169,6 +172,7 @@ export default {
         ipDetectService.deleteIpDetects(ids).then(res => {
           if (res.status === 200) {
             this.$deleteInfo(res.data);
+            this.refreshTable();
           } else {
             this.$errorTip(res.message);
           }
@@ -183,15 +187,14 @@ export default {
     openEditDialog(row) {
       ipDetectService.getIpDetect(row.id).then(res => {
         if (res.status === 200) {
-          this.addScanForm = res.data
-          this.tcpOptions = res.data.tcpPorts.map(port => ({
+          const tcpPorts = getArray(res.data.tcpPorts);
+          const udpPorts = getArray(res.data.udpPorts);
+          res.data.tcpPorts = [...tcpPorts, ...udpPorts];
+          this.addScanForm = res.data;
+          this.portOptions = this.addScanForm.tcpPorts.map((port) => ({
             value: port,
-            label: port
-          }))
-          this.udpOptions = res.data.udpPorts.map(port => ({
-            value: port,
-            label: port
-          }))
+            label: port,
+          }));
           this.dialogAddScanVisible = true
           this.mode = 'edit'
         } else {
@@ -215,6 +218,7 @@ export default {
         ipDetectService.deleteIpDetects(row.id).then(res => {
           if (res.status === 200) {
             this.$deleteInfo(res.data);
+            this.refreshTable();
           } else {
             this.$errorTip(res.message);
           }
@@ -265,22 +269,9 @@ export default {
     changeTcpPortsOptions(param) {
       if(param != null && param.length > 0) {
         param.forEach(p => {
-          const index = this.tcpOptions.findIndex(po => po.value == p)
+          const index = this.portOptions.findIndex(po => po.value == p)
           if(index < 0) {
-            this.tcpOptions.push({
-              label: p,
-              value: p
-            })
-          }
-        })
-      }
-    },
-    changeUdpPortsOptions(param) {
-      if(param != null && param.length > 0) {
-        param.forEach(p => {
-          const index = this.udpOptions.findIndex(po => po.value == p)
-          if(index < 0) {
-            this.udpOptions.push({
+            this.portOptions.push({
               label: p,
               value: p
             })
@@ -296,15 +287,14 @@ export default {
     openReviewScannerDialog(row) {
       ipDetectService.getIpDetect(row.id).then(res => {
         if (res.status === 200) {
-          this.addScanForm = res.data
-          this.tcpOptions = res.data.tcpPorts.map(port => ({
+          const tcpPorts = getArray(res.data.tcpPorts);
+          const udpPorts = getArray(res.data.udpPorts);
+          res.data.tcpPorts = [...tcpPorts, ...udpPorts];
+          this.addScanForm = res.data;
+          this.portOptions = this.addScanForm.tcpPorts.map((port) => ({
             value: port,
-            label: port
-          }))
-          this.udpOptions = res.data.udpPorts.map(port => ({
-            value: port,
-            label: port
-          }))
+            label: port,
+          }));
           this.dialogAddScanVisible = true
           this.mode = 'review'
         } else {
@@ -351,7 +341,14 @@ export default {
       this.dialogScanLoading = false;
     },
     openReviewResultListDialog(row) {
-      this.addScanForm = row
+      const tcpPorts = getArray(row.tcpPorts);
+      const udpPorts = getArray(row.udpPorts);
+      row.tcpPorts = [...tcpPorts, ...udpPorts];
+      this.addScanForm = row;
+      this.portOptions = this.addScanForm.tcpPorts.map((port) => ({
+        value: port,
+        label: port,
+      }));
       this.openScanTableDialog(this.addScanForm.id)
     },
     openScanTableDialog(taskId) {
@@ -410,9 +407,7 @@ export default {
       if(list && list.length > 0) {
         const result = JSON.parse(list[0])
         this.addScanForm.state = result.state
-        if(this.addScanForm.state === 'RUNNING') {
-          this.getScanTableList(this.addScanForm.id)
-        }
+        this.getScanTableList(this.addScanForm.id)
       }
     },
     refreshResultList(data) {
@@ -441,14 +436,11 @@ export default {
       return res;
     },
     getScanTableList(taskId) {
-      const config = {
-        pageNum: 1,
-        pageSize: 100000,
-      }
-      return ipDetectService.getDetectResultList(taskId, config).then(res => {
+      return ipDetectService.getIpDetect(taskId).then(res => {
         if(res.status == 200) {
-          this.scanPage = res.data.rows
-          this.scanTableConfig.total = res.data.total
+          this.addScanForm = res.data;
+          this.scanPage = res.data.results
+          this.scanTableConfig.total = res.data.results.length
         } else {
           this.$error("读取失败", res);
         }

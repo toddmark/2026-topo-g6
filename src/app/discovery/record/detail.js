@@ -251,6 +251,12 @@ export default {
           const rows = getArray(res.data.rows);
           this.page = rows.map(row => {
             row.data = getObject(row.data);
+            row.data.ips = getArray(row.data.ips);
+
+            if (row.data.ips.length === 0) {
+              row.data.ips = [{ ip: row.ip }];
+            }
+
             return row;
           });
           this.tableConfig.total = res.data.total;

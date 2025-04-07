@@ -41,6 +41,7 @@
       :sourceTitle="sourceTitle"
       :targetTitle="targetTitle"
       :fileName="fileName"
+      :onlyShowDiff="folded"
       @expored="diffShotExpored"
     />
   </div>

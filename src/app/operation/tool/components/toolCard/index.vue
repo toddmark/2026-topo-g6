@@ -16,7 +16,7 @@
     <div class="right">
       <div class="label">{{ tool.label }}</div>
       <div class="desc" :title="tool.description">
-        {{ tool.description }}{{ tool.description }}
+        {{ tool.description }}
       </div>
     </div>
   </div>

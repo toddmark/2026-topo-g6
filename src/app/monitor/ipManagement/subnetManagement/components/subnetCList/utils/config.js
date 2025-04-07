@@ -17,7 +17,7 @@ export const getTableConfig = (params = {}) => {
     columns: [
       {
         name: "ip",
-        label: "IP地址",type: "IP", width: 150, dataType:"IP", widthFixed: true,
+        label: "IP地址", type: "IP", width: 150, dataType: "IP", widthFixed: true,
       },
       {
         name: "ipStatus",
@@ -34,6 +34,7 @@ export const getTableConfig = (params = {}) => {
         type: "template",
         isBoolean: true,
         width: 70,
+        options: [{ value: true, label: '是' }, { value: false, label: '否' }]
       },
       {
         name: "mac",

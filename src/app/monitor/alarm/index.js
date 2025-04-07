@@ -66,7 +66,7 @@ export default {
           {
             name: "recoverReason", label: "恢复原因", type: 'enum', enum: "alarm_recover_reason", width: 100, widthFixed: true, hidden: () => {
               return this.config.alarmStatus == 'ALARM'
-            }
+            }, hideQuickFilter: true
           }],
         operation: {
           width: 100,
@@ -260,7 +260,7 @@ export default {
           }},
           { name: "recoverReason", label: "恢复原因", type: 'enum', enum: "alarm_recover_reason", width:100, widthFixed: true, hidden: () => {
             return this.config.alarmStatus == 'ALARM'
-          }},
+          }, hideQuickFilter: true,},
         ],
         operation:{
           width: 100,
@@ -628,8 +628,14 @@ export default {
           if (params.deleted) {
             params.confirmData.confirmInfo = "";
           } else {
-            const delayLabel = this.delayTimeOptions.find(item => item.value === this.ensureForm.delayTime).label
-            params.confirmData.confirmInfo += '[告警延迟' + delayLabel + ']'
+            const delayLabel = this.delayTimeOptions.find(item => item.value === this.ensureForm.delayTime).label;
+
+            // 如果延迟时间是0，修改前缀
+            if (this.ensureForm.delayTime === 0) {
+              params.confirmData.confirmInfo += '[再次告警：' + delayLabel + ']'
+            } else {
+              params.confirmData.confirmInfo += '[告警延迟' + delayLabel + ']'
+            }
           }
 
           alarmService.ensureDelayAlarm(params).then(res => {

@@ -10,7 +10,15 @@ export const getDefaultNames = () => {
 const defaultColumns = [
   { name: "metaClass", label: "资源类型", width: 150, type:"meta"},
   { name: "label", label: "名称", width: 150, type: "template" },
-  { name: "ip", label: "IP地址", width: 150, type:"template"},
+  {
+    name: "data.ips.ip",
+    label: "IP地址",
+    width: 150,
+    type: "list",
+    listKey: "data.ips",
+    path: "ip",
+    widthFixed: true,
+  },
   { name: "data.mac", label: "MAC地址", width: 150, widthFixed: true, sortable: false, search: false },
   { name: "type", label: "状态", type: "enum", enum:"discovery_result_type", width: 80 }
 ]

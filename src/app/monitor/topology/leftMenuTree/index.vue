@@ -534,7 +534,7 @@ export default {
               // this.$message.error(res.message);
               this.$errorTip(res.message, {
                 confirmFn: () => {
-                  this.openNameDialog("拓扑图", null, false);
+                  this.openNameDialog("拓扑图", paramsTreeNode, false);
                 },
               });
               return;

@@ -90,7 +90,6 @@ export default {
         this.tableConfig.total = total;
       } else {
         const { list, total } = await getQueryPage({ data: config });
-        console.log("🚀 ~ loadPage ~ list:", list);
 
         this.page = list;
         this.tableConfig.total = total;
@@ -105,7 +104,7 @@ export default {
       } else if (
         [this.OFFLINE_STATUS, this.NEVER_ONLINE_STATUS].includes(ipStatus)
       ) {
-        cls = "red-column";
+        cls = "ip-offline-column";
       } else if ([this.UNKNOWN_STATUS].includes(ipStatus)) {
         cls = "unknown-column";
       }

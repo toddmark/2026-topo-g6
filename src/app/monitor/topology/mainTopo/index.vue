@@ -77,7 +77,7 @@
     <DownLinkDialog v-if="downLinkConfig.visible" :id="downLinkConfig.id" :model="downLinkConfig.model"
       :topoConfig="config" @refreshTopo="refreshTopo" @close="handleDownLinkDialogClose"></DownLinkDialog>
     <DeviceControlVue ref="deviceControl" />
-    <DeviceRefresh ref="deviceRefresh" />
+    <DeviceRefresh ref="deviceRefresh" @refreshTopo="refreshTopo" />
     <LinkRefresh ref="linkRefresh" @refreshTopo="refreshTopo" :graph="graph" />
     <ResourcePerformanceView ref="resourcePerformanceView" @refreshTopo="refreshTopo" />
     <CurrAlarmDialog ref="currAlarmDialog" />
@@ -355,6 +355,7 @@ export default {
       currentHull: null,
       lldpViewVisible: false,
       updateHullLock: false,
+      neetToFitview: false,
     };
   },
 
@@ -366,6 +367,7 @@ export default {
     });
     this.initTopo();
 
+    // mock code
     // setTimeout(() => {
     //   const mock = {
     //     topology_alarm: [
@@ -403,8 +405,8 @@ export default {
     //     ],
     //     topology_line_working_state_change: [
     //       {
-    //         resourceId: 16881,
-    //         workingState: "online",
+    //         resourceId: 2237,
+    //         workingState: "unknown",
     //       },
     //     ],
     //     storm_topology_change: ["{\"alarmResourceIds\":[6,7,8,9,10,11,107,108,77,78,79,80,81,83,84,539,540,541,542,543]}"],
@@ -519,6 +521,7 @@ export default {
             this.$refs.errNotice.close();
           }
           const initConfig = {};
+
           if (data.config === null) {
             initConfig.topoAlarm = this.$$hiteConfig.topo.config.topoAlarm.show;
 
@@ -597,6 +600,7 @@ export default {
             .topoPeek([...nodesResourceIds, ...linksResourceIds])
             .then((res) => {
               function rewriteObjectForLabelType(object, item) {
+                //currentobj 与 node.getModel() 的数据结构相同
                 const currentObj = object.find(
                   (obj) => obj.resourceId === item.id
                 );
@@ -616,6 +620,10 @@ export default {
                 currentObj.config.resourceInfo = {
                   ...item,
                 };
+
+                if (item.hostId) {
+                  currentObj.config.hostId = item.hostId;
+                }
 
                 if (item.workingState) {
                   currentObj.workingState = item.workingState;
@@ -684,6 +692,11 @@ export default {
                   type: item.type === "node" ? "topo-node" : item.type,
                 }));
               }
+
+              if (data.elements.every(item => item.x === null && item.y === null)) {
+                this.neetToFitview = true;
+              }
+
               this.topoData.nodes = nodesToG6(data.elements, {
                 theme: this.$$theme,
               });
@@ -732,6 +745,7 @@ export default {
         topologySaveData.elements.filter((item) => item.type !== "virtualNode"),
         ({ resourceId }) => resourceId
       );
+
       for (let item in groupByResourceId) {
         if (item && groupByResourceId[item].length > 1) {
           console.error(
@@ -746,12 +760,12 @@ export default {
             const node = this.graph.findById(nodeData.id);
             if (index > 0) {
               // 同资源有一个以上的图元，说明资源有重复
-              needRemoveDuplicate.push(nodeData.id);
+              needRemoveDuplicate.push(nodeData.id || nodeData.tempId);
             }
           });
           // 默认删除 id 数字比较大的
           topologySaveData.elements = topologySaveData.elements.filter(
-            (item) => !needRemoveDuplicate.includes(item.id)
+            (item) => !needRemoveDuplicate.includes(item.id || item.tempId)
           );
           this.deleteElementIds.push(...needRemoveDuplicate);
         }
@@ -960,6 +974,7 @@ export default {
 
       if (isDelete) {
         if (!options?.callback) {
+          this.unSaveChange = true;
           this.$message.success("删除成功,请点击【保存】!");
         } else {
           options?.callback();
@@ -1313,143 +1328,150 @@ export default {
     },
 
     listenWebsocket(val) {
-      // topology_alarm  告警topic
-      // {"elementId":3,"resourceId":3,"count":2}
+      try {
+        // topology_alarm  告警topic
+        // {"elementId":3,"resourceId":3,"count":2}
 
-      // topology_indicator 指标topic
-      // {"elementId":3,"resourceId":3,"指标名称":""}
+        // topology_indicator 指标topic
+        // {"elementId":3,"resourceId":3,"指标名称":""}
 
-      // @ApiModelProperty("当前告警值") private Integer alarmCount;
-      // @ApiModelProperty("当前配置的性能指标值") private String performanceValue;
-      if (!val) {
-        return;
-      }
-
-      if (val.topology_alarm) {
-        const allResource = val.topology_alarm?.reduce((acc, cur, i) => {
-          acc[cur.resourceId] = { count: cur.count, maxLevel: cur.maxLevel };
-          return acc;
-        }, {});
-
-        let updateTree = false;
-        this.graph?.getNodes()?.forEach((item) => {
-          const { resourceId } = item.getModel();
-          const condition = Object.keys(allResource).includes(
-            resourceId?.toString()
-          );
-
-          if (condition) {
-            updateTree = true;
-            item.update({
-              alarmCount: allResource[resourceId].count,
-              maxLevel: allResource[resourceId].maxLevel,
-            });
-          }
-        });
-
-        this.graph?.getEdges()?.forEach((item) => {
-          const { resourceId } = item.getModel();
-          const condition = Object.keys(allResource).includes(
-            resourceId?.toString()
-          );
-
-          if (condition) {
-            updateTree = true;
-            item.update({
-              alarmCount: allResource[resourceId].count,
-              maxLevel: allResource[resourceId].maxLevel,
-            });
-          }
-        });
-
-        if (updateTree) {
-          // 更新子图告警数量
-          this.getLeftTree().getCategoryTree();
+        // @ApiModelProperty("当前告警值") private Integer alarmCount;
+        // @ApiModelProperty("当前配置的性能指标值") private String performanceValue;
+        if (!val) {
+          return;
         }
-      }
 
-      if (val.topology_indicator) {
-        const allPerformance = val.topology_indicator?.reduce((acc, cur, i) => {
-          acc[cur.resourceId] = cur;
-          return acc;
-        }, {});
+        if (val.topology_alarm) {
+          const allResource = val.topology_alarm?.reduce((acc, cur, i) => {
+            acc[cur.resourceId] = { count: cur.count, maxLevel: cur.maxLevel };
+            return acc;
+          }, {});
 
-        this.graph?.getNodes()?.forEach((item) => {
-          const { resourceId, config } = item.getModel();
-          const condition = Object.keys(allPerformance).includes(
-            resourceId?.toString()
-          );
-          if (condition) {
-            const { performance } = config;
-            if (performance) {
+          let updateTree = false;
+          this.graph?.getNodes()?.forEach((item) => {
+            const { resourceId } = item.getModel();
+            const condition = Object.keys(allResource).includes(
+              resourceId?.toString()
+            );
+
+            if (condition) {
+              updateTree = true;
+              item.update({
+                alarmCount: allResource[resourceId].count,
+                maxLevel: allResource[resourceId].maxLevel,
+              });
+            }
+          });
+
+          this.graph?.getEdges()?.forEach((item) => {
+            const { resourceId } = item.getModel();
+            const condition = Object.keys(allResource).includes(
+              resourceId?.toString()
+            );
+
+            if (condition) {
+              updateTree = true;
+              item.update({
+                alarmCount: allResource[resourceId].count,
+                maxLevel: allResource[resourceId].maxLevel,
+              });
+            }
+          });
+
+          if (updateTree) {
+            // 更新子图告警数量
+            this.$nextTick(() => {
+              this.getLeftTree().getCategoryTree();
+            })
+          }
+        }
+
+        if (val.topology_indicator) {
+          const allPerformance = val.topology_indicator?.reduce((acc, cur, i) => {
+            acc[cur.resourceId] = cur;
+            return acc;
+          }, {});
+
+          this.graph?.getNodes()?.forEach((item) => {
+            const { resourceId, config } = item.getModel();
+            const condition = Object.keys(allPerformance).includes(
+              resourceId?.toString()
+            );
+            if (condition) {
+              const { performance } = config;
+              if (performance) {
+                const { type, option } = performance;
+                const name = performance.name;
+                const val = allPerformance[resourceId][performance.name];
+                if (performance.name && val) {
+                  if (type === "range") {
+                    item.update({ performanceValue: val });
+                  }
+                  if (type === "options" && Number(option.val) === Number(val)) {
+                    item.update({ performanceValue: val });
+                  }
+                }
+              }
+            }
+          });
+
+          this.graph?.getEdges()?.forEach((item) => {
+            const { style, resourceId, config } = item.getModel();
+
+            const condition = Object.keys(allPerformance).includes(
+              resourceId?.toString()
+            );
+            if (condition) {
+              const { performance } = config;
               const { type, option } = performance;
-              const name = performance.name;
-              const val = allPerformance[resourceId][performance.name];
-              if (performance.name && val) {
-                if (type === "range") {
-                  item.update({ performanceValue: val });
-                }
-                if (type === "options" && Number(option.val) === Number(val)) {
-                  item.update({ performanceValue: val });
-                }
-              }
-            }
-          }
-        });
+              let val = Number(allPerformance[resourceId][performance.name]);
 
-        this.graph?.getEdges()?.forEach((item) => {
-          const { style, resourceId, config } = item.getModel();
-
-          const condition = Object.keys(allPerformance).includes(
-            resourceId?.toString()
-          );
-          if (condition) {
-            const { performance } = config;
-            const { type, option } = performance;
-            let val = Number(allPerformance[resourceId][performance.name]);
-
-            let color = "";
-            if (!type || type === "range") {
-              const defaultColors = ["#66bc57", "#f1cc3d", "#ec343e"];
-              let colorList = [
-                defaultColors[0],
-                defaultColors[1],
-                defaultColors[2],
-              ];
-              if (config.performance.reverse) {
-                colorList = [
-                  defaultColors[2],
-                  defaultColors[1],
+              let color = "";
+              if (!type || type === "range") {
+                const defaultColors = ["#66bc57", "#f1cc3d", "#ec343e"];
+                let colorList = [
                   defaultColors[0],
+                  defaultColors[1],
+                  defaultColors[2],
                 ];
-              }
+                if (config.performance.reverse) {
+                  colorList = [
+                    defaultColors[2],
+                    defaultColors[1],
+                    defaultColors[0],
+                  ];
+                }
 
-              color = colorList[0];
-              if (config.performance.range) {
-                const [min, max] = config.performance.range;
-                if (val > min && val < max) {
-                  color = colorList[1];
-                } else if (val >= max) {
-                  color = colorList[2];
+                color = colorList[0];
+                if (config.performance.range) {
+                  const [min, max] = config.performance.range;
+                  if (val > min && val < max) {
+                    color = colorList[1];
+                  } else if (val >= max) {
+                    color = colorList[2];
+                  }
                 }
               }
-            }
-            if (type === "options" && Number(option?.value) === val) {
-              color = option?.color || "#66bc57";
-            }
+              if (type === "options" && Number(option?.value) === val) {
+                color = option?.color || "#66bc57";
+              }
 
-            item.update({
-              style: {
-                ...style,
-                stroke: color,
-              },
-            });
-          }
-        });
+              item.update({
+                style: {
+                  ...style,
+                  stroke: color,
+                },
+              });
+            }
+          });
+        }
+      } catch (error) {
+        console.trace('error', error)
       }
     },
 
     listenLineDashStyle(val) {
+      // 阻塞端口绘制
       if (val.topology_line_stp_status_change) {
         const linesChange = val.topology_line_stp_status_change?.reduce(
           (acc, cur, i) => {
@@ -1489,9 +1511,20 @@ export default {
         this.graph?.getEdges()?.forEach((item) => {
           const model = item.getModel();
           if (linesChangeResourceIds.includes(model.resourceId)) {
+            let deviceOff = false;
+            // 当且仅当链路状态为 unknown 或 online 时，且有一端设备掉线，此链路被认为疑似掉线
+            if (["UNKNOWN", "ONLINE"].includes(linesChange[model.resourceId].workingState?.toUpperCase())) {
+              const source = item.getSource();
+              const target = item.getTarget();
+              if (source.getModel().workingState?.toUpperCase() === 'OFFLINE'
+                || target.getModel().workingState?.toUpperCase() === 'OFFLINE') {
+                deviceOff = true;
+              }
+            }
             // 画布更新
             item.update({
               workingState: linesChange[model.resourceId].workingState,
+              deviceOff,
             });
           }
         });
@@ -1608,19 +1641,33 @@ export default {
                 },
               },
             });
+
             const relativeEdge = item.getEdges();
-            if (nodesChange[model.resourceId].onOffStatusEnum === 'OFFLINE') {
-              // 如果设备掉线了，那么与之相连的链路均为疑似告警
+            const onOffStatusEnum = nodesChange[model.resourceId].onOffStatusEnum?.toUpperCase();
+            if (onOffStatusEnum === 'OFFLINE') {
+              // 如果设备掉线了，与之相连的链路为 online 时处理为疑似告警
               relativeEdge.forEach((item) => {
-                item.update({
-                  deviceOff: true
-                })
+                const model = item.getModel();
+                if (model.workingState?.toUpperCase() === "ONLINE") {
+                  item.update({
+                    deviceOff: true
+                  })
+                }
               });
-            } else {
+            } else if (onOffStatusEnum === 'ONLINE') {
+              // 当设备恢复在线时，需要查找相关链路，或许相关链路的两端状态，均为在线，且链路本身也在线时，关闭疑似告警状态(deviceOff)
               relativeEdge.forEach((item) => {
-                item.update({
-                  deviceOff: false
-                })
+                const model = item.getModel();
+                if (model.workingState?.toUpperCase() === "ONLINE") {
+                  const source = item.getSource();
+                  const target = item.getTarget();
+                  if (source.getModel().workingState?.toUpperCase() === 'ONLINE'
+                    && target.getModel().workingState?.toUpperCase() === 'ONLINE') {
+                    item.update({
+                      deviceOff: false
+                    })
+                  }
+                }
               });
             }
           }
@@ -1708,9 +1755,47 @@ export default {
     },
 
     createLink(item) {
-      this.save(() => {
-        this.getTopologyData(this.currentTopoId);
-      });
+      // http://192.168.7.24:8585/browse/NMS2-6820
+      let edge = {
+        ...item,
+        id: `temp_${item.id}`,
+        config: {
+          resourceInfo: item, isVirtualEdge: false,
+          linkLabelType: this.config.linkLabelType
+        },
+        source: "",
+        target: "",
+        label: "",
+        resourceClass: item.metaClass,
+        resourceId: item.id,
+        style: {},
+        labelCfg: {
+          style: {
+            fill: this.config.labelColor,
+          },
+        },
+        fromResourceId: item.fromId,
+        toResourceId: item.toId,
+      };
+      const allNodes = this.graph.getNodes();
+      const source = allNodes.filter(
+        (node) => node.getModel().resourceId === item.fromId
+      )[0];
+      const target = allNodes.filter(
+        (node) => node.getModel().resourceId === item.toId
+      )[0];
+      edge.source = source.getModel().id;
+      edge.target = target.getModel().id;
+      this.graph.addItem("edge", edge);
+      this.$nextTick(() => {
+        if (this.isEdit) {
+          this.save(() => {
+            this.getTopologyData(this.currentTopoId);
+          });
+        } else {
+          this.getTopologyData(this.currentTopoId);
+        }
+      })
     },
 
     initAddLineConfig(lineResourceId) {

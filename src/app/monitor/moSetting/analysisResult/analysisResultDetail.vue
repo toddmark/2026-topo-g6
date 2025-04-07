@@ -33,10 +33,10 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="执行状态">                    
+                    <hite-form-item label="执行状态">
                       <hite-enum :value="form.state" enum="fa_report_state" style="line-height: 32px;" :style="getExecStatusColor(form.state)"/>
-                    </hite-form-item>          
-                  </hite-col> 
+                    </hite-form-item>
+                  </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="触发时间" prop="beginTime">
                       <hite-input :value="formatterTime(form.beginTime)" readonly="readonly"></hite-input>
@@ -137,7 +137,7 @@
       }
     }
     ::v-deep .flex-collapse-item {
-      flex: 1; 
+      flex: 1;
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -150,7 +150,7 @@
     }
     .btn-action-btn {
       position: absolute;
-      left: 190px;
+      right: 15px;
       top: 17px;
       width: 30px;
       height: 30px;
@@ -159,16 +159,22 @@
     }
     .mount-node-wrapper {
       width: 100%;
+      height: 100%;
       &:fullscreen {
         background-color: #ffff;
       }
       .mount-node {
         position: relative;
-        padding: 8px;
         height: 100%;
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
+        ::v-deep {
+          & > canvas {
+            width: 100% !important;
+            height: 100% !important;
+          }
+        }
       }
     }
   }

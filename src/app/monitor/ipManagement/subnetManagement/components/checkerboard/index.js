@@ -5,7 +5,7 @@ import { getMonitorStatusDialogCfg } from "@/app/components/ip/monitor/statusDia
 import ScanTip from "../scanTip/index.vue";
 import IpAllocateDialog from "../ipAllocateDialog/index.vue";
 import Description from "../description/index.vue";
-import { getGroupName, formatDuration } from "./utils/index";
+import { getGroupName, formatDuration, getIsUsed } from "./utils/index";
 import {
   ONLINE_STATUS,
   OFFLINE_STATUS,
@@ -174,13 +174,13 @@ export default {
       const start = index === 0;
       const end = index === 255;
       const isStartOrEnd = start && end;
+      const isUsed = getIsUsed(data);
+      const isEverOnline = isUsed && this.form.isShowNeverUsed;
 
       return {
         "ip-address-status-item-container": true,
         "ip-address-status-item-container__ever-online":
-          isStartOrEnd ||
-          (data.ipStatus !== this.NEVER_ONLINE_STATUS && data.ipStatus !== this.UNKNOWN_STATUS &&
-            this.form.isShowNeverUsed),
+          isStartOrEnd || isEverOnline,
       };
     },
     getTooltipIpStatusCls(item) {
@@ -193,7 +193,7 @@ export default {
         [this.OFFLINE_STATUS, this.NEVER_ONLINE_STATUS].includes(ipStatus)
       ) {
         // 从未在线过也是离线
-        className.push("tooltip-form-value-red");
+        className.push("tooltip-form-value-offline");
       } else if (ipStatus === this.UNKNOWN_STATUS) {
         className.push("tooltip-form-value-unknown");
       }
@@ -224,9 +224,10 @@ export default {
     },
     changeNeverUsed() {
       if (this.form.isShowNeverUsed) {
-        const isSomeNeverOnline = this.ipList
-          .slice(1, -1)
-          .some((item) => item.ipStatus === this.NEVER_ONLINE_STATUS || item.ipStatus === this.UNKNOWN_STATUS);
+        const isSomeNeverOnline = this.ipList.slice(1, -1).some((item) => {
+          const isUnused = !getIsUsed(item);
+          return isUnused;
+        });
 
         if (this.ipList.length > 0 && !isSomeNeverOnline) {
           this.$warn("当前子网没有未使用过的IP");

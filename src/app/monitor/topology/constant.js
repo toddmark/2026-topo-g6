@@ -42,6 +42,11 @@ export const alignOptions = [
 ];
 export const layoutOptions = [
   {
+    value: "tree-layout",
+    label: "树形",
+    icon: '#icon-a-ziyuan2',
+  },
+  {
     value: "dagre",
     label: "树形",
     icon: '#icon-a-ziyuan2',

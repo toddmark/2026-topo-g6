@@ -6,8 +6,6 @@ import { alignOptions, layoutOptions } from "../../../constant";
 import { deleteEventHandle } from "./nodesEvent";
 import resourceService from "@/api/cmdb/resourceService";
 
-
-
 // this: mainTopo
 
 function fetchCredential(id, type, fn) {
@@ -246,7 +244,6 @@ function showContextMenu(menuList, model, mainTopo, event) {
 
     const toolChildren = [];
     const toolsType = menuList.filter(item => item.type === 'tool').map(item => item.name);
-    console.log("🚀 ~ showContextMenu ~ menuList:", menuList)
 
     menuList.forEach(item => {
       if (item.checked) {
@@ -377,7 +374,9 @@ const getNodes = (mainTopo, event) => {
       // }
       if (allSelectedNodes.length < 2) {
         // 需要去查询预置数据
-        if (!config.contextMenuInfo || (config.contextMenuInfo?.length === 0 && !config?.hasDeleted)) {
+        if (!config.contextMenuInfo
+          || (config.contextMenuInfo?.length === 0 && !config?.hasDeleted && model.resourceId)) {
+            // 一定要判断 model.resourceId 因为topology.default 是不合适的类型
           toolService.getContextMenu(model.resourceClass).then((res) => {
             // <div  class="contextmenu_menu_item contextmenu_menu_item_clickable menu_item menu_item__available">
             //   <span  class="menu_item_label"></span>
