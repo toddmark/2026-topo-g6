@@ -56,14 +56,24 @@
               </main>
             </hite-collapse-item>
             <hite-collapse-item title="分析结果" name="2" class="flex-collapse-item">
-              <main class="content" style="position: relative; height: 100%; padding: 15px 15px 0px 15px;">
-                <span @click="chartFullscreen" class="btn-action-btn" v-show="form.state === 'SUCCESS' && selectedTab === 'analysisResult'">
-                  <hite-svg-theme :icon="'#icon-quanping-1'" />
-                </span>
+              <main class="content" style="position: relative; height: 100%; padding: 4px 4px 0px 4px;">
+                <Tool
+                  v-if="
+                    form.state === 'SUCCESS' && selectedTab === 'analysisResult'
+                  "
+                  class="tool-wrapper"
+                  @toolClick="toolClick"
+                />
                 <el-tabs v-model="selectedTab" type="card" class="analysis-result-tabs">
                   <el-tab-pane label="分析结果" name="analysisResult" v-if="form.state === 'SUCCESS'">
                     <div class="mount-node-wrapper" ref="g6ContainerWrapper">
                       <div ref="g6Container" key="3" class="mount-node"></div>
+                      <div
+                        v-show="ifShowMinimap"
+                        id="minimap"
+                        class="minimap"
+                        ref="minimapDom"
+                      ></div>
                       <indicatorTable ref="indicatorTable"/>
                       <countTable ref="countTable"/>
                       <LinkageDialog ref="linkageDialog" :formId="form.id"/>
@@ -148,12 +158,11 @@
         }
       }
     }
-    .btn-action-btn {
+    .tool-wrapper {
       position: absolute;
-      right: 15px;
-      top: 17px;
-      width: 30px;
-      height: 30px;
+      right: 4px;
+      top: 0;
+      height: 36px;
       cursor: pointer;
       z-index: 999;
     }
@@ -175,6 +184,13 @@
             height: 100% !important;
           }
         }
+      }
+      .minimap {
+        position: absolute;
+        right: 8px;
+        bottom: 8px;
+        border: 1px solid #e2e2e2;
+        background: var(--basic-bg-color);
       }
     }
   }

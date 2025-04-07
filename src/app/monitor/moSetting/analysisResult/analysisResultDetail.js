@@ -10,6 +10,7 @@ import ResizeObserverUtil, {
 import indicatorTable from './components/indicatorTable.vue';
 import countTable from './components/countTable.vue';
 import LinkageDialog from './components/LinkageDialog/index.vue';
+import Tool from "./components/Tool/index.vue";
 import G6 from "@antv/g6";
 
 export default {
@@ -19,6 +20,7 @@ export default {
     resourcePicker,
     indicatorTable,
     countTable,
+    Tool,
     LinkageDialog
   },
   data() {
@@ -47,6 +49,7 @@ export default {
       },
       graph: null,
       selectedTab: "executeLog",
+      ifShowMinimap: true,
       linkageDialogVisible: false
     }
   },
@@ -206,6 +209,7 @@ export default {
           return;
         }
         const { onInit, config } = props;
+        const plugins = [];
         const tooltip = new G6.Tooltip({
           // offsetX and offsetY include the padding of the parent container
           offsetX: 20,
@@ -227,11 +231,23 @@ export default {
             return false;
           },
         });
+
+        plugins.push(tooltip);
+
+        const minimapContainer = this.$refs.minimapDom;
+        if (minimapContainer) {
+          const minimap = new G6.Minimap({
+            size: [200, 150],
+            container: minimapContainer,
+          });
+          plugins.push(minimap);
+        }
+
         const graph = new G6.TreeGraph({
           container: this.$refs.g6Container,
           ...defaultConfig,
           ...config,
-          plugins: [tooltip],
+          plugins,
         });
 
         this.graph = graph;
@@ -430,6 +446,23 @@ export default {
         }
       }
       return res;
+    },
+    toggleMinimap() {
+      this.ifShowMinimap = !this.ifShowMinimap;
+    },
+    toolClick(params) {
+      const { type } = params;
+
+      switch (type) {
+        case "fullscreen":
+          this.chartFullscreen();
+          break;
+        case "eagleEye":
+          this.toggleMinimap();
+          break;
+        default:
+          break;
+      }
     },
     chartFullscreen() {
       this.$refs.g6ContainerWrapper.requestFullscreen();
