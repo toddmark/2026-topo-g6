@@ -46,11 +46,11 @@ export const layoutOptions = [
     label: "树形",
     icon: '#icon-a-ziyuan2',
   },
-  {
-    value: "dagre",
-    label: "树形",
-    icon: '#icon-a-ziyuan2',
-  },
+  // {
+  //   value: "dagre",
+  //   label: "树形",
+  //   icon: '#icon-a-ziyuan2',
+  // },
   {
     value: "radial",
     label: "辐射",
