@@ -82,7 +82,7 @@ const createTopoGraph = (self) => {
               // *3. 切换到新图
               leftTreeVue.getCategoryTree(() => {
                 // leftTreeVue.nodeClick({ id: treeId, isLeaf: true });
-                self.$success("子图创建，切换成功！")
+                self.$success("子图创建成功！")
               })
             })
           });
