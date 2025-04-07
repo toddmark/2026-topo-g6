@@ -89,21 +89,63 @@
         <hite-collapse-item title="告警值" name="2">
           <main class="content">
             <hite-form-item label="">
-              <hite-static-table
-                ref="indicatorItemTable"
-                :value="indicatorItemPage"
-                :config="indicatorItemTableConfig"
-                key="1"
-              >
-                <template v-slot:row="data">
-                  <template v-if="data.column.name == 'value'">
-                    <hite-enum v-model="data.row.value" :enum="data.row.dict" v-if="data.row.dataType == 'enum'"/>
-                    <span v-else>
-                      {{ data.row.value + data.row.unit }}
-                    </span>
+              <template v-if="form.detectorExpression.isOffAlarm">
+                <hite-static-table
+                  ref="indicatorItemTable"
+                  :value="indicatorItemPage"
+                  :config="indicatorItemTableConfig"
+                  key="1"
+                >
+                  <template v-slot:row="data">
+                    <template v-if="data.column.name == 'value'">
+                      <hite-enum v-model="data.row.value" :enum="data.row.dict" v-if="data.row.dataType == 'enum'"/>
+                      <span v-else>
+                        {{ data.row.value + data.row.unit }}
+                      </span>
+                    </template>
                   </template>
-                </template>
-              </hite-static-table>
+                </hite-static-table>
+              </template>
+              <template v-else>
+                <el-tabs v-model="alarmValuesTabName" class="el-tabs-alarm-values" type="card">
+                  <el-tab-pane label="告警指标项" name="indicatorItemPage" lazy>
+                    <hite-static-table
+                      v-if="alarmValuesTabName === 'indicatorItemPage'"
+                      ref="indicatorItemTable"
+                      :value="indicatorItemPage"
+                      :config="indicatorItemTableConfig"
+                      key="indicatorItemPage"
+                    >
+                      <template v-slot:row="data">
+                        <template v-if="data.column.name == 'value'">
+                          <hite-enum v-model="data.row.value" :enum="data.row.dict" v-if="data.row.dataType == 'enum'"/>
+                          <span v-else>
+                            {{ data.row.value + data.row.unit }}
+                          </span>
+                        </template>
+                      </template>
+                    </hite-static-table>
+                  </el-tab-pane>
+                  <el-tab-pane label="所有指标项" name="allIndicatorItems" lazy>
+                    <hite-static-table
+                      v-if="alarmValuesTabName === 'allIndicatorItems'"
+                      ref="indicatorItemTable"
+                      :value="allIndicatorItems"
+                      :config="indicatorItemTableConfig"
+                      key="allIndicatorItems"
+                    >
+                      <template v-slot:row="data">
+                        <template v-if="data.column.name == 'value'">
+                          <hite-enum v-model="data.row.value" :enum="data.row.dict" v-if="data.row.dataType == 'enum'"/>
+                          <span v-else>
+                            {{ data.row.value + data.row.unit }}
+                          </span>
+                        </template>
+                      </template>
+                    </hite-static-table>
+                  </el-tab-pane>
+                </el-tabs>
+              </template>
             </hite-form-item>
           </main>
         </hite-collapse-item>
@@ -176,6 +218,7 @@
                       '阈值',
                       '关联条件',
                     ]"
+                    :headerTitlesMap="{ thresholdSource: '阈值来源' }"
                     :resourceClass="form.resourceClass"
                     use-params-select
                     readonly
@@ -638,7 +681,8 @@
   import alarmRuleService from '@/api/monitor/alarmRuleService.js';
   import noticeMethodService from "@/api/monitor/noticeMethodService";
   import AlarmInput from '@/app/components/alarm/input';
-  import { ensureLineLeftPosition, initFishboneData } from "@/app/monitor/alarm/detail/common.js"
+  import { ensureLineLeftPosition, initFishboneData } from "@/app/monitor/alarm/detail/common.js";
+  import { getObject, getArray } from "@/utils/index";
 
   export default {
     components: {
@@ -656,6 +700,7 @@
       };
       return {
         indicatorItemTableConfig: {
+          height: 300,
           selectMode: false,
           columns: [
             { name: "indicatorLabel", label: "指标名称", width: 100 },
@@ -708,7 +753,10 @@
         showEllipsis: false,
         isCollectionType: false,
         columns: [],
+        // 告警指标项列表
         indicatorItemPage: [],
+        // 所有指标项列表
+        allIndicatorItems: [],
         resourceDeleted: false,
         noticeMethodOptions: [],
         updateForm: {
@@ -719,6 +767,7 @@
             { required: true, validator: validateUpdateDetectorExpression, trigger: 'change'  }
           ],
         },
+        alarmValuesTabName: "indicatorItemPage",
         updateAlarmRuleVisible: false,
         saveAlarmRuleLoading: false
       }
@@ -851,28 +900,62 @@
               label: item.label + (item.unit != null && item.unit != '' ? '(' + item.unit + ')' : ''),
             }))
             this.indicatorItemPage = []
+            this.allIndicatorItems = [];
             if (this.form.alarmValue) {
               // const alarmValue = JSON.parse(this.form.alarmValue)
               this.form.alarmValue.forEach(item => {
-                const entry = Object.entries(item)[0]
-                const indicatorItemName = entry[0]
-                const indicatorItemValue = entry[1]
-                const indicatorItem = metricsItems.find(c => c.name === indicatorItemName)
-                this.indicatorItemPage.push({
-                  resourceClass: this.form.resourceClass,
-                  resourceId: this.form.resourceId,
-                  indicatorId: res.data.id,
-                  indicatorName: res.data.name,
-                  indicatorLabel: res.data.label,
-                  itemName: indicatorItemName,
-                  itemLabel: indicatorItem.label,
-                  dataType: indicatorItem.dataType,
-                  value: indicatorItemValue,
-                  unit: indicatorItem.unit,
-                  keyValue: this.form.indicatorKey != null && this.form.indicatorKey !== ''? this.form.indicatorKey.split(':')[0]: '',
-                  keyValueLabel: this.form.indicatorKey != null && this.form.indicatorKey !== ''? this.form.indicatorKey.split(':').slice(1).join(':'): '',
-                  dict: indicatorItem.dict
-                })
+                const entry = Object.entries(item)[0];
+                const indicatorItemName = entry[0];
+                const indicatorItemValue = entry[1];
+                const indicatorItem = metricsItems.find(
+                  (c) => c.name === indicatorItemName
+                );
+
+                // 如果存在该指标项
+                if (indicatorItem) {
+                  const detectorExpression = getObject(
+                    this.form.detectorExpression
+                  );
+                  const expressions = getObject(detectorExpression.expressions);
+                  const filters = getArray(expressions.filters);
+
+                  if (filters.length > 0) {
+                    const newItem = {
+                      resourceClass: this.form.resourceClass,
+                      resourceId: this.form.resourceId,
+                      indicatorId: res.data.id,
+                      indicatorName: res.data.name,
+                      indicatorLabel: res.data.label,
+                      itemName: indicatorItemName,
+                      itemLabel: indicatorItem.label,
+                      dataType: indicatorItem.dataType,
+                      value: indicatorItemValue,
+                      unit: indicatorItem.unit,
+                      keyValue:
+                        this.form.indicatorKey != null &&
+                        this.form.indicatorKey !== ""
+                          ? this.form.indicatorKey.split(":")[0]
+                          : "",
+                      keyValueLabel:
+                        this.form.indicatorKey != null &&
+                        this.form.indicatorKey !== ""
+                          ? this.form.indicatorKey.split(":").slice(1).join(":")
+                          : "",
+                      dict: indicatorItem.dict,
+                    };
+                    const target = filters.find(
+                      (item) => item.column === indicatorItemName
+                    );
+
+                    // 如果在 filters 存在，即告警规则中存在该指标项，则添加到告警指标项列表中
+                    if (target) {
+                      this.indicatorItemPage.push({ ...newItem });
+                    }
+
+                    // 添加到 allIndicatorItems 中，即在所有指标项中展示
+                    this.allIndicatorItems.push({ ...newItem });
+                  }
+                }
               })
             }
           } else {
@@ -1017,3 +1100,21 @@
     }
   }
 </script>
+
+<style lang="scss" scoped>
+.el-tabs-alarm-values {
+  ::v-deep {
+    .el-tabs__header {
+      border-bottom: none;
+      margin-bottom: 0;
+      .el-tabs__item {
+        background: var(--roleinfo-left-tab-bg-color) !important;
+        &.is-active {
+          background: transparent !important;
+          border-bottom-color: var(--el-collapse-item-border-color) !important;
+        }
+      }
+    }
+  }
+}
+</style>

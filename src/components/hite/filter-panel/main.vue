@@ -19,6 +19,7 @@
         <div class="col param-comparison" style="width:140px;">{{ headerTitles[2] }}</div>
         <div class="col param-value" style="flex: 2; overflow: hidden; text-overflow: ellipsis;">{{ headerTitles[3] }}
         </div>
+        <div v-if="headerTitlesMap.thresholdSource" class="col param-source" style="width:140px;">阈值来源</div>
         <div class="col param-relation" style="width:100px;" v-if="showRelation">{{ headerTitles[4] }}</div>
         <div class="col column-operation" v-if="!readonly" style="width:80px;">操作</div>
       </div>
@@ -72,6 +73,10 @@
                 :columnType="columnType"
                 :useParamsSelect="useParamsSelect"
               />
+            </div>
+            <!-- 阈值来源 -->
+            <div v-if="headerTitlesMap.thresholdSource" :class="{ 'left-border': showHeader }" style="width: 140px;">
+              <hite-enum :value="getThresholdSourceValue({ data })" enum="detector_compare_type" />
             </div>
             <!-- 关联条件 -->
             <div style="width:100px;" v-if="levelData[node.level][levelData[node.level].length - 1] !== data.index"

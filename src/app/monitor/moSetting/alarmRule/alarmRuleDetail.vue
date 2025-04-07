@@ -108,6 +108,7 @@
                         '阈值',
                         '关联条件',
                       ]"
+                      :headerTitlesMap="{ thresholdSource: '阈值来源' }"
                       :resourceClass="form.resourceClass"
                       readonly
                       use-params-select
