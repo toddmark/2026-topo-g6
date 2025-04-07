@@ -91,16 +91,60 @@ export default {
       optionMap: {},
       resourceNameLabelMap: {},
       dateRangePickerOptions: getDatePickerOptions(),
-      advancedSearched: false // 是否进行过高级搜索
+      advancedSearched: false, // 是否进行过高级搜索
+      quickFilterVisible: false,
+      quickFilterForm: {},
     }
   },
   computed: {
     adaptive() {
-      if(this.$$dialogOpen) {
+      if (this.$$dialogOpen) {
         return false
       }
       return true
+    },
+
+    quickFilterCondition() {
+      console.log('111', this.config.columns);
+      const columns = this.config.columns.filter(item => {
+        if (item.enum) {
+          if (item.hideQuickFilter) {
+            return false;
+          }
+          if (typeof item.hidden === 'function') {
+            return !item.hidden();
+          } else {
+            return true;
+          }
+        } else {
+          if (['template','enum'].includes(item.type) && item.options?.length > 0) {
+            return true;
+          }
+          return false;
+        }
+      });
+
+      let columnGroup = [];
+      columns.forEach(item => {
+        if (item.enum) {
+          const enumsOptions = this.__getOptions(item.enum)
+          columnGroup.push([item, enumsOptions]);
+        } else if(item.options) {
+          columnGroup.push([item, item.options])
+        }
+        this.$set(this.quickFilterForm, item.name, [])
+      });
+      return columnGroup;
+    },
+
+    quickFilterNums() {
+      let result = 0;
+      for (let key in this.quickFilterForm) {
+        result += this.quickFilterForm[key].length;
+      }
+      return result;
     }
+
   },
   created() {
     this.init();
@@ -110,7 +154,7 @@ export default {
   },
   mounted() {
     const resourceRoot = this.__getMetaClass("Resource")
-    if(resourceRoot) {
+    if (resourceRoot) {
       this.resourceInfo([resourceRoot])
     }
   },
@@ -202,7 +246,7 @@ export default {
     },
     onSortChange(sort, type) {
       this.sort = sort;
-      if(this.sort != null) {
+      if (this.sort != null) {
         if (type == "IP" || type == "ip") {
           this.sort.type = "IP";
         } else {
@@ -268,7 +312,7 @@ export default {
                 const options = dictionaryCache[col.enumName].options;
                 const ks = []
 
-                if(col.enumMultiple) {
+                if (col.enumMultiple) {
                   const keywordsArr = this.search.keywords.split(',')
                   keywordsArr.forEach(keywords => {
                     for (let option of options) {
@@ -288,11 +332,11 @@ export default {
                   })
                 } else {
                   const dictInfo = dictionaryCache[col.enumName]
-                  if(dictInfo.dataType === "boolean") {
+                  if (dictInfo.dataType === "boolean") {
                     for (let option of options) {
                       if (option.label.toLowerCase().includes(this.search.keywords.toLowerCase())) {
                         const enumValue = this.changeType(dictInfo, option.value)
-                        if(enumValue === true) {
+                        if (enumValue === true) {
                           config.filters.push({
                             column: col.value,
                             type: col.type,
@@ -300,7 +344,7 @@ export default {
                             params: true,
                             condition: "or"
                           })
-                        } else if(enumValue === false) {
+                        } else if (enumValue === false) {
                           config.filters.push({
                             column: col.value,
                             type: col.type,
@@ -329,7 +373,7 @@ export default {
                 }
               } else if (col.options != undefined && col.options.length > 0) {
                 let arr = [];
-                if(col.enumMultiple) {
+                if (col.enumMultiple) {
                   const keywordsArr = this.search.keywords.split(',')
                   keywordsArr.forEach(keywords => {
                     for (let option of col.options) {
@@ -347,10 +391,10 @@ export default {
                     condition: "or"
                   })
                 } else {
-                  if(typeof col.options[0].value === 'boolean') {
+                  if (typeof col.options[0].value === 'boolean') {
                     for (let option of col.options) {
                       if (option.label.toLowerCase().includes(this.search.keywords.toLowerCase())) {
-                        if(option.value === true) {
+                        if (option.value === true) {
                           config.filters.push({
                             column: col.value,
                             type: col.type,
@@ -358,7 +402,7 @@ export default {
                             params: true,
                             condition: "or"
                           })
-                        } else if(option.value === false) {
+                        } else if (option.value === false) {
                           config.filters.push({
                             column: col.value,
                             type: col.type,
@@ -418,9 +462,9 @@ export default {
               if (ft.paramsArr !== undefined && ft.paramsArr.length != 0 && (ft.comparison == "IN" || ft.comparison == "N_I")) {
                 ft.params = JSON.stringify(ft.paramsArr)
               }
-              let newobj = {...ft}
-              if(ft.comparison != 'IS_N' && ft.comparison != 'IS_NN' && ft.comparison != "BT" && ft.comparison != "IN" && ft.comparison != "N_I" && (ft.params == null || ft.params === '')) {
-                if(['NE', 'NOT_LIKE'].includes(ft.comparison)) {
+              let newobj = { ...ft }
+              if (ft.comparison != 'IS_N' && ft.comparison != 'IS_NN' && ft.comparison != "BT" && ft.comparison != "IN" && ft.comparison != "N_I" && (ft.params == null || ft.params === '')) {
+                if (['NE', 'NOT_LIKE'].includes(ft.comparison)) {
                   newobj.comparison = 'IS_NN'
                 } else {
                   newobj.comparison = 'IS_N'
@@ -435,6 +479,9 @@ export default {
           }
         }
       }
+
+      this.combineQuickFilter(config);
+
       if (this.sort != null) {
         config.sort = this.sort;
       }
@@ -444,6 +491,23 @@ export default {
       }
       this.$emit("load", config);
     },
+
+    combineQuickFilter(config) {
+      // 组装快捷筛选参数
+      if (this.quickFilterNums > 0) {
+        const filters = [];
+        for (let key in this.quickFilterForm) {
+          const selected = this.quickFilterForm[key];
+          if (selected.length > 0) {
+            filters.push(this.__newFilter({
+              "column": key, "comparison": "IN", "params": selected, "condition": "AND",
+            }));
+          }
+        }
+        config.filters = this.__andFilters(config.filters, filters);
+      }
+    },
+
     changeHandle(index, val, filter) {
       //介于和在列表中的paramsFR等暂时不清空
       this.changeCom({ index, filter })
@@ -464,7 +528,7 @@ export default {
               this.search.filters[index].enumMultiple = true
             }
             filter.type = col.type;
-            if(col.enumMultiple) {
+            if (col.enumMultiple) {
               filter.comparison = 'LIKE'
             } else {
               filter.comparison = 'EQ'
@@ -475,34 +539,34 @@ export default {
       }
     },
     changeCom({ index, filter }) {
-      if(filter.comparison == 'IN' || filter.comparison == 'N_I') {
+      if (filter.comparison == 'IN' || filter.comparison == 'N_I') {
         this.search.filters[index].params = []
-        if(this.enumMap[filter.column] != undefined && this.enumMap[filter.column] != '') {
+        if (this.enumMap[filter.column] != undefined && this.enumMap[filter.column] != '') {
           const dictionary = this.$store.getters.dictionaryInfo[this.enumMap[filter.column]]
           const option = dictionary.options?.[0]
-          if(option) {
+          if (option) {
             let enumValue = this.changeType(
               dictionary,
               option.value
             )
             this.search.filters[index].params = [enumValue]
           }
-        } else if(this.optionMap[filter.column] != undefined && this.optionMap[filter.column] != '') {
+        } else if (this.optionMap[filter.column] != undefined && this.optionMap[filter.column] != '') {
           this.search.filters[index].params = [this.optionMap[filter.column][0].value]
         }
       } else {
         this.search.filters[index].params = ""
-        if(this.enumMap[filter.column] != undefined && this.enumMap[filter.column] != '') {
+        if (this.enumMap[filter.column] != undefined && this.enumMap[filter.column] != '') {
           const dictionary = this.$store.getters.dictionaryInfo[this.enumMap[filter.column]]
           const option = dictionary.options?.[0]
-          if(option) {
+          if (option) {
             let enumValue = this.changeType(
               dictionary,
               option.value
             )
             this.search.filters[index].params = enumValue
           }
-        } else if(this.optionMap[filter.column] != undefined && this.optionMap[filter.column] != '') {
+        } else if (this.optionMap[filter.column] != undefined && this.optionMap[filter.column] != '') {
           this.search.filters[index].params = this.optionMap[filter.column][0].value
         }
       }
@@ -533,7 +597,7 @@ export default {
     },
     handleDatePickerRangeChange({ index, value }) {
       value = getArray(value);
-      const [ paramsFR = "", paramsBC = "" ] = value;
+      const [paramsFR = "", paramsBC = ""] = value;
       const newValue = {
         ...this.search.filters[index],
         paramsFR,
@@ -542,6 +606,12 @@ export default {
       };
       this.$set(this.search.filters, index, newValue);
     },
+    openQuickFilter() {
+      this.quickFilterVisible = true;
+    },
+    clearQuickFilter() {
+      this.quickFilterForm = {};
+    }
   },
   watch: {
     "search.mode": {
@@ -550,8 +620,9 @@ export default {
           this.search.filters.splice(0, this.search.filters.length);
           this.reloadData()
         } else {
-          this.search.filters.push({column: "", comparison: "EQ", params: "", condition: "AND"});
+          this.search.filters.push({ column: "", comparison: "EQ", params: "", condition: "AND" });
           this.search.keywords = "";
+          this.quickFilterForm = {};
         }
         this.advancedSearched = false
       }

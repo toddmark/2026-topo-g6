@@ -97,7 +97,8 @@ export default {
             type: "enum",
             enum: "system_flag",
             width: 80,
-            widthFixed: true
+            widthFixed: true,
+            hideQuickFilter: true,
           },
         ],
         operation: {

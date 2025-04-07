@@ -7,7 +7,7 @@ import { getArray } from "@/utils/index";
 export default {
   props: {
   },
-  mixins:[discoveryMixin],
+  mixins: [discoveryMixin],
   components: {
   },
   computed: {
@@ -37,10 +37,10 @@ export default {
         selectMode: false,
         tableHeight: 408,
         columns: [
-          { name: "metaClass", label: "资源类型", type: 'meta', width:150, widthFixed: true},
-          { name: "label", label: "资源名称", width:150},
-          { name: "ip", label: "管理IP", type:"ip", width:160, widthFixed: true},
-          { name: "ips", label: "IP地址", type: "template", width:300, sortable:false },
+          { name: "metaClass", label: "资源类型", type: 'meta', width: 150, widthFixed: true },
+          { name: "label", label: "资源名称", width: 150 },
+          { name: "ip", label: "管理IP", type: "ip", width: 160, widthFixed: true },
+          { name: "ips", label: "IP地址", type: "template", width: 300, sortable: false },
         ],
         operation: {
           width: 70,
@@ -56,8 +56,8 @@ export default {
               label: "性能详情",
               icon: "&#xe6e5;",
               act: this.toPerformanceView,
-              hide: true, 
-              validate:(row, index)=>{
+              hide: true,
+              validate: (row, index) => {
                 return !this.__isMeta(row.metaClass, "database") && !this.__isMeta(row.metaClass, "middleware") && !this.__isMeta(row.metaClass, "device") && !this.__isMeta(row.metaClass, "Subnet")
               }
             },
@@ -77,19 +77,19 @@ export default {
     }
   },
   methods: {
-    refreshTree(isInit=false) {
-      resourceService.tree("Resource",this.ignore).then(res => {
+    refreshTree(isInit = false) {
+      resourceService.tree("Resource", this.ignore).then(res => {
         if (res.status == 200) {
           if (res.data != null && res.data.length > 0) {
             this.treeDataCopy = res.data
-            if(isInit) {
+            if (isInit) {
               this.initTree(JSON.parse(JSON.stringify(this.treeDataCopy)))
             } else {
               this.paintTree(JSON.parse(JSON.stringify(this.treeDataCopy)));
             }
             if (this.current == null || this.current === '') {
               this.current = this.metaTree[0].name;
-            } else if(!this.$store.getters.resourceMeta[this.current]) {
+            } else if (!this.$store.getters.resourceMeta[this.current]) {
               this.current = this.metaTree[0].name;
             }
             this.$nextTick(() => {
@@ -113,40 +113,40 @@ export default {
         this.refreshTree()
       })
     },
-    initTree(data){
+    initTree(data) {
       let arr = data[0].children;
       let ps = this.$store.getters.permissions;
       let temp = {};
-      for(let p of ps){
+      for (let p of ps) {
         temp[p] = true;
       }
       this.metaTree = this.walk(arr, temp);
     },
-    paintTree(data){
+    paintTree(data) {
       let arr = data[0].children;
       let ps = this.$store.getters.permissions;
       let temp = {};
-      for(let p of ps){
+      for (let p of ps) {
         temp[p] = true;
       }
       const newTreeData = this.walk(arr, temp);
       this.alterTreeDataProp(this.metaTree, newTreeData)
     },
-    walk(arr, temp){
+    walk(arr, temp) {
       let res = [];
-      if(arr.length > 0){
-        for(let meta of arr){
-          if(meta.settings.hidden) {
+      if (arr.length > 0) {
+        for (let meta of arr) {
+          if (meta.settings.hidden) {
             meta.children = []
             res.push(meta);
-          } else if(temp["cmdb:resource:" + meta.name + ":view"] || this.$ifLikeAdministrator()){
+          } else if (temp["cmdb:resource:" + meta.name + ":view"] || this.$ifLikeAdministrator()) {
             const children = meta.children
-            if(children && children.length > 0) {
+            if (children && children.length > 0) {
               meta.children = []
               res.push(meta);
               meta.children = this.walk(children, temp);
             } else {
-              if(meta.count > 0 || !this.hideZeroLeafNode || meta.name === 'Subnet') {
+              if (meta.count > 0 || !this.hideZeroLeafNode || meta.name === 'Subnet') {
                 meta.children = []
                 res.push(meta);
               }
@@ -157,13 +157,13 @@ export default {
       return res;
     },
     alterTreeDataProp(oldTreeChildren, newTreeChildren) {
-      if(!oldTreeChildren ) {
+      if (!oldTreeChildren) {
         oldTreeChildren = []
       }
-      if(oldTreeChildren.length == 0) {
+      if (oldTreeChildren.length == 0) {
         oldTreeChildren.splice(0, 0, ...newTreeChildren);
         return
-      } else if(!newTreeChildren || newTreeChildren.length == 0) {
+      } else if (!newTreeChildren || newTreeChildren.length == 0) {
         oldTreeChildren.splice(0, oldTreeChildren.length)
         return
       }
@@ -174,8 +174,8 @@ export default {
       let newAddNames = newNames.filter(newName => !oldNames.includes(newName))
 
       // 1、先删除
-      for(let i = oldTreeChildren.length - 1; i >= 0; i--) {
-        if(oldRemoveNames.includes(oldTreeChildren[i].name)) {
+      for (let i = oldTreeChildren.length - 1; i >= 0; i--) {
+        if (oldRemoveNames.includes(oldTreeChildren[i].name)) {
           oldTreeChildren.splice(i, 1)
           oldNames.splice(i, 1)
         }
@@ -193,7 +193,7 @@ export default {
       oldTreeChildren.sort((a, b) => newNameIndex[a.name] - newNameIndex[b.name])
       // 对剩余节点数据，进行更新
       oldTreeChildren.forEach((oldChild, index) => {
-        if(!newAddNames.includes(oldChild.name)) {
+        if (!newAddNames.includes(oldChild.name)) {
           const newChildData = JSON.parse(JSON.stringify(newTreeChildren[index]))
           Reflect.deleteProperty(newChildData, 'children')
           Object.assign(oldChild, newChildData)
@@ -215,8 +215,8 @@ export default {
           this.page = res.data.rows;
           this.tableConfig.total = res.data.total;
           this.page.forEach(p => {
-            if(Object.hasOwn(p, 'hostId') && p.hostId != null && p.hostId !== '') {
-              if(Object.hasOwn(this.hosts, p.hostId)) {
+            if (Object.hasOwn(p, 'hostId') && p.hostId != null && p.hostId !== '') {
+              if (Object.hasOwn(this.hosts, p.hostId)) {
                 this.$set(p, 'hostLabel', this.hosts[p.hostId].label)
                 this.$set(p, 'hostMetaClass', this.hosts[p.hostId].metaClass)
               }
@@ -234,7 +234,7 @@ export default {
     rowAction(row, index, action) {
       if (action === "discovery") {
         this.openResourceDiscovery(row);
-      }else if (action === "config") {
+      } else if (action === "config") {
         this.goConfig(row);
       } else if (action === "start") {
         this.start(row, 1);
@@ -243,35 +243,35 @@ export default {
       }
     },
     goConfig(row) {
-      this.$toPage({ name: "resourceView", params: { id: row.id, meta: row.metaClass}});
+      this.$toPage({ name: "resourceView", params: { id: row.id, meta: row.metaClass } });
     },
-    batch(val){
+    batch(val) {
       let selection = this.$refs.table.getSelection();
-      if(selection.length === 0) {
+      if (selection.length === 0) {
         this.$message({
           message: '请至少选择一条记录',
           type: 'warning'
         });
         return
       }
-      if(val){
+      if (val) {
         this.start(selection, 2);
       } else {
         this.stop(selection);
       }
     },
-    start(row, type){
-      if(type == 1 && row.metaClass === 'PhysicalLink') {
-        if(row.fromPort == null && row.toPort == null) {
+    start(row, type) {
+      if (type == 1 && row.metaClass === 'PhysicalLink') {
+        if (row.fromPort == null && row.toPort == null) {
           this.$message({
             message: '链路两端没有端口，不可开启管理状态',
             type: 'warning'
           });
           return
         }
-      } else if(type == 2 && this.__isMeta(this.current, "Link")) {
+      } else if (type == 2 && this.__isMeta(this.current, "Link")) {
         row = row.filter(r => (r.fromPort != null || r.toPort != null))
-        if(!row || row.length == 0) {
+        if (!row || row.length == 0) {
           this.$message({
             message: '勾选的链路两端都没有端口，不可开启管理状态',
             type: 'warning'
@@ -283,10 +283,10 @@ export default {
       this.btnLoading = true;
       // let data = {id: row.id, metaClass: row.metaClass, monitorState: "1"}
       resourceService.updateStatus("1", row).then(res => {
-        if(res.status == 200){
+        if (res.status == 200) {
           this.$refs.table.reloadData();
           this.$success("启用成功");
-        }else{
+        } else {
           this.$error("启用失败", res);
         }
       }).catch(err => {
@@ -295,16 +295,16 @@ export default {
         this.btnLoading = false;
       });
     },
-    stop(row){
+    stop(row) {
       if (this.btnLoading) return;
 
       this.btnLoading = true;
       // let data = {id: row.id, metaClass: row.metaClass, monitorState: "0"}
       resourceService.updateStatus("0", row).then(res => {
-        if(res.status == 200){
+        if (res.status == 200) {
           this.$refs.table.reloadData();
           this.$success("停用成功");
-        }else{
+        } else {
           this.$error("停用失败", res);
         }
       }).catch(err => {
@@ -349,7 +349,7 @@ export default {
               label: h.label,
               metaClass: h.metaClass
             }
-          }) 
+          })
         }
       }).catch(() => {
         this.hosts = {}
@@ -375,7 +375,7 @@ export default {
     },
     async toPerformanceView(row) {
       const formName = this.__getMetaForm(row.metaClass, "RESOURCE", "performance");
-      if(formName === 'perf_default') {
+      if (formName === 'perf_default') {
         this.$message.warning(this.__getMetaLabel(row.metaClass) + "不可跳转性能详情页")
         return
       }
@@ -416,23 +416,23 @@ export default {
       this.ipTableVisible = false
     },
     getIpPage() {
-      if(this.ipFilter == null || this.ipFilter === '') {
+      if (this.ipFilter == null || this.ipFilter === '') {
         this.$warn("请输入IP搜索条件!");
         return
       }
       const dotReg = /^[\.]+$/
-      if(dotReg.exec(this.ipFilter)) {
+      if (dotReg.exec(this.ipFilter)) {
         this.$warn("IP搜索条件不能全是'.'");
         return
       }
       const reg = /^[0-9\.]+$/
-      if(!reg.exec(this.ipFilter)) {
+      if (!reg.exec(this.ipFilter)) {
         this.$warn("IP搜索条件只能输入数字和'.'");
         return
       }
       resourceService.searchByIp(this.ipFilter).then(res => {
-        if(res.status == 200) {
-          if(res.data) {
+        if (res.status == 200) {
+          if (res.data) {
             this.ipPage = res.data
             this.ipPageCopy = JSON.parse(JSON.stringify(this.ipPage))
             this.ipTableConfig.total = this.ipPage.length
@@ -447,7 +447,7 @@ export default {
       })
     },
     ipTableSortChange() {
-      if(!sort) {
+      if (!sort) {
         return
       }
       this.colName = sort.column
@@ -455,16 +455,16 @@ export default {
       this.orderPage(this.physicalPageCopy, this.physicalOrderColName, this.physicalOrderRank)
     },
     orderPage(page, orderColName, orderRank) {
-      if(page.length > 0) {
+      if (page.length > 0) {
         page.sort((a, b) => {
-          if(orderRank === 'desc') {
-            if(Number.isNaN(Number(b[orderColName]))) {
+          if (orderRank === 'desc') {
+            if (Number.isNaN(Number(b[orderColName]))) {
               return (b[orderColName] + '').localeCompare(a[orderColName] + '')
             } else {
               return b[orderColName] - a[orderColName]
             }
           } else {
-            if(Number.isNaN(Number(a[orderColName]))) {
+            if (Number.isNaN(Number(a[orderColName]))) {
               return (a[orderColName] + '').localeCompare(b[orderColName] + '')
             } else {
               return a[orderColName] - b[orderColName]
@@ -499,12 +499,16 @@ export default {
                 width: 96,
                 actions: [
                   { name: "config", label: "资源详情", icon: "setting", act: this.rowAction },
-                  { name: "start", label: "启用", icon: "start", act: this.rowAction, permission: "monitor:performance:enable", hide: true, validate:(row, index)=>{
-                    return row.monitorState == "0";
-                  }},
-                  { name: "stop", label: "停用", icon: "stop", act: this.rowAction, permission: "monitor:performance:enable", hide: true, validate:(row, index)=>{
-                    return row.monitorState == "1";
-                  }},
+                  {
+                    name: "start", label: "启用", icon: "start", act: this.rowAction, permission: "monitor:performance:enable", hide: true, validate: (row, index) => {
+                      return row.monitorState == "0";
+                    }
+                  },
+                  {
+                    name: "stop", label: "停用", icon: "stop", act: this.rowAction, permission: "monitor:performance:enable", hide: true, validate: (row, index) => {
+                      return row.monitorState == "1";
+                    }
+                  },
                   {
                     name: "discovery",
                     label: "刷新",
@@ -516,10 +520,13 @@ export default {
                 ]
               };
               let tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);
-              tableConfig.sort =  { column: "label", order: "asc" };
+              tableConfig.sort = { column: "label", order: "asc" };
               tableConfig.columns.forEach(col => {
-                if(col.name === 'monitorState' || col.name === 'workingState' || col.name === 'hostId') {
+                if (col.name === 'monitorState' || col.name === 'workingState' || col.name === 'hostId') {
                   col.type = 'template'
+                }
+                if (col.name === "bizBusiness") {
+                  col.hideQuickFilter = true;
                 }
               })
               this.tableConfig = tableConfig;

@@ -66,7 +66,7 @@ export default {
           {
             name: "recoverReason", label: "恢复原因", type: 'enum', enum: "alarm_recover_reason", width: 100, widthFixed: true, hidden: () => {
               return this.config.alarmStatus == 'ALARM'
-            }
+            }, hideQuickFilter: true
           }],
         operation: {
           width: 100,
@@ -260,7 +260,7 @@ export default {
           }},
           { name: "recoverReason", label: "恢复原因", type: 'enum', enum: "alarm_recover_reason", width:100, widthFixed: true, hidden: () => {
             return this.config.alarmStatus == 'ALARM'
-          }},
+          }, hideQuickFilter: true,},
         ],
         operation:{
           width: 100,
