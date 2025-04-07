@@ -15,7 +15,7 @@ export default {
   },
   data() {
     return {
-      dashboardType: this.type,
+      dashboardType: this.type || 'dashboard',
       dashboardList: [],
       activeId: null,
       currItem: null,

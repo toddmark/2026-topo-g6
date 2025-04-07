@@ -80,15 +80,6 @@ const registerLayoutTree = () => {
       const values = self.nodes;
       const root = buildBinaryTree(values);
       calculateCoordinates(root);
-      // 打印节点坐标
-      function printCoordinates(root) {
-        if (root === null) return;
-        console.log(`Value: ${root.value.ip}, X: ${root.value.x}, Y: ${root.value.y}`);
-        printCoordinates(root.left);
-        printCoordinates(root.right);
-      }
-
-      printCoordinates(root);
 
     },
   });
