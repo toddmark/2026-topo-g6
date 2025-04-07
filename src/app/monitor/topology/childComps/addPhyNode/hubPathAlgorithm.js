@@ -9,37 +9,39 @@ import { formatEdgeLabel } from "../../g6Assets/utils";
 
 export const handleHubPath = ({ nodes, linkList, hubList, graph }) => {
   // 以遍历新添加的节点为起点开始查找，如果发现返回的链路fromId或者toId中包含遍历的节点，那么以该节点为起点，继续查找链路另一端
-  //* todo: 这个算法有的优化空间，目标： 起始端点为已知端点，在一组端点和一组包含端点的线中，找到通路，且结束端点必须在已知端点中
+  //*
+  //* 目标： 起始端点为已知端点，在一组端点和一组包含端点的线中，找到通路，结束端点必须在已知端点中且不能与起始端点相同
   function getLinkByPoint(currentPath, point, existedLinks) {
-    console.log("🚀 ~ getLinkByPoint ", currentPath, point, existedLinks)
+    // console.log("🚀 ~ getLinkByPoint ", currentPath, point, existedLinks)
     linkList.forEach((item) => {
       if (existedLinks.includes(item.id)) {
         return;
       }
+      const findIds = currentPath.map(item => item.id);
       // 如果有链路的两端一段包含新添加的节点，另一端在hubList中，那么就画出这条链路
-      if (item.fromId === point && hubListIds.includes(item.toId)) {
+      if (item.fromId === point && hubListIds.includes(item.toId) && !findIds.includes(item.id)) {
         // 线
-        currentPath.push({ id: item.id, type: "link" });
+        currentPath.push({ id: item.id, type: "link", from: item.fromId, to: item.toId });
         existedLinks.push(item.id);
         // 点
         currentPath.push({ id: item.toId, type: "node" });
         // 根据新的点继续查找链路
         getLinkByPoint(currentPath, item.toId, existedLinks);
-      } else if (item.toId === point && hubListIds.includes(item.fromId)) {
+      } else if (item.toId === point && hubListIds.includes(item.fromId) && !findIds.includes(item.id)) {
         // 线
-        currentPath.push({ id: item.id, type: "link" });
+        currentPath.push({ id: item.id, type: "link", from: item.fromId, to: item.toId });
         existedLinks.push(item.id);
         // 点
         currentPath.push({ id: item.fromId, type: "node" });
         // 根据新的点继续查找链路
         getLinkByPoint(currentPath, item.fromId, existedLinks);
-      } else if (item.fromId === point && inGraphResourceIds.includes(item.toId)) {
+      } else if (item.fromId === point && inGraphResourceIds.includes(item.toId) && !findIds.includes(item.id)) {
         // 终点
-        currentPath.push({ id: item.id, type: "link" });
+        currentPath.push({ id: item.id, type: "link", from: item.fromId, to: item.toId });
         currentPath.push({ id: item.toId, type: "node", source: "graph" });
-      } else if (item.toId === point && inGraphResourceIds.includes(item.fromId)) {
+      } else if (item.toId === point && inGraphResourceIds.includes(item.fromId) && !findIds.includes(item.id)) {
         // 终点
-        currentPath.push({ id: item.id, type: "link" });
+        currentPath.push({ id: item.id, type: "link", from: item.fromId, to: item.toId });
         currentPath.push({ id: item.fromId, type: "node", source: "graph" });
       }
     });
@@ -52,20 +54,51 @@ export const handleHubPath = ({ nodes, linkList, hubList, graph }) => {
     if (linkList.length > 0) {
       // params typeof source: graph 图中已经存在的节点
       needToDraw[startPointId] = [{ id: startPointId, type: "node", source: "graph" }];
-      getLinkByPoint(needToDraw[startPointId], startPointId, []);
+      getLinkByPoint(needToDraw[startPointId], startPointId, [], [startPointId]);
 
+      // hub 只有一端，另一端不在图上，不画
       if (needToDraw[startPointId].length === 1) {
-        needToDraw[startPointId] = null;
+        delete needToDraw[startPointId];
       }
-      console.log("needtodraw", needToDraw,);
     }
   });
 
-  return needToDraw
+  Object.keys(needToDraw).forEach((key) => {
+    for (let index = 0; index < needToDraw[key].length; index++) {
+      //找 link-node-link的三连
+      const currentPath = needToDraw[key];
+      const prevLink = currentPath[index - 1];
+      const node = currentPath[index];
+      const nextLink = currentPath[index + 1];
+
+      if (!prevLink || !node || !nextLink) {
+        continue;
+      }
+
+      if (node.type !== 'node' || prevLink.type !== 'link' || nextLink.type !== 'link') {
+        continue;
+      }
+
+      if (node.type === "node" && prevLink.type === "link" && nextLink.type === "link") {
+        // tag alpha
+        // 1 {id: 2733, type: 'link', from: 2732, to: 2773}
+        // 2 {id: 2773, type: 'node'}
+        // 3 {id: 2871, type: 'link', from: 2773, to: 2732}
+        // 如 tag alpha 的数据，属于脏数据，需要删除
+        if ((prevLink.from === nextLink.from && prevLink.to === nextLink.to)
+          || (prevLink.from === nextLink.to && prevLink.to === nextLink.from)) {
+          // 这种回环链路是脏数据需要删除
+          needToDraw[key].splice(index - 1, 3);
+        }
+      }
+
+    }
+  });
+
+  return needToDraw;
 }
 
 export const drawHubPath = ({ needToDraw, linkList, hubList, self }) => {
-
   const center = self.graph.getViewPortCenterPoint();
   const graphCenter = self.graph.getCanvasByPoint(center.x, center.y);
   const startPoint = {
@@ -74,7 +107,9 @@ export const drawHubPath = ({ needToDraw, linkList, hubList, self }) => {
   };
 
 
-  const currentDrawResource = [];
+  const currentDrawResource = self.graph.getNodes().map(item => item.getModel().resourceId);
+  const edgeIds = self.graph.getEdges().map(item => item.getModel().resourceId);
+  currentDrawResource.push(...edgeIds);
   Object.keys(needToDraw).forEach((key, groupIndex) => {
     if (needToDraw[key]) {
       const elements = needToDraw[key];
@@ -106,8 +141,10 @@ export const drawHubPath = ({ needToDraw, linkList, hubList, self }) => {
             y: startPoint.y + 100 * row + (groupIndex + 1) * 100,
           };
 
-          const node = self.createNode(newHub, null, addModel);
-          currentDrawResource.push(newHub.id);
+          if(!currentDrawResource.includes(newHub.id)) {
+            self.createNode(newHub, null, addModel);
+            currentDrawResource.push(newHub.id);
+          }
         }
       })
 
@@ -158,9 +195,11 @@ export const drawHubPath = ({ needToDraw, linkList, hubList, self }) => {
           edge.config.linkLabelType = self.topoConfig.linkLabelType;
           edge.label = formatEdgeLabel(edge);
 
-          self.graph.addItem("edge", edge);
-          self.graph.emit("aftercreateedge");
-          currentDrawResource.push(newLink.id);
+          if (!currentDrawResource.includes(newLink.id)) {
+            self.graph.addItem("edge", edge);
+            self.graph.emit("aftercreateedge");
+            currentDrawResource.push(newLink.id);
+          }
         }
       })
     }

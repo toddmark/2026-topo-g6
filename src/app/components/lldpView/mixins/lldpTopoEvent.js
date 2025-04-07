@@ -34,8 +34,8 @@ export default {
 
       const { config, resourceId } = item.getModel();
       const mode = this.graph.getCurrentMode();
-      
-      
+
+
       if (resourceId && !config?.hasDeleted) {
         const tipObj = {};
         let params = [];
@@ -105,7 +105,7 @@ export default {
           indicatorService.getData(resourceId, params).then((res) => {
             const liItems = tooltipDom.children[0]?.children;
             if (res.data) {
-              liItems && liItems.forEach(item => {
+              liItems && Array.from(liItems).forEach(item => {
                 const name = item.getAttribute('data-attr');
                 const valueDom = item.getElementsByClassName('value')[0];
                 if (tipObj[name]) {

@@ -1,5 +1,5 @@
-import { debounce } from "lodash";
 import { getString } from "@/utils/index";
+import DebounceUtil from "@/utils/lodash/debounceUtil";
 import ManualCard from "./ManualCard/index.vue";
 import { queryCategory, search } from "./utils/request";
 import { ALL_KNOWLEDGE, getAllCategoryList } from "./utils/config";
@@ -31,6 +31,8 @@ export default {
       selectedCategory: null,
       categoryList: [],
       isSearchBtnLoading: false,
+      isSearched: false, // 标记是否进行过搜索，一旦搜索过，就一直是true
+      debounceUtil: new DebounceUtil(),
     };
   },
   computed: {
@@ -47,13 +49,15 @@ export default {
     },
   },
   created() {
+    this.debounceUtil.add(this.search, 200);
+
     this.queryCategory().then(() => {
       // 默认选中第一项
       this.selectedCategory = this.categoryList[0].value;
 
       // 首次加载自动搜索
       if (this.searchOnFirstTime) {
-        this.search();
+        this.debounceUtil.call(this.search);
       }
     });
   },
@@ -63,15 +67,19 @@ export default {
   activated() {
     this.$refs.wordInput.focus();
   },
+  beforeDestroy() {
+    this.debounceUtil.removeAll();
+    this.debounceUtil = null;
+  },
   methods: {
     async queryCategory() {
       const { categoryList } = await queryCategory();
 
       this.categoryList = categoryList;
     },
-    search: debounce(async function () {
+    search() {
       this.searchKnowledge({ selectedCategory: this.selectedCategory });
-    }, 300),
+    },
     async searchKnowledge({ selectedCategory }) {
       const word = getString(this.form.word).trim();
       const targetCategoryIndex = this.categoryList.findIndex(
@@ -100,6 +108,7 @@ export default {
         size: targetCategory.size,
       });
       this.isSearchBtnLoading = false;
+      this.isSearched = true;
 
       targetCategory.list = list;
       this.categoryList.splice(targetCategoryIndex, 1, { ...targetCategory });

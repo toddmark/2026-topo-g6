@@ -521,8 +521,10 @@ export default {
 
         const { item } = evt;
         const { id } = item.getModel();
-        if (!isVirtualNode(item.getModel()) && !id.includes(floatBg)) {
-          item.toFront();
+        if (id) {
+          if (!isVirtualNode(item.getModel()) && !id.includes(floatBg)) {
+            item.toFront();
+          }
         }
         graph.setItemState(item, "hover", true);
 
@@ -619,9 +621,6 @@ export default {
       graph.on("node:click", (evt) => {
         const currentMode = graph.getCurrentMode();
         const { item: node } = evt;
-        if (currentMode === "default") {
-          // graph.setItemState(node, "selected", !node.hasState("selected")); // 切换选中
-        }
 
         if (evt.target.get('name').includes('alarm-')) {
           const model = node.getModel();
@@ -840,6 +839,13 @@ export default {
             config.selectedItem.setState("selected", true)
           }
           const collapsed = !config.collapsed
+
+          setTimeout(() => {
+            //NMS2-1885 组收缩后鹰眼效果不同步
+            const saveData = this.graph.save();
+            this.graph.changeData(saveData);
+          }, 0)
+
           item.update({
             config: {
               ...config,

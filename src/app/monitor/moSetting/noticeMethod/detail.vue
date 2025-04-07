@@ -185,7 +185,7 @@
                                     :active-value="true"
                                     :inactive-value="false"
                                   ></hite-switch>
-                                  <div class="audition">
+                                  <div v-if="form.body[optValue].audioType === CHOOSING_AUDIO" class="audition">
                                     <span
                                       class="btn"
                                       @click="handleAuditionClick(form.body[optValue].alarmAudio, optValue)"

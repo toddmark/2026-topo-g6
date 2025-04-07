@@ -576,9 +576,10 @@ export default {
       let flag = false;
 
       // 本来应该直接控制 enableFullscreen,但是我找不到改写值的地方。所以间接判断吧。轮播组件必须要全屏按钮的
-      if (params?.meta?.parameters?.tabs?.length > 0) {
+      if (params?.meta?.parameters?.tabs?.length > 0 && params?.meta?.parameters?.carouselInterval) {
         params.meta.parameters.enableFullscreen = true;
       }
+
       this.$store.state.tagsView.visitedViews.forEach((x) => {
         if (x.path === path) {
           flag = true;

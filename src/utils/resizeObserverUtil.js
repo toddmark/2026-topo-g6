@@ -50,6 +50,12 @@ export const heightChangingCondition = (entries) => {
   return ifChange;
 };
 
+export const widthOrHeightChangingCondition = (entries) => {
+  const ifChange =
+    widthChangingCondition(entries) || heightChangingCondition(entries);
+  return ifChange;
+};
+
 export default class ResizeObserverUtil {
   resizeHandler = null;
   dom = null;

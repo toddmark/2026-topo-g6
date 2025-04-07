@@ -594,6 +594,6 @@ const TopoEdge = (options, unregister) => {
     },
     'line',
   );
-  
+
 }
 export default TopoEdge;

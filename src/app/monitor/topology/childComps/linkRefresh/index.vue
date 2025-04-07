@@ -1,37 +1,17 @@
 <template>
-  <hite-dialog
-    title="链路发现"
-    :visible.sync="visible"
-    width="80%"
-    top="10vh"
-    @close="closeDialog"
-    :loading="true"
-    class="link-refresh-dialog"
-  >
+  <hite-dialog title="链路识别" :visible.sync="visible" width="80%" top="10vh" @close="closeDialog" :loading="true"
+    class="link-refresh-dialog">
     <div class="dialog-wrapper link-refresh-content" v-loading="loading">
       <hite-row>
         <hite-col :span="12">
-          <TopoBox
-            style="height: 740px;"
-            v-if="!loading && isTopoMode()"
-            ref="topoBox"
-            :data="topo.data"
-            :initParams="topo.initParams"
-            :layoutMap="topo.layoutMap"
-            @afterFirstLayout="afterFirstLayout"
-          />
+          <TopoBox style="height: 740px;" v-if="!loading && isTopoMode()" ref="topoBox" :data="topo.data"
+            :initParams="topo.initParams" :layoutMap="topo.layoutMap" @afterFirstLayout="afterFirstLayout" />
         </hite-col>
         <hite-col :span="12">
           <div :class="isTopoMode() ? 'linkRefresh-right-drawer' : ''">
             <div class="drawer-container">
-              <LinkRefreshTableVue
-                v-if="linkTableGet"
-                ref="linkTable"
-                :list="linkTable"
-                :resourceIds="resourceIds"
-                @getTopo="getTopo"
-                :mode="mode"
-              />
+              <LinkRefreshTableVue v-if="linkTableGet" ref="linkTable" :list="linkTable" :resourceIds="resourceIds"
+                @getTopo="getTopo" @refreshTopo="refreshTopo" :mode="mode" />
             </div>
           </div>
         </hite-col>
@@ -203,7 +183,7 @@ export default {
               linkList,
               this.alarmLevel,
               this.graph &&
-                this.graph.save().edges.map((item) => item.resourceId)
+              this.graph.save().edges.map((item) => item.resourceId)
             ),
           };
 
@@ -225,14 +205,19 @@ export default {
     },
 
     getLinkTalble() {
-      this.linkTable = this.topo.data.edges.filter(
+      const links = this.topo.data.edges.filter(
         (edge) => edge.id == undefined
       );
+      this.linkTable = JSON.parse(JSON.stringify(links));
       this.linkTableGet = true;
       this.$nextTick(() => {
         this.$refs.linkTable.$refs.linkTable.$refs.table.toggleAllSelection();
       });
     },
+
+    refreshTopo() {
+      this.$emit("refreshTopo");
+    }
   },
 };
 </script>
@@ -244,11 +229,14 @@ export default {
       height: 86vh;
       display: flex;
       flex-direction: column;
+
       .el-dialog__header {
         min-height: 36px;
       }
+
       .el-dialog__body {
         flex: 1;
+
         .dialog-wrapper {
           height: 100%;
           padding: 0;
@@ -257,6 +245,7 @@ export default {
     }
   }
 }
+
 .drawer-container {
   height: 80%;
 }

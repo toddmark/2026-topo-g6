@@ -23,8 +23,7 @@
         <div class="right-flexible-wrapper">
           <hite-main-table ref="table" :config="whichTable[currTreeType]" v-if="showTable" :page="page" @load="loadPage">
             <template #headers>
-              <hite-button key="batchCfmBtn" @click="batchEnsureAlarm" v-if="(currTreeId < 0 || (currTreeId > 0 && currTreeId % 2 == 1)) && $hasPermission('monitor:alarm:recover')">确认</hite-button>
-              <hite-button key="recoverBtn" @click="batchRecoverAlarm" v-if="(currTreeId < 0 || (currTreeId > 0 && currTreeId % 2 == 1)) && $hasPermission('monitor:alarm:recover')">恢复</hite-button>
+              <hite-button key="batchCfmBtn" @click="batchEnsureAlarm" v-if="(currTreeId < 0 || (currTreeId > 0 && currTreeId % 2 == 1)) && $hasPermission('monitor:alarm:recover')">恢复</hite-button>
               <hite-button key="perfExportBtn" @click="exportAlarm" v-if="$$hiteConfig.alarm.config.perfExport" :loading="isExport">导出</hite-button>
               <hite-button key="fullExportBtn" @click="fullExportAlarm" v-if="$$hiteConfig.alarm.config.fullExport">导出</hite-button>
               <hite-button key="backupBtn" @click="openTrapBackupList" v-if="currTreeType == 'trap' && currTreeId < 0 && $$hiteConfig.alarm.config.trapBackupExport">备份告警</hite-button>
@@ -201,14 +200,21 @@
         <hite-button type="default" @click="closeTrapBackupList">取消</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog class="common-dialog" title="告警确认" :visible.sync="dialogEnsureVisible" width="600px" @close="closeEnsure">
+    <hite-dialog class="common-dialog" title="恢复告警" :visible.sync="dialogEnsureVisible" width="600px" @close="closeEnsure">
       <hite-form :model="ensureForm" :rules="ensureRules" label-position="right" label-width="100px" ref="ensureForm"
         class="dialog-form leave-message-entry-form">
         <hite-form-item label="再次告警提醒" prop="delay" v-if="currTreeType !== 'storm'">
           <hite-radio-group v-model="ensureForm.delayTime" :options="delayTimeOptions">
           </hite-radio-group>
         </hite-form-item>
-        <hite-form-item label="确认信息" prop="confirmData.confirmInfo">
+        <hite-form-item class="form-item-deleted" label="恢复后删除" prop="deleted">
+          <hite-checkbox
+            class="checkbox-is-delete"
+            v-model="ensureForm.deleted"
+          >人工恢复后删除当前告警记录，不会出现在历史告警中</hite-checkbox>
+        </hite-form-item>
+        <!-- 如果恢复后删除，确认信息不需要再展示 -->
+        <hite-form-item v-if="!ensureForm.deleted" label="确认信息" prop="confirmData.confirmInfo">
           <hite-input v-model="ensureForm.confirmData.confirmInfo" placeholder="请输入" type="textarea" maxlength="1000" :rows="4"></hite-input>
         </hite-form-item>
       </hite-form>
@@ -249,6 +255,7 @@
       :tip="recoverDialogCfg.tip"
       :recoverAll="recoverDialogCfg.recoverAll"
       :alarmType="recoverDialogCfg.alarmType"
+      @success="recoverDialogSuccess"
       @close="closeRecoverDialog"
     />
     <hite-beeper type="websocket" topics="alarm_change" @beep="initAlarmCount"></hite-beeper>
@@ -343,5 +350,13 @@
   }
   .trap-backup-file-dialog {
     padding: 10px 26px 10px 26px;
+  }
+
+  .form-item-deleted {
+    ::v-deep {
+      .el-form-item__content {
+        line-height: 32px;
+      }
+    }
   }
 </style>

@@ -4,6 +4,7 @@ import registryTopoNodeCard from "../../g6Assets/topoNodeCard";
 import registryTopoNodeTerminal from "../../g6Assets/topoNodeTerminal";
 import registryTopoCombo from "../../g6Assets/topoCombo";
 import registryTopoEdge from "../../g6Assets/topoEdge";
+import registryLayoutTree from "../../g6Assets/layout/tree"
 import tooltip from "../../g6Assets/tooltip";
 import {
   isFloatImgById,
@@ -18,7 +19,7 @@ import { alarmStatistic } from "@/api/topology";
 export default {
   data() {
     return {
-
+      currentGraphSize: { width: null, height: null }
     }
   },
 
@@ -52,6 +53,8 @@ export default {
         ref: this,
       });
 
+      registryLayoutTree();
+
       const grid = new G6.Grid({
         img: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIwIDBIMVYxSDIwVjBaIiBmaWxsPSIjREZERkRGIiBmaWxsLW9wYWNpdHk9IjAuNSIvPgo8cGF0aCBkPSJNMSAyMEwxIDBMMi4wMjY1NmUtMDYgMEwyLjAyNjU2ZS0wNiAyMEgxWiIgZmlsbD0iI0RGREZERiIgZmlsbC1vcGFjaXR5PSIwLjUiLz4KPC9zdmc+Cg==",
       });
@@ -75,6 +78,7 @@ export default {
             return false;
           }
         }
+
         return true;
       }
 
@@ -423,7 +427,8 @@ export default {
 
       // 数据初始化
       // graph.data(this.topoData); // 读取 Step 2 中的数据源到图上
-      graph.data(JSON.parse(JSON.stringify(this.topoData))); // 读取 Step 2 中的数据源到图上
+      const data = JSON.parse(JSON.stringify(this.topoData));
+      graph.data(data); // 读取 Step 2 中的数据源到图上
 
       // 保存之后会重新走 initG6 逻辑需要处理编辑态
       if (this.$refs["topoTool"]?.isEdit) {
@@ -433,7 +438,6 @@ export default {
       } else {
         Grid.hide(this.$refs.topoContainer);
       }
-
       // 画布渲染
       graph.render();
 
@@ -466,6 +470,10 @@ export default {
           } else {
             domEagleEye.style.display = "none";
           }
+        }
+        if (this.neetToFitview) {
+          this.graph.zoomTo(1);
+          this.graph.fitCenter();
         }
       } else {
         if (!this.config.width || !this.config.height) {
@@ -547,6 +555,11 @@ export default {
         this.changeLoading(false);
       }
 
+      this.currentGraphSize = {
+        width: this.graph.getWidth(),
+        height: this.graph.getHeight(),
+      }
+
       this.$emit("isBusy", false);
       this.lastSaveData = this.graph.save();
 
@@ -583,11 +596,11 @@ export default {
       allEdges.forEach((item) => {
         const sourceModel = item.getSource().getModel();
         const targetModel = item.getTarget().getModel();
+        const model = item.getModel();
         if (
-          sourceModel.workingState === "offline" ||
-          targetModel.workingState === "offline"
+          (sourceModel.workingState?.toUpperCase() === "OFFLINE" || targetModel.workingState?.toUpperCase() === "OFFLINE")
+          && ["UNKNOWN", "ONLINE"].includes(model.workingState?.toUpperCase())
         ) {
-          const model = item.getModel();
           model.deviceOff = true;
 
           // style.[arrow].d > 1 代表箭头存在
@@ -607,12 +620,14 @@ export default {
         }
       });
 
+
       //! this is a stupid code, but can't find a better solution.
       setTimeout(() => {
+        this.$refs.addPhyNode.createHostToSoftwareLink({ event: "initG6" });
         readyToSort.forEach((item) => {
           item.node.toBack();
         });
-      }, 1000);
+      }, 500);
     },
   }
 }

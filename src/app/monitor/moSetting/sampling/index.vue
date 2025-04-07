@@ -161,11 +161,6 @@
                 </hite-switch>
               </hite-form-item>
             </hite-col>
-            <hite-col :span="12">
-              <hite-form-item label="保存时间" prop="validity" key="validity">
-                <hite-select v-model="trapReceiveForm.validity" enum="monitor_trap_validity"></hite-select>
-              </hite-form-item>
-            </hite-col>
             <hite-col :span="24">
               <hite-form-item label="侦听端口" prop="port" key="port">
                 <hite-select v-model="trapReceiveForm.port" :options="trapReceivePortOpts" allow-create filterable default-first-option multiple placeholder="请选择"></hite-select>
@@ -205,17 +200,6 @@
                   inactive-text="停用"
                 >
                 </hite-switch>
-              </hite-form-item>
-            </hite-col>
-            <hite-col :span="12">
-              <hite-form-item label="保存时间" prop="validity">
-                <!-- <el-input-number
-                  v-model="syslogReceiveForm.validity"
-                  :min="7"
-                  :max="300"
-                  controls-position="right"
-                ></el-input-number> -->
-                <hite-select v-model="syslogReceiveForm.validity" enum="monitor_syslog_validity"></hite-select>
               </hite-form-item>
             </hite-col>
           </hite-row>

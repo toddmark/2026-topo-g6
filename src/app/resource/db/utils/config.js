@@ -1,4 +1,6 @@
 import Vue from "vue";
+import store from "@/store/index";
+import { preorderTraversal } from "@/utils/tree";
 
 export const getImportDialogConfig = () => {
   return {
@@ -115,16 +117,26 @@ export const label2KeyForImport = {
   ["使用部门"]: {
     key: "bizDepartment",
     getValue: (params = {}) => {
-      let value = "";
+      let value = null;
       const { originalValue } = params;
       if (!originalValue) return value;
 
-      let vueIns = new Vue();
-      const orgName = vueIns.$getOrgIdByOrgName(originalValue);
+      preorderTraversal({
+        root: store.state.organization.organizationTree,
+        cb: ({ node, parentList }) => {
+          // excel中的部门名称可以是一个路径，如：总公司/部门1/部门1.1
+          const pathname = [...parentList, node]
+            .map((node) => node.name.trim())
+            .join("/");
 
-      value = orgName == null ? "" : orgName;
+          // 如果pathname等于originalValue 或者 node的name直接等于originalValue
+          if ([pathname, node.name].includes(originalValue)) {
+            value = node.id;
+            return true;
+          }
+        },
+      });
 
-      vueIns = null;
       return value;
     },
   },

@@ -65,6 +65,7 @@ export default {
 
       if (success) {
         this.$success("操作成功");
+        this.$emit("success");
         this.close();
       } else {
         this.$errorTip("操作失败" + (message ? `：${message}` : ""));

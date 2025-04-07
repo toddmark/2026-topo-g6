@@ -124,24 +124,35 @@ const deleteEventHandle = (allSelectedNodes, allSelectedEdges, mainTopo, event) 
         }
       }
 
-      mainTopo.$hiteConfirm('确认删除选中的资源吗?', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        type: 'warning'
-      }).then(() => {
-        resourceService.deletes(deleteGroup.join(',')).then(res => {
-          if (res.status == 200) {
-            mainTopo.$deleteInfo(res.data);
-            deleteItems.forEach(item => {
-              mainTopo.graph.removeItem(item);
-            })
-          } else {
-            mainTopo.$error("删除失败", res);
+      if (deleteGroup.length === 0) {
+        // 删除图元
+        mainTopo.delete({
+          callback: () => {
+            mainTopo.save();
           }
-        })
-      }).catch(res => {
+        });
+      } else {
+        //删除资源
+        mainTopo.$hiteConfirm('确认删除选中的资源吗?', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          resourceService.deletes(deleteGroup.join(',')).then(res => {
+            if (res.status == 200) {
+              mainTopo.$deleteInfo(res.data);
+              deleteItems.forEach(item => {
+                mainTopo.graph.removeItem(item);
+              })
+            } else {
+              mainTopo.$error("删除失败", res);
+            }
+          })
+        }).catch(res => {
 
-      })
+        })
+      }
+
 
     },
   }

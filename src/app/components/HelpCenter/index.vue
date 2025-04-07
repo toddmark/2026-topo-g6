@@ -15,9 +15,13 @@
               class="word"
               v-model="form.word"
               placeholder="关键字查询"
-              @keyup.enter.native="search"
+              @keyup.enter.native="debounceUtil.call(search)"
             >
-              <div class="search-wrapper" slot="suffix" @click="search">
+              <div
+                class="search-wrapper"
+                slot="suffix"
+                @click="debounceUtil.call(search)"
+              >
                 <i v-if="isSearchBtnLoading" class="el-icon-loading"> </i>
                 <i
                   v-else
@@ -53,7 +57,8 @@
             </div>
           </template>
           <template v-else>
-            <div class="empty"></div>
+            <div v-if="isSearched" class="empty">暂无相关知识</div>
+            <div v-else class="placeholder"></div>
           </template>
         </div>
       </el-tab-pane>
@@ -107,6 +112,14 @@
   }
 
   .empty {
+    padding-top: 12px;
+    padding-bottom: 8px;
+    text-align: center;
+    color: var(--el-radio-button__inner-color);
+    font-size: 14px;
+  }
+
+  .placeholder {
     padding-bottom: 36px;
   }
 

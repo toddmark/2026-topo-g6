@@ -25,6 +25,13 @@ const queryMibManufacture = () => {
   })
 }
 
+const queryAllMibTree = () => {
+  return monitorRequest({
+    url: '/api/v1/monitor/mib/listTree',
+    method: 'get',
+  })
+}
+
 const queryMibTree = (baseId) => {
   return monitorRequest({
     url: '/api/v1/monitor/mib/tree/' + baseId,
@@ -87,6 +94,7 @@ export default {
   getMibFileDetail,
   getMibDetail,
   queryMibManufacture,
+  queryAllMibTree,
   queryMibTree,
   editMib,
   deleteMib,

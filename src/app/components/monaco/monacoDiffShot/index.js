@@ -30,6 +30,10 @@ export default {
       type: Boolean,
       default: true,
     },
+    onlyShowDiff: {
+      type: Boolean,
+      default: false,
+    },
   },
   data() {
     return {};
@@ -45,13 +49,24 @@ export default {
     },
     exportAndEmit() {
       if (this.autoExport) {
-        this.export().then(() => this.$emit("expored"));
+        if (this.onlyShowDiff) {
+          this.fold();
+        }
+        setTimeout(() => {
+          this.export().then(() => this.$emit("expored"));
+        }, 0);
       }
     },
     onDidUpdateDiff() {
       setTimeout(() => {
         this.exportAndEmit();
       }, 1500);
+    },
+    fold() {
+      this.$refs.monacoDiff.showDiff();
+    },
+    unfold() {
+      this.$refs.monacoDiff.showAll();
     },
   },
 };

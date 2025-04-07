@@ -72,26 +72,15 @@ export default {
           width: 100,
           actions: [
             {
-              label: "确认", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index) => {
+              label: "恢复", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index) => {
                 return row.alarmStatus == 'ALARM' ;
               }
             },
             { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm, permission: "monitor:alarm:message" },
             {
-              label: "恢复告警",
-              icon: "&#xe6d6;",
-              permission: "monitor:alarm:recover",
-              act: this.recoverAlarm,
-              validate: (row, index, action) => {
-                action.hide = this.isSelectHistoryNode;
-                return row.alarmStatus == "ALARM";
-              },
-            },
-            {
               label: "删除",
               icon: "delete",
               act: this.singleDel,
-              hide: true,
               validate: (row, index) => {
                 return this.isSelectHistoryNode;
               },
@@ -165,26 +154,15 @@ export default {
           width: 100,
           actions: [
             {
-              label: "确认", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index) => {
+              label: "恢复", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index) => {
                 return row.alarmStatus == 'ALARM' ;
               }
             },
             { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm, permission: "monitor:alarm:message" },
             {
-              label: "恢复告警",
-              icon: "&#xe6d6;",
-              permission: "monitor:alarm:recover",
-              act: this.recoverAlarm,
-              validate: (row, index, action) => {
-                action.hide = this.isSelectHistoryNode;
-                return row.alarmStatus == "ALARM";
-              },
-            },
-            {
               label: "删除",
               icon: "delete",
               act: this.singleDel,
-              hide: true,
               validate: (row, index) => {
                 return this.isSelectHistoryNode;
               },
@@ -244,26 +222,15 @@ export default {
           width: 100,
           actions: [
             {
-              label: "确认", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index) => {
+              label: "恢复", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index) => {
                 return row.alarmStatus == 'ALARM' ;
               }
             },
             { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm, permission: "monitor:alarm:message" },
             {
-              label: "恢复告警",
-              icon: "&#xe6d6;",
-              permission: "monitor:alarm:recover",
-              act: this.recoverAlarm,
-              validate: (row, index, action) => {
-                action.hide = this.isSelectHistoryNode;
-                return row.alarmStatus == "ALARM";
-              },
-            },
-            {
               label: "删除",
               icon: "delete",
               act: this.singleDel,
-              hide: true,
               validate: (row, index) => {
                 return this.isSelectHistoryNode;
               },
@@ -299,26 +266,15 @@ export default {
           width: 100,
           actions: [
             {
-              label: "确认", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index) => {
+              label: "恢复", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index) => {
                 return row.alarmStatus == 'ALARM' ;
               }
             },
             {label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm, permission: "monitor:alarm:message"},
             {
-              label: "恢复告警",
-              icon: "&#xe6d6;",
-              permission: "monitor:alarm:recover",
-              act: this.recoverAlarm,
-              validate: (row, index, action) => {
-                action.hide = this.isSelectHistoryNode;
-                return row.alarmStatus == "ALARM";
-              },
-            },
-            {
               label: "删除",
               icon: "delete",
               act: this.singleDel,
-              hide: true,
               validate: (row, index) => {
                 return this.isSelectHistoryNode;
               },
@@ -376,7 +332,8 @@ export default {
         delayTime: 0,
         confirmData: {
           confirmInfo: "",
-        }
+        },
+        deleted: false,
       },
       ensureRules: {
         'confirmData.confirmInfo': [
@@ -631,6 +588,7 @@ export default {
       this.ensureForm.alarmIds = []
       this.ensureForm.delayTime = 0
       this.ensureForm.confirmData.confirmInfo = ""
+      this.ensureForm.deleted = false;
     },
     ensureAlarm({ id }) {
       this.ensureForm.alarmIds = [id]
@@ -665,8 +623,21 @@ export default {
           } else {
             params.delayTime = params.delayTime <= 0? null: params.delayTime
           }
-          const delayLabel = this.delayTimeOptions.find(item => item.value === this.ensureForm.delayTime).label
-          params.confirmData.confirmInfo += '[告警延迟' + delayLabel + ']'
+
+          // 如果恢复后删除，那么确认信息为空，因为都已经删除了，确认信息没有用了
+          if (params.deleted) {
+            params.confirmData.confirmInfo = "";
+          } else {
+            const delayLabel = this.delayTimeOptions.find(item => item.value === this.ensureForm.delayTime).label;
+
+            // 如果延迟时间是0，修改前缀
+            if (this.ensureForm.delayTime === 0) {
+              params.confirmData.confirmInfo += '[再次告警：' + delayLabel + ']'
+            } else {
+              params.confirmData.confirmInfo += '[告警延迟' + delayLabel + ']'
+            }
+          }
+
           alarmService.ensureDelayAlarm(params).then(res => {
             if (res.status === 200) {
               this.$message({
@@ -684,20 +655,6 @@ export default {
         }
       })
     },
-    recoverAlarm({id}) {
-      this.openRecoverDialog({ ids: [ id ] });
-    },
-    batchRecoverAlarm() {
-      let selection = this.$refs.table.getSelection();
-      if (selection.length == 0) {
-        this.$message({
-          message: '请至少选择一条记录，再批量恢复',
-          type: 'warning'
-        });
-        return
-      }
-      this.openRecoverDialog({ ids: selection.map(item => item.id) });
-    },
     openRecoverDialog(args = {}) {
       const { ids, tip, recoverAll = false, alarmType } = args;
       const defaultTip = this.recoverDialogCfg.tip;
@@ -709,6 +666,9 @@ export default {
     },
     closeRecoverDialog() {
       this.recoverDialogCfg = getRecoverDialogCfg();
+    },
+    recoverDialogSuccess() {
+      this.$store.dispatch("app/setAlarmConfirmed", true);
     },
     uploadFile() {
       this.$refs.fileInput.click()
