@@ -94,7 +94,7 @@ export const getHistoryTableConfig = (params = {}) => {
         width: 150,
         widthFixed: true,
       },
-      { name: "updatedTime", label: "配置转移时间", type: "Date", width: 180 },
+      { name: "createdTime", label: "配置转移时间", type: "Date", width: 180 },
       { name: "reason", label: "配置转移原因", width: 170 },
     ],
     operation: {
