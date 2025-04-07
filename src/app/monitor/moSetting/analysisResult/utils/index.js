@@ -1,4 +1,5 @@
 import G6 from "@antv/g6";
+import { formatUnit } from "./util";
 
 let isRegister = false
 export const reportLevelColor = {
@@ -29,11 +30,14 @@ export const getLevelColor = (level) => {
 }
 
 // 自定义节点、边
-export const registerG6NodeAndEdge = function () {
+export const registerG6NodeAndEdge = function (args = {}) {
   if(isRegister) {
     return
   }
   isRegister = true
+
+  const { vm } = args;
+
   /**
          * 自定义节点
          */
@@ -104,7 +108,13 @@ export const registerG6NodeAndEdge = function () {
           if(nodeInfo.type === 'COUNT') {
             text = nodeInfo.value
           } else if(nodeInfo.type === 'SINGLE') {
-            text = nodeInfo.value + nodeInfo.unit
+            const {
+              value,
+              unit,
+              item: itemName,
+              params: { indicator: indicatorName },
+            } = nodeInfo;
+            text = formatUnit({ vm, indicatorName, itemName, value, unit });
           }
           const hasChildren = nodeInfo.instances && nodeInfo.instances.length > 0
           if(nodeInfo.type === 'SINGLE' || (nodeInfo.type !== 'COUNT' && !hasChildren)) {

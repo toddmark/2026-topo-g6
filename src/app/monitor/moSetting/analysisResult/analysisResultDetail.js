@@ -200,7 +200,7 @@ export default {
       };
 
       //注册发现结果g6的节点和边
-      registerG6NodeAndEdge();
+      registerG6NodeAndEdge({ vm: this });
 
       const { data } = props;
 
