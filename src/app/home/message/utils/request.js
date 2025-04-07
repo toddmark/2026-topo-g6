@@ -1,3 +1,4 @@
+import userService from "@/api/userService";
 import resourceService from "@/api/cmdb/resourceService";
 import { getArray } from "@/utils/index";
 
@@ -58,4 +59,23 @@ export const patchResourceInfo = async (rows) => {
   });
 
   return rows;
+};
+
+export const clearAllMessage = async (data) => {
+  const result = { success: false, res: null, message: "" };
+
+  try {
+    const res = await userService.clearAllMessage(data);
+
+    if (res.status === 200) {
+      result.success = true;
+    }
+
+    result.res = res;
+    result.message = res.message;
+  } catch (err) {
+    result.message = err;
+  }
+
+  return result;
 };

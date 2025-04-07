@@ -16,6 +16,7 @@
               <hite-button v-if="ifShowReadBtn" key="haveRead" @click="batchRead">已读</hite-button>
               <hite-button key="delete" @click="batchDel">删除</hite-button>
               <hite-button v-if="ifShowReadBtn" key="allRead" @click="readAll">全部已读</hite-button>
+              <hite-button key="clearAll" @click="clearAllMessage">清空</hite-button>
             </template>
             <template v-slot:row="scope">
               <template v-if="scope.column.name == 'title'">
