@@ -442,6 +442,14 @@ export default {
         } else {
           window.localStorage.removeItem("currentTopoNode");
         }
+
+        //保留展开状态
+        this.$nextTick(() => {
+          this.expandedTree.forEach(id => {
+            const node = this.$refs.tree.getNode(id);
+            if (node) node.expand();
+          });
+        });
       });
     },
 
