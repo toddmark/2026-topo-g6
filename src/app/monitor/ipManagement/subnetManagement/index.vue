@@ -89,6 +89,7 @@
 .search-wrapper {
   margin-bottom: 1px;
   display: flex;
+  padding-right: 8px;
   .hidden-switch-container {
     margin-left: 8px;
     display: flex;
@@ -134,6 +135,25 @@
       align-items: center;
       margin-right: 10px;
     }
+
+    .count-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 10px;
+      .online-count {
+        width: 12px;
+        height: 12px;
+        margin-right: 4px;
+      }
+      .number {
+        width: 25px;
+      }
+    }
+  }
+
+  .leftsideBody {
+    padding-right: 0;
   }
 }
 </style>

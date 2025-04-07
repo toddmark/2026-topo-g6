@@ -171,21 +171,28 @@
                     <div class="tooltip-form-item">
                       <div class="tooltip-form-label">在线状态：</div>
                       <hite-placeholder
-                        :value="
-                          __translateByEnum('ip_monitor_status', item.ipStatus)
-                        "
+                        :value="getIpStatusValue({ data: item })"
                         use-default-slot
+                        style="overflow: hidden;"
                       >
                         <div
                           class="tooltip-form-value"
                           :class="getTooltipIpStatusCls(item)"
                         >
-                          {{
+                          <span>{{
                             __translateByEnum(
                               "ip_monitor_status",
                               item.ipStatus
                             )
-                          }}
+                          }}</span>
+                          <span
+                            v-if="isShowLastType({ data: item, vm: this })"
+                            class="tooltip-form-value-last-type"
+                          >
+                            （{{
+                              __translateByEnum("ip_check_type", item.lastType)
+                            }}）
+                          </span>
                         </div>
                       </hite-placeholder>
                     </div>
@@ -291,9 +298,12 @@
       <div class="custom-menus">
         <ul>
           <li @click="openIpAllocateDialog">IP分配</li>
+          <li @click="openPingDialog">Ping测试</li>
         </ul>
       </div>
     </position-tooltip>
+
+    <tools-dialog :config="act"></tools-dialog>
   </div>
 </template>
 <script src="./index.js"></script>
@@ -610,10 +620,6 @@
   box-shadow: var(--tags-view-custom-menu-box-shadow);
   border-radius: 4px;
   background-color: var(--tags-view-custom-menu-bg);
-  &:hover ul {
-    background: var(--tags-view-custom-menu-ul-bg);
-    border-radius: 4px;
-  }
   ul {
     padding-left: 0;
     margin: 0;
@@ -628,6 +634,10 @@
     color: var(--tags-view-custom-menu-ul-li-color);
     cursor: pointer;
     list-style-type: none;
+    &:hover {
+      background: var(--tags-view-custom-menu-ul-bg);
+      border-radius: 4px;
+    }
   }
 }
 
@@ -650,6 +660,10 @@
       font-size: 14px;
       font-weight: 600;
       white-space: nowrap;
+    }
+
+    .tooltip-form-value-last-type {
+      color: var(--basic-font-color);
     }
 
     .tooltip-form-value {

@@ -1,4 +1,4 @@
-import { UNKNOWN_STATUS, NEVER_ONLINE_STATUS } from "./config";
+import { UNKNOWN_STATUS, NEVER_ONLINE_STATUS, ONLINE_STATUS } from "./config";
 
 export const getGroupName = ({ total = 255, groupSize = 21 } = {}) => {
   const groupName = [];
@@ -81,4 +81,23 @@ export const getIsUsed = (data) => {
   const { _used } = data;
 
   return statusIsUsed || _used;
+};
+
+export const isShowLastType = (args = {}) => {
+  const { data } = args;
+  const { ipStatus, lastType } = data;
+
+  return ipStatus === ONLINE_STATUS && lastType != null;
+};
+
+export const getIpStatusValue = (args = {}) => {
+  const { data, vm } = args;
+  const { ipStatus, lastType } = data;
+  let value = vm.__translateByEnum("ip_monitor_status", ipStatus);
+
+  if (isShowLastType({ data })) {
+    value += vm.__translateByEnum("ip_check_type", lastType);
+  }
+
+  return value;
 };

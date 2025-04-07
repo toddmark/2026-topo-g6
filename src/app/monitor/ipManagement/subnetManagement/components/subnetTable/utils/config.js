@@ -46,6 +46,7 @@ export const getTableConfig = (params = {}) => {
         sortable: false,
         search: false,
         widthFixed: true,
+        type: "template",
       },
       {
         name: "offlineCount",
@@ -54,6 +55,7 @@ export const getTableConfig = (params = {}) => {
         sortable: false,
         search: false,
         widthFixed: true,
+        type: "template",
       },
       {
         name: "unknownCount",
@@ -62,6 +64,7 @@ export const getTableConfig = (params = {}) => {
         sortable: false,
         search: false,
         widthFixed: true,
+        type: "template",
       },
       {
         name: "scanning",
