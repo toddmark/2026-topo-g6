@@ -596,6 +596,19 @@
         </span>
       </el-tooltip>
 
+      <!-- 导出 -->
+      <el-tooltip v-if="!isEdit && !isWholeNetTopo(toolConfig.name)" content="导出" placement="bottom">
+        <span @click="clickToolItem('exportPosition')" class="tools-item">
+          <hite-svg-theme icon="#icon-beifenweizhi" />
+        </span>
+      </el-tooltip>
+      <!-- 导入 -->
+      <el-tooltip v-if="!isEdit && !isWholeNetTopo(toolConfig.name)" content="导入" placement="bottom">
+        <span @click="clickToolItem('importPosition')" class="tools-item">
+          <hite-svg-theme icon="#icon-huanyuanweizhi" />
+        </span>
+      </el-tooltip>
+
       <!-- 自动发现 -->
       <el-tooltip
         v-if="graph"

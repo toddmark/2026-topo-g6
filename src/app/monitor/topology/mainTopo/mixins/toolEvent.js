@@ -2,6 +2,7 @@ import G6 from "@antv/g6";
 import { getAlignType, executeAnimation, isFloatImgById, Grid, formatEdgeLabel } from "../../g6Assets/utils";
 import { mode } from "crypto-js";
 import { nodeLabelOptions, linkLabelOptions } from "../../constant";
+import { exportPosition, importPosition } from "@/api/topology";
 
 export default {
 
@@ -665,6 +666,26 @@ export default {
           break;
         case "statistic":
           topoToolVue.showStatistic();
+          break;
+
+        case "exportPosition":
+          if (this.$refs.topoTool.showSaveTip) {
+            this.$hiteConfirm('导出前有未保存的位置变化，是否保存?', '提示', {
+              confirmButtonText: '保存',
+              cancelButtonText: '不保存',
+              type: 'info'
+            }).then(() => {
+              this.save(() => {
+                exportPosition(this.currentTopoId);
+              });
+            })
+          } else {
+            exportPosition(this.currentTopoId);
+          }
+          break;
+
+        case "importPosition":
+          this.$refs.importPosition.openDialog();
           break;
         case "gotoLastSaveData":
           this.updatePosition({ id: this.currentTopoId });

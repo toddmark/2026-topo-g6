@@ -83,6 +83,7 @@
     <CurrAlarmDialog ref="currAlarmDialog" />
     <RightMenuDiscoverEntry ref="RightMenuDiscoverEntry" :currentTopoId="currentTopoId" :graph="graph"
       @refreshTopo="refreshTopo" />
+    <ImportPosition ref="importPosition" @refreshTopo="refreshTopo" :currentTopoId="currentTopoId" />
 
     <!-- ↑ 右键菜单组件 ↑ -->
 
@@ -134,6 +135,7 @@ import LinkRefresh from "../childComps/linkRefresh/index.vue";
 
 import CurrAlarmDialog from "../childComps/CurrAlarmDialog.vue";
 import RightMenuDiscoverEntry from "../childComps/rightMenuDiscoveryEntry/index.vue";
+import ImportPosition from "../childComps/importPosition.vue";
 
 import PingVue from "@/app/components/protocols/ping/index.vue";
 import SnmpConnVue from "@/app/components/protocols/snmpConn/index.vue";
@@ -294,6 +296,7 @@ export default {
     CurrAlarmDialog,
     errNotice,
     RightMenuDiscoverEntry,
+    ImportPosition,
   },
   computed: {
     isEdit() {
