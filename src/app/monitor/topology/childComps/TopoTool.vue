@@ -1101,7 +1101,28 @@ export default {
       const groupResult = this.searchResult.map((item) => item.options);
       let result = groupResult.flat();
       if (this.searchLabel != null && this.searchLabel !== "") {
-        result = result.filter((item) => item.label.includes(this.searchLabel));
+        // 定义category的优先级顺序
+        const categoryOrder = {
+          'labelName': 1,
+          'resourceName': 2,
+          'manageIP': 3,
+          'MACaddress': 4,
+          // 其他category默认为5
+        };
+        result = result.filter((item) => item.label.includes(this.searchLabel))
+          .sort((a, b) => {
+            // 获取category的优先级
+            const aPriority = categoryOrder[a.category] || 5;
+            const bPriority = categoryOrder[b.category] || 5;
+
+            // 先按category优先级排序
+            if (aPriority !== bPriority) {
+              return aPriority - bPriority;
+            }
+
+            // 同 category 内按 label 排序
+            return a.label.localeCompare(b.label);
+          });
       }
       // 回调参数的数组为空，Autocomplete的下拉框就不展示了。为了显示ip定位按钮，得填充一项，渲染时隐藏就行了
       if (
