@@ -598,7 +598,8 @@ export default {
         const targetModel = item.getTarget().getModel();
         const model = item.getModel();
         if (
-          (sourceModel.workingState?.toUpperCase() === "OFFLINE" || targetModel.workingState?.toUpperCase() === "OFFLINE")
+          (sourceModel.config?.resourceInfo?.workingState?.toUpperCase() === "OFFLINE"
+            || targetModel.config?.resourceInfo?.workingState?.toUpperCase() === "OFFLINE")
           && ["UNKNOWN", "ONLINE"].includes(model.workingState?.toUpperCase())
         ) {
           model.deviceOff = true;
@@ -612,8 +613,17 @@ export default {
             model.style.endArrow.fill = '#ec3f3f';
             model.style.endArrow.stroke = '#ec3f3f';
           }
+
           item.update(model);
         } else {
+          item.update({
+            deviceOff: false,
+          });
+        }
+
+        // 停用不处理线路
+        if (model.config?.resourceInfo?.monitorState.toString() === "0") {
+          model.deviceOff = false;
           item.update({
             deviceOff: false,
           });

@@ -1,45 +1,43 @@
 <template>
-  <fragment>
-    <hite-dialog
-      class="common-dialog lldpview-dialog"
-      key="downLinkDialog"
-      :visible.sync="topoToolVisible"
-      title="LLDP视图"
-      width="80%"
-      top="7vh"
-      :show-close="true"
-      @close="dialogCloseHandler"
-    >
-      <div class="dialog-wrapper" ref="lldpContainer" v-loading="topoToolLoading">
-        <lldpTopoTool
-          ref="topoTool"
-          @lldpToolsClick="lldpToolsClick"
-          v-bind="$attrs"
-          :topoConfig="config"
-          :topologyId="topologyId"
-          :alarmLevel="alarmLevel"
-          :isSubnet="isSubnet"
-          @exportLLDPView="exportLLDPView"
-          @refreshTopo="refreshTopo"
-          :lldpTopoData="lldpTopoData"
-          :graph="graph"
-          v-if="graph"
-        />
+  <hite-dialog
+    class="common-dialog lldpview-dialog"
+    key="downLinkDialog"
+    :visible.sync="topoToolVisible"
+    title="LLDP视图"
+    width="80%"
+    top="7vh"
+    :show-close="true"
+    @close="dialogCloseHandler"
+  >
+    <div class="dialog-wrapper" ref="lldpContainer" v-loading="topoToolLoading">
+      <lldpTopoTool
+        ref="topoTool"
+        @lldpToolsClick="lldpToolsClick"
+        v-bind="$attrs"
+        :topoConfig="config"
+        :topologyId="topologyId"
+        :alarmLevel="alarmLevel"
+        :isSubnet="isSubnet"
+        @exportLLDPView="exportLLDPView"
+        @refreshTopo="refreshTopo"
+        :lldpTopoData="lldpTopoData"
+        :graph="graph"
+        v-if="graph"
+      />
+      <div
+        class="topo-graph" style="position: relative; width: 100%; height: calc(100% - 40px); overflow: hidden;"
+      >
+        <div class="llpd-topo-tooltip" ref="llpdTopoTooltip"></div>
+        <div ref="mountNode" class="mount-node" :id="mountNodeId"></div>
         <div
-          class="topo-graph" style="position: relative; width: 100%; height: calc(100% - 40px); overflow: hidden;"
-        >
-          <div class="llpd-topo-tooltip" ref="llpdTopoTooltip"></div>
-          <div ref="mountNode" class="mount-node" :id="mountNodeId"></div>
-          <div
-            id="llpdTopoToolsMinimap"
-            class="llpd-topo-tools-minimap"
-            ref="llpdTopoToolsMinimap"
-          ></div>
-        </div>
+          id="llpdTopoToolsMinimap"
+          class="llpd-topo-tools-minimap"
+          ref="llpdTopoToolsMinimap"
+        ></div>
       </div>
-      <err-notice ref="errNotice"></err-notice>
-    </hite-dialog>
-  </fragment>
+    </div>
+    <err-notice ref="errNotice"></err-notice>
+  </hite-dialog>
 </template>
 <script>
 import G6 from "@antv/g6";
@@ -770,23 +768,23 @@ export default {
     initAdjustZoom() {
       const group = this.graph.getGroup();
       const bbox = group.getCanvasBBox();
-      
+
       // 计算图的尺寸
       const graphWidth = bbox.maxX - bbox.minX;
       const graphHeight = bbox.maxY - bbox.minY;
-      
+
       // 容器尺寸
       const containerWidth = this.graph.getWidth();
       const containerHeight = this.graph.getHeight();
-      
+
       // 计算所需缩放比例
       const scaleX = (containerWidth) / graphWidth;
       const scaleY = (containerHeight) / graphHeight;
       const targetScale = Math.min(scaleX, scaleY);
-      
+
       // 当前缩放比例
       const currentScale = this.graph.getZoom();
-      
+
       // 仅当需要缩小时调整
       if (targetScale < currentScale) {
         this.graph.zoomTo(targetScale);
@@ -904,7 +902,7 @@ export default {
         return;
       }
       const container = this.$refs.mountNode;
-      const width = container && container.clientWidth 
+      const width = container && container.clientWidth
       const height = container && container.clientHeight
       if (!container || !width || !height) return;
       this.graph.changeSize(width, height);

@@ -964,7 +964,7 @@ const formatEdgeLabel = (edgeModel) => {
 }
 
 const formatEdgeColor = (edgeModel, options) => {
-  let { deviceOff, style, workingState, stpStatus, maxLevel } = edgeModel;
+  let { deviceOff, style, workingState, stpStatus, maxLevel, monitorState } = edgeModel;
   let { AlarmLevel, alarmFilter } = options;
 
   let result = {
@@ -1001,6 +1001,7 @@ const formatEdgeColor = (edgeModel, options) => {
   if (
     AlarmLevel[maxLevel]?.color
     && maxLevel >= alarmFilter
+    && monitorState !== '0'
   ) {
     result.stroke = AlarmLevel[maxLevel]?.color;
   }

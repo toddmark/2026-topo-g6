@@ -66,12 +66,12 @@ import accountService from "@/api/systemSetting/account/accountService";
 import store from "@/store/index.js";
 import userService from "@/api/userService";
 import tools from '@/utils/tools'
-import Fragment from 'vue-fragment'
+import { Fragment } from 'vue-frag'
 import Contextmenu from "vue-contextmenujs"
 import vueProtoFuns from "@/utils/vueProtoFuns"
 import Config from "@/api/server.js";
 
-Vue.use(Fragment.Plugin)
+Vue.component('fragment', Fragment)
 Vue.use(Contextmenu);
 Vue.use(tools)
 

@@ -1514,17 +1514,25 @@ export default {
             let deviceOff = false;
             // 当且仅当链路状态为 unknown 或 online 时，且有一端设备掉线，此链路被认为疑似掉线
             if (["UNKNOWN", "ONLINE"].includes(linesChange[model.resourceId].workingState?.toUpperCase())) {
-              const source = item.getSource();
-              const target = item.getTarget();
-              if (source.getModel().workingState?.toUpperCase() === 'OFFLINE'
-                || target.getModel().workingState?.toUpperCase() === 'OFFLINE') {
+              const source = item.getSource().getModel();
+              const target = item.getTarget().getModel();
+              if (source.config?.resourceInfo?.workingState?.toUpperCase() === 'OFFLINE'
+                || target.config?.resourceInfo?.workingState?.toUpperCase() === 'OFFLINE') {
                 deviceOff = true;
               }
             }
+
+            const currentLine = linesChange[model.resourceId];
+            if (currentLine?.monitorState.toString() === "0") {
+              deviceOff = false;
+              linesChange[model.resourceId].workingState = 'ONLINE';
+            }
+
             // 画布更新
             item.update({
               workingState: linesChange[model.resourceId].workingState,
               deviceOff,
+              monitorState: currentLine?.monitorState
             });
           }
         });
@@ -1624,6 +1632,8 @@ export default {
             (item) => item.resourceId
           );
 
+
+
         this.graph?.getNodes()?.forEach((item) => {
           const model = item.getModel();
           if (nodesChangeResourceIds.includes(model.resourceId)) {
@@ -1648,7 +1658,7 @@ export default {
               // 如果设备掉线了，与之相连的链路为 online 时处理为疑似告警
               relativeEdge.forEach((item) => {
                 const model = item.getModel();
-                if (model.workingState?.toUpperCase() === "ONLINE") {
+                if (model.workingState?.toUpperCase() === "ONLINE" && model.monitorState !== '0') {
                   item.update({
                     deviceOff: true
                   })
@@ -1658,11 +1668,11 @@ export default {
               // 当设备恢复在线时，需要查找相关链路，或许相关链路的两端状态，均为在线，且链路本身也在线时，关闭疑似告警状态(deviceOff)
               relativeEdge.forEach((item) => {
                 const model = item.getModel();
-                if (model.workingState?.toUpperCase() === "ONLINE") {
-                  const source = item.getSource();
-                  const target = item.getTarget();
-                  if (source.getModel().workingState?.toUpperCase() === 'ONLINE'
-                    && target.getModel().workingState?.toUpperCase() === 'ONLINE') {
+                if (model.deviceOff) {
+                  const source = item.getSource().getModel();
+                  const target = item.getTarget().getModel();
+                  if (source.config?.resourceInfo?.workingState?.toUpperCase() === 'ONLINE'
+                    && target.config?.resourceInfo?.workingState?.toUpperCase() === 'ONLINE') {
                     item.update({
                       deviceOff: false
                     })
@@ -1786,14 +1796,18 @@ export default {
       )[0];
       edge.source = source.getModel().id;
       edge.target = target.getModel().id;
-      this.graph.addItem("edge", edge);
+      //this.graph.addItem("edge", edge);
       this.$nextTick(() => {
         if (this.isEdit) {
           this.save(() => {
-            this.getTopologyData(this.currentTopoId);
+            setTimeout(() => {
+              this.getTopologyData(this.currentTopoId);
+            }, 1000);
           });
         } else {
-          this.getTopologyData(this.currentTopoId);
+          setTimeout(() => {
+            this.getTopologyData(this.currentTopoId);
+          }, 1000);
         }
       })
     },

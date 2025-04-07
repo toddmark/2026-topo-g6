@@ -89,7 +89,7 @@
           </span>
         </div>
         <div class="node-operate">
-          <fragment v-if="data.name !== 'subnet'">
+          <template v-if="data.name !== 'subnet'">
             <!-- 文件夹操作  -->
             <el-tooltip
               content="新建拓扑图"
@@ -199,8 +199,8 @@
                 </svg>
               </span>
             </el-tooltip>
-          </fragment>
-          <fragment v-else>
+          </template>
+          <template v-else>
             <el-tooltip content="删除" placement="bottom" :enterable="false">
               <span
                 @click.stop="operateClick('delete', data)"
@@ -212,7 +212,7 @@
                 </svg>
               </span>
             </el-tooltip>
-          </fragment>
+          </template>
           <div
             class="level-dot-panel"
             v-if="
