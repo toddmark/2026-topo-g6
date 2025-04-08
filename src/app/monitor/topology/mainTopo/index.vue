@@ -1736,7 +1736,7 @@ export default {
               // 如果设备掉线了，与之相连的链路为 online 时处理为疑似告警
               relativeEdge.forEach((item) => {
                 let model = item.getModel();
-                if (model.workingState?.toUpperCase() === "ONLINE" && model.monitorState !== '0') {
+                if (["ONLINE", "UNKNOWN"].includes(model.workingState?.toUpperCase()) && model.monitorState !== '0') {
                   model = updateArrowColor(model, {
                     AlarmLevel: this.__getTopoAlarmLevel(),
                     updateModel: { deviceOff: true }
