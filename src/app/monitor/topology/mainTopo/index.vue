@@ -148,6 +148,8 @@ import SqlVue from "@/app/components/protocols/sql/index.vue";
 
 // 工具
 import ResizeObserverUtil from "@/utils/resizeObserverUtil.js";
+import { getObject } from "@/utils/index";
+import utils from "@/utils/utils.js";
 import registryTopoNode from "../g6Assets/topoNode";
 import registryTopoNodeCard from "../g6Assets/topoNodeCard";
 import registryTopoNodeTerminal from "../g6Assets/topoNodeTerminal";
@@ -158,6 +160,7 @@ import registryTopoEdge from "../g6Assets/topoEdge";
 import {
   nodesToG6,
   nodesToServer,
+  getFloatImgModelsMap,
   edgesToG6,
   edgesToServer,
   combosToServer,
@@ -200,6 +203,8 @@ import {
   getTelnetConfig,
 } from "@/app/components/protocols/utils/config";
 import { throttle } from "lodash";
+
+const { jsonCopy } = utils;
 
 const originConfigInit = {
   canvasX: 0,
@@ -725,7 +730,7 @@ export default {
     save(fn, options) {
       const topologySaveData = {
         id: this.currentTopoId,
-        config: this.config,
+        config: jsonCopy(getObject(this.config)),
         elements: [],
         lines: [],
         // ...this.syncSet,
@@ -745,6 +750,22 @@ export default {
 
       const nodes = this.graph.getNodes();
       topologySaveData.elements = nodesToServer(nodes);
+      const floatImgModelsMap = getFloatImgModelsMap({ nodes });
+
+      if (topologySaveData.config.backgroundSet?.floatImg) {
+        const { floatImg } = topologySaveData.config.backgroundSet;
+        topologySaveData.config.backgroundSet.floatImg = floatImg.map(
+          (item) => {
+            if (floatImgModelsMap.has(item.id)) {
+              const floatImgModel = floatImgModelsMap.get(item.id);
+              item.x = floatImgModel.x;
+              item.y = floatImgModel.y;
+            }
+            return item;
+          }
+        );
+      }
+
 
       //validate same resourid
       const groupByResourceId = Object.groupBy(

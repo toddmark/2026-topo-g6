@@ -56,6 +56,40 @@ const nodesToServer = (g6NodesData) => {
   return result;
 }
 
+// 找到浮动节点对象
+const getFloatImgModels = (args = {}) => {
+  const { nodes } = args;
+  const floatImgNodes = nodes.reduce((models, node) => {
+    const model = node.getModel();
+    const { id } = model;
+
+    if (isFloatImgById(id)) {
+      models.push(model);
+    }
+
+    return models;
+  }, []);
+
+  return floatImgNodes;
+};
+
+// 找到浮动节点对象
+const getFloatImgModelsMap = (args = {}) => {
+  const { nodes } = args;
+  const floatImgNodes = nodes.reduce((map, node) => {
+    const model = node.getModel();
+    const { id } = model;
+
+    if (isFloatImgById(id)) {
+      map.set(id, model);
+    }
+
+    return map;
+  }, new Map());
+
+  return floatImgNodes;
+};
+
 // 表结构到节点对象
 const nodesToG6 = (serverNodesData, options) => {
   const result = [];
@@ -1171,6 +1205,8 @@ const getDefaultColor = () => {
 
 export {
   nodesToServer,
+  getFloatImgModels,
+  getFloatImgModelsMap,
   nodesToG6,
   edgesToServer,
   edgesToG6,
