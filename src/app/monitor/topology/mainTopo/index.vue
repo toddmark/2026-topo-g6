@@ -1573,6 +1573,7 @@ export default {
         } else {
           if (this.currentHull) {
             this.graph.removeHulls();
+            this.currentHull = null;
           }
           this.updateHullLock = false;
         }
