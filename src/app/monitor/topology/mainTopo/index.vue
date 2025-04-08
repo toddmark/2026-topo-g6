@@ -86,7 +86,7 @@
 
     <!-- ↑ 右键菜单组件 ↑ -->
 
-    <hite-beeper id="topology_alarm" type="websocket" topics="topology_alarm" @beep="listenWebsocket"></hite-beeper>
+    <!-- <hite-beeper id="topology_alarm" type="websocket" topics="topology_alarm" @beep="listenWebsocket"></hite-beeper>
     <hite-beeper type="websocket" topics="topology_indicator" @beep="listenWebsocket"></hite-beeper>
     <hite-beeper type="websocket" topics="topology_line_stp_status_change" @beep="listenLineDashStyle"></hite-beeper>
     <hite-beeper id="topology_line_working_state_change" type="websocket" topics="topology_line_working_state_change"
@@ -96,7 +96,7 @@
     <hite-beeper type="websocket" topics="topology_line_add" @beep="socketGraphChange"></hite-beeper>
     <hite-beeper type="websocket" topics="topology_line_delete" @beep="socketGraphChange"></hite-beeper>
     <hite-beeper type="websocket" topics="topology_resource_working_state_change" @beep="listenNodeState"></hite-beeper>
-    <hite-beeper type="websocket" topics="storm_topology_change" @beep="socketGraphChange"></hite-beeper>
+    <hite-beeper type="websocket" topics="storm_topology_change" @beep="socketGraphChange"></hite-beeper> -->
   </div>
 </template>
 
@@ -168,6 +168,7 @@ import {
   renderHull,
   executeAnimation,
   getDefaultColor,
+  updateArrowColor,
 } from "../g6Assets/utils";
 
 // mixins
@@ -406,13 +407,21 @@ export default {
     //         workingState: "unknown",
     //       },
     //     ],
-    //     storm_topology_change: ["{\"alarmResourceIds\":[6,7,8,9,10,11,107,108,77,78,79,80,81,83,84,539,540,541,542,543]}"],
+    //     storm_topology_change: ["{\"alarmResourceIds\":[1638,2693,2645,9,10,11,107,108,77,78,79,80,81,83,84,539,540,541,542,543]}"],
+
+    //     topology_resource_working_state_change: [
+    //       { onOffStatusEnum: "OFFLINE", resourceId: 2646, time: 1712037810667 },
+    //       { onOffStatusEnum: "OFFLINE", resourceId: 92, time: 1712037810711 },
+    //       { onOffStatusEnum: "OFFLINE", resourceId: 110, time: 1712037809945 },
+    //     ],
     //   };
     //   // this.listenWebsocket(mock);
-    //   this.listenLineColorStyle(mock);
+    //   // this.listenLineColorStyle(mock);
     //   // this.listenLineDashStyle(mock);
     //   // this.socketGraphChange(mock);
+    //   this.listenNodeState(mock);
     // }, 4000);
+
 
     const isFixed = this.$$hiteConfig.topo.config.topoAlarm.fixed;
     if (!isFixed) {
@@ -1504,7 +1513,7 @@ export default {
           val.topology_line_working_state_change.map((item) => item.resourceId);
 
         this.graph?.getEdges()?.forEach((item) => {
-          const model = item.getModel();
+          let model = item.getModel();
           if (linesChangeResourceIds.includes(model.resourceId)) {
             let deviceOff = false;
             // 当且仅当链路状态为 unknown 或 online 时，且有一端设备掉线，此链路被认为疑似掉线
@@ -1523,6 +1532,10 @@ export default {
               linesChange[model.resourceId].workingState = 'ONLINE';
             }
 
+            model = updateArrowColor(model, {
+              AlarmLevel: this.__getTopoAlarmLevel(),
+              updateModel: { deviceOff }
+            })
             // 画布更新
             item.update({
               workingState: linesChange[model.resourceId].workingState,
@@ -1653,22 +1666,41 @@ export default {
             if (onOffStatusEnum === 'OFFLINE') {
               // 如果设备掉线了，与之相连的链路为 online 时处理为疑似告警
               relativeEdge.forEach((item) => {
-                const model = item.getModel();
+                let model = item.getModel();
                 if (model.workingState?.toUpperCase() === "ONLINE" && model.monitorState !== '0') {
+                  model = updateArrowColor(model, {
+                    AlarmLevel: this.__getTopoAlarmLevel(),
+                    updateModel: { deviceOff: true }
+                  })
                   item.update({
-                    deviceOff: true
+                    deviceOff: true,
+                    style: model.style
                   })
                 }
               });
             } else if (onOffStatusEnum === 'ONLINE') {
               // 当设备恢复在线时，需要查找相关链路，或许相关链路的两端状态，均为在线，且链路本身也在线时，关闭疑似告警状态(deviceOff)
               relativeEdge.forEach((item) => {
-                const model = item.getModel();
+                let model = item.getModel();
                 if (model.deviceOff) {
                   const source = item.getSource().getModel();
                   const target = item.getTarget().getModel();
+                  let setToFalse = false;
+                  // 正常有状态的设备
                   if (source.config?.resourceInfo?.workingState?.toUpperCase() === 'ONLINE'
                     && target.config?.resourceInfo?.workingState?.toUpperCase() === 'ONLINE') {
+                    setToFalse = true;
+                  }
+                  // hub特殊处理
+                  if (source.resourceClass === "hubDevice" || target.resourceClass === "hubDevice") {
+                    setToFalse = true;
+                  }
+
+                  if (setToFalse) {
+                    model = updateArrowColor(model, {
+                      AlarmLevel: this.__getTopoAlarmLevel(),
+                      updateModel: { deviceOff: false }
+                    })
                     item.update({
                       deviceOff: false
                     })
