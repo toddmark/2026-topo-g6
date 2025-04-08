@@ -208,6 +208,7 @@
     .no-config {
       margin: 0;
       height: 100%;
+      min-height: 70vh;
       display: flex;
       justify-content: center;
       align-items: center;
