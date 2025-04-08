@@ -106,7 +106,7 @@ export default {
 
     quickFilterCondition() {
       console.log('111', this.config.columns);
-      const columns = this.config.columns.filter(item => {
+      const columns = this.config.columns?.filter(item => {
         if (item.enum) {
           if (item.hideQuickFilter) {
             return false;
@@ -125,7 +125,7 @@ export default {
       });
 
       let columnGroup = [];
-      columns.forEach(item => {
+      columns?.forEach(item => {
         if (item.enum) {
           const enumsOptions = this.__getOptions(item.enum)
           columnGroup.push([item, enumsOptions]);
