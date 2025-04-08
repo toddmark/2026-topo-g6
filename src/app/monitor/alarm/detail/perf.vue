@@ -542,6 +542,9 @@
                               '阈值',
                               '关联条件',
                             ]"
+                            :headerTitlesMap="{ thresholdSource: '阈值来源' }"
+                            :resourceClass="form.resourceClass"
+                            use-params-select
                             readonly
                           ></hite-filter-panel>
                         </hite-form-item>
@@ -585,6 +588,9 @@
                             '阈值',
                             '关联条件',
                           ]"
+                          :headerTitlesMap="{ thresholdSource: '阈值来源' }"
+                          :resourceClass="form.resourceClass"
+                          use-params-select
                           readonly
                         ></hite-filter-panel>
                       </hite-form-item>
@@ -651,6 +657,8 @@
                           '阈值',
                           '关联条件',
                         ]"
+                        :resourceClass="updateForm.resourceClass"
+                        use-params-select
                       ></hite-filter-panel>
                     </hite-form-item>
                   </hite-row>

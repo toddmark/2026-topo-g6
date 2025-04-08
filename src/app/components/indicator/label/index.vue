@@ -1,5 +1,5 @@
 <template>
-  <fragment>
+  <div>
     <hite-link :border="true" @click="handleClickLabel">{{ label }}</hite-link>
     <hite-dialog
       class="indicator-label-dialog common-dialog"
@@ -15,7 +15,7 @@
         <hite-button @click="showIndicatorDialog = false">确定</hite-button>
       </div>
     </hite-dialog>
-  </fragment>
+  </div>
 </template>
 <script>
 import Detail from "./detail.vue";

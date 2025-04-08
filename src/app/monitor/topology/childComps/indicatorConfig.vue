@@ -7,7 +7,7 @@
         @change="changeCurrentType"
       ></hite-select>
     </hite-col>
-    <fragment v-if="config != null && config.type === 'range'">
+    <template v-if="config != null && config.type === 'range'">
       <hite-col :span="19" class="slider">
         <span class="label">阈值范围</span>
         <el-slider
@@ -28,8 +28,8 @@
           </svg>
         </div>
       </hite-col>
-    </fragment>
-    <fragment v-else-if="config != null && config.type === 'options'">
+    </template>
+    <template v-else-if="config != null && config.type === 'options'">
       <hite-col :span="24" class="options">
         <span class="label">指标选项</span>
         <hite-select v-model="currentValue.option" @change="changeCurrentColor">
@@ -47,7 +47,7 @@
           </el-option>
         </hite-select>
       </hite-col>
-    </fragment>
+    </template>
   </hite-row>
 </template>
 

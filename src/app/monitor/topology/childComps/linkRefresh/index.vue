@@ -208,6 +208,7 @@ export default {
       const links = this.topo.data.edges.filter(
         (edge) => edge.id == undefined
       );
+      // NMS2-6981 全网拓扑图大批量设备进行链路识别，左侧拓扑图卡得图元展示不出，拓扑图和右侧勾选有明显卡顿
       this.linkTable = JSON.parse(JSON.stringify(links));
       this.linkTableGet = true;
       this.$nextTick(() => {
