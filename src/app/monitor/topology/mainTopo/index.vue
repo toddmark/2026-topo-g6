@@ -2031,17 +2031,18 @@ export default {
 
   position: relative;
   width: 100%;
-  height: calc(100vh - 120px);
+  height: 100%;
   overflow: hidden;
 
   .topo-graph {
     position: relative;
     width: 100%;
-    height: calc(100vh - 160px);
+    height: 100%;
   }
 
   .mount-node {
     position: relative;
+    height: 100% !important;
 
     &:fullscreen {
       background-color: var(--basic-bg-color);
@@ -2051,6 +2052,13 @@ export default {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+
+    ::v-deep {
+      & > canvas {
+        width: 100% !important;
+        height: 100% !important;
+      }
+    }
   }
 
   .topo-alarm {
@@ -2187,6 +2195,7 @@ export default {
 
 .vue-ruler-content {
   width: 100%;
+  height: 100%;
 }
 
 .contextmenu_menu.menu.custom-topo-context {
