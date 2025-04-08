@@ -32,7 +32,8 @@ export default {
       boardName: this.dashboardName,
       dashboardMetaId: this.randomName(12),
       showWdList: true,
-      dashboardId: null
+      dashboardId: null,
+      panelSumIndialog: false,
     }
   },
   activated() {
@@ -40,14 +41,14 @@ export default {
       this.$set(w, 'zoom', false)
     }
     let dashboardContainer = null
-    if(this.params && this.params.resourceId != null) {
+    if (this.params && this.params.resourceId != null) {
       dashboardContainer = document.querySelector('#performance-detail' + this.params.resourceId)
     }
-    if(!dashboardContainer) {
-      dashboardContainer = document.querySelector('#dm'+ this.dashboardMetaId)
+    if (!dashboardContainer) {
+      dashboardContainer = document.querySelector('#dm' + this.dashboardMetaId)
     }
     const ele = dashboardContainer.querySelectorAll('.widget-item')
-    if(ele && ele.length > 0) {
+    if (ele && ele.length > 0) {
       ele.forEach(e => {
         e.parentNode.removeChild(e)
       })
@@ -62,8 +63,6 @@ export default {
     this.init()
   },
   mounted() {
-
-console.log('!')
   },
   watch: {
     dashboardName(v) {
@@ -92,6 +91,7 @@ console.log('!')
     handleItem(name) {
       dashboardService.queryDashboardByName(name).then(res => {
         if (res.status == 200) {
+          this.checkPanelItems();
           if (res.data) {
             this.currItem = res.data
             this.dashboardId = res.data.id
@@ -129,23 +129,39 @@ console.log('!')
     zoomWidget(item) {
       item.zoom = !item.zoom
       const ele = document.querySelectorAll('.widget-item' + item.i)
-      if(ele && ele.length > 0) {
+      if (ele && ele.length > 0) {
         ele.forEach(e => {
           e.parentNode.removeChild(e)
         })
       }
-      if(item.zoom) {
+      if (item.zoom) {
         let dashboardContainer = null
-        if(this.params && this.params.resourceId != null) {
+        if (this.params && this.params.resourceId != null) {
           dashboardContainer = document.querySelector('#performance-detail' + this.params.resourceId)
         }
-        if(!dashboardContainer) {
-          dashboardContainer = document.querySelector('#dm'+ this.dashboardMetaId)
+        if (!dashboardContainer) {
+          dashboardContainer = document.querySelector('#dm' + this.dashboardMetaId)
         }
         dashboardContainer.appendChild(ele[0])
       } else {
         const gridItem = document.querySelector('#grid-item' + item.i)
         gridItem.appendChild(ele[0])
+      }
+    },
+
+    checkPanelItems() {
+      if (this.$$dialogOpen) {
+        const containerDom = this.$el;
+        // nextTick not work
+        setTimeout(() => {
+          let items = containerDom.getElementsByClassName('vue-grid-item');
+          items = Array.from(items).filter(item => item.checkVisibility());
+          if (items.length <= 1) {
+            this.panelSumIndialog = false;
+          } else {
+            this.panelSumIndialog = true;
+          }
+        }, 200)
       }
     }
   }

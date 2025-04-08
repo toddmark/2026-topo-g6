@@ -29,7 +29,7 @@
                 <span
                   class="btn-action-btn"
                   @click="zoomWidget(item)"
-                  v-if="!$$dialogOpen"
+                  v-if="panelSumIndialog"
                 >
                   <i class="iconfont zoom" :title="item.zoom? '缩小': '放大'">{{ item.zoom? '&#xe6ac;': '&#xe6ab;' }}</i>
                 </span>
@@ -46,7 +46,7 @@
               </div>
             </div>
             <div class="widget-item-header-hide" v-else>
-              <div class="header-hide-btn" @click="zoomWidget(item)" v-if="!$$dialogOpen">
+              <div class="header-hide-btn" @click="zoomWidget(item)" v-if="true || !$$dialogOpen">
                 <i class="iconfont zoom" :title="item.zoom? '缩小': '放大'">{{ item.zoom? '&#xe6ac;': '&#xe6ab;' }}</i>
               </div>
               <div class="header-hide-btn" @click="refreshWidget(item)">
@@ -59,7 +59,7 @@
             </div>
             <div class="widget-item-body">
               <component :is="item.name + '-chart'" :key="item.i" :ref="item.i"
-                :settingData="item.config" :dashboardType="dashboardType" :params="params" 
+                :settingData="item.config" :dashboardType="dashboardType" :params="params"
                 @isBusy="val => isBusy(item, val)" :dashboardMetaId="dashboardMetaId"
                 v-if="item.config.hasSetting"/>
               <p class="no-setting" v-else>请配置面板</p>
