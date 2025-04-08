@@ -86,7 +86,7 @@
 
     <!-- ↑ 右键菜单组件 ↑ -->
 
-    <!-- <hite-beeper id="topology_alarm" type="websocket" topics="topology_alarm" @beep="listenWebsocket"></hite-beeper>
+    <hite-beeper id="topology_alarm" type="websocket" topics="topology_alarm" @beep="listenWebsocket"></hite-beeper>
     <hite-beeper type="websocket" topics="topology_indicator" @beep="listenWebsocket"></hite-beeper>
     <hite-beeper type="websocket" topics="topology_line_stp_status_change" @beep="listenLineDashStyle"></hite-beeper>
     <hite-beeper id="topology_line_working_state_change" type="websocket" topics="topology_line_working_state_change"
@@ -96,7 +96,7 @@
     <hite-beeper type="websocket" topics="topology_line_add" @beep="socketGraphChange"></hite-beeper>
     <hite-beeper type="websocket" topics="topology_line_delete" @beep="socketGraphChange"></hite-beeper>
     <hite-beeper type="websocket" topics="topology_resource_working_state_change" @beep="listenNodeState"></hite-beeper>
-    <hite-beeper type="websocket" topics="storm_topology_change" @beep="socketGraphChange"></hite-beeper> -->
+    <hite-beeper type="websocket" topics="storm_topology_change" @beep="socketGraphChange"></hite-beeper>
   </div>
 </template>
 
