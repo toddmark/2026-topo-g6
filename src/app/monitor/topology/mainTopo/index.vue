@@ -519,7 +519,7 @@ export default {
       }
     },
 
-    getTopologyData(id, fn) {
+    getTopologyData(id, fn, params = {}) {
       return new Promise((resolve, reject) => {
         this.loadTopo = true;
         this.graphTitle = "_拓扑图__" + new Date().toLocaleString();
@@ -728,7 +728,7 @@ export default {
               if (typeof fn === "function") {
                 fn();
               }
-              this.initG6();
+              this.initG6(params);
               this.loadTopo = false;
               resolve();
             });
@@ -888,7 +888,44 @@ export default {
     },
 
     refreshTopo() {
-      this.getTopologyData(this.currentTopoId);
+      const params = {};
+
+      if (this.config.zoom) {
+        params.zoom = this.config.zoom;
+      }
+
+      if (this.config.canvasX || this.config.canvasY) {
+        params.focus = [this.config.canvasX, this.config.canvasY];
+      }
+
+      this.getTopologyData(this.currentTopoId, void 0, params);
+    },
+
+    initialMoving(args = {}) {
+      const { focus, zoom, config } = args;
+
+      let ratio = null;
+      let distance = null;
+
+      if (zoom) {
+        ratio = zoom;
+      } else if (config.zoom) {
+        ratio = config.zoom;
+      }
+
+      if (focus) {
+        distance = focus;
+      } else if (config.canvasX || config.canvasY) {
+        distance = [config.canvasX, config.canvasY];
+      }
+
+      if (ratio) {
+        this.graph.zoom(ratio);
+      }
+
+      if (distance) {
+        this.graph.translate(distance[0], distance[1]);
+      }
     },
 
     addEdge(value) {

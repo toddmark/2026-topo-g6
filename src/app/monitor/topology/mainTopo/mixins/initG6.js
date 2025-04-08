@@ -25,7 +25,9 @@ export default {
 
   mounted() { },
   methods: {
-    initG6() {
+    initG6(args = {}) {
+      const { focus, zoom } = args;
+
       registryTopoNode({
         labelColor: this.config.labelColor,
         alarmLevel: this.config.alarmLevel,
@@ -441,10 +443,7 @@ export default {
       // 画布渲染
       graph.render();
 
-      if (this.config.zoom || this.config.canvasX || this.config.canvasY) {
-        graph.zoom(this.config.zoom);
-        graph.translate(this.config.canvasX, this.config.canvasY);
-      }
+      this.initialMoving({ zoom, focus, config: this.config });
 
       if (this.$refs["topoTool"]) {
         //? 异步获取graph对象
