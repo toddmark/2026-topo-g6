@@ -1170,6 +1170,31 @@ const getDefaultColor = () => {
   return window.localStorage.getItem('theme') === 'dark' ? "#ffffff" : "#000000";
 }
 
+/**
+ * 由于链路的颜色箭头不能同步在 topoEdge.js 里处理，所以用该方法补足同步处理过程
+ * @param {*} edgeModel 链路对象 getModle() 的返回值
+ * @param {*} options 按需定义字段
+ * @returns
+ */
+const updateArrowColor = (edgeModel, options) => {
+  if (!options) {
+    return edgeModel;
+  }
+  if (options.updateModel) {
+    edgeModel = { ...edgeModel, ...options.updateModel };
+  }
+  const result = formatEdgeColor(edgeModel, { AlarmLevel: options.AlarmLevel });
+  if (edgeModel.style.startArrow && edgeModel.style.opacity !== 0) {
+    edgeModel.style.startArrow.fill = result.stroke;
+    edgeModel.style.startArrow.stroke = result.stroke;
+  }
+  if (edgeModel.style.endArrow && edgeModel.style.opacity !== 0) {
+    edgeModel.style.endArrow.fill = result.stroke;
+    edgeModel.style.endArrow.stroke = result.stroke;
+  }
+  return edgeModel;
+}
+
 export {
   nodesToServer,
   nodesToG6,
@@ -1191,4 +1216,5 @@ export {
   renderHull,
   formatUptime,
   getDefaultColor,
+  updateArrowColor,
 }
