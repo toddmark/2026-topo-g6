@@ -33,7 +33,15 @@
               @click="setToDefault">设为缺省</hite-button> -->
             <hite-button key="button7" v-show="mode !== 'edit' && form.id != null && !form.isDefault && form.flag === '1'"
               @click="delMoTemplate" permission="monitor:moTemplate:del">删除</hite-button>
-            <resource-count v-permission="['monitor:moTemplate:edit']" :key="form.id" v-if="form.id != null" :template="form" :templates="templateOptions" style="padding-left: 8px;"></resource-count>
+            <resource-count
+              v-permission="['monitor:moTemplate:edit']"
+              :key="form.id"
+              v-if="form.id != null"
+              :template="form"
+              :templates="templateOptions"
+              :resourceClass="form.resourceClass"
+              style="padding-left: 8px"
+            ></resource-count>
           </div>
         </div>
         <section class="right-flexible-wrapper">

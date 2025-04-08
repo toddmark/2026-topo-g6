@@ -60,16 +60,21 @@
 
 <script>
 import resourceService from '@/api/cmdb/resourceService.js';
+import { getTableColumns } from "./utils/config";
 
 export default {
-  name: 'moTemplate',
+  name: 'ResourceCount',
   components: {
   },
   props: {
     template: {
     },
     templates: {
-    }
+    },
+    resourceClass: {
+      type: String,
+      default: "",
+    },
   },
   data() {
     return {
@@ -79,11 +84,7 @@ export default {
       x: "",
       show: false,
       pageModel: {
-        columns: [{ name: "label", label: "资源名称", width: 200 },
-        { name: "ip", label: "管理IP", width: 150, type: "IP", widthFixed: true },
-        { name: "monitorTemplate", label: "监控规则", type: "template", width: 150, search: false},
-        { name: "opera", label: "操作", type: "template", sortable: false, search: false, width: 80, widthFixed: true }
-        ],
+        columns: getTableColumns(this.resourceClass),
         operation: {
           actions: []
         },
