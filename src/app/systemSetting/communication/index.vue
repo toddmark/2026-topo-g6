@@ -14,15 +14,7 @@
           <hite-button v-if="mode == 'review' && $hasPermission('notice:channel:edit')" @click="editCom" key="editCom">编辑</hite-button>
           <hite-button v-if="mode == 'edit'" :disabled="!unsave" @click="saveCom" key="saveCom">保存</hite-button>
           <hite-button
-            v-if="ifWeChatBot"
-            permission="notice:channel:test"
-            :loading="testing"
-            @click="testWeChat"
-            key="wechatTest"
-            >测试</hite-button
-          >
-          <hite-button
-            v-else-if="!ifDesktop"
+            v-if="!ifDesktop"
             permission="notice:channel:test"
             @click="openTestCom"
             key="openTestCom"
@@ -143,7 +135,7 @@
         <hite-form :model="testForm" :rules="testRules" label-position="right" label-width="80px" ref="testForm" class="dialog-form">
           <input type="hidden" v-model="testForm.code"/>
           <hite-row>
-            <hite-form-item label="账号" prop="receiver">
+            <hite-form-item v-if="isShowAccountFormItem" label="账号" prop="receiver">
               <hite-input v-model="testForm.receiver" placeholder="请输入"></hite-input>
             </hite-form-item>
           </hite-row>
