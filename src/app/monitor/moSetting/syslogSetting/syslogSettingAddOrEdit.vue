@@ -304,15 +304,27 @@ export default {
   mounted() {
     this.routeName = this.$route.name;
     const id = this.$route.params.id;
+
+    let noticeOptionsPromise = this.queryNoticeMethodOptions();
+
     if (id) {
       this.getDetail(id).then(() => {
         this.$nextTick(() => {
           this.ifEditMode && this.$watchPropsChange(['form', 'ips'] )
         })
       })
+    } else {
+      // 新增时
+      noticeOptionsPromise.finally(() => {
+        this.$nextTick(() => {
+          // watch props change after response of request
+          this.$watchPropsChange([
+            "form",
+            "ips",
+          ]);
+        });
+      });
     }
-
-    this.queryNoticeMethodOptions()
   },
 
   methods: {
