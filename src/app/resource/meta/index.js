@@ -141,9 +141,9 @@ export default {
       componentTypeTableConfig: {
         selectMode: "single",
         columns:[
-          { name: "name", label: "标识", width:120, type:"router", router: {name: "componentTypeDetail", params: "name"}}, 
-          { name: "label", label: "名称", width:120}, 
-          { name: "description", label: "描述", width:150, sortable:false}, 
+          { name: "name", label: "标识", width:120, type:"router", router: {name: "componentTypeDetail", params: "name"}},
+          { name: "label", label: "名称", width:120},
+          { name: "description", label: "描述", width:150, sortable:false},
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
           { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true},
         ],
@@ -213,7 +213,7 @@ export default {
     resourceInfo(res, obj) {
       res.forEach(item => {
         obj[item.name] = item;
-        if (item.children) 
+        if (item.children)
           this.resourceInfo(item.children, obj);
       })
     },
@@ -233,7 +233,7 @@ export default {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
           type: 'warning'
-        }).then(() => { 
+        }).then(() => {
           this.getNodeInfo(data.name)
         }).catch(() => {
           this.$message({
@@ -242,7 +242,7 @@ export default {
           })
           this.$nextTick(() => {
             this.$refs.tree.setCurrentKey(this.meta.name);
-          })     
+          })
         })
       } else if(data.name !== this.meta.name) {
         this.getNodeInfo(data.name)
@@ -317,7 +317,7 @@ export default {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
           type: 'warning'
-        }).then(() => { 
+        }).then(() => {
           this.tempForm = {
             name: "",
             label: "",
@@ -337,7 +337,7 @@ export default {
           })
           // this.$nextTick(() => {
           //   this.$refs.tree.setCurrentKey(this.meta.name);
-          // })     
+          // })
         })
       } else {
         this.tempForm = {
@@ -374,13 +374,13 @@ export default {
           } else {
             // this.$message.error(res.message);
             this.$errorTip(res.message)
-          } 
+          }
         })
       }).catch(() => {
         this.$message({
           type: 'info',
           message: '已取消操作'
-        })        
+        })
       })
     },
     editProp(row) {
@@ -393,7 +393,7 @@ export default {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
-      }).then(() => { 
+      }).then(() => {
         this.propertiesValues[this.meta.name].splice(this.propertiesValues[this.meta.name].findIndex(item => item.name == name), 1)
         this.$delete(this.meta.properties, name)
       })
@@ -433,7 +433,7 @@ export default {
           })
         } else {
           return false;
-        } 
+        }
       })
     },
     dialogDel() {
@@ -509,7 +509,11 @@ export default {
     renderContent(h, { node, data, store }) {
       return (
         <span class="custom-tree-node">
-          <span>{node.label}</span>
+          <hite-tooltip content={node.label}>
+            <div class="label-icon">
+              <span>{node.label}</span>
+            </div>
+          </hite-tooltip>
           <span class="node-btns">
             {(!this.toAdd) && <svg-icon icon-class="add" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.newMoTypeNode(e, data, node)} />}
             {((!this.toAdd) && data.flag != '0') && <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.delMoTypeNode(e, data, node)} />}
@@ -535,7 +539,7 @@ export default {
         if (valid) {
           if (this.meta.label == '')
             this.meta.label = this.meta.name
-          
+
           if(this.toAdd) {
             metaService.create("resource", this.meta.parent, this.meta).then(res => {
               if (res.status === 200) {
@@ -570,7 +574,7 @@ export default {
         } else {
           return false;
         }
-      })       
+      })
     },
     openComponentTypeDialog() {
       this.dialogComponentTypeVisible = true
@@ -632,7 +636,7 @@ export default {
     changeUnsave2True() {
       this.unsave = true;
     },
-    checkHasResources(val) { 
+    checkHasResources(val) {
       // 资源类型下存在资源，则不能禁用
       if(val) {
         resourceService.page({
