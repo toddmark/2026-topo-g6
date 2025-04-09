@@ -130,6 +130,7 @@ export default {
       },
       linkTable: [],
       linkTableGet: false,
+      needRefresh: false,
     };
   },
 
@@ -145,7 +146,10 @@ export default {
 
     closeDialog() {
       this.visible = false;
-      // this.$emit("refreshTopo");
+      if(this.needRefresh) {
+        this.$emit("refreshTopo");
+        this.needRefresh = false;
+      }
       this.linkTableGet = false;
     },
 
@@ -217,7 +221,7 @@ export default {
     },
 
     refreshTopo() {
-      this.$emit("refreshTopo");
+      this.needRefresh = true;
     }
   },
 };

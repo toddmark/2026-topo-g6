@@ -6,7 +6,7 @@
         <quick-mode v-if="mode === 'quick' && currentTopoId" ref="quickMode" @changeMode="changeMode"
           :plan="discovery.plan" :snmpValue="credential.parameters.communityRead" @updateForm="updateForm"
           :mode="mode" />
-        <advance-mode v-if="mode === 'advance'" ref="advanceMode" @changeMode="changeMode" :plan="discovery.plan"
+        <advance-mode v-if="mode === 'advance'" ref="advanceMode" @changeMode="changeMode" :plan="advanceModePlan"
           :disableMap="disableMap" />
       </main>
     </div>
@@ -28,6 +28,7 @@ import advanceMode from "./advanceMode.vue";
 
 import ResultDialog from "@/app/components/discover/resultDialog/index.vue";
 import credential from "@/app/resource/db/credential";
+import utils from "@/utils/utils";
 
 export default {
   components: {
@@ -100,7 +101,13 @@ export default {
       snmpChanged: false,
     };
   },
-  computed: {},
+  computed: {
+    advanceModePlan() {
+      const newObj = utils.jsonCopy(this.discovery.plan);
+      newObj.credentialList = [];
+      return newObj;
+    }
+  },
   created() { },
   methods: {
     async clickStart() {

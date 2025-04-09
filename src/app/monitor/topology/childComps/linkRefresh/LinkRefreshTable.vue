@@ -1,16 +1,7 @@
 <template>
   <div class="container">
-    <hite-button
-      :class="mode ==='topo' ? 'batch-link-btn': 'btn-group'"
-      @click="batchCreateLink"
-      >批量生成链路</hite-button
-    >
-    <hite-static-table
-      ref="linkTable"
-      class="link-table"
-      :config="linkTableConfig"
-      :value="stateList"
-    >
+    <hite-button :class="mode === 'topo' ? 'batch-link-btn' : 'btn-group'" @click="batchCreateLink">批量生成链路</hite-button>
+    <hite-static-table ref="linkTable" class="link-table" :config="linkTableConfig" :value="stateList">
     </hite-static-table>
   </div>
 </template>
@@ -79,7 +70,7 @@ export default {
             }
           });
         })
-        .catch((err) => {});
+        .catch((err) => { });
     },
 
     fastLink(params = {}) {
@@ -149,7 +140,7 @@ export default {
             }
           });
         })
-        .catch((err) => {});
+        .catch((err) => { });
     },
 
     refreshTopo() {
@@ -168,6 +159,5 @@ export default {
   top: -30px;
 }
 
-.btn-group {
-}
+.btn-group {}
 </style>
