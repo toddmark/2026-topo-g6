@@ -10,6 +10,7 @@ const tagsView = {
     groupMap: {},
     visitedViewsGroup: [],
     refreshPath: null,
+    tagViewLoading: false,
   },
   mutations: {
     ADD_VISITED_VIEW: (state, view) => {
@@ -23,7 +24,11 @@ const tagsView = {
       groupViews.forEach(item => {
         const ifNeedGroup = view.path.includes(item);
         if (ifNeedGroup) {
-          console.log('begin!!!',);
+          state.tagViewLoading = true;
+          // 防止其他异常导致标签页不能用
+          setTimeout(() => {
+            state.tagViewLoading = false;
+          }, 5000)
           if (!state.groupMap[item]) {
             state.groupMap[item] = [{
               title: newTag.title,
@@ -145,7 +150,7 @@ const tagsView = {
             if (currentView) {
               const subTitle = getSubTitle({ view });
               Object.assign(currentView, view, { subTitle });
-              console.log('!! loaded',);
+              state.tagViewLoading = false;
               state.visitedViewsGroup = Object.entries(state.groupMap);
             }
           }

@@ -1,128 +1,60 @@
 <template>
-  <div
-    id="tags-view-container"
-    class="tags-view-container"
-    ref="tagsViewContainer"
-  >
-    <div
-      class="switch-btn pre-btn"
-      :class="{ inactive: rightDisabled }"
-      v-show="showSwitch"
-      @click="moveRight"
-    >
+  <div id="tags-view-container" class="tags-view-container" ref="tagsViewContainer">
+    <div v-if="tagViewLoading" class="loading"></div>
+    <div class="switch-btn pre-btn" :class="{ inactive: rightDisabled }" v-show="showSwitch" @click="moveRight">
       <i class="switch-icon el-icon-arrow-left"></i>
     </div>
-    <vuedraggable
-      ref="tagWrapper"
-      class="drag-wrapper"
-      :style="{
-        padding: showSwitch ? '2px 28px 2px 24px' : '2px 4px 2px 0px',
-        right: showSwitch ? 'unset' : '0',
-      }"
-      chosen-class="chosen"
-      force-fallback="true"
-      group="people"
-      animation="1000"
-      :options="{ delay: 50 }"
-      draggable=".tab-item-container"
-    >
+    <vuedraggable ref="tagWrapper" class="drag-wrapper" :style="{
+      padding: showSwitch ? '2px 28px 2px 24px' : '2px 4px 2px 0px',
+      right: showSwitch ? 'unset' : '0',
+    }" chosen-class="chosen" force-fallback="true" group="people" animation="1000" :options="{ delay: 50 }"
+      draggable=".tab-item-container">
       <!-- tab-item-container 不要设置其他样式，有其他样式在.tab-item中设置 -->
-      <div
-        class="tab-item-container"
-        :class="['tab-item-index' + index]"
-        v-for="(tag, index) in visitedViews"
-        :key="tag.fullPath"
-        :data-path="tag.fullPath"
-      >
-        <div
-          class="tab-item"
-          :class="[tag.path === $route.path ? 'active' : '']"
-          @contextmenu.prevent="openMenu(tag, $event)"
-        >
-          <hite-tooltip
-            effect="dark"
-            :content="getTabText(tag)"
-            placement="top"
-          >
+      <div class="tab-item-container" :class="['tab-item-index' + index]" v-for="(tag, index) in visitedViews"
+        :key="tag.fullPath" :data-path="tag.fullPath">
+        <div class="tab-item" :class="[tag.path === $route.path ? 'active' : '']"
+          @contextmenu.prevent="openMenu(tag, $event)">
+          <hite-tooltip effect="dark" :content="getTabText(tag)" placement="top">
             <span class="tab-title" @click="changeTopNav(tag)">
               <span class="tab-item-title">{{ getTabText(tag) }}</span>
             </span>
           </hite-tooltip>
           <div class="tab-item-btns">
-            <span
-              class="tab-item-btn"
-              v-if="isActive(tag.path) && enableFullscreen(tag)"
-              @click="fullScreen(tag)"
-            >
+            <span class="tab-item-btn" v-if="isActive(tag.path) && enableFullscreen(tag)" @click="fullScreen(tag)">
               <i class="icon-item iconfont" title="全屏">&#xe61c;</i>
             </span>
-            <span
-              class="tab-item-btn"
-              v-if="isActive(tag.path)"
-              @click="refresh(tag)"
-            >
+            <span class="tab-item-btn" v-if="isActive(tag.path)" @click="refresh(tag)">
               <i class="icon-item iconfont" title="刷新">&#xe61d;</i>
             </span>
-            <span
-              class="tab-item-btn"
-              @click="handleClose(tag, index)"
-              v-if="visitedViews.length > 1 || tag.name !== homeMenuName"
-            >
+            <span class="tab-item-btn" @click="handleClose(tag, index)"
+              v-if="visitedViews.length > 1 || tag.name !== homeMenuName">
               <i class="icon-item iconfont" title="关闭">&#xe62f;</i>
             </span>
           </div>
         </div>
       </div>
 
-      <div
-        class="tag-group tab-item-container"
-        :data-path="path"
-        v-for="[path, item] in visitedViewsGroup"
-      >
-        <el-dropdown
-          v-if="item && item.length > 1"
-          @command="handleCommand"
-          :show-timeout="0"
-        >
+      <div class="tag-group tab-item-container" :data-path="path" v-for="[path, item] in visitedViewsGroup">
+        <el-dropdown v-if="item && item.length > 1" @command="handleCommand" :show-timeout="0">
           <el-button>
-            <span
-              :class="$route.path.includes(path) && 'active'"
-              class="tag-group-title"
-            >
+            <span :class="$route.path.includes(path) && 'active'" class="tag-group-title">
               <i class="el-icon-folder"></i>
               {{ item[0].title }}{{ `(${item.length})` }}
-              <i
-                class="title-arrow iconfont"
-                title="关闭"
-                @click="handleCloseGroup(path)"
-                >&#xe62f;</i
-              >
+              <i class="title-arrow iconfont" title="关闭" @click="handleCloseGroup(path)">&#xe62f;</i>
             </span>
           </el-button>
           <el-dropdown-menu class="tag-group-dropmenu" slot="dropdown">
-            <el-dropdown-item
-              :key="view.path"
-              v-for="(view, index) in item"
-              :class="isActive(view.path) && 'active'"
-              :command="view"
-            >
+            <el-dropdown-item :key="view.path" v-for="(view, index) in item" :class="isActive(view.path) && 'active'"
+              :command="view">
               <span>{{ view.title }}{{ view.subTitle ? `-${view.subTitle}` : '' }}</span>
-              <span
-                class="tab-group-item-btn"
-                v-if="isActive(view.path)"
-                @click.stop="
-                  refresh(view, { groupType: path, path: view.path, index })
-                "
-              >
+              <span class="tab-group-item-btn" v-if="isActive(view.path)" @click.stop="
+                refresh(view, { groupType: path, path: view.path, index })
+                ">
                 <i class="icon-item iconfont" title="刷新">&#xe61d;</i>
               </span>
-              <span
-                v-if="!isActive(view.path)"
-                class="tab-group-item-btn"
-                @click.stop="
-                  refresh(view, { groupType: path, path: view.path, index })
-                "
-              >
+              <span v-if="!isActive(view.path)" class="tab-group-item-btn" @click.stop="
+                refresh(view, { groupType: path, path: view.path, index })
+                ">
                 <i class="icon-item iconfont" title="关闭">&#xe62f;</i>
               </span>
             </el-dropdown-item>
@@ -130,20 +62,11 @@
         </el-dropdown>
       </div>
     </vuedraggable>
-    <div
-      class="switch-btn next-btn"
-      :class="{ inactive: leftDisabled }"
-      v-show="showSwitch"
-      @click="moveLeft"
-    >
+    <div class="switch-btn next-btn" :class="{ inactive: leftDisabled }" v-show="showSwitch" @click="moveLeft">
       <i class="switch-icon el-icon-arrow-right"></i>
     </div>
     <!-- 自定义鼠标右键菜单 -->
-    <div
-      v-if="visitedViewsGroup.length + visitedViews.length > 1"
-      :id="'cm' + customMenuId"
-      class="custom-menu"
-    >
+    <div v-if="visitedViewsGroup.length + visitedViews.length > 1" :id="'cm' + customMenuId" class="custom-menu">
       <ul>
         <li @click="closeOthers()">关闭其它</li>
       </ul>
@@ -204,6 +127,10 @@ export default {
         };
       };
     },
+
+    tagViewLoading() {
+      return this.$store.state.tagsView.tagViewLoading;
+    }
   },
   watch: {
     $route(val) {
@@ -603,7 +530,7 @@ export default {
       this.$closePage(tag, () => {
         const length =
           this.$store.state.tagsView.visitedViews &&
-          this.$store.state.tagsView.visitedViews.length
+            this.$store.state.tagsView.visitedViews.length
             ? this.$store.state.tagsView.visitedViews.length
             : 0;
         if (length > 0) {
@@ -659,7 +586,7 @@ export default {
     handleCloseGroup(key) {
       const length =
         this.$store.state.tagsView.visitedViews &&
-        this.$store.state.tagsView.visitedViews.length
+          this.$store.state.tagsView.visitedViews.length
           ? this.$store.state.tagsView.visitedViews.length
           : 0;
       if (length > 0) {
@@ -745,6 +672,18 @@ export default {
   display: flex;
   height: 40px;
   overflow: hidden;
+
+  .loading {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 99;
+    height: 100%;
+    width: 100%;
+    background: var(--basic-bg-color);
+    opacity: 0.5;
+  }
+
   .switch-btn {
     height: 40px;
     width: 24px;
@@ -753,6 +692,7 @@ export default {
     position: absolute;
     z-index: 10;
     cursor: pointer;
+
     .switch-icon {
       height: 40px;
       line-height: 40px;
@@ -760,21 +700,26 @@ export default {
       font-size: 14px;
       top: 0;
     }
+
     &.inactive {
       .switch-icon {
         color: var(--tags-view-switch-icon-inactive-color);
       }
+
       cursor: not-allowed;
     }
+
     &.pre-btn {
       border-right: 1px solid var(--tags-view-border-color);
       left: 0;
     }
+
     &.next-btn {
       border-left: 1px solid var(--tags-view-border-color);
       right: 0;
     }
   }
+
   .drag-wrapper {
     flex: 1;
     display: flex;
@@ -784,11 +729,13 @@ export default {
     left: 0;
     top: 0;
     right: 0;
+
     .tab-item-container {
       flex: 1;
       max-width: 250px;
       min-width: 150px;
     }
+
     .tab-item {
       white-space: nowrap;
       opacity: 1;
@@ -800,6 +747,7 @@ export default {
       align-items: center;
       justify-content: space-between;
       border-radius: 4px;
+
       .tab-title {
         flex: 1;
         padding-left: 16px;
@@ -808,10 +756,12 @@ export default {
         cursor: pointer;
         height: 100%;
         color: var(--basic-font-color);
+
         &:hover {
           color: var(--tags-view-item-active-color);
         }
       }
+
       .tab-item-title {
         position: absolute;
         overflow: hidden;
@@ -826,16 +776,19 @@ export default {
         line-height: 34px;
         user-select: none;
       }
+
       .tab-item-subTitle {
         max-width: 56px;
         overflow: hidden;
         text-overflow: ellipsis;
       }
+
       .tab-item-btns {
         // display: inline-block;
         font-size: 0;
         height: 100%;
       }
+
       .tab-item-btn {
         display: inline-block;
         cursor: pointer;
@@ -843,6 +796,7 @@ export default {
         padding-right: 1px;
         height: 100%;
         line-height: 34px;
+
         .icon-item {
           font-size: 12px;
           font-weight: 400;
@@ -853,39 +807,49 @@ export default {
           height: 16px;
           padding: 2px;
           border-radius: 50%;
+
           &:hover {
             background: var(--tags-view-tab-item-btn-icon-item-active-bg);
           }
         }
       }
+
       &.active {
         background: var(--tags-view-item-active-bg);
         border-color: var(--tags-view-border-color);
+
         .tab-title {
           color: var(--tags-view-item-active-color);
         }
+
         .tab-item-title {
           font-weight: 600;
           color: var(--tags-view-item-active-color);
         }
+
         .tab-item-btn .icon-item {
           color: var(--tags-view-item-active-color);
         }
       }
+
       &:hover {
         background: var(--tags-view-item-active-bg);
         border-color: var(--tags-view-border-color);
+
         .tab-title {
           color: var(--tags-view-item-active-color);
         }
+
         .tab-item-title {
           font-weight: 600;
           color: var(--tags-view-item-active-color);
         }
+
         .tab-item-btn .icon-item {
           color: var(--tags-view-item-active-color);
         }
       }
+
       // &:nth-child(n+2) {
       //   margin-left: 4px;
       // }
@@ -893,21 +857,26 @@ export default {
         margin-left: 4px;
       }
     }
+
     .tag-group {
       margin-left: 4px;
+
       &.tab-item-container {
         flex: none;
         max-width: unset;
         min-width: unset;
       }
+
       .active {
         color: var(--tags-view-item-active-color);
       }
+
       ::v-deep {
         .el-button {
           height: 34px;
         }
       }
+
       .title-arrow {
         float: right;
         position: relative;
@@ -915,6 +884,7 @@ export default {
         font-size: 16px;
         margin-right: 4px;
       }
+
       .el-icon-arrow-down {
         position: relative;
         top: 4px;
@@ -926,12 +896,15 @@ export default {
         line-height: 20px;
         display: block;
         text-align: left;
+
         .iconfont {
           font-size: 12px;
         }
       }
+
       .group-count {
         float: right;
+
         .el-badge__content.is-fixed {
           z-index: 9;
         }
@@ -943,13 +916,16 @@ export default {
 .tag-group-dropmenu {
   overflow: auto;
   max-height: 300px;
+
   li.el-dropdown-menu__item {
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     &.active {
       color: var(--tags-view-item-active-color);
     }
+
     .tab-group-item-btn {
       margin-left: 5px;
     }
@@ -967,16 +943,19 @@ export default {
   box-shadow: var(--tags-view-custom-menu-box-shadow);
   border-radius: 4px 4px 4px 4px;
   background-color: var(--tags-view-custom-menu-bg);
+
   &:hover ul {
     background: var(--tags-view-custom-menu-ul-bg);
   }
 }
+
 .custom-menu ul {
   padding-left: 0;
   margin: 0;
   padding-top: 4px;
   padding-bottom: 4px;
 }
+
 .custom-menu li {
   height: 40px;
   line-height: 40px;
