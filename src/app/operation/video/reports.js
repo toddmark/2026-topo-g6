@@ -130,21 +130,12 @@ export default {
       this.$refs.table && this.$refs.table.reloadData();
     },
     viewRule(row) {
-      videoRuleService.getRule(row.ruleId).then((res) => {
-        if (res.status === 200) {
-          if(res.data) {
-            this.$toPage({
-              name: "videoRuleDetail",
-              params: {
-                id: row.ruleId,
-              },
-            });
-          } else {
-            this.$message.warning("该视频诊断规则已删除");
-          }
-        } else {
-          this.$errorTip(res.message)
-        }
+      this.$toPage({
+        name: "videoRuleDetailReport",
+        params: {
+          id: row.ruleId,
+          reportId: row.id,
+        },
       });
     }
   },

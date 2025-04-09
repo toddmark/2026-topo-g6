@@ -24,7 +24,12 @@ export default {
   computed: {},
   methods: {
     async getData(args = {}) {
-      const { data, message } = await queryRuleData(args);
+      const { success, data, message } = await queryRuleData(args);
+
+      if (!success) {
+        this.$errorTip(message);
+        return;
+      }
 
       if (data) {
         this.rule = data;
@@ -42,7 +47,7 @@ export default {
           this.rule.healthReportStyle.forEach((item) => (item.enable = false));
         }
       } else {
-        this.$errorTip(message)
+        this.$errorTip("规则已删除")
       }
     },
     goBack() {

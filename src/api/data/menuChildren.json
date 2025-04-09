@@ -643,6 +643,12 @@
       "title": "视频诊断规则详情"
     },
     {
+      "name": "videoRuleDetailReport",
+      "path": "detailReport/:id/:reportId",
+      "url": "operation/video/detail.vue",
+      "title": "视频诊断规则详情"
+    },
+    {
       "name": "videoRuleAdd",
       "path": "add",
       "url": "operation/video/detail.vue",

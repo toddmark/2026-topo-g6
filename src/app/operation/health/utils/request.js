@@ -10,7 +10,7 @@ export const getRule = async (args = {}) => {
     const res = await healthRuleService.getRule(id);
 
     if (res.status == 200) {
-      result.data = getObject(res.data);
+      result.data = res.data;
       result.success = true;
     }
 
@@ -42,6 +42,8 @@ export const queryRecordList = async (args = {}) => {
     const res = await healthReportService.queryReports(config);
 
     if (res.status == 200) {
+      result.success = true;
+
       const resData = getObject(res.data);
       const rows = getArray(resData.rows);
       const target = getObject(rows[0]);
@@ -51,7 +53,6 @@ export const queryRecordList = async (args = {}) => {
 
         if (ruleInfo) {
           result.data = ruleInfo;
-          result.success = true;
         }
       }
     }
@@ -71,33 +72,23 @@ export const queryRuleData = async (args = {}) => {
     success: false,
     res: null,
     data: null,
-    total: 0,
-    message: "",
+    message: "查询数据失败",
   };
   const { reportId, id, vm } = args;
 
   if (vm.__isNotEmpty(reportId)) {
     const recordResult = await queryRecordList({ reportId, vm });
 
-    if (recordResult.data) {
-      result.data = recordResult.data;
-      result.success = true;
-      result.res = recordResult.res;
-      return result;
+    if (recordResult.success) {
+      if (recordResult.data) {
+        return recordResult;
+      }
     }
   }
 
   if (vm.__isNotEmpty(id)) {
     const ruleResult = await getRule({ id });
-
-    if (ruleResult.data) {
-      result.data = ruleResult.data;
-      result.success = true;
-      result.res = ruleResult.res;
-      return result;
-    } else {
-      result.message = ruleResult.message;
-    }
+    return ruleResult;
   }
 
   return result;

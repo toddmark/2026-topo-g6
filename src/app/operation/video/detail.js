@@ -4,6 +4,7 @@ import imgSetting from "@/app/components/imgSetting";
 import { getDefaultForm, getRules, getVideoReportStyle } from "./utils/constant";
 import videoRuleService from "@/api/operation/videoRuleService";
 import videoSettingService from '@/api/operation/videoSettingService.js';
+import { queryRuleData, getRule } from "./utils/request";
 
 export default {
   name: "Detail",
@@ -14,6 +15,7 @@ export default {
 
     return {
       form: defaultForm,
+      reportId: this.$route.params.reportId,
       rules: getRules({ vueIns: this }),
       defaultSettingsConfig: [],
       settingsForm: {
@@ -115,49 +117,67 @@ export default {
     this.getDefaultSettingConfig()
   },
   methods: {
-    queryDetail(id) {
-      return videoRuleService.getRule(id).then((res) => {
-        if (res.status === 200) {
-          this.form = res.data
-          this.settingsForm = {
-            frameRate: null,
-            inspectFrameNum: null,
-            frameStepLength: null,
-            frameWidth: null,
-            frameHeight: null,
-            signalThreshold: null,
-            blockThreshold: null,
-            blockInspectThreshold: null,
-            brightnessThresholdLow: null,
-            brightnessThresholdHigh: null,
-            snowNoiseThreshold: null,
-            snowNoiseKsize: null,
-            sharpnessThreshold: null,
-            sharpnessModel: null,
-            jitterDetectX: null,
-            jitterDetectY: null,
-            cameraMoveThreshold: null,
-            viewFreezeThreshold: null,
-            viewFreezeDetect: null,
-            lineNoiseThreshold: null,
-            lineNoiseDetect: null,
-            colorThreshold: null
+    async queryDetail(id) {
+      let result = null;
+
+      if (this.ifEditMode) {
+        result = await getRule(id);
+      } else if (this.ifDetailMode) {
+        result = await queryRuleData({ id, reportId: this.reportId, vm: this });
+      }
+
+      if (!result.success) {
+        this.$errorTip(result.message);
+        return;
+      }
+
+      if (result.data) {
+        this.form = result.data;
+        this.settingsForm = {
+          frameRate: null,
+          inspectFrameNum: null,
+          frameStepLength: null,
+          frameWidth: null,
+          frameHeight: null,
+          signalThreshold: null,
+          blockThreshold: null,
+          blockInspectThreshold: null,
+          brightnessThresholdLow: null,
+          brightnessThresholdHigh: null,
+          snowNoiseThreshold: null,
+          snowNoiseKsize: null,
+          sharpnessThreshold: null,
+          sharpnessModel: null,
+          jitterDetectX: null,
+          jitterDetectY: null,
+          cameraMoveThreshold: null,
+          viewFreezeThreshold: null,
+          viewFreezeDetect: null,
+          lineNoiseThreshold: null,
+          lineNoiseDetect: null,
+          colorThreshold: null,
+        };
+
+        if (this.form.inspectThreshold) {
+          for (let key of Object.keys(this.form.inspectThreshold)) {
+            this.settingsForm[key] =
+              this.form.inspectThreshold[key] != null
+                ? Number(this.form.inspectThreshold[key])
+                : null;
           }
-          if(this.form.inspectThreshold) {
-            for(let key of Object.keys(this.form.inspectThreshold)) {
-              this.settingsForm[key] = this.form.inspectThreshold[key] != null? Number(this.form.inspectThreshold[key]): null
-            }
-          }
-          if (this.form.styleConfig && this.form.styleConfig.length) {
-            this.form.styleConfig.sort((a, b) => a.sort - b.sort);
-          } else {
-            this.form.styleConfig = JSON.parse(JSON.stringify(getVideoReportStyle()));
-            this.form.styleConfig.forEach((item) => (item.enable = false));
-          }
-        } else {
-          this.$errorTip(res.message)
         }
-      });
+
+        if (this.form.styleConfig && this.form.styleConfig.length) {
+          this.form.styleConfig.sort((a, b) => a.sort - b.sort);
+        } else {
+          this.form.styleConfig = JSON.parse(
+            JSON.stringify(getVideoReportStyle())
+          );
+          this.form.styleConfig.forEach((item) => (item.enable = false));
+        }
+      } else {
+        this.$errorTip("规则已删除");
+      }
     },
     async goback() {
       if (this.unsave) {

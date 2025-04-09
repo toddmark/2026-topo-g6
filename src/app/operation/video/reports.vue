@@ -36,13 +36,12 @@
                 <span>{{ scope.row.label }}</span>
               </span>
             </template>
-            <template v-if="scope.column.name === 'ruleName'">
-              <span
-                class="router-link"
-              >
-                <span @click="viewRule(scope.row)">{{ scope.row.ruleName }}</span>
-              </span>
-            </template>
+            <hite-cell-tooltip
+              v-if="scope.column.name === 'ruleName'"
+              :value="scope.row.ruleName"
+              is-link
+              @click="() => viewRule(scope.row)"
+            />
           </template>
         </hite-main-table>
       </div>
