@@ -128,9 +128,6 @@ module.exports = {
         include: [
           resolve('src'),
           resolve('static'),
-          // resolve('nodejs'),
-          resolve('/node_modules/_element-ui@2.13.2@element-ui'),
-          resolve('/node_modules/element-ui'),
         ]
       }
     ]
