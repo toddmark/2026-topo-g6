@@ -1190,6 +1190,9 @@ export default {
         }
 
         this.graph.updateItem(item, newModel);
+
+        //改变图元大小，组合框没有跟着变bug修改
+        this.sortLayerOrder();
       }
     },
 

@@ -158,6 +158,8 @@ export default {
       mqttService.setConfig(this.form).then((res) => {
         if (res.status === 200) {
           this.$success(res.message);
+        } else {
+          this.$errorTip(res.message);
         }
       });
     },

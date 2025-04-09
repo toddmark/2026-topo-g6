@@ -381,6 +381,14 @@ export default {
       return true
     }
   },
+  watch: {
+    "$store.state.app.alarmConfirmed": {
+      handler(val, oldVal) {
+        if (!val) return;
+        this.repaintChart();
+      },
+    },
+  },
   methods: {
     initAlarmLevelCount() {
       this.alarmLevelCount = {}
