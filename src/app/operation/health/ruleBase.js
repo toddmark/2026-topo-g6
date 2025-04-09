@@ -107,16 +107,6 @@ export default {
     isReadonly(name) {
       return this.readonlyList && this.readonlyList.includes(name);
     },
-    checkChangedAndGo(callback) {
-      if (!callback) {
-        callback = () => {
-          this.$toPage({
-            name: 'healthRules'
-          }, true)
-        };
-      }
-      callback();
-    },
     checkResource(rule, value, callback){
       if (!this.hasResource()) {
         callback(new Error('资源名称与管理IP不能同时为空'));

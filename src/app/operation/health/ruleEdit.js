@@ -48,7 +48,12 @@ export default {
           cancelButtonText: '取消',
           type: 'warning'
         }).then(() => {
-          this.$refs.base.checkChangedAndGo();
+          this.$backPage({
+            to: {
+              name: "healthRules",
+            },
+            close: true,
+          });
         }).catch(() => {
           this.$message({
             type: 'info',
@@ -56,7 +61,12 @@ export default {
           })
         })
       } else {
-        this.$refs.base.checkChangedAndGo();
+        this.$backPage({
+          to: {
+            name: "healthRules",
+          },
+          close: true,
+        });
       }
     },
     saveRule() {

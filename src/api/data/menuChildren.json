@@ -612,7 +612,13 @@
   "healthRules": [
     {
       "name": "healthRuleView",
-      "path": "healthRuleView/:id",
+      "path": "healthRuleView/:id/",
+      "url": "operation/health/ruleView.vue",
+      "title": "健康规则详情"
+    },
+    {
+      "name": "healthRuleViewReport",
+      "path": "healthRuleViewReport/:id/:reportId",
       "url": "operation/health/ruleView.vue",
       "title": "健康规则详情"
     },

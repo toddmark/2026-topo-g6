@@ -16,9 +16,12 @@
             <span v-if="scope.column.name==='label' && scope.row.status!=='1'">
               <span>{{ scope.row.label }}</span>
             </span>
-            <span class="router-link" v-if="scope.column.name==='healthRuleLabel'">
-              <span @click="viewRule(scope.row)">{{ scope.row.healthRuleLabel }}</span>
-            </span>
+            <hite-cell-tooltip
+              v-if="scope.column.name === 'healthRuleLabel'"
+              :value="scope.row.healthRuleLabel"
+              is-link
+              @click="() => viewRule(scope.row)"
+            />
           </template>
         </hite-main-table>
       </div>

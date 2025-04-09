@@ -1,5 +1,5 @@
 import HealthRuleBase from './ruleBase.vue'
-import healthRuleService from '@/api/operation/healthRuleService.js';
+import { queryRuleData } from "./utils/request";
 
 export default {
   name: 'healthRuleView',
@@ -18,27 +18,40 @@ export default {
     }
   },
   mounted() {
-    this.getData(this.$route.params.id)
+    const { id, reportId } = this.$route.params;
+    this.getData({ id, reportId, vm: this });
   },
   computed: {},
   methods: {
-    getData(id) {
-      healthRuleService.getRule(id).then(res => {
-        if (res.status === 200) {
-          this.rule = res.data;
-          if (this.rule.healthReportStyle && this.rule.healthReportStyle.length) {
-            this.rule.healthReportStyle.sort((a, b) => a.sort - b.sort);
-          } else {
-            this.rule.healthReportStyle = JSON.parse(JSON.stringify(HealthRuleBase.reportStyles(this.$$hiteConfig.health.config.healthRule)));
-            this.rule.healthReportStyle.forEach(item => item.enable = false);
-          }
+    async getData(args = {}) {
+      const { data, message } = await queryRuleData(args);
+
+      if (data) {
+        this.rule = data;
+
+        if (this.rule.healthReportStyle && this.rule.healthReportStyle.length) {
+          this.rule.healthReportStyle.sort((a, b) => a.sort - b.sort);
         } else {
-          this.$errorTip(res.message)
+          this.rule.healthReportStyle = JSON.parse(
+            JSON.stringify(
+              HealthRuleBase.reportStyles(
+                this.$$hiteConfig.health.config.healthRule
+              )
+            )
+          );
+          this.rule.healthReportStyle.forEach((item) => (item.enable = false));
         }
-      })
+      } else {
+        this.$errorTip(message)
+      }
     },
     goBack() {
-      this.$refs.base.checkChangedAndGo();
+      this.$backPage({
+        to: {
+          name: "healthRules",
+        },
+        close: true,
+      });
     },
     editRule() {
       this.$toPage({

@@ -104,9 +104,10 @@ export default {
     },
     viewRule(row) {
       this.$toPage({
-        name: 'healthRuleView',
+        name: 'healthRuleViewReport',
         params: {
-          id: row.healthRuleId
+          id: row.healthRuleId,
+          reportId: row.id,
         }
       })
     },
