@@ -63,6 +63,7 @@ export default {
         // border-bottom: solid 1px var(--el-collapse-item-border-color);
         border-collapse:collapse;
         table-layout: fixed;
+        margin-top: -1px;
         .table-body {
           width: 100%;
           height: 100%;
@@ -94,7 +95,7 @@ export default {
             }
             td {
               text-align: left;
-              overflow: hidden; 
+              overflow: hidden;
               white-space: nowrap;
               text-overflow: ellipsis;
               background: var(--basic-bg-color);
@@ -134,7 +135,7 @@ export default {
             td {
               line-height: 26px;
               text-align: left;
-              overflow: hidden; 
+              overflow: hidden;
               white-space: nowrap;
               text-overflow: ellipsis;
               background: var(--basic-bg-color);
