@@ -1210,7 +1210,7 @@ const getDefaultColor = () => {
  * 由于链路的颜色箭头不能同步在 topoEdge.js 里处理，所以用该方法补足同步处理过程
  * @param {*} edgeModel 链路对象 getModle() 的返回值
  * @param {*} options 按需定义字段
- * @returns
+ * @returns 注意调用该函数时，需要同时把 return 值（即edgeModel)写入节点的 update 方法中，才能正常更新。如 item.update({style: edgeModel.style})
  */
 const updateArrowColor = (edgeModel, options) => {
   if (!options) {

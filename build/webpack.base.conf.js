@@ -72,7 +72,17 @@ module.exports = {
         }
       },
       {
-        test: /\.(jpe?g|gif|svg)(\?.*)?$/,
+        test: /\.svg$/,
+        exclude: [resolve('src/icons')],
+        loader: 'url-loader',
+        options: {
+          limit: 10000000,
+          name: utils.assetsPath('img/[name].[hash:7].[ext]'),
+          esModule: false // 兼容 vue 中的 <img :src="require()" />
+        }
+      },
+      {
+        test: /\.(jpe?g|gif)(\?.*)?$/,
         loader: 'url-loader',
         exclude: [resolve('static/images'),resolve('src/icons')],
         options: {
@@ -83,6 +93,15 @@ module.exports = {
       {
         test: /\.png$/,
         loader: 'url-loader',
+        options: {
+          limit: 10000000,
+          name: utils.assetsPath('img/[name].[hash:7].[ext]')
+        }
+      },
+      {
+        test: /\.webp$/,
+        loader: 'url-loader',
+        exclude: [resolve('src/icons')],
         options: {
           limit: 10000000,
           name: utils.assetsPath('img/[name].[hash:7].[ext]')
@@ -109,9 +128,6 @@ module.exports = {
         include: [
           resolve('src'),
           resolve('static'),
-          // resolve('nodejs'),
-          resolve('/node_modules/_element-ui@2.13.2@element-ui'),
-          resolve('/node_modules/element-ui'),
         ]
       }
     ]

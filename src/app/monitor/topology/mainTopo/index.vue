@@ -1439,16 +1439,26 @@ export default {
           });
 
           this.graph?.getEdges()?.forEach((item) => {
-            const { resourceId } = item.getModel();
+            let model = item.getModel();
+            const { resourceId } = model;
             const condition = Object.keys(allResource).includes(
               resourceId?.toString()
             );
 
             if (condition) {
               updateTree = true;
+
+              model = updateArrowColor(model, {
+                AlarmLevel: this.__getTopoAlarmLevel(),
+                updateModel: {
+                  alarmCount: allResource[resourceId].count,
+                  maxLevel: allResource[resourceId].maxLevel,
+                }
+              })
               item.update({
                 alarmCount: allResource[resourceId].count,
                 maxLevel: allResource[resourceId].maxLevel,
+                style: model.style,
               });
             }
           });
@@ -1611,7 +1621,8 @@ export default {
             item.update({
               workingState: linesChange[model.resourceId].workingState,
               deviceOff,
-              monitorState: currentLine?.monitorState
+              monitorState: currentLine?.monitorState,
+              model: model.style
             });
           }
         });
@@ -1773,7 +1784,8 @@ export default {
                       updateModel: { deviceOff: false }
                     })
                     item.update({
-                      deviceOff: false
+                      deviceOff: false,
+                      style: model.style
                     })
                   }
                 }
