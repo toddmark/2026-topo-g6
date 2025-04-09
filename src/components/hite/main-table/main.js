@@ -105,7 +105,6 @@ export default {
     },
 
     quickFilterCondition() {
-      console.log('111', this.config.columns);
       const columns = this.config.columns?.filter(item => {
         if (item.enum) {
           if (item.hideQuickFilter) {

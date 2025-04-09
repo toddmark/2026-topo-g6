@@ -23,6 +23,7 @@ const tagsView = {
       groupViews.forEach(item => {
         const ifNeedGroup = view.path.includes(item);
         if (ifNeedGroup) {
+          console.log('begin!!!',);
           if (!state.groupMap[item]) {
             state.groupMap[item] = [{
               title: newTag.title,
@@ -144,6 +145,7 @@ const tagsView = {
             if (currentView) {
               const subTitle = getSubTitle({ view });
               Object.assign(currentView, view, { subTitle });
+              console.log('!! loaded',);
               state.visitedViewsGroup = Object.entries(state.groupMap);
             }
           }

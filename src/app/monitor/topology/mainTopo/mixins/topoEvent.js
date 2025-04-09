@@ -625,9 +625,6 @@ export default {
         if (evt.target.get('name').includes('alarm-')) {
           const model = node.getModel();
           this.openCurrAlarmDialog(model.resourceId)
-          console.log('!!!',this.cacheSelected);
-        } else {
-          this.cacheSelected.push(node);
         }
       });
 
