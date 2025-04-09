@@ -330,6 +330,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
         stroke: "#5dbc50"
       },
       labelCfg: {
+        refY: 0,
         style: {
           fill: textColorFill,
           fontSize: config?.fontSize || 12,
@@ -388,9 +389,11 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
       }
       edge.labelCfg.refY = length * 7 || 0;
 
-    } else {
-      edge.labelCfg = {
-        refY: 0
+      if (edge.config.isVirtualEdge) {
+        // 非常诡异，原因未知的高度偏离，所以特殊处理
+        // http://192.168.7.24:8585/browse/NMS2-7050
+        const fontSize = edge.labelCfg?.style?.fontSize || 12;
+        edge.labelCfg.refY = fontSize;
       }
     }
 
@@ -485,7 +488,6 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
         }
       }
     }
-
 
     result.push(edge);
   })

@@ -122,6 +122,7 @@ export default {
 
         case "addEdge":
           this.addEdge(topoToolVue.activeType === "addEdge");
+          // 接着去 src\app\monitor\topology\mainTopo\mixins\topoEvent.js:aftercreateedge
           break;
 
         case "delete":

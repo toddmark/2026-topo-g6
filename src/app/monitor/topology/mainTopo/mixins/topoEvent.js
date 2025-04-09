@@ -247,6 +247,7 @@ export default {
           config: {
             isVirtualEdge: true
           },
+          labelCfg: { refY: 0 },
           style: {
             lineWidth: 2,
             lineDash: 1,
@@ -967,7 +968,7 @@ export default {
         if (evt) {
           evt.edge.toBack();
         }
-        // 调用了该方法以后，会将所有的 edge.type 描述为 "quadratic" 属性
+        // 调用了该方法以后，会将所有同起终点的 edge.type 描述为 "quadratic" 属性
         this.aftercreateedge(evt);
 
 
