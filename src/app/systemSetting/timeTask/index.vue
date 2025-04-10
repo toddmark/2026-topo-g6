@@ -208,7 +208,7 @@ export default {
             width: 150,
             widthFixed: true,
           },
-          { name: "updatedBy", label: "执行人", width: 100, widthFixed: true },
+          { name: "executor", label: "执行人", width: 100, widthFixed: true },
         ],
         operation: {
           width: 150,
