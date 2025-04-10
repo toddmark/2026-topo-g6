@@ -10,6 +10,11 @@
         </hite-main-table>
       </div>
     </div>
+    <hite-beeper
+      type="websocket"
+      topics="meta_component"
+      @beep="refresh"
+    ></hite-beeper>
   </div>
 </template>
 
