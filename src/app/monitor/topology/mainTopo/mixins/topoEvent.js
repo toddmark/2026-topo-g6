@@ -1090,7 +1090,7 @@ export default {
 
         this.graph.getNodes()?.forEach(item => {
           const model = item.getModel();
-          if (model.id.includes(floatBg)) {
+          if (isFloatImgById(model.id)) {
             item.toBack();
           }
         })

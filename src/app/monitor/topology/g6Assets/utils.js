@@ -1255,6 +1255,15 @@ const globalConfigApplyNewElement = () => {
 
 }
 
+const makeItemCapture = (items, update = false) => {
+  if (!items) {
+    return;
+  }
+  items.forEach(item => {
+    item.enableCapture(update);
+  })
+}
+
 export {
   nodesToServer,
   getFloatImgModels,
@@ -1280,4 +1289,5 @@ export {
   getDefaultColor,
   updateArrowColor,
   globalConfigApplyNewElement,
+  makeItemCapture,
 }

@@ -3,105 +3,54 @@
     <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
         <div class="search-wrapper">
-          <hite-input
-            placeholder="关键字查询"
-            v-model="filterText"
-            class="search-input"
-          >
+          <hite-input placeholder="关键字查询" v-model="filterText" class="search-input">
             <div class="search-suffix" slot="suffix">
-              <i
-                class="iconfont"
-                style="
+              <i class="iconfont" style="
                   width: 14px;
                   height: 14px;
                   opacity: 0.6;
                   filter: alpha(opacity=60);
-                "
-                :style="$$theme == 'dark' ? 'color: #FFFFFF' : 'color: #8C8C8C'"
-                >&#xe683;</i
-              >
+                " :style="$$theme == 'dark' ? 'color: #FFFFFF' : 'color: #8C8C8C'">&#xe683;</i>
             </div>
           </hite-input>
         </div>
         <div class="left-flexible-wrapper">
-          <hite-tree
-            class="filter-tree"
-            :data="treeData"
-            :highlight-current="true"
-            :expand-on-click-node="false"
-            node-key="name"
-            default-expand-all
-            :filter-node-method="
-              (value, data, node) =>
-                this.$filterNode(value, data, node, 'label')
-            "
-            @node-click="nodeClick"
-            ref="tree"
-          >
+          <hite-tree class="filter-tree" :data="treeData" :highlight-current="true" :expand-on-click-node="false"
+            node-key="name" default-expand-all :filter-node-method="(value, data, node) =>
+              this.$filterNode(value, data, node, 'label')
+              " @node-click="nodeClick" ref="tree">
           </hite-tree>
         </div>
       </div>
       <div class="rightsideCollapseBody" slot="rightside">
         <section class="main-collapse-wrapper">
           <div class="btns-wrapper">
-            <hite-button
-              class="save-btn"
-              @click="saveSettings"
-              :disabled="!unsave"
-              >保存</hite-button
-            >
-            <hite-radio-group
-              v-if="!isTopType"
-              v-model="settings.customEffect"
-              :options="customEffectOptions"
-              @change="customEffectChange"
-            />
+            <hite-button class="save-btn" @click="saveSettings" :disabled="!unsave">保存</hite-button>
+            <hite-radio-group v-if="!isTopType" v-model="settings.customEffect" :options="customEffectOptions"
+              @change="customEffectChange" />
           </div>
 
           <section class="main-content main-table-container">
             <div class="btn-group">
-              <hite-radio-group
-                v-model="type"
-                size="medium"
-                @change="typeChange"
-              >
+              <hite-radio-group v-model="type" size="medium" @change="typeChange">
                 <el-radio-button label="0">TIPS</el-radio-button>
-                <el-radio-button
-                  v-if="['PhysicalLink'].indexOf(this.currentTypeName) === -1"
-                  label="1"
-                  >光圈设置</el-radio-button
-                >
-                <el-radio-button
-                  v-if="['PhysicalLink'].indexOf(this.currentTypeName) === -1"
-                  label="2"
-                  >工具管理</el-radio-button
-                >
+                <el-radio-button v-if="['PhysicalLink'].indexOf(this.currentTypeName) === -1"
+                  label="1">光圈设置</el-radio-button>
+                <el-radio-button v-if="['PhysicalLink'].indexOf(this.currentTypeName) === -1"
+                  label="2">工具管理</el-radio-button>
               </hite-radio-group>
             </div>
 
             <hite-collapse>
-              <hite-collapse-item
-                title="参数设置"
-                name="1"
-                class="custom-collapse"
-              >
-                <hite-static-table
-                  :key="settings.customEffect.toString()"
-                  ref="configTable"
-                  :config="columnConfig"
-                  :value="configTable"
-                  @onManualSelectChange="selectRow"
-                  @onManualSelectAllChange="selectAll"
-                >
+              <hite-collapse-item title="参数设置" name="1" class="custom-collapse">
+                <hite-static-table :key="settings.customEffect.toString()" ref="configTable" :config="columnConfig"
+                  :value="configTable" @onManualSelectChange="selectRow" @onManualSelectAllChange="selectAll">
                   <template v-slot:row="data">
-                    <hite-select
-                      v-if="data.column.name == 'toolType'"
-                      v-model="data.row.type"
-                      :options="[
+                    <hite-select :disabled="!settings.customEffect" v-if="data.column.name == 'toolType'"
+                      v-model="data.row.type" :options="[
                         { label: '操作工具', value: 'tool' },
                         { label: '其他', value: 'others' },
-                      ]"
-                    ></hite-select>
+                      ]"></hite-select>
                   </template>
                 </hite-static-table>
               </hite-collapse-item>
@@ -119,7 +68,7 @@ import displayService from "@/api/display/indicator";
 import toolService from "@/api/operation/toolService";
 
 export default {
-  name: "HportalIndicator",
+  name: "DevDisPlayIndicator",
 
   created() {
     metaService.getResourceTree().then((res) => {
@@ -191,7 +140,7 @@ export default {
     };
   },
 
-  mounted() {},
+  mounted() { },
 
   methods: {
     nodeClick(data) {
@@ -235,6 +184,14 @@ export default {
             this.loading = false;
             this.unsave = false;
           });
+          // 0: tips 1: 光圈
+          if (['0', '1'].includes(this.type)) {
+            this.columnConfig.columns = [{
+              name: "columnLabel",
+              label: "指标",
+              sortable: false,
+            }];
+          }
           if (this.settings.extendConfig.length === 0) {
             this.customEffectOptions = [{ value: true, label: "自定义" }];
           } else {
@@ -365,6 +322,7 @@ export default {
     padding-bottom: 0;
   }
 }
+
 .save-btn {
   margin-right: 10px;
 }

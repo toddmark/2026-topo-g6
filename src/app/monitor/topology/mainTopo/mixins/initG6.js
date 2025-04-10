@@ -85,10 +85,10 @@ export default {
       }
 
       const dragNodeShouldStart = (e, targetItem, self) => {
-        const model = e.item.getModel();
-        if (isFloatImgById(model.id)) {
-          return false;
-        }
+        // const model = e.item.getModel();
+        // if (isFloatImgById(model.id)) {
+        //   return false;
+        // }
 
         return true;
       }

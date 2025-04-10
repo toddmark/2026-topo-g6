@@ -1,5 +1,5 @@
 import G6 from "@antv/g6";
-import { getAlignType, executeAnimation, isFloatImgById, Grid, formatEdgeLabel } from "../../g6Assets/utils";
+import { getAlignType, executeAnimation, isFloatImgById, Grid, formatEdgeLabel, makeItemCapture } from "../../g6Assets/utils";
 import { mode } from "crypto-js";
 import { nodeLabelOptions, linkLabelOptions } from "../../constant";
 import { exportPosition, importPosition } from "@/api/topology";
@@ -26,6 +26,7 @@ export default {
      */
     emitToolsClick(topoToolVue, type, value) {
       const renderData = this.graph?.save() || {};
+      const floatNodes = this.graph.getNodes().filter(item => isFloatImgById(item.getModel().id));
       if (!this.graph) {
         return;
       }
@@ -79,6 +80,7 @@ export default {
             fullCall();
           }
           this.updateCurrentHull()
+          makeItemCapture(floatNodes, false)
           break;
 
         case "edit":
@@ -92,6 +94,7 @@ export default {
           this.renderBackgroundImg();
           this.sortLayerOrder();
           this.updateCurrentHull()
+          makeItemCapture(floatNodes, true)
           break;
 
         case "save":

@@ -1315,6 +1315,7 @@ export default {
           };
 
           let node = this.graph.addItem("node", model);
+          node.enableCapture(false);
           setTimeout(() => {
             node.toBack();
           }, 500);
