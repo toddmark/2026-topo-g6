@@ -75,6 +75,11 @@ const registerLayoutTree = () => {
         assignCoordinates(root, 0, 0);
       }
 
+      // 示例使用
+      var self = this;
+      const values = self.nodes;
+      const root = buildBinaryTree(values);
+      calculateCoordinates(root);
 
     },
   });
