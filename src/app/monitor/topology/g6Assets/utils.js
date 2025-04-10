@@ -415,6 +415,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
         const currentNodes = graph?.getNodes();
 
         if (isAll || start) {
+          // !由于此处使用了 graph.findById，意味着只能是拓扑图加载后的更新操作
           let fromNode = graph?.findById(edge.source.toString());
           if (!fromNode && currentNodes) {
             fromNode = currentNodes.filter(
@@ -423,6 +424,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
           }
           let width = 50;
           if (fromNode) {
+            // 拓扑图存在，更新的逻辑
             const model = fromNode.getModel();
             width = model.width || width;
             if (model.type === "topo-node-card") {
@@ -437,6 +439,15 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
               stroke: result.stroke,
               lineDash: [0],
               d: width,
+            };
+          } else {
+            // 拓扑图不存在，初始化的逻辑
+            edge.style.startArrow = {
+              path: G6.Arrow.vee(10, 10, width/2),
+              fill: result.stroke,
+              stroke: result.stroke,
+              lineDash: [0],
+              d: width/2,
             };
 
           }
@@ -460,6 +471,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
           }
           let width = 50;
           if (toNode) {
+            // 拓扑图存在，更新的逻辑
             const model = toNode.getModel();
             width = model.width || width;
             if (model.type === "topo-node-card") {
@@ -475,6 +487,15 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
               lineDash: [0],
               d: width,
             };
+          } else {
+            // 拓扑图不存在，初始化的逻辑
+            edge.style.endArrow = {
+              path: G6.Arrow.vee(10, 10, width/2),
+              fill: result.stroke,
+              stroke: result.stroke,
+              lineDash: [0],
+              d: width/2,
+            }
           }
 
         } else {
@@ -488,7 +509,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
         }
       }
     }
-
+    console.log('!!!',edge.style.startArrow, edge.style.endArrow);
     result.push(edge);
   })
   return result;
