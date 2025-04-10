@@ -35,20 +35,20 @@
     &.digit_set_left {
       // border-right-width: 1px;
       border-radius: 4px 0 0 4px;
-      .digit_top, .shadow_top { 
+      .digit_top, .shadow_top {
         border-radius: 4px 0 0 0;
       }
-      .digit_bottom, .shadow_bottom { 
+      .digit_bottom, .shadow_bottom {
         border-radius: 0 0 0 4px;
       }
     }
     &.digit_set_right {
       // border-left-width: 1px;
       border-radius: 0 4px 4px 0;
-      .digit_top, .shadow_top { 
+      .digit_top, .shadow_top {
         border-radius: 0 4px 0 0;
       }
-      .digit_bottom, .shadow_bottom { 
+      .digit_bottom, .shadow_bottom {
         border-radius: 0 0 4px 0;
       }
     }
@@ -70,7 +70,7 @@
           box-sizing: border-box;
           top: 0;
           z-index: 0;
-          
+
           &:before{
             content: "";
             height: 100%;
@@ -80,7 +80,11 @@
             top: 0;
           }
         }
-        
+
+        &.digit_top {
+          transform: perspective(100px) rotateX(0deg);
+        }
+
         &.digit_bottom, &.shadow_bottom {
           background: var(--alarm-turn-page-digit-div-bg);
           bottom: 0;
@@ -104,7 +108,7 @@
           -webkit-transition: opacity 0.3s ease-in;
         }
       }
-  
+
       .digit_wrap {
         display: block;
         overflow: hidden;
@@ -113,7 +117,7 @@
         font-size: 32px;
         font-weight: 400;
       }
-      
+
       &.previous {
         .digit_top, .shadow_top {
           opacity: 1;
