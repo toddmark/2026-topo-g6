@@ -263,6 +263,7 @@ export default {
 .linkRefresh-right-drawer {
   position: relative;
   top: 32px;
+  left: -1px;
   // right: 0;
   // width: 650px;
   height: 90%;

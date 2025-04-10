@@ -771,16 +771,19 @@ export default {
 
       if (topologySaveData.config.backgroundSet?.floatImg) {
         const { floatImg } = topologySaveData.config.backgroundSet;
-        topologySaveData.config.backgroundSet.floatImg = floatImg.map(
-          (item) => {
-            if (floatImgModelsMap.has(item.id)) {
-              const floatImgModel = floatImgModelsMap.get(item.id);
-              item.x = floatImgModel.x;
-              item.y = floatImgModel.y;
+
+        if (Array.isArray(floatImg)) {
+          topologySaveData.config.backgroundSet.floatImg = floatImg.map(
+            (item) => {
+              if (floatImgModelsMap.has(item.id)) {
+                const floatImgModel = floatImgModelsMap.get(item.id);
+                item.x = floatImgModel.x;
+                item.y = floatImgModel.y;
+              }
+              return item;
             }
-            return item;
-          }
-        );
+          );
+        }
       }
 
 

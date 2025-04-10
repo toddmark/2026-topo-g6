@@ -540,6 +540,37 @@
   height: 100%;
 }
 
+::v-deep {
+  .el-tree-node__content {
+    width: 100%;
+  }
+
+  .custom-tree-node {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    overflow: hidden;
+
+    .label-icon {
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    .node-btns {
+      display: none;
+      align-items: center;
+    }
+    &:hover {
+      .node-btns {
+        display: flex;
+      }
+    }
+  }
+}
+
 .dashBoard-table {
   margin-left: 24px;
   margin-right: 24px;
