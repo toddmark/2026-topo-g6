@@ -38,7 +38,7 @@ function fetchCredential(id, type, fn) {
   })
 }
 
-async function contextEvent(mainTopo, type, model) {
+async function contextEvent({mainTopo, type, model, event}) {
   switch (type) {
     case "real_time_alarm":
       // 实时告警
@@ -190,6 +190,11 @@ async function contextEvent(mainTopo, type, model) {
       mainTopo.$refs.linkRefresh.showDialog([model.resourceId]);
       break;
 
+    case "resourceDelete":
+      // 这里是单击事件
+      deleteEventHandle([], [], mainTopo, event).onClick();
+      break;
+
     default:
       console.log('type', type);
       // mainTopo.$message.info('click ' + type);
@@ -255,7 +260,7 @@ function showContextMenu(menuList, model, mainTopo, event) {
                 mainTopo.$message.error("资源已删除");
                 return;
               }
-              contextEvent(mainTopo, item.name, model);
+              contextEvent({mainTopo, type: item.name, model, event});
             },
           })
         } else {
@@ -266,7 +271,7 @@ function showContextMenu(menuList, model, mainTopo, event) {
                 mainTopo.$message.error("资源已删除");
                 return;
               }
-              contextEvent(mainTopo, item.name, model);
+              contextEvent({mainTopo, type: item.name, model, event});
             },
           })
         }
@@ -288,7 +293,7 @@ function showContextMenu(menuList, model, mainTopo, event) {
     const allSelectedEdges = mainTopo.graph.findAllByState("edge", "selected");
 
     // 删除资源
-    result.push(deleteEventHandle(allSelectedNodes, allSelectedEdges, mainTopo, event))
+    // result.push(deleteEventHandle(allSelectedNodes, allSelectedEdges, mainTopo, event))
 
   }
 
@@ -407,7 +412,7 @@ const getNodes = (mainTopo, event) => {
                       mainTopo.$message.error("资源已删除");
                       return;
                     }
-                    contextEvent(mainTopo, item.columnValue, model);
+                    contextEvent({mainTopo, type: item.columnValue, model, event});
                   },
                 });
               }
