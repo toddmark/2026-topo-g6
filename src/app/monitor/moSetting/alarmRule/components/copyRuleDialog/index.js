@@ -1,5 +1,5 @@
 import metaResource from "@/app/components/meta/resource/index.vue";
-import { copyAlarmRule } from "./utils/request";
+import { copyAlarmRule, queryTempOptions } from "./utils/request";
 
 export default {
   name: "CopyRuleDialog",
@@ -31,12 +31,26 @@ export default {
   data() {
     return {
       loading: false,
-      form: {},
+      form: {
+        id: null,
+        label: "",
+        resourceClass: "",
+        templates: [],
+      },
       rules: {
         resourceClass: [
           { required: true, message: "不能为空", trigger: "change" },
         ],
+        templates: [
+          {
+            required: true,
+            type: "array",
+            message: "不能为空",
+            trigger: "change",
+          },
+        ],
       },
+      templateOptions: [],
     };
   },
   computed: {
@@ -44,16 +58,48 @@ export default {
       return this.label ? `复制告警规则[${this.label}]` : "复制告警规则";
     },
   },
+  watch: {
+    "form.resourceClass": {
+      handler(val) {
+        this.setDefaultTemplates({ resourceClass: val });
+      },
+      immediate: true,
+    },
+  },
   created() {
     this.initForm();
   },
   methods: {
     initForm() {
-      this.form = {
-        label: this.label,
-        id: this.id,
-        resourceClass: this.resourceClass,
-      };
+      this.form.label = this.label;
+      this.form.id = this.id;
+      this.form.resourceClass = this.resourceClass;
+      this.form.template = [];
+    },
+    async setDefaultTemplates(args = {}) {
+      const { resourceClass } = args;
+
+      await this.queryTempOptions({ resourceClass });
+
+      this.form.templates = this.templateOptions.map((opt) => opt.value);
+    },
+    async queryTempOptions(args = {}) {
+      const { resourceClass } = args;
+
+      if (!resourceClass) {
+        this.templateOptions = [];
+        return;
+      }
+
+      const { success, data, message } = await queryTempOptions({
+        resourceClass,
+      });
+
+      if (success) {
+        this.templateOptions = data;
+      } else {
+        this.$errorTip(message);
+      }
     },
     close() {
       this.$emit("close");
@@ -70,6 +116,7 @@ export default {
       const params = {
         fromDetectorIds: [this.form.id],
         toClass: this.form.resourceClass,
+        toTemplateIds: this.form.templates,
       };
 
       this.loading = true;

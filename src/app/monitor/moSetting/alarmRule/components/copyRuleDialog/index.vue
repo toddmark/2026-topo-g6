@@ -1,10 +1,10 @@
 <template>
-  <hite-dialog :title="title" :visible="visible" width="500px" @close="close">
+  <hite-dialog :title="title" :visible="visible" width="600px" @close="close">
     <div class="dialog-wrapper" v-loading="loading">
       <hite-form
         :model="form"
         :rules="rules"
-        label-position="left"
+        label-position="right"
         label-width="128px"
         ref="form"
         class="dialog-form"
@@ -15,6 +15,16 @@
               v-model="form.resourceClass"
               :root="__getMetaClass(configResourceClass).parent || 'Resource'"
             ></meta-resource>
+          </hite-form-item>
+        </hite-row>
+        <hite-row>
+          <hite-form-item label="监控规则" prop="templates">
+            <hite-select
+              v-model="form.templates"
+              :options="templateOptions"
+              multiple
+              collapseTags
+            ></hite-select>
           </hite-form-item>
         </hite-row>
       </hite-form>
