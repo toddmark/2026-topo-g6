@@ -2031,7 +2031,9 @@ export default {
         const positionMap = {};
         if (data.elements.length > 0) {
           data.elements.forEach((item) => {
-            positionMap[item.id] = { x: item.x, y: item.y };
+            if(item.x && item.y) {
+              positionMap[item.id] = { x: item.x, y: item.y };
+            }
           });
 
           this.graph.getNodes().forEach((item) => {

@@ -443,11 +443,11 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
           } else {
             // 拓扑图不存在，初始化的逻辑
             edge.style.startArrow = {
-              path: G6.Arrow.vee(10, 10, width/2),
+              path: G6.Arrow.vee(10, 10, width / 2),
               fill: result.stroke,
               stroke: result.stroke,
               lineDash: [0],
-              d: width/2,
+              d: width / 2,
             };
 
           }
@@ -490,11 +490,11 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
           } else {
             // 拓扑图不存在，初始化的逻辑
             edge.style.endArrow = {
-              path: G6.Arrow.vee(10, 10, width/2),
+              path: G6.Arrow.vee(10, 10, width / 2),
               fill: result.stroke,
               stroke: result.stroke,
               lineDash: [0],
-              d: width/2,
+              d: width / 2,
             }
           }
 
@@ -509,7 +509,6 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
         }
       }
     }
-    console.log('!!!',edge.style.startArrow, edge.style.endArrow);
     result.push(edge);
   })
   return result;
@@ -1252,6 +1251,10 @@ const updateArrowColor = (edgeModel, options) => {
   return edgeModel;
 }
 
+const globalConfigApplyNewElement = () => {
+
+}
+
 export {
   nodesToServer,
   getFloatImgModels,
@@ -1276,4 +1279,5 @@ export {
   formatUptime,
   getDefaultColor,
   updateArrowColor,
+  globalConfigApplyNewElement,
 }
