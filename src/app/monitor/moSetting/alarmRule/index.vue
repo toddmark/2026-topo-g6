@@ -38,22 +38,15 @@
       </div>
     </left-right-template>
     <hite-beeper type="websocket" topics="meta_class_resource" @beep="getResourceTreeData"></hite-beeper>
-    <hite-dialog :title="'复制告警规则[' + copyForm.label + ']'" :visible.sync="copyDialogVisible" width="500px" @close="closeCopyDialog">
-      <div class="dialog-wrapper" v-loading="copyLoading" v-if="copyDialogVisible">
-        <hite-form :model="copyForm" :rules="copyRules" label-position="left" label-width="128px"
-          ref="copyForm" class="dialog-form">
-          <hite-row>
-            <hite-form-item label="资源类型" prop="resourceClass">
-              <meta-resource v-model="copyForm.resourceClass" :root="__getMetaClass(config.resourceClass).parent || 'Resource'"></meta-resource>
-            </hite-form-item>
-          </hite-row>
-        </hite-form>
-      </div>
-      <div slot="footer" class="dialog-footer">
-        <hite-button type="default" @click="closeCopyDialog">取消</hite-button>
-        <hite-button @click="confirmCopy">保存</hite-button>
-      </div>
-    </hite-dialog>
+    <copy-rule-dialog
+      v-if="copyDialogVisible"
+      :visible="copyDialogVisible"
+      :label="copyForm.resourceTree"
+      :id="copyForm.id"
+      :resourceClass="copyForm.resourceClass"
+      :configResourceClass="config.resourceClass"
+      @close="closeCopyDialog"
+    />
     <alarm-level-dialog
       v-if="alarmLevelCfg.visible"
       :visible="alarmLevelCfg.visible"

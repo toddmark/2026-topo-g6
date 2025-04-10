@@ -1,18 +1,18 @@
 import alarmRuleService from '@/api/monitor/alarmRuleService.js';
 import ResourceTree from '@/app/components/resource/tree';
-import metaResource from "@/app/components/meta/resource/index.vue";
 import AlarmLabel from '@/app/components/alarm/label';
 import AlarmLevelDialog from "@/app/components/alarm/levelDialog/index.vue";
 import { getAlarmLevelDialogCfg } from "@/app/components/alarm/levelDialog/utils/config";
 import {debounce} from "lodash";
 import { getTableConfig } from "./utils/config";
+import CopyRuleDialog from "./components/copyRuleDialog/index.vue";
 
 export default {
   name: 'alarmRule',
   components: {
     ResourceTree,
     AlarmLabel,
-    metaResource,
+    CopyRuleDialog,
     AlarmLevelDialog,
   },
   computed: {},
@@ -55,16 +55,10 @@ export default {
       page: [],
       firstCreated: true,
       copyDialogVisible: false,
-      copyLoading: false,
       copyForm: {
         id: null,
         label: '',
         resourceClass: ''
-      },
-      copyRules: {
-        resourceClass: [
-          { required: true, message: '不能为空', trigger: 'change'  }
-        ]
       },
       alarmLevelCfg: getAlarmLevelDialogCfg(),
     }
@@ -279,30 +273,5 @@ export default {
       this.copyForm.label = ''
       this.copyForm.resourceClass = ''
     },
-    confirmCopy() {
-      this.$refs.copyForm.validate(valid => {
-        if(valid) {
-          this.copyLoading = true
-          alarmRuleService.copyAlarmRule({
-            fromDetectorIds: [this.copyForm.id],
-            toClass: this.copyForm.resourceClass
-          }).then(res => {
-            if(res.status === 200) {
-              this.$message({
-                message: "复制成功",
-                type: 'success'
-              });
-            } else {
-              this.$errorTip('复制失败:' + res.message);
-            }
-          }).finally(() => {
-            this.copyLoading = false
-            this.closeCopyDialog()
-          })
-        } else {
-          return false
-        }
-      })
-    }
   },
 };
