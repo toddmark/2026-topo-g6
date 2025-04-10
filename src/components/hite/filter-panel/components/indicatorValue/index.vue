@@ -23,8 +23,13 @@
         v-model="data.params"
         :options="filteredColumns"
       ></hite-select>
-      <hite-enum v-else v-model="data.params" :options="filteredColumns">
-      </hite-enum>
+      <template v-else>
+        <hite-enum v-model="data.params" :options="filteredColumns">
+        </hite-enum>
+        <span v-if="__isNotEmpty(data.compareValue)"
+          >（{{ data.compareValue }}）</span
+        >
+      </template>
     </template>
   </div>
 </template>
