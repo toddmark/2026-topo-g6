@@ -56,7 +56,7 @@
             :min-width="config.hideExpand && column.type == 'expand'? -1: (column.widthFixed ? 100 : column.width)" :type="column.type == 'expand'? 'expand' : null"
             :class-name="getColumnClassName({ column, index })" :sort-orders="['ascending', 'descending']"
             :filters="column.filters" :filter-method="column.filterMethod" :filtered-value="column.filteredValue"
-            :column-key="column.name"
+            :column-key="column.name" :resizable="false"
             >
             <template slot="header">
               <hite-tooltip effect="dark" type="table-header" :content="column.label" :disabled="column.label == null || column.label == ''" placement="top-start">
