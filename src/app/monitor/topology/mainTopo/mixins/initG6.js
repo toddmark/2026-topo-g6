@@ -84,6 +84,14 @@ export default {
         return true;
       }
 
+      const dragNodeShouldStart = (e, targetItem, self) => {
+        const model = e.item.getModel();
+        if (isFloatImgById(model.id)) {
+          return false;
+        }
+
+        return true;
+      }
 
       const dragNodeUpdate = (e, targetItem, self) => {
         const nodeModel = e.item.getModel();
@@ -209,6 +217,7 @@ export default {
             },
             {
               type: "drag-node",
+              shouldBegin: dragNodeShouldStart,
               shouldUpdate: dragNodeUpdate,
               shouldEnd: dragNodeShouldEnd,
             },
