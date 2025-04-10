@@ -7,6 +7,9 @@
 
 <script>
 import store from "@/store/index";
+import { isEqual } from "lodash";
+import { preorderTraversal } from "@/utils/tree";
+
 export default {
   name: "hite-enum",
   props: {
@@ -15,7 +18,7 @@ export default {
       default: "failed"
     },
     value: {
-      type: String | Number | Boolean,
+      type: String | Number | Boolean | Array,
       default: "",
     },
     options: {
@@ -55,22 +58,26 @@ export default {
         let temp = dictionaryCache[this.enum].options
         for (let val of temp) {
           let enumValue = this.changeType(dictionaryCache[this.enum],val.value)
-          if (this.value === enumValue) 
+          if (this.value === enumValue)
             this.selValue = val.label;
         }
       }else if((this.enum == "failed" || this.enum == "") && this.options.length !=0){
         for (let val of this.options){
-          if (typeof val === "object" && "value" in val) {
-            if (this.value === val.value){
-              this.selValue = val.label;
-            }
-          } else if (typeof val === "object" && "name" in val) {
-            if (this.value === val.name){
-              this.selValue = val.label;
-            }
-          }else{
-            if (this.value === val){
-              this.selValue = val;
+          if (Array.isArray(this.value)) {
+            this.setSelValueByArray();
+          } else {
+            if (typeof val === "object" && "value" in val) {
+              if (this.value === val.value){
+                this.selValue = val.label;
+              }
+            } else if (typeof val === "object" && "name" in val) {
+              if (this.value === val.name){
+                this.selValue = val.label;
+              }
+            }else{
+              if (this.value === val){
+                this.selValue = val;
+              }
             }
           }
         }
@@ -82,6 +89,26 @@ export default {
               type: 'error'
             });
       }
+    },
+    setSelValueByArray() {
+      const lastValue = this.value[this.value.length - 1];
+
+      preorderTraversal({
+        root: this.options,
+        cb: ({ node, parentList }) => {
+          const isFindedLastValue = node.value === lastValue;
+
+          if (isFindedLastValue) {
+            const pathNodes = [...parentList, node];
+            const parentValues = pathNodes.map((item) => item.value);
+            const equal = isEqual(parentValues, this.value);
+
+            if (equal) {
+              this.selValue = pathNodes.map((item) => item.label).join("/");
+            }
+          }
+        },
+      });
     },
   },
 };
