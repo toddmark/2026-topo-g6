@@ -2,7 +2,7 @@
   <div class="container">
     <div class="main-wrapper">
       <div class="main-content">
-        <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="loadPage">
+        <hite-main-table v-loading="deleting" ref="table" v-model="tableConfig" :page="page" @load="loadPage">
           <template #headers>
             <hite-button v-permission="['resource:discoveryRecord:del']" type="primary" @click="deletes">删除</hite-button>
           </template>
@@ -32,14 +32,14 @@
       :data="discParamsDlCfg.data"
       @close="closeDiscoveryParamsDialog"
     ></discover-params-dialog>
-    <div class="loading" v-show="deleting">
+    <!-- <div class="loading" v-show="deleting">
       <div class="loading-container">
         <div class="loading-icon">
-          <hite-lottie :options="lottieOptions" />
+          <hite-lottie :options="lottieoptions" />
         </div>
         <div class="loading-text">发现结果正在删除中...</div>
       </div>
-    </div>
+    </div> -->
   </div>
 </template>
 
@@ -53,7 +53,7 @@
     top: 0;
     width: 100%;
     height: 100%;
-    background: rgba(#e5e5e5, 0.5);
+    background: var(--basic-bg-color);
     &-container {
       position: absolute;
       left: 50%;
@@ -62,7 +62,7 @@
       margin-top: -70px;
       width: 300px;
       height: 140px;
-      background: #fff;
+      background: var(--basic-bg-color);
       border-radius: 8px;
     }
     &-icon {
@@ -71,6 +71,7 @@
     }
     &-text {
       text-align: center;
+      color: var(--basic-font-color);
     }
   }
 </style>
