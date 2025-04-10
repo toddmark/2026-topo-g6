@@ -937,6 +937,7 @@ button.el-picker-panel__icon-btn {
 }
 
 .el-table-filter {
+  background: var(--basic-bg-color);
   .el-table-filter__bottom {
     button:nth-child(n + 2) {
       margin-left: 8px;
