@@ -691,5 +691,6 @@
 <style lang="scss">
 .ip-address-tooltip {
   padding: 0;
+  pointer-events: none !important;
 }
 </style>
