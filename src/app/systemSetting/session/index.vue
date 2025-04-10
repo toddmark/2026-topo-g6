@@ -102,10 +102,10 @@
               </template>
             </hite-static-table>
           </div>
-          <div class="pagination" v-if="page && config.total > 10">
+          <div class="pagination">
             <el-pagination
               ref="pagination"
-              :page-sizes="[15, 30, 50, 100]"
+              :page-sizes="pageSizes"
               layout="total, sizes, prev, pager, next, jumper"
               :current-page.sync="config.pageNum"
               :page-size="config.pageSize"

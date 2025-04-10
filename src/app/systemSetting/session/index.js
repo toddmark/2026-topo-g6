@@ -52,6 +52,7 @@ export default {
         filters: [],
         columns: []
       },
+      pageSizes: [15, 30, 50, 100],
       sort: {},
       nowTime: '',
       temp: "",
@@ -100,7 +101,7 @@ export default {
         this.config.pageNum = 1;
       }
       if (this.config.pageSize == null) {
-        this.config.pageSize = 15;
+        this.config.pageSize = this.pageSizes[0];
       }
       this.sort = this.config.sort;
       this.loadPage();
@@ -142,6 +143,16 @@ export default {
       } else {
         this.$message.error("即非模糊查询也非高级查询");
       }
+
+      // 根据筛选结果手动分页
+      const { pageNum, pageSize} = this.config;
+      const startIndex = (pageNum - 1) * pageSize;
+      const endIndex = pageNum * pageSize;
+      const totalResult = this.page;
+      const slicedList = totalResult.slice(startIndex, endIndex);
+      this.page = slicedList
+
+      this.config.total = totalResult.length;
     },
     //高级搜索只保留四种情况
     advancedSearch(arr) {
@@ -279,9 +290,11 @@ export default {
       this.loadPage();
     },
     onKeywordSearch() {
+      this.config.pageNum = 1;
       this.loadPage();
     },
     onFilterSearch() {
+      this.config.pageNum = 1;
       this.loadPage();
     },
     addFilter() {
@@ -291,6 +304,7 @@ export default {
       this.search.filters.splice(index, 1);
     },
     onSortChange(sort) {
+      this.config.pageNum = 1;
       this.sort = sort;
       this.loadPage();
     },
