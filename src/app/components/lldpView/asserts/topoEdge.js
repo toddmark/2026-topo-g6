@@ -523,6 +523,104 @@ const TopoEdge = (options, unregister) => {
     group.sort();
   }
 
+  function lldpQuadraticAfterDraw(cfg, group) {
+    const shape = group.get('children').filter(item => item.get('name') === 'edge-shape')[0];
+
+    let { config, style } = cfg;
+
+    let showPort = config.linkLabelType?.includes("port") || false;
+    if ((cfg.fromPortName || cfg.portDesc) && showPort) {
+      const totalLength = shape.getTotalLength();
+      const fromPortName = cfg.fromPortName
+      const toPortName = cfg.portDesc
+
+      let pointValue = 0.3;
+      if (totalLength <= 300) {
+        pointValue = pointValue
+      } else if (totalLength > 300 && totalLength <= 1200) {
+        const ratio = Math.round((totalLength - 200) / 100);
+        pointValue = pointValue - ratio * 0.01
+      } else {
+        const ratio = Math.round((totalLength - 1200) / 500);
+        pointValue = 0.15 - ratio * 0.005
+        if (pointValue < 0.05) {
+          pointValue = 0.05;
+        }
+      }
+
+      const fromPoint = shape.getPoint(pointValue);
+
+      if (fromPortName) {
+
+        const fromPortText = group.addShape('text', {
+          zIndex: 99,
+          attrs: {
+            x: fromPoint.x + 2,
+            y: fromPoint.y,
+            textAlign: 'center',
+            textBaseline: 'middle',
+            text: fromPortName,
+            fill: style?.text?.color || labelColor,
+            fontSize: config?.fontSize || 12,
+          },
+          // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+          name: 'fromPortName-text-shape',
+        });
+
+        const fromPortTextSize = fromPortText.getBBox();
+        group.addShape('rect', {
+          attrs: {
+            width: fromPortTextSize.width + 4,
+            height: fromPortTextSize.height + 8,
+            x: fromPoint.x - fromPortTextSize.width / 2,
+            y: fromPoint.y - fromPortTextSize.height / 2 - 5,
+            fill: '#F8F8F8',
+            stroke: '#9A9A9A',
+          },
+          name: "fromPortName-text-rect"
+        })
+      }
+
+      if (toPortName) {
+
+        const toPoint = shape.getPoint(1 - pointValue);
+
+        const toPointText = group.addShape('text', {
+          zIndex: 99,
+          attrs: {
+            x: toPoint.x + 2,
+            y: toPoint.y,
+            textAlign: 'center',
+            textBaseline: 'middle',
+            text: toPortName,
+            fill: style?.text?.color || labelColor,
+            fontSize: config?.fontSize || 12,
+          },
+          // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+          name: 'toPortName-text-shape',
+        });
+
+        const toPointTextSize = toPointText.getBBox();
+        const textColor = toPointText.attr('fill');
+        group.addShape('rect', {
+          attrs: {
+            width: toPointTextSize.width + 4,
+            height: toPointTextSize.height + 8,
+            x: toPoint.x - toPointTextSize.width / 2,
+            y: toPoint.y - toPointTextSize.height / 2 - 5,
+            fill: '#F8F8F8',
+            stroke: '#9A9A9A',
+          },
+          name: "toPortName-text-rect"
+        })
+      }
+    }
+
+    // toBack 非常重要 @antv/g6-pc/es/behavior/create-edge.js 130 行，因为groupByTypes = false,创建边的时候，需要将边放在最底部
+    group.toBack();
+    group.sort();
+  }
+
   G6.registerEdge(
     'lldp-line',
     {
@@ -582,7 +680,7 @@ const TopoEdge = (options, unregister) => {
 
   G6.registerEdge('lldp-quadratic', {
     labelAutoRotate: true,
-    afterDraw: lldpAfterDraw,
+    afterDraw: lldpQuadraticAfterDraw,
     setState,
     update: undefined,
   }, 'quadratic',);
