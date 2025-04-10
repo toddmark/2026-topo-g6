@@ -28,7 +28,7 @@ const tagsView = {
           // 防止其他异常导致标签页不能用
           setTimeout(() => {
             state.tagViewLoading = false;
-          }, 5000)
+          }, 1000)
           if (!state.groupMap[item]) {
             state.groupMap[item] = [{
               title: newTag.title,

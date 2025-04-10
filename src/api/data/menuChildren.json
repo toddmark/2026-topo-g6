@@ -362,7 +362,7 @@
     },
     {
       "name": "netStormPlay",
-      "path": "alarmDetail/:id/netStormPlay",
+      "path": "netStormPlay/:id",
       "url": "monitor/alarm/chart/components/stormAlarmPlay/stormAlarmPlay.vue",
       "title": "风暴播放"
     },

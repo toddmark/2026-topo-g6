@@ -19,6 +19,7 @@ const groupViews = [
   'performance/detail',
   'ipScan/detail',
   'alarm/alarmDetail',
+  'alarm/netStormPlay',
   'discoveryPlan/view',
   'discoveryRecord/detail',
   'kbManagement/detail',
