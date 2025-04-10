@@ -320,6 +320,29 @@ export default {
       })
     },
 
+    // NMS2-6802删除链路故障修复 两个节点之间多条链路删除剩最后一条时候，链路由曲线自动变为直线
+    updateEdgeTypeToLine(deletedEdge) {
+      const sourceId = deletedEdge.source;
+      const targetId = deletedEdge.target;
+      const edges = this.graph.getEdges().map(item => item.getModel()).filter(edge => {
+        return (
+          (edge.source === sourceId && edge.target === targetId) ||
+          (edge.source === targetId && edge.target === sourceId)
+        );
+      });
+      if (edges.length === 1 && edges[0].shape === 'topo-quadratic') {
+        const leftEdge = this.graph.findById(edges[0].id);
+        this.graph.updateItem(leftEdge, {
+          shape: 'topo-line',
+          type: 'topo-line',
+          config: {
+            disableLineShape: false,
+          }
+        });
+        leftEdge.update({});
+      }
+    },
+
     createNode(evt, type, model) {
       const typeStyle = {
         'normal': "topo-node",

@@ -439,6 +439,13 @@ export default {
         }, 600);
       });
 
+      // NMS2-6802删除链路故障修复添加监听链路的删除事件
+      graph.on('afterremoveitem', (e) => {
+        if (e.item && e.item.type === 'topo-quadratic' && e.item.shape === 'topo-quadratic') {
+          this.updateEdgeTypeToLine(e.item);
+        }
+      });
+
       this.aftercreateedge();
 
       // 数据初始化
