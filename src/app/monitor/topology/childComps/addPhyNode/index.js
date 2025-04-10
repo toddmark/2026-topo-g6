@@ -101,7 +101,7 @@ export default {
       });
     },
 
-    confirm(data = []) {
+    confirm(data = [], options) {
       let checks = [];
       if (data.length > 0) {
         checks = data;
@@ -227,6 +227,13 @@ export default {
             this.graph.updateComboTree(node, combos.getModel().id);
           });
         }
+
+        if (options) {
+          if (typeof options.cb === 'function') {
+            options.cb();
+          }
+        }
+
       });
     },
 
@@ -397,9 +404,9 @@ export default {
               edge.id = `temp_${(Math.random() + 1)
                 .toString(36)
                 .substring(7)}_${new Date().getSeconds()}`;
-                // 如果画的线已经存在，那么不画
+              // 如果画的线已经存在，那么不画
               let ifExist = allEdges.find(item => item.source === edge.source && item.target === edge.target);
-              if(!ifExist) {
+              if (!ifExist) {
                 this.graph.addItem("edge", edge);
               }
             }
