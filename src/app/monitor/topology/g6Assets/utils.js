@@ -386,6 +386,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
           }
           let width = 50;
           if (fromNode) {
+            // 拓扑图存在，更新的逻辑
             const model = fromNode.getModel();
             width = model.width || width;
             if (model.type === "topo-node-card") {
@@ -401,8 +402,18 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
               lineDash: [0],
               d: width,
             };
+          } else {
+            // 拓扑图不存在，初始化的逻辑
+            edge.style.startArrow = {
+              path: G6.Arrow.vee(10, 10, width / 2),
+              fill: result.stroke,
+              stroke: result.stroke,
+              lineDash: [0],
+              d: width / 2,
+            };
 
           }
+
 
         } else {
           edge.style.startArrow = {
@@ -423,6 +434,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
           }
           let width = 50;
           if (toNode) {
+            // 拓扑图存在，更新的逻辑
             const model = toNode.getModel();
             width = model.width || width;
             if (model.type === "topo-node-card") {
@@ -438,6 +450,15 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
               lineDash: [0],
               d: width,
             };
+          } else {
+            // 拓扑图不存在，初始化的逻辑
+            edge.style.endArrow = {
+              path: G6.Arrow.vee(10, 10, width / 2),
+              fill: result.stroke,
+              stroke: result.stroke,
+              lineDash: [0],
+              d: width / 2,
+            }
           }
 
         } else {
