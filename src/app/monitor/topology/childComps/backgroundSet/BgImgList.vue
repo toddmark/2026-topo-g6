@@ -1,39 +1,21 @@
 <template>
   <div class="imglist-container">
-    <el-radio
-      v-if="category !== 'topology.floatBg'"
-      key="no-img"
-      v-model="stateValue"
-      label=""
-      @change="change({code: ''})"
-    >
+    <el-radio v-if="category !== 'topology.floatBg'" key="no-img" v-model="stateValue" label=""
+      @change="change({ code: '' })">
       <div class="img-item">
-      <p  class="img-filename">无图片</p>
+        <p class="img-filename">无图片</p>
       </div>
     </el-radio>
-    </el-radio>
-    <el-radio
-      v-for="item in imgList"
-      :key="item.code"
-      v-model="stateValue"
-      :label="item.code"
-      :disabled="backgroundSet.usePureColor"
-      @change="change(item)"
-    >
-      <div
-        class="img-item"
-        :style="`background-image: url(ops/api/v1/icon/download/${item.code});`"
-      >
-        <i
-          class="el-icon-circle-close img-close"
-          @click="deleteImg(item.code)"
-        />
+    <el-radio v-for="item in imgList" :key="item.code" v-model="stateValue" :label="item.code"
+      :disabled="backgroundSet.usePureColor" @change="change(item)">
+      <div class="img-item" :style="`background-image: url(ops/api/v1/icon/download/${item.code});`">
+        <i class="el-icon-circle-close img-close" @click="deleteImg(item.code)" />
         <p class="img-filename" :title="item.fileName">
           {{
             item.fileName.length > 20
               ? `${item.fileName.substring(0, 8)}...${item.fileName.substring(
-                  item.fileName.length - 8
-                )}`
+                item.fileName.length - 8
+              )}`
               : item.fileName
           }}
         </p>
@@ -63,7 +45,7 @@ export default {
     },
   },
 
-  mounted() {},
+  mounted() { },
 
   methods: {
     change(item) {
@@ -95,6 +77,7 @@ export default {
 .imglist-container {
   display: flex;
   flex-wrap: wrap;
+
   .img-item {
     position: relative;
     margin-bottom: 20px;
@@ -105,12 +88,15 @@ export default {
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
+
     &:hover {
       border: 1px solid #409eff;
+
       .img-close {
         display: block;
       }
     }
+
     .img-close {
       display: none;
       position: absolute;
@@ -120,6 +106,7 @@ export default {
       color: #ef696c;
     }
   }
+
   .img-filename {
     width: 167px;
     overflow: hidden;
@@ -130,6 +117,7 @@ export default {
     color: var(--text-color);
     padding-bottom: 4px;
   }
+
   ::v-deep .el-radio__input {
     position: relative;
     top: 144px;
