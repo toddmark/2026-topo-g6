@@ -76,9 +76,13 @@ const checkError2 = (newValue) => {
   }
 };
 
-// NEXT 当内容为"0"时，屏蔽输入
-const checkError3 = ({ isfilterKeyCodes, isSelected, value }) =>
-  !isfilterKeyCodes && !isSelected && value === "0";
+// NEXT 当内容长度大于2时，屏蔽输入
+const checkError3 = ({ isfilterKeyCodes, isSelected, value }) => {
+  // 增加MAC地址段长度校验
+  const isOverLength = value.length > 2;
+
+  return !isfilterKeyCodes && !isSelected && isOverLength;
+};
 
 // NEXT 当内容加输入的数字大于255时，屏蔽输入
 const checkError4 = ({
@@ -96,16 +100,12 @@ const checkError4 = ({
     insertStr: key,
   });
 
-  // 增加MAC地址段长度校验
-  const isOverLength = newValue.length > 2;
-
   // console.log(value, newValue);
 
   return (
-    isOverLength ||
-    (!isfilterKeyCodes &&
-      !isSelected &&
-      (getDecimalNumber(newValue) < Min || getDecimalNumber(newValue) > Max))
+    !isfilterKeyCodes &&
+    !isSelected &&
+    (getDecimalNumber(newValue) < Min || getDecimalNumber(newValue) > Max)
   );
 };
 
@@ -139,7 +139,7 @@ export const isError = ({
     value,
   });
   const error2 = checkError2(newValue);
-  // const error3 = checkError3({ isfilterKeyCodes, isSelected, value });
+  const error3 = checkError3({ isfilterKeyCodes, isSelected, value });
   const error4 = checkError4({
     isfilterKeyCodes,
     isSelected,
@@ -158,7 +158,7 @@ export const isError = ({
     KeyV,
   });
 
-  // console.log(error1, error2, error4, error5);
+  // console.log(error1, error2, error3, error4, error5);
 
-  return error1 || error2 || error4 || error5;
+  return error1 || error2 || error3 || error4 || error5;
 };
