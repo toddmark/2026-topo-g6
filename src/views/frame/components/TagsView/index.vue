@@ -664,6 +664,11 @@ export default {
 };
 </script>
 
+<style lang="scss" scoped>
+.tag-group-title {
+  font-weight: 400;
+}
+</style>
 
 <style lang="scss">
 .tags-view-container {
