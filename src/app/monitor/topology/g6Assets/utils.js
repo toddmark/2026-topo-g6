@@ -452,6 +452,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
 
           }
 
+
         } else {
           edge.style.startArrow = {
             path: G6.Arrow.vee(10, 10, 25),

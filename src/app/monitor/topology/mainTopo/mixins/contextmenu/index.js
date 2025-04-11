@@ -2,6 +2,7 @@ import getNodes from "./nodes";
 import getEdgeClickItems from "./edges";
 import getCanvasMenu from "./canvas";
 import { createTopoGraph } from "./nodesEvent";
+import { isFloatImgById } from "../../../g6Assets/utils";
 
 
 export default {
@@ -14,7 +15,11 @@ export default {
       if (event.item) {
         const type = event.item.getType();
         const model = event.item.getModel();
-        if (model.type === 'topo-node-terminal' || ["float-node"].includes(model.config.nodeType)) {
+        if (model.type === 'topo-node-terminal') {
+          return false;
+        }
+
+        if (isFloatImgById(model.id)) {
           return false;
         }
 
