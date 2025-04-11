@@ -202,6 +202,10 @@ export default {
     topologyId: {},
     alarmLevel: {},
     graph: {},
+    lldpNodesTotalNum: {
+      type: Number,
+      default: 0,
+    },
     lldpTopoData: {}
   },
   data() {
@@ -261,13 +265,18 @@ export default {
       showAlarmSliderTip: true,
       helpVisible: false,
       discoveryKey: this.randomName(12),
-      disabledDiscovery: false
     };
   },
 
   components: {
     metaResource,
     DiscoveryDialog,
+  },
+
+  computed: {
+    disabledDiscovery() {
+      return this.lldpNodesTotalNum === 0;
+    },
   },
 
   watch: {
@@ -288,10 +297,6 @@ export default {
         this.alarmLevelSlider = newVal.alarmLevel;
       }
     },
-  },
-
-  mounted() {
-    this.checkHasLLDPNodes()
   },
 
   methods: {
@@ -351,41 +356,6 @@ export default {
     refreshTopo() {
       this.$emit('refreshTopo')
     },
-    checkHasLLDPNodes() {
-      if(!this.graph) {
-        this.disabledDiscovery = false
-        return
-      }
-      const allNodes = this.graph.findAll('node', node => {
-            const model = node.getModel();
-            return model.ip != null && model.ip !== ''
-          })
-          let llIps = []
-          if(allNodes && allNodes.length > 1) {
-            allNodes.forEach(lnode => {
-              const lModel = lnode.getModel()
-              if(lModel.isLLDPNode) {
-                llIps.push(lModel.ip)
-                for(const topoNode of Object.values(lModel.topoNodeInfo)) {
-                  llIps.push(topoNode.ip)
-                }
-              } else {
-                const linkTopoNodeResourceId = lModel.resourceId
-                const siblingNodes = this.lldpTopoData.nodes.filter(node => node.isLLDPNode && node.linkTopoNodeResourceId.includes(linkTopoNodeResourceId+""))
-                const siblingIps = siblingNodes.filter(sibling => sibling.ip != null && sibling.ip !== '').map(sibling => sibling.ip)
-                if(siblingIps && siblingIps.length > 0) {
-                  llIps.push(lModel.ip)
-                  llIps.push(...siblingIps)
-                }
-              }
-            })
-          }
-          if(!llIps || llIps.length === 0) {
-            this.disabledDiscovery = true
-          } else {
-            this.disabledDiscovery = false
-          }
-    }
   },
 };
 </script>

@@ -22,6 +22,7 @@
         @refreshTopo="refreshTopo"
         :lldpTopoData="lldpTopoData"
         :graph="graph"
+        :lldpNodesTotalNum="lldpNodesTotalNum"
         v-if="graph"
       />
       <div
@@ -39,6 +40,7 @@
     <err-notice ref="errNotice"></err-notice>
   </hite-dialog>
 </template>
+
 <script>
 import G6 from "@antv/g6";
 import lldpTopoTool from "@/app/components/lldpView/componnets/lldpTopoTool.vue";
@@ -149,6 +151,7 @@ export default {
       timer: null,
       resizeObserver:null,
       lldpNodeKeys: [],
+      lldpNodesTotalNum: 0,
       isRefreshTopo: false
     };
   },
@@ -164,6 +167,7 @@ export default {
     },
     async getTopologyData(id) {
       this.graphTitle = "_LLDP视图__" + new Date().toLocaleString();
+      // 查询topo图数据
       const { data, status, message } = await getTopology(id);
 
       if (!data) {
@@ -172,24 +176,34 @@ export default {
       } else {
         this.$refs.errNotice.close();
       }
+
+      // 对每个节点应用全局的nodeLabelType
       data.elements && data.elements.forEach(ele => {
         if(!ele.config) {
           ele.config = {}
         }
         ele.config.nodeLabelType = this.topoConfig.nodeLabelType
       })
+
+      // 对每条线应用全局的linkLabelType
       data.lines && data.lines.forEach(line => {
         if(!line.config) {
           line.config = {}
         }
         line.config.linkLabelType = this.topoConfig.linkLabelType
       })
+
       this.lldpTopoData = {nodes: [], edges: []}
       this.noDiscoveryTopoLines = []
+
+      // 获取lldp数据
       const { data: lldpData, status: lldpStatus, message: lldpMessage} = await getLLDPView(id)
+
       if (lldpStatus == 200) {
         if(lldpData) {
+          // lldp数据的相关链路id
           this.noDiscoveryTopoLines = lldpData.lines || []
+          // lldp数据的相关节点id
           this.lldpNodeKeys = Object.keys(lldpData).filter(key => key !== 'lines')
           const nodeList = {}
           const width = this.topoConfig.nodeSize || 50
@@ -369,6 +383,7 @@ export default {
             if(element.resourceId != null) {
               // element.config.lldpNodeNum = this.lldpTopoData[element.resourceId]?.nodes.length || 0
               element.config.lldpNodeNum = this.lldpTopoData.nodes.filter(node => node.linkTopoNodeResourceId.includes(element.resourceId + ''))?.length || 0
+              this.lldpNodesTotalNum += element.config.lldpNodeNum;
             }
           });
         })
