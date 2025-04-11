@@ -38,7 +38,6 @@
       </el-tab-pane>
       <el-tab-pane label="悬浮素材" name="float">
         <div class="tab-content">
-
           <hite-form :inline="true">
             <hite-form-item label="上传背景">
               <el-link style="position: relative; top: 1px" type="primary" @click="openUpload">点击上传</el-link>
@@ -47,8 +46,8 @@
             </hite-form-item>
           </hite-form>
           <BgImgListVue :category="uploadCategory" v-model="backgroundSet.floatImg.img" :imgList="floatImgList"
-            @change="changeImg" @refresh="getTopologyBg('topology.floatBg')" />
-            {{ selectedFloatImgList }}
+            @change="changeImg" @refresh="getTopologyBg('topology.floatBg')" :addMode="true"/>
+          {{ selectedFloatImgList }}
           <div class="selected-list" v-if="bgType === '2' && selectedFloatImgList.length > 0">
             <p>已选背景</p>
             <el-upload class="background-set-upload-list" action="https://jsonplaceholder.typicode.com/posts/"
@@ -225,14 +224,17 @@ export default {
           this.backgroundSet.bgImg = code;
           break;
         case this.imgCategory.float:
-          this.selectedFloatImgList.push({
-            id: code.substr(0, 4) + `_${uniqueId('whatever')}_${floatBg}`,
-            img: code,
-            label: fileName,
-            name: fileName,
-            x: 0,
-            y: 0,
-          })
+          const isExist = this.selectedFloatImgList.some(item => item.name.includes(fileName));
+          if (!isExist) {
+            this.selectedFloatImgList.push({
+              id: code.substr(0, 4) + `_${uniqueId('whatever')}_${floatBg}`,
+              img: code,
+              label: fileName,
+              name: fileName,
+              x: 0,
+              y: 0,
+            })
+          }
           break;
       }
     },

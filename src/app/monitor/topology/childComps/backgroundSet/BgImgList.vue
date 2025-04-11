@@ -6,10 +6,11 @@
         <p class="img-filename">无图片</p>
       </div>
     </el-radio>
-    <el-radio v-for="item in imgList" :key="item.code" v-model="stateValue" :label="item.code"
-      :disabled="backgroundSet.usePureColor" @change="change(item)">
+    <el-radio v-for="item in imgList" :key="item.code" v-model="stateValue" :label="item.code" @change="change(item)"
+      :class="addMode ? 'hideCheck' : ''">
       <div class="img-item" :style="`background-image: url(ops/api/v1/icon/download/${item.code});`">
         <i class="el-icon-circle-close img-close" @click="deleteImg(item.code)" />
+        <i v-if="addMode" class="el-icon-circle-plus img-add-btn" @click="addModeClick(item)"></i>
         <p class="img-filename" :title="item.fileName">
           {{
             item.fileName.length > 20
@@ -28,10 +29,9 @@
 import iconService from "@/api/icon/iconService";
 export default {
   name: "BgImgList",
-  props: ["imgList", "value", "category"],
+  props: ["imgList", "value", "category", 'addMode'],
   data() {
     return {
-      backgroundSet: {},
       stateValue: this.value || "",
     };
   },
@@ -49,6 +49,12 @@ export default {
 
   methods: {
     change(item) {
+      if(this.addMode) {
+        return;
+      }
+      this.$emit("change", item);
+    },
+    addModeClick(item) {
       this.$emit("change", item);
     },
     deleteImg(code) {
@@ -92,18 +98,22 @@ export default {
     &:hover {
       border: 1px solid #409eff;
 
-      .img-close {
+      .img-close, .img-add-btn {
         display: block;
       }
     }
 
-    .img-close {
+    .img-close, .img-add-btn {
       display: none;
       position: absolute;
       right: 4px;
       top: 4px;
       font-size: 30px;
       color: #ef696c;
+    }
+    .img-add-btn {
+      top: 84px;
+      color: #479df5;
     }
   }
 
@@ -121,6 +131,13 @@ export default {
   ::v-deep .el-radio__input {
     position: relative;
     top: 144px;
+  }
+}
+</style>
+<style lang="scss">
+.hideCheck {
+  .el-radio__input {
+    display: none;
   }
 }
 </style>
