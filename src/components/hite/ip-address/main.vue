@@ -12,6 +12,7 @@
   >
     <template v-for="(item, index) of address">
       <input
+        :key="index"
         ref="inputs"
         :readonly="readonlys[index]"
         :disabled="disabledState"
@@ -28,7 +29,7 @@
         tabindex="1"
       />
       <template v-if="index < address.length - 1">
-        <div class="dot">.</div>
+        <div :key="index" class="dot">.</div>
       </template>
     </template>
   </div>
