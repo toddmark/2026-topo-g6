@@ -204,6 +204,8 @@ import {
   getTelnetConfig,
 } from "@/app/components/protocols/utils/config";
 import { throttle } from "lodash";
+import { options } from "dropzone";
+
 
 const { jsonCopy } = utils;
 
@@ -418,7 +420,7 @@ export default {
     //     storm_topology_change: ["{\"alarmResourceIds\":[1638,2693,2645,9,10,11,107,108,77,78,79,80,81,83,84,539,540,541,542,543]}"],
 
     //     topology_resource_working_state_change: [
-    //       { onOffStatusEnum: "OFFLINE", resourceId: 2646, time: 1712037810667 },
+    //       { onOffStatusEnum: "OFFLINE", resourceId: 58, time: 1712037810667 },
     //       { onOffStatusEnum: "OFFLINE", resourceId: 92, time: 1712037810711 },
     //       { onOffStatusEnum: "OFFLINE", resourceId: 110, time: 1712037809945 },
     //     ],
@@ -1315,7 +1317,9 @@ export default {
           };
 
           let node = this.graph.addItem("node", model);
-          node.enableCapture(false);
+          if(!this.isEdit) {
+            node.enableCapture(false);
+          }
           setTimeout(() => {
             node.toBack();
           }, 500);
@@ -1631,6 +1635,16 @@ export default {
               updateModel: { deviceOff }
             })
             // 画布更新
+            this.setLog({
+              topic: 'topology_line_working_state_change',
+              ip: model.ip,
+              resourceId: model.resourceId,
+              value: {
+                workingState: linesChange[model.resourceId].workingState,
+                deviceOff,
+                monitorState: currentLine?.monitorState,
+              }
+            });
             item.update({
               workingState: linesChange[model.resourceId].workingState,
               deviceOff,
@@ -1746,6 +1760,14 @@ export default {
             if (!config.resourceInfo) {
               config.resourceInfo = {};
             }
+            this.setLog({
+              topic: 'node_topology_resource_working_state_change',
+              ip: model.ip,
+              resourceId: model.resourceId,
+              value: {
+                workingState: nodesChange[model.resourceId].onOffStatusEnum,
+              }
+            });
             item.update({
               config: {
                 ...config,
@@ -1767,6 +1789,14 @@ export default {
                     AlarmLevel: this.__getTopoAlarmLevel(),
                     updateModel: { deviceOff: true }
                   })
+                  this.setLog({
+                    topic: 'edge_topology_resource_working_state_change',
+                    ip: model.ip,
+                    resourceId: model.resourceId,
+                    value: {
+                      deviceOff: true,
+                    }
+                  });
                   item.update({
                     deviceOff: true,
                     style: model.style
@@ -1796,6 +1826,15 @@ export default {
                       AlarmLevel: this.__getTopoAlarmLevel(),
                       updateModel: { deviceOff: false }
                     })
+
+                    this.setLog({
+                      topic: 'edge_topology_resource_working_state_change',
+                      ip: model.ip,
+                      resourceId: model.resourceId,
+                      value: {
+                        deviceOff: false,
+                      }
+                    });
                     item.update({
                       deviceOff: false,
                       style: model.style
@@ -2064,6 +2103,18 @@ export default {
       }
       // 判断资源结果
     },
+
+    setLog(options) {
+      const needDebug = window.localStorage.getItem("debug");
+      if (!needDebug) {
+        return;
+      }
+      if (options) {
+        let time = new Date().toLocaleTimeString();
+        const { topic, resourceId,ip, value } = options;
+        window.localStorage.setItem(`${time}_ws_${topic}`, `${ip ?? ''},${resourceId}, update:${JSON.stringify(value)}`)
+      }
+    }
   },
 
   watch: {
