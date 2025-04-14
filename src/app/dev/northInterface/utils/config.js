@@ -1,5 +1,6 @@
 export const MQTT = "MQTT";
 export const OPCUA = "OPCUA";
+export const IOM = "IOM";
 
 export const getTableConfig = function () {
   return {
@@ -145,6 +146,10 @@ export const typeOpts = [
     label: "OPCUA",
     value: OPCUA,
   },
+  {
+    label: "IOM",
+    value: IOM,
+  },
 ];
 
 export const ENUM = {
@@ -199,6 +204,7 @@ export const getDefaultForm = () => {
     performanceFrequency: null,
     performanceNext: "",
     alarmEnable: false,
+    alarmSyncEnable: false,
     alarmTopic: "",
     alarmFrequency: null,
     alarmNext: "",

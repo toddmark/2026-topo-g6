@@ -204,6 +204,11 @@ export default {
         });
       }
     },
+    selectAll() {
+      if (this.multiple) {
+        this.selValue = this.finalOptions.map((item) => item.value);
+      }
+    },
     disabledEnumTags() {
       if(this.multiple && this.diabledEnumValues && this.diabledEnumValues.length > 0 && this.selValue && this.selValue.length > 0) {
         this.$nextTick(() => {

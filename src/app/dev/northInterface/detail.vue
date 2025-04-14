@@ -275,6 +275,7 @@
                                   >
                                     <el-checkbox
                                       v-model="form.alarmSyncEnable"
+                                      :disabled="alarmSyncEnableDisabled"
                                     ></el-checkbox>
                                   </hite-form-item>
                                   <hite-form-item
@@ -304,6 +305,7 @@
                                     <hite-select
                                       v-model="form._alarmType"
                                       enum="monitor_detector_type"
+                                      ref="alarmTypeSelect"
                                       :ignore="['ip', 'storm']"
                                       placeholder="请选择"
                                       multiple
