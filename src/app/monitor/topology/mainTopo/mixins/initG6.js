@@ -625,8 +625,9 @@ export default {
       //! this is a stupid code, but can't find a better solution.
       setTimeout(() => {
         this.$refs.addPhyNode.createHostToSoftwareLink({ event: "initG6" });
+        // 数值越大，越在底下
         readyToSort.forEach((item) => {
-          item.node.toBack();
+          console.log("🚀 ~ readyToSort.forEach ~ item:", item)
         });
       }, 500);
     },
