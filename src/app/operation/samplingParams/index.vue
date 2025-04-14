@@ -32,10 +32,10 @@
           <hite-input v-model="add.data.label" placeholder="请输入"></hite-input>
         </hite-form-item>
         <hite-form-item label="缺省值" prop="config">
-          <hite-input v-model="add.data.config" placeholder="请输入"></hite-input>
+          <hite-input v-model="add.data.config" type="textarea" placeholder="请输入" :autosize="{ minRows: 2}" resize="vertical"></hite-input>
         </hite-form-item>
         <hite-form-item label="说明" prop="desc">
-          <hite-input v-model="add.data.desc" placeholder="请输入"></hite-input>
+          <hite-input v-model="add.data.desc" type="textarea" placeholder="请输入" :autosize="{ minRows: 2}" resize="vertical"></hite-input>
         </hite-form-item>
       </hite-form>
       <div slot="footer" class="dialog-footer">
