@@ -120,7 +120,7 @@
                         <template v-if="data.column.name == 'value'">
                           <hite-enum v-model="data.row.value" :enum="data.row.dict" v-if="data.row.dataType == 'enum'"/>
                           <span v-else>
-                            {{ data.row.value + data.row.unit }}
+                            {{ formatValue({ row: data.row }) }}
                           </span>
                         </template>
                       </template>
@@ -138,7 +138,7 @@
                         <template v-if="data.column.name == 'value'">
                           <hite-enum v-model="data.row.value" :enum="data.row.dict" v-if="data.row.dataType == 'enum'"/>
                           <span v-else>
-                            {{ data.row.value + data.row.unit }}
+                            {{ formatValue({ row: data.row }) }}
                           </span>
                         </template>
                       </template>
@@ -691,6 +691,8 @@
   import AlarmInput from '@/app/components/alarm/input';
   import { ensureLineLeftPosition, initFishboneData } from "@/app/monitor/alarm/detail/common.js";
   import { getObject, getArray } from "@/utils/index";
+  import { formatUnit } from "./utils/index.js";
+
 
   export default {
     components: {
@@ -849,6 +851,10 @@
           return ''
         }
         return utils.timestampToString(time, 'YYYY-MM-dd HH:mm:ss')
+      },
+      formatValue(args = {}) {
+        const { row } = args;
+        return formatUnit({ vm: this, ...row });
       },
       downFile(fileCode) {
         fileService.download(fileCode)
