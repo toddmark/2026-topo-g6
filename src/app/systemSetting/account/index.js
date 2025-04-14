@@ -3,7 +3,6 @@ import { validatePassword, validatePwdExpired } from "@/utils/validate";
 import { getArray } from "@/utils/index";
 import UploadExcel from '@/components/element-admin/UploadExcel/index.vue'
 import ImportDialog from "./components/importDialog/index.vue";
-import { timePickerOptions } from "./utils/config";
 import {
   timePickerOptions,
   getImportDialogConfig,
