@@ -6,12 +6,13 @@
         <p class="img-filename">无图片</p>
       </div>
     </el-radio>
-    <el-radio v-for="item in imgList" :key="item.code" v-model="stateValue" :label="item.code" @change="change(item)"
+    <el-radio v-for="item in imgList" :key="item.code" v-model="stateValue" :label="item.code" @input="change(item)"
       :class="addMode ? 'hideCheck' : ''">
       <div class="img-item" :style="`background-image: url(ops/api/v1/icon/download/${item.code});`">
         <i class="el-icon-circle-close img-close" @click="deleteImg(item.code)" />
-        <i v-if="addMode && !isCheck(item)" class="el-icon-circle-plus img-add-btn" @click="addModeClick(item)"></i>
-        <i v-if="addMode && isCheck(item)" class="el-icon-success img-check-btn"></i>
+        <i v-if="addMode && !hasChoose[item.code]" class="el-icon-circle-plus img-add-btn"
+          @click="addModeClick(item)"></i>
+        <i v-if="addMode && hasChoose[item.code]" class="el-icon-success img-check-btn"></i>
         <p class="img-filename" :title="item.fileName">
           {{
             item.fileName.length > 20
@@ -34,7 +35,7 @@ export default {
   data() {
     return {
       stateValue: this.value || "",
-      hasChoose: new Map(),
+      hasChoose: {},
     };
   },
 
@@ -50,9 +51,6 @@ export default {
   mounted() { },
 
   methods: {
-    isCheck(item) {
-      return !!this.hasChoose.get(item.code);
-    },
     change(item) {
       if (this.addMode) {
         return;
@@ -60,8 +58,7 @@ export default {
       this.$emit("change", item);
     },
     addModeClick(item) {
-      console.log("🚀 ~ addModeClick ~ item:", item)
-      this.hasChoose.set(item.code, item.fileName)
+      this.hasChoose = {...this.hasChoose,[item.code]: item.fileName}
       this.$emit("change", item);
     },
     deleteImg(code) {
