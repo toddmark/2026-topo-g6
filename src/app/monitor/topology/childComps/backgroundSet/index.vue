@@ -47,7 +47,6 @@
           </hite-form>
           <BgImgListVue :category="uploadCategory" v-model="backgroundSet.floatImg.img" :imgList="floatImgList"
             @change="changeImg" @refresh="getTopologyBg('topology.floatBg')" :addMode="true"/>
-          {{ selectedFloatImgList }}
           <div class="selected-list" v-if="bgType === '2' && selectedFloatImgList.length > 0">
             <p>已选背景</p>
             <el-upload class="background-set-upload-list" action="https://jsonplaceholder.typicode.com/posts/"

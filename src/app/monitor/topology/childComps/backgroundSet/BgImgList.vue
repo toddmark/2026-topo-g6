@@ -10,7 +10,8 @@
       :class="addMode ? 'hideCheck' : ''">
       <div class="img-item" :style="`background-image: url(ops/api/v1/icon/download/${item.code});`">
         <i class="el-icon-circle-close img-close" @click="deleteImg(item.code)" />
-        <i v-if="addMode" class="el-icon-circle-plus img-add-btn" @click="addModeClick(item)"></i>
+        <i v-if="addMode && !isCheck(item)" class="el-icon-circle-plus img-add-btn" @click="addModeClick(item)"></i>
+        <i v-if="addMode && isCheck(item)" class="el-icon-success img-check-btn"></i>
         <p class="img-filename" :title="item.fileName">
           {{
             item.fileName.length > 20
@@ -33,6 +34,7 @@ export default {
   data() {
     return {
       stateValue: this.value || "",
+      hasChoose: new Map(),
     };
   },
 
@@ -48,13 +50,18 @@ export default {
   mounted() { },
 
   methods: {
+    isCheck(item) {
+      return !!this.hasChoose.get(item.code);
+    },
     change(item) {
-      if(this.addMode) {
+      if (this.addMode) {
         return;
       }
       this.$emit("change", item);
     },
     addModeClick(item) {
+      console.log("🚀 ~ addModeClick ~ item:", item)
+      this.hasChoose.set(item.code, item.fileName)
       this.$emit("change", item);
     },
     deleteImg(code) {
@@ -98,12 +105,15 @@ export default {
     &:hover {
       border: 1px solid #409eff;
 
-      .img-close, .img-add-btn {
+      .img-close,
+      .img-add-btn {
         display: block;
       }
     }
 
-    .img-close, .img-add-btn {
+    .img-close,
+    .img-add-btn,
+    .img-check-btn {
       display: none;
       position: absolute;
       right: 4px;
@@ -111,9 +121,15 @@ export default {
       font-size: 30px;
       color: #ef696c;
     }
-    .img-add-btn {
+
+    .img-add-btn,
+    .img-check-btn {
       top: 84px;
       color: #479df5;
+    }
+
+    .img-check-btn {
+      display: block;
     }
   }
 
