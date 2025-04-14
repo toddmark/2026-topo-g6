@@ -1,38 +1,24 @@
 <template>
   <div class="imglist-container">
-    <el-radio
-      key="no-img"
-      v-model="stateValue"
-      label=""
-      @change="change({code: ''})"
-    >
+    <el-radio v-if="category !== 'topology.floatBg'" key="no-img" v-model="stateValue" label=""
+      @change="change({ code: '' })">
       <div class="img-item">
-      <p class="img-filename">无图片</p>
+        <p class="img-filename">无图片</p>
       </div>
     </el-radio>
-    </el-radio>
-    <el-radio
-      v-for="item in imgList"
-      :key="item.code"
-      v-model="stateValue"
-      :label="item.code"
-      :disabled="backgroundSet.usePureColor"
-      @change="change(item)"
-    >
-      <div
-        class="img-item"
-        :style="`background-image: url(ops/api/v1/icon/download/${item.code});`"
-      >
-        <i
-          class="el-icon-circle-close img-close"
-          @click="deleteImg(item.code)"
-        />
+    <el-radio v-for="item in imgList" :key="item.code" v-model="stateValue" :label="item.code" @input="change(item)"
+      :class="addMode ? 'hideCheck' : ''">
+      <div class="img-item" :style="`background-image: url(ops/api/v1/icon/download/${item.code});`">
+        <i class="el-icon-circle-close img-close" @click="deleteImg(item.code)" />
+        <i v-if="addMode && !hasChoose[item.code]" class="el-icon-circle-plus img-add-btn"
+          @click="addModeClick(item)"></i>
+        <i v-if="addMode && hasChoose[item.code]" class="el-icon-success img-check-btn"></i>
         <p class="img-filename" :title="item.fileName">
           {{
             item.fileName.length > 20
               ? `${item.fileName.substring(0, 8)}...${item.fileName.substring(
-                  item.fileName.length - 8
-                )}`
+                item.fileName.length - 8
+              )}`
               : item.fileName
           }}
         </p>
@@ -45,27 +31,34 @@
 import iconService from "@/api/icon/iconService";
 export default {
   name: "BgImgList",
-  props: ["imgList", "value"],
+  props: ["imgList", "value", "category", 'addMode'],
   data() {
     return {
-      backgroundSet: {},
       stateValue: this.value || "",
+      hasChoose: {},
     };
   },
 
   watch: {
     value(newVal) {
-      if(!newVal) {
+      if (!newVal) {
         newVal = "";
       }
       this.stateValue = newVal;
     },
   },
 
-  mounted() {},
+  mounted() { },
 
   methods: {
     change(item) {
+      if (this.addMode) {
+        return;
+      }
+      this.$emit("change", item);
+    },
+    addModeClick(item) {
+      this.hasChoose = {...this.hasChoose,[item.code]: item.fileName}
       this.$emit("change", item);
     },
     deleteImg(code) {
@@ -77,10 +70,10 @@ export default {
         iconService.deleteIcon(code).then((res) => {
           if (res.status === 200) {
             this.$message.success(res.message);
-            this.change({code: ''})
+            this.change({ code: "" });
           } else {
             // this.$message.error(res.message);
-            this.$errorTip(res.message)
+            this.$errorTip(res.message);
           }
           this.$emit("refresh");
         });
@@ -94,6 +87,7 @@ export default {
 .imglist-container {
   display: flex;
   flex-wrap: wrap;
+
   .img-item {
     position: relative;
     margin-bottom: 20px;
@@ -104,13 +98,19 @@ export default {
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
+
     &:hover {
       border: 1px solid #409eff;
-      .img-close {
+
+      .img-close,
+      .img-add-btn {
         display: block;
       }
     }
-    .img-close {
+
+    .img-close,
+    .img-add-btn,
+    .img-check-btn {
       display: none;
       position: absolute;
       right: 4px;
@@ -118,7 +118,18 @@ export default {
       font-size: 30px;
       color: #ef696c;
     }
+
+    .img-add-btn,
+    .img-check-btn {
+      top: 84px;
+      color: #479df5;
+    }
+
+    .img-check-btn {
+      display: block;
+    }
   }
+
   .img-filename {
     width: 167px;
     overflow: hidden;
@@ -129,9 +140,17 @@ export default {
     color: var(--text-color);
     padding-bottom: 4px;
   }
+
   ::v-deep .el-radio__input {
     position: relative;
     top: 144px;
+  }
+}
+</style>
+<style lang="scss">
+.hideCheck {
+  .el-radio__input {
+    display: none;
   }
 }
 </style>

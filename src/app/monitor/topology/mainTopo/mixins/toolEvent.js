@@ -1,5 +1,5 @@
 import G6 from "@antv/g6";
-import { getAlignType, executeAnimation, isFloatImgById, Grid, formatEdgeLabel } from "../../g6Assets/utils";
+import { getAlignType, executeAnimation, isFloatImgById, Grid, formatEdgeLabel, makeItemCapture } from "../../g6Assets/utils";
 import { mode } from "crypto-js";
 import { nodeLabelOptions, linkLabelOptions } from "../../constant";
 
@@ -22,6 +22,8 @@ export default {
      */
     emitToolsClick(topoToolVue, type, value) {
       const renderData = this.graph?.save() || {};
+      const floatNodes = this.graph.getNodes().filter(item => isFloatImgById(item.getModel().id));
+
       if (!this.graph) {
         return;
       }
@@ -43,8 +45,6 @@ export default {
           }
           topoToolVue.isEdit = false;
           topoToolVue.showAddList = false;
-          this.deleteElementIds = [];
-          this.deleteLineIds = [];
           this.$refs["rightAttrBox"].toggleVisible(false);
           this.graph.setMode("default");
 
@@ -52,6 +52,8 @@ export default {
             Grid.hide();
             this.renderBackgroundImg();
             this.sortLayerOrder();
+            this.deleteElementIds = [];
+            this.deleteLineIds = [];
           }
 
           const saveData = this.graph.save();
@@ -65,30 +67,31 @@ export default {
               this.graph.changeData(saveData);
               fullCall();
             }).catch(res => {
-              this.changeCurrentTopo(this.currentTopoId);
-              this.graph.changeData(this.lastSaveData);
+              this.changeCurrentTopo({ id: this.currentTopoId });
               fullCall();
             })
             this.unSaveChange = false;
           } else {
             this.config = this.lastSaveConfig
-            this.graph.changeData(this.lastSaveData);
+            this.graph.changeData(saveData);
             fullCall();
           }
           this.updateCurrentHull()
+          makeItemCapture(floatNodes, false)
           break;
 
         case "edit":
           topoToolVue.isEdit = true;
           this.graph.setMode("editNode");
           Grid.show();
-          this.graph.changeData();
+          this.graph.changeData(this.graph.save());
           this.graph.getCombos().forEach(item => {
             item.update({});
           })
           this.renderBackgroundImg();
           this.sortLayerOrder();
           this.updateCurrentHull()
+          makeItemCapture(floatNodes, true)
           break;
 
         case "save":

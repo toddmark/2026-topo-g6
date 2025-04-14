@@ -145,3 +145,5 @@ export const topoNodeData = {
   // "topologyId": 0,
 
 }
+
+export const floatBg = "floatBg";

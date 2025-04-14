@@ -1,4 +1,4 @@
-import { linkLabelOptions, topoNodeData } from "../constant";
+import { linkLabelOptions, topoNodeData, floatBg } from "../constant";
 import G6 from "@antv/g6";
 
 // 节点对象到表结构
@@ -9,9 +9,10 @@ const nodesToServer = (g6NodesData) => {
     const { x, y, width, height, img, label, type, id } = item.getModel();
 
     // 过滤悬浮背景节点
-    if (notTrueNodeIds.includes(id)) {
+    if (id.includes(floatBg)) {
       return;
     }
+
 
     let tempItem = {
       ...item.getModel()
@@ -826,7 +827,7 @@ const executeAnimation = (node, graph, focus = true) => {
 };
 
 const isFloatImgById = (id) => {
-  return id === "floatImgNode";
+  return id.includes(floatBg);
 };
 
 const isVirtualNode = (model) => {
@@ -1116,6 +1117,51 @@ const formatUptime = (timeStamp) => {
   return str;
 }
 
+// 找到浮动节点对象
+const getFloatImgModels = (args = {}) => {
+  const { nodes } = args;
+  const floatImgNodes = nodes.reduce((models, node) => {
+    const model = node.getModel();
+    const { id } = model;
+
+    if (isFloatImgById(id)) {
+      models.push(model);
+    }
+
+    return models;
+  }, []);
+
+  return floatImgNodes;
+};
+
+// 找到浮动节点对象
+const getFloatImgModelsMap = (args = {}) => {
+  const { nodes } = args;
+  const floatImgNodes = nodes.reduce((map, node) => {
+    const model = node.getModel();
+    const { id } = model;
+
+    if (isFloatImgById(id)) {
+      map.set(id, model);
+    }
+
+    return map;
+  }, new Map());
+
+  return floatImgNodes;
+};
+
+const makeItemCapture = (items, update = false) => {
+  if (!items) {
+    return;
+  }
+
+  items.forEach(item => {
+    item.enableCapture(update);
+  })
+}
+
+
 export {
   nodesToServer,
   nodesToG6,
@@ -1136,4 +1182,7 @@ export {
   formatBytes,
   renderHull,
   formatUptime,
+  getFloatImgModels,
+  getFloatImgModelsMap,
+  makeItemCapture,
 }
