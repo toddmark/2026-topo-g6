@@ -7,6 +7,7 @@ import { levelOrderTraversal } from "@/utils/tree";
 import { getForm, extractForm, getDefaultIndicatorDialog } from "./utils";
 import {
   MQTT,
+  IOM,
   typeOpts,
   methodOpts,
   methodMap,
@@ -81,6 +82,12 @@ export default {
     },
     ifShowPwd() {
       return [this.MQTT].includes(this.form.type);
+    },
+    isTypeIOM() {
+      return this.form.type === IOM;
+    },
+    alarmSyncEnableDisabled() {
+      return this.isTypeIOM;
     },
   },
   watch: {
@@ -219,9 +226,14 @@ export default {
         }
       });
     },
-    renderResourceContent(h, { node, data, store }) {
-      const isCheck = node.checked;
+    isShowIndicator(args = {}) {
+      const { node } = args;
+      const { checked: isCheck } = node;
+      const isNotIomType = !this.isTypeIOM;
 
+      return isCheck && this.form.performanceEnable && isNotIomType;
+    },
+    renderResourceContent(h, { node, data, store }) {
       return (
         <span class="custom-tree-node">
           <span
@@ -234,7 +246,7 @@ export default {
           >
             {node.label}
           </span>
-          {isCheck && this.form.performanceEnable && (
+          {this.isShowIndicator({ node }) && (
             <span class="node-btns">
               <hite-button onClick={() => this.openIndicatorDialog(data)}>
                 指标配置（已选{data._indicators.length}个）
@@ -329,6 +341,35 @@ export default {
         }
       }
     },
+    // 处理性能参数
+    handlePerfParams() {
+      // iom类型：
+      if (this.isTypeIOM) {
+        // 性能默认选中，但是不显示指标配置,不显示实时发送且为false
+        this.form.performanceEnable = true;
+        // 层序遍历，去除指标
+        levelOrderTraversal({
+          root: this.resourceTree,
+          cb({ node }) {
+            node._indicators = [];
+          },
+        });
+      }
+    },
+    // 处理告警参数
+    handleAlarmParams() {
+      // iom类型：
+      if (this.isTypeIOM) {
+        // 告警默认选中
+        this.form.alarmEnable = true;
+        // 实时发送选中
+        this.form.alarmSyncEnable = true;
+        this.$nextTick(() => {
+          // 告警类型默认选中全部
+          this.$refs.alarmTypeSelect[0].selectAll();
+        });
+      }
+    },
     handleTypeChange() {
       if (!this.ifShowUname) {
         this.form.userName = "";
@@ -337,6 +378,11 @@ export default {
       if (!this.ifShowPwd) {
         this.form.password = "";
       }
+
+      // 处理性能参数
+      this.handlePerfParams();
+      // 处理告警参数
+      this.handleAlarmParams();
     },
   },
 };
