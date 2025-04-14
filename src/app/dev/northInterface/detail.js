@@ -92,6 +92,9 @@ export default {
     alarmSyncEnableDisabled() {
       return this.isTypeIOM;
     },
+    alarmStatusDisabled() {
+      return this.isTypeIOM;
+    },
   },
   watch: {
     "form.label": {
@@ -367,6 +370,8 @@ export default {
         this.form.alarmEnable = true;
         // 实时发送选中
         this.form.alarmSyncEnable = true;
+        // 告警状态，选择告警，且告警状态disabled
+        this.form._alarmStatus = ["ALARM"];
         this.$nextTick(() => {
           // 告警类型默认选中全部
           this.$refs.alarmTypeSelect[0].selectAll();

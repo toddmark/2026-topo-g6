@@ -99,6 +99,7 @@ export default {
     value(val) {
       this.selValue = val;
       this.listDict();
+      this.disabledEnumTags();
     },
     selValue(val) {
       this.$emit("input", val); //值回显父组件
@@ -106,20 +107,24 @@ export default {
     },
     options(val) {
       this.listDict();
+      this.disabledEnumTags();
     },
     enum(val) {
       this.listDict();
+      this.disabledEnumTags();
     },
     disabled(val) {
       this.listDict();
+      this.disabledEnumTags();
     },
     ignore(val) {
       this.listDict();
+      this.disabledEnumTags();
     },
   },
   mounted() {
     this.listDict();
-    this.disabledEnumTags()
+    this.disabledEnumTags();
   },
   methods: {
     onChange(val) {
