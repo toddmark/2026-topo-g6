@@ -55,10 +55,13 @@ export default {
       const { resourceEnable, performanceEnable, alarmEnable } = this.form;
 
       if (resourceEnable) {
-        methods.push({
-          label: "资源",
-          value: this.ENUM.resource,
-        });
+        // IOM不显示资源tab
+        if (!this.isTypeIOM) {
+          methods.push({
+            label: "资源",
+            value: this.ENUM.resource,
+          });
+        }
       }
 
       if (performanceEnable) {
@@ -383,6 +386,11 @@ export default {
       this.handlePerfParams();
       // 处理告警参数
       this.handleAlarmParams();
+
+      this.$nextTick(() => {
+        // 切换类型后，默认选中第一个tab
+        this.currentTab = this.methods[0].value;
+      });
     },
   },
 };
