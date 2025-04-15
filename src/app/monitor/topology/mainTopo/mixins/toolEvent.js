@@ -354,8 +354,9 @@ export default {
           const lockedCombos = renderData.combos.filter(item => item.config.isLock).map(item => item.id);
 
           const renderDataNodes = renderData.nodes.filter(item =>
-            !item.config.isLock &&
-            (item.comboId ? !lockedCombos.includes(item.comboId) : true)
+            !item.config.isLock
+            && (item.comboId ? !lockedCombos.includes(item.comboId) : true)
+            && !isFloatImgById(item.id)
           );
 
           subgraphLayout.init({

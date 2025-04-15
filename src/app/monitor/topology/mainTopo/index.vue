@@ -2082,6 +2082,13 @@ export default {
               this.graph.updateItem(item, { ...positionMap[model.id] });
             }
           });
+
+          this.graph.getCombos().forEach((item) => {
+            const model = item.getModel();
+            if (positionMap[model.id]) {
+              this.graph.updateItem(item, { ...positionMap[model.id] });
+            }
+          });
         }
       });
     },
