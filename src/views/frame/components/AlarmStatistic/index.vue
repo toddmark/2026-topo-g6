@@ -1,5 +1,5 @@
 <template>
-  <div class="alarm-statistic-msg-container" v-show="count > 0">
+  <div class="alarm-statistic-msg-container">
     <el-badge
       class="userbar-badge"
       :class="getClassName()"
