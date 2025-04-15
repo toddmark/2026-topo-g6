@@ -510,6 +510,13 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
         }
       }
     }
+
+
+    // 字段同步逻辑
+    if (edge.config?.resourceInfo?.monitorState) {
+      edge.monitorState = edge.config?.resourceInfo?.monitorState;
+    }
+
     result.push(edge);
   })
   return result;
