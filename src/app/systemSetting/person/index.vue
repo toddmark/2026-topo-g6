@@ -2,7 +2,7 @@
   <div class="container person-container">
     <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
-        <org-tree 
+        <org-tree
           :nodeClick="getOrgPersons"
           :nodeId="nodeId"
           trigger-click-on-load
@@ -15,6 +15,23 @@
             <template #headers>
               <hite-button permission="sso:user:add" @click="addPerson">新增</hite-button>
               <hite-button permission="sso:user:del" @click="batchDelPerson">删除</hite-button>
+              <upload-excel
+                v-permission="['sso:user:add']"
+                key="import"
+                class="import-btn"
+                :onSuccess="importSuccess"
+                btnText="导入"
+              >
+                <hite-button :loading="importBtnLoading">导入</hite-button>
+              </upload-excel>
+              <hite-button
+                key="export"
+                permission="sso:user:add"
+                class="export-btn"
+                @click="exportResource"
+                :loading="exportResourceLoading"
+              >导出</hite-button
+              >
             </template>
             <template v-slot:row="data">
               <template v-if="data.column.name =='departmentId'">
@@ -25,6 +42,13 @@
               </template>
             </template>
           </hite-main-table>
+          <import-dialog
+            v-if="importDialogConfig.visible"
+            :visible="importDialogConfig.visible"
+            :tableConfig="importDialogConfig.tableConfig"
+            :list="importDialogConfig.list"
+            @close="closeImportDialog"
+          ></import-dialog>
         </div>
       </div>
     </left-right-template>
@@ -43,6 +67,6 @@
         padding: 3px 3px;
       }
     }
-       
+
   }
 </style>

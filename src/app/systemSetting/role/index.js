@@ -1,6 +1,18 @@
 import roleService from "@/api/systemSetting/role/roleService";
+import UploadExcel from "@/components/element-admin/UploadExcel/index.vue";
+import ImportDialog from "@/app/systemSetting/role/components/importDialog";
+import {
+  getImportDialogConfig,
+  label2KeyForImport,
+  filterLabel2Key,
+  filterColumns,
+} from "./utils/config";
+import {getArray} from "@/utils";
+import {formatImportList} from "@/app/systemSetting/role/utils/format";
+import {exportRoles, getRolesMap} from "@/app/systemSetting/role/utils/request";
 export default {
   name: 'role',
+  components: {UploadExcel,ImportDialog},
   data() {
     return {
       multipleSelection: [],
@@ -28,13 +40,18 @@ export default {
         },
         sort: { column: 'updatedTime', order: 'desc' },
       },
-      page: []
+      page: [],
+      currentSearchModel: {},
+      exportResourceLoading: false,
+      importBtnLoading: false,
+      importDialogConfig: getImportDialogConfig(),
     };
   },
   created() {
   },
   methods: {
     loadPage(config) {
+      this.currentSearchModel = JSON.parse(JSON.stringify(config));
       roleService.queryRole(config).then(res => {
         if (res.status == 200) {
           this.page = res.data.rows
@@ -138,6 +155,56 @@ export default {
           id
         },
       });
+    },
+    async importSuccess(data) {
+      this.importBtnLoading = true;
+
+      const label2Key = filterLabel2Key({
+        header: data.header,
+        label2Key: label2KeyForImport,
+      })
+      const results = getArray(data.results);
+      const { success: roleSuccess, rolesMap, roleMessage } = await getRolesMap();
+
+      if (!roleSuccess) {
+        this.$errorTip(`获取账户信息失败：${roleMessage}`);
+        this.importBtnLoading = false;
+        return;
+      }
+
+      const { formatedList } = formatImportList({
+        list: results,
+        label2Key,
+        rolesMap,
+      });
+
+      this.importDialogConfig.tableConfig.columns = filterColumns({
+        columns: this.importDialogConfig.tableConfig.columns,
+        label2Key,
+      });
+
+      this.importDialogConfig.list = formatedList;
+      this.importDialogConfig.visible = true;
+
+      this.importBtnLoading = false;
+    },
+    closeImportDialog() {
+      this.importDialogConfig = getImportDialogConfig();
+    },
+    async exportResource() {
+      this.exportResourceLoading = true;
+
+      const { success, message } = await exportRoles({
+        config: this.currentSearchModel,
+      });
+
+      if (success) {
+        this.$success("导出成功");
+      } else {
+        this.$errorTip("导出失败：" + message);
+      }
+
+      this.exportResourceLoading = false;
     },
   },
 };

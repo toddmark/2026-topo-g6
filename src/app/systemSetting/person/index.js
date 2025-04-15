@@ -1,10 +1,20 @@
-import orgService from '@/api/systemSetting/org/orgService.js';
 import personService from '@/api/systemSetting/person/personService.js';
 import OrgTree from '@/app/components/orgTree'
-
+import UploadExcel from "@/components/element-admin/UploadExcel/index.vue";
+import ImportDialog from "@/app/systemSetting/person/components/importDialog";
+import {
+  getImportDialogConfig,
+  label2KeyForImport,
+  filterLabel2Key,
+  filterColumns,
+} from "./utils/config";
+import {getArray} from "@/utils";
+import {exportPersons,getPersonsMap} from "@/app/systemSetting/person/utils/request";
+import {formatImportList} from "@/app/resource/db/utils/format";
 export default {
   name: 'person',
     components: {
+        UploadExcel,ImportDialog,
       OrgTree
     },
     computed: {
@@ -48,6 +58,10 @@ export default {
           sort: { column: 'updatedTime',order: 'desc'},
         },
         page: [],
+        currentSearchModel: {},
+        exportResourceLoading: false,
+        importBtnLoading: false,
+        importDialogConfig: getImportDialogConfig(),
       }
 
     },
@@ -62,6 +76,7 @@ export default {
           config = {filters: []}
         }
         config = {...this.config, ...config}
+        this.currentSearchModel = JSON.parse(JSON.stringify(config));
         personService.queryPersonList(config).then(res => {
           if(res.status == 200) {
             this.page = res.data.rows
@@ -173,11 +188,55 @@ export default {
           })
         })
       },
-      importPerson() {
+      async importSuccess(data) {
+        this.importBtnLoading = true;
 
+        const label2Key = filterLabel2Key({
+          header: data.header,
+          label2Key: label2KeyForImport,
+        })
+        const results = getArray(data.results);
+        const { success: personSuccess, personsMap, personMessage } = await getPersonsMap();
+
+        if (!personSuccess) {
+          this.$errorTip(`获取账户信息失败：${personMessage}`);
+          this.importBtnLoading = false;
+          return;
+        }
+
+        const { formatedList } = formatImportList({
+          list: results,
+          label2Key,
+          personsMap,
+        });
+
+        this.importDialogConfig.tableConfig.columns = filterColumns({
+          columns: this.importDialogConfig.tableConfig.columns,
+          label2Key,
+        });
+
+        this.importDialogConfig.list = formatedList;
+        this.importDialogConfig.visible = true;
+
+        this.importBtnLoading = false;
       },
-      exportPerson() {
+      closeImportDialog() {
+        this.importDialogConfig = getImportDialogConfig();
+      },
+      async exportResource() {
+        this.exportResourceLoading = true;
 
+        const { success, message } = await exportPersons({
+          config: this.currentSearchModel,
+        });
+
+        if (success) {
+          this.$success("导出成功");
+        } else {
+          this.$errorTip("导出失败：" + message);
+        }
+
+        this.exportResourceLoading = false;
       },
       freshOrgTree() {
         this.$refs.orgTree.reload()

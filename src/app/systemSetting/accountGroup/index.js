@@ -1,6 +1,18 @@
 import accountGroupService from "@/api/systemSetting/accountGroup/accountGroupService";
+import UploadExcel from "@/components/element-admin/UploadExcel/index.vue";
+import ImportDialog from "@/app/systemSetting/accountGroup/components/importDialog";
+import {
+  filterColumns,
+  filterLabel2Key,
+  getImportDialogConfig,
+  label2KeyForImport
+} from "@/app/systemSetting/accountGroup/utils/config";
+import {getArray} from "@/utils";
+import {formatImportList} from "@/app/systemSetting/accountGroup/utils/format";
+import {exportGroups,getGroupsMap} from "@/app/systemSetting/accountGroup/utils/request";
 export default {
   name: 'accountGroup',
+    components: {UploadExcel,ImportDialog},
   data() {
     return {
       multipleSelection: [],
@@ -25,12 +37,17 @@ export default {
         sort: { column: 'updatedTime', order: 'desc' },
       },
       page: [],
+      currentSearchModel: {},
+      exportResourceLoading: false,
+      importBtnLoading: false,
+      importDialogConfig: getImportDialogConfig(),
     };
   },
   created() {
   },
   methods: {
     loadPage(config) {
+      this.currentSearchModel = JSON.parse(JSON.stringify(config));
       accountGroupService.queryAccountGroup(config).then(res => {
         if (res.status == 200) {
           this.page = res.data.rows
@@ -133,6 +150,56 @@ export default {
           id: row["id"],
         },
       });
+    },
+    async importSuccess(data) {
+      this.importBtnLoading = true;
+
+      const label2Key = filterLabel2Key({
+        header: data.header,
+        label2Key: label2KeyForImport,
+      })
+      const results = getArray(data.results);
+      const { success: groupSuccess, groupsMap, groupMessage } = await getGroupsMap();
+
+      if (!groupSuccess) {
+        this.$errorTip(`获取账户信息失败：${groupMessage}`);
+        this.importBtnLoading = false;
+        return;
+      }
+
+      const { formatedList } = formatImportList({
+        list: results,
+        label2Key,
+        groupsMap,
+      });
+
+      this.importDialogConfig.tableConfig.columns = filterColumns({
+        columns: this.importDialogConfig.tableConfig.columns,
+        label2Key,
+      });
+
+      this.importDialogConfig.list = formatedList;
+      this.importDialogConfig.visible = true;
+
+      this.importBtnLoading = false;
+    },
+    closeImportDialog() {
+      this.importDialogConfig = getImportDialogConfig();
+    },
+    async exportResource() {
+      this.exportResourceLoading = true;
+
+      const { success, message } = await exportGroups({
+        config: this.currentSearchModel,
+      });
+
+      if (success) {
+        this.$success("导出成功");
+      } else {
+        this.$errorTip("导出失败：" + message);
+      }
+
+      this.exportResourceLoading = false;
     },
   },
 };
