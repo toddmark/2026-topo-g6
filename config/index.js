@@ -4,6 +4,8 @@
 
 const path = require('path')
 
+//192.168.200.107	10.1.20.249	Kylin(泰雷兹) 开发环境
+//192.168.200.109	10.1.20.211	KylinTest(泰雷兹) 测试环境
 const proxyOrigin = 'http://192.168.7.25:8082'
 // const proxyOrigin = 'http://192.168.7.28:8082'
 
