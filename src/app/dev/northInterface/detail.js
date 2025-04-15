@@ -32,6 +32,7 @@ export default {
       resourceTreeLevel: 1,
       indicatorDialog: getDefaultIndicatorDialog(),
       MQTT,
+      IOM,
     };
   },
   computed: {
@@ -81,10 +82,10 @@ export default {
       return methods;
     },
     ifShowUname() {
-      return [this.MQTT].includes(this.form.type);
+      return [this.MQTT, this.IOM].includes(this.form.type);
     },
     ifShowPwd() {
-      return [this.MQTT].includes(this.form.type);
+      return [this.MQTT, this.IOM].includes(this.form.type);
     },
     isTypeIOM() {
       return this.form.type === IOM;
