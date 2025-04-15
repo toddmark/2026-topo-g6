@@ -36,6 +36,7 @@ import NodeEditVue from "./nodeEdit.vue";
 import EdgeEditVue from "./edgeEdit.vue";
 import FloatImgVue from "./floatImg.vue";
 import ComboEditVue from "./comboEdit.vue";
+import { isFloatImgById } from "../g6Assets/utils";
 
 export default {
   name: "RightAttrBoxIndex",
@@ -70,7 +71,8 @@ export default {
         // 节点和链路的判断
         this.editType = item.type.includes("topo-node") ? "node" : "edge";
         // 浮动背景（地图）判断
-        if (item.id === "floatImgNode") {
+        console.log('item',item.id);
+        if (isFloatImgById(item.id.toString())) {
           this.editType = "floatImg";
           this.scale = item.width / item.height;
         }
