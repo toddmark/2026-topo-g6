@@ -119,9 +119,14 @@
                       <template v-slot:row="data">
                         <template v-if="data.column.name == 'value'">
                           <hite-enum v-model="data.row.value" :enum="data.row.dict" v-if="data.row.dataType == 'enum'"/>
-                          <span v-else>
-                            {{ formatValue({ row: data.row }) }}
-                          </span>
+                          <el-tooltip
+                            v-else
+                            effect="dark"
+                            :content="data.row.value + data.row.unit"
+                            placement="top-start"
+                          >
+                            <span>{{ formatValue({ row: data.row }) }}</span>
+                          </el-tooltip>
                         </template>
                       </template>
                     </hite-static-table>
@@ -137,9 +142,14 @@
                       <template v-slot:row="data">
                         <template v-if="data.column.name == 'value'">
                           <hite-enum v-model="data.row.value" :enum="data.row.dict" v-if="data.row.dataType == 'enum'"/>
-                          <span v-else>
-                            {{ formatValue({ row: data.row }) }}
-                          </span>
+                          <el-tooltip
+                            v-else
+                            effect="dark"
+                            :content="data.row.value + data.row.unit"
+                            placement="top-start"
+                          >
+                            <span>{{ formatValue({ row: data.row }) }}</span>
+                          </el-tooltip>
                         </template>
                       </template>
                     </hite-static-table>
