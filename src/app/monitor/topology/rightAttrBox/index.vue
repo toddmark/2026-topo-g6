@@ -318,7 +318,7 @@ export default {
     // color: var(--basic-font-color);
   }
   &.no-breadcrum {
-    height: calc(100vh - 85px);
+    height: calc(100vh - 130px);
   }
 }
 </style>
