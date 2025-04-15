@@ -129,6 +129,7 @@ export default {
   methods: {
     onChange(val) {
       this.dispatch('ElFormItem', 'el.form.change', [val]);
+      this.$emit("handle-change", val);
     },
     listDict() {
       //读不到enum属性，暂时没加key属性

@@ -109,7 +109,7 @@ export default {
       immediate: true,
     },
   },
-  created() {
+  mounted() {
     this.form.id = this.$route.params.id;
 
     this.init().then(() => {
@@ -139,6 +139,10 @@ export default {
         if (res.status === 200) {
           const data = getObject(res.data);
           this.form = getForm(data);
+
+          if (this.methods[0]) {
+            this.currentTab = this.methods[0].value;
+          }
         } else {
           this.$errorTip(res.message);
         }
@@ -167,7 +171,7 @@ export default {
       this.resourceTreeLevel = resourceTreeLevel;
 
       this.$nextTick(() => {
-        this.$refs.resourceTree.setCheckedKeys(resourceClass);
+        this.$refs.resourceTree?.setCheckedKeys(resourceClass);
       });
     },
     goback() {
@@ -342,9 +346,17 @@ export default {
     handleEnableChange(value, checked) {
       if (checked) {
         this.currentTab = value;
+        // 处理性能参数
+        this.handlePerfParams();
+        // 处理告警参数
+        this.handleAlarmParams();
       } else {
         if (this.currentTab === value) {
-          this.currentTab = this.methods[0].value;
+          if (this.methods[0]) {
+            this.currentTab = this.methods[0].value;
+          } else {
+            this.currentTab = ENUM.resource;
+          }
         }
       }
     },
