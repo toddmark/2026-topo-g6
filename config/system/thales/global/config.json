@@ -3,5 +3,6 @@
   "helpCenter": false,
   "loginMode": "inner",
   "loginUrl": "",
-  "rightTopCornerRing": true
+  "rightTopCornerRing": true,
+  "sysConfig": "thales"
 }

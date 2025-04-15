@@ -55,7 +55,7 @@
                         placeholder="请选择"
                         :disabled="ifEditMode || ifDetailMode"
                         :options="typeOpts"
-                        @change="handleTypeChange"
+                        @handle-change="handleTypeChange"
                       />
                     </hite-form-item>
                   </hite-col>
@@ -170,7 +170,7 @@
                       >
                     </hite-form-item>
                   </hite-col>
-                  <el-col :span="24">
+                  <el-col v-if="methods.length > 0" :span="24">
                     <hite-form-item label="通知内容">
                       <el-tabs v-model="currentTab" type="card">
                         <el-tab-pane
