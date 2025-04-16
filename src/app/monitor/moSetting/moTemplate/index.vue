@@ -82,6 +82,11 @@
                         <hite-select v-model="form.offlineRuleId" :options="offlineRuleOptions" v-else :disabled="mode == 'review'" key="2"></hite-select>
                       </hite-form-item>
                     </hite-col>
+                    <hite-col :span="12">
+                      <hite-form-item label="告警名称">
+                        <hite-input v-model="form.messageFormat" :readonly="mode == 'review'" />
+                      </hite-form-item>
+                    </hite-col>
                   </hite-row>
                   <hite-row>
                     <hite-form-item label="描述">
@@ -266,6 +271,11 @@
                               active-text="启用"
                               inactive-text="停用">
                             </hite-switch>
+                          </hite-form-item>
+                        </hite-col>
+                        <hite-col :span="12">
+                          <hite-form-item label="告警名称">
+                            <hite-input v-model="newAlarmRuleForm.messageFormat" />
                           </hite-form-item>
                         </hite-col>
                       </hite-row>
@@ -517,6 +527,11 @@
     height: 100%;
     display: flex;
     flex-direction: column;
+  }
+  ::v-deep {
+    .main-collapse-wrapper .main-content .content {
+      padding: 15px 68px 0px 40px;
+    }
   }
 }
 

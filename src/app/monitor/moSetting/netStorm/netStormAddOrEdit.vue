@@ -79,6 +79,11 @@
                       />
                     </hite-form-item>
                   </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="告警名称">
+                      <hite-input v-model="form.messageFormat" :readonly="ifDetailMode" />
+                    </hite-form-item>
+                  </hite-col>
                   <hite-col :span="24">
                     <hite-form-item label="描述">
                       <hite-input

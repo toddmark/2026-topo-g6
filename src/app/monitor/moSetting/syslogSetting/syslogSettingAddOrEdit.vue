@@ -127,6 +127,13 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="告警名称">
+                      <hite-input v-model="form.messageFormat" :readonly="ifDetailMode" />
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
               </main>
             </hite-collapse-item>
             <hite-collapse-item title="告警信息" name="2">
@@ -228,6 +235,7 @@ export default {
         oid: "",
         restoreCondition: [],
         alarmLevel: 3,
+        messageFormat: "",
         noticeMethodId: null,
       },
       ips: [],
@@ -315,6 +323,8 @@ export default {
       })
     } else {
       // 新增时
+      this.form.messageFormat = "${资源名称} ${IP} 发生 ${告警规则}，当前值：${当前值}";
+
       noticeOptionsPromise.finally(() => {
         this.$nextTick(() => {
           // watch props change after response of request
