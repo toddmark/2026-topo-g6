@@ -109,7 +109,7 @@ export default {
         this.$route.params.alarmLevelRingConfig = val;
         historyPageVue.instances.default.initQueryCondition().then(() => {
           historyPageVue.instances.default.$refs.table.reloadData();
-        })
+        });
       }
     },
 
@@ -211,6 +211,7 @@ export default {
 <style lang="scss" scoped>
 .alarm-statistic-msg-container {
   margin-right: 26px;
+
   .userbar-badge {
     ::v-deep {
       .el-badge__content.is-fixed {
@@ -224,12 +225,14 @@ export default {
       }
     }
   }
+
   .msg-wrapper {
     width: 20px;
     height: 32px;
     line-height: 32px;
     text-align: center;
     cursor: pointer;
+
     .hite-msg {
       font-size: 20px;
       color: #ffffff;
@@ -251,10 +254,12 @@ export default {
       padding: 0;
       border-bottom: 1px solid var(--msg-card__header_border-bottom);
     }
+
     .msg-header {
       display: flex;
       justify-content: flex-start;
       align-items: center;
+
       .msg-header-item {
         height: 38px;
         font-size: 14px;
@@ -263,38 +268,47 @@ export default {
         line-height: 38px;
         display: flex;
         align-items: center;
+
         .icon-item {
           font-size: 16px;
         }
       }
     }
+
     .msg-body {
       max-height: 462px;
       overflow-y: auto;
       overflow-x: hidden;
+
       .notice-message {
         border-radius: 4px;
         padding-right: 4px;
         width: 360px;
+
         &:not(&:last-of-type) {
           margin-bottom: 8px;
         }
+
         .msg-content {
           padding: 6px 20px;
           border-radius: 2px 2px 2px 2px;
           position: relative;
+
           .msg-content-row {
             display: flex;
             justify-content: flex-start;
             align-items: center;
             cursor: pointer;
+
             .msg-content-icon {
               margin-right: 20px;
+
               .message-icon {
                 width: 24px;
                 height: 24px;
               }
             }
+
             .msg-content-text {
               font-size: 14px;
               font-weight: 400;
@@ -303,12 +317,15 @@ export default {
               flex: 1;
               overflow: hidden;
               word-break: break-all;
+
               .msg-content-text-row {
                 overflow: hidden;
+
                 .content-label {
                   font-weight: 600;
                   float: left;
                 }
+
                 .content-info {
                   word-wrap: break-word;
                   display: block;
@@ -317,6 +334,7 @@ export default {
               }
             }
           }
+
           .msg-close {
             position: absolute;
             top: 6px;
@@ -330,16 +348,19 @@ export default {
 
       .no-message {
         height: 462px;
+
         .no-msg-wrapper {
           position: absolute;
           top: 50%;
           left: 50%;
           transform: translate(-50%, -50%);
         }
+
         .no-new-msg {
           width: 64px;
           height: 64px;
         }
+
         .no-msg-text {
           height: 26px;
           line-height: 26px;
@@ -349,9 +370,11 @@ export default {
         }
       }
     }
+
     .more-message {
       p {
         text-align: center;
+
         .more-text {
           display: inline-block;
           padding: 5px;
@@ -359,6 +382,7 @@ export default {
           font-weight: 400;
           text-align: center;
           cursor: pointer;
+
           .more-icon {
             color: #18afff;
             margin-bottom: 4px;
@@ -377,6 +401,7 @@ export default {
     }
   }
 }
+
 .userbar-badge-senior {
   ::v-deep {
     .el-badge__content {
@@ -384,6 +409,7 @@ export default {
     }
   }
 }
+
 .userbar-badge-lurgency {
   ::v-deep {
     .el-badge__content {
@@ -391,6 +417,7 @@ export default {
     }
   }
 }
+
 .userbar-badge-general {
   ::v-deep {
     .el-badge__content {
@@ -398,6 +425,7 @@ export default {
     }
   }
 }
+
 .userbar-badge-hint {
   ::v-deep {
     .el-badge__content {
@@ -411,36 +439,45 @@ export default {
 div.hite-notification__alarm-tip {
   width: 420px;
   padding: 12px 9px 8px 12px;
+
   .el-notification__group {
     flex: 1;
     margin: 0;
     overflow: hidden;
+
     .hite-form {
       margin-right: -10px;
+
       .el-form-item {
         padding-right: 10px !important;
         margin-bottom: 8px;
+
         .el-form-item__content {
           line-height: 22px;
+
           .alarm-level-label {
             position: relative;
             top: -1px;
             cursor: unset;
           }
         }
+
         .el-form-item__label {
           line-height: 22px;
           padding-right: 0;
           font-weight: 600;
         }
+
         .alarm-tip-content {
           line-height: 22px;
           overflow: hidden;
           white-space: nowrap;
           text-overflow: ellipsis;
         }
+
         .hite-placeholder {
           cursor: pointer;
+
           .alarm-label {
             color: #39adff;
           }
@@ -448,6 +485,7 @@ div.hite-notification__alarm-tip {
       }
     }
   }
+
   .el-notification__title {
     color: var(--basic-font-color);
     font-size: 14px;
@@ -458,9 +496,11 @@ div.hite-notification__alarm-tip {
     text-overflow: ellipsis;
     padding-right: 32px;
   }
+
   .el-notification__content {
     color: var(--text-color);
     margin-top: 16px;
+
     .hite-placeholder {
       line-height: 22px;
       display: inline-block;
@@ -468,6 +508,7 @@ div.hite-notification__alarm-tip {
       width: 100%;
     }
   }
+
   .el-notification__closeBtn {
     color: var(--el-dialog__headerbtn-el-icon-color);
     top: 15px;

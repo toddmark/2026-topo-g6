@@ -822,7 +822,7 @@ export default {
   width: 100%;
   bottom: 0;
   left: 0;
-  z-index: 9999;
+  z-index: 3000;
 }
 .fixed-drag {
   text-align: center;
