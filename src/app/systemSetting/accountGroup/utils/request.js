@@ -41,6 +41,7 @@ export const exportGroups = async ({ config } = {}) => {
   };
 
   try {
+    console.log("222222")
     await accountGroupService.exportGroups(config);
 
     result.success = true;

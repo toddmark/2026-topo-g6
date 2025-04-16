@@ -1,6 +1,6 @@
 import roleService from "@/api/systemSetting/role/roleService";
 import UploadExcel from "@/components/element-admin/UploadExcel/index.vue";
-import ImportDialog from "@/app/systemSetting/role/components/importDialog";
+import ImportDialog from "./components/importDialog/index.vue";
 import {
   getImportDialogConfig,
   label2KeyForImport,

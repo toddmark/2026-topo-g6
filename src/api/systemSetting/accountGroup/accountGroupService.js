@@ -1,5 +1,7 @@
 'use strict';
 import { ssoRequest } from '@/api/restful-api'
+import server from '@/api/server.js'
+import { getToken } from '@/utils/auth'
 
 //分页
 const queryAccountGroup = (model) => {
@@ -63,7 +65,7 @@ const getRolesByGroupId = (id) => {
 // 导出
 const exportGroups = (params) => {
   return new Promise((resolve, reject) => {
-    const href = server.getServer().cmdb + '/api/v1/sso/account/export'
+    const href = server.getServer().cmdb + '/api/v1/sso/group/export'
     let xhr = new XMLHttpRequest()
     xhr.open('POST', href, true)
     xhr.setRequestHeader("token", getToken())

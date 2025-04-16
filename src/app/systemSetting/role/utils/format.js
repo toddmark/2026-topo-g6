@@ -3,7 +3,7 @@ import utils from "@/utils/utils";
 const { uuid } = utils;
 
 const validateRequired = ({ role }) => {
-  const requiredProps = ["name", "mobile"];
+  const requiredProps = ["name"];
 
   return requiredProps.every((prop) => {
     const value = role[prop];

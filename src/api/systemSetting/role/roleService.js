@@ -1,5 +1,7 @@
 'use strict';
 import { ssoRequest } from '@/api/restful-api'
+import server from '@/api/server.js'
+import { getToken } from '@/utils/auth'
 
 //分页
 const queryRole = (model) => {

@@ -1,7 +1,7 @@
 import personService from '@/api/systemSetting/person/personService.js';
 import OrgTree from '@/app/components/orgTree'
 import UploadExcel from "@/components/element-admin/UploadExcel/index.vue";
-import ImportDialog from "@/app/systemSetting/person/components/importDialog";
+import ImportDialog from "./components/importDialog/index.vue";
 import {
   getImportDialogConfig,
   label2KeyForImport,

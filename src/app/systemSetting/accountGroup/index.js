@@ -1,6 +1,6 @@
 import accountGroupService from "@/api/systemSetting/accountGroup/accountGroupService";
 import UploadExcel from "@/components/element-admin/UploadExcel/index.vue";
-import ImportDialog from "@/app/systemSetting/accountGroup/components/importDialog";
+import ImportDialog from "./components/importDialog/index.vue";
 import {
   filterColumns,
   filterLabel2Key,
@@ -187,6 +187,8 @@ export default {
       this.importDialogConfig = getImportDialogConfig();
     },
     async exportResource() {
+      console.log("1111111")
+      console.log(this.currentSearchModel)
       this.exportResourceLoading = true;
 
       const { success, message } = await exportGroups({
