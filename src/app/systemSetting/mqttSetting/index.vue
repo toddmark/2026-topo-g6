@@ -38,16 +38,12 @@
               </hite-col>
               <hite-col :span="6">
                 <hite-form-item label="用户名">
-                  <hite-input
-                    v-model="form.fromUsername"
-                  ></hite-input>
+                  <hite-input v-model="form.fromUsername"></hite-input>
                 </hite-form-item>
               </hite-col>
               <hite-col :span="6">
                 <hite-form-item label="密码">
-                  <hite-input
-                    v-model="form.fromPassword"
-                  ></hite-input>
+                  <hite-input v-model="form.fromPassword"></hite-input>
                 </hite-form-item>
               </hite-col>
 
@@ -63,16 +59,12 @@
               </hite-col>
               <hite-col :span="6">
                 <hite-form-item label="用户名">
-                  <hite-input
-                    v-model="form.toUsername"
-                  ></hite-input>
+                  <hite-input v-model="form.toUsername"></hite-input>
                 </hite-form-item>
               </hite-col>
               <hite-col :span="6">
                 <hite-form-item label="密码">
-                  <hite-input
-                    v-model="form.toPassword"
-                  ></hite-input>
+                  <hite-input v-model="form.toPassword"></hite-input>
                 </hite-form-item>
               </hite-col>
             </hite-row>
@@ -99,8 +91,9 @@
                 ></hite-enum>
                 <span
                   v-if="data.column.name == 'status' && data.row.status === 0"
-                  >{{ data.row.failCause }}</span
                 >
+                  {{ data.row.failCause }}
+                </span>
               </template>
             </hite-main-table>
           </main>

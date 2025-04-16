@@ -1,7 +1,7 @@
 import G6 from "@antv/g6";
 import service from "@/api/display/indicator.js";
 import { lightCable, topoNodeData, floatBg } from "../../constant";
-import { edgesToServer, formatBytes, getPosIndex, isFloatImgById, isVirtualNode, renderHull } from "../../g6Assets/utils";
+import { edgesToServer, formatBytes, getPosIndex, globalConfigApplyElement, isFloatImgById, isVirtualNode, renderHull } from "../../g6Assets/utils";
 import { debounce, throttle } from "lodash";
 import { getTopology } from "@/api/topology";
 import alarmService from "@/api/monitor/alarmService";
@@ -384,6 +384,7 @@ export default {
         }
       }
       this.unSaveChange = true;
+      tempModel = globalConfigApplyElement(tempModel, this.config)
       this.graph.addItem("node", tempModel);
       return tempModel;
     },
