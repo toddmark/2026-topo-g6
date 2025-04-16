@@ -96,7 +96,7 @@
               </hite-static-table>
             </hite-form-item>
             <hite-form-item label="">
-              <guess :alarm="form"></guess>
+              <guess :alarm="form" :id="id"></guess>
             </hite-form-item>
           </main>
         </hite-collapse-item>
@@ -249,6 +249,7 @@
           </main>
         </hite-collapse-item>
         <hite-collapse-item
+          v-if="!hideMap.fishboneData"
           title="所有告警"
           name="4"
           class="fishbone-collapse-item"
@@ -259,7 +260,7 @@
             :showEllipsis="showEllipsis"
           />
         </hite-collapse-item>
-        <hite-collapse-item title="留言信息" name="5">
+        <hite-collapse-item v-if="!hideMap.confirmDataList" title="留言信息" name="5">
           <main
             class="msg-container"
             v-if="form.confirmDataList && form.confirmDataList.length > 0"
@@ -410,6 +411,17 @@ export default {
     guess,
   },
   inject: ["formData"],
+  props: {
+    id: {
+      type: [Number, String],
+    },
+    hideMap: {
+      type: Object,
+      default: () => {
+        return {};
+      },
+    },
+  },
   data() {
     return {
       stormAlarmTableConfig: {

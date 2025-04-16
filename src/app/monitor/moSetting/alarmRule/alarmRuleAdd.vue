@@ -76,6 +76,13 @@
                   </hite-col>
                 </hite-row>
                 <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="告警名称">
+                      <hite-input v-model="form.messageFormat" />
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
                   <hite-col>
                     <hite-form-item label="描述" prop="description">
                       <hite-input v-model="form.description" type="textarea" placeholder="请输入"></hite-input>

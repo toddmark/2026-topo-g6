@@ -78,6 +78,13 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="告警名称">
+                      <hite-input v-model="form.messageFormat" :readonly="mode == 'review'" />
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
                   <hite-row>
                     <hite-form-item label="描述">
                       <hite-input type="textarea" :rows="2" :placeholder="mode != 'review' ? '请输入' : ''"

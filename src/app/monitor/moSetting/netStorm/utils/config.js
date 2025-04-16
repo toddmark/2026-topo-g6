@@ -56,6 +56,7 @@ export const getDefaultForm = () => {
     label: "",
     alarmLevel: 5,
     interval: 5,
+    messageFormat: "",
     collectorId: null,
     collectorInPkt: "1500",
     collectorInPktEnable: true,
