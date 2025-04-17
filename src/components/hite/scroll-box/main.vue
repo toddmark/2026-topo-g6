@@ -79,10 +79,10 @@ export default {
       const clientHeight = scrollWrapper.clientHeight;
 
       // 如果距离顶部小于200px，隐藏到顶部按钮
-      this.showToTopBtn = scrollTop > 200;
+      this.showToTopBtn = scrollTop > 0;
 
       // 如果距离底部小于200px，隐藏到底部按钮
-      this.showToBottomBtn = scrollHeight - scrollTop - clientHeight > 200;
+      this.showToBottomBtn = scrollHeight - scrollTop - clientHeight > 0;
     },
     handleScroll() {
       this.debounceUtil.call(this.checkVisibility);
