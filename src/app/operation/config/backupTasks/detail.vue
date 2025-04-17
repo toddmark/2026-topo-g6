@@ -15,7 +15,7 @@
           key="save"
           @click="save"
           :loading="saving"
-          :disabled="ifEditMode && !unsave"
+          :disabled="(ifAddMode || ifEditMode) && !unsave"
           >保存</hite-button
         >
         <hite-button
