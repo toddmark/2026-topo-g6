@@ -509,7 +509,6 @@ export default {
       lldpViewVisible: false,
       updateHullLock: false,
       needToFitview: false,
-      refreshTopoRunning: false,
       tempCanvasPos: {
         zoom: "",
         canvasX: "",
@@ -1923,6 +1922,13 @@ export default {
 
       if (val.topology_element_add || val.topology_line_add) {
         console.log("!!!", val);
+
+        this.setLog({
+          topic: 'topology_element_line_add',
+          ip: '',
+          resourceId: '',
+          value: val
+        });
         const currentTopo = this.currentTopoId;
         const nodeTopoId = val.topology_element_add?.some(
           (item) => item.topologyId == currentTopo
@@ -1930,18 +1936,11 @@ export default {
         const lineTopoId = val.topology_line_add?.some(
           (item) => item.topologyId == currentTopo
         );
-        if (this.refreshTopoRunning) {
-          // return;
-        }
 
         if (nodeTopoId || lineTopoId) {
-          this.refreshTopoRunning = true;
           if (!this.isEdit) {
             this.refreshTopo({ notMove: true });
           }
-          setTimeout(() => {
-            this.refreshTopoRunning = false;
-          }, 3000);
         }
       }
     },
