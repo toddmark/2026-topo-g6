@@ -8,7 +8,6 @@
           :tool="tool"
           :selectedTool="selectedTool"
           @click="handleClick"
-          @dblclick="handleDblClick"
         />
       </div>
     </template>
