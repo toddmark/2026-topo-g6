@@ -1080,7 +1080,7 @@ export default {
       });
     },
 
-    refreshTopo() {
+    refreshTopo(options) {
       const params = {};
 
       if (this.config.zoom) {
@@ -1091,7 +1091,7 @@ export default {
         params.focus = [this.config.canvasX, this.config.canvasY];
       }
 
-      this.getTopologyData(this.currentTopoId, void 0, params);
+      this.getTopologyData(this.currentTopoId, params);
     },
 
     initialMoving(args = {}) {
