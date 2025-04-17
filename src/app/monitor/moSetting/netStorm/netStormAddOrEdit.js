@@ -131,7 +131,7 @@ export default {
         outDiscard: "",
       };
     } else if (this.ifAddMode) {
-      this.form.messageFormat = "${资源名称} ${IP} 发生 ${告警规则}，当前值：${当前值}";
+      this.form.messageFormat = "${IP} 发生 ${告警规则}，当前值：${当前值}";
     }
   },
   mounted() {
