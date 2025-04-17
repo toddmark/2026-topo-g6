@@ -10,7 +10,7 @@ import {
 } from "./utils/config";
 import {getArray} from "@/utils";
 import {exportPersons,getPersonsMap} from "@/app/systemSetting/person/utils/request";
-import {formatImportList} from "@/app/resource/db/utils/format";
+import {formatImportList} from "./utils/format";
 export default {
   name: 'person',
     components: {
