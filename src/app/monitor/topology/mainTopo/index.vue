@@ -507,7 +507,7 @@ export default {
         zoom: "",
         canvasX: "",
         canvasY: "",
-      }
+      },
     };
   },
 
@@ -897,6 +897,9 @@ export default {
               }
               if (typeof options?.fn === "function") {
                 fn();
+              }
+              if (typeof options === "function") {
+                options();
               }
               this.initG6(options);
               this.loadTopo = false;
