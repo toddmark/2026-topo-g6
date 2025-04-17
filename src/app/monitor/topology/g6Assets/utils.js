@@ -1317,29 +1317,48 @@ const updateArrowColor = (edgeModel, options) => {
   return edgeModel;
 };
 
-
 const globalConfigApplyElement = (model, config) => {
-/**
- * config: 全局设置 {
- *    nodeSize: 图元尺寸,
- *    nodeStyle: 图元风格
- *    nodeFontSize: 文本大小
- *    labelColor: 文本颜色
- *    nodeLabelType: 图元下标
- *    lineShape: 线条形状
- *    lineDash: 实虚线
- *    lineArrow: 箭头
- *    粗细
- *    文本大小
- *    文本颜色
- *    链路下标
- * }
- */
+  /**
+   * config: 全局设置 {
+   *    nodeSize: 图元尺寸,
+   *    nodeStyle: 图元风格
+   *    nodeFontSize: 文本大小
+   *    labelColor: 文本颜色
+   *    nodeLabelType: 图元下标
+   *    lineShape: 线条形状
+   *    lineDash: 实虚线
+   *    lineArrow: 箭头
+   *    粗细
+   *    文本大小
+   *    文本颜色
+   *    链路下标
+   * }
+   */
   if (!config) {
     return model;
   }
   let newModel = { ...model };
-  console.log('conf',config);
+  const {
+    nodeSize,
+    nodeStyle,
+    nodeFontSize,
+    labelColor,
+    nodeLabelType,
+    lineShape,
+    lineDash,
+    lineArrow,
+  } = config;
+  if (model.type.includes("node")) {
+    newModel.width = nodeSize;
+    newModel.height = nodeSize;
+    if (nodeStyle === "normal") {
+      newModel.type = "topo-node";
+    } else if (nodeStyle === "card") {
+      newModel.type = "topo-node-card";
+    }
+  }
+
+  console.log("conf", newModel, config);
   return newModel;
 };
 
