@@ -4,7 +4,7 @@ import registryTopoNodeCard from "../../g6Assets/topoNodeCard";
 import registryTopoNodeTerminal from "../../g6Assets/topoNodeTerminal";
 import registryTopoCombo from "../../g6Assets/topoCombo";
 import registryTopoEdge from "../../g6Assets/topoEdge";
-import registryLayoutTree from "../../g6Assets/layout/tree"
+import registryLayoutTree from "../../g6Assets/layout/tree";
 import tooltip from "../../g6Assets/tooltip";
 import {
   isFloatImgById,
@@ -19,8 +19,8 @@ import { alarmStatistic } from "@/api/topology";
 export default {
   data() {
     return {
-      currentGraphSize: { width: null, height: null }
-    }
+      currentGraphSize: { width: null, height: null },
+    };
   },
 
   mounted() {},
@@ -82,7 +82,7 @@ export default {
         }
 
         return true;
-      }
+      };
 
       const dragNodeShouldStart = (e, targetItem, self) => {
         // const model = e.item.getModel();
@@ -91,7 +91,7 @@ export default {
         // }
 
         return true;
-      }
+      };
 
       const dragNodeUpdate = (e, targetItem, self) => {
         const nodeModel = e.item.getModel();
@@ -227,7 +227,7 @@ export default {
               trigger: "ctrl",
               shouldBegin: (e) => {
                 // NMS2-6933修复，如果点击的是告警角标，则禁止选中
-                return !e.target.get('name')?.includes('alarm-');
+                return !e.target.get("name")?.includes("alarm-");
               },
             },
             // "drag-combo",
@@ -440,8 +440,12 @@ export default {
       });
 
       // NMS2-6802删除链路故障修复添加监听链路的删除事件
-      graph.on('afterremoveitem', (e) => {
-        if (e.item && e.item.type === 'topo-quadratic' && e.item.shape === 'topo-quadratic') {
+      graph.on("afterremoveitem", (e) => {
+        if (
+          e.item &&
+          e.item.type === "topo-quadratic" &&
+          e.item.shape === "topo-quadratic"
+        ) {
           this.updateEdgeTypeToLine(e.item);
         }
       });
@@ -464,17 +468,15 @@ export default {
       // 画布渲染
       graph.render();
 
-      this.initialMoving({ zoom, focus, config: this.config });
-      if (options?.notMove && this.tempCanvasPos.zoom && this.tempCanvasPos.canvasX) {
+      if (
+        options?.notMove &&
+        this.tempCanvasPos.zoom &&
+        this.tempCanvasPos.canvasX
+      ) {
         graph.zoom(this.tempCanvasPos.zoom);
         graph.translate(this.tempCanvasPos.canvasX, this.tempCanvasPos.canvasY);
-      } else if (
-        this.config.zoom ||
-        this.config.canvasX ||
-        this.config.canvasY
-      ) {
-        graph.zoom(this.config.zoom);
-        graph.translate(this.config.canvasX, this.config.canvasY);
+      } else {
+        this.initialMoving({ zoom, focus, config: this.config });
       }
 
       if (this.$refs["topoTool"]) {
@@ -589,7 +591,7 @@ export default {
       this.currentGraphSize = {
         width: this.graph.getWidth(),
         height: this.graph.getHeight(),
-      }
+      };
 
       this.$emit("isBusy", false);
       this.lastSaveData = this.graph.save();

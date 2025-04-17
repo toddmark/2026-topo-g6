@@ -1,10 +1,21 @@
 import accountService from "@/api/systemSetting/account/accountService";
 import { validatePassword, validatePwdExpired } from "@/utils/validate";
 import { getArray } from "@/utils/index";
-import { timePickerOptions } from "./utils/config";
+import UploadExcel from '@/components/element-admin/UploadExcel/index.vue'
+import ImportDialog from "./components/importDialog/index.vue";
+import {
+  timePickerOptions,
+  getImportDialogConfig,
+  label2KeyForImport,
+  filterLabel2Key,
+  filterColumns,
+} from "./utils/config";
+import { formatImportList } from "./utils/format";
+import { getAccountsMap, exportAccounts } from "./utils/request";
 
 export default {
   name: 'account',
+  components: { UploadExcel, ImportDialog },
   data() {
     return {
       rules: {
@@ -92,6 +103,10 @@ export default {
         sort: { column: 'updatedTime', order: 'desc' },
       },
       page: [],
+      currentSearchModel: {},
+      exportResourceLoading: false,
+      importBtnLoading: false,
+      importDialogConfig: getImportDialogConfig(),
       cfmLoading: false,
     }
   },
@@ -99,6 +114,8 @@ export default {
   },
   methods: {
     loadPage(config) {
+      this.currentSearchModel = JSON.parse(JSON.stringify(config));
+
       accountService.queryAccount(config).then(res => {
         if (res.status == 200) {
           const rows = getArray(res.data.rows);
@@ -294,6 +311,56 @@ export default {
         pwdExpired: null,
         lastPwdExpired: null,
       };
+    },
+    async importSuccess(data) {
+      this.importBtnLoading = true;
+
+      const label2Key = filterLabel2Key({
+        header: data.header,
+        label2Key: label2KeyForImport,
+      })
+      const results = getArray(data.results);
+      const { success: accountSuccess, accountsMap, accountMessage } = await getAccountsMap();
+
+      if (!accountSuccess) {
+        this.$errorTip(`获取账户信息失败：${accountMessage}`);
+        this.importBtnLoading = false;
+        return;
+      }
+
+      const { formatedList } = formatImportList({
+        list: results,
+        label2Key,
+        accountsMap,
+      });
+
+      this.importDialogConfig.tableConfig.columns = filterColumns({
+        columns: this.importDialogConfig.tableConfig.columns,
+        label2Key,
+      });
+
+      this.importDialogConfig.list = formatedList;
+      this.importDialogConfig.visible = true;
+
+      this.importBtnLoading = false;
+    },
+    closeImportDialog() {
+      this.importDialogConfig = getImportDialogConfig();
+    },
+    async exportResource() {
+      this.exportResourceLoading = true;
+
+      const { success, message } = await exportAccounts({
+        config: this.currentSearchModel,
+      });
+
+      if (success) {
+        this.$success("导出成功");
+      } else {
+        this.$errorTip("导出失败：" + message);
+      }
+
+      this.exportResourceLoading = false;
     },
     confirmPassword() {
       this.$refs.form.validate(async (valid) => {

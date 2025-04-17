@@ -1,22 +1,27 @@
 import G6 from "@antv/g6";
-import { getAlignType, executeAnimation, isFloatImgById, Grid, formatEdgeLabel, makeItemCapture } from "../../g6Assets/utils";
+import {
+  getAlignType,
+  executeAnimation,
+  isFloatImgById,
+  Grid,
+  formatEdgeLabel,
+  makeItemCapture,
+} from "../../g6Assets/utils";
 import { mode } from "crypto-js";
-import { nodeLabelOptions, linkLabelOptions } from "../../constant";
-import { exportPosition, importPosition } from "@/api/topology";
+import { nodeLabelOptions, linkLabelOptions, floatBg } from "../../constant";
+import { exportPosition, getTopology, importPosition } from "@/api/topology";
 
 export default {
-
   data() {
     return {
-      lastSearchItem: null, layoutCount: 0,
+      lastSearchItem: null,
+      layoutCount: 0,
     };
   },
 
-  mounted() {
-  },
+  mounted() {},
 
   methods: {
-
     /**
      *
      * @param {*} this 拓扑图 mainTopo Vue 实例
@@ -26,7 +31,9 @@ export default {
      */
     emitToolsClick(topoToolVue, type, value) {
       const renderData = this.graph?.save() || {};
-      const floatNodes = this.graph.getNodes().filter(item => isFloatImgById(item.getModel().id));
+      const floatNodes = this.graph
+        .getNodes()
+        .filter((item) => isFloatImgById(item.getModel().id));
       if (!this.graph) {
         return;
       }
@@ -43,7 +50,7 @@ export default {
       switch (type) {
         case "preview":
           if (this.isSaving) {
-            this.$message.warning("正在保存，请稍后")
+            this.$message.warning("正在保存，请稍后");
             return;
           }
           topoToolVue.isEdit = false;
@@ -57,30 +64,32 @@ export default {
             this.sortLayerOrder();
             this.deleteElementIds = [];
             this.deleteLineIds = [];
-          }
+          };
 
           const saveData = this.graph.save();
           if (this.unSaveChange) {
-            this.$hiteConfirm('是否保存对当前拓扑图所做的更改？', '提示', {
-              confirmButtonText: '保存',
-              cancelButtonText: '不保存',
-              type: 'info'
-            }).then(() => {
-              this.save();
-              this.graph.changeData(saveData);
-              fullCall();
-            }).catch(res => {
-              this.changeCurrentTopo({ id: this.currentTopoId });
-              fullCall();
+            this.$hiteConfirm("是否保存对当前拓扑图所做的更改？", "提示", {
+              confirmButtonText: "保存",
+              cancelButtonText: "不保存",
+              type: "info",
             })
+              .then(() => {
+                this.save();
+                this.graph.changeData(saveData);
+                fullCall();
+              })
+              .catch((res) => {
+                this.changeCurrentTopo({ id: this.currentTopoId });
+                fullCall();
+              });
             this.unSaveChange = false;
           } else {
-            this.config = this.lastSaveConfig
+            this.config = this.lastSaveConfig;
             this.graph.changeData(saveData);
             fullCall();
           }
-          this.updateCurrentHull()
-          makeItemCapture(floatNodes, false)
+          this.updateCurrentHull();
+          makeItemCapture(floatNodes, false);
           break;
 
         case "edit":
@@ -88,13 +97,13 @@ export default {
           this.graph.setMode("editNode");
           Grid.show();
           this.graph.changeData(this.graph.save());
-          this.graph.getCombos().forEach(item => {
+          this.graph.getCombos().forEach((item) => {
             item.update({});
-          })
+          });
           this.renderBackgroundImg();
           this.sortLayerOrder();
-          this.updateCurrentHull()
-          makeItemCapture(floatNodes, true)
+          this.updateCurrentHull();
+          makeItemCapture(floatNodes, true);
           break;
 
         case "save":
@@ -106,7 +115,10 @@ export default {
           break;
 
         case "alarmRePlay":
-          this.$toPage({ name: "topologyAlarmReplay", params: { id: this.currentTopoId } });
+          this.$toPage({
+            name: "topologyAlarmReplay",
+            params: { id: this.currentTopoId },
+          });
           break;
 
         // case "addNode":
@@ -115,12 +127,12 @@ export default {
         //   break;
 
         case "addResource":
-          this.$refs['addResource'].visible = true;
+          this.$refs["addResource"].visible = true;
           this.addResource = value;
           break;
 
         case "addPhyNode":
-          this.$refs['addPhyNode'].visible = true;
+          this.$refs["addPhyNode"].visible = true;
           break;
 
         case "addEdge":
@@ -145,12 +157,12 @@ export default {
           break;
 
         case "zoomOut":
-          const { x: outX, y: outY } = this.graph.getGraphCenterPoint()
+          const { x: outX, y: outY } = this.graph.getGraphCenterPoint();
           this.graph.zoom(1.1, { x: outX, y: outY });
           // this.graph.fitCenter();
           break;
         case "zoomIn":
-          const { x: inX, y: inY } = this.graph.getGraphCenterPoint()
+          const { x: inX, y: inY } = this.graph.getGraphCenterPoint();
           this.graph.zoom(0.9, { x: inX, y: inY });
           break;
         case "restore":
@@ -166,7 +178,10 @@ export default {
           // this.graph.fitView(0);
           // 自适应
           // NMS2-6940 点击全屏后再点击自适应，会有部分图元放到了默认画布之外
-          this.graph.changeSize(this.currentGraphSize.width, this.currentGraphSize.height);
+          this.graph.changeSize(
+            this.currentGraphSize.width,
+            this.currentGraphSize.height
+          );
           this.graph.fitView([20, 20, 20, 20]);
           break;
         case "eagleEye":
@@ -187,14 +202,12 @@ export default {
         case "topoAlarm":
           topoToolVue.toolConfig.topoAlarm = !topoToolVue.toolConfig.topoAlarm;
           if (topoToolVue.toolConfig.topoAlarm) {
-
-            const isFixed =
-              this.$$hiteConfig.topo.config.topoAlarm.fixed;
+            const isFixed = this.$$hiteConfig.topo.config.topoAlarm.fixed;
             if (!isFixed) {
-              const width = topoToolVue.$el.getBoundingClientRect().width
+              const width = topoToolVue.$el.getBoundingClientRect().width;
               this.$nextTick(() => {
                 this.$refs.topoAlarm.$el.style.width = width + "px";
-              })
+              });
             }
           }
           break;
@@ -218,45 +231,48 @@ export default {
           this.graph.zoomTo(1);
 
           setTimeout(() => {
-            let title = this.graphTitle.split('__')[0] + '__' + new Date().toLocaleString();
+            let title =
+              this.graphTitle.split("__")[0] +
+              "__" +
+              new Date().toLocaleString();
             this.graph.downloadFullImage(title, "image/png", {
               backgroundColor: finalBgcolor,
               padding: [15, 15, 15, 15],
             });
             this.graph.zoomTo(currentZoom);
             this.changeLoading(false);
-          }, 1000)
+          }, 1000);
 
           break;
 
         case "layoutType":
           let layoutConfig = {
             // label: "同心圆",
-            "concentric": {
+            concentric: {
               type: "concentric",
-              nodeSize: 100,             // 可选
-              sortBy: 'x',
-              preventOverlap: true,     // 可选，必须配合 nodeSize
-              strictRadial: false,       // 可选
-              workerEnabled: true
+              nodeSize: 100, // 可选
+              sortBy: "x",
+              preventOverlap: true, // 可选，必须配合 nodeSize
+              strictRadial: false, // 可选
+              workerEnabled: true,
             },
             // label: "辐射",
-            "radial": {
+            radial: {
               type: "radial",
               nodeSize: 600,
-              preventOverlap: true,     // 可选，必须配合 nodeSize
-              strictRadial: false,       // 可选
-              workerEnabled: true
+              preventOverlap: true, // 可选，必须配合 nodeSize
+              strictRadial: false, // 可选
+              workerEnabled: true,
             },
             // label: "环形",
-            "circular": {
-              type: 'circular',
+            circular: {
+              type: "circular",
               radius: renderData.nodes.length * 10 + 100,
             },
             // label: "树形",
-            "dagre": {
-              type: 'dagre',
-              rankdir: 'TB'
+            dagre: {
+              type: "dagre",
+              rankdir: "TB",
               // type: 'circular',
               // startRadius: 100, // 可选
               // endRadius: 1000, // 可选
@@ -265,17 +281,17 @@ export default {
               // angleRatio: 100, // 可选
             },
             // label: "网格",
-            "grid": {
+            grid: {
               // center: [0, 0],
-              type: 'grid',
+              type: "grid",
               begin: [0, 0],
               nodeSize: 150,
               preventOverlap: true,
-              preventOverlapPadding: 600
+              preventOverlapPadding: 600,
             },
             // label: "弹力",
-            "force": {
-              type: 'force',
+            force: {
+              type: "force",
               linkDistance: 150,
               nodeStrength: 100,
               edgeStrength: 1,
@@ -283,8 +299,8 @@ export default {
               nodeSize: 600,
             },
             "tree-layout": {
-              type: "tree-layout"
-            }
+              type: "tree-layout",
+            },
             // "force2": {
             //   type: 'force2',
             //   linkDistance: 150,
@@ -317,27 +333,31 @@ export default {
           };
           //
           if (renderData.nodes.length > 200) {
-            this.changeLoading(true, "拓扑布局中...")
+            this.changeLoading(true, "拓扑布局中...");
           }
           this.$refs.topoTool.showSaveTip = true;
           this.unSaveChange = true;
           // console.log("🚀 ~ emitToolsClick ~ renderData:", renderData)
 
-          const selectedNodes = this.graph.findAllByState('node', 'selected');
+          const selectedNodes = this.graph.findAllByState("node", "selected");
           if (selectedNodes.length > 1) {
             const layoutItem = layoutConfig[topoToolVue.layoutType];
-            if (topoToolVue.layoutType === 'grid') {
+            if (topoToolVue.layoutType === "grid") {
               this.layoutCount++;
-              layoutConfig[topoToolVue.layoutType].begin = [100 * this.layoutCount, 100 * this.layoutCount];
+              layoutConfig[topoToolVue.layoutType].begin = [
+                100 * this.layoutCount,
+                100 * this.layoutCount,
+              ];
             }
 
             const subgraphLayout = new G6.Layout[layoutItem.type](layoutItem);
 
             subgraphLayout.init({
-              nodes: selectedNodes.filter(item => !item.getModel().config.isLock).map(item => item.getModel()),
+              nodes: selectedNodes
+                .filter((item) => !item.getModel().config.isLock)
+                .map((item) => item.getModel()),
               // edges: selectedEdges,
             });
-
 
             // 执行布局
             subgraphLayout.execute();
@@ -348,20 +368,24 @@ export default {
             return;
           }
 
-
           this.graph.destroyLayout();
-          const subgraphLayout = new G6.Layout[layoutConfig[topoToolVue.layoutType].type](layoutConfig[topoToolVue.layoutType]);
-          const lockedCombos = renderData.combos.filter(item => item.config.isLock).map(item => item.id);
+          const subgraphLayout = new G6.Layout[
+            layoutConfig[topoToolVue.layoutType].type
+          ](layoutConfig[topoToolVue.layoutType]);
+          const lockedCombos = renderData.combos
+            .filter((item) => item.config.isLock)
+            .map((item) => item.id);
 
-          const renderDataNodes = renderData.nodes.filter(item =>
-            !item.config.isLock
-            && (item.comboId ? !lockedCombos.includes(item.comboId) : true)
-            && !isFloatImgById(item.id)
+          const renderDataNodes = renderData.nodes.filter(
+            (item) =>
+              !item.config.isLock &&
+              (item.comboId ? !lockedCombos.includes(item.comboId) : true) &&
+              !isFloatImgById(item.id)
           );
 
           subgraphLayout.init({
             nodes: renderDataNodes,
-            combos: renderData.combos.filter(item => !item.config.isLock),
+            combos: renderData.combos.filter((item) => !item.config.isLock),
             // edges: renderData.edges,
           });
 
@@ -373,21 +397,21 @@ export default {
 
           // 动画执行完差不多1s左右，就这样吧，累了
           setTimeout(() => {
-            this.updateCurrentHull()
-          }, 1000)
+            this.updateCurrentHull();
+          }, 1000);
 
           break;
 
         case "alignType":
-          const nodes = this.graph.findAllByState('node', 'selected');
+          const nodes = this.graph.findAllByState("node", "selected");
           if (nodes.length < 2) {
-            this.$message.warning('请选中至少两个节点');
+            this.$message.warning("请选中至少两个节点");
             return;
           }
           const updateNodes = getAlignType(topoToolVue.alignType, nodes);
           this.$refs.topoTool.showSaveTip = true;
           this.unSaveChange = true;
-          updateNodes.map(item => {
+          updateNodes.map((item) => {
             const model = item.node.getModel();
             const { isLock } = model.config;
             // 没有锁定才更新
@@ -432,9 +456,9 @@ export default {
           break;
 
         case "nodeStyleNormal":
-          this.graph.getNodes().forEach(item => {
-            item.update({ type: 'topo-node' });
-          })
+          this.graph.getNodes().forEach((item) => {
+            item.update({ type: "topo-node" });
+          });
           // this.rePaint();
           this.config.nodeStyle = "normal";
           this.graph.changeData(renderData);
@@ -442,11 +466,11 @@ export default {
           break;
 
         case "nodeStyleCard":
-          this.graph.getNodes().forEach(item => {
+          this.graph.getNodes().forEach((item) => {
             const model = item.getModel();
-            model.config.fontSize = model.width * 12 / 50;
-            item.update({ ...model, type: 'topo-node-card' });
-          })
+            model.config.fontSize = (model.width * 12) / 50;
+            item.update({ ...model, type: "topo-node-card" });
+          });
           // this.rePaint();
           this.config.nodeStyle = "card";
           this.graph.changeData(renderData);
@@ -454,12 +478,14 @@ export default {
           break;
 
         case "nodeLabel":
-          this.graph.getNodes()?.forEach(item => {
+          this.graph.getNodes()?.forEach((item) => {
             const model = item.getModel();
             const { config } = model;
             let showLabel = true;
             if (config.isVirtualNode) {
-              showLabel = this.config.nodeLabelType.includes(nodeLabelOptions[0].value);
+              showLabel = this.config.nodeLabelType.includes(
+                nodeLabelOptions[0].value
+              );
             } else {
               showLabel = this.config.nodeLabelType.length > 0;
             }
@@ -467,35 +493,37 @@ export default {
               showLabel,
               config: {
                 ...model.config,
-                nodeLabelType: this.config.nodeLabelType
-              }
-            })
+                nodeLabelType: this.config.nodeLabelType,
+              },
+            });
           });
           this.graph.changeData(renderData);
           topoToolVue.getTopoSearchResult();
           break;
 
         case "edgeLabel":
-          this.graph.getEdges()?.forEach(item => {
+          this.graph.getEdges()?.forEach((item) => {
             const model = item.getModel();
             const { config, labelCfg } = model;
             if (!config) {
               return;
             }
 
-
             const newConfig = {
               ...model.config,
-              linkLabelType: this.config.linkLabelType
-            }
+              linkLabelType: this.config.linkLabelType,
+            };
 
             let resultLabel = formatEdgeLabel({
-              ...model, config: newConfig
+              ...model,
+              config: newConfig,
             });
 
             let showLabel = false;
             if (config.isVirtualEdge) {
-              if (this.config?.linkLabelType?.includes(linkLabelOptions[0].value)) {
+              if (
+                this.config?.linkLabelType?.includes(linkLabelOptions[0].value)
+              ) {
                 showLabel = true;
               } else {
                 showLabel = false;
@@ -508,12 +536,11 @@ export default {
               showLabel,
               labelCfg: {
                 ...labelCfg,
-                refY: this.config.linkLabelType.length * 7
+                refY: this.config.linkLabelType.length * 7,
               },
               label: resultLabel,
-              config: newConfig
-            })
-
+              config: newConfig,
+            });
           });
           this.graph.changeData(renderData);
           break;
@@ -521,58 +548,70 @@ export default {
         case "search":
           // !onselect 在这里 src\app\monitor\topology\childComps\TopoTool.vue changeSearchLabel
           // !这里是 onchange
-          if (topoToolVue.searchLabel == null || topoToolVue.searchLabel === '') {
-            break
+          if (
+            topoToolVue.searchLabel == null ||
+            topoToolVue.searchLabel === ""
+          ) {
+            break;
           }
           if (this.lastSearchItem && !this.lastSearchItem.destroyed) {
             this.lastSearchItem.setState("selected", false);
           }
           // 先判断是否能完整匹配终端定位节点，如果匹配了，则只选中终端和它的关联设备
-          let terminalLinkNode = this.graph.find('node', node => {
+          let terminalLinkNode = this.graph.find("node", (node) => {
             const model = node.getModel();
-            if (model.type === 'topo-node-terminal') {
+            if (model.type === "topo-node-terminal") {
               if (model.label === topoToolVue.searchLabel) {
-                return true
+                return true;
               } else {
-                return false
+                return false;
               }
             }
-          })
+          });
           if (terminalLinkNode) {
-            const model = terminalLinkNode.getModel()
-            const linkResourceId = model.config.linkResourceId
-            const linkNode = this.graph.find('node', node => {
+            const model = terminalLinkNode.getModel();
+            const linkResourceId = model.config.linkResourceId;
+            const linkNode = this.graph.find("node", (node) => {
               return node.getModel().resourceId === parseInt(linkResourceId);
-            })
-            this.graph.getNodes()?.map(item => {
+            });
+            this.graph.getNodes()?.map((item) => {
               item.setState("selected", false);
             });
 
-            this.graph.getEdges()?.map(item => {
+            this.graph.getEdges()?.map((item) => {
               item.setState("selected", false);
             });
             terminalLinkNode.setState("selected", true);
             linkNode && linkNode.setState("selected", true);
-            const node = linkNode || terminalLinkNode
+            const node = linkNode || terminalLinkNode;
             executeAnimation(node, this.graph);
-            break
+            break;
           }
-          let items = this.graph.findAll('node', (node) => {
+          let items = this.graph.findAll("node", (node) => {
             const model = node.getModel();
-            if (model.type === 'topo-node-terminal') {
-              return
+            if (model.type === "topo-node-terminal") {
+              return;
             }
             const { config } = model;
-            let customLabel = ""
-            let resourceLabel = ""
-            let ip = ""
-            let mac = ""
+            let customLabel = "";
+            let resourceLabel = "";
+            let ip = "";
+            let mac = "";
 
             if (!config.isVirtualNode) {
-              customLabel = config.customLabel || '';
-              resourceLabel = config.resourceInfo && config.resourceInfo.label || model.label || "";
-              ip = config.resourceInfo && config.resourceInfo.ip || model.ip || "";
-              mac = config.resourceInfo && config.resourceInfo.mac || model.mac || "";
+              customLabel = config.customLabel || "";
+              resourceLabel =
+                (config.resourceInfo && config.resourceInfo.label) ||
+                model.label ||
+                "";
+              ip =
+                (config.resourceInfo && config.resourceInfo.ip) ||
+                model.ip ||
+                "";
+              mac =
+                (config.resourceInfo && config.resourceInfo.mac) ||
+                model.mac ||
+                "";
             } else {
               customLabel = config.customLabel || "";
               // resourceLabel = model.label;
@@ -612,15 +651,18 @@ export default {
             //   }
             // }
             // console.log('labels', labels);
-            if (labels.some(item => item.includes(topoToolVue.searchLabel))) {
+            if (labels.some((item) => item.includes(topoToolVue.searchLabel))) {
               result = true;
             }
 
             return result;
           });
 
-          const tempEdges = this.graph.findAll('edge', (edge) => {
-            const textShapes = edge.getContainer().getChildren().filter(item => item.get('name').includes('text-shape'))
+          const tempEdges = this.graph.findAll("edge", (edge) => {
+            const textShapes = edge
+              .getContainer()
+              .getChildren()
+              .filter((item) => item.get("name").includes("text-shape"));
             let result = false;
 
             textShapes.forEach((text) => {
@@ -630,36 +672,37 @@ export default {
               }
             });
             return result;
-          })
+          });
 
           const tempComboxs = this.graph.getCombos().filter((item) => {
             const model = item.getModel();
-            return model.label === topoToolVue.searchLabel || topoToolVue.searchLabel === '';
-          })
+            return (
+              model.label === topoToolVue.searchLabel ||
+              topoToolVue.searchLabel === ""
+            );
+          });
 
           // items = items.concat(tempEdges, tempComboxs);
           if (items.length === 0) {
             this.$message.error("没有找到");
             break;
-          };
-          this.graph.getNodes()?.map(item => {
+          }
+          this.graph.getNodes()?.map((item) => {
             item.setState("selected", false);
             item.update({});
           });
 
-          this.graph.getEdges()?.map(item => {
+          this.graph.getEdges()?.map((item) => {
             item.setState("selected", false);
           });
 
-
           if (items.length >= 1) {
-            items.forEach(item => {
-
+            items.forEach((item) => {
               item.setState("selected", true);
               // this.$nextTick(() => {
               //   item.update({})
               // })
-            })
+            });
             this.lastSearchItem = items[0];
             // console.log("🚀 ~ emitToolsClick ~ items[0]:", items[0].getModel().id)
             executeAnimation(items[0], this.graph);
@@ -675,15 +718,15 @@ export default {
 
         case "exportPosition":
           if (this.$refs.topoTool.showSaveTip) {
-            this.$hiteConfirm('导出前有未保存的位置变化，是否保存?', '提示', {
-              confirmButtonText: '保存',
-              cancelButtonText: '不保存',
-              type: 'info'
+            this.$hiteConfirm("导出前有未保存的位置变化，是否保存?", "提示", {
+              confirmButtonText: "保存",
+              cancelButtonText: "不保存",
+              type: "info",
             }).then(() => {
               this.save(() => {
                 exportPosition(this.currentTopoId);
               });
-            })
+            });
           } else {
             exportPosition(this.currentTopoId);
           }
@@ -705,10 +748,10 @@ export default {
     rePaint() {
       this.graph.changeData();
       setTimeout(() => {
-        this.graph.getNodes()?.forEach(item => {
+        this.graph.getNodes()?.forEach((item) => {
           item.toFront();
-        })
-      }, 1000)
+        });
+      }, 1000);
     },
 
     getSummaries(param) {
@@ -716,11 +759,11 @@ export default {
       const sums = [];
       columns.forEach((column, index) => {
         if (index === 0) {
-          sums[index] = '总价';
+          sums[index] = "总价";
           return;
         }
-        const values = data.map(item => Number(item[column.property]));
-        if (!values.every(value => isNaN(value))) {
+        const values = data.map((item) => Number(item[column.property]));
+        if (!values.every((value) => isNaN(value))) {
           sums[index] = values.reduce((prev, curr) => {
             const value = Number(curr);
             if (!isNaN(value)) {
@@ -729,13 +772,210 @@ export default {
               return prev;
             }
           }, 0);
-          sums[index] += ' 元';
+          sums[index] += " 元";
         } else {
-          sums[index] = 'N/A';
+          sums[index] = "N/A";
         }
       });
 
       return sums;
-    }
+    },
+
+    async delete(options) {
+      // 查询所有选中的元素
+      const nodes = this.graph.findAllByState("node", "selected");
+      const edges = this.graph.findAllByState("edge", "selected");
+      const combos = this.graph
+        .getCombos()
+        .filter((item) => item.hasState("selected"));
+
+      let isDelete = false;
+      let isValidate = true;
+      let validateMsg = "";
+      // console.log(
+      //   "🚀 ~ delete ~ nodes.length + edges.length + combos.length:",
+      //   nodes.length,
+      //   edges.length,
+      //   combos.length
+      // );
+
+      if (nodes.length + edges.length + combos.length === 0) {
+        this.$message.error("请先选择元素");
+        return;
+      }
+
+      const result = await this.$hiteConfirm(
+        "是否删除所选节点或链路？",
+        "提示",
+        {
+          type: "warning",
+        }
+      );
+      if (result !== "confirm") {
+        return;
+      }
+
+      // !requirement changed!
+      // nodes.forEach((item) => {
+      //   const model = item.getModel();
+      //   if (!model.config.isVirtualNode && isWholeNetTopo(this.config.name)) {
+      //     isValidate = false;
+      //     validateMsg = "全网拓扑图物理资源不可删除!";
+      //   }
+      // });
+
+      // !requirement changed!
+      // edges.forEach((item) => {
+      //   const model = item.getModel();
+      //   if (!model.config.isVirtualEdge && isWholeNetTopo(this.config.name)) {
+      //     isValidate = false;
+      //     validateMsg = "全网拓扑图物理资源不可删除!";
+      //   }
+      // });
+
+      if (!isValidate) {
+        this.$message.error(validateMsg);
+        return;
+      }
+
+      const needToDelete = [];
+      isDelete = true;
+      nodes.forEach((item) => {
+        const model = item.getModel();
+        if (!model.id.includes(floatBg)) {
+          const allNodeEdge = item.getEdges();
+          allNodeEdge.map((item) => {
+            const model = item.getModel();
+            this.deleteLineIds.push(model.id);
+          });
+
+          if (!model.id.includes("temp")) {
+            this.deleteElementIds.push(model.id);
+          }
+        } else {
+          const restBg = this.config.backgroundSet.floatImg.filter(
+            (item) => item.id !== model.id
+          );
+          this.config.backgroundSet.floatImg = restBg;
+        }
+
+        needToDelete.push(item);
+      });
+
+      edges.forEach((item) => {
+        const model = item.getModel();
+        if (!model.id.includes("temp")) {
+          this.deleteLineIds.push(model.id);
+        }
+        // this.graph.removeItem(item);
+      });
+
+      // !先删除线，再删除点
+      needToDelete.forEach((item) => {
+        this.graph.removeItem(item);
+      });
+
+      // 所有线再移除一遍，防止出现NMS2-5168的问题
+      this.deleteLineIds.forEach((lineId) => {
+        this.graph.removeItem(lineId);
+      });
+
+      combos.forEach((item) => {
+        const model = item.getModel();
+        this.graph.expandCombo(item);
+        this.graph.uncombo(item);
+        if (!model.id.includes("temp")) {
+          this.deleteElementIds.push(model.id);
+        }
+      });
+
+      if (isDelete) {
+        if (!options?.callback) {
+          this.unSaveChange = true;
+          this.$message.success("删除成功,请点击【保存】!");
+        } else {
+          options?.callback();
+        }
+        // this.aftercreateedge();
+      }
+    },
+
+    batchDelete(val) {
+      val.forEach((item) => {
+        const node = this.graph.findById(item);
+        if (node) {
+          const model = node.getModel();
+          this.deleteElementIds.push(model.id);
+          this.graph.removeItem(node);
+        }
+      });
+    },
+
+    cleanDelete() {
+      this.deletedNodes = [];
+      this.$refs["cleanDeleted"].dialogVisible = true;
+      this.$refs["cleanDeleted"].checkAll = true;
+      const deletedNodes = this.graph
+        .getNodes()
+        .filter((item) => item.getModel().config?.hasDeleted);
+      deletedNodes.map((item) => {
+        const model = item.getModel();
+        this.deletedNodes.push({
+          id: model.id,
+          ip: model.ip,
+          resourceClass: model.resourceClass,
+        });
+      });
+      this.deletedNodes.sort((a, b) => {
+        const num1 = Number(
+          a.ip
+            .split(".")
+            .map((num) => `000${num}`.slice(-3))
+            .join("")
+        );
+        const num2 = Number(
+          b.ip
+            .split(".")
+            .map((num) => `000${num}`.slice(-3))
+            .join("")
+        );
+        return num1 - num2;
+      });
+    },
+    updatePosition(options) {
+      getTopology(this.currentTopoId).then(({ data }) => {
+        const positionMap = {};
+        if (data.elements.length > 0) {
+          data.elements.forEach((item) => {
+            if (item.x && item.y) {
+              positionMap[item.id] = { x: item.x, y: item.y };
+            }
+          });
+
+          this.graph.getNodes().forEach((item) => {
+            const model = item.getModel();
+            if (positionMap[model.id]) {
+              this.graph.updateItem(item, { ...positionMap[model.id] });
+            }
+          });
+
+          this.graph.getCombos().forEach((item) => {
+            const model = item.getModel();
+            if (positionMap[model.id]) {
+              this.graph.updateItem(item, { ...positionMap[model.id] });
+            }
+          });
+        }
+      });
+    },
+
+    addEdge(value) {
+      if (value) {
+        this.graph.emit("canvas:click", {});
+        this.graph.setMode("editEdge");
+      } else {
+        this.graph.setMode("editNode");
+      }
+    },
   },
 };
