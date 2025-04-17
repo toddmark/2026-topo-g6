@@ -2,6 +2,7 @@ import appAccoutService from "@/api/systemSetting/account/appAccount.js";
 import { validateIp } from "@/components/hite/ip/rule";
 import { splitString, getArray } from "@/utils/index";
 import conditionTableVue from "@/app/monitor/moSetting/syslogSetting/conditionTable";
+import metaResource from "@/app/components/meta/resource/index.vue";
 import { syslogLevel, syslogType } from "./constant";
 import { getDefaultSamplingForm, getDefaultTrapReceiveForm, getDefaultSyslogReceiveForm } from "./utils";
 import { updateSampling } from "./utils/request";
@@ -9,6 +10,7 @@ import { updateSampling } from "./utils/request";
 export default {
   name: 'sampling',
   components: {
+    metaResource,
     conditionTableVue,
   },
   computed: {
@@ -23,6 +25,9 @@ export default {
       return port.map((portString) => {
         return { label: portString, value: portString };
       });
+    },
+    ifMetaCustom() {
+      return this.meta === "custom";
     },
   },
   created() {
@@ -110,9 +115,6 @@ export default {
           label: [
             { required: true, message: '不能为空', trigger: 'change' }
           ],
-          // ipRange: [
-          //   { required: true, message: '不能为空', trigger: 'change' }
-          // ],
         },
       },
       edit: {
@@ -125,18 +127,13 @@ export default {
           label: [
             { required: true, message: '不能为空', trigger: 'change' }
           ],
-          // ipRange: [
-          //   { required: true, message: '不能为空', trigger: 'blur' }
-          // ],
         }
       },
       // sampling指标采集dialog -- start
       samplingDialogVisible: false,
       samplingDialogLoading: false,
       samplingForm: getDefaultSamplingForm(),
-      samplingFormRules: {
-        // ipRange: { type: "array", required: true, message: "不能为空", trigger: "change" },
-      },
+      samplingFormRules: {},
       // sampling指标采集dialog -- end
       // trap接收设置dialog -- start
       trapReceiveDialogVisible: false,
@@ -163,6 +160,7 @@ export default {
       },
       typeOptions: syslogType,
       levelOptions: syslogLevel,
+      meta: "all",
       allLevel: false,
       allType: true,
       // syslog接收设置dialog -- end
@@ -321,6 +319,9 @@ export default {
 
       return memberList;
     },
+    handleMetaChange() {
+      this.samplingForm.metaClassList = [];
+    },
     // 点击“高级设置”
     advancedSettings(row) {
       const { type } = row;
@@ -350,6 +351,12 @@ export default {
               this.samplingForm = { ...this.samplingForm, id, appId };
               return;
             };
+
+            const metaClassList = getArray(data.metaClassList);
+            data.metaClassList = metaClassList;
+
+            const isMetaClsEmpty = data.metaClassList.length === 0;
+            this.meta = isMetaClsEmpty ? "all" : "custom";
 
             this.samplingForm = data;
           } else {
@@ -388,6 +395,7 @@ export default {
     // 指标采集dialog取消
     cancelSamplingReceive() {
       this.samplingDialogVisible = false;
+      this.meta = "all";
     },
     samplingDialogClosed() {
       this.samplingForm = getDefaultSamplingForm();

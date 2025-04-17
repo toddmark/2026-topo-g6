@@ -3,6 +3,7 @@ import { syslogLevel, syslogType } from "../constant";
 export const getDefaultSamplingForm = () => {
   return {
     ipRange: [],
+    metaClassList: [],
     description: "",
   };
 };
