@@ -58,7 +58,6 @@
       ref="rightAttrBox"
       @updateNodeInfo="updateNodeInfo"
       @updateFloatImg="updateFloatImg"
-      :autoConnectEdge="autoConnectEdge"
       :currentTopoId="currentTopoId"
       :graph="graph"
     />
@@ -184,7 +183,11 @@
       @refreshTopo="refreshTopo"
     />
     <CurrAlarmDialog ref="currAlarmDialog" />
-    <ImportPosition ref="importPosition" @refreshTopo="refreshTopo" :currentTopoId="currentTopoId" />
+    <ImportPosition
+      ref="importPosition"
+      @refreshTopo="refreshTopo"
+      :currentTopoId="currentTopoId"
+    />
     <RightMenuDiscoverEntry
       ref="RightMenuDiscoverEntry"
       :currentTopoId="currentTopoId"
@@ -320,15 +323,16 @@ import {
   isWholeNetTopo,
   renderHull,
   executeAnimation,
-  getDefaultColor,
   updateArrowColor,
 } from "../g6Assets/utils";
 
 // mixins
 import emitToolsClick from "./mixins/toolEvent";
 import topoEvent from "./mixins/topoEvent";
-import contextmenu from "./mixins/contextmenu/index";
+import contextmenu from "./mixins/contextmenu/index.js";
 import initG6 from "./mixins/initG6";
+import socketEvent from "./mixins/socketEvent.js";
+import globalConfig from "./mixins/globalConfig";
 
 import {
   getTopology,
@@ -340,7 +344,12 @@ import {
 
 import resourceService from "@/api/cmdb/resourceService";
 
-import { floatBg, linkLabelOptions, nodeLabelOptions } from "../constant";
+import {
+  floatBg,
+  linkLabelOptions,
+  nodeLabelOptions,
+  originConfigInit,
+} from "../constant";
 import {
   getJdbcConfig,
   getOnvifConfig,
@@ -354,52 +363,16 @@ import {
 
 const { jsonCopy } = utils;
 
-const originConfigInit = {
-  canvasX: 0,
-  canvasY: 0,
-  zoom: 1,
-  backgroundSet: {
-    usePureColor: false,
-    color: "#eee",
-    bgImg: "",
-    floatImg: [],
-    bgStyle: "",
-  },
-  labelColor: getDefaultColor(),
-  lineTextColor: getDefaultColor(),
-  eagleEye: true,
-  topoAlarm: false,
-  name: "",
-  nodeStyle: "normal" || "card",
-  alarmLevel: 0,
-  alarmConf: [
-    {
-      index: "0",
-      title: "当前告警",
-      alarmLevel: [],
-      alarmStatus: "ALARM",
-      alarmType: ["perf"],
-    },
-    {
-      index: "1",
-      title: "历史告警",
-      alarmLevel: [],
-      alarmStatus: "RECOVER",
-      alarmType: ["perf"],
-    },
-    {
-      index: "2",
-      title: "Trap告警",
-      alarmLevel: [],
-      alarmStatus: "",
-      alarmType: ["trap"],
-    },
-  ],
-};
-
 export default {
   name: "MainTopoIndex",
-  mixins: [emitToolsClick, topoEvent, contextmenu, initG6],
+  mixins: [
+    socketEvent, // socket事件
+    emitToolsClick,// 工具栏事件
+    topoEvent, // 拓扑事件
+    contextmenu, // 右键菜单事件
+    initG6, // 初始化g6
+    globalConfig, // 全局配置事件
+  ],
   props: {
     mode: {
       type: String,
@@ -524,86 +497,6 @@ export default {
       handler: () => this.changeSize(),
     });
     this.initTopo();
-
-    // mock code
-    // setTimeout(() => {
-    //   const mock = {
-    //     topology_alarm: [
-    //       {
-    //         elementId: 357,
-    //         resourceId: 96,
-    //         count: Math.round(Math.random() * 100) + 50,
-    //         maxLevel: 4,
-    //       },
-    //       {
-    //         elementId: 411,
-    //         resourceId: 382,
-    //         count: Math.round(Math.random() * 100) + 50,
-    //         maxLevel: 1,
-    //       },
-    //       {
-    //         elementId: 411,
-    //         resourceId: 448,
-    //         count: Math.round(Math.random() * 100) + 50,
-    //         maxLevel: 1,
-    //       },
-    //     ],
-    //     topology_indicator: [
-    //       {
-    //         elementId: 3,
-    //         resourceId: 61,
-    //         "link_status.per": 95,
-    //       },
-    //     ],
-    //     topology_line_stp_status_change: [
-    //       {
-    //         resourceId: 2986,
-    //         stpStatus: "xx",
-    //       },
-    //     ],
-    //     topology_line_working_state_change: [
-    //       {
-    //         resourceId: 2237,
-    //         workingState: "unknown",
-    //       },
-    //     ],
-    //     storm_topology_change: [
-    //       '{"alarmResourceIds":[1638,2693,2645,9,10,11,107,108,77,78,79,80,81,83,84,539,540,541,542,543]}',
-    //     ],
-
-    //     topology_resource_working_state_change: [
-    //       { onOffStatusEnum: "OFFLINE", resourceId: 58, time: 1712037810667 },
-    //       { onOffStatusEnum: "OFFLINE", resourceId: 92, time: 1712037810711 },
-    //       { onOffStatusEnum: "OFFLINE", resourceId: 110, time: 1712037809945 },
-    //     ],
-    //     topology_element_add: [
-    //       {
-    //         createdBy: "",
-    //         createdTime: 1744862812088,
-    //         flag: "1",
-    //         fromId: 19345,
-    //         fromResourceId: 9937,
-    //         id: 19849,
-    //         label: "你好cctv[FP/G(10)]_switch[xe1/28]",
-    //         resourceClass: "PhysicalLink",
-    //         resourceId: 10056,
-    //         stpStatus: "F",
-    //         toId: 19448,
-    //         toResourceId: 10053,
-    //         topologyId: 882,
-    //         updatedBy: "",
-    //         updatedTime: 1744862812088,
-    //         workingState: "unknown",
-    //       },
-    //     ],
-    //   };
-    //   // this.listenWebsocket(mock);
-    //   // this.listenLineColorStyle(mock);
-    //   // this.listenLineDashStyle(mock);
-    //   // this.socketGraphChange(mock);
-    //   // this.listenNodeState(mock);
-    //   this.refreshCurrentTopoByWS(mock);
-    // }, 4000);
 
     const isFixed = this.$$hiteConfig.topo.config.topoAlarm.fixed;
     if (!isFixed) {
@@ -797,22 +690,29 @@ export default {
                 }
 
                 if (!oldModel.config) {
-                  if (item.metaClass === 'PhysicalLink') {
-                    oldModel.config = { linkLabelType: self.config.linkLabelType };
+                  if (item.metaClass === "PhysicalLink") {
+                    oldModel.config = {
+                      linkLabelType: self.config.linkLabelType,
+                    };
                   } else {
-                    oldModel.config = { nodeLabelType: self.config.nodeLabelType };
+                    oldModel.config = {
+                      nodeLabelType: self.config.nodeLabelType,
+                    };
                   }
                 }
 
                 // todo: 需要在这里更新 fromId 和 toId 的数据逻辑
-                if (item.metaClass === 'PhysicalLink') {
+                if (item.metaClass === "PhysicalLink") {
                   // 如果缓存的图元数据 from-to 恰好与cmdb 的 from-to 相反，说明更换过链路方向，需要修改箭头指向
-                  if (oldModel.fromResourceId === item.toId && oldModel.toResourceId === item.fromId) {
+                  if (
+                    oldModel.fromResourceId === item.toId &&
+                    oldModel.toResourceId === item.fromId
+                  ) {
                     if (oldModel.config?.arrow) {
-                      if (oldModel.config.arrow === 'left') {
-                        oldModel.config.arrow = 'right';
+                      if (oldModel.config.arrow === "left") {
+                        oldModel.config.arrow = "right";
                       } else {
-                        oldModel.config.arrow = 'left';
+                        oldModel.config.arrow = "left";
                       }
                     }
                   }
@@ -967,7 +867,6 @@ export default {
         }
       }
 
-
       //validate same resourid
       const groupByResourceId = Object.groupBy(
         topologySaveData.elements.filter((item) => item.type !== "virtualNode"),
@@ -1120,180 +1019,6 @@ export default {
       }
     },
 
-    addEdge(value) {
-      if (value) {
-        this.graph.emit("canvas:click", {});
-        this.graph.setMode("editEdge");
-      } else {
-        this.graph.setMode("editNode");
-      }
-    },
-
-    async delete(options) {
-      // 查询所有选中的元素
-      const nodes = this.graph.findAllByState("node", "selected");
-      const edges = this.graph.findAllByState("edge", "selected");
-      const combos = this.graph
-        .getCombos()
-        .filter((item) => item.hasState("selected"));
-
-      let isDelete = false;
-      let isValidate = true;
-      let validateMsg = "";
-      // console.log(
-      //   "🚀 ~ delete ~ nodes.length + edges.length + combos.length:",
-      //   nodes.length,
-      //   edges.length,
-      //   combos.length
-      // );
-
-      if (nodes.length + edges.length + combos.length === 0) {
-        this.$message.error("请先选择元素");
-        return;
-      }
-
-      const result = await this.$hiteConfirm(
-        "是否删除所选节点或链路？",
-        "提示",
-        {
-          type: "warning",
-        }
-      );
-      if (result !== "confirm") {
-        return;
-      }
-
-      // !requirement changed!
-      // nodes.forEach((item) => {
-      //   const model = item.getModel();
-      //   if (!model.config.isVirtualNode && isWholeNetTopo(this.config.name)) {
-      //     isValidate = false;
-      //     validateMsg = "全网拓扑图物理资源不可删除!";
-      //   }
-      // });
-
-      // !requirement changed!
-      // edges.forEach((item) => {
-      //   const model = item.getModel();
-      //   if (!model.config.isVirtualEdge && isWholeNetTopo(this.config.name)) {
-      //     isValidate = false;
-      //     validateMsg = "全网拓扑图物理资源不可删除!";
-      //   }
-      // });
-
-      if (!isValidate) {
-        this.$message.error(validateMsg);
-        return;
-      }
-
-      const needToDelete = [];
-      isDelete = true;
-      nodes.forEach((item) => {
-        const model = item.getModel();
-        if (!model.id.includes(floatBg)) {
-          const allNodeEdge = item.getEdges();
-          allNodeEdge.map((item) => {
-            const model = item.getModel();
-            this.deleteLineIds.push(model.id);
-          });
-
-          if (!model.id.includes("temp")) {
-            this.deleteElementIds.push(model.id);
-          }
-        } else {
-          const restBg = this.config.backgroundSet.floatImg.filter(
-            (item) => item.id !== model.id
-          );
-          this.config.backgroundSet.floatImg = restBg;
-        }
-
-        needToDelete.push(item);
-      });
-
-      edges.forEach((item) => {
-        const model = item.getModel();
-        if (!model.id.includes("temp")) {
-          this.deleteLineIds.push(model.id);
-        }
-        // this.graph.removeItem(item);
-      });
-
-      // !先删除线，再删除点
-      needToDelete.forEach((item) => {
-        this.graph.removeItem(item);
-      });
-
-      // 所有线再移除一遍，防止出现NMS2-5168的问题
-      this.deleteLineIds.forEach((lineId) => {
-        this.graph.removeItem(lineId);
-      });
-
-      combos.forEach((item) => {
-        const model = item.getModel();
-        this.graph.expandCombo(item);
-        this.graph.uncombo(item);
-        if (!model.id.includes("temp")) {
-          this.deleteElementIds.push(model.id);
-        }
-      });
-
-      if (isDelete) {
-        if (!options?.callback) {
-          this.unSaveChange = true;
-          this.$message.success("删除成功,请点击【保存】!");
-        } else {
-          options?.callback();
-        }
-        // this.aftercreateedge();
-      }
-    },
-
-    batchDelete(val) {
-      val.forEach((item) => {
-        const node = this.graph.findById(item);
-        if (node) {
-          const model = node.getModel();
-          this.deleteElementIds.push(model.id);
-          this.graph.removeItem(node);
-        }
-      });
-    },
-
-    cleanDelete() {
-      this.deletedNodes = [];
-      this.$refs["cleanDeleted"].dialogVisible = true;
-      this.$refs["cleanDeleted"].checkAll = true;
-      const deletedNodes = this.graph
-        .getNodes()
-        .filter((item) => item.getModel().config?.hasDeleted);
-      deletedNodes.map((item) => {
-        const model = item.getModel();
-        this.deletedNodes.push({
-          id: model.id,
-          ip: model.ip,
-          resourceClass: model.resourceClass,
-        });
-      });
-      this.deletedNodes.sort((a, b) => {
-        const num1 = Number(
-          a.ip
-            .split(".")
-            .map((num) => `000${num}`.slice(-3))
-            .join("")
-        );
-        const num2 = Number(
-          b.ip
-            .split(".")
-            .map((num) => `000${num}`.slice(-3))
-            .join("")
-        );
-        return num1 - num2;
-      });
-    },
-
-    globalConfig() {
-      this.$refs["globalConfigDialog"].visible = true;
-    },
 
     lldpView() {
       // if (!isWholeNetTopo(this.config.name)) {
@@ -1491,12 +1216,12 @@ export default {
             label,
             isLock: isLock || false,
             config: {
-              nodeType: "float-node"
+              nodeType: "float-node",
             },
           };
 
           let node = this.graph.addItem("node", model);
-          if(!this.isEdit) {
+          if (!this.isEdit) {
             node.enableCapture(false);
           }
           setTimeout(() => {
@@ -1598,545 +1323,6 @@ export default {
       this.changeSize();
     },
 
-    listenWebsocket(val) {
-      try {
-        // topology_alarm  告警topic
-        // {"elementId":3,"resourceId":3,"count":2}
-
-        // topology_indicator 指标topic
-        // {"elementId":3,"resourceId":3,"指标名称":""}
-
-        // @ApiModelProperty("当前告警值") private Integer alarmCount;
-        // @ApiModelProperty("当前配置的性能指标值") private String performanceValue;
-        if (!val) {
-          return;
-        }
-
-        if (val.topology_alarm) {
-          const allResource = val.topology_alarm?.reduce((acc, cur, i) => {
-            acc[cur.resourceId] = { count: cur.count, maxLevel: cur.maxLevel };
-            return acc;
-          }, {});
-
-          let updateTree = false;
-          this.graph?.getNodes()?.forEach((item) => {
-            const { resourceId } = item.getModel();
-            const condition = Object.keys(allResource).includes(
-              resourceId?.toString()
-            );
-
-            if (condition) {
-              updateTree = true;
-              item.update({
-                alarmCount: allResource[resourceId].count,
-                maxLevel: allResource[resourceId].maxLevel,
-              });
-            }
-          });
-
-          this.graph?.getEdges()?.forEach((item) => {
-            let model = item.getModel();
-            const { resourceId } = model;
-            const condition = Object.keys(allResource).includes(
-              resourceId?.toString()
-            );
-
-            if (condition) {
-              updateTree = true;
-
-              model = updateArrowColor(model, {
-                AlarmLevel: this.__getTopoAlarmLevel(),
-                updateModel: {
-                  alarmCount: allResource[resourceId].count,
-                  maxLevel: allResource[resourceId].maxLevel,
-                },
-              });
-              item.update({
-                alarmCount: allResource[resourceId].count,
-                maxLevel: allResource[resourceId].maxLevel,
-                style: model.style,
-              });
-            }
-          });
-
-          if (updateTree) {
-            // 更新子图告警数量
-            this.$nextTick(() => {
-              this.getLeftTree().getCategoryTree();
-            });
-          }
-        }
-
-        if (val.topology_indicator) {
-          const allPerformance = val.topology_indicator?.reduce(
-            (acc, cur, i) => {
-              acc[cur.resourceId] = cur;
-              return acc;
-            },
-            {}
-          );
-
-          this.graph?.getNodes()?.forEach((item) => {
-            const { resourceId, config } = item.getModel();
-            const condition = Object.keys(allPerformance).includes(
-              resourceId?.toString()
-            );
-            if (condition) {
-              const { performance } = config;
-              if (performance) {
-                const { type, option } = performance;
-                const name = performance.name;
-                const val = allPerformance[resourceId][performance.name];
-                if (performance.name && val) {
-                  if (type === "range") {
-                    item.update({ performanceValue: val });
-                  }
-                  if (
-                    type === "options" &&
-                    Number(option.val) === Number(val)
-                  ) {
-                    item.update({ performanceValue: val });
-                  }
-                }
-              }
-            }
-          });
-
-          this.graph?.getEdges()?.forEach((item) => {
-            const { style, resourceId, config } = item.getModel();
-
-            const condition = Object.keys(allPerformance).includes(
-              resourceId?.toString()
-            );
-            if (condition) {
-              const { performance } = config;
-              const { type, option } = performance;
-              let val = Number(allPerformance[resourceId][performance.name]);
-
-              let color = "";
-              if (!type || type === "range") {
-                const defaultColors = ["#66bc57", "#f1cc3d", "#ec343e"];
-                let colorList = [
-                  defaultColors[0],
-                  defaultColors[1],
-                  defaultColors[2],
-                ];
-                if (config.performance.reverse) {
-                  colorList = [
-                    defaultColors[2],
-                    defaultColors[1],
-                    defaultColors[0],
-                  ];
-                }
-
-                color = colorList[0];
-                if (config.performance.range) {
-                  const [min, max] = config.performance.range;
-                  if (val > min && val < max) {
-                    color = colorList[1];
-                  } else if (val >= max) {
-                    color = colorList[2];
-                  }
-                }
-              }
-              if (type === "options" && Number(option?.value) === val) {
-                color = option?.color || "#66bc57";
-              }
-
-              item.update({
-                style: {
-                  ...style,
-                  stroke: color,
-                },
-              });
-            }
-          });
-        }
-      } catch (error) {
-        console.trace("error", error);
-      }
-    },
-
-    listenLineDashStyle(val) {
-      // 阻塞端口绘制
-      if (val.topology_line_stp_status_change) {
-        const linesChange = val.topology_line_stp_status_change?.reduce(
-          (acc, cur, i) => {
-            acc[cur.resourceId] = cur;
-            return acc;
-          },
-          {}
-        );
-        const linesChangeResourceIds = val.topology_line_stp_status_change.map(
-          (item) => item.resourceId
-        );
-
-        this.graph?.getEdges()?.forEach((item) => {
-          const model = item.getModel();
-          if (linesChangeResourceIds.includes(model.resourceId)) {
-            // 画布更新 ， 环网链路
-            item.update({
-              stpStatus: linesChange[model.resourceId].stpStatus,
-            });
-          }
-        });
-      }
-    },
-
-    listenLineColorStyle(val) {
-      if (val.topology_line_working_state_change) {
-        const linesChange = val.topology_line_working_state_change?.reduce(
-          (acc, cur, i) => {
-            acc[cur.resourceId] = cur;
-            return acc;
-          },
-          {}
-        );
-        const linesChangeResourceIds =
-          val.topology_line_working_state_change.map((item) => item.resourceId);
-
-        this.graph?.getEdges()?.forEach((item) => {
-          let model = item.getModel();
-          if (linesChangeResourceIds.includes(model.resourceId)) {
-            let deviceOff = false;
-            // 当且仅当链路状态为 unknown 或 online 时，且有一端设备掉线，此链路被认为疑似掉线
-            if (
-              ["UNKNOWN", "ONLINE"].includes(
-                linesChange[model.resourceId].workingState?.toUpperCase()
-              )
-            ) {
-              const source = item.getSource().getModel();
-              const target = item.getTarget().getModel();
-              if (
-                source.config?.resourceInfo?.workingState?.toUpperCase() ===
-                  "OFFLINE" ||
-                target.config?.resourceInfo?.workingState?.toUpperCase() ===
-                  "OFFLINE"
-              ) {
-                deviceOff = true;
-              }
-            }
-
-            const currentLine = linesChange[model.resourceId];
-            if (currentLine?.monitorState.toString() === "0") {
-              deviceOff = false;
-              linesChange[model.resourceId].workingState = "ONLINE";
-            }
-
-            model = updateArrowColor(model, {
-              AlarmLevel: this.__getTopoAlarmLevel(),
-              updateModel: { deviceOff },
-            });
-            // 画布更新
-            this.setLog({
-              topic: 'topology_line_working_state_change',
-              ip: model.ip,
-              resourceId: model.resourceId,
-              value: {
-                workingState: linesChange[model.resourceId].workingState,
-                deviceOff,
-                monitorState: currentLine?.monitorState,
-              }
-            });
-            item.update({
-              workingState: linesChange[model.resourceId].workingState,
-              deviceOff,
-              monitorState: currentLine?.monitorState,
-              model: model.style,
-            });
-          }
-        });
-      }
-    },
-
-    socketGraphChange(val) {
-      // 网络风暴
-      if (val.storm_topology_change) {
-        if (this.updateHullLock) {
-          return;
-        }
-        this.updateHullLock = true;
-        const stormList = JSON.parse(
-          val.storm_topology_change[0]
-        ).alarmResourceIds;
-        if (stormList.length > 0) {
-          const resourceIds = stormList;
-          const combosId = [];
-          const nodesIds = this.graph
-            .getNodes()
-            .filter((item) => {
-              const model = item.getModel();
-              if (resourceIds.includes(model.resourceId)) {
-                return true;
-              }
-            })
-            .map((item) => {
-              const model = item.getModel();
-              if (model.parentId > 0) {
-                combosId.push(model.parentId);
-              }
-              return model.id;
-            });
-
-          this.currentHull = renderHull(
-            this.graph,
-            nodesIds,
-            combosId,
-            this.config
-          );
-          this.updateHullLock = false;
-        } else {
-          if (this.currentHull) {
-            this.graph.removeHulls();
-            this.currentHull = null;
-          }
-          this.updateHullLock = false;
-        }
-      }
-    },
-
-    refreshCurrentTopoByWS(val) {
-      if (val.topology_element_delete) {
-        const { nodes } = this.graph.save();
-        nodes.forEach((item) => {
-          if (item.resourceId) {
-            if (val.topology_element_delete.includes(item.resourceId)) {
-              const findItem = this.graph.findById(item.id);
-              this.graph.removeItem(findItem);
-            }
-          }
-        });
-      }
-
-      if (val.topology_line_delete) {
-        const { edges } = this.graph.save();
-        edges.forEach((item) => {
-          if (item.resourceId) {
-            if (val.topology_line_delete.includes(item.resourceId)) {
-              const findItem = this.graph.findById(item.id);
-              this.graph.removeItem(findItem);
-            }
-          }
-        });
-      }
-
-      if (val.topology_element_add || val.topology_line_add) {
-        console.log("!!!", val);
-
-        this.setLog({
-          topic: 'topology_element_line_add',
-          ip: '',
-          resourceId: '',
-          value: val
-        });
-        const currentTopo = this.currentTopoId;
-        const nodeTopoId = val.topology_element_add?.some(
-          (item) => item.topologyId == currentTopo
-        );
-        const lineTopoId = val.topology_line_add?.some(
-          (item) => item.topologyId == currentTopo
-        );
-
-        if (nodeTopoId || lineTopoId) {
-          if (!this.isEdit) {
-            this.refreshTopo({ notMove: true });
-          }
-        }
-      }
-    },
-
-    listenNodeState(val) {
-      // val = {
-      //   topology_resource_working_state_change: [
-      //     { onOffStatusEnum: "OFFLINE", resourceId: 109, time: 1712037810667 },
-      //     { onOffStatusEnum: "OFFLINE", resourceId: 92, time: 1712037810711 },
-      //     { onOffStatusEnum: "OFFLINE", resourceId: 110, time: 1712037809945 },
-      //   ],
-      // };
-
-      // console.log("val", val);
-
-      if (val.topology_resource_working_state_change) {
-        const nodesChange = val.topology_resource_working_state_change?.reduce(
-          (acc, cur, i) => {
-            acc[cur.resourceId] = cur;
-            return acc;
-          },
-          {}
-        );
-        const nodesChangeResourceIds =
-          val.topology_resource_working_state_change.map(
-            (item) => item.resourceId
-          );
-
-        this.graph?.getNodes()?.forEach((item) => {
-          const model = item.getModel();
-          if (nodesChangeResourceIds.includes(model.resourceId)) {
-            // 画布更新
-            const { config } = item.getModel();
-            if (!config.resourceInfo) {
-              config.resourceInfo = {};
-            }
-            this.setLog({
-              topic: 'node_topology_resource_working_state_change',
-              ip: model.ip,
-              resourceId: model.resourceId,
-              value: {
-                workingState: nodesChange[model.resourceId].onOffStatusEnum,
-              }
-            });
-            item.update({
-              config: {
-                ...config,
-                resourceInfo: {
-                  ...config.resourceInfo,
-                  workingState: nodesChange[model.resourceId].onOffStatusEnum,
-                },
-              },
-            });
-
-            const relativeEdge = item.getEdges();
-            const onOffStatusEnum =
-              nodesChange[model.resourceId].onOffStatusEnum?.toUpperCase();
-            if (onOffStatusEnum === "OFFLINE") {
-              // 如果设备掉线了，与之相连的链路为 online 时处理为疑似告警
-              relativeEdge.forEach((item) => {
-                let model = item.getModel();
-                if (
-                  ["ONLINE", "UNKNOWN"].includes(
-                    model.workingState?.toUpperCase()
-                  ) &&
-                  model.monitorState !== "0"
-                ) {
-                  model = updateArrowColor(model, {
-                    AlarmLevel: this.__getTopoAlarmLevel(),
-                    updateModel: { deviceOff: true }
-                  })
-                  this.setLog({
-                    topic: 'edge_topology_resource_working_state_change',
-                    ip: model.ip,
-                    resourceId: model.resourceId,
-                    value: {
-                      deviceOff: true,
-                    }
-                  });
-                  item.update({
-                    deviceOff: true,
-                    style: model.style,
-                  });
-                }
-              });
-            } else if (onOffStatusEnum === "ONLINE") {
-              // 当设备恢复在线时，需要查找相关链路，或许相关链路的两端状态，均为在线，且链路本身也在线时，关闭疑似告警状态(deviceOff)
-              relativeEdge.forEach((item) => {
-                let model = item.getModel();
-                if (model.deviceOff) {
-                  const source = item.getSource().getModel();
-                  const target = item.getTarget().getModel();
-                  let setToFalse = false;
-                  // 正常有状态的设备
-                  if (
-                    source.config?.resourceInfo?.workingState?.toUpperCase() ===
-                      "ONLINE" &&
-                    target.config?.resourceInfo?.workingState?.toUpperCase() ===
-                      "ONLINE"
-                  ) {
-                    setToFalse = true;
-                  }
-                  // hub特殊处理
-                  if (
-                    source.resourceClass === "hubDevice" ||
-                    target.resourceClass === "hubDevice"
-                  ) {
-                    setToFalse = true;
-                  }
-
-                  if (setToFalse) {
-                    model = updateArrowColor(model, {
-                      AlarmLevel: this.__getTopoAlarmLevel(),
-                      updateModel: { deviceOff: false }
-                    })
-
-                    this.setLog({
-                      topic: 'edge_topology_resource_working_state_change',
-                      ip: model.ip,
-                      resourceId: model.resourceId,
-                      value: {
-                        deviceOff: false,
-                      }
-                    });
-                    item.update({
-                      deviceOff: false,
-                      style: model.style,
-                    });
-                  }
-                }
-              });
-            }
-          }
-        });
-      }
-    },
-
-    // *requirement abandon
-    autoConnectEdge(resourceId, nodeId) {
-      const currentResource = this.graph
-        .getNodes()
-        ?.filter((item) => item.getModel().resourceId)
-        .reduce((acc, cur, i) => {
-          const model = cur.getModel();
-          acc[model.resourceId] = model.id;
-          return acc;
-        }, {});
-      getLineListByResourceId({
-        resourceId,
-      }).then((res) => {
-        const trulyLines = res.data;
-        trulyLines?.forEach((item) => {
-          let needCreateEdge = false;
-          let newEdge = {
-            id: `temp_${(Math.random() + 1)
-              .toString(36)
-              .substring(7)}_${new Date().getSeconds()}`,
-            type: "line",
-            style: {
-              lineWidth: 1,
-              stroke: "#5dbc50",
-            },
-            label: item.label,
-            labelCfg: {
-              style: {
-                fill: this.config.labelColor,
-              },
-            },
-            resourceId: item.id,
-            resourceClass: item.metaClass,
-          };
-
-          if (Object.keys(currentResource).includes(item.fromId.toString())) {
-            needCreateEdge = true;
-            newEdge.source = currentResource[item.fromId.toString()];
-            newEdge.target = nodeId;
-          }
-
-          if (Object.keys(currentResource).includes(item.toId.toString())) {
-            needCreateEdge = true;
-            newEdge.source = nodeId;
-            newEdge.target = currentResource[item.toId.toString()];
-          }
-
-          const nodeItem = this.graph.findById(nodeId);
-          const existedIds = nodeItem
-            .getEdges()
-            .map((item) => item.getModel().resourceId);
-
-          if (needCreateEdge && !existedIds.includes(item.id)) {
-            this.graph.addItem("edge", newEdge);
-          }
-        });
-      });
-    },
-
     changeSize() {
       const graph = this.graph;
       if (!graph || graph.get("destroyed")) return;
@@ -2217,31 +1403,6 @@ export default {
       }
     },
 
-    updateTopoConfig(name, newVal) {
-      if (newVal.nodeStyle === "card") {
-        this.graph.removeHulls();
-      }
-      if (!name) {
-        const nodes = this.graph.findAllByState("node", "selected");
-        this.config.nodeStyle = newVal.nodeStyle;
-        if (typeof newVal === "object" && nodes.length === 0) {
-          // 仅当没有选择节点是，触发全局配置更新
-          this.config = {
-            ...this.config,
-            ...newVal,
-          };
-        }
-        return;
-      }
-      if (typeof name === "string") {
-        this.config[name] = newVal;
-      }
-      if (name instanceof Array) {
-        name.forEach((key) => {
-          this.config[key] = newVal[key];
-        });
-      }
-    },
 
     handleDownLinkDialogClose() {
       this.downLinkConfig = {
@@ -2297,32 +1458,6 @@ export default {
       this.$refs.currAlarmDialog.openDialog(resourceId);
     },
 
-    updatePosition(options) {
-      getTopology(this.currentTopoId).then(({ data }) => {
-        const positionMap = {};
-        if (data.elements.length > 0) {
-          data.elements.forEach((item) => {
-            if(item.x && item.y) {
-              positionMap[item.id] = { x: item.x, y: item.y };
-            }
-          });
-
-          this.graph.getNodes().forEach((item) => {
-            const model = item.getModel();
-            if (positionMap[model.id]) {
-              this.graph.updateItem(item, { ...positionMap[model.id] });
-            }
-          });
-
-          this.graph.getCombos().forEach((item) => {
-            const model = item.getModel();
-            if (positionMap[model.id]) {
-              this.graph.updateItem(item, { ...positionMap[model.id] });
-            }
-          });
-        }
-      });
-    },
 
     async detectDiscoverySituation() {
       const resourceRes = await resourceService.tree();
@@ -2339,20 +1474,8 @@ export default {
           });
         }
       }
-      // 判断资源结果
     },
 
-    setLog(options) {
-      const needDebug = window.localStorage.getItem("debug");
-      if (!needDebug) {
-        return;
-      }
-      if (options) {
-        let time = new Date().toLocaleTimeString();
-        const { topic, resourceId,ip, value } = options;
-        window.localStorage.setItem(`${time}_ws_${topic}`, `${ip ?? ''},${resourceId}, update:${JSON.stringify(value)}`)
-      }
-    }
   },
 
   watch: {

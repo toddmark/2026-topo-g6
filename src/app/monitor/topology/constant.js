@@ -1,3 +1,5 @@
+import { getDefaultColor } from "./g6Assets/utils";
+
 export const alignOptions = [
   {
     value: "left",
@@ -154,3 +156,46 @@ export const topoNodeData = {
 export const lightCable = ["link_sfp.fromTxPowerBm", "link_sfp.fromRxPowerBm", "link_sfp.toTxPowerBm", "link_sfp.toRxPowerBm"];
 
 export const floatBg = "floatBg";
+
+export const originConfigInit = {
+  canvasX: 0,
+  canvasY: 0,
+  zoom: 1,
+  backgroundSet: {
+    usePureColor: false,
+    color: "#eee",
+    bgImg: "",
+    floatImg: [],
+    bgStyle: "",
+  },
+  labelColor: getDefaultColor(),
+  lineTextColor: getDefaultColor(),
+  eagleEye: true,
+  topoAlarm: false,
+  name: "",
+  nodeStyle: "normal" || "card",
+  alarmLevel: 0,
+  alarmConf: [
+    {
+      index: "0",
+      title: "当前告警",
+      alarmLevel: [],
+      alarmStatus: "ALARM",
+      alarmType: ["perf"],
+    },
+    {
+      index: "1",
+      title: "历史告警",
+      alarmLevel: [],
+      alarmStatus: "RECOVER",
+      alarmType: ["perf"],
+    },
+    {
+      index: "2",
+      title: "Trap告警",
+      alarmLevel: [],
+      alarmStatus: "",
+      alarmType: ["trap"],
+    },
+  ],
+};
