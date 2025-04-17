@@ -732,6 +732,11 @@ export default {
       }
       canvas.width = this.width
       canvas.height = this.height
+      // 零尺寸保护：确保画布已经有宽高
+      if (!canvas.width || !canvas.height) {
+        console.warn(`createImg 跳过：canvas 尺寸为 ${canvas.width}×${canvas.height}`)
+        return
+      }
       ctx.clearRect(0, 0, this.width, this.height)
       // 将透明区域设置为白色底边
       ctx.fillStyle = '#fff'
@@ -739,6 +744,11 @@ export default {
       ctx.translate(this.width * 0.5, this.height * 0.5)
       ctx.rotate((Math.PI * degree) / 180)
       ctx.translate(-this.width * 0.5, -this.height * 0.5)
+      // 再次保护：确保 sourceImg 已经加载完毕且有尺寸
+      if (!sourceImg.naturalWidth || !sourceImg.naturalHeight) {
+        console.warn(`createImg 跳过：sourceImg 未就绪，尺寸为 ${sourceImg.naturalWidth}×${sourceImg.naturalHeight}`)
+        return
+      }
       ctx.drawImage(
         sourceImg,
         x / scale,

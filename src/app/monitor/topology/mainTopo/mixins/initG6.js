@@ -23,10 +23,10 @@ export default {
     }
   },
 
-  mounted() { },
+  mounted() {},
   methods: {
-    initG6(args = {}) {
-      const { focus, zoom } = args;
+    initG6(options) {
+      const { focus, zoom } = options;
 
       registryTopoNode({
         labelColor: this.config.labelColor,
@@ -183,8 +183,8 @@ export default {
         height: this.config.height
           ? this.config.height
           : this.mode === "widget"
-            ? this.$refs.topoContainer?.clientHeight
-            : this.$refs.topoContainer?.clientHeight - 40,
+          ? this.$refs.topoContainer?.clientHeight
+          : this.$refs.topoContainer?.clientHeight - 40,
       };
 
       let plugins = [tooltip({ $$hiteConfig: this.$$hiteConfig }), grid];
@@ -465,6 +465,17 @@ export default {
       graph.render();
 
       this.initialMoving({ zoom, focus, config: this.config });
+      if (options?.notMove && this.tempCanvasPos.zoom && this.tempCanvasPos.canvasX) {
+        graph.zoom(this.tempCanvasPos.zoom);
+        graph.translate(this.tempCanvasPos.canvasX, this.tempCanvasPos.canvasY);
+      } else if (
+        this.config.zoom ||
+        this.config.canvasX ||
+        this.config.canvasY
+      ) {
+        graph.zoom(this.config.zoom);
+        graph.translate(this.config.canvasX, this.config.canvasY);
+      }
 
       if (this.$refs["topoTool"]) {
         //? 异步获取graph对象
@@ -491,7 +502,7 @@ export default {
             domEagleEye.style.display = "none";
           }
         }
-        if (this.neetToFitview) {
+        if (this.needToFitview) {
           this.graph.zoomTo(1);
           this.graph.fitCenter();
         }
@@ -618,20 +629,22 @@ export default {
         const targetModel = item.getTarget().getModel();
         const model = item.getModel();
         if (
-          (sourceModel.config?.resourceInfo?.workingState?.toUpperCase() === "OFFLINE"
-            || targetModel.config?.resourceInfo?.workingState?.toUpperCase() === "OFFLINE")
-          && ["UNKNOWN", "ONLINE"].includes(model.workingState?.toUpperCase())
+          (sourceModel.config?.resourceInfo?.workingState?.toUpperCase() ===
+            "OFFLINE" ||
+            targetModel.config?.resourceInfo?.workingState?.toUpperCase() ===
+              "OFFLINE") &&
+          ["UNKNOWN", "ONLINE"].includes(model.workingState?.toUpperCase())
         ) {
           model.deviceOff = true;
 
           // style.[arrow].d > 1 代表箭头存在
           if (model.style?.startArrow?.d > 1) {
-            model.style.startArrow.fill = '#ec3f3f';
-            model.style.startArrow.stroke = '#ec3f3f';
+            model.style.startArrow.fill = "#ec3f3f";
+            model.style.startArrow.stroke = "#ec3f3f";
           }
           if (model.style?.endArrow?.d > 1) {
-            model.style.endArrow.fill = '#ec3f3f';
-            model.style.endArrow.stroke = '#ec3f3f';
+            model.style.endArrow.fill = "#ec3f3f";
+            model.style.endArrow.stroke = "#ec3f3f";
           }
 
           item.update(model);
@@ -650,7 +663,6 @@ export default {
         }
       });
 
-
       //! this is a stupid code, but can't find a better solution.
       setTimeout(() => {
         this.$refs.addPhyNode.createHostToSoftwareLink({ event: "initG6" });
@@ -660,5 +672,5 @@ export default {
         });
       }, 500);
     },
-  }
-}
+  },
+};
