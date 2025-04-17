@@ -9,8 +9,8 @@
           @load="getTableList"
         >
           <template #headers>
-            <hite-button @click="add">新增</hite-button>
-            <hite-button @click="batchDel">删除</hite-button>
+            <hite-button v-permission="['sso:northInterface:add']" @click="add">新增</hite-button>
+            <hite-button v-permission="['sso:northInterface:del']" @click="batchDel">删除</hite-button>
           </template>
           <template v-slot:row="data">
             <span
@@ -42,7 +42,7 @@
           @load="queryHistoryList"
         >
           <template #headers>
-            <hite-button @click="batchDelHistory">删除</hite-button>
+            <hite-button v-permission="['sso:northInterface:del']" @click="batchDelHistory">删除</hite-button>
           </template>
           <template v-slot:row="data">
             <span v-if="data.column.name == 'duration'">{{

@@ -11,6 +11,7 @@ export default {
             {
               label: "启用",
               icon: "start",
+              permission: "sso:northInterface:enable",
               act: this.changeState,
               hide: true,
               validate: (row, index) => {
@@ -20,6 +21,7 @@ export default {
             {
               label: "停用",
               icon: "stop",
+              permission: "sso:northInterface:enable",
               act: this.changeState,
               hide: true,
               validate: (row, index) => {
@@ -39,6 +41,7 @@ export default {
               name: "edit",
               label: "编辑",
               icon: "edit",
+              permission: "sso:northInterface:edit",
               act: this.edit,
               validate: (row, index) => {
                 return row.state == false;
@@ -47,6 +50,7 @@ export default {
             {
               label: "删除",
               icon: "delete",
+              permission: "sso:northInterface:del",
               act: this.singleDel,
               validate: (row, index) => {
                 return row.state == false;

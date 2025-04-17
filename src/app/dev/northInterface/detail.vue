@@ -6,7 +6,7 @@
         <hite-button
           v-if="ifDetailMode && !form.state"
           key="edit"
-          permission="knowledge:content:edit"
+          permission="sso:northInterface:edit"
           @click="goEdit"
           >编辑</hite-button
         >
@@ -16,7 +16,7 @@
         <hite-button
           v-if="ifEditMode"
           key="add"
-          permission="knowledge:content:add"
+          permission="sso:northInterface:add"
           @click="goAdd"
           >新增</hite-button
         >

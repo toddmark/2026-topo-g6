@@ -125,6 +125,7 @@ export const getDefaultHistoryDialog = ({ vm } = {}) => {
           {
             label: "删除",
             icon: "delete",
+            permission: "sso:northInterface:del",
             act: vm.singleDelHistory,
           },
         ],
