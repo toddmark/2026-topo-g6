@@ -1,6 +1,6 @@
 import G6 from "@antv/g6";
 import service from "@/api/display/indicator.js";
-import { lightCable, topoNodeData, floatBg } from "../../constant";
+import { lightCable, floatBg } from "../../constant";
 import {
   edgesToServer,
   formatBytes,
@@ -12,15 +12,22 @@ import {
 import { debounce, throttle } from "lodash";
 import { getTopology } from "@/api/topology";
 import alarmService from "@/api/monitor/alarmService";
+import g6Event from "./g6Event";
 
 export default {
-  beforeDestroy() {
-    window.onresize = null;
-  },
+  mixins: [g6Event],
   data() {
     return {
       updatingHull: false,
+      tempCanvasPos: {
+        zoom: "",
+        canvasX: "",
+        canvasY: "",
+      },
     };
+  },
+  beforeDestroy() {
+    window.onresize = null;
   },
   methods: {
     mouseLeaveForTip(dom) {
@@ -354,99 +361,29 @@ export default {
     updateEdgeTypeToLine(deletedEdge) {
       const sourceId = deletedEdge.source;
       const targetId = deletedEdge.target;
-      const edges = this.graph.getEdges().map(item => item.getModel()).filter(edge => {
-        return (
-          (edge.source === sourceId && edge.target === targetId) ||
-          (edge.source === targetId && edge.target === sourceId)
-        );
-      });
-      if (edges.length === 1 && edges[0].shape === 'topo-quadratic') {
+      const edges = this.graph
+        .getEdges()
+        .map((item) => item.getModel())
+        .filter((edge) => {
+          return (
+            (edge.source === sourceId && edge.target === targetId) ||
+            (edge.source === targetId && edge.target === sourceId)
+          );
+        });
+      if (edges.length === 1 && edges[0].shape === "topo-quadratic") {
         const leftEdge = this.graph.findById(edges[0].id);
         this.graph.updateItem(leftEdge, {
-          shape: 'topo-line',
-          type: 'topo-line',
+          shape: "topo-line",
+          type: "topo-line",
           config: {
             disableLineShape: false,
-          }
+          },
         });
         leftEdge.update({});
       }
     },
 
-    createNode(evt, type, model) {
-      const typeStyle = {
-        normal: "topo-node",
-        card: "topo-node-card",
-      };
-      let tempModel = {
-        ...topoNodeData,
-        x: parseInt(evt.x) - 25,
-        y: parseInt(evt.y) - 25,
-        id: `temp_${(Math.random() + 1)
-          .toString(36)
-          .substring(7)}_${new Date().getSeconds()}`,
-        label: `未命名节点_${new Date().toLocaleTimeString().substring(3)}`,
-        type: typeStyle[this.config.nodeStyle],
-      };
-
-      if (this.config.labelColor) {
-        tempModel.style = {
-          text: {
-            color: this.config.labelColor,
-          },
-        };
-      }
-
-      // 示意图元
-      if (type === "virtualNode") {
-        // tempModel.label = `未命名示意图元_${new Date().toLocaleTimeString().substring(3)}`;
-        tempModel.label = "";
-        tempModel.config = {
-          ...tempModel.config,
-          isVirtualNode: true,
-          nodeLayer: 1,
-        };
-      }
-
-      if (model) {
-        tempModel = {
-          ...tempModel,
-          ...model,
-          label: "",
-        };
-      }
-      this.unSaveChange = true;
-      tempModel = globalConfigApplyElement(tempModel, this.config)
-      this.graph.addItem("node", tempModel);
-      return tempModel;
-    },
-
-    createCombo(evt) {
-      const comboId = `temp_${(Math.random() + 1)
-        .toString(36)
-        .substring(7)}_${new Date().getSeconds()}`;
-      const model = {
-        id: comboId,
-        label: `未命名组_${new Date().toLocaleTimeString().substring(0)}`,
-        showLabel: true,
-        x: parseInt(evt.x),
-        y: parseInt(evt.y),
-        config: {
-          labelPos: "outer",
-          labelDir: "mid-bottom",
-          fontSize: 12,
-        },
-        labelCfg: {
-          style: { fill: this.config.labelColor },
-        },
-      };
-
-      this.graph.createCombo(model, []);
-      this.graph.updateCombos();
-    },
-
     initTopoEvent() {
-      let edgeAnchor = null;
       const graph = this.graph;
       let hoverTimer = null;
       let keyDown = null;
@@ -469,135 +406,48 @@ export default {
       };
 
       graph.on("mousedown", (evt) => {
-        if (evt.item) {
-          const { controlPoints, style } = evt.item.getModel();
-
-          if (controlPoints) {
-            controlPoints.forEach((item, index) => {
-              const distance = Math.sqrt(
-                Math.pow(item.x - evt.x, 2) + Math.pow(item.y - evt.y, 2)
-              );
-              if (distance < 5) {
-                edgeAnchor = { item: evt.item, index };
-              }
-            });
-          }
-        }
+        this.mousedown(evt);
       });
 
       graph.on("mouseup", (evt) => {
-        if (edgeAnchor) {
-          const edge = edgeAnchor.item;
-          const { style } = edge.getModel();
-          edge.update({
-            style: {
-              ...style,
-              lineAppendWidth: 16,
-            },
-          });
-          edgeAnchor = null;
-        }
+        this.mouseup(evt);
       });
 
       graph.on("canvas:drop", (evt) => {
-        const type = this.$refs["topoTool"]?.dragElementType;
-        switch (type) {
-          case "node":
-          case "virtualNode":
-            this.createNode(evt, type);
-            break;
-          case "combo":
-            this.createCombo(evt);
-            break;
-        }
+        this.canvasDrop(evt);
       });
 
       graph.on("canvas:dragstart", (evt) => {
-        this.isDraging = true;
-        // this.graph.get('canvas').set('localRefresh', false)
+        this.canvasDragstart(evt);
       });
 
       graph.on("canvas:dragend", (evt) => {
         this.isDraging = false;
         // this.graph.get('canvas').set('localRefresh', true)
-        if (!keyDown) {
-          // !没有按键按下时才会响应
-          // this.$refs.topoTool.showSaveTip = true;
-        }
+        // if (!keyDown) {
+        // !没有按键按下时才会响应
+        // this.$refs.topoTool.showSaveTip = true;
+        // }
       });
 
-      graph.on("keydown", (evt) => {
-        keyDown = evt.key;
-      });
+      // graph.on("keydown", (evt) => {
+      //   keyDown = evt.key;
+      // });
 
-      graph.on("keyup", (evt) => {
-        keyDown = null;
-      });
+      // graph.on("keyup", (evt) => {
+      //   keyDown = null;
+      // });
 
       graph.on("canvas:mousemove", (evt) => {
-        const { x, y } = evt;
-        if (edgeAnchor) {
-          const edge = edgeAnchor.item;
-          const { style } = edge.getModel();
-          edge.update({
-            style: {
-              ...style,
-              lineAppendWidth: 0,
-            },
-          });
-          const { controlPoints } = edge.getModel();
-          controlPoints[edgeAnchor.index] = {
-            ...controlPoints[edgeAnchor.index],
-            x: evt.x,
-            y: evt.y,
-          };
-          edge.update({
-            controlPoints,
-          });
-        }
+        this.canvasMousemove(evt);
       });
 
       graph.on("canvas:click", (evt) => {
-        const nodes = graph.findAllByState("node", "selected");
-        // nodes.forEach((item) => {
-        //   item.clearStates("selected");
-        // });
-
-        // ! 重新绘制链路会导致放大图元时，链路绘制偏移
-        // const edges = graph.getEdges();
-        // edges.forEach((item) => {
-        //   const { type } = item.getModel();
-        //   if (type === 'topo-polyline') {
-        //     this.$nextTick(() => {
-        //       item.update({})
-        //     })
-        //   }
-        // });
-
-        this.$refs["rightAttrBox"].toggleVisible(false);
-        this.editId = null;
+        this.canvasClick(evt);
       });
 
       graph.on("node:mouseenter", (evt) => {
-        // 处理 tooltip 中的数据展示
-        const name = evt.target.get("name");
-
-        timerMouseEnter(evt);
-
-        const { item } = evt;
-        const { id } = item.getModel();
-        if (id) {
-          if (!isVirtualNode(item.getModel()) && !id.includes(floatBg)) {
-            item.toFront();
-          }
-        }
-        graph.setItemState(item, "hover", true);
-
-        // const edges = item.getEdges();
-        // edges.forEach((edge) => {
-        //   edge.toBack();
-        // });
-        // this.sortLayerOrder();
+        this.nodeMouseenter(evt);
       });
 
       const tooltipDom = document.getElementsByClassName(
@@ -872,7 +722,7 @@ export default {
         // item.update({
         //   anchorPos: null
         // })
-        this.graph.getCombos()?.map(item => {
+        this.graph.getCombos()?.map((item) => {
           item.toBack();
         });
       });
@@ -911,13 +761,13 @@ export default {
             this.graph.focusItem(config.selectedItem);
             config.selectedItem.setState("selected", true);
           }
-          const collapsed = !config.collapsed
+          const collapsed = !config.collapsed;
 
           setTimeout(() => {
             //NMS2-1885 组收缩后鹰眼效果不同步
             const saveData = this.graph.save();
             this.graph.changeData(saveData);
-          }, 0)
+          }, 0);
 
           item.update({
             config: {

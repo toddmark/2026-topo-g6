@@ -1,3 +1,5 @@
+import { updateArrowColor } from "../../g6Assets/utils";
+
 export default {
   mounted() {
     // mock code

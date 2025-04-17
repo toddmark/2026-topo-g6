@@ -482,11 +482,6 @@ export default {
       lldpViewVisible: false,
       updateHullLock: false,
       needToFitview: false,
-      tempCanvasPos: {
-        zoom: "",
-        canvasX: "",
-        canvasY: "",
-      },
     };
   },
 
