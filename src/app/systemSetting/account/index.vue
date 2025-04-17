@@ -11,13 +11,32 @@
           <template #headers>
             <hite-button
               permission="sso:account:add"
+              key="add"
               @click="accountAdd"
               >新增</hite-button
             >
             <hite-button
               permission="sso:account:del"
+              key="del"
               @click="accountDelAll"
               >删除</hite-button
+            >
+            <upload-excel
+              v-permission="['sso:account:add']"
+              key="import"
+              class="import-btn"
+              :onSuccess="importSuccess"
+              btnText="导入"
+            >
+              <hite-button :loading="importBtnLoading">导入</hite-button>
+            </upload-excel>
+            <hite-button
+              key="export"
+              permission="sso:account:add"
+              class="export-btn"
+              @click="exportResource"
+              :loading="exportResourceLoading"
+            >导出</hite-button
             >
           </template>
           <template slot-scope="scope" slot="row">
@@ -110,6 +129,14 @@
             >
           </div>
         </hite-dialog>
+
+        <import-dialog
+          v-if="importDialogConfig.visible"
+          :visible="importDialogConfig.visible"
+          :tableConfig="importDialogConfig.tableConfig"
+          :list="importDialogConfig.list"
+          @close="closeImportDialog"
+        ></import-dialog>
       </div>
     </div>
   </div>
