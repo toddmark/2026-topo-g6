@@ -1,10 +1,11 @@
-import { topoNodeData } from "../../constant";
-import { globalConfigApplyElement } from "../../g6Assets/utils";
+import { topoNodeData, floatBg } from "../../constant";
+import { globalConfigApplyElement, isVirtualNode } from "../../g6Assets/utils";
 
 export default {
   data() {
     return {
       edgeAnchor: null,
+      hoverTimer:  null,
     }
   },
   methods: {
@@ -130,8 +131,8 @@ export default {
 
     canvasMousemove(evt) {
       const { x, y } = evt;
-      if (edgeAnchor) {
-        const edge = edgeAnchor.item;
+      if (this.edgeAnchor) {
+        const edge = this.edgeAnchor.item;
         const { style } = edge.getModel();
         edge.update({
           style: {
@@ -140,8 +141,8 @@ export default {
           },
         });
         const { controlPoints } = edge.getModel();
-        controlPoints[edgeAnchor.index] = {
-          ...controlPoints[edgeAnchor.index],
+        controlPoints[this.edgeAnchor.index] = {
+          ...controlPoints[this.edgeAnchor.index],
           x: evt.x,
           y: evt.y,
         };
@@ -152,7 +153,7 @@ export default {
     },
 
     canvasClick(evt) {
-      const nodes = graph.findAllByState("node", "selected");
+      const nodes = this.graph.findAllByState("node", "selected");
       this.$refs["rightAttrBox"].toggleVisible(false);
       this.editId = null;
     },
@@ -161,7 +162,7 @@ export default {
       // 处理 tooltip 中的数据展示
       const name = evt.target.get("name");
 
-      timerMouseEnter(evt);
+      this.timerMouseEnter(evt);
 
       const { item } = evt;
       const { id } = item.getModel();
@@ -170,7 +171,7 @@ export default {
           item.toFront();
         }
       }
-      graph.setItemState(item, "hover", true);
+      this.graph.setItemState(item, "hover", true);
     },
 
 

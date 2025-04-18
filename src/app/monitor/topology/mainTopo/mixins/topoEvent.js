@@ -382,28 +382,26 @@ export default {
         leftEdge.update({});
       }
     },
+    timerMouseEnter(evt) {
+      if (this.hoverTimer) {
+        clearInterval(this.hoverTimer);
+      }
+
+      this.hoverTimer = setTimeout(() => {
+        this.isHover = true;
+        this.getTipInfo(evt);
+      }, 500);
+    },
+
+    timerMouseLeave(evt) {
+      this.isHover = false;
+      clearInterval(this.hoverTimer);
+      this.hoverTimer = null;
+    },
 
     initTopoEvent() {
       const graph = this.graph;
-      let hoverTimer = null;
       let keyDown = null;
-
-      const timerMouseEnter = (evt) => {
-        if (hoverTimer) {
-          clearInterval(hoverTimer);
-        }
-
-        hoverTimer = setTimeout(() => {
-          this.isHover = true;
-          this.getTipInfo(evt);
-        }, 500);
-      };
-
-      const timerMouseLeave = () => {
-        this.isHover = false;
-        clearInterval(hoverTimer);
-        hoverTimer = null;
-      };
 
       graph.on("mousedown", (evt) => {
         this.mousedown(evt);
@@ -458,7 +456,7 @@ export default {
       });
 
       graph.on("node:mouseleave", (evt) => {
-        timerMouseLeave();
+        this.timerMouseLeave();
 
         const { item } = evt;
         if (tooltipDom) {
@@ -708,11 +706,11 @@ export default {
       });
 
       graph.on("edge:mouseenter", (evt) => {
-        timerMouseEnter(evt);
+        this.timerMouseEnter(evt);
       });
 
       graph.on("edge:mouseleave", (evt) => {
-        timerMouseLeave();
+        this.timerMouseLeave();
 
         const { item } = evt;
         // !快速滑动时，动画的延迟会让前后数据重叠，所以，直接干掉数据节点,调试tooltip数据时，建议注释下行代码
