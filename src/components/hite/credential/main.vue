@@ -51,24 +51,9 @@
             <hite-row>
               <hite-col :span="24" v-if="data[item.value].id">
                 <hite-form-item label="连接状态" prop="name" key="status">
-                  <el-link
-                    :underline="false"
-                    :type="getStatus(data[item.value])"
-                    v-if="data[item.value].status === -1"
-                    >断开</el-link
-                  >
-                  <el-link
-                    :underline="false"
-                    :type="getStatus(data[item.value])"
-                    v-if="data[item.value].status === 1"
-                    >连接</el-link
-                  >
-                  <el-link
-                    :underline="false"
-                    :type="getStatus(data[item.value])"
-                    v-if="data[item.value].status === 0"
-                    >未知</el-link
-                  >
+                  <div class="cred-status" :class="getStatusCls({ item })">{{
+                    getStatusText({ item })
+                  }}</div>
                 </hite-form-item>
               </hite-col>
 
@@ -911,6 +896,38 @@ export default {
       return "info";
     },
 
+    getStatusCls({ item }) {
+      const credentialData = this.data[item.value];
+
+      if (credentialData) {
+        if (credentialData.status === 1) {
+          return "green-column";
+        } else if (credentialData.status === -1) {
+          return "red-column";
+        } else if (credentialData.status === 0) {
+          return "gray-column";
+        }
+      }
+
+      return "gray-column";
+    },
+
+    getStatusText({ item }) {
+      const credentialData = this.data[item.value];
+
+      if (credentialData) {
+        if (credentialData.status === 1) {
+          return "连接";
+        } else if (credentialData.status === -1) {
+          return "断开";
+        } else if (credentialData.status === 0) {
+          return "未知";
+        }
+      }
+
+      return "未知";
+    },
+
     // changeInputType(ref, type) {
     //   if (this.protocolInputType[type] === "text") {
     //     this.protocolInputType[type] = "password";
@@ -1238,5 +1255,8 @@ export default {
     background: var(--basic-bg-color);
     border-color: var(--basic-border-color);
   }
+}
+.cred-status {
+  line-height: 32px;
 }
 </style>
