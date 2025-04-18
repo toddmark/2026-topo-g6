@@ -382,28 +382,26 @@ export default {
         leftEdge.update({});
       }
     },
+    timerMouseEnter(evt) {
+      if (this.hoverTimer) {
+        clearInterval(this.hoverTimer);
+      }
+
+      this.hoverTimer = setTimeout(() => {
+        this.isHover = true;
+        this.getTipInfo(evt);
+      }, 500);
+    },
+
+    timerMouseLeave(evt) {
+      this.isHover = false;
+      clearInterval(this.hoverTimer);
+      this.hoverTimer = null;
+    },
 
     initTopoEvent() {
       const graph = this.graph;
-      let hoverTimer = null;
       let keyDown = null;
-
-      const timerMouseEnter = (evt) => {
-        if (hoverTimer) {
-          clearInterval(hoverTimer);
-        }
-
-        hoverTimer = setTimeout(() => {
-          this.isHover = true;
-          this.getTipInfo(evt);
-        }, 500);
-      };
-
-      const timerMouseLeave = () => {
-        this.isHover = false;
-        clearInterval(hoverTimer);
-        hoverTimer = null;
-      };
 
       graph.on("mousedown", (evt) => {
         this.mousedown(evt);
@@ -458,7 +456,7 @@ export default {
       });
 
       graph.on("node:mouseleave", (evt) => {
-        timerMouseLeave();
+        this.timerMouseLeave();
 
         const { item } = evt;
         if (tooltipDom) {
@@ -468,19 +466,7 @@ export default {
       });
 
       graph.on("node:dragstart", (evt) => {
-        this.isDraging = true;
-        const { item } = evt;
-        const { id, parentId } = item.getModel();
-        this.nowDrag = item;
-        // if (isFloatImgById(id)) {
-        //   item.toBack();
-        // }
-        item.toFront();
-        this.sortLayerOrder();
-        this.graph.getEdges().map((item) => {
-          // 是否拾取及触发该元素的交互事件。
-          item.enableCapture(false);
-        });
+        this.nodeDragstart(evt);
       });
 
       // graph.on("node:drag", (evt) => {
@@ -489,230 +475,31 @@ export default {
       // })
 
       graph.on("node:dragend", (evt) => {
-        this.$refs.topoTool.showSaveTip = true;
-        this.unSaveChange = true;
-        this.isDraging = false;
-        const { item } = evt;
-        const { id, x, y, parentId } = item.getModel();
-
-        // keycode 处理在分组中拖拽不灵敏的情况
-        // this.graph.updateCombos();
-
-        // 这里设计不好，如果节点种类很多，需要考虑给节点注册 updateForm 事件，这样直接触发就可以，不用 if else 了
-        if (isFloatImgById(id)) {
-          this.$refs["rightAttrBox"]?.$refs["floatImgNode"]?.updateForm(
-            item.getModel()
-          );
-          const floatImgList = this.config.backgroundSet.floatImg;
-          const currentImg = floatImgList.filter((item) => item.id === id)[0];
-          if (currentImg) {
-            currentImg.x = x;
-            currentImg.y = y;
-          }
-          if (this.$refs["rightAttrBox"]?.$refs["floatImgNode"]) {
-            this.editId = id;
-          }
-          setTimeout(() => {
-            item.toBack();
-          }, 100);
-        } else {
-          this.$refs["rightAttrBox"]?.$refs["nodeEdit"]?.updateForm(
-            item.getModel()
-          );
-          if (this.$refs["rightAttrBox"]?.$refs["nodeEdit"]) {
-            this.editId = id;
-          }
-        }
-
-        item.getEdges().map((item) => {
-          item.update({});
-        });
-
-        this.sortLayerOrder();
-        this.graph.getEdges().map((item) => {
-          item.enableCapture(true);
-        });
-
-        this.updateCurrentHull();
+        this.nodeDragend(evt);
       });
 
       graph.on("node:click", (evt) => {
-        const currentMode = graph.getCurrentMode();
-        const { item: node } = evt;
-
-        if (evt.target.get("name").includes("alarm-")) {
-          const model = node.getModel();
-          this.openCurrAlarmDialog(model.resourceId);
-        }
+        this.nodeClick(evt);
       });
 
       graph.on("node:dblclick", (evt) => {
-        const { item } = evt;
-        const { id, config, resourceId, resourceClass } = item.getModel();
-
-        const mode = this.graph.getCurrentMode();
-        if (mode === "default") {
-          // 运行态todo
-          if (config?.isVirtualNode) {
-            const leftTree = this.getLeftTree();
-            if (config.virtualNode) {
-              const { id, isLeaf } = config.virtualNode;
-              // if (!this.hasSubnetAuth()) {
-              //   this.$errorTip("没有【子网拓扑】权限!")
-              //   return;
-              // }
-              if (id) {
-                getTopology(id).then((res) => {
-                  if (res.status === 200) {
-                    leftTree.nodeClick({
-                      id,
-                      isLeaf,
-                    });
-                  } else {
-                    this.$errorTip(res.message);
-                  }
-                });
-              }
-            }
-          }
-
-          // 数据库、中间件先去掉“性能详情”按钮，外加未知设备
-          const ifTargetMeta = ["database", "middleware", "device"].some(
-            (target) => this.__isMeta(resourceClass, target)
-          );
-
-          if (resourceId && !ifTargetMeta && !config?.hasDeleted) {
-            this.openResourcePerformanceDialog(
-              resourceClass,
-              resourceId,
-              "performance"
-            );
-          }
-        } else if (mode === "editNode") {
-          // 编辑态todo
-          if (config?.hasDeleted) {
-            this.$hiteConfirm("当前资源已删除，是否选择删除图元?", "提示", {
-              confirmButtonText: "确定",
-              cancelButtonText: "取消",
-              type: "warning",
-            })
-              .then(() => {
-                this.deleteElementIds.push(parseInt(id));
-                this.graph.removeItem(item);
-                this.$message({
-                  type: "success",
-                  message: "删除成功!",
-                });
-              })
-              .catch(() => {
-                this.$message({
-                  type: "info",
-                  message: "已取消删除",
-                });
-              });
-            return false;
-          }
-
-          this.$refs["rightAttrBox"].toggleVisible(item.getModel());
-          this.editId = id;
-        }
+        this.nodeDblclick(evt);
       });
 
       graph.on("edge:click", (evt) => {
-        const { item, target } = evt;
-        const model = item.getModel();
-        if (!model.isComboEdge) {
-          graph.setItemState(item, "selected", !item.hasState("selected")); // 切换选中
-        }
-
-        if (evt.target.get("name").includes("edge-alarm-")) {
-          const model = item.getModel();
-          this.openCurrAlarmDialog(model.resourceId);
-        }
+        this.edgeClick(evt);
       });
 
       graph.on("edge:dblclick", (evt) => {
-        // evt.target = circle 删除 = path 打开编辑态
-        const { item } = evt;
-        const model = item.getModel();
-        let { controlPoints = [] } = model;
-
-        // get anchor
-        const mode = this.graph.getCurrentMode();
-        const targetName = evt.target.get("name");
-
-        // 编辑态
-        if (mode === "editNode") {
-          // 双击链路的特殊逻辑
-          if (model.type.includes("polyline")) {
-            // 根据实际节点位置更新posindex
-            const group = item.getContainer();
-            const shape = group
-              .get("children")
-              .filter((item) => item.get("name") === "edge-shape")[0];
-            const lineDash = model.style.lineDash === 1 ? 1 : [4];
-
-            controlPoints = controlPoints.map((item) => {
-              const posIndex = getPosIndex(item, shape);
-              return {
-                ...item,
-                posIndex,
-              };
-            });
-
-            if (targetName === "edge-shape") {
-              const group = item.getContainer();
-              const shape = group
-                .get("children")
-                .filter((item) => item.get("name") === "edge-shape")[0];
-              const posIndex = getPosIndex(evt, shape);
-
-              controlPoints.push({ x: evt.x, y: evt.y, posIndex });
-              controlPoints.sort((a, b) => {
-                return a.posIndex - b.posIndex;
-              });
-              item.update({
-                controlPoints,
-              });
-            } else {
-              //exist anchor and remove. eg: parseInt("0-pointer-anchor")
-              const index = parseInt(evt.target.get("name"));
-              controlPoints.splice(index, 1);
-              item.update({
-                style: {
-                  ...model.style,
-                  lineDash,
-                },
-                controlPoints,
-              });
-            }
-          }
-          // 双击链路的一般逻辑
-          if (model.isComboEdge) {
-            this.$message.warning("分组连线不可编辑");
-            return;
-          }
-          const result = edgesToServer([item], false)[0];
-          this.$refs["rightAttrBox"].toggleVisible(result, this.config);
-          this.editId = model.id;
-        } else {
-          // 运行态
-          if (model.resourceId && model.resourceClass) {
-            this.openResourcePerformanceDialog(
-              model.resourceClass,
-              model.resourceId,
-              "performance"
-            );
-          }
-        }
+        this.edgeDblclick(evt);
       });
 
       graph.on("edge:mouseenter", (evt) => {
-        timerMouseEnter(evt);
+        this.timerMouseEnter(evt);
       });
 
       graph.on("edge:mouseleave", (evt) => {
-        timerMouseLeave();
+        this.timerMouseLeave();
 
         const { item } = evt;
         // !快速滑动时，动画的延迟会让前后数据重叠，所以，直接干掉数据节点,调试tooltip数据时，建议注释下行代码
@@ -911,68 +698,8 @@ export default {
         });
       });
 
-      let viewTimer = null;
-      let zoomToActual = true;
-      let lastzoomToActual = false;
       graph.on("viewportchange", (evt) => {
-        let matrix = evt.matrix;
-
-        let rulerScale = 5 * matrix[0].toFixed(2);
-        if (rulerScale < 1) {
-          rulerScale = 1;
-        }
-
-        const vueHDom = document.getElementsByClassName("vue-ruler-h")[0];
-        const hChildren = vueHDom.children;
-        // hChildren.forEach((span, index) => {
-        //   span.innerHTML = Math.round(index * rulerScale);
-        // })
-
-        const vueVDom = document.getElementsByClassName("vue-ruler-v")[0];
-        const vChildren = vueVDom.children;
-        // vChildren.forEach((span, index) => {
-        //   span.innerHTML = Math.round(index * rulerScale);
-        // })
-
-        if (this.config) {
-          this.config.zoom = matrix[0];
-          this.config.canvasX = matrix[6];
-          this.config.canvasY = matrix[7];
-        }
-        this.tempCanvasPos.zoom = matrix[0];
-        this.tempCanvasPos.canvasX = matrix[6];
-        this.tempCanvasPos.canvasY = matrix[7];
-
-        if (evt.action === "zoom") {
-          const currentZoom = this.graph.getZoom();
-          let { nodeSize } = this.config;
-          nodeSize = nodeSize || 50;
-
-          if (currentZoom > 5 / nodeSize) {
-            zoomToActual = true;
-          } else {
-            zoomToActual = false;
-          }
-          if (!viewTimer && lastzoomToActual !== zoomToActual) {
-            viewTimer = setTimeout(() => {
-              const nowData = this.graph.save();
-              this.graph.changeData(nowData);
-              viewTimer = null;
-              lastzoomToActual = zoomToActual;
-
-              // udpate hull
-              this.updateCurrentHull();
-              // end udpate hull
-
-              clearTimeout(viewTimer);
-            }, 500);
-          }
-          // this.graph.get('canvas').set('localRefresh', false)
-          //! save changeData不能频繁调用，有严重的性能问题
-          // const nowData = this.graph.save();
-          // this.graph.changeData(nowData);
-          this.sortLayerOrder();
-        }
+        this.viewportchange(evt);
       });
 
       // 全局动画完成后触发
