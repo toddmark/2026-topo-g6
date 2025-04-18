@@ -261,7 +261,7 @@
 
 <script>
 import { nodeLabelOptions, linkLabelOptions } from "../constant";
-import { edgesToG6, getDefaultColor } from "../g6Assets/utils";
+import { edgesToG6, getDefaultColor, isFloatImgById } from "../g6Assets/utils";
 
 const initForm = {
   nodeSize: 50,
@@ -377,7 +377,9 @@ export default {
         isAll = false;
       }
 
-      const allNodes = this.graph.getNodes();
+      const allNodes = this.graph
+        .getNodes()
+        .filter((item) => !isFloatImgById(item.getModel().id));
 
       allNodes.forEach((item) => {
         const model = item.getModel();
@@ -427,7 +429,7 @@ export default {
       this.graph.getEdges().forEach((item) => {
         let isSelect = item.hasState("selected");
         let model = item.getModel();
-        if(model.config?.disableLineDash && model.config?.isVirtualEdge) {
+        if (model.config?.disableLineDash && model.config?.isVirtualEdge) {
           // 数据库中间件连线不处理 createHostToSoftwareLink
           return;
         }
@@ -452,7 +454,10 @@ export default {
         configNew.fontSize = lineFontSize;
         configNew.linkLabelType = linkLabelType;
 
-        if (lineShape === "topo-quadratic" && config.disableLineShape === undefined) {
+        if (
+          lineShape === "topo-quadratic" &&
+          config.disableLineShape === undefined
+        ) {
           configNew.curveOffset = 60;
         }
 

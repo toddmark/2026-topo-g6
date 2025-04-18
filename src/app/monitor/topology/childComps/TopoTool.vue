@@ -597,13 +597,21 @@
       </el-tooltip>
 
       <!-- 导出 -->
-      <el-tooltip v-if="!isEdit && !isWholeNetTopo(toolConfig.name)" content="导出" placement="bottom">
+      <el-tooltip
+        v-if="!isEdit && !isWholeNetTopo(toolConfig.name)"
+        content="导出"
+        placement="bottom"
+      >
         <span @click="clickToolItem('exportPosition')" class="tools-item">
           <hite-svg-theme icon="#icon-beifenweizhi" />
         </span>
       </el-tooltip>
       <!-- 导入 -->
-      <el-tooltip v-if="!isEdit && !isWholeNetTopo(toolConfig.name)" content="导入" placement="bottom">
+      <el-tooltip
+        v-if="!isEdit && !isWholeNetTopo(toolConfig.name)"
+        content="导入"
+        placement="bottom"
+      >
         <span @click="clickToolItem('importPosition')" class="tools-item">
           <hite-svg-theme icon="#icon-huanyuanweizhi" />
         </span>
@@ -642,9 +650,10 @@
                 <div class="card-panel">
                   <div class="item">
                     <span v-for="item in alarmLevelOptions">
-                      <span class="dot" :style="`background: ${item.color};`"
-                      ></span
-                      >
+                      <span
+                        class="dot"
+                        :style="`background: ${item.color};`"
+                      ></span>
                       {{ item.text }}
                     </span>
                   </div>
@@ -654,7 +663,7 @@
                       src="/static/images/topo/help/alarmDes.svg"
                       alt=""
                     />
-                    <span>数字含义：资源实时告警数量</span><br/>
+                    <span>数字含义：资源实时告警数量</span><br />
                     <span>颜色含义：资源实时告警的最高异常等级颜色</span>
                   </div>
                 </div>
@@ -674,7 +683,10 @@
                     <span>资源离线状态</span>
                   </div>
                   <div class="item">
-                    <img src="/static/images/topo/help/performance.svg" alt="" />
+                    <img
+                      src="/static/images/topo/help/performance.svg"
+                      alt=""
+                    />
                     <span>性能光圈效果</span>
                   </div>
                   <div class="item">
@@ -708,7 +720,10 @@
                     <span>软件连接链路</span>
                   </div>
                   <div class="item">
-                    <img src="/static/images/topo/help/logicalLink.svg" alt="" />
+                    <img
+                      src="/static/images/topo/help/logicalLink.svg"
+                      alt=""
+                    />
                     <span>示意链路</span>
                   </div>
                 </div>
@@ -1103,13 +1118,14 @@ export default {
       if (this.searchLabel != null && this.searchLabel !== "") {
         // 定义category的优先级顺序
         const categoryOrder = {
-          'labelName': 1,
-          'resourceName': 2,
-          'manageIP': 3,
-          'MACaddress': 4,
+          labelName: 1,
+          resourceName: 2,
+          manageIP: 3,
+          MACaddress: 4,
           // 其他category默认为5
         };
-        result = result.filter((item) => item.label.includes(this.searchLabel))
+        result = result
+          .filter((item) => item.label.includes(this.searchLabel))
           .sort((a, b) => {
             // 获取category的优先级
             const aPriority = categoryOrder[a.category] || 5;
@@ -1435,7 +1451,6 @@ export default {
               }
             }
           }
-
         }
       });
 
@@ -1675,7 +1690,8 @@ export default {
 
       return sums;
     },
-    checkIfIpOrMac(val) { // 返回true，代表本拓扑图有此ip或者mac
+    checkIfIpOrMac(val) {
+      // 返回true，代表本拓扑图有此ip或者mac
       let searchLabelIsIp = false;
       let searchLabelIsMac = false;
       if (utils.isIpAddress(val)) {
@@ -1683,28 +1699,32 @@ export default {
       } else if (utils.isMac(val)) {
         searchLabelIsMac = true;
       }
-      this.searchLabelIsIp = searchLabelIsIp
-      this.searchLabelIsMac = searchLabelIsMac
+      this.searchLabelIsIp = searchLabelIsIp;
+      this.searchLabelIsMac = searchLabelIsMac;
       // 如果此拓扑图有此IP或者MAC，则不出现定位按钮
       if (searchLabelIsIp || searchLabelIsMac) {
-        if(searchLabelIsIp) {
-          const ipOptions = this.searchResult.find(s => s.name === 'manageIP').options
-          if(ipOptions.findIndex(io => io.label === val) >= 0) {
-            this.removeLocationButtonDom()
-            return true
+        if (searchLabelIsIp) {
+          const ipOptions = this.searchResult.find(
+            (s) => s.name === "manageIP"
+          ).options;
+          if (ipOptions.findIndex((io) => io.label === val) >= 0) {
+            this.removeLocationButtonDom();
+            return true;
           }
-        } else if(searchLabelIsMac) {
-          const macOptions = this.searchResult.find(s => s.name === 'MACaddress').options
-          if(macOptions.findIndex(io => io.label === val) >= 0) {
-            this.removeLocationButtonDom()
-            return true
+        } else if (searchLabelIsMac) {
+          const macOptions = this.searchResult.find(
+            (s) => s.name === "MACaddress"
+          ).options;
+          if (macOptions.findIndex((io) => io.label === val) >= 0) {
+            this.removeLocationButtonDom();
+            return true;
           }
         }
-        this.createLocationButtonDom()
+        this.createLocationButtonDom();
       } else {
-        this.removeLocationButtonDom()
+        this.removeLocationButtonDom();
       }
-      return false
+      return false;
     },
     startLocationNode() {
       const type = this.searchLabelIsIp ? "ip" : "mac";
@@ -1874,7 +1894,7 @@ export default {
           return node.getModel().resourceId === resourceId;
         });
         if (!currentNode) {
-          console.trace('!!!');
+          console.trace("!!!");
           this.$message.error("没有找到");
           return;
         }
@@ -2276,7 +2296,7 @@ export default {
       const topoSuggestionDom = document.getElementsByClassName(
         "topo-search-suggestion "
       )[0];
-      if(topoSuggestionDom) {
+      if (topoSuggestionDom) {
         const locationDiv = topoSuggestionDom.querySelector(".location-div");
         if (locationDiv) {
           const locationSpan = locationDiv.querySelector(".location-span");
@@ -2288,15 +2308,15 @@ export default {
       }
     },
     jumpInFromLocationTable() {
-      const flag = this.checkIfIpOrMac(this.searchLabel)
-      if(flag) {
+      const flag = this.checkIfIpOrMac(this.searchLabel);
+      if (flag) {
         let item = this.graph.find("node", (node) => {
           return this.searchLabelIsIp
             ? node.get("model").ip === this.searchLabelIsIp
             : node.get("model").mac === this.searchLabelIsIp;
-        })
-        if(item) {
-          this.removeLocationButtonDom()
+        });
+        if (item) {
+          this.removeLocationButtonDom();
           const nodes = this.graph.getNodes();
           if (nodes.length > 0) {
             nodes.forEach((item) => {
@@ -2320,12 +2340,12 @@ export default {
           item.setState("selected", true);
           executeAnimation(item, this.graph);
         } else {
-          this.startLocationNode()
+          this.startLocationNode();
         }
       } else {
-        this.startLocationNode()
+        this.startLocationNode();
       }
-    }
+    },
   },
 };
 </script>
@@ -2854,9 +2874,9 @@ export default {
         padding: 8px;
       }
       .offset-left {
-        padding-top:5px;
+        padding-top: 5px;
         span {
-          padding-left:60px
+          padding-left: 60px;
         }
       }
       .special-num {

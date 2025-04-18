@@ -255,7 +255,6 @@
             <resource-picker
               v-model="form.resourceId"
               @change="resourceChange"
-              @confirm="resourceConfirm"
               meta="Resource"
               ignore="Subnet,Link"
               :readonly="true"
@@ -676,9 +675,6 @@ export default {
         }
       }
       this.updateNodeInfo();
-    },
-    resourceConfirm(id, val) {
-      // this.$attrs.autoConnectEdge(id, this.form.id);
     },
     performanceSet(val, config) {
       if (val) {

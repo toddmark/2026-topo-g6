@@ -8,7 +8,7 @@
               <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
             </div>
           </hite-input>
-          <template v-if="visible">
+<!--          <template v-if="visible">
             <template v-if="edite">
               <div class="btn-wrapper" :class="{disabled: (!unsave && !hasNewOrg && !hasDelOrg) }" title="保存" @click="saveOrgTree">
                 <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe67f;</i>
@@ -23,7 +23,7 @@
                 <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe68a;</i>
               </div>
             </template>
-          </template>
+          </template>-->
         </div>
         <div class="left-flexible-wrapper">
           <hite-tree
@@ -45,7 +45,38 @@
         </div>
 
       </div>
+      <div class="rightSideTop" slot="rightsidetop">
+
+      </div>
       <div class="rightsideCollapseBody" slot="rightside">
+        <div class="right-flexible-wrapper-top">
+          <template v-if="visible">
+            <template v-if="edite">
+              <hite-button key="save" permission="sso:department:save" @click="saveOrgTree">保存</hite-button>
+              <hite-button @click="exitEditing">返回</hite-button>
+            </template>
+            <template v-else>
+              <hite-button key="edit" @click="canEditor">编辑</hite-button>
+              <upload-excel
+                v-permission="['sso:department:save']"
+                key="import"
+                class="import-btn"
+                :onSuccess="importSuccess"
+                btnText="导入"
+              >
+                <hite-button :loading="importBtnLoading">导入</hite-button>
+              </upload-excel>
+              <hite-button
+                key="export"
+                permission="sso:department:save"
+                class="export-btn"
+                @click="exportResource"
+                :loading="exportResourceLoading"
+              >导出</hite-button
+              >
+            </template>
+          </template>
+        </div>
         <section class="right-flexible-wrapper">
           <hite-form :model="form" :rules="edite? rules: null" label-position="right" label-width="120px" ref="form" class="content-form">
             <hite-collapse>
@@ -172,6 +203,13 @@
         <hite-button @click="confirmAccount">确定</hite-button>
       </div>
     </hite-dialog>
+    <import-dialog
+      v-if="importDialogConfig.visible"
+      :visible="importDialogConfig.visible"
+      :tableConfig="importDialogConfig.tableConfig"
+      :list="importDialogConfig.list"
+      @close="closeImportDialog"
+    ></import-dialog>
     <hite-beeper type="websocket" topics="department_change" @beep="refreshOrgTree"></hite-beeper>
   </div>
 </template>
@@ -284,6 +322,18 @@
   }
 
   ::v-deep {
+    .rightsideCollapseBody .right-flexible-wrapper-top  {
+      padding-top: 8px;
+      display: flex;
+      flex-direction: row;
+      gap: 8px;
+    }
+    .right-flexible-wrapper-top .hite-button {
+      display: inline-block;
+    }
+    .rightsideCollapseBody .right-flexible-wrapper  {
+      padding-top: 16px;
+    }
     .rightsideCollapseBody .right-flexible-wrapper .content {
       padding-top: 16px;
     }

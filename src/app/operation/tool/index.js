@@ -43,8 +43,6 @@ export default {
     },
     handleClick({ tool }) {
       this.selectedTool = tool;
-    },
-    handleDblClick({ tool }) {
       const config = name2Config(tool.name);
       if (!config) return;
 

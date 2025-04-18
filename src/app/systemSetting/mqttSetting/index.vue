@@ -20,6 +20,12 @@
                   <hite-checkbox v-model="form.enable"></hite-checkbox>
                 </hite-form-item>
               </hite-col>
+
+              <hite-col :span="12">
+                <hite-form-item label="接收Topics">
+                  <hite-input v-model="form.topics"></hite-input>
+                </hite-form-item>
+              </hite-col>
               <hite-col :span="12">
                 <hite-form-item label="接收地址">
                   <!-- <hite-checkbox v-model="form.name"></hite-checkbox> -->
@@ -30,23 +36,35 @@
                   ></hite-input>
                 </hite-form-item>
               </hite-col>
-            </hite-row>
-
-            <hite-row>
-              <hite-col :span="12">
-                <hite-form-item label="接收Topics">
-                  <hite-input v-model="form.topics"></hite-input>
+              <hite-col :span="6">
+                <hite-form-item label="用户名">
+                  <hite-input v-model="form.fromUsername"></hite-input>
+                </hite-form-item>
+              </hite-col>
+              <hite-col :span="6">
+                <hite-form-item label="密码">
+                  <hite-input v-model="form.fromPassword"></hite-input>
                 </hite-form-item>
               </hite-col>
 
               <hite-col :span="12">
-                <hite-form-item label="目的地址">
+                <hite-form-item label="目的地址" prop="toUrl">
                   <!-- <hite-checkbox v-model="form.name"></hite-checkbox> -->
                   <!-- 网管系统 -->
                   <hite-input
                     class="input-width"
                     v-model="form.toUrl"
                   ></hite-input>
+                </hite-form-item>
+              </hite-col>
+              <hite-col :span="6">
+                <hite-form-item label="用户名">
+                  <hite-input v-model="form.toUsername"></hite-input>
+                </hite-form-item>
+              </hite-col>
+              <hite-col :span="6">
+                <hite-form-item label="密码">
+                  <hite-input v-model="form.toPassword"></hite-input>
                 </hite-form-item>
               </hite-col>
             </hite-row>
@@ -73,8 +91,9 @@
                 ></hite-enum>
                 <span
                   v-if="data.column.name == 'status' && data.row.status === 0"
-                  >{{ data.row.failCause }}</span
                 >
+                  {{ data.row.failCause }}
+                </span>
               </template>
             </hite-main-table>
           </main>
@@ -86,6 +105,7 @@
 
 <script>
 import mqttService from "@/api/systemSetting/mqtt/mqttService";
+import { validateToUrl } from "./utils/index";
 
 export default {
   name: "HportalMQTTIndex",
@@ -93,7 +113,15 @@ export default {
   data() {
     return {
       form: {},
-      rules: {},
+      rules: {
+        toUrl: [
+          {
+            validator: (rule, value, callback) =>
+              validateToUrl({ rule, value, callback, vm: this }),
+            trigger: "change",
+          },
+        ],
+      },
       page: [],
 
       tableConfig: {
@@ -154,7 +182,19 @@ export default {
       });
     },
 
-    saveConfig() {
+    validate() {
+      return new Promise((resolve) =>
+        this.$refs.form.validate((valid) => resolve(valid))
+      );
+    },
+
+    async saveConfig() {
+      const valid = await this.validate();
+
+      if (!valid) {
+        return;
+      }
+
       mqttService.setConfig(this.form).then((res) => {
         if (res.status === 200) {
           this.$success(res.message);
@@ -183,9 +223,6 @@ export default {
   .content {
     padding: 20px;
   }
-}
-.input-width {
-  width: 75%;
 }
 .save-btn {
   margin-bottom: 10px;

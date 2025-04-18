@@ -4,11 +4,19 @@ import personService from '@/api/systemSetting/person/personService.js';
 import { markNodeLevel } from "@/utils/tree";
 import imgSetting from '@/app/components/imgSetting'
 import { cloneDeep } from "lodash";
+import UploadExcel from "@/components/element-admin/UploadExcel/index.vue";
+import ImportDialog from "./components/importDialog/index.vue";
+import {getImportDialogConfig,filterColumns, filterLabel2Key, label2KeyForImport} from "./utils/config";
+import {getArray} from "@/utils";
+import {formatImportList} from "./utils/format";
+import {exportDepartments} from "./utils/request";
 
 
 export default {
     name: "org",
     components: {
+      UploadExcel,
+      ImportDialog,
       imgSetting,
     },
     watch: {
@@ -79,6 +87,9 @@ export default {
         selectedPerson: null,
         hasNewOrg: false,
         hasDelOrg: false,
+        exportResourceLoading: false,
+        importBtnLoading: false,
+        importDialogConfig: getImportDialogConfig(),
       }
 
     },
@@ -489,6 +500,46 @@ export default {
           return false
         }
         return true
-      }
+      },
+      async importSuccess(data) {
+        this.importBtnLoading = true;
+
+        const label2Key = filterLabel2Key({
+          header: data.header,
+          label2Key: label2KeyForImport,
+        })
+        const results = getArray(data.results);
+        console.log(results)
+        const { formatedList } = formatImportList({
+          list: results,
+          label2Key,
+        });
+        console.log(formatedList)
+        this.importDialogConfig.tableConfig.columns = filterColumns({
+          columns: this.importDialogConfig.tableConfig.columns,
+          label2Key,
+        });
+
+        this.importDialogConfig.list = formatedList;
+        this.importDialogConfig.visible = true;
+
+        this.importBtnLoading = false;
+      },
+      closeImportDialog() {
+        this.importDialogConfig = getImportDialogConfig();
+      },
+      async exportResource() {
+        this.exportResourceLoading = true;
+
+        const { success, message } = await exportDepartments();
+
+        if (success) {
+          this.$success("导出成功");
+        } else {
+          this.$errorTip("导出失败：" + message);
+        }
+
+        this.exportResourceLoading = false;
+      },
     },
   };

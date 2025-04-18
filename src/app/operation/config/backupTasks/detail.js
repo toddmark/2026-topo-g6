@@ -77,8 +77,14 @@ export default {
       }, 300),
       immediate: true,
     },
+    unsave: {
+      handler(val) {
+        console.log(val);
+      },
+      immediate: true,
+    }
   },
-  created() {
+  mounted() {
     this.init();
   },
   methods: {
@@ -89,6 +95,10 @@ export default {
             this.$watchPropsChange(["form"]);
           }, 1000);
         });
+      } else {
+        if (this.ifAddMode) {
+          this.$watchPropsChange(["form"]);
+        }
       }
 
       this.initAccountOpts();
@@ -134,13 +144,13 @@ export default {
       });
     },
     async goback() {
-      // if (this.unsave) {
-      //   const { action } = await this.$commonHiteConfirm({
-      //     text: "有数据未保存，要返回吗?",
-      //   });
+      if (this.unsave) {
+        const { action } = await this.$commonHiteConfirm({
+          text: "有数据未保存，要返回吗?",
+        });
 
-      //   if (action !== "confirm") return;
-      // }
+        if (action !== "confirm") return;
+      }
 
       this.$backPage({
         to: {
