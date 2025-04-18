@@ -89,6 +89,7 @@ export default {
           { name: "name", label: "服务名称", width: 250, widthFixed: true },
           { name: "enable", label: "接收状态", type: "template", width: 100, widthFixed: true },
           { name: "_ipRange", label: "IP范围", width: 250, widthFixed: true },
+          { name: "resourceClass", label: "资源类型", type: "meta", width: 120, widthFixed: true },
           { name: "description", label: "描述", width: 350 },
         ],
         operation:{
