@@ -33,6 +33,12 @@ export default {
   created() {
     this.loadPage();
   },
+  mounted() {
+    const resourceRoot = this.__getMetaClass("Resource")
+    if(resourceRoot) {
+      this.resourceInfo([resourceRoot])
+    }
+  },
   data() {
     return {
       tableConfig: {
@@ -89,7 +95,7 @@ export default {
           { name: "name", label: "服务名称", width: 250, widthFixed: true },
           { name: "enable", label: "接收状态", type: "template", width: 100, widthFixed: true },
           { name: "_ipRange", label: "IP范围", width: 250, widthFixed: true },
-          { name: "resourceClass", label: "资源类型", type: "meta", width: 120, widthFixed: true },
+          { name: "_resourceClass", label: "资源类型", type: "meta", width: 350, widthFixed: true },
           { name: "description", label: "描述", width: 350 },
         ],
         operation:{
@@ -164,6 +170,7 @@ export default {
       meta: "all",
       allLevel: false,
       allType: true,
+      resourceNameLabelMap: {},
       // syslog接收设置dialog -- end
     }
 
@@ -314,11 +321,22 @@ export default {
 
         item._parentRow = expand.row;
         item._ipRange = item.ipRange.join(", ") || "-";
+        item._resourceClass = item.metaClassList.map((res) => {
+          return this.resourceNameLabelMap[res];
+        }).join(", ") || "-";
 
         return item;
       });
 
       return memberList;
+    },
+    resourceInfo(res) {
+      res.forEach(item => {
+        this.resourceNameLabelMap[item.name] = item.label;
+        if (item.children && item.children.length > 0) {
+          this.resourceInfo(item.children);
+        }
+      })
     },
     handleMetaChange() {
       this.samplingForm.metaClassList = [];
