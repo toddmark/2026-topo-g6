@@ -9,7 +9,7 @@
               :class="['usual-li', { active: item.key === currType }]"
               :key="item.key"
               data-did="trap"
-              @click="changeNav(item.key)"
+              @click="changeNav(item)"
             >
               {{ item.label }}
             </li>
@@ -17,33 +17,40 @@
         </div>
       </div>
       <div class="rightsideBody" slot="rightside">
-        <trap-setting v-if="'trap' === currType"></trap-setting>
-        <syslog-setting v-else-if="'syslog' === currType"></syslog-setting>
+        <component :is="currComponent" />
       </div>
     </left-right-template>
   </div>
 </template>
 
 <script>
+import AC from "./AC.vue";
+import AP from "./AP.vue";
+import Current from "./Current.vue";
+import SSID from "./SSID.vue";
+
 export default {
   name: "wlanManage",
+  comments: { AC, AP, SSID, Current },
   data() {
     return {
       currType: "overview",
+      currComponent: null,
       wlanOptions: [
-        { key: "overview", label: "概览" },
-        { key: "ac", label: "AC" },
-        { key: "ap", label: "AP" },
-        { key: "ssid", label: "SSID" },
-        { key: "current-user", label: "当前用户" },
+        // { key: "overview", label: "概览" },
+        { key: "ac", label: "AC", component: AC },
+        { key: "ap", label: "AP", component: AP },
+        { key: "ssid", label: "SSID", component: SSID },
+        { key: "current-user", label: "当前用户", component: Current },
       ],
     };
   },
   components: {},
   mounted() {},
   methods: {
-    changeNav(key) {
-      this.currType = key;
+    changeNav(item) {
+      this.currType = item.key;
+      this.currComponent = item.component;
     },
   },
 };
