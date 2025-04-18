@@ -26,9 +26,9 @@ export default {
         return { label: portString, value: portString };
       });
     },
-    ifMetaCustom() {
+    /*ifMetaCustom() {
       return this.meta === "custom";
-    },
+    },*/
   },
   created() {
     this.loadPage();
@@ -338,9 +338,6 @@ export default {
         }
       })
     },
-    handleMetaChange() {
-      this.samplingForm.metaClassList = [];
-    },
     // 点击“高级设置”
     advancedSettings(row) {
       const { type } = row;
@@ -373,9 +370,6 @@ export default {
 
             const metaClassList = getArray(data.metaClassList);
             data.metaClassList = metaClassList;
-
-            const isMetaClsEmpty = data.metaClassList.length === 0;
-            this.meta = isMetaClsEmpty ? "all" : "custom";
 
             this.samplingForm = data;
           } else {
@@ -414,7 +408,6 @@ export default {
     // 指标采集dialog取消
     cancelSamplingReceive() {
       this.samplingDialogVisible = false;
-      this.meta = "all";
     },
     samplingDialogClosed() {
       this.samplingForm = getDefaultSamplingForm();

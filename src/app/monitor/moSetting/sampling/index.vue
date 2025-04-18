@@ -142,21 +142,8 @@
           </hite-row>
           <hite-row>
             <hite-col :span="24" style="display: flex">
-              <hite-form-item label="资源类型" prop="meta" key="meta">
-                <hite-radio-group
-                  v-model="meta"
-                  :options="[
-                    { value: 'all', label: '所有' },
-                    { value: 'custom', label: '自定义' },
-                  ]"
-                  @change="handleMetaChange"
-                >
-                </hite-radio-group>
-              </hite-form-item>
               <hite-form-item
-                v-if="ifMetaCustom"
-                label=""
-                label-width="0px"
+                label="资源类型"
                 prop="metaClassList"
                 key="metaClassList"
                 style="flex: 1;"
