@@ -553,9 +553,20 @@ export default {
               return;
             }
 
+            //新增拓扑图，新增完后定位到新增节点
+            const addTreeNode = {id: res.data,
+              isLeaf: true,
+              parentId: paramsTreeNode.categoryId,
+              sort: paramsTreeNode.sort+ 100,
+              label: paramsTreeNode.label,
+              name: ""}
+
             this.$store
               .dispatch("user/getUserInfo")
-              .finally(() => this.getCategoryTree());
+              .finally(() => {
+                this.getCategoryTree();
+                this.nodeClick(addTreeNode)
+              });
           });
         }
       }
