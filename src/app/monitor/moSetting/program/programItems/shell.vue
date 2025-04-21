@@ -52,28 +52,13 @@
       </hite-row>
       <hite-row>
         <hite-col :span="24">
-          <hite-form-item
-            label="采集脚本"
-            prop="programScript"
-            v-if="!readonly"
-          >
-            <hite-input
-              v-model="form.programScript"
-              type="textarea"
-              rows="9"
-              :maxlength="4000"
-              placeholder="请输入"
-              @input="changeHandle"
-            ></hite-input>
-          </hite-form-item>
-          <hite-form-item label="采集脚本" v-else>
-            <hite-input
-              v-model="form.programScript"
-              type="textarea"
-              rows="9"
-              :maxlength="4000"
-              readonly
-            ></hite-input>
+          <hite-form-item label="采集脚本" prop="programScript">
+            <script-banner
+              type="shell"
+              :script="form.programScript"
+              :readonly="readonly"
+              @did-change-model-content="changeHandle"
+            />
           </hite-form-item>
         </hite-col>
       </hite-row>
@@ -82,8 +67,11 @@
 </template>
 
 <script>
+import ScriptBanner from "../components/scriptBanner/index.vue";
+
 export default {
   name: "shell",
+  components: { ScriptBanner },
   props: {
     params: {
       type: Array,
@@ -249,8 +237,8 @@ export default {
     delParams(row, index) {
       this.form.programParams.splice(index, 1);
     },
-    changeHandle(val) {
-      this.$emit("childFn", val);
+    changeHandle({ value }) {
+      this.$emit("childFn", value);
     },
     validate(callback) {
       this.$refs.form.validate((valid) => {

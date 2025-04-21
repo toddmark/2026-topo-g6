@@ -55,25 +55,13 @@
           <hite-form-item
             label="sql"
             prop="programScript"
-            v-if="!readonly"
           >
-            <hite-input
-              v-model="form.programScript"
-              type="textarea"
-              rows="9"
-              :maxlength="4000"
-              placeholder="请输入"
-              @input="changeHandle"
-            ></hite-input>
-          </hite-form-item>
-          <hite-form-item label="sql" v-else>
-            <hite-input
-              v-model="form.programScript"
-              type="textarea"
-              rows="9"
-              :maxlength="4000"
-              readonly
-            ></hite-input>
+            <script-banner
+              type="snmp"
+              :script="form.programScript"
+              :readonly="readonly"
+              @did-change-model-content="changeHandle"
+            />
           </hite-form-item>
         </hite-col>
       </hite-row>
@@ -82,8 +70,11 @@
 </template>
 
 <script>
+import ScriptBanner from "../components/scriptBanner/index.vue";
+
 export default {
   name: "sql",
+  components: { ScriptBanner },
   props: {
     params: {
       type: Array,
@@ -249,8 +240,8 @@ export default {
     delParams(row, index) {
       this.form.programParams.splice(index, 1);
     },
-    changeHandle(val) {
-      this.$emit("childFn", val);
+    changeHandle({ value }) {
+      this.$emit("childFn", value);
     },
     validate(callback) {
       this.$refs.form.validate((valid) => {

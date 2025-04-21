@@ -62,6 +62,7 @@ export default {
       this.editorUtilIns.editor.onDidChangeModelContent((event) => {
         const value = this.editorUtilIns.editor.getValue();
         this.$emit("update:text", value);
+        this.$emit("did-change-model-content", { event, value });
       });
     },
     refreshModel() {
