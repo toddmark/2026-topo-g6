@@ -246,9 +246,10 @@ const edgesToServer = (g6EdgesData, clearId = true) => {
     if (tempLine.controlPoints?.length >= 0) {
       tempLine.config.controlPoints = tempLine.controlPoints;
     }
-    if (tempLine.curveOffset != null) {
-      tempLine.config.curveOffset = tempLine.curveOffset;
-    }
+    // config.curveOffset  要保持数值类型，不能给范围
+    // if (tempLine.curveOffset != null) {
+    //   tempLine.config.curveOffset = tempLine.curveOffset;
+    // }
 
     result.push(tempLine);
   });

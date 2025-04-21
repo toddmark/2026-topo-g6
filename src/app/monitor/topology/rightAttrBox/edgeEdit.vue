@@ -425,7 +425,6 @@ export default {
 
   methods: {
     updateForm(item, topoConfig) {
-      console.log("🚀 ~ updateForm ~ item:", item)
       this.topoConfig = topoConfig;
       if (item) {
         const { config } = item;

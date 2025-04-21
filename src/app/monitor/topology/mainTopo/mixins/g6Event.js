@@ -4,6 +4,7 @@ import {
   globalConfigApplyElement,
   isVirtualNode,
   isFloatImgById,
+  edgesToServer,
 } from "../../g6Assets/utils";
 
 export default {
@@ -256,7 +257,6 @@ export default {
             if (res.status === 200) {
               const { elements } = res.data;
               const allResourceIds = elements.filter(item => !!item.resourceId).map((item) => item.resourceId);
-              console.log("🚀 ~ getTopology ~ allResourceIds:", allResourceIds);
               this.openCurrAlarmDialog(allResourceIds.join(","));
             }
           });
@@ -341,7 +341,7 @@ export default {
       const { item, target } = evt;
       const model = item.getModel();
       if (!model.isComboEdge) {
-        graph.setItemState(item, "selected", !item.hasState("selected")); // 切换选中
+        this.graph.setItemState(item, "selected", !item.hasState("selected")); // 切换选中
       }
 
       if (evt.target.get("name").includes("edge-alarm-")) {
