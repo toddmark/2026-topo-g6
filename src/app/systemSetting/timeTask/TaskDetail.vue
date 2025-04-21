@@ -132,7 +132,7 @@
                   <hite-row :span="24" :gutter="20" style="margin-right: 25px">
                     <hite-col v-if="dialogForm.type === 'tool'" :span="12">
                       <hite-form-item label="IP地址" prop="param.ipAddress" key="ipAddress">
-                        <ip-picker v-model="dialogForm.param.ipAddress" :meta="'Resource'"
+                        <ip-picker v-model="dialogForm.param.ipAddress" :meta="'database'"
                           :readonlys="[false, false, false, false]" />
                       </hite-form-item>
                     </hite-col>
