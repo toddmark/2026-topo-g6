@@ -468,7 +468,6 @@ export default {
     },
 
     createTreeNode(treeNode, type, isEdit) {
-      console.log("11treeNode:",treeNode)
       let toRoot = false;
       if (treeNode.parentId === undefined) {
         treeNode.parentId = 0;
@@ -544,7 +543,6 @@ export default {
             categoryId: paramsTreeNode.categoryId,
             sort: paramsTreeNode.sort + 100,
           }).then((res) => {
-            console.log("11111111")
             if (res.data === null) {
               // this.$message.error(res.message);
               this.$errorTip(res.message, {
@@ -727,7 +725,6 @@ export default {
     },
 
     nodeClick(data) {
-      console.log("data:",data)
       if (data.isLeaf) {
         this.currentNode = data;
         // 只写入需要的数据，不要无脑往storage丢东西
