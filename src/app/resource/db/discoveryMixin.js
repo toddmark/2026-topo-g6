@@ -17,7 +17,6 @@ export default {
         disableItems: {},
         hideMap: {
           label: true,
-          samplingAppId: true,
           importMode: true,
           method: true,
           depthLimit: true,
