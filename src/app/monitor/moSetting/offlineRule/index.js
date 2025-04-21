@@ -322,7 +322,7 @@ export default {
         alarmDelayCount: 0,
         recoverDelayCount: 0,
         description: "",
-        messageFormat: "${资源名称} ${IP} 发生 ${告警规则}，当前值：${当前值}",
+        messageFormat: "${资源名称} ${IP} 离线",
         expressions: {},
         noticeMethodId,
       }
