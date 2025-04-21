@@ -1,3 +1,4 @@
+import { getTopology } from "@/api/topology";
 import { topoNodeData, floatBg } from "../../constant";
 import {
   globalConfigApplyElement,
@@ -248,7 +249,20 @@ export default {
 
       if (evt.target.get("name").includes("alarm-")) {
         const model = node.getModel();
-        this.openCurrAlarmDialog(model.resourceId);
+        if (isVirtualNode(model)) {
+          // 示意节点拓扑右上角需要过滤示意关联的拓扑图中的所有资源告警
+          const topologyId = model.config?.virtualNode?.id;
+          getTopology(topologyId).then((res) => {
+            if (res.status === 200) {
+              const { elements } = res.data;
+              const allResourceIds = elements.filter(item => !!item.resourceId).map((item) => item.resourceId);
+              console.log("🚀 ~ getTopology ~ allResourceIds:", allResourceIds);
+              this.openCurrAlarmDialog(allResourceIds.join(","));
+            }
+          });
+        } else {
+          this.openCurrAlarmDialog(model.resourceId);
+        }
       }
     },
 
