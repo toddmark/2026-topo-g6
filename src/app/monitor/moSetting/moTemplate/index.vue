@@ -207,8 +207,8 @@
         <hite-button @click="confirmRules">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="规则" :visible.sync="dialogNewRuleVisible" width="80%" @close="dialogNewRuleVisible = false">
-      <div class="dialog-wrapper">
+    <hite-dialog title="性能告警规则" :visible.sync="dialogNewRuleVisible" width="80%" top="8vh" @close="dialogNewRuleVisible = false">
+      <div class="dialog-wrapper" style="height: 700px; overflow: auto;">
         <div class="container newAlarmRule-container">
           <section class="main-collapse-wrapper">
             <section class="main-content">
