@@ -9,16 +9,19 @@
           @load="loadPage"
         >
           <template #headers>
-            <hite-button @click="sessionSum">会话统计</hite-button>
+            <hite-button @click="openSessionReportDialog">会话统计</hite-button>
           </template>
         </hite-main-table>
       </div>
     </div>
-    <SessionSum ref="sessionSumDialog" />
+    <SessionReportDialog
+      v-if="sessionReportDialogCfg.visible"
+      :visible="sessionReportDialogCfg.visible"
+      @close="closeSessionReportDialog"
+    />
   </div>
 </template>
 
-  <script src="./index.js"></script>
+<script src="./index.js"></script>
 
-  <style lang="scss">
-</style>
+<style lang="scss"></style>

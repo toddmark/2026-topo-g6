@@ -56,6 +56,33 @@ export function parseTime(time, cFormat) {
   return time_str
 }
 
+
+export function convertSeconds(seconds) {
+  if (Number.isNaN(seconds)) {
+    return seconds;
+  }
+
+  seconds = Math.round(seconds / 1000);
+  var days = Math.floor(seconds / 86400);
+  var hours = Math.floor((seconds % 86400) / 3600);
+  var minutes = Math.floor((seconds % 3600) / 60);
+  var remainingSeconds = seconds % 60;
+  let result = "";
+  if (days > 0) {
+    result += days + "天";
+  }
+  if (hours > 0) {
+    result += hours + "小时";
+  }
+  if (minutes > 0) {
+    result += minutes + "分钟";
+  }
+  if (remainingSeconds > 0) {
+    result += remainingSeconds + "秒";
+  }
+  return result;
+}
+
 /**
  * @param {number} time
  * @param {string} option
@@ -351,6 +378,10 @@ export function html2Text(val) {
   const div = document.createElement('div')
   div.innerHTML = val
   return div.textContent || div.innerText
+}
+
+export function isNotEmptyStrOrNull(data) {
+  return !isEmptyStrOrNull(data);
 }
 
 /**
