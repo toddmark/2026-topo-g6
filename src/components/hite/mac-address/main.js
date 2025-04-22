@@ -32,11 +32,15 @@ export default {
         IPTHRESHOLD.Min,
         IPTHRESHOLD.Min,
         IPTHRESHOLD.Min,
+        IPTHRESHOLD.Min,
+        IPTHRESHOLD.Min,
       ],
     },
     max: {
       type: Array,
       default: () => [
+        IPTHRESHOLD.Max,
+        IPTHRESHOLD.Max,
         IPTHRESHOLD.Max,
         IPTHRESHOLD.Max,
         IPTHRESHOLD.Max,
@@ -115,7 +119,8 @@ export default {
       });
 
       result =
-        this.address.filter((item) => item.value).length === 6
+        this.address.filter((item) => item.value && item.value.length === 2)
+          .length === 6
           ? valueArr.join(":")
           : "";
 
@@ -218,7 +223,6 @@ export default {
       val = val ? parseInt(val) : val;
       let value = "";
 
-      // IPv6
       // 第一项
       if (!index && this.validate({ value })) {
         this.setValue(val);
