@@ -20,12 +20,12 @@ export default {
   },
   computed: {
   },
-  async created() {
+  async mounted() {
     this.meta = this.$route?.params?.meta || this.$attrs.meta;
     this.id = this.$route?.params?.id || this.$attrs.id
 
     this.formName = this.__getMetaForm(this.meta, "RESOURCE", "performance");
-    
+
     let res = await formService.get(this.formName);
     if (res.status == 200) {
       this.form = res.data;
@@ -53,8 +53,6 @@ export default {
       // this.$message.error("加载表单失败:" + res.message);
       this.$errorTip("加载表单失败:" + res.message);
     }
-  },
-  mounted(){
   },
   methods: {
     close(){
