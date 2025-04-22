@@ -2,10 +2,20 @@
   <div class="manual-card">
     <div class="title" v-html="data.title" />
     <div class="manual-card-list">
-      <div class="manual-card-item" v-for="child in data.children" :key="child.title + child.index"
-        @click="(e) => handleManualCardClick({ e, child })">
-        <div class="subtitle" v-if="child.title" v-html="child.title" />
-        <div class="content" v-html="child.content" />
+      <div
+        class="manual-card-item"
+        v-for="child in data.children"
+        :key="child.title + child.index"
+        @click="(e) => handleManualCardClick({ e, child })"
+      >
+        <div class="manual-card-item-inner">
+          <div class="subtitle" v-if="child.title" v-html="child.title" />
+          <div v-if="child.tags" class="tags-wrapper">
+            <svg-icon icon-class="kb-label" style="width: 14px; height: 14px" />
+            <div class="tags" v-html="child.colorfulTags" :title="child.tags" />
+          </div>
+          <div class="content" v-html="child.content" :title="child.content" />
+        </div>
       </div>
     </div>
   </div>
@@ -20,11 +30,11 @@ export default {
   },
   methods: {
     handleManualCardClick(info) {
-      const { e, child: data, } = info;
+      const { e, child: data } = info;
       this.$emit("select-card", { e, data });
     },
   },
-}
+};
 </script>
 <style lang="scss" scoped>
 .manual-card {
@@ -51,6 +61,10 @@ export default {
         margin-top: 4px;
       }
 
+      .manual-card-item-inner {
+        margin-top: -4px;
+      }
+
       .subtitle {
         height: 22px;
         font-size: 14px;
@@ -59,6 +73,22 @@ export default {
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+        margin-top: 4px;
+      }
+
+      .tags-wrapper {
+        display: flex;
+        align-items: center;
+        margin-top: 4px;
+        .tags {
+          font-size: 14px;
+          line-height: 22px;
+          margin-left: 4px;
+          flex: 1;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
       }
 
       .content {
