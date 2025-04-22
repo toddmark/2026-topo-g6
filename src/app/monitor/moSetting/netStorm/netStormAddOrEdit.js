@@ -130,6 +130,8 @@ export default {
         inDiscard: "",
         outDiscard: "",
       };
+    } else if (this.ifAddMode) {
+      this.form.messageFormat = "发生 ${告警规则}，当前值：${当前值}";
     }
   },
   mounted() {

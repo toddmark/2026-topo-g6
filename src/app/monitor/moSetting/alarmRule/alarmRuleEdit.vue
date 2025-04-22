@@ -76,9 +76,23 @@
                   </hite-col>
                 </hite-row>
                 <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="告警名称">
+                      <hite-input v-model="form.messageFormat" />
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
                   <hite-col>
                     <hite-form-item label="描述" prop="description">
                       <hite-input v-model="form.description" type="textarea" placeholder="请输入"></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="24">
+                    <hite-form-item label="">
+                      <hite-tip>通配符：${告警规则}、${告警等级}、${告警类型}、${当前值}、${告警时间}、${IP}、${资源名称}</hite-tip>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>

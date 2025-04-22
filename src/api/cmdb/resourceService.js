@@ -91,7 +91,7 @@ const updateStatus = (status, instances) => {
     data.push({ id: instances.id, column: "monitorState", value: status });
   }
   return cmdbRequest({
-    url: '/api/v1/resource/object/updateColumn',
+    url: '/api/v1/resource/object/updateMonitorState',
     method: 'put',
     data: data
   });

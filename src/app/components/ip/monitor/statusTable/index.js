@@ -1,10 +1,16 @@
-import { getTableConfig, getProperties } from "./utils/config";
+import IpTable from "./components/ipTable/index.vue";
+import MacTable from "./components/macTable/index.vue";
 import { queryPage, queryRecentStatus } from "./utils/request";
 
 export default {
   name: "MonitorStatusTable",
+  components: { IpTable, MacTable },
   props: {
     ip: {
+      type: String,
+      default: "",
+    },
+    mac: {
       type: String,
       default: "",
     },
@@ -16,21 +22,39 @@ export default {
       type: String,
       default: "",
     },
+    orders: {
+      type: Array,
+      default: () => ["ip-table", "mac-table"],
+    },
+    queryBy: {
+      type: String,
+      default: "ip",
+    },
   },
   data() {
     return {
-      tableConfig: getTableConfig(),
-      list: [],
-      properties: getProperties(),
+      listMap: {
+        "ip-table": {
+          list: [],
+        },
+        "mac-table": {
+          list: [],
+        },
+      },
       statusData: {},
     };
   },
   computed: {
+    isSomeHasData() {
+      return Object.keys(this.listMap).some((key) => {
+        return this.listMap[key].list.length > 0;
+      });
+    },
     showTable() {
       const { hiddenOnEmpty } = this;
 
       if (hiddenOnEmpty) {
-        return this.list.length > 0;
+        return this.isSomeHasData;
       } else {
         return true;
       }
@@ -72,41 +96,24 @@ export default {
       }
     },
     async queryPage() {
-      const { success, message, data } = await queryPage({
-        data: [this.ip],
+      const { ip, mac, queryBy } = this;
+
+      const { success, message, ipStatusList, macInfoList } = await queryPage({
+        ip,
+        mac,
+        queryBy,
       });
 
       if (success) {
-        this.list = data;
+        this.listMap["ip-table"].list = ipStatusList;
+        this.listMap["mac-table"].list = macInfoList;
+
+        if (!this.isSomeHasData) {
+          this.$warn("暂无数据");
+        }
       } else {
         this.$errorTip(`查询失败：${message}`);
       }
-    },
-    getStatusColor(state) {
-      let cls = "";
-
-      if (state === 1) {
-        cls = "green-column";
-      } else if (state === 0) {
-        cls = "red-column";
-      } else if (state === -1) {
-        cls = "unknown-column";
-      }
-
-      return cls;
-    },
-    getStatusText(state) {
-      let text = "";
-
-      if (state === 1) {
-        text = "连接";
-      } else if (state === 0) {
-        text = "断开";
-      } else if (state === -1) {
-        text = "未知";
-      }
-
-      return text;
     },
   },
 };

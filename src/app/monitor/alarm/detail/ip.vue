@@ -125,13 +125,14 @@
           </main>
         </hite-collapse-item>
         <hite-collapse-item
+          v-if="!hideMap.fishboneData"
           title="所有告警"
           name="4"
           class="fishbone-collapse-item"
         >
           <fishbone-chart :fishboneData="fishboneData" :showMore="showMore" :showEllipsis="showEllipsis"/>
         </hite-collapse-item>
-        <hite-collapse-item title="留言信息" name="5">
+        <hite-collapse-item v-if="!hideMap.confirmDataList" title="留言信息" name="5">
           <main
             class="msg-container"
             v-if="form.confirmDataList && form.confirmDataList.length > 0"
@@ -278,6 +279,14 @@
       FishboneChart
     },
     inject: ['formData'],
+    props: {
+      hideMap: {
+        type: Object,
+        default: () => {
+          return {};
+        },
+      },
+    },
     data() {
       return {
         ipTableConfig: {
@@ -316,7 +325,7 @@
         const { showMore, showEllipsis } = initFishboneData(this.fishboneData, this.form)
         this.showMore = showMore
         this.showEllipsis = showEllipsis
-  
+
         if (isObject(this.form.alarmValue) && Object.keys(this.form.alarmValue).length > 0) {
           this.ipAlarmValueList = [this.form.alarmValue];
         }
@@ -324,7 +333,7 @@
         if (this.form.detectorExpression) {
           this.ipAlarmRuleList = [this.form.detectorExpression]
         }
-        
+
         ensureLineLeftPosition(this.fishboneData)
         this.getNodeTemplateList()
       },

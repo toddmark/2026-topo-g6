@@ -1,7 +1,10 @@
 <template>
   <div class="ip-status-query-page">
     <div class="ip-status-query" v-loading="loading">
-      <div class="monitor-params-btn" v-permission="['monitor:ipStatusQuery:setting']">
+      <div
+        class="monitor-params-btn"
+        v-permission="['monitor:ipStatusQuery:setting']"
+      >
         <i class="el-icon-setting" @click="openSetting"></i>
       </div>
       <div class="search-container">
@@ -15,21 +18,51 @@
           @submit.native.prevent
         >
           <hite-row :span="24">
-            <hite-col :span="24">
+            <hite-col class="switch-col" :span="24">
+              <hite-radio-group
+                class="switch-radio-group"
+                v-model="type"
+                size="small"
+                @change="handleTypeChange"
+              >
+                <hite-radio-button label="ip">IP</hite-radio-button>
+                <hite-radio-button label="mac">MAC</hite-radio-button>
+              </hite-radio-group>
               <hite-form-item
-                class="ip-form-item"
+                v-show="type === 'ip'"
+                class="ip-mac-form-item"
                 prop="ip"
                 key="ip"
                 :show-message="false"
               >
-                <div class="ip-container">
+                <div class="ip-mac-container">
                   <hite-ip-address
                     v-model="form.ip"
                     ref="ipAddress"
-                    :min="min"
-                    :max="max"
+                    :min="minIp"
+                    :max="maxIp"
                     @enter="submit"
                   ></hite-ip-address>
+                  <div class="append" @click="submit">
+                    <i class="el-icon-search"></i>
+                  </div>
+                </div>
+              </hite-form-item>
+              <hite-form-item
+                v-show="type === 'mac'"
+                class="ip-mac-form-item"
+                prop="mac"
+                key="mac"
+                :show-message="false"
+              >
+                <div class="ip-mac-container">
+                  <hite-mac-address
+                    v-model="form.mac"
+                    ref="macAddress"
+                    :min="minMac"
+                    :max="maxMac"
+                    @enter="submit"
+                  ></hite-mac-address>
                   <div class="append" @click="submit">
                     <i class="el-icon-search"></i>
                   </div>
@@ -43,6 +76,9 @@
         <monitor-status-table
           ref="statusTable"
           :ip="form.ip"
+          :mac="form.mac"
+          :queryBy="queryBy"
+          :orders="orders"
           hidden-on-empty
           @loading-change="loadingChange"
         />
@@ -70,6 +106,7 @@
   margin: 0 auto;
   font-size: 14px;
   color: var(--basic-font-color);
+  padding-bottom: 30px;
   .search-container {
     background: var(--left-menu-bg);
     border: 1px solid var(--basic-border-color);
@@ -83,11 +120,25 @@
       margin-top: 24px;
     }
     .search-form {
-      width: 30%;
+      width: 70%;
       min-width: 292px;
-      max-width: 360px;
+      max-width: 395px;
       margin: 24px auto 0;
-      .ip-form-item {
+      .switch-col {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        .switch-radio-group {
+          margin-right: 8px;
+          ::v-deep {
+            .el-radio-button--mini .el-radio-button__inner {
+              min-width: 48px;
+            }
+          }
+        }
+      }
+      .ip-mac-form-item {
+        flex: 1;
         padding-right: 0 !important;
         margin-bottom: 0;
         .hite-ip-address__input {
@@ -95,7 +146,12 @@
           border-top-right-radius: 0;
           border-bottom-right-radius: 0;
         }
-        .ip-container {
+        .hite-mac-address__input {
+          overflow: hidden;
+          border-top-right-radius: 0;
+          border-bottom-right-radius: 0;
+        }
+        .ip-mac-container {
           display: flex;
           .append {
             background: var(--basic-bg-color);

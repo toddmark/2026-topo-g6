@@ -2013,6 +2013,29 @@ button.el-picker-panel__icon-btn {
 
 // ####### el-popover组件样式结束 ##########
 
+// ####### hite-radio-button组件样式开始 ##########
+.hite-radio-button.el-radio-button {
+  .el-radio-button__inner {
+    background-color: var(--hite-main-table-button-bg-color);
+    border: 1px solid var(--basic-border-color);
+    -webkit-box-shadow: none;
+    box-shadow: none;
+    color: var(--hite-main-table-button-color);
+    font-weight: 400;
+    height: 32px;
+    line-height: 32px;
+  }
+
+  &.is-active {
+    .el-radio-button__inner {
+      background-color: var(--hite-main-table-button-selected-bg-color);
+      color: #FFFFFF;
+      border: 1px solid var(--hite-main-table-button-selected-bg-color);
+    }
+  }
+}
+// ####### hite-radio-button组件样式结束 ##########
+
 // ####### el-dropdown组件样式开始 ##########
 .el-popper.el-dropdown-menu {
   background: var(--user-setting-bg);

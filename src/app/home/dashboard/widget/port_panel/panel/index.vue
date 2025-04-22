@@ -584,6 +584,14 @@
         <hite-button :loading="descCfmBtnLoading" @click="confirmEditDesc" :disabled="editPortForm.currItem == null || (editPortForm.value == editPortForm.currItem.description)">确定</hite-button>
       </div>
     </hite-dialog>
+    <select-credetial-dialog
+      v-if="selCredDialogCfg.visible"
+      :visible="selCredDialogCfg.visible"
+      :options="selCredDialogCfg.options"
+      :portData="selCredDialogCfg.portData"
+      @confirm="confirmSelCredDialog"
+      @close="closeSelCredDialog"
+    />
     <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency"
                  @beep="repaintChart"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
@@ -594,6 +602,7 @@
     </position-tooltip>
   </div>
 </template>
+
 <script>
 import widgetService from '@/api/home/widget/widgetService.js';
 import G6 from "@antv/g6";
@@ -604,10 +613,15 @@ import onThemeChanged from "@/app/home/mixins/onThemeChanged.js"
 import resourceService from "@/api/cmdb/resourceService.js";
 import PositionTooltip from "@/app/components/positionTooltip/index.vue"
 
+import SelectCredetialDialog from './components/selectCredetialDialog/index.vue';
+import { fetchCredentials, securityConfig } from "./utils/request";
+import { getSelCredDialogCfg, getSecurityConfigParams } from "./utils/config";
+
 export default {
   name: 'panelChart',
   components: {
     errNotice,
+    SelectCredetialDialog,
     PositionTooltip
   },
   mixins: [portEvent,onThemeChanged],
@@ -690,6 +704,7 @@ export default {
       y: 0,
       offsetX: 0,
       offsetY: 0,
+      selCredDialogCfg: getSelCredDialogCfg(),
       vlanCfmBtnLoading: false,
       descCfmBtnLoading: false,
       loading: false,
@@ -785,67 +800,7 @@ export default {
           } else if (opType != null && opType == 'ifAdminStatus') {
             const model = item.getModel()
             const data = model.portData
-            const title = data.ifAdminStatus == 1? '禁用': '启用'
-            _this.$hiteConfirm('确认'+ title +'此端口吗?', '提示', {
-              confirmButtonText: '确定',
-              cancelButtonText: '取消',
-              type: 'warning'
-            }).then(() => {
-              _this.editPortForm.type = 'adminStatus'
-              _this.editPortForm.portIndex = data.index
-              _this.editPortForm.value = data.ifAdminStatus == 1? 2: 1
-              _this.editPortForm.currItem = model.portData
-              const params = {..._this.editPortForm, indicatorName: 'iftable'}
-              //调用端口禁用/启用接口
-              _this.loading = true
-              resourceService.updatePort(params).then(res => {
-                if (res.status === 200) {
-                  _this.comparePortStatus(_this.editPortForm.portIndex, _this.editPortForm.value, portType).then(ret => {
-                    if(!ret) {
-                      _this.resetLoadingTimer()
-                      _this.loadingTimer.timer = setInterval(() => {
-                        if(!_this.loadingTimer.lock && _this.loadingTimer.count < 60) {
-                          _this.comparePortStatus(_this.editPortForm.portIndex, _this.editPortForm.value, portType, _this.loadingTimer).then(ret => {
-                            if(ret) {
-                              _this.resetLoadingTimer()
-                              if (_this.form.panel != null) {
-                                _this.processPanelData()
-                                _this.repaintG6WidthData()
-                              } else {
-                                _this.processHtmlData()
-                              }
-                              _this.loading = false
-                            }
-                          }).catch(() => {
-                            _this.resetLoadingTimer()
-                            _this.loading = false
-                          })
-                        } else if(_this.loadingTimer.count >= 60) {
-                          _this.resetLoadingTimer()
-                          _this.loading = false
-                        }
-                      }, 1000)
-                    } else {
-                      if (_this.form.panel != null) {
-                        _this.processPanelData()
-                        _this.repaintG6WidthData()
-                      } else {
-                        _this.processHtmlData()
-                      }
-                      _this.loading = false
-                    }
-                  })
-                } else {
-                  _this.loading = false
-                  _this.$errorTip('端口' + title + '失败:' + res.message);
-                }
-              })
-            }).catch(() => {
-              _this.$message({
-                type: 'info',
-                message: '已取消操作'
-              })
-            })
+            _this.handlePortStatusChange({ item: data })
 
           } else if (opType != null && opType == 'editDesc') {
             const model = item.getModel()
@@ -1506,7 +1461,7 @@ export default {
       ul.className = "port-panel-context-menu-ul"
       const statusLi = document.createElement('li')
       statusLi.innerText = (item.ifAdminStatus == 1? '端口禁用': '端口启用')
-      statusLi.onclick = () => this.opPortStatus(item)
+      statusLi.onclick = () => this.handlePortStatusChange({ item })
       const vlanLi = document.createElement('li')
       vlanLi.innerText = '修改Vlan'
       vlanLi.onclick = () => this.opEditVlan(item)
@@ -1520,6 +1475,97 @@ export default {
       div.style.left = e.clientX + 10 + "px";
       div.style.top = e.clientY + 10 + "px";
       document.body.appendChild(div)
+    },
+    async handlePortStatusChange(args = {}) {
+      const { item } = args;
+      const { resourceId } = this.settingData;
+
+      this.loading = true;
+      // 查询资源凭据
+      const credentialRes = await fetchCredentials({ resourceId });
+      this.loading = false;
+
+      if (!credentialRes.success) {
+        return this.$errorTip(credentialRes.message);
+      } else if (credentialRes.credentialsCount === 0) {
+        return this.$errorTip("请先配置资源访问凭据");
+      }
+
+      // 如果只有snmp协议，直接调用接口去开关端口
+      if (credentialRes.onlySnmp) {
+        // 直接调用接口去开关端口
+        this.opPortStatus(item);
+      } else {
+        // 弹出选择凭据对话框，选择凭据后调用接口去开关端口
+        this.openSelCredDialog({
+          options: credentialRes.credentialOptions,
+          portData: item,
+        });
+      }
+    },
+    openSelCredDialog(args = {}) {
+      const { options, portData } = args;
+      this.selCredDialogCfg.visible = true;
+      this.selCredDialogCfg.options = options;
+      this.selCredDialogCfg.portData = portData;
+    },
+    closeSelCredDialog() {
+      this.selCredDialogCfg = getSelCredDialogCfg();
+    },
+    confirmSelCredDialog(args = {}) {
+      const { credentialObj, portData } = args;
+      const { protocol } = credentialObj;
+
+      if (protocol === "snmp") {
+        // 直接调用接口去开关端口
+        this.opPortStatus(portData);
+      } else {
+        // 其他协议，调用securityConfig接口去开关端口
+        this.securityConfig({ portData, credentialObj });
+      }
+
+      this.closeSelCredDialog();
+    },
+    async securityConfig(args = {}) {
+      const { portData, credentialObj } = args;
+      const { ifAdminStatus } = portData;
+      const title = ifAdminStatus == 1 ? "禁用" : "启用";
+      const result = await this.$hiteConfirm(
+        "确认" + title + "此端口吗?",
+        "提示",
+        {
+          type: "warning",
+        }
+      );
+
+      if (result !== "confirm") {
+        return;
+      }
+
+      const { resourceId } = this.settingData;
+
+      this.loading = true;
+      const params = await getSecurityConfigParams({
+        ifAdminStatus,
+        portData,
+        resourceId,
+        credentialObj,
+      });
+      const securityConfigRes = await securityConfig(params);
+
+      if (!securityConfigRes.success || !securityConfigRes.data) {
+        this.loading = false;
+        return this.$errorTip(securityConfigRes.message);
+      } else if (securityConfigRes.data) {
+        // 提示成功
+        this.$success(securityConfigRes.message);
+        // 同步数据到editPortForm，便于后面定时刷新
+        this.editPortForm.type = "adminStatus";
+        this.editPortForm.portIndex = portData.index;
+        this.editPortForm.value = ifAdminStatus == 1 ? 2 : 1;
+        this.editPortForm.currItem = portData;
+        this.refreshPortStatus({ data: portData });
+      }
     },
     opPortStatus(data) {
       const title = data.ifAdminStatus == 1? '禁用': '启用'
@@ -1537,42 +1583,7 @@ export default {
         this.loading = true
         resourceService.updatePort(params).then(res => {
           if (res.status === 200) {
-            this.comparePortStatus(this.editPortForm.portIndex, this.editPortForm.value, data.typeKey).then(ret => {
-              if(!ret) {
-                this.resetLoadingTimer()
-                this.loadingTimer.timer = setInterval(() => {
-                  if(!this.loadingTimer.lock && this.loadingTimer.count < 60) {
-                    this.comparePortStatus(this.editPortForm.portIndex, this.editPortForm.value, data.typeKey, this.loadingTimer).then(ret => {
-                      if(ret) {
-                        this.resetLoadingTimer()
-                        if (this.form.panel != null) {
-                          this.processPanelData()
-                          this.repaintG6WidthData()
-                        } else {
-                          this.processHtmlData()
-                        }
-                        this.loading = false
-                      }
-                    }).catch(() => {
-                      this.resetLoadingTimer()
-                      this.loading = false
-                    })
-
-                  } else if(this.loadingTimer.count >= 60) {
-                    this.resetLoadingTimer()
-                    this.loading = false
-                  }
-                }, 1000)
-              } else {
-                if (this.form.panel != null) {
-                  this.processPanelData()
-                  this.repaintG6WidthData()
-                } else {
-                  this.processHtmlData()
-                }
-                this.loading = false
-              }
-            })
+            this.refreshPortStatus({ data });
           } else {
             this.loading = false
             this.$errorTip('端口' + title + '失败:' + res.message);
@@ -1598,6 +1609,54 @@ export default {
       this.editPortForm.value = item.description
       this.editPortForm.currItem = item
       this.dialogEditDescVisible = true
+    },
+    refreshPortStatus({ data }) {
+      this.comparePortStatus(
+        this.editPortForm.portIndex,
+        this.editPortForm.value,
+        data.typeKey
+      ).then((ret) => {
+        if (!ret) {
+          this.resetLoadingTimer();
+          this.loadingTimer.timer = setInterval(() => {
+            if (!this.loadingTimer.lock && this.loadingTimer.count < 60) {
+              this.comparePortStatus(
+                this.editPortForm.portIndex,
+                this.editPortForm.value,
+                data.typeKey,
+                this.loadingTimer
+              )
+                .then((ret) => {
+                  if (ret) {
+                    this.resetLoadingTimer();
+                    if (this.form.panel != null) {
+                      this.processPanelData();
+                      this.repaintG6WidthData();
+                    } else {
+                      this.processHtmlData();
+                    }
+                    this.loading = false;
+                  }
+                })
+                .catch(() => {
+                  this.resetLoadingTimer();
+                  this.loading = false;
+                });
+            } else if (this.loadingTimer.count >= 60) {
+              this.resetLoadingTimer();
+              this.loading = false;
+            }
+          }, 1000);
+        } else {
+          if (this.form.panel != null) {
+            this.processPanelData();
+            this.repaintG6WidthData();
+          } else {
+            this.processHtmlData();
+          }
+          this.loading = false;
+        }
+      });
     },
     hideCustomMenu(e) {
       const menus = document.body.querySelectorAll(".port-panel-context-menu-custom");

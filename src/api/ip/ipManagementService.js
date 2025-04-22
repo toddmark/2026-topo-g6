@@ -27,7 +27,18 @@ const queryIpStatusHistory = (data) => {
   return cmdbRequest({
     url: "api/v1/ip/manager/status/his",
     method: "post",
-    data,
+    data: JSON.stringify(data),
+    headers: { 'Content-Type': 'application/json' },  // 修改字段名大小写
+  });
+};
+
+// 根据MAC查询
+const queryMacStatusHistory = (data) => {
+  return cmdbRequest({
+    url: "api/v1/monitor/mac/status",
+    method: "post",
+    data: JSON.stringify(data),
+    headers: { 'Content-Type': 'application/json' },  // 修改字段名大小写
   });
 };
 
@@ -54,6 +65,7 @@ export default {
   deleteIp,
   getIp,
   queryIpStatusHistory,
+  queryMacStatusHistory,
   queryManagerPage,
   queryHistoryPage,
 }

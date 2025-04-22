@@ -1,4 +1,4 @@
-import { getArray } from "@/utils/index";
+import { getArray, getString } from "@/utils/index";
 import { fuzzyMatch, strictMatch } from "@/utils/filters";
 // 匹配颜色高亮
 const keywordsColorful = (str, key) => {
@@ -49,9 +49,13 @@ export const formatList = ({ list, word }) => {
     }
 
     if (typeof content === "string") {
+      const tags = getString(item.tags);
+      const colorfulTags = keywordsColorful(tags, word);
       const child = {
         title: keywordsColorful(subTitle, word),
         content: keywordsColorful(content, word),
+        colorfulTags,
+        tags,
         _data: item,
       };
       formattedItem.children.push(child);
