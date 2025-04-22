@@ -5,6 +5,7 @@ import {
   isVirtualNode,
   isFloatImgById,
   edgesToServer,
+  getPosIndex,
 } from "../../g6Assets/utils";
 
 export default {
@@ -389,6 +390,7 @@ export default {
             controlPoints.sort((a, b) => {
               return a.posIndex - b.posIndex;
             });
+
             item.update({
               controlPoints,
             });

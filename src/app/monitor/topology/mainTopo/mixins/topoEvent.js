@@ -4,7 +4,6 @@ import { lightCable, floatBg } from "../../constant";
 import {
   edgesToServer,
   formatBytes,
-  getPosIndex,
   isFloatImgById,
   isVirtualNode,
   renderHull,

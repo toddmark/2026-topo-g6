@@ -1106,7 +1106,6 @@ const formatEdgeColor = (edgeModel, options) => {
   if (stpStatus && stpStatus !== "0") {
     // 环网链路阻塞，灰色
     result.stroke = "#a8a8a8";
-    result.lineDash = 1;
   } else if (workingState?.toUpperCase() === "OFFLINE") {
     result.stroke = "#EC3F3F"; //red
     result.lineDash = 1;

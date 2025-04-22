@@ -438,7 +438,6 @@ export default {
           ...JSON.parse(JSON.stringify(FormInit.style)),
           ...item.style,
         };
-          console.log("🚀 ~ updateForm ~ tempStyle:", tempStyle)
 
         this.form = {
           ...this.form,
@@ -521,7 +520,6 @@ export default {
       //   // 弧度被调整过了！
       //   result.config.hasParallelEdges = true;
       // }
-
       this.$emit("updateNodeInfo", result);
     },
 
