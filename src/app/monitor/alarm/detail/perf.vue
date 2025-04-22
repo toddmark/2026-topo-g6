@@ -119,9 +119,14 @@
                       <template v-slot:row="data">
                         <template v-if="data.column.name == 'value'">
                           <hite-enum v-model="data.row.value" :enum="data.row.dict" v-if="data.row.dataType == 'enum'"/>
-                          <span v-else>
-                            {{ data.row.value + data.row.unit }}
-                          </span>
+                          <el-tooltip
+                            v-else
+                            effect="dark"
+                            :content="data.row.value + data.row.unit"
+                            placement="top-start"
+                          >
+                            <span>{{ formatValue({ row: data.row }) }}</span>
+                          </el-tooltip>
                         </template>
                       </template>
                     </hite-static-table>
@@ -137,9 +142,14 @@
                       <template v-slot:row="data">
                         <template v-if="data.column.name == 'value'">
                           <hite-enum v-model="data.row.value" :enum="data.row.dict" v-if="data.row.dataType == 'enum'"/>
-                          <span v-else>
-                            {{ data.row.value + data.row.unit }}
-                          </span>
+                          <el-tooltip
+                            v-else
+                            effect="dark"
+                            :content="data.row.value + data.row.unit"
+                            placement="top-start"
+                          >
+                            <span>{{ formatValue({ row: data.row }) }}</span>
+                          </el-tooltip>
                         </template>
                       </template>
                     </hite-static-table>
@@ -691,6 +701,8 @@
   import AlarmInput from '@/app/components/alarm/input';
   import { ensureLineLeftPosition, initFishboneData } from "@/app/monitor/alarm/detail/common.js";
   import { getObject, getArray } from "@/utils/index";
+  import { formatUnit } from "./utils/index.js";
+
 
   export default {
     components: {
@@ -849,6 +861,10 @@
           return ''
         }
         return utils.timestampToString(time, 'YYYY-MM-dd HH:mm:ss')
+      },
+      formatValue(args = {}) {
+        const { row } = args;
+        return formatUnit({ vm: this, ...row });
       },
       downFile(fileCode) {
         fileService.download(fileCode)
