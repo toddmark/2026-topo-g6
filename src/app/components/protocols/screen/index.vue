@@ -1,26 +1,6 @@
 <template>
-  <div
-    style="
-      background-color: #21242c;
-      height: 250px;
-      width: 100%;
-      overflow: auto;
-      border-radius: 4px;
-      padding: 16px;
-    "
-  >
-    <span
-      style="
-        overflow-wrap: break-word;
-        color: rgba(255, 255, 255, 1);
-        font-size: 14px;
-        font-family: PingFang SC-Regular;
-        font-weight: NaN;
-        text-align: left;
-        line-height: 22px;
-      "
-      v-html="html"
-    ></span>
+  <div class="screen" :class="{ 'screen-with-table': showTable }">
+    <span class="html" v-html="html"></span>
     <hite-static-table
       v-if="showTable"
       :config="tableConfig"
@@ -88,7 +68,7 @@ export default {
 };
 </script>
 
-<style lang="scss" >
+<style lang="scss">
 // !special style
 .dark-theme-screen {
   .hite-placeholder-value {
@@ -122,6 +102,38 @@ export default {
     background: #414654;
     opacity: 0.8;
     cursor: pointer;
+  }
+}
+</style>
+
+<style lang="scss" scoped>
+.screen {
+  background-color: #21242c;
+  height: 250px;
+  width: 100%;
+  overflow: auto;
+  border-radius: 4px;
+  padding: 16px;
+  .html {
+    overflow-wrap: break-word;
+    color: rgba(255, 255, 255, 1);
+    font-size: 14px;
+    font-family: PingFang SC-Regular;
+    font-weight: NaN;
+    text-align: left;
+    line-height: 22px;
+  }
+  &.screen-with-table {
+    height: 450px;
+    display: flex;
+    flex-direction: column;
+    .html {
+      flex: 1;
+      overflow: auto;
+    }
+    .static-table-container {
+      margin-top: 16px;
+    }
   }
 }
 </style>
