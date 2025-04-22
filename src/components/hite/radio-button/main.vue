@@ -1,7 +1,8 @@
 <template>
-  <el-radio-button 
-    :label="label" 
-    :disabled="disabled" 
+  <el-radio-button
+    class="hite-radio-button"
+    :label="label"
+    :disabled="disabled"
     :name="name"
     v-bind="$attrs"
   >

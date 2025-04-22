@@ -77,6 +77,53 @@ export function isString(str) {
   return false;
 }
 
+export const validateIp = (rule, value, callback) => {
+  const { required, message } = rule;
+
+  if (required && !value) {
+    return callback(message);
+  } else {
+    const vs =
+      typeof value === "string" && value.trim() ? value.split(".") : [];
+
+    const ip1 = vs[0] || "";
+    const ip2 = vs[1] || "";
+    const ip3 = vs[2] || "";
+    const ip4 = vs[3] || "";
+
+    // 是否没有输入完整ip
+    const ifNotEnterFullIp = [ip1, ip2, ip3, ip4].some((ip) => ip === "");
+
+    if (ifNotEnterFullIp) {
+      return callback("请输入完整的ip地址");
+    }
+  }
+
+  callback();
+};
+
+export const validateMac = (rule, value, callback) => {
+  // 支持以下格式：
+  // 1. 标准格式：00:1A:2B:3C:4D:5E
+  // 2. 带连字符：00-1A-2B-3C-4D-5E
+  // 3. Cisco格式：001A.2B3C.4D5E
+  // 4. 无分隔符：001A2B3C4D5E
+  const { required, message } = rule;
+
+  if (required && !value) {
+    return callback(message);
+  } else {
+    const macPattern = /^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$|^([0-9A-Fa-f]{4}\.){2}[0-9A-Fa-f]{4}$|^[0-9A-Fa-f]{12}$/;
+    const result = macPattern.test(value);
+
+    if (!result) {  // 修改判断条件
+      return callback("MAC地址格式不正确");  // 修正错误提示
+    }
+  }
+
+  callback();
+};
+
 /**
  * @param {Array} arg
  * @returns {Boolean}

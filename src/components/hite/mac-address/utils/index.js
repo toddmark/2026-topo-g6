@@ -14,19 +14,7 @@ export const macValidator = ({ value }) => {
   const macPattern =
     /^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$|^([0-9A-Fa-f]{4}\.){2}[0-9A-Fa-f]{4}$|^[0-9A-Fa-f]{12}$/;
 
-  // 基础格式验证
-  const isValidFormat = macPattern.test(value);
-
-  // 增强验证：排除全0地址
-  const isAllZero = /^(00[:-]?){5}00$|^0000\.0000\.0000$|^000000000000$/i.test(
-    value
-  );
-
-  // 组播地址校验(第1字节最后1位为1)
-  const firstByte = parseInt(value.substr(0, 2), 16);
-  const isMulticast = !!(firstByte & 0x01);
-
-  return isValidFormat && !isAllZero && !isMulticast;
+  return macPattern.test(value);
 };
 
 export const extractMacAddresses = (str) => {
@@ -77,9 +65,9 @@ const checkError2 = (newValue) => {
 };
 
 // NEXT 当内容长度大于2时，屏蔽输入
-const checkError3 = ({ isfilterKeyCodes, isSelected, value }) => {
+const checkError3 = ({ isfilterKeyCodes, isSelected, newValueStr }) => {
   // 增加MAC地址段长度校验
-  const isOverLength = value.length > 2;
+  const isOverLength = newValueStr.length > 2;
 
   return !isfilterKeyCodes && !isSelected && isOverLength;
 };
@@ -88,24 +76,15 @@ const checkError3 = ({ isfilterKeyCodes, isSelected, value }) => {
 const checkError4 = ({
   isfilterKeyCodes,
   isSelected,
-  value,
-  key,
-  cursorPosition,
   Min = IPTHRESHOLD.Min,
   Max = IPTHRESHOLD.Max,
+  newValueStr,
 }) => {
-  const newValue = insertString({
-    index: cursorPosition,
-    originalStr: value,
-    insertStr: key,
-  });
-
-  // console.log(value, newValue);
-
   return (
     !isfilterKeyCodes &&
     !isSelected &&
-    (getDecimalNumber(newValue) < Min || getDecimalNumber(newValue) > Max)
+    newValueStr.length === 2 &&
+    (getDecimalNumber(newValueStr) < Min || getDecimalNumber(newValueStr) > Max)
   );
 };
 
@@ -130,6 +109,12 @@ export const isError = ({
   Max,
 }) => {
   const { Tab, Space, NumpadDecimal, NumpadComma, KeyV } = KEY_CODE;
+  const newValueStr = insertString({
+    index: cursorPosition,
+    originalStr: value,
+    insertStr: key,
+  });
+
   const error1 = checkError1({
     Tab,
     Space,
@@ -139,15 +124,13 @@ export const isError = ({
     value,
   });
   const error2 = checkError2(newValue);
-  const error3 = checkError3({ isfilterKeyCodes, isSelected, value });
+  const error3 = checkError3({ isfilterKeyCodes, isSelected, newValueStr });
   const error4 = checkError4({
     isfilterKeyCodes,
     isSelected,
-    value,
-    key,
-    cursorPosition,
     Min,
     Max,
+    newValueStr,
   });
   const error5 = checkError5({
     key,
