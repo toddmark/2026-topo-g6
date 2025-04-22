@@ -117,6 +117,7 @@
         <hite-button @click="filterExpressVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
+    <tools-dialog :config="act"></tools-dialog>
   </div>
 </template>
 
