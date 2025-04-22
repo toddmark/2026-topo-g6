@@ -156,6 +156,8 @@ export default {
     treeCheck(val) {
       if (val.length > 0) {
         this.form.treeCheck = val.at(-1).split("-")?.[0];
+      } else {
+        this.form.treeCheck = "";
       }
     },
   },

@@ -130,8 +130,10 @@ const TopoEdge = (options, unregister) => {
       3 用户自定义状态
       优先级 为 1 > 2 > 3
     */
-    const result = formatComboCollapsedEdgeColor(cfg, { AlarmLevel, alarmFilter: alarmLevel });
+    // const result = formatComboCollapsedEdgeColor(cfg, { AlarmLevel, alarmFilter: alarmLevel });
+    const result = formatEdgeColor(cfg, { AlarmLevel, alarmFilter: alarmLevel });
     shape.attrs.stroke = result.stroke;
+    console.log("🚀 ~ renderComboEdge ~ result:", result)
     // 在编辑折线时某些情况会出现 虚线变实线，在最后输出的地方拦截处理
     if (result.lineDash === 4) {
       shape.attrs.lineDash = [4];
@@ -206,7 +208,6 @@ const TopoEdge = (options, unregister) => {
     const result = formatEdgeColor(cfg, { AlarmLevel, alarmFilter: alarmLevel });
     path.attrs.stroke = result.stroke;
     // 在编辑折线时某些情况会出现 虚线变实线，在最后输出的地方拦截处理
-    console.log("🚀 ~ result.lineDash:", result.lineDash)
     if (result.lineDash === 4) {
       path.attrs.lineDash = [4];
     }
