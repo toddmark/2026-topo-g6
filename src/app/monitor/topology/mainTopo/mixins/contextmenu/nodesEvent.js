@@ -145,6 +145,7 @@ const deleteEventHandle = (allSelectedNodes, allSelectedEdges, mainTopo, event) 
               deleteItems.forEach(item => {
                 mainTopo.graph.removeItem(item);
               })
+              mainTopo.graph.emit('aftercreateedge')
             } else {
               mainTopo.$error("删除失败", res);
             }
