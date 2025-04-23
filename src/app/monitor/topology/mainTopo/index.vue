@@ -547,6 +547,7 @@ export default {
 
     if (this.graph) {
       this.graph.destroy();
+      this.graph.off();
       this.graph = null;
     }
 
@@ -594,7 +595,7 @@ export default {
             reject();
             return;
           } else {
-            this.$refs.errNotice.close();
+            this.$refs.errNotice?.close();
           }
           const initConfig = {};
 
@@ -1176,8 +1177,8 @@ export default {
     // },
 
     renderFloatImg(imgList) {
-      const attrbox = this.$refs["rightAttrBox"].$refs;
-      if (attrbox["floatImgNode"]) {
+      const attrbox = this.$refs["rightAttrBox"]?.$refs;
+      if (attrbox && attrbox["floatImgNode"]) {
         this.$refs["rightAttrBox"].toggleVisible(false);
       }
 
@@ -1249,7 +1250,7 @@ export default {
       const currentMode = this.graph.getCurrentMode();
       const miniMapDom =
         document.getElementsByClassName("topo-tools-minimap")[0];
-      const canvas = this.$refs.mountNode.getElementsByTagName("canvas")[0];
+      const canvas = this.$refs.mountNode?.getElementsByTagName("canvas")[0];
       let bgWidth = "100%";
       let bgHeight = "100%";
       if (canvas) {
@@ -1275,11 +1276,11 @@ export default {
           }
         } else {
           // !to origin
-          const correctDOM = this.$refs.mountNode.firstChild;
+          const correctDOM = this.$refs.mountNode?.firstChild;
           if (correctDOM) {
             correctDOM.style.removeProperty("background-image");
           }
-          this.$refs.mountNode.removeAttribute("style");
+          this.$refs.mountNode?.removeAttribute("style");
         }
       } else {
         // 编辑态

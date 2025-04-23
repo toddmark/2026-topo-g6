@@ -1358,7 +1358,6 @@ const globalConfigApplyElement = (model, config) => {
     }
   }
 
-  console.log("conf", newModel, config);
   return newModel;
 };
 

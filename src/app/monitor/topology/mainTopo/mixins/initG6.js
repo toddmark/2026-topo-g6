@@ -194,6 +194,7 @@ export default {
         plugins = plugins.concat(minimap);
       }
 
+      console.log('!!!',this.mountNodeId);
       this.graph = new G6.Graph({
         container: this.mountNodeId, // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
         width: adjustSize.width, // Number，必须，图的宽度
@@ -667,7 +668,7 @@ export default {
 
       //! this is a stupid code, but can't find a better solution.
       setTimeout(() => {
-        this.$refs.addPhyNode.createHostToSoftwareLink({ event: "initG6" });
+        this.$refs.addPhyNode?.createHostToSoftwareLink({ event: "initG6" });
         // 数值越大，越在底下
         readyToSort.forEach((item) => {
           item.node.toBack();

@@ -431,7 +431,7 @@ export default {
 
           if (this.currentNode?.id) {
             this.$nextTick(() => {
-              this.$refs.tree.setCurrentKey(
+              this.$refs.tree?.setCurrentKey(
                 `${this.currentNode.id}-${this.currentNode.isLeaf}`
               );
             });
