@@ -124,6 +124,13 @@ export const getSelectTopoDialogCfg = () => {
   };
 };
 
+export const getImportFailedDialogCfg = () => {
+  return {
+    visible: false,
+    list: [],
+  };
+};
+
 export const getProgressingCfg = (args = {}) => {
   const { text = "入库中" } = args;
   return {

@@ -44,13 +44,15 @@ export const singleAddReq = async (data) => {
 };
 
 export const batchAddReq = async (data) => {
-  const result = { success: false, res: null, message: "" };
+  const result = { success: false, res: null, failList: [], message: "" };
 
   try {
     const res = await newDeviceDervice.batchImportNewDeviceToDB(data);
 
     if (res.status === 200) {
+      const resData = getArray(res.data);
       result.success = true;
+      result.failList = resData;
     }
 
     result.res = res;
