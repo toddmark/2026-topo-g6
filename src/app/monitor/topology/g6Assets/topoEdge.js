@@ -89,7 +89,7 @@ const TopoEdge = (options, unregister) => {
   }
 
   function renderComboEdge(cfg, group) {
-    const shape = group.get('children').filter(item => item.get('name') === 'edge-shape')[0];
+    const shape = group.get('children')[0];
     const mode = ref.graph?.getCurrentMode() || 'default';
     const alarmCircle = shape.getPoint(0.5);
     const alarmCount = cfg.attrs.alarmCount
@@ -132,6 +132,11 @@ const TopoEdge = (options, unregister) => {
     */
     const result = formatComboCollapsedEdgeColor(cfg, { AlarmLevel, alarmFilter: alarmLevel });
     shape.attrs.stroke = result.stroke;
+
+    if (cfg.attrs.deviceOff && (alarmCount === 0 || alarmCount === null)) {
+      const path = group.getChildren()[0];
+      path.attrs.lineDash = [10, 2, 2, 4];
+    }
     // 在编辑折线时某些情况会出现 虚线变实线，在最后输出的地方拦截处理
     if (result.lineDash === 4) {
       shape.attrs.lineDash = [4];

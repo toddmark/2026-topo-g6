@@ -1132,7 +1132,7 @@ const formatEdgeColor = (edgeModel, options) => {
 
 // combo收起时，逻辑链路颜色
 const formatComboCollapsedEdgeColor = (cfg, options) => {
-  let { style, attrs } = cfg;
+  let { style, attrs, } = cfg;
   let { AlarmLevel, alarmFilter } = options;
   const maxLevel = attrs.maxLevel || 0;
 
@@ -1143,6 +1143,11 @@ const formatComboCollapsedEdgeColor = (cfg, options) => {
 
   if (!alarmFilter) {
     alarmFilter = 1;
+  }
+
+  // 一端离线
+  if (attrs.deviceOff) {
+    result.stroke = "#ec3f3f";
   }
 
   if (AlarmLevel[maxLevel]?.color && maxLevel >= alarmFilter) {

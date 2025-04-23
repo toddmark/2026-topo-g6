@@ -194,7 +194,6 @@ export default {
         plugins = plugins.concat(minimap);
       }
 
-      console.log('!!!',this.mountNodeId);
       this.graph = new G6.Graph({
         container: this.mountNodeId, // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
         width: adjustSize.width, // Number，必须，图的宽度

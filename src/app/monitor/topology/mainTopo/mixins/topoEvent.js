@@ -551,9 +551,8 @@ export default {
 
           setTimeout(() => {
             //NMS2-1885 组收缩后鹰眼效果不同步
-            const saveData = this.graph.save();
-            this.graph.changeData(saveData);
-          }, 0);
+            this.graph.emit("canvas:click", evt);
+          }, 100);
 
           item.update({
             config: {
@@ -623,7 +622,21 @@ export default {
                 }
                 alarmCount += eModel.alarmCount;
               });
+              const sourceNodeModel = this.graph
+                .findById(model.source)
+                .getModel();
+              const targetNodeModel = this.graph
+                .findById(model.target)
+                .getModel();
+              let deviceOff = false;
+              if (
+                (sourceNodeModel.workingState?.toUpperCase() === "OFFLINE" ||
+                targetNodeModel.workingState?.toUpperCase() === "OFFLINE") && alarmCount === 0
+              ) {
+                deviceOff = true;
+              }
               model.attrs = {
+                deviceOff,
                 maxLevel,
                 alarmCount,
                 collapsedEdges: true,
