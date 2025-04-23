@@ -29,6 +29,7 @@ export default {
         type: "",
         level: 0,
         enable: true,
+        messageFormat: "",
         alarmDelay: 3,
         recoverDelay: 3,
         templates: null,

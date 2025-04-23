@@ -1,4 +1,4 @@
-import { updateArrowColor } from "../../g6Assets/utils";
+import { renderHull, updateArrowColor } from "../../g6Assets/utils";
 
 export default {
   mounted() {

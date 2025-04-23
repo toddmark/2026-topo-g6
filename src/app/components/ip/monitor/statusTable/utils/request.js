@@ -3,14 +3,29 @@ import ipRuleService from "@/api/monitor/ipRuleService.js";
 import { getObject, getArray } from "@/utils/index";
 import { SOURCE_IP, SOURCE_RESOURCE } from "./config";
 
-export const queryPage = async ({ data }) => {
-  const result = { success: false, res: null, data: [], message: "" };
+export const queryPage = async ({ ip, mac, queryBy }) => {
+  const result = {
+    success: false,
+    res: null,
+    ipStatusList: [],
+    macInfoList: [],
+    message: "",
+  };
 
   try {
-    const res = await ipManagementService.queryIpStatusHistory(data);
+    let res = null;
+
+    if (queryBy === "mac") {
+      res = await ipManagementService.queryMacStatusHistory(mac);
+    } else {
+      // 默认根据IP查询
+      res = await ipManagementService.queryIpStatusHistory(ip);
+    }
 
     if (res.status == 200) {
-      result.data = getArray(res.data);
+      const resData = getObject(res.data);
+      result.ipStatusList = getArray(resData.ipStatusList);
+      result.macInfoList = getArray(resData.macInfoList);
       result.success = true;
     }
 

@@ -66,7 +66,7 @@
                       <span class="head-center-text-router" @click="goAlarmDetail(item)" v-if="adaptive">
                         {{ item.alarmLabel }}
                       </span>
-                      <span class="head-center-text" v-else>{{ item.alarmLabel }}</span>
+                      <span class="head-center-text-router" v-else @click="() => openAlarmDetailDialog({ item })">{{ item.alarmLabel }}</span>
                     </hite-tooltip>
                   </div>
                   <div class="head-right">
@@ -261,6 +261,12 @@
         <hite-button @click="confirmEnsureAlarm">确定</hite-button>
       </div>
     </hite-dialog>
+    <alarm-detail-dialog
+      v-if="alarmDetailDialogCfg.visible"
+      :visible="alarmDetailDialogCfg.visible"
+      :id="alarmDetailDialogCfg.id"
+      @close="closeAlarmDetailDialog"
+    />
     <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency"
                  @beep="repaintChart"></hite-beeper>
     <hite-beeper v-if="isBeeper" type="timer" :timeout="1" @beep="refreshDuration"></hite-beeper>
@@ -273,10 +279,13 @@ import alarmService from '@/api/monitor/alarmService.js'
 import utils from '@/utils/utils.js'
 import fileService from "@/api/file/fileService.js";
 import turnPage from "@/app/home/components/turn-page/index.vue";
+import AlarmDetailDialog from "@/app/components/alarm/detailDialog/index.vue";
+import { getAlarmDetailDialogCfg } from "./utils/config";
 
 export default {
   name: 'timelineChart',
   components: {
+    AlarmDetailDialog,
     turnPage
   },
   props: {
@@ -317,6 +326,7 @@ export default {
         ],
       },
       fileCategory: 'alarm',
+      alarmDetailDialogCfg: getAlarmDetailDialogCfg(),
       alarmType: this.settingData.alarmType.join(','),
       showMore: false,
       ensureForm: {
@@ -607,6 +617,15 @@ export default {
       this.$refs.fileInput.value = ""
       this.confirmForm.fileCode = ""
       this.confirmForm.fileName = ""
+    },
+    openAlarmDetailDialog(args = {}) {
+      const { item = {} } = args;
+      const { id } = item;
+      this.alarmDetailDialogCfg.visible = true;
+      this.alarmDetailDialogCfg.id = id;
+    },
+    closeAlarmDetailDialog() {
+      this.alarmDetailDialogCfg = getAlarmDetailDialogCfg();
     },
     goAlarmDetail(item) {
       this.$toPage({name: 'alarmDetail', params: {id: item.id}})

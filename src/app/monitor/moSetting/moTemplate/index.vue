@@ -207,8 +207,8 @@
         <hite-button @click="confirmRules">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="规则" :visible.sync="dialogNewRuleVisible" width="80%" @close="dialogNewRuleVisible = false">
-      <div class="dialog-wrapper">
+    <hite-dialog title="性能告警规则" :visible.sync="dialogNewRuleVisible" width="80%" top="8vh" @close="dialogNewRuleVisible = false">
+      <div class="dialog-wrapper" style="height: 700px; overflow: auto;">
         <div class="container newAlarmRule-container">
           <section class="main-collapse-wrapper">
             <section class="main-content">
@@ -268,12 +268,24 @@
                             </hite-switch>
                           </hite-form-item>
                         </hite-col>
+                        <hite-col :span="12">
+                          <hite-form-item label="告警名称">
+                            <hite-input v-model="newAlarmRuleForm.messageFormat" />
+                          </hite-form-item>
+                        </hite-col>
                       </hite-row>
                       <hite-row>
                         <hite-col>
                           <hite-form-item label="描述" prop="description">
                             <hite-input v-model="newAlarmRuleForm.description" type="textarea"
                               placeholder="请输入"></hite-input>
+                          </hite-form-item>
+                        </hite-col>
+                      </hite-row>
+                      <hite-row>
+                        <hite-col :span="24">
+                          <hite-form-item label="">
+                            <hite-tip>通配符：${告警规则}、${告警等级}、${告警类型}、${当前值}、${告警时间}、${IP}、${资源名称}</hite-tip>
                           </hite-form-item>
                         </hite-col>
                       </hite-row>
@@ -517,6 +529,11 @@
     height: 100%;
     display: flex;
     flex-direction: column;
+  }
+  ::v-deep {
+    .main-collapse-wrapper .main-content .content {
+      padding: 15px 68px 0px 40px;
+    }
   }
 }
 

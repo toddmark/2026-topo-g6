@@ -62,6 +62,9 @@ export default {
     editor,
   },
   props: {
+    id: {
+      type: [Number, String],
+    },
     alarm: {
       require: true,
     },
@@ -90,7 +93,7 @@ export default {
       require("brace/snippets/html");
     },
     calculate() {
-      const id = this.$route.params.id;
+      const id = this.id;
       stormService.playStormAlarmById(id).then((res) => {
         if (res.status === 200) {
           this.run(this.alarm, res.data);

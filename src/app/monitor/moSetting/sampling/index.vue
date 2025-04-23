@@ -134,9 +134,27 @@
       <div class="dialog-wrapper" v-loading="samplingDialogLoading">
         <hite-form :model="samplingForm" :rules="samplingFormRules" label-position="right" label-width="100px" ref="samplingForm" class="dialog-form">
           <hite-row>
-            <hite-form-item label="管理网段" prop="ipRange" key="ipRange">
-              <hite-ip-range v-model="samplingForm.ipRange" :multiple="true"></hite-ip-range>
-            </hite-form-item>
+            <hite-col :span="24">
+              <hite-form-item label="管理网段" prop="ipRange" key="ipRange">
+                <hite-ip-range v-model="samplingForm.ipRange" :multiple="true"></hite-ip-range>
+              </hite-form-item>
+            </hite-col>
+          </hite-row>
+          <hite-row>
+            <hite-col :span="24" style="display: flex">
+              <hite-form-item
+                label="资源类型"
+                prop="metaClassList"
+                key="metaClassList"
+                style="flex: 1;"
+              >
+                <meta-resource
+                  v-model="samplingForm.metaClassList"
+                  :multiple="true"
+                  ignore="Link"
+                ></meta-resource>
+              </hite-form-item>
+            </hite-col>
           </hite-row>
         </hite-form>
       </div>

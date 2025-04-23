@@ -4,10 +4,15 @@ import resourceMeta from '@/app/components/meta/resource/index.vue'
 import enumSelect from '@/app/components/enum/select';
 import { debounce } from "lodash";
 
+import toolsDialog from "../program/protocols/toolsDialog/index.vue";
+import { getDefaultConfig, name2Config } from "../program/protocols/utils/config";
+import { protocol2Name, isShowTestBtn } from "../program/utils/config";
+
 export default {
   name: 'metricsDetail',
   components: {
     resourceMeta,
+    toolsDialog,
     enumSelect
   },
   data() {
@@ -82,14 +87,22 @@ export default {
           { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true },
         ],
         operation: {
-          width: 60,
-          actions: [{ name: "eye-open", label: "查看", icon: "eye-open", act: this.showFilterExpressDialog }]
+          width: 70,
+          actions: [
+            {
+              name: "test", label: "测试", icon: "&#xe690", act: this.handleTest, validate: (row, index) => {
+                return isShowTestBtn(row.type);
+              }
+            },
+            { name: "eye-open", label: "查看", icon: "eye-open", act: this.showFilterExpressDialog }
+          ]
         },
         sort: { column: 'updatedTime', order: 'desc' },
       },
       filterExpressVisible: false,
       filterConditions: null,
       queryResourceClass: '',
+      act: getDefaultConfig(),
       columnOptions: []
     }
   },
@@ -149,6 +162,28 @@ export default {
           selectClass: this.queryResourceClass
         }
       });
+    },
+    handleTest(row) {
+      row = {...row};
+      const name = protocol2Name[row.type];
+      const config = name2Config(name);
+
+      if (!config) return;
+
+      if (name === "snmp") {
+        row.protocol = row.type;
+        config.params.scriptContent = row.script;
+        config.params.parameters.snmpVersion = "2c";
+        config.props = {
+          visitKeyItems: JSON.parse(JSON.stringify(row)),
+        }
+        config.visible = true;
+        this.act = config;
+      } else if (name === "ssh") {
+        config.params.scriptContent = row.script;
+        config.visible = true;
+        this.act = config;
+      }
     },
     showFilterExpressDialog(row, index) {
       if(row.condition) {

@@ -119,9 +119,14 @@
                       <template v-slot:row="data">
                         <template v-if="data.column.name == 'value'">
                           <hite-enum v-model="data.row.value" :enum="data.row.dict" v-if="data.row.dataType == 'enum'"/>
-                          <span v-else>
-                            {{ data.row.value + data.row.unit }}
-                          </span>
+                          <el-tooltip
+                            v-else
+                            effect="dark"
+                            :content="data.row.value + data.row.unit"
+                            placement="top-start"
+                          >
+                            <span>{{ formatValue({ row: data.row }) }}</span>
+                          </el-tooltip>
                         </template>
                       </template>
                     </hite-static-table>
@@ -137,9 +142,14 @@
                       <template v-slot:row="data">
                         <template v-if="data.column.name == 'value'">
                           <hite-enum v-model="data.row.value" :enum="data.row.dict" v-if="data.row.dataType == 'enum'"/>
-                          <span v-else>
-                            {{ data.row.value + data.row.unit }}
-                          </span>
+                          <el-tooltip
+                            v-else
+                            effect="dark"
+                            :content="data.row.value + data.row.unit"
+                            placement="top-start"
+                          >
+                            <span>{{ formatValue({ row: data.row }) }}</span>
+                          </el-tooltip>
                         </template>
                       </template>
                     </hite-static-table>
@@ -175,7 +185,9 @@
                 </hite-col>
                 <hite-col :span="12">
                   <hite-form-item label="指标名称" prop="indicatorLabel">
+                    <hite-input v-if="$$dialogOpen" :value="form.indicatorLabel" disabled/>
                     <indicator-label
+                      v-else
                       :label="form.indicatorLabel"
                       :params="{
                         selectClass: form.resourceClass,
@@ -229,13 +241,14 @@
           </main>
         </hite-collapse-item>
         <hite-collapse-item
+          v-if="!hideMap.fishboneData"
           title="所有告警"
           name="4"
           class="fishbone-collapse-item"
         >
           <fishbone-chart :fishboneData="fishboneData" :showMore="showMore" :showEllipsis="showEllipsis"/>
         </hite-collapse-item>
-        <hite-collapse-item title="留言信息" name="5">
+        <hite-collapse-item v-if="!hideMap.confirmDataList" title="留言信息" name="5">
           <main
             class="msg-container"
             v-if="form.confirmDataList && form.confirmDataList.length > 0"
@@ -691,6 +704,8 @@
   import AlarmInput from '@/app/components/alarm/input';
   import { ensureLineLeftPosition, initFishboneData } from "@/app/monitor/alarm/detail/common.js";
   import { getObject, getArray } from "@/utils/index";
+  import { formatUnit } from "./utils/index.js";
+
 
   export default {
     components: {
@@ -702,6 +717,14 @@
       AlarmInput
     },
     inject: ['formData'],
+    props: {
+      hideMap: {
+        type: Object,
+        default: () => {
+          return {};
+        },
+      },
+    },
     data() {
       var validateUpdateDetectorExpression = (rule, value, callback) => {
         this._filterPanelValidator({expressions: value, columnName: '指标项名称', comparisonName: '比较符', paramsName: '阈值' } )(rule, value, callback)
@@ -849,6 +872,10 @@
           return ''
         }
         return utils.timestampToString(time, 'YYYY-MM-dd HH:mm:ss')
+      },
+      formatValue(args = {}) {
+        const { row } = args;
+        return formatUnit({ vm: this, ...row });
       },
       downFile(fileCode) {
         fileService.download(fileCode)

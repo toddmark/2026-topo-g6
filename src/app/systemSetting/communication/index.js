@@ -35,11 +35,22 @@ export default {
         rules: {
 
         },
-        testRules: {
+        commonTestRules: {
           receiver: [
             { required: true, message: '不能为空', trigger: 'blur' }
           ],
           content: [
+            { required: true, message: '不能为空', trigger: 'blur' }
+          ],
+        },
+        dingTestRules: {
+          receiver: [
+            { required: true, message: '不能为空', trigger: 'blur' }
+          ],
+          content: [
+            { required: true, message: '不能为空', trigger: 'blur' }
+          ],
+          title: [
             { required: true, message: '不能为空', trigger: 'blur' }
           ],
         },
@@ -55,9 +66,19 @@ export default {
       ifWeChatBot() {
         return this.form?.code === "weChatBotKey";
       },
+      ifDingTalk() {
+        return this.form?.code === "dingTalk";
+      },
       isShowAccountFormItem() {
         // 企业微信不需要输入账户
         return !this.ifWeChatBot;
+      },
+      testRules() {
+        if (this.ifDingTalk) {
+          return this.dingTestRules;
+        } else {
+          return this.commonTestRules;
+        }
       },
     },
     created() {

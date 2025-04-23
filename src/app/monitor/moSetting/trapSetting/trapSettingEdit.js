@@ -28,6 +28,7 @@ export default {
         ip: "",
         label: "",
         flag: "",
+        messageFormat: "",
         level: 1,
         oid: "",
         alarmSpecific: "",

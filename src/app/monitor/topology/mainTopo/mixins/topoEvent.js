@@ -4,12 +4,11 @@ import { lightCable, floatBg } from "../../constant";
 import {
   edgesToServer,
   formatBytes,
-  getPosIndex,
   isFloatImgById,
   isVirtualNode,
   renderHull,
 } from "../../g6Assets/utils";
-import { debounce, throttle } from "lodash";
+import { debounce, get, throttle } from "lodash";
 import { getTopology } from "@/api/topology";
 import alarmService from "@/api/monitor/alarmService";
 import g6Event from "./g6Event";

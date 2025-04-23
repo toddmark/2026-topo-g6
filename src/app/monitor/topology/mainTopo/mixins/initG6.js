@@ -25,7 +25,7 @@ export default {
 
   mounted() {},
   methods: {
-    initG6(options) {
+    initG6(options = {}) {
       const { focus, zoom } = options;
 
       registryTopoNode({

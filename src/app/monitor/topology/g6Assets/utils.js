@@ -246,9 +246,10 @@ const edgesToServer = (g6EdgesData, clearId = true) => {
     if (tempLine.controlPoints?.length >= 0) {
       tempLine.config.controlPoints = tempLine.controlPoints;
     }
-    if (tempLine.curveOffset != null) {
-      tempLine.config.curveOffset = tempLine.curveOffset;
-    }
+    // config.curveOffset  要保持数值类型，不能给范围
+    // if (tempLine.curveOffset != null) {
+    //   tempLine.config.curveOffset = tempLine.curveOffset;
+    // }
 
     result.push(tempLine);
   });
@@ -1105,7 +1106,6 @@ const formatEdgeColor = (edgeModel, options) => {
   if (stpStatus && stpStatus !== "0") {
     // 环网链路阻塞，灰色
     result.stroke = "#a8a8a8";
-    result.lineDash = 1;
   } else if (workingState?.toUpperCase() === "OFFLINE") {
     result.stroke = "#EC3F3F"; //red
     result.lineDash = 1;
