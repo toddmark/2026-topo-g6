@@ -223,7 +223,7 @@ export default {
             children: data[i].children,
             value: data[i].name + '~~' + data[i].url,
             label: data[i].title,
-            disabled: data[i].type === 'carousel' || data[i].name === 'menu',
+            disabled: ['outer','carousel'].includes(data[i].type) || data[i].name === 'menu',
           }
           if (data[i].children && data[i].children.length === 0) {
             delete data[i].children;
