@@ -104,11 +104,17 @@ export default {
     },
     // 树节点的内容区的渲染
     renderContent(h, { node, data, store }) {
+      let { label } = data;
+      const customIndicatorCount = getNumber(data.customIndicatorCount);
+      const isShowCustomIndicator = customIndicatorCount > 0;
+
+      if (isShowCustomIndicator) {
+        label = `${label} (${customIndicatorCount})`;
+      }
+
       return (
         <div class="custom-tree-node">
-          <div class="label-icon">
-            {data.label} ({getNumber(data.customIndicatorCount)})
-          </div>
+          <div class="label-icon">{label}</div>
         </div>
       );
     },
