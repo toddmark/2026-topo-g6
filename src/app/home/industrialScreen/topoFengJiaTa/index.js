@@ -136,10 +136,10 @@ export default {
         });
 
         this.topoData.nodes.forEach((node) => {
-          // node.label = node.name || node.ip;
+          node.label = node.name || node.ip;
           // 开发定位用
           // node.label = node.name;
-          node.label = node.ip;
+          // node.label = node.ip;
           // node.label = node.top + ", " + node.left;
           if (node.ip === "192.168.200.1") {
             node.image =

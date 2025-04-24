@@ -57,7 +57,7 @@
     font-size: 12px;
     text-align: center;
     white-space: nowrap;
-    line-height: 22px;
+    line-height: 14px;
     margin-top: -4px;
     &.node-label-top {
       margin-top: 0;
