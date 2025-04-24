@@ -569,7 +569,7 @@ export default {
       }
 
       readyToSort.sort((a, b) => {
-        return b.layer - a.layer;
+        return a.layer - b.layer;
       });
 
       // render minimap
@@ -668,11 +668,11 @@ export default {
       //! this is a stupid code, but can't find a better solution.
       setTimeout(() => {
         this.$refs.addPhyNode?.createHostToSoftwareLink({ event: "initG6" });
-        // 数值越大，越在底下
+        // 数值越大，越在顶上
         readyToSort.forEach((item) => {
-          item.node.toBack();
+          item.node.toFront();
         });
-      }, 500);
+      }, 700);
     },
   },
 };
