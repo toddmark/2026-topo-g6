@@ -18,8 +18,8 @@
     <div
       class="node-label"
       v-if="!node.titlePosition || node.titlePosition !== 'top'"
+      v-html="node.label"
     >
-      {{ node.label }}
     </div>
   </div>
 </template>
