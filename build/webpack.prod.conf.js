@@ -10,10 +10,10 @@ const HtmlWebpackPlugin = require('html-webpack-plugin')
 const ScriptExtHtmlWebpackPlugin = require('script-ext-html-webpack-plugin')
 const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 const OptimizeCSSAssetsPlugin = require('optimize-css-assets-webpack-plugin')
+const UglifyJsPlugin = require('uglifyjs-webpack-plugin')
 var GenerateAssetPlugin = require('generate-asset-webpack-plugin');
 const { version, releaseTime } = require("../package.json")
 const { createConfig } = utils;
-const TerserPlugin = require('terser-webpack-plugin');
 
 var createServerConfig = function (compilation) {
   let serverConfig = require('../config/server.json');
@@ -150,23 +150,22 @@ const webpackConfig = merge(baseWebpackConfig, {
     },
     runtimeChunk: 'single',
     minimizer: [
-      new TerserPlugin({
-        terserOptions: {
-          ecma: 6, // 使用 ECMAScript 6
-          compress: {
-            drop_console: true, // 去除所有 console
-            drop_debugger: true, // 去除所有 debugger
-          },
-          output: {
-            comments: false, // 去除注释
-          },
+      new UglifyJsPlugin({
+        uglifyOptions: {
+          ecma: 8,
+          safari10: true,
+          compress:{
+            drop_debugger:true,
+          }
         },
-        sourceMap: config.build.productionSourceMap, // 保持 source map 支持
+        sourceMap: config.build.productionSourceMap,
         cache: true,
-        parallel: true, // 启用并行压缩
+        parallel: true
       }),
-      new OptimizeCSSAssetsPlugin(), // 压缩CSS
-    ],
+      // Compress extracted CSS. We are using this plugin so that possible
+      // duplicated CSS from different components can be deduped.
+      new OptimizeCSSAssetsPlugin()
+    ]
   }
 })
 
