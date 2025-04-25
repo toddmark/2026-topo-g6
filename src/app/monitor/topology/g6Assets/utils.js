@@ -1132,7 +1132,7 @@ const formatEdgeColor = (edgeModel, options) => {
 
 // combo收起时，逻辑链路颜色
 const formatComboCollapsedEdgeColor = (cfg, options) => {
-  let { style, attrs, } = cfg;
+  let { style, attrs } = cfg;
   let { AlarmLevel, alarmFilter } = options;
   const maxLevel = attrs.maxLevel || 0;
 
@@ -1361,6 +1361,9 @@ const globalConfigApplyElement = (model, config) => {
     } else if (nodeStyle === "card") {
       newModel.type = "topo-node-card";
     }
+  }
+  if (model.type.includes("edge")) {
+
   }
 
   return newModel;
