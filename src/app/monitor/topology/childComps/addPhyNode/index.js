@@ -101,6 +101,12 @@ export default {
       });
     },
 
+    /**
+     * 确认添加物理节点主逻辑
+     * @param {Array} data - 预选中的资源数据集合
+     * @param {Object} options - 附加选项配置
+     * @param {Function} options.cb - 操作完成后的回调函数
+     */
     confirm(data = [], options) {
       let checks = [];
       if (data.length > 0) {
@@ -113,14 +119,22 @@ export default {
         return;
       }
 
+      // 计算网格布局行列数，基于选中节点数量的平方根向上取整
       const rectSize = Math.ceil(Math.sqrt(checks.length));
+
+      // 获取当前视图中心点坐标
       const center = this.graph.getViewPortCenterPoint();
+
+      // 将视图中心点转换为画布坐标系
       const graphCenter = this.graph.getCanvasByPoint(center.x, center.y);
+
+      // 初始化节点布局起始点坐标（基于视图中心调整）
       const startPoint = {
-        x: center.x - graphCenter.x,
-        y: center.y - graphCenter.y,
+        x: center.x - graphCenter.x, // 水平方向起始坐标
+        y: center.y - graphCenter.y  // 垂直方向起始坐标
       };
 
+      // 收集所有现有节点的坐标，用于避免重叠
       const rightTop = { x: [], y: [] };
       this.graph.getNodes().map((item) => {
         const model = item.getModel();
@@ -128,20 +142,26 @@ export default {
         rightTop.y.push(model.y);
       });
 
+      // 当存在现有节点时，调整起始点到最右上方节点的右侧
       if (rightTop.x.length > 0) {
-        startPoint.x = Math.max(...rightTop.x);
-        startPoint.y = Math.min(...rightTop.y);
+        startPoint.x = Math.max(...rightTop.x);  // 取最大X值为新的起始X坐标
+        startPoint.y = Math.min(...rightTop.y);  // 取最小Y值为新的起始Y坐标
       }
 
+      // 创建节点模型和布局计算
       const createNodes = [];
       const nodesResourceIds = [];
 
       this.addNewHost = [];
       this.addNewSoftware = [];
 
+      // 网格布局算法：为每个节点计算行列位置
       checks.forEach((item, index) => {
-        const row = Math.floor(index / rectSize);
-        const col = (index % rectSize) + 1;
+        // 计算当前节点在网格中的行列位置
+        const row = Math.floor(index / rectSize); // 当前行号（从0开始）
+        const col = (index % rectSize) + 1;       // 当前列号（从1开始）
+
+        // 生成节点坐标：每列间距125px，每行间距100px
         const addModel = {
           mac: item.mac,
           resourceClass: item.metaClass,
@@ -154,16 +174,16 @@ export default {
               ? "topo-node"
               : "topo-node-card",
           config: { ...topoNodeData.config, resourceInfo: null },
-          x: startPoint.x + 125 * col,
-          y: startPoint.y + 100 * row,
+          x: startPoint.x + 125 * col,  // X坐标 = 起始X + 列号*125
+          y: startPoint.y + 100 * row   // Y坐标 = 起始Y + 行号*100
         };
 
+        // 分类存储主机和软件资源
         if (item.hostId) {
           // config 支持前端自定义存储
           addModel.config.hostId = item.hostId;
           this.addNewSoftware.push(addModel);
         }
-
         if (this.__isMeta(item.metaClass, "host")) {
           this.addNewHost.push(addModel);
         }
@@ -176,6 +196,7 @@ export default {
         nodesResourceIds.push({ resourceId: item.id });
       });
 
+      // 获取资源详细信息并创建图形节点
       resourceService.topoPeek(nodesResourceIds).then((res) => {
         let list = res.data;
         list = this.__washResourceIcon(list);
@@ -200,6 +221,7 @@ export default {
 
         // render link
         this.createLink().then((res) => {
+          // 聚焦到最后一个创建的节点
           this.graph.focusItem(graphNodes.at(-1).id, true, {
             easing: "easeCubic",
             duration: 400,
@@ -209,7 +231,10 @@ export default {
           });
         });
 
+        // 创建主机与软件间的虚拟连接
         this.createHostToSoftwareLink();
+
+        // 检查并创建HUB特殊连接
         this.checkifHasHublink(createNodes);
 
         // 检查是否选中唯一combo
