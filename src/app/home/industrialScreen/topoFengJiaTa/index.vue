@@ -33,7 +33,7 @@
 
   .topo-title {
     position: absolute;
-    left: 12px;
+    left: 8px;
     top: 15px;
     width: 100%;
     height: 24px;
