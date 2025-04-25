@@ -328,6 +328,7 @@ import {
   renderHull,
   executeAnimation,
   updateArrowColor,
+  globalConfigApplyElement,
 } from "../g6Assets/utils";
 
 // mixins
@@ -372,7 +373,7 @@ export default {
   name: "MainTopoIndex",
   mixins: [
     socketEvent, // socket事件
-    emitToolsClick,// 工具栏事件
+    emitToolsClick, // 工具栏事件
     topoEvent, // 拓扑事件
     contextmenu, // 右键菜单事件
     initG6, // 初始化g6
@@ -821,7 +822,7 @@ export default {
               }
               this.initG6(options);
               this.loadTopo = false;
-              resolve();
+              resolve(data);
             });
         });
       });
@@ -1020,7 +1021,6 @@ export default {
         this.graph.translate(distance[0], distance[1]);
       }
     },
-
 
     lldpView() {
       // if (!isWholeNetTopo(this.config.name)) {
@@ -1392,28 +1392,37 @@ export default {
         if (this.isEdit) {
           this.save(() => {
             setTimeout(() => {
-              this.getTopologyData(this.currentTopoId);
+              this.getTopologyData(this.currentTopoId).then((res) => {
+                this.applyGlobalConfigOnNewElement(item);
+              });
             }, 1000);
           });
         } else {
           setTimeout(() => {
-            this.getTopologyData(this.currentTopoId);
+            this.getTopologyData(this.currentTopoId).then((res) => {
+              this.applyGlobalConfigOnNewElement(item);
+            });
           }, 1000);
         }
       });
     },
 
-    initAddLineConfig(lineResourceId) {
-      if (this.topoData.edges && this.topoData.edges.length > 0) {
-        const findLine = this.topoData.edges.find(
-          (line) => line.resourceId === lineResourceId
-        );
-        if (findLine) {
-          findLine.config = { ...findLine.config, ...this.config };
-        }
+    applyGlobalConfigOnNewElement(item) {
+      // 找到新增的链路资源id，赋予全局样式
+      const newEdge = this.graph.getEdges().filter((edge) => {
+        return edge.getModel().resourceId === item.id;
+      });
+      if (newEdge.length > 0) {
+        const model = newEdge[0].getModel();
+        const newModel = globalConfigApplyElement(model, this.config, {
+          AlarmLevel: this.__getTopoAlarmLevel(),
+        });
+        newEdge[0].update(newModel);
       }
+      this.save(() => {
+        // this empty fn only for skip tip
+      });
     },
-
 
     handleDownLinkDialogClose() {
       this.downLinkConfig = {
@@ -1469,7 +1478,6 @@ export default {
       this.$refs.currAlarmDialog.openDialog(resourceId);
     },
 
-
     async detectDiscoverySituation() {
       const resourceRes = await resourceService.tree();
 
@@ -1486,7 +1494,6 @@ export default {
         }
       }
     },
-
   },
 
   watch: {
