@@ -106,7 +106,7 @@ export default {
           this.openImportFailedDialog({ list: addingResult.failList });
 
           setTimeout(() => {
-            this.$success("入库操作完成");
+            this.$success("入库操作成功");
           }, 500);
         } else {
           this.$success("入库操作成功，请到入库日志中查看结果");
