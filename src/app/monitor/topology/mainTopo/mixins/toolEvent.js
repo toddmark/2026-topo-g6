@@ -437,7 +437,8 @@ export default {
           break;
 
         case "bgSet":
-          this.$refs["backgroundSetDialog"].dialogVisible = true;
+          // 打开背景设置弹窗
+          this.openBgSetDialog();
           break;
 
         case "sizeSet":

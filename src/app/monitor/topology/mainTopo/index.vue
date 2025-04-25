@@ -75,10 +75,14 @@
       @add="setDiffCount"
     /> -->
     <BackgroundSetVue
+      v-if="bgSetDialogCfg.visible"
       ref="backgroundSetDialog"
-      :value="config.backgroundSet"
+      :visible="bgSetDialogCfg.visible"
+      :value="bgSetDialogCfg.value"
       @renderBackgroundImg="renderBackgroundImg"
       @renderFloatImg="renderFloatImg"
+      @confirm="closeBgSetDialog"
+      @close="closeBgSetDialog"
     />
     <SizeSetVue
       ref="sizeSetDialog"
@@ -360,6 +364,7 @@ import {
   getSSHConfig,
   getTelnetConfig,
 } from "@/app/components/protocols/utils/config";
+import { getBgSetDialogCfg } from "./utils/config";
 
 const { jsonCopy } = utils;
 
@@ -465,6 +470,7 @@ export default {
       onvifConfig: getOnvifConfig(),
       jdbcConfig: getJdbcConfig(),
       sqlConfig: getSqlConfig(),
+      bgSetDialogCfg: getBgSetDialogCfg(),
       downLinkConfig: {
         visible: false,
         id: null,
@@ -1108,6 +1114,15 @@ export default {
         //改变图元大小，组合框没有跟着变bug修改
         this.sortLayerOrder();
       }
+    },
+
+    openBgSetDialog() {
+      this.bgSetDialogCfg.visible = true;
+      this.bgSetDialogCfg.value = this.config.backgroundSet;
+    },
+
+    closeBgSetDialog() {
+      this.bgSetDialogCfg = getBgSetDialogCfg();
     },
 
     updateFloatImg(info) {
