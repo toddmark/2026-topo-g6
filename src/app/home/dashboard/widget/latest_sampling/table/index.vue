@@ -150,9 +150,9 @@
       </div>
     </hite-dialog> -->
     <hite-dialog title="图表数据" :visible.sync="showChartTableVisible" width="900px"
-      @close="showChartTableVisible = false">
+      @close="closeChartTable">
       <div class="dialog-wrapper">
-        <el-radio-group v-model="showChartType" @change="changeChartType">
+        <el-radio-group style="margin-left: 20px;margin-top: 10px;" v-model="showChartType" @change="changeChartType">
           <el-radio label="history">历史数据</el-radio>
           <el-radio label="real">实时数据</el-radio>
         </el-radio-group>
@@ -162,7 +162,7 @@
           @isBusy="isBusy" />
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="showChartTableVisible = false">确定</hite-button>
+        <hite-button @click="closeChartTable">确定</hite-button>
       </div>
     </hite-dialog>
 
@@ -434,6 +434,10 @@ export default {
       this.showChartTableVisible = true;
       this.chartTableRow = row;
       this.showHistoryChart(row)
+    },
+    closeChartTable() {
+      this.showChartTableVisible = false;
+      this.showChartType = 'history';
     },
     changeChartType(val) {
       this.showChartType = val;
