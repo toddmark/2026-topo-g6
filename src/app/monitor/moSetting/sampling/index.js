@@ -45,7 +45,7 @@ export default {
         selectMode: "",
         columns: [
           { name: 'arrow', label: "", type: 'expand', sortable: false, width: 50 },
-          { name: "appId", label: "采集器标识", width: 250, widthFixed: true },
+          { name: "appId", label: "采集器标识", width: 400, widthFixed: true },
           { name: "label", label: "采集器名称", width: 200, widthFixed: true },
           { name: "ip", label: "IP地址",  width: 150, type:"IP", widthFixed: true},
           { name: "status", label: "管理状态", type: "template", width: 120 },
