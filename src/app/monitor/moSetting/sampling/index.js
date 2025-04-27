@@ -316,9 +316,12 @@ export default {
             break;
         }
 
+        const ipRange = getArray(item.ipRange);
+        const metaClassList = getArray(item.metaClassList);
+
         item._parentRow = expand.row;
-        item._ipRange = item.ipRange.join(", ") || "-";
-        item._resourceClass = item.metaClassList.map((res) => {
+        item._ipRange = ipRange.join(", ") || "-";
+        item._resourceClass = metaClassList.map((res) => {
           return this.resourceNameLabelMap[res];
         }).join(", ") || "-";
 
