@@ -260,7 +260,7 @@
 </template>
 
 <script>
-import { nodeLabelOptions, linkLabelOptions } from "../constant";
+import { nodeLabelOptions, linkLabelOptions, arrowOptions } from "../constant";
 import { edgesToG6, getDefaultColor, isFloatImgById } from "../g6Assets/utils";
 
 const initForm = {
@@ -299,12 +299,7 @@ export default {
         { value: 1, label: "实线", img: "topo-line" },
         { value: 4, label: "虚线", img: "dash" },
       ],
-      arrowOptions: [
-        { value: "topo-line", label: "无", img: "topo-line" },
-        { value: "left-right", label: "双向箭头", img: "left-right" },
-        { value: "left", label: "单向箭头-左", img: "left" },
-        { value: "right", label: "单向箭头-右", img: "right" },
-      ],
+      arrowOptions,
       visible: false,
       nodeLabelOptions,
       linkLabelOptions,

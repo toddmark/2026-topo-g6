@@ -631,7 +631,8 @@ export default {
               let deviceOff = false;
               if (
                 (sourceNodeModel.workingState?.toUpperCase() === "OFFLINE" ||
-                targetNodeModel.workingState?.toUpperCase() === "OFFLINE") && alarmCount === 0
+                  targetNodeModel.workingState?.toUpperCase() === "OFFLINE") &&
+                alarmCount === 0
               ) {
                 deviceOff = true;
               }

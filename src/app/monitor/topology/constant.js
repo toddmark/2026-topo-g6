@@ -4,49 +4,49 @@ export const alignOptions = [
   {
     value: "left",
     label: "左对齐",
-    icon: '#icon-duiqifangshi-zuoduiqi1',
+    icon: "#icon-duiqifangshi-zuoduiqi1",
   },
   {
     value: "right",
     label: "右对齐",
-    icon: '#icon-duiqifangshi-youduiqi1',
+    icon: "#icon-duiqifangshi-youduiqi1",
   },
   {
     value: "centerHorizontal",
     label: "水平居中",
-    icon: '#icon-duiqifangshi-shuipingjuzhong1',
+    icon: "#icon-duiqifangshi-shuipingjuzhong1",
   },
   {
     value: "verticalCenter",
     label: "垂直居中",
-    icon: '#icon-duiqifangshi-chuizhijuzhong1',
+    icon: "#icon-duiqifangshi-chuizhijuzhong1",
   },
   {
     value: "top",
     label: "顶部对齐",
-    icon: '#icon-duiqifangshi-dingbuduiqi1',
+    icon: "#icon-duiqifangshi-dingbuduiqi1",
   },
   {
     value: "bottom",
     label: "底部对齐",
-    icon: '#icon-duiqifangshi-dibuduiqi1',
+    icon: "#icon-duiqifangshi-dibuduiqi1",
   },
   {
     value: "horizontalAvg",
     label: "水平平均分布",
-    icon: '#icon-duiqifangshi-shuipingpingjunfenbu1',
+    icon: "#icon-duiqifangshi-shuipingpingjunfenbu1",
   },
   {
     value: "verticalAvg",
     label: "垂直平均分布",
-    icon: '#icon-duiqifangshi-chuizhipingjunfenbu1',
+    icon: "#icon-duiqifangshi-chuizhipingjunfenbu1",
   },
 ];
 export const layoutOptions = [
   {
     value: "tree-layout",
     label: "树形",
-    icon: '#icon-a-ziyuan2',
+    icon: "#icon-a-ziyuan2",
   },
   // {
   //   value: "dagre",
@@ -56,22 +56,22 @@ export const layoutOptions = [
   {
     value: "radial",
     label: "辐射",
-    icon: '#icon-fushe1',
+    icon: "#icon-fushe1",
   },
   {
     value: "grid",
     label: "网格",
-    icon: '#icon-bujufangshi-wangge1',
+    icon: "#icon-bujufangshi-wangge1",
   },
   {
     value: "circular",
     label: "环形",
-    icon: '#icon-bujufangshi-huanxing1',
+    icon: "#icon-bujufangshi-huanxing1",
   },
   {
     value: "concentric",
     label: "同心圆",
-    icon: '#icon-bujufangshi-tongxinyuan1',
+    icon: "#icon-bujufangshi-tongxinyuan1",
   },
   // {
   //   value: "force",
@@ -100,19 +100,24 @@ export const layoutOptions = [
   // },
 ];
 
-export const nodeLabelOptions = [{
-  value: "labelName",
-  label: "图元名称",
-}, {
-  value: "resourceName",
-  label: "资源名称",
-}, {
-  value: "manageIP",
-  label: "管理IP",
-}, {
-  value: "MACaddress",
-  label: "MAC地址",
-}];
+export const nodeLabelOptions = [
+  {
+    value: "labelName",
+    label: "图元名称",
+  },
+  {
+    value: "resourceName",
+    label: "资源名称",
+  },
+  {
+    value: "manageIP",
+    label: "管理IP",
+  },
+  {
+    value: "MACaddress",
+    label: "MAC地址",
+  },
+];
 
 export const linkLabelOptions = [
   // { value: "none", label: "不显示" },
@@ -126,7 +131,7 @@ export const topoNodeData = {
   width: 50,
   height: 50,
   style: {
-    "text": {
+    text: {
       color: "#eee",
     },
   },
@@ -147,13 +152,17 @@ export const topoNodeData = {
   // "resourceClass": "string",
   // "resourceId": 0,
   // "resourceType": "string",
-  "showHalo": false,
-  "showLabel": true,
+  showHalo: false,
+  showLabel: true,
   // "topologyId": 0,
+};
 
-}
-
-export const lightCable = ["link_sfp.fromTxPowerBm", "link_sfp.fromRxPowerBm", "link_sfp.toTxPowerBm", "link_sfp.toRxPowerBm"];
+export const lightCable = [
+  "link_sfp.fromTxPowerBm",
+  "link_sfp.fromRxPowerBm",
+  "link_sfp.toTxPowerBm",
+  "link_sfp.toRxPowerBm",
+];
 
 export const floatBg = "floatBg";
 
@@ -199,3 +208,9 @@ export const originConfigInit = {
     },
   ],
 };
+export const arrowOptions = [
+  { value: "topo-line", label: "无", img: "topo-line" },
+  { value: "left-right", label: "双向箭头", img: "left-right" },
+  { value: "left", label: "单向箭头-左", img: "left" },
+  { value: "right", label: "单向箭头-右", img: "right" },
+];
