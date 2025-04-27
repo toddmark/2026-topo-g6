@@ -1,4 +1,5 @@
-import { UNKNOWN_STATUS, NEVER_ONLINE_STATUS, ONLINE_STATUS } from "./config";
+import { isEmptyStrOrNull, toPureNumber } from "@/utils/index";
+import { ONLINE_STATUS, OFFLINE_STATUS } from "./config";
 
 export const getGroupName = ({ total = 255, groupSize = 21 } = {}) => {
   const groupName = [];
@@ -72,12 +73,34 @@ export const formatDuration = (time1, time2) => {
   return result;
 };
 
-export const getIsUsed = (data) => {
-  const statusIsUsed = ![NEVER_ONLINE_STATUS, UNKNOWN_STATUS].includes(
-    data.ipStatus
-  );
+export const getIsUsed = (args = {}) => {
+  let { data, durationDays } = args;
+  const usedStatuses = [ONLINE_STATUS]; // 在线肯定是已使用
 
-  // 未分配
+  // 如果durationDays（筛选范围）为空，那么在线、离线都算作已使用
+  if (isEmptyStrOrNull(durationDays)) {
+    usedStatuses.push(OFFLINE_STATUS);
+  } else {
+    // 筛选范围不为空，首先在线的肯定是已使用，那么判断离线的时长是否在范围内
+    // 如果在范围内，那么离线的也是已使用
+    durationDays = toPureNumber({ value: durationDays });
+
+    if (durationDays && typeof data.offlineTime === "number") {
+      const actualDuration = Date.now() - data.offlineTime;
+      const isInFrame = actualDuration < durationDays * 24 * 60 * 60 * 1000;
+      // 离线时长在范围内，那么离线的也是已使用
+      if (isInFrame) {
+        usedStatuses.push(OFFLINE_STATUS);
+      }
+    } else {
+      // 没有离线范围durationDays，那么离线的也是已使用
+      usedStatuses.push(OFFLINE_STATUS);
+    }
+  }
+
+  const statusIsUsed = usedStatuses.includes(data.ipStatus);
+
+  // 是否已分配
   const { _used } = data;
 
   return statusIsUsed || _used;

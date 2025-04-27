@@ -212,6 +212,31 @@ export function getNumber(data, defaultValue = 0) {
   return typeof data === "number" && !isNaN(data) ? data : defaultValue;
 }
 
+export function toPureNumber({ value }) {
+  // 如果已经是数字类型，直接返回
+  if (typeof value === "number") {
+    return value;
+  }
+
+  // 如果是字符串
+  if (typeof value === "string") {
+    // 检查是否是纯数字字符串（可选的正负号开头，后跟数字）
+    if (/^[-+]?\d+$/.test(value)) {
+      return parseInt(value, 10);
+    }
+
+    // 如果不是纯数字字符串，尝试用parseInt转换
+    const parsed = parseInt(value, 10);
+    // 检查parseInt的结果是否是有效的数字
+    if (!isNaN(parsed)) {
+      return parsed;
+    }
+  }
+
+  // 其他情况返回NaN或根据需求返回默认值
+  return NaN; // 或者可以返回0或其他默认值
+}
+
 export function splitString({
   data,
   symbol = ",",

@@ -81,7 +81,10 @@
           >
           </hite-switch>
         </div>
-        <scan-tip :node="node" @start="start"></scan-tip>
+        <div v-if="form.isShowNeverUsed" class="offline-time-select-container">
+          <offline-time-select v-model="form.durationDays" />
+        </div>
+        <scan-btn :node="node" :showTip="false" @start="start"></scan-btn>
       </div>
       <div class="ip-address-status-list-container" v-if="ipList.length > 0">
         <div class="ip-address-status-list-wrapper">
@@ -173,7 +176,7 @@
                       <hite-placeholder
                         :value="getIpStatusValue({ data: item })"
                         use-default-slot
-                        style="overflow: hidden;"
+                        style="overflow: hidden"
                       >
                         <div
                           class="tooltip-form-value"
@@ -270,7 +273,7 @@
           </div>
         </div>
       </div>
-      <description v-show="!loading" />
+      <description v-show="!loading" :node="node" />
     </div>
     <ip-allocate-dialog
       v-if="ipAllocateDialogConfig.visible"

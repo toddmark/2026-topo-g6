@@ -99,6 +99,7 @@ export default {
       },
       credential: { parameters: {} },
       snmpChanged: false,
+      allCredentials: false,//控制快速发现的默认访问凭据
     };
   },
   computed: {
@@ -123,7 +124,8 @@ export default {
       if (!result) return;
 
       // snmp 修改了，去查找自定义snmp里是否有这条记录
-      if (this.snmpChanged) {
+      // 增加勾选所有凭据allCredentials，allCredentials优先级高于snmpChanged
+      if (!this.allCredentials && this.snmpChanged) {
         const config = {
           pageNum: 1,
           pageSize: 15,
@@ -178,6 +180,10 @@ export default {
           }
         })
       } else {
+        //选择全部访问凭据
+        if(this.allCredentials){
+          this.discovery.plan.credentialList = [];
+        }
         this.start();
       }
     },
@@ -255,11 +261,12 @@ export default {
           },
         ],
         order: "",
-        sort: { column: "updatedTime", order: "desc" },
+        sort: { column: "updatedTime", order: "asc" },
       };
       credentialService.page(config).then((res) => {
         if (res.data.total > 0) {
-          this.credential = res.data.rows[0];
+          //新增了3个预置访问凭据，这里还是取最早的那个
+          this.credential = res.data.rows.find(item => item.parameters?.communityRead === "public");
           this.discovery.plan.credentialList = [this.credential.id];
           if (!this.credential.parameters) {
             this.credential.parameters = {
@@ -292,6 +299,10 @@ export default {
         } else {
           this.snmpChanged = false;
         }
+      }
+      //自动发现是否勾选所有访问凭据
+      if(type === 'allCredentials') {
+        this.allCredentials = value;
       }
 
       // // 仅高铁逻辑
