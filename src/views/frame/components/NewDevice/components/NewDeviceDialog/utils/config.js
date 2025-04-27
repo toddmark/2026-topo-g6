@@ -37,6 +37,12 @@ export const getTableConfig = (args = {}) => {
         widthFixed: true,
       },
       {
+        name: "macManufacturer",
+        label: "MAC地址厂商",
+        width: 145,
+        widthFixed: true,
+      },
+      {
         name: "sourceIp",
         label: "接入设备IP",
         width: 150,
