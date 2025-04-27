@@ -58,7 +58,7 @@ export const batchAddReq = async (data) => {
     result.res = res;
     result.message = res.message;
   } catch (err) {
-    result.message = err;
+    result.message = err.message;
   }
 
   return result;
