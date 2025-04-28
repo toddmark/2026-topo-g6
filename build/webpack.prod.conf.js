@@ -10,10 +10,10 @@ const HtmlWebpackPlugin = require('html-webpack-plugin')
 const ScriptExtHtmlWebpackPlugin = require('script-ext-html-webpack-plugin')
 const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 const OptimizeCSSAssetsPlugin = require('optimize-css-assets-webpack-plugin')
+const UglifyJsPlugin = require('uglifyjs-webpack-plugin')
 var GenerateAssetPlugin = require('generate-asset-webpack-plugin');
 const { version, releaseTime } = require("../package.json")
 const { createConfig } = utils;
-const TerserPlugin = require('terser-webpack-plugin');
 
 var createServerConfig = function (compilation) {
   let serverConfig = require('../config/server.json');
@@ -129,6 +129,8 @@ const webpackConfig = merge(baseWebpackConfig, {
   optimization: {
     splitChunks: {
       chunks: 'all',
+      minSize: 204800, // 超过20KB才拆分
+      maxSize: 2048000, // 尝试限制单个块的最大体积（按需调整）
       cacheGroups: {
         libs: {
           name: 'chunk-libs',
@@ -136,37 +138,51 @@ const webpackConfig = merge(baseWebpackConfig, {
           priority: 10,
           chunks: 'initial' // 只打包初始时依赖的第三方
         },
-        elementUI: {
-          name: 'chunk-elementUI', // 单独将 elementUI 拆包
-          priority: 20, // 权重要大于 libs 和 app 不然会被打包进 libs 或者 app
-          test: /[\\/]node_modules[\\/]element-ui[\\/]/
+        // 专门给异步 chunk 提取公共第三方包
+        asyncVendors: {
+          name: 'chunk-vendors',
+          test: module => {
+            // 只要是 node_modules 下，就纳入这里
+            return /[\\/]node_modules[\\/]/.test(module.resource);
+          },
+          chunks: 'async',
+          minChunks: 2,           // 至少被两个异步 chunk 引用
+          priority: 15,
+          reuseExistingChunk: true
         },
-        jquery: {
-          name: 'chunk-jquery', // 单独将 jquery 拆包
-          priority: 20, // 权重要大于 libs 和 app 不然会被打包进 libs 或者 app
-          test: /[\\/]node_modules[\\/]jquery[\\/]/
-        },
+        // 再把异步 chunk 里的公共业务代码提取出来
+        asyncCommon: {
+          name: 'chunk-common',
+          test: module => module.resource && module.resource.startsWith(path.resolve(__dirname, '../src')),
+          chunks: 'async',
+          minChunks: 2,           // 至少被两个异步 chunk 引用
+          priority: 10,
+          reuseExistingChunk: true
+        }
       }
     },
     runtimeChunk: 'single',
     minimizer: [
-      new TerserPlugin({
-        terserOptions: {
-          ecma: 6, // 使用 ECMAScript 6
-          compress: {
-            drop_console: true, // 去除所有 console
-            drop_debugger: true, // 去除所有 debugger
+      new UglifyJsPlugin({
+        uglifyOptions: {
+          ecma: 8,
+          safari10: true,
+          compress:{
+            drop_console: true, // 移除console
+            drop_debugger:true,
           },
           output: {
-            comments: false, // 去除注释
-          },
+            comments: false // 移除注释
+          }
         },
-        sourceMap: config.build.productionSourceMap, // 保持 source map 支持
+        sourceMap: config.build.productionSourceMap,
         cache: true,
-        parallel: true, // 启用并行压缩
+        parallel: true
       }),
-      new OptimizeCSSAssetsPlugin(), // 压缩CSS
-    ],
+      // Compress extracted CSS. We are using this plugin so that possible
+      // duplicated CSS from different components can be deduped.
+      new OptimizeCSSAssetsPlugin()
+    ]
   }
 })
 
