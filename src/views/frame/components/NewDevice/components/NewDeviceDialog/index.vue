@@ -90,6 +90,13 @@
       @confirm="addDevice"
     ></SelectTopoDialog>
 
+    <ImportFailedDialog
+      v-if="importFailedDialogCfg.visible"
+      :visible="importFailedDialogCfg.visible"
+      :list="importFailedDialogCfg.list"
+      @close="closeImportFailedDialog"
+    ></ImportFailedDialog>
+
     <hite-beeper
       type="websocket"
       topics="new_discovery_count"

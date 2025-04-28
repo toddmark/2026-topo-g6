@@ -18,8 +18,8 @@
     <div
       class="node-label"
       v-if="!node.titlePosition || node.titlePosition !== 'top'"
+      v-html="node.label"
     >
-      {{ node.label }}
     </div>
   </div>
 </template>
@@ -57,7 +57,7 @@
     font-size: 12px;
     text-align: center;
     white-space: nowrap;
-    line-height: 22px;
+    line-height: 14px;
     margin-top: -4px;
     &.node-label-top {
       margin-top: 0;
