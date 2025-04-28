@@ -1,6 +1,7 @@
 <template>
   <div>
-    <hite-dialog class="common-dialog" :visible.sync="config.visible" key="snmp-dialog" :title="config.tool.label" width="1000px" top="20vh" @close="closeTool">
+    <hite-dialog class="common-dialog" :visible.sync="config.visible" key="snmp-dialog" :title="config.tool.label"
+      width="1000px" top="20vh" @close="closeTool">
       <div class="protocols-tools-content">
         <hite-form ref="form" :model="config.params" label-width="120px" :disabled="executing" :rules="rules">
           <hite-row :span="24" :gutter="20" style="margin-right: 25px">
@@ -17,16 +18,10 @@
             </hite-col>
             <hite-col :span="12">
               <hite-form-item label="IP地址" prop="ipAddress" key="ipAddress">
-                <ip-picker
-                  v-model="config.params.ipAddress"
-                  need-fetch-credential
+                <ip-picker v-model="config.params.ipAddress" need-fetch-credential
                   :autoFetchCredential="config.props.autoFetchCredential"
-                  :defaultResourceId="config.props.defaultResourceId"
-                  :readonlys="ipPickerDisabled"
-                  :meta="config.props.metaClass"
-                  :protocols="['snmp']"
-                  @resource-change="ipPickerResourceChange"
-                />
+                  :defaultResourceId="config.props.defaultResourceId" :readonlys="ipPickerDisabled"
+                  :meta="config.props.metaClass" :protocols="['snmp']" @resource-change="ipPickerResourceChange" />
               </hite-form-item>
             </hite-col>
 
@@ -44,7 +39,8 @@
             <template v-if="config.params.version == 3">
               <hite-col :span="12">
                 <hite-form-item label="用户名" prop="snmpV3Param.userName" key="snmpV3Param.userName">
-                  <hite-input v-model="config.params.snmpV3Param.userName" placeholder="请输入" :maxlength="50"></hite-input>
+                  <hite-input v-model="config.params.snmpV3Param.userName" placeholder="请输入"
+                    :maxlength="50"></hite-input>
                 </hite-form-item>
               </hite-col>
               <hite-col :span="12">
@@ -74,7 +70,8 @@
               </hite-col>
               <hite-col :span="12">
                 <hite-form-item label="认证密码" prop="snmpV3Param.authPass" key="snmpV3Param.authPass">
-                  <hite-input-password v-model="config.params.snmpV3Param.authPass" placeholder="请输入" :maxlength="255"></hite-input-password>
+                  <hite-input-password v-model="config.params.snmpV3Param.authPass" placeholder="请输入"
+                    :maxlength="255"></hite-input-password>
                 </hite-form-item>
               </hite-col>
               <template v-if="config.params.snmpV3Param.security == 3">
@@ -125,14 +122,16 @@
               <template v-if="config.params.handlerType == 4">
                 <hite-col :span="12">
                   <hite-form-item label="写共同体名" prop="writeCommunity" key="writeCommunity">
-                    <hite-input-password v-model="config.params.writeCommunity" placeholder="请输入" :maxlength="50"></hite-input-password>
+                    <hite-input-password v-model="config.params.writeCommunity" placeholder="请输入"
+                      :maxlength="50"></hite-input-password>
                   </hite-form-item>
                 </hite-col>
               </template>
               <template v-else>
                 <hite-col :span="12">
                   <hite-form-item label="读共同体名" prop="readCommunity" key="readCommunity">
-                    <hite-input-password v-model="config.params.readCommunity" placeholder="请输入" :maxlength="50"></hite-input-password>
+                    <hite-input-password v-model="config.params.readCommunity" placeholder="请输入"
+                      :maxlength="50"></hite-input-password>
                   </hite-form-item>
                 </hite-col>
               </template>
@@ -148,7 +147,8 @@
           <hite-row :span="24" :gutter="20" style="margin-right: 25px">
             <hite-col :span="12">
               <hite-form-item class="form-item-handlerType" label="执行命令" prop="handlerType" key="handlerType">
-                <hite-radio-group v-model="config.params.handlerType" :options="handlerTypeOpts" @change="handlerTypeChange" />
+                <hite-radio-group v-model="config.params.handlerType" :options="handlerTypeOpts"
+                  @change="handlerTypeChange" />
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
@@ -161,6 +161,7 @@
             <hite-col :span="24">
               <hite-form-item label="执行结果" key="result">
                 <screen :messages="messages"></screen>
+                <!-- {{ testResultTable }} -->
               </hite-form-item>
             </hite-col>
           </hite-row>
@@ -179,7 +180,8 @@
         <hite-button key="execute" :loading="executing" @click="executeTool">执行</hite-button>
       </span>
     </hite-dialog>
-    <hite-dialog title="访问凭据" :visible.sync="dialogVisitKeyVisible" key="visitKey-dialog" width="90%" height="80%" @close="dialogVisitKeyVisible = false">
+    <hite-dialog title="访问凭据" :visible.sync="dialogVisitKeyVisible" key="visitKey-dialog" width="90%" height="80%"
+      @close="dialogVisitKeyVisible = false">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="visitKeyTable" v-model="visitKeyTableConfig" :page="visitKeyPage"
@@ -281,6 +283,7 @@ export default {
         ],
         sort: { column: 'updatedTime', order: 'desc' },
       },
+      testResultTable: [], // 测试返回结果(表格)
     }
   },
   watch: {
@@ -438,7 +441,7 @@ export default {
           });
           this.executing = true;
         })
-        .catch(() => {});
+        .catch(() => { });
     },
     async exportResult() {
       const { action } = await this.$commonHiteConfirm({ text: "确认导出执行结果吗?" });
@@ -462,12 +465,16 @@ export default {
     onMsg(msg) {
       const ifHasTableViewString = msg.startsWith("table@");
 
-      if (ifHasTableViewString) return;
+      if (ifHasTableViewString) {
+        console.log("🚀 ~ onMsg ~ ifHasTableViewString:", ifHasTableViewString, msg)
+        this.receiveResult(msg);
+        return;
+      }
 
       this.addMessage(msg);
     },
-    onError(msg){
-      this.addMessage("错误: "+msg.content);
+    onError(msg) {
+      this.addMessage("错误: " + msg.content);
     },
     disconnected(e) {
       this.addMessage("执行完成!");
@@ -476,6 +483,29 @@ export default {
     addMessage(message) {
       this.executing && this.messages.push(message);
     },
+    receiveResult(finalData) {
+      let tableDataStr = null
+      if (finalData.startsWith('table@')) {
+        tableDataStr = finalData.substr(6)
+        if (this.testResultTable == null) {
+          this.testResultTable = []
+        }
+        if (tableDataStr != null && tableDataStr != '') {
+          let tableData = JSON.parse(tableDataStr)
+          this.testResultTable = tableData.objects ? tableData.objects : []
+          this.testResultTableConfig.columns = tableData.columns.map(col => ({
+            name: col,
+            label: col,
+            width: 100,
+          }))
+        }
+      } else {
+        if (this.testResult == null) {
+          this.testResult = []
+        }
+        this.testResult.push(finalData)
+      }
+    },
   },
 };
 </script>
@@ -483,15 +513,18 @@ export default {
 <style lang="scss" scoped>
 .protocols-tools-content {
   padding: 16px 0 11px;
+
   .form-item-handlerType {
     .el-radio-group {
       height: 32px;
     }
   }
+
   .version-wrapper {
     display: flex;
     justify-content: flex-start;
     align-items: center;
+
     ::v-deep {
       &>.hite-select {
         .el-input__inner {
@@ -500,6 +533,7 @@ export default {
         }
       }
     }
+
     .visitKey-btn {
       width: 34px;
       height: 32px;
@@ -514,6 +548,7 @@ export default {
       justify-content: center;
       user-select: none;
       cursor: pointer;
+
       .iconfont {
         font-size: 16px;
         color: #39ADFF;
