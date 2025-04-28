@@ -35,7 +35,7 @@
           key="trapRule"
           type="primary"
           @click="openTrapRuleDialog"
-          v-if="form.alarmType == 'trap'"
+          v-if="form.alarmType == 'trap' && !noTrapRule"
           >编辑Trap告警规则</hite-button
         >
         <hite-button @click="goFaReport(form.faReportId)" v-if="form.faReportId"

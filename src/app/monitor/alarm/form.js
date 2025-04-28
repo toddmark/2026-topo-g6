@@ -229,7 +229,7 @@ export default {
       showfilterPanel: true,
       noticeMethodOptions: [],
       trapRuleDialogLoading: false,
-      noTrapRule: false,
+      noTrapRule: true,
       ensureRules: {
         "confirmData.confirmInfo": [
           { required: true, message: "不能为空", trigger: "blur" },
