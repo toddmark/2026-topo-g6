@@ -9,6 +9,7 @@ export const type2Key = {
 };
 
 const defaultCheckedKeys = [
+  "home",
   "overview",
   "message",
   "topology",
