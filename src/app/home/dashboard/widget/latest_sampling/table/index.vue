@@ -88,7 +88,7 @@
                               v-if="scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.indicatorName != 'ip_status' && scope.row.indicatorName != 'dev_status' && settingData.resourceClass != 'Link' && settingData.resourceClass != 'PhysicalLink' && (scope.row.indicatorName != 'host_info' || (scope.row.indicatorName == 'host_info' && scope.row.itemName != 'uptime'))  && (scope.row.indicatorName != 'system' || (scope.row.indicatorName == 'system' && scope.row.itemName != 'upTime'))">&#xe632;</i> -->
                             <i class="iconfont" title="实时数据"
                               style="width: 16px; height: 16px; font-size: 16px; color: #39ADFF; cursor: pointer;"
-                              @click="showChartTable(scope.row)"
+                              @click="showChartTable({ row: scope.row, column: scope.column, parent: expand.row   })"
                               v-if="showChartTableBtn(scope.row)">&#xe632;</i>
                           </template>
                         </template>
@@ -246,13 +246,15 @@ export default {
         itemLabel: '',
         unit: '',
         keyValue: '',
-        alias: ''
+        alias: '',
+        componentId: null,
       },
       showHistoryChartVisible: false,
       showRealTimeChartVisible: false,
       showChartTableVisible: false,
       showChartType: 'history',
       chartTableRow: null,
+      chartTableParentRow: null,
       orderColName: null,
       orderRank: null,
       refreshTable: true
@@ -379,7 +381,7 @@ export default {
         }
       }))
     },
-    showHistoryChart(row) {
+    showHistoryChart({ row, parent }) {
       this.indicatorItemsChartForm.resourceClass = row.resourceClass
       this.indicatorItemsChartForm.resourceId = row.resourceId
       this.indicatorItemsChartForm.indicatorId = row.indicatorId
@@ -387,10 +389,10 @@ export default {
       this.indicatorItemsChartForm.itemName = row.itemName
       this.indicatorItemsChartForm.alias = row.keyValue != null && row.keyValue != '' ? row.indicatorLabel + '-' + row.label + '-' + row.keyValue : row.indicatorLabel + '-' + row.label
       this.indicatorItemsChartForm.unit = row.unit
-      this.indicatorItemsChartForm.keyValue = row.keyValue
+      this.indicatorItemsChartForm.keyValue = parent.componentId
       this.showHistoryChartVisible = true
     },
-    showRealTimeChart(row) {
+    showRealTimeChart({ row, parent }) {
       this.indicatorItemsChartForm.resourceClass = row.resourceClass
       this.indicatorItemsChartForm.resourceId = row.resourceId
       this.indicatorItemsChartForm.indicatorId = row.indicatorId
@@ -398,7 +400,7 @@ export default {
       this.indicatorItemsChartForm.itemName = row.itemName
       this.indicatorItemsChartForm.alias = row.keyValue != null && row.keyValue != '' ? row.indicatorLabel + '-' + row.label + '-' + row.keyValue : row.indicatorLabel + '-' + row.label
       this.indicatorItemsChartForm.unit = row.unit
-      this.indicatorItemsChartForm.keyValue = row.keyValue
+      this.indicatorItemsChartForm.keyValue = parent.componentId
       this.indicatorItemsChartForm.lastValue = row.lastValue
       this.indicatorItemsChartForm.lastTime = row.lastTime
       this.showRealTimeChartVisible = true
@@ -427,13 +429,14 @@ export default {
     showChartTableClick({row, column, parent}) {
       const newRow = this.beforeShowChartTable({row, column, parent});
       if(newRow) {
-        this.showChartTable(newRow);
+        this.showChartTable({ row: newRow, parent });
       }
     },
-    showChartTable(row) {
+    showChartTable({ row, parent }) {
       this.showChartTableVisible = true;
       this.chartTableRow = row;
-      this.showHistoryChart(row)
+      this.chartTableParentRow = parent;
+      this.showHistoryChart({ row, parent })
     },
     closeChartTable() {
       this.showChartTableVisible = false;
@@ -443,10 +446,10 @@ export default {
       this.showChartType = val;
       switch(val) {
         case "history":
-          this.showHistoryChart(this.chartTableRow);
+          this.showHistoryChart({ row: this.chartTableRow, parent: this.chartTableParentRow });
           break;
         case "real":
-          this.showRealTimeChart(this.chartTableRow);
+          this.showRealTimeChart({ row: this.chartTableRow, parent: this.chartTableParentRow });
           break;
       }
     },
