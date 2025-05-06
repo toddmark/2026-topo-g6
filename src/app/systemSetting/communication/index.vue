@@ -73,22 +73,6 @@
                       <hite-input v-model="form.description" :readonly="mode == 'review'"></hite-input>
                     </hite-form-item>
                   </el-row>
-                  <el-row v-if="ifDesktop">
-                    <hite-form-item label="告警声音" prop="description">
-                      <div class="audition">
-                        <span class="btn" @click="handleAlarmAuditionClick">试听</span>
-                        <audio ref="alarmAuditionAudio" :loop="false" src="/static/media/alarm-baritone.mp3" preload="auto" />
-                      </div>
-                    </hite-form-item>
-                  </el-row>
-                  <el-row v-if="ifDesktop">
-                    <hite-form-item label="报表声音" prop="description">
-                      <div class="audition">
-                        <span class="btn" @click="handleReportAuditionClick">试听</span>
-                        <audio ref="reportAuditionAudio" :loop="false" src="/static/media/ding.mp3" preload="auto" />
-                      </div>
-                    </hite-form-item>
-                  </el-row>
                 </main>
               </hite-collapse-item>
               <hite-collapse-item title="参数信息" name="2" v-if="form.property && form.property.length > 0">
