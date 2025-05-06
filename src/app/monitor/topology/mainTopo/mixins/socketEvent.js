@@ -399,7 +399,7 @@ export default {
         const { nodes } = this.graph.save();
         nodes.forEach((item) => {
           if (item.resourceId) {
-            if (val.topology_element_delete.includes(item.resourceId)) {
+            if (val.topology_element_delete.map(item=> item.resourceId).includes(item.resourceId)) {
               const findItem = this.graph.findById(item.id);
               this.graph.removeItem(findItem);
             }
@@ -411,7 +411,7 @@ export default {
         const { edges } = this.graph.save();
         edges.forEach((item) => {
           if (item.resourceId) {
-            if (val.topology_line_delete.includes(item.resourceId)) {
+            if (val.topology_line_delete.map(item=> item.resourceId).includes(item.resourceId)) {
               const findItem = this.graph.findById(item.id);
               this.graph.removeItem(findItem);
             }
