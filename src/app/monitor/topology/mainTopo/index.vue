@@ -1237,7 +1237,7 @@ export default {
           }
           setTimeout(() => {
             node.toBack();
-          }, 500);
+          }, 700);
 
           if (isLock) {
             node.lock();
