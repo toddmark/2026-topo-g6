@@ -132,15 +132,15 @@
     </hite-dialog>
     <hite-dialog class="common-dialog" title="指标采集设置" :visible.sync="samplingDialogVisible" width="800px" @closed="samplingDialogClosed">
       <div class="dialog-wrapper" v-loading="samplingDialogLoading">
-        <hite-form :model="samplingForm" :rules="samplingFormRules" label-position="right" label-width="100px" ref="samplingForm" class="dialog-form">
-          <hite-row>
+        <hite-form :model="samplingForm" :rules="samplingFormRules" label-position="right" label-width="150px" ref="samplingForm" class="dialog-form">
+          <hite-row v-if="samplingForm.appId != 'default-sampling'">
             <hite-col :span="24">
               <hite-form-item label="管理网段" prop="ipRange" key="ipRange">
                 <hite-ip-range v-model="samplingForm.ipRange" :multiple="true"></hite-ip-range>
               </hite-form-item>
             </hite-col>
           </hite-row>
-          <hite-row>
+          <hite-row v-if="samplingForm.appId != 'default-sampling'">
             <hite-col :span="24" style="display: flex">
               <hite-form-item
                 label="资源类型"
@@ -153,6 +153,20 @@
                   :multiple="true"
                   ignore="Link"
                 ></meta-resource>
+              </hite-form-item>
+            </hite-col>
+          </hite-row>
+          <hite-row>
+            <hite-col :span="24" style="display: flex">
+              <hite-form-item label="Profinet扫描端口" prop="interfaces" key="pnInterfaces" style="flex: 1;">
+                <hite-select v-model="samplingForm.parameters.pnInterfaces" :multiple="true" :options="samplingForm.parameters.interfaces">
+                  <el-option
+                      v-for="(item, index) in syslogLevel"
+                      :label="item"
+                      :key="index"
+                      :value="index"
+                    />
+                </hite-select>
               </hite-form-item>
             </hite-col>
           </hite-row>
