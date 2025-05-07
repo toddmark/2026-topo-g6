@@ -70,7 +70,13 @@
                   </el-row>
                   <el-row>
                     <hite-form-item label="描述" prop="description">
-                      <hite-input v-model="form.description" :readonly="mode == 'review'"></hite-input>
+                      <hite-input
+                        v-model="form.description"
+                        type="textarea"
+                        :rows="3"
+                        :readonly="mode == 'review'"
+                        maxlength="255"
+                      ></hite-input>
                     </hite-form-item>
                   </el-row>
                 </main>
