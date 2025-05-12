@@ -147,6 +147,7 @@ import stormService from "@/api/monitor/netStormSetting.js";
 import resourceService from "@/api/cmdb/resourceService.js";
 import alarmService from "@/api/monitor/alarmService";
 import registryTopoNode from "@/app/monitor/topology/g6Assets/topoNode.js";
+import onSizeChanged from "@/app/home/mixins/onSizeChanged.js"
 import GuessStormSource from "../guessStormSource/index.vue";
 
 import { tooltip } from "./utils";
@@ -164,6 +165,7 @@ import {
 export default {
   name: "HportalStormAlarmPlay",
   components: { GuessStormSource },
+  mixins: [ onSizeChanged ],
   data() {
     return {
       loading: true,
@@ -282,6 +284,8 @@ export default {
   mounted() {
     this.showDialog();
     this.initParams();
+
+    this.$watchSizeChanged(this.$refs.chart, this.refreshSize, 200);
   },
 
   watch: {
@@ -354,6 +358,11 @@ export default {
     if (this.graph) {
       this.graph.destroy();
       this.graph = null;
+    }
+
+    if (this.myChart) {
+      this.myChart.dispose();
+      this.myChart = null;
     }
   },
 
@@ -934,6 +943,10 @@ export default {
       this.myChart.setOption(this.option);
     },
 
+    refreshSize() {
+      this.myChart && this.myChart.resize();
+    },
+
     formatTooltip(val) {
       if (!this.playlist[val]) {
         return val;
@@ -1171,8 +1184,7 @@ export default {
 .play-control {
   margin-top: -50px;
   .slider {
-    width: 87%;
-    margin-left: 140px;
+    margin: 0 88px 0 139px;
   }
   .play-buttons {
     margin-bottom: 20px;
