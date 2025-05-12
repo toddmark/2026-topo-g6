@@ -989,7 +989,7 @@
   }
 }
 
-::v-deep .router-input {
+::v-deep div.router-input {
   .el-input__inner {
     color: #18afff;
     cursor: pointer;
