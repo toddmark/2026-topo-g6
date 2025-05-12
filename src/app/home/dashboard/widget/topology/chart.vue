@@ -1,7 +1,7 @@
 <template>
   <div class="container widgetChart-container" ref="widgetChart">
     <template v-if="showChart">
-      <MainTopo mode="widget" :topologyId="topologyId" @isBusy="isBusy"/>
+      <MainTopo mode="widget" :matching-theme-color="false" :topologyId="topologyId" @isBusy="isBusy"/>
     </template>
   </div>
 </template>
