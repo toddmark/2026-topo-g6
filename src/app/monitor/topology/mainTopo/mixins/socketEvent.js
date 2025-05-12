@@ -536,10 +536,10 @@ export default {
                   let setToFalse = false;
                   // 正常有状态的设备
                   if (
-                    source.config?.resourceInfo?.workingState?.toUpperCase() ===
-                      "ONLINE" &&
-                    target.config?.resourceInfo?.workingState?.toUpperCase() ===
-                      "ONLINE"
+                    source.config?.resourceInfo?.workingState?.toUpperCase() !==
+                    "OFFLINE" &&
+                    target.config?.resourceInfo?.workingState?.toUpperCase() !==
+                    "OFFLINE"
                   ) {
                     setToFalse = true;
                   }

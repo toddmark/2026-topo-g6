@@ -610,6 +610,10 @@ export default {
     },
     clearQuickFilter() {
       this.quickFilterForm = {};
+      this.onKeywordSearch();
+    },
+    quickFilterChange(val) {
+      this.onKeywordSearch();
     }
   },
   watch: {

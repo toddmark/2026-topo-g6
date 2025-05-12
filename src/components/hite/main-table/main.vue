@@ -31,7 +31,7 @@
             <div class="quick-filter-content">
               <div v-for="(item, index) in quickFilterCondition">
                 <p>{{ item[0].label }}</p>
-                <hite-checkbox-group v-model="quickFilterForm[item[0].name]">
+                <hite-checkbox-group v-model="quickFilterForm[item[0].name]" @change="quickFilterChange">
                   <hite-row>
                     <hite-col :key="option.id" v-for="(option, optionIndex) in item[1]" :span="12">
                       <hite-checkbox :label="option.value">{{ option.label }}</hite-checkbox>
