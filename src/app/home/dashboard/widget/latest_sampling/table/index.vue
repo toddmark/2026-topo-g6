@@ -20,7 +20,7 @@
                     >
                     <i class="iconfont zoom" :title="expand.row.zoom? '缩小': '放大'">{{ expand.row.zoom? '&#xe6ac;': '&#xe6ab;' }}</i>
                   </span>
-  
+
                 </div>
                 <div class="expand-right" :style="'margin-left:' + (dashboardMetaId == null? '47px': 0)">
                   <div class="collction-select" v-if="expand.row.type === 'collection'">
@@ -76,7 +76,7 @@
                             </hite-tooltip>
                           </template>
                           <template v-if="scope.column.name == 'operation'">
-                            <i class="iconfont" title="历史数据" style="width: 16px; height: 16px; font-size: 16px; color: #39ADFF; cursor: pointer;" @click="showHistoryChart(scope.row)" v-if="scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && (scope.row.indicatorName != 'host_info' || (scope.row.indicatorName == 'host_info' && scope.row.itemName != 'uptime')) && (scope.row.indicatorName != 'system' || (scope.row.indicatorName == 'system' && scope.row.itemName != 'upTime'))">&#xe633;</i>
+                            <i class="iconfont" title="历史数据" style="width: 16px; height: 16px; font-size: 16px; color: #39ADFF; cursor: pointer;" @click="showHistoryChart({ row: scope.row, column: scope.column, parent: expand.row })" v-if="scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && (scope.row.indicatorName != 'host_info' || (scope.row.indicatorName == 'host_info' && scope.row.itemName != 'uptime')) && (scope.row.indicatorName != 'system' || (scope.row.indicatorName == 'system' && scope.row.itemName != 'upTime'))">&#xe633;</i>
                             <i class="iconfont" title="实时数据" style="width: 16px; height: 16px; font-size: 16px; color: #39ADFF; cursor: pointer;" @click="showRealTimeChart(scope.row)" v-if="scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.indicatorName != 'ip_status' && scope.row.indicatorName != 'dev_status' && settingData.resourceClass != 'Link' && settingData.resourceClass != 'PhysicalLink' && (scope.row.indicatorName != 'host_info' || (scope.row.indicatorName == 'host_info' && scope.row.itemName != 'uptime'))  && (scope.row.indicatorName != 'system' || (scope.row.indicatorName == 'system' && scope.row.itemName != 'upTime'))">&#xe632;</i>
                           </template>
                         </template>
@@ -87,7 +87,7 @@
                           <template v-if="scope.column.name !== 'keyValue'">
                             <hite-tooltip effect="dark" placement="top"
                               :content="__formatDiff(scope.row[scope.column.name] * 10)+''"
-                              v-if="(scope.column.indicatorName == 'system' && scope.column.itemName == 'upTime') || (scope.column.indicatorName == 'host_info' && scope.column.itemName == 'uptime')"  
+                              v-if="(scope.column.indicatorName == 'system' && scope.column.itemName == 'upTime') || (scope.column.indicatorName == 'host_info' && scope.column.itemName == 'uptime')"
                             >
                               <span class="key-col-data">
                                 {{ __formatDiff(scope.row[scope.column.name] * 10) }}
@@ -331,7 +331,7 @@ export default {
         }
       }))
     },
-    showHistoryChart(row) {
+    showHistoryChart({ row, parent }) {
       this.indicatorItemsChartForm.resourceClass = row.resourceClass
       this.indicatorItemsChartForm.resourceId = row.resourceId
       this.indicatorItemsChartForm.indicatorId = row.indicatorId
@@ -339,7 +339,7 @@ export default {
       this.indicatorItemsChartForm.itemName = row.itemName
       this.indicatorItemsChartForm.alias = row.keyValue != null && row.keyValue != '' ? row.indicatorLabel + '-' + row.label + '-' + row.keyValue : row.indicatorLabel + '-' + row.label
       this.indicatorItemsChartForm.unit = row.unit
-      this.indicatorItemsChartForm.keyValue = row.keyValue
+      this.indicatorItemsChartForm.keyValue = parent.componentId
       this.showHistoryChartVisible = true
     },
     showRealTimeChart(row) {
@@ -384,7 +384,7 @@ export default {
               if (row.items && row.items.length > 0) {
                 row.items.forEach(item => {
                   row.indicatorItemsKeysTableConfig.columns.push({
-                    name: item.name, 
+                    name: item.name,
                     label: item.label,
                     width: 100,
                     resourceClass: this.settingData.resourceClass,
@@ -470,7 +470,7 @@ export default {
               if (row.items && row.items.length > 0) {
                 row.items.forEach(item => {
                   row.indicatorItemsKeysTableConfig.columns.push({
-                    name: item.name, 
+                    name: item.name,
                     label: item.label,
                     width: 100,
                     resourceClass: this.settingData.resourceClass,
@@ -590,7 +590,7 @@ export default {
       ]
       row.items.forEach(item => {
         row.indicatorItemsKeysTableConfig.columns.push({
-          name: item.name, 
+          name: item.name,
           label: item.label,
           width: 100,
           resourceClass: this.settingData.resourceClass,
@@ -701,7 +701,7 @@ export default {
       flex: 1;
       overflow: hidden;
       .key-col-data {
-        display: inline-block; 
+        display: inline-block;
         width: 100%;
         white-space: nowrap;
         overflow: hidden;
@@ -746,7 +746,7 @@ export default {
       background: var(--basic-bg-color);
       border: 1px solid var(--header-row-class-name-border-color);
       border-bottom: 0 none;
-  
+
       .title {
         margin-right: 8px;
         white-space: nowrap;
@@ -754,16 +754,16 @@ export default {
         font-size: 14px;
         line-height: 36px;
       }
-  
+
       .select-btn {
         width: 360px;
       }
-  
+
       .change-table {
-        width: 16px; 
-        height: 16px; 
-        font-size: 16px; 
-        color: #39ADFF; 
+        width: 16px;
+        height: 16px;
+        font-size: 16px;
+        color: #39ADFF;
         cursor: pointer;
         margin-left: 14px;
         margin-right: 8px;
