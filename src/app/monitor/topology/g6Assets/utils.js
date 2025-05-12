@@ -1004,6 +1004,9 @@ const executeAnimation = (node, graph, focus = true) => {
 };
 
 const isFloatImgById = (id) => {
+  if(!id) {
+    return false;
+  }
   return id.includes(floatBg);
 };
 

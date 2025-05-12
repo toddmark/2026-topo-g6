@@ -53,9 +53,10 @@ const createTopoGraph = (self) => {
             }, {});
 
             elements = elements.map(item => {
-              item.tempId = item.id;
-              delete item.id
-              return item;
+              const newItem = structuredClone(item)
+              newItem.tempId = item.id;
+              delete newItem.id
+              return newItem;
             });
 
             const lines = [];
