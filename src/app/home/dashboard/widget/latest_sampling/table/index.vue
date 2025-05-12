@@ -77,7 +77,7 @@
                           </template>
                           <template v-if="scope.column.name == 'operation'">
                             <i class="iconfont" title="历史数据" style="width: 16px; height: 16px; font-size: 16px; color: #39ADFF; cursor: pointer;" @click="showHistoryChart({ row: scope.row, column: scope.column, parent: expand.row })" v-if="scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && (scope.row.indicatorName != 'host_info' || (scope.row.indicatorName == 'host_info' && scope.row.itemName != 'uptime')) && (scope.row.indicatorName != 'system' || (scope.row.indicatorName == 'system' && scope.row.itemName != 'upTime'))">&#xe633;</i>
-                            <i class="iconfont" title="实时数据" style="width: 16px; height: 16px; font-size: 16px; color: #39ADFF; cursor: pointer;" @click="showRealTimeChart(scope.row)" v-if="scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.indicatorName != 'ip_status' && scope.row.indicatorName != 'dev_status' && settingData.resourceClass != 'Link' && settingData.resourceClass != 'PhysicalLink' && (scope.row.indicatorName != 'host_info' || (scope.row.indicatorName == 'host_info' && scope.row.itemName != 'uptime'))  && (scope.row.indicatorName != 'system' || (scope.row.indicatorName == 'system' && scope.row.itemName != 'upTime'))">&#xe632;</i>
+                            <i class="iconfont" title="实时数据" style="width: 16px; height: 16px; font-size: 16px; color: #39ADFF; cursor: pointer;" @click="showRealTimeChart({ row: scope.row, column: scope.column, parent: expand.row })" v-if="scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.indicatorName != 'ip_status' && scope.row.indicatorName != 'dev_status' && settingData.resourceClass != 'Link' && settingData.resourceClass != 'PhysicalLink' && (scope.row.indicatorName != 'host_info' || (scope.row.indicatorName == 'host_info' && scope.row.itemName != 'uptime'))  && (scope.row.indicatorName != 'system' || (scope.row.indicatorName == 'system' && scope.row.itemName != 'upTime'))">&#xe632;</i>
                           </template>
                         </template>
                       </hite-static-table>
@@ -342,7 +342,7 @@ export default {
       this.indicatorItemsChartForm.keyValue = parent.componentId
       this.showHistoryChartVisible = true
     },
-    showRealTimeChart(row) {
+    showRealTimeChart({ row, parent }) {
       this.indicatorItemsChartForm.resourceClass = row.resourceClass
       this.indicatorItemsChartForm.resourceId = row.resourceId
       this.indicatorItemsChartForm.indicatorId = row.indicatorId
@@ -350,7 +350,7 @@ export default {
       this.indicatorItemsChartForm.itemName = row.itemName
       this.indicatorItemsChartForm.alias = row.keyValue != null && row.keyValue != '' ? row.indicatorLabel + '-' + row.label + '-' + row.keyValue : row.indicatorLabel + '-' + row.label
       this.indicatorItemsChartForm.unit = row.unit
-      this.indicatorItemsChartForm.keyValue = row.keyValue
+      this.indicatorItemsChartForm.keyValue = parent.componentId
       this.indicatorItemsChartForm.lastValue = row.lastValue
       this.indicatorItemsChartForm.lastTime = row.lastTime
       this.showRealTimeChartVisible = true
