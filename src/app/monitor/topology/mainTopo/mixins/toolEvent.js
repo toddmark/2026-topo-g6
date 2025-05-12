@@ -339,24 +339,52 @@ export default {
           this.unSaveChange = true;
           // console.log("🚀 ~ emitToolsClick ~ renderData:", renderData)
 
-          const selectedNodes = this.graph.findAllByState("node", "selected");
-          if (selectedNodes.length > 1) {
+          const selectedNodes = this.graph.findAllByState('node', 'selected');
+          if (selectedNodes.length > 1 && !['dagre'].includes(topoToolVue.layoutType)) {
             const layoutItem = layoutConfig[topoToolVue.layoutType];
-            if (topoToolVue.layoutType === "grid") {
-              this.layoutCount++;
-              layoutConfig[topoToolVue.layoutType].begin = [
-                100 * this.layoutCount,
-                100 * this.layoutCount,
-              ];
-            }
-
             const subgraphLayout = new G6.Layout[layoutItem.type](layoutItem);
 
             subgraphLayout.init({
-              nodes: selectedNodes
-                .filter((item) => !item.getModel().config.isLock)
-                .map((item) => item.getModel()),
+              nodes: selectedNodes.filter(item => !item.getModel().config.isLock).map(item => item.getModel()),
               // edges: selectedEdges,
+            });
+
+
+            // 执行布局
+            subgraphLayout.execute();
+
+            // 图实例根据数据更新节点位置
+            this.graph.positionsAnimate();
+            return;
+          }
+
+          if (['dagre'].includes(topoToolVue.layoutType)) {
+            // !布局树形特殊处理 http://192.168.7.24:8585/browse/NMS2-2017
+            if (!layoutConfig[topoToolVue.layoutType]) {
+              layoutConfig = { type: topoToolVue.layoutType };
+              this.graph.updateLayout(layoutConfig);
+            } else {
+              this.graph.updateLayout(layoutConfig[topoToolVue.layoutType]);
+            }
+
+            this.graph.fitView(20);
+            setTimeout(() => {
+              this.graph.positionsAnimate();
+            }, 0)
+
+          } else {
+            const subgraphLayout = new G6.Layout[layoutConfig[topoToolVue.layoutType].type](layoutConfig[topoToolVue.layoutType]);
+            const lockedCombos = renderData.combos.filter(item => item.config.isLock).map(item => item.id);
+
+            const renderDataNodes = renderData.nodes.filter(item =>
+              !item.config.isLock &&
+              (item.comboId ? !lockedCombos.includes(item.comboId) : true)
+            );
+
+            subgraphLayout.init({
+              nodes: renderDataNodes,
+              combos: renderData.combos.filter(item => !item.config.isLock),
+              // edges: renderData.edges,
             });
 
             // 执行布局
@@ -364,41 +392,7 @@ export default {
 
             // 图实例根据数据更新节点位置
             this.graph.positionsAnimate();
-
-            return;
           }
-
-          this.graph.destroyLayout();
-          const subgraphLayout = new G6.Layout[
-            layoutConfig[topoToolVue.layoutType].type
-          ](layoutConfig[topoToolVue.layoutType]);
-          const lockedCombos = renderData.combos
-            .filter((item) => item.config.isLock)
-            .map((item) => item.id);
-
-          const renderDataNodes = renderData.nodes.filter(
-            (item) =>
-              !item.config.isLock &&
-              (item.comboId ? !lockedCombos.includes(item.comboId) : true) &&
-              !isFloatImgById(item.id)
-          );
-
-          subgraphLayout.init({
-            nodes: renderDataNodes,
-            combos: renderData.combos.filter((item) => !item.config.isLock),
-            // edges: renderData.edges,
-          });
-
-          // 执行布局
-          subgraphLayout.execute();
-
-          // 图实例根据数据更新节点位置
-          this.graph.positionsAnimate();
-
-          // 动画执行完差不多1s左右，就这样吧，累了
-          setTimeout(() => {
-            this.updateCurrentHull();
-          }, 1000);
 
           break;
 

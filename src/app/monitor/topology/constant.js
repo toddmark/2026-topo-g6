@@ -43,16 +43,16 @@ export const alignOptions = [
   },
 ];
 export const layoutOptions = [
-  {
-    value: "tree-layout",
-    label: "树形",
-    icon: "#icon-a-ziyuan2",
-  },
   // {
-  //   value: "dagre",
+  //   value: "tree-layout",
   //   label: "树形",
-  //   icon: '#icon-a-ziyuan2',
+  //   icon: "#icon-a-ziyuan2",
   // },
+  {
+    value: "dagre",
+    label: "树形",
+    icon: '#icon-a-ziyuan2',
+  },
   {
     value: "radial",
     label: "辐射",
