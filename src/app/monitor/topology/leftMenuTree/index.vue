@@ -36,7 +36,9 @@
     </div>
     <el-tree
       class="menu-tree"
-      :default-expanded-keys="currentNode? [`${currentNode.id}-${currentNode.isLeaf}`]: []"
+      :default-expanded-keys="
+        currentNode ? [`${currentNode.id}-${currentNode.isLeaf}`] : []
+      "
       :data="treeData"
       :filter-node-method="
         (value, data, node) => this.$filterNode(value, data, node)
@@ -436,7 +438,7 @@ export default {
               );
             });
           }
-          if (typeof fn === 'function') {
+          if (typeof fn === "function") {
             fn();
           }
         } else {
@@ -445,7 +447,7 @@ export default {
 
         //保留展开状态
         this.$nextTick(() => {
-          this.expandedTree.forEach(id => {
+          this.expandedTree.forEach((id) => {
             const node = this.$refs.tree.getNode(id);
             if (node) node.expand();
           });
@@ -526,7 +528,7 @@ export default {
           }).then((res) => {
             if (res.data === null) {
               // this.$message.error(res.message);
-              this.$errorTip(res.message,{
+              this.$errorTip(res.message, {
                 confirmFn: () => {
                   this.openNameDialog("文件夹", paramsTreeNode, false);
                 },
@@ -554,19 +556,19 @@ export default {
             }
 
             //新增拓扑图，新增完后定位到新增节点
-            const addTreeNode = {id: res.data,
+            const addTreeNode = {
+              id: res.data,
               isLeaf: true,
               parentId: paramsTreeNode.categoryId,
-              sort: paramsTreeNode.sort+ 100,
+              sort: paramsTreeNode.sort + 100,
               label: paramsTreeNode.label,
-              name: ""}
+              name: "",
+            };
 
-            this.$store
-              .dispatch("user/getUserInfo")
-              .finally(() => {
-                this.getCategoryTree();
-                this.nodeClick(addTreeNode)
-              });
+            this.$store.dispatch("user/getUserInfo").finally(() => {
+              this.getCategoryTree();
+              this.nodeClick(addTreeNode);
+            });
           });
         }
       }
@@ -623,23 +625,20 @@ export default {
             } else {
               const nodeId = res.data;
               this.$message.success("复制成功");
-              this.$store
-                .dispatch("user/getUserInfo")
-                .finally(() => {
-                  this.getCategoryTree(() => {
-                    if(nodeId) {
-
+              this.$store.dispatch("user/getUserInfo").finally(() => {
+                this.getCategoryTree(() => {
+                  if (nodeId) {
                     this.nodeClick({
                       id: nodeId,
                       isLeaf: true,
                       parentId: data.parentId,
                       sort: data.sort,
                       label: data.label,
-                      name: data.name
+                      name: data.name,
                     });
-                    }
-                  });
+                  }
                 });
+              });
             }
           });
         },
@@ -751,7 +750,7 @@ export default {
             parentId: data.parentId,
             sort: data.sort,
             label: data.label,
-            name: data.name
+            name: data.name,
           })
         );
 
