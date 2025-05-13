@@ -436,7 +436,7 @@ export default {
               );
             });
           }
-          if (fn) {
+          if (typeof fn === 'function') {
             fn();
           }
         } else {
@@ -621,10 +621,25 @@ export default {
             if (res.status !== 200) {
               this.$errorTip(res.message);
             } else {
+              const nodeId = res.data;
               this.$message.success("复制成功");
               this.$store
                 .dispatch("user/getUserInfo")
-                .finally(() => this.getCategoryTree());
+                .finally(() => {
+                  this.getCategoryTree(() => {
+                    if(nodeId) {
+
+                    this.nodeClick({
+                      id: nodeId,
+                      isLeaf: true,
+                      parentId: data.parentId,
+                      sort: data.sort,
+                      label: data.label,
+                      name: data.name
+                    });
+                    }
+                  });
+                });
             }
           });
         },
