@@ -456,7 +456,7 @@ export default {
     },
 
     //! 这个方法设计的，有点失败。谁维护，谁宽恕。
-    openNameDialog(type, data = null, isEdit = false, confirmFn, ope) {
+    openNameDialog(type, data = null, isEdit = false, confirmFn, ope, autoCloseAfterConfirm) {
       // if (!data && this.currentNode) {
       //   data = this.currentNode;
       // }
@@ -465,7 +465,8 @@ export default {
         data,
         isEdit,
         confirmFn,
-        ope
+        ope,
+        autoCloseAfterConfirm
       );
     },
 
@@ -625,6 +626,7 @@ export default {
             } else {
               const nodeId = res.data;
               this.$message.success("复制成功");
+              this.$refs["AddTreeNode"].toggleVisible(); // 关闭弹层
               this.$store.dispatch("user/getUserInfo").finally(() => {
                 this.getCategoryTree(() => {
                   if (nodeId) {
@@ -642,7 +644,8 @@ export default {
             }
           });
         },
-        "复制"
+        "复制",
+        false
       );
     },
 
