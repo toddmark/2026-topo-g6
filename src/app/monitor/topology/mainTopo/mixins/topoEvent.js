@@ -35,11 +35,20 @@ export default {
     },
 
     amendTooltipPos(model) {
+      const canvasDom = document.getElementsByClassName(
+        "main-topo-container"
+      )[0];
       const tooltipDom = document.getElementsByClassName(
         "g6-component-tooltip"
       )[0];
+      const width = parseInt(tooltipDom.getBoundingClientRect().width);
       const height = parseInt(tooltipDom.getBoundingClientRect().height);
       const top = parseInt(tooltipDom.style.top);
+      const left = parseInt(tooltipDom.style.left);
+
+      if (left + width > canvasDom.clientWidth) {
+        tooltipDom.style.left = canvasDom.clientWidth - width + "px";
+      }
 
       if (height + top > 770) {
         tooltipDom.style.top = 770 - height + "px";

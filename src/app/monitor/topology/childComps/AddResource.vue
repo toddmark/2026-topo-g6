@@ -1,39 +1,86 @@
 <template>
   <div>
     <!-- -->
-    <hite-dialog :title="'选择资源类型'" :visible.sync="selectMetaAdd.visible" width="500px" height="50%"
-      :append-to-body="false" @close="closeSelectMetaAdd">
+    <hite-dialog
+      :title="'选择资源类型'"
+      :visible.sync="selectMetaAdd.visible"
+      width="500px"
+      height="50%"
+      :append-to-body="false"
+      @close="closeSelectMetaAdd"
+    >
       <div class="dialog-wrapper" :v-if="selectMetaAdd.visible">
-        <hite-form label-width="100px" :model="selectMetaAdd" :rules="selectMetaAddRules" ref="selectMetaAddForm"
-          class="dialog-form">
+        <hite-form
+          label-width="100px"
+          :model="selectMetaAdd"
+          :rules="selectMetaAddRules"
+          ref="selectMetaAddForm"
+          class="dialog-form"
+        >
           <hite-row>
             <hite-form-item label="资源类型" prop="meta">
-              <meta-resource v-model="selectMetaAdd.meta" :root="'Resource'" disabledAbstraction
-                ignore="Link,Subnet"></meta-resource>
+              <meta-resource
+                v-model="selectMetaAdd.meta"
+                :root="'Resource'"
+                disabledAbstraction
+                ignore="Link,Subnet"
+              ></meta-resource>
             </hite-form-item>
           </hite-row>
         </hite-form>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button type="default" @click="closeSelectMetaAdd">取消</hite-button>
+        <hite-button type="default" @click="closeSelectMetaAdd"
+          >取消</hite-button
+        >
         <hite-button @click="confirmSelectMetaAdd">确认</hite-button>
       </div>
     </hite-dialog>
 
-    <hite-dialog title="添加资源" :visible.sync="visible" width="70%" top="10vh" @close="closeDialog">
+    <hite-dialog
+      title="添加资源"
+      :visible.sync="visible"
+      width="70%"
+      top="10vh"
+      @close="closeDialog"
+    >
       <div class="container" v-if="stateResource">
-        <form-body v-if="form != null" v-model="object" :form="form" :mode="mode" ref="form"></form-body>
+        <form-body
+          v-if="form != null"
+          v-model="object"
+          :form="form"
+          :mode="mode"
+          ref="form"
+        ></form-body>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeDialog">取消</hite-button>
-        <template v-if="!clickNextStep">
-          <hite-button key="nextStep" v-if="checkFresh" @click="nextStep">下一步</hite-button>
-          <hite-button key="confirm" v-if="!checkFresh" @click="confirm">确认</hite-button>
-          <hite-checkbox v-if="isShowRefreshCkb" class="check-fresh-btn" v-model="checkFresh">刷新</hite-checkbox>
+        <template v-if="!clickNextStep && tabItemsSum > 1">
+          <hite-button key="nextStep" v-if="checkFresh" @click="nextStep"
+            >下一步</hite-button
+          >
+          <hite-button key="confirm" v-if="!checkFresh" @click="confirm"
+            >确认</hite-button
+          >
+          <hite-checkbox
+            v-if="isShowRefreshCkb"
+            class="check-fresh-btn"
+            v-model="checkFresh"
+            >刷新</hite-checkbox
+          >
         </template>
-        <template v-if="clickNextStep">
-          <hite-button type="default" key="lastStep" @click="lastStep">上一步</hite-button>
-          <hite-button key="confrimAndRefresh" @click="confirmAndRefresh">确认</hite-button>
+        <template v-if="clickNextStep && tabItemsSum > 1">
+          <hite-button type="default" key="lastStep" @click="lastStep"
+            >上一步</hite-button
+          >
+          <hite-button key="confrimAndRefresh" @click="confirmAndRefresh"
+            >确认</hite-button
+          >
+        </template>
+        <template v-if="tabItemsSum == 0">
+          <hite-button key="confrimAndRefresh" @click="confirmAndRefresh"
+            >确认</hite-button
+          >
         </template>
       </div>
     </hite-dialog>
@@ -78,6 +125,7 @@ export default {
       model: {},
       checkFresh: true,
       clickNextStep: false,
+      tabItemsSum: 0,
     };
   },
 
@@ -107,13 +155,12 @@ export default {
     },
   },
 
-  created() { },
+  created() {},
 
-  mounted() {
-  },
+  mounted() {},
   destroyed() {
     if (this.$refs.form) {
-      this.$refs.form.$el.removeEventListener('click', this.formContainerClick);
+      this.$refs.form.$el.removeEventListener("click", this.formContainerClick);
     }
   },
 
@@ -123,6 +170,7 @@ export default {
       this.clickNextStep = false;
     },
     closeDialog() {
+      this.tabItemsSum = 0;
       this.visible = false;
       this.object = {};
       this.stateResource = null;
@@ -140,12 +188,21 @@ export default {
             if (res.status == 200) {
               this.form = res.data;
               this.$nextTick(() => {
-                this.$refs.form.$el.addEventListener('click', this.formContainerClick);
-              })
+                this.$refs.form.$el.addEventListener(
+                  "click",
+                  this.formContainerClick
+                );
+                const tabItems =
+                  this.$refs.form.$el.getElementsByClassName("el-tabs__item");
+                if (tabItems.length > 1) {
+                  // 其实应该判断 tabItems 里面包含“基本信息”、“访问凭据”,但是就这样吧
+                  this.tabItemsSum = tabItems.length;
+                }
+              });
             } else {
             }
           })
-          .catch((err) => { });
+          .catch((err) => {});
     },
     lastStep() {
       this.clickNextStep = false;
@@ -191,7 +248,7 @@ export default {
                   const { ip, label, mac, metaClass } = res.data;
                   this.model = {
                     config: {
-                      resourceInfo: { ip, label, mac, metaClass, },
+                      resourceInfo: { ip, label, mac, metaClass },
                     },
                     resourceId: res.data.id,
                   };
@@ -200,17 +257,17 @@ export default {
                     successFn: () => {
                       this.visible = false;
                       this.initUIFace();
-                      if (typeof fn === 'function') {
+                      if (typeof fn === "function") {
                         fn();
                       }
-                    }
+                    },
                   });
-                  this.closeDialog()
+                  this.closeDialog();
                 } else {
                   this.$errorTip(res.message);
                 }
               })
-              .catch((err) => { });
+              .catch((err) => {});
           }
         })
         .catch((ex) => {
@@ -244,13 +301,13 @@ export default {
     formContainerClick(e) {
       // 写这种代码，是要给全国人民谢罪的，但总比写不出来的好
       const target = e.target;
-      if (target.innerText === '访问凭据') {
+      if (target.innerText === "访问凭据") {
         this.clickNextStep = true;
       }
-      if (target.innerText === '基础信息') {
+      if (target.innerText === "基础信息") {
         this.clickNextStep = false;
       }
-    }
+    },
   },
 };
 </script>
