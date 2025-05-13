@@ -230,7 +230,7 @@
                       '阈值',
                       '关联条件',
                     ]"
-                    :headerTitlesMap="{ thresholdSource: '阈值来源' }"
+                    :headerTitlesMap="{ thresholdSource: '阈值来源', unit: '单位' }"
                     :resourceClass="form.resourceClass"
                     use-params-select
                     readonly
@@ -555,7 +555,7 @@
                               '阈值',
                               '关联条件',
                             ]"
-                            :headerTitlesMap="{ thresholdSource: '阈值来源' }"
+                            :headerTitlesMap="{ thresholdSource: '阈值来源', unit: '单位' }"
                             :resourceClass="form.resourceClass"
                             use-params-select
                             readonly
@@ -601,7 +601,7 @@
                             '阈值',
                             '关联条件',
                           ]"
-                          :headerTitlesMap="{ thresholdSource: '阈值来源' }"
+                          :headerTitlesMap="{ thresholdSource: '阈值来源', unit: '单位' }"
                           :resourceClass="form.resourceClass"
                           use-params-select
                           readonly
@@ -932,7 +932,7 @@
             this.columns = res.data.items.map(item => ({
               ...item,
               name: item.name,
-              label: item.label + (item.unit != null && item.unit != '' ? '(' + item.unit + ')' : ''),
+              label: item.label,
             }))
             this.indicatorItemPage = []
             this.allIndicatorItems = [];

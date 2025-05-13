@@ -286,6 +286,14 @@ export default {
         }
       }
       return false
-    }
+    },
+    unitOptions() {
+      return this.columns.map((item) => {
+        return {
+          label: item.unit || '--',
+          value: item.name,
+        };
+      });
+    },
   }
 }
