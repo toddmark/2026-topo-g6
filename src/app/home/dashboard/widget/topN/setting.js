@@ -268,12 +268,10 @@ export default {
     },
     showTypeChange() {
       this.form.indicatorItemArr = []
-      this.form.indicatorItem = ''
       this.form.alias = ''
       this.form.orderItem = null
       if(this.form.showType == '1') {
         this.form.indicatorItemArr = this.form.metricsItemsPage.map(item => item.name)
-        this.form.indicatorItem = ''
         this.$nextTick(() => {
           this.form.metricsItemsPage.forEach(item => {
             this.$refs.indicatorItemTable.toggleRowSelection(item, true)
