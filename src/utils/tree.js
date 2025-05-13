@@ -295,6 +295,31 @@ export const getDescendantByLevelOrder = ({ root, cb }) => {
   return descendant;
 };
 
+// 获取所所有叶子节点
+export const getAllLeafNodes = ({
+  root,
+  format = (node) => node,
+  children = "children",
+}) => {
+  const leafNodes = [];
+
+  levelOrderTraversal({
+    root,
+    children,
+    cb: ({ node }) => {
+      if (!node[children] || node[children].length === 0) {
+        const formatData = format(node);
+
+        if (formatData != null) {
+          leafNodes.push(formatData);
+        }
+      }
+    },
+  });
+
+  return leafNodes;
+};
+
 export const getPathInTree = ({ root, cb }) => {
   let path = null;
 
