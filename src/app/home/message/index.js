@@ -105,6 +105,7 @@ export default {
       configTableConfig: getConfigTableConfig({ vm: this }),
       page: [],
       treeData,
+      isReadingAll: false, // 是否正在处理全部已读
       // 当前选中节点的数据
       selectedData: treeData[0],
       // 请求锁
@@ -227,8 +228,13 @@ export default {
           console.log(err);
         });
     },
-    readAll() {
+    async readAll() {
+      const { action } = await this.$commonHiteConfirm({ text: "确认全部已读吗?" });
+      if (action === "cancel") return;
+
       const { type } = this.selectedData;
+
+      this.isReadingAll = true;
       userMessage.readAllMessage({ type }).then(res => {
         if (res.status == 200) {
         } else {
@@ -238,7 +244,9 @@ export default {
         }
       }).catch(err => {
         console.log(err);
-      })
+      }).finally(() => {
+        this.isReadingAll = false;
+      });
     },
     async clearAllMessage() {
       const { action } = await this.$commonHiteConfirm({ text: "确认清空吗?" });
