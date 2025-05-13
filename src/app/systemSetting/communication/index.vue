@@ -143,7 +143,7 @@
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="dialogTestVisible = false">取消</hite-button>
-        <hite-button @click="testCom">确定</hite-button>
+        <hite-button :loading="isTesting" @click="testCom">确定</hite-button>
       </div>
     </hite-dialog>
   </div>

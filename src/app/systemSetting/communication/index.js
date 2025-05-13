@@ -54,6 +54,7 @@ export default {
             { required: true, message: '不能为空', trigger: 'blur' }
           ],
         },
+        isTesting: false, // 是否正在测试中
         showPwd:false,
         mode: 'review',
       }
@@ -190,6 +191,8 @@ export default {
               data = this.getWeChatBotData();
             }
 
+            this.isTesting = true;
+
             communicationService.testCommunication(data).then(res => {
               if(res.status === 200 && res.data) {
                 this.$message({
@@ -206,7 +209,9 @@ export default {
                 // });
                 this.$errorTip(message);
               }
-            })
+            }).finally(() => {
+              this.isTesting = false;
+            });
           } else {
             return false;
           }
