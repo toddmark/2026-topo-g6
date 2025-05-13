@@ -29,7 +29,7 @@ export default {
         categoryId: null,
         id: null,
         label: "",
-        flag: "1",
+        flag: "0",
         tags: [],
         description: "",
         originalContent: "",
@@ -58,6 +58,12 @@ export default {
     // 是否是详情只读模式
     ifDetailMode() {
       return this.routeName.includes("Detail");
+    },
+    ifCustomFlag() {
+      return this.form.flag === "1";
+    },
+    ifShowEditBtn() {
+      return this.ifDetailMode && this.ifCustomFlag;
     },
   },
   watch: {
