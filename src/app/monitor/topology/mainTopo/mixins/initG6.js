@@ -11,6 +11,7 @@ import {
   isVirtualNode,
   Grid,
   renderHull,
+updateArrowColor
 } from "../../g6Assets/utils";
 
 import alarmService from "@/api/monitor/alarmService";
@@ -629,7 +630,7 @@ export default {
       allEdges.forEach((item) => {
         const sourceModel = item.getSource().getModel();
         const targetModel = item.getTarget().getModel();
-        const model = item.getModel();
+        let model = item.getModel();
         if (
           (sourceModel.config?.resourceInfo?.workingState?.toUpperCase() ===
             "OFFLINE" ||
@@ -640,29 +641,39 @@ export default {
           model.deviceOff = true;
 
           // style.[arrow].d > 1 代表箭头存在
-          if (model.style?.startArrow?.d > 1) {
-            model.style.startArrow.fill = "#ec3f3f";
-            model.style.startArrow.stroke = "#ec3f3f";
-          }
-          if (model.style?.endArrow?.d > 1) {
-            model.style.endArrow.fill = "#ec3f3f";
-            model.style.endArrow.stroke = "#ec3f3f";
-          }
+          // if (model.style?.startArrow?.d > 1) {
+          //   model.style.startArrow.fill = "#ec3f3f";
+          //   model.style.startArrow.stroke = "#ec3f3f";
+          // }
+          // if (model.style?.endArrow?.d > 1) {
+          //   model.style.endArrow.fill = "#ec3f3f";
+          //   model.style.endArrow.stroke = "#ec3f3f";
+          // }
 
+          model = updateArrowColor(model, {
+            AlarmLevel: this.__getTopoAlarmLevel(),
+            updateModel: { deviceOff: model.deviceOff },
+          });
           item.update(model);
         } else {
-          item.update({
-            deviceOff: false,
+          model.deviceOff = false;
+          model = updateArrowColor(model, {
+            AlarmLevel: this.__getTopoAlarmLevel(),
+            updateModel: { deviceOff: model.deviceOff },
           });
+          item.update(model);
         }
 
         // 停用不处理线路
         if (model.config?.resourceInfo?.monitorState?.toString() === "0") {
           model.deviceOff = false;
-          item.update({
-            deviceOff: false,
+          model = updateArrowColor(model, {
+            AlarmLevel: this.__getTopoAlarmLevel(),
+            updateModel: { deviceOff: model.deviceOff },
           });
+          item.update(model);
         }
+
       });
 
       //! this is a stupid code, but can't find a better solution.

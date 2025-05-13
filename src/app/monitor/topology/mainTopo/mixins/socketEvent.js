@@ -342,7 +342,7 @@ export default {
               workingState: linesChange[model.resourceId].workingState,
               deviceOff,
               monitorState: currentLine?.monitorState,
-              model: model.style,
+              style: model.style,
             });
           }
         });
