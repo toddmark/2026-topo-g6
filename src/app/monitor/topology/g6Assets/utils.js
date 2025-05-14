@@ -493,6 +493,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
             };
           }
         } else {
+          // !注意不要尝试使用 false 关闭箭头，会导致仅存在单向箭头的偏移场景出现，g6 demo使用简单，并不会表现此类问题
           edge.style.startArrow = {
             path: G6.Arrow.vee(10, 10, 25),
             fill: result.stroke,
@@ -540,6 +541,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
             };
           }
         } else {
+          // !注意不要尝试使用 false 关闭箭头，会导致仅存在单向箭头的偏移场景出现，g6 demo使用简单，并不会表现此类问题
           edge.style.endArrow = {
             path: G6.Arrow.vee(10, 10, 25),
             fill: result.stroke,
