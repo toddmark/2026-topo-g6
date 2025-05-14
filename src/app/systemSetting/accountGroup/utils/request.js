@@ -5,7 +5,7 @@ export const getGroupsMap = async () => {
   const result = {
     success: false,
     res: null,
-    accountsMap: new Map(),
+    groupsMap: new Map(),
     message: "",
   };
   const config = { filters: [], pageNum: 1, pageSize: 9999 };
@@ -16,7 +16,7 @@ export const getGroupsMap = async () => {
       const resData = getObject(res.data);
       const rows = getArray(resData.rows);
 
-      result.accountsMap = rows.reduce((map, item) => {
+      result.groupsMap = rows.reduce((map, item) => {
         map.set(item.name, item);
         return map;
       }, new Map());
