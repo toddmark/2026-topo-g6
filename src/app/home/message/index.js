@@ -472,6 +472,7 @@ export default {
     },
     changeRefreshData({ add = false, remove = false } = {}) {
       if (add) {
+        // 定时等待消息处理完成后，刷新数据
         this.refreshData = debounce(
           (msg) => {
             msg = getObject(msg);
