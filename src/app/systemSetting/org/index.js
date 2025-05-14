@@ -483,6 +483,9 @@ export default {
         }
       },
       renderContent(h, { node, data, store }) {
+        // 一级系统内置的节点，不能删除
+        const isDeletable = data.level !== 1 || data.flag !== "0";
+
         return (
           <span class="custom-tree-node">
             <hite-tooltip content={node.label}>
@@ -494,7 +497,7 @@ export default {
               this.edite && (
                 <span class="node-btns">
                   { this.$hasPermission('sso:department:save') && <svg-icon icon-class="add" title="新建" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.newOrg(e, data)} />}
-                  {data.level > 1 && this.$hasPermission('sso:department:save') && <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.delOrg(e, node, data)} />}
+                  { isDeletable && this.$hasPermission('sso:department:save') && <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.delOrg(e, node, data)} />}
                 </span>
               )
             }
