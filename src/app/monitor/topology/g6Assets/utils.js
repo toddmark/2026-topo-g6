@@ -1007,7 +1007,7 @@ const executeAnimation = (node, graph, focus = true) => {
 };
 
 const isFloatImgById = (id) => {
-  if(!id) {
+  if (!id) {
     return false;
   }
   return id.includes(floatBg);
@@ -1461,6 +1461,24 @@ const makeItemCapture = (items, update = false) => {
   });
 };
 
+const formatTextColor = ({ fill, ref }) => {
+  if (ref.mode === "widget") {
+    // 是否匹配主题色，默认true
+    if (ref.matchingThemeColor) {
+      fill = ref.$$theme === "dark" ? "#ffffff" : "#000000";
+    }
+  } else if (ref.config?.backgroundSet.bgImg === "") {
+    // 阻止底色与主题色相同导致文本看不清
+    if (fill === "#000000" && ref.$$theme === "dark") {
+      fill = "#ffffff";
+    }
+    if (fill === "#ffffff" && ref.$$theme === "light") {
+      fill = "#000000";
+    }
+  }
+  return fill;
+};
+
 export {
   nodesToServer,
   getFloatImgModels,
@@ -1487,4 +1505,5 @@ export {
   updateArrowColor,
   globalConfigApplyElement,
   makeItemCapture,
+  formatTextColor,
 };
