@@ -901,6 +901,12 @@ const executeAnimation = (node, graph, focus = true) => {
 };
 
 const isFloatImgById = (id) => {
+<<<<<<< HEAD
+=======
+  if (!id) {
+    return false;
+  }
+>>>>>>> ccbf29ae9 (fix: format themecolor)
   return id.includes(floatBg);
 };
 
@@ -1221,6 +1227,27 @@ const updateArrowColor = (edgeModel, options) => {
   return edgeModel;
 }
 
+const formatTextColor = ({ fill, ref }) => {
+  if (ref.mode === "widget") {
+    // 是否匹配主题色，默认true
+    if (ref.matchingThemeColor) {
+      fill = ref.$$theme === "dark" ? "#ffffff" : "#000000";
+    }
+  }
+
+  if (ref.config?.backgroundSet.bgImg === "") {
+    const themeColor = ref.$$theme === "dark" ? "#ffffff" : "#000000";
+    console.log("themeColor", themeColor, fill);
+    if (fill === themeColor && ref.$$theme === "dark") {
+      fill = "#000000";
+    }
+    if (fill === themeColor && ref.$$theme === "light") {
+      fill = "#ffffff";
+    }
+  }
+  return fill;
+};
+
 export {
   nodesToServer,
   nodesToG6,
@@ -1243,4 +1270,11 @@ export {
   formatUptime,
   getDefaultColor,
   updateArrowColor,
+<<<<<<< HEAD
 }
+=======
+  globalConfigApplyElement,
+  makeItemCapture,
+  formatTextColor,
+};
+>>>>>>> ccbf29ae9 (fix: format themecolor)
