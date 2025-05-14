@@ -7,7 +7,7 @@
       </div>
     </div>
     <div class="topo-container" v-if="topologyId">
-      <MainTopo mode="widget" :topologyId="topologyId"  theme="dark"/>
+      <MainTopo mode="widget" :matchingThemeColor="false" :topologyId="topologyId"  theme="dark"/>
     </div>
   </div>
 </template>
