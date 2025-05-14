@@ -11,6 +11,7 @@
         :vertical-compact="true"
         :margin="[4, 4]"
         :use-css-transforms="true"
+        ref="gridLayout"
         v-if="widgets && widgets.length > 0 && showWdList"
       >
         <grid-item v-for="item in widgets"
@@ -140,7 +141,7 @@
         position: absolute;
         top: 4px;
         right: 4px;
-        z-index: 99;
+        z-index: 3000;
         height: 20px;
         padding: 0 2px;
         background: var(--dashboard-widget-item-header-hide-bg);

@@ -1,6 +1,6 @@
 import MessageBox from "@/components/packages/message-box/index.js";
 import {importDepartments} from "./utils/request";
-import {getArray} from "@/utils/index";
+import {getArray, getNumber, getObject} from "@/utils/index";
 
 export default {
   name: "ImportDialog",
@@ -46,14 +46,24 @@ export default {
 
       this.updating = true;
 
-      const {success, message, successCount, failedCount} =
+      const {success, message, res} =
         await importDepartments({list});
 
       if (success) {
-        this.$batchInfo({
-          data: {success: successCount, fail: failedCount},
-          type: "导入",
-        });
+        const data = getObject(res.data);
+        const errorMsg = getObject(data.errorMsg);
+        const total = getNumber(data.total);
+        const successCount = getNumber(data.success);
+        if (total === successCount) {
+          this.$success("导入成功");
+        }else {
+          const errList = Object.keys(errorMsg).reduce((errList, key) => {
+            const message = errorMsg[key];
+            errList.push(`第${key}行导入失败，失败原因：${message}；`);
+            return errList;
+          }, []);
+          this.$importResult(errList);
+        }
         this.close();
       } else {
         this.$errorTip("导入失败：" + message);

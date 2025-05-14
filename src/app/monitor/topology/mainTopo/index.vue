@@ -75,10 +75,14 @@
       @add="setDiffCount"
     /> -->
     <BackgroundSetVue
+      v-if="bgSetDialogCfg.visible"
       ref="backgroundSetDialog"
-      :value="config.backgroundSet"
+      :visible="bgSetDialogCfg.visible"
+      :value="bgSetDialogCfg.value"
       @renderBackgroundImg="renderBackgroundImg"
       @renderFloatImg="renderFloatImg"
+      @confirm="closeBgSetDialog"
+      @close="closeBgSetDialog"
     />
     <SizeSetVue
       ref="sizeSetDialog"
@@ -324,6 +328,7 @@ import {
   renderHull,
   executeAnimation,
   updateArrowColor,
+  globalConfigApplyElement,
 } from "../g6Assets/utils";
 
 // mixins
@@ -360,6 +365,7 @@ import {
   getSSHConfig,
   getTelnetConfig,
 } from "@/app/components/protocols/utils/config";
+import { getBgSetDialogCfg } from "./utils/config";
 
 const { jsonCopy } = utils;
 
@@ -367,7 +373,7 @@ export default {
   name: "MainTopoIndex",
   mixins: [
     socketEvent, // socket事件
-    emitToolsClick,// 工具栏事件
+    emitToolsClick, // 工具栏事件
     topoEvent, // 拓扑事件
     contextmenu, // 右键菜单事件
     initG6, // 初始化g6
@@ -384,6 +390,11 @@ export default {
     theme: {
       type: String,
       default: "",
+    },
+    // 是否匹配主题色，默认true
+    matchingThemeColor: {
+      type: Boolean,
+      default: true,
     },
     changeLoading: Function,
     getLeftTree: Function,
@@ -465,6 +476,7 @@ export default {
       onvifConfig: getOnvifConfig(),
       jdbcConfig: getJdbcConfig(),
       sqlConfig: getSqlConfig(),
+      bgSetDialogCfg: getBgSetDialogCfg(),
       downLinkConfig: {
         visible: false,
         id: null,
@@ -538,15 +550,16 @@ export default {
     //这是因为组件注册时将this作为注册方法的全局变量，存放在了注册工厂中，使this得不到释放
     //这些注册的组件一般都放在"../g6Assets/*" , 由this.initG6进行注册
 
-    // !注销带来其他问题，引起其他正在运行的拓扑节点渲染异常(历史偶发，问题可能不存在)
-    registryTopoNode({}, true);
-    registryTopoNodeCard({}, true);
-    registryTopoNodeTerminal({}, true);
-    registryTopoCombo({}, true);
-    registryTopoEdge({}, true);
+    // !注销带来其他问题，引起其他正在运行的拓扑节点渲染异常。比如：面板拓扑与拓扑管理，共享topoNode.js
+    // registryTopoNode({}, true);
+    // registryTopoNodeCard({}, true);
+    // registryTopoNodeTerminal({}, true);
+    // registryTopoCombo({}, true);
+    // registryTopoEdge({}, true);
 
     if (this.graph) {
       this.graph.destroy();
+      this.graph.off();
       this.graph = null;
     }
 
@@ -594,7 +607,7 @@ export default {
             reject();
             return;
           } else {
-            this.$refs.errNotice.close();
+            this.$refs.errNotice?.close();
           }
           const initConfig = {};
 
@@ -814,7 +827,7 @@ export default {
               }
               this.initG6(options);
               this.loadTopo = false;
-              resolve();
+              resolve(data);
             });
         });
       });
@@ -1014,7 +1027,6 @@ export default {
       }
     },
 
-
     lldpView() {
       // if (!isWholeNetTopo(this.config.name)) {
       //   this.$refs.errNotice.open("非全网拓扑图没有LLDP视图");
@@ -1109,6 +1121,15 @@ export default {
       }
     },
 
+    openBgSetDialog() {
+      this.bgSetDialogCfg.visible = true;
+      this.bgSetDialogCfg.value = this.config.backgroundSet;
+    },
+
+    closeBgSetDialog() {
+      this.bgSetDialogCfg = getBgSetDialogCfg();
+    },
+
     updateFloatImg(info) {
       // 浮动节点是一种特殊节点，常用于背景展示，浮动节点的数据并不会直接存储在 elements 对象里。
       // 而是存储在 config.backgroundSet.floatImg 里。
@@ -1176,8 +1197,8 @@ export default {
     // },
 
     renderFloatImg(imgList) {
-      const attrbox = this.$refs["rightAttrBox"].$refs;
-      if (attrbox["floatImgNode"]) {
+      const attrbox = this.$refs["rightAttrBox"]?.$refs;
+      if (attrbox && attrbox["floatImgNode"]) {
         this.$refs["rightAttrBox"].toggleVisible(false);
       }
 
@@ -1221,7 +1242,7 @@ export default {
           }
           setTimeout(() => {
             node.toBack();
-          }, 500);
+          }, 700);
 
           if (isLock) {
             node.lock();
@@ -1249,7 +1270,7 @@ export default {
       const currentMode = this.graph.getCurrentMode();
       const miniMapDom =
         document.getElementsByClassName("topo-tools-minimap")[0];
-      const canvas = this.$refs.mountNode.getElementsByTagName("canvas")[0];
+      const canvas = this.$refs.mountNode?.getElementsByTagName("canvas")[0];
       let bgWidth = "100%";
       let bgHeight = "100%";
       if (canvas) {
@@ -1275,11 +1296,11 @@ export default {
           }
         } else {
           // !to origin
-          const correctDOM = this.$refs.mountNode.firstChild;
+          const correctDOM = this.$refs.mountNode?.firstChild;
           if (correctDOM) {
             correctDOM.style.removeProperty("background-image");
           }
-          this.$refs.mountNode.removeAttribute("style");
+          this.$refs.mountNode?.removeAttribute("style");
         }
       } else {
         // 编辑态
@@ -1376,28 +1397,37 @@ export default {
         if (this.isEdit) {
           this.save(() => {
             setTimeout(() => {
-              this.getTopologyData(this.currentTopoId);
+              this.getTopologyData(this.currentTopoId).then((res) => {
+                this.applyGlobalConfigOnNewElement(item);
+              });
             }, 1000);
           });
         } else {
           setTimeout(() => {
-            this.getTopologyData(this.currentTopoId);
+            this.getTopologyData(this.currentTopoId).then((res) => {
+              this.applyGlobalConfigOnNewElement(item);
+            });
           }, 1000);
         }
       });
     },
 
-    initAddLineConfig(lineResourceId) {
-      if (this.topoData.edges && this.topoData.edges.length > 0) {
-        const findLine = this.topoData.edges.find(
-          (line) => line.resourceId === lineResourceId
-        );
-        if (findLine) {
-          findLine.config = { ...findLine.config, ...this.config };
-        }
+    applyGlobalConfigOnNewElement(item) {
+      // 找到新增的链路资源id，赋予全局样式
+      const newEdge = this.graph.getEdges().filter((edge) => {
+        return edge.getModel().resourceId === item.id;
+      });
+      if (newEdge.length > 0) {
+        const model = newEdge[0].getModel();
+        const newModel = globalConfigApplyElement(model, this.config, {
+          AlarmLevel: this.__getTopoAlarmLevel(),
+        });
+        newEdge[0].update(newModel);
       }
+      this.save(() => {
+        // this empty fn only for skip tip
+      });
     },
-
 
     handleDownLinkDialogClose() {
       this.downLinkConfig = {
@@ -1453,7 +1483,6 @@ export default {
       this.$refs.currAlarmDialog.openDialog(resourceId);
     },
 
-
     async detectDiscoverySituation() {
       const resourceRes = await resourceService.tree();
 
@@ -1470,7 +1499,6 @@ export default {
         }
       }
     },
-
   },
 
   watch: {

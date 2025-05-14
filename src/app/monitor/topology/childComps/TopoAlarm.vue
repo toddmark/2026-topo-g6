@@ -495,14 +495,17 @@ export default {
         if (res.status === 200) {
           const newTabs = [];
           if (res.data.length > 0) {
-            res.data.map((item, index) => {
-              if (this.tabs[index]) {
+            const length = Math.max(this.tabs.length, res.data.length);
+
+            for (let i = 0; i < length; i++) {
+              if (this.tabs[i]) {
                 newTabs.push({
-                  ...this.tabs[index],
+                  ...this.tabs[i],
                   count: item.count,
                 });
               }
-            });
+            }
+
             this.tabs = newTabs;
             if (!this.activeName) {
               this.activeName = this.tabs[0]?.index.toString();

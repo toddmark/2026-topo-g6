@@ -7,9 +7,10 @@ import {
   getDefaultConfig,
   name2Config,
 } from "@/app/components/protocols/utils/config";
-import ScanTip from "../scanTip/index.vue";
+import ScanBtn from "../scanBtn/index.vue";
 import IpAllocateDialog from "../ipAllocateDialog/index.vue";
 import Description from "../description/index.vue";
+import OfflineTimeSelect from "../offlineTimeSelect/index.vue";
 import {
   getGroupName,
   formatDuration,
@@ -29,12 +30,13 @@ import { querySubnetIp } from "./utils/request";
 export default {
   name: "Checkerboard",
   components: {
-    ScanTip,
+    ScanBtn,
     PositionTooltip,
     IpAllocateDialog,
     Description,
     ToolsDialog,
     MonitorStatusDialog,
+    OfflineTimeSelect,
   },
   props: {
     node: {
@@ -63,6 +65,7 @@ export default {
       loading: false,
       form: {
         isShowNeverUsed: false,
+        durationDays: null,
       },
       ipAllocateDialogConfig: getIpAllocateDialogConfig(),
       contextMenuItem: null,
@@ -188,10 +191,11 @@ export default {
       return className;
     },
     getIpAddressStatusItemContainerCls({ data, index }) {
+      const { isShowNeverUsed, durationDays } = this.form;
       const start = index === 0;
       const end = index === 255;
       const isStartOrEnd = start && end;
-      const isUsed = getIsUsed(data);
+      const isUsed = getIsUsed({ data, isShowNeverUsed, durationDays });
       const isEverOnline = isUsed && this.form.isShowNeverUsed;
 
       return {
@@ -251,8 +255,13 @@ export default {
     },
     changeNeverUsed() {
       if (this.form.isShowNeverUsed) {
+        const { isShowNeverUsed, durationDays } = this.form;
         const isSomeNeverOnline = this.ipList.slice(1, -1).some((item) => {
-          const isUnused = !getIsUsed(item);
+          const isUnused = !getIsUsed({
+            data: item,
+            isShowNeverUsed,
+            durationDays,
+          });
           return isUnused;
         });
 

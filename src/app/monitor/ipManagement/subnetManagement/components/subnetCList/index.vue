@@ -33,11 +33,11 @@
         </hite-button
         >
         <span class="scan-tip-container">
-        <scan-tip
+        <scan-btn
           v-if="node"
           :node="node"
           @start="start"
-        ></scan-tip>
+        ></scan-btn>
         </span>
       </template>
       <template v-slot:row="data">

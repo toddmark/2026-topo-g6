@@ -45,7 +45,7 @@ export default {
         selectMode: "",
         columns: [
           { name: 'arrow', label: "", type: 'expand', sortable: false, width: 50 },
-          { name: "appId", label: "采集器标识", width: 250, widthFixed: true },
+          { name: "appId", label: "采集器标识", width: 400, widthFixed: true },
           { name: "label", label: "采集器名称", width: 200, widthFixed: true },
           { name: "ip", label: "IP地址",  width: 150, type:"IP", widthFixed: true},
           { name: "status", label: "管理状态", type: "template", width: 120 },
@@ -98,14 +98,15 @@ export default {
         operation:{
           width: 71,
           actions: [
-            {name: "setting", label: "高级设置", icon: "setting", permission: "monitor:sampling:add", act: this.advancedSettings, hide: true, validate: (row, index) => {
-              if (row.appId === "default-sampling") {
-                return row.type !== "sampling"
-              }
+            {name: "setting", label: "高级设置", icon: "setting", permission: "monitor:sampling:add", act: this.advancedSettings, hide: true
+            //   , validate: (row, index) => {
+            //   if (row.appId === "default-sampling") {
+            //     return row.type !== "sampling"
+            //   }
 
-              return true;
-            }}
-          ]
+            //   return true;
+            // }
+          }]
         },
       },
       page: [],
@@ -316,9 +317,12 @@ export default {
             break;
         }
 
+        const ipRange = getArray(item.ipRange);
+        const metaClassList = getArray(item.metaClassList);
+
         item._parentRow = expand.row;
-        item._ipRange = item.ipRange.join(", ") || "-";
-        item._resourceClass = item.metaClassList.map((res) => {
+        item._ipRange = ipRange.join(", ") || "-";
+        item._resourceClass = metaClassList.map((res) => {
           return this.resourceNameLabelMap[res];
         }).join(", ") || "-";
 

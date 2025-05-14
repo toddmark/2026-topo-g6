@@ -2,103 +2,120 @@
   <div class="table-container">
     <div class="wd-table-wrapper">
       <div class="wd-table-content" ref="wd-table-content">
-        <hite-static-table
-          ref="indicatorTable"
-          :value="indicatorPage"
-          :config="indicatorTableConfig"
-          @sortChange="sortChange"
-          @expand-change="expandChange"
-          @rowClick="toggleRowExpansion"
-        >
+        <hite-static-table ref="indicatorTable" :value="indicatorPage" :config="indicatorTableConfig"
+          @sortChange="sortChange" @expand-change="expandChange" @rowClick="toggleRowExpansion">
           <template v-slot:expand="expand">
-            <div  :id="'expand-row-parent' + expand.row.name">
-              <div :class="['expand-content', {'expand-content-absolute': expand.row.zoom}]" :id="'expand-row' + expand.row.name">
-                <div class="expand-left" v-if="dashboardMetaId != null && (!$$dialogOpen || showHistoryChartVisible || showRealTimeChartVisible)">
-                  <span
-                      class="expand-left-btn"
-                      @click="zoomExpand(expand.row)"
-                    >
-                    <i class="iconfont zoom" :title="expand.row.zoom? '缩小': '放大'">{{ expand.row.zoom? '&#xe6ac;': '&#xe6ab;' }}</i>
+            <div :id="'expand-row-parent' + expand.row.name">
+              <div :class="['expand-content', {'expand-content-absolute': expand.row.zoom}]"
+                :id="'expand-row' + expand.row.name">
+                <div class="expand-left"
+                  v-if="dashboardMetaId != null && (!$$dialogOpen || showHistoryChartVisible || showRealTimeChartVisible)">
+                  <span class="expand-left-btn" @click="zoomExpand(expand.row)">
+                    <i class="iconfont zoom" :title="expand.row.zoom? '缩小': '放大'">{{ expand.row.zoom? '&#xe6ac;':
+                      '&#xe6ab;' }}</i>
                   </span>
 
                 </div>
                 <div class="expand-right" :style="'margin-left:' + (dashboardMetaId == null? '47px': 0)">
                   <div class="collction-select" v-if="expand.row.type === 'collection'">
-                    <i class="iconfont change-table" title="表格展示切换" @click="changeCollctionShowType(expand.row)">&#xe6e3;</i>
-                    <hite-radio-group class="change-table-radio-group" v-if="expand.row.showType" v-model="expand.row.valueType" :options="[{value: 'preValue', label:'上一次取值'},{value: 'lastValue', label:'最近采集值'}]" @change="valueTypeChange(expand.row)" />
+                    <i class="iconfont change-table" title="表格展示切换"
+                      @click="changeCollctionShowType(expand.row)">&#xe6e3;</i>
+                    <hite-radio-group class="change-table-radio-group" v-if="expand.row.showType"
+                      v-model="expand.row.valueType"
+                      :options="[{value: 'preValue', label:'上一次取值'},{value: 'lastValue', label:'最近采集值'}]"
+                      @change="valueTypeChange(expand.row)" />
                     <template v-if="!expand.row.showType">
                       <span class="title">键值</span>
                       <div class="select-btn">
-                        <hite-select v-if="expand.row.hasOwnProperty('value')" v-model="expand.row.componentId" :options="expand.row.keyOptions" placeholder="请选择"
-                                    @change="keyValueChange(expand.row)"></hite-select>
+                        <hite-select v-if="expand.row.hasOwnProperty('value')" v-model="expand.row.componentId"
+                          :options="expand.row.keyOptions" placeholder="请选择"
+                          @change="keyValueChange(expand.row)"></hite-select>
                       </div>
                     </template>
                   </div>
-                  <div :ref="'expand-right-table-wrapper' + expand.row.name" :class="['expand-right-table-wrapper', {'expand-right-table-wrapper-adaptive': expand.row.zoom}]">
+                  <div :ref="'expand-right-table-wrapper' + expand.row.name"
+                    :class="['expand-right-table-wrapper', {'expand-right-table-wrapper-adaptive': expand.row.zoom}]">
                     <template v-if="refreshTable">
                       <hite-static-table ref="indicatorItemsTable" :config="indicatorItemsTableConfig"
-                                          v-model="expand.row.itemPage" no-hover v-if="!expand.row.showType">
+                        v-model="expand.row.itemPage" no-hover v-if="!expand.row.showType">
                         <template v-slot:row="scope">
                           <template v-if="scope.column.name == 'preValue'">
                             <hite-tooltip effect="dark" placement="top"
                               :content="__formatDiff(scope.row.preValue * 10)+''"
-                                v-if="(scope.row.indicatorName == 'system' && scope.row.itemName == 'upTime') || (scope.row.indicatorName == 'host_info' && scope.row.itemName == 'uptime')"
-                            >
-                            <span class="key-col-data">
-                              {{ __formatDiff(scope.row.preValue * 10) }}
-                            </span>
-                          </hite-tooltip>
-                          <hite-tooltip effect="dark" placement="top"
+                              v-if="(scope.row.indicatorName == 'system' && scope.row.itemName == 'upTime') || (scope.row.indicatorName == 'host_info' && scope.row.itemName == 'uptime')">
+                              <span class="key-col-data">
+                                {{ __formatDiff(scope.row.preValue * 10) }}
+                              </span>
+                            </hite-tooltip>
+                            <hite-tooltip effect="dark" placement="top"
                               :content="scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.preValue != null && scope.row.preValue !== ''? changeUnit(scope.row.preValue, scope.row): scope.row.preValue != null && scope.row.preValue !== ''? scope.row.preValue: '--'"
-                              v-else
-                            >
-                            <span class="key-col-data">
-                              {{ scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.preValue != null && scope.row.preValue !== ''? changeUnit(scope.row.preValue, scope.row): scope.row.preValue != null && scope.row.preValue !== ''? scope.row.preValue: '--' }}
-                            </span>
-                          </hite-tooltip>
+                              v-else>
+                              <span class="key-col-data">
+                                {{ scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey &&
+                                scope.row.dataType != 'timetick' && scope.row.preValue != null && scope.row.preValue !==
+                                ''? changeUnit(scope.row.preValue, scope.row): scope.row.preValue != null &&
+                                scope.row.preValue !== ''? scope.row.preValue: '--' }}
+                              </span>
+                            </hite-tooltip>
                           </template>
                           <template v-if="scope.column.name == 'lastValue'">
                             <hite-tooltip effect="dark" placement="top"
                               :content="__formatDiff(scope.row.lastValue * 10)+''"
-                              v-if="(scope.row.indicatorName == 'system' && scope.row.itemName == 'upTime') || (scope.row.indicatorName == 'host_info' && scope.row.itemName == 'uptime')"
-                            >
+                              v-if="(scope.row.indicatorName == 'system' && scope.row.itemName == 'upTime') || (scope.row.indicatorName == 'host_info' && scope.row.itemName == 'uptime')">
                               <span class="key-col-data">
                                 {{ __formatDiff(scope.row.lastValue * 10) }}
                               </span>
                             </hite-tooltip>
                             <hite-tooltip effect="dark" placement="top"
                               :content="scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.lastValue != null && scope.row.lastValue !== ''? changeUnit(scope.row.lastValue, scope.row): scope.row.lastValue != null && scope.row.lastValue !== ''? scope.row.lastValue: '--'"
-                              v-else
-                            >
+                              v-else>
                               <span class="key-col-data">
-                                {{ scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.lastValue != null && scope.row.lastValue !== ''? changeUnit(scope.row.lastValue, scope.row): scope.row.lastValue != null && scope.row.lastValue !== ''? scope.row.lastValue: '--' }}
+                                {{ scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey &&
+                                scope.row.dataType != 'timetick' && scope.row.lastValue != null && scope.row.lastValue
+                                !== ''? changeUnit(scope.row.lastValue, scope.row): scope.row.lastValue != null &&
+                                scope.row.lastValue !== ''? scope.row.lastValue: '--' }}
                               </span>
                             </hite-tooltip>
                           </template>
                           <template v-if="scope.column.name == 'operation'">
-                            <i class="iconfont" title="历史数据" style="width: 16px; height: 16px; font-size: 16px; color: #39ADFF; cursor: pointer;" @click="showHistoryChart(scope.row)" v-if="scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && (scope.row.indicatorName != 'host_info' || (scope.row.indicatorName == 'host_info' && scope.row.itemName != 'uptime')) && (scope.row.indicatorName != 'system' || (scope.row.indicatorName == 'system' && scope.row.itemName != 'upTime'))">&#xe633;</i>
-                            <i class="iconfont" title="实时数据" style="width: 16px; height: 16px; font-size: 16px; color: #39ADFF; cursor: pointer;" @click="showRealTimeChart(scope.row)" v-if="scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.indicatorName != 'ip_status' && scope.row.indicatorName != 'dev_status' && settingData.resourceClass != 'Link' && settingData.resourceClass != 'PhysicalLink' && (scope.row.indicatorName != 'host_info' || (scope.row.indicatorName == 'host_info' && scope.row.itemName != 'uptime'))  && (scope.row.indicatorName != 'system' || (scope.row.indicatorName == 'system' && scope.row.itemName != 'upTime'))">&#xe632;</i>
+                            <!-- <i class="iconfont" title="历史数据"
+                              style="width: 16px; height: 16px; font-size: 16px; color: #39ADFF; cursor: pointer;"
+                              @click="showHistoryChart(scope.row)"
+                              v-if="scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && (scope.row.indicatorName != 'host_info' || (scope.row.indicatorName == 'host_info' && scope.row.itemName != 'uptime')) && (scope.row.indicatorName != 'system' || (scope.row.indicatorName == 'system' && scope.row.itemName != 'upTime'))">&#xe633;</i>
+                            <i class="iconfont" title="实时数据"
+                              style="width: 16px; height: 16px; font-size: 16px; color: #39ADFF; cursor: pointer;"
+                              @click="showRealTimeChart(scope.row)"
+                              v-if="scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.indicatorName != 'ip_status' && scope.row.indicatorName != 'dev_status' && settingData.resourceClass != 'Link' && settingData.resourceClass != 'PhysicalLink' && (scope.row.indicatorName != 'host_info' || (scope.row.indicatorName == 'host_info' && scope.row.itemName != 'uptime'))  && (scope.row.indicatorName != 'system' || (scope.row.indicatorName == 'system' && scope.row.itemName != 'upTime'))">&#xe632;</i> -->
+                            <i class="iconfont" title="实时数据"
+                              style="width: 16px; height: 16px; font-size: 16px; color: #39ADFF; cursor: pointer;"
+                              @click="showChartTable({ row: scope.row, column: scope.column, parent: expand.row   })"
+                              v-if="showChartTableBtn(scope.row)">&#xe632;</i>
                           </template>
                         </template>
                       </hite-static-table>
-                      <hite-static-table ref="indicatorItemsKeysTable" :config="expand.row.indicatorItemsKeysTableConfig"
-                                          v-model="expand.row.indicatorItemsKeysPage" no-hover v-else>
+                      <hite-static-table ref="indicatorItemsKeysTable"
+                        :config="expand.row.indicatorItemsKeysTableConfig" v-model="expand.row.indicatorItemsKeysPage"
+                        no-hover v-else>
                         <template v-slot:row="scope">
                           <template v-if="scope.column.name !== 'keyValue'">
                             <hite-tooltip effect="dark" placement="top"
                               :content="__formatDiff(scope.row[scope.column.name] * 10)+''"
-                              v-if="(scope.column.indicatorName == 'system' && scope.column.itemName == 'upTime') || (scope.column.indicatorName == 'host_info' && scope.column.itemName == 'uptime')"
-                            >
+                              v-if="(scope.column.indicatorName == 'system' && scope.column.itemName == 'upTime') || (scope.column.indicatorName == 'host_info' && scope.column.itemName == 'uptime')">
                               <span class="key-col-data">
                                 {{ __formatDiff(scope.row[scope.column.name] * 10) }}
                               </span>
                             </hite-tooltip>
                             <hite-tooltip effect="dark" placement="top"
                               :content="scope.column.dataType != 'string' && scope.column.dataType != 'enum' && !scope.column.isKey && scope.column.dataType != 'timetick' && scope.row[scope.column.name] != null && scope.row[scope.column.name] !== ''? changeUnitKey(scope.row[scope.column.name], scope.column)+'': scope.row[scope.column.name] != null && scope.row[scope.column.name] !== ''? scope.row[scope.column.name]+'': '--'"
-                              v-else
-                            >
-                              <span class="key-col-data">
-                                {{ scope.column.dataType != 'string' && scope.column.dataType != 'enum' && !scope.column.isKey && scope.column.dataType != 'timetick' && scope.row[scope.column.name] != null && scope.row[scope.column.name] !== ''? changeUnitKey(scope.row[scope.column.name], scope.column)+'': scope.row[scope.column.name] != null && scope.row[scope.column.name] !== ''? scope.row[scope.column.name]+'': '--' }}
+                              v-else>
+                              <span :class="['key-col-data',{'blue-link': beforeShowChartTable({row: scope.row,column: scope.column,parent: expand.row})}]"
+                                @click="showChartTableClick({row:scope.row, column:scope.column, parent:expand.row})">
+                                {{ scope.column.dataType != 'string' && scope.column.dataType != 'enum' &&
+                                !scope.column.isKey && scope.column.dataType != 'timetick' &&
+                                scope.row[scope.column.name] != null && scope.row[scope.column.name] !== ''?
+                                changeUnitKey(scope.row[scope.column.name], scope.column)+'':
+                                scope.row[scope.column.name] != null && scope.row[scope.column.name] !== ''?
+                                scope.row[scope.column.name]+'': '--' }}
                               </span>
                             </hite-tooltip>
                           </template>
@@ -113,27 +130,44 @@
         </hite-static-table>
       </div>
     </div>
-    <hite-dialog title="历史数据" :visible.sync="showHistoryChartVisible" width="900px"
-                 @close="showHistoryChartVisible = false">
+    <!-- <hite-dialog title="历史数据" :visible.sync="showHistoryChartVisible" width="900px"
+      @close="showHistoryChartVisible = false">
       <div class="dialog-wrapper">
         <history-chart v-if="showHistoryChartVisible" :data="indicatorItemsChartForm"
-                       :frequency="this.settingData.frequency" @isBusy="isBusy"/>
+          :frequency="this.settingData.frequency" @isBusy="isBusy" />
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="showHistoryChartVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="实时数据" :visible.sync="showRealTimeChartVisible" width="900px"
-                 @close="showRealTimeChartVisible = false">
+      @close="showRealTimeChartVisible = false">
       <div class="dialog-wrapper">
-        <real-time-chart v-if="showRealTimeChartVisible" :data="indicatorItemsChartForm" @isBusy="isBusy"/>
+        <real-time-chart v-if="showRealTimeChartVisible" :data="indicatorItemsChartForm" @isBusy="isBusy" />
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="showRealTimeChartVisible = false">确定</hite-button>
       </div>
+    </hite-dialog> -->
+    <hite-dialog title="图表数据" :visible.sync="showChartTableVisible" width="900px"
+      @close="closeChartTable">
+      <div class="dialog-wrapper">
+        <el-radio-group style="margin-left: 20px;margin-top: 10px;" v-model="showChartType" @change="changeChartType">
+          <el-radio label="history">历史数据</el-radio>
+          <el-radio label="real">实时数据</el-radio>
+        </el-radio-group>
+        <history-chart v-if="showHistoryChartVisible && showChartType === 'history'" :data="indicatorItemsChartForm"
+          :frequency="this.settingData.frequency" @isBusy="isBusy" />
+        <real-time-chart v-if="showRealTimeChartVisible && showChartType === 'real'" :data="indicatorItemsChartForm"
+          @isBusy="isBusy" />
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="closeChartTable">确定</hite-button>
+      </div>
     </hite-dialog>
+
     <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="settingData.frequency"
-                 @beep="repaintTable"></hite-beeper>
+      @beep="repaintTable"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
@@ -212,14 +246,21 @@ export default {
         itemLabel: '',
         unit: '',
         keyValue: '',
-        alias: ''
+        alias: '',
+        componentId: null,
       },
       showHistoryChartVisible: false,
       showRealTimeChartVisible: false,
+      showChartTableVisible: false,
+      showChartType: 'history',
+      chartTableRow: null,
+      chartTableParentRow: null,
       orderColName: null,
       orderRank: null,
       refreshTable: true
     }
+  },
+  computed: {
   },
   mounted() {
     this.init()
@@ -340,7 +381,7 @@ export default {
         }
       }))
     },
-    showHistoryChart(row) {
+    showHistoryChart({ row, parent }) {
       this.indicatorItemsChartForm.resourceClass = row.resourceClass
       this.indicatorItemsChartForm.resourceId = row.resourceId
       this.indicatorItemsChartForm.indicatorId = row.indicatorId
@@ -348,10 +389,10 @@ export default {
       this.indicatorItemsChartForm.itemName = row.itemName
       this.indicatorItemsChartForm.alias = row.keyValue != null && row.keyValue != '' ? row.indicatorLabel + '-' + row.label + '-' + row.keyValue : row.indicatorLabel + '-' + row.label
       this.indicatorItemsChartForm.unit = row.unit
-      this.indicatorItemsChartForm.keyValue = row.keyValue
+      this.indicatorItemsChartForm.keyValue = parent.componentId
       this.showHistoryChartVisible = true
     },
-    showRealTimeChart(row) {
+    showRealTimeChart({ row, parent }) {
       this.indicatorItemsChartForm.resourceClass = row.resourceClass
       this.indicatorItemsChartForm.resourceId = row.resourceId
       this.indicatorItemsChartForm.indicatorId = row.indicatorId
@@ -359,10 +400,83 @@ export default {
       this.indicatorItemsChartForm.itemName = row.itemName
       this.indicatorItemsChartForm.alias = row.keyValue != null && row.keyValue != '' ? row.indicatorLabel + '-' + row.label + '-' + row.keyValue : row.indicatorLabel + '-' + row.label
       this.indicatorItemsChartForm.unit = row.unit
-      this.indicatorItemsChartForm.keyValue = row.keyValue
+      this.indicatorItemsChartForm.keyValue = parent.componentId
       this.indicatorItemsChartForm.lastValue = row.lastValue
       this.indicatorItemsChartForm.lastTime = row.lastTime
       this.showRealTimeChartVisible = true
+    },
+    beforeShowChartTable({row, column, parent}) {
+      //想不出好名字，这个函数是要做数据格式转换和校验
+      let newRow = {
+        resourceClass: column.resourceClass,
+        resourceId: column.resourceId,
+        indicatorId: column.indicatorId,
+        indicatorName: column.indicatorName,
+        indicatorLabel: parent.label,
+        label: column.label,
+        itemName: column.itemName,
+        itemLabel: '',
+        unit: column.unit,
+        keyValue: row.keyValue,
+        dataType: column.dataType,
+        isKey: column.isKey,
+      }
+      if(!this.showChartTableBtn(newRow)) {
+        return false;
+      }
+      return newRow;
+    },
+    showChartTableClick({row, column, parent}) {
+      const newRow = this.beforeShowChartTable({row, column, parent});
+      if(newRow) {
+        this.showChartTable({ row: newRow, parent });
+      }
+    },
+    showChartTable({ row, parent }) {
+      this.showChartTableVisible = true;
+      this.chartTableRow = row;
+      this.chartTableParentRow = parent;
+      this.showHistoryChart({ row, parent })
+    },
+    closeChartTable() {
+      this.showChartTableVisible = false;
+      this.showChartType = 'history';
+    },
+    changeChartType(val) {
+      this.showChartType = val;
+      switch(val) {
+        case "history":
+          this.showHistoryChart({ row: this.chartTableRow, parent: this.chartTableParentRow });
+          break;
+        case "real":
+          this.showRealTimeChart({ row: this.chartTableRow, parent: this.chartTableParentRow });
+          break;
+      }
+    },
+    showChartTableBtn(row) {
+      return this.showHistoryChartBtn(row) || this.showRealTimeChartBtn(row);
+    },
+    showHistoryChartBtn(row) {
+      // 历史条件，历史原因未知，不敢动，从template抄来的条件
+      return row.dataType != 'string'
+        && row.dataType != 'enum'
+        && !row.isKey
+        && row.dataType != 'timetick'
+        && (row.indicatorName != 'host_info' || (row.indicatorName == 'host_info' && row.itemName != 'uptime'))
+        && (row.indicatorName != 'system' || (row.indicatorName == 'system' && row.itemName != 'upTime'));
+    },
+    showRealTimeChartBtn(row) {
+      // 历史条件，历史原因未知，不敢动，从template抄来的条件
+      return row.dataType != 'string'
+      && row.dataType != 'enum'
+      && !row.isKey
+      && row.dataType != 'timetick'
+      && row.indicatorName != 'ip_status'
+      && row.indicatorName != 'dev_status'
+      && settingData.resourceClass != 'Link'
+      && settingData.resourceClass != 'PhysicalLink'
+      && (row.indicatorName != 'host_info' || (row.indicatorName == 'host_info' && row.itemName != 'uptime'))
+      && (row.indicatorName != 'system' || (row.indicatorName == 'system' && row.itemName != 'upTime'));
     },
     loadExpandData(row) { //加载row行的展开数据
       this.$emit('isBusy', true)
@@ -386,6 +500,8 @@ export default {
               if (row.componentId == null) {
                 this.$set(row, 'componentId', values[0].componentId)
               }
+              console.log('value',values[0]);
+
               row.keyOptions = values.map(v => ({
                 label: v.componentId,
                 value: v.componentId
@@ -399,7 +515,7 @@ export default {
                     resourceClass: this.settingData.resourceClass,
                     resourceId: this.settingData.resourceId,
                     indicatorId: item.id,
-                    indicatorName: item.name,
+                    indicatorName: values[0].indicator,
                     itemName: item.name,
                     unit: item.unit,
                     dataType: item.dataType,
@@ -751,6 +867,10 @@ export default {
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+      }
+      .blue-link {
+        cursor: pointer;
+        color: #39ADFF;
       }
       ::v-deep .static-table-container > .table-wrapper > .static-table-wrapper .el-table__expanded-cell[class*=cell] {
         padding: 8px 8px 8px 0px;

@@ -69,10 +69,11 @@ export default {
             }, hideQuickFilter: true
           }],
         operation: {
-          width: 100,
+          width: 70,
           actions: [
             {
-              label: "恢复", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index) => {
+              label: "恢复", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", hide: true, validate: (row, index, action) => {
+                action.hide = this.isSelectHistoryNode;
                 return row.alarmStatus == 'ALARM' ;
               }
             },
@@ -81,6 +82,7 @@ export default {
               label: "删除",
               icon: "delete",
               act: this.singleDel,
+              hide: true,
               validate: (row, index) => {
                 return this.isSelectHistoryNode;
               },
@@ -151,10 +153,11 @@ export default {
             }
           }],
         operation: {
-          width: 100,
+          width: 70,
           actions: [
             {
-              label: "恢复", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index) => {
+              label: "恢复", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index, action) => {
+                action.hide = this.isSelectHistoryNode;
                 return row.alarmStatus == 'ALARM' ;
               }
             },
@@ -163,6 +166,7 @@ export default {
               label: "删除",
               icon: "delete",
               act: this.singleDel,
+              hide: true,
               validate: (row, index) => {
                 return this.isSelectHistoryNode;
               },
@@ -219,10 +223,11 @@ export default {
           },
         ],
         operation: {
-          width: 100,
+          width: 70,
           actions: [
             {
-              label: "恢复", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index) => {
+              label: "恢复", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index, action) => {
+                action.hide = this.isSelectHistoryNode;
                 return row.alarmStatus == 'ALARM' ;
               }
             },
@@ -231,6 +236,7 @@ export default {
               label: "删除",
               icon: "delete",
               act: this.singleDel,
+              hide: true,
               validate: (row, index) => {
                 return this.isSelectHistoryNode;
               },
@@ -263,10 +269,11 @@ export default {
           }, hideQuickFilter: true,},
         ],
         operation:{
-          width: 100,
+          width: 70,
           actions: [
             {
-              label: "恢复", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index) => {
+              label: "恢复", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index, action) => {
+                action.hide = this.isSelectHistoryNode;
                 return row.alarmStatus == 'ALARM' ;
               }
             },
@@ -275,6 +282,7 @@ export default {
               label: "删除",
               icon: "delete",
               act: this.singleDel,
+              hide: true,
               validate: (row, index) => {
                 return this.isSelectHistoryNode;
               },

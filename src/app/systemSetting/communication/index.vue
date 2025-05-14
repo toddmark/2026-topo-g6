@@ -70,23 +70,13 @@
                   </el-row>
                   <el-row>
                     <hite-form-item label="描述" prop="description">
-                      <hite-input v-model="form.description" :readonly="mode == 'review'"></hite-input>
-                    </hite-form-item>
-                  </el-row>
-                  <el-row v-if="ifDesktop">
-                    <hite-form-item label="告警声音" prop="description">
-                      <div class="audition">
-                        <span class="btn" @click="handleAlarmAuditionClick">试听</span>
-                        <audio ref="alarmAuditionAudio" :loop="false" src="/static/media/alarm-baritone.mp3" preload="auto" />
-                      </div>
-                    </hite-form-item>
-                  </el-row>
-                  <el-row v-if="ifDesktop">
-                    <hite-form-item label="报表声音" prop="description">
-                      <div class="audition">
-                        <span class="btn" @click="handleReportAuditionClick">试听</span>
-                        <audio ref="reportAuditionAudio" :loop="false" src="/static/media/ding.mp3" preload="auto" />
-                      </div>
+                      <hite-input
+                        v-model="form.description"
+                        type="textarea"
+                        :rows="3"
+                        :readonly="mode == 'review'"
+                        maxlength="255"
+                      ></hite-input>
                     </hite-form-item>
                   </el-row>
                 </main>
@@ -153,7 +143,7 @@
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="dialogTestVisible = false">取消</hite-button>
-        <hite-button @click="testCom">确定</hite-button>
+        <hite-button :loading="isTesting" @click="testCom">确定</hite-button>
       </div>
     </hite-dialog>
   </div>

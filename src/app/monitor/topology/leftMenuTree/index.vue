@@ -36,7 +36,9 @@
     </div>
     <el-tree
       class="menu-tree"
-      :default-expanded-keys="currentNode? [`${currentNode.id}-${currentNode.isLeaf}`]: []"
+      :default-expanded-keys="
+        currentNode ? [`${currentNode.id}-${currentNode.isLeaf}`] : []
+      "
       :data="treeData"
       :filter-node-method="
         (value, data, node) => this.$filterNode(value, data, node)
@@ -431,12 +433,12 @@ export default {
 
           if (this.currentNode?.id) {
             this.$nextTick(() => {
-              this.$refs.tree.setCurrentKey(
+              this.$refs.tree?.setCurrentKey(
                 `${this.currentNode.id}-${this.currentNode.isLeaf}`
               );
             });
           }
-          if (fn) {
+          if (typeof fn === "function") {
             fn();
           }
         } else {
@@ -445,7 +447,7 @@ export default {
 
         //保留展开状态
         this.$nextTick(() => {
-          this.expandedTree.forEach(id => {
+          this.expandedTree.forEach((id) => {
             const node = this.$refs.tree.getNode(id);
             if (node) node.expand();
           });
@@ -454,7 +456,7 @@ export default {
     },
 
     //! 这个方法设计的，有点失败。谁维护，谁宽恕。
-    openNameDialog(type, data = null, isEdit = false, confirmFn, ope) {
+    openNameDialog(type, data = null, isEdit = false, confirmFn, ope, autoCloseAfterConfirm) {
       // if (!data && this.currentNode) {
       //   data = this.currentNode;
       // }
@@ -463,7 +465,8 @@ export default {
         data,
         isEdit,
         confirmFn,
-        ope
+        ope,
+        autoCloseAfterConfirm
       );
     },
 
@@ -526,7 +529,7 @@ export default {
           }).then((res) => {
             if (res.data === null) {
               // this.$message.error(res.message);
-              this.$errorTip(res.message,{
+              this.$errorTip(res.message, {
                 confirmFn: () => {
                   this.openNameDialog("文件夹", paramsTreeNode, false);
                 },
@@ -554,19 +557,19 @@ export default {
             }
 
             //新增拓扑图，新增完后定位到新增节点
-            const addTreeNode = {id: res.data,
+            const addTreeNode = {
+              id: res.data,
               isLeaf: true,
               parentId: paramsTreeNode.categoryId,
-              sort: paramsTreeNode.sort+ 100,
+              sort: paramsTreeNode.sort + 100,
               label: paramsTreeNode.label,
-              name: ""}
+              name: "",
+            };
 
-            this.$store
-              .dispatch("user/getUserInfo")
-              .finally(() => {
-                this.getCategoryTree();
-                this.nodeClick(addTreeNode)
-              });
+            this.$store.dispatch("user/getUserInfo").finally(() => {
+              this.getCategoryTree();
+              this.nodeClick(addTreeNode);
+            });
           });
         }
       }
@@ -621,14 +624,28 @@ export default {
             if (res.status !== 200) {
               this.$errorTip(res.message);
             } else {
+              const nodeId = res.data;
               this.$message.success("复制成功");
-              this.$store
-                .dispatch("user/getUserInfo")
-                .finally(() => this.getCategoryTree());
+              this.$refs["AddTreeNode"].toggleVisible(); // 关闭弹层
+              this.$store.dispatch("user/getUserInfo").finally(() => {
+                this.getCategoryTree(() => {
+                  if (nodeId) {
+                    this.nodeClick({
+                      id: nodeId,
+                      isLeaf: true,
+                      parentId: data.parentId,
+                      sort: data.sort,
+                      label: data.label,
+                      name: data.name,
+                    });
+                  }
+                });
+              });
             }
           });
         },
-        "复制"
+        "复制",
+        false
       );
     },
 
@@ -736,7 +753,7 @@ export default {
             parentId: data.parentId,
             sort: data.sort,
             label: data.label,
-            name: data.name
+            name: data.name,
           })
         );
 

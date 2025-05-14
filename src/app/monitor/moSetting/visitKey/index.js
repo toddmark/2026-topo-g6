@@ -63,6 +63,7 @@ export default {
       itemForm: {},
       importResourceLoading: false,
       exportResourceLoading: false,
+      isImporting: false,
       currentPageConfig: {},
     }
   },
@@ -383,7 +384,7 @@ export default {
             "div",
             {
               style:
-                "color: var(--basic-font-color); font-size: 14px; font-weight: 400; margin-left: 10px;",
+                "color: var(--basic-font-color); font-size: 14px; font-weight: 400; margin-left: 10px; flex: 1; padding: 20px 0; max-height: 500px; overflow: auto;",
             },
             msgs.map((msg) => {
               return h("div", {}, msg);
@@ -396,14 +397,16 @@ export default {
         showCancelButton: false,
         confirmButtonText: "确定",
         width: "550px",
-        top: "8vh",
+        top: "16vh",
       }).catch((res) => {
         console.info("msg cancel", res);
       });
     },
     handleBeforeUpload(file) {
       (async () => {
+        this.isImporting = true;
         const { result, message, res } = await importExcel({ file });
+        this.isImporting = false;
 
         if (result) {
           const data = getObject(res.data);

@@ -1,13 +1,21 @@
 <template>
-  <hite-dialog title="背景" :visible.sync="dialogVisible" width="55%" @close="dialogVisible = false">
-
-    <el-tabs v-model="currentTab" class="background-set" tab-position="left" @tab-click="tabClick">
+  <hite-dialog title="背景" :visible="visible" width="55%" @close="close">
+    <el-tabs
+      v-model="currentTab"
+      class="background-set"
+      tab-position="left"
+      @tab-click="tabClick"
+    >
       <el-tab-pane label="背景" name="bg">
         <div class="tab-content">
           <div class="background-set-content">
             <hite-form :inline="true">
               <hite-form-item label="形式">
-                <hite-select class="select" v-model="bgType" @change="changeUploadCategory">
+                <hite-select
+                  class="select"
+                  v-model="bgType"
+                  @change="changeUploadCategory"
+                >
                   <el-option label="图片" value="0"></el-option>
                   <el-option label="纯色" value="1"></el-option>
                 </hite-select>
@@ -22,17 +30,40 @@
                 </hite-select>
               </hite-form-item>
               <hite-form-item label="上传背景" v-if="bgType === '0'">
-                <el-link style="position: relative; top: 1px" type="primary" @click="openUpload">点击上传</el-link>
-                <input type="file" ref="fileInput" style="display: none" @change="uploaded" accept=".png,.jpg,.svg" />
-                <span class="uploadBg-text-info">(支持png、jpg、svg格式，建议分辨率：1920*1080)</span>
+                <el-link
+                  style="position: relative; top: 1px"
+                  type="primary"
+                  @click="openUpload"
+                  >点击上传</el-link
+                >
+                <input
+                  type="file"
+                  ref="fileInput"
+                  style="display: none"
+                  @change="uploaded"
+                  accept=".png,.jpg,.svg"
+                />
+                <span class="uploadBg-text-info"
+                  >(支持png、jpg、svg格式，建议分辨率：1920*1080)</span
+                >
               </hite-form-item>
               <hite-form-item label="颜色" v-if="bgType === '1'">
-                <hite-color-picker v-model="backgroundSet.color" show-alpha popper-class="bg-set-popper"
-                  class="bg-set-picker" @change="renderBackgroundImg"></hite-color-picker>
+                <hite-color-picker
+                  v-model="backgroundSet.color"
+                  show-alpha
+                  popper-class="bg-set-popper"
+                  class="bg-set-picker"
+                  @change="renderBackgroundImg"
+                ></hite-color-picker>
               </hite-form-item>
             </hite-form>
-            <BgImgListVue v-if="bgType === '0'" v-model="backgroundSet.bgImg" :imgList="bgImgList" @change="changeImg"
-              @refresh="getTopologyBg" />
+            <BgImgListVue
+              v-if="bgType === '0'"
+              v-model="backgroundSet.bgImg"
+              :imgList="bgImgList"
+              @change="changeImg"
+              @refresh="getTopologyBg"
+            />
           </div>
         </div>
       </el-tab-pane>
@@ -40,24 +71,50 @@
         <div class="tab-content">
           <hite-form :inline="true">
             <hite-form-item label="上传背景">
-              <el-link style="position: relative; top: 1px" type="primary" @click="openUpload">点击上传</el-link>
-              <input type="file" ref="fileInput" style="display: none" @change="uploaded" accept=".png,.jpg,.svg" />
-              <span class="uploadBg-text-info">(支持png、jpg、svg格式，建议分辨率：1920*1080)</span>
+              <el-link
+                style="position: relative; top: 1px"
+                type="primary"
+                @click="openUpload"
+                >点击上传</el-link
+              >
+              <input
+                type="file"
+                ref="fileInput"
+                style="display: none"
+                @change="uploaded"
+                accept=".png,.jpg,.svg"
+              />
+              <span class="uploadBg-text-info"
+                >(支持png、jpg、svg格式，建议分辨率：1920*1080)</span
+              >
             </hite-form-item>
           </hite-form>
-          <BgImgListVue :category="uploadCategory" v-model="backgroundSet.floatImg.img" :imgList="floatImgList"
-            @change="changeImg" @refresh="getTopologyBg('topology.floatBg')" :addMode="true"/>
-          <div class="selected-list" v-if="bgType === '2' && selectedFloatImgList.length > 0">
+          <BgImgListVue
+            :category="uploadCategory"
+            v-model="backgroundSet.floatImg.img"
+            :imgList="floatImgList"
+            @change="changeImg"
+            @refresh="getTopologyBg('topology.floatBg')"
+            :addMode="true"
+          />
+          <div
+            class="selected-list"
+            v-if="bgType === '2' && selectedFloatImgList.length > 0"
+          >
             <p>已选背景</p>
-            <el-upload class="background-set-upload-list" action="https://jsonplaceholder.typicode.com/posts/"
-              :on-remove="handleRemove" :file-list="selectedFloatImgList">
+            <el-upload
+              class="background-set-upload-list"
+              action="https://jsonplaceholder.typicode.com/posts/"
+              :on-remove="handleRemove"
+              :file-list="selectedFloatImgList"
+            >
             </el-upload>
           </div>
         </div>
       </el-tab-pane>
     </el-tabs>
     <span slot="footer" class="dialog-footer">
-      <hite-button @click="dialogVisible = false" type="plain">取消</hite-button>
+      <hite-button @click="close" type="plain">取消</hite-button>
       <hite-button @click="confirm">确认</hite-button>
     </span>
   </hite-dialog>
@@ -76,13 +133,12 @@ const imgCategory = {
 
 export default {
   name: "BackgroundSet",
-  props: ["value", "renderBackgroundImg", "renderFloatImg"],
+  props: ["visible", "value", "renderBackgroundImg", "renderFloatImg"],
   components: {
     BgImgListVue,
   },
   data() {
     return {
-      dialogVisible: false,
       uploadCategory: imgCategory.bg,
       bgImgList: [],
       floatImgList: [],
@@ -100,21 +156,11 @@ export default {
     };
   },
   watch: {
-    value(newValue, oldValue) {
-      this.backgroundSet = JSON.parse(JSON.stringify(newValue));
-    },
-    dialogVisible(newValue) {
-      if (newValue) {
-        this.getTopologyBg();
-      } else {
-        this.selectedFloatImgList = [];
-      }
-    },
-    backgroundSet: {
+    value: {
       handler(newVal) {
-        // this.$emit("renderBackgroundImg", newVal);
+        this.backgroundSet = JSON.parse(JSON.stringify(newVal));
       },
-      deep: true,
+      immediate: true,
     },
     bgType(newVal) {
       this.backgroundSet.usePureColor = newVal === "1";
@@ -152,7 +198,9 @@ export default {
     },
   },
 
-  mounted() { },
+  created() {
+    this.getTopologyBg();
+  },
 
   methods: {
     getTopologyBg(type) {
@@ -223,22 +271,24 @@ export default {
           this.backgroundSet.bgImg = code;
           break;
         case this.imgCategory.float:
-          const isExist = this.selectedFloatImgList.some(item => item.name.includes(fileName));
+          const isExist = this.selectedFloatImgList.some((item) =>
+            item.name.includes(fileName)
+          );
           if (!isExist) {
             this.selectedFloatImgList.push({
-              id: code.substr(0, 4) + `_${uniqueId('whatever')}_${floatBg}`,
+              id: code.substr(0, 4) + `_${uniqueId("whatever")}_${floatBg}`,
               img: code,
               label: fileName,
               name: fileName,
               x: 0,
               y: 0,
-            })
+            });
           }
           break;
       }
     },
     tabClick(val) {
-      if (this.currentTab === 'bg') {
+      if (this.currentTab === "bg") {
         this.getTopologyBg("topology.floatBg");
         this.uploadCategory = this.imgCategory.bg;
       } else if (this.currentTab === "float") {
@@ -256,11 +306,16 @@ export default {
       this.selectedFloatImgList = [];
       this.$emit("renderBackgroundImg", this.backgroundSet);
       this.$emit("renderFloatImg", this.backgroundSet.floatImg);
+      this.$emit("confirm");
+    },
+
+    close() {
+      this.$emit("close");
     },
 
     handleRemove(file, fileList) {
       this.selectedFloatImgList = fileList;
-    }
+    },
   },
 };
 </script>
@@ -280,7 +335,6 @@ export default {
 }
 
 .background-set-content {
-
   .select {
     width: 100px;
   }

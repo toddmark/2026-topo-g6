@@ -146,7 +146,11 @@ const TopoNode = (options, unregister) => {
             // ? todo alhpa function
             let fill = style.text?.color || labelColor || '#263238';
             if (ref.mode === 'widget') {
-              fill = ref.$$theme === 'dark' ? "#ffffff" : "#000000";
+
+              // 是否匹配主题色，默认true
+              if (ref.matchingThemeColor) {
+                fill = ref.$$theme === 'dark' ? "#ffffff" : "#000000";
+              }
             }
             if (ref.config?.backgroundSet.bgImg === '') {
               const themeColor = ref.$$theme === 'dark' ? "#000000" : "#ffffff";
@@ -219,7 +223,10 @@ const TopoNode = (options, unregister) => {
               // ? todo alhpa function
               let fill = style.text?.color || labelColor || '#263238';
               if (ref.mode === 'widget') {
-                fill = ref.$$theme === 'dark' ? "#ffffff" : "#000000";
+                // 是否匹配主题色，默认true
+                if (ref.matchingThemeColor) {
+                  fill = ref.$$theme === 'dark' ? "#ffffff" : "#000000";
+                }
               }
 
               if (ref.config?.backgroundSet.bgImg === '') {

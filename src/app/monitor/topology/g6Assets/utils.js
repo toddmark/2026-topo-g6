@@ -1,4 +1,9 @@
-import { linkLabelOptions, topoNodeData, floatBg } from "../constant";
+import {
+  linkLabelOptions,
+  topoNodeData,
+  floatBg,
+  arrowOptions,
+} from "../constant";
 import G6 from "@antv/g6";
 
 // 节点对象到表结构
@@ -440,7 +445,8 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
       if (edge.config?.arrow) {
         // console.log("🚀 ~ edgesToG6 ~ edge.config?.arrow:", edge.config?.arrow)
         // 箭头类型
-        const arrowType = ["topo-line", "left-right", "left", "right"];
+
+        const arrowType = arrowOptions.map((item) => item.img);
         const isAll = edge.config.arrow === "left-right";
         const start = edge.config.arrow === "left";
         const end = edge.config.arrow === "right";
@@ -552,6 +558,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
 
     result.push(edge);
   });
+
   return result;
 };
 
@@ -998,6 +1005,9 @@ const executeAnimation = (node, graph, focus = true) => {
 };
 
 const isFloatImgById = (id) => {
+  if(!id) {
+    return false;
+  }
   return id.includes(floatBg);
 };
 
@@ -1143,6 +1153,11 @@ const formatComboCollapsedEdgeColor = (cfg, options) => {
 
   if (!alarmFilter) {
     alarmFilter = 1;
+  }
+
+  // 一端离线
+  if (attrs.deviceOff) {
+    result.stroke = "#ec3f3f";
   }
 
   if (AlarmLevel[maxLevel]?.color && maxLevel >= alarmFilter) {
@@ -1293,6 +1308,7 @@ const getDefaultColor = () => {
 };
 
 /**
+ * 该方法仅用来更新已存在的箭头颜色，并不用于新增箭头
  * 由于链路的颜色箭头不能同步在 topoEdge.js 里处理，所以用该方法补足同步处理过程
  * @param {*} edgeModel 链路对象 getModle() 的返回值
  * @param {*} options 按需定义字段
@@ -1317,7 +1333,7 @@ const updateArrowColor = (edgeModel, options) => {
   return edgeModel;
 };
 
-const globalConfigApplyElement = (model, config) => {
+const globalConfigApplyElement = (model, config, options = {}) => {
   /**
    * config: 全局设置 {
    *    nodeSize: 图元尺寸,
@@ -1328,16 +1344,16 @@ const globalConfigApplyElement = (model, config) => {
    *    lineShape: 线条形状
    *    lineDash: 实虚线
    *    lineArrow: 箭头
-   *    粗细
-   *    文本大小
-   *    文本颜色
-   *    链路下标
+   *    lineWidth: 粗细
+   *    lineFontSize: 文本大小
+   *    lineTextColor: 文本颜色
+   *    linkLabelType: 链路下标
    * }
    */
   if (!config) {
     return model;
   }
-  let newModel = { ...model };
+  let newModel = structuredClone(model);
   const {
     nodeSize,
     nodeStyle,
@@ -1347,7 +1363,12 @@ const globalConfigApplyElement = (model, config) => {
     lineShape,
     lineDash,
     lineArrow,
+    lineWidth,
+    lineFontSize,
+    lineTextColor,
+    linkLabelType,
   } = config;
+
   if (model.type.includes("node")) {
     newModel.width = nodeSize;
     newModel.height = nodeSize;
@@ -1356,9 +1377,76 @@ const globalConfigApplyElement = (model, config) => {
     } else if (nodeStyle === "card") {
       newModel.type = "topo-node-card";
     }
+    if (newModel.config) {
+      // nodeFontSize
+      newModel.config.fontSize = nodeFontSize;
+      // nodeLabelType
+      newModel.config.nodeLabelType = nodeLabelType;
+    }
+    // labelColor
+    if (newModel.style?.text) {
+      newModel.style.text.color = labelColor;
+    }
+  }
+  if (
+    ["topo-line", "topo-quadratic", "topo-polyline", "topo-cubic"].includes(
+      model.type
+    )
+  ) {
+    // lineShape
+    if (model.type !== "topo-quadratic") {
+      newModel.type = lineShape;
+      newModel.shape = lineShape;
+    }
+    // lineDash
+    if (lineDash === 1) {
+      newModel.style.lineDash = 1;
+    } else if (lineDash === 4) {
+      newModel.style.lineDash = [4];
+    }
+    // lineArrow
+    if (lineArrow !== "topo-line") {
+      // 有箭头
+      const result = formatEdgeColor(newModel, {
+        AlarmLevel: options.AlarmLevel,
+      });
+      const arrowType = arrowOptions.map((item) => item.img);
+      const isAll = lineArrow === "left-right";
+      const start = lineArrow === "left";
+      const end = lineArrow === "right";
+      if (isAll || start) {
+        newModel.style.startArrow = {
+          path: G6.Arrow.vee(10, 10, nodeSize / 2),
+          fill: result.stroke,
+          stroke: result.stroke,
+          lineDash: [0],
+          d: nodeSize / 2,
+        };
+      }
+      if (isAll || end) {
+        newModel.style.endArrow = {
+          path: G6.Arrow.vee(10, 10, nodeSize / 2),
+          fill: result.stroke,
+          stroke: result.stroke,
+          lineDash: [0],
+          d: nodeSize / 2,
+        };
+      }
+    }
+    if (newModel.style) {
+      // lineWidth
+      newModel.style.lineWidth = lineWidth;
+      // lineTextColor
+      newModel.style.text = lineTextColor;
+    }
+    if (newModel.config) {
+      // lineLabelType
+      newModel.config.linkLabelType = linkLabelType;
+      // lineFontSize
+      newModel.config.fontSize = lineFontSize;
+    }
   }
 
-  console.log("conf", newModel, config);
   return newModel;
 };
 

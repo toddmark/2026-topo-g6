@@ -1,14 +1,19 @@
 <template>
   <div class="description-container">
-    <div
-      v-for="item in list"
-      :key="item.title"
-      class="description-item"
-      :class="item.className"
-    >
-      <div class="icon"></div>
-      <div class="title">{{ item.title }}</div>
-      <div class="description">{{ item.description }}</div>
+    <div class="tips-container">
+      <scan-tip :node="node" />
+    </div>
+    <div>
+      <div
+        v-for="item in list"
+        :key="item.title"
+        class="description-item"
+        :class="item.className"
+      >
+        <div class="icon"></div>
+        <div class="title">{{ item.title }}</div>
+        <div class="description">{{ item.description }}</div>
+      </div>
     </div>
   </div>
 </template>
@@ -20,6 +25,9 @@
   padding: 8px;
   background: var(--ip-address-status-bg-color);
   width: 1250px;
+}
+.tips-container {
+  overflow: hidden;
 }
 .description-item {
   display: flex;

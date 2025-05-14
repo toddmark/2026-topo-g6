@@ -17,7 +17,16 @@
                 </hite-form-item>
 
                 <hite-form-item label="SNMP读共同体名" prop="snmpValue" key="snmpValue">
-                  <hite-input v-model="snmpRead" maxlength="50" placeholder="请输入" @change="snmpReadChange" />
+                  <div style="display: flex; gap: 16px; align-items: center">
+                    <!-- SNMP输入框 -->
+                    <div style="flex: 1">
+                      <hite-input v-model="snmpRead" maxlength="50" :disabled="allCredentials" placeholder="请输入" @change="snmpReadChange" />
+                    </div>
+                    <!-- 协议复选框 -->
+                    <div style="flex: none; white-space: nowrap">
+                      <hite-checkbox v-model="allCredentials" @change="allCredentialsChange">所有凭据</hite-checkbox>
+                    </div>
+                  </div>
                 </hite-form-item>
 
                 <hite-form-item label="拓扑图" prop="topologyList" key="topologyList">
@@ -57,6 +66,7 @@ export default {
   data() {
     return {
       snmpRead: "",
+      allCredentials: false,
       rules: {
         ipRanges: [
           {
@@ -86,6 +96,9 @@ export default {
     snmpReadChange(e) {
       this.$emit('updateForm', 'credential', e)
     },
+    allCredentialsChange(e) {
+      this.$emit('updateForm', 'allCredentials', e)
+    },
 
     changeTopoList(e) {
       this.$emit('updateForm', 'topologyList', e)
@@ -102,5 +115,10 @@ export default {
     padding-top: 15px;
     overflow: hidden;
   }
+}
+/* 确保表单项标签对齐 */
+.hite-form-item__label {
+  width: auto !important;
+  min-width: 120px; /* 根据实际标签宽度调整 */
 }
 </style>

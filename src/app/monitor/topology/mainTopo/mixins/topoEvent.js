@@ -35,11 +35,20 @@ export default {
     },
 
     amendTooltipPos(model) {
+      const canvasDom = document.getElementsByClassName(
+        "main-topo-container"
+      )[0];
       const tooltipDom = document.getElementsByClassName(
         "g6-component-tooltip"
       )[0];
+      const width = parseInt(tooltipDom.getBoundingClientRect().width);
       const height = parseInt(tooltipDom.getBoundingClientRect().height);
       const top = parseInt(tooltipDom.style.top);
+      const left = parseInt(tooltipDom.style.left);
+
+      if (left + width > canvasDom.clientWidth) {
+        tooltipDom.style.left = canvasDom.clientWidth - width + "px";
+      }
 
       if (height + top > 770) {
         tooltipDom.style.top = 770 - height + "px";
@@ -551,9 +560,8 @@ export default {
 
           setTimeout(() => {
             //NMS2-1885 组收缩后鹰眼效果不同步
-            const saveData = this.graph.save();
-            this.graph.changeData(saveData);
-          }, 0);
+            this.graph.emit("canvas:click", evt);
+          }, 100);
 
           item.update({
             config: {
@@ -623,7 +631,22 @@ export default {
                 }
                 alarmCount += eModel.alarmCount;
               });
+              const sourceNodeModel = this.graph
+                .findById(model.source)
+                .getModel();
+              const targetNodeModel = this.graph
+                .findById(model.target)
+                .getModel();
+              let deviceOff = false;
+              if (
+                (sourceNodeModel.workingState?.toUpperCase() === "OFFLINE" ||
+                  targetNodeModel.workingState?.toUpperCase() === "OFFLINE") &&
+                alarmCount === 0
+              ) {
+                deviceOff = true;
+              }
               model.attrs = {
+                deviceOff,
                 maxLevel,
                 alarmCount,
                 collapsedEdges: true,

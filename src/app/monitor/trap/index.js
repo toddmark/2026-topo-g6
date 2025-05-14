@@ -1,6 +1,7 @@
 import trapSettingService from '@/api/monitor/trapSettingService.js';
 import filterUtils from "@/utils/filterUtils";
 import {getArray} from "@/utils/index";
+import { getAllLeafNodes } from "@/utils/tree";
 
 export default {
   name: 'trap',
@@ -95,7 +96,7 @@ export default {
         if (firstName != null && firstName != '' && firstName != "-1") {
           this.config.resourceClass = []
           this.config.filters = []
-          this.addMetaClass(firstName, this.config.resourceClass)
+          this.addMetaClass({ node: this.treeData[0] });
         } else if (firstName == "-1") {
           this.config.resourceClass = null
           this.config.filters = [filterUtils.newFilter({column: "resourceClass", comparison: "IS_N"})]
@@ -225,7 +226,7 @@ export default {
               const ifNotFirstPage = this.otherTableConfig.pageNum > 1;
               const totalPage = Math.ceil(this.otherTableConfig.total / this.otherTableConfig.pageSize);
               const ifLastPage = this.otherTableConfig.pageNum === totalPage;
-  
+
               if (ifDeleteAllInCurrentPage && ifLastPage && ifNotFirstPage) {
                 this.otherTableConfig.pageNum--;
               }
@@ -233,7 +234,7 @@ export default {
               const ifNotFirstPage = this.tableConfig.pageNum > 1;
               const totalPage = Math.ceil(this.tableConfig.total / this.tableConfig.pageSize);
               const ifLastPage = this.tableConfig.pageNum === totalPage;
-  
+
               if (ifDeleteAllInCurrentPage && ifLastPage && ifNotFirstPage) {
                 this.tableConfig.pageNum--;
               }
@@ -259,7 +260,7 @@ export default {
       if (data.name != null && data.name != '' && data.name != "-1") {
         this.config.resourceClass = []
         this.config.filters = []
-        this.addMetaClass(data.name, this.config.resourceClass)
+        this.addMetaClass({ node: data });
         this.$refs.table.reloadData();
       } else if (data.name == "-1") {
         this.config.resourceClass = null
@@ -267,14 +268,12 @@ export default {
         this.$refs.table.reloadData();
       }
     },
-    addMetaClass(name, arr) {
-      arr.push(name)
-      let meta = this.__getMetaClass(name)
-      if (meta && meta.children && meta.children.length > 0) {
-        for (let item of meta.children) {
-          this.addMetaClass(item.name, arr)
-        }
-      }
+    addMetaClass({ node }) {
+      this.config.resourceClass = getAllLeafNodes({
+        root: node,
+        children: "child",
+        format: (node) => node.name,
+      });
     },
     refreshData() {
       this.refreshTree()

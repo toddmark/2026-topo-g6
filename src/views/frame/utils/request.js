@@ -10,8 +10,8 @@ export const queryDeskChannel = async () => {
 
     if (res.status === 200) {
       const resData = getObject(res.data);
-      resData.property = tryParse(resData.property, []);
-      
+      resData.property = tryParse(resData.property, [], false);
+
       result.success = true;
       result.data = resData;
     }

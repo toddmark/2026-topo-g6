@@ -4,7 +4,7 @@
       <div class="play-control-header">
         <div class="play-control-item">
           <label>播放控制</label>
-          <div class="item-content">
+          <div class="item-content item-content-btns">
             <el-tooltip
               class="item"
               effect="dark"
@@ -318,7 +318,9 @@ export default {
 
       pickerOptions: {
         disabledDate(time) {
-          return time.getTime() > Date.now();
+          const todayEnd = new Date();
+          todayEnd.setHours(23, 59, 59, 999); // 设置为当天最后一刻
+          return time.getTime() > todayEnd.getTime();
         },
       },
     };
@@ -884,11 +886,14 @@ export default {
           font-weight: 400;
           color: var(--basic-font-color);
           margin-right: 8px;
-          width: 80px;
+          width: 56px;
         }
         .item-content {
           flex: 1;
           min-width: 100px;
+          &.item-content-btns {
+            width: 102px;
+          }
         }
         &:nth-child(n + 2) {
           margin-left: 30px;

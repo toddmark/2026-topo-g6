@@ -161,6 +161,7 @@ export default {
           if (updateTree) {
             // 更新子图告警数量
             this.$nextTick(() => {
+              console.log('!!',this.getLeftTree);
               this.getLeftTree().getCategoryTree();
             });
           }
@@ -341,7 +342,7 @@ export default {
               workingState: linesChange[model.resourceId].workingState,
               deviceOff,
               monitorState: currentLine?.monitorState,
-              model: model.style,
+              style: model.style,
             });
           }
         });
@@ -535,10 +536,10 @@ export default {
                   let setToFalse = false;
                   // 正常有状态的设备
                   if (
-                    source.config?.resourceInfo?.workingState?.toUpperCase() ===
-                      "ONLINE" &&
-                    target.config?.resourceInfo?.workingState?.toUpperCase() ===
-                      "ONLINE"
+                    source.config?.resourceInfo?.workingState?.toUpperCase() !==
+                    "OFFLINE" &&
+                    target.config?.resourceInfo?.workingState?.toUpperCase() !==
+                    "OFFLINE"
                   ) {
                     setToFalse = true;
                   }

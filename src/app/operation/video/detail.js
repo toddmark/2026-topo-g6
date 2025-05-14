@@ -121,7 +121,7 @@ export default {
       let result = null;
 
       if (this.ifEditMode) {
-        result = await getRule(id);
+        result = await getRule({ id });
       } else if (this.ifDetailMode) {
         result = await queryRuleData({ id, reportId: this.reportId, vm: this });
       }

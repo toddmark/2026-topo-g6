@@ -25,7 +25,7 @@
               :show-file-list="false"
               :before-upload="handleBeforeUpload"
             >
-              <hite-button>导入</hite-button>
+              <hite-button :loading="isImporting">导入</hite-button>
             </el-upload>
             <hite-button
               class="export-btn"
@@ -114,7 +114,7 @@
 .import-result-dialog_visitKey {
   display: block;
   .dialog-wrapper {
-    padding: 20px 60px !important;
+    padding: 0 0 0 60px !important;
     .message-section {
       align-items: flex-start;
     }

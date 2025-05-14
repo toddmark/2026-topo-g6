@@ -37,7 +37,7 @@ export default {
           { name: "sources", label: "来源", width: 200},
           { name: "lastState", label: "状态", type: "enum", options:[{value:"ON", label: "连接"},{value:"OFF", label: "断开"},{value:"UK", label: "未知"}], width: 100 },
           { name: "enabled", label: "启用", type: "enum", options:[{value:true, label: "是"},{value:false, label: "否"}], width: 100, },
-          { name: "lastType", label: "检测方法", type: "enum", options:[{value:"PING", label: "Ping"},{value:"SCAN_PORT", label: "端口扫描"},{value:"FROM", label: "多IP设备"}], width: 100, },
+          { name: "lastType", label: "检测方法", type: "enum", enum: "ip_check_type", width: 100, },
           { name: "lastParam", label: "检测参数", width: 200 },
           { "name": "updatedTime", "label": "更新时间", "type": "Date", width: 200, widthFixed: true  }
         ],

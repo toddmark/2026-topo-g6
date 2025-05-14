@@ -1,5 +1,6 @@
 import ipDetectService from '@/api/monitor/ipDetectService.js';
 import { getArray } from "@/utils/index";
+import { getPortOptions } from '../subnetManagement/components/scanPortDialog/utils/config';
 
 const getInitAddScanData = () => {
   return {
@@ -7,7 +8,7 @@ const getInitAddScanData = () => {
     label: '',
     ipRanges: [],
     skipOnPingFail: true,
-    tcpPorts: [80, 8080, 443, 21, 22, 23, 161, 162, 69],
+    tcpPorts: getPortOptions().map((item) => item.value),
     usePing: true,
     useTcpPort: true,
     useUdpPort: false,
@@ -23,6 +24,11 @@ export default {
   created() {
   },
   data() {
+    const portOptions = getPortOptions().map((item) => ({
+      key: Number(item.value),
+      value: Number(item.value),
+      label: Number(item.label),
+    }));
     return {
       tableConfig: {
         selectMode: "multi",
@@ -83,34 +89,7 @@ export default {
           {required: true, message: '不能为空', trigger: 'change'}
         ],
       },
-      portOptions: [{
-        label: 80,
-        value: 80
-      }, {
-        label: 8080,
-        value: 8080
-      }, {
-        label: 443,
-        value: 443
-      }, {
-        label: 21,
-        value: 21
-      }, {
-        label: 22,
-        value: 22
-      }, {
-        label: 23,
-        value: 23
-      }, {
-        label: 161,
-        value: 161
-      }, {
-        label: 162,
-        value: 162
-      }, {
-        label: 69,
-        value: 69
-      }],
+      portOptions,
       dialogScanTableVisible: false,
       cost: "",
       progressTopic: "",
@@ -122,8 +101,8 @@ export default {
           { name: "ip", label: "IP", type: 'ip', width: 160, widthFixed: true,},
           { name: "state", label: "状态", type: "template", enum: 'ip_detect_state', width: 100, widthFixed: true },
           { name: "pingState", label: "PING通断", width: 90, widthFixed: true, type: 'template', sortable: false},
-          { name: "openTcpPorts", label: "开启的TCP端口", type:"template", width:80, sortable: false },
-          { name: "openUdpPorts", label: "开启的UDP端口", type:"template", width:80, sortable: false },
+          { name: "openTcpPorts", label: "端口", type:"template", width:80, sortable: false },
+          // { name: "openUdpPorts", label: "开启的UDP端口", type:"template", width:80, sortable: false },
         ],
         sort: { column: 'updatedTime',order: 'desc'}
       },
@@ -281,6 +260,11 @@ export default {
     },
     openAddDialog() {
       this.addScanForm = getInitAddScanData()
+      this.portOptions = getPortOptions().map((item) => ({
+        key: Number(item.value),
+        value: Number(item.value),
+        label: Number(item.label),
+      }));
       this.dialogAddScanVisible = true
       this.mode = 'add'
     },

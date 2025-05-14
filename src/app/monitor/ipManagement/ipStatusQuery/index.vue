@@ -74,6 +74,7 @@
       </div>
       <div class="result-container">
         <monitor-status-table
+          v-if="isShowStatusTable"
           ref="statusTable"
           :ip="form.ip"
           :mac="form.mac"

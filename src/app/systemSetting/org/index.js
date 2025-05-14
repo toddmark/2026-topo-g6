@@ -10,6 +10,7 @@ import {getImportDialogConfig,filterColumns, filterLabel2Key, label2KeyForImport
 import {getArray} from "@/utils";
 import {formatImportList} from "./utils/format";
 import {exportDepartments} from "./utils/request";
+import MessageBox from "@/components/packages/message-box";
 
 
 export default {
@@ -150,16 +151,46 @@ export default {
         this.copyTreeData = cloneDeep(this.treeData);
       },
       exitEditing() {
-        this.edite = false;
-        this.hasNewOrg = false;
-        this.hasDelOrg = false;
-        this.form = this.copyForm;
-        this.$nextTick(() => {
-          this.unsave = false;
-        });
-        this.copyForm = null;
-        this.treeData = this.copyTreeData;
-        this.copyTreeData = null;
+        if(this.unsave) {
+          this.$hiteConfirm('有数据未保存，要返回吗?', '提示', {
+            confirmButtonText: '继续',
+            cancelButtonText: '取消',
+            type: 'warning'
+          }).then(() => {
+            this.edite = false;
+            this.hasNewOrg = false;
+            this.hasDelOrg = false;
+            this.form = this.copyForm;
+            this.$nextTick(() => {
+              this.unsave = false;
+            });
+            this.copyForm = null;
+            this.treeData = this.copyTreeData;
+            this.copyTreeData = null;
+            this.$nextTick(() => {
+              this.$refs.tree.setCurrentKey(this.currId);
+            })
+          }).catch(() => {
+            this.$message({
+              type: 'info',
+              message: '已取消操作'
+            })
+          })
+        } else {
+          this.edite = false;
+          this.hasNewOrg = false;
+          this.hasDelOrg = false;
+          this.form = this.copyForm;
+          this.$nextTick(() => {
+            this.unsave = false;
+          });
+          this.copyForm = null;
+          this.treeData = this.copyTreeData;
+          this.copyTreeData = null;
+          this.$nextTick(() => {
+            this.$refs.tree.setCurrentKey(this.currId);
+          })
+        }
       },
       refreshOrgTree() {
         this.getData().then(() => {
@@ -540,6 +571,38 @@ export default {
         }
 
         this.exportResourceLoading = false;
+      },
+      $importResult(msgs) {
+        const h = this.$createElement;
+        MessageBox({
+          title: "导入结果",
+          message: h("p", { class: "message-section" }, [
+            h("i", {
+              class: "iconfont",
+              style: "color: #147BF4; font-size: 24px;",
+              domProps: { innerHTML: "&#xe696;" },
+            }),
+            h(
+              "div",
+              {
+                style:
+                  "color: var(--basic-font-color); font-size: 14px; font-weight: 400; margin-left: 10px;",
+              },
+              msgs.map((msg) => {
+                return h("div", {}, msg);
+              })
+            ),
+          ]),
+          dangerouslyUseHTMLString: true,
+          customClass: "hite-error-box",
+          dialogClass: "import-result-dialog_visitKey",
+          showCancelButton: false,
+          confirmButtonText: "确定",
+          width: "550px",
+          top: "8vh",
+        }).catch((res) => {
+          console.info("msg cancel", res);
+        });
       },
     },
   };
