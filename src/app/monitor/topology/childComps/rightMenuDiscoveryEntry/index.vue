@@ -189,8 +189,14 @@ export default {
     },
 
     start() {
+      let data = this.discovery.plan;
+
+      if (this.mode === 'advance') {
+        data = this.advanceModePlan;
+      }
+
       discoveryService
-        .start(this.discovery.plan)
+        .start(data)
         .then((res) => {
           if (res.status == 200) {
             this.openResultDialog({ id: res.data });

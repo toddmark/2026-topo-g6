@@ -99,7 +99,7 @@
               label="生效IP网段"
               prop="ipRanges"
               key="ipRanges"
-              :required="ifMethodDirect && !disabled"
+              :class="{ 'form-item-required': ifMethodDirect && !disabled }"
             >
               <hite-ip-range
                 v-model="plan.ipRanges"
@@ -235,6 +235,12 @@
   .hite-collapse .el-collapse-item__content .content {
     padding-top: 15px;
     overflow: hidden;
+  }
+
+  .el-form-item.form-item-required > .el-form-item__label:before {
+    content: "*";
+    color: #F56C6C;
+    margin-right: 4px;
   }
 }
 
