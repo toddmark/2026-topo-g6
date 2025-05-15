@@ -677,13 +677,14 @@ export default {
       });
 
       //! this is a stupid code, but can't find a better solution.
+      // *todo 这段逻辑等合入dev以后可以优化到 sortLayerOrder 函数中
       setTimeout(() => {
         this.$refs.addPhyNode?.createHostToSoftwareLink({ event: "initG6" });
         // 数值越大，越在顶上
         readyToSort.forEach((item) => {
           item.node.toFront();
         });
-      }, 700);
+      }, 1000);
     },
   },
 };
