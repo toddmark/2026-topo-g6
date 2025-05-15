@@ -224,6 +224,18 @@ import {
 export default {
   name: "TopoAlarm",
 
+  props: {
+    topologyId: {
+      type: Number,
+    },
+    alarmConf: {
+      type: Array,
+    },
+    topoAlarm: {
+      type: Boolean,
+    },
+  },
+
   components: {
     AlarmLabel,
   },
@@ -422,18 +434,6 @@ export default {
         },
       ],
     };
-  },
-
-  props: {
-    topologyId: {
-      type: Number,
-    },
-    alarmConf: {
-      type: Array,
-    },
-    topoAlarm: {
-      type: Boolean,
-    },
   },
 
   watch: {
