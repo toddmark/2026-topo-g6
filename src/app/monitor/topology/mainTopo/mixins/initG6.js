@@ -632,9 +632,9 @@ export default {
         this.$refs.addPhyNode.createHostToSoftwareLink({ event: "initG6" });
         // 数值越大，越在底下
         readyToSort.forEach((item) => {
-          console.log("🚀 ~ readyToSort.forEach ~ item:", item);
+          item.node.toBack();
         });
-      }, 500);
+      }, 1000);
     },
   },
 };
