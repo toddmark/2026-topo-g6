@@ -1,4 +1,5 @@
 import { getDefaultColor } from "./g6Assets/utils";
+import { getNodeLabelOptions, getDefaultTopoNodeData } from "./config.js";
 
 export const alignOptions = [
   {
@@ -100,24 +101,7 @@ export const layoutOptions = [
   // },
 ];
 
-export const nodeLabelOptions = [
-  {
-    value: "labelName",
-    label: "图元名称",
-  },
-  {
-    value: "resourceName",
-    label: "资源名称",
-  },
-  {
-    value: "manageIP",
-    label: "管理IP",
-  },
-  {
-    value: "MACaddress",
-    label: "MAC地址",
-  },
-];
+export const nodeLabelOptions = getNodeLabelOptions();
 
 export const linkLabelOptions = [
   // { value: "none", label: "不显示" },
@@ -126,36 +110,7 @@ export const linkLabelOptions = [
   { value: "port", label: "端口" },
 ];
 
-export const topoNodeData = {
-  type: "topo-node",
-  width: 50,
-  height: 50,
-  style: {
-    text: {
-      color: "#eee",
-    },
-  },
-  labelCfg: {},
-  img: "topology_node_default",
-  config: {
-    nodeType: "topo-node",
-    tipInfo: [],
-    contextMenuInfo: [],
-    performance: {},
-    isVirtualNode: false,
-    virtualNode: {},
-    nodeLabelType: [nodeLabelOptions[1].value],
-    isLock: false,
-  },
-  // "name": "string",
-  // "parentId": 0,
-  // "resourceClass": "string",
-  // "resourceId": 0,
-  // "resourceType": "string",
-  showHalo: false,
-  showLabel: true,
-  // "topologyId": 0,
-};
+export const topoNodeData = getDefaultTopoNodeData();
 
 export const lightCable = [
   "link_sfp.fromTxPowerBm",
