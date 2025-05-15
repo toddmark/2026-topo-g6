@@ -206,7 +206,8 @@ export default {
       this.usedConfig.total = total;
     },
     setCredential(resourceId) {
-      return credentialService.setCredential(this.credential.id, this.credential.protocol, resourceId).then(res => {
+      const status = 0;
+      return credentialService.setCredential(this.credential.id, this.credential.protocol, resourceId, status).then(res => {
         if (res.status === 200) {
           return res;
         } else {
@@ -254,7 +255,8 @@ export default {
 
     confirmReconnect(row, resolve, reject) {
       this.test.resourceId = row.id;
-      credentialService.setCredential(this.credential.id, this.credential.protocol, this.test.resourceId).then(res => {
+      const status = 0;
+      credentialService.setCredential(this.credential.id, this.credential.protocol, this.test.resourceId, status).then(res => {
         if (res.status == 200) {
           this.closeReconnect();
           this.refresh();

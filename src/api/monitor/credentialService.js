@@ -79,16 +79,18 @@ const getResourceCredential = (resourceId) => {
   })
 }
 
-const setCredential = (id, protocol, resourceIds) => {
+const setCredential = (id, protocol, resourceIds, status = 1) => {
   let data = [];
   if (Array.isArray(resourceIds)) {
     data = resourceIds;
   } else {
     data = [resourceIds];
   }
+
   return monitorRequest({
-    url: 'api/v1/monitor/credential/resource/' + protocol + "/" + id + "?status=1",
+    url: `api/v1/monitor/credential/resource/${protocol}/${id}`,
     method: 'post',
+    params: { status },
     data: data
   })
 }
