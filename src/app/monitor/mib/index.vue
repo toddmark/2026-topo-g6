@@ -220,6 +220,7 @@
                   v-model="testForm.ipAddress"
                   need-fetch-credential
                   auto-fetch-credential
+                  need-fetch-sampling
                   :protocols="['snmp']"
                   @resource-change="ipPickerResourceChange"
                 />

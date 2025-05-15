@@ -18,7 +18,10 @@
             </hite-col>
             <hite-col :span="12">
               <hite-form-item label="IP地址" prop="ipAddress" key="ipAddress">
-                <ip-picker v-model="config.params.ipAddress" need-fetch-credential
+                <ip-picker
+                  v-model="config.params.ipAddress"
+                  need-fetch-credential
+                  need-fetch-sampling
                   :autoFetchCredential="config.props.autoFetchCredential"
                   :defaultResourceId="config.props.defaultResourceId" :readonlys="ipPickerDisabled"
                   :meta="config.props.metaClass" :protocols="['snmp']" @resource-change="ipPickerResourceChange" />
@@ -394,9 +397,13 @@ export default {
         });
       }
     },
-    ipPickerResourceChange({ credentials }) {
+    ipPickerResourceChange({ credentials, sampling }) {
       const { snmp: credential } = credentials;
       this.handleCredentialSelect(credential);
+
+      if (sampling) {
+        this.config.params.samplingId = sampling.appId;
+      }
     },
     visitKeyLoadPage(config) {
       if (!config) {

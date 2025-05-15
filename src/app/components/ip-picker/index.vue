@@ -3,8 +3,8 @@
     <div class="ip-picker">
       <hite-ip-address v-model="currentValue" :readonlys="readonlys" style="flex: 1; overflow: hidden;"></hite-ip-address>
       <div v-if="showOperation" class="append" title="选择资源">
-        <div class="append-icon">
-          <i class="iconfont" @click="openResourceDialog">&#xe693;</i>
+        <div class="append-icon" @click="openResourceDialog">
+          <i class="iconfont">&#xe693;</i>
         </div>
       </div>
     </div>
@@ -17,7 +17,7 @@
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button  type="default" @click="closeResourceDialog">取消</hite-button>
-        <hite-button @click="confirmResource">确定</hite-button>
+        <hite-button :loading="cfmBtnLoading" @click="confirmResource">确定</hite-button>
       </div>
     </hite-dialog>
   </div>
@@ -27,6 +27,7 @@
 import formDataService from "@/api/form/formDataService.js";
 import formService from "@/api/form/formService";
 import { fetchCredential } from "@/api/requestWrapper/monitor/credentialWrapper";
+import { getBindingSampling } from "./utils/request";
 
 export default {
   model: {
@@ -45,6 +46,10 @@ export default {
       default: "Resource"
     },
     needFetchCredential: {
+      type: Boolean,
+      default: false,
+    },
+    needFetchSampling: {
       type: Boolean,
       default: false,
     },
@@ -69,6 +74,7 @@ export default {
     return {
       currentValue: null,
       resourceFormVisible: false,
+      cfmBtnLoading: false,
       resource: {
         config: {},
         page: [],
@@ -170,19 +176,41 @@ export default {
 
       this.currentValue = selection.ip;
 
+      this.cfmBtnLoading = true;
       await this.emitResourceChange({ resourceId: selection.id });
+      this.cfmBtnLoading = false;
 
       this.$emit("selection-change", selection);
       this.resourceFormVisible = false;
     },
     async emitResourceChange({ resourceId }) {
-      const resourceChangeData = { credentials: {} };
+      const resourceChangeData = { credentials: {}, sampling: null };
+
+      const promiseList = [];
 
       if (this.needFetchCredential) {
-        resourceChangeData.credentials = await this.fetchCredential({
+        const fetchCredentialPromise = this.fetchCredential({
           resourceId,
+        }).then((res) => {
+          resourceChangeData.credentials = res;
         });
+        promiseList.push(fetchCredentialPromise);
       }
+
+      if (this.needFetchSampling) {
+        const getSamplingPromise = getBindingSampling({ ip: this.currentValue }).then(
+          (res) => {
+            const { success, data } = res;
+
+            if (success) {
+              resourceChangeData.sampling = data;
+            }
+          }
+        );
+        promiseList.push(getSamplingPromise);
+      }
+
+      await Promise.all(promiseList);
 
       this.$emit("resource-change", resourceChangeData);
     },

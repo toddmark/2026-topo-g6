@@ -23,6 +23,7 @@
                 <ip-picker
                   v-model="config.params.ipAddress"
                   need-fetch-credential
+                  need-fetch-sampling
                   :autoFetchCredential="config.props.autoFetchCredential"
                   :defaultResourceId="config.props.defaultResourceId"
                   :readonlys="ipPickerDisabled"
@@ -564,9 +565,13 @@ export default {
         });
       }
     },
-    ipPickerResourceChange({ credentials }) {
+    ipPickerResourceChange({ credentials, sampling }) {
       const { snmp: credential } = credentials;
       this.handleCredentialSelect(credential);
+
+      if (sampling) {
+        this.config.params.samplingId = sampling.appId;
+      }
     },
     visitKeyLoadPage(config) {
       if (!config) {

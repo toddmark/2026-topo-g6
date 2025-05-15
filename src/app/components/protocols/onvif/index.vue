@@ -22,6 +22,7 @@
                 <ip-picker
                   v-model="config.params.ipAddress"
                   need-fetch-credential
+                  need-fetch-sampling
                   :autoFetchCredential="config.props.autoFetchCredential"
                   :defaultResourceId="config.props.defaultResourceId"
                   :protocols="['onvif']"
@@ -399,9 +400,13 @@ export default {
         });
       }
     },
-    ipPickerResourceChange({ credentials }) {
+    ipPickerResourceChange({ credentials, sampling }) {
       const { onvif: credential } = credentials;
       this.handleCredentialSelect(credential);
+
+      if (sampling) {
+        this.config.params.samplingId = sampling.appId;
+      }
     },
   },
 };

@@ -5,7 +5,13 @@
         <hite-row :span="24" :gutter="20" style="margin-right: 25px">
           <hite-col :span="12">
             <hite-form-item label="IP地址" prop="ipAddress" key="ipAddress">
-              <ip-picker v-model="config.params.ipAddress" :readonlys="ipPickerDisabled" :meta="config.props.metaClass" />
+              <ip-picker
+                v-model="config.params.ipAddress"
+                :readonlys="ipPickerDisabled"
+                :meta="config.props.metaClass"
+                need-fetch-sampling
+                @resource-change="ipPickerResourceChange"
+              />
             </hite-form-item>
           </hite-col>
           <hite-col :span="12">
@@ -170,6 +176,11 @@ export default {
       if (action === "cancel") return;
 
       this.messages = [];
+    },
+    ipPickerResourceChange({ sampling }) {
+      if (sampling) {
+        this.config.params.samplingId = sampling.appId;
+      }
     },
     connected() {
       this.addMessage("开始执行!");

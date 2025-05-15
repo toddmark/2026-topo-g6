@@ -12,7 +12,8 @@
 </template>
 
 <script>
-import appAccoutService from "@/api/systemSetting/account/appAccount.js";
+import { querySamplingList } from "./utils/request";
+
 export default {
   model: {
     prop: ["value"],
@@ -46,32 +47,26 @@ export default {
     });
   },
   methods: {
-    querySamplings() {
-      return appAccoutService.page({ pageSize: 100, type: "sampling" }).then((res) => {
-        if (res.status == 200) {
-          for (let row of res.data.rows) {
-            if (row.ip != null && row.ip != "" && row.lastTime != null) {
-              this.items.push({
-                value: row.appId,
-                label: row.label,
-                description: row.description,
-              });
-            }
-          }
+    async querySamplings() {
+      const { success, list, message } = await querySamplingList();
 
-          if(!this.currentValue) {
-            this.currentValue = this.items[0].value;
-          }
-          if (this.items.length == 1) {
-            // this.stateDisabled = true;
-          }
-        } else {
-          this.$error("查询失败", res);
-        }
-        if (this.disabled !== undefined) {
-          this.stateDisabled = this.disabled;
-        }
-      });
+      if (this.disabled !== undefined) {
+        this.stateDisabled = this.disabled;
+      }
+
+      if (!success) {
+        return this.$error(message);
+      }
+
+      this.items = list;
+
+      if (!this.currentValue && this.items[0]) {
+        this.currentValue = this.items[0].value;
+      }
+
+      if (this.items.length == 1) {
+        // this.stateDisabled = true;
+      }
     },
   },
   watch: {
