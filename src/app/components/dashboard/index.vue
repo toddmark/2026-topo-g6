@@ -140,7 +140,7 @@
         position: absolute;
         top: 4px;
         right: 4px;
-        z-index: 99;
+        z-index: 3000;
         height: 20px;
         padding: 0 2px;
         background: var(--dashboard-widget-item-header-hide-bg);
