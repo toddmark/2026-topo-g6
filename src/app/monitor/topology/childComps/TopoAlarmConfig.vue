@@ -169,6 +169,10 @@ export default {
 
           this.$emit("updateTopoConfig", params);
           this.dialogVisible = false;
+          // 需要调用topo save，因为 topo.config.alarmConf 后端依赖该参数做查询
+          this.parent.save(() => {
+            //nothing only for hide message
+          });
         } else {
           return false;
         }
