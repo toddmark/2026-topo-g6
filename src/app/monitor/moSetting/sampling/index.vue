@@ -160,12 +160,6 @@
             <hite-col :span="24" style="display: flex">
               <hite-form-item label="Profinet扫描端口" prop="interfaces" key="pnInterfaces" style="flex: 1;">
                 <hite-select v-model="samplingForm.parameters.pnInterfaces" :multiple="true" :options="samplingForm.parameters.interfaces">
-                  <el-option
-                      v-for="(item, index) in syslogLevel"
-                      :label="item"
-                      :key="index"
-                      :value="index"
-                    />
                 </hite-select>
               </hite-form-item>
             </hite-col>
