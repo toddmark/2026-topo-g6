@@ -434,7 +434,11 @@ export default {
       // 画布渲染
       graph.render();
 
-      if (options?.notMove && this.tempCanvasPos.zoom && this.tempCanvasPos.canvasX) {
+      if (
+        options?.notMove &&
+        this.tempCanvasPos.zoom &&
+        this.tempCanvasPos.canvasX
+      ) {
         graph.zoom(this.tempCanvasPos.zoom);
         graph.translate(this.tempCanvasPos.canvasX, this.tempCanvasPos.canvasY);
       } else if (

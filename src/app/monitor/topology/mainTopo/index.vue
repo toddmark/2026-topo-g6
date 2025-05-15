@@ -406,6 +406,11 @@ export default {
       type: String,
       default: "",
     },
+    // 是否匹配主题色，默认true
+    matchingThemeColor: {
+      type: Boolean,
+      default: true,
+    },
     changeLoading: Function,
     getLeftTree: Function,
   },

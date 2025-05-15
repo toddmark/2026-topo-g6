@@ -901,12 +901,9 @@ const executeAnimation = (node, graph, focus = true) => {
 };
 
 const isFloatImgById = (id) => {
-<<<<<<< HEAD
-=======
   if (!id) {
     return false;
   }
->>>>>>> ccbf29ae9 (fix: format themecolor)
   return id.includes(floatBg);
 };
 
@@ -1267,11 +1264,5 @@ export {
   formatUptime,
   getDefaultColor,
   updateArrowColor,
-<<<<<<< HEAD
-}
-=======
-  globalConfigApplyElement,
-  makeItemCapture,
   formatTextColor,
 };
->>>>>>> ccbf29ae9 (fix: format themecolor)
