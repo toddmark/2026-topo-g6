@@ -161,7 +161,7 @@ export default {
     confirm() {
       this.$refs.form.validate(async (valid) => {
         if (valid) {
-          const params = JSON.parse(JSON.stringify(this.forms.dataArray));
+          const params = structuredClone(this.forms.dataArray);
           params.map((item) => {
             item.alarmType = item.alarmType instanceof Array ? item.alarmType : [item.alarmType];
             item.topologyId = this.topologyId;

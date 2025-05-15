@@ -633,7 +633,6 @@ export default {
         this.$refs.addPhyNode.createHostToSoftwareLink({ event: "initG6" });
         // 数值越大，越在底下
         readyToSort.forEach((item) => {
-          console.log('item',item);
           item.node.toFront();
         });
       }, 1000);
