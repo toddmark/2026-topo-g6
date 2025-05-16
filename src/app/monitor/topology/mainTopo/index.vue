@@ -1812,15 +1812,17 @@ export default {
 
     refreshCurrentTopoByWS(val) {
       if (val.topology_element_delete) {
-        const { nodes } = this.graph.save();
-        nodes.forEach((item) => {
-          if (item.resourceId) {
-            if (val.topology_element_delete.includes(item.resourceId)) {
-              const findItem = this.graph.findById(item.id);
-              this.graph.removeItem(findItem);
+        if (this.graph) {
+          const { nodes } = this.graph.save();
+          nodes.forEach((item) => {
+            if (item.resourceId) {
+              if (val.topology_element_delete.includes(item.resourceId)) {
+                const findItem = this.graph.findById(item.id);
+                this.graph.removeItem(findItem);
+              }
             }
-          }
-        });
+          });
+        }
       }
 
       if (val.topology_line_delete) {
