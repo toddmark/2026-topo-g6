@@ -167,6 +167,10 @@ export default {
             resource.id = null;
             resource.name = null;
             resource.metaClass = this.form.metaClass;
+            resource.manufacturer = this.__translateByEnum(
+              "meta_2_manufacturer",
+              resource.metaClass
+            );
             console.log("新增节点 start", index);
             // 再创建资源
             const cResult = await createResource({ resource });

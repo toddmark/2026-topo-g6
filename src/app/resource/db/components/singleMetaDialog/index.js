@@ -79,6 +79,10 @@ export default {
 
       form.id = null;
       form.name = null;
+      form.manufacturer = this.__translateByEnum(
+        "meta_2_manufacturer",
+        form.metaClass
+      );
       const cResult = await createResource({ resource: form });
       if (!cResult.success) {
         return this.$errorTip(`创建失败: ${cResult.message}`);
