@@ -13,12 +13,11 @@ export const updateSampling = ({ data }) => {
   });
 };
 
-const update = async (args = {}) => {
+export const restartMember = async (args = {}) => {
   const result = { success: false, res: null, message: "" };
-  const { data } = args;
 
   try {
-    const res = await appAccoutService.update(data);
+    const res = await appAccoutService.restartMember(args);
 
     if (res.status === 200) {
       result.success = true;
@@ -33,31 +32,21 @@ const update = async (args = {}) => {
   return result;
 };
 
-export const restartRequest = async (args = {}) => {
-  let result = { success: false, res: null, message: "" };
-  const { data } = args;
+export const updateMember = async (args = {}) => {
+  const result = { success: false, res: null, message: "" };
 
-  // 如果当前开了，先停
-  if (data.status === "1") {
-    const { ...stopData } = data;
-    stopData.status = "0";
+  try {
+    const res = await appAccoutService.updateMember(args);
 
-    // 停用
-    const stopResult = await update({ data: stopData });
-
-    if (!stopResult.success) {
-      result.success = false;
-      result.res = stopResult.res;
-      result.message = stopResult.message;
-
-      return result; // 直接返回错误信息，不再继续执行后续操作
+    if (res.status === 200) {
+      result.success = true;
     }
-  }
 
-  const { ...startData } = data;
-  startData.status = "1";
-  // 开启
-  result = await update({ data: startData });
+    result.res = res;
+    result.message = res.message;
+  } catch (error) {
+    result.message = error.message;
+  }
 
   return result;
 };

@@ -5,7 +5,7 @@ import conditionTableVue from "@/app/monitor/moSetting/syslogSetting/conditionTa
 import metaResource from "@/app/components/meta/resource/index.vue";
 import { syslogLevel, syslogType } from "./constant";
 import { getDefaultSamplingForm, getDefaultTrapReceiveForm, getDefaultSyslogReceiveForm } from "./utils";
-import { updateSampling, restartRequest } from "./utils/request";
+import { updateSampling, updateMember, restartMember } from "./utils/request";
 
 export default {
   name: 'sampling',
@@ -85,12 +85,6 @@ export default {
                 return row.status === "1";
               },
             },
-            {
-              label: "重启",
-              icon: "&#xe697;",
-              permission: "monitor:sampling:add",
-              act: this.restart,
-            },
             { label: "修改", icon: "edit", permission: "monitor:sampling:add", act: this.openEdit },
             {
               label: "删除", icon: "delete", permission: "monitor:sampling:add", hide:true, act: this.deleteOne, validate: (row, index) => {
@@ -113,17 +107,50 @@ export default {
           { name: "description", label: "描述", width: 350 },
         ],
         operation:{
-          width: 71,
+          width: 100,
           actions: [
-            {name: "setting", label: "高级设置", icon: "setting", permission: "monitor:sampling:add", act: this.advancedSettings, hide: true
-            //   , validate: (row, index) => {
-            //   if (row.appId === "default-sampling") {
-            //     return row.type !== "sampling"
-            //   }
+            {
+              name: "setting",
+              label: "高级设置",
+              icon: "setting",
+              permission: "monitor:sampling:add",
+              act: this.advancedSettings,
+              hide: true,
+              //   , validate: (row, index) => {
+              //   if (row.appId === "default-sampling") {
+              //     return row.type !== "sampling"
+              //   }
 
-            //   return true;
-            // }
-          }]
+              //   return true;
+              // }
+            },
+            {
+              label: "启用",
+              icon: "start",
+              permission: "monitor:sampling:add",
+              act: this.startServiceStatus,
+              hide: true,
+              validate: (row, index) => {
+                return row.status === "0";
+              },
+            },
+            {
+              label: "停用",
+              icon: "stop",
+              permission: "monitor:sampling:add",
+              act: this.stopServiceStatus,
+              hide: true,
+              validate: (row, index) => {
+                return row.status === "1";
+              },
+            },
+            {
+              label: "重启",
+              icon: "&#xe697;",
+              permission: "monitor:sampling:add",
+              act: this.restart,
+            },
+          ],
         },
       },
       page: [],
@@ -654,8 +681,38 @@ export default {
 
       window.open(`http://${ip}:8088`, "_blank");
     },
+    async startServiceStatus(row) {
+      const { id: memberId } = row;
+
+      const { success, message } = await updateMember({
+        query: { memberId, status: "1" },
+      });
+
+      if (success) {
+        this.$success(`采集服务启动成功`);
+        this.loadPage();
+      } else {
+        this.$error(`采集服务启动失败`, message);
+      }
+    },
+    async stopServiceStatus(row) {
+      const { id: memberId } = row;
+
+      const { success, message } = await updateMember({
+        query: { memberId, status: "0" },
+      });
+
+      if (success) {
+        this.$success(`采集服务启动成功`);
+        this.loadPage();
+      } else {
+        this.$error(`采集服务启动失败`, message);
+      }
+    },
     async restart(row) {
-      const { success, message } = await restartRequest({ data: row });
+      const { id: memberId } = row;
+
+      const { success, message } = await restartMember({ query: { memberId } });
 
       if (success) {
         this.$success("重启成功");
