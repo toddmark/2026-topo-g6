@@ -440,7 +440,7 @@ export default {
           const { data } = res;
 
           if (!data) {
-            this.trapReceiveForm = { ...this.trapReceiveForm, id, appId };
+            this.trapReceiveForm = { ...this.trapReceiveForm, appId };
             return;
           }
 
