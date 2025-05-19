@@ -60,7 +60,6 @@ export default {
             widthFixed: true,
           },
           { name: "status", label: "管理状态", type: "template", width: 120 },
-          { name: "runningStatus", label: "运行状态", type: "template", width: 120 },
           { name: "description", label: "描述", width: 350 },
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
         ],
@@ -463,7 +462,7 @@ export default {
             const { data } = res;
 
             if (!data) {
-              this.syslogReceiveForm = { ...this.syslogReceiveForm, id, appId };
+              this.syslogReceiveForm = { ...this.syslogReceiveForm, appId };
               return;
             }
 

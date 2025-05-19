@@ -20,12 +20,6 @@
               >
                 {{ data.row.status === "1" ? "启用" : "停用" }}
               </span>
-              <span
-                v-if="data.column.name === 'runningStatus'"
-                :class="getTramAlarmStatusColor(data.row.runningStatus)"
-              >
-                {{ data.row.runningStatus === "1" ? "在线" : "离线" }}
-              </span>
             </template>
             <template v-slot:expand="expand">
               <hite-static-table
