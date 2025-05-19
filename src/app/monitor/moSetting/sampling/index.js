@@ -149,6 +149,9 @@ export default {
               icon: "&#xe697;",
               permission: "monitor:sampling:add",
               act: this.restart,
+              validate: (row, index) => {
+                return row.status === "1";
+              },
             },
           ],
         },
