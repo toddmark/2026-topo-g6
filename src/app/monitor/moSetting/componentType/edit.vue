@@ -66,7 +66,12 @@
                     >
                       <template v-slot:row="scope">
                         <hite-checkbox v-if="scope.column.name =='notNull'" v-model="scope.row.notNull" disabled></hite-checkbox>
-                        <hite-link v-if="scope.column.name =='label'" type="primary" @click="openPropDialog(scope.row)">{{ scope.row.label }}</hite-link>
+                        <hite-cell-tooltip
+                          v-if="scope.column.name =='label'"
+                          :value="scope.row.label"
+                          is-link
+                          @click="openPropDialog(scope.row)"
+                        />
                         <!-- <hite-enum v-if="scope.column.name == 'dataType'" :value="scope.row.dataType" enum="monitor_indicator_data_type" /> -->
                       </template>
                     </hite-static-table>
@@ -139,7 +144,7 @@
                 :options="[{ value: '0', label: 'FALSE(0)' }, { value: '1', label: 'TRUE(1)' }]"></hite-radio-group>
             </hite-form-item>
             <hite-form-item label="默认值" prop="defaultValue" v-if="propForm.dataType == 'IP'">
-              <hite-ip v-model="propForm.defaultValue"></hite-ip>
+              <hite-ip-address v-model="propForm.defaultValue"></hite-ip-address>
             </hite-form-item>
             <hite-form-item label="默认值" prop="defaultValue" v-if="propForm.dataType == 'TIMESTAMP'">
               <el-row>
@@ -244,7 +249,7 @@
                 :options="[{ value: '0', label: 'FALSE(0)' }, { value: '1', label: 'TRUE(1)' }]" disabled></hite-radio-group>
             </hite-form-item>
             <hite-form-item label="默认值" v-if="propDetailData.dataType == 'IP'">
-              <hite-ip v-model="propDetailData.defaultValue" :readonlys="[true, true, true, true]"></hite-ip>
+              <hite-ip-address v-model="propDetailData.defaultValue" :readonlys="[true, true, true, true]"></hite-ip-address>
             </hite-form-item>
             <hite-form-item label="默认值" v-if="propDetailData.dataType == 'TIMESTAMP'">
               <hite-row>

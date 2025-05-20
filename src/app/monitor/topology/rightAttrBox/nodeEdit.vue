@@ -181,6 +181,8 @@
               :controls="false"
               size="mini"
               :disabled="form.config.isLock"
+              :min="-9999"
+              :max="9999"
             ></el-input-number>
           </div>
           <div class="pos-input">
@@ -192,6 +194,8 @@
               :controls="false"
               size="mini"
               :disabled="form.config.isLock"
+              :min="-9999"
+              :max="9999"
             ></el-input-number>
           </div>
         </hite-form-item>
@@ -229,7 +233,7 @@
           />
         </hite-form-item>
       </el-collapse-item>
-      <fragment v-if="!form.config.isVirtualNode">
+      <template v-if="!form.config.isVirtualNode">
         <el-collapse-item v-if="form.resourceId" title="" name="2">
           <template slot="title">
             资源信息
@@ -353,10 +357,10 @@
             :disabled="!contextMenuBtnEdit"
           />
         </el-collapse-item>
-      </fragment>
+      </template>
 
       <!-- 示意图元编辑逻辑 -->
-      <fragment v-else-if="form.config.isVirtualNode">
+      <template v-else-if="form.config.isVirtualNode">
         <el-collapse-item title="关联拓扑图" name="2">
           <hite-form-item label="拓扑图" iStyle=".">
             <el-input
@@ -415,7 +419,7 @@
             </hite-dialog>
           </hite-form-item>
         </el-collapse-item>
-      </fragment>
+      </template>
     </el-collapse>
   </hite-form>
 </template>
@@ -880,6 +884,7 @@ export default {
               label: item.columnLabel,
               name: item.columnValue,
               checked: item.selected,
+              type: item.type
             };
           })
           .filter((item) => item.label);

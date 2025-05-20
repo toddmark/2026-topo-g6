@@ -10,7 +10,15 @@
   >
     <div class="wrapper">
       <main class="content" style="padding: 12px 1px 1px 1px">
-        <discover-form :plan="data" :hideMap="hideMap" :disableMap="disableMap" :disabled="mode!== 'component'?true: false" :topoLabel="topoLabel" :topoName="topoName" :mode="mode"></discover-form>
+        <discover-form
+          :plan="data"
+          :hideMap="hideMap"
+          :disableMap="disableMap"
+          :disabled="disabled"
+          :topoLabel="topoLabel"
+          :topoName="topoName"
+          :mode="mode"
+        ></discover-form>
       </main>
     </div>
     <div slot="footer" class="dialog-footer">

@@ -96,6 +96,8 @@
               label="描述文字"
               :controls="false"
               size="mini"
+              :min="-9999"
+              :max="9999"
             ></el-input-number>
           </div>
           <div class="pos-input">
@@ -106,6 +108,8 @@
               label="描述文字"
               :controls="false"
               size="mini"
+              :min="-9999"
+              :max="9999"
             ></el-input-number>
           </div>
         </hite-form-item>

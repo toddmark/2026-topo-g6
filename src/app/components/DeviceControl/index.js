@@ -5,6 +5,20 @@ import resourceService from "@/api/cmdb/resourceService.js";
 import resourceMeta from "@/app/components/meta/resource/index.vue";
 import credentialSelect from "@/app/components/credential/select/index.vue";
 import { getObject, getString } from "@/utils/index";
+import {
+  isShowOpenPort,
+  isShowClosePort,
+  isShowOpenSTP,
+  isShowCloseSTP,
+  isShowPortBindMac,
+  isShowConfigStaticRoute,
+  isShowSyncNTP,
+  isShowConfigTrap,
+  isShowCreateUser,
+  isShowConfigSNMP,
+  isShowAcl,
+  isShowQos,
+} from "./utils/index";
 
 const initForm = {
   openPort: "",
@@ -247,6 +261,28 @@ export default {
       const ip = getString(model.ip);
       return `设备管控${ip}`;
     },
+    aclSwitch() {
+      if (this.model) {
+        // 海斯科、Moxa、东土、三旺、思科
+        const excludeCls = [
+          "hiscom",
+          "moxa_switch",
+          "kyland",
+          "3onedata",
+          "cisco",
+        ];
+        return !excludeCls.includes(this.model.resourceClass);
+      } else {
+        return false;
+      }
+    },
+    qosSwitch() {
+      // same with aclSwitch currently
+      return this.aclSwitch;
+    },
+    isCisco() {
+      return "cisco" === this.model?.resourceClass;
+    },
   },
 
   mounted() {},
@@ -330,12 +366,12 @@ export default {
 
     confirmDialog() {
       const { parameters, id } = this.credentialData[this.tabValue];
-      if(id == null || id === '') {
+      if (id == null || id === "") {
         this.$message({
-          message: '请选择访问凭据',
-          type: 'warning'
+          message: "请选择访问凭据",
+          type: "warning",
         });
-        return
+        return;
       }
       const { username, password, port, enablePassword } = parameters;
       const params = {
@@ -358,11 +394,15 @@ export default {
           this.controlTab
         )
       ) {
-        params.params = [
-          {
-            portName: this.formatPortName(this.form[this.controlTab]),
-          },
-        ];
+        let portName = "";
+
+        if (this.isCisco && ["closeSTP", "openSTP"].includes(this.controlTab)) {
+          portName = String(this.form[this.controlTab]);
+        } else {
+          portName = this.formatPortName(this.form[this.controlTab]);
+        }
+
+        params.params = [{ portName }];
       } else {
         params.params = JSON.parse(
           JSON.stringify(this.form[`${this.controlTab}`])
@@ -504,7 +544,18 @@ export default {
           }
         });
     },
-
+    isShowOpenPort,
+    isShowClosePort,
+    isShowOpenSTP,
+    isShowCloseSTP,
+    isShowPortBindMac,
+    isShowConfigStaticRoute,
+    isShowSyncNTP,
+    isShowConfigTrap,
+    isShowCreateUser,
+    isShowConfigSNMP,
+    isShowAcl,
+    isShowQos,
     isCurrent(field, label) {
       return label;
     },

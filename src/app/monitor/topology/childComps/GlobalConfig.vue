@@ -261,19 +261,19 @@
 
 <script>
 import { nodeLabelOptions, linkLabelOptions } from "../constant";
-import { edgesToG6 } from "../g6Assets/utils";
+import { edgesToG6, getDefaultColor } from "../g6Assets/utils";
 
 const initForm = {
   nodeSize: 50,
   nodeFontSize: 12,
   nodeLabelType: [nodeLabelOptions[1].value],
-  labelColor: "#000",
+  labelColor: getDefaultColor(),
   lineShape: "topo-line",
   lineDash: 1,
   lineArrow: "topo-line",
   lineWidth: 2,
   lineFontSize: 12,
-  lineTextColor: "#000",
+  lineTextColor: getDefaultColor(),
   linkLabelType: [],
   nodeStyle: "normal",
 };
@@ -320,6 +320,7 @@ export default {
           ...initForm,
           ...this.config,
         };
+
         if (this.graph) {
           if (this.graph.getNodes().length > 300) {
             this.showNodeStyle = false;
@@ -426,6 +427,10 @@ export default {
       this.graph.getEdges().forEach((item) => {
         let isSelect = item.hasState("selected");
         let model = item.getModel();
+        if(model.config?.disableLineDash && model.config?.isVirtualEdge) {
+          // 数据库中间件连线不处理 createHostToSoftwareLink
+          return;
+        }
         const modelNew = {};
         const { config } = model;
 
@@ -446,9 +451,11 @@ export default {
 
         configNew.fontSize = lineFontSize;
         configNew.linkLabelType = linkLabelType;
-        if (lineShape === "topo-quadratic") {
+
+        if (lineShape === "topo-quadratic" && config.disableLineShape === undefined) {
           configNew.curveOffset = 60;
         }
+
         modelNew.config = {
           ...model.config,
           ...configNew,

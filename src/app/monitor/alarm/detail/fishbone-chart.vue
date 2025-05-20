@@ -38,15 +38,13 @@
         @click="
           $toPage({
             name: 'alarmHistoryPage',
-            params: {
-              resourceId: form.resourceId != null? form.resourceId: -1,
-              detectorId: form.detectorId != null? form.detectorId: -1,
-            },
             query: {
               alarmType: form.alarmType,
               source: 'alarmDetail',
               isOffAlarm: form.detectorExpression && form.detectorExpression.isOffAlarm? true: false,
-              resourceIp: form.resourceIp
+              resourceIp: form.resourceIp,
+              resourceId: form.resourceId != null? form.resourceId: -1,
+              detectorId: form.detectorId != null? form.detectorId: -1,
              },
           })
         "

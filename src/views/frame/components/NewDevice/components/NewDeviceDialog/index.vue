@@ -11,12 +11,12 @@
     >
       <div
         v-hite-loading-progress="delProgressingCfg.loading"
-        :element-loading-text="delProgressingCfg.text"
-        :element-loading-progress-attrs="
+        :element-progress-loading-text="delProgressingCfg.text"
+        :element-progress-loading-attrs="
           JSON.stringify(delProgressingCfg.progress)
         "
-        :element-loading-text-dot="delProgressingCfg.textDot"
-        element-loading-border="true"
+        :element-progress-loading-text-dot="delProgressingCfg.textDot"
+        element-progress-loading-border="true"
       >
         <div
           class="dialog-container"
@@ -64,7 +64,7 @@
               </el-tab-pane>
               <el-tab-pane label="入库日志" name="importedLog" lazy>
                 <div class="imported-log-wrapper">
-                  <imported-log ref="importedLog" />
+                  <imported-log ref="importedLog" @setLoading="setLoading" />
                 </div>
               </el-tab-pane>
             </el-tabs>
@@ -89,6 +89,13 @@
       @close="closeSelectTopoDialog"
       @confirm="addDevice"
     ></SelectTopoDialog>
+
+    <ImportFailedDialog
+      v-if="importFailedDialogCfg.visible"
+      :visible="importFailedDialogCfg.visible"
+      :list="importFailedDialogCfg.list"
+      @close="closeImportFailedDialog"
+    ></ImportFailedDialog>
 
     <hite-beeper
       type="websocket"

@@ -98,12 +98,12 @@ export default {
       focusAfterClosed: null,
       isOnComposition: false,
       distinguishCancelAndClose: false,
+      top: "35vh",
     };
   },
   computed: {
     icon() {
       const { type, iconClass } = this;
-      console.log(iconClass, type, typeMap[type]);
       return (
         iconClass || (type && typeMap[type] ? `el-icon-${typeMap[type]}` : "")
       );

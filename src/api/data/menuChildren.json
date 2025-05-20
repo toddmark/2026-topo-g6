@@ -356,7 +356,7 @@
     },
     {
       "name": "alarmHistoryPage",
-      "path": "alarmHistoryPage/:resourceId/:detectorId",
+      "path": "alarmHistoryPage",
       "url": "monitor/alarm/alarmHistoryPage.vue",
       "title": "告警信息"
     },
@@ -892,5 +892,53 @@
     "path": "timeTaskView/:id",
     "url": "systemSetting/timeTask/TaskDetail.vue",
     "title": "定时任务详情"
-  }]
+  }],
+  "faultAnalyzer": [
+    {
+      "name": "faultAnalyzerAdd",
+      "path": "faultAnalyzerAdd",
+      "url": "monitor/moSetting/faultAnalyzer/faultAnalyzerAdd.vue",
+      "title": "新增故障分析器"
+    },
+    {
+      "name": "faultAnalyzerEdit",
+      "path": "faultAnalyzerEdit/:id",
+      "url": "monitor/moSetting/faultAnalyzer/faultAnalyzerEdit.vue",
+      "title": "编辑故障分析器"
+    },
+    {
+      "name": "faultAnalyzerDetail",
+      "path": "faultAnalyzerDetail/:id",
+      "url": "monitor/moSetting/faultAnalyzer/faultAnalyzerDetail.vue",
+      "title": "故障分析器详情"
+    }
+  ],
+  "analysisItem": [
+    {
+      "name": "analysisItemAdd",
+      "path": "analysisItemAdd",
+      "url": "monitor/moSetting/analysisItem/analysisItemAdd.vue",
+      "title": "新增分析项"
+    },
+    {
+      "name": "analysisItemEdit",
+      "path": "analysisItemEdit/:id",
+      "url": "monitor/moSetting/analysisItem/analysisItemEdit.vue",
+      "title": "编辑分析项"
+    },
+    {
+      "name": "analysisItemDetail",
+      "path": "analysisItemDetail/:id",
+      "url": "monitor/moSetting/analysisItem/analysisItemDetail.vue",
+      "title": "分析项详情"
+    }
+  ],
+  "analysisResult": [
+    {
+      "name": "analysisResultDetail",
+      "path": "analysisResultDetail/:id",
+      "url": "monitor/moSetting/analysisResult/analysisResultDetail.vue",
+      "title": "分析结果详情"
+    }
+  ]
 }

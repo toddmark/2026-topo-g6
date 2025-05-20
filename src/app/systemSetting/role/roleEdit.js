@@ -300,6 +300,13 @@ export default {
                 const children = getArray(node.children);
                 const ifDefaultChecked = checkedKeysSet.has(node.name);
                 const ifCustomFlagMenu = node.flag === "1";
+                const isGroup = node.type === "group";
+
+                // 如果是group类型，并且没有子节点，则不显示
+                if (isGroup && children.length === 0) {
+                  parent.children.splice(parent.children.indexOf(node), 1);
+                  return false;
+                }
 
                 if (ifDefaultChecked || ifCustomFlagMenu) {
                   node.disabled = true;

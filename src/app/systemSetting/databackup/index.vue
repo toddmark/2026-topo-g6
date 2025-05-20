@@ -17,6 +17,22 @@
             <template v-if="data.column.name === 'size'">
               {{ __tFormatNumber({ value: data.row.size, unit: 'Byte', divisor: 1024 }) }}
             </template>
+            <template v-if="data.column.name === 'state'">
+              <span>
+                <el-tooltip
+                  :manual="data.row.state !== 'FAILED'"
+                  effect="dark"
+                  :content="data.row.msg"
+                  placement="top"
+                >
+                  <hite-enum
+                    v-model="data.row.state"
+                    :options="data.column.options"
+                    :style="'color: ' + (data.column.options.find(op=>op.value===data.row.state).color)"
+                  ></hite-enum>
+                </el-tooltip>
+              </span>
+            </template>
           </template>
         </hite-main-table>
       </div>
@@ -109,7 +125,7 @@
                 <hite-col :span="24">
                   <div class="content-text">
                     <div class="label">服务单位：</div>
-                    <div class="value">上海海得控制系统股份有限公司</div>
+                    <div class="value">{{ aboutConfig.providerCompany }}</div>
                   </div>
                 </hite-col>
               </hite-row>
@@ -117,7 +133,7 @@
                 <hite-col :span="24">
                   <div class="content-text">
                     <div class="label">公司电话：</div>
-                    <div class="value">400-996-7557转4</div>
+                    <div class="value">{{ aboutConfig.companyPhone }}</div>
                   </div>
                 </hite-col>
               </hite-row>
@@ -125,14 +141,14 @@
                 <hite-col :span="24">
                   <div class="content-text">
                     <div class="label">公司网址：</div>
-                    <div class="value">www.hite.com.cn</div>
+                    <div class="value">{{ aboutConfig.companyWebsite }}</div>
                   </div>
                 </hite-col>
               </hite-row>
             </div>
           </div>
-          <div class="content-right">
-            <img class="qr-code" src="@/icons/img/hite-qrcode.png" alt="海得控制" style="height: 112px; width: 112px;;" />
+          <div v-if="aboutConfig.qrcode" class="content-right">
+            <img class="qr-code" :src="aboutConfig.qrcode" style="height: 112px; width: 112px;;" />
           </div>
         </div>
       </div>

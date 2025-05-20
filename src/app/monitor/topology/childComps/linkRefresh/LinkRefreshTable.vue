@@ -1,14 +1,7 @@
 <template>
   <div class="container">
-    <hite-button class="batch-link-btn" @click="batchCreateLink"
-      >批量生成链路</hite-button
-    >
-    <hite-static-table
-      ref="linkTable"
-      class="link-table"
-      :config="linkTableConfig"
-      :value="stateList"
-    >
+    <hite-button :class="mode === 'topo' ? 'batch-link-btn' : 'btn-group'" @click="batchCreateLink">批量生成链路</hite-button>
+    <hite-static-table ref="linkTable" class="link-table" :config="linkTableConfig" :value="stateList">
     </hite-static-table>
   </div>
 </template>
@@ -21,6 +14,7 @@ export default {
   props: {
     list: Array,
     resourceIds: Array,
+    mode: String,
   },
 
   data() {
@@ -39,16 +33,16 @@ export default {
           { name: "toIp", label: "终点IP", width: 120 },
         ],
 
-        operation: {
-          width: 80,
-          actions: [
-            {
-              label: "生成链路",
-              icon: "&#xe6a0",
-              act: this.createLink,
-            },
-          ],
-        },
+        // operation: {
+        //   width: 80,
+        //   actions: [
+        //     {
+        //       label: "生成链路",
+        //       icon: "&#xe6a0",
+        //       act: this.createLink,
+        //     },
+        //   ],
+        // },
       },
     };
   },
@@ -76,7 +70,7 @@ export default {
             }
           });
         })
-        .catch((err) => {});
+        .catch((err) => { });
     },
 
     fastLink(params = {}) {
@@ -146,11 +140,12 @@ export default {
             }
           });
         })
-        .catch((err) => {});
+        .catch((err) => { });
     },
 
     refreshTopo() {
-      this.$emit("getTopo");
+      // this.$emit("getTopo");
+      this.$emit("refreshTopo");
     },
   },
 };
@@ -161,4 +156,12 @@ export default {
   padding: 2px 4px;
 }
 
+.batch-link-btn {
+  position: absolute;
+  right: 10px;
+  z-index: 99;
+  top: -30px;
+}
+
+.btn-group {}
 </style>

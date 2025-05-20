@@ -1,6 +1,6 @@
 import G6 from "@antv/g6";
 import { nodeLabelOptions } from "../constant";
-import { formatUptime } from "./utils";
+import { formatUptime, formatTextColor } from "./utils";
 
 
 
@@ -85,7 +85,7 @@ const TopoNode = (options, unregister) => {
           name: 'node-image-shape',
           draggable: true,
         });
-        // group.addShape('rect', {
+        // const keyShape = group.addShape('rect', {
         //   attrs: {
         //     width: width - 1,
         //     height: height - 1,
@@ -135,7 +135,6 @@ const TopoNode = (options, unregister) => {
         if (config.hasDeleted) {
           showLabel = true;
         }
-
         if (showLabel) {
           if (config.isVirtualNode || config.hasDeleted) {
             let text = config.customLabel;
@@ -143,10 +142,10 @@ const TopoNode = (options, unregister) => {
               text = ip;
             }
 
-            let fill = style.text?.color || labelColor || '#263238';
-            if (ref.mode === 'widget') {
-              fill = ref.theme === 'dark' ? "#ffffff" : "#000000";
-            }
+            // ? todo alhpa function
+            let fill = formatTextColor({fill: style.text?.color || labelColor || '#263238', ref});
+            // ? todo alhpa function end
+
             group.addShape('text', {
               attrs: {
                 // ...style,
@@ -204,10 +203,10 @@ const TopoNode = (options, unregister) => {
               let ruleStrLen = regStr.test(label) ? 8 : 15;
               ruleStrLen = Math.round(width * ruleStrLen / 50);
 
-              let fill = style.text?.color || labelColor || '#263238';
-              if (ref.mode === 'widget') {
-                fill = ref.theme === 'dark' ? "#ffffff" : "#000000";
-              }
+              // ? todo alhpa function
+              let fill = formatTextColor({fill: style.text?.color || labelColor || '#263238', ref});
+              // ? todo alhpa function end
+
               group.addShape('text', {
                 attrs: {
                   // ...style,
@@ -324,15 +323,37 @@ const TopoNode = (options, unregister) => {
         }
 
         if (config?.resourceInfo?.isRM) {
+          const realWidth = width / 50 * 28;
+          const realHeight = height / 50 * 16;
           group.addShape('image', {
             attrs: {
-              x: 0, // if want to center use (- width / 5)
+              x: -realWidth / 2,
               y: 0,
-              width: width / 50 * 20,
-              height: height / 50 * 20,
+              width: realWidth,
+              height: realHeight,
               img: '/static/images/topo/RM.svg',
             },
             name: 'rm-device-node-image-shape',
+            draggable: true,
+          });
+        }
+
+        if (config?.resourceInfo?.isSRM) {
+          const realWidth = width / 50 * 28;
+          const realHeight = height / 50 * 16;
+          let y = 0;
+          if (config.resourceInfo.isRM) {
+            y += height / 50 * 16;
+          }
+          group.addShape('image', {
+            attrs: {
+              x: -realWidth / 2,
+              y,
+              width: realWidth,
+              height: realHeight,
+              img: '/static/images/topo/SRM.svg',
+            },
+            name: 'rm-device-node-srm-image-shape',
             draggable: true,
           });
         }
@@ -552,7 +573,7 @@ const TopoNode = (options, unregister) => {
 
         const mode = ref.graph?.getCurrentMode();
 
-        // alarmCount = 99;
+        // alarmCount = 100;
 
         if (
           alarmCount > 0 &&
@@ -560,7 +581,6 @@ const TopoNode = (options, unregister) => {
           mode === 'default' &&
           config.resourceInfo?.workingState?.toUpperCase() !== 'OFFLINE'
         ) {
-
           if (alarmLevel) {
             // alarmLevel > 0 动画闪烁
             if (maxLevel && maxLevel >= alarmLevel) {
@@ -580,6 +600,7 @@ const TopoNode = (options, unregister) => {
                 r: Number(alarmCount) > 99 ? width / 4 : width / 5,
                 fill: AlarmLevel[maxLevel]?.color || "#f00",
                 symbol: 'circle',
+                cursor: 'pointer',
               },
               // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
               name: 'alarm-marker-shape',
@@ -591,9 +612,10 @@ const TopoNode = (options, unregister) => {
                 y: Math.round(width * 1 / 50),
                 textAlign: 'center',
                 textBaseline: 'middle',
-                text: Number(alarmCount) > 99 ? 99 : alarmCount,
+                text: Number(alarmCount) > 99 ? '99+' : alarmCount,
                 fill: 'white',
                 fontSize: Math.round(width * 12 / 50),
+                cursor: 'pointer',
               },
               // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
               name: 'alarm-text-shape',

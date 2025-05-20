@@ -44,18 +44,27 @@ export default {
       }
 
       this.page = page;
-      this.setSelectedRow(page[0]);
+      this.rowClick({ selectedRow: page[0] });
       this.$set(this.tableConfig, "total", total);
     },
-    setSelectedRow(row) {
-      this.selectedRow = row;
-      if (this.selectedRow) {
-        this.$refs.table.setCurrentRow(this.selectedRow);
+    setSelectedRow({ selectedRow, highlightRow }) {
+      this.selectedRow = selectedRow;
+      if (highlightRow) {
+        this.$refs.table.setCurrentRow(highlightRow);
+      } else {
+        this.$emit("cancel-loading");
       }
     },
-    handleCurrentChange(row) {
-      this.setSelectedRow(row);
-      this.$emit("select-row", row);
+    listCellClick(args) {
+      const { event, cell, scope, column, index } = args;
+      // 停止事件冒泡
+      event.stopPropagation();
+      const { row: highlightRow } = scope;
+      this.rowClick({ selectedRow: cell, highlightRow });
+    },
+    rowClick({ selectedRow, highlightRow = selectedRow }) {
+      this.setSelectedRow({ selectedRow, highlightRow });
+      this.$emit("select-row", { selectedRow, highlightRow });
     },
   },
 };

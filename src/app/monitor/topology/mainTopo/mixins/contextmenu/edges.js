@@ -1,7 +1,8 @@
 import { EDGE_RIGHT_MENU } from "../../utils/config";
+import { deleteEventHandle } from "./nodesEvent";
 
-
-export const getNodes = (mainTopo, item) => {
+const getEdgeClickItems = (mainTopo, item) => {
+  const edgeItem = item;
   const model = item.getModel();
   let { config } = model;
 
@@ -47,6 +48,9 @@ export const getNodes = (mainTopo, item) => {
                 // toDetail.call(mainTopo, model.resourceId, model.resourceClass, 3)
                 mainTopo.openResourcePerformanceDialog(model.resourceClass, model.resourceId, 'resource')
                 break;
+              case 4:
+                deleteEventHandle([], [], mainTopo, {item: edgeItem}).onClick();
+                break;
               default:
                 mainTopo.$message.info('click ' + item.label);
                 break;
@@ -65,47 +69,47 @@ export const getNodes = (mainTopo, item) => {
   return result;
 }
 
-async function toDetail(resourceId, resourceClass, type) {
-  resourceClass = type == 3 ? (resourceClass || 'PhysicalLink') : (resourceClass || 'Resource')
-  const formName = this.__getMetaForm(resourceClass, "RESOURCE", "config");
-  const { resourceStatus, res } = await this.$isResourceDeleted({
-    form: formName,
-    id: resourceId,
-  });
+// async function toDetail(resourceId, resourceClass, type) {
+//   resourceClass = type == 3 ? (resourceClass || 'PhysicalLink') : (resourceClass || 'Resource')
+//   const formName = this.__getMetaForm(resourceClass, "RESOURCE", "config");
+//   const { resourceStatus, res } = await this.$isResourceDeleted({
+//     form: formName,
+//     id: resourceId,
+//   });
 
-  if (resourceStatus === "exist") {
-    if (type == 1) {
-      this.$toPage({
-        name: 'alarmHistoryPage',
-        params: {
-          resourceId: resourceId,
-          detectorId: -1,
-        },
-        query: { excludeAlarmType: 'storm', source: 'topo' },
-      })
-    } else if (type == 2) {
-      this.$toPage({
-        name: "performanceDetail",
-        params: {
-          meta: resourceClass,
-          id: resourceId
-        }
-      })
-    } else {
-      this.$toPage({
-        name: "resourceView",
-        params: {
-          meta: resourceClass,
-          template: 'resource',
-          id: resourceId,
-        }
-      });
-    }
-  } else if (resourceStatus === "deleted") {
-    this.$message.warning("该资源已删除");
-  } else if (resourceStatus === "requestFailed") {
-    this.$error("读取资源失败", res);
-  }
-}
+//   if (resourceStatus === "exist") {
+//     if (type == 1) {
+//       this.$toPage({
+//         name: 'alarmHistoryPage',
+//         params: {
+//           resourceId: resourceId,
+//           detectorId: -1,
+//         },
+//         query: { excludeAlarmType: 'storm', source: 'topo' },
+//       })
+//     } else if (type == 2) {
+//       this.$toPage({
+//         name: "performanceDetail",
+//         params: {
+//           meta: resourceClass,
+//           id: resourceId
+//         }
+//       })
+//     } else {
+//       this.$toPage({
+//         name: "resourceView",
+//         params: {
+//           meta: resourceClass,
+//           template: 'resource',
+//           id: resourceId,
+//         }
+//       });
+//     }
+//   } else if (resourceStatus === "deleted") {
+//     this.$message.warning("该资源已删除");
+//   } else if (resourceStatus === "requestFailed") {
+//     this.$error("读取资源失败", res);
+//   }
+// }
 
-export default getNodes;
+export default getEdgeClickItems;

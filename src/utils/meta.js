@@ -18,7 +18,7 @@ function findByLabel({ meta, label }) {
     const metaObj = meta[key];
     return metaObj.label === label;
   });
-  
+
   return metaKey ? meta[metaKey] : null;
 }
 
@@ -40,8 +40,9 @@ function is(name, target, template) {
   }
   let meta = getMetaClass(target, template);
   if(meta == null){
-    // throw new Error("找不到类型:" + target);
-    return false
+    // !不应该 throw 会阻断脚本
+    console.error("找不到类型:" + target)
+    return false;
   }else{
     return has(meta.children, name);
   }

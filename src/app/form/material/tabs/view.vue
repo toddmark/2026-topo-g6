@@ -2,7 +2,9 @@
   <el-tabs v-model="ac" :tab-position="tabPosition" :type="element.parameters.type == 'card' ? 'card' : element.parameters.type == 'border-card' ? 'border-card' : undefined" :class="['tabs-view', { 'header-center': !element.parameters.type || element.parameters.type == 'default' }]">
     <template v-for="(child, index) in element.children">
       <el-tab-pane :key="index" :name="child.name" v-if="child.hidden != true">
-        <span class="label__customize" slot="label">{{ child.label }}</span>
+        <span class="label__customize" slot="label">
+          {{ child.label }}<i class="iconfont tab-error-tip" title="有校验项不通过" v-if="tabsValidateResult[child.name] != null && tabsValidateResult[child.name] === false">&#xe681;</i>
+        </span>
         <form-tab-view :ref="child.name" v-if="ac == child.name" v-model="value" :mode="mode" :element="child"
           :form="form" :temp="temp" :in-sight="true" :readonly="readonly" @dirty="setDirty">
         </form-tab-view>
@@ -61,7 +63,8 @@ export default {
       shell: {
         currentValue: null,
       },
-      ac: "tab_first"
+      ac: "tab_first",
+      tabsValidateResult: {}
     };
   },
   created() {
@@ -91,32 +94,40 @@ export default {
       return new Promise((resolve, reject) => {
         let left = this.element.children.length;
         let result = true;
+        this.tabsValidateResult = {}
         for (let child of this.element.children) {
           // WTF 官方解释： 当 v-for 用于元素或组件的时候，引用信息将是包含 DOM 节点或组件实例的数组
           if(child.hidden == true){
             left --;
           }else {
             let item = this.$refs[child.name][0];
-            item.$validate().then((valid) => {
-              result = result && valid;
-              left--;
-              if (left == 0) {
-                resolve(result);
-              }
-            }).catch((err) => {
-              console.log(err);
-              reject(err);
-            });
+            try {
+              item.$validate().then((valid) => {
+                this.$set(this.tabsValidateResult, child.name, valid)
+                result = result && valid;
+                left--;
+                if (left == 0) {
+                  resolve(result);
+                }
+              }).catch((err) => {
+                this.$set(this.tabsValidateResult, child.name, false)
+                reject(err);
+              });
+
+            }catch(err) {
+              console.log('err:',err)
+            }
           }
         }
+        console.log('this.tabsValidateResult:', this.tabsValidateResult)
       });
     },
-    $afterSave(id) {
+    $afterSave(id, options) {
       for (let child of this.element.children) {
         // WTF 官方解释： 当 v-for 用于元素或组件的时候，引用信息将是包含 DOM 节点或组件实例的数组
         if(child.hidden != true) {
           let item = this.$refs[child.name][0];
-          item.$afterSave(id);
+          item.$afterSave(id, options);
         }
       }
     },
@@ -144,5 +155,13 @@ export default {
       }
     }
   }
+}
+.tab-error-tip {
+  width: 32px;
+  height: 32px;
+  font-size: 12px;
+  line-height: 36px;
+  color: red;
+  margin-left: 4px;
 }
 </style>

@@ -5,8 +5,10 @@ import G6 from "@antv/g6";
 const nodesToServer = (g6NodesData) => {
   const result = [];
   g6NodesData.forEach((item) => {
-    const notTrueNodeIds = ["floatImgNode"];
     const { x, y, width, height, img, label, type, id } = item.getModel();
+    if (type === 'topo-node-terminal') {
+      return
+    }
 
     // 过滤悬浮背景节点
     if (id.includes(floatBg)) {
@@ -139,14 +141,17 @@ const edgesToServer = (g6EdgesData, clearId = true) => {
   const result = [];
   g6EdgesData.forEach(item => {
     const { id, source, target, type, style, config } = item.getModel();
-    let tempLine = {
-      ...item.getModel(),
+    if (type === 'topo-edge-terminal' || config?.notSave) {
+      return;
     }
 
     if (!source || !target) {
       return;
     }
 
+    let tempLine = {
+      ...item.getModel(),
+    }
     // source
     if (!isNaN(parseInt(source))) {
       tempLine.fromId = Number(source);
@@ -299,7 +304,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
       },
     }
 
-    if (config?.disableLineDash) {
+    if (config && config.disableLineDash) {
       edge.style.lineDash = edge.style.lineDash[0];
     }
 
@@ -382,6 +387,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
           }
           let width = 50;
           if (fromNode) {
+            // 拓扑图存在，更新的逻辑
             const model = fromNode.getModel();
             width = model.width || width;
             if (model.type === "topo-node-card") {
@@ -397,8 +403,18 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
               lineDash: [0],
               d: width,
             };
+          } else {
+            // 拓扑图不存在，初始化的逻辑
+            edge.style.startArrow = {
+              path: G6.Arrow.vee(10, 10, width / 2),
+              fill: result.stroke,
+              stroke: result.stroke,
+              lineDash: [0],
+              d: width / 2,
+            };
 
           }
+
 
         } else {
           edge.style.startArrow = {
@@ -419,6 +435,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
           }
           let width = 50;
           if (toNode) {
+            // 拓扑图存在，更新的逻辑
             const model = toNode.getModel();
             width = model.width || width;
             if (model.type === "topo-node-card") {
@@ -434,6 +451,15 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
               lineDash: [0],
               d: width,
             };
+          } else {
+            // 拓扑图不存在，初始化的逻辑
+            edge.style.endArrow = {
+              path: G6.Arrow.vee(10, 10, width / 2),
+              fill: result.stroke,
+              stroke: result.stroke,
+              lineDash: [0],
+              d: width / 2,
+            }
           }
 
         } else {
@@ -448,6 +474,11 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
       }
     }
 
+
+    // 字段同步逻辑
+    if (edge.config?.resourceInfo?.monitorState) {
+      edge.monitorState = edge.config?.resourceInfo?.monitorState;
+    }
 
     result.push(edge);
   })
@@ -670,6 +701,7 @@ const executeAnimation = (node, graph, focus = true) => {
   // graph.stopAnimate();
   let targetImg = node.get('group').findAll(() => true);
   const { type } = node.getModel();
+
   // normal style
 
   if (focus) {
@@ -699,7 +731,7 @@ const executeAnimation = (node, graph, focus = true) => {
         return;
       }
 
-      if (name.includes("node-text-shape")) {
+      if (name.includes("node-text-shape") || name === 'link-ip-shape') {
         item.animate(
           (ratio) => {
             const diff = ratio <= 0.5 ? ratio * 100 : (1 - ratio) * 100;
@@ -738,9 +770,7 @@ const executeAnimation = (node, graph, focus = true) => {
         );
       }
     })
-  }
-
-  if (type === 'topo-node-card') {
+  } else if (type === 'topo-node-card') {
     const hideItems = []
     targetImg.forEach(item => {
       const { width, height, r, x, y, fontSize } = item.attrs;
@@ -759,7 +789,7 @@ const executeAnimation = (node, graph, focus = true) => {
         return;
       }
 
-      if (name.includes("card-node-text-rect-shape")) {
+      if (name.includes("card-node-text-rect-shape") || name === 'link-ip-shape') {
         // 卡片模式文字底图色块
         const textHeight = item.attr('height');
 
@@ -819,6 +849,51 @@ const executeAnimation = (node, graph, focus = true) => {
         );
       }
     })
+  } else if (type === 'topo-node-terminal') {
+    const hideItems = []
+    targetImg.forEach(item => {
+      const { width, height, r, x, y, fontSize } = item.attrs;
+      const name = item.get('name');
+
+      if (name.includes("node-terminal-text-shape")) {
+        item.animate(
+          (ratio) => {
+            const diff = ratio <= 0.5 ? ratio * 100 : (1 - ratio) * 100;
+            return {
+              x: x - diff / 10,
+              y: y + diff / 2,
+              fontSize: fontSize + diff / 8,
+            };
+          },
+          {
+            duration: 2000,
+            easing: 'easeCubic',
+          },
+        );
+      } else {
+        const sizeRatio = width / height;
+        item.animate(
+          (ratio) => {
+            const diff = ratio <= 0.5 ? ratio * 100 : (1 - ratio) * 100;
+            return {
+              x: x - diff / 2,
+              y: y - diff / 2,
+              width: width + diff,
+              height: height + diff / sizeRatio,
+            };
+          },
+          {
+            duration: 2000,
+            easing: 'easeCubic',
+            callback: () => {
+              hideItems.forEach(item => {
+                item.show();
+              })
+            }
+          },
+        );
+      }
+    })
   }
 
   setTimeout(() => {
@@ -827,6 +902,9 @@ const executeAnimation = (node, graph, focus = true) => {
 };
 
 const isFloatImgById = (id) => {
+  if (!id) {
+    return false;
+  }
   return id.includes(floatBg);
 };
 
@@ -916,7 +994,7 @@ const formatEdgeLabel = (edgeModel) => {
 }
 
 const formatEdgeColor = (edgeModel, options) => {
-  let { deviceOff, style, workingState, stpStatus, maxLevel } = edgeModel;
+  let { deviceOff, style, workingState, stpStatus, maxLevel, monitorState } = edgeModel;
   let { AlarmLevel, alarmFilter } = options;
 
   let result = {
@@ -925,19 +1003,23 @@ const formatEdgeColor = (edgeModel, options) => {
   }
 
 
-  //!颜色优先级： 离线状态 > 一端离线 > 告警等级
+  //!颜色优先级： 一端离线 = 离线状态 < 告警等级
 
   if (!alarmFilter) {
     alarmFilter = 1;
   }
 
 
-  // 告警等级
-  if (
-    AlarmLevel[maxLevel]?.color
-    && maxLevel >= alarmFilter
-  ) {
-    result.stroke = AlarmLevel[maxLevel]?.color;
+  // 离线状态
+  if (stpStatus && stpStatus !== "0") {
+    // 环网链路阻塞，灰色
+    result.stroke = "#a8a8a8";
+    result.lineDash = 1;
+  } else if (workingState?.toUpperCase() === "OFFLINE") {
+    result.stroke = "#EC3F3F"; //red
+    result.lineDash = 1;
+  } else {
+    // result.stroke = "#5dbc50"; // green
   }
 
   // 一端离线
@@ -945,16 +1027,13 @@ const formatEdgeColor = (edgeModel, options) => {
     result.stroke = "#ec3f3f";
   }
 
-  // 离线状态
-  if (stpStatus && stpStatus !== "0") {
-    // 环网链路阻塞，灰色
-    result.stroke = "#a8a8a8";
-    result.lineDash = 1;
-  } else if (workingState === "offline") {
-    result.stroke = "#EC3F3F"; //red
-    result.lineDash = 1;
-  } else {
-    // result.stroke = "#5dbc50"; // green
+  // 告警等级
+  if (
+    AlarmLevel[maxLevel]?.color
+    && maxLevel >= alarmFilter
+    && monitorState !== '0'
+  ) {
+    result.stroke = AlarmLevel[maxLevel]?.color;
   }
 
   return result;
@@ -1161,6 +1240,52 @@ const makeItemCapture = (items, update = false) => {
   })
 }
 
+const getDefaultColor = () => {
+  return window.localStorage.getItem('theme') === 'dark' ? "#ffffff" : "#000000";
+}
+
+/**
+ * 由于链路的颜色箭头不能同步在 topoEdge.js 里处理，所以用该方法补足同步处理过程
+ * @param {*} edgeModel 链路对象 getModle() 的返回值
+ * @param {*} options 按需定义字段
+ * @returns 注意调用该函数时，需要同时把 return 值（即edgeModel)写入节点的 update 方法中，才能正常更新。如 item.update({style: edgeModel.style})
+ */
+const updateArrowColor = (edgeModel, options) => {
+  if (!options) {
+    return edgeModel;
+  }
+  if (options.updateModel) {
+    edgeModel = { ...edgeModel, ...options.updateModel };
+  }
+  const result = formatEdgeColor(edgeModel, { AlarmLevel: options.AlarmLevel });
+  if (edgeModel.style.startArrow && edgeModel.style.opacity !== 0) {
+    edgeModel.style.startArrow.fill = result.stroke;
+    edgeModel.style.startArrow.stroke = result.stroke;
+  }
+  if (edgeModel.style.endArrow && edgeModel.style.opacity !== 0) {
+    edgeModel.style.endArrow.fill = result.stroke;
+    edgeModel.style.endArrow.stroke = result.stroke;
+  }
+  return edgeModel;
+}
+
+const formatTextColor = ({ fill, ref }) => {
+  if (ref.mode === "widget") {
+    // 是否匹配主题色，默认true
+    if (ref.matchingThemeColor) {
+      fill = ref.$$theme === "dark" ? "#ffffff" : "#000000";
+    }
+  } else if (ref.config?.backgroundSet.bgImg === "") {
+    // 阻止底色与主题色相同导致文本看不清
+    if (fill === "#000000" && ref.$$theme === "dark") {
+      fill = "#ffffff";
+    }
+    if (fill === "#ffffff" && ref.$$theme === "light") {
+      fill = "#000000";
+    }
+  }
+  return fill;
+};
 
 export {
   nodesToServer,
@@ -1185,4 +1310,7 @@ export {
   getFloatImgModels,
   getFloatImgModelsMap,
   makeItemCapture,
-}
+  getDefaultColor,
+  updateArrowColor,
+  formatTextColor,
+};

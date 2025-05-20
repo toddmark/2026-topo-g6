@@ -1,5 +1,5 @@
 import communicationService from '@/api/systemSetting/communication/communicationService.js';
-import { getArray } from '@/utils';
+import { getArray } from '@/utils/index';
 
 export default {
     name: "communication",
@@ -45,7 +45,6 @@ export default {
         },
         showPwd:false,
         mode: 'review',
-        testing: false,
       }
 
     },
@@ -55,6 +54,10 @@ export default {
       },
       ifWeChatBot() {
         return this.form?.code === "weChatBotKey";
+      },
+      isShowAccountFormItem() {
+        // 企业微信不需要输入账户
+        return !this.ifWeChatBot;
       },
     },
     created() {
@@ -143,10 +146,30 @@ export default {
         this.testForm.title = ''
         this.testForm.content = ''
       },
+      getWeChatBotData() {
+        const { title, content, code } = this.testForm;
+        const data = { title, content, code };
+        const property = getArray(this.form.property);
+        const targetKeyObj = property.find((item) => {
+          return item.name === "key";
+        });
+
+        if (targetKeyObj) {
+          data.receiver = targetKeyObj.value;
+        }
+
+        return data;
+      },
       testCom() {
         this.$refs.testForm.validate((valid) => {
           if (valid) {
-            communicationService.testCommunication(this.testForm).then(res => {
+            let data = this.testForm;
+
+            if (this.ifWeChatBot) {
+              data = this.getWeChatBotData();
+            }
+
+            communicationService.testCommunication(data).then(res => {
               if(res.status === 200 && res.data) {
                 this.$message({
                   message: '发送成功',
@@ -167,37 +190,6 @@ export default {
             return false;
           }
         });
-      },
-      async testWeChat() {
-        const valid = await this.validateForm();
-        if (!valid) return;
-
-        this.testForm.receiver = "test";
-        this.testForm.title = "test";
-        this.testForm.content = "test";
-
-        this.testing = true;
-
-        communicationService
-          .testCommunication(this.testForm)
-          .then((res) => {
-            if (res.status === 200 && res.data) {
-              this.$message({
-                message: "发送成功",
-                type: "success",
-              });
-            } else {
-              // res.data 是发送成功/失败的标识，status只是代表请求成功
-              const message =
-                res.status === 200 && !res.data
-                  ? "发送失败"
-                  : `发送失败：${res.message}`;
-              this.$errorTip(message);
-            }
-          })
-          .finally(() => {
-            this.testing = false;
-          });
       },
       comClick(item, e) {
         const setCurrent = () => {

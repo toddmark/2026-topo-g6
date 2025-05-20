@@ -67,18 +67,24 @@ export default {
     bubbling(action, info) {
       this.$emit("action", action, info);
     },
-    $afterSave(id) {
-      console.log(0)
+    $afterSave(id, options) {
       if (this.element.parameters.mode == "component") {
         if (this.$refs.custom.$afterSave != null) {
-          console.log(1)
-          this.$refs.custom.$afterSave(id);
+          this.$refs.custom.$afterSave(id, options);
         }
       }
     },
     $validate() {
       return new Promise((resolve, reject) => {
-        resolve(true);
+        if (this.element.parameters.mode == "component" && this.$refs.custom.$validate != null) {
+          this.$refs.custom.$validate().then(valid => {
+            resolve(valid)
+          }).catch(err => {
+            reject(err)
+          })
+        } else {
+          resolve(true);
+        }
       });
     },
   },
@@ -107,7 +113,7 @@ export default {
       var component = new MyComponent().$mount();
       document.getElementById(this.customId).appendChild(component.$el);
     }else{
-      
+
     }
   },
   computed: {

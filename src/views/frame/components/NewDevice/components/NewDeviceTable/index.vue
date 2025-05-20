@@ -70,6 +70,13 @@
     padding: 16px;
   }
 }
+.skyblue-column {
+  ::v-deep {
+    .link-tooltip-text {
+      color: #30b0c7 !important;
+    }
+  }
+}
 .green-column {
   ::v-deep {
     .link-tooltip-text {

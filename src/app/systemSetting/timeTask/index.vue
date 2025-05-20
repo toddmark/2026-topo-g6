@@ -26,15 +26,11 @@
             <hite-enum
               v-if="data.column.name == 'status'"
               :class="getExecStatusColor(data.row.status)"
+              enum="monitor_state"
               :value="data.row.status"
-              :options="[
-                { label: '停用', value: 0 },
-                { label: '启用', value: 1 },
-              ]"
             ></hite-enum>
             <div v-if="data.column.name === 'executeTimes'">
-              <p>成功{{ data.row.succeedTime }}</p>
-              <p>失败{{ data.row.failedTime }}</p>
+              <p>成功{{ data.row.succeedTime }} &emsp; 失败{{ data.row.failedTime }}</p>
             </div>
             <hite-enum
               v-if="data.column.name == 'executeStatus'"
@@ -52,18 +48,61 @@
       </div>
     </div>
     <hite-dialog
-      title="执行结果"
+      title="执行记录"
       :visible.sync="dialogRecord"
-      width="80%"
-      height="60%"
+      width="1000px"
+      height="80%"
+      @close="closeRecord"
     >
-      <TimeTaskRecord
-        :searchBar="false"
-        :filter="filter"
-        :onlyLast="onlyLast"
-      />
+      <div class="dialog-wrapper">
+        <div class="dialog-table">
+          <hite-main-table
+            ref="recordTable"
+            v-model="recordTableConfig"
+            :page="recordPage"
+            :searchBar="false"
+            v-loading="loading"
+          >
+            <template #headers>
+              <hite-button
+                permission="sso:timeTaskRecord:del"
+                @click="batchDelTimeTask"
+                >删除</hite-button
+              >
+            </template>
+            <template v-slot:row="data">
+              <hite-enum
+                v-if="data.column.name === 'enable'"
+                :class="getRuleStatusColor(data.row.enable)"
+                :value="data.row.enable"
+                enum="report_rule_status"
+              ></hite-enum>
+              <div
+                v-if="data.column.name === 'result'"
+                class="white-space"
+                danger
+                v-html="data.row.result"
+              ></div>
+              <hite-enum
+                v-if="data.column.name == 'status'"
+                :class="getResultExec(data.row.status)"
+                :value="data.row.status"
+                :options="[
+                  { label: '执行中', value: 0 },
+                  { label: '成功', value: 1 },
+                  { label: '中断', value: 2 },
+                  { label: '失败', value: 3 },
+                ]"
+              ></hite-enum>
+              <div v-if="data.column.name === 'duration'">
+                {{ durationTime(data.row.finishedTime, data.row.executeTime) }}
+              </div>
+            </template>
+          </hite-main-table>
+        </div>
+      </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogRecord = false">关闭</hite-button>
+        <hite-button @click="closeRecord">关闭</hite-button>
       </div>
     </hite-dialog>
   </div>
@@ -71,7 +110,6 @@
 
 <script>
 import timeTaskService from "@/api/systemSetting/timetTask/timeTaskService";
-import { template } from "lodash";
 import TimeTaskRecord from "../timeTaskRecord/index.vue";
 
 export default {
@@ -114,12 +152,12 @@ export default {
             type: "router",
             router: { name: "timeTaskView", params: "id" },
           },
-          {
-            name: "type",
-            label: "分类",
-            width: 100,
-            widthFixed: true,
-          },
+          // {
+          //   name: "type",
+          //   label: "分类",
+          //   width: 100,
+          //   widthFixed: true,
+          // },
           {
             name: "cron",
             label: "周期",
@@ -130,10 +168,7 @@ export default {
             name: "status",
             label: "状态",
             type: "template",
-            options: [
-              { label: "停用", value: 0 },
-              { label: "启用", value: 1 },
-            ],
+            enum: "monitor_state",
             width: 80,
             widthFixed: true,
           },
@@ -141,8 +176,10 @@ export default {
             name: "executeTimes",
             type: "template",
             label: "执行次数",
-            width: 120,
+            width: 140,
             widthFixed: true,
+            sortable: false,
+            search: false,
           },
           {
             name: "executeTime",
@@ -185,8 +222,8 @@ export default {
             },
             {
               name: "recordList",
-              label: "执行列表",
-              icon: "list",
+              label: "执行记录",
+              icon: "&#xe6cf;",
               permission: "sso:timeTaskRecord:view",
               act: this.checkRecord,
             },
@@ -198,7 +235,7 @@ export default {
               act: this.updateStatus,
               hide: true,
               validate: (row, index) => {
-                return row.status === 0;
+                return row.status === '0';
               },
             },
             {
@@ -209,27 +246,27 @@ export default {
               act: this.updateStatus,
               hide: true,
               validate: (row, index) => {
-                return row.status === 1;
+                return row.status === '1';
               },
             },
             {
               name: "edit",
               label: "编辑",
               icon: "edit",
-              // permission: "report:rule:edit",
+              permission: "sso:timeTask:edit",
               act: this.goEdit,
               validate: (row, index) => {
-                return row.status === 0;
+                return row.status.toString() === '0';
               },
             },
             {
               name: "del",
               label: "删除",
               icon: "delete",
-              // permission: "report:rule:del",
+              permission: "sso:timeTask:del",
               act: this.delTimeTask,
               validate: (row, index) => {
-                return row.status === 0;
+                return row.status.toString() === '0';
               },
             },
           ],
@@ -239,7 +276,92 @@ export default {
       page: [],
       dialogRecord: false,
       filter: null,
-      onlyLast: false,
+      recordTableConfig: {
+        selectMode: this.searchBar ? "multi" : false,
+        refresh: {
+          topics: "task_record",
+        },
+        columns: [
+          // {
+          //   name: "label",
+          //   label: "名称",
+          //   width: 120,
+          //   widthFixed: true,
+          // },
+          {
+            name: "planLabel",
+            label: "任务名称",
+            width: 100,
+            widthFixed: true,
+          },
+          {
+            name: "executeTime",
+            label: "执行时间",
+            type: Date,
+            width: 180,
+            widthFixed: true,
+          },
+          {
+            name: "finishedTime",
+            label: "完成时间",
+            type: Date,
+            width: 180,
+            widthFixed: true,
+          },
+          {
+            name: "duration",
+            type: "template",
+            label: "耗时",
+            width: 150,
+            search: false,
+          },
+          {
+            name: "result",
+            type: "template",
+            label: "执行结果",
+            width: 150,
+          },
+          {
+            name: "executor",
+            label: "执行人",
+            width: 100,
+            widthFixed: true,
+          },
+          // {
+          //   name: "status",
+          //   label: "状态",
+          //   type: "template",
+          //   width: 80,
+          //   widthFixed: true,
+          // },
+        ],
+        operation: {
+          actions: [
+            {
+              name: "downloadWord",
+              label: "下载",
+              permission: "sso:timeTaskRecord:view",
+              icon: "&#xe6a9;",
+              act: this.download,
+              hide: false,
+              validate: (row, index) => {
+                return !!row.resultAtt;
+              },
+            },
+            {
+              name: "del",
+              label: "删除",
+              icon: "delete",
+              permission: "sso:timeTaskRecord:del",
+              act: this.deleteItem,
+            },
+          ],
+        },
+        sort: { column: "finishedTime", order: "desc" },
+      },
+      recordPage: [],
+      currentTaskRow: null,
+      loading: false,
     };
   },
   mounted() {},
@@ -272,7 +394,10 @@ export default {
     getTaskPlanList(config) {
       timeTaskService.getPlanPage(config).then((res) => {
         if (res.status) {
-          this.page = res.data.rows;
+          this.page = res.data.rows.map((item) => ({
+            ...item,
+            status: item.status.toString(),
+          }));
           this.tableConfig.total = res.data.total;
         }
       });
@@ -316,7 +441,7 @@ export default {
         return;
       }
 
-      selection = selection.filter((sel) => sel.status === 0);
+      selection = selection.filter((sel) => sel.status === '0');
       if (selection.length === 0) {
         this.$message({
           message: "没有停用规则，不能进行删除",
@@ -358,34 +483,46 @@ export default {
     execTaskPlan(row) {
       timeTaskService.executeTaskPlan(row.id, row.samplingAppId).then((res) => {
         if (res.status === 200) {
-          this.checkRecord(row, true);
+          this.$success(res.message);
         } else {
           this.$errorTip(res.message);
         }
       });
     },
 
-    checkRecord(row, onlyLast) {
+    checkRecord(row) {
+      this.currentTaskRow = row;
       this.dialogRecord = true;
       this.filter = {
-        column: "planId",
-        comparison: "EQ",
-        params: row.id,
-        condition: "AND",
-        enumMultiple: false,
-        meta: false,
+        pageNum: 1,
+        pageSize: 15,
+        filters: [
+          {
+            column: "planId",
+            comparison: "EQ",
+            params: row.id,
+            condition: "AND",
+            enumMultiple: false,
+            meta: false,
+          },
+        ],
+        order: "",
+        sort: { column: "finishedTime", order: "desc" },
       };
 
-      if (typeof onlyLast === "boolean") {
-        this.onlyLast = onlyLast;
-      } else {
-        this.onlyLast = false;
-      }
+      this.loading = true;
+      timeTaskService.getTaskRecordPage(this.filter).then((res) => {
+        this.loading = false;
+        if (res.status === 200) {
+          this.recordPage = res.data.rows;
+          this.recordTableConfig.total = res.data.total;
+        }
+      });
     },
 
     updateStatus(row) {
       timeTaskService
-        .updateStatusTaskPlan(row.id, { status: row.status === 0 ? 1 : 0 })
+        .updateStatusTaskPlan(row.id, { status: row.status === '0' ? 1 : 0 })
         .then((res) => {
           if (res.status === 200) {
             this.$success(res.message);
@@ -400,6 +537,51 @@ export default {
           id: row.id,
         },
       });
+    },
+
+    durationTime(finishedTime, executeTime) {
+      let value = (finishedTime - executeTime) / 1000;
+      if (value < 0 || isNaN(value)) {
+        value = 0;
+      }
+      if (value === 0) {
+        value = 1;
+      }
+      return value + "秒";
+    },
+
+    closeRecord() {
+      this.dialogRecord = false;
+      this.recordPage = [];
+    },
+
+    deleteItem(row) {
+      this.$hiteConfirm("确认删除吗?", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      }).then(() => {
+        timeTaskService.delTaskRecord([row.id]).then((res) => {
+          if (res.status === 200) {
+            // this.$message({
+            //   message: '删除成功',
+            //   type: 'success'
+            // });
+            this.$deleteInfo(res.data);
+            this.checkRecord(this.currentTaskRow);
+          } else {
+            // this.$message({
+            //   message: '删除失败:'+res.message,
+            //   type: 'error'
+            // });
+            this.$errorTip("删除失败:" + res.message);
+          }
+        });
+      });
+    },
+
+    download(row) {
+      timeTaskService.downloadRecord(row.id);
     },
   },
 };

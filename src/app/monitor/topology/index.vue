@@ -71,13 +71,13 @@ export default {
       }
       this.loadedUserDetail = true;
     },
-    changeCurrentTopo(id, isSubnet = false) {
+    changeCurrentTopo({id, isSubnet = false, searchLabel, locationData}) {
       this.time = new Date();
       this.loading = true;
       if (id === null) {
         this.$refs["mainTopo"].graph.destroy();
       }
-      this.$refs["mainTopo"].changeCurrentTopo(id, isSubnet);
+      this.$refs["mainTopo"].changeCurrentTopo({id, isSubnet, searchLabel, locationData});
     },
     getLeftTree() {
       return this.$refs.leftTree;
@@ -101,6 +101,9 @@ export default {
     },
     closeLeft() {
       this.$refs["mainTopo"].changeSize();
+    },
+    openNameDialog() {
+      this.$refs['leftTree'].openNameDialog('拓扑图');
     },
   },
 };

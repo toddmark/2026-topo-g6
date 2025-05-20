@@ -84,9 +84,11 @@ export default {
       let responsedCount = 0;
 
       selection.forEach((item, index) => {
-        const { config, ip, label, metaClass, id } = item;
+        const { config, ip, label, metaClass, id, taskKey, uploadCode } = item;
         const data = {
           config,
+          taskKey,
+          uploadCode,
           ip,
           label,
           metaClass,
@@ -131,13 +133,16 @@ export default {
                 this.batchCfg.text = "下发操作完成";
                 this.batchCfg.textDot = "false";
                 // 计时器延迟一秒，为了显示100%
-                setTimeout(() => {
+                setTimeout(async () => {
                   this.executing = false;
                   this.batchCfg.loading = false;
+
+                  await this.$commonHiteConfirm({
+                    text: "若恢复成功，需重启交换机",
+                    showCancelButton: false,
+                  });
+
                   this.$success("下发操作完成，请查看下发状态");
-                  setTimeout(() => {
-                    this.$commonHiteConfirm({ text: "恢复成功后需重启交换机", showCancelButton: false });
-                  }, 500);
                 }, 1000);
               }
             });

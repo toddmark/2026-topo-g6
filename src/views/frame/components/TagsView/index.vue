@@ -80,7 +80,7 @@
         v-for="[path, item] in visitedViewsGroup"
       >
         <el-dropdown
-          v-if="item.length > 1"
+          v-if="item && item.length > 1"
           @command="handleCommand"
           :show-timeout="0"
         >
@@ -823,6 +823,7 @@ export default {
         color: var(--basic-font-color);
         height: 100%;
         line-height: 34px;
+        user-select: none;
       }
       .tab-item-subTitle {
         max-width: 56px;
@@ -941,12 +942,16 @@ export default {
 .tag-group-dropmenu {
   overflow: auto;
   max-height: 300px;
-  li.el-dropdown-menu__item.active {
-    color: var(--tags-view-item-active-color);
-  }
-  .tab-group-item-btn {
-    margin-left: 5px;
-    float: right;
+  li.el-dropdown-menu__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    &.active {
+      color: var(--tags-view-item-active-color);
+    }
+    .tab-group-item-btn {
+      margin-left: 5px;
+    }
   }
 }
 
@@ -954,7 +959,7 @@ export default {
 .custom-menu {
   display: none;
   position: fixed;
-  z-index: 1000;
+  z-index: 2001;
   width: 150px;
   // padding-top: 4px;
   // padding-bottom: 4px;

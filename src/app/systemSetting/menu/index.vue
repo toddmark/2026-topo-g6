@@ -238,6 +238,7 @@
                         >
                         </hite-input>
                         <hite-input
+                          class="dash-board-ipt"
                           :value="dashboardLabel"
                           readonly="readonly"
                           placeholder="请选择"
@@ -393,6 +394,7 @@
             v-model="dashboardTableConfig"
             :page="dashboardPage"
             @load="getDashboardList"
+            v-if="dialogDashBoardVisible"
           >
           </hite-main-table>
         </div>
@@ -703,5 +705,19 @@
 }
 .enable-open-tab {
   line-height: 32px;
+}
+.dash-board-ipt {
+  ::v-deep {
+    .el-input__inner[readonly] {
+      color: var(--basic-font-color);
+      background: var(--input-bg-color);
+      border: 1px solid var(--basic-border-color);
+    }
+    .el-input-group__append {
+      color: var(--basic-font-color);
+      background: var(--input-bg-color);
+      border-color: var(--basic-border-color);
+    }
+  }
 }
 </style>

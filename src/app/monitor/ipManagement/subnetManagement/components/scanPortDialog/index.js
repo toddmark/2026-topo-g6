@@ -1,11 +1,6 @@
 import PortTable from "../portTable/index.vue";
-import { manualScan } from "./utils/request";
-import {
-  getDefaultTableData,
-  getPort2Desc,
-  getRules,
-  getProgressCfg,
-} from "./utils/config";
+import { manualScan, queryForm, saveForm } from "./utils/request";
+import { getRules, getPortOptions } from "./utils/config";
 
 export default {
   name: "ScanPortDialog",
@@ -22,16 +17,32 @@ export default {
   },
   data() {
     return {
-      form: {
-        ports: getDefaultTableData(),
-      },
-      port2Desc: getPort2Desc(),
+      loading: false,
+      form: { ports: [] },
+      options: getPortOptions(),
       rules: getRules(),
       cfmBtnLoading: false,
-      progressCfg: getProgressCfg(),
     };
   },
+  created() {
+    this.init();
+  },
   methods: {
+    async init() {
+      this.loading = true;
+      await this.queryForm();
+      this.loading = false;
+    },
+    async queryForm() {
+      const { subnet } = this;
+      const { success, data, message } = await queryForm({ subnet });
+
+      if (success) {
+        this.form.ports = data;
+      } else {
+        this.$errorTip(message);
+      }
+    },
     close() {
       this.$emit("close");
     },
@@ -45,28 +56,28 @@ export default {
       const valid = await this.validate();
       if (!valid) return;
 
-      const map = this.form.ports.reduce((map, row) => {
-        map.set(row.port, true);
-        return map;
-      }, new Map());
-      const ports = Array.from(map.keys());
+      const { subnet } = this;
+      const { ports } = this.form;
+      const promiseList = [];
+      const reqData = { subnet, ports };
+      promiseList.push(saveForm(reqData));
+      promiseList.push(manualScan(reqData));
 
-      try {
-        this.cfmBtnLoading = true;
-        const { result, message, data } = await manualScan({
-          subnet: this.subnet,
-          ports,
-        });
-        this.cfmBtnLoading = false;
+      this.cfmBtnLoading = true;
+      const resultList = await Promise.all(promiseList);
+      this.cfmBtnLoading = false;
 
-        if (result) {
-          this.start();
-          this.close();
-        } else {
-          this.$error(message);
-        }
-      } catch (err) {
-        console.error(err);
+      const [saveResult, scanResult] = resultList;
+
+      if (!saveResult.success) {
+        console.error(saveResult.message);
+      }
+
+      if (scanResult.success) {
+        this.start();
+        this.close();
+      } else {
+        this.$errorTip(scanResult.message);
       }
     },
   },

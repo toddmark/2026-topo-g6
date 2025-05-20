@@ -107,20 +107,23 @@ export default {
             reject("保存失败：" + err)
           })
         }).catch(err => {
+          this.$message.error('有校验项不通过');
           if(typeof err === 'object' && err.noticeMode && err.noticeMode === 'form') {
             this.$errorTip("保存失败：" + err.message);
           }
           console.log(err);
-          reject("保存失败：" + err.message)
+          let errMsg = '保存失败'
+          if(typeof err === 'object' && err.message != null && err.message !== '') {
+            errMsg = "保存失败：" + err.message
+          } else if(err != null && err !== '') {
+            errMsg = "保存失败：" + err
+          }
+          reject(errMsg)
         })
       })
     },
     onDirty() {
-      if (this.ifAfterFirstTimeDirty) {
-        this.unsave = true;
-      } else {
-        this.ifAfterFirstTimeDirty = true;
-      }
+      this.unsave = true;
     },
   },
 };

@@ -6,7 +6,7 @@
     :effect="effect"
     :arrowOffset="arrowOffset"
     :popperClass="popperClass"
-    :content="content"
+    :content="getContent({ content })"
     :transition="transition"
     :enterable="enterable"
     :hideAfter="hideAfter"
@@ -45,7 +45,7 @@
         default: 0
       },
       popperClass: String,
-      content: String,
+      content: [String, Number],
       transition: {
         type: String,
         default: 'el-fade-in-linear'
@@ -98,6 +98,10 @@
     },
     methods: {
       tooltipMouseEnter(e) {
+        if (this.__isEmptyStrOrNull(this.content)) {
+          this.tooltipHide = true
+          return false;
+        }
         let wrappedElement = null
         let tooltipChildNode = e.currentTarget.classList.contains('el-tooltip') ? e.currentTarget: e.currentTarget.querySelector('.el-tooltip');
         if(tooltipChildNode && this.type == 'table-header') {
@@ -144,6 +148,13 @@
           return element.style[styleName] || computed ? computed[styleName] : null;
         } catch (e) {
           return element.style[styleName];
+        }
+      },
+      getContent({ content }) {
+        if (this.__isEmptyStrOrNull(content)) {
+          return "";
+        } else {
+          return content + "";
         }
       },
       camelCase(name) {

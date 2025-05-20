@@ -1,13 +1,14 @@
 import Vue from "vue";
 import Sortable from "sortablejs";
 import indicatorService from '@/api/display/indicator';
-import {getArray, getObject} from "@/utils/index";
+import { splitString, getArray, getObject } from "@/utils/index";
+import ListCell from "./components/listCell/index.vue";
 import meta from "@/utils/meta.js";
 import ExpandRows from "./utils/expandRows";
 
 export default {
   name: "HiteStaticTable",
-  components: {},
+  components: { ListCell },
   model: {
     prop: 'value',
     event: ['action', 'rowClick', 'change']
@@ -94,6 +95,8 @@ export default {
       indicators: [],
       resourceId2Indicator: {},
       resizeObserver: null,
+      // 多行格子的点击项
+      crtListCell: null,
       // tableData是value的copy，目的是可以在内部操作数据，刷新el-table
       tableData: [],
       currentIndex: null,
@@ -196,6 +199,7 @@ export default {
       this.$emit('current', val);
     },
     rowClick(index, row) {
+      this.crtListCell = null;
       this.$emit('rowClick', index, row);
     },
     headerClick(column, event) {
@@ -356,6 +360,13 @@ export default {
         let name = column.name;
         // 如果name的组成形式是 A.B，则先要判断row.A是否为null，否则直接获取，容易报错Cannot read properties of null
         const ns = name.split('.')
+
+        if (column.type === "list") {
+          if (column.listKey) {
+            name = column.listKey;
+          }
+        }
+
         let result = null
         if (ns.length > 1) {
           let nsJoint = ns[0]
@@ -578,6 +589,23 @@ export default {
       // if(trEle && trEle.classList.contains("hover-row-new")) {
       //   trEle.classList.remove('hover-row-new')
       // }
+    },
+    getList(args = {}) {
+      const { data, splitSymbol = ";" } = args;
+      let list = [];
+
+      if (typeof data === "string") {
+        list = splitString({ data, symbol: splitSymbol });
+      } else {
+        list = getArray(data);
+      }
+
+      return list;
+    },
+    listCellClick(...args) {
+      const { cell } = args[0];
+      this.crtListCell = cell;
+      this.$emit("list-cell-click", ...args);
     },
     findParentEle(node, target) {
       if(!node) {

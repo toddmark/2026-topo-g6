@@ -248,7 +248,7 @@ export default {
       const { form } = args;
 
       trapSettingService
-        .editTrapAlarm(form)
+        .updateAlarmLevel(form)
         .then((res) => {
           if (res.status === 200) {
             this.$message({

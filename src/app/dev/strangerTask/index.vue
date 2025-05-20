@@ -26,12 +26,12 @@
         </hite-main-table>
       </div>
     </div>
-    <discovery-params-dialog
+    <discover-params-dialog
       v-if="discParamsDlCfg.visible"
       :visible="discParamsDlCfg.visible"
       :data="discParamsDlCfg.data"
       @close="closeDiscoveryParamsDialog"
-    ></discovery-params-dialog>
+    ></discover-params-dialog>
   </div>
 </template>
 

@@ -3,9 +3,11 @@ import RequestQueue from "@/utils/requestQueue";
 import { getObject, getNumber, getString } from "@/utils/index";
 import ImportedLog from "../ImportedLog/index.vue";
 import SelectTopoDialog from "../SelectTopoDialog/index.vue";
+import ImportFailedDialog from "../ImportFailedDialog/index.vue";
 import {
   getTableConfig,
   getSelectTopoDialogCfg,
+  getImportFailedDialogCfg,
   getProgressingCfg,
   getDelProgressingCfg,
 } from "./utils/config";
@@ -19,7 +21,7 @@ import { queryPage, singleAddReq, batchAddReq } from "./utils/request";
 
 export default {
   name: "NewDeviceDialog",
-  components: { SelectTopoDialog, ImportedLog },
+  components: { SelectTopoDialog, ImportedLog, ImportFailedDialog },
   props: {
     visible: {
       type: Boolean,
@@ -34,6 +36,7 @@ export default {
       tableConfig: getTableConfig({ vm: this }),
       page: [],
       selectTopoDialogCfg: getSelectTopoDialogCfg(),
+      importFailedDialogCfg: getImportFailedDialogCfg(),
       requestQueueIns: new RequestQueue({ concurrency: 1 }),
       selectedTab: "deviceList",
     };
@@ -64,6 +67,10 @@ export default {
       this.page = page;
       this.$set(this.tableConfig, "total", total);
     },
+    setLoading({ value }) {
+      this.progressingCfg = getProgressingCfg();
+      this.progressingCfg.loading = value;
+    },
     openSelectTopoDialog(params = {}) {
       const { selection } = params;
       this.selectTopoDialogCfg.visible = true;
@@ -72,28 +79,43 @@ export default {
     closeSelectTopoDialog() {
       this.selectTopoDialogCfg = getSelectTopoDialogCfg();
     },
+    openImportFailedDialog(params = {}) {
+      const { list } = params;
+      this.importFailedDialogCfg.visible = true;
+      this.importFailedDialogCfg.list = list;
+    },
+    closeImportFailedDialog() {
+      this.importFailedDialogCfg = getImportFailedDialogCfg();
+    },
     async execAddQueue(params = {}) {
       const { topologyList = [], selection = [] } = params;
 
-      this.progressingCfg = getProgressingCfg();
-      this.progressingCfg.loading = true;
+      this.setLoading({ value: true });
 
       const ids = selection.map(({ id }) => id);
-      if (ids) {
-      }
       const addingResult =
         ids.length === 1
           ? await singleAddReq({ id: ids[0], topologyList })
           : await batchAddReq({ ids, topologyList });
 
       if (addingResult.success) {
-        this.progressingCfg.loading = false;
-        this.$success("入库操作成功，请到入库日志中查看结果");
+        this.setLoading({ value: false });
+
+        // 如果有失败的，提示失败原因
+        if (addingResult.failList.length > 0) {
+          this.openImportFailedDialog({ list: addingResult.failList });
+
+          setTimeout(() => {
+            this.$success("入库操作成功");
+          }, 500);
+        } else {
+          this.$success("入库操作成功，请到入库日志中查看结果");
+        }
       } else {
         this.$errorTip(addingResult.message);
       }
 
-      this.progressingCfg.loading = false;
+      this.setLoading({ value: false });
     },
     // 设备入库
     addDevice(params = {}) {

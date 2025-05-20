@@ -64,6 +64,7 @@ export default {
     confirmUploadDialog(config) {
       this.uploadDialogConfig.form.fileName = config.fileName;
       this.uploadDialogConfig.form.config = config.config;
+      this.uploadDialogConfig.form.uploadCode = config.uploadCode;
       this.refresh();
       this.closeUploadDialog();
     },
@@ -85,6 +86,7 @@ export default {
     confirmBackupDialog(data) {
       this.backupDialogConfig.data.config = data.content;
       this.backupDialogConfig.data.fileName = "";
+      this.backupDialogConfig.data.taskKey = data.label;
       this.refresh();
       this.closeBackupDialog();
     },

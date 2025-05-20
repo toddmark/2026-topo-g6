@@ -49,7 +49,7 @@
                   <hite-col :span="12">
                     <hite-form-item label="密码过期时间" prop="pwdExpired">
                       <div class="time">
-                        <el-date-picker
+                        <hite-date-picker
                           v-model="form.pwdExpired"
                           :picker-options="timePickerOptions"
                           type="datetime"
@@ -57,9 +57,10 @@
                           value-format="timestamp"
                           default-time="23:59:59"
                           :placeholder="'请选择时间'"
-                          class="time-picker"
+                          class="pwd-exp-time-picker"
+                          now-btn-hidden
                         >
-                        </el-date-picker>
+                        </hite-date-picker>
                       </div>
                     </hite-form-item>
                   </hite-col>
@@ -284,7 +285,7 @@
   display: flex;
   justify-content: flex-start;
   align-items: center;
-  .time-picker {
+  .pwd-exp-time-picker {
     flex: 1;
   }
   ::v-deep {

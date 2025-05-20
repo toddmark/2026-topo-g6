@@ -161,7 +161,7 @@ export default {
     confirm() {
       this.$refs.form.validate(async (valid) => {
         if (valid) {
-          const params = JSON.parse(JSON.stringify(this.forms.dataArray));
+          const params = structuredClone(this.forms.dataArray);
           params.map((item) => {
             item.alarmType = item.alarmType instanceof Array ? item.alarmType : [item.alarmType];
             item.topologyId = this.topologyId;
@@ -169,6 +169,10 @@ export default {
 
           this.$emit("updateTopoConfig", params);
           this.dialogVisible = false;
+          // 需要调用topo save，因为 topo.config.alarmConf 后端依赖该参数做查询
+          this.parent.save(() => {
+            //nothing only for hide message
+          });
         } else {
           return false;
         }
@@ -197,7 +201,7 @@ export default {
           index: this.forms.dataArray.length.toString(),
           title: "",
           alarmLevel: [],
-          alarmType: null,
+          alarmType: 'perf',
           alarmStatus: "",
         });
       }

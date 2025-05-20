@@ -10,12 +10,12 @@
         :maxlength="maxlength" show-password></el-input>
       <div style="display: flex;" v-else>
         <el-input v-if="localReadonly || showConvertValue" :value="formatValue" disabled @focus="onFocus" @blur="onBlur"
-          @change="onChange" :style="localStyle" :maxlength="maxlength"  style="flex: 1;"></el-input>  
+          @change="onChange" :style="localStyle" :maxlength="maxlength"  style="flex: 1;"></el-input>
         <el-input v-else v-model="shell.currentValue" @focus="onFocus" @blur="onBlur"
           @change="onChange" :style="localStyle" :maxlength="maxlength"  style="flex: 1;"></el-input>
         <div class="convertBtn" v-if="element.parameters.unitConvert && !localReadonly" :title="showConvertValue? '显示原始值': '显示转换值'" @click="showConvertValue = !showConvertValue">
           <i class="iconfont" style="font-size: 16px; line-height: 30px;">{{showConvertValue? '&#xe6dc;': '&#xe6db;'}}</i>
-        </div>  
+        </div>
       </div>
     </hite-form-item>
   </hite-form>
@@ -25,6 +25,7 @@
 import viewMixins from "@/app/form/material/viewMixins.js";
 import mixins from "@/app/form/material/mixins.js";
 import scriptUtils from "@/app/form/service/scriptUtils";
+import { getStringValue } from "./util";
 
 export default {
   mixins: [mixins, viewMixins],
@@ -59,7 +60,7 @@ export default {
   data() {
     return {
       shell: {
-        currentValue: this.value,
+        currentValue: getStringValue({ value: this.value }),
       },
       showConvertValue: false,
     };
@@ -79,7 +80,7 @@ export default {
   },
   methods: {
     setCurrentValue(val) {
-      this.shell.currentValue = val;
+      this.shell.currentValue = getStringValue({ value: val });
     },
     onFocus(event) {
       this.$emit("focus", event);

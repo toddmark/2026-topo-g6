@@ -147,6 +147,8 @@ export default {
       };
       let query = {
         alarmType: alarmType,
+        resourceId:-1,
+        detectorId:-1
       };
       let filters = [{
         column: "alarmTime",

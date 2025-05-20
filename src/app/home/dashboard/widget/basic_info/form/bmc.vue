@@ -68,11 +68,9 @@
                 </div>
               </td>
             </hite-tooltip>
-            <th>部署类型</th>
-            <hite-tooltip effect="dark" :content="__translateByEnum('deploy_type', form.deployType)" :disabled="form.deployType == null || form.deployType == ''" placement="top-start">
-              <td>
-                <hite-enum v-model="form.deployType" enum="deploy_type"/>
-              </td>
+            <th>发行版本</th>
+            <hite-tooltip effect="dark" :content="form.version" :disabled="form.version == null || form.version == ''" placement="top-start">
+              <td>{{ form.version }}</td>
             </hite-tooltip>
           </tr>
           <tr class="tr">
@@ -85,16 +83,6 @@
                   <div class="alarm-level unknown" v-else>未知</div>
                 </div>
               </td>
-            </hite-tooltip>
-            <th>发行版本</th>
-            <hite-tooltip effect="dark" :content="form.version" :disabled="form.version == null || form.version == ''" placement="top-start">
-              <td>{{ form.version }}</td>
-            </hite-tooltip>
-          </tr>
-          <tr class="tr">
-            <th>运行时长</th>
-            <hite-tooltip effect="dark" :content="form.upTime" :disabled="form.upTime == null || form.upTime == ''" placement="top-start">
-              <td>{{ form.upTime }}</td>
             </hite-tooltip>
             <th>业务分类</th>
             <hite-tooltip effect="dark" :content="form.bizBusiness" :disabled="form.bizBusiness == null || form.bizBusiness == ''" placement="top-start">
@@ -121,7 +109,6 @@
 </template>
 <script>
 import widgetService from '@/api/home/widget/widgetService.js';
-import resourcePicker from "@/app/components/resource/picker/index.vue";
 import resourceMeta from "@/app/components/meta/resource/index.vue";
 import errNotice from "@/app/home/components/err-notice/index.vue"
 import onSizeChanged from "@/app/home/mixins/onSizeChanged.js"
@@ -130,7 +117,6 @@ export default {
   name: "bmcForm",
   mixins: [onSizeChanged],
   components: {
-    resourcePicker,
     resourceMeta,
     errNotice,
   },

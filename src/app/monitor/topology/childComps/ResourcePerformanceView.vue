@@ -1,15 +1,15 @@
 <template>
   <div>
-    <hite-dialog :title="type === 'performance'? '性能详情': type === 'resource'? '资源详情': '详情'" :visible.sync="ipTableVisible" width="1200px" @close="closeIpTableDialog">
+    <hite-dialog :title="type === 'performance'? '性能详情': type === 'resource'? '资源详情': '详情'" :visible.sync="ipTableVisible" :width="type === 'performance'? '1400px': '1200px'" :before-close="beforeCloseDialog">
       <div class="dialog-wrapper">
         <performance-detail v-if="type === 'performance'" :meta="meta" :id="id"/>
-        <resource-view v-else-if="type === 'resource' && mode === 'readonly'" :meta="meta" :id="id"/>
-        <resource-edit v-else-if="type === 'resource' && mode === 'edit'" ref="resourceEdit" :meta="meta" :id="id"/>
+        <!-- <resource-view v-else-if="type === 'resource' && mode === 'readonly'" :meta="meta" :id="id"/> -->
+        <resource-edit v-else-if="type === 'resource'" ref="resourceEdit" :meta="meta" :id="id"/>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeIpTableDialog">关闭</hite-button>
-        <hite-button @click="edit" v-if="type === 'resource' && mode === 'readonly'" key="readonly">编辑</hite-button>
-        <hite-button @click="save" v-if="type === 'resource' && mode === 'edit'" key="edit">保存</hite-button>
+        <!-- <hite-button @click="edit" v-if="type === 'resource' && mode === 'readonly'" key="readonly">编辑</hite-button> -->
+        <hite-button @click="save" v-if="type === 'resource'" key="edit">保存</hite-button>
       </div>
     </hite-dialog>
   </div>
@@ -56,8 +56,59 @@ export default {
       this.ipTableVisible = true
     },
     closeIpTableDialog() {
-      this.ipTableVisible = false
-      this.mode = 'readonly'
+      if(this.type === 'resource') {
+        if(this.$refs.resourceEdit.unsave) {
+          this.ipTableVisible = false
+          this.mode = 'readonly'
+          // this.$hiteConfirm('有数据未保存，确定要关闭吗?', '提示', {
+          //   confirmButtonText: '确定',
+          //   cancelButtonText: '取消',
+          //   type: 'warning'
+          // }).then(() => {
+          //   this.ipTableVisible = false
+          //   this.mode = 'readonly'
+          // }).catch(() => {
+          //   this.$message({
+          //     type: 'info',
+          //     message: '已取消操作'
+          //   })
+          // })
+        } else {
+          this.ipTableVisible = false
+          this.mode = 'readonly'
+        }
+      } else {
+        this.ipTableVisible = false
+        this.mode = 'readonly'
+      }
+    },
+    beforeCloseDialog(done) {
+      if(this.type === 'resource') {
+        if(this.$refs.resourceEdit.unsave) {
+          this.$hiteConfirm('有数据未保存，确定要关闭吗?', '提示', {
+            confirmButtonText: '确定',
+            cancelButtonText: '取消',
+            type: 'warning'
+          }).then(() => {
+            // this.ipTableVisible = false
+            done()
+            this.mode = 'readonly'
+          }).catch(() => {
+            this.$message({
+              type: 'info',
+              message: '已取消操作'
+            })
+          })
+        } else {
+          // this.ipTableVisible = false
+          done()
+          this.mode = 'readonly'
+        }
+      } else {
+        // this.ipTableVisible = false
+        done()
+        this.mode = 'readonly'
+      }
     },
     async toResourceView(row) {
       const formName = this.__getMetaForm(row.metaClass, "RESOURCE", "performance");
@@ -105,6 +156,7 @@ export default {
     save() {
       this.$refs.resourceEdit.save().then(() => {
         this.closeIpTableDialog()
+        this.$emit("refreshTopo");
       })
     }
   },

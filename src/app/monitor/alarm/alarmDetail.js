@@ -24,6 +24,8 @@ import DetailTrap from '@/app/monitor/alarm/detail/trap.vue';
 import AlarmInput from '@/app/components/alarm/input';
 
 import { getKeywords } from "./utils/index";
+import VideoPlayDialog from "./detail/components/videoPlayDialog/index.vue";
+import { getVideoDialogCfg } from "./utils/config";
 
 export default {
   name: 'alarmDetail',
@@ -37,7 +39,8 @@ export default {
     DetailStorm,
     DetailSyslog,
     DetailTrap,
-    AlarmInput
+    AlarmInput,
+    VideoPlayDialog,
   },
   provide() {
     return {
@@ -219,7 +222,8 @@ export default {
         label: "12小时",
         value: 43200
       }],
-      timer: null
+      timer: null,
+      videoDialogCfg: getVideoDialogCfg(),
     }
   },
   computed: {
@@ -384,6 +388,9 @@ export default {
     },
     goback() {
       this.$backPage({ to: { name: "alarm" }, close: true });
+    },
+    goFaReport(reportId) {
+      this.$toPage({ name: 'analysisResultDetail', params: { id: reportId } })
     },
     alarmClick(item) {
       if (item.id === this.form.id) { // 该条历史数据就是本详情页的数据，就不用跳转了
@@ -593,6 +600,12 @@ export default {
       this.addKbData.tinymceLoading = true;
       this.addKbData.btnLoading = false;
       this.$refs.addkbForm.resetFields();
+    },
+    openVideoPlayDialog() {
+      this.videoDialogCfg.visible = true;
+    },
+    closeVideoPlayDialog() {
+      this.videoDialogCfg = getVideoDialogCfg();
     },
     openSearchKbDialog() {
       if (this.form.alarmType === "perf") {

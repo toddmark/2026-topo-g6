@@ -154,12 +154,20 @@ aside {
   color: #F84040 !important;
 }
 
+.ip-offline-column {
+  color: var(--ip-offline-font-color) !important;
+}
+
 .yellow-column {
   color: #F2AE00 !important;
 }
 
 .gray-column {
   color: #979797 !important;
+}
+
+.unknown-column {
+  color: #979797;
 }
 
 // 运行状态。在线/离线/未知
@@ -307,6 +315,49 @@ aside {
 
 .alarm-level-0-bd {
   border: 2px solid rgba(82, 188, 71, 0.2);
+}
+
+.alarm-level-urgency-bg-color {
+  background-color: #F84040;
+}
+
+.alarm-level-senior-bg-color {
+  background-color: #AC2DE9;
+}
+
+.alarm-level-lurgency-bg-color {
+  background-color: #F88240;
+}
+
+.alarm-level-general-bg-color {
+  background-color: #F2EB40;
+  color: #AB8500;
+}
+
+.alarm-level-hint-bg-color {
+  background-color: #44B2FF;
+}
+
+.alarm-level-1-bg-color-thales {
+  background-color: #A9BCD8;
+}
+.alarm-level-2-bg-color-thales {
+  background-color: #52BC47;
+}
+.alarm-level-3-bg-color-thales {
+  background-color: #2D9EED;
+}
+.alarm-level-4-bg-color-thales {
+  background-color: #DA5EDA;
+}
+.alarm-level-5-bg-color-thales {
+  background-color: #F2EB40;
+}
+.alarm-level-6-bg-color-thales {
+  background-color: #E77913;
+}
+.alarm-level-7-bg-color-thales {
+  background-color: #E52626;
 }
 
 .hite-iconfont {
@@ -541,9 +592,12 @@ aside {
       }
       .el-table__column-filter-trigger {
         position: absolute;
-        right: 6px;
+        right: 8px;
         top: 50%;
         transform: translateY(-50%);
+        i {
+          transform: scale(1);
+        }
       }
 
       &.is-sortable {
@@ -551,7 +605,7 @@ aside {
           padding-right: 26px;
         }
         .el-table__column-filter-trigger {
-          right: 20px;
+          right: 21px;
         }
       }
     }
@@ -849,9 +903,12 @@ aside {
 
       .el-table__column-filter-trigger {
         position: absolute;
-        right: 6px;
+        right: 8px;
         top: 50%;
         transform: translateY(-50%);
+        i {
+          transform: scale(1);
+        }
       }
 
       &.is-sortable {
@@ -859,7 +916,7 @@ aside {
           padding-right: 26px;
         }
         .el-table__column-filter-trigger {
-          right: 20px;
+          right: 21px;
         }
       }
     }
@@ -1034,7 +1091,7 @@ aside {
   height: 100%;
   display: flex;
   flex-direction: column;
-  border: 1px solid transparent;
+  // border: 1px solid transparent;
   position: relative;
 
   .btn-group {
@@ -1142,6 +1199,7 @@ aside {
     display: flex;
     align-items: center;
     justify-content: flex-end;
+    position: relative;
 
     &::before {
       content: '';
@@ -1163,6 +1221,7 @@ aside {
     display: flex;
     align-items: center;
     justify-content: flex-end;
+    position: relative;
 
     &::before {
       content: '';
@@ -1253,6 +1312,20 @@ aside {
       .dialog-wrapper > .el-loading-mask {
         border-radius: 0 0 8px 8px;
       }
+    }
+  }
+}
+
+div.common-contextmenu.menu {
+  background: var(--basic-bg-color);
+  .menu_item__available {
+    background: var(--basic-bg-color);
+    color: var(--basic-font-color);
+    &.menu_item__divided {
+      border: none;
+    }
+    &:hover {
+      background: var(--left-menu-item-hover-bg);
     }
   }
 }

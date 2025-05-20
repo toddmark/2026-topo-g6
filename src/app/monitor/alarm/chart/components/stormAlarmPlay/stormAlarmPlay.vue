@@ -108,27 +108,27 @@
         </template>
         <template v-if="data.column.name === 'cpu'">
           <span :class="data.row.cpuException && 'exception-text'">{{
-            data.row.cpu || "--"
+            data.row.cpu || "未响应"
           }}</span>
         </template>
         <template v-if="data.column.name === 'inPkt'">
           <span :class="data.row.inPktException && 'exception-text'">{{
-            data.row.inPkt || "--"
+            data.row.inPkt || "未响应"
           }}</span>
         </template>
         <template v-if="data.column.name === 'outPkt'">
           <span :class="data.row.outPktException && 'exception-text'">{{
-            data.row.outPkt || "--"
+            data.row.outPkt || "未响应"
           }}</span>
         </template>
         <template v-if="data.column.name === 'outDiscard'">
           <span :class="data.row.outDiscardException && 'exception-text'">{{
-            data.row.outDiscard || "--"
+            data.row.outDiscard || "未响应"
           }}</span>
         </template>
         <template v-if="data.column.name === 'inDiscard'">
           <span :class="data.row.inDiscardException && 'exception-text'">{{
-            data.row.inDiscard || "--"
+            data.row.inDiscard || "未响应"
           }}</span>
         </template>
       </template>

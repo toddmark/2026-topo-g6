@@ -8,17 +8,20 @@
           key="edit"
           permission="sso:northInterface:edit"
           @click="goEdit"
-          >编辑</hite-button
+        >编辑
+        </hite-button
         >
         <hite-button v-if="ifAddMode || ifEditMode" key="save" @click="save"
-          >保存</hite-button
+        >保存
+        </hite-button
         >
         <hite-button
           v-if="ifEditMode"
           key="add"
           permission="sso:northInterface:add"
           @click="goAdd"
-          >新增</hite-button
+        >新增
+        </hite-button
         >
       </div>
       <section class="main-content">
@@ -35,7 +38,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="名称" prop="label">
-                      <hite-input v-model="form.label" placeholder="请输入" />
+                      <hite-input v-model="form.label" placeholder="请输入"/>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
@@ -99,7 +102,7 @@
                       label="主机"
                       prop="host"
                     >
-                      <hite-ip
+                      <hite-ip-address
                         v-model="form.host"
                         :readonlys="[
                           ifDetailMode,
@@ -150,121 +153,66 @@
                       label="通知类型"
                       prop="method"
                     >
-                      <el-checkbox v-model="form.resourceEnable" disabled
-                        >资源</el-checkbox
-                      >
-                      <el-checkbox
-                        v-model="form.performanceEnable"
-                        @change="
-                          (checked) =>
-                            handleEnableChange(ENUM.performance, checked)
-                        "
-                        >性能</el-checkbox
-                      >
-                      <el-checkbox
-                        v-model="form.alarmEnable"
-                        @change="
-                          (checked) => handleEnableChange(ENUM.alarm, checked)
-                        "
-                        >告警</el-checkbox
-                      >
+                      <el-checkbox v-model="form.resourceEnable" disabled>资源</el-checkbox>
+                      <el-checkbox v-model="form.performanceEnable"
+                                   @change="(checked) =>handleEnableChange(ENUM.performance, checked)">性能
+                      </el-checkbox>
+                      <el-checkbox v-model="form.alarmEnable"
+                                   @change="(checked) => handleEnableChange(ENUM.alarm, checked)">告警
+                      </el-checkbox>
+                      <el-checkbox v-model="form.stateEnable"
+                                   @change="(checked) => handleEnableChange(ENUM.state, checked)">通断
+                      </el-checkbox>
                     </hite-form-item>
                   </hite-col>
                   <el-col v-if="methods.length > 0" :span="24">
                     <hite-form-item label="通知内容">
                       <el-tabs v-model="currentTab" type="card">
-                        <el-tab-pane
-                          v-for="method in methods"
-                          :key="method.value"
-                          :name="method.value"
-                        >
-                          <span class="label__customize" slot="label">{{
-                            method.label
-                          }}</span>
+                        <el-tab-pane v-for="method in methods" :key="method.value" :name="method.value">
+                          <span class="label__customize" slot="label">{{ method.label }}</span>
                           <div class="method-body">
                             <el-row>
                               <template v-if="method.value === ENUM.resource">
                                 <el-col :span="24">
-                                  <hite-form-item
-                                    label="资源topic"
-                                    class="northInterface-form-item"
-                                    label-width="120px"
-                                    prop="resourceTopic"
-                                    key="resourceTopic"
-                                  >
-                                    <hite-input
-                                      v-model="form.resourceTopic"
-                                      :maxlength="500"
-                                      placeholder="请输入"
-                                    ></hite-input>
+                                  <hite-form-item label="资源topic" class="northInterface-form-item" label-width="120px"
+                                                  prop="resourceTopic" key="resourceTopic">
+                                    <hite-input v-model="form.resourceTopic" :maxlength="200"
+                                                placeholder="请输入"></hite-input>
                                   </hite-form-item>
-                                  <hite-form-item
-                                    label="发送频率(分钟)"
-                                    class="northInterface-form-item"
-                                    label-width="120px"
-                                    prop="resourceFrequency"
-                                    key="resourceFrequency"
-                                  >
-                                    <el-input-number
-                                      :min="60"
-                                      :precision="0"
-                                      class="interface-number"
-                                      v-model="form.resourceFrequency"
-                                      :controls="false"
-                                      placeholder="请输入"
-                                    />
+                                  <hite-form-item label="发送频率(分钟)" class="northInterface-form-item"
+                                                  label-width="120px" prop="resourceFrequency" key="resourceFrequency">
+                                    <el-input-number :min="60" :precision="0" class="interface-number"
+                                                     v-model="form.resourceFrequency" :controls="false"
+                                                     placeholder="请输入"/>
                                   </hite-form-item>
                                 </el-col>
                               </template>
-                              <template
-                                v-else-if="method.value === ENUM.performance"
-                              >
+                              <template v-else-if="method.value === ENUM.performance">
                                 <el-col :span="24">
-                                  <hite-form-item
-                                    label="性能topic"
-                                    class="northInterface-form-item"
-                                    label-width="120px"
-                                    prop="performanceTopic"
-                                    key="performanceTopic"
-                                  >
-                                    <hite-input
-                                      v-model="form.performanceTopic"
-                                      :maxlength="500"
-                                      placeholder="请输入"
-                                    ></hite-input>
+                                  <hite-form-item label="性能topic" class="northInterface-form-item" label-width="120px"
+                                                  prop="performanceTopic" key="performanceTopic">
+                                    <hite-input v-model="form.performanceTopic" :maxlength="200"
+                                                placeholder="请输入"></hite-input>
                                   </hite-form-item>
-                                  <hite-form-item
-                                    label="发送频率(分钟)"
-                                    class="northInterface-form-item"
-                                    label-width="120px"
-                                    prop="performanceFrequency"
-                                    key="performanceFrequency"
-                                  >
-                                    <el-input-number
-                                      :min="1"
-                                      :precision="0"
-                                      class="interface-number"
-                                      v-model="form.performanceFrequency"
-                                      :controls="false"
-                                      placeholder="请输入"
-                                    />
+                                  <hite-form-item label="实时发送" class="northInterface-form-item" label-width="120px"
+                                                  prop="performanceSyncEnable" key="performanceSyncEnable">
+                                    <el-checkbox v-model="form.performanceSyncEnable"></el-checkbox>
+                                  </hite-form-item>
+                                  <hite-form-item v-if="!form.performanceSyncEnable" label="发送频率(分钟)" class="northInterface-form-item"
+                                                  label-width="120px" prop="performanceFrequency"
+                                                  key="performanceFrequency">
+                                    <el-input-number :min="1" :precision="0" class="interface-number"
+                                                     v-model="form.performanceFrequency" :controls="false"
+                                                     placeholder="请输入"/>
                                   </hite-form-item>
                                 </el-col>
                               </template>
                               <template v-else-if="method.value === ENUM.alarm">
                                 <el-col :span="24">
-                                  <hite-form-item
-                                    label="告警topic"
-                                    class="northInterface-form-item"
-                                    label-width="120px"
-                                    prop="alarmTopic"
-                                    key="alarmTopic"
-                                  >
-                                    <hite-input
-                                      v-model="form.alarmTopic"
-                                      :maxlength="500"
-                                      placeholder="请输入"
-                                    ></hite-input>
+                                  <hite-form-item label="告警topic" class="northInterface-form-item" label-width="120px"
+                                                  prop="alarmTopic" key="alarmTopic">
+                                    <hite-input v-model="form.alarmTopic" :maxlength="200"
+                                                placeholder="请输入"></hite-input>
                                   </hite-form-item>
                                   <hite-form-item
                                     label="实时发送"
@@ -278,22 +226,12 @@
                                       :disabled="alarmSyncEnableDisabled"
                                     ></el-checkbox>
                                   </hite-form-item>
-                                  <hite-form-item
-                                    v-if="!form.alarmSyncEnable"
-                                    label="发送频率(分钟)"
-                                    class="northInterface-form-item"
-                                    label-width="120px"
-                                    prop="alarmFrequency"
-                                    key="alarmFrequency"
-                                  >
-                                    <el-input-number
-                                      :min="1"
-                                      :precision="0"
-                                      class="interface-number"
-                                      v-model="form.alarmFrequency"
-                                      :controls="false"
-                                      placeholder="请输入"
-                                    />
+                                  <hite-form-item v-if="!form.alarmSyncEnable" label="发送频率(分钟)"
+                                                  class="northInterface-form-item" label-width="120px"
+                                                  prop="alarmFrequency" key="alarmFrequency">
+                                    <el-input-number :min="1" :precision="0" class="interface-number"
+                                                     v-model="form.alarmFrequency" :controls="false"
+                                                     placeholder="请输入"/>
                                   </hite-form-item>
                                   <hite-form-item
                                     label="告警类型"
@@ -329,18 +267,41 @@
                                   </hite-form-item>
                                 </el-col>
                               </template>
+                              <template v-else-if="method.value === ENUM.state">
+                                <el-col :span="24">
+                                  <hite-form-item label="通断topic" class="northInterface-form-item" label-width="120px"
+                                                  prop="stateTopic" key="stateTopic">
+                                    <hite-input v-model="form.stateTopic" :maxlength="200"
+                                                placeholder="请输入"></hite-input>
+                                  </hite-form-item>
+                                  <hite-form-item label="实时发送" class="northInterface-form-item" label-width="120px"
+                                                  prop="stateSyncEnable" key="stateSyncEnable">
+                                    <el-checkbox v-model="form.stateSyncEnable"></el-checkbox>
+                                  </hite-form-item>
+                                  <hite-form-item v-if="!form.stateSyncEnable" label="发送频率(分钟)"
+                                                  class="northInterface-form-item" label-width="120px"
+                                                  prop="stateFrequency" key="stateFrequency">
+                                    <el-input-number :min="1" :precision="0" class="interface-number"
+                                                     v-model="form.stateFrequency" :controls="false"
+                                                     placeholder="请输入"/>
+                                  </hite-form-item>
+                                </el-col>
+                              </template>
                             </el-row>
                           </div>
                         </el-tab-pane>
                       </el-tabs>
                     </hite-form-item>
                   </el-col>
+                </hite-row>
+              </main>
+            </hite-collapse-item>
+
+            <hite-collapse-item title="资源配置" name="4">
+              <main class="content">
+                <hite-row>
                   <el-col :span="24">
-                    <hite-form-item
-                      label="资源配置"
-                      key="resourceClass"
-                      prop="resourceClass"
-                    >
+                    <hite-form-item label="资源类型" key="resourceClass" prop="resourceClass">
                       <div class="tree-wrapper">
                         <el-input
                           v-show="false"
@@ -414,8 +375,8 @@
                   :key="item.value"
                 >
                   <span class="checkbox-label" :title="item.label">{{
-                    item.label
-                  }}</span>
+                      item.label
+                    }}</span>
                 </hite-checkbox>
               </hite-checkbox-group>
             </div>
@@ -431,12 +392,14 @@
         element-loading-spinner=" "
       >
         <hite-button type="default" @click="closeIndicatorDialog"
-          >取消</hite-button
+        >取消
+        </hite-button
         >
         <hite-button
           :loading="indicatorDialog.cfmBtnLoading"
           @click="updateIndicator"
-          >保存</hite-button
+        >保存
+        </hite-button
         >
       </div>
     </hite-dialog>
@@ -449,10 +412,12 @@
     ::v-deep {
       .el-form-item__content {
         line-height: 32px;
+
         .ips-wrapper {
           .native-input {
             height: 30px;
           }
+
           .dot {
             height: 30px;
           }
@@ -463,6 +428,7 @@
 
   .interface-number {
     width: 100%;
+
     ::v-deep {
       .el-input__inner {
         text-align: left;
@@ -481,10 +447,12 @@
     border: 1px solid var(--basic-border-color);
     border-radius: 4px;
     padding: 8px;
+
     ::v-deep {
       .custom-tree-node {
         height: 32px;
         line-height: 32px;
+
         .node-label {
           display: inline-block;
           overflow: hidden;
@@ -492,6 +460,7 @@
           text-overflow: ellipsis;
           vertical-align: middle;
         }
+
         .row-permission {
           margin-left: 15px;
         }
@@ -504,13 +473,16 @@
   line-height: 22px;
   background: var(--select-el-tag_bg);
   padding: 4px 8px;
+
   .hite-check-group {
     white-space: normal;
   }
+
   .el-checkbox {
     display: inline-flex;
     justify-content: flex-start;
     align-items: center;
+
     ::v-deep {
       .checkbox-label {
         display: inline-block;
@@ -522,6 +494,7 @@
     }
   }
 }
+
 ::v-deep {
   .el-tabs.el-tabs--top {
     .el-tabs__header {
@@ -529,12 +502,14 @@
       border-bottom: none;
     }
   }
+
   .el-tabs--card > .el-tabs__header .el-tabs__item.is-active {
     border-bottom-color: var(--basic-bg-color) !important;
   }
 
   .hite-form .el-form-item {
     padding-right: 16px !important;
+
     .el-textarea .el-textarea__inner {
       padding: 5px 12px;
     }

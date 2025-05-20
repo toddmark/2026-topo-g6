@@ -2,6 +2,7 @@ import appAccoutService from "@/api/systemSetting/account/appAccount.js";
 import { validateIp } from "@/components/hite/ip/rule";
 import { splitString, getArray } from "@/utils/index";
 import conditionTableVue from "@/app/monitor/moSetting/syslogSetting/conditionTable";
+import metaResource from "@/app/components/meta/resource/index.vue";
 import { syslogLevel, syslogType } from "./constant";
 import { getDefaultSamplingForm, getDefaultTrapReceiveForm, getDefaultSyslogReceiveForm } from "./utils";
 import { updateSampling } from "./utils/request";
@@ -9,6 +10,7 @@ import { updateSampling } from "./utils/request";
 export default {
   name: 'sampling',
   components: {
+    metaResource,
     conditionTableVue,
   },
   computed: {
@@ -24,9 +26,18 @@ export default {
         return { label: portString, value: portString };
       });
     },
+    /*ifMetaCustom() {
+      return this.meta === "custom";
+    },*/
   },
   created() {
     this.loadPage();
+  },
+  mounted() {
+    const resourceRoot = this.__getMetaClass("Resource")
+    if(resourceRoot) {
+      this.resourceInfo([resourceRoot])
+    }
   },
   data() {
     return {
@@ -84,6 +95,7 @@ export default {
           { name: "name", label: "服务名称", width: 250, widthFixed: true },
           { name: "enable", label: "接收状态", type: "template", width: 100, widthFixed: true },
           { name: "_ipRange", label: "IP范围", width: 250, widthFixed: true },
+          { name: "_resourceClass", label: "资源类型", type: "meta", width: 350, widthFixed: true },
           { name: "description", label: "描述", width: 350 },
         ],
         operation:{
@@ -110,9 +122,6 @@ export default {
           label: [
             { required: true, message: '不能为空', trigger: 'change' }
           ],
-          // ipRange: [
-          //   { required: true, message: '不能为空', trigger: 'change' }
-          // ],
         },
       },
       edit: {
@@ -125,18 +134,13 @@ export default {
           label: [
             { required: true, message: '不能为空', trigger: 'change' }
           ],
-          // ipRange: [
-          //   { required: true, message: '不能为空', trigger: 'blur' }
-          // ],
         }
       },
       // sampling指标采集dialog -- start
       samplingDialogVisible: false,
       samplingDialogLoading: false,
       samplingForm: getDefaultSamplingForm(),
-      samplingFormRules: {
-        // ipRange: { type: "array", required: true, message: "不能为空", trigger: "change" },
-      },
+      samplingFormRules: {},
       // sampling指标采集dialog -- end
       // trap接收设置dialog -- start
       trapReceiveDialogVisible: false,
@@ -163,8 +167,10 @@ export default {
       },
       typeOptions: syslogType,
       levelOptions: syslogLevel,
+      meta: "all",
       allLevel: false,
       allType: true,
+      resourceNameLabelMap: {},
       // syslog接收设置dialog -- end
     }
 
@@ -315,11 +321,22 @@ export default {
 
         item._parentRow = expand.row;
         item._ipRange = item.ipRange.join(", ") || "-";
+        item._resourceClass = item.metaClassList.map((res) => {
+          return this.resourceNameLabelMap[res];
+        }).join(", ") || "-";
 
         return item;
       });
 
       return memberList;
+    },
+    resourceInfo(res) {
+      res.forEach(item => {
+        this.resourceNameLabelMap[item.name] = item.label;
+        if (item.children && item.children.length > 0) {
+          this.resourceInfo(item.children);
+        }
+      })
     },
     // 点击“高级设置”
     advancedSettings(row) {
@@ -350,6 +367,9 @@ export default {
               this.samplingForm = { ...this.samplingForm, id, appId };
               return;
             };
+
+            const metaClassList = getArray(data.metaClassList);
+            data.metaClassList = metaClassList;
 
             this.samplingForm = data;
           } else {

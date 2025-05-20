@@ -1,12 +1,20 @@
 <template>
   <div class="container widgetChart-container" ref="widgetChart">
     <template v-if="showChart">
-      <MainTopo mode="widget" :topologyId="topologyId" @isBusy="isBusy"/>
+      <LeftMenuTree v-show="false" ref="leftTree" />
+      <MainTopo
+        mode="widget"
+        :matching-theme-color="false"
+        :topologyId="topologyId"
+        :getLeftTree="getLeftTree"
+        @isBusy="isBusy"
+      />
     </template>
   </div>
 </template>
 
 <script>
+import LeftMenuTree from "@/app/monitor/topology/leftMenuTree/index.vue";
 import MainTopo from "@/app/monitor/topology/mainTopo/index.vue";
 import onSizeChanged from "@/app/home/mixins/onSizeChanged.js"
 
@@ -14,6 +22,7 @@ export default {
   name: "HportalChart",
   mixins: [onSizeChanged],
   components: {
+    LeftMenuTree,
     MainTopo,
   },
   props: {
@@ -46,6 +55,9 @@ export default {
     },
     refreshSize() {
       this.refreshChart()
+    },
+    getLeftTree() {
+      return this.$refs.leftTree;
     },
     isBusy(val) {
       this.busy = val

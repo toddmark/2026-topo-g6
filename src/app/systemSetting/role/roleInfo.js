@@ -10,6 +10,7 @@ import { getArray } from "@/utils/index";
 import { getCategoryTree } from "@/api/topology";
 import TopoTable from "./components/topoTable";
 import { topo, _viewId, _updateId, _deleteId, type2Key, checkedKeysSet } from "./utils/constant";
+import { ignoreMenu } from "@/views/frame/constant";
 
 export default {
   name: 'roleInfo',
@@ -36,8 +37,8 @@ export default {
 
       tableConfigSelected: {
         selectMode: "null",
-        cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
-          if(column.property == 'status') {
+        cellStyleFun: ({ row, column, rowIndex, columnIndex }) => {
+          if (column.property == 'status') {
             if (row.status == "1") {
               return { color: "#59E443" }
             } else {
@@ -46,11 +47,11 @@ export default {
           }
         },
         columns: [{ name: "name", label: "账户", width: 100, type: "router", router: { name: "accountInfo", params: "id" } },
-        { name: "status", label: "状态", width: 60, type: 'template', enum: "sso_account_status"},
+        { name: "status", label: "状态", width: 60, type: 'template', enum: "sso_account_status" },
         { name: "mobile", label: "手机号", width: 110 },
         { name: "userName", label: "人员", width: 100, type: "router", router: { name: "personDetail", params: { paramKey: "id", key: "userId" } } },
-        { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true},
-        { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true}],
+        { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
+        { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
         sort: { column: 'updatedTime', order: 'desc' },
       },
       permissionIdList: [],
@@ -124,7 +125,7 @@ export default {
           this.permissionIdList = []
           this.dataPermissionList = []
           res.data && res.data.forEach(item => {
-            if(item.type !== 'data') {
+            if (item.type !== 'data') {
               this.permissionIdList.push(item.id)
             } else {
               const dataObj = {
@@ -137,7 +138,7 @@ export default {
               this.dataPermissionObj[item.name] = dataObj
             }
           })
-          permissionService.getPermissionByType({type: 'menu'}).then(res => {
+          permissionService.getPermissionByType({ type: 'menu' }).then(res => {
             if (res.status == 200) {
               this.allMenuPermissions = {}
               res.data.forEach(item => {
@@ -149,7 +150,7 @@ export default {
               this.$errorTip(res.message)
             }
           })
-          permissionService.getPermissionByType({type: 'cmdb'}).then(res => {
+          permissionService.getPermissionByType({ type: 'cmdb' }).then(res => {
             if (res.status == 200) {
               this.allResourcePermissions = {}
               res.data.forEach(item => {
@@ -162,7 +163,7 @@ export default {
             }
           })
           // topo
-          permissionService.getPermissionByType({type: topo}).then(res => {
+          permissionService.getPermissionByType({ type: topo }).then(res => {
             if (res.status == 200) {
               this.allTopoPermissions = {}
               res.data.forEach(item => {
@@ -233,6 +234,20 @@ export default {
               const children = getArray(node.children);
               const ifDefaultChecked = checkedKeysSet.has(node.name);
               const ifCustomFlagMenu = node.flag === "1";
+              const isGroup = node.type === "group";
+
+
+              // '工业大屏模板'
+              if (ignoreMenu.includes(node.name) ) {
+                parent.children.splice(parent.children.indexOf(node), 1);
+                return false;
+              }
+
+              // 如果是group类型，并且没有子节点，则不显示
+              if (isGroup && children.length === 0) {
+                parent.children.splice(parent.children.indexOf(node), 1);
+                return false;
+              }
 
               if (ifDefaultChecked || ifCustomFlagMenu) {
                 node.disabled = true;
@@ -331,10 +346,10 @@ export default {
       this.topoPermission.tableData = tableData;
     },
     initCheckMenu(datas, type) {
-      for(let i = 0; i < datas.length; i++) {
+      for (let i = 0; i < datas.length; i++) {
         const data = datas[i]
-        if(data.viewId) {
-          if(type == 'menu') {
+        if (data.viewId) {
+          if (type == 'menu') {
             this.permissionIdList.includes(data.viewId) && this.$refs.menutree.setChecked(data.id, true, false);
           } else {
             this.permissionIdList.includes(data.viewId) && this.$refs.resourcetree.setChecked(data.id, true, false);
@@ -345,29 +360,29 @@ export default {
         //     this.checkMenu(this.permissionIdList, data, type)
         //   })
         // }
-        if(data.children && data.children.length > 0) {
+        if (data.children && data.children.length > 0) {
           this.initCheckMenu(data.children, type)
         }
       }
     },
     addPermissionId(datas, type, level) {
-      if(type === 'menu') {
-        if(this.menuLevel < level) {
+      if (type === 'menu') {
+        if (this.menuLevel < level) {
           this.menuLevel = level
         }
       } else {
-        if(this.resourceLevel < level) {
+        if (this.resourceLevel < level) {
           this.resourceLevel = level
         }
       }
-      for(let i = 0; i < datas.length; i++) {
+      for (let i = 0; i < datas.length; i++) {
         const data = datas[i]
         data.disabled = true
-        if(type === 'resource') {
+        if (type === 'resource') {
           data.actions = [
-            {label: '新增', permission: 'cmdb:resource:'+data.name+':add'},
-            {label: '编辑', permission: 'cmdb:resource:'+data.name+':edit'},
-            {label: '删除', permission: 'cmdb:resource:'+data.name+':del'},
+            { label: '新增', permission: 'cmdb:resource:' + data.name + ':add' },
+            { label: '编辑', permission: 'cmdb:resource:' + data.name + ':edit' },
+            { label: '删除', permission: 'cmdb:resource:' + data.name + ':del' },
           ]
 
           const excludeMetas = ["Link", "Subnet", "macDevice", "hubDevice"];
@@ -381,31 +396,31 @@ export default {
             });
           }
 
-          if(this.allResourcePermissions['cmdb:resource:'+data.name+':view']) {
-            data.viewId = this.allResourcePermissions['cmdb:resource:'+data.name+':view'].id
+          if (this.allResourcePermissions['cmdb:resource:' + data.name + ':view']) {
+            data.viewId = this.allResourcePermissions['cmdb:resource:' + data.name + ':view'].id
           }
-          if(data.actions && data.actions.length > 0) {
+          if (data.actions && data.actions.length > 0) {
             data.actions.forEach(item => {
-              if(item.permission) {
+              if (item.permission) {
                 const action = this.allResourcePermissions[item.permission]
                 action && (item.id = action.id)
               }
             })
           }
         } else {
-          if(this.allMenuPermissions[data.permission]) {
+          if (this.allMenuPermissions[data.permission]) {
             data.viewId = this.allMenuPermissions[data.permission].id
           }
-          if(data.actions && data.actions.length > 0) {
+          if (data.actions && data.actions.length > 0) {
             data.actions.forEach(item => {
-              if(item.permission) {
+              if (item.permission) {
                 const action = this.allMenuPermissions[item.permission]
                 action && (item.id = action.id)
               }
             })
           }
         }
-        if(data.children && data.children.length > 0) {
+        if (data.children && data.children.length > 0) {
           this.addPermissionId(data.children, type, level + 1)
         }
       }
@@ -415,7 +430,7 @@ export default {
       return (
         <span class="custom-tree-node">
           {/* <hite-tooltip content={node.label} placement="top"> */}
-            <span class="node-label" style={'width:' + (114 + (this.menuLevel - node.level)*24) + 'px'}>{node.label}</span>
+          <span class="node-label" style={'width:' + (114 + (this.menuLevel - node.level) * 24) + 'px'}>{node.label}</span>
           {/* </hite-tooltip> */}
           {
             node.isLeaf && isCheck && data.actions && data.actions.length > 0 &&
@@ -428,7 +443,7 @@ export default {
                 }
               </hite-checkbox-group>
               {
-                this.menuRowPermission[data.name] && <a style="color:#18AFFF" class="row-permission" onClick={ () => this.openMenuRowPermission(data) }>行权限配置</a>
+                this.menuRowPermission[data.name] && <a style="color:#18AFFF" class="row-permission" onClick={() => this.openMenuRowPermission(data)}>行权限配置</a>
               }
             </span>
           }
@@ -440,7 +455,7 @@ export default {
       return (
         <span class="custom-tree-node">
           {/* <hite-tooltip content={node.label} placement="top"> */}
-            <span class="node-label" style={'width:' + (114 + (this.resourceLevel - node.level)*24) + 'px'}>{node.label}</span>
+          <span class="node-label" style={'width:' + (114 + (this.resourceLevel - node.level) * 24) + 'px'}>{node.label}</span>
           {/* </hite-tooltip> */}
           {
             isCheck && data.actions && data.actions.length > 0 &&
@@ -465,13 +480,13 @@ export default {
         label: data.title
       }
       const rps = this.menuRowPermission[data.name]
-      if(rps && rps.length > 0) {
+      if (rps && rps.length > 0) {
         this.columns = []
         rps.forEach(rp => {
-          this.columns.push({label: rp.label, value: rp.name, type: rp.type, enum: rp.enum })
+          this.columns.push({ label: rp.label, value: rp.name, type: rp.type, enum: rp.enum })
         })
         const permissionObj = this.dataPermissionObj[this.rowPermission.name]
-        this.vmodel = permissionObj? JSON.parse(JSON.stringify(permissionObj.dataExpression)): null
+        this.vmodel = permissionObj ? JSON.parse(JSON.stringify(permissionObj.dataExpression)) : null
         this.dialogRowPermissonVisible = true
       }
     },
@@ -482,27 +497,27 @@ export default {
         label: data.label
       }
       this.columns = []
-      for (var key in data.properties){
+      for (var key in data.properties) {
         this.columns.push({ label: data.properties[key].label, value: data.properties[key].name });
       }
       //this.columns = data.fields.map(item => ({value: item.name, label: item.label}))
-      const permissionObj = this.dataPermissionObj['cmdb:resource:'+this.rowPermission.name+':view']
-      this.vmodel = permissionObj? JSON.parse(JSON.stringify(permissionObj.dataExpression)): null
+      const permissionObj = this.dataPermissionObj['cmdb:resource:' + this.rowPermission.name + ':view']
+      this.vmodel = permissionObj ? JSON.parse(JSON.stringify(permissionObj.dataExpression)) : null
       this.dialogRowPermissonVisible = true
     },
-    closeRowPermisson(){
+    closeRowPermisson() {
       this.vmodel = null
       this.dialogRowPermissonVisible = false;
     },
     checkMenu(v, data, type) {
       let isCheck = false
-      for(let i = 0; i < data.actions.length; i++) {
-        if(v.includes(data.actions[i].id)) {
+      for (let i = 0; i < data.actions.length; i++) {
+        if (v.includes(data.actions[i].id)) {
           isCheck = true
           break
         }
       }
-      if(type == 'menu') {
+      if (type == 'menu') {
         this.$refs.menutree.setChecked(data.id, isCheck, false);
       } else {
         this.$refs.resourcetree.setChecked(data.id, isCheck, false);

@@ -565,6 +565,7 @@
                       category="panel.port"
                     >
                     </img-setting>
+                    <span class="unknown-symbol">?</span>
                   </div>
                 </span>
               </div>
@@ -622,6 +623,7 @@
                       category="panel.port"
                     >
                     </img-setting>
+                    <span class="unknown-symbol">?</span>
                   </div>
                 </span>
               </div>
@@ -713,6 +715,7 @@
                       category="panel.port"
                     >
                     </img-setting>
+                    <span class="unknown-symbol unknown-symbol-small">?</span>
                   </div>
                 </span>
               </div>
@@ -1047,6 +1050,7 @@
           border-radius: 2px 2px 2px 2px;
           border: 1px solid var(--basic-border-color);
           background: var(--el-dialog__body-bg);
+          position: relative;
           ::v-deep {
             .el-popover__reference-wrapper {
               .img-cover-box {
@@ -1054,6 +1058,19 @@
                   border-radius: 0;
                 }
               }
+            }
+          }
+          .unknown-symbol {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            font-size: 20px;
+            height: 20px;
+            line-height: 20px;
+            transform: translate(-50%, -50%);
+            color: #DEDEDE;
+            &.unknown-symbol-small {
+              transform: translate(-50%, -50%) scale(0.5);
             }
           }
         }

@@ -249,6 +249,9 @@ export default {
     expandChange(row, expandedData) {
       this.$emit("expand-change", row, expandedData);
     },
+    listCellClick(...args) {
+      this.$emit("listCellClick", ...args);
+    },
     loadPage() {
       let config = {
         pageNum: this.config.pageNum || 1,

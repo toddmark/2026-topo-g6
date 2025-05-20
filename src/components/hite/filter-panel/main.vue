@@ -53,19 +53,25 @@
                 </hite-select>
                 <hite-select v-else-if="data.$$column && data.$$column.type === 'DATE'" v-model="data.comparison" :enum="'time_comparison'" first>
                 </hite-select>
-                <hite-select v-else-if="data.$$column && data.$$column.type === 'META'" v-model="data.comparison" :enum="'meta_comparison'" first>
+                <hite-select v-else-if="data.$$column && (data.$$column.type === 'META' || data.$$column.type === 'ENUM')" v-model="data.comparison" :enum="'meta_comparison'" first>
                 </hite-select>
-                <hite-select v-else v-model="data.comparison" :enum="'system_comparison'" first>
+                <hite-select v-else v-model="data.comparison" :options="filterSystemComparison()" first>
                 </hite-select>
               </template>
               <hite-enum v-model="data.comparison" enum="system_comparison" v-else></hite-enum>
             </div>
             <!-- 参数 -->
             <div style="flex: 2; overflow: hidden; text-overflow: ellipsis;" :class="{ 'left-border': showHeader }">
-              <range-params v-if="data.comparison.toUpperCase() === 'BT'" :column="data.$$column" :comparison="data.comparison" v-model="data.params" :readonly="readonly || !data.column"
-                style="width:100%"></range-params>
-              <params v-else :column="data.$$column" :comparison="data.comparison" v-model="data.params" :readonly="readonly || !data.column"
-                style="width:100%"></params>
+              <params-box
+                :currentValue="currentValue"
+                :data="data"
+                :meta="meta"
+                :readonly="readonly"
+                :columns="columns"
+                :resourceClass="resourceClass"
+                :columnType="columnType"
+                :useParamsSelect="useParamsSelect"
+              />
             </div>
             <!-- 关联条件 -->
             <div style="width:100px;" v-if="levelData[node.level][levelData[node.level].length - 1] !== data.index"

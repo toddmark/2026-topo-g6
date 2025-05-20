@@ -135,34 +135,50 @@
     </div>
     <div class="alarm-container">
       <div ref="topoContainer" class="graph-container" id="mountNode"></div>
-      <hite-static-table
-        ref="table"
-        :config="tableConfig"
-        :value="page"
-        :searchBar="false"
-        class="alarm-play-table"
-      >
-        <template v-slot:row="data">
-          <alarm-label
-            v-if="data.column.name === 'alarmLevel'"
-            :value="data.row.alarmLevel"
-          ></alarm-label>
-          <template v-if="data.column.name === 'theme'">
-            {{
-              data.row.alarmValue != null &&
-              data.row.alarmValue != "" &&
-              JSON.parse(data.row.alarmValue).label
-            }}
+      <div class="right-table-container">
+        <hite-static-table
+          ref="table"
+          :config="tableConfig"
+          :value="pageCopy.slice((tableConfig.pageNum - 1) * tableConfig.pageSize, tableConfig.pageNum * tableConfig.pageSize)"
+          class="alarm-play-table"
+          @sortChange="sortChange"
+        >
+          <template v-slot:row="data">
+            <alarm-label
+              v-if="data.column.name === 'alarmLevel'"
+              :value="data.row.alarmLevel"
+            ></alarm-label>
+            <template v-if="data.column.name === 'theme'">
+              {{
+                data.row.alarmValue != null &&
+                data.row.alarmValue != "" &&
+                JSON.parse(data.row.alarmValue).label
+              }}
+            </template>
+            <template v-if="data.column.name === 'indicatorLabel'">
+              {{
+                (data.row.indicatorKey != null && data.row.indicatorKey !== ""
+                  ? data.row.indicatorKey.split(":")[1]
+                  : "") + data.row.indicatorLabel
+              }}
+            </template>
           </template>
-          <template v-if="data.column.name === 'indicatorLabel'">
-            {{
-              (data.row.indicatorKey != null && data.row.indicatorKey !== ""
-                ? data.row.indicatorKey.split(":")[1]
-                : "") + data.row.indicatorLabel
-            }}
-          </template>
-        </template>
-      </hite-static-table>
+        </hite-static-table>
+        <div class="ip-table-pagination" v-if="page && page.length > 0">
+          <el-pagination
+            @size-change="tableSizeChange"
+            @current-change="tableCurrentChange"
+            :current-page.sync="tableConfig.pageNum"
+            :page-sizes="[15, 30, 50, 100]"
+            :page-size="tableConfig.pageSize"
+            small
+            layout="total, sizes, prev, pager, next, jumper"
+            :total="tableConfig.total"
+            popper-class="select_bottom"
+          >
+          </el-pagination>
+        </div>
+      </div>
     </div>
   </div>
 </template>
@@ -293,9 +309,12 @@ export default {
             width: 160,
           },
         ],
+        pageNum: 1,
+        pageSize: 15,
         sort: { column: "alarmTime", order: "desc" },
       },
       page: [],
+      pageCopy: [],
 
       pickerOptions: {
         disabledDate(time) {
@@ -542,6 +561,7 @@ export default {
       this.play = !this.play;
 
       if (this.play) {
+        let isLock = false
         this.playTimer = setInterval(() => {
           this.playNextTime = this.currentTime + this.interval * 1000;
           this.slider = this.currentTime;
@@ -551,7 +571,10 @@ export default {
             this.playTimer = null;
             return;
           }
-
+          if(isLock) {
+            return
+          }
+          isLock = true
           alarmPlayback({
             currentTime: this.currentTime,
             playNextTime: this.playNextTime,
@@ -563,6 +586,9 @@ export default {
           }).then((res) => {
             if (res.status == 200) {
               this.page = res.data.alarmDataList ? res.data.alarmDataList : [];
+              this.pageCopy = JSON.parse(JSON.stringify(this.page))
+              this.tableConfig.total = this.page.length
+              isLock = false
             } else {
               this.$errorTip(res.message);
               this.clearPlayTimer();
@@ -611,9 +637,13 @@ export default {
           if (alarmDataList?.length > 0) {
             this.resetTopo();
             this.page = alarmDataList;
+            this.pageCopy = JSON.parse(JSON.stringify(this.page))
+            this.tableConfig.total = this.page.length
           } else {
             this.resetTopo();
             this.page = [];
+            this.pageCopy = []
+            this.tableConfig.total = 0
           }
         } else {
           this.$errorTip(res.message);
@@ -639,6 +669,8 @@ export default {
       }
       this.clearPlayTimer();
       this.page = [];
+      this.pageCopy = []
+      this.tableConfig.total = 0
     },
     sliderChange(val) {
       let beforeDragPlay = this.play;
@@ -650,6 +682,7 @@ export default {
       this.currentTime = val;
       this.slider = this.currentTime;
       if (beforeDragPlay) {
+        let isLock = false
         this.play = true;
         this.playTimer = setInterval(() => {
           this.playNextTime = this.currentTime + this.interval * 1000;
@@ -660,7 +693,10 @@ export default {
             this.playTimer = null;
             return;
           }
-
+          if(isLock) {
+            return
+          }
+          isLock = true
           alarmPlayback({
             currentTime: this.currentTime,
             playNextTime: this.playNextTime,
@@ -672,6 +708,9 @@ export default {
           }).then((res) => {
             if (res.status == 200) {
               this.page = res.data.alarmDataList ? res.data.alarmDataList : [];
+              this.pageCopy = JSON.parse(JSON.stringify(this.page))
+              this.tableConfig.total = this.page.length
+              isLock = false
             } else {
               this.$errorTip(res.message);
               this.clearPlayTimer();
@@ -741,6 +780,38 @@ export default {
         });
       });
     },
+    tableSizeChange(val) {
+      this.tableConfig.pageSize = val;
+      this.tableConfig.pageNum = 1;
+    },
+    tableCurrentChange(val) {
+      this.tableConfig.pageNum = val
+    },
+    sortChange(sort) {
+      if (!sort) {
+        return
+      }
+      this.orderPage(sort.column, sort.order)
+    },
+    orderPage(orderColName, orderRank) {
+      if (this.pageCopy.length > 0) {
+        this.pageCopy.sort((a, b) => {
+          if (orderRank === 'desc') {
+            if (Number.isNaN(Number(b[orderColName]))) {
+              return (b[orderColName] + '').localeCompare(a[orderColName] + '')
+            } else {
+              return b[orderColName] - a[orderColName]
+            }
+          } else {
+            if (Number.isNaN(Number(a[orderColName]))) {
+              return (a[orderColName] + '').localeCompare(b[orderColName] + '')
+            } else {
+              return a[orderColName] - b[orderColName]
+            }
+          }
+        })
+      }
+    },
   },
 };
 </script>
@@ -755,8 +826,6 @@ export default {
     // height: calc(100vh - 120px);
     height: 100%;
     flex: 1;
-    border-right: 1px solid var(--basic-border-color);
-    margin-right: -1px;
   }
   .play-control {
     padding: 10px 118px 20px 30px;
@@ -831,13 +900,16 @@ export default {
       top: 2px;
     }
   }
-  .alarm-play-table {
-    width: 600px;
+  .right-table-container {
+    width: 682px;
     height: 100%;
     background: var(--basic-bg-color);
-    // ::v-deep .el-table {
-    //   transition: all 0s;
-    // }
+    display: flex;
+    flex-direction: column;
+  }
+  .alarm-play-table {
+    flex: 1;
+    overflow: hidden;
   }
   .time {
     padding-left: 20px;
@@ -851,6 +923,21 @@ export default {
     flex: 1;
     overflow: hidden;
     display: flex;
+    padding-right: 4px;
+  }
+  .ip-table-pagination {
+    height: 41px;
+    padding-top: 1px;
+    padding: 0px 16px;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: end;
+    -ms-flex-pack: end;
+    justify-content: flex-end;
   }
 }
 </style>

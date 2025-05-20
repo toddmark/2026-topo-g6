@@ -172,7 +172,9 @@ export default {
         orderRank: ''
       },
       ipPage: [],
-      ipPageCopy: []
+      ipPageCopy: [],
+      hideZeroLeafNode: true,
+      treeDataCopy: []
     }
   },
   methods: {
@@ -180,10 +182,11 @@ export default {
       resourceService.tree().then(res => {
         if (res.status == 200) {
           if (res.data != null && res.data.length > 0) {
+            this.treeDataCopy = res.data
             if(isInit) {
-              this.initTree(res.data)
+              this.initTree(JSON.parse(JSON.stringify(this.treeDataCopy)))
             } else {
-              this.paintTree(res.data);
+              this.paintTree(JSON.parse(JSON.stringify(this.treeDataCopy)));
             }
             if (this.current == null) {
               this.current = this.metaTree[0];
@@ -244,10 +247,15 @@ export default {
             const hasPermission = temp["cmdb:resource:" + meta.name + ":view"] || this.$ifLikeAdministrator();
             if (hasPermission) {
               const children = meta.children
-              meta.children = []
-              res.push(meta);
               if (children && children.length > 0) {
+                meta.children = []
+                res.push(meta);
                 meta.children = this.walk(children, temp);
+              } else {
+                if(meta.count > 0 || !this.hideZeroLeafNode || meta.name === 'Subnet') {
+                  meta.children = []
+                  res.push(meta);
+                }
               }
             }
           }
@@ -256,11 +264,14 @@ export default {
       return res;
     },
     alterTreeDataProp(oldTreeChildren, newTreeChildren) {
-      if(!oldTreeChildren || oldTreeChildren.length == 0) {
-        oldTreeChildren = newTreeChildren
+      if(!oldTreeChildren ) {
+        oldTreeChildren = []
+      }
+      if(oldTreeChildren.length == 0) {
+        oldTreeChildren.splice(0, 0, ...newTreeChildren);
         return
       } else if(!newTreeChildren || newTreeChildren.length == 0) {
-        oldTreeChildren = []
+        oldTreeChildren.splice(0, oldTreeChildren.length)
         return
       }
       let oldNames = oldTreeChildren.map(child => child.name) || []
@@ -646,6 +657,10 @@ export default {
     },
     ipTableCurrentChange(val) {
       this.ipTableConfig.pageNum = val
+    },
+    showSwitchChange() {
+      this.hideZeroLeafNode = !this.hideZeroLeafNode
+      this.paintTree(JSON.parse(JSON.stringify(this.treeDataCopy)))
     }
   },
   watch: {
@@ -697,8 +712,8 @@ export default {
                 })
               }
 
-              const linkRefresh = ['host', 'terminal', 'ipDevice', 'macDevice', 'unknownSwitch'];
-              if (linkRefresh.includes(this.current.name) || this.__isMeta(this.current.name, 'host') || this.__isMeta(this.current.name, 'terminal')) {
+              const linkRefresh = ['network', 'host', 'terminal', 'ipDevice', 'macDevice', 'unknownSwitch'];
+              if (linkRefresh.some(item => this.__isMeta(this.current.name, item))) {
                 actions.splice(1, 0, {
                   name: "linkRefresh",
                   label: "链路识别",

@@ -56,7 +56,7 @@
                 <template slot="title">
                   <div class="discover-info-header" @click="clickDiscoverHeader">
                     <div class="discover-info-header-text">发现信息</div>
-                    <div class="discover-info-header-btns" @click.stop.prevent>
+                    <div v-if="mode === 'router'" class="discover-info-header-btns" @click.stop.prevent>
                       <i
                         v-if="this.discoverInfoZoom"
                         class="iconfont zoom"
@@ -94,7 +94,6 @@
                               @load="loadPage">
                               <template #headers>
                                 <hite-button
-                                  v-if="mode === 'router'"
                                   :loading="importProgressData.loading"
                                   @click="batchImport"
                                   >入库</hite-button
@@ -177,17 +176,18 @@
           </hite-form>
         </hite-collapse>
       </div>
-      <discovery-params-dialog
+      <discover-params-dialog
         v-if="discParamsDlCfg.visible"
         :visible="discParamsDlCfg.visible"
         :topoLabel="topoLabel"
         :topoName="topoName"
         :data="record.param"
         :mode="mode"
+        :disabled="paramsDlgDisabled"
         :disableMap="disableMap"
         :hideMap="hideMap"
         @close="closeDiscoveryParamsDialog"
-      ></discovery-params-dialog>
+      ></discover-params-dialog>
       <monaco-editor-dialog
         v-if="monacoEditorConfig.visible"
         :visible="monacoEditorConfig.visible"

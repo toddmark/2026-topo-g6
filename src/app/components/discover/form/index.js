@@ -31,15 +31,13 @@ export default {
       type: Object,
       default: () => ({}),
     },
-    topoLabel: {
-      type: String
-    },
     topoName: {
-      type: String
-    },
-    mode: { // 引用组件时，如果传入mode属性，且值是component，则是当作组件用，呈现的方式是父子组件引用；不传或者其它值时，则是页面，通过路由跳转过来
       type: String,
-      default: 'router'
+    },
+    mode: {
+      // 引用组件时，如果传入mode属性，且值是component，则是当作组件用，呈现的方式是父子组件引用；不传或者其它值时，则是页面，通过路由跳转过来
+      type: String,
+      default: "router",
     },
   },
   data() {
@@ -64,6 +62,27 @@ export default {
     rules() {
       return this.disabled ? {} : getRules({ vm: this });
     },
+    isShowBaseInfo() {
+      const keys = ["label", "samplingAppId", "importMode"];
+      return keys.some((key) => !this.hideMap[key]);
+    },
+    isShowDiscoveryRange() {
+      const keys = [
+        "method",
+        "depthLimit",
+        "ipRanges",
+        "excludeIpRanges",
+        "meta",
+        "excludeMetaClasses",
+        "topologyList",
+        "discoverLink",
+      ];
+      return keys.some((key) => !this.hideMap[key]);
+    },
+    isShowCredential() {
+      const keys = ["credentialList"];
+      return keys.some((key) => !this.hideMap[key]);
+    },
   },
   watch: {
     plan: {
@@ -86,6 +105,9 @@ export default {
     },
     validate() {
       return new Promise((resolve) => this.$refs.form.validate(resolve));
+    },
+    initQuerySampling() {
+      this.$emit("init-query-sampling");
     },
   },
 };

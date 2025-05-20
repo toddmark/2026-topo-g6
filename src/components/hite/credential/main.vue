@@ -1,18 +1,20 @@
 <template>
   <section>
     <hite-form
-      v-if="ifModifiableMode"
       label-position="right"
       label-width="120px"
       ref="topForm"
       class="top-form"
+      :rules="checkListRules"
+      :model="checkListForm"
     >
       <hite-row>
         <hite-col :span="24">
-          <hite-form-item label="协议类型" key="checkList">
+          <hite-form-item label="协议类型" key="checkList" prop="checkList">
             <hite-checkbox-group
               class="check-list"
-              v-model="checkList"
+              v-model="checkListForm.checkList"
+              :disabled="!ifModifiableMode"
               @change="checkListChange"
             >
               <el-checkbox
@@ -23,31 +25,31 @@
                   (checked) =>
                     handleCheckboxChange({ checked, protocol: item.value })
                 "
-                >{{ item.value }}</el-checkbox
+                >{{ item.label }}</el-checkbox
               >
             </hite-checkbox-group>
           </hite-form-item>
         </hite-col>
       </hite-row>
     </hite-form>
-    <hite-form
-      label-position="right"
-      label-width="120px"
-      ref="form"
-      class="content-form"
-    >
-      <hite-collapse v-model="collapseValue">
-        <hite-collapse-item
-          :key="index"
-          v-for="(item, index) in options"
-          :title="`${item.value} 访问凭据`"
-          :name="item.value"
-          :style="`display: ${showTab(item.value)}`"
-        >
-          <!-- {{ data[data[item.value].protocol] }} -->
-          <main class="content">
+    <hite-collapse v-model="collapseValue">
+      <hite-collapse-item
+        :key="index"
+        v-for="(item, index) in options"
+        :title="`${item.value} 访问凭据`"
+        :name="item.value"
+        :style="`display: ${showTab(item.value)}`">
+        <main class="content">
+          <hite-form
+            label-position="right"
+            label-width="120px"
+            :ref="'form_' + item.value"
+            class="content-form"
+            :rules="rules"
+            :model="data[item.value]"
+          >
             <hite-row>
-              <hite-col :span="12" v-if="data[item.value].id">
+              <hite-col :span="24" v-if="data[item.value].id">
                 <hite-form-item label="连接状态" prop="name" key="status">
                   <el-link
                     :underline="false"
@@ -67,10 +69,6 @@
                     v-if="data[item.value].status === 0"
                     >未知</el-link
                   >
-                </hite-form-item>
-              </hite-col>
-              <hite-col :span="12" v-if="data[item.value].id">
-                <hite-form-item label=" " prop="name" key="status">
                 </hite-form-item>
               </hite-col>
 
@@ -688,10 +686,10 @@
                 </hite-form-item>
               </hite-col>
             </hite-row>
-          </main>
-        </hite-collapse-item>
-      </hite-collapse>
-    </hite-form>
+          </hite-form>
+        </main>
+      </hite-collapse-item>
+    </hite-collapse>
 
     <credential-select
       hidden
@@ -754,6 +752,7 @@ export default {
           "jmx",
           "mqtt",
           "jdbc",
+          "ipmi",
         ].includes(option.value)
       ) {
         protocolInputType[`${option.value}User`] = "password";
@@ -763,21 +762,22 @@ export default {
       }
     }
     // // 排个序
-    let tempOptions = JSON.parse(JSON.stringify(options));
-    let sshItem = tempOptions.findIndex((item) => item.value === "ssh");
-    if (sshItem > -1) {
-      const sshIndex = sshItem;
-      sshItem = tempOptions.slice(sshItem, sshItem + 1);
-      tempOptions.splice(sshIndex, 1);
-    }
-    let telnetItem = tempOptions.findIndex((item) => item.value === "telnet");
-    if (telnetItem > -1) {
-      const telnetIndex = telnetItem;
-      telnetItem = tempOptions.slice(telnetItem, telnetItem + 1);
-      tempOptions.splice(telnetIndex, 1);
-    }
+    // let tempOptions = JSON.parse(JSON.stringify(options));
+    // let sshItem = tempOptions.findIndex((item) => item.value === "ssh");
+    // if (sshItem > -1) {
+    //   const sshIndex = sshItem;
+    //   sshItem = tempOptions.slice(sshItem, sshItem + 1);
+    //   tempOptions.splice(sshIndex, 1);
+    // }
+    // let telnetItem = tempOptions.findIndex((item) => item.value === "telnet");
+    // if (telnetItem > -1) {
+    //   const telnetIndex = telnetItem;
+    //   telnetItem = tempOptions.slice(telnetItem, telnetItem + 1);
+    //   tempOptions.splice(telnetIndex, 1);
+    // }
 
-    options = [...sshItem, ...telnetItem, ...tempOptions];
+    // options = [...sshItem, ...telnetItem, ...tempOptions];
+    // 去掉头部排序
 
     return {
       options,
@@ -790,9 +790,22 @@ export default {
       data: data,
       currentClick: {},
       protocolInputType,
-      checkList: [],
+      checkListForm: {
+        checkList: [],
+      },
       finishInitData: false,
       collapseValue: [],
+      checkListRules: {
+        // checkList: [
+        //   { required: true, message: '不能为空', trigger: 'change' }
+        // ],
+      },
+      rules: {
+        name: [
+          { required: true, message: '不能为空', trigger: 'change' }
+        ],
+      },
+      afterInitCheckList: false
     };
   },
   watch: {
@@ -801,8 +814,10 @@ export default {
         this.$emit("dirty", true);
       }
     },
-    checkList() {
-      this.$emit("dirty");
+    'checkListForm.checkList'() {
+      if(this.afterInitCheckList) {
+        this.$emit("dirty", true);
+      }
     },
   },
   computed: {
@@ -813,6 +828,9 @@ export default {
     //   });
     //   return result;
     // },
+    routeName() {
+      return this.$route.name || "";
+    },
     ifModifiableMode() {
       if(this.$attrs.readonly != null) {
         if(!this.$attrs.readonly || this.$attrs.readonly === 'false') {
@@ -821,7 +839,7 @@ export default {
           return false
         }
       }
-      return this.$route.name.includes("Edit") || this.$route.name.includes("Add");
+      return this.routeName.includes("Edit") || this.routeName.includes("Add");
     },
   },
 
@@ -833,7 +851,7 @@ export default {
 
   methods: {
     showTab(type) {
-      return this.checkList.includes(type) ? "block;" : "none";
+      return this.checkListForm.checkList.includes(type) ? "block;" : "none";
     },
     getCredential() {
       credentialService
@@ -846,7 +864,7 @@ export default {
                 this.$set(this.set, key, true);
                 this.$set(this.data, key, { ...res.data[key], parameters: {} });
                 if (res.data[key].id) {
-                  this.checkList.push(key);
+                  this.checkListForm.checkList.push(key);
                   this.collapseValue.push(key);
                 }
                 const credentialObj = res.data[key];
@@ -873,6 +891,9 @@ export default {
           } else {
             this.finishInitData = true;
           }
+          this.$nextTick(() => {
+            this.afterInitCheckList = true
+          })
         })
         .catch((err) => {});
     },
@@ -978,7 +999,6 @@ export default {
 
     reconnectOnView({ id, credentialId, type }) {
       this.data[type].status = 0;
-      console.log("ddd", this.data[type]);
       toolService
         .testConnection(id, credentialId)
         .then((res) => {
@@ -1066,7 +1086,6 @@ export default {
     },
 
     changeRule(protocol, id) {
-      console.log("🚀 ~ changeRule ~ protocol, id:", protocol, id);
       this.currentClick = {
         protocol,
         id,
@@ -1094,15 +1113,52 @@ export default {
         }
       }
     },
-    $afterSave(id) {
+    $validate() {
+      return new Promise(resolve => {
+        this.$refs.topForm.validate(valid => {
+          if(!valid) {
+            resolve(false)
+          } else {
+            const validateOptions = this.options.filter(option => this.checkListForm.checkList.includes(option.value))
+            if(validateOptions && validateOptions.length > 0) {
+              this.$validateItem(0, validateOptions, resolve)
+            } else {
+              resolve(true)
+            }
+          }
+        })
+
+      })
+    },
+    $validateItem(index, validateOptions, resolve) {
+      const item = validateOptions[index]
+      this.$refs['form_' + item.value][0].validate(valid => {
+        if(!valid) { // 如果有个校验不通过的，就返回false
+          resolve(false)
+        } else { // 此项校验通过
+          if(index < validateOptions.length - 1) {
+            this.$validateItem(index+1, validateOptions, resolve)
+          } else { //如果是最后一项，则说明全部通过，直接返回true
+            resolve(true)
+          }
+        }
+      })
+    },
+    $afterSave(id, options) {
       const paramsData = {};
-      this.checkList.forEach((item) => {
+      this.checkListForm.checkList.forEach((item) => {
         paramsData[item] = this.data[item];
       });
       let credentialId = this.mode.id != null? this.mode.id: id
       credentialService
         .setResourceCredential(credentialId, paramsData)
-        .then((res) => {});
+        .then((res) => {
+          if(options) {
+            if(typeof options.successFn === 'function') {
+              options.successFn();
+            }
+          }
+        });
     },
 
     handleCheckboxChange({ checked, protocol }) {

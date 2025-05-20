@@ -1,8 +1,12 @@
 import utils from "@/utils/utils";
+import SubnetSelect from "../subnet-select/index.vue";
 const { isEndIPGreaterThanStartIP } = utils;
 
 export default {
   name: "ipRangeDropdown",
+  components: {
+    SubnetSelect,
+  },
   props: {
     icon: {
       type: String,
@@ -73,6 +77,20 @@ export default {
       },
       set(val) {
         this.$emit("update:end", val);
+      },
+    },
+    networkAddress: {
+      get() {
+        const { _mode, _begin, _end } = this;
+        if (_mode === "subnet" && _begin && _end) {
+          return _begin + "/" + _end;
+        }
+      },
+      set(val) {
+        const networkAddress = val;
+        const [begin, end] = networkAddress.split("/");
+        this._begin = begin;
+        this._end = end;
       },
     },
   },
@@ -149,7 +167,9 @@ export default {
           return this.$error("结束地址不能以255结尾");
         }
 
-        if (!isEndIPGreaterThanStartIP({ startIP: this._begin, endIP: this._end })) {
+        if (
+          !isEndIPGreaterThanStartIP({ startIP: this._begin, endIP: this._end })
+        ) {
           return this.$error("结束地址要大于起始地址");
         }
 
@@ -165,6 +185,16 @@ export default {
       this._mode = this.defaultMode;
       this._begin = "";
       this._end = "";
+    },
+    beginIpCursorAtEnd() {
+      if (this._mode === "range") {
+        this.$refs.end.focusFirstIpt();
+      }
+    },
+    endIpCursorAtStart() {
+      if (this._mode === "range") {
+        this.$refs.begin.focusLastIpt();
+      }
     },
     handleModeTabClick() {
       // 重新渲染dropdown-menu的位置

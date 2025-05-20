@@ -105,6 +105,9 @@ export default {
       if(this.$route.query.manageIp != null && this.$route.query.manageIp !== '') {
         this.form.ip = this.$route.query.manageIp
       }
+      if (this.$route.query.specificTrap != null && this.$route.query.specificTrap !== '') {
+        this.form.alarmSpecific = this.$route.query.specificTrap;
+      }
       this.oids = this.form.oid != null && this.form.oid != ''? this.form.oid.split(','): []
       this.ips = this.form.ip != null && this.form.ip != ''? this.form.ip.split(','): []
       const params = this.$route.query.params

@@ -1,6 +1,4 @@
-import { getSendScriptDialog } from "../../utils/config";
-import { requestDialogResourceList } from "../../utils/request";
-import SelectResource from "./components/selectResource/index.vue";
+import SelectResource from "../selectResource/index.vue";
 import UploadScript from "./components/uploadScript/index.vue";
 import ValidateConfig from "./components/validateConfig/index.vue";
 import DistributeScript from "./components/distributeScript/index.vue";

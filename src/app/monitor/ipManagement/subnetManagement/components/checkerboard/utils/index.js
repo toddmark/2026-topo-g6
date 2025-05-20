@@ -1,3 +1,5 @@
+import { UNKNOWN_STATUS, NEVER_ONLINE_STATUS } from "./config";
+
 export const getGroupName = ({ total = 255, groupSize = 21 } = {}) => {
   const groupName = [];
   let count = 0;
@@ -17,4 +19,66 @@ export const getGroupName = ({ total = 255, groupSize = 21 } = {}) => {
   }
 
   return groupName;
+};
+
+export const formatDuration = (time1, time2) => {
+  if (time1 == null || time1 === "") {
+    return "";
+  }
+  if (time2 == null) {
+    time2 = parseInt(new Date().getTime());
+  }
+  if (time2 <= time1) {
+    return "1秒";
+  }
+  let now = Math.ceil((time2 - time1) / 1000); // 测试要求秒往上取整
+  let d = 0;
+  let h = -1;
+  let m = -1;
+  let s = -1;
+  if (now < 60) {
+    s = now;
+  } else if (3600 > now && now >= 60) {
+    m = Math.floor(now / 60);
+    s = now - m * 60;
+  } else if (86400 > now && now >= 3600) {
+    h = Math.floor(now / 3600);
+    m = Math.floor((now - h * 3600) / 60);
+    s = now - h * 3600 - m * 60;
+  } else if (now >= 86400) {
+    d = Math.floor(now / 86400);
+    h = Math.floor((now - d * 86400) / 3600);
+    m = Math.floor((now - d * 86400 - h * 3600) / 60);
+    s = now - d * 86400 - h * 3600 - m * 60;
+  }
+  let result = "";
+  if (d > 0) {
+    // 最多显示30天
+    if (d > 30) {
+      d = 30;
+    }
+    result += `超过${d}天`;
+    return result;
+  }
+  if (h > 0) {
+    result += h + "时";
+  }
+  if (m > 0) {
+    result += m + "分";
+  }
+  if (s > 0) {
+    result += s + "秒";
+  }
+  return result;
+};
+
+export const getIsUsed = (data) => {
+  const statusIsUsed = ![NEVER_ONLINE_STATUS, UNKNOWN_STATUS].includes(
+    data.ipStatus
+  );
+
+  // 未分配
+  const { _used } = data;
+
+  return statusIsUsed || _used;
 };

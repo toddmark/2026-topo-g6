@@ -1,9 +1,14 @@
 <template>
   <div class="imglist-container">
-    <el-radio v-if="category !== 'topology.floatBg'" key="no-img" v-model="stateValue" label=""
-      @change="change({ code: '' })">
+    <el-radio
+      v-if="category !== 'topology.floatBg'"
+      key="no-img"
+      v-model="stateValue"
+      label=""
+      @change="change({code: ''})"
+    >
       <div class="img-item">
-        <p class="img-filename">无图片</p>
+      <p  class="img-filename">无图片</p>
       </div>
     </el-radio>
     <el-radio v-for="item in imgList" :key="item.code" v-model="stateValue" :label="item.code" @input="change(item)"

@@ -1,5 +1,5 @@
 <template>
-  <hite-tooltip :content="value" effect="dark" placement="top">
+  <hite-tooltip class="link-tooltip-container" :manual="manual" :content="value" effect="dark" placement="top">
     <div class="link-tooltip">
       <hite-placeholder :value="value" use-default-slot>
         <a
@@ -37,6 +37,10 @@ export default {
       type: Boolean,
       default: false,
     },
+    manual: {
+      type: Boolean,
+      default: false,
+    },
   },
   methods: {
     handleClick(e) {
@@ -47,9 +51,11 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.link-tooltip-container {
+  color: var(--basic-font-color);
+}
 .link-tooltip {
   display: block;
-  color: var(--basic-font-color);
   .link-tooltip-text {
     display: block;
     overflow: hidden;

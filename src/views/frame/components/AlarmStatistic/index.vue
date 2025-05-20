@@ -2,7 +2,6 @@
   <div class="alarm-statistic-msg-container">
     <el-badge
       class="userbar-badge"
-      :class="getClassName()"
       :value="count"
       :max="99"
     >
@@ -155,29 +154,31 @@ export default {
 
           this.count = count;
           this.maxAlarmLevel = level;
+          if (this.maxAlarmLevel != null) {
+            const elBadgeContent = document.querySelector('.alarm-statistic-msg-container .userbar-badge .el-badge__content.is-fixed')
+            elBadgeContent.classList.forEach(cl => {
+              if(cl.startsWith('alarm-level-')) {
+                elBadgeContent.classList.remove(cl)
+              }
+            })
+            const maxAlarmLevelClassName = this.__getAlarmLevelBgColor(this.maxAlarmLevel)
+            elBadgeContent.classList.add(maxAlarmLevelClassName)
+          }
         }
       });
-    },
-    getClassName() {
-      if (this.maxAlarmLevel != null) {
-        const config = levelMap[this.maxAlarmLevel];
-        if (config) {
-          return config.class;
-        }
-      }
-
-      return "";
     },
 
     toMonitorAlarmPage() {
       this.$toPage({
         name: "alarmHistoryPage",
         params: {
-          resourceId: -1,
-          detectorId: -1,
           alarmLevelRingConfig: this.alarmLevelRingConfig,
         },
-        query: { source: "alarmStatistic" },
+        query: {
+          source: "alarmStatistic",
+          resourceId: -1,
+          detectorId: -1,
+        },
       });
     },
 
@@ -480,6 +481,14 @@ div.hite-notification__alarm-tip {
 
           .alarm-label {
             color: #39adff;
+            cursor: pointer;
+          }
+          .link-tooltip-text {
+            div {
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
+            }
           }
         }
       }

@@ -119,7 +119,6 @@
 </template>
 <script>
 import widgetService from '@/api/home/widget/widgetService.js';
-import resourcePicker from "@/app/components/resource/picker/index.vue";
 import resourceMeta from "@/app/components/meta/resource/index.vue";
 import errNotice from "@/app/home/components/err-notice/index.vue"
 import onSizeChanged from "@/app/home/mixins/onSizeChanged.js"
@@ -128,7 +127,6 @@ export default {
   name: "networkForm",
   mixins: [onSizeChanged],
   components: {
-    resourcePicker,
     resourceMeta,
     errNotice
   },

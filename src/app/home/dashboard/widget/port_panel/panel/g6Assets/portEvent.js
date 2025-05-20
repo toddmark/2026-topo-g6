@@ -23,14 +23,15 @@ export default {
            * 关于 keyShape 可参考文档 核心概念-节点/边/Combo-图形 Shape 与 keyShape
            */
           draw(cfg, group) {
-            let { 
-              label, portType, blankNode, direction, 
-              portData, pcbSlotWidth, pcbSlotHeight, pcbSlotImg, 
-              pcb, slotData, panel 
+            let {
+              label, portType, blankNode, direction,
+              portData, pcbSlotWidth, pcbSlotHeight, pcbSlotImg,
+              pcb, slotData, panel
             } = cfg;
             let nodeWidth = 0
             let nodeHeight = 0
             let img = ''
+            let unknownImg = false
             if(portType === 4) {
               nodeWidth = pcbSlotWidth || 340
               nodeHeight = pcbSlotHeight || 50
@@ -39,16 +40,27 @@ export default {
               if(pcb) { // pcb不为空，说明是板卡中的端口
                 nodeWidth = portType == 1 ? pcb.portIcon['electric'].width : portType == 2 ? pcb.portIcon['optical'].width : pcb.portIcon['hybrid'].width
                 nodeHeight = portType == 1 ? pcb.portIcon['electric'].height : portType == 2 ? pcb.portIcon['optical'].height : pcb.portIcon['hybrid'].height
-                img = portType == 1 ? pcb.portIcon['electric'].working : portType == 2 ? pcb.portIcon['optical'].working : pcb.portIcon['hybrid'].working?.split(",")[0]
-                if (portData != null) {
-                  if (portData.ifAdminStatus == 1) { // 启用
-                    if (portData.ifOperStatus == 1) { // 连接
-                      img = portType == 1 ? pcb.portIcon['electric'].working : portType == 2 ? pcb.portIcon['optical'].working : portData.type == '电口' ? pcb.portIcon['hybrid'].working?.split(",")[0] : pcb.portIcon['hybrid'].working?.split(",")[1]
-                    } else if (portData.ifOperStatus == 2) { // 未连接
-                      img = portType == 1 ? pcb.portIcon['electric'].notWorking : portType == 2 ? pcb.portIcon['optical'].notWorking : pcb.portIcon['hybrid'].notWorking
+                if (blankNode) { // 空白
+                  img = portType == 1 ? pcb.portIcon['electric'].blank : portType == 2 ? pcb.portIcon['optical'].blank : pcb.portIcon['hybrid'].blank
+                  unknownImg = true
+                } else {
+                  img = portType == 1 ? pcb.portIcon['electric'].blank : portType == 2 ? pcb.portIcon['optical'].blank : pcb.portIcon['hybrid'].blank
+                  if (portData != null) {
+                    if (portData.ifAdminStatus == 1) { // 启用
+                      if (portData.ifOperStatus == 1) { // 连接
+                        img = portType == 1 ? pcb.portIcon['electric'].working : portType == 2 ? pcb.portIcon['optical'].working : portData.type == '电口' ? pcb.portIcon['hybrid'].working?.split(",")[0] : pcb.portIcon['hybrid'].working?.split(",")[1]
+                      } else if (portData.ifOperStatus == 2) { // 未连接
+                        img = portType == 1 ? pcb.portIcon['electric'].notWorking : portType == 2 ? pcb.portIcon['optical'].notWorking : pcb.portIcon['hybrid'].notWorking
+                      } else {
+                        unknownImg = true
+                      }
+                    } else if (portData.ifAdminStatus == 2) { // 禁用
+                      img = portType == 1 ? pcb.portIcon['electric'].shutDown : portType == 2 ? pcb.portIcon['optical'].shutDown : pcb.portIcon['hybrid'].shutDown
+                    } else {
+                      unknownImg = true
                     }
-                  } else if (portData.ifAdminStatus == 2) { // 禁用
-                    img = portType == 1 ? pcb.portIcon['electric'].shutDown : portType == 2 ? pcb.portIcon['optical'].shutDown : pcb.portIcon['hybrid'].shutDown
+                  } else {
+                    unknownImg = true
                   }
                 }
               } else {
@@ -56,23 +68,30 @@ export default {
                 nodeHeight = portType == 1 ? panel.portIcon['electric'].height : portType == 2 ? panel.portIcon['optical'].height : panel.portIcon['hybrid'].height
                 if (blankNode) { // 空白
                   img = portType == 1 ? panel.portIcon['electric'].blank : portType == 2 ? panel.portIcon['optical'].blank : panel.portIcon['hybrid'].blank
+                  unknownImg = true
                 } else {
-                  img = portType == 1 ? panel.portIcon['electric'].working : portType == 2 ? panel.portIcon['optical'].working : panel.portIcon['hybrid'].working?.split(",")[0]
+                  img = portType == 1 ? panel.portIcon['electric'].blank : portType == 2 ? panel.portIcon['optical'].blank : panel.portIcon['hybrid'].blank
                   if (portData != null) {
                     if (portData.ifAdminStatus == 1) { // 启用
                       if (portData.ifOperStatus == 1) { // 连接
                         img = portType == 1 ? panel.portIcon['electric'].working : portType == 2 ? panel.portIcon['optical'].working : portData.type == '电口' ? panel.portIcon['hybrid'].working?.split(",")[0] : panel.portIcon['hybrid'].working?.split(",")[1]
                       } else if (portData.ifOperStatus == 2) { // 未连接
                         img = portType == 1 ? panel.portIcon['electric'].notWorking : portType == 2 ? panel.portIcon['optical'].notWorking : panel.portIcon['hybrid'].notWorking
+                      } else {
+                        unknownImg = true
                       }
                     } else if (portData.ifAdminStatus == 2) { // 禁用
                       img = portType == 1 ? panel.portIcon['electric'].shutDown : portType == 2 ? panel.portIcon['optical'].shutDown : panel.portIcon['hybrid'].shutDown
+                    } else {
+                      unknownImg = true
                     }
+                  } else {
+                    unknownImg = true
                   }
                 }
               }
             }
-  
+
             const transform = ext.transform;
             const keyShape = group.addShape('rect', {
               attrs: {
@@ -88,7 +107,7 @@ export default {
             let keyShapeMatrix = keyShape.getMatrix();
             if (!keyShapeMatrix) keyShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
             let newKeyShapeMatrix = null
-            if(pcb) { 
+            if(pcb) {
               newKeyShapeMatrix = transform(keyShapeMatrix, [
                ['r', Math.PI / 2 * (slotData.direction - 1 + direction - 1)]
              ])
@@ -98,7 +117,7 @@ export default {
               ])
             }
             keyShape.setMatrix(newKeyShapeMatrix)
-            
+
             if(img) {
               let imgShape = null
               if(portType === 4) {
@@ -149,8 +168,22 @@ export default {
                 }
                 imgShape.setMatrix(newImgShapeMatrix)
               }
+              if(unknownImg) {
+                group.addShape('text', {
+                  attrs: {
+                    x: 0,
+                    y: 0,
+                    textAlign: 'center',
+                    textBaseline: 'middle',
+                    text: '?',
+                    fontSize: 20,
+                    fill: '#DEDEDE'
+                  },
+                  name: 'port-text-shape',
+                })
+              }
             }
-  
+
             if (panel.showType != 3 && portType !== 4) {
               if(pcb) {
                 const textShape = group.addShape('text', {
@@ -189,10 +222,10 @@ export default {
                 });
                 let textShapeMatrix = textShape.getMatrix();
                 if (!textShapeMatrix) textShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
-    
+
                 const offsetX = (direction == 1 || direction == 3) ? 0 : direction == 2 ? (nodeHeight / 2) : (-nodeHeight / 2)
                 const offsetY = (direction == 2 || direction == 4) ? 0 : direction == 1 ? (-nodeHeight / 2 - 6) : (nodeHeight / 2 + 9)
-    
+
                 const newTextShapeMatrix = transform(textShapeMatrix, [
                   // ['r', Math.PI / 2 * (direction - 1) ],
                   ['t', offsetX, offsetY]
@@ -264,7 +297,15 @@ export default {
         if (model.portData == null) {
           return
         }
-        const liHtml = this.fetchTooltipMenu(model.portType, model.portData);
+        let portType = model.portType
+        if(model.portType === 3) {
+          if (model.portData.type == '电口') {
+            portType = 1
+          } else if(model.portData.type == '光口') {
+            portType = 2
+          }
+        }
+        const liHtml = this.fetchTooltipMenu(portType, model.portData);
         this.$refs.htmlPortDetailTooltip.innerHTML = liHtml
         this.x = evt.clientX
         this.y = evt.clientY
@@ -275,15 +316,11 @@ export default {
         if (this.timer) clearTimeout(this.timer);
         this.timer = window.setTimeout(() => {
           this.timer = null;
-          this.tooltipPortData = {
-            portType: 1,
-            data: {}
-          }
           devicePanelService.getPortData(this.settingData.resourceId, model.portData.index).then(res => {
             if (res.status == 200) {
               const data = res.data
               let portData = {}
-              let portType = null
+              portType = model.portType
               if (model.portType == 1) { // 电口
                 // portData = {...model.portData, ...{ifSpeed: data.ifSpeed}, ...{bwUsage: data.bwUsage}, ...{flowRate: data.flowRate}, ...{per: data.per}, ...{ber: data.ber}}
                 portType = 1
@@ -395,6 +432,10 @@ export default {
             <span class="text">${data.name != null ? data.name : ''}</span>
           </li>
           <li>
+            <span class="label">端口索引：</span>
+            <span class="text">${data.ifIndex != null ? data.ifIndex : ''}</span>
+          </li>
+          <li>
             <span class="label">端口描述：</span>
             <span class="text">${data.description != null ? data.description : ''}</span>
           </li>
@@ -446,6 +487,10 @@ export default {
           <li>
             <span class="label">端口名称：</span>
             <span class="text">${data.name != null ? data.name : ''}</span>
+          </li>
+          <li>
+            <span class="label">端口索引：</span>
+            <span class="text">${data.ifIndex != null ? data.ifIndex : ''}</span>
           </li>
           <li>
             <span class="label">端口描述：</span>

@@ -224,23 +224,6 @@
     .box-card {
       width: 100px;
     }
-    .custom-tree-node {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 14px;
-      .node-btns {
-        display: flex;
-        align-items: center;
-        visibility: hidden;
-      }
-      &:hover {
-        .node-btns {
-          visibility: visible;
-        }
-      }
-    }
   }
 
   .org-person-dialog {
@@ -253,6 +236,36 @@
 
 </style>
 <style lang="scss" scoped>
+  ::v-deep {
+    .el-tree-node__content {
+      width: 100%;
+    }
+
+    .custom-tree-node {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      overflow: hidden;
+
+      .label-icon {
+        flex: 1;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      .node-btns {
+        display: none;
+        align-items: center;
+      }
+      &:hover {
+        .node-btns {
+          display: flex;
+        }
+      }
+    }
+  }
   .avater {
     display: flex;
   }

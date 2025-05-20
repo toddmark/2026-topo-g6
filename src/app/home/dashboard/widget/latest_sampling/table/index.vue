@@ -13,14 +13,14 @@
           <template v-slot:expand="expand">
             <div  :id="'expand-row-parent' + expand.row.name">
               <div :class="['expand-content', {'expand-content-absolute': expand.row.zoom}]" :id="'expand-row' + expand.row.name">
-                <div class="expand-left" v-if="dashboardMetaId != null">
+                <div class="expand-left" v-if="dashboardMetaId != null && (!$$dialogOpen || showHistoryChartVisible || showRealTimeChartVisible)">
                   <span
                       class="expand-left-btn"
                       @click="zoomExpand(expand.row)"
                     >
                     <i class="iconfont zoom" :title="expand.row.zoom? '缩小': '放大'">{{ expand.row.zoom? '&#xe6ac;': '&#xe6ab;' }}</i>
                   </span>
-  
+
                 </div>
                 <div class="expand-right" :style="'margin-left:' + (dashboardMetaId == null? '47px': 0)">
                   <div class="collction-select" v-if="expand.row.type === 'collection'">
@@ -30,7 +30,7 @@
                       <span class="title">键值</span>
                       <div class="select-btn">
                         <hite-select v-if="expand.row.hasOwnProperty('value')" v-model="expand.row.componentId" :options="expand.row.keyOptions" placeholder="请选择"
-                                    @change="keyValueChange(expand.row)"></hite-select>
+                                    @change="keyValueChange(expand.row)" :popper-append-to-body="false"></hite-select>
                       </div>
                     </template>
                   </div>
@@ -76,8 +76,8 @@
                             </hite-tooltip>
                           </template>
                           <template v-if="scope.column.name == 'operation'">
-                            <i class="iconfont" title="历史数据" style="width: 16px; height: 16px; font-size: 16px; color: #39ADFF; cursor: pointer;" @click="showHistoryChart(scope.row)" v-if="scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && (scope.row.indicatorName != 'host_info' || (scope.row.indicatorName == 'host_info' && scope.row.itemName != 'uptime')) && (scope.row.indicatorName != 'system' || (scope.row.indicatorName == 'system' && scope.row.itemName != 'upTime'))">&#xe633;</i>
-                            <i class="iconfont" title="实时数据" style="width: 16px; height: 16px; font-size: 16px; color: #39ADFF; cursor: pointer;" @click="showRealTimeChart(scope.row)" v-if="scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.indicatorName != 'ip_status' && scope.row.indicatorName != 'dev_status' && settingData.resourceClass != 'Link' && settingData.resourceClass != 'PhysicalLink' && (scope.row.indicatorName != 'host_info' || (scope.row.indicatorName == 'host_info' && scope.row.itemName != 'uptime'))  && (scope.row.indicatorName != 'system' || (scope.row.indicatorName == 'system' && scope.row.itemName != 'upTime'))">&#xe632;</i>
+                            <i class="iconfont" title="历史数据" style="width: 16px; height: 16px; font-size: 16px; color: #39ADFF; cursor: pointer;" @click="showHistoryChart({ row: scope.row, column: scope.column, parent: expand.row })" v-if="scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && (scope.row.indicatorName != 'host_info' || (scope.row.indicatorName == 'host_info' && scope.row.itemName != 'uptime')) && (scope.row.indicatorName != 'system' || (scope.row.indicatorName == 'system' && scope.row.itemName != 'upTime'))">&#xe633;</i>
+                            <i class="iconfont" title="实时数据" style="width: 16px; height: 16px; font-size: 16px; color: #39ADFF; cursor: pointer;" @click="showRealTimeChart({ row: scope.row, column: scope.column, parent: expand.row })" v-if="scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.indicatorName != 'ip_status' && scope.row.indicatorName != 'dev_status' && settingData.resourceClass != 'Link' && settingData.resourceClass != 'PhysicalLink' && (scope.row.indicatorName != 'host_info' || (scope.row.indicatorName == 'host_info' && scope.row.itemName != 'uptime'))  && (scope.row.indicatorName != 'system' || (scope.row.indicatorName == 'system' && scope.row.itemName != 'upTime'))">&#xe632;</i>
                           </template>
                         </template>
                       </hite-static-table>
@@ -87,7 +87,7 @@
                           <template v-if="scope.column.name !== 'keyValue'">
                             <hite-tooltip effect="dark" placement="top"
                               :content="__formatDiff(scope.row[scope.column.name] * 10)+''"
-                              v-if="(scope.column.indicatorName == 'system' && scope.column.itemName == 'upTime') || (scope.column.indicatorName == 'host_info' && scope.column.itemName == 'uptime')"  
+                              v-if="(scope.column.indicatorName == 'system' && scope.column.itemName == 'upTime') || (scope.column.indicatorName == 'host_info' && scope.column.itemName == 'uptime')"
                             >
                               <span class="key-col-data">
                                 {{ __formatDiff(scope.row[scope.column.name] * 10) }}
@@ -173,15 +173,6 @@ export default {
             name: "label",
             label: "采集指标名称",
             width: 130,
-            // type: "router",
-            // router: {
-            //   name: "metricsDetail",
-            //   params: "id",
-            //   params: [
-            //     { paramKey: 'id',  key: "id"},
-            //     { paramKey: 'selectClass', key: "selectClass"}
-            //   ],
-            // },
           },
           {name: "name", label: "采集指标标识", width: 123},
           {
@@ -262,6 +253,11 @@ export default {
           this.expandRows.forEach(row => {
             let expandRow = this.indicatorPage.find(r=>r.id===row.id);
             if(expandRow) {
+              if(expandRow.type === 'collection') {
+                this.$set(expandRow, 'showType', true)
+              } else {
+                this.$set(expandRow, 'showType', false)
+              }
               this.loadExpandData(expandRow);
             }
           });
@@ -335,7 +331,7 @@ export default {
         }
       }))
     },
-    showHistoryChart(row) {
+    showHistoryChart({ row, parent }) {
       this.indicatorItemsChartForm.resourceClass = row.resourceClass
       this.indicatorItemsChartForm.resourceId = row.resourceId
       this.indicatorItemsChartForm.indicatorId = row.indicatorId
@@ -343,10 +339,10 @@ export default {
       this.indicatorItemsChartForm.itemName = row.itemName
       this.indicatorItemsChartForm.alias = row.keyValue != null && row.keyValue != '' ? row.indicatorLabel + '-' + row.label + '-' + row.keyValue : row.indicatorLabel + '-' + row.label
       this.indicatorItemsChartForm.unit = row.unit
-      this.indicatorItemsChartForm.keyValue = row.keyValue
+      this.indicatorItemsChartForm.keyValue = parent.componentId
       this.showHistoryChartVisible = true
     },
-    showRealTimeChart(row) {
+    showRealTimeChart({ row, parent }) {
       this.indicatorItemsChartForm.resourceClass = row.resourceClass
       this.indicatorItemsChartForm.resourceId = row.resourceId
       this.indicatorItemsChartForm.indicatorId = row.indicatorId
@@ -354,7 +350,7 @@ export default {
       this.indicatorItemsChartForm.itemName = row.itemName
       this.indicatorItemsChartForm.alias = row.keyValue != null && row.keyValue != '' ? row.indicatorLabel + '-' + row.label + '-' + row.keyValue : row.indicatorLabel + '-' + row.label
       this.indicatorItemsChartForm.unit = row.unit
-      this.indicatorItemsChartForm.keyValue = row.keyValue
+      this.indicatorItemsChartForm.keyValue = parent.componentId
       this.indicatorItemsChartForm.lastValue = row.lastValue
       this.indicatorItemsChartForm.lastTime = row.lastTime
       this.showRealTimeChartVisible = true
@@ -365,55 +361,69 @@ export default {
         if (res.status === 200) {
           const values = res.data[row.name]
           this.$set(row, 'value', values)
+          if (row.type === 'collection') {
+            this.$set(row, 'indicatorItemsKeysPage', [])
+            this.$set(row, 'indicatorItemsKeysTableConfig', {
+              selectMode: false,
+              columns: [
+                {name: "keyValue", label: "键值", width: 100, widthFixed:true},
+              ],
+              tableHeight: undefined,
+              sort: {},
+            })
+          }
           if (values && values.length > 0) {
             if (row.type === 'collection') { // 多实例
               if (row.componentId == null) {
                 this.$set(row, 'componentId', values[0].componentId)
               }
-              const currValue = values.find(v => v.componentId === row.componentId)
+              row.keyOptions = values.map(v => ({
+                label: v.componentId,
+                value: v.componentId
+              }))
               if (row.items && row.items.length > 0) {
-                row.keyOptions = values.map(v => ({
-                  label: v.componentId,
-                  value: v.componentId
-                }))
-                this.$set(row, 'itemPage', row.items.map(i => {
-                  let preValue = currValue?.preData?.[i.name]
-                  let lastValue = currValue?.data?.[i.name]
-                  if (i.dataType === 'enum' && i.dict != null && i.dict !== '') {
-                    if ((preValue != null && preValue !== '') || (lastValue != null && lastValue !== '')) {
-                      const dictionaryCache = this.$store.getters.dictionaryInfo
-                      const options = dictionaryCache[i.dict].options
-                      for (let val of options) {
-                        const enumValue = this.changeType(dictionaryCache[i.dict], val.value)
-                        if (preValue != null && preValue !== '' && preValue === enumValue) {
-                          preValue = val.label
-                        }
-                        if (lastValue != null && lastValue !== '' && lastValue === enumValue) {
-                          lastValue = val.label
+                row.items.forEach(item => {
+                  row.indicatorItemsKeysTableConfig.columns.push({
+                    name: item.name,
+                    label: item.label,
+                    width: 100,
+                    resourceClass: this.settingData.resourceClass,
+                    resourceId: this.settingData.resourceId,
+                    indicatorId: item.id,
+                    indicatorName: item.name,
+                    itemName: item.name,
+                    unit: item.unit,
+                    dataType: item.dataType,
+                    isKey: item.isKey,
+                    type: 'template'
+                  })
+                })
+              }
+              row.value.forEach(v => {
+                const vData = row.valueType == 'preValue'? v.preData: v.data
+                const obj = { keyValue: v.componentId }
+                if (row.items && row.items.length > 0) {
+                  row.items.forEach(i => {
+                    let val = vData[i.name]
+                    if (i.dataType === 'enum' && i.dict != null && i.dict !== '') {
+                      if(val != null && val !== '') {
+                        const dictionaryCache = this.$store.getters.dictionaryInfo
+                        const options = dictionaryCache[i.dict].options
+                        for (let option of options) {
+                          const enumValue = this.changeType(dictionaryCache[i.dict], option.value)
+                          if (val === enumValue) {
+                            val = option.label
+                          }
                         }
                       }
                     }
-                  }
-                  return {
-                    resourceClass: this.settingData.resourceClass,
-                    resourceId: this.settingData.resourceId,
-                    indicatorId: row.id,
-                    indicatorName: row.name,
-                    indicatorLabel: row.label,
-                    itemName: i.name,
-                    lastTime: row.collectorTime,
-                    label: i.label,
-                    unit: i.unit,
-                    dataType: i.dataType,
-                    keyValue: currValue?.componentId,
-                    preValue: preValue,
-                    lastValue: lastValue,
-                    isKey: i.isKey
-                  }
-                }))
-              } else {
-                this.$set(row, 'itemPage', [])
-              }
+                    obj[i.name] = val
+                  })
+                }
+                row.indicatorItemsKeysPage.push({
+                  ...obj
+                })
+              })
             } else { // 单实例
               if (row.items && row.items.length > 0) {
                 this.$set(row, 'itemPage', row.items.map(i => {
@@ -455,35 +465,29 @@ export default {
               }
             }
           } else {
-            this.$set(row, 'itemPage', row.items.map(i => {
-              row.keyOptions = []
-              return {
-                resourceClass: this.settingData.resourceClass,
-                resourceId: this.settingData.resourceId,
-                indicatorId: row.id,
-                indicatorName: row.name,
-                indicatorLabel: row.label,
-                itemName: i.name,
-                lastTime: row.collectorTime,
-                label: i.label,
-                unit: i.unit,
-                dataType: i.dataType,
-                keyValue: '',
-                preValue: '',
-                lastValue: '',
-                isKey: i.isKey
+            row.keyOptions = []
+            if (row.type === 'collection') {
+              if (row.items && row.items.length > 0) {
+                row.items.forEach(item => {
+                  row.indicatorItemsKeysTableConfig.columns.push({
+                    name: item.name,
+                    label: item.label,
+                    width: 100,
+                    resourceClass: this.settingData.resourceClass,
+                    resourceId: this.settingData.resourceId,
+                    indicatorId: item.id,
+                    indicatorName: item.name,
+                    itemName: item.name,
+                    unit: item.unit,
+                    dataType: item.dataType,
+                    isKey: item.isKey,
+                    type: 'template'
+                  })
+                })
               }
-            }))
-          }
-          if (row.type === 'collection') {
-            this.$set(row, 'indicatorItemsKeysPage', [])
-            this.$set(row, 'indicatorItemsKeysTableConfig', {
-              selectMode: false,
-              columns: [
-              ],
-              tableHeight: undefined,
-              sort: {},
-            })
+            } else {
+              this.$set(row, 'itemPage', [])
+            }
           }
         } else {
           this.$refs.errNotice.open(res.message)
@@ -493,19 +497,27 @@ export default {
     },
     expandChange(row, expandedRows) {
       this.expandRows = expandedRows;
-      const index = expandedRows.findIndex(er => er.id == row.id)
-      if (index >= 0) {
-        this.loadExpandData(row)
-      }
       if(!Reflect.has(row, 'showType')) {
-        this.$set(row, 'showType', false)
+        if(row.type === 'collection') {
+          this.$set(row, 'showType', true)
+        } else {
+          this.$set(row, 'showType', false)
+        }
       } else {
-        row.showType = false
+        if(row.type === 'collection') {
+          row.showType = true
+        } else {
+          row.showType = false
+        }
       }
       if(!Reflect.has(row, 'valueType')) {
         this.$set(row, 'valueType', 'lastValue')
       } else {
         row.valueType = 'lastValue'
+      }
+      const index = expandedRows.findIndex(er => er.id == row.id)
+      if (index >= 0) {
+        this.loadExpandData(row)
       }
     },
     toggleRowExpansion(row) {
@@ -530,62 +542,55 @@ export default {
     },
     changeCollctionShowType(row) {
       row.showType = !row.showType
-      if(!row.showType) {
+      if(row.showType) {
         return
       }
-      row.valueType = 'lastValue'
-      row.indicatorItemsKeysTableConfig.columns = [
-        {name: "keyValue", label: "键值", width: 100},
-      ]
-      row.items.forEach(item => {
-        row.indicatorItemsKeysTableConfig.columns.push({
-          name: item.name, 
-          label: item.label,
-          width: 100,
-          resourceClass: this.settingData.resourceClass,
-          resourceId: this.settingData.resourceId,
-          indicatorId: item.id,
-          indicatorName: item.name,
-          itemName: item.name,
-          unit: item.unit,
-          dataType: item.dataType,
-          isKey: item.isKey,
-          type: 'template'
-        })
-      })
-      row.indicatorItemsKeysPage = []
-      row.value.forEach(v => {
-        const vData = row.valueType == 'preValue'? v.preData: v.data
-        const obj = { keyValue: v.componentId }
-        row.items.forEach(i => {
-          let val = vData[i.name]
+      if (row.items && row.items.length > 0) {
+        this.$set(row, 'itemPage', row.items.map(i => {
+          let preValue = row.value?.[0]?.preData?.[i.name]
+          let lastValue = row.value?.[0]?.data?.[i.name]
           if (i.dataType === 'enum' && i.dict != null && i.dict !== '') {
-            if(val != null && val !== '') {
+            if ((preValue != null && preValue !== '') || (lastValue != null && lastValue !== '')) {
               const dictionaryCache = this.$store.getters.dictionaryInfo
               const options = dictionaryCache[i.dict].options
-              for (let option of options) {
-                const enumValue = this.changeType(dictionaryCache[i.dict], option.value)
-                if (val === enumValue) {
-                  val = option.label
+              for (let val of options) {
+                const enumValue = this.changeType(dictionaryCache[i.dict], val.value)
+                if (preValue != null && preValue !== '' && preValue === enumValue) {
+                  preValue = val.label
+                }
+                if (lastValue != null && lastValue !== '' && lastValue === enumValue) {
+                  lastValue = val.label
                 }
               }
             }
           }
-          obj[i.name] = val
-        })
-        row.indicatorItemsKeysPage.push({
-          ...obj
-        })
-
-      })
+          return {
+            resourceClass: this.settingData.resourceClass,
+            resourceId: this.settingData.resourceId,
+            indicatorId: row.id,
+            indicatorName: row.name,
+            indicatorLabel: row.label,
+            itemName: i.name,
+            lastTime: row.collectorTime,
+            label: i.label,
+            unit: i.unit,
+            dataType: i.dataType,
+            preValue: preValue,
+            lastValue: lastValue,
+            isKey: i.isKey
+          }
+        }))
+      } else {
+        this.$set(row, 'itemPage', [])
+      }
     },
     valueTypeChange(row) {
       row.indicatorItemsKeysTableConfig.columns = [
-        {name: "keyValue", label: "键值", width: 70, widthFixed: true},
+        {name: "keyValue", label: "键值", width: 100, widthFixed: true},
       ]
       row.items.forEach(item => {
         row.indicatorItemsKeysTableConfig.columns.push({
-          name: item.name, 
+          name: item.name,
           label: item.label,
           width: 100,
           resourceClass: this.settingData.resourceClass,
@@ -696,7 +701,7 @@ export default {
       flex: 1;
       overflow: hidden;
       .key-col-data {
-        display: inline-block; 
+        display: inline-block;
         width: 100%;
         white-space: nowrap;
         overflow: hidden;
@@ -741,7 +746,7 @@ export default {
       background: var(--basic-bg-color);
       border: 1px solid var(--header-row-class-name-border-color);
       border-bottom: 0 none;
-  
+
       .title {
         margin-right: 8px;
         white-space: nowrap;
@@ -749,16 +754,16 @@ export default {
         font-size: 14px;
         line-height: 36px;
       }
-  
+
       .select-btn {
         width: 360px;
       }
-  
+
       .change-table {
-        width: 16px; 
-        height: 16px; 
-        font-size: 16px; 
-        color: #39ADFF; 
+        width: 16px;
+        height: 16px;
+        font-size: 16px;
+        color: #39ADFF;
         cursor: pointer;
         margin-left: 14px;
         margin-right: 8px;

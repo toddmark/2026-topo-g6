@@ -122,6 +122,18 @@ export default {
   .el-input-number .el-input__inner {
     text-align: left;
   }
+  .resource-picker {
+    .res-picker-reference {
+      .el-input-group__append {
+        width: 32px;
+        padding: 0;
+        .append-icon {
+          margin: 0;
+          padding: 0;
+        }
+      }
+    }
+  }
 }
 
 .dialog-wrapper {

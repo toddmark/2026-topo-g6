@@ -38,8 +38,7 @@
 		<el-form-item>
 			<el-radio v-model='radioValue' :label="6">
 				指定
-				<hite-select clearable v-model="checkboxList" placeholder="可多选" multiple style="width:100%">
-					<el-option v-for="(item,index) of weekList" :key="index" :value="index+1">{{item}}</el-option>
+				<hite-select clearable v-model="checkboxList" placeholder="可多选" multiple style="width:100%" :options="weekList">
 				</hite-select>
 			</el-radio>
 		</el-form-item>

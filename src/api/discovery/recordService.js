@@ -31,7 +31,8 @@ const deletes = (ids) => {
   return monitorRequest({
     url: '/api/v1/discovery/record',
     method: 'delete',
-    data: data
+    data: data,
+    timeout: 0
   })
 }
 
@@ -117,13 +118,22 @@ const queryNewDeviceMessages = (args = {}) => {
 
 // 获取新设备同步信息
 const queryNewDeviceByDataId = (args = {}) => {
-  const { path: { recordId, orderId, dataId }, data } = args;
+  const { path: { recordId, orderId, newDeviceId }, data = {} } = args;
   return monitorRequest({
-    url: `/api/v1/discovery/record/sync/message/newDevice/${recordId}/${orderId}/${dataId}`,
+    url: `/api/v1/discovery/record/sync/message/newDevice/${recordId}/${orderId}/${newDeviceId}`,
     method: 'post',
     data,
   })
 }
+
+// 入库失败再次入库
+const importBySyncMessageStatus = (data = []) => {
+  return monitorRequest({
+    url: `/api/v1/discovery/record/importBySyncMessageStatus`,
+    method: "post",
+    data,
+  });
+};
 
 
 export default {
@@ -135,6 +145,7 @@ export default {
   getMessages,
   imports,
   importProgress,
+  importBySyncMessageStatus,
   queryOrders,
   queryMessages,
   queryNewDeviceOrders,

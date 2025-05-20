@@ -8,7 +8,7 @@ const material = {
   data: {
     parameters: {
       mode: "inner",
-      html: ""
+      html: "",
     },
     style: {
     },

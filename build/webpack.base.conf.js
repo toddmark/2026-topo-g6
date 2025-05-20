@@ -6,7 +6,7 @@ const { VueLoaderPlugin } = require('vue-loader')
 const MonacoWebpackEsmPlugin = require('monaco-editor-esm-webpack-plugin') //使用require,esm版本
 const vueLoaderConfig = require('./vue-loader.conf')
 const HappyPack = require('happypack')
-require('babel-polyfill')
+// require('babel-polyfill')
 
 function resolve(dir) {
   return path.join(__dirname, '..', dir)
@@ -15,7 +15,9 @@ function resolve(dir) {
 module.exports = {
   context: path.resolve(__dirname, '../'),
   entry: {
-    app: ['babel-polyfill','./src/main.js']
+    app: [
+      // 'babel-polyfill',
+       './src/main.js']
   },
   output: {
     path: config.build.assetsRoot,
@@ -123,6 +125,7 @@ module.exports = {
       // 如何处理 .js 文件，用法和 Loader 配置中一样
       loaders: ['babel-loader?cacheDirectory'],
       // ... 其它配置项
+      threads: 2
     }),
 
     new VueLoaderPlugin()

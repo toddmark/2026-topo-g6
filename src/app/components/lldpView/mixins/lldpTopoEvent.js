@@ -34,8 +34,8 @@ export default {
 
       const { config, resourceId } = item.getModel();
       const mode = this.graph.getCurrentMode();
-      
-      
+
+
       if (resourceId && !config?.hasDeleted) {
         const tipObj = {};
         let params = [];
@@ -105,7 +105,7 @@ export default {
           indicatorService.getData(resourceId, params).then((res) => {
             const liItems = tooltipDom.children[0]?.children;
             if (res.data) {
-              liItems && liItems.forEach(item => {
+              liItems && Array.from(liItems).forEach(item => {
                 const name = item.getAttribute('data-attr');
                 const valueDom = item.getElementsByClassName('value')[0];
                 if (tipObj[name]) {
@@ -691,23 +691,6 @@ export default {
       graph.on("viewportchange", (evt) => {
         let matrix = evt.matrix;
 
-        let rulerScale = 5 * (matrix[0].toFixed(2));
-        if (rulerScale < 1) {
-          rulerScale = 1;
-        }
-
-        const vueHDom = document.getElementsByClassName('vue-ruler-h')[0];
-        const hChildren = vueHDom.children;
-        hChildren.forEach((span, index) => {
-          span.innerHTML = Math.round(index * rulerScale);
-        })
-
-        const vueVDom = document.getElementsByClassName("vue-ruler-v")[0];
-        const vChildren = vueVDom.children;
-        vChildren.forEach((span, index) => {
-          span.innerHTML = Math.round(index * rulerScale);
-        })
-
         if (this.config) {
           this.config.zoom = matrix[0];
           this.config.canvasX = matrix[6];
@@ -740,32 +723,6 @@ export default {
           this.sortLayerOrder();
         }
       });
-
-      // 全局动画完成后触发
-      graph.on("afteranimate", (evt) => {
-        this.graph.fitView(20, false, true);
-        this.topoToolLoading = false;
-      })
-
-      let updatingHull = false;
-      graph.on('afterupdateitem', (e) => {
-        // console.log("🚀 ~ graph.on ~ e:", e)
-        if (this.currentHull && !updatingHull) {
-          setTimeout(() => {
-            this.currentHull = renderHull(this.graph, this.currentHull.members?.map(m => m.getModel().id) || []);
-            updatingHull = false;
-          }, 50);
-
-          updatingHull = true;
-        }
-      });
-
-      window.onresize = () => {
-        if (!graph || graph.get('destroyed')) return;
-        const container = document.getElementById("mountNode");
-        if (!container || !container.scrollWidth || !container.scrollHeight) return;
-        graph.changeSize(container.scrollWidth, container.scrollHeight);
-      };
 
       this.sortLayerOrder();
     },

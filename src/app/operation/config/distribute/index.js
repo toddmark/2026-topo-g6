@@ -2,6 +2,7 @@ import MonacoDiffShot from "@/app/components/monaco/monacoDiffShot/index.vue";
 import ConfigFileDialog from "./components/configFileDialog/index.vue";
 import DistributeScriptDialog from "./components/distributeScriptDialog/index.vue";
 import RestoreDialog from "./components/restoreDialog/index.vue";
+import DetailBtn from "./components/detailBtn/index.vue";
 import {
   getIndexTableConfig,
   getConfigFileDialog,
@@ -16,6 +17,7 @@ export default {
     ConfigFileDialog,
     DistributeScriptDialog,
     RestoreDialog,
+    DetailBtn,
     MonacoDiffShot,
   },
   provide() {

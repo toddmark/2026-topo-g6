@@ -131,6 +131,12 @@ export default {
               row[key] = row[key] == null ? "-" : row[key];
             });
 
+            row._originMetaClass = row.metaClass;
+
+            if (row.metaClass === "moxa_switch") {
+              row.metaClass = "moxa";
+            }
+
             return row;
           });
 
@@ -149,6 +155,20 @@ export default {
     },
     closeIpScanDialog() {
       this.ipScanDialogVisible = false;
+    },
+    getDevStatusCls({ row }) {
+      const { devStatus } = row;
+      let cls = "";
+
+      if (devStatus === "normal") {
+        cls = "green-column";
+      } else if (devStatus === "error") {
+        cls = "red-column";
+      } else if (devStatus === "unknown") {
+        cls = "unknown-column";
+      }
+
+      return cls;
     },
   },
 };

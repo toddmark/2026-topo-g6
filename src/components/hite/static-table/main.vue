@@ -48,7 +48,7 @@
           </el-table-column>
         </template>
         <template v-for="(column, index) in config.columns">
-          <el-table-column :show-overflow-tooltip="column.type != 'input' && column.type != 'template' || column.showOverflowTooltip"
+          <el-table-column :show-overflow-tooltip="column.type != 'input' && column.type != 'template' && column.type != 'split' || column.showOverflowTooltip"
             v-if="!column.hidden || (column.hidden && typeof column.hidden == 'function' && !column.hidden())" :key="column.name"
             :sortable="sortable == 'custom' ? (column.sortable == false? false: 'custom') : (column.sortable == false ? false : true )"
             :sort-method="typeof column.sortMethod === 'function' ? column.sortMethod : void 0"
@@ -140,6 +140,26 @@
                   <hite-organization-name
                     :value="getCellValue(scope.row, column)"
                   ></hite-organization-name>
+                </hite-placeholder>
+              </span>
+              <span v-else-if="column.type === 'list'">
+                <hite-placeholder
+                  :value="getCellValue(scope.row, column)"
+                  use-default-slot
+                >
+                  <list-cell
+                    :column="column"
+                    :list="
+                      getList({
+                        data: getCellValue(scope.row, column),
+                        symbol: column.splitSymbol,
+                      })
+                    "
+                    :scope="scope"
+                    :key="index"
+                    :crtListCell="crtListCell"
+                    @list-cell-click="listCellClick"
+                  />
                 </hite-placeholder>
               </span>
               <span v-else>

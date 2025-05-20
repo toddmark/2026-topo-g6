@@ -8,8 +8,18 @@
           <hite-svg-theme icon="#icon-tuichubianji" />
         </span>
       </el-tooltip>
-      <el-tooltip key="save" v-if="isEdit && graph" v-permission="handlePermission()" content="保存" placement="bottom">
-        <span @click="clickToolItem('save')" class="tools-item">
+      <el-tooltip
+        key="save"
+        v-if="isEdit && graph"
+        v-permission="handlePermission()"
+        content="保存"
+        placement="bottom"
+      >
+        <span
+          @click="clickToolItem('save')"
+          class="tools-item"
+          :class="isSaving ? 'not-allow' : ''"
+        >
           <hite-svg-theme icon="#icon-baocun" />
         </span>
       </el-tooltip>
@@ -195,10 +205,18 @@
                   <hite-radio :label="0">气泡</hite-radio>
                   <hite-radio :label="1">动画闪烁</hite-radio>
                 </hite-radio-group>
-                <el-slider ref="alarmLevelSlider" class="alarmLevelStyle" v-show="alarmLevelRadio !== 0"
-                  :format-tooltip="formatTooltip" v-model="alarmLevelSlider" :step="1" :min="1"
-                  :max="Object.keys(__getTopoAlarmLevel()).length + 1" @input="alarmLevelChange"
-                  :show-tooltip="showAlarmSliderTip">
+                <el-slider
+                  ref="alarmLevelSlider"
+                  class="alarmLevelStyle"
+                  v-show="alarmLevelRadio !== 0"
+                  :format-tooltip="formatTooltip"
+                  v-model="alarmLevelSlider"
+                  :step="1"
+                  :min="1"
+                  :max="Object.keys(__getTopoAlarmLevel()).length + 1"
+                  @input="alarmLevelChange"
+                  :show-tooltip="showAlarmSliderTip"
+                >
                 </el-slider>
               </div>
               <hite-svg-theme v-if="alarmLevelRadio === 1" slot="reference" :icon="'#icon-gaojingxiaoguo'" />
@@ -454,12 +472,21 @@
                     <img src="/static/images/topo/help/offline.svg" alt="" />
                     <span>资源离线状态</span>
                   </div>
-                  <!-- <div class="item">
+                  <div
+                    v-if="$$hiteConfig.topo.config.node.createStorm"
+                    class="item"
+                  >
                     <img src="/static/images/topo/help/hasDeleted.svg" alt="" />
                     <span>资源已被删除</span>
                   </div>
-                  <div class="item">
-                    <img src="/static/images/topo/help/performance.svg" alt="" />
+                  <div
+                    v-if="$$hiteConfig.topo.config.node.createStorm"
+                    class="item"
+                  >
+                    <img
+                      src="/static/images/topo/help/performance.svg"
+                      alt=""
+                    />
                     <span>性能光圈</span>
                   </div> -->
                   <div class="item">
@@ -504,7 +531,10 @@
                 </div>
               </div>
 
-              <div class="card-panel top-box">
+              <div
+                v-if="$$hiteConfig.topo.config.node.createStorm"
+                class="card-panel top-box"
+              >
                 <!-- <div class="col-one">
                   <div class="item">
                     <div class="title">红色包裹内为网络风暴波及的设备</div>
@@ -554,37 +584,126 @@
           </el-option>
         </el-option-group>
       </hite-select> -->
-      <el-autocomplete ref="searchInput" class="tools-search" popper-class="topo-search-suggestion"
-        v-model="searchLabel" :fetch-suggestions="querySearch" placeholder="请输入内容" @select="handleSelect"
-        @keydown.native="onEnterInput">
+      <el-autocomplete
+        ref="searchInput"
+        class="tools-search"
+        :popper-class="
+          'topo-search-suggestion ' +
+          (searchOnlyIpOrMacBtn ? 'only-ip-mac' : '')
+        "
+        value-key="label"
+        v-model="searchLabel"
+        :fetch-suggestions="querySearch"
+        placeholder="请输入内容"
+        @select="autocompleteSelect"
+        @keydown.native="onEnterInput"
+        @input="checkIfIpOrMac"
+      >
         <template slot-scope="{ item }">
-          <span :title="`${item.label}`" :class="getOptionClass(item.value)">{{
-            item.label
-          }}</span>
+          <span v-if="item.catogory === 'hidden'" style="display: none"></span>
+          <span
+            :title="`${item.label}`"
+            :class="getOptionClass(item.value)"
+            v-else
+            >{{ item.label }}</span
+          >
         </template>
         <div slot="append" class="search-append">
-          <div class="button-item" @click="clickToolItem('search')">
+          <div class="button-item" @click="autocompleteSearch">
             <el-tooltip content="查询" placement="bottom">
               <hite-button icon="el-icon-search"></hite-button>
             </el-tooltip>
           </div>
-          <div class="button-item" @click="clickToolItem('ip-location')">
+          <!-- <div class="button-item" @click="clickToolItem('ip-location')">
             <el-tooltip content="IP定位" placement="bottom">
               <hite-button icon="&#xe6b3;"></hite-button>
             </el-tooltip>
-          </div>
+          </div> -->
         </div>
       </el-autocomplete>
 
-      <DiscoveryDialog :plan="discovery.plan" :mode="discovery.mode" v-if="discovery.visible" @done="closeDiscovery">
-      </DiscoveryDialog>
+      <div v-if="showSaveTip && !isEdit" class="save-tip">
+        <p class="text">
+          <i class="el-icon-info icon" />
+          提示：当前拓扑图图元位置已修改，是否保存？
+        </p>
+        <hite-button class="btn" @click="clickToolItem('save')"
+          >确认</hite-button
+        >
+        <hite-button
+          class="btn"
+          type="default"
+          @click="clickToolItem('gotoLastSaveData')"
+          >还原</hite-button
+        >
+      </div>
+
+      <el-tooltip
+        key="statistic"
+        class="statistic"
+        v-permission="handlePermission()"
+        content="资源统计"
+        placement="bottom"
+      >
+        <el-popover placement="bottom-start" v-model="statisVisible">
+          <span
+            slot="reference"
+            @click="clickToolItem('statistic')"
+            class="tools-item"
+          >
+            <hite-svg-theme icon="#icon-ziyuantongji" />
+          </span>
+          <el-table
+            class="statistic-table"
+            header-row-class-name="table-header"
+            :data="tableData"
+            border
+            height="300"
+            :summary-method="getSummaries"
+            show-summary
+          >
+            <el-table-column prop="metaClass" label="资源类型" width="150">
+            </el-table-column>
+            <el-table-column prop="count" sortable label="数量">
+            </el-table-column>
+            <el-table-column prop="onLine" sortable label="在线">
+            </el-table-column>
+            <el-table-column prop="offLine" sortable label="离线">
+            </el-table-column>
+          </el-table>
+        </el-popover>
+      </el-tooltip>
+
+      <DiscoveryDialog
+        :plan="discovery.plan"
+        :mode="discovery.mode"
+        v-if="discovery.visible"
+        @done="closeDiscovery"
+      ></DiscoveryDialog>
+      <TopoListLocation
+        :title="searchLabelIsIp ? 'IP定位' : searchLabelIsMac ? 'MAC定位' : ''"
+        :searchLabel="searchLabel"
+        :locationData="locationData"
+        :getLeftTree="getLeftTree"
+        ref="topoListLocation"
+      />
+      <result-dialog
+        v-if="resultCfg.visible"
+        key="resultDialog"
+        :visible="resultCfg.visible"
+        :id="resultCfg.id"
+        @close="closeResultDialog"
+      ></result-dialog>
     </div>
   </div>
 </template>
 
 <script lang="ts">
 import DiscoveryDialog from "@/app/discovery/quick/dialog.vue";
+import TopoListLocation from "@/app/monitor/topology/childComps/TopoListLocation.vue";
 import metaResource from "@/app/components/meta/resource/index.vue";
+import ResultDialog from "@/app/components/discover/resultDialog/index.vue";
+import utils from "@/utils/utils.js";
 
 import {
   alignOptions,
@@ -593,6 +712,7 @@ import {
   linkLabelOptions,
 } from "../constant.js";
 import { executeAnimation, isWholeNetTopo } from "../g6Assets/utils.js";
+import { getByIpOrMac } from "@/api/topology";
 
 const SPECIAL = "~special~";
 export default {
@@ -604,6 +724,8 @@ export default {
     alarmLevel: {},
     loadTopo: false,
     isSubnet: false,
+    isSaving: false,
+    getLeftTree: Function,
   },
   data() {
     const alarmOptions = this.__getTopoAlarmLevel();
@@ -663,13 +785,27 @@ export default {
       addResource: null,
       showAlarmSliderTip: true,
       helpVisible: false,
+      statisVisible: false,
       disabledDagreLayout: false,
+      searchLabelIsIp: false,
+      searchLabelIsMac: false,
+      searchOnlyIpOrMacBtn: false,
+      topoListLocationPage: [],
+      locationData: null,
+      showSaveTip: false,
+      tableData: [],
+      resultCfg: {
+        visible: false,
+        id: null,
+      },
     };
   },
 
   components: {
     metaResource,
     DiscoveryDialog,
+    ResultDialog,
+    TopoListLocation,
   },
 
   watch: {
@@ -712,8 +848,15 @@ export default {
 
   methods: {
     clickToolItem(type, value) {
+      if (this.isSaving) {
+        return;
+      }
       this.activeType = this.activeType === type ? "" : type;
       this.$emit("emitToolsClick", this, ...arguments);
+    },
+    autocompleteSearch() {
+      this.removeLinkIp();
+      this.clickToolItem("search");
     },
     activeChangeColor(val) {
       this.toolConfig.labelColor = val;
@@ -773,11 +916,26 @@ export default {
       // // 调用 callback 返回建议列表的数据
       const groupResult = this.searchResult.map((item) => item.options);
       let result = groupResult.flat();
-      result = result.filter((item) => item.label.includes(this.searchLabel));
-      cb(result);
-      this.$nextTick().then(() => {
-        result && result.length > 0 && this.renderGroupTitle(result);
-      });
+      if (this.searchLabel != null && this.searchLabel !== "") {
+        result = result.filter((item) => item.label.includes(this.searchLabel));
+      }
+      // 回调参数的数组为空，Autocomplete的下拉框就不展示了。为了显示ip定位按钮，得填充一项，渲染时隐藏就行了
+      if (
+        (!result || result.length === 0) &&
+        (this.searchLabelIsIp || this.searchLabelIsMac)
+      ) {
+        result.push({
+          catogory: "hidden",
+        });
+        cb(result);
+        this.searchOnlyIpOrMacBtn = true;
+      } else {
+        cb(result);
+        this.$nextTick().then(() => {
+          result && result.length > 0 && this.renderGroupTitle(result);
+        });
+        this.searchOnlyIpOrMacBtn = false;
+      }
     },
 
     renderGroupTitle(result) {
@@ -835,7 +993,10 @@ export default {
         return result;
       };
     },
-
+    autocompleteSelect(e) {
+      this.removeLinkIp();
+      this.handleSelect(e);
+    },
     handleSelect(e) {
       let val = "";
       let nodeId = null;
@@ -896,6 +1057,7 @@ export default {
     onEnterInput(e) {
       if (e.keyCode === 13) {
         // enter
+        this.removeLinkIp();
         this.handleSelect(e);
       }
     },
@@ -931,7 +1093,7 @@ export default {
         "custom-slider-masker"
       )[0];
       const SilderLength = alarmLength || 5;
-      const singleSpanWidth = (100 / SilderLength).toFixed(2);
+      const singleSpanWidth = (100 / (SilderLength - 1)).toFixed(2);
       if (rangeMasker) {
         const max =
           this.toolConfig.alarmLevel - 1 < SilderLength
@@ -951,7 +1113,7 @@ export default {
 
       const isExist = sliderContainer.getElementsByClassName("custom-range")[0];
       const SilderLength = Object.keys(this.__getTopoAlarmLevel()).length || 5;
-      const singleSpanWidth = (100 / SilderLength).toFixed(2);
+      const singleSpanWidth = (100 / (SilderLength - 1)).toFixed(2);
 
       if (!isExist) {
         const customRange = document.createElement("div");
@@ -961,6 +1123,9 @@ export default {
           if (index > 0) {
             const span = document.createElement("span");
             span.className = item.class;
+            if (index === this.alarmTypes.length - 1) {
+              span.className += " last";
+            }
             span.style.background = item.color;
             span.style.width = `${singleSpanWidth}%`;
             fragment.appendChild(span);
@@ -982,8 +1147,18 @@ export default {
     closeDiscovery(id) {
       this.discovery.visible = false;
       if (id != null) {
-        this.$toPage({ name: "discoveryRecordDetail", params: { id: id } });
+        this.openResultDialog({ id });
       }
+    },
+    openResultDialog({ id }) {
+      this.resultCfg.visible = true;
+      this.resultCfg.id = id;
+    },
+    closeResultDialog() {
+      this.resultCfg = {
+        visible: false,
+        id: null,
+      };
     },
 
     changeNodeLabelType(val) {
@@ -1020,10 +1195,10 @@ export default {
         } else {
           let label = "";
           // 物理
-          if (config.resourceInfo && config.nodeLabelType) {
-            for (let i = 0; i < config.nodeLabelType.length; i++) {
+          if (config.resourceInfo) {
+            for (let i = 0; i < nodeLabelOptions.length; i++) {
               let index = 0;
-              const whichLabel = config.nodeLabelType[i];
+              const whichLabel = nodeLabelOptions[i].value;
               const { ip, mac } = config.resourceInfo;
               switch (whichLabel) {
                 case nodeLabelOptions[0].value:
@@ -1055,6 +1230,7 @@ export default {
               }
             }
           }
+
         }
       });
 
@@ -1219,6 +1395,732 @@ export default {
         this.disabledDagreLayout = false;
       }
     },
+
+    getResourceStatistic() {},
+
+    showStatistic() {
+      this.tableData = [];
+      try {
+        // ! this code may carsh because of config is null or undefined, so using trycatch in case of this situation.
+        let nodeList = this.graph
+          .getNodes()
+          .filter((item) => item.getModel().config.resourceInfo)
+          .map((item) => item.getModel().config.resourceInfo);
+
+        // 找出有效metaClass
+        nodeList = nodeList.filter((item) => item.metaClass);
+
+        const metaClassArr = Object.entries(
+          Object.groupBy(nodeList, (item) => item.metaClass)
+        );
+
+        metaClassArr.forEach((item) => {
+          let row = {
+            metaClass: this.__getMetaLabel(item[0]),
+            count: item[1].length,
+            onLine: 0,
+            offLine: 0,
+          };
+
+          item[1].forEach((device) => {
+            if (
+              device.workingState === "online" ||
+              device.metaClass === "hubDevice"
+            ) {
+              row.onLine++;
+            } else {
+              row.offLine++;
+            }
+          });
+
+          this.tableData.push(row);
+        });
+
+        this.tableData.sort((a, b) => {
+          return b.count - a.count;
+        });
+      } catch (error) {
+        console.error(error);
+      }
+    },
+
+    getSummaries(param) {
+      const { columns, data } = param;
+      const sums = [];
+      columns.forEach((column, index) => {
+        if (index === 0) {
+          sums[index] = "合计";
+          return;
+        }
+        const values = data.map((item) => Number(item[column.property]));
+        if (!values.every((value) => isNaN(value))) {
+          sums[index] = values.reduce((prev, curr) => {
+            const value = Number(curr);
+            if (!isNaN(value)) {
+              return prev + curr;
+            } else {
+              return prev;
+            }
+          }, 0);
+          sums[index] += "";
+        } else {
+          sums[index] = "N/A";
+        }
+      });
+
+      return sums;
+    },
+    checkIfIpOrMac(val) { // 返回true，代表本拓扑图有此ip或者mac
+      let searchLabelIsIp = false;
+      let searchLabelIsMac = false;
+      if (utils.isIpAddress(val)) {
+        searchLabelIsIp = true;
+      } else if (utils.isMac(val)) {
+        searchLabelIsMac = true;
+      }
+      this.searchLabelIsIp = searchLabelIsIp
+      this.searchLabelIsMac = searchLabelIsMac
+      // 如果此拓扑图有此IP或者MAC，则不出现定位按钮
+      if (searchLabelIsIp || searchLabelIsMac) {
+        if(searchLabelIsIp) {
+          const ipOptions = this.searchResult.find(s => s.name === 'manageIP').options
+          if(ipOptions.findIndex(io => io.label === val) >= 0) {
+            this.removeLocationButtonDom()
+            return true
+          }
+        } else if(searchLabelIsMac) {
+          const macOptions = this.searchResult.find(s => s.name === 'MACaddress').options
+          if(macOptions.findIndex(io => io.label === val) >= 0) {
+            this.removeLocationButtonDom()
+            return true
+          }
+        }
+        this.createLocationButtonDom()
+      } else {
+        this.removeLocationButtonDom()
+      }
+      return false
+    },
+    startLocationNode() {
+      const type = this.searchLabelIsIp ? "ip" : "mac";
+      const term_node = this.graph.findById("term_node_id");
+      this.graph.removeItem(term_node);
+      const term_edge = this.graph.findById("term_edge_id");
+      this.graph.removeItem(term_edge);
+
+      const nodes = this.graph.getNodes();
+      if (nodes.length > 0) {
+        nodes.forEach((item) => {
+          item.setState("selected", false);
+        });
+      }
+
+      const edges = this.graph.getEdges();
+      if (edges.length > 0) {
+        edges.forEach((item) => {
+          item.setState("selected", false);
+        });
+      }
+
+      const combos = this.graph.getCombos();
+      if (combos.length > 0) {
+        combos.forEach((item) => {
+          item.setState("selected", false);
+        });
+      }
+      this.removeLinkIp();
+      getByIpOrMac(type, this.searchLabel).then((res) => {
+        if (res.status == 200) {
+          let ips = [];
+          let mac = "";
+          let resourceId = null;
+          this.locationData = res.data;
+          const isTerminal = this.locationData.terminal;
+          if (isTerminal) {
+            if (this.locationData.terminalLocationModel) {
+              if (
+                this.locationData.terminalLocationModel.topologyList &&
+                this.locationData.terminalLocationModel.topologyList.findIndex(
+                  (item) => item.id === this.currentTopoId
+                ) >= 0
+              ) {
+                this.locationNodeByInitSearchLabel();
+                return;
+              }
+              this.topoListLocationPage =
+                this.locationData.terminalLocationModel.topologyList;
+              ips = this.locationData.terminalLocationModel.ips;
+              mac = this.locationData.terminalLocationModel.mac;
+              resourceId = this.locationData.terminalLocationModel.resourceId;
+            } else {
+              this.topoListLocationPage = [];
+            }
+          } else {
+            if (this.locationData.topologyLocationModel) {
+              if (
+                this.locationData.topologyLocationModel.topologyList &&
+                this.locationData.topologyLocationModel.topologyList.findIndex(
+                  (item) => item.id === this.currentTopoId
+                ) >= 0
+              ) {
+                this.locationNodeByInitSearchLabel();
+                return;
+              }
+              this.topoListLocationPage =
+                this.locationData.topologyLocationModel.topologyList;
+              ips = this.locationData.topologyLocationModel.ips;
+              mac = this.locationData.topologyLocationModel.mac;
+              resourceId = this.locationData.topologyLocationModel.resourceId;
+            } else {
+              this.topoListLocationPage = [];
+            }
+          }
+          if (
+            (ips && ips.length > 0) ||
+            (mac != null && mac !== "") ||
+            (resourceId != null && resourceId !== "")
+          ) {
+            let item = this.graph.find("node", (node) => {
+              return type === "ip"
+                ? ips.includes(node.get("model").ip)
+                : mac === node.get("model").mac;
+            });
+            if (!item && resourceId != null && resourceId !== "") {
+              item = this.graph.find("node", (node) => {
+                return node.get("model").resourceId === resourceId;
+              });
+            }
+            if (item) {
+              this.handleSelect({
+                value: this.specialId(
+                  type === "ip"
+                    ? nodeLabelOptions[2].value.substring(0, 4)
+                    : nodeLabelOptions[3].value.substring(0, 4),
+                  item.get("model").id
+                ),
+                label:
+                  type === "ip" ? item.get("model").ip : item.get("model").mac,
+              });
+              this.$refs.searchInput.suggestions = [];
+            } else if (
+              this.topoListLocationPage &&
+              this.topoListLocationPage.length > 0
+            ) {
+              this.$refs.searchInput.suggestions = [];
+              this.openTopoListLocationDialog();
+            } else {
+              this.$message.error("没有找到");
+            }
+          } else {
+            this.$message.error("没有找到");
+          }
+        } else {
+          this.$errorTip(res.message);
+        }
+      });
+    },
+    // 进入拓扑图时，如果searchLabel不为空，则进行定位
+    locationNodeByInitSearchLabel() {
+      if (this.searchLabel == null || this.searchLabel === "") {
+        return;
+      }
+      // 终端定位（不在拓扑中）
+      if (
+        this.locationData &&
+        this.locationData.terminal &&
+        this.locationData.terminalLocationModel
+      ) {
+        const linkResourceIds =
+          this.locationData.terminalLocationModel.linkId.split(";");
+        let linkIndex = -1;
+        const linkNode = this.graph.find("node", (node) => {
+          const idx = linkResourceIds.findIndex(
+            (linkResourceId) =>
+              node.get("model").resourceId === parseInt(linkResourceId)
+          );
+          if (idx >= 0) {
+            linkIndex = idx;
+            return true;
+          }
+          return false;
+        });
+        const linkPort =
+          linkIndex >= 0
+            ? this.locationData.terminalLocationModel.linkPort.split(";")[
+                linkIndex
+              ]
+            : null;
+        const linkResourceId =
+          linkIndex >= 0 ? linkResourceIds[linkIndex] : null;
+        this.addTerminateNode(
+          linkNode,
+          linkPort,
+          linkResourceId,
+          this.locationData.terminalLocationModel.linkIp
+        );
+        this.addTerminateEdge(linkNode, linkPort, linkResourceId);
+      } else if (
+        this.locationData &&
+        !this.locationData.terminal &&
+        this.locationData.topologyLocationModel
+      ) {
+        const resourceId = this.locationData.topologyLocationModel.resourceId;
+        const currentNode = this.graph.find("node", (node) => {
+          return node.getModel().resourceId === resourceId;
+        });
+        if (!currentNode) {
+          console.trace('!!!');
+          this.$message.error("没有找到");
+          return;
+        }
+        if (
+          utils.isIpAddress(this.searchLabel) &&
+          this.searchLabel !== currentNode.getModel().ip
+        ) {
+          this.addLinkIp(currentNode, this.searchLabel, resourceId);
+        }
+        this.$nextTick(() => {
+          currentNode.setState("selected", true);
+          executeAnimation(currentNode, this.graph);
+        });
+      } else {
+        this.$nextTick(() => {
+          this.clickToolItem("search");
+        });
+      }
+    },
+    addTerminateNode(linkNode, linkPort, linkResourceId, linkIp) {
+      let newNodeX = 0;
+      let newNodeY = 0;
+      if (linkNode) {
+        const xy = this.calcBlankSpace(linkNode);
+        newNodeX = xy[0];
+        newNodeY = xy[1];
+      } else {
+        const rightTop = { x: [], y: [] };
+        this.graph.getNodes().forEach((item) => {
+          const model = item.getModel();
+          rightTop.x.push(model.x);
+          rightTop.y.push(model.y);
+        });
+        newNodeX = Math.max(...rightTop.x);
+        newNodeY = Math.min(...rightTop.y);
+      }
+      const addModel = {
+        id: "term_node_id",
+        label: this.searchLabel,
+        img: "/static/images/topo/terminal-location-node.svg",
+        type: "topo-node-terminal",
+        config: {
+          linkNode: linkNode ? linkNode.getModel() : null,
+          fontSize: this.topoConfig.nodeFontSize,
+          linkResourceId: linkResourceId,
+          linkPort: linkPort,
+        },
+        width: this.topoConfig.nodeSize,
+        height: this.topoConfig.nodeSize,
+        x: newNodeX,
+        y: newNodeY,
+      };
+      if (this.topoConfig.labelColor) {
+        addModel.style = {
+          text: {
+            color: this.topoConfig.labelColor,
+          },
+        };
+      }
+      this.graph.addItem("node", addModel);
+      let newNode = null;
+      this.$nextTick(() => {
+        this.graph.getNodes().forEach((item) => {
+          const model = item.getModel();
+          if (
+            model.resourceId === parseInt(linkResourceId) ||
+            model.id === addModel.id
+          ) {
+            item.setState("selected", true);
+            if (model.id === addModel.id) {
+              newNode = item;
+            }
+          } else {
+            item.setState("selected", false);
+          }
+        });
+        const node = linkNode || newNode;
+        if (
+          linkIp != null &&
+          linkIp !== "" &&
+          linkIp !== linkNode.getModel().ip
+        ) {
+          this.addLinkIp(linkNode, linkIp, linkResourceId);
+        }
+        this.$nextTick(() => {
+          node && executeAnimation(linkNode, this.graph);
+        });
+      });
+    },
+    addTerminateEdge(linkNode, linkPort, linkResourceId) {
+      let edge = {
+        id: "term_edge_id",
+        config: {
+          linkNode: linkNode ? linkNode.getModel() : null,
+          linkPort: linkPort,
+          linkResourceId: linkResourceId,
+          linkLabelType: this.topoConfig.linkLabelType,
+          fontSize: this.topoConfig.nodeFontSize,
+        },
+        type: "topo-edge-terminal",
+        source: linkNode.get("model").id,
+        target: "term_node_id",
+        label: linkPort,
+        style: {
+          text: {
+            color: this.topoConfig.lineTextColor,
+          },
+        },
+        labelCfg: {
+          style: {
+            fill: this.topoConfig.labelColor,
+          },
+        },
+      };
+      this.graph.addItem("edge", edge);
+    },
+    addLinkIp(linkNode, linkIp, linkResourceId) {
+      if (!linkNode) {
+        return;
+      }
+      const group = linkNode.getContainer();
+      const linkModel = linkNode.getModel();
+      const linkConfig = linkModel.config;
+      const boxWidth = linkModel.width;
+      const boxHeight = linkModel.height;
+      const textFontSize =
+        linkConfig.fontSize || 12 || Math.round((boxWidth * 12) / 50);
+      let indexHeight = (16 * textFontSize) / 16;
+      if (linkConfig.nodeLabelType && linkConfig.nodeLabelType.length > 0) {
+        const labelShapes = linkConfig.nodeLabelType.map(
+          (label) => `node-text-shape-${label}`
+        );
+        const shapes = group.findAll(() => true);
+        shapes.forEach((item) => {
+          const shapeName = item.get("name");
+          if (labelShapes.includes(shapeName)) {
+            indexHeight += (16 * textFontSize) / 16;
+          }
+        });
+      }
+      group.addShape("text", {
+        attrs: {
+          text: linkIp,
+          x: boxWidth / 2,
+          y: Math.round(boxHeight + indexHeight - 8),
+
+          fontSize: textFontSize,
+          textAlign: "center",
+          textBaseline: "middle",
+          fill: "#34982A",
+        },
+        // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+        name: "link-ip-shape",
+      });
+    },
+    removeLinkIp() {
+      const group = this.graph.getGroup();
+      const linkIpShape = group.find(function (item) {
+        return item.get("name") === "link-ip-shape";
+      });
+      if (linkIpShape) {
+        linkIpShape.getParent().removeChild(linkIpShape);
+      }
+    },
+    openTopoListLocationDialog() {
+      this.$refs.topoListLocation.openTopoListLocationDialog(
+        this.topoListLocationPage
+      );
+    },
+    calcBlankSpace(linkNode) {
+      // 在linkNode的周围画一个距离linkNode 400到400+nodeSize的正方形环，然后看这个环内是否有空间能容纳终端图标
+      const nodeSize = this.toolConfig.nodeSize + 40;
+      const lx = linkNode.getModel().x;
+      const ly = linkNode.getModel().y;
+      const points = this.graph.getNodes().map((node) => {
+        return [node.getModel().x, node.getModel().y];
+      });
+      const rightRange = {
+        x: [lx + 400, lx + 400 + nodeSize],
+        y: [ly - 400 - nodeSize, ly + 400 + nodeSize],
+        nodes: [],
+      };
+      const leftRange = {
+        x: [lx - 400 - nodeSize, lx - 400],
+        y: [ly - 400 - nodeSize, ly + 400 + nodeSize],
+        nodes: [],
+      };
+      const topRange = {
+        x: [lx - 400, lx + 400],
+        y: [ly - 400 - nodeSize, ly - 400],
+        nodes: [],
+      };
+      const bottomRange = {
+        x: [lx - 400, lx + 400],
+        y: [ly + 400, ly + 400 + nodeSize],
+        nodes: [],
+      };
+      for (let i = 0; i < points.length; i++) {
+        const point = points[i];
+        const nodex = point[0];
+        const nodey = point[1];
+        if (
+          nodex >= lx + 400 &&
+          nodex <= lx + 400 + nodeSize &&
+          nodey >= ly - 400 - nodeSize &&
+          nodey <= ly + 400 + nodeSize
+        ) {
+          rightRange.nodes.push(point);
+        } else if (
+          nodex >= lx - 400 - nodeSize &&
+          nodex <= lx - 400 &&
+          nodey >= ly - 400 - nodeSize &&
+          nodey <= ly + 400 + nodeSize
+        ) {
+          leftRange.nodes.push(point);
+        } else if (
+          nodex >= lx - 400 &&
+          nodex <= lx + 400 &&
+          nodey >= ly - 400 - nodeSize &&
+          nodey <= ly - 400
+        ) {
+          topRange.nodes.push(point);
+        } else if (
+          nodex >= lx - 400 &&
+          nodex <= lx + 400 &&
+          nodey >= ly + 400 &&
+          nodey <= ly + 400 + nodeSize
+        ) {
+          bottomRange.nodes.push(point);
+        }
+      }
+      rightRange.nodes.sort((a, b) => {
+        const ay = a[1];
+        const by = b[1];
+        return ay - by;
+      });
+      leftRange.nodes.sort((a, b) => {
+        const ay = a[1];
+        const by = b[1];
+        return ay - by;
+      });
+      topRange.nodes.sort((a, b) => {
+        const ax = a[0];
+        const bx = b[0];
+        return ax - bx;
+      });
+      bottomRange.nodes.sort((a, b) => {
+        const ax = a[0];
+        const bx = b[0];
+        return ax - bx;
+      });
+      if (rightRange.nodes.length == 0) {
+        return [rightRange.x[0] + nodeSize / 2, ly];
+      }
+      if (leftRange.nodes.length == 0) {
+        return [leftRange.x[0] + nodeSize / 2, ly];
+      }
+      if (topRange.nodes.length == 0) {
+        return [lx, topRange.y[0] + nodeSize / 2];
+      }
+      if (bottomRange.nodes.length == 0) {
+        return [lx, bottomRange.y[0] + nodeSize / 2];
+      }
+
+      if (rightRange.y[0] + nodeSize < rightRange.nodes[0][1]) {
+        return [
+          rightRange.x[0] + nodeSize / 2,
+          (rightRange.y[0] + rightRange.nodes[0][1]) / 2,
+        ];
+      }
+      if (
+        rightRange.nodes[rightRange.nodes.length - 1][1] + nodeSize <
+        rightRange.y[1]
+      ) {
+        return [
+          rightRange.x[0] + nodeSize / 2,
+          (rightRange.nodes[rightRange.nodes.length - 1][1] + rightRange.y[1]) /
+            2,
+        ];
+      }
+      for (let i = 0; i < rightRange.nodes.length - 1; i++) {
+        const preNode = rightRange.nodes[i];
+        const nextNode = rightRange.nodes[i + 1];
+        if (preNode[1] + nodeSize <= nextNode[1]) {
+          return [
+            rightRange.x[0] + nodeSize / 2,
+            (preNode[1] + nextNode[1]) / 2,
+          ];
+        }
+      }
+      if (leftRange.y[0] + nodeSize < leftRange.nodes[0][1]) {
+        return [
+          leftRange.x[0] + nodeSize / 2,
+          (leftRange.y[0] + leftRange.nodes[0][1]) / 2,
+        ];
+      }
+      if (
+        leftRange.nodes[leftRange.nodes.length - 1][1] + nodeSize <
+        leftRange.y[1]
+      ) {
+        return [
+          leftRange.x[0] + nodeSize / 2,
+          (leftRange.nodes[leftRange.nodes.length - 1][1] + leftRange.y[1]) / 2,
+        ];
+      }
+      for (let i = 0; i < leftRange.nodes.length - 1; i++) {
+        const preNode = leftRange.nodes[i];
+        const nextNode = leftRange.nodes[i + 1];
+        if (preNode[1] + nodeSize <= nextNode[1]) {
+          return [
+            leftRange.x[0] + nodeSize / 2,
+            (preNode[1] + nextNode[1]) / 2,
+          ];
+        }
+      }
+      if (topRange.x[0] + nodeSize < topRange.nodes[0][0]) {
+        return [
+          (topRange.x[0] + topRange.nodes[0][0]) / 2,
+          topRange.y[0] + nodeSize / 2,
+        ];
+      }
+      if (
+        topRange.nodes[topRange.nodes.length - 1][0] + nodeSize <
+        topRange.x[1]
+      ) {
+        return [
+          (topRange.x[1] + topRange.nodes[topRange.nodes.length - 1][0]) / 2,
+          topRange.y[0] + nodeSize / 2,
+        ];
+      }
+      for (let i = 0; i < topRange.nodes.length - 1; i++) {
+        const preNode = topRange.nodes[i];
+        const nextNode = topRange.nodes[i + 1];
+        if (preNode[0] + nodeSize <= nextNode[0]) {
+          return [(preNode[0] + nextNode[0]) / 2, topRange.y[0] + nodeSize / 2];
+        }
+      }
+      if (bottomRange.x[0] + nodeSize < bottomRange.nodes[0][0]) {
+        return [
+          (bottomRange.x[0] + bottomRange.nodes[0][0]) / 2,
+          bottomRange.y[0] + nodeSize / 2,
+        ];
+      }
+      if (
+        bottomRange.nodes[bottomRange.nodes.length - 1][0] + nodeSize <
+        bottomRange.x[1]
+      ) {
+        return [
+          (bottomRange.x[1] +
+            bottomRange.nodes[bottomRange.nodes.length - 1][0]) /
+            2,
+          bottomRange.y[0] + nodeSize / 2,
+        ];
+      }
+      for (let i = 0; i < bottomRange.nodes.length - 1; i++) {
+        const preNode = bottomRange.nodes[i];
+        const nextNode = bottomRange.nodes[i + 1];
+        if (preNode[0] + nodeSize <= nextNode[0]) {
+          return [
+            (preNode[0] + nextNode[0]) / 2,
+            bottomRange.y[0] + nodeSize / 2,
+          ];
+        }
+      }
+      return [lx, ly];
+    },
+    createLocationButtonDom() {
+      const topoSuggestionDom = document.getElementsByClassName(
+        "topo-search-suggestion "
+      )[0];
+      if (topoSuggestionDom) {
+        const locationDiv = topoSuggestionDom.querySelector(".location-div");
+        if (locationDiv) {
+          const locationSpan = locationDiv.querySelector(".location-span");
+          if (locationSpan) {
+            locationSpan.innerHTML = this.searchLabelIsIp
+              ? "IP定位"
+              : "MAC定位";
+          } else {
+            const span = document.createElement("span");
+            span.classList.add("location-span");
+            span.innerHTML = this.searchLabelIsIp ? "IP定位" : "MAC定位";
+            span.onclick = this.startLocationNode;
+            locationDiv.appendChild(span);
+          }
+        } else {
+          const div = document.createElement("div");
+          div.classList.add("location-div");
+          const span = document.createElement("span");
+          span.classList.add("location-span");
+          span.innerHTML = this.searchLabelIsIp ? "IP定位" : "MAC定位";
+          span.onclick = this.startLocationNode;
+          div.appendChild(span);
+          topoSuggestionDom.appendChild(div);
+        }
+      }
+    },
+    removeLocationButtonDom() {
+      const topoSuggestionDom = document.getElementsByClassName(
+        "topo-search-suggestion "
+      )[0];
+      if(topoSuggestionDom) {
+        const locationDiv = topoSuggestionDom.querySelector(".location-div");
+        if (locationDiv) {
+          const locationSpan = locationDiv.querySelector(".location-span");
+          if (locationSpan) {
+            locationSpan.onclick = null;
+          }
+          topoSuggestionDom.removeChild(locationDiv);
+        }
+      }
+    },
+    jumpInFromLocationTable() {
+      const flag = this.checkIfIpOrMac(this.searchLabel)
+      if(flag) {
+        let item = this.graph.find("node", (node) => {
+          return this.searchLabelIsIp
+            ? node.get("model").ip === this.searchLabelIsIp
+            : node.get("model").mac === this.searchLabelIsIp;
+        })
+        if(item) {
+          this.removeLocationButtonDom()
+          const nodes = this.graph.getNodes();
+          if (nodes.length > 0) {
+            nodes.forEach((item) => {
+              item.setState("selected", false);
+            });
+          }
+
+          const edges = this.graph.getEdges();
+          if (edges.length > 0) {
+            edges.forEach((item) => {
+              item.setState("selected", false);
+            });
+          }
+
+          const combos = this.graph.getCombos();
+          if (combos.length > 0) {
+            combos.forEach((item) => {
+              item.setState("selected", false);
+            });
+          }
+          item.setState("selected", true);
+          executeAnimation(item, this.graph);
+        } else {
+          this.startLocationNode()
+        }
+      } else {
+        this.startLocationNode()
+      }
+    }
   },
 };
 </script>
@@ -1252,7 +2154,8 @@ export default {
       margin-top: 3px;
       margin-left: 2px;
       margin-right: 2px;
-      width: 26px;
+      min-width: 26px;
+      max-width: 26px;
       height: 26px;
       transition: all 0.2s;
       text-align: center;
@@ -1281,9 +2184,14 @@ export default {
           scale: 0.9;
         }
       }
+      &.not-allow {
+        filter: grayscale(1);
+        cursor: wait;
+      }
     }
 
     &-divider {
+      min-width: 1px;
       height: 32px;
       background-color: var(--leftside-body-border-color);
     }
@@ -1377,9 +2285,66 @@ export default {
       background-color: var(--leftside-body-border-color);
     }
   }
+  .save-tip {
+    margin-left: 4px;
+    background: rgba(20, 137, 244, 0.1);
+    border-radius: 4px;
+    padding: 2px;
+    white-space: nowrap;
+    .icon {
+      color: #479df5;
+    }
+    .text {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--basic-font-color);
+    }
+    .btn {
+      font-size: 12px;
+    }
+  }
+
+  .statistic {
+    margin-left: auto;
+  }
 }
 </style>
+
 <style lang="scss">
+.statistic-table.el-table {
+  background-color: var(--basic-bg-color);
+  .table-header {
+    background-color: var(--basic-bg-color);
+    th.el-table__cell {
+      background-color: var(--basic-bg-color);
+      color: var(--text-color);
+      border-bottom: 1px solid var(--header-row-class-name-border-color);
+      border-right: 1px solid var(--header-row-class-name-border-color);
+    }
+  }
+  &.el-table--enable-row-hover .el-table__body tr:hover > td.el-table__cell {
+    background-color: var(--basic-bg-color);
+  }
+  .el-table__body td.el-table__cell {
+    background-color: var(--basic-bg-color);
+    color: var(--text-color);
+    border-bottom: 1px solid var(--header-row-class-name-border-color);
+    border-right: 1px solid var(--header-row-class-name-border-color);
+  }
+
+  .el-table__footer-wrapper tr td.el-table__cell,
+  .el-table__footer-wrapper tr th.el-table__cell {
+    background-color: var(--basic-bg-color);
+    color: var(--text-color);
+    border-top: 1px solid var(--header-row-class-name-border-color);
+    border-right: 1px solid var(--header-row-class-name-border-color);
+    border-bottom: 1px solid var(--header-row-class-name-border-color);
+  }
+
+  tr {
+    background-color: var(--basic-bg-color);
+  }
+}
 .topo-tools-align-type-style {
   margin: 2px;
 
@@ -1500,17 +2465,38 @@ export default {
       content: "MAC地址";
     }
   }
-
+  .location-div {
+    height: 33px;
+    padding: 0 20px;
+    border-top: 1px solid #e0e3ea;
+    line-height: 32px;
+    .location-span {
+      font-size: 14px;
+      line-height: 32px;
+      color: #18afff;
+      cursor: pointer;
+    }
+  }
   &.el-autocomplete-suggestion {
     border: 1px solid var(--topo-search-suggestion-border);
     background: var(--topo-search-suggestion-bg);
 
     li {
       color: var(--basic-font-color);
-
+      &.highlighted {
+        background-color: var(--topo-search-suggestion-border);
+      }
       &:hover {
         background-color: var(--topo-search-hover-bg);
       }
+    }
+  }
+  &.only-ip-mac {
+    .el-scrollbar {
+      display: none;
+    }
+    .location-div {
+      border-top: 0 none;
     }
   }
 }
@@ -1557,7 +2543,10 @@ export default {
       display: inline-block;
       width: 25%;
       height: 8px;
-
+      &.last {
+        position: absolute;
+        top: 7px;
+      }
       &:after {
         content: "";
         display: block;
@@ -1571,12 +2560,11 @@ export default {
         z-index: 1;
       }
     }
-
-    // .hint {
-    //   border-top-left-radius: 4px;
-    //   border-bottom-left-radius: 4px;
-    //   background-color: #44b2ff;
-    // }
+    .hint {
+      border-top-left-radius: 50%;
+      border-bottom-left-radius: 50%;
+      // background-color: #44b2ff;
+    }
     // .general {
     //   background-color: #f2eb40;
     // }
@@ -1665,11 +2653,11 @@ export default {
 
     .dot {
       display: inline-block;
-      width: 14px;
-      height: 14px;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
       color: #fff;
-      line-height: 1;
+      line-height: 16px;
       text-align: center;
       font-size: 12px;
     }
@@ -1686,8 +2674,8 @@ export default {
   .full-columns {
     .card-panel {
       img {
-        width: 14px;
-        height: 14px;
+        width: 16px;
+        height: 16px;
       }
 
       span {

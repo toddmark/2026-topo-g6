@@ -16,7 +16,7 @@ export default {
   },
   mounted() {
     this.cacheHosts().then(() => {
-      this.refreshTree()
+      this.refreshTree(true)
     })
   },
   data() {
@@ -71,15 +71,22 @@ export default {
       },
       ipPage: [],
       ipPageCopy: [],
-      ignore: 'macDevice,hubDevice,Subnet'
+      ignore: 'macDevice,hubDevice,Subnet',
+      hideZeroLeafNode: true,
+      treeDataCopy: []
     }
   },
   methods: {
-    refreshTree() {
+    refreshTree(isInit=false) {
       resourceService.tree("Resource",this.ignore).then(res => {
         if (res.status == 200) {
           if (res.data != null && res.data.length > 0) {
-            this.paintTree(res.data);
+            this.treeDataCopy = res.data
+            if(isInit) {
+              this.initTree(JSON.parse(JSON.stringify(this.treeDataCopy)))
+            } else {
+              this.paintTree(JSON.parse(JSON.stringify(this.treeDataCopy)));
+            }
             if (this.current == null || this.current === '') {
               this.current = this.metaTree[0].name;
             } else if(!this.$store.getters.resourceMeta[this.current]) {
@@ -106,7 +113,7 @@ export default {
         this.refreshTree()
       })
     },
-    paintTree(data){
+    initTree(data){
       let arr = data[0].children;
       let ps = this.$store.getters.permissions;
       let temp = {};
@@ -115,6 +122,16 @@ export default {
       }
       this.metaTree = this.walk(arr, temp);
     },
+    paintTree(data){
+      let arr = data[0].children;
+      let ps = this.$store.getters.permissions;
+      let temp = {};
+      for(let p of ps){
+        temp[p] = true;
+      }
+      const newTreeData = this.walk(arr, temp);
+      this.alterTreeDataProp(this.metaTree, newTreeData)
+    },
     walk(arr, temp){
       let res = [];
       if(arr.length > 0){
@@ -122,17 +139,69 @@ export default {
           if(meta.settings.hidden) {
             meta.children = []
             res.push(meta);
-          } else if(temp["cmdb:resource:" + meta.name + ":view"] == true){
+          } else if(temp["cmdb:resource:" + meta.name + ":view"] || this.$ifLikeAdministrator()){
             const children = meta.children
-            meta.children = []
-            res.push(meta);
             if(children && children.length > 0) {
+              meta.children = []
+              res.push(meta);
               meta.children = this.walk(children, temp);
+            } else {
+              if(meta.count > 0 || !this.hideZeroLeafNode || meta.name === 'Subnet') {
+                meta.children = []
+                res.push(meta);
+              }
             }
           }
         }
       }
       return res;
+    },
+    alterTreeDataProp(oldTreeChildren, newTreeChildren) {
+      if(!oldTreeChildren ) {
+        oldTreeChildren = []
+      }
+      if(oldTreeChildren.length == 0) {
+        oldTreeChildren.splice(0, 0, ...newTreeChildren);
+        return
+      } else if(!newTreeChildren || newTreeChildren.length == 0) {
+        oldTreeChildren.splice(0, oldTreeChildren.length)
+        return
+      }
+      let oldNames = oldTreeChildren.map(child => child.name) || []
+      let newNames = newTreeChildren.map(child => child.name) || []
+
+      let oldRemoveNames = oldNames.filter(oldName => !newNames.includes(oldName))
+      let newAddNames = newNames.filter(newName => !oldNames.includes(newName))
+
+      // 1、先删除
+      for(let i = oldTreeChildren.length - 1; i >= 0; i--) {
+        if(oldRemoveNames.includes(oldTreeChildren[i].name)) {
+          oldTreeChildren.splice(i, 1)
+          oldNames.splice(i, 1)
+        }
+      }
+      // 2、再新增新节点
+      newAddNames.forEach(oa => {
+        const node = newTreeChildren.find(child => child.name === oa)
+        oldTreeChildren.push(node)
+      })
+      // 3、最后按照新数据排序
+      const newNameIndex = {}
+      newNames.forEach((nn, index) => {
+        newNameIndex[nn] = index
+      })
+      oldTreeChildren.sort((a, b) => newNameIndex[a.name] - newNameIndex[b.name])
+      // 对剩余节点数据，进行更新
+      oldTreeChildren.forEach((oldChild, index) => {
+        if(!newAddNames.includes(oldChild.name)) {
+          const newChildData = JSON.parse(JSON.stringify(newTreeChildren[index]))
+          Reflect.deleteProperty(newChildData, 'children')
+          Object.assign(oldChild, newChildData)
+        }
+      })
+      oldTreeChildren.forEach((oldChild, index) => {
+        this.alterTreeDataProp(oldChild.children, newTreeChildren[index].children)
+      })
     },
     metaChange(data) {
       this.current = data.name;
@@ -410,6 +479,10 @@ export default {
     },
     ipTableCurrentChange(val) {
       this.ipTableConfig.pageNum = val
+    },
+    showSwitchChange() {
+      this.hideZeroLeafNode = !this.hideZeroLeafNode
+      this.paintTree(JSON.parse(JSON.stringify(this.treeDataCopy)))
     }
   },
   watch: {
@@ -435,7 +508,7 @@ export default {
                   {
                     name: "discovery",
                     label: "刷新",
-                    icon: "&#xe67b;",
+                    icon: "&#xe6ec;",
                     hide: true,
                     act: this.rowAction,
                     validate: this.validateDiscovery

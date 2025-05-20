@@ -2,7 +2,7 @@
   <el-tabs v-model="activeName" class="pad-setting">
     <el-tab-pane name="basic">
       <span slot="label" class="tab-pane-text">{{ metaClass }}</span>
-      <component :is="setting" :element="value" :meta-class="metaClass" :meta-template="metaTemplate"></component>
+      <component :is="setting" :element="value" :meta-class="metaClass" :meta-template="metaTemplate" :form="form"></component>
     </el-tab-pane>
     <el-tab-pane name="style">
       <span slot="label" class="tab-pane-text">样式</span>
@@ -36,6 +36,9 @@ export default {
     metaClass: {
       required: true,
     },
+    form: {
+      
+    }
   },
   data() {
     return {

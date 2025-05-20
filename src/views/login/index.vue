@@ -1,12 +1,26 @@
 <template>
   <div class="login-container" ref="loginContainer" v-show="loginPageShowing">
-    <div class="login-animation-img" :style="{ width:  (ratio * 770) + 'px',  height:  (ratio * 630) + 'px', left: (ratio * 294) + 'px', top: (ratio * 200) + 'px' }">
-      <img src="/static/images/login-dynamics.webp" style="width: 100%; height: 100%;">
+    <div
+      class="login-animation-img"
+      :style="{
+        width: ratio * 770 + 'px',
+        height: ratio * 630 + 'px',
+        left: ratio * 294 + 'px',
+        top: ratio * 200 + 'px',
+      }"
+    >
+      <video autoplay loop muted style="width: 100%; height: 100%">
+        <source src="/static/images/login-dynamics.webm" type="video/webm" />
+      </video>
     </div>
     <div class="login-logo">
       <img
         v-if="systemLogo"
-        :style="'width: '+ systemLogoWidth +'px; height: 45px; vertical-align: middle;'"
+        :style="
+          'width: ' +
+          systemLogoWidth +
+          'px; height: 45px; vertical-align: middle;'
+        "
         :src="'ops/api/v1/icon/download/' + systemLogo"
       />
       <svg-icon
@@ -152,7 +166,9 @@
                   <div class="step-item-line-ball">2</div>
                 </div>
                 <div class="step-item-text">
-                  <a style="color: #46a0fc; line-height: 24px" @click="uploadFile"
+                  <a
+                    style="color: #46a0fc; line-height: 24px"
+                    @click="uploadFile"
                     >点击</a
                   ><span style="line-height: 24px">上传License证书</span>
                   <form ref="fileform" style="display: none">
@@ -224,6 +240,7 @@ import utils from "@/utils/utils.js";
 const { trim } = utils;
 import { getDefaultErrorMsg } from "./utils/config";
 import { getToken } from "@/utils/auth";
+import recordService from "@/api/discovery/recordService";
 
 export default {
   name: "Login",
@@ -257,7 +274,7 @@ export default {
       },
       certificateSuccess: false,
       systemLogoWidth: 44,
-      resizeObserver:null,
+      resizeObserver: null,
       ratio: 1,
     };
   },
@@ -265,11 +282,11 @@ export default {
     ...mapState({
       systemName: (state) => state.app.systemName,
       systemLogo(state) {
-        const systemLogo = state.app.systemLogo
-        if(systemLogo) {
-          this.measureSystemLogoWidth(systemLogo)
+        const systemLogo = state.app.systemLogo;
+        if (systemLogo) {
+          this.measureSystemLogoWidth(systemLogo);
         }
-        return systemLogo
+        return systemLogo;
       },
       systemAuthorization: (state) => state.app.systemAuthorization,
       loginPageShowing: (state) => state.app.loginPageShowing,
@@ -308,30 +325,37 @@ export default {
     this.checkLicenseStatus()
       .finally(() => {
         this.licenseStatusLoading = false;
+
+        if (!this.showCertificate) {
+          if (this.loginForm.name === "") {
+            setTimeout(() => {
+              this.$refs.name?.focus();
+            }, 0);
+          } else if (this.loginForm.password === "") {
+            setTimeout(() => {
+              this.$refs.password?.focus();
+            }, 0);
+          }
+        }
       });
   },
   mounted() {
-    if (this.loginForm.name === "") {
-      this.$refs.name.focus();
-    } else if (this.loginForm.password === "") {
-      this.$refs.password.focus();
-    }
     if (!this.resizeObserver) {
-      this.resizeObserver = new ResizeObserver(items => {
+      this.resizeObserver = new ResizeObserver((items) => {
         items.forEach(() => {
-          this.resizeLoginImg()
-        })
+          this.resizeLoginImg();
+        });
       });
       this.$nextTick(() => {
         if (!this.$refs.loginContainer) return;
         this.resizeObserver.observe(this.$refs.loginContainer);
-      })
+      });
     }
   },
   beforeDestroy() {
     if (this.resizeObserver) {
       this.resizeObserver.disconnect();
-      this.resizeObserver = null
+      this.resizeObserver = null;
     }
     // window.removeEventListener('storage', this.afterQRScan)
   },
@@ -405,7 +429,7 @@ export default {
               Cookies.set("userName", this.loginForm.name);
 
               p4.then((res) => {
-                const nowSkin = res.skin || 'light';
+                const nowSkin = res.skin || "light";
                 window.localStorage.setItem("theme", nowSkin);
                 this.$store.dispatch("app/setTheme", nowSkin);
 
@@ -415,6 +439,7 @@ export default {
                 });
                 document.body.classList.add(nowSkin);
               });
+
             })
             .catch((errObj) => {
               console.log("handleLogin err:", errObj.msg);
@@ -509,21 +534,21 @@ export default {
     measureSystemLogoWidth(systemLogo) {
       let image = new Image();
       image.onload = () => {
-        const w = image.width
-        const h = image.height
-        this.systemLogoWidth = w / h * 45
+        const w = image.width;
+        const h = image.height;
+        this.systemLogoWidth = (w / h) * 45;
       };
-      image.src = 'ops/api/v1/icon/download/' + systemLogo;
+      image.src = "ops/api/v1/icon/download/" + systemLogo;
     },
     resizeLoginImg() {
       let nowWidth = this.$refs.loginContainer.offsetWidth;
       let nowHeight = this.$refs.loginContainer.offsetHeight;
-      if(nowWidth / nowHeight > 1920 / 1086) {
-        this.ratio = nowHeight / 1086
+      if (nowWidth / nowHeight > 1920 / 1086) {
+        this.ratio = nowHeight / 1086;
       } else {
-        this.ratio = nowWidth / 1920
+        this.ratio = nowWidth / 1920;
       }
-    }
+    },
   },
 };
 </script>
@@ -548,6 +573,7 @@ export default {
     position: absolute;
     top: 30px;
     left: 40px;
+    right: 0;
     height: 40px;
     display: flex;
     justify-content: flex-start;
@@ -560,6 +586,9 @@ export default {
       font-weight: 500;
       color: #262626;
       line-height: 40px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
   }
   .copy-right {
@@ -573,6 +602,9 @@ export default {
       font-weight: 400;
       color: #262626;
       line-height: 22px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
   }
   .login-block {

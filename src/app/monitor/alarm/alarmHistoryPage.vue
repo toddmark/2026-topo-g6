@@ -188,21 +188,6 @@
         }
       }
     }
-    .right-flexible-wrapper {
-      ::v-deep .main-table-container {
-        .btn-group {
-          display: flex;
-          align-items: center;
-          white-space: nowrap;
-          .header-wrapper {
-            flex: 1;
-            white-space: nowrap;
-            overflow: hidden;
-          }
-        }
-      }
-
-    }
     .alert-display {
       padding: 5px 16px;
       background: rgba(20, 137, 244, 0.1);

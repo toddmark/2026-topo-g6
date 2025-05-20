@@ -153,7 +153,9 @@
               </form>
               <div class="file-list" v-if="confirmForm.fileName">
                 <i class="el-icon-document"></i>
-                <span>{{ confirmForm.fileName }}</span>
+                <span class="file-name" :title="confirmForm.fileName">
+                  {{ confirmForm.fileName }}
+                </span>
                 <i class="file-success iconfont">&#xe63a;</i>
               </div>
             </div>
@@ -756,6 +758,9 @@ export default {
     }
 
     .file-list {
+      max-width: 158px;
+      display: flex;
+      align-items: center;
       height: 32px;
       line-height: 32px;
       margin-right: 5px;
@@ -764,6 +769,14 @@ export default {
       animation-iteration-count: 1;
       animation-fill-mode: forwards;
 
+      .file-name {
+        margin-left: 4px;
+        flex: 1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
       .file-success, .file-remove {
         font-size: 12px;
       }
@@ -771,6 +784,7 @@ export default {
       .file-success {
         display: inline-block;
         color: #52BC47;
+        margin-left: 4px;
       }
     }
 

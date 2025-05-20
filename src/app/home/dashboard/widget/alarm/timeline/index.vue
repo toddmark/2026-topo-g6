@@ -86,11 +86,11 @@
                       <span class="content-item-title">
                         指标名称：
                       </span>
-                      <hite-tooltip effect="dark" :content="item.indicatorLabel"
-                                    :disabled="item.indicatorLabel == null || item.indicatorLabel == ''"
+                      <hite-tooltip effect="dark" :content="getIndicatorKeyLabel(item.indicatorKey, item.indicatorLabel)"
+                                    :disabled="getIndicatorKeyLabel(item.indicatorKey, item.indicatorLabel) == null || getIndicatorKeyLabel(item.indicatorKey, item.indicatorLabel) == ''"
                                     placement="top-start">
                         <span class="content-item-text">
-                          {{ item.indicatorLabel }}
+                          {{ getIndicatorKeyLabel(item.indicatorKey, item.indicatorLabel) }}
                         </span>
                       </hite-tooltip>
                     </div>
@@ -359,7 +359,7 @@ export default {
             value: parseInt(option.value)
           }
         }
-      ),
+      ).sort((a, b) => b.value - a.value),
       alarmLevelCount: alarmLevelCount,
       sysConfig: ''
     }
@@ -654,6 +654,8 @@ export default {
         source: 'timeline',
         resourceClass: this.settingData.resourceClass != null && this.settingData.resourceClass.length > 0 ? this.settingData.resourceClass.join(',') : null,
         alarmType: this.currTypeArr && this.currTypeArr.length > 0 ? this.currTypeArr.join(',') : this.alarmType,
+        resourceId: this.settingData.resourceId != null && this.settingData.resourceId.length > 0 ? this.settingData.resourceId.join(',') : -1,
+        detectorId: -1,
       }
       if (hasRecentRecover) {
         queryParams.recentRecoverInterval = this.settingData.recentRecoverInterval
@@ -665,12 +667,11 @@ export default {
 
       this.$toPage({
         name: 'alarmHistoryPage',
-        params: {
-          resourceId: this.settingData.resourceId != null && this.settingData.resourceId.length > 0 ? this.settingData.resourceId.join(',') : -1,
-          detectorId: -1,
-        },
         query: queryParams,
       })
+    },
+    getIndicatorKeyLabel(indicatorKey, indicatorLabel) {
+      return (indicatorKey != null && indicatorKey !== ''? indicatorKey.split(':').slice(1).join(':'): '') + indicatorLabel
     }
   },
 }

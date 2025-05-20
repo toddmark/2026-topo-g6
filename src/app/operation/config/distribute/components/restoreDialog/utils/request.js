@@ -1,28 +1,4 @@
 import formService from "@/api/form/formService.js";
-import configBackupRuleService from "@/api/operation/configBackupRuleService";
-import { getArray } from "@/utils/index";
-
-export const getSelectedResourceIdList = (params = {}) => {
-  const result = {
-    selectedResourceIdList: [],
-  };
-
-  return configBackupRuleService
-    .getResourceIdList()
-    .then((res) => {
-      if (res.status === 200) {
-        result.selectedResourceIdList = getArray(res.data);
-      } else {
-        throw new Error(res.message);
-      }
-
-      return result;
-    })
-    .catch((err) => {
-      console.error(err);
-      return result;
-    });
-};
 
 const getResourceColumns = (params = {}) => {
   const { vm, formName } = params;

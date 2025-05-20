@@ -64,7 +64,7 @@
             </el-col>
             <el-col :span="12">
               <hite-form-item label="IP地址" prop="ip">
-                <hite-ip v-model="add.data.ip"></hite-ip>
+                <hite-ip-address v-model="add.data.ip"></hite-ip-address>
               </hite-form-item>
             </el-col>
             <el-col :span="24">
@@ -90,7 +90,11 @@
           <el-row>
             <el-col :span="12">
               <hite-form-item label="采集器名称" prop="label">
-                <hite-input v-model="edit.data.label" placeholder="请输入"></hite-input>
+                <hite-input
+                  v-model="edit.data.label"
+                  placeholder="请输入"
+                  :maxlength="100"
+                ></hite-input>
               </hite-form-item>
             </el-col>
             <el-col :span="12">
@@ -106,7 +110,7 @@
             </el-col>
             <el-col :span="12">
               <hite-form-item label="IP地址" prop="ip">
-                <hite-ip v-model="edit.data.ip"></hite-ip>
+                <hite-ip-address v-model="edit.data.ip"></hite-ip-address>
               </hite-form-item>
             </el-col>
             <el-col :span="22">
@@ -130,9 +134,27 @@
       <div class="dialog-wrapper" v-loading="samplingDialogLoading">
         <hite-form :model="samplingForm" :rules="samplingFormRules" label-position="right" label-width="100px" ref="samplingForm" class="dialog-form">
           <hite-row>
-            <hite-form-item label="管理网段" prop="ipRange" key="ipRange">
-              <hite-ip-range v-model="samplingForm.ipRange" :multiple="true"></hite-ip-range>
-            </hite-form-item>
+            <hite-col :span="24">
+              <hite-form-item label="管理网段" prop="ipRange" key="ipRange">
+                <hite-ip-range v-model="samplingForm.ipRange" :multiple="true"></hite-ip-range>
+              </hite-form-item>
+            </hite-col>
+          </hite-row>
+          <hite-row>
+            <hite-col :span="24" style="display: flex">
+              <hite-form-item
+                label="资源类型"
+                prop="metaClassList"
+                key="metaClassList"
+                style="flex: 1;"
+              >
+                <meta-resource
+                  v-model="samplingForm.metaClassList"
+                  :multiple="true"
+                  ignore="Link"
+                ></meta-resource>
+              </hite-form-item>
+            </hite-col>
           </hite-row>
         </hite-form>
       </div>

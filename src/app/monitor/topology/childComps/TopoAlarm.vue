@@ -224,6 +224,18 @@ import {
 export default {
   name: "TopoAlarm",
 
+  props: {
+    topologyId: {
+      type: Number,
+    },
+    alarmConf: {
+      type: Array,
+    },
+    topoAlarm: {
+      type: Boolean,
+    },
+  },
+
   components: {
     AlarmLabel,
   },
@@ -424,15 +436,6 @@ export default {
     };
   },
 
-  props: {
-    topologyId: {
-      type: Number,
-    },
-    alarmConf: {
-      type: Array,
-    },
-  },
-
   watch: {
     topologyId(newVal) {
       if (newVal) {
@@ -441,6 +444,12 @@ export default {
     },
 
     alarmConf(newVal) {
+      if (newVal) {
+        this.getConfig();
+      }
+    },
+
+    topoAlarm(newVal) {
       if (newVal) {
         this.getConfig();
       }
@@ -467,11 +476,16 @@ export default {
       this.changeTab = false;
       if (this.activeName) {
         config.filters = [...config.filters];
+
         this.getTable(this.activeName, config);
       }
     },
 
     getConfig() {
+      if (!this.topoAlarm) {
+        // 如果底部告警关闭，那么不继续调用接口查询
+        return;
+      }
       this.tabs = this.alarmConf.map((item) => ({
         ...item,
         index: item.index.toString(),
@@ -523,6 +537,10 @@ export default {
     },
 
     getTable(id, config) {
+      if (!this.topoAlarm) {
+        // 如果底部告警关闭，那么不继续调用接口查询
+        return;
+      }
       if (!config) {
         config = {
           pageNum: 1,
@@ -547,7 +565,7 @@ export default {
           {
             column: "alarmStatus",
             comparison: "IN",
-            params: 'ALARM',
+            params: "ALARM",
             condition: "AND",
           },
         ];
@@ -717,7 +735,7 @@ export default {
       const oldTableHeight = tableContent.getBoundingClientRect().height;
       document.onmousemove = (documentEvent) => {
         const offset = documentEvent.y - this.dragY;
-        console.log("🚀 ~ mousedown ~ offset:", offset);
+
         tabContent.style.height = oldTabHeight - offset + "px";
         tableContent.style.height = oldTableHeight - offset + "px";
       };

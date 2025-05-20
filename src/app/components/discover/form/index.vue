@@ -7,27 +7,40 @@
     :disabled="disabled"
   >
     <hite-collapse>
-      <hite-collapse-item title="基本信息" name="1">
+      <hite-collapse-item v-show="isShowBaseInfo" title="基本信息" name="1">
         <main class="content">
           <hite-row>
             <hite-col :span="12">
-              <hite-form-item label="发现名称" prop="label" key="label">
+              <!-- 子组件表单 -->
+              <slot name="formItem"></slot>
+              <!-- end 子组件表单 -->
+              <hite-form-item
+                v-if="!hideMap.label"
+                label="发现名称"
+                prop="label"
+                key="label"
+              >
                 <hite-input
                   v-model="plan.label"
                   maxlength="50"
                   placeholder="请输入"
-                  :disabled="disableMap.label"
+                  :disabled="disableMap.label || disabled"
                 />
               </hite-form-item>
               <hite-form-item
-                v-if="!hideMap.samplingAppId"
+                v-show="!hideMap.samplingAppId"
                 label="采集器"
                 prop="samplingAppId"
                 key="samplingAppId"
               >
-                <sampling-select v-model="plan.samplingAppId" />
+                <sampling-select
+                  v-model="plan.samplingAppId"
+                  :disabled="disableMap.samplingAppId || disabled"
+                  @init-query="initQuerySampling"
+                />
               </hite-form-item>
               <hite-form-item
+                v-if="!hideMap.importMode"
                 label="入库方式"
                 prop="importMode"
                 key="importMode"
@@ -35,7 +48,7 @@
                 <hite-radio-group
                   v-model="plan.importMode"
                   :enum="'discovery_import_mode'"
-                  :disabled="disableMap.importMode"
+                  :disabled="disableMap.importMode || disabled"
                 />
               </hite-form-item>
             </hite-col>
@@ -48,19 +61,19 @@
         </main>
       </hite-collapse-item>
 
-      <hite-collapse-item title="发现范围" name="2">
+      <hite-collapse-item v-if="isShowDiscoveryRange" title="发现范围" name="2">
         <main class="content">
-          <hite-col :span="12">
+          <hite-col v-if="!hideMap.method" :span="12">
             <hite-form-item label="发现方式" prop="method" key="method">
               <hite-radio-group
                 v-model="plan.method"
                 :enum="'discovery_method'"
-                :disabled="disableMap.method"
+                :disabled="disableMap.method || disabled"
                 @change="handleMethodChange"
               />
             </hite-form-item>
           </hite-col>
-          <hite-col :span="12">
+          <hite-col v-if="!hideMap.depthLimit" :span="12">
             <hite-form-item
               v-if="plan.method == 'recursion'"
               label="发现深度"
@@ -72,12 +85,17 @@
                 :min="2"
                 :max="5"
                 controls-position="right"
-                :disabled="disableMap.depthLimit"
+                :disabled="disableMap.depthLimit || disabled"
               />
             </hite-form-item>
           </hite-col>
-          <hite-col :span="24" :gutter="20">
+          <hite-col
+            v-if="!hideMap.ipRanges || !hideMap.excludeIpRanges"
+            :span="24"
+            :gutter="20"
+          >
             <hite-form-item
+              v-if="!hideMap.ipRanges"
               label="生效IP网段"
               prop="ipRanges"
               key="ipRanges"
@@ -86,19 +104,19 @@
               <hite-ip-range
                 v-model="plan.ipRanges"
                 :multiple="true"
-                :disabled="disabled || disableMap.ipRanges"
+                :disabled="disableMap.ipRanges || disabled"
               ></hite-ip-range>
             </hite-form-item>
             <hite-form-item
+              v-if="!hideMap.excludeIpRanges"
               label="排除IP网段"
               prop="excludeIpRanges"
               key="excludeIpRanges"
-              v-if="!hideMap.excludeIpRanges"
             >
               <hite-ip-range
                 v-model="plan.excludeIpRanges"
                 :multiple="true"
-                :disabled="disabled || disableMap.excludeIpRanges"
+                :disabled="disableMap.excludeIpRanges || disabled"
               ></hite-ip-range>
             </hite-form-item>
           </hite-col>
@@ -110,7 +128,7 @@
                   { value: 'all', label: '所有' },
                   { value: 'custom', label: '自定义' },
                 ]"
-                :disabled="disableMap.meta"
+                :disabled="disableMap.meta || disabled"
                 @change="handleMetaChange"
               >
               </hite-radio-group>
@@ -127,11 +145,11 @@
                 v-model="plan.metaClasses"
                 :multiple="true"
                 ignore="Link"
-                :disabled="disableMap.metaClasses"
+                :disabled="disableMap.metaClasses || disabled"
               ></meta-resource>
             </hite-form-item>
           </hite-col>
-          <hite-col :span="24" :gutter="20"  v-if="!hideMap.excludeMetaClasses">
+          <hite-col :span="24" :gutter="20" v-if="!hideMap.excludeMetaClasses">
             <hite-form-item
               label="排除类型"
               prop="excludeMetaClasses"
@@ -141,12 +159,20 @@
                 v-model="plan.excludeMetaClasses"
                 :multiple="true"
                 ignore="Link"
-                :disabled="disableMap.excludeMetaClasses"
+                :disabled="disableMap.excludeMetaClasses || disabled"
               ></meta-resource>
             </hite-form-item>
           </hite-col>
           <hite-col
-            v-if="plan.importMode === 'auto' && plan.method === 'direct' && !hideMap.topologyList && (mode !== 'component' || (mode === 'component' && topoName !== 'subnet' && topoName !== 'default_topology') )"
+            v-if="
+              plan.importMode === 'auto' &&
+              plan.method === 'direct' &&
+              !hideMap.topologyList &&
+              (mode !== 'component' ||
+                (mode === 'component' &&
+                  topoName !== 'subnet' &&
+                  topoName !== 'default_topology'))
+            "
             :span="12"
           >
             <hite-form-item
@@ -154,21 +180,13 @@
               prop="topologyList"
               key="topologyList"
             >
-              <el-input
-                placeholder="请选择"
-                readonly
-                :value="topoLabel"
-                v-if="disableMap.topologyList"
-              >
-              </el-input>
               <topo-select
                 v-model="plan.topologyList"
                 :readonly="disabled"
-                v-else
               ></topo-select>
             </hite-form-item>
           </hite-col>
-          <hite-col :span="24" :gutter="20">
+          <hite-col :span="24" :gutter="20" v-if="!hideMap.discoverLink">
             <hite-form-item
               label="链路识别"
               prop="discoverLink"
@@ -179,14 +197,14 @@
                 v-model="plan.discoverLink"
                 :trueLabel="1"
                 :falseLabel="0"
-                :disabled="disableMap.discoverLink"
+                :disabled="disableMap.discoverLink || disabled"
               />
             </hite-form-item>
           </hite-col>
         </main>
       </hite-collapse-item>
 
-      <hite-collapse-item title="访问凭据" name="3">
+      <hite-collapse-item v-if="isShowCredential" title="访问凭据" name="3">
         <main class="content">
           <hite-row>
             <hite-col :span="24">
@@ -198,8 +216,8 @@
               >
                 <credential-table
                   v-model="plan.credentialList"
-                  :disabled="disabled || disableMap.credentialList"
-                  :ifShowSelection="!disabled"
+                  :disabled="disableMap.credentialList || disabled"
+                  :ifShowSelection="!disabled && !disableMap.credentialList"
                 />
               </hite-form-item>
             </hite-col>

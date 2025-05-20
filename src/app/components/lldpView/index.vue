@@ -1,45 +1,43 @@
 <template>
-  <fragment>
-    <hite-dialog
-      class="common-dialog lldpview-dialog"
-      key="downLinkDialog"
-      :visible.sync="topoToolVisible"
-      title="LLDP视图"
-      width="80%"
-      top="7vh"
-      :show-close="true"
-      @close="dialogCloseHandler"
-    >
-      <div class="dialog-wrapper" ref="lldpContainer" v-loading="topoToolLoading">
-        <lldpTopoTool
-          ref="topoTool"
-          @lldpToolsClick="lldpToolsClick"
-          v-bind="$attrs"
-          :topoConfig="config"
-          :topologyId="topologyId"
-          :alarmLevel="alarmLevel"
-          :isSubnet="isSubnet"
-          @exportLLDPView="exportLLDPView"
-          @refreshTopo="refreshTopo"
-          :lldpTopoData="lldpTopoData"
-          :graph="graph"
-          v-if="graph"
-        />
+  <hite-dialog
+    class="common-dialog lldpview-dialog"
+    key="downLinkDialog"
+    :visible.sync="topoToolVisible"
+    title="LLDP视图"
+    width="80%"
+    top="7vh"
+    :show-close="true"
+    @close="dialogCloseHandler"
+  >
+    <div class="dialog-wrapper" ref="lldpContainer" v-loading="topoToolLoading">
+      <lldpTopoTool
+        ref="topoTool"
+        @lldpToolsClick="lldpToolsClick"
+        v-bind="$attrs"
+        :topoConfig="config"
+        :topologyId="topologyId"
+        :alarmLevel="alarmLevel"
+        :isSubnet="isSubnet"
+        @exportLLDPView="exportLLDPView"
+        @refreshTopo="refreshTopo"
+        :lldpTopoData="lldpTopoData"
+        :graph="graph"
+        v-if="graph"
+      />
+      <div
+        class="topo-graph" style="position: relative; width: 100%; height: calc(100% - 40px); overflow: hidden;"
+      >
+        <div class="llpd-topo-tooltip" ref="llpdTopoTooltip"></div>
+        <div ref="mountNode" class="mount-node" :id="mountNodeId"></div>
         <div
-          class="topo-graph" style="position: relative; width: 100%; height: calc(100% - 40px); overflow: hidden;"
-        >
-          <div class="llpd-topo-tooltip" ref="llpdTopoTooltip"></div>
-          <div ref="mountNode" class="mount-node" :id="mountNodeId"></div>
-          <div
-            id="llpdTopoToolsMinimap"
-            class="llpd-topo-tools-minimap"
-            ref="llpdTopoToolsMinimap"
-          ></div>
-        </div>
+          id="llpdTopoToolsMinimap"
+          class="llpd-topo-tools-minimap"
+          ref="llpdTopoToolsMinimap"
+        ></div>
       </div>
-      <err-notice ref="errNotice"></err-notice>
-    </hite-dialog>
-  </fragment>
+    </div>
+    <err-notice ref="errNotice"></err-notice>
+  </hite-dialog>
 </template>
 <script>
 import G6 from "@antv/g6";
@@ -386,14 +384,7 @@ export default {
           if(this.lldpTopoData.edges && this.lldpTopoData.edges.length > 0) {
             lldpEdges = [...this.lldpTopoData.edges]
           }
-          // if(this.lldpTopoData && Object.keys(this.lldpTopoData).length > 0) {
-          //   lldpEdges = []
-          //   lldpNodes = []
-          //   for(let key of Object.keys(this.lldpTopoData)) {
-          //     lldpEdges.push(...this.lldpTopoData[key].edges)
-          //     lldpNodes.push(...this.lldpTopoData[key].nodes)
-          //   }
-          // }
+
           if(lldpEdges) {
             this.topoData.edges.push(...lldpEdgesToG6(lldpEdges, this.config, this.graph, {
               AlarmLevel: this.__getTopoAlarmLevel(),
@@ -543,8 +534,9 @@ export default {
 
         groupByTypes: false,
         linkCenter: true,
-        fitView: true,
-        fitViewPadding: 20,
+        // fitView: true,
+        // fitViewPadding: 20,
+        fitCenter: true,
         modes: {
           default: [
             {
@@ -677,10 +669,7 @@ export default {
 
       // 画布渲染
       graph.render();
-
-      if (this.config.zoom) {
-        graph.zoomTo(this.config.zoom);
-      }
+      this.initAdjustZoom()
 
       this.renderBackgroundImg(this.config.backgroundSet);
 
@@ -768,35 +757,44 @@ export default {
       }
       this.$emit("isBusy", false);
 
-      // 风暴hull不要了
-      // alarmService.getTopologyAlarm().then((res) => {
-      //   const combosId = [];
-      //   const resourceIds = res.data;
-      //   const nodesIds = this.graph
-      //     .getNodes()
-      //     .filter((item) => {
-      //       const model = item.getModel();
-      //       if (resourceIds.includes(model.resourceId)) {
-      //         return true;
-      //       }
-      //     })
-      //     .map((item) => {
-      //       const model = item.getModel();
-      //       if (model.parentId > 0) {
-      //         combosId.push(model.parentId);
-      //       }
-      //       return model.id;
-      //     });
-
-      //   this.currentHull = renderHull(this.graph, nodesIds, combosId);
-      // });
-
       //! this is a stupid code, but can't find a better solution.
       setTimeout(() => {
         readyToSort.forEach((item) => {
           item.node.toBack();
         });
       }, 1000);
+    },
+    // 调整缩放比例，如果渲染范围比画布大，则缩小，但不放大
+    initAdjustZoom() {
+      const group = this.graph.getGroup();
+      const bbox = group.getCanvasBBox();
+
+      // 计算图的尺寸
+      const graphWidth = bbox.maxX - bbox.minX;
+      const graphHeight = bbox.maxY - bbox.minY;
+
+      // 容器尺寸
+      const containerWidth = this.graph.getWidth();
+      const containerHeight = this.graph.getHeight();
+
+      // 计算所需缩放比例
+      const scaleX = (containerWidth) / graphWidth;
+      const scaleY = (containerHeight) / graphHeight;
+      const targetScale = Math.min(scaleX, scaleY);
+
+      // 当前缩放比例
+      const currentScale = this.graph.getZoom();
+
+      // 仅当需要缩小时调整
+      if (targetScale < currentScale) {
+        this.graph.zoomTo(targetScale);
+        // 居中显示
+        const center = {
+          x: containerWidth / 2 - (bbox.maxX - bbox.minX) * targetScale / 2,
+          y: containerHeight / 2 - (bbox.maxY - bbox.minY) * targetScale / 2,
+        };
+        this.graph.moveTo(center.x, center.y);
+      }
     },
     dialogCloseHandler() {
       this.$emit('close')
@@ -846,48 +844,6 @@ export default {
       })
     },
     lldpNodeLayout() {
-      // if(this.lldpTopoData && Object.keys(this.lldpTopoData).length > 0) {
-      //   for(let key of Object.keys(this.lldpTopoData)) {
-      //     const lldpItemData = this.lldpTopoData[key]
-      //     const x = lldpItemData.topoNodeInfo.x
-      //     const y = lldpItemData.topoNodeInfo.y
-      //     const subgraphLayout = new G6.Layout['concentric']({
-      //       type: "concentric",
-      //       focusNode: lldpItemData.topoNodeInfo.id+"",
-      //       equidistant: true,
-      //       linkDistance: 1,
-      //       nodeStrength: 10000,
-      //       factor: 5,
-      //       gravity: 200,
-      //       radius: null,
-      //       center: [x, y],
-      //       nodeSize: 200,
-      //       preventOverlap: true,     // 可选，必须配合 nodeSize
-      //       nodeSpacing: 20,
-      //       sortStrength: 1000,
-      //       strictRadial: false,       // 可选
-      //       workerEnabled: true,
-      //       clustering: true,
-      //       nodeClusterBy: "linkTopoNodeResourceId",
-      //       clusterNodeStrength: 2000
-      //     });
-      //     const layoutNodes = this.graph.findAll('node', (node) => {
-      //       return node.getModel().linkTopoNodeResourceId == key || node.getModel().resourceId == key
-      //     });
-      //     const layoutEdges = this.graph.findAll('edge', (edge) => {
-      //       return edge.getModel().fromResourceId == key && edge.getModel().isLLDPEdge
-      //     });
-      //     // 初始化布局，灌入子图数据
-      //     subgraphLayout.init({
-      //       nodes: layoutNodes.map(item => item.getModel()),
-      //       edges: layoutEdges.map(item => item.getModel()),
-      //     });
-      //     // 执行布局
-      //     subgraphLayout.execute();
-      //   }
-      //   // 图实例根据数据更新节点位置
-      //   this.graph.positionsAnimate();
-      // }
       if(this.lldpNodeKeys && this.lldpNodeKeys.length > 0 && this.lldpTopoData && this.lldpTopoData.nodes.length > 0) {
         for(let key of this.lldpNodeKeys) {
           const currNodes = this.lldpTopoData.nodes.filter(node => node.linkTopoNodeResourceId[0] == key)
@@ -930,46 +886,6 @@ export default {
             subgraphLayout.execute();
           }
         }
-        // this.lldpTopoData.nodes.forEach(node => {
-        //   const topoNodeInfoKeys = Object.keys(node.topoNodeInfo)
-        //   // 如果一个lldp节点出现在多个拓扑图节点上，则布局在第一个拓扑图节点上
-        //   const topoNode = node.topoNodeInfo[topoNodeInfoKeys[0]]
-        //   const x = topoNode.x
-        //   const y = topoNode.y
-        //   const subgraphLayout = new G6.Layout['concentric']({
-        //     type: "concentric",
-        //     focusNode: topoNode.id+"",
-        //     equidistant: true,
-        //     linkDistance: 1,
-        //     nodeStrength: 10000,
-        //     factor: 5,
-        //     gravity: 200,
-        //     radius: null,
-        //     center: [x, y],
-        //     nodeSize: 200,
-        //     preventOverlap: true,     // 可选，必须配合 nodeSize
-        //     nodeSpacing: 20,
-        //     sortStrength: 1000,
-        //     strictRadial: false,       // 可选
-        //     workerEnabled: true,
-        //     clustering: true,
-        //     nodeClusterBy: "linkTopoNodeResourceId",
-        //     clusterNodeStrength: 2000
-        //   });
-        //   const layoutNodes = this.graph.findAll('node', (node) => {
-        //     return node.getModel().linkTopoNodeResourceId == key || node.getModel().resourceId == key
-        //   });
-        //   const layoutEdges = this.graph.findAll('edge', (edge) => {
-        //     return edge.getModel().fromResourceId == key && edge.getModel().isLLDPEdge
-        //   });
-        //   // 初始化布局，灌入子图数据
-        //   subgraphLayout.init({
-        //     nodes: layoutNodes.map(item => item.getModel()),
-        //     edges: layoutEdges.map(item => item.getModel()),
-        //   });
-        //   // 执行布局
-        //   subgraphLayout.execute();
-        // })
         // 图实例根据数据更新节点位置
         this.graph.positionsAnimate();
       }
@@ -986,11 +902,12 @@ export default {
         return;
       }
       const container = this.$refs.mountNode;
-      const width = Math.round(container.getBoundingClientRect().width)
-      const height = Math.round(container.getBoundingClientRect().height)
+      const width = container && container.clientWidth
+      const height = container && container.clientHeight
       if (!container || !width || !height) return;
       this.graph.changeSize(width, height);
-      this.graph.positionsAnimate();
+      this.graph.fitCenter()
+      // this.graph.positionsAnimate();
     }, 300)
   },
 };

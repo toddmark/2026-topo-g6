@@ -3,6 +3,9 @@
     <div class="btns-container">
       <div class="btns">
         <el-button type="text" @click="add">增加</el-button>
+        <el-button type="text" :disabled="sltBtnDisabled" @click="openSltTbDlg"
+          >选择</el-button
+        >
       </div>
     </div>
     <hite-main-table
@@ -13,9 +16,9 @@
       :immediate="false"
     >
       <template v-slot:row="scope">
-        <template v-if="scope.column.name === 'port'">
+        <template v-if="scope.column.name === 'value'">
           <hite-input-number
-            v-model="scope.row.port"
+            v-model="scope.row.value"
             :min="1"
             :max="999999"
             :controls="false"
@@ -26,6 +29,17 @@
         </template>
       </template>
     </hite-main-table>
+
+    <hite-select-table-dialog
+      v-if="sltTbDlgCfg.visible"
+      :visible="sltTbDlgCfg.visible"
+      :title="sltTbDlgCfg.title"
+      :tableConfig="sltTbDlgCfg.tableConfig"
+      :page="sltTbDlgCfg.page"
+      :tableOptions="sltTbDlgCfg.tableOptions"
+      @confirm="confirmSltTbDlg"
+      @close="closeSltTbDlg"
+    />
   </div>
 </template>
 

@@ -16,6 +16,8 @@ import { setAudioDetectFlag, getAudioDetectFlag } from "@/utils/checkAutoplaySup
 import { getObject, getArray, toLoginPage } from "@/utils/index";
 import { levelOrderTraversal } from "@/utils/tree";
 import { queryDeskChannel } from "./utils/request";
+import { ignoreMenu } from "./constant";
+
 
 const homePageMenu = {
   name: 'pandect',
@@ -70,7 +72,7 @@ export default {
       systemName: state => state.app.systemName,
       systemLogo(state) {
         const systemLogo = state.app.systemLogo
-        if(systemLogo) {
+        if (systemLogo) {
           this.measureSystemLogoWidth(systemLogo)
         }
         return systemLogo
@@ -145,6 +147,7 @@ export default {
     this.initLeftMenuSwitch()
   },
   mounted() {
+
     this.updateWidth()
     this.registerTheme()
 
@@ -168,6 +171,7 @@ export default {
 
     this.checkIfAudioOpen();
     this.addScrollListener();
+    this.checkBrowser();
   },
   methods: {
     initLeftMenu() {
@@ -188,9 +192,8 @@ export default {
       }
     },
     initLeftMenuSwitch() {
-      const { isFirstLevel, isLeaf } = getObject(this.$route.meta);
-      const isFirstLevelLeaf = isFirstLevel && isLeaf;
-      store.commit("menu/SET_LEFT_MENU_SWITCH", !isFirstLevelLeaf);
+      const { isHideLeftMenu } = getObject(this.$route.meta);
+      store.commit("menu/SET_LEFT_MENU_SWITCH", !isHideLeftMenu);
     },
     // 检查是否需要打开声音提示弹窗
     async checkIfAudioOpen() {
@@ -291,8 +294,14 @@ export default {
     // 默认选中二级菜单
     getSecendMenus(item) {
       if (!item.children[0].children || item.children[0].children.length === 0) {
+        let index = 0;
+        let goWhere = item.children[index].name;
+
+        while (ignoreMenu.includes(goWhere)) {
+          goWhere = item.children[++index].name;
+        };
         return this.$toPage({
-          name: item.children[0].name
+          name: goWhere
         });
       } else {
         return this.getSecendMenus(item.children[0])
@@ -319,7 +328,7 @@ export default {
       const loginMode = this.$$hiteConfig.global.config.loginMode
       const loginUrl = this.$$hiteConfig.global.config.loginUrl
       const loginSwitch = sessionStorage.getItem('loginSwitch')
-      if(loginMode === 'outer' && (!loginSwitch || loginSwitch != 'inner')) {
+      if (loginMode === 'outer' && (!loginSwitch || loginSwitch != 'inner')) {
         // login入口
         window.location.replace(loginUrl)
       } else {
@@ -333,7 +342,7 @@ export default {
       const loginMode = this.$$hiteConfig.global.config.loginMode
       const loginUrl = this.$$hiteConfig.global.config.loginUrl
       const loginSwitch = sessionStorage.getItem('loginSwitch')
-      if(loginMode === 'outer' && (!loginSwitch || loginSwitch != 'inner')) {
+      if (loginMode === 'outer' && (!loginSwitch || loginSwitch != 'inner')) {
         // login入口
         window.location.replace(loginUrl)
       } else {
@@ -557,21 +566,45 @@ export default {
       };
       image.src = 'ops/api/v1/icon/download/' + systemLogo;
     },
+    scrollHandler(event) {
+      const container = this.$refs.headerMenu;
+      if (event.deltaY !== 0) {
+        container.scrollLeft += event.deltaY;
+        event.preventDefault(); // Prevent the default vertical scroll
+      }
+    },
     addScrollListener() {
       const container = this.$refs.headerMenu;
-      if(container) {
-        container.addEventListener("wheel", (event) => {
-          if (event.deltaY !== 0) {
-            container.scrollLeft += event.deltaY;
-            event.preventDefault(); // Prevent the default vertical scroll
-          }
-        });
+      if (container) {
+        container.addEventListener("wheel", this.scrollHandler);
       }
     },
     removeScrollListener() {
       const container = this.$refs.headerMenu;
-      if(container) {
-        container.removeEventListener("wheel")
+      if (container) {
+        container.removeEventListener("wheel", this.scrollHandler);
+      }
+    },
+    checkBrowser() {
+      const sayswho = (function () {
+        var ua = navigator.userAgent;
+        var tem;
+        var M = ua.match(/(opera|chrome|safari|firefox|msie|trident(?=\/))\/?\s*(\d+)/i) || [];
+        if (/trident/i.test(M[1])) {
+          tem = /\brv[ :]+(\d+)/g.exec(ua) || [];
+          return 'IE ' + (tem[1] || '');
+        }
+        if (M[1] === 'Chrome') {
+          tem = ua.match(/\b(OPR|Edge)\/(\d+)/);
+          if (tem != null) return tem.slice(1).join(' ').replace('OPR', 'Opera');
+        }
+        M = M[2] ? [M[1], M[2]] : [navigator.appName, navigator.appVersion, '-?'];
+        if ((tem = ua.match(/version\/(\d+)/i)) != null) M.splice(1, 1, tem[1]);
+        return M.join(' ');
+      })();
+      const [browser, version] = sayswho.split(' ');
+      if (browser === 'Chrome' && Number(version) < 100) {
+        this.$warn("浏览器版本过低，请重新安装");
       }
     }
   },

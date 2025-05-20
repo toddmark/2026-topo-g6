@@ -1,5 +1,5 @@
 <template>
-  <div class="container resource-container">
+  <div class="container performance-container">
     <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
         <div class="search-wrapper">
@@ -8,6 +8,9 @@
               <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
             </div>
           </hite-input>
+          <div class="btn-wrapper" :title="hideZeroLeafNode? '显示所有': '隐藏无数据节点'" @click="showSwitchChange" slot="actions">
+            <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe6e3;</i>
+          </div>
         </div>
         <div class="left-flexible-wrapper">
           <hite-tree class="filter-tree" :data="metaTree" :props="treeProps" :highlight-current="true" :render-content="renderNode"
@@ -53,7 +56,14 @@
         </section>
       </div>
     </left-right-template>
-    <discovery-dialog :plan="discovery.plan" :mode="discovery.mode" v-if="discovery.visible" @done="closeDiscovery" :disableItems="discovery.disableItems"></discovery-dialog>
+    <discovery-dialog
+      v-if="discovery.visible"
+      :plan="discovery.plan"
+      :mode="discovery.mode"
+      @done="closeDiscovery"
+      :disableItems="discovery.disableItems"
+      :hideMap="discovery.hideMap"
+    ></discovery-dialog>
     <hite-beeper type="websocket" :topics="['meta_object_resource_create','meta_object_resource_delete']" @beep="refreshTree"></hite-beeper>
     <hite-beeper type="websocket" topics="meta_object_resource_change" @beep="refreshPage"></hite-beeper>
     <hite-beeper type="websocket" topics="meta_class" @beep="metaTreeChanges"></hite-beeper>
@@ -105,12 +115,21 @@
         <hite-button type="default" @click="closeIpTableDialog">关闭</hite-button>
       </div>
     </hite-dialog>
+
+    <result-dialog
+      v-if="resultCfg.visible"
+      key="resultDialog"
+      :visible="resultCfg.visible"
+      :id="resultCfg.id"
+      :hideMap="discovery.hideMap"
+      @close="closeResultDialog"
+    ></result-dialog>
   </div>
 </template>
 
 <script src="./index.js"></script>
 <style lang="scss" scoped>
-.resource-container {
+.performance-container {
   .leftsideBody {
     .filter-tree {
       background-color: transparent;
@@ -130,8 +149,38 @@
     overflow: hidden;
     text-overflow: ellipsis;
     vertical-align: middle;
-  } 
-  
+  }
+
+  .search-wrapper {
+    display: flex;
+    align-items: center;
+
+    .search-input {
+      flex-grow: 1;
+      width: 0;
+    }
+
+    .btn-wrapper {
+      width: 32px;
+      height: 32px;
+      text-align: center;
+      line-height: 32px;
+      border: 1px solid var(--basic-border-color);
+      background: rgba(199, 208, 229, 0.1);
+      border-radius: 4px 4px 4px 4px;
+      margin-left: 8px;
+      user-select: none;
+      cursor: pointer;
+      &.disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        .iconfont {
+          opacity: 0.6;
+        }
+      }
+    }
+  }
+
   ::v-deep {
     .custom-tree-node {
       flex: 1;
@@ -169,7 +218,7 @@
     padding: 0 5px;
     margin: 2px 0 2px 6px;
   }
-} 
+}
 .ip-table-pagination {
   height: 41px;
   padding-top: 1px;

@@ -936,6 +936,14 @@ button.el-picker-panel__icon-btn {
   color: var(--basic-font-color);
 }
 
+.el-table-filter {
+  .el-table-filter__bottom {
+    button:nth-child(n + 2) {
+      margin-left: 8px;
+    }
+  }
+}
+
 // ######### el-tooltip start #########
 .el-tooltip__popper {
   max-width: 800px;
@@ -1122,6 +1130,7 @@ button.el-picker-panel__icon-btn {
     margin-left: 0;
     font-size: 12px !important;
     color: var(--basic-font-color);
+    white-space: nowrap;
   }
 
   &.no-animation {
@@ -1288,6 +1297,10 @@ button.el-picker-panel__icon-btn {
       }
     }
   }
+
+  &.el-tabs--top .el-tabs__header .el-tabs__nav-wrap::after {
+    background-color: var(--el-tabs-nav-underline);
+  }
 }
 
 // ####### element tab组件样式结束 ##########
@@ -1405,12 +1418,12 @@ button.el-picker-panel__icon-btn {
 
   .el-dialog__footer {
     border-top: 1px solid var(--el-dialog__footer-border-top);
-    height: 48px;
-    line-height: 47px;
+    height: 36px;
+    line-height: 35px;
     padding: 0 24px;
     .dialog-footer {
-      line-height: 47px;
-      height: 47px;
+      line-height: 35px;
+      height: 35px;
     }
   }
 }
@@ -1888,6 +1901,14 @@ button.el-picker-panel__icon-btn {
         color: var(--el-cascader-tag-close-icon-font-color);
         top: 0px;
       }
+    }
+  }
+}
+
+.hite-date-picker {
+  &.hite-date-picker--hidden-now-btn {
+    .el-button--text {
+      display: none;
     }
   }
 }

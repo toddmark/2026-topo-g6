@@ -40,12 +40,19 @@ export const getTableConfig = (args = {}) => {
         name: "sourceIp",
         label: "接入设备IP",
         width: 150,
-        type: "IP",
+        type: "list",
+        listKey: "details",
+        path: "sourceIp",
+        widthFixed: true,
       },
       {
         name: "portName",
         label: "接入端口",
         width: 150,
+        type: "list",
+        listKey: "details",
+        path: "portName",
+        widthFixed: true,
       },
       {
         name: "discoveryTime",
@@ -114,6 +121,13 @@ export const getSelectTopoDialogCfg = () => {
   return {
     visible: false,
     selection: [],
+  };
+};
+
+export const getImportFailedDialogCfg = () => {
+  return {
+    visible: false,
+    list: [],
   };
 };
 

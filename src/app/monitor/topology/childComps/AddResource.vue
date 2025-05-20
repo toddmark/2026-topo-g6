@@ -1,25 +1,40 @@
 <template>
   <div>
     <!-- -->
-    <hite-dialog
-      title="添加资源"
-      :visible.sync="visible"
-      width="70%"
-      top="10vh"
-      @close="closeDialog"
-    >
-      <div class="container" v-if="resource">
-        <form-body
-          v-if="form != null"
-          v-model="object"
-          :form="form"
-          :mode="mode"
-          ref="form"
-        ></form-body>
+    <hite-dialog :title="'选择资源类型'" :visible.sync="selectMetaAdd.visible" width="500px" height="50%"
+      :append-to-body="false" @close="closeSelectMetaAdd">
+      <div class="dialog-wrapper" :v-if="selectMetaAdd.visible">
+        <hite-form label-width="100px" :model="selectMetaAdd" :rules="selectMetaAddRules" ref="selectMetaAddForm"
+          class="dialog-form">
+          <hite-row>
+            <hite-form-item label="资源类型" prop="meta">
+              <meta-resource v-model="selectMetaAdd.meta" :root="'Resource'" disabledAbstraction
+                ignore="Link,Subnet"></meta-resource>
+            </hite-form-item>
+          </hite-row>
+        </hite-form>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="default" @click="closeSelectMetaAdd">取消</hite-button>
+        <hite-button @click="confirmSelectMetaAdd">确认</hite-button>
+      </div>
+    </hite-dialog>
+
+    <hite-dialog title="添加资源" :visible.sync="visible" width="70%" top="10vh" @close="closeDialog">
+      <div class="container" v-if="stateResource">
+        <form-body v-if="form != null" v-model="object" :form="form" :mode="mode" ref="form"></form-body>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeDialog">取消</hite-button>
-        <hite-button @click="confirm">确认</hite-button>
+        <template v-if="!clickNextStep">
+          <hite-button key="nextStep" v-if="checkFresh" @click="nextStep">下一步</hite-button>
+          <hite-button key="confirm" v-if="!checkFresh" @click="confirm">确认</hite-button>
+          <hite-checkbox class="check-fresh-btn" v-model="checkFresh">刷新</hite-checkbox>
+        </template>
+        <template v-if="clickNextStep">
+          <hite-button type="default" key="lastStep" @click="lastStep">上一步</hite-button>
+          <hite-button key="confrimAndRefresh" @click="confirmAndRefresh">确认</hite-button>
+        </template>
       </div>
     </hite-dialog>
   </div>
@@ -29,13 +44,18 @@
 import formService from "@/api/form/formService.js";
 import formDataService from "@/api/form/formDataService.js";
 import formBody from "@/app/form/running/body.vue";
+import metaResource from "@/app/components/meta/resource/index.vue";
+import { fn } from "clipboard";
+
 export default {
   name: "HportalAddResource",
   components: {
     formBody,
+    metaResource,
   },
   props: {
     resource: null,
+    parent: null,
   },
 
   data() {
@@ -46,6 +66,18 @@ export default {
       form: null,
       visible: false,
       object: {},
+      selectMetaAdd: {
+        visible: false,
+        meta: "",
+        formName: "",
+      },
+      selectMetaAddRules: {
+        meta: [{ required: true, message: "不能为空", trigger: "change" }],
+      },
+      stateResource: null,
+      model: {},
+      checkFresh: true,
+      clickNextStep: false,
     };
   },
 
@@ -53,6 +85,7 @@ export default {
     resource(newVal) {
       if (newVal) {
         this.meta = newVal;
+        this.stateResource = newVal;
         this.init();
       }
     },
@@ -65,14 +98,27 @@ export default {
     },
   },
 
-  created() {},
+  created() { },
 
-  mounted() {},
+  mounted() {
+  },
+  destroyed() {
+    if (this.$refs.form) {
+      this.$refs.form.$el.removeEventListener('click', this.formContainerClick);
+    }
+  },
 
   methods: {
+    initUIFace() {
+      this.checkFresh = true;
+      this.clickNextStep = false;
+    },
     closeDialog() {
       this.visible = false;
       this.object = {};
+      this.stateResource = null;
+      this.initUIFace();
+      this.closeSelectMetaAdd();
       this.$emit("closeAddResource");
     },
 
@@ -84,13 +130,44 @@ export default {
           .then((res) => {
             if (res.status == 200) {
               this.form = res.data;
+              this.$nextTick(() => {
+                this.$refs.form.$el.addEventListener('click', this.formContainerClick);
+              })
             } else {
             }
           })
-          .catch((err) => {});
+          .catch((err) => { });
+    },
+    lastStep() {
+      this.clickNextStep = false;
+      const tabs = Array.from(
+        this.$refs.form.$el.getElementsByClassName("label__customize")
+      );
+      const basicTab = tabs.filter((item) => item.innerText == "基础信息");
+      if (basicTab.length > 0) {
+        basicTab[0].click();
+      }
+    },
+    nextStep() {
+      this.clickNextStep = true;
+      const tabs = Array.from(
+        this.$refs.form.$el.getElementsByClassName("label__customize")
+      );
+      const credentialTab = tabs.filter((item) => item.innerText == "访问凭据");
+      if (credentialTab.length > 0) {
+        credentialTab[0].click();
+      }
     },
 
-    confirm() {
+    confirmAndRefresh() {
+      this.confirm(() => {
+        // 这里调用资源刷新
+        this.initUIFace();
+        this.parent.$refs.deviceRefresh.showDialog(this.model);
+      });
+    },
+
+    confirm(fn) {
       this.$refs.form
         .$validate()
         .then((valid) => {
@@ -102,21 +179,68 @@ export default {
                   this.$success("创建成功");
                   this.object = {};
                   this.$emit("addResourceNode", res.data);
+                  const { ip, label, mac, metaClass } = res.data;
+                  this.model = {
+                    config: {
+                      resourceInfo: { ip, label, mac, metaClass, },
+                    },
+                    resourceId: res.data.id,
+                  };
                   // 为了保存访问凭据
-                  this.$refs.form.$afterSave(res.data.id);
-
-                  this.visible = false;
+                  this.$refs.form.$afterSave(res.data.id, {
+                    successFn: () => {
+                      this.visible = false;
+                      this.initUIFace();
+                      if (fn) {
+                        fn();
+                      }
+                    }
+                  });
                 } else {
                   this.$errorTip(res.message);
                 }
               })
-              .catch((err) => {});
+              .catch((err) => { });
           }
         })
         .catch((ex) => {
           console.log(ex);
         });
     },
+
+    closeSelectMetaAdd() {
+      this.selectMetaAdd.visible = false;
+      this.selectMetaAdd.meta = "";
+      this.selectMetaAdd.formName = "";
+    },
+    confirmSelectMetaAdd() {
+      this.$refs.selectMetaAddForm.validate((valid) => {
+        if (valid) {
+          this.selectMetaAdd.formName = this.__getMetaForm(
+            this.selectMetaAdd.meta,
+            "RESOURCE",
+            "config"
+          );
+          this.selectMetaAdd.visible = false;
+          this.visible = true;
+          this.stateResource = this.selectMetaAdd.meta;
+          this.meta = this.selectMetaAdd.meta;
+          this.init();
+        } else {
+          return false;
+        }
+      });
+    },
+    formContainerClick(e) {
+      // 写这种代码，是要给全国人民谢罪的，但总比写不出来的好
+      const target = e.target;
+      if (target.innerText === '访问凭据') {
+        this.clickNextStep = true;
+      }
+      if (target.innerText === '基础信息') {
+        this.clickNextStep = false;
+      }
+    }
   },
 };
 </script>
@@ -128,5 +252,9 @@ export default {
   // ::v-deep .el-tabs.el-tabs--top .el-tabs__header {
   //   display: none;
   // }
+}
+
+.check-fresh-btn {
+  margin-left: 10px;
 }
 </style>

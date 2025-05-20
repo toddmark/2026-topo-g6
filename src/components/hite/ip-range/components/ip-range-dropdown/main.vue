@@ -24,6 +24,7 @@
         <div class="dropdown-menu-main-header">
           <el-tabs
             v-if="ifHasBeenShown"
+            key="modeTabs"
             v-model="_mode"
             class="dropdown-menu-main-header-tabs"
             @tab-click="handleModeTabClick"
@@ -45,33 +46,45 @@
           </hite-button>
         </div>
         <div class="dropdown-menu-main-body">
-          <hite-ip
+          <hite-ip-address
             ref="begin"
             v-model="_begin"
-            :ifValidateOnChange="false"
-            :ifValidateOnBlur="false"
-          ></hite-ip>
-          <span class="ip-split" v-if="_mode == 'subnet'">/</span>
-          <hite-radio-group
-            v-model="_end"
-            class="ip-radio-group"
-            type="button"
-            v-if="_mode == 'subnet'"
-            :options="[
-              { value: '24', label: 'C类' },
-              { value: '16', label: 'B类' },
-              { value: '8', label: 'A类' },
-            ]"
-          ></hite-radio-group>
-          <span class="ip-split" v-if="_mode == 'range'">-</span>
-          <hite-ip
-            ref="end"
-            :readonlys="[false, false, false, false]"
-            v-model="_end"
+            :isDispatchChange="false"
+            :isDispatchBlur="false"
+            @ip-cursor-at-end="beginIpCursorAtEnd"
+          ></hite-ip-address>
+          <span class="ip-split" v-if="_mode == 'subnet'" key="ipSplit">/</span>
+          <hite-form class="subnet-form" inline>
+            <hite-form-item class="subnet-form-item">
+              <hite-radio-group
+                v-if="_mode == 'subnet'"
+                v-model="_end"
+                key="subnetRadioGroup"
+                class="ip-radio-group"
+                type="button"
+                :options="[
+                  { value: '24', label: 'C类' },
+                  { value: '16', label: 'B类' },
+                  { value: '8', label: 'A类' },
+                ]"
+              ></hite-radio-group>
+            </hite-form-item>
+            <hite-form-item class="subnet-form-item">
+              <div v-if="_mode == 'subnet'" class="select-subnet-wrapper">
+                <subnet-select v-model="networkAddress"></subnet-select>
+              </div>
+            </hite-form-item>
+          </hite-form>
+          <span class="ip-split" v-if="_mode == 'range'" key="ipSplit2">-</span>
+          <hite-ip-address
             v-if="_mode == 'range'"
-            :ifValidateOnChange="false"
-            :ifValidateOnBlur="false"
-          ></hite-ip>
+            key="subnetEnd"
+            ref="end"
+            v-model="_end"
+            :isDispatchChange="false"
+            :isDispatchBlur="false"
+            @ip-cursor-at-start="endIpCursorAtStart"
+          ></hite-ip-address>
         </div>
       </div>
     </el-dropdown-menu>
@@ -79,47 +92,47 @@
 </template>
 <script src="./main.js"></script>
 <style lang="scss" scoped>
-.ip-range-dropdown-menu {
-  background: var(--el-dialog__body-bg);
-  border: 1px solid var(--el-collapse-item-border-color);
-  padding-top: 0;
-  padding-bottom: 0;
+.el-popper.el-dropdown-menu {
+  &.ip-range-dropdown-menu {
+    background: var(--el-dialog__body-bg);
+    border: 1px solid var(--el-collapse-item-border-color);
+    padding-top: 0;
+    padding-bottom: 0;
 
-  .dropdown-menu-main {
-    padding-bottom: 10px;
-    // min-width: 300px;
-    min-width: 216px;
+    .dropdown-menu-main {
+      padding-bottom: 10px;
+      // min-width: 300px;
+      min-width: 216px;
 
-    .dropdown-menu-main-header {
-      position: relative;
+      .dropdown-menu-main-header {
+        position: relative;
 
-      .dropdown-menu-main-cfm-btn {
-        position: absolute;
-        right: 0;
-        top: 0;
-        border: none;
-        padding: 6px 8px 2px 0;
-      }
-    }
-
-    .dropdown-menu-main-body {
-      display: flex;
-      margin: 10px 8px 0;
-      font-size: 14px;
-
-      .ips-wrapper {
-        width: 168px;
-        padding: 0 10px;
-        font-size: 14px;
+        .dropdown-menu-main-cfm-btn {
+          position: absolute;
+          right: 0;
+          top: 0;
+          border: none;
+          padding: 6px 8px 2px 0;
+        }
       }
 
-      .ip-split {
+      .dropdown-menu-main-body {
+        display: flex;
+        margin: 10px 8px 0;
         font-size: 14px;
-        height: 32px;
-        line-height: 32px;
-        margin-left: 4px;
-        margin-right: 4px;
-        color: var(--date-picker-range-disabled-color);
+
+        .hite-ip-address__input {
+          width: 168px;
+        }
+
+        .ip-split {
+          font-size: 14px;
+          height: 32px;
+          line-height: 32px;
+          margin-left: 4px;
+          margin-right: 4px;
+          color: var(--date-picker-range-disabled-color);
+        }
       }
     }
   }
@@ -182,6 +195,7 @@
       color: var(--basic-font-color);
       background-color: var(--basic-bg-color);
       border-color: var(--basic-border-color);
+      min-width: 36px;
     }
 
     .el-radio-button__orig-radio:checked + .el-radio-button__inner {
@@ -189,6 +203,20 @@
       border-color: #39adff;
     }
   }
+
+  .select-subnet-wrapper {
+    margin-left: 8px;
+  }
+}
+
+.subnet-form {
+  font-size: 0;
+}
+
+.subnet-form-item {
+  padding-right: 0 !important;
+  margin-right: 0 !important;
+  margin-bottom: 0 !important;
 }
 </style>
 <style lang="scss">

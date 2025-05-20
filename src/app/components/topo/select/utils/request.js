@@ -26,7 +26,7 @@ export const queryCategoryTree = async () => {
 
           node.disabled = !isLeaf;
 
-          result.id2Label.set(id, label);
+          result.id2Label.set(`${id}-${isLeaf}`, label);
         },
       });
 

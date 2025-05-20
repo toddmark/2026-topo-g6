@@ -1,7 +1,7 @@
 <template>
-  <el-select v-model="selValue" :placeholder="placeholder" :size="size" @change="onChange" :multiple="multiple"
+  <el-select v-model="selValue" :placeholder="placeholder" :size="size" @change="onChange" @clear="clear" @blur="blur" :multiple="multiple"
     :collapse-tags="collapseTags" :disabled="disabled" :clearable="clearable" :allow-create="allowCreate"
-    :default-first-option="defaultFirstOption" ref="selectEnum" :filterable="filterable" :remote="remote"
+    :default-first-option="defaultFirstOption" ref="selectEnum" :filterable="filterable" :remote="remote" :popper-append-to-body="popperAppendToBody"
     :class="['hite-select', { 'no-clear': !clearable  }]" :popper-class="popperClass ? popperClass + ' hite-select-popper' : 'hite-select-popper'
       ">
     <el-option v-for="item in finalOptions" :key="item.value" :label="item.label" :value="item.value" :disabled="item.disabled"></el-option>
@@ -26,6 +26,10 @@ export default {
       default: false,
     },
     clearable: {
+      type: Boolean,
+      default: false,
+    },
+    isNullOnEmpty: {
       type: Boolean,
       default: false,
     },
@@ -84,6 +88,10 @@ export default {
     diabledEnumValues: { // 不可选的枚举值
       type: Array,
       default: () => [],
+    },
+    popperAppendToBody: {
+      type: Boolean,
+      default: true,
     }
   },
 
@@ -130,6 +138,14 @@ export default {
     onChange(val) {
       this.dispatch('ElFormItem', 'el.form.change', [val]);
       this.$emit("handle-change", val);
+    },
+    clear() {
+      if (this.isNullOnEmpty) {
+        this.selValue = null;
+      }
+    },
+    blur() {
+      this.$emit("blur");
     },
     listDict() {
       //读不到enum属性，暂时没加key属性

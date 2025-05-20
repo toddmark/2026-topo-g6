@@ -342,5 +342,25 @@ export default {
         bookType: "xlsx",
       });
     },
+    handleSortChange(sort, type) {
+      const { column: prop, order } = sort;
+      this.value.sort(this.compare(prop, order));
+    },
+    compare(propertyName, sort) {
+      return function (obj1, obj2) {
+        var value1 = obj1[propertyName];
+        var value2 = obj2[propertyName];
+        if (typeof value1 === "string" && typeof value2 === "string") {
+          const res = value1.localeCompare(value2, "zh");
+          return sort === "asc" ? res : -res;
+        } else {
+          if (value1 <= value2) {
+            return sort === "asc" ? -1 : 1;
+          } else if (value1 > value2) {
+            return sort === "asc" ? 1 : -1;
+          }
+        }
+      };
+    },
   },
 };

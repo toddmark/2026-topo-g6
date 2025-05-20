@@ -8,6 +8,7 @@
           :page="page"
           :searchBar="searchBar"
           @load="getTaskRecordList"
+          v-loading="loading"
         >
           <template #headers>
             <hite-button
@@ -66,13 +67,8 @@ export default {
         return null;
       },
     },
-    onlyLast: {
-      type: Boolean,
-      default: false,
-    },
   },
   data() {
-    console.log("this", this.searchBar);
     return {
       page: [],
       tableConfig: {
@@ -112,6 +108,7 @@ export default {
             type: "template",
             label: "耗时",
             width: 150,
+            search: false,
           },
           {
             name: "result",
@@ -157,6 +154,7 @@ export default {
         },
         sort: { column: "finishedTime", order: "desc" },
       },
+      loading: false,
     };
   },
 
@@ -172,18 +170,17 @@ export default {
       };
       return result[value];
     },
+
     getTaskRecordList(config) {
-      console.log("🚀 ~ getTaskRecordList ~ config:", config);
+      this.loading = true;
       if (this.filter) {
         config.filters.push({ ...this.filter });
       }
       timeTaskService.getTaskRecordPage(config).then((res) => {
+        this.loading = false;
         if (res.status === 200) {
           this.page = res.data.rows;
           this.tableConfig.total = res.data.total;
-          if (this.onlyLast) {
-            this.page = [this.page[0]];
-          }
         }
       });
     },

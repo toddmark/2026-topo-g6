@@ -112,6 +112,7 @@
             v-model="form.shape"
             @change="lineShapeChange"
             placeholder="请选择"
+            :disabled="form.config.disableLineShape"
           >
             <el-option
               v-for="item in shapeOptions"
@@ -424,6 +425,7 @@ export default {
 
   methods: {
     updateForm(item, topoConfig) {
+      console.log("🚀 ~ updateForm ~ item:", item)
       this.topoConfig = topoConfig;
       if (item) {
         const { config } = item;

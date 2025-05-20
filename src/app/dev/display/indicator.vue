@@ -93,9 +93,16 @@
                   @onManualSelectChange="selectRow"
                   @onManualSelectAllChange="selectAll"
                 >
-                  <!--
-                  :readonly="!this.settings.customEffect || isTopType"
-                -->
+                  <template v-slot:row="data">
+                    <hite-select
+                      v-if="data.column.name == 'toolType'"
+                      v-model="data.row.type"
+                      :options="[
+                        { label: '操作工具', value: 'tool' },
+                        { label: '其他', value: 'others' },
+                      ]"
+                    ></hite-select>
+                  </template>
                 </hite-static-table>
               </hite-collapse-item>
             </hite-collapse>
@@ -236,6 +243,11 @@ export default {
               { value: true, label: "自定义" },
             ];
           }
+          // if (this.type === "2") {
+          //   this.configTable = this.configTable.filter(
+          //     (item) => !["downLinkNode", "resourceRefresh", "deviceLink"].includes(item.columnValue)
+          //   );
+          // }
         } else {
           this.loading = false;
           this.$errorTip(res.message);
@@ -301,6 +313,29 @@ export default {
 
     typeChange(val) {
       this.type = val;
+      if (val === "2") {
+        this.columnConfig.columns = [
+          {
+            name: "columnLabel",
+            label: "指标",
+            sortable: false,
+          },
+          {
+            name: "toolType",
+            label: "类型",
+            type: "template",
+            sortable: false,
+          },
+        ];
+      } else {
+        this.columnConfig.columns = [
+          {
+            name: "columnLabel",
+            label: "指标",
+            sortable: false,
+          },
+        ];
+      }
       this.loadSettings(this.currentTypeName);
     },
 

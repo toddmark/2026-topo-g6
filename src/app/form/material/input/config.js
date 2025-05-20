@@ -13,7 +13,7 @@ const material = {
       defaultValue: "",
       max: 200,
       unit: null,
-      unitConvert: false
+      unitConvert: false,
     },
     style: {
     },

@@ -1,5 +1,5 @@
 <template>
-  <fragment>
+  <div>
     <div
       ref="resoFulled"
       class="res-fulled-global-notify"
@@ -42,7 +42,7 @@
       topics="resource_license_limit"
       @beep="queryResourceLicenseLimit"
     ></hite-beeper>
-  </fragment>
+  </div>
 </template>
 
 <script src="./index.js"></script>

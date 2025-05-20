@@ -40,7 +40,7 @@ const loopChildren = (parent,children,handler)=>{
     children.forEach((child,index)=>{
       handler(parent,child,index);
       if(child.children && child.children.length) {
-        loopChildren(child, child.children.filter(e => !e.hidden), handler);
+        loopChildren(child, child.children, handler);
       }
     })
   }
@@ -54,13 +54,14 @@ const get = (name) => {
   }).then(res=>{
     if(res.data && res.data.elements && res.data.elements.length) {
       //同级加个顺序索引、加父信息（类型、参数、顺序），用于调整localStyle样式
-      loopChildren(res.data, res.data.elements.filter(e=>!e.hidden), (parent, child, index) => {
+      loopChildren(res.data, res.data.elements, (parent, child, index) => {
         child["sibIndex"] = index
         if(parent){
           child["parent"] = {
             type:parent.type,
             parameters:parent.parameters,
-            sibIndex:parent.sibIndex
+            sibIndex:parent.sibIndex,
+            name: parent.name
           }
         }
       });

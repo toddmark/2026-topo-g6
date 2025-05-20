@@ -1,4 +1,5 @@
 import utils from '@/utils/utils';
+import { path2Value } from "@/utils/index";
 import filterUtils from "@/utils/filterUtils";
 import formUtils from "@/app/form/service/formUtils";
 import axios from 'axios';
@@ -14,10 +15,11 @@ import trapOidJson from "@/app/monitor/trap/trapOidJson.json"
 import mibOidService from '@/api/monitor/mibOidService.js';
 
 export default {
+  path2Value,
   $hiteConfirm(message, title, options) {
     return MessageBox.confirm(message, title, options)
   },
-  $errorTip(msg) {
+  $errorTip(msg, options) {
     const h = this.$createElement;
     return MessageBox({
       title: '警告',
@@ -29,6 +31,11 @@ export default {
       customClass: 'hite-error-box',
       showCancelButton: false,
       confirmButtonText: '确定',
+      callback: (action) => {
+        if(action === 'confirm' && options?.confirmFn) {
+          options.confirmFn();
+        }
+      },
     })
     .then(() => {
       return { action: "confirm" };
@@ -50,7 +57,7 @@ export default {
     return this.$notify(config);
   },
   $showResults(args = {}) {
-    const { title = "警告", msgs = [], unicode = "&#xe696;" } = args;
+    const { title = "警告", msgs = [], unicode = "&#xe696;", options = {} } = args;
     const h = this.$createElement;
     return MessageBox({
       title,
@@ -64,7 +71,7 @@ export default {
           "div",
           {
             style:
-              "color: var(--basic-font-color); font-size: 14px; font-weight: 400; margin-left: 10px;",
+              "color: var(--basic-font-color); font-size: 14px; font-weight: 400; margin-left: 10px; max-height: 300px; overflow: auto;",
           },
           msgs.map((msg) => {
             return h("div", {}, msg);
@@ -75,6 +82,7 @@ export default {
       customClass: "hite-error-box",
       showCancelButton: false,
       confirmButtonText: "确定",
+      ...options,
     })
       .then(() => {
         return { action: "confirm" };
@@ -513,7 +521,9 @@ export default {
   __getAlarmLevelBorder(level) {
     return this.$$hiteConfig.alarm.config.alarmLevelBorder[level]
   },
-
+  __getAlarmLevelBgColor(level) {
+    return this.$$hiteConfig.alarm.config.alarmLevelBgColor[level]
+  },
   __getTopoAlarmLevel() {
     const alarmOptions = this.__getEnum('monitor_detector_level')?.options;
     const alarmLevelObj = {

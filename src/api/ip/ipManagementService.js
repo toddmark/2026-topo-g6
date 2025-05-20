@@ -23,6 +23,14 @@ const deleteIp = (ids) => {
   })
 }
 
+const queryIpStatusHistory = (data) => {
+  return cmdbRequest({
+    url: "api/v1/ip/manager/status/his",
+    method: "post",
+    data,
+  });
+};
+
 // 获取IP管理列表
 const queryManagerPage = (data) => {
   return cmdbRequest({
@@ -45,6 +53,7 @@ export default {
   queryIpList,
   deleteIp,
   getIp,
+  queryIpStatusHistory,
   queryManagerPage,
   queryHistoryPage,
 }

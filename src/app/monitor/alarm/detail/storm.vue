@@ -475,7 +475,7 @@ export default {
                     ...originData,
                     indicator: "CPU平均使用率",
                     portName: "--",
-                    value: `${item.cpu ? item.cpu + "%" : "--"}`,
+                    value: `${item.cpu ? item.cpu + "%" : "未响应"}`,
                   });
                 }
               }
@@ -483,28 +483,28 @@ export default {
                 result.push({
                   ...originData,
                   indicator: "最大入广播包",
-                  value: `${item.inPkt ? item.inPkt + "pps" : "--"}`,
+                  value: `${item.inPkt ? item.inPkt + "pps" : "未响应"}`,
                 });
               }
               if (item.outPktException) {
                 result.push({
                   ...originData,
                   indicator: "最大出广播包",
-                  value: `${item.outPkt ? item.outPkt + "pps" : "--"}`,
+                  value: `${item.outPkt ? item.outPkt + "pps" : "未响应"}`,
                 });
               }
               if (item.outDiscardException) {
                 result.push({
                   ...originData,
                   indicator: "端口出丢包数",
-                  value: `${item.outDiscard ? item.outDiscard + "pps" : "--"}`,
+                  value: `${item.outDiscard ? item.outDiscard + "pps" : "未响应"}`,
                 });
               }
               if (item.inDiscardException) {
                 result.push({
                   ...originData,
                   indicator: "端口入丢包数",
-                  value: `${item.inDiscard ? item.inDiscard + "pps" : "--"}`,
+                  value: `${item.inDiscard ? item.inDiscard + "pps" : "未响应"}`,
                 });
               }
             } else {

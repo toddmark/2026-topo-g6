@@ -21,9 +21,7 @@
               @click="openRestoreDialog"
               >配置恢复</hite-button
             >
-            <hite-tip>
-              必须存在备份任务的资源才可以执行配置恢复
-            </hite-tip>
+            <hite-tip> 必须存在备份任务的资源才可以执行配置恢复 </hite-tip>
           </template>
           <template slot-scope="scope" slot="row">
             <span v-if="scope.column.name === 'label'">
@@ -33,82 +31,27 @@
                 @click="toResourceDetail(scope)"
               />
             </span>
-            <span
-              v-else-if="scope.column.name === 'config'"
+
+            <detail-btn
+              v-if="
+                [
+                  'config',
+                  'beforeStartup',
+                  'beforeRunning',
+                  'afterRunning',
+                ].includes(scope.column.name)
+              "
               :title="`查看${scope.column.label}`"
+              :disabled="!scope.row[scope.column.name]"
               @click="
                 () =>
                   openConfigFileDialog({
                     title: scope.column.label,
-                    fileContent: scope.row.config,
+                    fileContent: scope.row[scope.column.name],
                     row: scope.row,
                   })
               "
-            >
-              <i
-                class="iconfont open-dialog-icon"
-                style="color: #18afff; font-size: 16px"
-                >&#xe6cf;</i
-              >
-            </span>
-            <span v-else-if="scope.column.name === 'beforeStartup'">
-              <span
-                v-if="scope.column.name === 'beforeStartup'"
-                :title="`查看${scope.column.label}`"
-                @click="
-                  () =>
-                    openConfigFileDialog({
-                      title: scope.column.label,
-                      fileContent: scope.row.beforeStartup,
-                      row: scope.row,
-                    })
-                "
-              >
-                <i
-                  class="iconfont open-dialog-icon"
-                  style="color: #18afff; font-size: 16px"
-                  >&#xe6cf;</i
-                >
-              </span>
-            </span>
-            <span v-else-if="scope.column.name === 'beforeRunning'">
-              <span
-                v-if="scope.column.name === 'beforeRunning'"
-                :title="`查看${scope.column.label}`"
-                @click="
-                  () =>
-                    openConfigFileDialog({
-                      title: scope.column.label,
-                      fileContent: scope.row.beforeRunning,
-                      row: scope.row,
-                    })
-                "
-              >
-                <i
-                  class="iconfont open-dialog-icon"
-                  style="color: #18afff; font-size: 16px"
-                  >&#xe6cf;</i
-                >
-              </span>
-            </span>
-            <span
-              v-else-if="scope.column.name === 'afterRunning'"
-              :title="`查看${scope.column.label}`"
-              @click="
-                () =>
-                  openConfigFileDialog({
-                    title: scope.column.label,
-                    fileContent: scope.row.afterRunning,
-                    row: scope.row,
-                  })
-              "
-            >
-              <i
-                class="iconfont open-dialog-icon"
-                style="color: #18afff; font-size: 16px"
-                >&#xe6cf;</i
-              >
-            </span>
+            ></detail-btn>
           </template>
         </hite-main-table>
       </div>
@@ -154,9 +97,6 @@
     width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
-  }
-  .open-dialog-icon {
-    cursor: pointer;
   }
 }
 </style>

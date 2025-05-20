@@ -11,13 +11,39 @@ const exportPdf = (params) => {
   // 设置生成图片的宽高
   let pageData = canvas.toDataURL("image/jpeg", 1);
 
-  // 设置 PDF 的宽度和高度
+  // 设置 PDF 的宽度和高度 px转pt
   const pdfWidth = (contentWidth / 2) * 0.75;
-  const pdfHeight = (contentHeight / 2) * 0.75;
+  let pdfHeight = (contentHeight / 2) * 0.75;
+  // 高度最小为1000
+  const minPageHeight = Math.max(600, pdfHeight);
 
   // 创建 PDF 实例并添加图像
-  const PDF = new JsPdf("p", "pt", [pdfWidth, pdfHeight]);
-  PDF.addImage(pageData, "JPEG", 0, 0, pdfWidth, pdfHeight);
+  // let PDF = new JsPdf("portrait", "pt", "a4");
+  // perPageMaxHeight是每页最大高度，超过该高度则进行分页
+  const perPageMaxHeight = 14400;
+  const PDF = new JsPdf("p", "pt", [
+    pdfWidth,
+    Math.min(minPageHeight, perPageMaxHeight),
+  ]);
+  // PDF.addImage(pageData, "JPEG", 0, 0, pdfWidth, pdfHeight);
+  let position = 0;
+
+  // 当内容不超过a4纸一页的情况下
+  if (pdfHeight < perPageMaxHeight) {
+    PDF.addImage(pageData, "JPEG", 0, 0, pdfWidth, pdfHeight);
+  } else {
+    // 当内容超过a4纸一页的情况下，需要增加一页
+    while (pdfHeight > 0) {
+      PDF.addImage(pageData, "JPEG", 0, position, pdfWidth, perPageMaxHeight);
+      pdfHeight -= perPageMaxHeight;
+      position -= perPageMaxHeight;
+      // 避免添加空白页
+      if (pdfHeight > 0) {
+        PDF.addPage();
+      }
+    }
+  }
+
   // 调用save方法生成pdf文件
   PDF.save(fileName + ".pdf");
 };

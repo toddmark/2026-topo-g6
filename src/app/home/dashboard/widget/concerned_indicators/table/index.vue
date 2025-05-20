@@ -84,17 +84,11 @@
     <hite-beeper type="websocket" :topics="'indicator_cache_compensate_'+ settingData.uuid" @beep="updateTable"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
     <div v-if="popTriggerIndicatorCollectModal" class="cover-modal">
-      <div class="cover-modal-main">
-        <div class="cover-modal-header">
-          <span class="header-title">提示</span>
-          <button type="button" class="close-btn" @click="closeModal">
-            <i class="header-text-icon el-icon-close"></i>
-          </button>
-        </div>
-        <div class="cover-modal-body">
-          <p><i class="body-text-icon el-icon-warning"></i>监控模板未配置[{{this.settingData.indicatorLabel}}]采集，是否要触发一次采集?</p>
-        </div>
-        <div class="cover-modal-footer">
+      <div :class="['cover-modal-main', {'cover-modal-main-wrapper': coverModalMainWrapper}]" ref="coverModalMain">
+        <div class="cover-modal-main-inner">
+          <span class="body-wrapper">
+            <i class="iconfont body-text-icon">&#xe681;</i><span class="body-text">监控模板未配置[{{this.settingData.indicatorLabel}}]采集，是否要触发一次采集?</span>
+          </span>
           <span class="footer-wrapper">
             <hite-button type="default" @click="closeModal">取消</hite-button>
             <hite-button @click="confirmTrigger">确定</hite-button>
@@ -149,6 +143,7 @@
         receiveNotify: false,
         popTriggerIndicatorCollectModal: false,
         showTable: false,
+        coverModalMainWrapper: false
       }
     },
     mounted() {
@@ -191,6 +186,14 @@
             const tableHeight = this.$refs['wd-table-content'].clientHeight
             this.tableConfig.tableHeight = tableHeight
           }
+          if(this.$refs['coverModalMain']) {
+            const clientWidth = this.$refs['wd-table-content'].clientWidth
+            if(clientWidth < 548) {
+              this.coverModalMainWrapper = true
+            } else {
+              this.coverModalMainWrapper = false
+            }
+          }
         })
       },
       updateTable() {
@@ -201,6 +204,16 @@
         const columnInfos = data.propertyObject
         if((data.objectList == null || data.objectList.length === 0) && ifEmptyConfirm && !data.indicatorMonitorTemplate) {
           this.popTriggerIndicatorCollectModal = true
+          this.$nextTick(() => {
+            if(this.$refs['coverModalMain']) {
+              const clientWidth = this.$refs['wd-table-content'].clientWidth
+              if(clientWidth < 548) {
+                this.coverModalMainWrapper = true
+              } else {
+                this.coverModalMainWrapper = false
+              }
+            }
+          })
         } else if(!ifFromTrigger) { // 不需要触发采集的且不是调用触发采集接口回调进来的，直接关闭loading
           this.showLoading = false
         }
@@ -216,7 +229,7 @@
             } else {
               label = metricsItem.label
               if(metricsItem && metricsItem.unit && !metricsItem.unitConverter) { // 如果要进行单位转换，则单位不加在表头，而是拼在数值后面
-                label += '('+ metricsItem.unit +')'              
+                label += '('+ metricsItem.unit +')'
               }
             }
             let divisor
@@ -250,7 +263,7 @@
               width: 100,
               sortable: metricsItem.sortable,
               unit: metricsItem.unitConverter? metricsItem.unit: null,
-              type: colInfo && colInfo.dataType === 'enum'? 'enum': 'String',
+              type: colInfo && colInfo.dataType && colInfo.dataType.toUpperCase() === 'ENUM'? 'enum': 'String',
               enum: colInfo && colInfo.dict? colInfo.dict: '',
               divisor: divisor,
               filtrate: metricsItem.filtrate,
@@ -274,8 +287,8 @@
                   }
                 })
                 this.pagableCopy = JSON.parse(JSON.stringify(data))
-                this.tableConfig.total = this.pagableCopy.length
               }
+              this.tableConfig.total = this.pagableCopy.length
             } else {
               this.nopageCopy = JSON.parse(JSON.stringify(this.page))
             }
@@ -480,7 +493,7 @@
 <style lang="scss" scoped>
   .table-container {
     width: 100%;
-    min-width: 480px;
+    // min-width: 480px;
     height: 100%;
     margin: 0 auto;
     background: var(--dashboard-chart-bg);
@@ -609,78 +622,62 @@
       position: absolute;
       top: 0;
       left: 0;
-      width: 100%; 
-      height: 100%; 
+      width: 100%;
+      height: 100%;
       background: rgba(0, 0, 0, 0.5);
       z-index: 999;
-      display: grid;
-      place-items: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
       user-select: none;
       .cover-modal-main {
-        // background: transparent;
-        background: var(--el-dialog__body-bg); 
+        background: var(--el-dialog__body-bg);
         border-radius: 8px;
-        .cover-modal-header {
-          display: flex;
-          height: 36px;
-          align-items: center;
-          padding: 0 24px;
-          border-bottom: 1px solid var(--el-dialog__header-border-bottom);
-          position: relative;
-          .header-title {
-            color: var(--basic-font-color);
-            display: inline-block;
-            font-size: 14px;
-            font-weight: 600;
-            line-height: 22px;
-          }
-          .close-btn {
-            position: absolute;
-            background: transparent;
-            border: none;
-            cursor: pointer;
-            font-size: 16px;
-            outline: none;
-            padding: 0;
-            top: 18px;
-            right: 24px;
-            transform: translateY(-50%);
-            .header-text-icon {
-              color: var(--el-dialog__headerbtn-el-icon-color);
-              height: 12px;
-            }
+        color: var(--basic-font-color);
+        padding: 2px 16px;
+        font-size: 14px;
+        text-align: center;
+        white-space: normal;
+        &.cover-modal-main-wrapper {
+          .cover-modal-main-inner {
+            max-width: 342px;
           }
         }
-        .cover-modal-body {
-          color: var(--basic-font-color);
-          padding: 2px 15px;
+        .cover-modal-main-inner {
+          font-size: 0;
+          text-align: center;
+          white-space: normal;
+        }
+        .body-wrapper {
+          text-align: left;
           font-size: 14px;
-          p {
-            line-height: 40px;
-            margin: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            .body-text-icon {
-              color: #e6a23c;
-              font-size: 24px;
-              margin-right: 8px;
-            }
-          }
-
+          white-space: nowrap;
+          display: inline-block;
         }
-        .cover-modal-footer {
-          height: 36px;
-          line-height: 36px;
-          padding: 0 24px;
-          border-top: 1px solid var(--el-dialog__footer-border-top);
+        .body-text {
+          display: inline-block;
+          line-height: 30px;
+          margin: 0;
+          white-space: pre-wrap;
+          padding-left: 8px;
+          padding-right: 8px;
+          text-align: left;
         }
-        .footer-wrapper {
-          display: flex;
-          align-items: center;
-          justify-content: flex-end;
-          height: 36px;
+        .body-text-icon {
+          color: #39ADFF;
+          font-size: 14px;
+          display: inline-block;
+          width: 14px;
+          height: 14px;
+          line-height: 30px;
+          vertical-align: top;
         }
+      }
+      .footer-wrapper {
+        font-size: 14px;
+        white-space: nowrap;
+        height: 36px;
+        line-height: 36px;
       }
     }
   }

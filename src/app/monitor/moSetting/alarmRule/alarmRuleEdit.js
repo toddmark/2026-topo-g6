@@ -1,9 +1,11 @@
+import faultAnalyzerService from '@/api/monitor/faultAnalyzerService.js';
 import metricsService from '@/api/monitor/metricsService.js';
 import alarmRuleService from '@/api/monitor/alarmRuleService.js';
 import moTemplateService from "@/api/monitor/moTemplateService.js";
 import noticeMethodService from "@/api/monitor/noticeMethodService";
 import AlarmInput from '@/app/components/alarm/input';
 import { debounce } from "lodash";
+import { CMDB_VALUE } from "@/components/hite/filter-panel/components/utils/config";
 
 export default {
   name: 'alarmRuleEdit',
@@ -43,6 +45,7 @@ export default {
         flag: "1",
         description: "",
         noticeMethodId: null,
+        alarmEvent: null,
       },
       delayOptions: [{value:0, label:"0次"},{value:1, label:"1次"},{value:2, label:"2次"},{value:3, label:"3次"}],
       columns: [],
@@ -78,9 +81,30 @@ export default {
         sort: { column: 'updatedTime', order: 'desc' },
       },
       indicatorPage: [],
+
+      dialogFaPkgVisible: false,
+      faPkgTableConfig: {
+        selectMode: "single",
+        columns: [
+          { name: "label", label: "分析器名称", width:120},
+          { name: "resourceClass", label: "资源类型", type: 'meta', search: false, width:80},
+          { name: "description", label: "描述", width:150, sortable:false },
+          { name: "lastTime", label: "最后执行时间", type: Date, width:180, widthFixed: true},
+          { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true}
+        ],
+        sort: { column: 'updatedTime', order: 'desc' },
+      },
+      faPkgPage: [],
+
       templateOptions: [],
       noticeMethodOptions: []
     }
+  },
+  computed: {
+    // 指标名称是视频质量分析
+    isVideoInspect() {
+      return this.form.indicator?.name === "video_inspect";
+    },
   },
   watch: {
     "form.label": {
@@ -91,6 +115,15 @@ export default {
           subTitle: val,
         });
       }, 300),
+      immediate: true,
+    },
+    "form.indicator": {
+      handler() {
+        // 指标不是视频质量分析，那么清空告警驱动值
+        if (!this.isVideoInspect) {
+          this.form.alarmEvent = null;
+        }
+      },
       immediate: true,
     },
   },
@@ -242,6 +275,17 @@ export default {
             form.noticeMethodId = null;
           }
 
+          if(form.faPkg){
+            form.faPkgId = form.faPkg.id;
+          }else{
+            form.faPkgId = null;
+          }
+
+          // 选择资源信息，containCMDB为true，其他选项传false
+          form.containCMDB = form.expressions.filters.some(
+            (item) => item.compareType === CMDB_VALUE
+          );
+
           alarmRuleService.editAlarmRule(form).then(res => {
             if (res.status === 200) {
               this.$message({
@@ -299,6 +343,38 @@ export default {
     openSnapshotIndicatorDialog() {
       this.indicatorTableConfig.pageNum = 1
       this.dialogSnapshotIndicatorVisible=true
-    }
+    },
+    closeFaPkg() {
+      this.form.faPkg = null
+    },
+    openFaPkgDialog() {
+      this.faPkgTableConfig.pageNum = 1
+      this.dialogFaPkgVisible=true
+    },
+    getFaPkgList(config) {
+      if(!config) {
+        config = {filters: []}
+      }
+      faultAnalyzerService.queryFaultAnalyzerPageByResourceClass(this.form.resourceClass,config).then(res => {
+        if(res.status == 200) {
+          this.faPkgPage = res.data.rows
+          this.faPkgTableConfig.total = res.data.total
+        } else {
+          this.$errorTip(res.message)
+        }
+      })
+    },
+    confirmFaPkg () {
+      const selectedFaPkg = this.$refs.faPkgTable.getSelection()
+      if (selectedFaPkg == null) {
+        this.$message({
+          message: '请选择故障分析器',
+          type: 'warning'
+        });
+        return
+      }
+      this.form.faPkg = selectedFaPkg
+      this.dialogFaPkgVisible = false
+    },
   },
 };

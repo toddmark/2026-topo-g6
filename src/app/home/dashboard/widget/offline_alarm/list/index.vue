@@ -70,16 +70,14 @@ export default {
     toAlarm(hours) {
       this.$toPage({
         name: 'alarmHistoryPage',
-        params: {
-          resourceId: this.settingData.resourceId != null && this.settingData.resourceId.length > 0 ? this.settingData.resourceId.join(',') : -1,
-          detectorId: -1,
-        },
         query: {
           source: 'offline_alarm',
           resourceClass: this.settingData.resourceClass != null && this.settingData.resourceClass.length > 0 ? this.settingData.resourceClass.join(',') : null,
           alarmType: this.currTypeArr && this.currTypeArr.length > 0 ? this.currTypeArr.join(',') : this.alarmType,
           alarmLevel: this.settingData.alarmLevel.join(','),
-          hours: hours
+          hours: hours,
+          resourceId: this.settingData.resourceId != null && this.settingData.resourceId.length > 0 ? this.settingData.resourceId.join(',') : -1,
+          detectorId: -1,
         },
       })
     },

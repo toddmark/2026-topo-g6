@@ -1,8 +1,10 @@
-import resourceService from "@/api/cmdb/resourceService";
 import toolService from "@/api/operation/toolService";
 import { name2Config } from "@/app/components/protocols/utils/config.js"
 
 import credentialService from '@/api/monitor/credentialService.js';
+import { alignOptions, layoutOptions } from "../../../constant";
+import { deleteEventHandle } from "./nodesEvent";
+import resourceService from "@/api/cmdb/resourceService";
 
 // this: mainTopo
 
@@ -147,9 +149,27 @@ async function contextEvent(mainTopo, type, model) {
       onvifNewConfig.props.autoFetchCredential = true;
       onvifNewConfig.props.defaultResourceId = model.resourceId;
       onvifNewConfig.visible = true;
-
       mainTopo.onvifConfig = onvifNewConfig;
       break;
+
+    case "jdbc":
+      const jdbcNewConfig = name2Config("jdbc");
+      jdbcNewConfig.params.ipAddress = model.config.resourceInfo.ip;
+      jdbcNewConfig.props.autoFetchCredential = true;
+      jdbcNewConfig.props.defaultResourceId = model.resourceId;
+      jdbcNewConfig.visible = true;
+      mainTopo.jdbcConfig = jdbcNewConfig;
+      break;
+
+    case "sql_execute":
+      const sqlNewConfig = name2Config("sql_execute");
+      sqlNewConfig.params.ipAddress = model.config.resourceInfo.ip;
+      sqlNewConfig.props.autoFetchCredential = true;
+      sqlNewConfig.props.defaultResourceId = model.resourceId;
+      sqlNewConfig.visible = true;
+      mainTopo.sqlConfig = sqlNewConfig;
+      break;
+
 
     case "downLinkNode":
       const { resourceId: id } = model;
@@ -169,18 +189,33 @@ async function contextEvent(mainTopo, type, model) {
     case "deviceLink":
       mainTopo.$refs.linkRefresh.showDialog([model.resourceId]);
       break;
+
     default:
+      console.log('type', type);
       // mainTopo.$message.info('click ' + type);
       break;
   }
 }
 
 // 此函数控制当需要在接口返回后，重新定义右键菜单时的场景
-function showContextMenu(menuList, model, mainTopo) {
+function showContextMenu(menuList, model, mainTopo, event) {
+
+  let result = [];
+
   // !前端特殊处理的菜单逻辑
   if (menuList) {
     if (mainTopo.$$hiteConfig.topo.config.node.deviceControl) {
-      if (model.resourceClass === "hirschmann" || model.resourceClass === "hiscom") {
+      // 赫斯曼、海斯科、Moxa、东土、三旺、思科
+      const includeCls = [
+        "hirschmann",
+        "hiscom",
+        "moxa_switch",
+        "kyland",
+        "3onedata",
+        "cisco",
+        "fiberroad"
+      ];
+      if (includeCls.includes(model.resourceClass)) {
         if (menuList.every(item => item.name !== "deviceControl")) {
           menuList.push({
             "id": "deviceControl",
@@ -206,34 +241,82 @@ function showContextMenu(menuList, model, mainTopo) {
         // })
       }
     }
+
+    const toolChildren = [];
+    const toolsType = menuList.filter(item => item.type === 'tool').map(item => item.name);
+
+    menuList.forEach(item => {
+      if (item.checked) {
+        if (!toolsType.includes(item.name)) {
+          result.push({
+            label: item.label,
+            onClick: () => {
+              if (model.config.hasDeleted) {
+                mainTopo.$message.error("资源已删除");
+                return;
+              }
+              contextEvent(mainTopo, item.name, model);
+            },
+          })
+        } else {
+          toolChildren.push({
+            label: item.label,
+            onClick: () => {
+              if (model.config.hasDeleted) {
+                mainTopo.$message.error("资源已删除");
+                return;
+              }
+              contextEvent(mainTopo, item.name, model);
+            },
+          })
+        }
+      }
+    })
+
+    result.push({
+      label: "常用工具",
+      children: toolChildren
+    })
+
+    const allSelectedNodes = mainTopo.graph.findAllByState("node", "selected");
+    const allSelectedEdges = mainTopo.graph.findAllByState("edge", "selected");
+
+    // 删除资源
+    result.push(deleteEventHandle(allSelectedNodes, allSelectedEdges, mainTopo, event))
+
   }
 
   setTimeout(() => {
     const menuContainer = document.getElementsByClassName("custom-topo-context")[0];
-    menuContainer.style.opacity = 1;
-
     const { bottom, height } = menuContainer.getBoundingClientRect();
 
     if (bottom > 940) {
       menuContainer.style.top = 940 - height + 'px';
     }
   }, 100)
+
+  return result;
 }
 
-export const getNodes = (mainTopo, item) => {
-  const model = item.getModel();
+const getNodes = (mainTopo, event) => {
+
+  const model = event.item.getModel();
 
   let { config } = model;
-  let result = [{ label: "" }];
+
+  let result = [];
 
   const mode = mainTopo.graph.getCurrentMode();
-  const nodes = mainTopo.graph.findAllByState("node", "selected").filter(item => {
+  const allSelectedNodes = mainTopo.graph.findAllByState("node", "selected");
+  const allSelectedEdges = mainTopo.graph.findAllByState("edge", "selected");
+
+  const physicsNodes = allSelectedNodes.filter(item => {
     const model = item.getModel();
-    return !model?.config.isVirtualNode && model.resourceClass !== 'Subnet' && !model?.config?.hasDeleted
+    return !model?.config.isVirtualNode && model.resourceClass !== 'Subnet' && !model?.config?.hasDeleted && model.type !== 'topo-node-terminal'
   });
 
-  if (nodes.length === 2) {
-    const resourceIds = nodes.map(item => {
+  if (physicsNodes.length === 2) {
+    const resourceIds = physicsNodes.map(item => {
       return item.getModel().resourceId;
     })
     if (mainTopo.$store.getters.resourceMeta.PhysicalLink) {
@@ -245,25 +328,29 @@ export const getNodes = (mainTopo, item) => {
       })
     }
 
-    showContextMenu();
-    return result;
+    // showContextMenu();
+    // return result;
   }
+
 
   // 运行态
   if (mode === 'default') {
-    //创建网络风暴规则
-    if (nodes.length >= 2 && mode === 'default' && mainTopo.$$hiteConfig.topo.config.node.createStorm) {
-      result.push({
-        label: "创建网络风暴规则",
-        onClick: () => {
-          mainTopo.$toPage({
-            name: "stormSettingAdd",
-            params: {
-              resourceId: nodes.map(item => item.getModel().resourceId),
-            }
-          });
-        },
-      })
+    // 运行态选中多个物理图元
+    if (physicsNodes.length >= 2 && mode === 'default') {
+      //创建网络风暴规则
+      if (mainTopo.$$hiteConfig.topo.config.node.createStorm) {
+        result.push({
+          label: "创建网络风暴规则",
+          onClick: () => {
+            mainTopo.$toPage({
+              name: "stormSettingAdd",
+              params: {
+                resourceId: physicsNodes.map(item => item.getModel().resourceId),
+              }
+            });
+          },
+        })
+      }
       result.push({
         label: "链路识别",
         onClick: () => {
@@ -279,93 +366,103 @@ export const getNodes = (mainTopo, item) => {
 
 
       let originData = [];
-      // 需要去查询预置数据
-      if (!config.contextMenuInfo || (config.contextMenuInfo?.length === 0 && !config?.hasDeleted)) {
-        toolService.getContextMenu(model.resourceClass).then((res) => {
-          // <div  class="contextmenu_menu_item contextmenu_menu_item_clickable menu_item menu_item__available">
-          //   <span  class="menu_item_label"></span>
-          //  <div  class="menu_item_expand_icon"></div>
-          // </div>
-          originData = res.data.reduce((list, item) => {
-            // 数据库、中间件先去掉“性能详情”按钮，外加未知设备
-            const ifTargetMeta = ["database", "middleware", "device"].some(
-              (resourceClass) =>
-                mainTopo.__isMeta(model.resourceClass, resourceClass)
-            );
-            // 是否是性能详情
-            const ifIndicatorDetail = item.columnValue === "indicator_detail";
+      // if (config.isVirtualNode || (event.item.hasState('selected') && allSelectedNodes.length > 1)) {
+      //   // 事件在虚拟图元，或者选中多个图元时，在物理节点上右键，不做右键菜单展示
+      //   return false;
+      // }
+      if (allSelectedNodes.length < 2) {
+        // 需要去查询预置数据
+        if (!config.contextMenuInfo
+          || (config.contextMenuInfo?.length === 0 && !config?.hasDeleted && model.resourceId)) {
+            // 一定要判断 model.resourceId 因为topology.default 是不合适的类型
+          toolService.getContextMenu(model.resourceClass).then((res) => {
+            // <div  class="contextmenu_menu_item contextmenu_menu_item_clickable menu_item menu_item__available">
+            //   <span  class="menu_item_label"></span>
+            //  <div  class="menu_item_expand_icon"></div>
+            // </div>
+            originData = res.data.reduce((list, item) => {
+              // 数据库、中间件先去掉“性能详情”按钮，外加未知设备
+              const ifTargetMeta = ["database", "middleware", "device"].some(
+                (resourceClass) =>
+                  mainTopo.__isMeta(model.resourceClass, resourceClass)
+              );
+              // 是否是性能详情
+              const ifIndicatorDetail = item.columnValue === "indicator_detail";
 
-            if (!ifTargetMeta || !ifIndicatorDetail) {
-              list.push({
-                id: item.columnValue,
-                label: item.columnLabel,
-                name: item.columnValue,
-                checked: item.selected,
-              });
+              if (!ifTargetMeta || !ifIndicatorDetail) {
+                list.push({
+                  id: item.columnValue,
+                  label: item.columnLabel,
+                  name: item.columnValue,
+                  checked: item.selected,
+                  type: item.type,
+                  onClick: () => {
+                    if (config.hasDeleted) {
+                      mainTopo.$message.error("资源已删除");
+                      return;
+                    }
+                    contextEvent(mainTopo, item.columnValue, model);
+                  },
+                });
+              }
+
+              return list;
+            }, []);
+
+            const overContextMenu = mainTopo.$$hiteConfig.topo.config.node.overContextMenu;
+            if (overContextMenu) {
+              originData = originData.filter(item => {
+                return overContextMenu.includes(item.name);
+              })
             }
 
-            return list;
-          }, []);
+            originData = showContextMenu(originData, model, mainTopo, event);
 
-          const overContextMenu = mainTopo.$$hiteConfig.topo.config.node.overContextMenu;
-          if (overContextMenu) {
-            originData = originData.filter(item => {
-              return overContextMenu.includes(item.name);
-            })
-          }
+            // !到这里右键菜单已经渲染完毕了
+            mainTopo.$contextmenu({
+              items: originData,
+              event,
+              customClass: "custom-topo-context hide",
+              zIndex: 9999,
+              minWidth: 150,
+            });
 
-          setTimeout(() => {
-            const menuContainer = document.getElementsByClassName("custom-topo-context")[0];
-            if (menuContainer) {
-              showContextMenu(originData, model, mainTopo);
-              const menuBody = menuContainer.firstElementChild;
-              let key = Object.keys(menuBody.dataset)[0];
-              key = `data-v-${key.substring(1)}`;
-              let html = '';
-              originData.forEach(item => {
-                if (item.checked) {
-                  html += `
-            <div ${key} data-event-type="${item.name}"
-              class="contextmenu_menu_item contextmenu_menu_item_clickable menu_item menu_item__available"
-            >
-              <span ${key} data-event-type="${item.name}" class="menu_item_label">${item.label}</span>
-            <div ${key} class="menu_item_expand_icon"></div>
-            </div>
-          `;
-                }
-              })
-              menuBody.innerHTML = html;
-              menuBody.addEventListener('click', (evt) => {
-                const type = evt.target.getAttribute('data-event-type');
-                contextEvent(mainTopo, type, model);
-              })
+          })
+        }
 
-            }
-          }, 100)
-        })
-      }
-
-      // 配置了右键菜单
-      if (config.contextMenuInfo?.length > 0 && !config?.hasDeleted) {
-        showContextMenu(config.contextMenuInfo, model, mainTopo);
-        config.contextMenuInfo.forEach(item => {
-          if (item.checked) {
-            result.push({
-              label: item.label,
-              onClick: () => {
-                if (config.hasDeleted) {
-                  mainTopo.$message.error("资源已删除");
-                  return;
-                }
-                contextEvent(mainTopo, item.name, model);
-              },
-            })
-          }
-        })
+        // 配置了右键菜单
+        if (config.contextMenuInfo?.length > 0 && !config?.hasDeleted) {
+          result = showContextMenu(config.contextMenuInfo, model, mainTopo);
+        }
       }
     }
   }
 
+  if (allSelectedNodes.length > 1) {
+    const layoutBtns = [{
+      label: "对齐方式",
+      children: alignOptions.map(item => ({
+        label: item.label,
+        onClick: () => {
+          mainTopo.$refs.topoTool.changeAlignType(item);
+        },
+      }))
+    }, {
+      label: "布局方式",
+      children: layoutOptions.map(item => ({
+        label: item.label,
+        onClick: () => {
+          mainTopo.$refs.topoTool.changeLayoutType(item);
+        },
+      }))
+    }]
+
+    result.push(...layoutBtns);
+  }
+
+  if (allSelectedNodes.length > 1) {
+    result.push(deleteEventHandle(allSelectedNodes, allSelectedEdges, mainTopo))
+  }
 
   return result;
 

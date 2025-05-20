@@ -51,6 +51,9 @@ const groupViews = [
   'configChange/detail',
   'assetView/view',
   'timeTask/timeTaskView',
+  'faultAnalyzer/faultAnalyzerDetail',
+  'analysisItem/analysisItemDetail',
+  'analysisResult/analysisResultDetail'
 ]
 
 export {

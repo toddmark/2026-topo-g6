@@ -43,11 +43,19 @@
     methods: {
       init() {
         const dictionaryCache = this.$store.getters.dictionaryInfo
-        this.checkOptions = dictionaryCache[this.enum].options
+        const temp = dictionaryCache[this.enum].options
+        this.checkOptions = []
         this.selValue = []
         for(let i = 0; i < this.value.length; i++){
           let enumValue = this.changeType(dictionaryCache[this.enum], this.value[i])
           this.selValue.push(enumValue)
+        }
+        for (let val of temp) {
+          let enumValue = this.changeType(dictionaryCache[this.enum], val.value)
+          this.checkOptions.push({
+            label: val.label,
+            value: enumValue,
+          });
         }
       },
       change(model) {

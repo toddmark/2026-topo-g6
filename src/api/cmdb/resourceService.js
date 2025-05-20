@@ -3,7 +3,7 @@ import filterUtils from "@/utils/filterUtils";
 import server from '@/api/server.js'
 import { getToken } from '@/utils/auth'
 
-const tree = (root, ignore) => {
+const tree = (root, ignore, query) => {
   let params = {
     roots: root,
     count: true
@@ -12,7 +12,7 @@ const tree = (root, ignore) => {
     params.ignore = ignore;
   }
   return cmdbRequest({
-    url: '/api/v1/resource/object/tree',
+    url: `/api/v1/resource/object/tree${query ? `?${query}` : ''}`,
     method: 'get',
     params: params
   })
@@ -161,7 +161,8 @@ const topoPeek = (elements) => {
   return cmdbRequest({
     url: '/api/v1/resource/object/peekByIds',
     method: 'post',
-    data: ids
+    data: ids,
+    timeout: 600000
   })
 }
 

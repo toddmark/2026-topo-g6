@@ -98,7 +98,20 @@
                 </hite-row>
                 <hite-row v-if="form.indicator !=null && form.indicator != ''">
                   <hite-form-item label="参数设置" prop="expressions">
-                    <hite-filter-panel v-model="form.expressions" :columns="columns" :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']" readonly></hite-filter-panel>
+                    <hite-filter-panel
+                      v-model="form.expressions"
+                      :columns="columns"
+                      :headerTitles="[
+                        '参数',
+                        '指标项名称',
+                        '比较符',
+                        '阈值',
+                        '关联条件',
+                      ]"
+                      :resourceClass="form.resourceClass"
+                      readonly
+                      use-params-select
+                    ></hite-filter-panel>
                   </hite-form-item>
                 </hite-row>
                 <hite-row v-if="form.indicator !=null && form.indicator != '' && form.resourceClass != 'Link' && form.resourceClass != 'PhysicalLink'">
@@ -123,7 +136,18 @@
                 </hite-form-item>
               </main>
             </hite-collapse-item>
-            <hite-collapse-item title="通知方式" name="4">
+            <hite-collapse-item title="故障分析" name="4">
+              <main class="content">
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="故障分析器" prop="faPkg">
+                      <hite-input :value="form.faPkg?form.faPkg.label: ''" readonly="readonly"></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+              </main>
+            </hite-collapse-item>
+            <hite-collapse-item title="通知方式" name="5">
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
@@ -136,6 +160,16 @@
                         clearable
                         filterable
                         default-first-option
+                      ></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col v-if="isVideoInspect" :span="12">
+                    <hite-form-item label="告警驱动">
+                      <hite-select
+                        v-model="form.alarmEvent"
+                        enum="perf_video_alarm_event"
+                        placeholder="请选择"
+                        disabled
                       ></hite-select>
                     </hite-form-item>
                   </hite-col>

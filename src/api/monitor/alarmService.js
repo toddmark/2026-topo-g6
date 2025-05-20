@@ -225,6 +225,13 @@ const getTopologyData = (id) => {
   })
 }
 
+const getAlarmByResourceId = (resourceId) => {
+  return monitorRequest({
+    url: `/api/v1/alarm/current/statistic/resource/${resourceId}`,
+    method: 'get',
+  })
+}
+
 
 export default {
   queryAlarmList,
@@ -248,4 +255,5 @@ export default {
   recoverAllAlarm,
   getAlarmLevelRingConifg,
   setAlarmLevelRingConifg,
+  getAlarmByResourceId,
 }

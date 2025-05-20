@@ -3,6 +3,8 @@
  */
 import router from "@/router/index";
 import store from "@/store/index";
+import utils from "@/utils/utils";
+const { uuid } = utils;
 export const supportSpeechSynthesis = "speechSynthesis" in window;
 
 /**
@@ -183,16 +185,81 @@ export function getNumber(data, defaultValue = 0) {
   return typeof data === "number" && !isNaN(data) ? data : defaultValue;
 }
 
-export function splitString({ data, symbol = ",", defaultValue = [] } = {}) {
+export function splitString({
+  data,
+  symbol = ",",
+  isTrim = true,
+  defaultValue = [],
+} = {}) {
   data = getString(data);
-  data = data.length ? data.split(symbol) : defaultValue;
+  if (data.length > 0) {
+    data = data.split(symbol);
+    if (isTrim) {
+      data = data.map((item) => item.trim());
+    }
+  } else {
+    data = defaultValue;
+  }
 
   return data;
+}
+
+export function filterBetweenArrays(params = {}) {
+  const { array, excludeArrays, key = "id" } = params;
+  const excludeMap = list2Map({ list: excludeArrays, key });
+  const filteredArray = array.filter((item) => !excludeMap.has(item[key]));
+
+  return filteredArray;
+}
+
+export function deduplicate ({ list, key = "value" }) {
+  const map = new Map();
+
+  return list.filter((item) => {
+    const isExist = map.get(item[key]);
+
+    if (!isExist) {
+      map.set(item[key], true);
+    }
+
+    return !isExist;
+  });
+}
+
+export const addIdToArrayItem = (arr, key = "_id") => {
+  return arr.map((item) => {
+    return {
+      ...item,
+      ...{
+        [key]: uuid(),
+      },
+    };
+  });
+};
+
+export const deleteIdToArrayItem = (arr, key = "_id") => {
+  return arr.map((item) => {
+    const { ...newItem } = item;
+    delete newItem[key];
+    return newItem;
+  });
+};
+
+export const getEnum = (name) => {
+  const dictionaryCache = store.getters.dictionaryInfo;
+  return dictionaryCache[name];
 }
 
 export function trimString(data) {
   data = getString(data);
   return data.trim();
+}
+
+export function insertString({ index, originalStr, insertStr }) {
+  // 将字符串转换为数组，然后在指定位置插入新字符串
+  const arr = [...originalStr];
+  arr.splice(index, 0, insertStr);
+  return arr.join("");
 }
 
 export function callFunction(func, defaultValue) {
@@ -310,10 +377,25 @@ export function objectMerge(target, source) {
   return target
 }
 
+export function path2Value({ obj, path }) {
+  return path.split(".").reduce((acc, key) => {
+    return acc && acc[key] != null ? acc[key] : null;
+  }, obj);
+}
+
+function preprocessTextForSpeech({ text }) {
+  // 针对大写字母串进行处理，防止它们被当作一个单词
+  return text.replace(/[A-Z]+/g, (match) => {
+    return match.split("").join(" "); // 将大写字母分开处理
+  });
+}
+
 export function getUtterance(args = {}) {
   const { text, lang = "zh-CN", volume = 5, rate = 1, pitch = 1 } = args;
 
-  const utterance = new SpeechSynthesisUtterance(text);
+  const utterance = new SpeechSynthesisUtterance(
+    preprocessTextForSpeech({ text })
+  );
   utterance.lang = lang; // 设置语言
   utterance.volume = volume; // 设置音量
   utterance.rate = rate; // 设置速率

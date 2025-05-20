@@ -107,5 +107,10 @@
 
       }
     }
+    ::v-deep {
+      .el-input__inner {
+        padding: 0px 23px 0 12px;
+      }
+    }
   }
 </style>

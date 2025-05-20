@@ -1,10 +1,10 @@
 <template>
-  <fragment>
+  <div>
     <hite-dialog
       class="common-dialog downLink-dialog"
       key="downLinkDialog"
       :visible.sync="config.visible"
-      title="下挂设备"
+      title="连接设备"
       width="80%"
       top="7vh"
       :show-close="true"
@@ -52,7 +52,7 @@
         <hite-button @click="closeLinkDialog">关闭</hite-button>
       </span>
     </hite-dialog>
-  </fragment>
+  </div>
 </template>
 <script>
 import TopoBox from "@/app/components/topoBox/index.vue";

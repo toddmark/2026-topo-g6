@@ -74,6 +74,7 @@ export default {
     },
   },
   mounted() {
+    this.hideMinimap();
     this.initG6();
     this.topoResizeObserverUtil.addResizeListener({
       dom: this.$refs.rootDom,

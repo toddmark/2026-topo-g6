@@ -95,6 +95,10 @@ body.dark {
   --hite-main-table-button-color: #ffffff;
   --hite-main-table-button-selected-bg-color: #147BF4;
 
+  //* hite-static-table
+  --hite-static-table-list-cell-hl-bg-color: rgba(20, 123, 244, 0.3);
+  --hite-static-table-list-cell-hl-border-color: rgba(20, 123, 244, 1);
+
   //* date
   --date-editor-bg: #21242C;
   --date-editor-border-color: #8B9CC2;
@@ -246,6 +250,9 @@ body.dark {
   --discoveryRecord-detail-progress-outer-bg: #4D5260;
   --discoveryRecord-detail-progress-import-tip-bg: rgba(20,137,244,0.1);
 
+  //* tabs
+  --el-tabs-nav-underline: #495778;
+
   //* 角色详情页
   --roleinfo-left-tab-bg-color: #414654;
   --roleinfo-left-tab-active-bg-color: #2C303B;
@@ -264,6 +271,9 @@ body.dark {
   --ip-online-whitelisted: url(/static/images/ip/ip-online-whitelisted.svg);
   --ip-offline-whitelisted: url(/static/images/ip/ip-offline-whitelisted.svg);
   --ip-unknown-whitelisted: url(/static/images/ip/ip-unknown-whitelisted.svg);
+
+  // ip离线字体颜色
+  --ip-offline-font-color: #3981E7;
 
   /*
     页面变量名

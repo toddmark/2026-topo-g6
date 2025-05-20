@@ -4,7 +4,7 @@
       <el-input v-model="element.name"></el-input>
     </el-form-item>
     <el-form-item label="名称">
-      <label-setting v-model="element"></label-setting>
+      <label-setting v-model="element" :form="form"></label-setting>
     </el-form-item>
     <el-form-item label="权限">
       <el-checkbox v-model="element.readonly">只读</el-checkbox>
@@ -51,6 +51,7 @@ export default {
     element: {
       type: Object,
     },
+    form: {},
   },
   data() {
     return {

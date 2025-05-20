@@ -26,6 +26,10 @@ export default {
       type: Boolean,
       default: false,
     },
+    closeOnConfirm: {
+      type: Boolean,
+      default: true,
+    },
   },
   data() {
     return {
@@ -156,8 +160,14 @@ export default {
       });
 
       if (success) {
+        const { checkedProtocol } = this;
+
         this.$message.success("设置凭据成功");
-        this.close();
+        this.$emit("confirm", { selectedProtocol: credentials[checkedProtocol] });
+
+        if (this.closeOnConfirm) {
+          this.close();
+        }
       } else {
         const errorMessages = results.reduce((errorMessages, result) => {
           const { success, protocol, message } = result;

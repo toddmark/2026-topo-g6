@@ -36,7 +36,7 @@
     </div>
     <el-tree
       class="menu-tree"
-      :default-expanded-keys="expandedTree"
+      :default-expanded-keys="currentNode? [`${currentNode.id}-${currentNode.isLeaf}`]: []"
       :data="treeData"
       :filter-node-method="
         (value, data, node) => this.$filterNode(value, data, node)
@@ -89,7 +89,7 @@
           </span>
         </div>
         <div class="node-operate">
-          <fragment v-if="data.name !== 'subnet'">
+          <template v-if="data.name !== 'subnet'">
             <!-- 文件夹操作  -->
             <el-tooltip
               content="新建拓扑图"
@@ -199,8 +199,8 @@
                 </svg>
               </span>
             </el-tooltip>
-          </fragment>
-          <fragment v-else>
+          </template>
+          <template v-else>
             <el-tooltip content="删除" placement="bottom" :enterable="false">
               <span
                 @click.stop="operateClick('delete', data)"
@@ -212,7 +212,7 @@
                 </svg>
               </span>
             </el-tooltip>
-          </fragment>
+          </template>
           <div
             class="level-dot-panel"
             v-if="
@@ -242,7 +242,11 @@
       </div>
     </el-tree>
 
-    <AddTreeNodeVue ref="AddTreeNode" @createTreeNode="createTreeNode" />
+    <AddTreeNodeVue
+      ref="AddTreeNode"
+      @createTreeNode="createTreeNode"
+      :treeData="treeData"
+    />
     <!-- <button @click="addNode">Add Node</button> -->
   </div>
 </template>
@@ -351,7 +355,7 @@ export default {
     //   this.treeData.addChildren(node);
     // },
 
-    getCategoryTree() {
+    getCategoryTree(fn) {
       getCategoryTree().then((res) => {
         if (res.data.length > 0) {
           const resortTree = (branch, parentId, level) => {
@@ -389,13 +393,14 @@ export default {
                     parentId: item.parentId,
                     sort: item.sort,
                     label: item.label,
+                    name: item.name,
                   })
                 );
 
                 this.currentNode = {
                   ...item,
                 };
-                this.$emit("changeCurrentTopo", item.id);
+                this.$emit("changeCurrentTopo", { id: item.id });
               }
             });
           };
@@ -429,6 +434,9 @@ export default {
                 `${this.currentNode.id}-${this.currentNode.isLeaf}`
               );
             });
+          }
+          if (fn) {
+            fn();
           }
         } else {
           window.localStorage.removeItem("currentTopoNode");
@@ -524,7 +532,11 @@ export default {
           }).then((res) => {
             if (res.data === null) {
               // this.$message.error(res.message);
-              this.$errorTip(res.message);
+              this.$errorTip(res.message, {
+                confirmFn: () => {
+                  this.openNameDialog("拓扑图", paramsTreeNode, false);
+                },
+              });
               return;
             }
 
@@ -597,7 +609,7 @@ export default {
     },
 
     clickDelete(data) {
-      if (data.children.length > 0) {
+      if (data.children?.length > 0) {
         this.$message.error("当前文件夹下存在子级无法删除！");
         return;
       }
@@ -606,14 +618,12 @@ export default {
         cancelButtonText: "取消",
         type: "warning",
       }).then(async () => {
-        console.log("data", data);
         // 删除拓扑图的成功回调
         const successCall = () => {
           this.$message({
             type: "success",
-            message: "删除成功!",
+            message: "删除成功",
           });
-          // this.$emit("changeCurrentTopo", null);
           if (data.id === this.currentNode.id) {
             const result = this.searchTree(this.treeData);
             this.nodeClick(result);
@@ -642,10 +652,9 @@ export default {
               subnetId = subnetData.data.rows[0].id;
               deleteBySubnetId(subnetId).then((res) => {
                 if (res.status === 200) {
-                  this.$success("删除成功");
-                  successCall();
+                  // successCall();
                   setTimeout(() => {
-                    this.getCategoryTree();
+                    this.getCategoryTree(successCall);
                   }, 500);
                 }
               });
@@ -703,6 +712,7 @@ export default {
             parentId: data.parentId,
             sort: data.sort,
             label: data.label,
+            name: data.name,
           })
         );
 
@@ -713,7 +723,12 @@ export default {
           isSubnet = true;
         }
         // 更新拓扑图的逻辑
-        this.$emit("changeCurrentTopo", data.id, isSubnet);
+        this.$emit("changeCurrentTopo", {
+          id: data.id,
+          isSubnet: isSubnet,
+          searchLabel: data.searchLabel,
+          locationData: data.locationData,
+        });
       } else {
         this.$refs.tree.setCurrentKey(
           `${this.currentNode.id}-${this.currentNode.isLeaf}`
@@ -944,7 +959,7 @@ export default {
         white-space: nowrap;
         text-overflow: ellipsis;
         &.is-thales {
-          width: calc(100% - 190px);
+          width: calc(100% - 226px);
         }
       }
     }

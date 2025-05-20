@@ -258,6 +258,7 @@
             <div class="tabs-container">
               <el-tabs class="tabs" type="card" v-model="controlTab">
                 <el-tab-pane
+                  v-if="isShowOpenPort(this)"
                   :label="isCurrent('openPort', '开启端口')"
                   class="control-tab"
                   name="openPort"
@@ -288,6 +289,7 @@
                 </el-tab-pane>
 
                 <el-tab-pane
+                  v-if="isShowClosePort(this)"
                   :label="isCurrent('closePort', '关闭端口')"
                   class="control-tab"
                   name="closePort"
@@ -317,12 +319,17 @@
                 </el-tab-pane>
 
                 <el-tab-pane
+                  v-if="isShowOpenSTP(this)"
                   :label="isCurrent('openSTP', '开启STP')"
                   class="control-tab"
                   name="openSTP"
                 >
                   <hite-tip class="control-tip">
-                    <span>
+                    <span v-if="isCisco">
+                      打开交换机指定端口的STP(生成树协议),
+                      请输入需要开启的交换机Vlan。
+                    </span>
+                    <span v-else>
                       打开交换机指定端口的STP(生成树协议),
                       请选择需要开启的交换机端口。
                     </span>
@@ -335,7 +342,16 @@
                   >
                     <hite-row>
                       <hite-col :span="12">
-                        <hite-form-item label="端口号" key="status">
+                        <hite-form-item v-if="isCisco" label="Vlan" key="openSTP-cisco">
+                          <hite-input-number
+                            v-model="form.openSTP"
+                            :controls="false"
+                            :min="1"
+                            placeholder="请输入"
+                            style="width: 100%"
+                          />
+                        </hite-form-item>
+                        <hite-form-item v-else label="端口号" key="openSTP">
                           <hite-select
                             v-model="form.openSTP"
                             :options="ports"
@@ -347,12 +363,17 @@
                 </el-tab-pane>
 
                 <el-tab-pane
+                  v-if="isShowCloseSTP(this)"
                   :label="isCurrent('closeSTP', '关闭STP')"
                   name="closeSTP"
                   class="control-tab"
                 >
                   <hite-tip class="control-tip">
-                    <span>
+                    <span v-if="isCisco">
+                      关闭交换机指定端口的STP(生成树协议),
+                      请输入需要开启的交换机Vlan。
+                    </span>
+                    <span v-else>
                       关闭交换机指定端口的STP(生成树协议),
                       请选择需要关闭的交换机端口。
                     </span>
@@ -365,7 +386,16 @@
                   >
                     <hite-row>
                       <hite-col :span="12">
-                        <hite-form-item label="端口号" key="status">
+                        <hite-form-item v-if="isCisco" label="Vlan" key="closeSTP-cisco">
+                          <hite-input-number
+                            v-model="form.closeSTP"
+                            :controls="false"
+                            :min="1"
+                            placeholder="请输入"
+                            style="width: 100%"
+                          />
+                        </hite-form-item>
+                        <hite-form-item v-else label="端口号" key="closeSTP">
                           <hite-select
                             v-model="form.closeSTP"
                             :options="ports"
@@ -377,6 +407,7 @@
                 </el-tab-pane>
 
                 <el-tab-pane
+                  v-if="isShowPortBindMac(this)"
                   :label="isCurrent('portBindMac', 'MAC绑定')"
                   name="portBindMac"
                   class="control-tab"
@@ -407,6 +438,7 @@
                 </el-tab-pane>
 
                 <el-tab-pane
+                  v-if="isShowConfigStaticRoute(this)"
                   :label="isCurrent('configStaticRoute', '路由配置')"
                   name="configStaticRoute"
                   class="control-tab"
@@ -420,25 +452,26 @@
                     :value="form.configStaticRoute"
                   >
                     <template v-slot:row="scope">
-                      <hite-ip
+                      <hite-ip-address
                         v-if="scope.column.name == 'targetIp'"
                         v-model="scope.row.targetIp"
-                      ></hite-ip>
+                      ></hite-ip-address>
 
-                      <hite-ip
+                      <hite-ip-address
                         v-if="scope.column.name == 'mask'"
                         v-model="scope.row.mask"
-                      ></hite-ip>
+                      ></hite-ip-address>
 
-                      <hite-ip
+                      <hite-ip-address
                         v-if="scope.column.name == 'gateway'"
                         v-model="scope.row.gateway"
-                      ></hite-ip>
+                      ></hite-ip-address>
                     </template>
                   </hite-static-table>
                 </el-tab-pane>
 
                 <el-tab-pane
+                  v-if="isShowSyncNTP(this)"
                   :label="isCurrent('syncNTP', '时钟同步')"
                   name="syncNTP"
                   class="control-tab"
@@ -455,10 +488,10 @@
                     <hite-row>
                       <hite-col :span="12">
                         <hite-form-item label="IP" key="IP">
-                          <hite-ip
+                          <hite-ip-address
                             style="width: 300px"
                             v-model="form.syncNTP[0].ntpServerIp"
-                          ></hite-ip>
+                          ></hite-ip-address>
                         </hite-form-item>
                       </hite-col>
                     </hite-row>
@@ -466,6 +499,7 @@
                 </el-tab-pane>
 
                 <el-tab-pane
+                  v-if="isShowConfigTrap(this)"
                   :label="isCurrent('configTrap', 'Trap发送')"
                   name="configTrap"
                   class="control-tab"
@@ -481,7 +515,7 @@
                     :value="form.configTrap"
                   >
                     <template v-slot:row="scope">
-                      <hite-ip
+                      <hite-ip-address
                         style="width: 300px"
                         v-if="scope.column.name === 'trapIp'"
                         v-model="scope.row.trapIp"
@@ -496,6 +530,7 @@
                 </el-tab-pane>
 
                 <el-tab-pane
+                  v-if="isShowCreateUser(this)"
                   :label="isCurrent('createUser', '添加管理账号')"
                   name="createUser"
                   class="control-tab"
@@ -524,6 +559,7 @@
                 </el-tab-pane>
 
                 <el-tab-pane
+                  v-if="isShowConfigSNMP(this)"
                   :label="isCurrent('configSNMP', '添加共同体名')"
                   name="configSNMP"
                   class="control-tab"
@@ -549,7 +585,7 @@
                   :label="isCurrent('qosControl', 'QOS转发')"
                   name="qosControl"
                   class="control-tab"
-                  v-if="this.model && this.model.resourceClass !== 'hiscom'"
+                  v-if="isShowQos(this)"
                 >
                   <hite-tip class="control-tip">
                     <span>高级QOS,通过标记流量，进行优先级转发</span>
@@ -580,7 +616,7 @@
                   :label="isCurrent('aclControl', 'ACL控制')"
                   name="aclControl"
                   class="control-tab"
-                  v-if="this.model && this.model.resourceClass !== 'hiscom'"
+                  v-if="isShowAcl(this)"
                 >
                   <hite-tip class="control-tip">
                     <span>定义基于源目IP，源目端口号的ACL控制策略。</span>
@@ -599,7 +635,7 @@
                         v-if="scope.column.name == 'aclNum'"
                         v-model="scope.row.aclNum"
                       ></hite-input>
-                      <hite-ip
+                      <hite-ip-address
                         v-if="scope.column.name == 'startIp'"
                         v-model="scope.row.startIp"
                       />
@@ -607,7 +643,7 @@
                         v-if="scope.column.name == 'startPort'"
                         v-model="scope.row.startPort"
                       ></hite-input>
-                      <hite-ip
+                      <hite-ip-address
                         v-if="scope.column.name == 'targetIp'"
                         v-model="scope.row.targetIp"
                       />

@@ -94,6 +94,11 @@ export const getIndexTableConfig = (params = {}) => {
           label: "对比",
           icon: "&#xe6cc",
           permission: "config:distribute:view",
+          validate: (row) => {
+            return ["beforeStartup", "beforeRunning", "afterRunning"].some(
+              (name) => Boolean(row[name])
+            );
+          },
           act: vm.toComparePage,
         },
       ],

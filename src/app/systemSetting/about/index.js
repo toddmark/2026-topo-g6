@@ -34,6 +34,7 @@ export default {
   computed: {
     ...mapState({
       systemAuthorization: state => state.app.systemAuthorization,
+      aboutConfig: state => state.app.config.about.config,
     }),
     licensedContent() {
       const { total, used, remain } = this.authorizedData;
@@ -50,11 +51,11 @@ export default {
         if (typeof used === "number") {
           usedAndRemain.push(`已用${used}个`);
         }
-  
+
         if (typeof remain === "number") {
           usedAndRemain.push(`剩余${remain}个`);
         }
-  
+
         if (usedAndRemain.length) {
           nodeDesc += `(${usedAndRemain.join("，")})`
         }
@@ -102,7 +103,7 @@ export default {
       aboutService.queryLicense().then(res => {
         if(res.status == 200){
           this.form = res.data
-          
+
           this.usedTable = []
           const tableRowSpan = []
           let currIndex = 0

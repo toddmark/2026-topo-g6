@@ -13,6 +13,9 @@
 <script>
 import { mapGetters } from "vuex";
 import LeftItem from "./LeftItem";
+import { ignoreMenu } from "../../constant";
+
+
 
 export default {
   components: { LeftItem },
@@ -25,7 +28,7 @@ export default {
   data() {
     return {
       isShow: false,
-      hideList: ['wideScreen']
+      hideList: ignoreMenu
     };
   },
   created() {

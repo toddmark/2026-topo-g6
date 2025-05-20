@@ -1,8 +1,8 @@
 <template>
   <div class="ip-picker-wrapper">
     <div class="ip-picker">
-      <hite-ip :class="hiteIpClass" v-model="currentValue" :readonlys="readonlys" style="flex: 1; overflow: hidden;"></hite-ip>
-      <div v-if="showOperation" class="append">
+      <hite-ip-address v-model="currentValue" :readonlys="readonlys" style="flex: 1; overflow: hidden;"></hite-ip-address>
+      <div v-if="showOperation" class="append" title="选择资源">
         <div class="append-icon">
           <i class="iconfont" @click="openResourceDialog">&#xe693;</i>
         </div>
@@ -82,11 +82,6 @@ export default {
     ifAllReadOnly() {
       return this.readonlys.every(readonly => readonly);
     },
-    hiteIpClass() {
-      return {
-        "ips-picker-readonly": this.ifAllReadOnly,
-      };
-    },
   },
   watch: {
     value: {
@@ -151,7 +146,7 @@ export default {
         if (res.status == 200) {
           this.resource.config = this.__parseTableConfig(res.data.tableConfig, {});
           this.resource.config.selectMode = 'single';
-          
+
           this.$nextTick(() => {
             this.$refs.resourceTable.reloadData();
           })
@@ -236,17 +231,8 @@ export default {
 }
 
 ::v-deep {
-  div.ips-wrapper {
+  div.hite-ip-address__input {
     border-radius: 4px 0 0 4px;
-
-    .native-input,
-    .dot {
-      height: 30px;
-    }
   }
-}
-
-.ips-picker-readonly {
-  flex: 1;
 }
 </style>

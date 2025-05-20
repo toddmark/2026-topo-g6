@@ -150,6 +150,7 @@ export default {
           this.graph.zoom(0.9, { x: inX, y: inY });
           break;
         case "restore":
+          // 自适应
           this.graph.zoomTo(1);
           this.graph.fitCenter();
           break;
@@ -307,6 +308,8 @@ export default {
           if (renderData.nodes.length > 200) {
             this.changeLoading(true, "拓扑布局中...")
           }
+          this.$refs.topoTool.showSaveTip = true;
+          this.unSaveChange = true;
           // console.log("🚀 ~ emitToolsClick ~ renderData:", renderData)
 
           const selectedNodes = this.graph.findAllByState('node', 'selected');
@@ -347,9 +350,9 @@ export default {
             this.graph.fitView(20);
             setTimeout(() => {
               this.graph.positionsAnimate();
-            }, 0)
-
+            }, 200)
           } else {
+            this.graph.destroyLayout();
             const subgraphLayout = new G6.Layout[layoutConfig[topoToolVue.layoutType].type](layoutConfig[topoToolVue.layoutType]);
             const lockedCombos = renderData.combos.filter(item => item.config.isLock).map(item => item.id);
 
@@ -385,9 +388,15 @@ export default {
             return;
           }
           const updateNodes = getAlignType(topoToolVue.alignType, nodes);
-
+          this.$refs.topoTool.showSaveTip = true;
+          this.unSaveChange = true;
           updateNodes.map(item => {
-            this.graph.updateItem(item.node, item.model);
+            const model = item.node.getModel();
+            const { isLock } = model.config;
+            // 没有锁定才更新
+            if (!isLock) {
+              this.graph.updateItem(item.node, item.model);
+            }
           });
 
           // this.$nextTick(() => {
@@ -518,12 +527,44 @@ export default {
           if (topoToolVue.searchLabel == null || topoToolVue.searchLabel === '') {
             break
           }
-          if (this.lastSearchItem) {
+          if (this.lastSearchItem && !this.lastSearchItem.destroyed) {
             this.lastSearchItem.setState("selected", false);
           }
+          // 先判断是否能完整匹配终端定位节点，如果匹配了，则只选中终端和它的关联设备
+          let terminalLinkNode = this.graph.find('node', node => {
+            const model = node.getModel();
+            if (model.type === 'topo-node-terminal') {
+              if (model.label === topoToolVue.searchLabel) {
+                return true
+              } else {
+                return false
+              }
+            }
+          })
+          if (terminalLinkNode) {
+            const model = terminalLinkNode.getModel()
+            const linkResourceId = model.config.linkResourceId
+            const linkNode = this.graph.find('node', node => {
+              return node.getModel().resourceId === parseInt(linkResourceId);
+            })
+            this.graph.getNodes()?.map(item => {
+              item.setState("selected", false);
+            });
 
+            this.graph.getEdges()?.map(item => {
+              item.setState("selected", false);
+            });
+            terminalLinkNode.setState("selected", true);
+            linkNode && linkNode.setState("selected", true);
+            const node = linkNode || terminalLinkNode
+            executeAnimation(node, this.graph);
+            break
+          }
           let items = this.graph.findAll('node', (node) => {
             const model = node.getModel();
+            if (model.type === 'topo-node-terminal') {
+              return
+            }
             const { config } = model;
             let customLabel = ""
             let resourceLabel = ""
@@ -532,11 +573,11 @@ export default {
 
             if (!config.isVirtualNode) {
               customLabel = config.customLabel || '';
-              resourceLabel = config.resourceInfo.label || model.label;
-              ip = config.resourceInfo.ip || model.ip;
-              mac = config.resourceInfo.mac || model.mac;
+              resourceLabel = config.resourceInfo && config.resourceInfo.label || model.label || "";
+              ip = config.resourceInfo && config.resourceInfo.ip || model.ip || "";
+              mac = config.resourceInfo && config.resourceInfo.mac || model.mac || "";
             } else {
-              customLabel = config.customLabel;
+              customLabel = config.customLabel || "";
               // resourceLabel = model.label;
               // ip = model.ip;
               // mac = model.mac;
@@ -546,27 +587,34 @@ export default {
             let labels = [];
             // NMS2-5101，要求不管是否显示IP，都能搜索IP
             labels.push(ip);
-            for (let i = 0; i < config.nodeLabelType.length; i++) {
-              const whichLabel = config.nodeLabelType[i];
-              switch (whichLabel) {
-                case nodeLabelOptions[0].value:
-                  labels.push(customLabel);
-                  break;
-                case nodeLabelOptions[1].value:
-                  // resourceName
-                  labels.push(resourceLabel);
-                  break;
-                // case nodeLabelOptions[2].value:
-                //   // ip
-                //   labels.push(ip || "");
-                //   break;
-                case nodeLabelOptions[3].value:
-                  // mac
-                  labels.push(mac);
-                  break;
-              }
-            }
+            // 2025.1.23 要求 mac 跟 ip一致，无论是否显示，均支持搜索
+            labels.push(mac);
+            // abc: 2025.2.18 要求 label, resourceLabel 跟 mac, ip 一致，无论是否显示，均支持搜索
+            labels.push(resourceLabel);
+            labels.push(customLabel);
 
+            // 由上 abc 可知，下面的代码就没有用,了暂时注释
+            // for (let i = 0; i < config.nodeLabelType.length; i++) {
+            //   const whichLabel = config.nodeLabelType[i];
+            //   switch (whichLabel) {
+            //     case nodeLabelOptions[0].value:
+            //       labels.push(customLabel);
+            //       break;
+            //     case nodeLabelOptions[1].value:
+            //       // resourceName
+            //       labels.push(resourceLabel);
+            //       break;
+            //     case nodeLabelOptions[2].value:
+            //       // ip
+            //       labels.push(ip || "");
+            //       break;
+            //     case nodeLabelOptions[3].value:
+            //       // mac
+            //       labels.push(mac);
+            //       break;
+            //   }
+            // }
+            console.log('labels',labels);
             if (labels.some(item => item.includes(topoToolVue.searchLabel))) {
               result = true;
             }
@@ -597,7 +645,6 @@ export default {
             this.$message.error("没有找到");
             break;
           };
-
           this.graph.getNodes()?.map(item => {
             item.setState("selected", false);
             item.update({});
@@ -625,6 +672,14 @@ export default {
         case "ip-location":
           this.ipLocation(topoToolVue.searchLabel);
           break;
+        case "statistic":
+          topoToolVue.showStatistic();
+          break;
+        case "gotoLastSaveData":
+          this.updatePosition({ id: this.currentTopoId });
+          this.$refs.topoTool.showSaveTip = false;
+          break;
+
         default:
           break;
       }
@@ -637,6 +692,33 @@ export default {
           item.toFront();
         })
       }, 1000)
+    },
+
+    getSummaries(param) {
+      const { columns, data } = param;
+      const sums = [];
+      columns.forEach((column, index) => {
+        if (index === 0) {
+          sums[index] = '总价';
+          return;
+        }
+        const values = data.map(item => Number(item[column.property]));
+        if (!values.every(value => isNaN(value))) {
+          sums[index] = values.reduce((prev, curr) => {
+            const value = Number(curr);
+            if (!isNaN(value)) {
+              return prev + curr;
+            } else {
+              return prev;
+            }
+          }, 0);
+          sums[index] += ' 元';
+        } else {
+          sums[index] = 'N/A';
+        }
+      });
+
+      return sums;
     }
   },
 };

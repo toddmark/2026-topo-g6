@@ -1,4 +1,4 @@
-import SelectResource from "./components/selectResource/index.vue";
+import SelectResource from "../selectResource/index.vue";
 import UploadFile from "./components/uploadFile/index.vue";
 import ExecRestore from "./components/execRestore/index.vue";
 import RestoreResult from "./components/restoreResult/index.vue";

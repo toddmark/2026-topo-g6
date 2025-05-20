@@ -95,7 +95,20 @@
                 </hite-row>
                 <hite-row v-if="form.indicator !=null && form.indicator != ''">
                   <hite-form-item label="参数设置" prop="expressions">
-                    <hite-filter-panel v-model="form.expressions" :columns="columns" v-if="showfilterPanel" :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']"></hite-filter-panel>
+                    <hite-filter-panel
+                      v-model="form.expressions"
+                      :columns="columns"
+                      v-if="showfilterPanel"
+                      :headerTitles="[
+                        '参数',
+                        '指标项名称',
+                        '比较符',
+                        '阈值',
+                        '关联条件',
+                      ]"
+                      :resourceClass="form.resourceClass"
+                      use-params-select
+                    ></hite-filter-panel>
                   </hite-form-item>
                 </hite-row>
                 <hite-row v-if="form.indicator !=null && form.indicator != '' && form.resourceClass != 'Link' && form.resourceClass != 'PhysicalLink'">
@@ -124,6 +137,21 @@
                 </hite-form-item>
               </main>
             </hite-collapse-item>
+            <hite-collapse-item title="故障分析" name="4">
+              <main class="content">
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="故障分析器" prop="faPkg">
+                      <hite-reference :items="form.faPkg" paramKey="id" paramLabel="label" @closeItem="closeFaPkg" placeholder="请选择">
+                        <div class="append-icon" @click="openFaPkgDialog">
+                          <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
+                        </div>
+                      </hite-reference>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+              </main>
+            </hite-collapse-item>
             <hite-collapse-item title="通知方式" name="4">
               <main class="content">
                 <hite-row>
@@ -136,6 +164,17 @@
                         clearable
                         filterable
                         default-first-option
+                      ></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col v-if="isVideoInspect" :span="12">
+                    <hite-form-item label="告警驱动">
+                      <hite-select
+                        v-model="form.alarmEvent"
+                        enum="perf_video_alarm_event"
+                        placeholder="请选择"
+                        is-null-on-empty
+                        clearable
                       ></hite-select>
                     </hite-form-item>
                   </hite-col>
@@ -159,6 +198,17 @@
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="dialogIndicatorVisible = false">取消</hite-button>
         <hite-button @click="confirmIndicator">确定</hite-button>
+      </div>
+    </hite-dialog>
+    <hite-dialog title="故障分析器" :visible.sync="dialogFaPkgVisible" width="1275px" height="80%" @close="dialogFaPkgVisible = false">
+      <div class="dialog-wrapper">
+        <div class="dialog-table">
+          <hite-main-table ref="faPkgTable" v-model="faPkgTableConfig" :page="faPkgPage" @load="getFaPkgList" />
+        </div>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="default" @click="dialogFaPkgVisible = false">取消</hite-button>
+        <hite-button @click="confirmFaPkg">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="快照指标" :visible.sync="dialogSnapshotIndicatorVisible" width="1275px" height="80%" @close="dialogSnapshotIndicatorVisible = false">

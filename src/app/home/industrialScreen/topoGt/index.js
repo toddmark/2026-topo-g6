@@ -82,7 +82,7 @@ export default {
       return lv;
     },
     loadData() {
-      const linkIds = this.topoData.links.filter(link => link.data && link.data.stpStatus && link.data.stpStatus === "0").map(item => item.id)
+      const linkIds = this.topoData.links.filter(link => link.data && link.data.stpStatus && link.data.stpStatus === "0").map(link => link.data.id)
       const model = { alarmStatus: "ALARM", filters: [], pageNum:1, pageSize: 10000 }
       model.filters.push(this.__newFilter({column: 'resourceId', comparison: 'IN', params: linkIds, condition: 'AND'}))
       return alarmService.queryAlarmList(model).then((res) => {
@@ -94,12 +94,8 @@ export default {
         }
         this.topoData = this.config.topos
         this.topoData.links.forEach((link, index) => {
-          if(link.data && link.data.stpStatus && link.data.stpStatus !== "0") {
-            link.jsonData = jsonData[5][index];
-          } else {
-            const lv = this.linkAlarmLv(link, alarmList)
-            link.jsonData = jsonData[lv-1][index];
-          }
+          const lv = this.linkAlarmLv(link, alarmList)
+          link.jsonData = jsonData[lv-1][index];
         });
         this.topoData.nodes.forEach(node => {
           if(node.type && node.type === 'topo') {

@@ -1,6 +1,10 @@
 <template>
   <transition name="panel-right">
-    <div v-if="drawer" class="right-attr-box" :class="!leftMenuSwitch && 'no-breadcrum'">
+    <div
+      v-if="drawer"
+      class="right-attr-box"
+      :class="!leftMenuSwitch && 'no-breadcrum'"
+    >
       <NodeEditVue
         v-if="editType === 'node'"
         ref="nodeEdit"
@@ -16,7 +20,7 @@
       <FloatImgVue
         v-if="editType === 'floatImg'"
         ref="floatImgNode"
-        @updateNodeInfo="updateNodeInfo"
+        @updateFloatImg="updateFloatImg"
         :scale="scale"
       />
       <ComboEditVue
@@ -60,8 +64,7 @@ export default {
     };
   },
 
-  mounted() {
-  },
+  mounted() {},
 
   methods: {
     toggleVisible(item, topoConfig) {
@@ -103,6 +106,9 @@ export default {
     },
     updateNodeInfo(nodeInfo) {
       this.$emit("updateNodeInfo", nodeInfo);
+    },
+    updateFloatImg(nodeInfo) {
+      this.$emit("updateFloatImg", nodeInfo);
     },
   },
 };
