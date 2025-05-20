@@ -50,6 +50,15 @@ const create = (form, model) => {
     data: model
   })
 }
+
+const createByTopology = (form, model) => {
+  return opsRequest({
+    url: 'api/v1/form_data/topology/' + form,
+    method: 'post',
+    data: model
+  })
+}
+
 //编辑
 const update = (form, id, model) => {
   return opsRequest({
@@ -67,9 +76,18 @@ const save = (form, model) => {
   }
 }
 
+const saveByTopology = (form, model) => {
+  if(model.id == null){
+    return createByTopology(form, model);
+  }else{
+    return update(form, model.id, model);
+  }
+}
+
 export default {
     page,
     get,
     save,
+    saveByTopology,
     deletes
 }

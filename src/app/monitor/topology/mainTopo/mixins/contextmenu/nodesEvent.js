@@ -140,7 +140,7 @@ const deleteEventHandle = (allSelectedNodes, allSelectedEdges, mainTopo, event) 
           cancelButtonText: '取消',
           type: 'warning'
         }).then(() => {
-          resourceService.deletes(deleteGroup.join(',')).then(res => {
+          resourceService.deletesByTopology(deleteGroup.join(',')).then(res => {
             if (res.status == 200) {
               mainTopo.$deleteInfo(res.data);
               deleteItems.forEach(item => {
