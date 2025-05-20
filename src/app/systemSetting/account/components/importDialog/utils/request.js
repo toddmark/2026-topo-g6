@@ -29,7 +29,7 @@ export const importAccounts = async ({ list } = {}) => {
 
     if (res.status === 200) {
       result.success = true;
-      result.successCount = getNumber(res.data);
+      result.successCount = getNumber(res.data.success);
       result.failedCount = result.total - result.successCount;
     }
 
