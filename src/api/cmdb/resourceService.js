@@ -65,6 +65,13 @@ const deletes = (ids) => {
   })
 }
 
+const deletesByTopology = (ids) => {
+  return cmdbRequest({
+    url: '/api/v1/resource/object/topology/' + ids,
+    method: 'delete',
+  })
+}
+
 const updateTemplate = (template, instances) => {
   let data = [];
   if (Array.isArray(instances)) {
@@ -362,6 +369,7 @@ export default {
   create,
   update,
   deletes,
+  deletesByTopology,
   pageResource,
   listResourceLinks,
   updateTemplate,
