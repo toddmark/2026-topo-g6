@@ -59,8 +59,8 @@ export default {
   mounted() {
     industrialScreenService.getSettings().then(res => {
       if (res.status === 200) {
-        // this.config = res.data;
-        this.config = fengJiaTaMock;
+        this.config = res.data;
+        // this.config = fengJiaTaMock;
 
         this.$nextTick(() => {
           this.handleResize();
