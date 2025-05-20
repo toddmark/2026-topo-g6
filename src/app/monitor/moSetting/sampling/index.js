@@ -4,7 +4,13 @@ import { splitString, getArray } from "@/utils/index";
 import conditionTableVue from "@/app/monitor/moSetting/syslogSetting/conditionTable";
 import metaResource from "@/app/components/meta/resource/index.vue";
 import { syslogLevel, syslogType } from "./constant";
-import { getDefaultSamplingForm, getDefaultTrapReceiveForm, getDefaultSyslogReceiveForm } from "./utils";
+import {
+  getDefaultSamplingForm,
+  getDefaultTrapReceiveForm,
+  getDefaultSyslogReceiveForm,
+  isShowStartServiceBtn,
+  isShowStopServiceBtn,
+} from "./utils";
 import { updateSampling, updateMember, restartMember } from "./utils/request";
 
 export default {
@@ -131,7 +137,7 @@ export default {
               act: this.startServiceStatus,
               hide: true,
               validate: (row, index) => {
-                return row.status === "0";
+                return isShowStartServiceBtn({ row });
               },
             },
             {
@@ -141,7 +147,7 @@ export default {
               act: this.stopServiceStatus,
               hide: true,
               validate: (row, index) => {
-                return row.status === "1";
+                return isShowStopServiceBtn({ row });
               },
             },
             {
@@ -149,8 +155,9 @@ export default {
               icon: "&#xe697;",
               permission: "monitor:sampling:add",
               act: this.restart,
+              hide: true,
               validate: (row, index) => {
-                return row.status === "1";
+                return isShowStopServiceBtn({ row });
               },
             },
           ],
