@@ -337,6 +337,10 @@ export function copySampleArray(data) {
   return JSON.parse(JSON.stringify(data));
 }
 
+export function copyObject(data) {
+  return JSON.parse(JSON.stringify(data));
+}
+
 export function list2Map({ list, key }) {
   return list.reduce((map, item) => {
     map.set(item[key], item);
