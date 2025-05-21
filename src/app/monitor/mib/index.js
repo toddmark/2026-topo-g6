@@ -677,9 +677,13 @@ export default {
           });
         }
       },
-      ipPickerResourceChange({ credentials }) {
+      ipPickerResourceChange({ credentials, sampling }) {
         const { snmp: credential } = credentials;
         this.setVisitKey(credential);
+
+        if (sampling) {
+          this.testForm.appId = sampling.appId;
+        }
       },
     },
   };

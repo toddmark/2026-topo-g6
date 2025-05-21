@@ -3,7 +3,7 @@ import * as userMessage from "@/api/requestWrapper/user/messageWrapper";
 import alarmService from '@/api/monitor/alarmService.js'
 import reportItemsService from '@/api/report/reportItems/reportItemsService.js';
 import { levelOrderTraversal } from "@/utils/tree";
-import { getObject, getArray, tryParse } from "@/utils/index";
+import { getObject, getArray } from "@/utils/index";
 import { getTreeDataWithCount, getTreeData } from "./util";
 import { patchResourceInfo } from "./utils/request";
 import { getConfigTableConfig } from "./utils/config";
@@ -472,13 +472,14 @@ export default {
     },
     changeRefreshData({ add = false, remove = false } = {}) {
       if (add) {
+        // 定时等待消息处理完成后，刷新数据
         this.refreshData = debounce(
           (msg) => {
             msg = getObject(msg);
             const msgList = getArray(msg[this.topic]);
-            const config = tryParse(msgList[0], {}, false);
+            const config = getObject(msgList[0]);
 
-            if (this.selectedData.noticeType === config.noticeType) {
+            if (this.selectedData.type === Number(config.type)) {
               this.$refs.table?.reloadData();
             }
           },

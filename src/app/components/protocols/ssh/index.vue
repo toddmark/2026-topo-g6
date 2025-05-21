@@ -23,6 +23,7 @@
                   v-model="config.params.ipAddress"
                   :meta="config.props.metaClass"
                   need-fetch-credential
+                  need-fetch-sampling
                   :autoFetchCredential="config.props.autoFetchCredential"
                   :defaultResourceId="config.props.defaultResourceId"
                   :protocols="['ssh']"
@@ -286,9 +287,13 @@ export default {
         });
       }
     },
-    ipPickerResourceChange({ credentials }) {
+    ipPickerResourceChange({ credentials, sampling }) {
       const { ssh: credential } = credentials;
       this.handleCredentialSelect(credential);
+
+      if (sampling) {
+        this.config.params.samplingId = sampling.appId;
+      }
     },
   },
 };

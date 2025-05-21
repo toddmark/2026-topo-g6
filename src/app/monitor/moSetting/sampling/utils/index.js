@@ -5,7 +5,7 @@ export const getDefaultSamplingForm = () => {
     ipRange: [],
     metaClassList: [],
     description: "",
-    parameters:{}
+    parameters: {},
   };
 };
 
@@ -34,4 +34,20 @@ export const getDefaultSyslogReceiveForm = () => {
     type: syslogType.map((item, index) => index.toString()),
     conditions: [],
   };
+};
+
+export const isShowStartServiceBtn = (args = {}) => {
+  const { row } = args;
+  const isSamplingOpenned = row._parentRow.status === "1";
+  const isOutServicing = row.status === "0";
+
+  return isSamplingOpenned && isOutServicing;
+};
+
+export const isShowStopServiceBtn = (args = {}) => {
+  const { row } = args;
+  const isSamplingOpenned = row._parentRow.status === "1";
+  const isServicing = row.status === "1";
+
+  return isSamplingOpenned && isServicing;
 };

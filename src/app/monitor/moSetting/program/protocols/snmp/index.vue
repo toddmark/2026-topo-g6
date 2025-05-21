@@ -9,6 +9,8 @@
                 <ip-picker
                   v-model="config.params.ip"
                   :readonlys="ipPickerDisabled"
+                  need-fetch-sampling
+                  @resource-change="ipPickerResourceChange"
                   @selection-change="handleIpAddressChange"
                 />
               </hite-form-item>
@@ -376,6 +378,11 @@ export default {
             });
         })
         .catch(() => {});
+    },
+    ipPickerResourceChange({ sampling }) {
+      if (sampling) {
+        this.config.params.appId = sampling.appId;
+      }
     },
     async exportResult() {
       const { action } = await this.$commonHiteConfirm({ text: "确认导出执行结果吗?" });

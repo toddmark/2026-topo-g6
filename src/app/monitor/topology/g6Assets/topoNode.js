@@ -1,6 +1,6 @@
 import G6 from "@antv/g6";
 import { nodeLabelOptions } from "../constant";
-import { formatUptime } from "./utils";
+import { formatUptime, formatTextColor } from "./utils";
 
 
 
@@ -135,7 +135,6 @@ const TopoNode = (options, unregister) => {
         if (config.hasDeleted) {
           showLabel = true;
         }
-
         if (showLabel) {
           if (config.isVirtualNode || config.hasDeleted) {
             let text = config.customLabel;
@@ -144,23 +143,7 @@ const TopoNode = (options, unregister) => {
             }
 
             // ? todo alhpa function
-            let fill = style.text?.color || labelColor || '#263238';
-            if (ref.mode === 'widget') {
-
-              // 是否匹配主题色，默认true
-              if (ref.matchingThemeColor) {
-                fill = ref.$$theme === 'dark' ? "#ffffff" : "#000000";
-              }
-            }
-            if (ref.config?.backgroundSet.bgImg === '') {
-              const themeColor = ref.$$theme === 'dark' ? "#000000" : "#ffffff";
-              if (fill === themeColor && ref.$$theme === 'dark') {
-                fill = '#ffffff';
-              }
-              if (fill === themeColor && ref.$$theme === 'light') {
-                fill = '#000000';
-              }
-            }
+            let fill = formatTextColor({fill: style.text?.color || labelColor || '#263238', ref});
             // ? todo alhpa function end
 
             group.addShape('text', {
@@ -221,23 +204,7 @@ const TopoNode = (options, unregister) => {
               ruleStrLen = Math.round(width * ruleStrLen / 50);
 
               // ? todo alhpa function
-              let fill = style.text?.color || labelColor || '#263238';
-              if (ref.mode === 'widget') {
-                // 是否匹配主题色，默认true
-                if (ref.matchingThemeColor) {
-                  fill = ref.$$theme === 'dark' ? "#ffffff" : "#000000";
-                }
-              }
-
-              if (ref.config?.backgroundSet.bgImg === '') {
-                const themeColor = ref.$$theme === 'dark' ? "#000000" : "#ffffff";
-                if (fill === themeColor && ref.$$theme === 'dark') {
-                  fill = '#ffffff';
-                }
-                if (fill === themeColor && ref.$$theme === 'light') {
-                  fill = '#000000';
-                }
-              }
+              let fill = formatTextColor({fill: style.text?.color || labelColor || '#263238', ref});
               // ? todo alhpa function end
 
               group.addShape('text', {

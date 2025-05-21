@@ -239,7 +239,7 @@ export default {
         .then((valid) => {
           if (valid) {
             formDataService
-              .save(this.formName, this.object)
+              .saveByTopology(this.formName, this.object)
               .then((res) => {
                 if (res.status == 200) {
                   this.$success("创建成功");

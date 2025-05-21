@@ -4,8 +4,14 @@ import { splitString, getArray } from "@/utils/index";
 import conditionTableVue from "@/app/monitor/moSetting/syslogSetting/conditionTable";
 import metaResource from "@/app/components/meta/resource/index.vue";
 import { syslogLevel, syslogType } from "./constant";
-import { getDefaultSamplingForm, getDefaultTrapReceiveForm, getDefaultSyslogReceiveForm } from "./utils";
-import { updateSampling } from "./utils/request";
+import {
+  getDefaultSamplingForm,
+  getDefaultTrapReceiveForm,
+  getDefaultSyslogReceiveForm,
+  isShowStartServiceBtn,
+  isShowStopServiceBtn,
+} from "./utils";
+import { updateSampling, updateMember, restartMember } from "./utils/request";
 
 export default {
   name: 'sampling',
@@ -47,9 +53,19 @@ export default {
           { name: 'arrow', label: "", type: 'expand', sortable: false, width: 50 },
           { name: "appId", label: "采集器标识", width: 400, widthFixed: true },
           { name: "label", label: "采集器名称", width: 200, widthFixed: true },
-          { name: "ip", label: "IP地址",  width: 150, type:"IP", widthFixed: true},
+          { name: "ip", label: "IP地址",  width: 150, type: "template", widthFixed: true},
+          {
+            name: "installMode",
+            label: "分布式部署",
+            type: "enum",
+            options: [
+              { label: "否", value: 0 },
+              { label: "是", value: 1 },
+            ],
+            width: 150,
+            widthFixed: true,
+          },
           { name: "status", label: "管理状态", type: "template", width: 120 },
-          { name: "runningStatus", label: "运行状态", type: "template", width: 120 },
           { name: "description", label: "描述", width: 350 },
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
         ],
@@ -90,29 +106,67 @@ export default {
         selectMode: "",
         columns: [
           { name: "name", label: "服务名称", width: 250, widthFixed: true },
-          { name: "enable", label: "接收状态", type: "template", width: 100, widthFixed: true },
+          { name: "status", label: "管理状态", type: "template", width: 100, widthFixed: true },
+          { name: "runningStatus", label: "运行状态", type: "template", width: 100, widthFixed: true },
           { name: "_ipRange", label: "IP范围", width: 250, widthFixed: true },
           { name: "_resourceClass", label: "资源类型", type: "meta", width: 350, widthFixed: true },
           { name: "description", label: "描述", width: 350 },
         ],
         operation:{
-          width: 71,
+          width: 100,
           actions: [
-            {name: "setting", label: "高级设置", icon: "setting", permission: "monitor:sampling:add", act: this.advancedSettings, hide: true
-            //   , validate: (row, index) => {
-            //   if (row.appId === "default-sampling") {
-            //     return row.type !== "sampling"
-            //   }
+            {
+              name: "setting",
+              label: "高级设置",
+              icon: "setting",
+              permission: "monitor:sampling:add",
+              act: this.advancedSettings,
+              hide: true,
+              //   , validate: (row, index) => {
+              //   if (row.appId === "default-sampling") {
+              //     return row.type !== "sampling"
+              //   }
 
-            //   return true;
-            // }
-          }]
+              //   return true;
+              // }
+            },
+            {
+              label: "启用",
+              icon: "start",
+              permission: "monitor:sampling:add",
+              act: this.startServiceStatus,
+              hide: true,
+              validate: (row, index) => {
+                return isShowStartServiceBtn({ row });
+              },
+            },
+            {
+              label: "停用",
+              icon: "stop",
+              permission: "monitor:sampling:add",
+              act: this.stopServiceStatus,
+              hide: true,
+              validate: (row, index) => {
+                return isShowStopServiceBtn({ row });
+              },
+            },
+            {
+              label: "重启",
+              icon: "&#xe697;",
+              permission: "monitor:sampling:add",
+              act: this.restart,
+              hide: true,
+              validate: (row, index) => {
+                return isShowStopServiceBtn({ row });
+              },
+            },
+          ],
         },
       },
       page: [],
       add: {
         visible: false,
-        data: { label: "", status: "1", ip: "", description: "" },
+        data: { label: "", status: "1", ip: "", installMode: 0, description: "" },
         rules: {
           ip: [
             { required: true, message: '不能为空', trigger: ['blur', 'change'], validator: validateIp }
@@ -124,7 +178,7 @@ export default {
       },
       edit: {
         visible: false,
-        data: { id: null, label: "", status: "1", ip: "", description: "" },
+        data: { id: null, label: "", status: "1", ip: "", installMode: 0, description: "" },
         rules: {
           ip: [
             { required: true, message: '不能为空', trigger: ['blur', 'change'], validator: validateIp }
@@ -149,8 +203,6 @@ export default {
       },
       // trap接收设置dialog -- end
       // syslog接收设置dialog -- start
-      syslogReceiveDialogVisible: false,
-      syslogReceiveDialogLoading: false,
       syslogReceiveForm: getDefaultSyslogReceiveForm(),
       syslogReceiveFormRules: {
         port: { type: "array", required: true, message: "不能为空", trigger: "change" },
@@ -189,8 +241,21 @@ export default {
         }
       })
     },
+    handleInstallModeChange({ data, value }) {
+      // 非分布式部署时
+      if (value === 0) {
+        data.ip = "127.0.0.1";
+      } else {
+        data.ip = "";
+      }
+    },
     addClick() {
       this.add.visible = true;
+
+      this.handleInstallModeChange({
+        data: this.add.data,
+        value: this.add.data.installMode,
+      });
     },
     confirmAdd() {
       this.$refs.add.validate((valid, params) => {
@@ -273,27 +338,15 @@ export default {
         return "red-column";
       }
     },
-    getTramEnableColor(row) {
-      const { enable, type } = row;
-
-      if (type === "sampling") {
-        return "";
-      }
-
-      if (enable) {
+    getStatusColor({ value }) {
+      if (value === "1") {
         return "green-column";
       } else {
         return "red-column";
       }
     },
-    getTramEnableText(row) {
-      const { enable, type } = row;
-
-      if (type === "sampling") {
-        return "-"
-      }
-
-      if (enable) {
+    getStatusText({ value }) {
+      if (value === "1") {
         return "启用";
       } else {
         return "停用";
@@ -309,11 +362,8 @@ export default {
           case "sampling":
             item.name = "指标采集";
             break;
-          case "trap":
-            item.name = "Trap采集";
-            break;
-          case "syslog":
-            item.name = "Syslog采集";
+          default:
+            item.name = "日志采集";
             break;
         }
 
@@ -345,10 +395,8 @@ export default {
 
       if (type === "sampling") {
         this.showSamplingDialog(row);
-      } else if (type === "trap") {
+      } else {
         this.showTrapReceive(row);
-      } else if (type === "syslog") {
-        this.showSyslogReceive(row);
       }
     },
     // 指标采集dialog show
@@ -416,85 +464,44 @@ export default {
     // trap接收dialog show
     showTrapReceive(row) {
       this.$refs?.trapReceiveForm?.clearValidate();
+      this.$refs?.syslogReceiveForm?.clearValidate();
 
-      const { _parentRow: { appId } } = row;
+      const {
+        _parentRow: { appId }, id,
+      } = row;
       this.trapReceiveDialogVisible = true;
       this.trapReceiveDialogLoading = true;
 
-      appAccoutService.getTrapInfo(appId)
-        .then((res) => {
-          if (res.status == 200) {
-            const { data } = res;
+      const trapPromise = appAccoutService.getTrapInfo(appId).then((res) => {
+        if (res.status == 200) {
+          const { data } = res;
 
-            if (!data) {
-              this.trapReceiveForm = { ...this.trapReceiveForm, id, appId };
-              return;
-            };
-
-            const enable = Boolean(data.enable);
-            const port = splitString({ data: data.port });
-            const ip = splitString({ data: data.ip });
-
-            this.trapReceiveForm = { ...res.data, enable, port, ip };
-          } else {
-            this.cancelTrapReceive();
-            this.$errorTip(res.message);
+          if (!data) {
+            this.trapReceiveForm = { ...this.trapReceiveForm, appId };
+            return;
           }
-        })
-        .catch(() => {
+
+          const enable = Boolean(data.enable);
+          const port = splitString({ data: data.port });
+          const ip = splitString({ data: data.ip });
+
+          this.trapReceiveForm = { ...res.data, enable, port, ip };
+        } else {
           this.cancelTrapReceive();
-        })
-        .finally(() => {
-          this.trapReceiveDialogLoading = false;
-        });
-    },
-    // trap接收dialog确认
-    confirmTrapReceive() {
-      this.$refs.trapReceiveForm.validate((valid) => {
-        if (!valid) return;
-
-        const form = {...this.trapReceiveForm};
-        form.port = form.port.join(',');
-        form.ip = form.ip.join(',');
-
-        appAccoutService.updateTrapInfo(form).then(res => {
-          if(res.status === 200) {
-            this.$message({
-              message: '保存成功',
-              type: 'success'
-            });
-            this.loadPage();
-            this.cancelTrapReceive();
-          } else {
-            this.$errorTip(res.message)
-          }
-        })
+          this.$errorTip(res.message);
+        }
       });
-    },
-    // trap接收dialog取消
-    cancelTrapReceive() {
-      this.trapReceiveDialogVisible = false;
-    },
-    trapReceiveDialogClosed() {
-      this.trapReceiveForm = getDefaultTrapReceiveForm();
-    },
-    // syslog接收dialog show
-    showSyslogReceive(row) {
-      this.$refs?.syslogReceiveForm?.clearValidate();
 
-      const { _parentRow: { appId }, id, } = row;
-      this.syslogReceiveDialogVisible = true;
-      this.syslogReceiveDialogLoading = true;
-
-      appAccoutService.getSyslogInfo(appId)
+      const syslogPromise = appAccoutService
+        .getSyslogInfo(appId)
         .then((res) => {
           if (res.status == 200) {
             const { data } = res;
 
             if (!data) {
-              this.syslogReceiveForm = { ...this.syslogReceiveForm, id, appId };
+              this.syslogReceiveForm = { ...this.syslogReceiveForm, appId };
               return;
-            };
+            }
 
             const enable = Boolean(data.enable);
             const level = splitString({ data: data.level });
@@ -504,55 +511,119 @@ export default {
 
             this.allLevel = level.length === this.levelOptions.length;
             this.allType = type.length === this.typeOptions.length;
-            this.syslogReceiveForm = { ...res.data, enable, level, type, port, ip };
+            this.syslogReceiveForm = {
+              ...res.data,
+              enable,
+              level,
+              type,
+              port,
+              ip,
+            };
           } else {
-            this.cancelSyslogReceive();
+            this.cancelTrapReceive();
             this.$errorTip(res.message);
           }
-        })
-        .catch(() => {
-          this.cancelSyslogReceive();
+        });
+
+      const promiseList = [trapPromise, syslogPromise];
+
+      Promise.all(promiseList)
+        .catch((error) => {
+          console.error(error.message);
+          this.cancelTrapReceive();
         })
         .finally(() => {
-          this.syslogReceiveDialogLoading = false;
+          this.trapReceiveDialogLoading = false;
         });
     },
-    // syslog接收dialog确认
-    confirmSyslogReceive() {
-      this.$refs.syslogReceiveForm.validate((valid) => {
-        if (!valid) return;
+    validateTrapForm() {
+      return new Promise((resolve) =>
+        this.$refs.trapReceiveForm.validate((valid) => resolve(valid))
+      );
+    },
+    validateSyslogForm() {
+      return new Promise((resolve) =>
+        this.$refs.syslogReceiveForm.validate((valid) => resolve(valid))
+      );
+    },
+    validate() {
+      const trapPromise = this.validateTrapForm();
+      const syslogPromise = this.validateSyslogForm();
 
-        const form = {...this.syslogReceiveForm};
-        form.type = form.type.join(',');
-        form.level = form.level.join(',');
-        form.ip = form.ip.join(',');
-        form.port = form.port.join(',');
+      return Promise.all([trapPromise, syslogPromise]).then(
+        ([trapValid, syslogValid]) => {
+          return trapValid && syslogValid;
+        }
+      );
+    },
+    // trap接收dialog确认
+    async confirmTrapReceive() {
+      const valid = await this.validate();
+      if (!valid) return;
 
-        appAccoutService.updateSyslogInfo(form).then(res => {
-          if(res.status === 200) {
+      const trapReceiveForm = { ...this.trapReceiveForm };
+      trapReceiveForm.port = trapReceiveForm.port.join(",");
+      trapReceiveForm.ip = trapReceiveForm.ip.join(",");
+
+      const trapPromise = appAccoutService.updateTrapInfo(trapReceiveForm);
+
+      const syslogReceiveForm = { ...this.syslogReceiveForm };
+      syslogReceiveForm.type = syslogReceiveForm.type.join(",");
+      syslogReceiveForm.level = syslogReceiveForm.level.join(",");
+      syslogReceiveForm.ip = syslogReceiveForm.ip.join(",");
+      syslogReceiveForm.port = syslogReceiveForm.port.join(",");
+
+      const syslogPromise =
+        appAccoutService.updateSyslogInfo(syslogReceiveForm);
+
+      const promiseList = [trapPromise, syslogPromise];
+
+      Promise.all(promiseList)
+        .then(([trapRes, syslogRes]) => {
+          let message = [];
+
+          if (trapRes.status !== 200) {
+            message.push("trap设置保存失败：" + trapRes.message);
+          }
+
+          if (syslogRes.status !== 200) {
+            message.push("syslog设置保存失败：" + syslogRes.message);
+          }
+
+          if (trapRes.status === 200 && syslogRes.status === 200) {
             this.$message({
-              message: '保存成功',
-              type: 'success'
+              message: "保存成功",
+              type: "success",
             });
             this.loadPage();
-            this.cancelSyslogReceive();
+            this.cancelTrapReceive();
           } else {
-            this.$errorTip(res.message)
+            this.$errorTip(message.join(","));
           }
         })
-      });
+        .catch((error) => {
+          this.$errorTip(error.message);
+        });
     },
-    // syslog接收dialog取消
-    cancelSyslogReceive() {
-      this.syslogReceiveDialogVisible = false;
+    // trap接收dialog取消
+    cancelTrapReceive() {
+      this.trapReceiveDialogVisible = false;
+      this.trapReceiveDialogClosed();
     },
-    syslogReceiveDialogClosed() {
+    trapReceiveDialogClosed() {
+      this.trapReceiveForm = getDefaultTrapReceiveForm();
       this.syslogReceiveForm = getDefaultSyslogReceiveForm();
     },
     changeCondition(data) {
       this.syslogReceiveForm.conditions = data;
     },
+    getIpReadonly(args = {}) {
+      const { data = {} } = args;
+      const { installMode } = data;
+      const readonly = installMode === 0;
 
+      return [readonly, readonly, readonly, readonly];
+    },
     chooseAll(type) {
       if (type === "level") {
         if (this.allLevel) {
@@ -609,6 +680,56 @@ export default {
         .catch((err) => {
           this.$error(`${typeCN}失败`, err);
         });
+    },
+    // 跳转到采集器管理页面
+    toSamplingManagementPage(row = {}) {
+      const { ip } = row;
+
+      if (!ip) {
+        return;
+      }
+
+      window.open(`http://${ip}:8088`, "_blank");
+    },
+    async startServiceStatus(row) {
+      const { id: memberId } = row;
+
+      const { success, message } = await updateMember({
+        query: { memberId, status: "1" },
+      });
+
+      if (success) {
+        this.$success(`采集服务启动成功`);
+        this.loadPage();
+      } else {
+        this.$error(`采集服务启动失败`, message);
+      }
+    },
+    async stopServiceStatus(row) {
+      const { id: memberId } = row;
+
+      const { success, message } = await updateMember({
+        query: { memberId, status: "0" },
+      });
+
+      if (success) {
+        this.$success(`采集服务启动成功`);
+        this.loadPage();
+      } else {
+        this.$error(`采集服务启动失败`, message);
+      }
+    },
+    async restart(row) {
+      const { id: memberId } = row;
+
+      const { success, message } = await restartMember({ query: { memberId } });
+
+      if (success) {
+        this.$success("重启成功");
+        this.loadPage();
+      } else {
+        this.$error("重启失败", message);
+      }
     },
   },
 };

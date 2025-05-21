@@ -493,6 +493,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
             };
           }
         } else {
+          // !注意不要尝试使用 false 关闭箭头，会导致仅存在单向箭头的偏移场景出现，g6 demo使用简单，并不会表现此类问题
           edge.style.startArrow = {
             path: G6.Arrow.vee(10, 10, 25),
             fill: result.stroke,
@@ -540,6 +541,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
             };
           }
         } else {
+          // !注意不要尝试使用 false 关闭箭头，会导致仅存在单向箭头的偏移场景出现，g6 demo使用简单，并不会表现此类问题
           edge.style.endArrow = {
             path: G6.Arrow.vee(10, 10, 25),
             fill: result.stroke,
@@ -1005,7 +1007,7 @@ const executeAnimation = (node, graph, focus = true) => {
 };
 
 const isFloatImgById = (id) => {
-  if(!id) {
+  if (!id) {
     return false;
   }
   return id.includes(floatBg);
@@ -1459,6 +1461,24 @@ const makeItemCapture = (items, update = false) => {
   });
 };
 
+const formatTextColor = ({ fill, ref }) => {
+  if (ref.mode === "widget") {
+    // 是否匹配主题色，默认true
+    if (ref.matchingThemeColor) {
+      fill = ref.$$theme === "dark" ? "#ffffff" : "#000000";
+    }
+  } else if (ref.config?.backgroundSet.bgImg === "") {
+    // 阻止底色与主题色相同导致文本看不清
+    if (fill === "#000000" && ref.$$theme === "dark") {
+      fill = "#ffffff";
+    }
+    if (fill === "#ffffff" && ref.$$theme === "light") {
+      fill = "#000000";
+    }
+  }
+  return fill;
+};
+
 export {
   nodesToServer,
   getFloatImgModels,
@@ -1485,4 +1505,5 @@ export {
   updateArrowColor,
   globalConfigApplyElement,
   makeItemCapture,
+  formatTextColor,
 };

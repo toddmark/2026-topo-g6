@@ -41,13 +41,29 @@ const deletes = (idList) => {
   })
 }
 
-const updateMember = (data) => {
+const updateMember = (args = {}) => {
+  const { data, query = {} } = args;
+  const { memberId, status } = query;
+
   return ssoRequest({
-    url: 'api/v1/sso/app/account/member',
+    url: `api/v1/sso/app/account/member/${memberId}/${status}`,
     method: 'put',
     data,
   });
-}
+};
+
+
+// 重启采集器下服务
+const restartMember = (args = {}) => {
+  const { data, query = {} } = args;
+  const { memberId } = query;
+
+  return ssoRequest({
+    url: `api/v1/sso/app/account/member/restart/${memberId}`,
+    method: 'put',
+    data,
+  });
+};
 
 const getSyslogInfo = (appId) => {
   return ssoRequest({
@@ -101,6 +117,7 @@ export default {
   update,
   deletes,
   updateMember,
+  restartMember,
   getSyslogInfo,
   updateSyslogInfo,
   getTrapInfo,

@@ -70,7 +70,7 @@
       <div ref="mountNode" class="mount-node" id="storm-play-topo"></div>
     </div>
     <div class="lineChart-container">
-      <div style="height: 300px" ref="chart" />
+      <div style="height: 120px" ref="chart" />
     </div>
     <div class="play-control">
       <el-slider
@@ -872,6 +872,13 @@ export default {
       // init chart
       this.myChart = echarts.init(this.$refs.chart, "hiteTheme");
       this.option = {
+        grid: {
+          left: 0,    // 左侧距离（百分比或像素值）
+          right: 30,    // 右侧距离
+          top: 30,       // 顶部距离（像素值）
+          bottom: 0,  // 底部距离
+          containLabel: true,
+        },
         xAxis: {
           type: "category",
           data: [],
@@ -892,8 +899,12 @@ export default {
         },
         yAxis: {
           name: "异常比例",
+          nameGap: 10,
           nameTextStyle: { align: "right" },
           type: "value",
+          min: 0,
+          max: 100,
+          interval: 25,
           axisLine: {
             lineStyle: {
               color: this.$$theme == "dark" ? "#555B67" : "#DEDEDE",
@@ -902,7 +913,7 @@ export default {
           axisLabel: {
             color: this.$$theme == "dark" ? "#FFFFFF" : "#262626",
             // showMinLabel: true,
-            showMaxLabel: true,
+            // showMaxLabel: true,
             hideOverlap: false,
             formatter: function (value) {
               return value.toFixed(2) + "%"; // %
@@ -1170,7 +1181,7 @@ export default {
 
 <style lang="scss" scoped>
 .topo-graph {
-  padding: 4px;
+  padding: 4px 4px 0;
   .mount-node {
     background: #f2f3f5;
     text-align: center;
@@ -1178,16 +1189,20 @@ export default {
 }
 
 .storm-timer-table {
-  padding: 0 50px 20px;
+  padding: 0 40px 20px;
   height: auto;
 }
 .play-control {
-  margin-top: -50px;
   .slider {
-    margin: 0 88px 0 139px;
+    margin: 0px 70px 0 96px;
+    ::v-deep {
+      .el-slider__runway {
+        margin: 13px 0;
+      }
+    }
   }
   .play-buttons {
-    margin-bottom: 20px;
+    margin-bottom: 10px;
     text-align: center;
     color: var(--basic-font-color);
     font-size: 24px;
@@ -1201,7 +1216,7 @@ export default {
 }
 
 .lineChart-container {
-  padding: 0 70px;
+  margin: 0 40px;
 }
 .exception-text {
   color: #e52626;

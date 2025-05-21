@@ -1,5 +1,6 @@
 import { getTopology } from "@/api/topology";
-import { topoNodeData, floatBg } from "../../constant";
+import { floatBg, nodeLabelOptions } from "../../constant";
+import { getTopoNodeData } from "../../config";
 import {
   globalConfigApplyElement,
   isVirtualNode,
@@ -24,33 +25,19 @@ export default {
         normal: "topo-node",
         card: "topo-node-card",
       };
-      let tempModel = {
-        ...topoNodeData,
+      const nodeParams = {
         x: parseInt(evt.x) - 25,
         y: parseInt(evt.y) - 25,
-        id: `temp_${(Math.random() + 1)
-          .toString(36)
-          .substring(7)}_${new Date().getSeconds()}`,
-        label: `未命名节点_${new Date().toLocaleTimeString().substring(3)}`,
         type: typeStyle[this.config.nodeStyle],
       };
+
+      let tempModel = getTopoNodeData({ type, nodeParams });
 
       if (this.config.labelColor) {
         tempModel.style = {
           text: {
             color: this.config.labelColor,
           },
-        };
-      }
-
-      // 示意图元
-      if (type === "virtualNode") {
-        // tempModel.label = `未命名示意图元_${new Date().toLocaleTimeString().substring(3)}`;
-        tempModel.label = "";
-        tempModel.config = {
-          ...tempModel.config,
-          isVirtualNode: true,
-          nodeLayer: 1,
         };
       }
 
@@ -63,6 +50,11 @@ export default {
       }
       this.unSaveChange = true;
       tempModel = globalConfigApplyElement(tempModel, this.config);
+
+      if ("virtualNode" === type) {
+        tempModel.config.nodeLabelType = nodeLabelOptions[0].value;
+      }
+
       this.graph.addItem("node", tempModel);
       return tempModel;
     },

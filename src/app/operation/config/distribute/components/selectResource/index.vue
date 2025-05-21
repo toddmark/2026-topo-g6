@@ -69,7 +69,7 @@
       v-if="credentialDialog.visible"
       :visible.sync="credentialDialog.visible"
       :resourceId="credentialDialog.resourceId"
-      :credentialsSwitch="['ssh', 'telnet']"
+      :credentialsSwitch="credentialsSwitch"
       checkbox-visible
       is-auto-check
       :close-on-confirm="false"

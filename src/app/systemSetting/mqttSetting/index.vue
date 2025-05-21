@@ -1,7 +1,9 @@
 <template>
   <div class="mqtt-container">
     <!-- -->
-    <hite-button class="save-btn" @click="saveConfig">保存</hite-button>
+    <hite-button class="save-btn" :disabled="!unsave" @click="saveConfig"
+      >保存</hite-button
+    >
 
     <hite-form
       :model="form"
@@ -162,7 +164,12 @@ export default {
   },
 
   mounted() {
-    this.initConfig();
+    this.initConfig().then(() => {
+      this.$nextTick(() => {
+        this.unsave = false
+        this.$watchPropsChange(['form'] )
+      })
+    });
   },
 
   methods: {
@@ -175,7 +182,7 @@ export default {
     },
 
     initConfig() {
-      mqttService.getConfig().then((res) => {
+      return mqttService.getConfig().then((res) => {
         if (res.status === 200) {
           this.form = res.data;
         }
@@ -198,6 +205,7 @@ export default {
       mqttService.setConfig(this.form).then((res) => {
         if (res.status === 200) {
           this.$success(res.message);
+          this.unsave = false;
         } else {
           this.$errorTip(res.message);
         }

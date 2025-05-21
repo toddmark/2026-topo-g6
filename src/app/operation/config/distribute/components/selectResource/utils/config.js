@@ -22,3 +22,7 @@ export const getTestingCfg = () => {
     progress: { percentage: 0 },
   };
 };
+
+export const getCredentialsSwitch = () => {
+  return ["ssh", "telnet"];
+};

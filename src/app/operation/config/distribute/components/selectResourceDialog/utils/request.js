@@ -2,6 +2,7 @@ import formService from "@/api/form/formService.js";
 import credentialService from "@/api/monitor/credentialService.js";
 import configBackupRuleService from "@/api/operation/configBackupRuleService";
 import { getObject, getArray } from "@/utils/index";
+import { getCredentialsSwitch } from "../../selectResource/utils/config";
 
 export const getSelectedResourceIdList = () => {
   const result = {
@@ -53,6 +54,7 @@ export const getResourceColumns = async (params = {}) => {
   return result;
 };
 
+// 获取资源凭据信息
 export const fetchCredentials = async ({ resourceId }) => {
   const result = { success: false, res: null, credentials: null, message: "" };
   try {
@@ -73,6 +75,7 @@ export const fetchCredentials = async ({ resourceId }) => {
   return result;
 };
 
+// 获取配置下发中，配置的凭据信息
 export const getChannel = async (args = {}) => {
   const { resourceId } = args;
   const result = { success: false, res: null, name: "", message: "" };
@@ -82,7 +85,7 @@ export const getChannel = async (args = {}) => {
     const resData = getObject(res.data);
     const name = Object.keys(resData).find((name) => Boolean(resData[name]));
 
-    if (res.status === 200 && name) {
+    if (res.status === 200) {
       result.success = true;
       result.name = name;
     }
@@ -101,14 +104,27 @@ export const querySelectedCredential = async (params = {}) => {
   const { resourceId } = params;
 
   try {
+    // 获取凭据信息
     const credsResult = await fetchCredentials({ resourceId });
 
     if (credsResult.success) {
+      // 获取配置下发中配置的凭据信息
       const channelResult = await getChannel({ resourceId });
 
       if (channelResult.success) {
         result.success = true;
-        result.selectedCredential = credsResult.credentials[channelResult.name];
+
+        // 凭据信息中，存在配置下发中配置的凭据信息，设置为选中凭据
+        if (channelResult.name) {
+          result.selectedCredential = credsResult.credentials[channelResult.name];
+        } else {
+          // 如果没有配置，配置的凭据信息，设置为第一个凭据
+          const credentialsSwitch = getCredentialsSwitch(credsResult.credentials);
+
+          if (credentialsSwitch[0]) {
+            result.selectedCredential = credsResult.credentials[credentialsSwitch[0]];
+          }
+        }
       } else {
         result.message = channelResult.message;
       }

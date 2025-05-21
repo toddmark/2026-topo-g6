@@ -8,6 +8,7 @@ import {
   getResourceDialog,
   getCredentialDialog,
   getTestingCfg,
+  getCredentialsSwitch,
 } from "./utils/config";
 
 export default {
@@ -30,6 +31,7 @@ export default {
       requestQueueIns: new RequestQueue({ concurrency: 6 }),
       testing: false,
       confirmBtnLoading: false,
+      credentialsSwitch: getCredentialsSwitch(),
       credentialDialog: getCredentialDialog(),
     };
   },
