@@ -41,7 +41,7 @@
     <copy-rule-dialog
       v-if="copyDialogVisible"
       :visible="copyDialogVisible"
-      :label="copyForm.resourceTree"
+      :label="copyForm.label"
       :id="copyForm.id"
       :resourceClass="copyForm.resourceClass"
       :configResourceClass="config.resourceClass"
