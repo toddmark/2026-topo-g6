@@ -319,6 +319,9 @@ export default {
   mounted() {
     this.routeName = this.$route.name;
     const id = this.$route.params.id;
+
+    let noticeOptionsPromise = this.queryNoticeMethodOptions();
+
     if (id) {
       this.getDetail(id).then(() => {
         this.$nextTick(() => {
