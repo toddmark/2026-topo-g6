@@ -128,7 +128,7 @@ export default {
 
         if (txValid.empty || rxValid.empty || tempValid.empty) {
           valid = false;
-          this.$warn("发送功率、接收功率、温度中每种类型的阈值至少填写一个");
+          this.$warn("发送功率、接收功率、温度中每种类型的阈值至少填写一个且不能为0");
         } else if (
           txValid.someOneZero ||
           rxValid.someOneZero ||
