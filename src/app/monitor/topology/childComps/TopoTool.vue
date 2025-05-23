@@ -488,7 +488,7 @@
                       alt=""
                     />
                     <span>性能光圈</span>
-                  </div> -->
+                  </div>
                   <div class="item">
                     <img src="/static/images/topo/help/rm.svg" alt="" />
                     <span>环网管理设备</span>
