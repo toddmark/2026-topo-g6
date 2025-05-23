@@ -106,6 +106,15 @@ export default {
     alarmStatusDisabled() {
       return this.isTypeIOM;
     },
+    alarmStatusDiabledEnumValues() {
+      const disabledValues = [];
+
+      if (this.ifAddMode) {
+        disabledValues.push("ALARM");
+      }
+
+      return disabledValues;
+    },
   },
   watch: {
     "form.label": {
