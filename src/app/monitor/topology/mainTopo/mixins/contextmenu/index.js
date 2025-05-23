@@ -26,7 +26,8 @@ export default {
         const { config } = model;
 
         const allSelectedNodes = this.graph.findAllByState("node", "selected");
-        if (allSelectedNodes.length > 1) {
+
+        if (allSelectedNodes.length > 1 && this.$refs['topoTool']?.handlePermission()) {
           // 选中多个图元
           items.push({
             label: "创建拓扑图",
