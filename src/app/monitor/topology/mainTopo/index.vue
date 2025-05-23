@@ -1060,6 +1060,7 @@ export default {
               fn();
             } else {
               this.$message.success("保存成功");
+              this.getLeftTree().getCategoryTree();
             }
           });
         } else {

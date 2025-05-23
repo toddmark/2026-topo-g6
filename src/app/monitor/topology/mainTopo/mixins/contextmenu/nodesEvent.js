@@ -143,6 +143,7 @@ const deleteEventHandle = (allSelectedNodes, allSelectedEdges, mainTopo, event) 
           resourceService.deletes(deleteGroup.join(',')).then(res => {
             if (res.status == 200) {
               mainTopo.$deleteInfo(res.data);
+              mainTopo.getLeftTree().getCategoryTree();
               deleteItems.forEach(item => {
                 mainTopo.graph.removeItem(item);
               })

@@ -51,7 +51,7 @@
           <div class="tab-item-btns">
             <span
               class="tab-item-btn"
-              v-if="isActive(tag.path) && enableFullscreen(tag)"
+              v-if="false && isActive(tag.path) && enableFullscreen(tag)"
               @click="fullScreen(tag)"
             >
               <i class="icon-item iconfont" title="全屏">&#xe61c;</i>
