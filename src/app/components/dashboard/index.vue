@@ -11,6 +11,7 @@
         :vertical-compact="true"
         :margin="[4, 4]"
         :use-css-transforms="true"
+        ref="gridLayout"
         v-if="widgets && widgets.length > 0 && showWdList"
       >
         <grid-item v-for="item in widgets"

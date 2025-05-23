@@ -70,6 +70,13 @@ export default {
     }
   },
   methods: {
+    initialResize() {
+      if (this.widgets && this.widgets.length > 0 && this.showWdList) {
+        if (this.$refs.gridLayout) {
+          this.$refs.gridLayout.resizeEvent(); // 重新布局
+        }
+      }
+    },
     load() {
       for (let src of files.keys()) {
         src = src.slice(2)
@@ -85,10 +92,13 @@ export default {
     init() {
       if (this.boardName != null && this.boardName != '') {
         this.handleItem(this.boardName)
+          .finally(() => {
+            this.initialResize()
+          });
       }
     },
     handleItem(name) {
-      dashboardService.queryDashboardByName(name).then(res => {
+      return dashboardService.queryDashboardByName(name).then(res => {
         if (res.status == 200) {
           if (res.data) {
             this.currItem = res.data
