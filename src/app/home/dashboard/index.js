@@ -2,6 +2,9 @@ import dashboardService from '@/api/home/dashboard/dashboardService.js';
 import widgetService from '@/api/home/widget/widgetService.js';
 import Vue from "vue";
 import { GridLayout, GridItem } from "vue-grid-layout"
+import NameKeyDialog from "../components/nameKeyDialog/index.vue";
+import { exportDashboard } from "./utils/request.js";
+import { getNameKeyDialogCfg } from "./utils/config.js";
 const files = require.context('@/app/home/dashboard/widget/', true, /setting.vue|chart.vue/);
 
 export default {
@@ -9,6 +12,7 @@ export default {
   components: {
     GridLayout,
     GridItem,
+    NameKeyDialog,
   },
   props: {
     type: {}
@@ -56,7 +60,14 @@ export default {
       beChanged: false,
       selectedWidget: null,
       copyItem: null,
+      exporting: false,
+      nameKeyDialogCfg: getNameKeyDialogCfg(),
     }
+  },
+  computed: {
+    isDevMode() {
+      return sessionStorage.getItem("devMode") === "devManager";
+    },
   },
   created() {
     this.load()
@@ -295,6 +306,32 @@ export default {
     renameDashboard(item) {
       this.renameId = item.id
       this.renameLabel = item.label
+    },
+    async exportDashboard({ item }) {
+      if (this.exporting) {
+        return this.$warn("当前正在导出中，请稍后...");
+      }
+
+      const { name } = item;
+
+      this.exporting = true;
+      const { success, message } = await exportDashboard({ name });
+      this.exporting = false;
+
+      if (!success) {
+        this.$errorTip(message);
+      }
+    },
+    openNameKeyDialog({ item }) {
+      this.nameKeyDialogCfg.visible = true;
+      this.nameKeyDialogCfg.id = item.id;
+    },
+    closeNameKeyDialog() {
+      this.nameKeyDialogCfg = getNameKeyDialogCfg();
+    },
+    handleNameKeyDialogSuccess() {
+      this.refreshDashboardList();
+      this.closeNameKeyDialog();
     },
     rename(item) {
       if (this.renameLabel == null || this.renameLabel == '') {
