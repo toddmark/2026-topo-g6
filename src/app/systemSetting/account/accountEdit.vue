@@ -75,6 +75,7 @@
                     <hite-form-item label="人员" prop="userName">
                       <hite-reference
                         :items="userItems"
+                        :clickable="false"
                         paramKey="userId"
                         paramLabel="userName"
                         @closeItem="closePerson"
