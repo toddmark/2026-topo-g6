@@ -21,7 +21,10 @@
       "snmp",
       "web",
       "telnet",
-      "onvif"
+      "onvif",
+      "downLinkNode",
+      "resourceRefresh",
+      "deviceLink"
     ],
     "createStorm": false,
     "deviceControl": false
@@ -30,7 +33,9 @@
     "tooltip": false,
     "overContextMenu": [
       1,
-      3
+      2,
+      3,
+      4
     ]
   },
   "toolbar": {

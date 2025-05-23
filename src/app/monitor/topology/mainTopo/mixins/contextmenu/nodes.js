@@ -282,7 +282,9 @@ function showContextMenu(menuList, model, mainTopo, event) {
     const allSelectedEdges = mainTopo.graph.findAllByState("edge", "selected");
 
     // 删除资源
-    result.push(deleteEventHandle(allSelectedNodes, allSelectedEdges, mainTopo, event))
+    if(mainTopo.$store.getters.permissions.includes(`cmdb:resource:${model.resourceClass}:del`)) {
+      result.push(deleteEventHandle(allSelectedNodes, allSelectedEdges, mainTopo, event))
+    }
 
   }
 
@@ -383,8 +385,10 @@ const getNodes = (mainTopo, event) => {
             originData = res.data.reduce((list, item) => {
               // 数据库、中间件先去掉“性能详情”按钮，外加未知设备
               const ifTargetMeta = ["database", "middleware", "device"].some(
-                (resourceClass) =>
+                (resourceClass) =>{
+                  return;
                   mainTopo.__isMeta(model.resourceClass, resourceClass)
+                }
               );
               // 是否是性能详情
               const ifIndicatorDetail = item.columnValue === "indicator_detail";
