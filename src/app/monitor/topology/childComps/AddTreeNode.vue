@@ -87,7 +87,7 @@ export default {
         return arr;
       };
 
-      const result = getNotLeaf(this.treeData, []);
+      const result = getNotLeaf(JSON.parse(JSON.stringify(this.treeData)), []);
 
       function recombineTree(data) {
         for (let i = 0; i < data.length; i++) {
