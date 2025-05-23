@@ -238,7 +238,7 @@
           <template slot="title">
             资源信息
             <span
-              v-if="form.resourceId"
+              v-if="$$hiteConfig.topo.config.node.showHalo && form.resourceId"
               class="collapse-title-reset"
               @click.stop="resourceReset"
             >
