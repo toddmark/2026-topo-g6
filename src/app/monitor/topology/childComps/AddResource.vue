@@ -29,7 +29,7 @@
         <template v-if="!clickNextStep">
           <hite-button key="nextStep" v-if="checkFresh" @click="nextStep">下一步</hite-button>
           <hite-button key="confirm" v-if="!checkFresh" @click="confirm">确认</hite-button>
-          <hite-checkbox class="check-fresh-btn" v-model="checkFresh">刷新</hite-checkbox>
+          <hite-checkbox v-if="isShowRefreshCkb" class="check-fresh-btn" v-model="checkFresh">刷新</hite-checkbox>
         </template>
         <template v-if="clickNextStep">
           <hite-button type="default" key="lastStep" @click="lastStep">上一步</hite-button>
@@ -79,6 +79,15 @@ export default {
       checkFresh: true,
       clickNextStep: false,
     };
+  },
+
+  computed: {
+    isShowRefreshCkb() {
+      const includeMetas = ["ipDevice", "unknownSwitch"];
+      const isIncludeMeta = includeMetas.includes(this.meta);
+
+      return isIncludeMeta || !this.__isMeta(this.meta, "device");
+    },
   },
 
   watch: {
