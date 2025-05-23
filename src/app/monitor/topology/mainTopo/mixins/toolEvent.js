@@ -676,7 +676,7 @@ export default {
           topoToolVue.showStatistic();
           break;
         case "gotoLastSaveData":
-          this.updatePosition({ id: this.currentTopoId });
+          this.refreshTopo();
           this.$refs.topoTool.showSaveTip = false;
           break;
 
