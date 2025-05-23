@@ -531,16 +531,7 @@
                 </div>
               </div>
 
-              <div
-                v-if="$$hiteConfig.topo.config.node.createStorm"
-                class="card-panel top-box"
-              >
-                <!-- <div class="col-one">
-                  <div class="item">
-                    <div class="title">红色包裹内为网络风暴波及的设备</div>
-                    <img class="net-storm" src="/static/images/topo/help/netStorm.svg" alt="" />
-                  </div>
-                </div> -->
+              <div class="card-panel top-box">
                 <div class="col-two">
                   <div class="item">
                     <div class="title">快捷键</div>
