@@ -213,6 +213,7 @@ const TopoNode = (options, unregister) => {
                 r: width / 5,
                 fill: AlarmLevel[maxLevel]?.color || "#f00",
                 symbol: 'circle',
+                cursor: 'pointer',
               },
               // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
               name: 'card-alarm-marker-shape',
@@ -227,6 +228,7 @@ const TopoNode = (options, unregister) => {
                 text: Number(alarmCount) > 99 ? 99 : alarmCount,
                 fill: 'white',
                 fontSize: Math.round(width * 12 / 50),
+                cursor: 'pointer',
               },
               // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
               name: 'card-alarm-text-shape',
