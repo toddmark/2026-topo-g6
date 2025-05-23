@@ -2511,7 +2511,7 @@ export default {
   margin-left: 10px;
   padding-right: 40px;
   float: right;
-  width: 200px;
+  width: 250px;
 
   .el-slider__bar {
     background-color: transparent;

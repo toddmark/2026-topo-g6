@@ -453,7 +453,7 @@ const getNodes = (mainTopo, event) => {
       }))
     }, {
       label: "布局方式",
-      children: layoutOptions.map(item => ({
+      children: structuredClone(layoutOptions).filter((item, index) => index !== 0).map((item, index) => ({
         label: item.label,
         onClick: () => {
           mainTopo.$refs.topoTool.changeLayoutType(item);
