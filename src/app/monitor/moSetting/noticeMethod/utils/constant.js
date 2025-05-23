@@ -14,10 +14,6 @@ export const SPEECH_AUDIO = 1; //语音播报
 
 export const audioTypes = [
   {
-    label: "选择音频",
-    value: CHOOSING_AUDIO,
-  },
-  {
     label: "语音播报",
     value: SPEECH_AUDIO,
   },
