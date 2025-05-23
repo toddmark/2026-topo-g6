@@ -333,25 +333,25 @@ export default {
             search: false,
             sortable: false,
           },
-          {
-            name: "recoverTime",
-            label: "恢复时间",
-            type: Date,
-            width: 180,
-            hidden: () => {
-              return this.current.alarmStatus == "ALARM";
-            },
-          },
-          {
-            name: "recoverReason",
-            label: "恢复原因",
-            type: "enum",
-            enum: "alarm_recover_reason",
-            width: 100,
-            hidden: () => {
-              return this.current.alarmStatus == "ALARM";
-            },
-          },
+          // {
+          //   name: "recoverTime",
+          //   label: "恢复时间",
+          //   type: Date,
+          //   width: 180,
+          //   hidden: () => {
+          //     return this.current.alarmStatus == "ALARM";
+          //   },
+          // },
+          // {
+          //   name: "recoverReason",
+          //   label: "恢复原因",
+          //   type: "enum",
+          //   enum: "alarm_recover_reason",
+          //   width: 100,
+          //   hidden: () => {
+          //     return this.current.alarmStatus == "ALARM";
+          //   },
+          // },
         ],
         operation: {
           width: 70,
