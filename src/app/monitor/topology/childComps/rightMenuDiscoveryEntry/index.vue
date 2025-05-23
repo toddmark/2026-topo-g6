@@ -6,7 +6,7 @@
         <quick-mode v-if="mode === 'quick' && currentTopoId" ref="quickMode" @changeMode="changeMode"
           :plan="discovery.plan" :snmpValue="credential.parameters.communityRead" @updateForm="updateForm"
           :mode="mode" />
-        <advance-mode v-if="mode === 'advance'" ref="advanceMode" @changeMode="changeMode" :plan="discovery.plan"
+        <advance-mode v-if="mode === 'advance'" ref="advanceMode" @changeMode="changeMode" :plan="advanceModePlan"
           :disableMap="disableMap" />
       </main>
     </div>
@@ -23,6 +23,7 @@
 
 import discoveryService from "@/api/discovery/discover.js";
 import credentialService from "@/api/monitor/credentialService";
+import utils from "@/utils/utils";
 import quickMode from "./quickMode.vue";
 import advanceMode from "./advanceMode.vue";
 
@@ -98,6 +99,7 @@ export default {
       },
       credential: { parameters: {} },
       snmpChanged: false,
+      advanceModePlan: {},
     };
   },
   computed: {},
@@ -176,8 +178,14 @@ export default {
     },
 
     start() {
+      let data = this.discovery.plan;
+
+      if (this.mode === 'advance') {
+        data = this.advanceModePlan;
+      }
+
       discoveryService
-        .start(this.discovery.plan)
+        .start(data)
         .then((res) => {
           if (res.status == 200) {
             this.openResultDialog({ id: res.data });
@@ -230,6 +238,12 @@ export default {
 
     changeMode(mode) {
       this.mode = mode;
+      if (mode === "advance") {
+        const newObj = utils.jsonCopy(this.discovery.plan);
+        newObj.credentialList = [];
+
+        this.advanceModePlan = newObj;
+      }
     },
 
     findSnmpPublic() {
