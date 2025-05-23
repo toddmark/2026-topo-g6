@@ -5,6 +5,7 @@ import {
 } from "@/api/topology";
 
 import resourceService from "@/api/cmdb/resourceService";
+import { isFloatImgById } from "../../../g6Assets/utils";
 
 
 const createTopoGraph = (self) => {
@@ -32,7 +33,7 @@ const createTopoGraph = (self) => {
           // !一定要先去获取用户数据，因为要更新拓扑权限
           self.$store.dispatch("user/getUserInfo").finally(() => {
             // *2. 保存数据
-            const allSelectedNodes = self.graph.findAllByState("node", "selected");
+            const allSelectedNodes = self.graph.findAllByState("node", "selected").filter(item => !isFloatImgById(item.getModel().id));
             const getAllEdge = [];
             allSelectedNodes.forEach(item => {
               const edgesOnNode = item.getEdges();
@@ -52,9 +53,10 @@ const createTopoGraph = (self) => {
             }, {});
 
             elements = elements.map(item => {
-              item.tempId = item.id;
-              delete item.id
-              return item;
+              const newItem = structuredClone(item)
+              newItem.tempId = item.id;
+              delete newItem.id
+              return newItem;
             });
 
             const lines = [];

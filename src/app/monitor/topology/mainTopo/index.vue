@@ -1576,6 +1576,18 @@ export default {
             );
 
             if (condition) {
+              if (this.$refs["topoAlarm"]) {
+                this.$refs["topoAlarm"].loadPage({
+                  pageNum: 1,
+                  pageSize: 15,
+                  filters: [],
+                  order: "",
+                  sort: {
+                    column: "alarmTime",
+                    order: "desc",
+                  },
+                });
+              }
               updateTree = true;
               item.update({
                 alarmCount: allResource[resourceId].count,
@@ -1592,6 +1604,18 @@ export default {
             );
 
             if (condition) {
+              if (this.$refs["topoAlarm"]) {
+                this.$refs["topoAlarm"].loadPage({
+                  pageNum: 1,
+                  pageSize: 15,
+                  filters: [],
+                  order: "",
+                  sort: {
+                    column: "alarmTime",
+                    order: "desc",
+                  },
+                });
+              }
               updateTree = true;
 
               model = updateArrowColor(model, {

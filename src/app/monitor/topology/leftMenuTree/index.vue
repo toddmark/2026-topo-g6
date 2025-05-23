@@ -1,5 +1,5 @@
 <template>
-  <div class="tree-menu-container" contextmenu="">
+  <div ref="treeMenuContainer" class="tree-menu-container" contextmenu="">
     <div class="search-panel">
       <el-input
         class="tree-search"
@@ -1009,6 +1009,9 @@ export default {
         }
       }
     }
+  }
+  &.isScroll {
+    height: 50vh;
   }
 }
 .popover-menu {

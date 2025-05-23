@@ -640,6 +640,16 @@ export default {
           item.node.toFront();
         });
       }, 1000);
+
+      //随时准备去掉, 无意义的功能，但是要 http://192.168.7.24:8585/browse/NMS2-7735
+      if (this.config.topoAlarm) {
+        const dom = this.getLeftTree().$refs["treeMenuContainer"];
+        dom.classList.add("isScroll");
+      } else {
+        const dom = this.getLeftTree().$refs["treeMenuContainer"];
+        dom.classList.remove("isScroll");
+      }
+      // 随时准备去掉 end
     },
   },
 };
