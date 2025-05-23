@@ -2,11 +2,11 @@
   <div class="container metrics-container">
     <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
-        <resource-tree 
+        <resource-tree
           :nodeClick="getResourceMetrics"
           ref="resourceTree"
           @getFirstLeaf="getFirstLeaf"
-          ignore="Subnet,device"
+          ignore="Subnet,ipDevice,macDevice,hubDevice,unknownSwitch"
         />
       </div>
       <div class="rightsideBody" slot="rightside">
