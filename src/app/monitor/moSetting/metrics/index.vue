@@ -4,7 +4,7 @@
       <div class="leftsideBody" slot="leftside">
         <resource-tree
           ref="resourceTree"
-          :ignore="['Subnet', 'device']"
+          :ignore="['Subnet', 'ipDevice', 'macDevice', 'hubDevice', 'unknownSwitch']"
           @nodeClick="getResourceMetrics"
         />
       </div>
