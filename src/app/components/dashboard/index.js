@@ -172,6 +172,8 @@ export default {
             this.panelSumIndialog = true;
           }
         }, 200)
+      } else {
+        this.panelSumIndialog = true;
       }
     }
   }
