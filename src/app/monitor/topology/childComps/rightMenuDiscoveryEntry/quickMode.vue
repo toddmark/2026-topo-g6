@@ -72,7 +72,7 @@ export default {
           {
             required: true,
             message: "不能为空",
-            trigger: "trigger",
+            trigger: "change",
           },
         ],
       },
