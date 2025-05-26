@@ -262,19 +262,19 @@ export default {
         backupService.importFileAnalysis(formData).then((res) => {
           if (res.status === 200) {
             this.importProcess = 0;
+            this.backupForm.importOptions = [];
+            this.backupForm.importCheckOptions = [];
             this.$message.success("文件解析成功");
             const contentKeys = Object.keys(res.data.contentInfo);
-            this.backupForm.importOptions = this.backupOptions.filter((item) =>
+            this.backupForm.importOptions = structuredClone(this.backupOptions).filter((item) =>
               contentKeys.includes(item.value)
             );
             this.backupForm.importCheckOptions = contentKeys;
             contentKeys.forEach((item) => {
-              this.backupForm.importOptions = this.backupForm.importOptions.map(
-                (item) => ({
-                  value: item.value,
-                  label: `${item.label}(${res.data.contentInfo[item.value]})`,
-                })
+              const currentOption = this.backupForm.importOptions.find(
+                (i) => i.value === item
               );
+              currentOption.label = `${currentOption.label}(${res.data.contentInfo[item]})`;
             });
           }
         });
