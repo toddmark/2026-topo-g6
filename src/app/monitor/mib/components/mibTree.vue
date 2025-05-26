@@ -73,6 +73,7 @@ export default {
   created() {
     const dictionaryManufacturer = this.$store.getters.dictionaryInfo.network_manufacturer
     this.manufacturerOptions['common'] = '公共MIB库'
+    this.manufacturerOptions['other'] = '其他'
     dictionaryManufacturer.options.forEach(op => {
       this.manufacturerOptions[op.value] = op.label
     })
@@ -117,8 +118,13 @@ export default {
           this.treeData = []
           if(res.data) {
             let commonManufacturer = null
+            let otherManufacturers = null
             for(const entry of Object.entries(res.data)) {
-              if(entry[0] != 'common') {
+              if (entry[0] === 'common') {
+                commonManufacturer = entry
+              } else if (entry[0] === 'other') {
+                otherManufacturers = entry
+              } else {
                 this.treeData.push({
                   nodeId: entry[0],
                   iconType: "manufacturer",
@@ -134,8 +140,6 @@ export default {
                     isLeaf: e.containsChild? false: true
                   })): []
                 })
-              } else {
-                commonManufacturer = entry
               }
             }
             if(commonManufacturer != null) {
@@ -147,6 +151,23 @@ export default {
                 isLeaf: commonManufacturer[1] && commonManufacturer[1].length > 0? false: true,
                 childModels: commonManufacturer[1] && commonManufacturer[1].length > 0? commonManufacturer[1].map(e => ({
                   manufacturerId: commonManufacturer[0],
+                  nodeId: e.id,
+                  id: e.id,
+                  label: e.mibName,
+                  iconType: 'document',
+                  isLeaf: e.containsChild? false: true
+                })): []
+              })
+            }
+            if (otherManufacturers != null) {
+              this.treeData.push({
+                nodeId: otherManufacturers[0],
+                iconType: "manufacturer",
+                id: otherManufacturers[0],
+                label: this.manufacturerOptions[otherManufacturers[0]] != null? this.manufacturerOptions[otherManufacturers[0]]: otherManufacturers[0],
+                isLeaf: otherManufacturers[1] && otherManufacturers[1].length > 0? false: true,
+                childModels: otherManufacturers[1] && otherManufacturers[1].length > 0? otherManufacturers[1].map(e => ({
+                  manufacturerId: otherManufacturers[0],
                   nodeId: e.id,
                   id: e.id,
                   label: e.mibName,

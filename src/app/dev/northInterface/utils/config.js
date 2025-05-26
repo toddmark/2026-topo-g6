@@ -135,6 +135,7 @@ export const getDefaultHistoryDialog = ({ vm } = {}) => {
         ],
       },
       sort: { column: "id", order: "desc" },
+      total: 0,
     },
     page: [],
     methodMap,

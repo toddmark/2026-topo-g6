@@ -90,6 +90,7 @@ export default {
       enumMap: {},
       optionMap: {},
       resourceNameLabelMap: {},
+      lastSearchConfig: {},
       dateRangePickerOptions: getDatePickerOptions(),
       advancedSearched: false // 是否进行过高级搜索
     }
@@ -176,6 +177,10 @@ export default {
         this.$set(this.config, "pageSize", this.$$pageSizes[0]);
       }
       this.loadPage();
+    },
+    refresh(args = {}) {
+      const { config = this.lastSearchConfig } = args;
+      this.$emit("load", config);
     },
     onKeywordSearch() {
       this.config.pageNum = 1
@@ -442,6 +447,9 @@ export default {
       if (config.sort != null) {
 
       }
+
+      this.lastSearchConfig = JSON.parse(JSON.stringify(config));
+
       this.$emit("load", config);
     },
     changeHandle(index, val, filter) {
