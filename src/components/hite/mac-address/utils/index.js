@@ -28,6 +28,13 @@ export const extractIPAddresses = ({ text, type }) => {
   return result;
 };
 
+export const splitMacAddress = ({ mac }) => {
+  // 检查分隔符是 `:` 还是 `-`
+  const separator = mac.includes(":") ? ":" : "-";
+  // 按分隔符分割并返回数组
+  return mac.split(separator);
+};
+
 export const getCursorPosition = (el) => {
   let cursorPos = 0;
   let selectRange = null;
