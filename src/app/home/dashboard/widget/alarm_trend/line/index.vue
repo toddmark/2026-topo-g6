@@ -208,6 +208,10 @@ export default {
               textStyle: {
                 color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626"
               },
+              // 翻页按钮颜色
+              pageIconColor: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+              // 翻页按钮不激活的颜色
+              pageIconInactiveColor: this.$$theme == 'dark' ? "#555B67" : "#DEDEDE",
             },
             grid: {
               top: 45,
@@ -354,13 +358,13 @@ export default {
     },
     cutFormatterDate(value, reserveFormat) {
       if(reserveFormat == 'M') {  // 显示到分
-        return utils.timestampToString(value, 'MM-dd HH:mm') 
+        return utils.timestampToString(value, 'MM-dd HH:mm')
       } else if(reserveFormat == 'H') { // 显示到时
         return utils.timestampToString(value, 'MM-dd HH')
       } else if(reserveFormat == 'D') { // 显示到天
-        return utils.timestampToString(value, 'MM-dd') 
+        return utils.timestampToString(value, 'MM-dd')
       }
-      return utils.timestampToString(value, 'MM-dd HH:mm') 
+      return utils.timestampToString(value, 'MM-dd HH:mm')
     },
     resetBeginTime(beginTime, endTime) {
       const time = (endTime - beginTime) / 20 / 1000;
