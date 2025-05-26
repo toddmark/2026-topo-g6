@@ -13,7 +13,7 @@
                 label-width="120px"
               >
                 <hite-form-item label="备份项" props="backupOptions">
-                  <el-checkbox-group v-model="backupForm.backupOptions">
+                  <el-checkbox-group v-model="backupForm.checkOptions">
                     <el-checkbox
                       class="check-item"
                       v-for="item in backupOptions"
@@ -27,13 +27,25 @@
                 <hite-form-item label="操作">
                   <hite-button type="primary" @click="backup">备份</hite-button>
                 </hite-form-item>
-                <div aria-placeholder="placeholder" style="height: 32px"></div>
+                <!-- <div aria-placeholder="placeholder" style="height: 69px"></div> -->
                 <el-divider></el-divider>
                 <hite-form-item label="状态">
                   <p class="backup-status">
-                    <span class="text success">完成</span>
-                    <span class="file">🗎数据备份_2025_05_22_10:22:02.rar</span>
-                    <el-link type="primary">下载</el-link>
+                    <template v-if="!backupStatus.lastFile"> -- </template>
+                    <template v-else>
+                      <span
+                        :class="[
+                          'text',
+                          {
+                            success: backupStatus.status == 1,
+                            error: backupStatus.status == 2,
+                          },
+                        ]"
+                        >{{ statusEnum[backupStatus.status] }}</span
+                      >
+                      <span class="file">🗎{{ backupStatus.lastFile }}</span>
+                      <el-link type="primary" @click="clickDown">下载</el-link>
+                    </template>
                   </p>
                 </hite-form-item>
               </hite-form>
@@ -54,24 +66,32 @@
                 <hite-form-item label="备份文件" props="backupOptions">
                   <p class="backup-status">
                     <span>
-                      <span v-if="!file"><el-link  type="primary" @click="openUpload">点击</el-link>上传附件</span>
-                      <span v-else class="file">{{ file.name }}</span>
+                      <span
+                        ><el-link type="primary" @click="openUpload"
+                          >点击</el-link
+                        >上传附件</span
+                      >
+                      <span v-if="file" class="file">{{ file.name }}</span>
                       <input
                         type="file"
                         ref="fileInput"
                         style="display: none"
                         @change="uploaded"
-                        accept=".topology"
+                        accept=".hbk"
                       />
                     </span>
                   </p>
                 </hite-form-item>
 
-                <hite-form-item label="导入内容" props="backupOptions">
-                  <el-checkbox-group v-model="backupForm.importOptions">
+                <hite-form-item
+                  v-if="backupForm.importOptions.length > 0"
+                  label="导入内容"
+                  props="backupOptions"
+                >
+                  <el-checkbox-group v-model="backupForm.importCheckOptions">
                     <el-checkbox
                       class="check-item"
-                      v-for="item in backupOptions"
+                      v-for="item in backupForm.importOptions"
                       :label="item.value"
                       :key="item.value"
                       :disabled="item.disabled"
@@ -79,15 +99,24 @@
                     </el-checkbox>
                   </el-checkbox-group>
                 </hite-form-item>
+                <hite-form-item label="清空原数据">
+                  <el-switch
+                    v-model="backupForm.clearData"
+                    active-text="启用"
+                    inactive-text="停用"
+                  />
+                </hite-form-item>
                 <hite-form-item label="操作">
-                  <hite-button type="primary" @click="backup">导入</hite-button>
+                  <hite-button type="primary" @click="clickImport"
+                    >导入</hite-button
+                  >
                 </hite-form-item>
                 <el-divider></el-divider>
                 <hite-form-item label="导入进度">
                   <el-progress
                     :text-inside="true"
                     :stroke-width="24"
-                    :percentage="57"
+                    :percentage="importProcess"
                     status="success"
                   ></el-progress>
                 </hite-form-item>
@@ -97,25 +126,56 @@
         </main>
       </hite-col>
     </hite-row>
+    <hite-beeper
+      id="backupTopic"
+      topics="data_backup"
+      @beep="topicBackup"
+    ></hite-beeper>
+    <hite-beeper
+      v-if="uuid"
+      :id="topicsUUID"
+      :topics="topicsUUID"
+      @beep="topicImport"
+    ></hite-beeper>
   </div>
 </template>
 
 <script>
+import backupService from "@/api/systemSetting/database/backupService.js";
+import { error } from "shelljs";
+
 export default {
   name: "HportalThalesIndex",
 
+  computed: {
+    topicsUUID() {
+      return `data_backup_${this.uuid}`;
+    },
+  },
   data() {
     return {
       backupOptions: [
         // { value: "1", label: "访问凭据", disabled: true },
-        { value: "2", label: "资源" },
-        { value: "3", label: "拓扑图" },
-        { value: "4", label: "账户" },
-        { value: "5", label: "角色" },
+        // { value: "resource", label: "资源" },
+        // { value: "topology", label: "拓扑图" },
+        // { value: "role", label: "账户" },
+        // { value: "account", label: "角色" },
       ],
       backupForm: {
-        backupOptions: ["2", "3", "4", "5"],
+        checkOptions: [],
         importOptions: [],
+        importCheckOptions: [],
+        clearData: true,
+      },
+      backupStatus: {
+        lastFile: null,
+        status: "", // 0：执行中，1：成功，2：失败
+        recordId: null,
+      },
+      statusEnum: {
+        0: "执行中",
+        1: "成功",
+        2: "失败",
       },
       backupFormRules: {
         backupOptions: [
@@ -124,13 +184,50 @@ export default {
         protocol: [{ required: true, message: "不能为空", trigger: "blur" }],
       },
       file: null,
+      uuid: null,
+      importProcess: 0,
     };
   },
 
-  mounted() {},
+  mounted() {
+    this.init();
+  },
 
   methods: {
-    backup() {},
+    init() {
+      // 1. 获取默认数据
+      backupService.getBackupItems().then((res) => {
+        this.backupOptions = res.data.map((item) => ({
+          value: item.item,
+          label: item.label,
+        }));
+        this.backupForm.checkOptions = res.data.map((item) => item.item);
+
+        // 2. 获取最后一次备份状态
+        this.getLastFile();
+      });
+    },
+    getLastFile() {
+      backupService.getLastBackupItem().then((res) => {
+        if (res.data.id) {
+          this.backupForm.checkOptions = res.data.itemList;
+          this.backupStatus = {
+            lastFile: res.data.fileName,
+            status: res.data.status,
+            recordId: res.data.id,
+          };
+        }
+      });
+    },
+    backup() {
+      backupService
+        .backupStart({ itemList: this.backupForm.checkOptions })
+        .then((res) => {
+          if (res.status === 200) {
+            this.$message.success("备份成功");
+          }
+        });
+    },
     openUpload() {
       this.$refs.fileInput.click();
     },
@@ -147,7 +244,7 @@ export default {
           return;
         }
 
-        if (!file.name.includes(".topology")) {
+        if (!file.name.includes(".hbk")) {
           this.$message({
             message: "文件格式不正确，请重新上传！",
             type: "warning",
@@ -156,6 +253,68 @@ export default {
           return;
         }
         this.file = file;
+        const formData = new FormData();
+        formData.append("file", this.file);
+        backupService.importFileAnalysis(formData).then((res) => {
+          if (res.status === 200) {
+            this.importProcess = 0;
+            this.$message.success("文件解析成功");
+            const contentKeys = Object.keys(res.data.contentInfo);
+            this.backupForm.importOptions = this.backupOptions.filter((item) =>
+              contentKeys.includes(item.value)
+            );
+            this.backupForm.importCheckOptions = contentKeys;
+            contentKeys.forEach((item) => {
+              this.backupForm.importOptions = this.backupForm.importOptions.map(
+                (item) => ({
+                  value: item.value,
+                  label: `${item.label}(${res.data.contentInfo[item.value]})`,
+                })
+              );
+            });
+          }
+        });
+      }
+    },
+
+    clickDown() {
+      backupService
+        .downloadBackupFile(this.backupStatus.recordId)
+        .then((res) => {
+          this.$message.success("下载成功");
+        });
+    },
+
+    clickImport() {
+      if (!this.file) {
+        this.$message.error("请选择文件");
+        return;
+      }
+      const formData = new FormData();
+      formData.append("file", this.file);
+      backupService
+        .importBackup(
+          formData,
+          this.backupForm.clearData,
+          this.backupForm.importCheckOptions
+        )
+        .then((res) => {
+          if (res.status === 200) {
+            this.$message.success("导入成功");
+            this.uuid = res.data.uuid;
+          }
+        });
+    },
+    topicBackup(e) {
+      if (e.data_backup) {
+        this.getLastFile();
+      }
+    },
+    topicImport(e) {
+      const content = e[this.topicsUUID];
+      const maxProcess = Math.max(...content);
+      if (!isNaN(maxProcess)) {
+        this.importProcess = maxProcess;
       }
     },
   },
@@ -176,6 +335,9 @@ export default {
   margin-right: 20px;
   &.success {
     color: #339f28;
+  }
+  &.error {
+    color: #ff0000;
   }
 }
 </style>
