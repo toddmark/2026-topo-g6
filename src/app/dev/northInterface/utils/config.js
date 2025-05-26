@@ -22,6 +22,8 @@ export const getTableConfig = function () {
       {
         name: "type",
         label: "类型",
+        type: "enum",
+        options: typeOpts,
         width: 156,
       },
       {
