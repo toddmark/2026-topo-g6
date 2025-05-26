@@ -133,7 +133,7 @@
           @click="confirmAddScan"
           :loading="addScanLoading"
           v-if="mode !== 'review'"
-          >确定</hite-button
+          >执行</hite-button
         >
       </div>
     </hite-dialog>
