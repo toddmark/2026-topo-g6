@@ -20,6 +20,19 @@ export default {
   components: {
   },
   computed: {
+    addScanDialogTitle() {
+      let title = "";
+
+      if (this.mode === "edit") {
+        title = "执行IP扫描";
+      } else if (this.mode === "add") {
+        title = "新增IP扫描";
+      } else {
+        title = "查看IP扫描";
+      }
+
+      return title;
+    },
   },
   created() {
   },

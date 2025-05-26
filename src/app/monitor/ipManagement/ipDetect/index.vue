@@ -36,9 +36,7 @@
       </div>
     </div>
     <hite-dialog
-      :title="
-        (mode === 'edit' ? '编辑' : mode === 'add' ? '新增' : '查看') + 'IP扫描'
-      "
+      :title="addScanDialogTitle"
       :visible.sync="dialogAddScanVisible"
       width="600px"
       @close="closeAddScanDialog"
