@@ -142,7 +142,7 @@
                     </el-col>
                     <el-col :span="24">
                       <hite-form-item label="" prop="tip">
-                        <div class="avater-word" style="margin-left: 0;">适用于登录页和关注页显示</div>
+                        <div class="avater-word" style="margin-left: 0;">适用于登录页和关于页显示</div>
                       </hite-form-item>
                     </el-col>
                   </el-row>
