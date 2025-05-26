@@ -24,10 +24,10 @@
                     </el-checkbox>
                   </el-checkbox-group>
                 </hite-form-item>
+                <div aria-placeholder="placeholder" style="height: 74px"></div>
                 <hite-form-item label="操作">
                   <hite-button type="primary" @click="backup">备份</hite-button>
                 </hite-form-item>
-                <!-- <div aria-placeholder="placeholder" style="height: 69px"></div> -->
                 <el-divider></el-divider>
                 <hite-form-item label="状态">
                   <p class="backup-status">
@@ -84,9 +84,9 @@
                 </hite-form-item>
 
                 <hite-form-item
-                  v-if="backupForm.importOptions.length > 0"
                   label="导入内容"
                   props="backupOptions"
+                  style="height: 112px"
                 >
                   <el-checkbox-group v-model="backupForm.importCheckOptions">
                     <el-checkbox
@@ -98,6 +98,10 @@
                       >{{ item.label }}
                     </el-checkbox>
                   </el-checkbox-group>
+
+                  <i v-if="backupForm.importOptions.length === 0"
+                    >(请先选择文件)</i
+                  >
                 </hite-form-item>
                 <hite-form-item label="清空原数据">
                   <el-switch
@@ -314,7 +318,9 @@ export default {
       const content = e[this.topicsUUID];
       const maxProcess = Math.max(...content);
       if (!isNaN(maxProcess)) {
-        this.importProcess = maxProcess;
+        if (maxProcess > this.importProcess) {
+          this.importProcess = maxProcess;
+        }
       }
     },
   },
