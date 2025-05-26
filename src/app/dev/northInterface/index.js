@@ -227,7 +227,7 @@ export default {
           northInterfaceService.deleteRecord(ids).then((res) => {
             if (res.status === 200) {
               this.$deleteInfo(res.data);
-              this.$refs.historyTable.reloadData();
+              this.$refs.historyTable.refresh();
             } else {
               this.$errorTip("删除失败:" + res.message);
             }
@@ -250,7 +250,7 @@ export default {
           northInterfaceService.deleteRecord([row.id]).then((res) => {
             if (res.status === 200) {
               this.$deleteInfo(res.data);
-              this.$refs.historyTable.reloadData();
+              this.$refs.historyTable.refresh();
             } else {
               this.$errorTip("删除失败:" + res.message);
             }
