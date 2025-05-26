@@ -952,6 +952,7 @@ button.el-picker-panel__icon-btn {
   line-height: 22px;
   font-weight: 400;
   padding: 8px;
+  word-break: break-all;
 
   &.is-dark {
     background: var(--el-tooltip-bg);
