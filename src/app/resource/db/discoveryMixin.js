@@ -40,7 +40,8 @@ export default {
         }
       }
       //ipDevice和unknownSwitch特殊处理，
-      if (metaName === "ipDevice" || metaName === "unknownSwitch") {
+      const specialMeta = ["snmpDevice", "ipDevice", "unknownSwitch"];
+      if (specialMeta.includes(metaName)) {
         return true;
       }
 
