@@ -564,7 +564,7 @@
                       </hite-row>
                       <hite-row v-if="form.detectorExpression.indicator !=null && form.detectorExpression.indicator != '' && form.detectorExpression.resourceClass != 'Link' && form.detectorExpression.resourceClass != 'PhysicalLink'">
                         <hite-col :span="12">
-                          <hite-form-item label="快照指标" prop="snapshotIndicator">
+                          <hite-form-item label="参考指标" prop="snapshotIndicator">
                             <hite-input :value="form.detectorExpression.snapshotIndicator?form.detectorExpression.snapshotIndicator.label: ''" readonly="readonly"></hite-input>
                           </hite-form-item>
                         </hite-col>

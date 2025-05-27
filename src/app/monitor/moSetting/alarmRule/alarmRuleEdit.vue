@@ -127,7 +127,7 @@
                 </hite-row>
                 <hite-row v-if="form.indicator !=null && form.indicator != '' && form.resourceClass != 'Link' && form.resourceClass != 'PhysicalLink'">
                   <hite-col :span="12">
-                    <hite-form-item label="快照指标" prop="snapshotIndicator">
+                    <hite-form-item label="参考指标" prop="snapshotIndicator">
                       <hite-reference :items="form.snapshotIndicator" paramKey="id" paramLabel="label" @closeItem="closeSnapshotIndicator" placeholder="请选择">
                         <div class="append-icon" @click="openSnapshotIndicatorDialog">
                           <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
@@ -225,7 +225,7 @@
         <hite-button @click="confirmFaPkg">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="快照指标" :visible.sync="dialogSnapshotIndicatorVisible" width="1275px" height="80%" @close="dialogSnapshotIndicatorVisible = false">
+    <hite-dialog title="参考指标" :visible.sync="dialogSnapshotIndicatorVisible" width="1275px" height="80%" @close="dialogSnapshotIndicatorVisible = false">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="snapshotIndicatorTable" v-model="indicatorTableConfig" :page="indicatorPage" @load="getIndicatorList">
