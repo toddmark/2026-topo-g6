@@ -371,8 +371,7 @@ const TopoNode = (options, unregister) => {
         height = height || 50;
         x = width / 2;
         y = height / 2;
-        const circleBg = ['', '#44b2ff', '#f2eb40', '#f88240', '#ac2de9', '#f84040',];
-
+        const circleBg = ['', '#9FAEC9', '#52BC48', '#2D9EED', '#C23AB5', '#FFC739', '#E77104', '#DC2222'];
         const back1 = group.addShape('circle', {
           zIndex: -3,
           attrs: {

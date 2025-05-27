@@ -1152,7 +1152,7 @@ export default {
             item.toBack();
           }
         });
-      }, 500);
+      }, 1000);
     },
     updateCurrentHull() {
       if (this.currentHull && !this.updatingHull) {
