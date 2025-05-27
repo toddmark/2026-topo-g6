@@ -13,7 +13,10 @@
                 label-width="120px"
               >
                 <hite-form-item label="备份项" props="backupOptions">
-                  <el-checkbox-group v-model="backupForm.checkOptions" style="width: 200px">
+                  <el-checkbox-group
+                    v-model="backupForm.checkOptions"
+                    style="width: 200px"
+                  >
                     <el-checkbox
                       class="check-item"
                       v-for="item in backupOptions"
@@ -88,7 +91,10 @@
                   props="backupOptions"
                   style="height: 112px"
                 >
-                  <el-checkbox-group v-model="backupForm.importCheckOptions" style="width: 200px">
+                  <el-checkbox-group
+                    v-model="backupForm.importCheckOptions"
+                    style="width: 200px"
+                  >
                     <el-checkbox
                       class="check-item"
                       v-for="item in backupForm.importOptions"
@@ -266,9 +272,9 @@ export default {
             this.backupForm.importCheckOptions = [];
             this.$message.success("文件解析成功");
             const contentKeys = Object.keys(res.data.contentInfo);
-            this.backupForm.importOptions = structuredClone(this.backupOptions).filter((item) =>
-              contentKeys.includes(item.value)
-            );
+            this.backupForm.importOptions = structuredClone(
+              this.backupOptions
+            ).filter((item) => contentKeys.includes(item.value));
             this.backupForm.importCheckOptions = contentKeys;
             contentKeys.forEach((item) => {
               const currentOption = this.backupForm.importOptions.find(
@@ -304,8 +310,10 @@ export default {
         )
         .then((res) => {
           if (res.status === 200) {
-            this.$message.success("导入成功");
             this.uuid = res.data.uuid;
+            this.importTimer = setInterval(() => {
+              this.importProcess++;
+            }, 1000);
           }
         });
     },
@@ -319,6 +327,9 @@ export default {
       const maxProcess = Math.max(...content);
       if (!isNaN(maxProcess)) {
         if (maxProcess > this.importProcess) {
+          if (maxProcess > 95) {
+            clearInterval(this.importTimer);
+          }
           this.importProcess = maxProcess;
         }
       }
