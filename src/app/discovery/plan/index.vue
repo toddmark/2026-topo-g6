@@ -48,21 +48,6 @@
             </hite-form-item>
           </hite-col>
         </hite-row>
-        <hite-row>
-          <hite-col :span="12">
-            <hite-form-item label="摄像头嗅探" prop="cameraSnifferEnable">
-              <hite-switch v-model="newDeviceSetting.form.cameraSnifferEnable"
-                active-text="启用"
-                inactive-text="停用">
-              </hite-switch>
-            </hite-form-item>
-          </hite-col>
-          <hite-col :span="12">
-            <hite-form-item label="入库方式" prop="cameraSnifferImportMode">
-              <hite-radio-group v-model="newDeviceSetting.form.cameraSnifferImportMode" :options="importModeOptions" />
-            </hite-form-item>
-          </hite-col>
-        </hite-row>
 
         <hite-row>
           <hite-col :span="24">

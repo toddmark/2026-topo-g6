@@ -63,15 +63,11 @@ export default {
           newDeviceEnable: false,
           newDeviceImportMode: 1,
           cameraSnifferId: null,
-          cameraSnifferEnable: false,
-          cameraSnifferImportMode: 1,
           snifferRange: []
         },
         rules: {
           // newDeviceEnable: [{ required: true, message: "不能为空", trigger: "change" }],
-          // cameraSnifferEnable: [{ required: true, message: "不能为空", trigger: "change" }],
           // newDeviceImportMode: [{ required: true, message: "不能为空", trigger: "change" }],
-          // cameraSnifferImportMode: [{ required: true, message: "不能为空", trigger: "change" }],
         },
         loading: false,
       },
@@ -198,8 +194,6 @@ export default {
             this.newDeviceSetting.form.newDeviceEnable = data1.enable
             this.newDeviceSetting.form.newDeviceImportMode = data1.inDbType
             this.newDeviceSetting.form.cameraSnifferId = data2.id
-            this.newDeviceSetting.form.cameraSnifferEnable = data2.enable
-            this.newDeviceSetting.form.cameraSnifferImportMode = data2.inDbType
             this.newDeviceSetting.form.snifferRange = data2.range
           }
           this.newDeviceSetting.visible = true
@@ -222,8 +216,6 @@ export default {
         newDeviceEnable: false,
         newDeviceImportMode: 1,
         cameraSnifferId: null,
-        cameraSnifferEnable: false,
-        cameraSnifferImportMode: 1,
         snifferRange: []
       }
       this.newDeviceSetting.visible = false
@@ -240,9 +232,7 @@ export default {
             type: 1,
           })
           params.push({
-            enable: this.newDeviceSetting.form.cameraSnifferEnable,
             id: this.newDeviceSetting.form.cameraSnifferId,
-            inDbType: this.newDeviceSetting.form.cameraSnifferImportMode,
             type: 2,
             range: this.newDeviceSetting.form.snifferRange
           })
