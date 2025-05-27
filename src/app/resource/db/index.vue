@@ -27,7 +27,6 @@
                 <hite-button key="locate" @click="openIpTableDialog">IP定位</hite-button>
                 <hite-button key="create" v-permission="$ifLikeAdministrator() || [`cmdb:resource:${current.name}:add`]" @click="addClick">新增</hite-button>
                 <hite-button key="delete" v-permission="$ifLikeAdministrator() || [`cmdb:resource:${current.name}:del`]" @click="batchDelete">删除</hite-button>
-                <hite-button key="changeMeta" v-permission="isShowChangeMetaBtn" @click="batchChangeMeta">切换类型</hite-button>
                 <hite-button key="refresh" v-if="hasDiscovery(current.name,true)" @click="openBatchResourceDiscovery(current.name)">刷新</hite-button>
                 <hite-button key="importManagementInfo" v-if="showImportManagementInfoBtn" @click="openImportManagementInfoDialog">导入管理信息</hite-button>
                 <upload-excel key="import" class="import-btn" :onSuccess="importSuccess" btnText="导入" v-if="showImportBtn">
@@ -63,13 +62,6 @@
       :disableItems="discovery.disableItems"
       :hideMap="discovery.hideMap"
     ></discovery-dialog>
-
-    <change-meta-dialog
-      v-if="changeMetaDialogConfig.visible"
-      :visible="changeMetaDialogConfig.visible"
-      :list="changeMetaDialogConfig.list"
-      @close="closeChangeMetaDialog"
-    />
 
     <hite-dialog :title="'选择资源类型'" :visible.sync="selectMetaAdd.visible" width="500px" height="50%" :append-to-body="false" @close="closeSelectMetaAdd">
       <div class="dialog-wrapper" :v-if="selectMetaAdd.visible">

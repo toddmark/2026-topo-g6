@@ -6,12 +6,10 @@ import { getArray } from "@/utils/index";
 import metaResource from "@/app/components/meta/resource/index.vue";
 import UploadExcel from '@/components/element-admin/UploadExcel/index.vue'
 import ImportDialog from "./components/importDialog/index.vue";
-import ChangeMetaDialog from "./components/changeMetaDialog/index.vue";
 import ImportManagementInfoDialog from "./components/importManagementInfoDialog/index.vue";
 import LinkRefresh from "@/app/monitor/topology/childComps/linkRefresh/index.vue";
 import {
   getImportDialogConfig,
-  getChangeMetaDialogConfig,
   getImportManagementInfoDialogConfig,
   label2KeyForImport,
   filterLabel2Key,
@@ -29,7 +27,6 @@ export default {
     metaResource,
     UploadExcel,
     ImportDialog,
-    ChangeMetaDialog,
     ImportManagementInfoDialog,
     LinkRefresh,
   },
@@ -79,15 +76,6 @@ export default {
       }
       return false
     },
-    isShowChangeMetaBtn() {
-      const targetMeta = ["ipDevice", "unknownCam"].includes(this.current.name);
-      return (
-        targetMeta &&
-        (this.$ifLikeAdministrator() || [
-          `cmdb:resource:${this.current.name}:edit`,
-        ])
-      );
-    },
   },
   created() {
   },
@@ -130,7 +118,6 @@ export default {
       hosts: {},
       importBtnLoading: false,
       importDialogConfig: getImportDialogConfig(),
-      changeMetaDialogConfig: getChangeMetaDialogConfig(),
       importManagementInfoDialogConfig: getImportManagementInfoDialogConfig(),
       currentSearchModel: {},
       ipFilter: '',
@@ -393,15 +380,6 @@ export default {
       }).catch(() => {
       })
     },
-    batchChangeMeta() {
-      const selection = this.$refs.table.getSelection();
-
-      if (selection.length === 0) {
-        return this.$warn("请选择需要切换类型的资源!");
-      }
-
-      this.openChangeMetaDialog({ list: selection });
-    },
     rowAction(row, index, action) {
       //! 这里显然应该用switch更好，忙发布，下次改！
       if (action === "discovery") {
@@ -409,8 +387,6 @@ export default {
         this.openDeviceRefresh(row);
       } else if (action === "edit") {
         this.editAction(row);
-      } else if (action === "changeMeta") {
-        this.openChangeMetaDialog({ list: [row] });
       } else if (action === "delete") {
         this.$hiteConfirm('确认删除吗?', '提示', {
           confirmButtonText: '确定',
@@ -466,13 +442,6 @@ export default {
       } else if (resourceStatus === "requestFailed") {
         this.$error("读取资源失败", res);
       }
-    },
-    openChangeMetaDialog({ list }) {
-      this.changeMetaDialogConfig.visible = true;
-      this.changeMetaDialogConfig.list = list;
-    },
-    closeChangeMetaDialog() {
-      this.changeMetaDialogConfig = getChangeMetaDialogConfig();
     },
     deleteAction(row) {
       formDataService.deletes(this.formName, row.id).then(res => {
@@ -695,22 +664,6 @@ export default {
                 permission: ({ row }) => this.$ifLikeAdministrator() || `cmdb:resource:${row.metaClass}:del`,
                 act: this.rowAction
               }]
-
-              const ifHasChangeMeta = ['ipDevice', 'device', 'webcam', 'unknownCam'].includes(this.current.name);
-
-              if (ifHasChangeMeta) {
-                actions.splice(2, 0, {
-                  name: "changeMeta",
-                  label: "切换类型",
-                  icon: "&#xe6bf;",
-                  hide: true,
-                  permission: ({ row }) => this.$ifLikeAdministrator() || `cmdb:resource:${row.metaClass}:edit`,
-                  validate: (row, index) => {
-                    return ["ipDevice", "unknownCam"].includes(row.metaClass);
-                  },
-                  act: this.rowAction
-                })
-              }
 
               const linkRefresh = ['network', 'host', 'terminal', 'ipDevice', 'macDevice', 'unknownSwitch'];
               if (linkRefresh.some(item => this.__isMeta(this.current.name, item))) {

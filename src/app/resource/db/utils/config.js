@@ -64,13 +64,6 @@ export const getImportDialogConfig = () => {
   };
 };
 
-export const getChangeMetaDialogConfig = () => {
-  return {
-    visible: false,
-    list: [],
-  };
-};
-
 export const label2KeyForImport = {
   ["资源类型"]: {
     key: "metaClass",
