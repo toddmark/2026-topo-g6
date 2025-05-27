@@ -3,7 +3,7 @@
     <div class="health-container" v-if="settingData.resourceId>0 && form.resultList">
       <div class="health-left">
         <div class="health-left-top">
-          <el-tooltip v-if="form.fitnessStatus!=='normal'" placement="right" :offset="70" :visible-arrow="false" popper-class="dashboard-health-left-top-tooltip">
+          <el-tooltip v-if="form.fitnessStatus!=='normal' && form.resultList && form.resultList.length > 0" placement="right" :offset="70" :visible-arrow="false" popper-class="dashboard-health-left-top-tooltip">
             <div class="health-left-top-tooltip-anchor"></div>
             <template slot="content">
               <div v-for="item in form.resultList" style="margin-top: 2px; margin-bottom: 2px;" :key="item.column">
