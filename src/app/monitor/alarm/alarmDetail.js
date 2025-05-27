@@ -25,7 +25,7 @@ import AlarmInput from '@/app/components/alarm/input';
 
 import { getKeywords } from "./utils/index";
 import VideoPlayDialog from "./detail/components/videoPlayDialog/index.vue";
-import { getVideoDialogCfg } from "./utils/config";
+import { getVideoDialogCfg, getDefaultTrapRuleForm } from "./utils/config";
 
 export default {
   name: 'alarmDetail',
@@ -142,24 +142,7 @@ export default {
       snapshotDataDialogVisible: false,
       snapshotData: null,
       trapRuleDialogVisible: false,
-      trapRuleForm: {
-        alarmConfig: {},
-        enable: true,
-        ip: "",
-        label: "",
-        flag: "",
-        level: 1,
-        oid: "",
-        alarmSpecific: "",
-        restoreConfig: {},
-        trapType: "",
-        restoreTrapType: "",
-        restoreOid: "",
-        restoreCustom: false,
-        restoreSpecific: "",
-        version: "",
-        noticeMethodId: null
-      },
+      trapRuleForm: getDefaultTrapRuleForm(),
       trapRuleRules: {
         label: [
           { required: true, message: '不能为空', trigger: 'blur' }
@@ -706,22 +689,7 @@ export default {
     },
     closeTrapRuleDialog() {
       const flag = this.trapRuleForm.flag
-      this.trapRuleForm = {
-        alarmConfig: {},
-        enable: true,
-        ip: "",
-        label: "",
-        flag: flag,
-        level: 1,
-        oid: "",
-        restoreConfig: {},
-        trapType: "",
-        restoreTrapType: "",
-        restoreOid: "",
-        restoreCustom: false,
-        version: "",
-        noticeMethodId: null
-      }
+      this.trapRuleForm = getDefaultTrapRuleForm()
       this.oids = []
       this.restoreOids = []
       this.ips = []
@@ -765,28 +733,7 @@ export default {
           if (noticeMethod) {
             noticeMethodId = noticeMethod.value;
           }
-          this.trapRuleForm = {
-            alarmConfig: {
-              filters: []
-            },
-            enable: true,
-            ip: "",
-            label: "",
-            flag: "1",
-            level: 1,
-            oid: "",
-            alarmSpecific: "",
-            restoreConfig: {
-              filters: []
-            },
-            trapType: "",
-            restoreTrapType: "",
-            restoreOid: "",
-            restoreCustom: false,
-            restoreSpecific: "",
-            version: "V1",
-            noticeMethodId: noticeMethodId
-          }
+          this.trapRuleForm.noticeMethodId = noticeMethodId;
           this.noTrapRule = true
           this.$nextTick(() => {
             this.showfilterPanel = true
