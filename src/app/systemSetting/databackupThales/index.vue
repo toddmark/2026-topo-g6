@@ -13,7 +13,7 @@
                 label-width="120px"
               >
                 <hite-form-item label="备份项" props="backupOptions">
-                  <el-checkbox-group v-model="backupForm.checkOptions">
+                  <el-checkbox-group v-model="backupForm.checkOptions" style="width: 200px">
                     <el-checkbox
                       class="check-item"
                       v-for="item in backupOptions"
@@ -88,7 +88,7 @@
                   props="backupOptions"
                   style="height: 112px"
                 >
-                  <el-checkbox-group v-model="backupForm.importCheckOptions">
+                  <el-checkbox-group v-model="backupForm.importCheckOptions" style="width: 200px">
                     <el-checkbox
                       class="check-item"
                       v-for="item in backupForm.importOptions"
