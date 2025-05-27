@@ -471,7 +471,7 @@ export default {
         if (this.form.config.contextMenuInfo?.length > 0) {
           this.$nextTick(() => {
             if (this.$refs.contextMenuList) {
-              this.$refs.contextMenuList.setCheckedKeys(config.contextMenuInfo);
+              this.$refs.contextMenuList?.setCheckedKeys(config.contextMenuInfo);
             }
           });
         }
@@ -574,7 +574,7 @@ export default {
             this.tipInfoTreeData = serverData;
           }
           this.origin.tipInfo = JSON.parse(JSON.stringify(serverData));
-          this.$refs.tipInfoList.setCheckedKeys(this.tipInfoTreeData);
+          this.$refs.tipInfoList?.setCheckedKeys(this.tipInfoTreeData);
         }
       });
     },

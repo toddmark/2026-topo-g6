@@ -83,7 +83,7 @@ export default {
     },
 
     nodeDrop() {
-      this.$refs.dragCheckList.setCheckedKeys(this.defaultCheckedKeys);
+      this.$refs.dragCheckList?.setCheckedKeys(this.defaultCheckedKeys);
       this.$emit("check", this.treeData);
     },
 

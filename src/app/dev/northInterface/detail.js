@@ -359,7 +359,7 @@ export default {
       // 触发dom更新，渲染测试结果
       this.resourceTree = [...this.resourceTree];
       this.$nextTick(() => {
-        this.$refs.resourceTree.setCheckedKeys(checkedKeys);
+        this.$refs.resourceTree?.setCheckedKeys(checkedKeys);
       });
     },
     handleEnableChange(value, checked) {

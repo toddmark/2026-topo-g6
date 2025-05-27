@@ -217,7 +217,7 @@ export default {
           item.style.paddingLeft = '0px'
         })
 
-        this.$refs.resourcetree.setCheckedKeys(checkedKeys);
+        this.$refs.resourcetree?.setCheckedKeys(checkedKeys);
       })
     },
     getMenuTree() {
@@ -272,7 +272,7 @@ export default {
               item.style.paddingLeft = '0px'
             })
 
-            this.$refs.menutree.setCheckedKeys(checkedKeys);
+            this.$refs.menutree?.setCheckedKeys(checkedKeys);
             this.$nextTick(() => {
               this.$refs.menutree.remove(devMenu);
             });

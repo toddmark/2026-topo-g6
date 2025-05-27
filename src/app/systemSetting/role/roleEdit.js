@@ -280,7 +280,7 @@ export default {
         this.$nextTick(() => {
           // this.initCheckMenu(this.resourceTreeData, 'resource')
 
-          this.$refs.resourcetree.setCheckedKeys(checkedKeys);
+          this.$refs.resourcetree?.setCheckedKeys(checkedKeys);
           resolve()
         })
       })
@@ -330,7 +330,7 @@ export default {
               //   item.style.marginLeft = item.style.paddingLeft
               //   item.style.paddingLeft = '0px'
               // })
-              this.$refs.menutree.setCheckedKeys(checkedKeys);
+              this.$refs.menutree?.setCheckedKeys(checkedKeys);
               this.$nextTick(() => {
                 this.$refs.menutree.remove(devMenu);
               });
