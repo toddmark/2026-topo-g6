@@ -25,7 +25,11 @@ import AlarmInput from "@/app/components/alarm/input";
 
 import { getKeywords } from "./utils/index";
 import VideoPlayDialog from "./detail/components/videoPlayDialog/index.vue";
-import { getVideoDialogCfg } from "./utils/config";
+import {
+  getVideoDialogCfg,
+  formatIpCollectedValue,
+  formatCollectedValue,
+} from "./utils/config";
 
 export default {
   name: "AlarmDetailForm",
@@ -428,25 +432,20 @@ export default {
           );
           try {
             if (res.data.alarmType === "ip") {
-              this.form.alarmValue =
-                res.data.alarmValue != null && res.data.alarmValue != ""
-                  ? res.data.alarmValue
-                  : {};
-              this.form.alarmValue.variable =
-                this.form.alarmValue.variable != null &&
-                this.form.alarmValue.variable != ""
-                  ? this.form.alarmValue.variable
-                  : {};
+              this.form.alarmValue = formatIpCollectedValue({
+                value: res.data.alarmValue,
+              });
+
+              this.form.recoverValue = formatIpCollectedValue({
+                value: res.data.recoverValue,
+              });
             } else {
-              this.form.alarmValue =
-                res.data.alarmValue != null && res.data.alarmValue != ""
-                  ? JSON.parse(res.data.alarmValue)
-                  : {};
-              this.form.alarmValue.variable =
-                this.form.alarmValue.variable != null &&
-                this.form.alarmValue.variable != ""
-                  ? JSON.parse(this.form.alarmValue.variable)
-                  : {};
+              this.form.alarmValue = formatCollectedValue({
+                value: res.data.alarmValue,
+              });
+              this.form.recoverValue = formatCollectedValue({
+                value: res.data.recoverValue,
+              });
             }
           } catch (error) {
             console.log(error);

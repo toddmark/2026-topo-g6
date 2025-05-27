@@ -29,7 +29,7 @@ export default {
         type: "perf",
         level: 3,
         enable: true,
-        messageFormat: "${资源名称} ${IP} 发生 ${告警规则}，当前值：${当前值}",
+        messageFormat: "${资源名称} ${IP} ${实例} 发生 ${告警规则}，当前值：${当前值}",
         alarmDelay: 3,
         recoverDelay: 3,
         templates: null,
