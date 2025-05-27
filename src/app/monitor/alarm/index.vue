@@ -200,7 +200,7 @@
         <hite-button type="default" @click="closeTrapBackupList">取消</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog class="common-dialog" title="恢复告警" :visible.sync="dialogEnsureVisible" width="600px" @close="closeEnsure">
+    <hite-dialog class="common-dialog" title="人工恢复" :visible.sync="dialogEnsureVisible" width="600px" @close="closeEnsure">
       <hite-form :model="ensureForm" :rules="ensureRules" label-position="right" label-width="100px" ref="ensureForm"
         class="dialog-form leave-message-entry-form">
         <hite-form-item label="再次告警提醒" prop="delay" v-if="currTreeType !== 'storm'">

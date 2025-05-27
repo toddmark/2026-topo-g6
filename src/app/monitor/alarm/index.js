@@ -72,7 +72,7 @@ export default {
           width: 70,
           actions: [
             {
-              label: "恢复", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", hide: true, validate: (row, index, action) => {
+              label: "人工恢复", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", hide: true, validate: (row, index, action) => {
                 action.hide = this.isSelectHistoryNode;
                 return row.alarmStatus == 'ALARM' ;
               }
@@ -156,7 +156,7 @@ export default {
           width: 70,
           actions: [
             {
-              label: "恢复", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index, action) => {
+              label: "人工恢复", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index, action) => {
                 action.hide = this.isSelectHistoryNode;
                 return row.alarmStatus == 'ALARM' ;
               }
@@ -226,7 +226,7 @@ export default {
           width: 70,
           actions: [
             {
-              label: "恢复", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index, action) => {
+              label: "人工恢复", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index, action) => {
                 action.hide = this.isSelectHistoryNode;
                 return row.alarmStatus == 'ALARM' ;
               }
@@ -272,7 +272,7 @@ export default {
           width: 70,
           actions: [
             {
-              label: "恢复", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index, action) => {
+              label: "人工恢复", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index, action) => {
                 action.hide = this.isSelectHistoryNode;
                 return row.alarmStatus == 'ALARM' ;
               }
