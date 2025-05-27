@@ -1210,6 +1210,10 @@ aside {
       right: 0px;
       background: var(--pagination-before-border-color);
     }
+
+    .el-pagination__jump .el-pagination__editor.el-input {
+      width: 80px;
+    }
   }
 }
 
