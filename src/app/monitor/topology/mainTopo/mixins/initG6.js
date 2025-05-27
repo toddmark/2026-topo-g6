@@ -478,6 +478,8 @@ export default {
         if (this.needToFitview) {
           this.graph.zoomTo(1);
           this.graph.fitCenter();
+          // 执行完成后重置状态，以防误触发
+          this.needToFitview = false;
         }
       } else {
         if (!this.config.width || !this.config.height) {
