@@ -54,7 +54,7 @@ export default {
           { name: "alarmLabel", label: "告警名称", width: 120, type: "router", router: { name: "alarmDetail", params: "id" } },
           { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width: 100, widthFixed: true },
           {
-            name: "indicatorLabel", label: "指标名称", type: 'template', width: 100
+            name: "indicatorLabel", label: "指标名称", type: 'template', width: 170, widthFixed: true
           },
           { name: "alarmTime", label: "告警时间", type: Date, width: 170, widthFixed: true },
           { name: "duration", label: "持续时长", width: 150, widthFixed: true, search: false, sortable: false },
