@@ -652,6 +652,7 @@
   import AlarmInput from '@/app/components/alarm/input';
   import { ensureLineLeftPosition, initFishboneData } from "@/app/monitor/alarm/detail/common.js"
   import { getPerfIndicatorItemTableConfig } from "./utils/config.js";
+  import { formatUnit } from "./utils/index.js";
 
   export default {
     components: {
@@ -784,6 +785,10 @@
           return ''
         }
         return utils.timestampToString(time, 'YYYY-MM-dd HH:mm:ss')
+      },
+      formatValue(args = {}) {
+        const { row } = args;
+        return formatUnit({ vm: this, ...row });
       },
       downFile(fileCode) {
         fileService.download(fileCode)
@@ -943,7 +948,7 @@
         if (dataType === "enum") {
           return this.__translateByEnum(dict, originalValue);
         } else {
-          return originalValue ? originalValue + unit : "";
+          return formatUnit({ vm: this, ...row });
         }
       },
       queryNoticeMethodOptions() {
