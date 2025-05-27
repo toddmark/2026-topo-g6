@@ -73,6 +73,8 @@ const createTopoGraph = (self) => {
               }
             })
 
+            // 泰雷兹默认展开
+            self.config.topoAlarm = true;
             const topologySaveData = {
               id: res.data,
               config: self.config,
