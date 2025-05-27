@@ -735,9 +735,12 @@ export default {
       const oldTableHeight = tableContent.getBoundingClientRect().height;
       document.onmousemove = (documentEvent) => {
         const offset = documentEvent.y - this.dragY;
-
-        tabContent.style.height = oldTabHeight - offset + "px";
-        tableContent.style.height = oldTableHeight - offset + "px";
+        let newTabHeigth = oldTabHeight - offset;
+        let newTableHeight = oldTableHeight - offset;
+        if (newTabHeigth < 500) {
+          tabContent.style.height = newTabHeigth + "px";
+          tableContent.style.height = newTableHeight + "px";
+        }
       };
 
       document.onmouseup = () => {
