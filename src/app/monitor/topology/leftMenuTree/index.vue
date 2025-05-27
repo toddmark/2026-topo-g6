@@ -661,9 +661,12 @@ export default {
               deleteBySubnetId(subnetId).then((res) => {
                 if (res.status === 200) {
                   // successCall();
-                  setTimeout(() => {
-                    this.getCategoryTree(successCall);
-                  }, 500);
+                  deleteTopology([data.id]).then((res) => {
+                    // 不管成功还是失败，都要去刷新树，这里有可能同步更快导致500
+                    setTimeout(() => {
+                      this.getCategoryTree(successCall);
+                    }, 500);
+                  });
                 }
               });
             }
