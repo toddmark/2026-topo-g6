@@ -51,9 +51,7 @@ export default {
       daysOfWeekOptions,
       daysOfMonthOptions,
       settingRules: {
-        cycle: [{ required: true, message: "不能为空", trigger: "change" }],
         time: [{ required: true, message: "不能为空", trigger: "change" }],
-        enable: [{ required: true, message: "不能为空", trigger: "change" }],
       },
       dialogRestoreVisible: false,
       restoreForm: {},
