@@ -1953,7 +1953,10 @@ export default {
                 },
               },
             });
+            // 更新资源统计
+            this.$refs.topoTool.showStatistic();
 
+            // 疑似掉线逻辑
             const relativeEdge = item.getEdges();
             const onOffStatusEnum =
               nodesChange[model.resourceId].onOffStatusEnum?.toUpperCase();

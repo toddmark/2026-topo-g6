@@ -1415,7 +1415,7 @@ export default {
 
           item[1].forEach((device) => {
             if (
-              device.workingState === "online" ||
+              device.workingState.toUpperCase() === "ONLINE" ||
               device.metaClass === "hubDevice"
             ) {
               row.onLine++;
