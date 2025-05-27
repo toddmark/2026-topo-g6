@@ -179,7 +179,7 @@ export default {
         case "topoAlarm":
           topoToolVue.toolConfig.topoAlarm = !topoToolVue.toolConfig.topoAlarm;
           if (topoToolVue.toolConfig.topoAlarm) {
-
+            // 显示告警面板
             const isFixed =
               this.$$hiteConfig.topo.config.topoAlarm.fixed;
             if (!isFixed) {
@@ -188,6 +188,12 @@ export default {
                 this.$refs.topoAlarm.$el.style.width = width + "px";
               })
             }
+            const dom = this.getLeftTree().$refs["treeMenuContainer"];
+            dom.classList.add("isScroll");
+          } else {
+            // 隐藏告警面板
+            const dom = this.getLeftTree().$refs["treeMenuContainer"];
+            dom.classList.remove("isScroll");
           }
           break;
 
