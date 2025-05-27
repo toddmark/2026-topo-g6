@@ -927,7 +927,7 @@ export default {
       height: 32px;
       line-height: 32px;
       width: 88%;
-      // position: relative;
+      position: relative;
       &.thales-width {
         width: 100%;
       }
@@ -970,7 +970,7 @@ export default {
         white-space: nowrap;
         text-overflow: ellipsis;
         &.is-thales {
-          width: calc(100% - 226px);
+          width: calc(100% - 246px);
         }
       }
     }
@@ -978,9 +978,9 @@ export default {
       // min-width: 226px;
       position: relative;
       display: block;
-      // position: absolute;
-      // top: 6px;
-      // right: 0;
+      position: absolute;
+      top: 0px;
+      right: 0;
       // width: 90px;
       text-align: right;
       height: 32px;
