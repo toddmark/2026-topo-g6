@@ -182,7 +182,7 @@
 
       .turn-page-wrapper {
         max-width: 44px;
-        min-width: 40px;
+        min-width: 44px;
       }
 
       .health-alarm {
