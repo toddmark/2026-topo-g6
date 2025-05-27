@@ -177,8 +177,13 @@
     .health-left-bottom {
       display: flex;
       justify-content: space-around;
-      height: 80px;
+      height: 62px;
       margin: 4px 0;
+
+      .turn-page-wrapper {
+        max-width: 44px;
+        min-width: 40px;
+      }
 
       .health-alarm {
         flex: 1;
