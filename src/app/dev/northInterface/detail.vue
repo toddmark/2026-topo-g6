@@ -160,7 +160,7 @@
                       <el-checkbox v-model="form.alarmEnable"
                                    @change="(checked) => handleEnableChange(ENUM.alarm, checked)">告警
                       </el-checkbox>
-                      <el-checkbox v-model="form.stateEnable"
+                      <el-checkbox v-if="!isTypeIOM" v-model="form.stateEnable"
                                    @change="(checked) => handleEnableChange(ENUM.state, checked)">通断
                       </el-checkbox>
                     </hite-form-item>

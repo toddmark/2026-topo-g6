@@ -363,17 +363,23 @@ export default {
       });
     },
     handleEnableChange(value, checked) {
+      // 选中
       if (checked) {
         this.currentTab = value;
         // 处理性能参数
         this.handlePerfParams();
         // 处理告警参数
         this.handleAlarmParams();
+        // 处理通断参数
+        this.handleStateParams();
       } else {
+        // 取消选中
         if (this.currentTab === value) {
+          // 选中第一个
           if (this.methods[0]) {
             this.currentTab = this.methods[0].value;
           } else {
+            // 默认选中资源
             this.currentTab = ENUM.resource;
           }
         }
@@ -410,6 +416,16 @@ export default {
         });
       }
     },
+    // 处理通断参数
+    handleStateParams() {
+      // iom类型：
+      if (this.isTypeIOM) {
+        // 告警默认选中
+        this.form.stateEnable = false;
+        // 实时发送选中
+        this.form.stateSyncEnable = false;
+      }
+    },
     handleTypeChange() {
       if (!this.ifShowUname) {
         this.form.userName = "";
@@ -419,12 +435,13 @@ export default {
         this.form.password = "";
       }
 
-      // 处理性能参数
-      this.handlePerfParams();
-      // 处理告警参数
-      this.handleAlarmParams();
-
       this.$nextTick(() => {
+        // 处理性能参数
+        this.handlePerfParams();
+        // 处理告警参数
+        this.handleAlarmParams();
+        // 处理通断参数
+        this.handleStateParams();
         // 切换类型后，默认选中第一个tab
         this.currentTab = this.methods[0].value;
       });
