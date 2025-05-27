@@ -846,6 +846,7 @@ export default {
   z-index: 3000;
 }
 .fixed-drag {
+  user-select: none;
   text-align: center;
   position: relative;
   top: 12px;
