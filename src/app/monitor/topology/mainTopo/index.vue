@@ -886,7 +886,9 @@ export default {
                 }));
               }
 
+              // 如果所有的数据室同步过来的，没有 xy，那么自动对焦
               if (
+                data.elements.length > 0 &&
                 data.elements.every(
                   (item) => item.x === null && item.y === null
                 )
