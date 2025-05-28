@@ -31,6 +31,7 @@
           v-if="form.alarmType == 'perf' && form.videoCode"
           >播放画面</hite-button
         >
+        <hite-button v-if="form.alarmType == 'trap'">{{ !noTrapRule ? '编辑': '新增'}}Trap告警规则</hite-button>
         <hite-button
           key="trapRule"
           type="primary"
