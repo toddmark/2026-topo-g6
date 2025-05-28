@@ -354,7 +354,7 @@ export default {
           // },
         ],
         operation: {
-          width: 70,
+          width: 90,
           actions: [
             {
               label: "确认",
