@@ -11,6 +11,7 @@
                 :rules="backupFormRules"
                 label-position="right"
                 label-width="120px"
+                class="form-content"
               >
                 <hite-form-item label="备份项" props="backupOptions">
                   <el-checkbox-group
@@ -28,7 +29,7 @@
                   </el-checkbox-group>
                 </hite-form-item>
                 <div aria-placeholder="placeholder" style="height: 74px"></div>
-                <hite-form-item label="操作">
+                <hite-form-item>
                   <hite-button type="primary" @click="backup">备份</hite-button>
                 </hite-form-item>
                 <el-divider></el-divider>
@@ -65,6 +66,7 @@
                 :rules="backupFormRules"
                 label-position="right"
                 label-width="120px"
+                class="form-content"
               >
                 <hite-form-item label="备份文件" props="backupOptions">
                   <p class="backup-status">
@@ -116,7 +118,7 @@
                     inactive-text="停用"
                   />
                 </hite-form-item>
-                <hite-form-item label="操作">
+                <hite-form-item>
                   <hite-button
                     type="primary"
                     @click="clickImport"
@@ -366,5 +368,9 @@ export default {
   &.error {
     color: #ff0000;
   }
+}
+.form-content {
+  margin-top: 20px;
+
 }
 </style>
