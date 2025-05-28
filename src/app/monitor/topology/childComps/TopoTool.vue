@@ -1118,9 +1118,9 @@ export default {
       if (this.searchLabel != null && this.searchLabel !== "") {
         // 定义category的优先级顺序
         const categoryOrder = {
-          labelName: 1,
-          resourceName: 2,
-          manageIP: 3,
+          manageIP: 1,
+          labelName: 2,
+          resourceName: 3,
           MACaddress: 4,
           // 其他category默认为5
         };
