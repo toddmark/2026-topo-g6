@@ -857,6 +857,11 @@ export default {
       this.resultCfg = getResultCfg();
       this.$emit("refreshTopo");
       this.closeDialog();
+      const { path } = this.$route;
+      this.$updateVisitedView({
+        path,
+        subTitle: "",
+      });
     },
     confirmDialog() {
       const params = {
