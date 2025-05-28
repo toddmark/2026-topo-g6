@@ -46,7 +46,7 @@ export default {
           graph.zoom(0.9);
           break;
         case "adjust":
-          graph.fitView([20, 20, 200, 20]);
+          graph.fitView([20, 20, 20, 20]);
           break;
         case "restore":
           graph.zoomTo(1);
