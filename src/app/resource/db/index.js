@@ -724,7 +724,7 @@ export default {
               }
 
               let operation = {
-                width: actions.length * 35,
+                width: actions.length * 38,
                 actions: actions
               };
               let tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);
