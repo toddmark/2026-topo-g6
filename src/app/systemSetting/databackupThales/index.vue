@@ -117,7 +117,9 @@
                   />
                 </hite-form-item>
                 <hite-form-item label="操作">
-                  <hite-button type="primary" @click="clickImport"
+                  <hite-button
+                    type="primary"
+                    @click="clickImport"
                     :disabled="importTimer !== null"
                     >导入</hite-button
                   >
@@ -316,6 +318,10 @@ export default {
             this.importProcess = 0;
             this.importTimer = setInterval(() => {
               this.importProcess++;
+              if (this.importProcess === 99) {
+                this.importProcess = 99;
+                clearInterval(this.importTimer);
+              }
             }, 1000);
           }
         });
