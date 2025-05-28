@@ -16,7 +16,7 @@
                 <hite-form-item label="备份项" props="backupOptions">
                   <el-checkbox-group
                     v-model="backupForm.checkOptions"
-                    style="width: 200px"
+                    style="width: 20px"
                   >
                     <el-checkbox
                       class="check-item"
@@ -95,7 +95,7 @@
                 >
                   <el-checkbox-group
                     v-model="backupForm.importCheckOptions"
-                    style="width: 200px"
+                    style="width: 20px"
                   >
                     <el-checkbox
                       class="check-item"

@@ -7,6 +7,9 @@ import { deleteEventHandle } from "./nodesEvent";
 import resourceService from "@/api/cmdb/resourceService";
 
 // this: mainTopo
+const deletePermission = () => {
+  return mainTopo.$store.getters.permissions.includes(`cmdb:resource:${model.resourceClass}:del`);
+};
 
 function fetchCredential(id, type, fn) {
   credentialService.getResourceCredential(id).then(res => {
@@ -287,7 +290,7 @@ function showContextMenu(menuList, model, mainTopo, event) {
     const allSelectedEdges = mainTopo.graph.findAllByState("edge", "selected");
 
     // 删除资源
-    if(mainTopo.$store.getters.permissions.includes(`cmdb:resource:${model.resourceClass}:del`)) {
+    if(deletePermission()) {
       result.push(deleteEventHandle(allSelectedNodes, allSelectedEdges, mainTopo, event))
     }
 
@@ -469,7 +472,7 @@ const getNodes = (mainTopo, event) => {
     result.push(...layoutBtns);
   }
 
-  if (allSelectedNodes.length > 1) {
+  if (allSelectedNodes.length > 1 && deletePermission()) {
     result.push(deleteEventHandle(allSelectedNodes, allSelectedEdges, mainTopo))
   }
 
