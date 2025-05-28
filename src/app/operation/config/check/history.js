@@ -89,6 +89,8 @@ export default {
         return "red-column";
       }
     },
-    refreshData() {},
+    refreshData() {
+      this.$refs.table.reloadData();
+    },
   },
 };
