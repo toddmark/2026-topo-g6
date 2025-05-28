@@ -1,5 +1,5 @@
 import { getArray, getObject, getNumber } from "@/utils";
-import { levelOrderTraversal } from "@/utils/tree";
+import { preorderTraversal } from "@/utils/tree";
 import { getTreeIds } from "./utils/index";
 import { getIndicatorTree } from "./utils/request";
 
@@ -21,6 +21,7 @@ export default {
     return {
       filterText: "",
       treeData: [],
+      selectedData: null,
       defaultProps: {
         children: "children",
         label: "label",
@@ -36,14 +37,16 @@ export default {
     this.reload();
   },
   methods: {
-    reload(selectedData) {
+    reload(args = {}) {
+      let { reloadingNode = this.selectedData } = args;
+
       this.getData().then(() => {
-        selectedData = getObject(selectedData);
+        reloadingNode = getObject(reloadingNode);
         // id在树中是否存在
         let ifIdOnTheTree = false;
         let firstLeafNode = null;
 
-        levelOrderTraversal({
+        preorderTraversal({
           root: this.treeData,
           cb: ({ node }) => {
             const children = getArray(node.children);
@@ -53,7 +56,7 @@ export default {
             }
 
             const { metaClass } = node;
-            const ifFinded = metaClass === selectedData.metaClass;
+            const ifFinded = metaClass === reloadingNode.metaClass;
 
             ifIdOnTheTree = ifFinded;
 
@@ -62,17 +65,18 @@ export default {
         });
 
         // 如果没有传入selectedId，使用树中的第一个节点
-        selectedData = ifIdOnTheTree ? selectedData : firstLeafNode;
+        reloadingNode = ifIdOnTheTree ? reloadingNode : firstLeafNode;
 
-        if (selectedData) {
-          this.$refs.tree.setCurrentKey(selectedData.metaClass);
-          this.handleNodeClick(selectedData);
+        if (reloadingNode) {
+          this.$refs.tree.setCurrentKey(reloadingNode.metaClass);
+          this.handleNodeClick(reloadingNode);
         } else {
           this.handleNodeClick(null);
         }
       });
     },
     handleNodeClick(data) {
+      this.selectedData = data;
       const ids = getTreeIds({ root: data });
       this.$emit("nodeClick", { data, ids });
     },
