@@ -118,6 +118,7 @@
                 </hite-form-item>
                 <hite-form-item label="操作">
                   <hite-button type="primary" @click="clickImport"
+                    :disabled="importTimer !== null"
                     >导入</hite-button
                   >
                 </hite-form-item>
@@ -196,6 +197,7 @@ export default {
       file: null,
       uuid: null,
       importProcess: 0,
+      importTimer: null,
     };
   },
 
@@ -311,6 +313,7 @@ export default {
         .then((res) => {
           if (res.status === 200) {
             this.uuid = res.data.uuid;
+            this.importProcess = 0;
             this.importTimer = setInterval(() => {
               this.importProcess++;
             }, 1000);
@@ -329,6 +332,7 @@ export default {
         if (maxProcess > this.importProcess) {
           if (maxProcess > 95) {
             clearInterval(this.importTimer);
+            this.importTimer = null;
           }
           this.importProcess = maxProcess;
         }
