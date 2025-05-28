@@ -83,7 +83,7 @@ export default {
 
   computed: {
     isShowRefreshCkb() {
-      const includeMetas = ["ipDevice", "unknownSwitch"];
+      const includeMetas = ["ipDevice", "snmpDevice", "unknownSwitch"];
       const isIncludeMeta = includeMetas.includes(this.meta);
 
       return isIncludeMeta || !this.__isMeta(this.meta, "device");
