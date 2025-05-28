@@ -676,7 +676,7 @@ export default {
               const actions = [{
                 name: "discovery",
                 label: "刷新",
-                icon: "&#xe6ec;",
+                icon: "&#xe680;",
                 hide: true,
                 act: this.rowAction,
                 validate: this.validateDiscovery
