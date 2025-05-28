@@ -30,7 +30,7 @@ export default {
         operation:{
           width: 90,
           actions: [
-            {label: "还原", icon: "&#xe652;", act: this.restoreBackup},
+            {label: "还原", icon: "&#xe652;", act: this.restoreBackup, validate: (row) => row.state === "SUCCEED"},
             {label: "删除", icon: "delete", permission: "db:backup:del", act: this.delBackup}
           ]
         },
