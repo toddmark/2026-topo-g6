@@ -8,8 +8,19 @@
               <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
             </div>
           </hite-input>
-          <div class="btn-wrapper" :title="hideZeroLeafNode? '显示所有': '隐藏无数据节点'" @click="showSwitchChange" slot="actions">
-            <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe6e3;</i>
+          <div
+            class="btn-wrapper"
+            :title="hideZeroLeafNode ? '隐藏无数据节点' : '所有'"
+            @click="showSwitchChange"
+            slot="actions"
+          >
+            <i
+              class="iconfont"
+              style="width: 16px; height: 16px"
+              :style="$$theme == 'dark' ? 'color: #C7D0E5' : 'color: #39ADFF'"
+            >
+              {{ hideZeroLeafNode ? "&#xe6e7;" : "&#xe6e6;" }}
+            </i>
           </div>
         </div>
         <div class="left-flexible-wrapper">
