@@ -1084,7 +1084,7 @@ export default {
         "custom-slider-masker"
       )[0];
       const SilderLength = alarmLength || 5;
-      const singleSpanWidth = (100 / (SilderLength - 1)).toFixed(2);
+      const singleSpanWidth = (100 / (SilderLength)).toFixed(2);
       if (rangeMasker) {
         const max =
           this.toolConfig.alarmLevel - 1 < SilderLength
@@ -1104,7 +1104,7 @@ export default {
 
       const isExist = sliderContainer.getElementsByClassName("custom-range")[0];
       const SilderLength = Object.keys(this.__getTopoAlarmLevel()).length || 5;
-      const singleSpanWidth = (100 / (SilderLength - 1)).toFixed(2);
+      const singleSpanWidth = (100 / (SilderLength)).toFixed(2);
 
       if (!isExist) {
         const customRange = document.createElement("div");
@@ -2511,7 +2511,7 @@ export default {
   margin-left: 10px;
   padding-right: 40px;
   float: right;
-  width: 250px;
+  width: 210px;
 
   .el-slider__bar {
     background-color: transparent;

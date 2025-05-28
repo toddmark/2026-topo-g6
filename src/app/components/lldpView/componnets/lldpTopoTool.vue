@@ -717,73 +717,73 @@ export default {
   }
 }
 
-.alarmLevelStyle {
-  margin-top: -4px;
-  margin-left: 10px;
-  padding-right: 40px;
-  float: right;
-  width: 200px;
-  .el-slider__bar {
-    background-color: transparent;
-  }
+// .alarmLevelStyle {
+//   margin-top: -4px;
+//   margin-left: 10px;
+//   padding-right: 40px;
+//   float: right;
+//   width: 200px;
+//   .el-slider__bar {
+//     background-color: transparent;
+//   }
 
-  .custom-range {
-    position: absolute;
-    width: 100%;
-    height: 6px;
-    top: -8px;
-    span:last-child {
-      width: 50px;
-      height: 50px;
-      display: block;
-    }
-    span {
-      position: relative;
-      display: inline-block;
-      width: 25%;
-      height: 8px;
-      &:after {
-        content: "";
-        display: block;
-        width: 8px;
-        height: 8px;
-        background-color: #eee;
-        position: absolute;
-        top: 0px;
-        right: -3px;
-        border-radius: 50%;
-        z-index: 1;
-      }
-    }
-    // .hint {
-    //   border-top-left-radius: 4px;
-    //   border-bottom-left-radius: 4px;
-    //   background-color: #44b2ff;
-    // }
-    // .general {
-    //   background-color: #f2eb40;
-    // }
-    // .lurgency {
-    //   background-color: #f88240;
-    // }
-    // .senior {
-    //   background-color: #ac2de9;
-    // }
-    // .urgency {
-    //   background-color: #f84040;
-    // }
+//   .custom-range {
+//     position: absolute;
+//     width: 100%;
+//     height: 6px;
+//     top: -8px;
+//     span:last-child {
+//       width: 50px;
+//       height: 50px;
+//       display: block;
+//     }
+//     span {
+//       position: relative;
+//       display: inline-block;
+//       width: 25%;
+//       height: 8px;
+//       &:after {
+//         content: "";
+//         display: block;
+//         width: 8px;
+//         height: 8px;
+//         background-color: #eee;
+//         position: absolute;
+//         top: 0px;
+//         right: -3px;
+//         border-radius: 50%;
+//         z-index: 1;
+//       }
+//     }
+//     // .hint {
+//     //   border-top-left-radius: 4px;
+//     //   border-bottom-left-radius: 4px;
+//     //   background-color: #44b2ff;
+//     // }
+//     // .general {
+//     //   background-color: #f2eb40;
+//     // }
+//     // .lurgency {
+//     //   background-color: #f88240;
+//     // }
+//     // .senior {
+//     //   background-color: #ac2de9;
+//     // }
+//     // .urgency {
+//     //   background-color: #f84040;
+//     // }
 
-    .custom-slider-masker {
-      position: absolute;
-      left: 0;
-      top: 7px;
-      width: 25%;
-      background: #e5e7ec;
-      height: 8px;
-      border-radius: 4px;
-    }
-  }
-}
+//     .custom-slider-masker {
+//       position: absolute;
+//       left: 0;
+//       top: 7px;
+//       width: 25%;
+//       background: #e5e7ec;
+//       height: 8px;
+//       border-radius: 4px;
+//     }
+//   }
+// }
 .topo-color-picker {
   margin-left: 4px;
   margin-right: 4px;
