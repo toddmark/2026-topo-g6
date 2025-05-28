@@ -42,7 +42,7 @@
                           <template v-if="scope.column.name == 'preValue'">
                             <hite-tooltip effect="dark" placement="top"
                               :content="__formatDiff(scope.row.preValue * 10)+''"
-                                v-if="(scope.row.indicatorName == 'system' && scope.row.itemName == 'upTime') || (scope.row.indicatorName == 'host_info' && scope.row.itemName == 'uptime')"
+                                v-if="isTargetUptime({ row: scope.row })"
                             >
                             <span class="key-col-data">
                               {{ __formatDiff(scope.row.preValue * 10) }}
@@ -60,7 +60,7 @@
                           <template v-if="scope.column.name == 'lastValue'">
                             <hite-tooltip effect="dark" placement="top"
                               :content="__formatDiff(scope.row.lastValue * 10)+''"
-                              v-if="(scope.row.indicatorName == 'system' && scope.row.itemName == 'upTime') || (scope.row.indicatorName == 'host_info' && scope.row.itemName == 'uptime')"
+                              v-if="isTargetUptime({ row: scope.row })"
                             >
                               <span class="key-col-data">
                                 {{ __formatDiff(scope.row.lastValue * 10) }}
@@ -76,8 +76,8 @@
                             </hite-tooltip>
                           </template>
                           <template v-if="scope.column.name == 'operation'">
-                            <i class="iconfont" title="历史数据" style="width: 16px; height: 16px; font-size: 16px; color: #39ADFF; cursor: pointer;" @click="showHistoryChart({ row: scope.row, column: scope.column, parent: expand.row })" v-if="scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && (scope.row.indicatorName != 'host_info' || (scope.row.indicatorName == 'host_info' && scope.row.itemName != 'uptime')) && (scope.row.indicatorName != 'system' || (scope.row.indicatorName == 'system' && scope.row.itemName != 'upTime'))">&#xe633;</i>
-                            <i class="iconfont" title="实时数据" style="width: 16px; height: 16px; font-size: 16px; color: #39ADFF; cursor: pointer;" @click="showRealTimeChart({ row: scope.row, column: scope.column, parent: expand.row })" v-if="scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.indicatorName != 'ip_status' && scope.row.indicatorName != 'dev_status' && settingData.resourceClass != 'Link' && settingData.resourceClass != 'PhysicalLink' && (scope.row.indicatorName != 'host_info' || (scope.row.indicatorName == 'host_info' && scope.row.itemName != 'uptime'))  && (scope.row.indicatorName != 'system' || (scope.row.indicatorName == 'system' && scope.row.itemName != 'upTime'))">&#xe632;</i>
+                            <i v-if="isShowHistoryBtn({ row: scope.row })" class="iconfont" title="历史数据" style="width: 16px; height: 16px; font-size: 16px; color: #39ADFF; cursor: pointer;" @click="showHistoryChart({ row: scope.row, column: scope.column, parent: expand.row })">&#xe633;</i>
+                            <i v-if="isShowRealTimeBtn({ row: scope.row, settingData })" class="iconfont" title="实时数据" style="width: 16px; height: 16px; font-size: 16px; color: #39ADFF; cursor: pointer;" @click="showRealTimeChart({ row: scope.row, column: scope.column, parent: expand.row })">&#xe632;</i>
                           </template>
                         </template>
                       </hite-static-table>
@@ -87,7 +87,7 @@
                           <template v-if="scope.column.name !== 'keyValue'">
                             <hite-tooltip effect="dark" placement="top"
                               :content="__formatDiff(scope.row[scope.column.name] * 10)+''"
-                              v-if="(scope.column.indicatorName == 'system' && scope.column.itemName == 'upTime') || (scope.column.indicatorName == 'host_info' && scope.column.itemName == 'uptime')"
+                              v-if="isTargetUptime({ row: scope.row })"
                             >
                               <span class="key-col-data">
                                 {{ __formatDiff(scope.row[scope.column.name] * 10) }}
@@ -143,6 +143,7 @@ import HistoryChart from "./historyChart.vue";
 import RealTimeChart from "./realTimeChart.vue";
 import errNotice from "@/app/home/components/err-notice/index.vue"
 import metricsService from "@/api/monitor/metricsService.js"
+import { getString } from "@/utils/index";
 
 export default {
   name: 'tableChart',
@@ -533,6 +534,54 @@ export default {
           this.indicatorTableConfig.tableHeight = tableHeight
         }
       })
+    },
+    isTargetUptime({ row }) {
+      const indicatorName = getString(row.indicatorName);
+      const isTargetIndic = ["host_info", "system", "snmp_system"].includes(
+        indicatorName
+      );
+      const itemName = getString(row.itemName);
+      const isUptime = itemName.toLowerCase() === "uptime";
+
+      return isTargetIndic && isUptime;
+    },
+    isShowHistoryBtn({ row }) {
+      const isNotStringDataType = row.dataType != "string";
+      const isNotEnumDataType = row.dataType != "enum";
+      const isNotTimetickDataType = row.dataType != "timetick";
+      const isNotKey = !row.isKey;
+      const isNotTargetUptime = !this.isTargetUptime({ row });
+
+      return (
+        isNotStringDataType &&
+        isNotEnumDataType &&
+        isNotTimetickDataType &&
+        isNotKey &&
+        isNotTargetUptime
+      );
+    },
+    isShowRealTimeBtn({ row, settingData }) {
+      const isNotStringDataType = row.dataType != "string";
+      const isNotEnumDataType = row.dataType != "enum";
+      const isNotTimetickDataType = row.dataType != "timetick";
+      const isNotKey = !row.isKey;
+      const isNotIpStatusIndic = row.indicatorName != "ip_status";
+      const isNotDevStatusIndic = row.indicatorName != "dev_status";
+      const isNotLinkMeta = settingData.resourceClass != "Link";
+      const isNotPhysicalLinkMeta = settingData.resourceClass != "PhysicalLink";
+      const isNotTargetUptime = !this.isTargetUptime({ row });
+
+      return (
+        isNotStringDataType &&
+        isNotEnumDataType &&
+        isNotTimetickDataType &&
+        isNotKey &&
+        isNotIpStatusIndic &&
+        isNotDevStatusIndic &&
+        isNotLinkMeta &&
+        isNotPhysicalLinkMeta &&
+        isNotTargetUptime
+      );
     },
     changeUnit(value, row) {
       return this.__indicatoItemFormatUnitNumber({indicatorName: row.indicatorName, itemName: row.itemName, value: value, unit: row.unit})
