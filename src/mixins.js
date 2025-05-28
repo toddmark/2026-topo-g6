@@ -238,7 +238,7 @@ Vue.mixin({
           }
         })
       }
-      this.$store.dispatch("tagsView/clearGroup");
+      this.$store.dispatch("tagsView/clearGroup", this.$route);
 
     },
     $refreshPage(view, options = null) {

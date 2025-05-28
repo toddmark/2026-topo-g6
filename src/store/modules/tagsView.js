@@ -197,8 +197,29 @@ const tagsView = {
     },
 
     CLEAR_GROUP: (state, payload) => {
-      state.groupMap = {};
-      state.visitedViewsGroup = [];
+      const { path } = payload;
+      // groupMap 的key里找出是否存在当前path
+      let currentGroupMapItem = null;
+      for (let item in state.groupMap) {
+        if (path.includes(item)) {
+          currentGroupMapItem = { [item]: state.groupMap[item] };
+        }
+      }
+
+      let currentVisitedViewsGroupItem = null;
+      state.visitedViewsGroup.forEach((item) => {
+        if (path.includes(item[0])) {
+          currentVisitedViewsGroupItem = item;
+        }
+      });
+
+      if (currentGroupMapItem && currentVisitedViewsGroupItem) {
+        state.groupMap = { ...currentGroupMapItem };
+        state.visitedViewsGroup = [currentVisitedViewsGroupItem];
+      } else {
+        state.groupMap = {};
+        state.visitedViewsGroup = [];
+      }
     },
 
     REMOVE_GROUP_ROUTE: (state, payload) => {
