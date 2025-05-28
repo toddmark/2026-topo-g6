@@ -36,7 +36,9 @@
     </div>
     <el-tree
       class="menu-tree"
-      :default-expanded-keys="currentNode? [`${currentNode.id}-${currentNode.isLeaf}`]: []"
+      :default-expanded-keys="
+        currentNode ? [`${currentNode.id}-${currentNode.isLeaf}`] : []
+      "
       :data="treeData"
       :filter-node-method="
         (value, data, node) => this.$filterNode(value, data, node)
@@ -407,6 +409,27 @@ export default {
           };
 
           resortTree(res.data, 0, 0);
+
+          // 如果前面没有找到全网，则默认选中第一层的第一张图
+          if (this.currentNode.id === null) {
+            const item = res.data.filter(item => item.isLeaf)[0];
+            window.localStorage.setItem(
+              "currentTopoNode",
+              JSON.stringify({
+                id: item.id,
+                isLeaf: item.isLeaf,
+                parentId: item.parentId,
+                sort: item.sort,
+                label: item.label,
+                name: item.name,
+              })
+            );
+
+            this.currentNode = {
+              ...item,
+            };
+            this.$emit("changeCurrentTopo", { id: item.id });
+          }
 
           // !特殊处理子网
           res.data.map((item, index) => {

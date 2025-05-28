@@ -24,6 +24,5 @@ export const getDefaultSelectNode = (args = {}) => {
       }
     },
   });
-  console.log('!!!', firstLeafNode)
   return defaultTopologyNode || firstLeafNode;
 };
