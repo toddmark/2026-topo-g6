@@ -213,7 +213,7 @@
                   v-model="alarmLevelSlider"
                   :step="1"
                   :min="1"
-                  :max="Object.keys(__getTopoAlarmLevel()).length + 1"
+                  :max="Object.keys(__getTopoAlarmLevel()).length"
                   @input="alarmLevelChange"
                   :show-tooltip="showAlarmSliderTip"
                 >
@@ -1084,7 +1084,7 @@ export default {
         "custom-slider-masker"
       )[0];
       const SilderLength = alarmLength || 5;
-      const singleSpanWidth = (100 / (SilderLength)).toFixed(2);
+      const singleSpanWidth = (100 / (SilderLength - 1)).toFixed(2);
       if (rangeMasker) {
         const max =
           this.toolConfig.alarmLevel - 1 < SilderLength
@@ -1104,7 +1104,7 @@ export default {
 
       const isExist = sliderContainer.getElementsByClassName("custom-range")[0];
       const SilderLength = Object.keys(this.__getTopoAlarmLevel()).length || 5;
-      const singleSpanWidth = (100 / (SilderLength)).toFixed(2);
+      const singleSpanWidth = (100 / (SilderLength - 1)).toFixed(2);
 
       if (!isExist) {
         const customRange = document.createElement("div");
