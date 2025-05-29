@@ -4,7 +4,8 @@ import Vue from "vue";
 import { GridLayout, GridItem } from "vue-grid-layout"
 import NameKeyDialog from "../components/nameKeyDialog/index.vue";
 import { exportDashboard } from "./utils/request.js";
-import { getNameKeyDialogCfg } from "./utils/config.js";
+import { getNameKeyDialogCfg, getMode2Label } from "./utils/config.js";
+import { ADD, EDIT, COPY } from "./utils/constant.js";
 const files = require.context('@/app/home/dashboard/widget/', true, /setting.vue|chart.vue/);
 
 export default {
@@ -59,7 +60,9 @@ export default {
       showWdList: true,
       beChanged: false,
       selectedWidget: null,
+      model2Label: getMode2Label(),
       copyItem: null,
+      dialogSettingWidgetMode: ADD,
       exporting: false,
       nameKeyDialogCfg: getNameKeyDialogCfg(),
     }
@@ -67,6 +70,17 @@ export default {
   computed: {
     isDevMode() {
       return sessionStorage.getItem("devMode") === "devManager";
+    },
+    dialogSettingWidgetTitle() {
+      const titles = [];
+
+      titles.push(`${this.model2Label[this.dialogSettingWidgetMode]}面板`);
+
+      if (this.copyItem) {
+        titles.push(this.copyItem.label);
+      }
+
+      return titles.join(" - ");
     },
   },
   created() {
@@ -246,6 +260,7 @@ export default {
           maxY = w.y
         }
       })
+      this.dialogSettingWidgetMode = COPY;
       this.copyItem = {
         x: 0,
         y: maxY,
@@ -280,6 +295,7 @@ export default {
           maxY = w.y
         }
       })
+      this.dialogSettingWidgetMode = ADD;
       this.copyItem = {
         x: 0,
         y: maxY,
@@ -442,6 +458,7 @@ export default {
       }
     },
     settingWidget(item) {
+      this.dialogSettingWidgetMode = EDIT;
       this.copyItem = item
       this.copyItem.nopush = true
       this.dialogSettingWidgetVisible = true
@@ -463,13 +480,13 @@ export default {
         if (!nopush) {
           this.widgets.push(this.currWidget)
         }
-        this.copyItem = null
-        this.dialogSettingWidgetVisible = false
+        this.closeSettingWidgetDialog();
       })
 
       this.beChanged = true
     },
     closeSettingWidgetDialog() {
+      this.dialogSettingWidgetMode = ADD;
       this.copyItem = null
       this.dialogSettingWidgetVisible = false
     },

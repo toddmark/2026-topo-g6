@@ -7,6 +7,17 @@ export default {
   components: {
   },
   computed: {
+    dialogPreviewTitle() {
+      const titles = [];
+
+      titles.push(`预览面板`);
+
+      if (this.previewLabel) {
+        titles.push(this.previewLabel);
+      }
+
+      return titles.join(" - ");
+    },
   },
   data() {
     return {
