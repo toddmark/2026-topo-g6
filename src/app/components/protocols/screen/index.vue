@@ -48,7 +48,7 @@ export default {
               html = html + "<span>" + line + "</span><br/>";
             } else if (typeof line === "object" && line.columnList.length > 0) {
               this.tableConfig.columns = line.columnList.map((item) => {
-                return { label: item, name: item };
+                return { label: item, name: item, width: 120 };
               });
               this.tablePage = line.dataList;
             }
@@ -71,8 +71,11 @@ export default {
 <style lang="scss">
 // !special style
 .dark-theme-screen {
-  .hite-placeholder-value {
+  .hite-placeholder {
     color: #fff;
+  }
+  .hite-placeholder-value, .hite-placeholder-text {
+    color: #fff !important;
   }
   &.static-table-container {
     height: fit-content;
