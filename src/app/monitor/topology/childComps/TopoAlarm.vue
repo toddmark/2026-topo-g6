@@ -220,6 +220,7 @@ import {
   topologyAlarmCount,
   topologyAlarmPage,
 } from "@/api/topology";
+import { throttle } from "lodash";
 
 export default {
   name: "TopoAlarm",
@@ -233,6 +234,9 @@ export default {
     },
     topoAlarm: {
       type: Boolean,
+    },
+    parent: {
+      type: Object,
     },
   },
 
@@ -733,16 +737,22 @@ export default {
       )[0];
       const oldTabHeight = tabContent.getBoundingClientRect().height;
       const oldTableHeight = tableContent.getBoundingClientRect().height;
-      document.onmousemove = (documentEvent) => {
+      const boxDom = this.parent.$refs["rightAttrBox"].$refs["rightDrawerBox"];
+      const oldBoxDomHeight = boxDom.getBoundingClientRect().height;
+      const onmousemove = (documentEvent) => {
         const offset = documentEvent.y - this.dragY;
         let newTabHeigth = oldTabHeight - offset;
         let newTableHeight = oldTableHeight - offset;
         if (newTabHeigth < 500) {
           tabContent.style.height = newTabHeigth + "px";
           tableContent.style.height = newTableHeight + "px";
+
+          if (boxDom) {
+            boxDom.style.height = oldBoxDomHeight + offset + "px";
+          }
         }
       };
-
+      document.onmousemove = throttle(onmousemove, 50);
       document.onmouseup = () => {
         document.onmousemove = null;
         document.onmouseup = null;

@@ -4,6 +4,7 @@
       v-if="drawer"
       class="right-attr-box"
       :class="!leftMenuSwitch && 'no-breadcrum'"
+      ref="rightDrawerBox"
     >
       <NodeEditVue
         v-if="editType === 'node'"
@@ -44,6 +45,7 @@ import { isFloatImgById } from "../g6Assets/utils";
 
 export default {
   name: "RightAttrBoxIndex",
+  props: ["parent"],
   components: {
     resourcePicker,
     NodeEditVue,
@@ -74,7 +76,6 @@ export default {
         // 节点和链路的判断
         this.editType = item.type.includes("topo-node") ? "node" : "edge";
         // 浮动背景（地图）判断
-        console.log('item',item.id);
         if (isFloatImgById(item.id.toString())) {
           this.editType = "floatImg";
           this.scale = item.width / item.height;
@@ -100,6 +101,14 @@ export default {
             case "combo":
               this.$refs["comboEdit"].updateForm(item);
               break;
+          }
+          if (this.parent.config.topoAlarm) {
+            const bottomHeight =
+              this.parent.$refs["topoAlarm"].$el.clientHeight || 310;
+            const rightDrawerBoxDom = this.$refs["rightDrawerBox"];
+            rightDrawerBoxDom.style.height = `${
+              rightDrawerBoxDom.clientHeight - bottomHeight
+            }px`;
           }
         });
       }

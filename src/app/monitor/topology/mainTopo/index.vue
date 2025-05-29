@@ -51,6 +51,7 @@
         :topologyId="currentTopoId"
         :alarmConf="config.alarmConf"
         :topoAlarm="config.topoAlarm"
+        :parent="this"
       />
     </div>
     <err-notice ref="errNotice"></err-notice>
@@ -61,6 +62,7 @@
       :autoConnectEdge="autoConnectEdge"
       :currentTopoId="currentTopoId"
       :graph="graph"
+      :parent="this"
     />
 
     <!-- 弹窗组件 -->
