@@ -2292,9 +2292,10 @@ export default {
             parent.style.display = "block";
           }
 
-          // if (from.path === "/topology/index") {
-            // parent.style.display = "none";
-          // }
+          // http://192.168.7.24:8585/browse/NMS2-7885
+          if (from.path === "/topology/index" & to.path !== from.path) {
+            parent.style.display = "none";
+          }
         }
       }
 
