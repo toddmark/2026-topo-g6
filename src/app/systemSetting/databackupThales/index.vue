@@ -129,11 +129,13 @@
                 <el-divider></el-divider>
                 <hite-form-item label="导入进度">
                   <el-progress
+                    v-if="importProcess > 0"
                     :text-inside="true"
                     :stroke-width="24"
                     :percentage="importProcess"
                     status="success"
                   ></el-progress>
+                  <span v-else class="unstart">未开始</span>
                 </hite-form-item>
               </hite-form>
             </hite-collapse-item>
@@ -408,5 +410,9 @@ export default {
 }
 .form-content {
   margin-top: 20px;
+}
+.unstart {
+  position: relative;
+  top: 2px;
 }
 </style>
