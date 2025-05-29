@@ -158,6 +158,23 @@
 <script>
 import backupService from "@/api/systemSetting/database/backupService.js";
 import { error } from "shelljs";
+const watchOptions = (newVal, oldVal) => {
+  // 选中拓扑图是选中资源的充分不必要条件
+  if (!newVal.includes("resource")) {
+    if (oldVal.includes("topology")) {
+      if (newVal.includes("topology")) {
+        newVal.splice(newVal.indexOf("topology"), 1);
+      }
+      if (newVal.includes("topology")) {
+        newVal.push("resource");
+      }
+    }
+    if (newVal.includes("topology")) {
+      newVal.push("resource");
+    }
+  }
+  return newVal;
+};
 
 export default {
   name: "HportalThalesIndex",
@@ -165,6 +182,14 @@ export default {
   computed: {
     topicsUUID() {
       return `data_backup_${this.uuid}`;
+    },
+  },
+  watch: {
+    "backupForm.checkOptions": (newVal, oldVal) => {
+      return watchOptions(newVal, oldVal);
+    },
+    "backupForm.importCheckOptions": (newVal, oldVal) => {
+      return watchOptions(newVal, oldVal);
     },
   },
   data() {
@@ -371,6 +396,5 @@ export default {
 }
 .form-content {
   margin-top: 20px;
-
 }
 </style>
