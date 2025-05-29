@@ -346,7 +346,7 @@ export default {
             this.importTimer = setInterval(() => {
               this.importProcess++;
               if (this.importProcess === 99) {
-                this.importProcess = 99;
+                this.importProcess = 100;
                 clearInterval(this.importTimer);
               }
             }, 1000);
@@ -369,6 +369,11 @@ export default {
           }
           this.importProcess = maxProcess;
         }
+      } else {
+        clearInterval(this.importTimer);
+        this.importProcess = 0;
+        this.importTimer = null;
+        this.$message.error("导入失败!")
       }
     },
   },
