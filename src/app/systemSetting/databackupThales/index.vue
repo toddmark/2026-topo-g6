@@ -359,21 +359,28 @@ export default {
       }
     },
     topicImport(e) {
-      const content = e[this.topicsUUID];
-      const maxProcess = Math.max(...content);
-      if (!isNaN(maxProcess)) {
-        if (maxProcess > this.importProcess) {
-          if (maxProcess > 95) {
-            clearInterval(this.importTimer);
-            this.importTimer = null;
+      try {
+        const content = e[this.topicsUUID];
+        const maxProcess = Math.max(...content);
+        if (!isNaN(maxProcess)) {
+          if (maxProcess > this.importProcess) {
+            if (maxProcess > 95) {
+              clearInterval(this.importTimer);
+              this.importTimer = null;
+            }
+            this.importProcess = maxProcess;
           }
-          this.importProcess = maxProcess;
+        } else {
+          clearInterval(this.importTimer);
+          this.importProcess = 0;
+          this.importTimer = null;
+          this.$message.error("导入失败!");
         }
-      } else {
+      } catch (error) {
         clearInterval(this.importTimer);
         this.importProcess = 0;
         this.importTimer = null;
-        this.$message.error("导入失败!")
+        this.$message.error("导入失败!");
       }
     },
   },
