@@ -2292,9 +2292,9 @@ export default {
             parent.style.display = "block";
           }
 
-          if (from.path === "/topology/index") {
-            parent.style.display = "none";
-          }
+          // if (from.path === "/topology/index") {
+            // parent.style.display = "none";
+          // }
         }
       }
 
