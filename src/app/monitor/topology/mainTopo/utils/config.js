@@ -119,3 +119,6 @@ export const EDGE_RIGHT_MENU = [
   { id: 3, label: "资源详情", checked: true },
   { id: 4, label: "删除资源", checked: true },
 ];
+export const deletePermission = (mainTopo, model = {resourceClass: 'switch'}) => {
+  return mainTopo.$store.getters.permissions.includes(`cmdb:resource:${model.resourceClass}:del`);
+};

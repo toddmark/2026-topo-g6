@@ -5,11 +5,9 @@ import credentialService from '@/api/monitor/credentialService.js';
 import { alignOptions, layoutOptions } from "../../../constant";
 import { deleteEventHandle } from "./nodesEvent";
 import resourceService from "@/api/cmdb/resourceService";
+import { deletePermission } from "../../utils/config";
 
 // this: mainTopo
-const deletePermission = (mainTopo, model = {resourceClass: 'switch'}) => {
-  return mainTopo.$store.getters.permissions.includes(`cmdb:resource:${model.resourceClass}:del`);
-};
 
 function fetchCredential(id, type, fn) {
   credentialService.getResourceCredential(id).then(res => {
