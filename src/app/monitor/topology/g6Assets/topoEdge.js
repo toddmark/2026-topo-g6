@@ -35,7 +35,7 @@ const TopoEdge = (options, unregister) => {
     y = alarmCircle.y;
 
 
-    const circleBg = ['', '#44b2ff', '#f2eb40', '#f88240', '#ac2de9', '#f84040',];
+    const circleBg = ['',"#9FAEC9", "#52BC48", "#2D9EED", "#C23AB5", "#FFC739", "#E77104", "#DC2222"];
 
     const back1 = group.addShape('circle', {
       zIndex: -3,
