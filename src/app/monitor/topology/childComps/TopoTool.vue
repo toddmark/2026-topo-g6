@@ -1462,6 +1462,8 @@ export default {
       return sums;
     },
     checkIfIpOrMac(val) { // 返回true，代表本拓扑图有此ip或者mac
+      //NMS2-7903 【泰雷兹】通过上联设备进行IP/mac定位不到
+      return false;
       let searchLabelIsIp = false;
       let searchLabelIsMac = false;
       if (utils.isIpAddress(val)) {
