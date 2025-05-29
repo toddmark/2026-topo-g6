@@ -52,6 +52,10 @@ export default {
       type: Boolean,
       default: false,
     },
+    dotSign: {
+      type: String,
+      default: ":",
+    },
     isDispatchChange: {
       type: Boolean,
       default: true,

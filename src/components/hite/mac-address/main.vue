@@ -28,7 +28,7 @@
         tabindex="1"
       />
       <template v-if="index < address.length - 1">
-        <div class="dot">.</div>
+        <div class="dot">{{ dotSign }}</div>
       </template>
     </template>
   </div>
