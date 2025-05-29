@@ -51,6 +51,7 @@
         :topologyId="currentTopoId"
         :alarmConf="config.alarmConf"
         :topoAlarm="config.topoAlarm"
+        :parent="this"
       />
     </div>
     <err-notice ref="errNotice"></err-notice>
@@ -61,6 +62,7 @@
       :autoConnectEdge="autoConnectEdge"
       :currentTopoId="currentTopoId"
       :graph="graph"
+      :parent="this"
     />
 
     <!-- 弹窗组件 -->
@@ -2290,7 +2292,8 @@ export default {
             parent.style.display = "block";
           }
 
-          if (from.path === "/topology/index") {
+          // http://192.168.7.24:8585/browse/NMS2-7885
+          if (from.path === "/topology/index" & to.path !== from.path) {
             parent.style.display = "none";
           }
         }

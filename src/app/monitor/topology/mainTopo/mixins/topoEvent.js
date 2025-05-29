@@ -847,9 +847,9 @@ export default {
         if (tooltipDom) {
           this.mouseLeaveForTip(tooltipDom);
         }
-        item.update({
-          anchorPos: null,
-        });
+        // item.update({
+        //   anchorPos: null,
+        // });
         this.graph.getCombos()?.map((item) => {
           item.toBack();
         });
