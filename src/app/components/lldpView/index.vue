@@ -43,6 +43,7 @@
 
 <script>
 import G6 from "@antv/g6";
+import { getArray } from "@/utils/index";
 import lldpTopoTool from "@/app/components/lldpView/componnets/lldpTopoTool.vue";
 import resourceService from "@/api/cmdb/resourceService";
 import alarmService from "@/api/monitor/alarmService";
@@ -137,6 +138,7 @@ export default {
       topoData: { edges: [], combos: [], nodes: [] },
       // lldpTopoData: { nodesObj: {}, edgesObj: {} },
       lldpTopoData: {nodes: [], edges: []},
+      lldpViewOriginalDataMap: {},
       noDiscoveryTopoLines: [],
       mountNodeId: this.topologyId
         ? `mountNode-${this.topologyId}`
@@ -201,6 +203,7 @@ export default {
 
       if (lldpStatus == 200) {
         if(lldpData) {
+          this.lldpViewOriginalDataMap = lldpData;
           // lldp数据的相关链路id
           this.noDiscoveryTopoLines = lldpData.lines || []
           // lldp数据的相关节点id
@@ -382,7 +385,10 @@ export default {
             }
             if(element.resourceId != null) {
               // element.config.lldpNodeNum = this.lldpTopoData[element.resourceId]?.nodes.length || 0
-              element.config.lldpNodeNum = this.lldpTopoData.nodes.filter(node => node.linkTopoNodeResourceId.includes(element.resourceId + ''))?.length || 0
+              const resourceLldpList = getArray(
+                this.lldpViewOriginalDataMap[element.resourceId]
+              );
+              element.config.lldpNodeNum = resourceLldpList.length;
               this.lldpNodesTotalNum += element.config.lldpNodeNum;
             }
           });
