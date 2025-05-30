@@ -88,7 +88,7 @@
         </hite-collapse-item>
         <hite-collapse-item title="告警值" name="2">
           <main class="content">
-            <hite-form-item label="">
+            <hite-form-item class="form-item-alarm-value" :label="form.indicatorLabel">
               <template v-if="form.detectorExpression.isOffAlarm">
                 <hite-static-table
                   ref="indicatorItemTable"
@@ -734,7 +734,6 @@
           height: 300,
           selectMode: false,
           columns: [
-            { name: "indicatorLabel", label: "指标名称", width: 100 },
             // { name: "itemName", label: "指标项标识", width: 80 },
             { name: "itemLabel", label: "指标项名称", width: 100 },
             {
@@ -1149,6 +1148,16 @@
           border-bottom-color: var(--el-collapse-item-border-color) !important;
         }
       }
+    }
+  }
+}
+
+.form-item-alarm-value {
+  ::v-deep {
+    .el-form-item__label {
+      line-height: 1 !important;
+      padding-top: 9px !important;
+      white-space: normal !important;
     }
   }
 }
