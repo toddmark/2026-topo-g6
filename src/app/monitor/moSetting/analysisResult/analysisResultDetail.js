@@ -12,6 +12,11 @@ import countTable from './components/countTable.vue';
 import LinkageDialog from './components/LinkageDialog/index.vue';
 import Tool from "./components/Tool/index.vue";
 import { getLevel3Text } from "./utils/util";
+import {
+  BASIC_NAME,
+  ANALYSIS_RESULT_NAME,
+  getDefaultNames,
+} from "./utils/config";
 import G6 from "@antv/g6";
 
 export default {
@@ -50,7 +55,11 @@ export default {
       },
       graph: null,
       selectedTab: "executeLog",
+      BASIC_NAME,
+      ANALYSIS_RESULT_NAME,
+      collapseValue: getDefaultNames(),
       ifShowMinimap: true,
+      discoverInfoZoom: false,
       linkageDialogVisible: false
     }
   },
@@ -466,9 +475,6 @@ export default {
       const { type } = params;
 
       switch (type) {
-        case "fullscreen":
-          this.chartFullscreen();
-          break;
         case "eagleEye":
           this.toggleMinimap();
           break;
@@ -476,8 +482,45 @@ export default {
           break;
       }
     },
-    chartFullscreen() {
-      this.$refs.g6ContainerWrapper.requestFullscreen();
-    }
+    zoom() {
+      const { discoverCollapse } = this.$refs;
+      const discoverCollapseDom = discoverCollapse.$el;
+      this.$zoom({
+        zoomDom: discoverCollapseDom,
+        cb: ({ zoomTarget }) => {
+          zoomTarget.classList.add("hite-collapse");
+        },
+      });
+
+      this.discoverInfoZoom = true;
+      this.showDiscoverColl();
+    },
+    zoomOut() {
+      const { infos: infosDom, discoverCollapse } = this.$refs;
+      const discoverCollapseDom = discoverCollapse.$el;
+      this.$zoomOut({
+        zoomDom: discoverCollapseDom,
+        parentDom: infosDom,
+      });
+
+      this.discoverInfoZoom = false;
+      this.showDiscoverColl();
+    },
+    showDiscoverColl() {
+      const discoverIndex = this.collapseValue.findIndex(
+        (name) => this.ANALYSIS_RESULT_NAME === name
+      );
+      const opening = discoverIndex > -1;
+
+      if (!opening) {
+        this.collapseValue.push(this.ANALYSIS_RESULT_NAME);
+      }
+    },
+    clickDiscoverHeader(e) {
+      if (this.discoverInfoZoom) {
+        e.stopPropagation();
+        e.preventDefault();
+      }
+    },
   },
 };

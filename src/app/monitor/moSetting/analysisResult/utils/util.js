@@ -30,15 +30,7 @@ export const formatUnit = (args = {}) => {
   } else {
     // 判断是否是基本信息的运行时长
     if (isSystemUpTime({ indicatorName, itemName })) {
-      // 是，则默认单位为 '1/100秒'
-      unit = "1/100秒";
-
-      formattedValue = vm.__indicatoItemFormatUnit({
-        indicatorName,
-        itemName,
-        value,
-        unit,
-      });
+      formattedValue = vm.__formatDiff(value);
     } else {
       formattedValue = value;
     }
