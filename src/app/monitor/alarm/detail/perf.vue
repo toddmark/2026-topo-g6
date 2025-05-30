@@ -786,10 +786,6 @@
         }
         return utils.timestampToString(time, 'YYYY-MM-dd HH:mm:ss')
       },
-      formatValue(args = {}) {
-        const { row } = args;
-        return formatUnit({ vm: this, ...row });
-      },
       downFile(fileCode) {
         fileService.download(fileCode)
       },
@@ -945,10 +941,21 @@
         const { dataType, dict, unit } = row;
         const originalValue = row[column.name];
 
-        if (dataType === "enum") {
+        if (this.__isEmptyStrOrNull(originalValue)) {
+          return originalValue;
+        } else if (dataType === "enum") {
           return this.__translateByEnum(dict, originalValue);
         } else {
-          return formatUnit({ vm: this, ...row });
+          const { unit, indicatorName, itemName } = row;
+          const params = {
+            vm: this,
+            unit,
+            indicatorName,
+            itemName,
+            value: originalValue,
+          };
+
+          return formatUnit(params);
         }
       },
       queryNoticeMethodOptions() {
