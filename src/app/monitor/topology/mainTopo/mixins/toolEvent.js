@@ -896,6 +896,7 @@ export default {
     },
 
     batchDelete(val) {
+      this.unSaveChange = true;
       val.forEach((item) => {
         const node = this.graph.findById(item);
         if (node) {
