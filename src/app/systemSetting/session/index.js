@@ -22,7 +22,7 @@ export default {
           name: "loginDuration",
           label: "登录时长",
           type: "template",
-          search: false,
+          search: true,
           sortMethod: (a, b, type) => {
             // 升序
             if (type == 'asc') {
@@ -156,6 +156,8 @@ export default {
     },
     //高级搜索只保留四种情况
     advancedSearch(arr) {
+      console.log("params:",arr);
+      console.log("this.page:",this.page);
       let res = []
       if (arr.column == '' || (arr.params == '' && arr.comparison.toUpperCase() != "IS_N" && arr.comparison.toUpperCase() != "IS_NN"))
         return []
@@ -165,9 +167,15 @@ export default {
             //不等于的存进去
             if (moment(o[arr.column]).format("YYYY-MM-DD HH:mm:ss") != arr.params)
               res.push(o.sessionId)
-          } else {
+          } if (arr.column === 'loginDuration') {
+            let loginDurationTime = o['loginDurationTime'];
+            let duration = +arr.params * 3600000
             //不等于的存进去
-            if (o[arr.column] != arr.params)
+            if (loginDurationTime != duration)
+              res.push(o.sessionId)
+          }else {
+            //不等于的存进去
+            if (o[arr.column] != arr.params )
               res.push(o.sessionId)
           }
         }
@@ -176,6 +184,12 @@ export default {
         for (let o of this.page) {
           if (arr.column === 'loginTime') {
             if (moment(o[arr.column]).format("YYYY-MM-DD HH:mm:ss") == arr.params)
+              res.push(o.sessionId)
+          } if (arr.column === 'loginDuration') {
+            let loginDurationTime = o['loginDurationTime'];
+            let duration = +arr.params * 3600000
+            //不等于的存进去
+            if (loginDurationTime == duration)
               res.push(o.sessionId)
           } else {
             if (o[arr.column] == arr.params)
@@ -186,14 +200,29 @@ export default {
       }
       else if (arr.comparison.toUpperCase() == "LIKE") {
         for (let o of this.page) {
-          if (o[arr.column].indexOf(arr.params) == -1)
+          if(arr.column === 'loginDuration'){
+            let loginDurationTime = o['loginDurationTime'];
+            let duration = +arr.params * 3600000
+            console.log("loginDurationTime:",loginDurationTime);
+            console.log("duration:",duration);
+            //不等于的存进去
+            if (loginDurationTime < duration)
+              res.push(o.sessionId)
+            console.log("res:",res);
+          } else if (o[arr.column].indexOf(arr.params) == -1)
             res.push(o.sessionId)
         }
       }
       else if (arr.comparison.toUpperCase() == "NOT_LIKE") {
         for (let o of this.page) {
           //包含的存进去
-          if (o[arr.column].indexOf(arr.params) != -1)
+          if(arr.column === 'loginDuration'){
+            let loginDurationTime = o['loginDurationTime'];
+            let duration = +arr.params * 3600000
+            //不等于的存进去
+            if (loginDurationTime >= duration)
+              res.push(o.sessionId)
+          } else if (o[arr.column].indexOf(arr.params) != -1)
             res.push(o.sessionId)
         }
       }
