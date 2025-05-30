@@ -937,7 +937,6 @@ export default {
         level: Number(item),
       });
     });
-    alarmOpsTemp.reverse();
 
     return {
       activeType: false,
