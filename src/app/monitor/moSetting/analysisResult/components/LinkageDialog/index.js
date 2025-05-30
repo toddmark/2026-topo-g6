@@ -10,7 +10,7 @@ export default {
   },
   props: {
     formId: {
-      type: Number
+      type: [Number, String]
     }
   },
   data() {
