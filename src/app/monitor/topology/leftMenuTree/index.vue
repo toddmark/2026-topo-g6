@@ -267,9 +267,9 @@ import {
   findSubnetId,
   deleteBySubnetId,
 } from "@/api/topology";
-import { getDefaultSelectNode } from "./utils/index";
 import AddTreeNodeVue from "../childComps/AddTreeNode.vue";
 import roleService from "@/api/systemSetting/role/roleService";
+import { getNearByLeafNode } from "./utils/index.js";
 
 export default {
   components: {
@@ -666,7 +666,7 @@ export default {
             message: "删除成功",
           });
           if (data.id === this.currentNode.id) {
-            const result = getDefaultSelectNode({ root: this.treeData });
+            const result = getNearByLeafNode({ root: this.treeData, currentNode: data });
             this.nodeClick(result);
           }
         };
