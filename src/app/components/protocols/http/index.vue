@@ -72,6 +72,9 @@
                   type="password"
                   placeholder="请输入"
                   :maxlength="255"
+                  :always-encrypted="
+                    $$hiteConfig.global.config.isHideCredPwdSwitch
+                  "
                 ></hite-input-password>
               </hite-form-item>
             </hite-col>

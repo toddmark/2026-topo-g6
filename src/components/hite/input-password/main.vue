@@ -15,8 +15,13 @@
     v-bind="$attrs"
     class="hite-input-password"
     >
-    <span slot="suffix" class="show-pwd" @click="showPwd">
-      <svg-icon :title="passwordType === 'password'? '显示密码': '隐藏密码'" :icon-class="passwordType === 'password' ? 'eye' : 'eye-open'" />
+    <span
+      v-if="isShowPwdSwitch"
+      slot="suffix"
+      class="show-pwd"
+      @click="showPwd"
+    >
+      <svg-icon :title="iconTitle" :icon-class="iconClass" />
     </span>
   </hite-input>
 </template>
@@ -45,6 +50,11 @@
           return 255
         }
       },
+      // 是否始终加密，不显示切换按钮
+      alwaysEncrypted: {
+        type: Boolean,
+        default: false,
+      },
     },
     data() {
       return {
@@ -60,7 +70,26 @@
         set(value) {
           this.$emit('input', value);
         }
-      }
+      },
+      iconTitle() {
+        return this.passwordType === "password" ? "显示密码" : "隐藏密码";
+      },
+      iconClass() {
+        return this.passwordType === "password" ? "eye" : "eye-open";
+      },
+      isShowPwdSwitch() {
+        return !this.alwaysEncrypted;
+      },
+    },
+    watch: {
+      alwaysEncrypted: {
+        handler(val) {
+          if (val) {
+            this.passwordType = "password";
+          }
+        },
+        immediate: true,
+      },
     },
     methods: {
       focus() {
@@ -71,6 +100,9 @@
         this.capsTooltip = key && key.length === 1 && (key >= 'A' && key <= 'Z')
       },
       showPwd() {
+        // 如果密码加密，则不显示明文
+        if (this.alwaysEncrypted) return;
+
         if (this.passwordType === 'password') {
           this.passwordType = ''
         } else {

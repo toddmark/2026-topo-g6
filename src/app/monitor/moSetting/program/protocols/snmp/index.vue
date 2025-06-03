@@ -64,7 +64,14 @@
               </hite-col>
               <hite-col :span="12">
                 <hite-form-item label="认证密码" prop="parameters.authPass" key="parameters.authPass">
-                  <hite-input-password v-model="config.params.parameters.authPass" placeholder="请输入" :maxlength="255"></hite-input-password>
+                  <hite-input-password
+                    v-model="config.params.parameters.authPass"
+                    placeholder="请输入"
+                    :maxlength="255"
+                    :always-encrypted="
+                      $$hiteConfig.global.config.isHideCredPwdSwitch
+                    "
+                  ></hite-input-password>
                 </hite-form-item>
               </hite-col>
               <template v-if="config.params.parameters.security == 3">
@@ -91,8 +98,14 @@
 
                 <hite-col :span="12">
                   <hite-form-item label="加密密码" prop="parameters.privPass" key="parameters.privPass">
-                    <hite-input-password v-model="config.params.parameters.privPass" placeholder="请输入"
-                      :maxlength="255"></hite-input-password>
+                    <hite-input-password
+                      v-model="config.params.parameters.privPass"
+                      placeholder="请输入"
+                      :maxlength="255"
+                      :always-encrypted="
+                        $$hiteConfig.global.config.isHideCredPwdSwitch
+                      "
+                    ></hite-input-password>
                   </hite-form-item>
                 </hite-col>
               </template>
@@ -114,8 +127,14 @@
             <template v-if="config.params.parameters.snmpVersion == '1' || config.params.parameters.snmpVersion == '2c'">
               <hite-col :span="12">
                 <hite-form-item label="读共同体名" prop="communityRead" key="communityRead">
-                  <hite-input-password v-model="config.params.parameters.communityRead" placeholder="请输入"
-                    :maxlength="50"></hite-input-password>
+                  <hite-input-password
+                    v-model="config.params.parameters.communityRead"
+                    placeholder="请输入"
+                    :maxlength="50"
+                    :always-encrypted="
+                      $$hiteConfig.global.config.isHideCredPwdSwitch
+                    "
+                  ></hite-input-password>
                 </hite-form-item>
               </hite-col>
             </template>
