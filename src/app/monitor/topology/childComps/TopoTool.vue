@@ -820,7 +820,9 @@
         </div>
       </el-autocomplete>
 
-      <div v-if="showSaveTip && !isEdit" class="save-tip">
+      <div
+        v-permission="handlePermission()"
+        v-if="showSaveTip && !isEdit" class="save-tip">
         <p class="text">
           <i class="el-icon-info icon" />
           提示：当前拓扑图图元位置已修改，是否保存？

@@ -278,7 +278,7 @@ export default {
             if (id) {
               getTopology(id).then((res) => {
                 if (res.status === 200) {
-                  leftTree.nodeClick({
+                  leftTree?.nodeClick({
                     id,
                     isLeaf,
                   });
