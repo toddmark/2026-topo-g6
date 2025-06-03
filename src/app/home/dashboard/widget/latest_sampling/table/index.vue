@@ -9,7 +9,7 @@
               <div :class="['expand-content', {'expand-content-absolute': expand.row.zoom}]"
                 :id="'expand-row' + expand.row.name">
                 <div class="expand-left"
-                  v-if="dashboardMetaId != null && (!$$dialogOpen || showHistoryChartVisible || showRealTimeChartVisible)">
+                  v-if="dashboardMetaId != null && !isUseInDialog">
                   <span class="expand-left-btn" @click="zoomExpand(expand.row)">
                     <i class="iconfont zoom" :title="expand.row.zoom? '缩小': '放大'">{{ expand.row.zoom? '&#xe6ac;':
                       '&#xe6ab;' }}</i>
@@ -257,10 +257,14 @@ export default {
       chartTableParentRow: null,
       orderColName: null,
       orderRank: null,
+      isUseInDialog: false,
       refreshTable: true
     }
   },
   computed: {
+  },
+  created() {
+    this.isUseInDialog = this.checkDialogContext();
   },
   mounted() {
     this.init()
