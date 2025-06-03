@@ -149,3 +149,5 @@ export const topoNodeData = {
 export const lightCable = ["link_sfp.fromTxPowerBm", "link_sfp.fromRxPowerBm", "link_sfp.toTxPowerBm", "link_sfp.toRxPowerBm"];
 
 export const floatBg = "floatBg";
+
+export const circleBg = ['', '#9FAEC9', '#52BC48', '#2D9EED', '#C23AB5', '#FFC739', '#E77104', '#DC2222'];

@@ -1,6 +1,6 @@
 
 import G6 from "@antv/g6";
-import { nodeLabelOptions } from "../constant";
+import { nodeLabelOptions, circleBg } from "../constant";
 
 const TopoNode = (options, unregister) => {
   if (unregister) {
@@ -348,7 +348,6 @@ const TopoNode = (options, unregister) => {
 
         x = (width + width) / 2;
         y = height / 2 + height / 10;
-        const circleBg = ['', '#44b2ff', '#f2eb40', '#f88240', '#ac2de9', '#f84040',];
 
         const back1 = group.addShape('circle', {
           attrs: {
