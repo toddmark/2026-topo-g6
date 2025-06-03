@@ -738,7 +738,7 @@ export default {
       const oldTabHeight = tabContent.getBoundingClientRect().height;
       const oldTableHeight = tableContent.getBoundingClientRect().height;
       const boxDom = this.parent.$refs["rightAttrBox"].$refs["rightDrawerBox"];
-      const oldBoxDomHeight = boxDom.getBoundingClientRect().height;
+      const oldBoxDomHeight = boxDom?.getBoundingClientRect().height;
       const onmousemove = (documentEvent) => {
         const offset = documentEvent.y - this.dragY;
         let newTabHeigth = oldTabHeight - offset;
