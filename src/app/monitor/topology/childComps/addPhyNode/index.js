@@ -6,6 +6,7 @@ import { formatEdgeLabel } from "../../g6Assets/utils";
 import alarmService from "@/api/monitor/alarmService";
 import { getHubLink } from "@/api/topology/index";
 import { drawHubPath, handleHubPath } from "./hubPathAlgorithm";
+import { createHostToSoftwareEdge } from "./utils";
 
 export default {
   name: "AddPhyNode",
@@ -391,31 +392,11 @@ export default {
             )[0];
 
             if (sourceNode && targetNode) {
-              let edge = {
-                config: {
-                  notSave: true,
-                  resourceInfo: null,
-                  arrow: "topo-line",
-                  isVirtualEdge: true,
-                  disableLineDash: true,
-                },
-                source: "",
-                target: "",
-                label: "",
-                resourceClass: "",
-                style: { lineDash: [10, 2, 2, 4] },
-                labelCfg: {
-                  style: {
-                    fill: this.topoConfig.labelColor,
-                  },
-                },
-              };
-              // const model = targetNode.getModel();
-              edge.source = sourceNode.getModel().id;
-              edge.target = targetNode.getModel().id;
-              edge.id = `temp_${(Math.random() + 1)
-                .toString(36)
-                .substring(7)}_${new Date().getSeconds()}`;
+              const edge = createHostToSoftwareEdge({
+                sourceNode,
+                targetNode,
+                self: this,
+              });
               // 如果画的线已经存在，那么不画
               let ifExist = allEdges.find(
                 (item) =>
@@ -449,30 +430,11 @@ export default {
                 ) {
                   return;
                 }
-                // !crazy: 这个地方一定要用新对象，因为g6 的 getModel 竟然依赖创建前的新对象
-                let edge = {
-                  config: {
-                    resourceInfo: null,
-                    arrow: "topo-line",
-                    isVirtualEdge: true,
-                  },
-                  source: "",
-                  target: "",
-                  label: "",
-                  resourceClass: "",
-                  style: { lineDash: [10, 2, 2, 4] },
-                  labelCfg: {
-                    style: {
-                      fill: this.topoConfig.labelColor,
-                    },
-                  },
-                };
-                edge.source = sourceNode.getModel().id;
-                edge.target = targetItem.getModel().id;
-                edge.id = `temp_${(Math.random() + 1)
-                  .toString(36)
-                  .substring(7)}_${new Date().getSeconds()}`;
-
+                const edge = createHostToSoftwareEdge({
+                  sourceNode,
+                  targetNode: targetItem,
+                  self: this,
+                });
                 this.graph.addItem("edge", edge);
               });
             }
