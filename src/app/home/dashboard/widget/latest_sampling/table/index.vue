@@ -179,6 +179,8 @@ import RealTimeChart from "./realTimeChart.vue";
 import errNotice from "@/app/home/components/err-notice/index.vue"
 import metricsService from "@/api/monitor/metricsService.js"
 
+const maxChildTableHeight = 300;
+
 export default {
   name: 'tableChart',
   components: {
@@ -234,6 +236,7 @@ export default {
           {name: "lastValue", label: "最近采集值", width: 100, type: "template"},
           {name: "operation", label: "操作", width: 80, widthFixed: true, type: "template"}
         ],
+        height: maxChildTableHeight,
         tableHeight: undefined,
         sort: {},
       },
@@ -495,7 +498,7 @@ export default {
               columns: [
                 {name: "keyValue", label: "键值", width: 200, widthFixed:true},
               ],
-              tableHeight: undefined,
+              height: maxChildTableHeight,
               sort: {},
             })
           }
@@ -824,14 +827,18 @@ export default {
             if(expandRightTableWrapper) {
               const tableHeight = expandRightTableWrapper.offsetHeight
               this.indicatorItemsTableConfig.tableHeight = tableHeight
+              this.indicatorItemsTableConfig.height = undefined
               if(row.type === 'collection') {
                 row.indicatorItemsKeysTableConfig.tableHeight = tableHeight
+                row.indicatorItemsKeysTableConfig.height = undefined
               }
             }
           } else {
             this.indicatorItemsTableConfig.tableHeight = undefined
+            this.indicatorItemsTableConfig.height = maxChildTableHeight
             if(row.type === 'collection') {
               row.indicatorItemsKeysTableConfig.tableHeight = undefined
+              row.indicatorItemsKeysTableConfig.height = maxChildTableHeight
             }
           }
           this.refreshTable = true
