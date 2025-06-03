@@ -719,7 +719,7 @@ export default {
                     if (oldModel.config?.arrow) {
                       if (oldModel.config.arrow === "left") {
                         oldModel.config.arrow = "right";
-                      } else {
+                      } else if (oldModel.config.arrow === "right") {
                         oldModel.config.arrow = "left";
                       }
                     }
