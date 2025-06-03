@@ -20,6 +20,7 @@
     "build:thales": "cross-env NODE_ENV=production server=test config=thales  node build/build.js",
     "build:zhjm": "cross-env NODE_ENV=production server=test config=zhjm  node build/build.js",
     "build:wgk": "cross-env NODE_ENV=production server=test config=wgk  node build/build.js",
+    "build:xinjl": "cross-env NODE_ENV=production server=test config=xinjl  node build/build.js",
     "release": "npm run release:time && npm run build:prod",
     "build:stage": "vue-cli-service build --mode staging",
     "preview": "node build/index.js --preview",
