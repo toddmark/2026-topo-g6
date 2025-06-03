@@ -161,8 +161,7 @@ export default {
           if (updateTree) {
             // 更新子图告警数量
             this.$nextTick(() => {
-              console.log('!!',this.getLeftTree);
-              this.getLeftTree().getCategoryTree();
+              this.getLeftTree()?.getCategoryTree();
             });
           }
         }
