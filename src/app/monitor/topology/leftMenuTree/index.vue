@@ -341,6 +341,9 @@ export default {
       });
     },
     allowDrop(draggingNode, dropNode, type) {
+      if(type === "inner" && draggingNode.isLeaf === false) {
+        return false;
+      }
       if (dropNode.data.name === "subnet") {
         return false;
       }
