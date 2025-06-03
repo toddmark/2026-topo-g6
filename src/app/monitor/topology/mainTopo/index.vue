@@ -804,6 +804,7 @@ export default {
               }
 
               if (
+                data.elements.length > 0 &&
                 data.elements.every(
                   (item) => item.x === null && item.y === null
                 )
