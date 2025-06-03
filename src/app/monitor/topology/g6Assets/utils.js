@@ -420,7 +420,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
         edge.config.controlPoints = [];
       }
     }
-    if (edge.config?.curveOffset != null) {
+    if (edge.config?.curveOffset) {
       edge.curveOffset = edge.config?.curveOffset;
     }
 
