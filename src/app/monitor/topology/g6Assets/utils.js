@@ -179,6 +179,10 @@ const edgesToServer = (g6EdgesData, clearId = true) => {
   const result = [];
   g6EdgesData.forEach((item) => {
     const { id, source, target, type, style, config } = item.getModel();
+    /* 绘制而不保存的链路, 这玩意需要统一控制
+      1. type === "topo-edge-terminal":  ip定位产生的终端链路
+      2. config?.notSave: 数据库中间件产生的虚拟关系线
+    */
     if (type === "topo-edge-terminal" || config?.notSave) {
       return;
     }
