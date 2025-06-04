@@ -1,6 +1,6 @@
 import { UNKNOWN_STATUS, NEVER_ONLINE_STATUS } from "./config";
 
-export const getGroupName = ({ total = 255, groupSize = 21 } = {}) => {
+export const getGroupName = ({ total = 255, groupSize = 20 } = {}) => {
   const groupName = [];
   let count = 0;
   let start = 0;

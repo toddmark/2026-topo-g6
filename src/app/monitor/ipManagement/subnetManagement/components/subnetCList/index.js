@@ -101,13 +101,13 @@ export default {
       let cls = "";
 
       if (ipStatus === this.ONLINE_STATUS) {
-        cls = "green-column";
+        cls = "ip-online-column";
       } else if (
         [this.OFFLINE_STATUS, this.NEVER_ONLINE_STATUS].includes(ipStatus)
       ) {
         cls = "ip-offline-column";
       } else if ([this.UNKNOWN_STATUS].includes(ipStatus)) {
-        cls = "unknown-column";
+        cls = "ip-unknown-column";
       }
 
       return cls;

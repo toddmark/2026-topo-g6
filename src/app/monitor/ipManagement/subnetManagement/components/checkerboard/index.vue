@@ -247,6 +247,10 @@
                       class="ip-address-status-item-whitelisted"
                       :class="getItemWhitelistedClass(item)"
                     ></div>
+                    <div
+                      class="ip-address-status-item-used"
+                      :class="getItemUsedClass(item)"
+                    ></div>
                   </div>
                 </template>
               </hite-tooltip>
@@ -373,16 +377,16 @@
 
       .ip-address-count-item-online {
         .ip-address-count-desc {
-          color: var(--el-progress-bar-green);
+          color: var(--ip-online-font-color);
         }
         .ip-address-count-used {
           .ip-address-count-icon {
-            background-image: var(--ip-online-used-url);
+            background-image: var(--ip-online-used-example-url);
           }
         }
         .ip-address-count-unused {
           .ip-address-count-icon {
-            background-image: var(--ip-online-unused-url);
+            background-image: var(--ip-online-unused-example-url);
           }
         }
       }
@@ -393,28 +397,28 @@
         }
         .ip-address-count-used {
           .ip-address-count-icon {
-            background-image: var(--ip-offline-used);
+            background-image: var(--ip-offline-used-example-url);
           }
         }
         .ip-address-count-unused {
           .ip-address-count-icon {
-            background-image: var(--ip-offline-unused);
+            background-image: var(--ip-offline-unused-example-url);
           }
         }
       }
 
       .ip-address-count-item-unknown {
         .ip-address-count-desc {
-          color: #979797;
+          color: var(--ip-unknown-font-color);
         }
         .ip-address-count-used {
           .ip-address-count-icon {
-            background-image: var(--ip-unknown-used-url);
+            background-image: var(--ip-unknown-used-example-url);
           }
         }
         .ip-address-count-unused {
           .ip-address-count-icon {
-            background-image: var(--ip-unknown-url);
+            background-image: var(--ip-unknown-unused-example-url);
           }
         }
       }
@@ -502,13 +506,13 @@
     .ip-address-status-list {
       display: grid;
       grid-gap: 10px 10px;
-      grid-template-columns: repeat(21, 1fr);
+      grid-template-columns: repeat(20, 1fr);
       grid-template-rows: repeat(13, 1fr);
       transform: translateZ(0);
 
       .ip-address-status-item-container {
         width: 50px;
-        height: 34px;
+        height: 40px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -518,8 +522,8 @@
 
         .ip-address-status-item {
           width: 100%;
-          height: 34px;
-          background: var(--ip-unused-url) no-repeat;
+          height: 40px;
+          background: var(--ip-unknown-url) no-repeat;
           background-size: cover;
           color: var(--basic-font-color);
           border-radius: 4px;
@@ -534,68 +538,62 @@
           }
 
           &.ip-address-status-item-online {
-            background: var(--ip-online-unused-url) no-repeat;
-          }
-
-          &.ip-address-status-item-online-used {
-            background: var(--ip-online-used-url) no-repeat;
+            background: var(--ip-online-url) no-repeat;
           }
 
           &.ip-address-status-item-offline {
-            background: var(--ip-offline-unused) no-repeat;
-            // color: #ffffff;
-          }
-
-          &.ip-address-status-item-offline-used {
-            background: var(--ip-offline-used) no-repeat;
+            background: var(--ip-offline-url) no-repeat;
           }
 
           &.ip-address-status-item-unknown {
             background: var(--ip-unknown-url) no-repeat;
           }
 
-          &.ip-address-status-item-unknown-used {
-            background: var(--ip-unknown-used-url) no-repeat;
-          }
-
           &.ip-address-status-item-broadcasting {
             background: var(--ip-start-end-url) no-repeat;
+            color: #ffffff;
           }
 
           &.ip-address-status-item-net {
             background: var(--ip-start-end-url) no-repeat;
+            color: #ffffff;
           }
 
           .ip-address-status-item-label {
-            height: 30px;
+            height: 36px;
             width: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
           }
 
+          .ip-address-status-item-used {
+            display: none;
+            position: absolute;
+            z-index: 1;
+            right: 0;
+            bottom: 0;
+            width: 50px;
+            height: 40px;
+            background: var(--ip-used) no-repeat;
+
+            &.ip-address-status-item-used-truely {
+              display: block;
+            }
+          }
+
           .ip-address-status-item-whitelisted {
             display: none;
             position: absolute;
             z-index: 1;
-            left: 0;
             right: 0;
-            bottom: 0;
             top: 0;
+            width: 50px;
+            height: 40px;
+            background: var(--ip-whitelisted) no-repeat;
 
-            &.ip-address-status-item-online-whitelisted {
+            &.ip-address-status-item-whitelisted-truely {
               display: block;
-              background: var(--ip-online-whitelisted) no-repeat;
-            }
-
-            &.ip-address-status-item-offline-whitelisted {
-              display: block;
-              background: var(--ip-offline-whitelisted) no-repeat;
-            }
-
-            &.ip-address-status-item-unknown-whitelisted {
-              display: block;
-              background: var(--ip-unknown-whitelisted) no-repeat;
             }
           }
         }
@@ -664,7 +662,7 @@
       }
 
       &.tooltip-form-value-unknown {
-        color: #979797;
+        color: var(--ip-unknown-font-color);
       }
     }
   }

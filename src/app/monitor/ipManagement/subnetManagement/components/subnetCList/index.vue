@@ -222,6 +222,18 @@
   }
 }
 
+.ip-online-column {
+  color: var(--ip-online-font-color) !important;
+}
+
+.ip-offline-column {
+  color: var(--ip-offline-font-color) !important;
+}
+
+.ip-unknown-column {
+  color: var(--ip-unknown-font-color) !important;
+}
+
 .location-dialog {
   ::v-deep {
     .el-dialog {
