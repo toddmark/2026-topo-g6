@@ -144,64 +144,50 @@ export default {
 
       // 在线
       if (item.ipStatus === this.ONLINE_STATUS) {
-        // 判断是否已分配
-        if (item._used) {
-          itemClass["ip-address-status-item-online-used"] = true;
-        } else {
-          itemClass["ip-address-status-item-online"] = true;
-        }
+        itemClass["ip-address-status-item-online"] = true;
       } else if (
         [this.OFFLINE_STATUS, this.NEVER_ONLINE_STATUS].includes(item.ipStatus)
       ) {
         // 从未在线过也是离线
-        // 判断是否已分配
-        if (item._used) {
-          itemClass["ip-address-status-item-offline-used"] = true;
-        } else {
-          itemClass["ip-address-status-item-offline"] = true;
-        }
+        itemClass["ip-address-status-item-offline"] = true;
       } else if (item.ipStatus === this.UNKNOWN_STATUS) {
-        // 判断是否已分配
-        if (item._used) {
-          itemClass["ip-address-status-item-unknown-used"] = true;
-        } else {
-          itemClass["ip-address-status-item-unknown"] = true;
-        }
+        itemClass["ip-address-status-item-unknown"] = true;
+      }
+
+      return itemClass;
+    },
+    getItemUsedClass(item) {
+      const itemClass = {};
+      const { _used } = item;
+      // 判断是否已分配
+      if (_used) {
+        itemClass["ip-address-status-item-used-truely"] = true;
       }
 
       return itemClass;
     },
     getItemWhitelistedClass(item) {
-      const className = [];
-      const { whitelisted, ipStatus } = item;
+      const itemClass = {};
+      const { whitelisted } = item;
 
       if (whitelisted) {
-        if (ipStatus === this.ONLINE_STATUS) {
-          className.push("ip-address-status-item-online-whitelisted");
-        } else if (
-          [this.OFFLINE_STATUS, this.NEVER_ONLINE_STATUS].includes(ipStatus)
-        ) {
-          // 从未在线过也是离线
-          className.push("ip-address-status-item-offline-whitelisted");
-        } else if (ipStatus === this.UNKNOWN_STATUS) {
-          className.push("ip-address-status-item-unknown-whitelisted");
-        }
+        itemClass["ip-address-status-item-whitelisted-truely"] = true;
       }
 
-      return className;
+      return itemClass;
     },
     getIpAddressStatusItemContainerCls({ data, index }) {
       const { isShowNeverUsed, durationDays } = this.form;
       const start = index === 0;
       const end = index === 255;
-      const isStartOrEnd = start && end;
+      const isStartOrEnd = start || end;
       const isUsed = getIsUsed({ data, isShowNeverUsed, durationDays });
       const isEverOnline = isUsed && this.form.isShowNeverUsed;
 
       return {
         "ip-address-status-item-container": true,
         "ip-address-status-item-container__ever-online":
-          isStartOrEnd || isEverOnline,
+          (isStartOrEnd && isShowNeverUsed) || isEverOnline,
       };
     },
     getTooltipIpStatusCls(item) {

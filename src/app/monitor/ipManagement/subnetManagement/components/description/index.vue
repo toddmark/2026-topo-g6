@@ -37,40 +37,40 @@
   line-height: 22px;
   .icon {
     width: 16px;
-    height: 10px;
+    height: 16px;
     background: var(--ip-unused-url) no-repeat;
     background-size: cover;
-    margin-right: 6px;
+    margin-right: 8px;
   }
 }
 
 .description-item.online {
   .icon {
-    background: url(/static/images/ip/ip-description-online.svg) no-repeat;
+    background: var(--ip-online-footer-url) no-repeat;
   }
 }
 
 .description-item.offline {
   .icon {
-    background: url(/static/images/ip/ip-description-offline.svg) no-repeat;
+    background: var(--ip-offline-footer-url) no-repeat;
   }
 }
 
 .description-item.unknown {
   .icon {
-    background: url(/static/images/ip/ip-description-unknown.svg) no-repeat;
+    background: var(--ip-unknown-footer-url) no-repeat;
   }
 }
 
 .description-item.used {
   .icon {
-    background: url(/static/images/ip/ip-description-used.svg) no-repeat;
+    background: var(--ip-used-footer-url) no-repeat;
   }
 }
 
-.description-item.unused {
+.description-item.whitelisted {
   .icon {
-    background: url(/static/images/ip/ip-description-unused.svg) no-repeat;
+    background: var(--ip-whitelisted-footer-url) no-repeat;
   }
 }
 </style>
