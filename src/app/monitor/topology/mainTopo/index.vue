@@ -523,7 +523,9 @@ export default {
         "localUpdated",
         (event) => {
           // 监听主题切换， src\views\frame\components\UserPrefer.vue
-          this.initTopo();
+          if (!this.isEdit) {
+            this.initTopo();
+          }
         },
         false
       );
@@ -1040,11 +1042,13 @@ export default {
       // }
       this.isSubnet = isSubnet;
       this.renderTopoTool = false;
-      this.$refs["topoTool"].isEdit = false;
-      this.$refs["topoTool"].showAddList = false;
-      this.$refs["topoTool"].helpVisible = false;
-      this.$refs["topoTool"].statisVisible = false;
-      this.$refs["topoTool"].showSaveTip = false;
+      if (this.$refs["topoTool"]) {
+        this.$refs["topoTool"].isEdit = false;
+        this.$refs["topoTool"].showAddList = false;
+        this.$refs["topoTool"].helpVisible = false;
+        this.$refs["topoTool"].statisVisible = false;
+        this.$refs["topoTool"].showSaveTip = false;
+      }
       this.$refs["rightAttrBox"].drawer = false;
       this.deletedNodes = [];
       if (id) {
