@@ -363,8 +363,11 @@ export default {
     topicImport(e) {
       try {
         const content = e[this.topicsUUID];
+        console.log("content",content);
         const maxProcess = Math.max(...content);
+        console.log("maxProcess",maxProcess);
         if (!isNaN(maxProcess)) {
+          console.log("111111");
           if (maxProcess > this.importProcess) {
             if (maxProcess > 95) {
               clearInterval(this.importTimer);
@@ -373,12 +376,20 @@ export default {
             this.importProcess = maxProcess;
           }
         } else {
+          const errorMsg = JSON.parse(content[0]);
+          console.log("222222");
+          console.log("errorMsg",errorMsg);
           clearInterval(this.importTimer);
           this.importProcess = 0;
           this.importTimer = null;
-          this.$message.error("导入失败!");
+          if(errorMsg.status == 'error'){
+            this.$message.error(errorMsg.message);
+          } else {
+            this.$message.error("导入失败!");
+          }
         }
       } catch (error) {
+        console.log("333333");
         clearInterval(this.importTimer);
         this.importProcess = 0;
         this.importTimer = null;
