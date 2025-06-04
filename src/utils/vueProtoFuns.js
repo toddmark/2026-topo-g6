@@ -1176,6 +1176,19 @@ export default {
 
     })
   },
+  checkDialogContext() {
+    let parent = this.$parent;
+
+    while (parent) {
+      if (parent.$options.name === "ElDialog") {
+        return true;
+      }
+
+      parent = parent.$parent;
+    }
+
+    return false;
+  },
   getOnlineStatusClassName(status) {
     let cls = "";
 
