@@ -822,7 +822,9 @@
 
       <div
         v-permission="handlePermission()"
-        v-if="showSaveTip && !isEdit" class="save-tip">
+        v-if="showSaveTip && !isEdit"
+        class="save-tip"
+      >
         <p class="text">
           <i class="el-icon-info icon" />
           提示：当前拓扑图图元位置已修改，是否保存？
@@ -869,6 +871,8 @@
             <el-table-column prop="onLine" sortable label="在线">
             </el-table-column>
             <el-table-column prop="offLine" sortable label="离线">
+            </el-table-column>
+            <el-table-column prop="unknown" sortable label="未知">
             </el-table-column>
           </el-table>
         </el-popover>
@@ -1641,6 +1645,7 @@ export default {
             count: item[1].length,
             onLine: 0,
             offLine: 0,
+            unknown: 0,
           };
 
           item[1].forEach((device) => {
@@ -1649,6 +1654,8 @@ export default {
               device.metaClass === "hubDevice"
             ) {
               row.onLine++;
+            } else if (device.workingState === "unknown") {
+              row.unknown++;
             } else {
               row.offLine++;
             }
