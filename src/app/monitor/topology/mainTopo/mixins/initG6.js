@@ -48,6 +48,7 @@ export default {
       });
       registryTopoCombo({
         labelColor: this.config.labelColor,
+        ref: this,
       });
       registryTopoEdge({
         labelColor: this.config.lineTextColor,

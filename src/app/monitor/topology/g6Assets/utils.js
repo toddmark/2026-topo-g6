@@ -1472,15 +1472,14 @@ const formatTextColor = ({ fill, ref }) => {
     if (ref.matchingThemeColor) {
       fill = ref.$$theme === "dark" ? "#ffffff" : "#000000";
     }
-  } else if (ref.config?.backgroundSet.bgImg === "") {
+  } else if (ref.config?.backgroundSet.bgImg === "" && !ref.config?.backgroundSet.usePureColor) {
     // 阻止底色与主题色相同导致文本看不清
-    // 暂时先不自动计算了，后面想想怎么控制可以让愚蠢的用户能承认由于自己配置导致的问题
-    // if (fill === "#000000" && ref.$$theme === "dark") {
-    //   fill = "#ffffff";
-    // }
-    // if (fill === "#ffffff" && ref.$$theme === "light") {
-    //   fill = "#000000";
-    // }
+    if (fill === "#000000" && ref.$$theme === "dark") {
+      fill = "#ffffff";
+    }
+    if (fill === "#ffffff" && ref.$$theme === "light") {
+      fill = "#000000";
+    }
   }
   return fill;
 };

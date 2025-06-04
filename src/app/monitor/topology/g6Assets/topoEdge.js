@@ -3,6 +3,7 @@ import {
   formatEdgeColor,
   formatComboCollapsedEdgeColor,
   getPosIndex,
+  formatTextColor
 } from "./utils";
 
 /**
@@ -198,17 +199,19 @@ const TopoEdge = (options, unregister) => {
     const mode = ref.graph?.getCurrentMode() || "default";
 
     let needHideText = false;
-    if (
-      cfg.type.includes("polyline") &&
-      mode === "editNode" &&
-      ref.$refs.rightAttrBox.drawer
-    ) {
-      // 如果是编辑态且打开了编辑面版，且是折线的话
-      text.hide();
-      needHideText = true
-    } else {
-      text.show();
-      needHideText = false;
+    if (text) {
+      if (
+        cfg.type.includes("polyline") &&
+        mode === "editNode" &&
+        ref.$refs.rightAttrBox.drawer
+      ) {
+        // 如果是编辑态且打开了编辑面版，且是折线的话
+        text.hide();
+        needHideText = true;
+      } else {
+        text.show();
+        needHideText = false;
+      }
     }
 
     // alarmCount = 10;
@@ -413,7 +416,7 @@ const TopoEdge = (options, unregister) => {
             textAlign: "center",
             textBaseline: "middle",
             text: fromPortAbbr || fromPortName,
-            fill: style?.text?.color || labelColor,
+            fill: formatTextColor({fill: style?.text?.color || labelColor, ref}),
             fontSize: config?.fontSize || 12,
           },
           // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
@@ -447,7 +450,7 @@ const TopoEdge = (options, unregister) => {
             textAlign: "center",
             textBaseline: "middle",
             text: toPortAbbr || toPortName,
-            fill: style?.text?.color || labelColor,
+            fill: formatTextColor({fill: style?.text?.color || labelColor, ref}),
             fontSize: config?.fontSize || 12,
           },
           // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
@@ -551,7 +554,7 @@ const TopoEdge = (options, unregister) => {
           textAlign: "center",
           textBaseline: "middle",
           text: fromPortName,
-          fill: style?.text?.color || labelColor,
+          fill: formatTextColor({fill: style?.text?.color || labelColor, ref}),
           fontSize: config?.fontSize || 12,
         },
         // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性

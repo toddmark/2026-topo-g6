@@ -518,24 +518,18 @@ export default {
       this.resizeObserver.observe(this.$refs.topoTool.$el);
     }
 
-    // try {
-    //   document.addEventListener(
-    //     "localUpdated",
-    //     (event) => {
-    //       if (
-    //         this.config === null ||
-    //         ["#ffffff", "#000000"].includes(this.config.labelColor)
-    //       ) {
-    //         this.changeLabelColor(
-    //           event.value === "light" ? "#000000" : "#ffffff"
-    //         );
-    //       }
-    //     },
-    //     false
-    //   );
-    // } catch (error) {
-    //   console.error("error", error);
-    // }
+    try {
+      document.addEventListener(
+        "localUpdated",
+        (event) => {
+          // 监听主题切换， src\views\frame\components\UserPrefer.vue
+          this.initTopo();
+        },
+        false
+      );
+    } catch (error) {
+      console.error("error", error);
+    }
   },
 
   activated() {
