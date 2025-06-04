@@ -703,7 +703,9 @@ export default {
 
       // 右键事件的统一入口 src\app\monitor\topology\mainTopo\mixins\contextmenu\index.js@onContextmenu
       graph.on("contextmenu", (evt) => {
-        this.onContextmenu(evt);
+        if(this.mode !== 'widget') {
+          this.onContextmenu(evt);
+        }
       });
 
       graph.on("aftercreateedge", (evt) => {
