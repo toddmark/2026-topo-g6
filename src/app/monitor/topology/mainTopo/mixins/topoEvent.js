@@ -205,7 +205,7 @@ export default {
                               <div class="el-progress-bar__inner"
                                 style="width: ${
                                   !isNaN(numValue) ? numValue + "%" : numValue
-                                };min-width: 20%; max-width: 100%;"
+                                };min-width: 25%; max-width: 100%;"
                               >
                                 <div class="el-progress-bar__innerText">
                                   ${

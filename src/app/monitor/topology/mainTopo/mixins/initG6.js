@@ -355,6 +355,11 @@ export default {
             //   endArrow: { path: G6.Arrow.triangle(10, 20, 25), d: 0 },
             //   startArrow: { path: G6.Arrow.triangle(10, 20, 25), d: 0 },
           },
+          labelCfg: {
+            style: {
+              fontFamily: "monospace", //  解决残影
+            }
+          }
         },
         defaultCombo: {
           type: "topo-combo",
