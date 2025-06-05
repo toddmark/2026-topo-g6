@@ -417,6 +417,7 @@ const TopoEdge = (options, unregister) => {
             textBaseline: "middle",
             text: fromPortAbbr || fromPortName,
             fill: formatTextColor({fill: style?.text?.color || labelColor, ref}),
+            fontFamily: "monospace", //  解决残影
             fontSize: config?.fontSize || 12,
           },
           // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
@@ -451,6 +452,7 @@ const TopoEdge = (options, unregister) => {
             textBaseline: "middle",
             text: toPortAbbr || toPortName,
             fill: formatTextColor({fill: style?.text?.color || labelColor, ref}),
+            fontFamily: "monospace", //  解决残影
             fontSize: config?.fontSize || 12,
           },
           // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
