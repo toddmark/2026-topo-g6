@@ -1,7 +1,7 @@
 import { isEmptyStrOrNull, toPureNumber } from "@/utils/index";
 import { ONLINE_STATUS, OFFLINE_STATUS } from "./config";
 
-export const getGroupName = ({ total = 255, groupSize = 21 } = {}) => {
+export const getGroupName = ({ total = 255, groupSize = 20 } = {}) => {
   const groupName = [];
   let count = 0;
   let start = 0;

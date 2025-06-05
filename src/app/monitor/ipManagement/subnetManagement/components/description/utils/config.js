@@ -24,9 +24,9 @@ export const getList = () => {
       description: "目标IP地址已绑定具体使用人或业务系统分类",
     },
     {
-      className: "unused",
-      title: "未分配：",
-      description: "目标IP地址未定义具体使用人或业务系统分类",
+      className: "whitelisted",
+      title: "准入IP：",
+      description: "当前IP配置了IP准入",
     },
   ];
 };

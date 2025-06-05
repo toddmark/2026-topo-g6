@@ -45,6 +45,10 @@
   float: none !important;
 }
 
+.manual-scan-btn {
+  height: 32px;
+}
+
 .scan-progress {
   width: 400px;
   margin-left: 20px;
