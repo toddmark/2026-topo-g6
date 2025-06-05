@@ -517,7 +517,7 @@
         align-items: center;
         justify-content: center;
         &.ip-address-status-item-container__ever-online {
-          opacity: 0.3;
+          opacity: 0.2;
         }
 
         .ip-address-status-item {
