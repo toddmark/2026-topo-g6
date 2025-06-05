@@ -613,7 +613,7 @@ export default {
       }
     },
     loadPageAll(config) {
-      accountService.queryAccount(config).then(res => {
+      accountService.queryAccount({flag:"1",...config}).then(res => {
         if (res.status == 200) {
           this.pageAll = res.data.rows
           this.tableConfigAll.total = res.data.total;
