@@ -49,11 +49,7 @@ export const queryRecordList = async (args = {}) => {
       const target = getObject(rows[0]);
 
       if (target.ruleConfig) {
-        const ruleConfig = tryParse(target.ruleConfig, null);
-
-        if (ruleConfig) {
-          result.data = ruleConfig;
-        }
+        result.data = target.ruleConfig;
       }
     }
 
