@@ -288,13 +288,11 @@ export default {
       if (item != null) {
         if (item.status === 1) {
           return "success";
-        } else if (item.status === -1) {
+        } else if ([0, -1].includes(item.status)) {
           return "error";
-        } else if (item.status === 0) {
-          return "info";
         }
       }
-      return "info"
+      return "error"
     },
     closeReconnect() {
       this.test.visible = false;
