@@ -1,7 +1,7 @@
 <template>
   <div>
     <hite-dialog
-      title="资源刷新"
+      title="设备刷新"
       :visible.sync="visible"
       width="80%"
       top="10vh"
