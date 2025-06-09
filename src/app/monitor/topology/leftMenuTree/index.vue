@@ -1,5 +1,5 @@
 <template>
-  <div class="tree-menu-container" contextmenu="">
+  <div id="main-topo-left-tree" class="tree-menu-container" contextmenu="">
     <div class="search-panel">
       <el-input
         class="tree-search"
@@ -270,6 +270,7 @@ import {
 import AddTreeNodeVue from "../childComps/AddTreeNode.vue";
 import roleService from "@/api/systemSetting/role/roleService";
 import { getNearByLeafNode } from "./utils/index.js";
+import { data } from "vue2-ace-editor";
 
 export default {
   components: {
@@ -341,7 +342,7 @@ export default {
       });
     },
     allowDrop(draggingNode, dropNode, type) {
-      if(type === "inner" && draggingNode.isLeaf === false) {
+      if (type === "inner" && draggingNode.isLeaf === false) {
         return false;
       }
       if (dropNode.data.name === "subnet") {
@@ -459,7 +460,14 @@ export default {
     },
 
     //! 这个方法设计的，有点失败。谁维护，谁宽恕。
-    openNameDialog(type, data = null, isEdit = false, confirmFn, ope, autoCloseAfterConfirm) {
+    openNameDialog(
+      type,
+      data = null,
+      isEdit = false,
+      confirmFn,
+      ope,
+      autoCloseAfterConfirm
+    ) {
       // if (!data && this.currentNode) {
       //   data = this.currentNode;
       // }
@@ -570,7 +578,24 @@ export default {
             };
 
             this.$store.dispatch("user/getUserInfo").finally(() => {
-              this.getCategoryTree();
+              this.getCategoryTree(() => {
+                setTimeout(() => {
+                  if (this.$refs.tree) {
+                    const createDomLeaf = Array.from(
+                      this.$refs.tree.$el.getElementsByClassName(
+                        "custom-tree-node"
+                      )
+                    );
+                    const findNewTreeNodeDom = createDomLeaf.filter(
+                      (item) =>
+                        item.getAttribute("data-treeid") === `${res.data}-true`
+                    );
+                    if (findNewTreeNodeDom.length > 0) {
+                      findNewTreeNodeDom[0].scrollIntoView({block: "end", inline: "nearest"});
+                    }
+                  }
+                }, 100);
+              });
               this.nodeClick(addTreeNode);
             });
           });
@@ -669,7 +694,10 @@ export default {
             message: "删除成功",
           });
           if (data.id === this.currentNode.id) {
-            const result = getNearByLeafNode({ root: this.treeData, currentNode: data });
+            const result = getNearByLeafNode({
+              root: this.treeData,
+              currentNode: data,
+            });
             this.nodeClick(result);
           }
         };
@@ -907,7 +935,7 @@ export default {
   flex-shrink: 0;
   // border-right: 1px solid #d9d9d9;
   // border-right: 1px solid var(--leftside-body-border-color);
-  height: 95vh;
+  height: calc(100vh - 130px);
   background-color: var(--left-menu-bg);
   .search-panel {
     position: relative;
