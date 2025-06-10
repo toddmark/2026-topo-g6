@@ -47,7 +47,7 @@ import { syslogLevel, syslogType } from "../moSetting/sampling/constant";
 import { getArray } from "@/utils/index";
 
 export default {
-  name: "trap",
+  name: "syslog",
   components: {},
   computed: {},
   data() {
@@ -136,6 +136,7 @@ export default {
         sort: { column: "id", order: "desc" },
       },
       page: [],
+      currentNode: null,
       multipleSelection: [],
       syslogLevel,
       syslogType,
@@ -149,6 +150,7 @@ export default {
   created() {
     this.refreshTree().then(res => {
       if(this.treeData && this.treeData.length > 0) {
+        this.currentNode = this.treeData[0];
         const firstName = this.treeData[0].name
         if(firstName != null && firstName != '' && firstName != "-1") {
           this.config.resourceClass = []
@@ -320,6 +322,8 @@ export default {
       });
     },
     nodeClick(data, node) {
+      this.currentNode = data;
+
       if(data.name != null && data.name != '' && data.name != "-1") {
         this.config.resourceClass = []
         this.config.filters = []
@@ -348,6 +352,13 @@ export default {
     },
     refreshData() {
       this.refreshTree()
+        .then(() => {
+          if(this.currentNode != null && this.currentNode != '') {
+            this.$nextTick(() => {
+              this.$refs.tree.setCurrentKey(this.currentNode.name);
+            })
+          }
+        });
       this.$refs.table.reloadData();
     },
     async toResourceView(row) {
@@ -357,7 +368,7 @@ export default {
         form: formName,
         id: row.resourceId,
       });
-      
+
       if (resourceStatus === "exist") {
         this.$toPage({name: 'resourceView', params:{meta: row.resourceClass, template: 'resource', id: row.resourceId}});
       } else if (resourceStatus === "deleted") {

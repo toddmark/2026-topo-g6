@@ -78,6 +78,7 @@ export default {
       settingTrapForm: {
         trap_validity: 31
       },
+      currentNode: null,
       settingTrapFormLoading: false,
       settingTrapRules: {
         trap_validity: { required: true, message: "不能为空", trigger: "change" },
@@ -92,6 +93,7 @@ export default {
   created() {
     this.refreshTree().then(res => {
       if (this.treeData && this.treeData.length > 0) {
+        this.currentNode = this.treeData[0];
         const firstName = this.treeData[0].name
         if (firstName != null && firstName != '' && firstName != "-1") {
           this.config.resourceClass = []
@@ -184,7 +186,7 @@ export default {
         trapSettingService.deleteTrap([row.id]).then(res => {
           if (res.status === 200) {
             this.$deleteInfo(res.data);
-            this.$refs.table.reloadData();
+            this.refreshData();
           } else {
             // this.$message({
             //   message: '删除失败:'+res.message,
@@ -240,7 +242,7 @@ export default {
               }
             }
 
-            this.$refs.table.reloadData();
+            this.refreshData();
           } else {
             // this.$message({
             //   message: '删除失败:'+res.message,
@@ -257,6 +259,7 @@ export default {
       })
     },
     nodeClick(data, node) {
+      this.currentNode = data;
       if (data.name != null && data.name != '' && data.name != "-1") {
         this.config.resourceClass = []
         this.config.filters = []
@@ -277,6 +280,13 @@ export default {
     },
     refreshData() {
       this.refreshTree()
+        .then(() => {
+          if(this.currentNode != null && this.currentNode != '') {
+            this.$nextTick(() => {
+              this.$refs.tree.setCurrentKey(this.currentNode.name);
+            })
+          }
+        });
       this.$refs.table.reloadData();
     },
     settingTrap() {
