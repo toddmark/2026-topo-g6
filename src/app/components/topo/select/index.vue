@@ -35,7 +35,7 @@
     <hite-dialog :title="clickItem? clickItem.label: ''" :visible.sync="dialogPreviewVisible" width="932px" @close="dialogPreviewVisible = false">
       <div class="dialog-wrapper">
         <template v-if="dialogPreviewVisible">
-          <TopologyChart :settingData="{treeCheck: clickItem.id}" style="width: 900px; height: 356px; margin: 0 auto;"/>
+          <TopologyChart :settingData="{treeCheck: [`${clickItem.id}`]}" style="width: 900px; height: 356px; margin: 0 auto;"/>
         </template>
       </div>
       <div slot="footer" class="dialog-footer">
