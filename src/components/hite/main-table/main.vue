@@ -23,6 +23,7 @@
         </el-form>
         <div class="split-line" v-if="$slots.headers && ifShowSplitLine"></div>
         <slot name="headers"></slot>
+        <slot name="headers-right"></slot>
       </div>
       <!-- add form-item because of NMS2-2748 -->
       <el-form v-if="search.mode == 'advanced'" @submit.native.prevent>

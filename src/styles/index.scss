@@ -1097,6 +1097,15 @@ aside {
       float: left;
       margin-top: 8px;
     }
+    & > .right-icon {
+      float: right;
+      width: 32px;
+      height: 32px;
+      .iconfont {
+        font-size: 16px;
+        color: #39ADFF;
+      }
+    }
     .input-with-select {
       width: 400px;
     }
