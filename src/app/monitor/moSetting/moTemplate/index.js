@@ -867,26 +867,21 @@ export default {
       this.copyForm.sourceId = this.form.id
       this.copyForm.label = (this.form.label + '复制').slice(0, 30)
     },
-    goBack() {
-      if(this.unsave) {
-        this.$hiteConfirm('有数据未保存，要返回吗?', '提示', {
-          confirmButtonText: '继续',
-          cancelButtonText: '取消',
-          type: 'warning'
-        }).then(() => {
-          this.$refs.form.clearValidate()
-          this.mode = 'review'
-          this.oriId != null && this.templateChange(this.oriId)
-        }).catch(() => {
-          this.$message({
-            type: 'info',
-            message: '已取消操作'
-          })
-        })
-      } else {
-        this.$refs.form.clearValidate()
-        this.mode = 'review'
-        this.oriId != null && this.templateChange(this.oriId)
+    async goBack() {
+      if (this.unsave) {
+        const { action } = await this.$commonHiteConfirm({
+          text: "有数据未保存，要返回吗?",
+        });
+
+        if (action !== "confirm") return;
+      }
+
+      this.$refs.form.clearValidate();
+      this.mode = "review";
+
+      if (this.oriId != null) {
+        this.form.id = this.oriId;
+        this.templateChange(this.oriId);
       }
     },
     // 新增模板规则页面
