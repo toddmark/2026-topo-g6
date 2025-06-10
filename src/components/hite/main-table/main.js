@@ -133,7 +133,12 @@ export default {
         }
         this.$set(this.quickFilterForm, item.name, [])
       });
-      return columnGroup;
+
+      if(columnGroup.length === 0) {
+        return false;
+      } else {
+        return columnGroup;
+      }
     },
 
     quickFilterNums() {
