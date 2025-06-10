@@ -20,7 +20,7 @@ export default {
           { name: "type", label: "类型", type: "enum", options: [{value:"ALARM", label:"性能告警"}] ,width: 100, widthFixed: true },
           { name: "resourceClass", label: "资源类型", type: "meta", width: 120, widthFixed: true },
           { name: "description", label: "描述", width: 130},
-          { name: "state", label: "状态", type: "template", options: [{value:"NEVER", label:"从未执行"}, {value:"RUNNING", label:"当前执行中"}, {value:"DONE", label:"曾经执行过"}], width: 100, widthFixed: true },
+          { name: "state", label: "状态", type: "template", options: [{value:"NEVER", label:"未分析"}, {value:"RUNNING", label:"分析中"}, {value:"DONE", label:"已分析"}], width: 100, widthFixed: true },
           { name: "lastTime", label: "最后执行时间", type: Date, width: 180, widthFixed: true },
           { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }
         ],
@@ -28,11 +28,11 @@ export default {
           actions: [
             // { name: "review", label: "分析结果", icon: "&#xe6cf;", act: this.goAnalysisResultDetail, validate: (row, index) => {
             //   return row.state == "DONE";
-            // } }, 
+            // } },
             { name: "edit", label: "编辑", icon: "edit", act: this.goEdit, permission: "monitor:faPkg:edit", validate: (row, index) => {
                 return row.state !== "RUNNING";
               }
-            }, 
+            },
             {
               name: "del", label: "删除", icon: "delete", act: this.delFaultAnalyzer, permission: "monitor:faPkg:del", validate: (row, index) => {
                 return row.state !== "NEVER" || row.state !== "RUNNING";
