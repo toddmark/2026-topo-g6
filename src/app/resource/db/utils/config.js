@@ -140,6 +140,10 @@ export const getImportManagementInfoDialogConfig = () => {
   return { visible: false };
 };
 
+export const getBatchUpdateIconDialogConfig = () => {
+  return { visible: false, list: [] };
+};
+
 export const filterLabel2Key = ({ header, label2Key }) => {
   label2Key = Object.keys(label2Key).reduce((filteredLabel2Key, label) => {
     if (header.includes(label)) {

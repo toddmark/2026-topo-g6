@@ -60,6 +60,14 @@
                   ><i class="iconfont">&#xe6fa;</i></el-button
                 >
                 <el-button
+                  v-if="isShowUpdateIconBtn"
+                  class="right-icon"
+                  key="updateIcon"
+                  title="编辑图标"
+                  @click="openBatchUpdateIconDialog"
+                  ><i class="iconfont">&#xe6fc;</i></el-button
+                >
+                <el-button
                   v-permission="isShowChangeMetaBtn"
                   class="right-icon"
                   key="changeMeta"
@@ -140,6 +148,12 @@
       :model="currentSearchModel"
       :resourceClass="current.name"
       @close="closeImportManagementInfoDialog"
+    />
+    <batch-update-icon-dialog
+      v-if="batchUpdateIconDialogConfig.visible"
+      :visible="batchUpdateIconDialogConfig.visible"
+      :list="batchUpdateIconDialogConfig.list"
+      @close="closeBatchUpdateIconDialog"
     />
     <result-dialog
       v-if="resultCfg.visible"

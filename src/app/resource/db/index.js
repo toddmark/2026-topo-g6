@@ -8,11 +8,13 @@ import UploadExcel from '@/components/element-admin/UploadExcel/index.vue'
 import ImportDialog from "./components/importDialog/index.vue";
 import ChangeMetaDialog from "./components/changeMetaDialog/index.vue";
 import ImportManagementInfoDialog from "./components/importManagementInfoDialog/index.vue";
+import BatchUpdateIconDialog from "./components/batchUpdateIconDialog/index.vue";
 import LinkRefresh from "@/app/monitor/topology/childComps/linkRefresh/index.vue";
 import {
   getImportDialogConfig,
   getChangeMetaDialogConfig,
   getImportManagementInfoDialogConfig,
+  getBatchUpdateIconDialogConfig,
   label2KeyForImport,
   filterLabel2Key,
   filterColumns,
@@ -31,6 +33,7 @@ export default {
     ImportDialog,
     ChangeMetaDialog,
     ImportManagementInfoDialog,
+    BatchUpdateIconDialog,
     LinkRefresh,
   },
   computed: {
@@ -78,6 +81,10 @@ export default {
         return true
       }
       return false
+    },
+    isShowUpdateIconBtn() {
+      const targetMeta = ["ipDevice"].includes(this.current.name);
+      return targetMeta;
     },
     isShowChangeMetaBtn() {
       const targetMeta = ["ipDevice", "unknownCam"].includes(this.current.name);
@@ -132,6 +139,7 @@ export default {
       importDialogConfig: getImportDialogConfig(),
       changeMetaDialogConfig: getChangeMetaDialogConfig(),
       importManagementInfoDialogConfig: getImportManagementInfoDialogConfig(),
+      batchUpdateIconDialogConfig: getBatchUpdateIconDialogConfig(),
       currentSearchModel: {},
       ipFilter: '',
       ipTableVisible: false,
@@ -572,6 +580,21 @@ export default {
     },
     closeImportManagementInfoDialog() {
       this.importManagementInfoDialogConfig = getImportManagementInfoDialogConfig();
+    },
+    openBatchUpdateIconDialog() {
+      const selection = this.$refs.table.getSelection();
+
+      if (selection.length === 0) {
+        return this.$warn("请选择需要编辑图标的资源!");
+      }
+
+      this.batchUpdateIconDialogConfig.visible = true;
+      this.batchUpdateIconDialogConfig.list = JSON.parse(
+        JSON.stringify(selection)
+      );
+    },
+    closeBatchUpdateIconDialog() {
+      this.batchUpdateIconDialogConfig = getBatchUpdateIconDialogConfig();
     },
     openIpTableDialog() {
       this.ipFilter = ''
