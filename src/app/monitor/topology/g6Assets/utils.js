@@ -1328,6 +1328,7 @@ const updateArrowColor = (edgeModel, options) => {
   if (options.updateModel) {
     edgeModel = { ...edgeModel, ...options.updateModel };
   }
+  console.log("🚀 ~ updateArrowColor ~ edgeModel:", edgeModel)
   const result = formatEdgeColor(edgeModel, { AlarmLevel: options.AlarmLevel });
   if (edgeModel.style.startArrow && edgeModel.style.opacity !== 0) {
     edgeModel.style.startArrow.fill = result.stroke;

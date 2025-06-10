@@ -322,9 +322,13 @@ export default {
               linesChange[model.resourceId].workingState = "ONLINE";
             }
 
+            // 这个topic 下面更新的是 workingState, 所以需要注意在updateArrowColor 也要更新
             model = updateArrowColor(model, {
               AlarmLevel: this.__getTopoAlarmLevel(),
-              updateModel: { deviceOff },
+              updateModel: {
+                deviceOff,
+                workingState: linesChange[model.resourceId].workingState,
+              },
             });
             // 画布更新
             this.setLog({
