@@ -641,6 +641,8 @@ export default {
     if (!this.graph) {
       this.initTopo();
     }
+    //CRSC-1041 200.12的1/17口启用后，200.17离线样式和链路的疑似离线样式未自动恢复
+    this.updateWorkingState();
   },
 
   beforeDestroy() {
@@ -2223,6 +2225,13 @@ export default {
         }
       }
       // 判断资源结果
+    },
+
+    updateWorkingState() {
+      // * 这里本来是要做局部刷新的，但是whatever, too much overworking
+      if(!this.isEdit) {
+        this.refreshTopo();
+      }
     },
   },
 
