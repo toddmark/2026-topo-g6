@@ -181,5 +181,13 @@ export default {
         }
       }, true)
     },
+    goAdd() {
+      this.$toPage({
+        name: "alarmRuleAdd",
+        params: {
+          resourceClass: this.form.resourceClass,
+        },
+      });
+    },
   },
 };
