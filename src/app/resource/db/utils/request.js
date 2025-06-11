@@ -39,7 +39,7 @@ export const getByIp = async ({ list, metaClass }) => {
             const targetData = ipData.find(
               (subItem) => subItem.servicePort === item.servicePort
             );
-  
+
             // 如果不存在，才不去划线
             if (!targetData) {
               newItem._lineThrough = false;
@@ -54,7 +54,9 @@ export const getByIp = async ({ list, metaClass }) => {
         }
       } else {
         if (ipData) {
-          newItem = { ...ipData[0], ...newItem, _lineThrough: false };
+          newItem = { ...ipData[0], ...newItem, _lineThrough: true };
+        } else {
+          newItem = { ...newItem, _lineThrough: false };
         }
       }
 

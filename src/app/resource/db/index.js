@@ -15,9 +15,8 @@ import {
   getChangeMetaDialogConfig,
   getImportManagementInfoDialogConfig,
   getBatchUpdateIconDialogConfig,
-  label2KeyForImport,
   filterLabel2Key,
-  filterColumns,
+  getLabel2KeyForImport,
 } from "./utils/config";
 import { formatImportList } from "./utils/format";
 import { getByIp } from "./utils/request";
@@ -55,9 +54,10 @@ export default {
     },
     showImportBtn() {
       let ifIncludeResourceClass = false;
+      const hasBtnMeta = ["database", "middleware", "ipDevice", "webcam"];
 
       if (
-        ["database", "middleware", "ipDevice"].some((resourceClass) =>
+        hasBtnMeta.some((resourceClass) =>
           this.__isMeta(this.current.name, resourceClass)
         )
       ) {
@@ -496,18 +496,21 @@ export default {
       })
     },
     async importSuccess(data) {
+      const label2KeyForImport = getLabel2KeyForImport({
+        metaClass: this.current.name,
+      });
       const label2Key = filterLabel2Key({
         header: data.header,
         label2Key: label2KeyForImport,
-      })
+      });
       const results = getArray(data.results);
       const { formatedList } = formatImportList({
         list: results,
         label2Key,
       });
-      this.importDialogConfig.tableConfig.columns = filterColumns({
-        columns: this.importDialogConfig.tableConfig.columns,
+      this.importDialogConfig = getImportDialogConfig({
         label2Key,
+        metaClass: this.current.name,
       });
       this.importBtnLoading = true;
 
