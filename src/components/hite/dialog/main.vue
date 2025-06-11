@@ -110,6 +110,16 @@
       }
     },
     methods: {
+      initEventListener() {
+        window.addEventListener("popstate", this.popstateHandler);
+      },
+      removeEventListener() {
+        window.removeEventListener("popstate", this.popstateHandler);
+      },
+      popstateHandler() {
+        this.close();
+        this.updateVisible(false);
+      },
       close() {
         this.$emit('close');
       },
@@ -146,7 +156,11 @@
         immediate: true,
       },
     },
+    created() {
+      this.initEventListener();
+    },
     beforeDestroy() {
+      this.removeEventListener();
       if(this.show == true){
         this.$store.dispatch('app/setDialog', false);
       }
