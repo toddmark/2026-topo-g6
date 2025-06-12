@@ -2,7 +2,7 @@ import { debounce } from "lodash";
 import noticeMethodService from "@/api/monitor/noticeMethodService";
 import accountService from "@/api/systemSetting/account/accountService";
 import accountGroupService from "@/api/systemSetting/accountGroup/accountGroupService";
-import { splitString, tryParse } from "@/utils/index";
+import { splitString, tryParse, getObject } from "@/utils/index";
 import { getDefaultForm } from "./utils/index";
 import { receiverTypeOptions, audioTypes, CHOOSING_AUDIO } from "./utils/constant";
 import { validateReceiveAccounts } from "./utils/validate";
@@ -327,64 +327,89 @@ export default {
         true
       );
     },
+    validateDeskParams() {
+      let valid = true;
+
+      const desk = getObject(this.form?.body?.desk);
+
+      // 如果开启声音
+      if (desk.voiceEnable) {
+        // 如果选择的是“选择音频”
+        if (desk.audioType === this.CHOOSING_AUDIO) {
+          // 如果音频为空
+          if (this.__isEmptyStrOrNull(desk.alarmAudio)) {
+            valid = false;
+            this.$warn("请在桌面消息中选择音频文件");
+          }
+        }
+      }
+
+      return valid;
+    },
+    async validate() {
+      return new Promise((resolve) =>
+        this.$refs.form.validate((valid) => {
+          const deskValid = this.validateDeskParams();
+          resolve(valid && deskValid);
+        })
+      );
+    },
     // 保存
-    save() {
-      this.$refs.form.validate(async (valid) => {
-        if (valid) {
-          const { ifAddMode } = this;
-          // 新增、编辑使用不同方法
-          const request = ifAddMode
-            ? noticeMethodService.addConfig
-            : noticeMethodService.editConfig;
-          const form = { ...this.form, noticeType: "alarm" };
+    async save() {
+      const valid = await this.validate();
 
-          form.noticeMethod = form.noticeMethod.join(",");
+      if (!valid) return;
 
-          form.body = Object.keys(form.body)
-            .filter((key) => this.form.noticeMethod.includes(key))
-            .reduce((body, key) => {
-              const item = form.body[key];
+      const { ifAddMode } = this;
+      // 新增、编辑使用不同方法
+      const request = ifAddMode
+        ? noticeMethodService.addConfig
+        : noticeMethodService.editConfig;
+      const form = { ...this.form, noticeType: "alarm" };
 
-              item.accountIds = form.accountIds.join(",");
-              item.accountGroupIds = form.accountGroupIds.join(",");
-              item.receiverType = form.receiverType;
+      form.noticeMethod = form.noticeMethod.join(",");
 
-              body.push(item);
-              return body;
-            }, []);
+      form.body = Object.keys(form.body)
+        .filter((key) => this.form.noticeMethod.includes(key))
+        .reduce((body, key) => {
+          const item = form.body[key];
 
-          request(form).then((res) => {
-            if (res.status === 200) {
-              this.$message({
-                message: "保存成功",
-                type: "success",
-              });
+          item.accountIds = form.accountIds.join(",");
+          item.accountGroupIds = form.accountGroupIds.join(",");
+          item.receiverType = form.receiverType;
 
-              // 新增成功后，跳转至编辑页
-              if (ifAddMode) {
-                this.$toPage(
-                  {
-                    name: "noticeMethodEdit",
-                    params: {
-                      id: res.data.id,
-                    },
-                  },
-                  true
-                );
-              } else {
-                // 编辑成功后重新请求当前页数据
-                this.queryDetail(this.form.id).then(() => {
-                  this.$nextTick(() => {
-                    this.unsave = false;
-                  });
-                });
-              }
-            } else {
-              this.$errorTip(res.message);
-            }
+          body.push(item);
+          return body;
+        }, []);
+
+      request(form).then((res) => {
+        if (res.status === 200) {
+          this.$message({
+            message: "保存成功",
+            type: "success",
           });
+
+          // 新增成功后，跳转至编辑页
+          if (ifAddMode) {
+            this.$toPage(
+              {
+                name: "noticeMethodEdit",
+                params: {
+                  id: res.data.id,
+                },
+              },
+              true
+            );
+          } else {
+            // 编辑成功后重新请求当前页数据
+            this.queryDetail(this.form.id).then(() => {
+              this.$nextTick(() => {
+                this.unsave = false;
+              });
+            });
+          }
         } else {
-          return false;
+          this.$errorTip(res.message);
         }
       });
     },
