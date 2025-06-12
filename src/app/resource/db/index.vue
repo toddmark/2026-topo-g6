@@ -36,7 +36,9 @@
                   title="导出"
                   :loading="exportResourceLoading"
                   @click="exportResource"
-                  ><i class="iconfont">&#xe6fb;</i></el-button
+                  ><i v-if="!exportResourceLoading" class="iconfont"
+                    >&#xe6fb;</i
+                  ></el-button
                 >
                 <upload-excel
                   v-if="showImportBtn"
@@ -48,7 +50,7 @@
                   <el-button
                     title="导入"
                     :loading="importBtnLoading"
-                    ><i class="iconfont">&#xe6f9;</i></el-button
+                    ><i v-if="!importBtnLoading" class="iconfont">&#xe6f9;</i></el-button
                   >
                 </upload-excel>
                 <el-button
