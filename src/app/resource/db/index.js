@@ -133,7 +133,7 @@ export default {
         ],
       },
       isExport: false,
-      exportResourceLoading: true,
+      exportResourceLoading: false,
       hosts: {},
       importBtnLoading: false,
       importDialogConfig: getImportDialogConfig(),
