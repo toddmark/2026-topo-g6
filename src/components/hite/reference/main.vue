@@ -204,7 +204,9 @@ export default {
       event.stopPropagation();
     },
     clickItem(event, item) {
-      this.$emit("clickItem", item, event);
+      if(this.clickable) {
+        this.$emit("clickItem", item, event);
+      }
     },
     valid(item){
       if(this.clickable == false){

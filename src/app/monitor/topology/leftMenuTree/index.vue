@@ -853,8 +853,8 @@ export default {
 
     nodeExpand(data) {
       const id = `${data.id}-${data.isLeaf}`;
-      // 只记录根节点
-      if (!this.expandedTree.includes(id) && data.parentId === 0) {
+      // 记录所有节点
+      if (!this.expandedTree.includes(id)) {
         this.expandedTree.push(id);
       }
     },
