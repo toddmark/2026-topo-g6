@@ -211,7 +211,7 @@ const TopoNode = (options, unregister) => {
                 attrs: {
                   // ...style,
                   x: width / 2,
-                  y: Math.round(height + indexHeight - 8),
+                  y: Math.round(height + indexHeight - 4),
                   // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
                   textAlign: 'center',
                   textBaseline: 'middle',
