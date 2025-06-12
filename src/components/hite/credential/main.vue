@@ -208,6 +208,9 @@
                       readonly="readonly"
                       placeholder=""
                       :ref="`${data[item.value].protocol}-pwd`"
+                      :always-encrypted="
+                        $$hiteConfig.global.config.isHideCredPwdSwitch
+                      "
                     ></hite-input-password>
                     <hite-input
                       v-else
@@ -368,6 +371,9 @@
                       maxlength="255"
                       readonly="readonly"
                       :ref="`${data[item.value].protocol}-authPass`"
+                      :always-encrypted="
+                        $$hiteConfig.global.config.isHideCredPwdSwitch
+                      "
                     ></hite-input-password>
                     <hite-input
                       v-else
@@ -439,6 +445,9 @@
                       maxlength="255"
                       readonly="readonly"
                       :ref="`${data[item.value].protocol}-privPass`"
+                      :always-encrypted="
+                        $$hiteConfig.global.config.isHideCredPwdSwitch
+                      "
                     ></hite-input-password>
                     <hite-input
                       v-else
@@ -486,6 +495,9 @@
                       maxlength="50"
                       readonly="readonly"
                       ref="snmpRef"
+                      :always-encrypted="
+                        $$hiteConfig.global.config.isHideCredPwdSwitch
+                      "
                     ></hite-input-password>
                     <hite-input
                       v-else
@@ -531,6 +543,9 @@
                       maxlength="50"
                       readonly="readonly"
                       ref="snmpWriteRef"
+                      :always-encrypted="
+                        $$hiteConfig.global.config.isHideCredPwdSwitch
+                      "
                     ></hite-input-password>
                     <hite-input
                       v-else
@@ -568,6 +583,9 @@
                       placeholder=""
                       maxlength="255"
                       readonly="readonly"
+                      :always-encrypted="
+                        $$hiteConfig.global.config.isHideCredPwdSwitch
+                      "
                     ></hite-input-password>
                   </hite-form-item>
                 </hite-col>
@@ -667,6 +685,9 @@
                       placeholder=""
                       maxlength="255"
                       readonly
+                      :always-encrypted="
+                        $$hiteConfig.global.config.isHideCredPwdSwitch
+                      "
                     ></hite-input-password>
                   </hite-form-item>
                 </hite-col>
