@@ -31,7 +31,7 @@ export default {
             router: {
               name: "performanceDetail",
               params: [
-                { paramKey: "meta", key: "metaClass" },
+                { paramKey: "meta", key: "_originMetaClass" },
                 { template: "resource" },
                 { paramKey: "id", key: "resourceId" },
               ],
