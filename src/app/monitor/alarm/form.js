@@ -446,7 +446,7 @@ export default {
       });
     },
     goback() {
-      this.$backPage({ to: { name: "alarm" }, close: true });
+      this.$emit("goback");
     },
     goFaReport(reportId) {
       this.$toPage({ name: "analysisResultDetail", params: { id: reportId } });

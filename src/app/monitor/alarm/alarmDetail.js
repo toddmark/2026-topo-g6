@@ -8,4 +8,9 @@ export default {
   data() {
     return {};
   },
+  methods: {
+    goback() {
+      this.$backPage({ to: { name: "alarm" }, close: true });
+    },
+  },
 };

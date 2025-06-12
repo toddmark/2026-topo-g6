@@ -1,6 +1,10 @@
 <template>
   <div class="container alarmDetail-container">
-    <alarm-detail-form :id="$route.params.id" :routePath="$route.path" />
+    <alarm-detail-form
+      :id="$route.params.id"
+      :routePath="$route.path"
+      @goback="goback"
+    />
   </div>
 </template>
 
