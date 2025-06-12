@@ -1389,8 +1389,10 @@ export default {
       const target = allNodes.filter(
         (node) => node.getModel().resourceId === item.toId
       )[0];
-      edge.source = source.getModel().id;
-      edge.target = target.getModel().id;
+      const sourceModel = source.getModel();
+      edge.source = sourceModel.id;
+      const targetModel = target.getModel();
+      edge.target = targetModel.id;
       //this.graph.addItem("edge", edge);
       this.$nextTick(() => {
         if (this.isEdit) {
