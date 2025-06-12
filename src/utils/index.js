@@ -617,6 +617,12 @@ export function removeClass(ele, cls) {
   }
 }
 
+export function removeElement(element) {
+  if (element && element.parentNode) {
+    element.parentNode.removeChild(element);
+  }
+}
+
 export function toLoginPage (args = {}) {
   const { query = {} } = args;
   const { href } = router.resolve({ path: '/login', query });

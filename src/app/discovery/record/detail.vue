@@ -328,7 +328,6 @@
       }
     }
     & > .hite-collapse {
-      padding: 8px;
       & > .discover-collapse {
         height: 100% !important;
         .el-collapse-item__header {

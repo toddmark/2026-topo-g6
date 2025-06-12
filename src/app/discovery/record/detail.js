@@ -337,12 +337,7 @@ export default {
       this.showDiscoverColl();
     },
     zoomOut() {
-      const { infos: infosDom, discoverCollapse } = this.$refs;
-      const discoverCollapseDom = discoverCollapse.$el;
-      this.$zoomOut({
-        zoomDom: discoverCollapseDom,
-        parentDom: infosDom,
-      });
+      this.$zoomOut();
 
       this.discoverInfoZoom = false;
       this.showDiscoverColl();
