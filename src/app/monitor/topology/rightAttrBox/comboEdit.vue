@@ -91,6 +91,7 @@
           <div class="pos-input">
             <span class="label">X</span>
             <el-input-number
+              :disabled="form.config.isLock"
               v-model="form.x"
               @change="updateNodeInfo"
               label="描述文字"
@@ -103,6 +104,7 @@
           <div class="pos-input">
             <span class="label">Y</span>
             <el-input-number
+              :disabled="form.config.isLock"
               v-model="form.y"
               @change="updateNodeInfo"
               label="描述文字"
