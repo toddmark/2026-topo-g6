@@ -9,6 +9,7 @@
       placeholder="请选择"
       @closeItem="handleCloseItem"
       @clickItem="handleItemClick"
+      :clickable="false"
     >
       <div class="append-icon" @click="openTopoTreeDialog">
         <i class="iconfont" style="font-size: 16px; color: #39adff">&#xe693;</i>
