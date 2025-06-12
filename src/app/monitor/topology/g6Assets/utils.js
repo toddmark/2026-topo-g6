@@ -563,6 +563,19 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
       edge.monitorState = edge.config?.resourceInfo?.monitorState;
     }
 
+    if (edge.config.needSwapPort) {
+      const target = edge.target;
+      edge.target = edge.source;
+      edge.source = target;
+      if (edge.config?.arrow) {
+        if (edge.config.arrow === "left") {
+          edge.config.arrow = "right";
+        } else if (edge.config.arrow === "right") {
+          edge.config.arrow = "left";
+        }
+      }
+    }
+
     result.push(edge);
   });
 
@@ -1474,7 +1487,10 @@ const formatTextColor = ({ fill, ref }) => {
     if (ref.matchingThemeColor) {
       fill = ref.$$theme === "dark" ? "#ffffff" : "#000000";
     }
-  } else if (ref.config?.backgroundSet.bgImg === "" && !ref.config?.backgroundSet.usePureColor) {
+  } else if (
+    ref.config?.backgroundSet.bgImg === "" &&
+    !ref.config?.backgroundSet.usePureColor
+  ) {
     // 阻止底色与主题色相同导致文本看不清
     if (fill === "#000000" && ref.$$theme === "dark") {
       fill = "#ffffff";

@@ -712,13 +712,8 @@ export default {
                     oldModel.fromResourceId === item.toId &&
                     oldModel.toResourceId === item.fromId
                   ) {
-                    if (oldModel.config?.arrow) {
-                      if (oldModel.config.arrow === "left") {
-                        oldModel.config.arrow = "right";
-                      } else if (oldModel.config.arrow === "right") {
-                        oldModel.config.arrow = "left";
-                      }
-                    }
+                    // 链路资源详情可以切换起点终点
+                    oldModel.config.needSwapPort = true;
                   }
                 }
 
