@@ -413,7 +413,8 @@ const TopoEdge = (options, unregister) => {
       }
     }
 
-    if (deviceOff && (alarmCount === 0 || alarmCount === null)) {
+    console.log('eeee',deviceOff, alarmCount);
+    if (deviceOff && (alarmCount === 0 || alarmCount === null || alarmCount === undefined)) {
       const path = group.getChildren()[0];
       path.attrs.lineDash = [10, 2, 2, 4];
       // let deviceOffImg = shape.getPoint(0.5);
