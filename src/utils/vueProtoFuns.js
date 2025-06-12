@@ -93,11 +93,14 @@ export default {
       });
   },
   $zoom(args = {}) {
-    const { zoomDom, cb, className = "" } = args;
     // #app-main 预定义app-main
     const appMain = document.getElementById("app-main");
-    // 获取页面的根元素
-    const container = appMain.children[0];
+    const {
+      zoomDom,
+      cb,
+      className = "",
+      container = appMain.children[0],
+    } = args;
     // fragment放置元素
     const fragment = document.createDocumentFragment();
 
