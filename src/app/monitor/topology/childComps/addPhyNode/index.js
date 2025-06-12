@@ -73,7 +73,7 @@ export default {
     };
   },
 
-  mounted() { },
+  mounted() {},
 
   watch: {
     visible(newVal) {
@@ -229,11 +229,10 @@ export default {
         }
 
         if (options) {
-          if (typeof options.cb === 'function') {
+          if (typeof options.cb === "function") {
             options.cb();
           }
         }
-
       });
     },
 
@@ -291,8 +290,16 @@ export default {
               const target = allNodes.filter(
                 (node) => node.getModel().resourceId === item.toId
               )[0];
-              edge.source = source.getModel().id;
-              edge.target = target.getModel().id;
+              const sourceModel = source.getModel();
+              edge.source = sourceModel.id;
+              const targetModel = target.getModel();
+              edge.target = targetModel.id;
+              if (
+                sourceModel.config.resourceInfo.workingState.toUpperCase() === "OFFLINE" ||
+                targetModel.config.resourceInfo.workingState.toUpperCase() === "OFFLINE"
+              ) {
+                edge.deviceOff = true;
+              }
 
               let isExist = this.graph.findById(edge.id);
               if (allEdgesResourceIds.includes(item.id)) {
@@ -337,7 +344,9 @@ export default {
               // 默认链路名称处理
               newModel.config.linkLabelType = this.topoConfig.linkLabelType;
               newModel.label = formatEdgeLabel(newModel);
-              const getCurrentId = this.graph.getEdges().map(item => item.getModel().id);
+              const getCurrentId = this.graph
+                .getEdges()
+                .map((item) => item.getModel().id);
               // ！必须判断当前绘制了哪些temp的链路，因为此处的绘制与hubPathAlgorithm的绘制有逻辑重叠之处，无法彻底避免，或者说没有避免的必要
               if (!getCurrentId.includes(newModel.id)) {
                 this.graph.addItem("edge", newModel);
@@ -357,17 +366,20 @@ export default {
         const allNodes = this.graph.getNodes();
 
         if (options) {
-          if (options.event === 'initG6') {
+          if (options.event === "initG6") {
             // 拓扑图初始化线路补充逻辑
-            const initNewSoftware = allNodes.filter(item => item.getModel().config?.hostId)
-              .map(item => item.getModel());
-            const allEdges = this.graph.getEdges().map(item => item.getModel());
+            const initNewSoftware = allNodes
+              .filter((item) => item.getModel().config?.hostId)
+              .map((item) => item.getModel());
+            const allEdges = this.graph
+              .getEdges()
+              .map((item) => item.getModel());
             this.addNewSoftware = initNewSoftware;
           }
         }
 
         if (this.addNewSoftware.length > 0) {
-          const allEdges = this.graph.getEdges().map(item => item.getModel());
+          const allEdges = this.graph.getEdges().map((item) => item.getModel());
           // 根据 hostId 查找 host（resourceId）并画线
           this.addNewSoftware.forEach((softwareItem) => {
             const currentHostId = softwareItem.config.hostId;
@@ -405,7 +417,10 @@ export default {
                 .toString(36)
                 .substring(7)}_${new Date().getSeconds()}`;
               // 如果画的线已经存在，那么不画
-              let ifExist = allEdges.find(item => item.source === edge.source && item.target === edge.target);
+              let ifExist = allEdges.find(
+                (item) =>
+                  item.source === edge.source && item.target === edge.target
+              );
               if (!ifExist) {
                 this.graph.addItem("edge", edge);
               }
@@ -428,7 +443,8 @@ export default {
                 if (
                   this.addNewSoftware.some(
                     (softwareItem) =>
-                      softwareItem.resourceId === targetItem.getModel().resourceId
+                      softwareItem.resourceId ===
+                      targetItem.getModel().resourceId
                   )
                 ) {
                   return;
@@ -469,9 +485,13 @@ export default {
       }
     },
     checkifHasHublink(nodes) {
-      const newAddResourceIds = this.graph.getNodes()
-        .filter((item) => item.getModel().id.includes('temp') && item.getModel().resourceId)
-        .map(item => item.getModel().resourceId);
+      const newAddResourceIds = this.graph
+        .getNodes()
+        .filter(
+          (item) =>
+            item.getModel().id.includes("temp") && item.getModel().resourceId
+        )
+        .map((item) => item.getModel().resourceId);
       const currentNode = JSON.parse(
         window.localStorage.getItem("currentTopoNode")
       ) || { id: null, isLeaf: null };
@@ -480,8 +500,13 @@ export default {
         getHubLink(currentNode.id, newAddResourceIds).then((res) => {
           if (res.status === 200) {
             const { hubList, linkList } = res.data;
-            const needToDraw = handleHubPath({ nodes, linkList, hubList, graph: this.graph });
-            drawHubPath({ needToDraw, linkList, hubList, self: this })
+            const needToDraw = handleHubPath({
+              nodes,
+              linkList,
+              hubList,
+              graph: this.graph,
+            });
+            drawHubPath({ needToDraw, linkList, hubList, self: this });
           }
         });
       }
