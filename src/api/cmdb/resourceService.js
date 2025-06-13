@@ -67,7 +67,8 @@ const deletes = (ids) => {
 
 const deletesByTopology = (ids) => {
   return cmdbRequest({
-    url: '/api/v1/resource/object/topology/' + ids,
+    // url: '/api/v1/resource/object/topology/' + ids,
+    url: '/api/v1/resource/object/' + ids,
     method: 'delete',
   })
 }

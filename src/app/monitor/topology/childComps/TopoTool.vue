@@ -796,6 +796,7 @@
         @select="autocompleteSelect"
         @keydown.native="onEnterInput"
         @input="checkIfIpOrMac"
+        @focus="searchFocus"
       >
         <template slot-scope="{ item }">
           <span v-if="item.catogory === 'hidden'" style="display: none"></span>
@@ -1735,6 +1736,11 @@ export default {
       }
       return false;
     },
+
+    searchFocus() {
+      this.getTopoSearchResult();
+    },
+
     startLocationNode() {
       const type = this.searchLabelIsIp ? "ip" : "mac";
       const term_node = this.graph.findById("term_node_id");
