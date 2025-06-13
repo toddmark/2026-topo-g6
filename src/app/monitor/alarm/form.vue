@@ -1,161 +1,181 @@
 <template>
   <div class="alarm-detail-form">
-    <section class="main-collapse-wrapper">
-      <div v-if="isShowBtns" class="btns-wrapper">
-        <hite-button key="back" @click="goback">返回</hite-button>
-        <hite-button
-          key="confirm"
-          @click="ensureAlarm"
-          permission="monitor:alarm:recover"
-          v-if="form.alarmStatus === 'ALARM'"
-          >确认</hite-button
+    <hite-scroll-box :isShowToTopBtn="false" :isShowToBottomBtn="false">
+      <template slot="suspension-before">
+        <div
+          class="leave-message-entry-container"
+          v-permission="['monitor:alarm:message']"
         >
-        <hite-button
-          v-if="form.alarmType === 'storm'"
-          key="storm"
-          type="primary"
-          @click="showStormAlarmPlay"
-          >风暴播放</hite-button
-        >
-        <hite-button
-          key="snapshot"
-          type="primary"
-          @click="showSnapshotData"
-          v-if="form.alarmType == 'perf' && snapshotData"
-          >快照数据</hite-button
-        >
-        <hite-button
-          key="playVideo"
-          type="primary"
-          @click="openVideoPlayDialog"
-          v-if="form.alarmType == 'perf' && form.videoCode"
-          >播放画面</hite-button
-        >
-        <hite-button
-          key="trapRule"
-          type="primary"
-          @click="openTrapRuleDialog"
-          v-if="form.alarmType == 'trap'"
-          >{{ !noTrapRule ? '编辑': '新增'}}Trap告警规则</hite-button
-        >
-        <hite-button @click="goFaReport(form.faReportId)" v-if="form.faReportId"
-          >故障分析</hite-button
-        >
-      </div>
-      <detail-ip v-if="form.alarmType == 'ip'" ref="detail" :hideMap="hideMap" />
-      <detail-perf
-        v-if="form.alarmType == 'perf'"
-        ref="detail"
-        :hideMap="hideMap"
-        @refreshAlarmStatus="refreshAlarmStatus"
-      />
-      <detail-storm
-        v-if="form.alarmType == 'storm'"
-        ref="detail"
-        :hideMap="hideMap"
-        :id="form.id"
-      />
-      <detail-syslog v-if="form.alarmType == 'syslog'" ref="detail" :hideMap="hideMap" />
-      <detail-trap v-if="form.alarmType == 'trap'" ref="detail" :hideMap="hideMap" />
-    </section>
-    <div
-      class="leave-message-entry-container"
-      v-permission="['monitor:alarm:message']"
-    >
-      <hite-tooltip
-        :value="showLeaveMessageTooltip"
-        popper-class="leave-message-tooltip"
-        placement="top"
-        trigger="click"
-        :manual="true"
-        :visible-arrow="false"
-      >
-        <div slot="content" class="leave-message-content">
-          <div class="leave-message-container">
-            <div class="leave-message-title-container">
-              <div class="leave-message-title">留言</div>
-              <div
-                class="leave-message-close-btn"
-                @click="showLeaveMessageTooltip = false"
-              >
-                <i class="iconfont">&#xe62f;</i>
-              </div>
-            </div>
-            <hite-form
-              :model="confirmForm"
-              :rules="confirmRules"
-              label-position="right"
-              label-width="65px"
-              ref="confirmForm"
-              class="leave-message-entry-form"
-            >
-              <hite-form-item label="留言" prop="confirmInfo">
-                <hite-input
-                  v-model="confirmForm.confirmInfo"
-                  placeholder="请输入"
-                  type="textarea"
-                  maxlength="255"
-                  :rows="3"
-                ></hite-input>
-              </hite-form-item>
-              <hite-form-item
-                label="文件"
-                prop="fileCode"
-                style="margin-bottom: 3px"
-              >
-                <a
-                  class="upload-file"
-                  style="color: #46a0fc; line-height: 32px"
-                  @click="uploadFile"
-                  >点击上传</a
-                >
-                <form ref="fileform" style="display: none">
-                  <input type="file" ref="fileInput" @change="fileChange" />
-                </form>
-                <div class="file-list-container">
+          <hite-tooltip
+            :value="showLeaveMessageTooltip"
+            popper-class="leave-message-tooltip"
+            placement="top-end"
+            trigger="click"
+            :manual="true"
+            :visible-arrow="false"
+          >
+            <div slot="content" class="leave-message-content">
+              <div class="leave-message-container">
+                <div class="leave-message-title-container">
+                  <div class="leave-message-title">留言</div>
                   <div
-                    class="file-list"
-                    v-if="
-                      confirmForm.fileCode != null && confirmForm.fileCode != ''
-                    "
+                    class="leave-message-close-btn"
+                    @click="showLeaveMessageTooltip = false"
                   >
-                    <i class="el-icon-document"></i>
-                    <hite-tooltip
-                      :content="confirmForm.fileName"
-                      effect="dark"
-                      placement="top"
-                    >
-                      <span class="file-name">{{ confirmForm.fileName }}</span>
-                    </hite-tooltip>
-                    <i class="file-success iconfont">&#xe63a;</i>
-                    <i class="file-remove iconfont" @click="removeFile"
-                      >&#xe62f;</i
-                    >
+                    <i class="iconfont">&#xe62f;</i>
                   </div>
                 </div>
-              </hite-form-item>
-            </hite-form>
-            <div class="leave-message-footer">
-              <hite-button
-                type="default"
-                @click="showLeaveMessageTooltip = false"
-                >取消</hite-button
-              >
-              <hite-button @click="confirmAlarm">确定</hite-button>
+                <hite-form
+                  :model="confirmForm"
+                  :rules="confirmRules"
+                  label-position="right"
+                  label-width="65px"
+                  ref="confirmForm"
+                  class="leave-message-entry-form"
+                >
+                  <hite-form-item label="留言" prop="confirmInfo">
+                    <hite-input
+                      v-model="confirmForm.confirmInfo"
+                      placeholder="请输入"
+                      type="textarea"
+                      maxlength="255"
+                      :rows="3"
+                    ></hite-input>
+                  </hite-form-item>
+                  <hite-form-item
+                    label="文件"
+                    prop="fileCode"
+                    style="margin-bottom: 3px"
+                  >
+                    <a
+                      class="upload-file"
+                      style="color: #46a0fc; line-height: 32px"
+                      @click="uploadFile"
+                      >点击上传</a
+                    >
+                    <form ref="fileform" style="display: none">
+                      <input type="file" ref="fileInput" @change="fileChange" />
+                    </form>
+                    <div class="file-list-container">
+                      <div
+                        class="file-list"
+                        v-if="
+                          confirmForm.fileCode != null &&
+                          confirmForm.fileCode != ''
+                        "
+                      >
+                        <i class="el-icon-document"></i>
+                        <hite-tooltip
+                          :content="confirmForm.fileName"
+                          effect="dark"
+                          placement="top"
+                        >
+                          <span class="file-name">{{
+                            confirmForm.fileName
+                          }}</span>
+                        </hite-tooltip>
+                        <i class="file-success iconfont">&#xe63a;</i>
+                        <i class="file-remove iconfont" @click="removeFile"
+                          >&#xe62f;</i
+                        >
+                      </div>
+                    </div>
+                  </hite-form-item>
+                </hite-form>
+                <div class="leave-message-footer">
+                  <hite-button
+                    type="default"
+                    @click="showLeaveMessageTooltip = false"
+                    >取消</hite-button
+                  >
+                  <hite-button @click="confirmAlarm">确定</hite-button>
+                </div>
+              </div>
             </div>
-          </div>
+            <div
+              class="leave-message-entry-wrapper"
+              @click="openLeaveMessageTooltip"
+            >
+              <div class="leave-message-entry" title="留言">
+                <i class="iconfont">&#xe6a4;</i>
+              </div>
+            </div>
+          </hite-tooltip>
         </div>
-        <div class="leave-message-entry-wrapper">
-          <div
-            class="leave-message-entry"
-            title="留言"
-            @click="openLeaveMessageTooltip"
+      </template>
+      <section class="main-collapse-wrapper">
+        <div v-if="isShowBtns" class="btns-wrapper">
+          <hite-button key="back" @click="goback">返回</hite-button>
+          <hite-button
+            key="confirm"
+            @click="ensureAlarm"
+            permission="monitor:alarm:recover"
+            v-if="form.alarmStatus === 'ALARM'"
+            >确认</hite-button
           >
-            <i class="iconfont">&#xe6a4;</i>
-          </div>
+          <hite-button
+            v-if="form.alarmType === 'storm'"
+            key="storm"
+            type="primary"
+            @click="showStormAlarmPlay"
+            >风暴播放</hite-button
+          >
+          <hite-button
+            key="snapshot"
+            type="primary"
+            @click="showSnapshotData"
+            v-if="form.alarmType == 'perf' && snapshotData"
+            >快照数据</hite-button
+          >
+          <hite-button
+            key="playVideo"
+            type="primary"
+            @click="openVideoPlayDialog"
+            v-if="form.alarmType == 'perf' && form.videoCode"
+            >播放画面</hite-button
+          >
+          <hite-button
+            key="trapRule"
+            type="primary"
+            @click="openTrapRuleDialog"
+            v-if="form.alarmType == 'trap'"
+            >{{ !noTrapRule ? "编辑" : "新增" }}Trap告警规则</hite-button
+          >
+          <hite-button
+            @click="goFaReport(form.faReportId)"
+            v-if="form.faReportId"
+            >故障分析</hite-button
+          >
         </div>
-      </hite-tooltip>
-    </div>
+        <detail-ip
+          v-if="form.alarmType == 'ip'"
+          ref="detail"
+          :hideMap="hideMap"
+        />
+        <detail-perf
+          v-if="form.alarmType == 'perf'"
+          ref="detail"
+          :hideMap="hideMap"
+          @refreshAlarmStatus="refreshAlarmStatus"
+        />
+        <detail-storm
+          v-if="form.alarmType == 'storm'"
+          ref="detail"
+          :hideMap="hideMap"
+          :id="form.id"
+        />
+        <detail-syslog
+          v-if="form.alarmType == 'syslog'"
+          ref="detail"
+          :hideMap="hideMap"
+        />
+        <detail-trap
+          v-if="form.alarmType == 'trap'"
+          ref="detail"
+          :hideMap="hideMap"
+        />
+      </section>
+    </hite-scroll-box>
     <hite-dialog
       class="common-dialog alarm-detail-kb-dialog"
       :visible.sync="addKbData.addkbFormVisible"
@@ -957,14 +977,10 @@
 }
 
 .leave-message-entry-container {
-  position: fixed;
-  right: 21px;
-  bottom: 21px;
   width: 48px;
   height: 48px;
   border-radius: 50%;
   box-shadow: 0px 0px 16px 0px rgba(0, 0, 0, 0.16);
-  margin-top: 8px;
   background: #39adff;
   display: flex;
   align-items: center;
@@ -972,15 +988,12 @@
   user-select: none;
   cursor: pointer;
   .leave-message-entry-wrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     .leave-message-entry {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 0;
-      bottom: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       .iconfont {
         color: #ffffff;
         font-size: 23px;
@@ -1041,16 +1054,19 @@
     float: right;
   }
 }
-.leave-message-tooltip {
+div.leave-message-tooltip {
   border: none !important;
   padding: 0;
   background: transparent !important;
+  box-shadow: none !important;
   .leave-message-content {
+    box-shadow: var(--el-tooltip-box-shadow) !important;
     padding: 0px 8px;
     background: var(--alarm-detail-message-tooltip-bg) !important;
     color: var(--basic-font-color) !important;
     width: 584px;
     position: relative;
+    right: 0px;
     box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.16);
     border-radius: 8px;
 
