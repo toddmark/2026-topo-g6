@@ -64,7 +64,7 @@ export const getTestConfig = ({ protocol, form }) => {
     config.params.port = port;
     config.params.credential = form.name;
 
-    config.props.showVideo = false;
+    config.props.showVideo = true;
     config.props.showExcuteResult = true;
     config.props.showCredential = false;
 
