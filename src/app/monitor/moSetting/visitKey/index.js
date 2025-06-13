@@ -278,7 +278,7 @@ export default {
         config.params.password = password;
         config.params.credential = row.name;
 
-        config.props.showVideo = false;
+        config.props.showVideo = true;
         config.props.showExcuteResult = true;
         config.props.showCredential = false;
 
