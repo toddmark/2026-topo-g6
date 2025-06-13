@@ -633,11 +633,6 @@ export default {
             { topoLabel: data.label }
           );
 
-          if (!data.config) {
-            // 初始化颜色
-            this.config.labelColor =
-              this.$$theme === "dark" ? "#ffffff" : "#000000";
-          }
           this.config.syncResourceClass =
             data.syncResourceClass.split(",") || [];
           if (data.syncIp) {
