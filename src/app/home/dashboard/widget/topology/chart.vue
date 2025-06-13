@@ -6,6 +6,7 @@
         mode="widget"
         :matching-theme-color="false"
         :topologyId="topologyId"
+        :mountId="mountId"
         :getLeftTree="getLeftTree"
         @isBusy="isBusy"
       />
@@ -34,6 +35,7 @@ export default {
       showChart: false,
       busy: false,
       topologyId: 0,
+      mountId: '',
     };
   },
 
@@ -41,6 +43,7 @@ export default {
     if (this.settingData.treeCheck.length > 0) {
       const treeCheck = this.settingData.treeCheck.at(-1);
       this.topologyId = Number(treeCheck.split('-').at(0));
+      this.mountId = Number(treeCheck.split('-').at(0)) + '_' + this.randomName(4);
     }
   },
   mounted() {

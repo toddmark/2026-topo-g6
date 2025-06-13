@@ -387,6 +387,10 @@ export default {
     topologyId: {
       type: Number,
     },
+    mountId:  {
+      type: String,
+      default: "topo-container"
+    },
     theme: {
       type: String,
       default: "",
@@ -460,8 +464,8 @@ export default {
       //   syncRule: [],
       // },
       unSaveChange: false,
-      mountNodeId: this.topologyId
-        ? `mountNode-${this.topologyId}`
+      mountNodeId: this.mountId
+        ? `mountNode-${this.mountId}`
         : "mountNode",
       deleteElementIds: [],
       deleteLineIds: [],
