@@ -19,23 +19,6 @@ export default {
     metaResource,
     conditionTableVue,
   },
-  computed: {
-    trapReceivePortOpts() {
-      const { port } = this.trapReceiveForm;
-      return port.map((portString) => {
-        return { label: portString, value: portString };
-      });
-    },
-    syslogReceivePortOpts() {
-      const { port } = this.syslogReceiveForm;
-      return port.map((portString) => {
-        return { label: portString, value: portString };
-      });
-    },
-    /*ifMetaCustom() {
-      return this.meta === "custom";
-    },*/
-  },
   created() {
     this.loadPage();
   },
@@ -215,6 +198,8 @@ export default {
           },
         ],
       },
+      trapReceivePortOpts: [{ label: "162", value: "162" }],
+      syslogReceivePortOpts: [{ label: "514", value: "514" }],
       typeOptions: syslogType,
       levelOptions: syslogLevel,
       meta: "all",

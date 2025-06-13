@@ -241,6 +241,7 @@
                       allow-create
                       filterable
                       multiple
+                      default-first-option
                       placeholder="请选择"
                     ></hite-select>
                   </hite-form-item>
@@ -287,6 +288,7 @@
                     allow-create
                     filterable
                     multiple
+                    default-first-option
                     placeholder="请选择"
                   ></hite-select>
                 </hite-form-item>
