@@ -166,7 +166,7 @@ export default {
     //   }
 
     //   this.listenStormNotice(data);
-    // }, 5000)
+    // }, 3000)
     // !test end
 
     this.checkIfAudioOpen();

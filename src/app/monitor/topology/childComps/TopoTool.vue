@@ -1399,6 +1399,7 @@ export default {
     },
 
     getTopoSearchResult() {
+      // !此方法有重置联想结果的功能。所以，当搜索条件改变时，可以调用此方法来实现重置搜索联想的效果
       const { nodes, edges, combos } = this.graph.save();
 
       let nodesOptions = [

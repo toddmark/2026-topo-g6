@@ -3,7 +3,6 @@
     <div ref="netStormGlobalModel" class="netStormGlobalModel"></div>
     <div class="box-container">
       <div
-        v-el-drag-dialog
         :id="`storm-global-${item.id}-${item.alarmTime}`"
         v-for="(item, index) in alarmInfos"
         :class="`container ${AlarmLevel[item.alarmLevel || 5].name}`"
