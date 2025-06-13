@@ -59,20 +59,22 @@ export default {
           {
             name: "mac",
             label: "MAC地址",
-            width: 140,
+            width: 156,
             widthFixed: true,
           },
           {
             name: "ipStatus",
             label: "在线状态",
-            width: 100,
+            width: 90,
             type: "template",
             sortable: false,
+            widthFixed: true,
           },
           {
             name: "linkPort",
             label: "接入端口",
             sortable: false,
+            width: 150,
           },
           {
             name: "linkVlan",
@@ -84,7 +86,8 @@ export default {
             name: "updatedTime",
             label: "更新时间",
             type: Date,
-            width: 100,
+            width: 180,
+            widthFixed: true,
           },
         ],
       },
@@ -145,7 +148,7 @@ export default {
     display: flex;
     flex-direction: column;
     position: relative;
-    
+
     .wd-table-wrapper {
       height: 100%;
       border: 1px solid transparent;
