@@ -807,7 +807,7 @@ export default {
         return;
       }
 
-      if (nodes.length === 0 && edges.every((item) => item.getModel().config?.notSave)) {
+      if (nodes.length === 0 && edges.length !== 0 && edges.every((item) => item.getModel().config?.notSave)) {
         this.$message.error("选择的元素不可删除");
         return;
       }
