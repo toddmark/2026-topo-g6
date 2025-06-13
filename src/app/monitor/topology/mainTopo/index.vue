@@ -2086,20 +2086,7 @@ export default {
       edge.source = sourceModel.id;
       const targetModel = target.getModel();
       edge.target = targetModel.id;
-      //this.graph.addItem("edge", edge);
-      this.$nextTick(() => {
-        if (this.isEdit) {
-          this.save(() => {
-            setTimeout(() => {
-              this.getTopologyData(this.currentTopoId);
-            }, 1000);
-          });
-        } else {
-          setTimeout(() => {
-            this.getTopologyData(this.currentTopoId);
-          }, 1000);
-        }
-      });
+      this.graph.addItem("edge", edge);
     },
 
     initAddLineConfig(lineResourceId) {
