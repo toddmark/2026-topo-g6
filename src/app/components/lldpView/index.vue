@@ -680,7 +680,7 @@ export default {
           this.graph?.getCombos()?.forEach((item) => {
             item.toBack();
           });
-          this.graph && this.lldpNodeLayout()
+          // this.graph && this.lldpNodeLayout()
         }, 600);
       });
 
@@ -691,9 +691,10 @@ export default {
 
       // 画布渲染
       graph.render();
-      this.initAdjustZoom()
+      this.lldpNodeLayout()
+      this.graph.fitView([20, 20, 20, 20]);
+      // this.initAdjustZoom()
 
-      this.renderBackgroundImg(this.config.backgroundSet);
 
       if (typeof this.config.eagleEye === "boolean") {
         const domEagleEye =
@@ -824,41 +825,6 @@ export default {
         this.$emit('refreshTopo')
       }
     },
-    renderBackgroundImg(backgroundSet) {
-      // console.log("🚀 ~ renderBackgroundImg ~ backgroundSet:", backgroundSet)
-      // !该方法的渲染层级逻辑较为繁琐，需要参考DOM节点层级实际情况再修改！注意，层级指的是 dom 节点树。
-      // !头都秃了
-      if (!this.graph) {
-        return;
-      }
-      if (!backgroundSet) {
-        backgroundSet = this.config.backgroundSet;
-      } else {
-        backgroundSet = { ...this.config.backgroundSet, ...backgroundSet };
-        this.config.backgroundSet = backgroundSet;
-      }
-      const miniMapDom =
-        document.getElementsByClassName("llpd-topo-tools-minimap")[0];
-      const canvas = this.$refs.mountNode.getElementsByTagName("canvas")[0];
-      if (backgroundSet.usePureColor) {
-        this.$refs.mountNode.style = `background-color: ${backgroundSet.color};`;
-        if (miniMapDom) {
-          miniMapDom.style.backgroundColor = backgroundSet.color;
-        }
-      } else if (backgroundSet.bgImg) {
-        const imgUrl = `background-image: url(ops/api/v1/icon/download/${backgroundSet.bgImg});`;
-        const { bgStyle, bgImg } = backgroundSet;
-        if (bgStyle || bgImg) {
-          this.$refs.mountNode.style = imgUrl + bgStyle;
-        }
-      } else {
-        // !to origin
-        const correctDOM = this.$refs.mountNode.firstChild;
-        correctDOM.style.removeProperty("background-image");
-        this.$refs.mountNode.removeAttribute("style");
-      }
-
-    },
     exportLLDPView() {
       this.topoToolLoading = true
       exportLLDPView(this.topologyId).finally(() => {
@@ -906,6 +872,7 @@ export default {
             });
             // 执行布局
             subgraphLayout.execute();
+            break;
           }
         }
         // 图实例根据数据更新节点位置

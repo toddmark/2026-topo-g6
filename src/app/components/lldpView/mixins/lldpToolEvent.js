@@ -249,7 +249,10 @@ export default {
             // 图实例根据数据更新节点位置
             this.graph.positionsAnimate();
           }
-
+          // NMS2-8029 lldp视图修改布局方式后，缺少将视野覆盖所有图元的操作 这ldp的代码，再改下去不如重做
+          setTimeout(() => {
+            this.graph.fitView(20);
+          }, 1000)
           break;
 
         case "alignType":
