@@ -73,34 +73,20 @@
       <div style="height: 120px" ref="chart" />
     </div>
     <div class="play-control">
-      <el-slider
-        class="slider"
-        v-model="sliderValue"
-        :min="0"
-        :max="playlist.length > 0 ? playlist.length - 1 : 1"
-        :format-tooltip="formatTooltip"
-      >
+      <el-slider class="slider" v-model="sliderValue" :min="0" :max="playlist.length > 0 ? playlist.length - 1 : 1"
+        :format-tooltip="formatTooltip">
       </el-slider>
       <div class="play-buttons">
         <i class="button el-icon-caret-left" @click="stepClick('left')"></i>
 
-        <i
-          v-if="timer === null"
-          class="button el-icon-video-play"
-          @click="playStorm"
-        ></i>
+        <i v-if="timer === null" class="button el-icon-video-play" @click="playStorm"></i>
         <i v-else class="button el-icon-video-pause" @click="pauseStorm"></i>
 
         <i class="button el-icon-caret-right" @click="stepClick('right')"></i>
       </div>
     </div>
-    <hite-static-table
-      class="storm-timer-table"
-      ref="table"
-      :value="tableList"
-      :config="tableConfig"
-      @sortChange="sortChange"
-    >
+    <hite-static-table class="storm-timer-table" ref="table" :value="tableList" :config="tableConfig"
+      @sortChange="sortChange">
       <template v-slot:row="data">
         <template v-if="data.column.name === 'connector'">
           <span v-if="data.row.connector">连通</span>
@@ -165,7 +151,7 @@ import {
 export default {
   name: "HportalStormAlarmPlay",
   components: { GuessStormSource },
-  mixins: [ onSizeChanged ],
+  mixins: [onSizeChanged],
   data() {
     return {
       loading: true,
@@ -673,13 +659,27 @@ export default {
 
       // 根据规则结果取资源详情
       const res = await resourceService.topoPeek(nodeResourceIds);
-      const originNodeData = res.data;
+      let originNodeData = res.data;
       const createdNodes = [];
 
+      let hasDeletedNodes = serverData.deviceList.filter(item => !nodeResourceIds.map(item => item.resourceId).includes(item.id));
+      hasDeletedNodes = hasDeletedNodes.map(item => {
+        return { ...item, hasDeleted: true }
+      })
+      originNodeData.push(...hasDeletedNodes);
+      let hasDeletedNum = 0;
       originNodeData.forEach((item) => {
-        const { x, y } = positions.filter(
+        let stormNode = positions.filter(
           (posItem) => posItem.resourceId === item.id
         )[0];
+        // 老规矩，右上角走起
+        const maxRight = Math.max(...positions.map((item) => item.x));
+        const minTop = Math.min(...positions.map((item) => item.y));
+        if (!stormNode) {
+          hasDeletedNum += 1;
+          stormNode = { resourceId: item.id, x: maxRight + 100 * hasDeletedNum, y: minTop };
+        }
+
         let img = this.__getMetaIcon(item.metaClass);
         createdNodes.push({
           id: item.id.toString(),
@@ -687,13 +687,14 @@ export default {
           label: item.ip || item.label,
           ip: item.ip || item.label,
           resourceInfo: item,
-          x,
-          y,
+          x: stormNode.x,
+          y: stormNode.y,
           img,
           width: 50,
           config: {
             nodeLabelType: ["labelName"], // 联动配置：a1
             customLabel: item.label, // 联动配置：a2
+            hasDeleted: item.hasDeleted
           },
           alarmCount: 0,
           style: {
@@ -753,8 +754,8 @@ export default {
       } else {
         const collector = collectorNode
           ? this.topoData.nodes.find(
-              (item) => item.id === collectorNode.id.toString()
-            )
+            (item) => item.id === collectorNode.id.toString()
+          )
           : null;
         if (collector) {
           collector.img = img;
@@ -1182,6 +1183,7 @@ export default {
 <style lang="scss" scoped>
 .topo-graph {
   padding: 4px 4px 0;
+
   .mount-node {
     background: #f2f3f5;
     text-align: center;
@@ -1192,22 +1194,27 @@ export default {
   padding: 0 40px 20px;
   height: auto;
 }
+
 .play-control {
   .slider {
     margin: 0px 70px 0 96px;
+
     ::v-deep {
       .el-slider__runway {
         margin: 13px 0;
       }
     }
   }
+
   .play-buttons {
     margin-bottom: 10px;
     text-align: center;
     color: var(--basic-font-color);
     font-size: 24px;
+
     .button {
       cursor: pointer;
+
       &:hover {
         color: #6cb2fd;
       }
@@ -1218,9 +1225,11 @@ export default {
 .lineChart-container {
   margin: 0 40px;
 }
+
 .exception-text {
   color: #e52626;
 }
+
 .storm-play-container {
   overflow: auto;
   height: calc(100vh - 140px);
@@ -1260,6 +1269,7 @@ export default {
 
 .topo-tools-align-type-style {
   margin: 2px;
+
   &.float-left {
     float: left;
   }
@@ -1304,6 +1314,7 @@ export default {
         height: 100%;
       }
     }
+
     .label {
       position: relative;
       top: -10px;
@@ -1327,9 +1338,11 @@ export default {
   box-shadow: 2px 2px 10px 0px rgba(0, 0, 0, 0.25);
   border-radius: 4px 4px 4px 4px;
   border: 1px solid #cdcdcd;
+
   ul {
     margin: 0;
     padding: 0;
+
     .tip-item {
       margin: 0;
       margin-top: 5px;
@@ -1343,6 +1356,7 @@ export default {
       position: relative;
       height: 20px;
       justify-content: flex-start;
+
       .label {
         display: inline-block;
         white-space: pre;
@@ -1351,6 +1365,7 @@ export default {
         overflow: hidden;
         text-overflow: ellipsis;
       }
+
       .value {
         text-align: left;
         margin-left: 10px;
@@ -1359,19 +1374,23 @@ export default {
         white-space: pre;
         text-overflow: ellipsis;
         overflow: hidden;
+
         .green-value {
           color: #52bc47;
         }
+
         .red-value {
           color: #ec3f3f;
         }
       }
+
       .tooltip-loading {
         position: absolute;
         right: 0;
         top: 0;
       }
     }
+
     .el-progress-bar__innerText {
       // color: var(--basic-font-color);
       color: #000;
