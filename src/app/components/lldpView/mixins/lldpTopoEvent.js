@@ -669,6 +669,10 @@ export default {
       graph.on("contextmenu", (evt) => {
         this.onContextmenu(evt);
       })
+            // 全局动画完成后触发
+      graph.on("afteranimate", (evt) => {
+        this.graph.fitView(20, false, true);
+      });
 
       graph.on("aftercreateedge", (evt) => {
         // 处理层级
