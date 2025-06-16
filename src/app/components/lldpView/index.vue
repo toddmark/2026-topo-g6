@@ -692,8 +692,10 @@ export default {
       // 画布渲染
       graph.render();
       this.lldpNodeLayout()
-      this.graph.fitView([20, 20, 20, 20]);
+
+      // 多余的狗屎方法，下面一行代码就可以处理
       // this.initAdjustZoom()
+      this.graph.fitView([20, 20, 20, 20]);
 
 
       if (typeof this.config.eagleEye === "boolean") {

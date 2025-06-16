@@ -267,6 +267,7 @@ const edgesToServer = (g6EdgesData, clearId = true) => {
 
 // 表结构到链路对象
 const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
+
   let AlarmLevel = {};
   if (options) {
     AlarmLevel = options.AlarmLevel;
@@ -469,11 +470,12 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
                 edge.source?.toString()
             )[0];
           }
-          let width = 50;
+          let width = topoConfig.nodeStyle === 'card' ? topoConfig.nodeSize * 2 : topoConfig.nodeSize;
           if (fromNode) {
             // 拓扑图存在，更新的逻辑
             const model = fromNode.getModel();
             width = model.width || width;
+            console.log('ww',width);
             if (model.type === "topo-node-card") {
               width = width;
             } else {
@@ -517,7 +519,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
                 edge.target?.toString()
             )[0];
           }
-          let width = 50;
+          let width = topoConfig.nodeStyle === 'card' ? topoConfig.nodeSize * 2 : topoConfig.nodeSize;
           if (toNode) {
             // 拓扑图存在，更新的逻辑
             const model = toNode.getModel();
