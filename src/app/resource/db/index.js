@@ -496,8 +496,9 @@ export default {
       })
     },
     async importSuccess(data) {
+      const metaClass = this.current.name;
       const label2KeyForImport = getLabel2KeyForImport({
-        metaClass: this.current.name,
+        metaClass,
       });
       const label2Key = filterLabel2Key({
         header: data.header,
@@ -510,19 +511,26 @@ export default {
       });
       this.importDialogConfig = getImportDialogConfig({
         label2Key,
-        metaClass: this.current.name,
+        metaClass,
       });
       this.importBtnLoading = true;
 
       try {
-        const { ipList, res } = await getByIp({
+        const { ipList, res, notTargetMetaIpList } = await getByIp({
           list: formatedList,
-          metaClass: this.current.name,
+          metaClass,
         });
 
-        this.importDialogConfig.list = ipList;
-
         if (res.status === 200) {
+          if (notTargetMetaIpList.length > 0) {
+            const metaLabel = this.__getMetaLabel(metaClass);
+            // 等dialog的dom渲染完再弹出提示，否则提示会在dialog的下面，被dialog遮挡
+            setTimeout(() => {
+              this.$warn(`导入的资源类型应为${metaLabel}`);
+            }, 0);
+          }
+
+          this.importDialogConfig.list = ipList;
           this.importDialogConfig.visible = true;
         } else {
           this.$errorTip(res.message || "查询失败");
