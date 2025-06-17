@@ -119,6 +119,7 @@ const TopoEdge = (options, unregister) => {
     const mode = ref.graph?.getCurrentMode() || "default";
     const alarmCircle = shape.getPoint(0.5);
     const alarmCount = cfg.attrs.alarmCount;
+    console.log("🚀 ~ renderComboEdge ~ alarmCount:", alarmCount)
     const maxLevel = cfg.attrs.maxLevel;
     if (alarmCount > 0 && mode === "default") {
       if (maxLevel >= alarmLevel) {
@@ -476,7 +477,6 @@ const TopoEdge = (options, unregister) => {
       }
     }
 
-    console.log('eeee',deviceOff, alarmCount);
     if (deviceOff && (alarmCount === 0 || alarmCount === null || alarmCount === undefined)) {
       const path = group.getChildren()[0];
       path.attrs.lineDash = [10, 2, 2, 4];
