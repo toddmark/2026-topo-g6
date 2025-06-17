@@ -3,7 +3,7 @@ import {
   formatEdgeColor,
   formatComboCollapsedEdgeColor,
   getPosIndex,
-  formatTextColor
+  formatTextColor,
 } from "./utils";
 
 /**
@@ -119,7 +119,6 @@ const TopoEdge = (options, unregister) => {
     const mode = ref.graph?.getCurrentMode() || "default";
     const alarmCircle = shape.getPoint(0.5);
     const alarmCount = cfg.attrs.alarmCount;
-    console.log("🚀 ~ renderComboEdge ~ alarmCount:", alarmCount)
     const maxLevel = cfg.attrs.maxLevel;
     if (alarmCount > 0 && mode === "default") {
       if (maxLevel >= alarmLevel) {
@@ -417,7 +416,10 @@ const TopoEdge = (options, unregister) => {
             textAlign: "center",
             textBaseline: "middle",
             text: fromPortAbbr || fromPortName,
-            fill: formatTextColor({fill: style?.text?.color || labelColor, ref}),
+            fill: formatTextColor({
+              fill: style?.text?.color || labelColor,
+              ref,
+            }),
             fontFamily: "monospace", //  解决残影
             fontSize: config?.fontSize || 12,
           },
@@ -452,7 +454,10 @@ const TopoEdge = (options, unregister) => {
             textAlign: "center",
             textBaseline: "middle",
             text: toPortAbbr || toPortName,
-            fill: formatTextColor({fill: style?.text?.color || labelColor, ref}),
+            fill: formatTextColor({
+              fill: style?.text?.color || labelColor,
+              ref,
+            }),
             fontFamily: "monospace", //  解决残影
             fontSize: config?.fontSize || 12,
           },
@@ -477,7 +482,10 @@ const TopoEdge = (options, unregister) => {
       }
     }
 
-    if (deviceOff && (alarmCount === 0 || alarmCount === null || alarmCount === undefined)) {
+    if (
+      deviceOff &&
+      (alarmCount === 0 || alarmCount === null || alarmCount === undefined)
+    ) {
       const path = group.getChildren()[0];
       path.attrs.lineDash = [10, 2, 2, 4];
       // let deviceOffImg = shape.getPoint(0.5);
@@ -491,6 +499,27 @@ const TopoEdge = (options, unregister) => {
       //   },
       //   name: "device-off-shape"
       // })
+    }
+
+    if (config.stormActive) {
+      console.log(path.attrs);
+      const shape = group.get("children")[0];
+      const start = shape.getPoint(0);
+      const end = shape.getPoint(1);
+      group.addShape("path", {
+        attrs: {
+          path: [
+            ["M", start.x, start.y],
+            ["L", end.x, end.y],
+          ],
+          stroke: "#e6363e",
+          strokeOpacity: 0.2,
+          lineWidth: 8,
+          lineAppendWidth: 5,
+        },
+        zIndex: -1,
+        name: "storm-node-rect-shape",
+      });
     }
 
     // toBack 非常重要 @antv/g6-pc/es/behavior/create-edge.js 130 行，因为groupByTypes = false,创建边的时候，需要将边放在最底部
@@ -557,7 +586,10 @@ const TopoEdge = (options, unregister) => {
           textAlign: "center",
           textBaseline: "middle",
           text: fromPortName,
-          fill: formatTextColor({fill: style?.text?.color || labelColor, ref}),
+          fill: formatTextColor({
+            fill: style?.text?.color || labelColor,
+            ref,
+          }),
           fontSize: config?.fontSize || 12,
         },
         // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性

@@ -322,6 +322,20 @@ const TopoNode = (options, unregister) => {
             draggable: true,
           });
 
+        } else if(config.stormActive) {
+          group.addShape('rect', {
+            attrs: {
+              x: 0,
+              y: 0,
+              width,
+              height,
+              radius: 4, // 左上、右上、右下、左下
+              fill: "#e6363e",
+              fillOpacity: 0.2,
+            },
+            name: 'storm-node-rect-shape',
+            draggable: true,
+          });
         }
 
         if (config?.resourceInfo?.isRM) {

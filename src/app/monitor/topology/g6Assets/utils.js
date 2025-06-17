@@ -267,7 +267,6 @@ const edgesToServer = (g6EdgesData, clearId = true) => {
 
 // 表结构到链路对象
 const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
-
   let AlarmLevel = {};
   if (options) {
     AlarmLevel = options.AlarmLevel;
@@ -470,12 +469,15 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
                 edge.source?.toString()
             )[0];
           }
-          let width = topoConfig.nodeStyle === 'card' ? topoConfig.nodeSize * 2 : topoConfig.nodeSize;
+          let width =
+            topoConfig.nodeStyle === "card"
+              ? topoConfig.nodeSize * 2
+              : topoConfig.nodeSize;
           if (fromNode) {
             // 拓扑图存在，更新的逻辑
             const model = fromNode.getModel();
             width = model.width || width;
-            console.log('ww',width);
+            console.log("ww", width);
             if (model.type === "topo-node-card") {
               width = width;
             } else {
@@ -519,7 +521,10 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
                 edge.target?.toString()
             )[0];
           }
-          let width = topoConfig.nodeStyle === 'card' ? topoConfig.nodeSize * 2 : topoConfig.nodeSize;
+          let width =
+            topoConfig.nodeStyle === "card"
+              ? topoConfig.nodeSize * 2
+              : topoConfig.nodeSize;
           if (toNode) {
             // 拓扑图存在，更新的逻辑
             const model = toNode.getModel();
@@ -1234,79 +1239,58 @@ const formatBytes = (bytes, decimals = 2) => {
 
 let lock = false;
 const renderHull = (graph, nodesIds, combosId = [], config = null) => {
-  if (config) {
-    if (config.nodeStyle !== "normal") {
-      return;
-    }
-  }
-  // if (nodesIds.length === 1) {
-  //   // !一个风暴节点，会画个圆，难看
-  //   return;
-  // }
-
-  if (lock) {
-    return;
-  }
-  lock = true;
-  const mode = graph.getCurrentMode();
-  // if (mode !== 'default') {
-  //   return;
-  // }
-  const hullMap = graph.getHulls();
-  const hull = hullMap?.["storm-hull"];
-  if (!nodesIds || nodesIds.length === 0) {
-    if (hull) {
-      graph.removeHulls();
-    }
-    lock = false;
-    return;
-  }
-
-  if (combosId.length > 0) {
-    Array.from(new Set(combosId)).forEach((item) => {
-      const combo = graph.findById(item);
-      const model = combo.getModel();
-      //* 网络风暴不应该锁定分组，但要默认展开发生风暴的分组
-      graph.expandCombo(combo);
-      model.config.collapsed = false;
-      graph.updateCombo(combo, {
-        ...model,
-      });
-    });
-  }
-  if (!hull) {
-    // graph.removeHulls();
-
-    if (combosId.length > 0) {
-      Array.from(new Set(combosId)).forEach((item) => {
-        const combo = graph.findById(item);
-        const model = combo.getModel();
-        //* 网络风暴不应该锁定分组，但要默认展开发生风暴的分组
-        graph.expandCombo(combo);
-        model.config.collapsed = false;
-        graph.updateCombo(combo, {
-          ...model,
-        });
-      });
-    }
-    lock = false;
-    // return;
-
-    return graph.createHull({
-      id: "storm-hull",
-      type: "bubble",
-      members: nodesIds,
-      padding: nodesIds.length > 2 ? 10 : 70,
-      style: {
-        fill: "#FF4F4F",
-        stroke: "#FF0000",
+  const allNodes = graph.getNodes();
+  allNodes.forEach((node) => {
+    const model = node.getModel();
+    const { config } = model;
+    node.update({
+      config: {
+        ...config,
+        stormActive: false,
       },
     });
-  } else {
-    hull.updateData(nodesIds);
-    lock = false;
-    return hull;
-  }
+  });
+  nodesIds.forEach((id) => {
+    const node = graph.findById(id);
+    const model = node.getModel();
+    const { config } = model;
+    if (node) {
+      node.update({
+        config: {
+          ...config,
+          stormActive: true,
+        },
+      });
+    }
+  });
+
+  const allEdges = graph.getEdges();
+  allEdges.forEach((edge) => {
+    const model = edge.getModel();
+    const targetNode = graph.findById(model.target);
+    const sourceNode = graph.findById(model.source);
+    const targetNodeModel = targetNode.getModel();
+    const sourceNodeModel = sourceNode.getModel();
+
+    if (
+      targetNodeModel.config.stormActive &&
+      sourceNodeModel.config.stormActive
+    ) {
+      edge.update({
+        config: {
+          ...model.config,
+          stormActive: true
+        }
+      })
+    } else {
+      edge.update({
+        config: {
+          ...model.config,
+          stormActive: false
+        }
+      })
+    }
+  });
 };
 
 const formatUptime = (timeStamp) => {

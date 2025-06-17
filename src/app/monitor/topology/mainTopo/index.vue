@@ -325,7 +325,6 @@ import {
   Grid,
   formatEdgeLabel,
   isWholeNetTopo,
-  renderHull,
   executeAnimation,
   updateArrowColor,
   globalConfigApplyElement,
@@ -494,9 +493,7 @@ export default {
       alarmLevel: this.__getTopoAlarmLevel(),
       isSubnet: false,
       observerUtil: new ResizeObserverUtil(),
-      currentHull: null,
       lldpViewVisible: false,
-      updateHullLock: false,
       needToFitview: false,
     };
   },
