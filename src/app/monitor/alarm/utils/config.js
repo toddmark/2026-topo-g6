@@ -14,7 +14,9 @@ export const getRecoverDialogCfg = () => {
   };
 };
 
-export const getDefaultTrapRuleForm = () => {
+export const getDefaultTrapRuleForm = (args = {}) => {
+  const { flag } = args;
+
   return {
     alarmConfig: {
       filters: []
@@ -22,7 +24,7 @@ export const getDefaultTrapRuleForm = () => {
     enable: true,
     ip: "",
     label: "",
-    flag: "1",
+    flag: flag ||"1",
     level: 1,
     oid: "",
     alarmSpecific: "",
@@ -38,3 +40,26 @@ export const getDefaultTrapRuleForm = () => {
     noticeMethodId: null,
   };
 }
+export const formatIpCollectedValue = (args = {}) => {
+  let { value } = args;
+
+  value = value != null && value != "" ? value : {};
+
+  value.variable =
+    value.variable != null && value.variable != "" ? value.variable : {};
+
+  return value;
+};
+
+export const formatCollectedValue = (args = {}) => {
+  let { value } = args;
+
+  value = value != null && value != "" ? JSON.parse(value) : {};
+
+  value.variable =
+    value.variable != null && value.variable != ""
+      ? JSON.parse(value.variable)
+      : {};
+
+  return value;
+};

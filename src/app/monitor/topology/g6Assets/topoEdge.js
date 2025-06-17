@@ -476,6 +476,7 @@ const TopoEdge = (options, unregister) => {
       }
     }
 
+    console.log('eeee',deviceOff, alarmCount);
     if (deviceOff && (alarmCount === 0 || alarmCount === null || alarmCount === undefined)) {
       const path = group.getChildren()[0];
       path.attrs.lineDash = [10, 2, 2, 4];

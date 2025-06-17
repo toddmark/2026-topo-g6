@@ -48,6 +48,7 @@
             </hite-button-group>
           </el-popover>
         </div>
+        <slot name="headers-right"></slot>
       </div>
       <!-- add form-item because of NMS2-2748 -->
       <el-form v-if="search.mode == 'advanced'" @submit.native.prevent>

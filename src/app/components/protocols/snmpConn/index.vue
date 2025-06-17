@@ -56,6 +56,9 @@
                   v-model="config.params.readCommunity"
                   placeholder="请输入"
                   :maxlength="50"
+                  :always-encrypted="
+                    $$hiteConfig.global.config.isHideCredPwdSwitch
+                  "
                 ></hite-input-password>
               </hite-form-item>
             </hite-col>
@@ -104,6 +107,9 @@
                   v-model="config.params.writeCommunity"
                   placeholder="请输入"
                   :maxlength="50"
+                  :always-encrypted="
+                    $$hiteConfig.global.config.isHideCredPwdSwitch
+                  "
                 ></hite-input-password>
               </hite-form-item>
             </hite-col>
@@ -165,6 +171,9 @@
                     v-model="config.params.snmpV3Param.authPass"
                     placeholder="请输入"
                     :maxlength="255"
+                    :always-encrypted="
+                      $$hiteConfig.global.config.isHideCredPwdSwitch
+                    "
                   ></hite-input-password>
                 </hite-form-item>
               </hite-col>
@@ -213,6 +222,9 @@
                       v-model="config.params.snmpV3Param.privPass"
                       placeholder="请输入"
                       :maxlength="255"
+                      :always-encrypted="
+                        $$hiteConfig.global.config.isHideCredPwdSwitch
+                      "
                     ></hite-input-password>
                   </hite-form-item>
                 </hite-col>

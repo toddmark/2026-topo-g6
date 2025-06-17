@@ -8,14 +8,15 @@ import UploadExcel from '@/components/element-admin/UploadExcel/index.vue'
 import ImportDialog from "./components/importDialog/index.vue";
 import ChangeMetaDialog from "./components/changeMetaDialog/index.vue";
 import ImportManagementInfoDialog from "./components/importManagementInfoDialog/index.vue";
+import BatchUpdateIconDialog from "./components/batchUpdateIconDialog/index.vue";
 import LinkRefresh from "@/app/monitor/topology/childComps/linkRefresh/index.vue";
 import {
   getImportDialogConfig,
   getChangeMetaDialogConfig,
   getImportManagementInfoDialogConfig,
-  label2KeyForImport,
+  getBatchUpdateIconDialogConfig,
   filterLabel2Key,
-  filterColumns,
+  getLabel2KeyForImport,
 } from "./utils/config";
 import { formatImportList } from "./utils/format";
 import { getByIp } from "./utils/request";
@@ -31,6 +32,7 @@ export default {
     ImportDialog,
     ChangeMetaDialog,
     ImportManagementInfoDialog,
+    BatchUpdateIconDialog,
     LinkRefresh,
   },
   computed: {
@@ -52,9 +54,10 @@ export default {
     },
     showImportBtn() {
       let ifIncludeResourceClass = false;
+      const hasBtnMeta = ["database", "middleware", "ipDevice", "webcam"];
 
       if (
-        ["database", "middleware", "ipDevice"].some((resourceClass) =>
+        hasBtnMeta.some((resourceClass) =>
           this.__isMeta(this.current.name, resourceClass)
         )
       ) {
@@ -78,6 +81,10 @@ export default {
         return true
       }
       return false
+    },
+    isShowUpdateIconBtn() {
+      const targetMeta = ["ipDevice"].includes(this.current.name);
+      return targetMeta;
     },
     isShowChangeMetaBtn() {
       const targetMeta = ["ipDevice", "unknownCam"].includes(this.current.name);
@@ -132,6 +139,7 @@ export default {
       importDialogConfig: getImportDialogConfig(),
       changeMetaDialogConfig: getChangeMetaDialogConfig(),
       importManagementInfoDialogConfig: getImportManagementInfoDialogConfig(),
+      batchUpdateIconDialogConfig: getBatchUpdateIconDialogConfig(),
       currentSearchModel: {},
       ipFilter: '',
       ipTableVisible: false,
@@ -488,18 +496,21 @@ export default {
       })
     },
     async importSuccess(data) {
+      const label2KeyForImport = getLabel2KeyForImport({
+        metaClass: this.current.name,
+      });
       const label2Key = filterLabel2Key({
         header: data.header,
         label2Key: label2KeyForImport,
-      })
+      });
       const results = getArray(data.results);
       const { formatedList } = formatImportList({
         list: results,
         label2Key,
       });
-      this.importDialogConfig.tableConfig.columns = filterColumns({
-        columns: this.importDialogConfig.tableConfig.columns,
+      this.importDialogConfig = getImportDialogConfig({
         label2Key,
+        metaClass: this.current.name,
       });
       this.importBtnLoading = true;
 
@@ -572,6 +583,21 @@ export default {
     },
     closeImportManagementInfoDialog() {
       this.importManagementInfoDialogConfig = getImportManagementInfoDialogConfig();
+    },
+    openBatchUpdateIconDialog() {
+      const selection = this.$refs.table.getSelection();
+
+      if (selection.length === 0) {
+        return this.$warn("请选择需要编辑图标的资源!");
+      }
+
+      this.batchUpdateIconDialogConfig.visible = true;
+      this.batchUpdateIconDialogConfig.list = JSON.parse(
+        JSON.stringify(selection)
+      );
+    },
+    closeBatchUpdateIconDialog() {
+      this.batchUpdateIconDialogConfig = getBatchUpdateIconDialogConfig();
     },
     openIpTableDialog() {
       this.ipFilter = ''

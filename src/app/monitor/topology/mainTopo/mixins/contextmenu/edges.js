@@ -9,13 +9,14 @@ const getEdgeClickItems = (mainTopo, item) => {
   let result = [];
   const originContextMenu = EDGE_RIGHT_MENU;
   let RIGHT_MENU = [];
-  const overContextMenu = mainTopo.$$hiteConfig.topo.config.edge.overContextMenu;
+  const overContextMenu =
+    mainTopo.$$hiteConfig.topo.config.edge.overContextMenu;
   if (overContextMenu) {
-    RIGHT_MENU = overContextMenu.map(item => {
-      return originContextMenu.find(originItem => originItem.id === item);
-    })
+    RIGHT_MENU = overContextMenu.map((item) => {
+      return originContextMenu.find((originItem) => originItem.id === item);
+    });
   } else {
-    RIGHT_MENU = originContextMenu
+    RIGHT_MENU = originContextMenu;
   }
 
   if (!overContextMenu) {
@@ -27,7 +28,7 @@ const getEdgeClickItems = (mainTopo, item) => {
   }
 
   if (config) {
-    config.contextMenuInfo.forEach(item => {
+    config.contextMenuInfo.forEach((item) => {
       if (item.checked) {
         result.push({
           label: item.label,
@@ -38,36 +39,61 @@ const getEdgeClickItems = (mainTopo, item) => {
               case 1:
                 // 实时告警
                 // toDetail.call(mainTopo, model.resourceId, null, 1)
-                mainTopo.openCurrAlarmDialog(model.resourceId)
+                mainTopo.openCurrAlarmDialog(model.resourceId);
                 break;
               case 2:
                 // toDetail.call(mainTopo, model.resourceId, model.resourceClass, 2)
-                mainTopo.openResourcePerformanceDialog(model.resourceClass, model.resourceId, 'performance')
+                mainTopo.openResourcePerformanceDialog(
+                  model.resourceClass,
+                  model.resourceId,
+                  "performance"
+                );
                 break;
               case 3:
                 // toDetail.call(mainTopo, model.resourceId, model.resourceClass, 3)
-                mainTopo.openResourcePerformanceDialog(model.resourceClass, model.resourceId, 'resource')
+                mainTopo.openResourcePerformanceDialog(
+                  model.resourceClass,
+                  model.resourceId,
+                  "resource"
+                );
                 break;
               case 4:
-                deleteEventHandle([], [], mainTopo, {item: edgeItem}).onClick();
+                const allSelectedEdges = mainTopo.graph.findAllByState(
+                  "edge",
+                  "selected"
+                );
+                if (allSelectedEdges.length > 0) {
+                  deleteEventHandle(
+                    [],
+                    allSelectedEdges,
+                    mainTopo,
+                    null
+                  ).onClick();
+                } else {
+                  deleteEventHandle([], [], mainTopo, {
+                    item: edgeItem,
+                  }).onClick();
+                }
                 break;
               default:
-                mainTopo.$message.info('click ' + item.label);
+                mainTopo.$message.info("click " + item.label);
                 break;
             }
           },
-        })
+        });
       }
-    })
+    });
   }
 
   setTimeout(() => {
-    const menuContainer = document.getElementsByClassName("custom-topo-context")[0];
+    const menuContainer = document.getElementsByClassName(
+      "custom-topo-context"
+    )[0];
     menuContainer.style.opacity = 1;
-  }, 100)
+  }, 100);
 
   return result;
-}
+};
 
 // async function toDetail(resourceId, resourceClass, type) {
 //   resourceClass = type == 3 ? (resourceClass || 'PhysicalLink') : (resourceClass || 'Resource')

@@ -57,6 +57,9 @@
                   v-model="form.parameters.password"
                   :placeholder="inputPlaceholder"
                   maxlength="255"
+                  :always-encrypted="
+                    $$hiteConfig.global.config.isHideCredPwdSwitch
+                  "
                 ></hite-input-password>
               </hite-form-item>
             </hite-col>
@@ -69,6 +72,9 @@
                   v-model="form.parameters.enablePassword"
                   :placeholder="inputPlaceholder"
                   maxlength="255"
+                  :always-encrypted="
+                    $$hiteConfig.global.config.isHideCredPwdSwitch
+                  "
                 ></hite-input-password>
               </hite-form-item>
             </hite-col>

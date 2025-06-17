@@ -17,7 +17,7 @@ export const getPingConfig = () => {
     params: {
       ipAddress: "",
       packageTimeout: 1,
-      packageSize: 50,
+      packageSize: 32,
       packageCount: 5,
       samplingId: null,
     },
