@@ -32,7 +32,7 @@ export default {
   height: 100%;
   min-height: 86px;
   text-align: center;
-  // position: relative;
+  position: relative;
   .null-data-icon {
     position: absolute;
     top: 50%;
