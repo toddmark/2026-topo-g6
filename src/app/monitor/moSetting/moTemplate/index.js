@@ -98,8 +98,21 @@ export default {
         operation:{
           width: 60,
           actions: [
-            {name: "setting", label: "高级设置", icon: "setting", permission: "monitor:moTemplate:edit", act: this.indicatorSetting}
-          ]
+            {
+              name: "setting",
+              label: "高级设置",
+              icon: "setting",
+              permission: "monitor:moTemplate:edit",
+              act: this.indicatorSetting,
+              validate: (row) => {
+                const selection = this.$refs.indicatorTable.getSelection();
+                const target = selection.find(
+                  (item) => item.indicatorId === row.indicatorId
+                );
+                return Boolean(target);
+              },
+            },
+          ],
         },
       },
       indicatorPage: [],
