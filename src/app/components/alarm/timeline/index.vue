@@ -1,11 +1,13 @@
 <template>
   <div class="alarm-timeline">
-    <alarm-level-filter
-      v-if="list.length > 0 && alarmLevelOptions.length > 0"
-      v-model="checkedAlarmLevels"
-      :options="alarmLevelOptions"
-      @change="handleAlarmLevelChange"
-    />
+    <div class="alarm-level-filter-container">
+      <alarm-level-filter
+        v-if="list.length > 0 && alarmLevelOptions.length > 0"
+        v-model="checkedAlarmLevels"
+        :options="alarmLevelOptions"
+        @change="handleAlarmLevelChange"
+      />
+    </div>
     <div class="main-list-container">
       <hite-main-list
         :list="pageList"
@@ -43,6 +45,9 @@
   height: 100%;
   display: flex;
   flex-direction: column;
+  .alarm-level-filter-container {
+    border-bottom: 1px solid var(--basic-border-color);
+  }
   .main-list-container {
     flex: 1;
     overflow: hidden;

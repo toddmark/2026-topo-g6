@@ -28,7 +28,8 @@ export default {
       this.$toPage({ name: "alarmDetail", params: { id: data.id } });
     },
     toResourceDetail({ data }) {
-      this.$toPage({ name: "resourceDetail", params: { id: data.resourceId } });
+      const { resourceId: id, resourceClass: metaClass } = data;
+      this.$toResourceDetail({ id, metaClass });
     },
     formateDate,
   },
