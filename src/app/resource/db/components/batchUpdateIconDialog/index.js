@@ -65,7 +65,6 @@ export default {
       handler() {
         this.init();
       },
-      immediate: true,
     },
   },
   created() {
@@ -74,7 +73,20 @@ export default {
   methods: {
     async init() {
       if (this.list.length === 1) {
-        this.form.icon = this.list[0].icon;
+        const resource = this.list[0];
+
+        this.loading = true;
+
+        const { success, data, message } =
+          await this.$getResourceInfo({ id: resource.id });
+
+        this.loading = false;
+
+        if (success) {
+          this.form.icon = data.icon;
+        } else {
+          this.$errorTip(message);
+        }
       }
     },
     validate() {

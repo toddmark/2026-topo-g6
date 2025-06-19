@@ -170,6 +170,30 @@ export default {
         return { action: "cancel" };
       });
   },
+  async $getResourceInfo(args = {}) {
+    const { form = this.__getMetaForm("Resource", "RESOURCE", "config"), id } =
+      args;
+
+    const result = { success: false, deleted: false, res: null,data: null, message: "" };
+
+    try {
+      const res = await formDataService.get(form, id);
+
+      if (res.status == 200) {
+        result.success = true;
+        result.data = getObject(res.data);
+      } else if (res.status == 404) {
+        result.deleted = true;
+      }
+
+      result.res = res;
+      result.message = res.message;
+    } catch (error) {
+      result.message = error.message;
+    }
+
+    return result;
+  },
   $isResourceDeleted({ form, id }) {
     return formDataService.get(form, id).then((res) => {
       const data = getObject(res.data);
