@@ -50,7 +50,7 @@ export default {
         .stop(this.id)
         .then((res) => {
           if (res.status == 200) {
-            this.$refs.discoveryRecordDetail.load();
+            this.$refs.discoveryRecordDetail?.load();
             this.$success("中止成功");
           } else {
             this.$errorTip("中止失败:" + res.message + "，请到发现结果列表页中查看此次发现信息");
