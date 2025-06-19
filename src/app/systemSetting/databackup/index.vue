@@ -54,7 +54,7 @@
               </hite-form-item>
             </hite-col>
             <hite-col :span="24">
-              <hite-form-item label="范围" prop="time">
+              <hite-form-item label="时间" prop="time">
                 <div class="time">
                   <hite-select
                     v-if="'week' === settingForm.cycle"
