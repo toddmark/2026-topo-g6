@@ -834,50 +834,93 @@ export default {
       })
     },
     lldpNodeLayout() {
-      if(this.lldpNodeKeys && this.lldpNodeKeys.length > 0 && this.lldpTopoData && this.lldpTopoData.nodes.length > 0) {
-        for(let key of this.lldpNodeKeys) {
-          const currNodes = this.lldpTopoData.nodes.filter(node => node.linkTopoNodeResourceId[0] == key)
-          if(currNodes && currNodes.length > 0) {
-            const topoNodeData = currNodes[0].topoNodeInfo[key]
-            const x = topoNodeData.x
-            const y = topoNodeData.y
-            const subgraphLayout = new G6.Layout['concentric']({
-              type: "concentric",
-              focusNode: topoNodeData.id+"",
-              equidistant: true,
-              linkDistance: 1,
-              nodeStrength: 10000,
-              factor: 5,
-              gravity: 200,
-              radius: null,
-              center: [x, y],
-              nodeSize: 200,
-              preventOverlap: true,     // 可选，必须配合 nodeSize
-              nodeSpacing: 20,
-              sortStrength: 1000,
-              strictRadial: false,       // 可选
-              workerEnabled: true,
-              clustering: true,
-              nodeClusterBy: "linkTopoNodeResourceId",
-              clusterNodeStrength: 2000
-            });
-            const layoutNodes = this.graph.findAll('node', (node) => {
-              return (node.getModel().isLLDPNode && node.getModel().linkTopoNodeResourceId.includes(key)) || node.getModel().resourceId == key
-            });
-            const layoutEdges = this.graph.findAll('edge', (edge) => {
-              return edge.getModel().isLLDPEdge && edge.getModel().fromResourceId == key
-            });
-            // 初始化布局，灌入子图数据
-            subgraphLayout.init({
-              nodes: layoutNodes.map(item => item.getModel()),
-              edges: layoutEdges.map(item => item.getModel()),
-            });
-            // 执行布局
-            subgraphLayout.execute();
-            break;
+      if (
+        this.lldpNodeKeys &&
+        this.lldpNodeKeys.length > 0 &&
+        this.lldpTopoData &&
+        this.lldpTopoData.nodes.length > 0
+      ) {
+        // 1. 收集主图所有节点的位置
+        const mainNodePositions = {};
+        this.graph.getNodes().forEach(node => {
+          const model = node.getModel();
+          if (!model.isLLDPNode) {
+            mainNodePositions[model.id] = { x: model.x, y: model.y };
           }
-        }
-        // 图实例根据数据更新节点位置
+        });
+
+        // 2. 记录已用的子图圆心和半径，避免子图之间重叠
+        const usedCenters = [];
+
+        // 3. 为每个子图布局
+        const baseRadius = 120; // 最小半径
+        const radiusStep = 60;  // 子图节点多时自动增大半径
+        const angleStep = (2 * Math.PI) / this.lldpNodeKeys.length; // 子图之间的角度间隔
+
+        this.lldpNodeKeys.forEach((key, idx) => {
+          const currNodes = this.lldpTopoData.nodes.filter(
+            node => node.linkTopoNodeResourceId[0] == key
+          );
+          if (currNodes && currNodes.length > 0) {
+            const topoNodeData = currNodes[0].topoNodeInfo[key];
+            const centerX = topoNodeData.x;
+            const centerY = topoNodeData.y;
+
+            // 计算本子图需要的半径（节点越多半径越大）
+            const nodeCount = currNodes.length;
+            let radius = baseRadius + nodeCount * radiusStep;
+
+            // 计算本子图的布局起始角度，错开每个子图
+            const startAngle = idx * angleStep;
+
+            // 检查本子图圆心和半径是否会和已用的圆重叠，若重叠则增大半径
+            let safe = false, tryCount = 0;
+            while (!safe && tryCount < 10) {
+              safe = true;
+              for (const used of usedCenters) {
+                const dx = centerX - used.x;
+                const dy = centerY - used.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < radius + used.radius + 40) { // 40为安全间隔
+                  radius += 80; // 增大半径
+                  safe = false;
+                  break;
+                }
+              }
+              tryCount++;
+            }
+            usedCenters.push({ x: centerX, y: centerY, radius });
+
+            // 以极坐标方式环形/扇形布局LLDP节点
+            currNodes.forEach((node, i) => {
+              const angle =
+                startAngle +
+                (i * (Math.PI * 2 - 0.5)) / nodeCount; // 0.5避免首尾重叠
+              let x = centerX + radius * Math.cos(angle);
+              let y = centerY + radius * Math.sin(angle);
+
+              // 避免和主图节点重叠（如需更严格可再加碰撞检测）
+              Object.values(mainNodePositions).forEach(pos => {
+                const dx = x - pos.x;
+                const dy = y - pos.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 80) { // 80为主图节点安全距离
+                  const expand = 80 - dist;
+                  x += (dx / dist) * expand;
+                  y += (dy / dist) * expand;
+                }
+              });
+
+              // 更新节点位置
+              const graphNode = this.graph.findById(node.id);
+              if (graphNode) {
+                graphNode.update({ x, y });
+              }
+            });
+          }
+        });
+
+        // 动画更新
         this.graph.positionsAnimate();
       }
     },
