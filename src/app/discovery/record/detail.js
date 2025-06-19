@@ -466,11 +466,13 @@ export default {
     },
     "record.name": {
       handler: debounce(function (val) {
-        const { path } = this.$route;
-        this.$updateVisitedView({
-          path,
-          subTitle: val,
-        });
+        if (this.mode === 'router') {
+          const { path } = this.$route;
+          this.$updateVisitedView({
+            path,
+            subTitle: val,
+          });
+        }
       }, 300),
       immediate: true,
     },
