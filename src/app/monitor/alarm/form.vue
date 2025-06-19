@@ -142,9 +142,20 @@
             >{{ !noTrapRule ? "编辑" : "新增" }}Trap告警规则</hite-button
           >
           <hite-button
+            key="faReport"
             @click="goFaReport(form.faReportId)"
             v-if="form.faReportId"
             >故障分析</hite-button
+          >
+          <hite-button
+            key="searchKnowledge"
+            @click="openSearchKbDialog()"
+            >知识查询</hite-button
+          >
+          <hite-button
+            key="addKnowledge"
+            @click="openAddKbDialog()"
+            >新增知识</hite-button
           >
         </div>
         <detail-ip
