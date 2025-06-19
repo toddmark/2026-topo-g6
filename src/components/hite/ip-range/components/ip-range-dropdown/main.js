@@ -40,6 +40,11 @@ export default {
     return {
       // tabs是否展示过
       ifHasBeenShown: false,
+      subnetOptions: [
+        { value: "24", label: "C类" },
+        { value: "16", label: "B类" },
+        { value: "8", label: "A类" },
+      ],
       tabOptions: [],
     };
   },
@@ -180,6 +185,7 @@ export default {
 
         r = r + "-" + this._end;
       } else if (this._mode == "subnet") {
+        const end = this._end ? this._end : this.subnetOptions;
         r = r + "/" + this._end;
       }
       this.$emit("confirm", r);

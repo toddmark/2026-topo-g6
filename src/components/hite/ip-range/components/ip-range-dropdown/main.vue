@@ -62,11 +62,7 @@
                 key="subnetRadioGroup"
                 class="ip-radio-group"
                 type="button"
-                :options="[
-                  { value: '24', label: 'C类' },
-                  { value: '16', label: 'B类' },
-                  { value: '8', label: 'A类' },
-                ]"
+                :options="subnetOptions"
               ></hite-radio-group>
             </hite-form-item>
             <hite-form-item class="subnet-form-item">
