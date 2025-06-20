@@ -18,7 +18,7 @@
             </span>
             <hite-cell-tooltip
               v-if="scope.column.name === 'healthRuleLabel'"
-              :value="scope.row.healthRuleLabel"
+              :value="getHealthRuleLabel({ row: scope.row })"
               is-link
               @click="() => viewRule(scope.row)"
             />

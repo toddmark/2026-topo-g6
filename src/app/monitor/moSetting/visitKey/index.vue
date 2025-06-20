@@ -9,16 +9,18 @@
           @load="loadPage"
         >
           <template #headers>
-            <hite-button permission="resource:credential:add" @click="goAdd"
+            <hite-button key="add" permission="resource:credential:add" @click="goAdd"
               >新增</hite-button
             >
             <hite-button
+              key="del"
               permission="resource:credential:del"
               @click="batchDelVisitKey"
               >删除</hite-button
             >
             <!-- <hite-button permission="resource:credential:add" @click="openImport">导入</hite-button> -->
             <el-upload
+              key="import"
               class="import-btn"
               action="no action"
               accept=".xlsx, .xls"
@@ -28,6 +30,7 @@
               <hite-button :loading="isImporting">导入</hite-button>
             </el-upload>
             <hite-button
+              key="export"
               class="export-btn"
               @click="exportResource"
               :loading="exportResourceLoading"
@@ -106,7 +109,6 @@
 .import-btn,
 .export-btn {
   float: left;
-  margin-left: 4px;
 }
 </style>
 

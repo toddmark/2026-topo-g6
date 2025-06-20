@@ -2,6 +2,10 @@ import dashboardService from '@/api/home/dashboard/dashboardService.js';
 import widgetService from '@/api/home/widget/widgetService.js';
 import Vue from "vue";
 import { GridLayout, GridItem } from "vue-grid-layout"
+import NameKeyDialog from "../components/nameKeyDialog/index.vue";
+import { exportDashboard } from "./utils/request.js";
+import { getNameKeyDialogCfg, getMode2Label } from "./utils/config.js";
+import { ADD, EDIT, COPY } from "./utils/constant.js";
 const files = require.context('@/app/home/dashboard/widget/', true, /setting.vue|chart.vue/);
 
 export default {
@@ -9,6 +13,7 @@ export default {
   components: {
     GridLayout,
     GridItem,
+    NameKeyDialog,
   },
   props: {
     type: {}
@@ -55,8 +60,28 @@ export default {
       showWdList: true,
       beChanged: false,
       selectedWidget: null,
+      model2Label: getMode2Label(),
       copyItem: null,
+      dialogSettingWidgetMode: ADD,
+      exporting: false,
+      nameKeyDialogCfg: getNameKeyDialogCfg(),
     }
+  },
+  computed: {
+    isDevMode() {
+      return sessionStorage.getItem("devMode") === "devManager";
+    },
+    dialogSettingWidgetTitle() {
+      const titles = [];
+
+      titles.push(`${this.model2Label[this.dialogSettingWidgetMode]}面板`);
+
+      if (this.copyItem) {
+        titles.push(this.copyItem.label);
+      }
+
+      return titles.join(" - ");
+    },
   },
   created() {
     this.load()
@@ -235,6 +260,7 @@ export default {
           maxY = w.y
         }
       })
+      this.dialogSettingWidgetMode = COPY;
       this.copyItem = {
         x: 0,
         y: maxY,
@@ -269,6 +295,7 @@ export default {
           maxY = w.y
         }
       })
+      this.dialogSettingWidgetMode = ADD;
       this.copyItem = {
         x: 0,
         y: maxY,
@@ -295,6 +322,32 @@ export default {
     renameDashboard(item) {
       this.renameId = item.id
       this.renameLabel = item.label
+    },
+    async exportDashboard({ item }) {
+      if (this.exporting) {
+        return this.$warn("当前正在导出中，请稍后...");
+      }
+
+      const { name } = item;
+
+      this.exporting = true;
+      const { success, message } = await exportDashboard({ name });
+      this.exporting = false;
+
+      if (!success) {
+        this.$errorTip(message);
+      }
+    },
+    openNameKeyDialog({ item }) {
+      this.nameKeyDialogCfg.visible = true;
+      this.nameKeyDialogCfg.id = item.id;
+    },
+    closeNameKeyDialog() {
+      this.nameKeyDialogCfg = getNameKeyDialogCfg();
+    },
+    handleNameKeyDialogSuccess() {
+      this.refreshDashboardList();
+      this.closeNameKeyDialog();
     },
     rename(item) {
       if (this.renameLabel == null || this.renameLabel == '') {
@@ -405,6 +458,7 @@ export default {
       }
     },
     settingWidget(item) {
+      this.dialogSettingWidgetMode = EDIT;
       this.copyItem = item
       this.copyItem.nopush = true
       this.dialogSettingWidgetVisible = true
@@ -426,13 +480,13 @@ export default {
         if (!nopush) {
           this.widgets.push(this.currWidget)
         }
-        this.copyItem = null
-        this.dialogSettingWidgetVisible = false
+        this.closeSettingWidgetDialog();
       })
 
       this.beChanged = true
     },
     closeSettingWidgetDialog() {
+      this.dialogSettingWidgetMode = ADD;
       this.copyItem = null
       this.dialogSettingWidgetVisible = false
     },

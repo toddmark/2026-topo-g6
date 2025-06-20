@@ -7,7 +7,7 @@ const isSystemUpTime = ({ indicatorName, itemName }) => {
 
 export const formatUnit = (args = {}) => {
   let formattedValue = "";
-  let { vm, unit, indicatorName, itemName, value, dataType } = args;
+  let { vm, unit, indicatorName, itemName, value } = args;
 
   if (unit) {
     formattedValue = vm.__indicatoItemFormatUnit({

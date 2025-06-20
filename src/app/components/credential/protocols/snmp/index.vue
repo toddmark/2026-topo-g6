@@ -85,6 +85,9 @@
                     v-model="form.parameters.authPass"
                     :placeholder="inputPlaceholder"
                     maxlength="255"
+                    :always-encrypted="
+                      $$hiteConfig.global.config.isHideCredPwdSwitch
+                    "
                   ></hite-input-password>
                 </hite-form-item>
               </hite-col>
@@ -105,6 +108,9 @@
                     v-model="form.parameters.privPass"
                     :placeholder="inputPlaceholder"
                     maxlength="255"
+                    :always-encrypted="
+                      $$hiteConfig.global.config.isHideCredPwdSwitch
+                    "
                   ></hite-input-password>
                 </hite-form-item>
               </hite-col>
@@ -118,6 +124,9 @@
                   v-model="form.parameters.communityRead"
                   :placeholder="inputPlaceholder"
                   maxlength="50"
+                  :always-encrypted="
+                    $$hiteConfig.global.config.isHideCredPwdSwitch
+                  "
                 ></hite-input-password>
               </hite-form-item>
             </hite-col>
@@ -141,6 +150,9 @@
                   v-model="form.parameters.communityWrite"
                   :placeholder="inputPlaceholder"
                   maxlength="50"
+                  :always-encrypted="
+                    $$hiteConfig.global.config.isHideCredPwdSwitch
+                  "
                 ></hite-input-password>
               </hite-form-item>
             </hite-col>

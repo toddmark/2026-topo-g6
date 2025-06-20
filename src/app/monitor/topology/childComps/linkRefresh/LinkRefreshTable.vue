@@ -151,7 +151,7 @@ export default {
 };
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 .batch-link-btn {
   position: absolute;
   right: 10px;
@@ -159,5 +159,8 @@ export default {
   top: -30px;
 }
 
-.btn-group {}
+.btn-group {
+  margin: 8px 12px;
+}
 </style>
+

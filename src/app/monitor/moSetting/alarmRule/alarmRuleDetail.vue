@@ -3,8 +3,9 @@
     <hite-no-data v-if="status == 404" info="规则已删除!"></hite-no-data>
     <section class="main-collapse-wrapper" v-else>
       <div class="btns-wrapper">
-        <hite-button @click="goback">返回</hite-button>
-        <hite-button permission="monitor:alarmRule:edit" v-if="!form.enable" @click="goEdit">编辑</hite-button>
+        <hite-button key="back" @click="goback">返回</hite-button>
+        <hite-button key="edit" permission="monitor:alarmRule:edit" v-if="!form.enable" @click="goEdit">编辑</hite-button>
+        <hite-button key="add" @click="goAdd">新增</hite-button>
       </div>
       <section class="main-content">
         <hite-form
@@ -124,7 +125,7 @@
                 </hite-row>
                 <hite-row v-if="form.indicator !=null && form.indicator != '' && form.resourceClass != 'Link' && form.resourceClass != 'PhysicalLink'">
                   <hite-col :span="12">
-                    <hite-form-item label="快照指标" prop="snapshotIndicator">
+                    <hite-form-item label="参考指标" prop="snapshotIndicator">
                       <hite-input :value="form.snapshotIndicator?form.snapshotIndicator.label: ''" readonly="readonly"></hite-input>
                     </hite-form-item>
                   </hite-col>

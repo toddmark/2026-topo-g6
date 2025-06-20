@@ -43,6 +43,7 @@
 
 <script>
 import G6 from "@antv/g6";
+import { getArray } from "@/utils/index";
 import lldpTopoTool from "@/app/components/lldpView/componnets/lldpTopoTool.vue";
 import resourceService from "@/api/cmdb/resourceService";
 import alarmService from "@/api/monitor/alarmService";
@@ -137,6 +138,7 @@ export default {
       topoData: { edges: [], combos: [], nodes: [] },
       // lldpTopoData: { nodesObj: {}, edgesObj: {} },
       lldpTopoData: {nodes: [], edges: []},
+      lldpViewOriginalDataMap: {},
       noDiscoveryTopoLines: [],
       mountNodeId: this.topologyId
         ? `mountNode-${this.topologyId}`
@@ -201,6 +203,7 @@ export default {
 
       if (lldpStatus == 200) {
         if(lldpData) {
+          this.lldpViewOriginalDataMap = lldpData;
           // lldp数据的相关链路id
           this.noDiscoveryTopoLines = lldpData.lines || []
           // lldp数据的相关节点id
@@ -382,7 +385,10 @@ export default {
             }
             if(element.resourceId != null) {
               // element.config.lldpNodeNum = this.lldpTopoData[element.resourceId]?.nodes.length || 0
-              element.config.lldpNodeNum = this.lldpTopoData.nodes.filter(node => node.linkTopoNodeResourceId.includes(element.resourceId + ''))?.length || 0
+              const resourceLldpList = getArray(
+                this.lldpViewOriginalDataMap[element.resourceId]
+              );
+              element.config.lldpNodeNum = resourceLldpList.length;
               this.lldpNodesTotalNum += element.config.lldpNodeNum;
             }
           });
@@ -674,7 +680,7 @@ export default {
           this.graph?.getCombos()?.forEach((item) => {
             item.toBack();
           });
-          this.graph && this.lldpNodeLayout()
+          // this.graph && this.lldpNodeLayout()
         }, 600);
       });
 
@@ -685,9 +691,12 @@ export default {
 
       // 画布渲染
       graph.render();
-      this.initAdjustZoom()
+      this.lldpNodeLayout()
 
-      this.renderBackgroundImg(this.config.backgroundSet);
+      // 多余的狗屎方法，下面一行代码就可以处理
+      // this.initAdjustZoom()
+      this.graph.fitView([20, 20, 20, 20]);
+
 
       if (typeof this.config.eagleEye === "boolean") {
         const domEagleEye =
@@ -818,41 +827,6 @@ export default {
         this.$emit('refreshTopo')
       }
     },
-    renderBackgroundImg(backgroundSet) {
-      // console.log("🚀 ~ renderBackgroundImg ~ backgroundSet:", backgroundSet)
-      // !该方法的渲染层级逻辑较为繁琐，需要参考DOM节点层级实际情况再修改！注意，层级指的是 dom 节点树。
-      // !头都秃了
-      if (!this.graph) {
-        return;
-      }
-      if (!backgroundSet) {
-        backgroundSet = this.config.backgroundSet;
-      } else {
-        backgroundSet = { ...this.config.backgroundSet, ...backgroundSet };
-        this.config.backgroundSet = backgroundSet;
-      }
-      const miniMapDom =
-        document.getElementsByClassName("llpd-topo-tools-minimap")[0];
-      const canvas = this.$refs.mountNode.getElementsByTagName("canvas")[0];
-      if (backgroundSet.usePureColor) {
-        this.$refs.mountNode.style = `background-color: ${backgroundSet.color};`;
-        if (miniMapDom) {
-          miniMapDom.style.backgroundColor = backgroundSet.color;
-        }
-      } else if (backgroundSet.bgImg) {
-        const imgUrl = `background-image: url(ops/api/v1/icon/download/${backgroundSet.bgImg});`;
-        const { bgStyle, bgImg } = backgroundSet;
-        if (bgStyle || bgImg) {
-          this.$refs.mountNode.style = imgUrl + bgStyle;
-        }
-      } else {
-        // !to origin
-        const correctDOM = this.$refs.mountNode.firstChild;
-        correctDOM.style.removeProperty("background-image");
-        this.$refs.mountNode.removeAttribute("style");
-      }
-
-    },
     exportLLDPView() {
       this.topoToolLoading = true
       exportLLDPView(this.topologyId).finally(() => {
@@ -860,49 +834,93 @@ export default {
       })
     },
     lldpNodeLayout() {
-      if(this.lldpNodeKeys && this.lldpNodeKeys.length > 0 && this.lldpTopoData && this.lldpTopoData.nodes.length > 0) {
-        for(let key of this.lldpNodeKeys) {
-          const currNodes = this.lldpTopoData.nodes.filter(node => node.linkTopoNodeResourceId[0] == key)
-          if(currNodes && currNodes.length > 0) {
-            const topoNodeData = currNodes[0].topoNodeInfo[key]
-            const x = topoNodeData.x
-            const y = topoNodeData.y
-            const subgraphLayout = new G6.Layout['concentric']({
-              type: "concentric",
-              focusNode: topoNodeData.id+"",
-              equidistant: true,
-              linkDistance: 1,
-              nodeStrength: 10000,
-              factor: 5,
-              gravity: 200,
-              radius: null,
-              center: [x, y],
-              nodeSize: 200,
-              preventOverlap: true,     // 可选，必须配合 nodeSize
-              nodeSpacing: 20,
-              sortStrength: 1000,
-              strictRadial: false,       // 可选
-              workerEnabled: true,
-              clustering: true,
-              nodeClusterBy: "linkTopoNodeResourceId",
-              clusterNodeStrength: 2000
-            });
-            const layoutNodes = this.graph.findAll('node', (node) => {
-              return (node.getModel().isLLDPNode && node.getModel().linkTopoNodeResourceId.includes(key)) || node.getModel().resourceId == key
-            });
-            const layoutEdges = this.graph.findAll('edge', (edge) => {
-              return edge.getModel().isLLDPEdge && edge.getModel().fromResourceId == key
-            });
-            // 初始化布局，灌入子图数据
-            subgraphLayout.init({
-              nodes: layoutNodes.map(item => item.getModel()),
-              edges: layoutEdges.map(item => item.getModel()),
-            });
-            // 执行布局
-            subgraphLayout.execute();
+      if (
+        this.lldpNodeKeys &&
+        this.lldpNodeKeys.length > 0 &&
+        this.lldpTopoData &&
+        this.lldpTopoData.nodes.length > 0
+      ) {
+        // 1. 收集主图所有节点的位置
+        const mainNodePositions = {};
+        this.graph.getNodes().forEach(node => {
+          const model = node.getModel();
+          if (!model.isLLDPNode) {
+            mainNodePositions[model.id] = { x: model.x, y: model.y };
           }
-        }
-        // 图实例根据数据更新节点位置
+        });
+
+        // 2. 记录已用的子图圆心和半径，避免子图之间重叠
+        const usedCenters = [];
+
+        // 3. 为每个子图布局
+        const baseRadius = 120; // 最小半径
+        const radiusStep = 60;  // 子图节点多时自动增大半径
+        const angleStep = (2 * Math.PI) / this.lldpNodeKeys.length; // 子图之间的角度间隔
+
+        this.lldpNodeKeys.forEach((key, idx) => {
+          const currNodes = this.lldpTopoData.nodes.filter(
+            node => node.linkTopoNodeResourceId[0] == key
+          );
+          if (currNodes && currNodes.length > 0) {
+            const topoNodeData = currNodes[0].topoNodeInfo[key];
+            const centerX = topoNodeData.x;
+            const centerY = topoNodeData.y;
+
+            // 计算本子图需要的半径（节点越多半径越大）
+            const nodeCount = currNodes.length;
+            let radius = baseRadius + nodeCount * radiusStep;
+
+            // 计算本子图的布局起始角度，错开每个子图
+            const startAngle = idx * angleStep;
+
+            // 检查本子图圆心和半径是否会和已用的圆重叠，若重叠则增大半径
+            let safe = false, tryCount = 0;
+            while (!safe && tryCount < 10) {
+              safe = true;
+              for (const used of usedCenters) {
+                const dx = centerX - used.x;
+                const dy = centerY - used.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < radius + used.radius + 40) { // 40为安全间隔
+                  radius += 80; // 增大半径
+                  safe = false;
+                  break;
+                }
+              }
+              tryCount++;
+            }
+            usedCenters.push({ x: centerX, y: centerY, radius });
+
+            // 以极坐标方式环形/扇形布局LLDP节点
+            currNodes.forEach((node, i) => {
+              const angle =
+                startAngle +
+                (i * (Math.PI * 2 - 0.5)) / nodeCount; // 0.5避免首尾重叠
+              let x = centerX + radius * Math.cos(angle);
+              let y = centerY + radius * Math.sin(angle);
+
+              // 避免和主图节点重叠（如需更严格可再加碰撞检测）
+              Object.values(mainNodePositions).forEach(pos => {
+                const dx = x - pos.x;
+                const dy = y - pos.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 80) { // 80为主图节点安全距离
+                  const expand = 80 - dist;
+                  x += (dx / dist) * expand;
+                  y += (dy / dist) * expand;
+                }
+              });
+
+              // 更新节点位置
+              const graphNode = this.graph.findById(node.id);
+              if (graphNode) {
+                graphNode.update({ x, y });
+              }
+            });
+          }
+        });
+
+        // 动画更新
         this.graph.positionsAnimate();
       }
     },

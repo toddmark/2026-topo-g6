@@ -4,5 +4,6 @@
   "loginMode": "inner",
   "loginUrl": "",
   "rightTopCornerRing": true,
-  "sysConfig": "hite"
+  "sysConfig": "hite",
+  "isHideCredPwdSwitch": false
 }

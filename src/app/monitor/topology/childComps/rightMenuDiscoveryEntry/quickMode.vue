@@ -20,7 +20,7 @@
                   <div style="display: flex; gap: 16px; align-items: center">
                     <!-- SNMP输入框 -->
                     <div style="flex: 1">
-                      <hite-input v-model="snmpRead" maxlength="50" :disabled="allCredentials" placeholder="请输入" @change="snmpReadChange" />
+                      <hite-input v-model="snmpRead" :maxlength="20" :disabled="allCredentials" placeholder="请输入" @change="snmpReadChange" />
                     </div>
                     <!-- 协议复选框 -->
                     <div style="flex: none; white-space: nowrap">
@@ -72,7 +72,7 @@ export default {
           {
             required: true,
             message: "不能为空",
-            trigger: "trigger",
+            trigger: "change",
           },
         ],
       },

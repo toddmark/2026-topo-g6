@@ -354,7 +354,7 @@ export default {
           },
         ],
         operation: {
-          width: 70,
+          width: 76,
           actions: [
             {
               label: "确认",
@@ -644,6 +644,8 @@ export default {
               });
               this.$store.dispatch("app/setAlarmConfirmed", true);
               this.closeEnsure();
+              this.getConfig();
+              this.getTable(this.activeName);
             } else {
               this.$errorTip(res.message);
             }

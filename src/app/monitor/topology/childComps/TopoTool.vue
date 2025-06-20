@@ -796,6 +796,7 @@
         @select="autocompleteSelect"
         @keydown.native="onEnterInput"
         @input="checkIfIpOrMac"
+        @focus="searchFocus"
       >
         <template slot-scope="{ item }">
           <span v-if="item.catogory === 'hidden'" style="display: none"></span>
@@ -820,7 +821,11 @@
         </div>
       </el-autocomplete>
 
-      <div v-if="showSaveTip && !isEdit" class="save-tip">
+      <div
+        v-permission="handlePermission()"
+        v-if="showSaveTip && !isEdit"
+        class="save-tip"
+      >
         <p class="text">
           <i class="el-icon-info icon" />
           提示：当前拓扑图图元位置已修改，是否保存？
@@ -867,6 +872,8 @@
             <el-table-column prop="onLine" sortable label="在线">
             </el-table-column>
             <el-table-column prop="offLine" sortable label="离线">
+            </el-table-column>
+            <el-table-column prop="unknown" sortable label="未知">
             </el-table-column>
           </el-table>
         </el-popover>
@@ -937,7 +944,6 @@ export default {
         level: Number(item),
       });
     });
-    alarmOpsTemp.reverse();
 
     return {
       activeType: false,
@@ -1118,9 +1124,9 @@ export default {
       if (this.searchLabel != null && this.searchLabel !== "") {
         // 定义category的优先级顺序
         const categoryOrder = {
-          labelName: 1,
-          resourceName: 2,
-          manageIP: 3,
+          manageIP: 1,
+          labelName: 2,
+          resourceName: 3,
           MACaddress: 4,
           // 其他category默认为5
         };
@@ -1393,6 +1399,7 @@ export default {
     },
 
     getTopoSearchResult() {
+      // !此方法有重置联想结果的功能。所以，当搜索条件改变时，可以调用此方法来实现重置搜索联想的效果
       const { nodes, edges, combos } = this.graph.save();
 
       let nodesOptions = [
@@ -1640,6 +1647,7 @@ export default {
             count: item[1].length,
             onLine: 0,
             offLine: 0,
+            unknown: 0,
           };
 
           item[1].forEach((device) => {
@@ -1648,6 +1656,8 @@ export default {
               device.metaClass === "hubDevice"
             ) {
               row.onLine++;
+            } else if (device.workingState === "unknown") {
+              row.unknown++;
             } else {
               row.offLine++;
             }
@@ -1704,6 +1714,7 @@ export default {
       // 如果此拓扑图有此IP或者MAC，则不出现定位按钮
       if (searchLabelIsIp || searchLabelIsMac) {
         if (searchLabelIsIp) {
+          console.log(this.searchResult);
           const ipOptions = this.searchResult.find(
             (s) => s.name === "manageIP"
           ).options;
@@ -1726,6 +1737,11 @@ export default {
       }
       return false;
     },
+
+    searchFocus() {
+      this.getTopoSearchResult();
+    },
+
     startLocationNode() {
       const type = this.searchLabelIsIp ? "ip" : "mac";
       const term_node = this.graph.findById("term_node_id");

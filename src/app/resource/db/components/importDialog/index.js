@@ -28,10 +28,16 @@ export default {
         return this.$warn("请上传文件");
       }
 
+      const filteredList = list.filter((item) => !item._lineThrough);
+
+      if (filteredList.length === 0) {
+        return this.$warn("当前文件没有可以导入的数据");
+      }
+
       this.updating = true;
       try {
         const res = await batchUpdate({
-          data: list,
+          data: filteredList,
           metaClass: this.resourceClass,
         });
         const data = getObject(res.data);

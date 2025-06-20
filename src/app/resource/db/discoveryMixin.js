@@ -46,7 +46,9 @@ export default {
       return (
         !this.__isMeta(metaName, "Link") &&
         !this.__isMeta(metaName, "Subnet") &&
-        !this.__isMeta(metaName, "device")
+        !this.__isMeta(metaName, "device") &&
+        !this.__isMeta(metaName, "database") &&
+        !this.__isMeta(metaName, "middleware")
       );
     },
     renderNode(h, { node, data, store }) {

@@ -1,4 +1,5 @@
 import healthReportService from '@/api/operation/healthReportService.js'
+import { tryParse } from "@/utils/index.js";
 
 export default {
   name: 'healthReports',
@@ -119,6 +120,19 @@ export default {
       } else {
         return "executing";
       }
+    },
+    getHealthRuleLabel({ row }) {
+      let label = "";
+      const { healthRuleLabel } = row;
+
+      if (healthRuleLabel) {
+        label = healthRuleLabel;
+      } else {
+        const ruleInfo = tryParse(row.ruleInfo);
+        label = ruleInfo.label;
+      }
+
+      return label;
     },
     refreshData() {
       this.$refs.table && this.$refs.table.reloadData()

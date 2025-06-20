@@ -104,10 +104,7 @@
         <div class="play-control-item">
           <label>告警类型</label>
           <div class="item-content">
-            <hite-checkbox-group
-              class="check-list"
-              v-model="alarmType"
-            >
+            <hite-checkbox-group class="check-list" v-model="alarmType">
               <el-checkbox
                 v-for="(item, index) in alarmOptions"
                 :label="item.value"
@@ -136,48 +133,7 @@
     <div class="alarm-container">
       <div ref="topoContainer" class="graph-container" id="mountNode"></div>
       <div class="right-table-container">
-        <hite-static-table
-          ref="table"
-          :config="tableConfig"
-          :value="pageCopy.slice((tableConfig.pageNum - 1) * tableConfig.pageSize, tableConfig.pageNum * tableConfig.pageSize)"
-          class="alarm-play-table"
-          @sortChange="sortChange"
-        >
-          <template v-slot:row="data">
-            <alarm-label
-              v-if="data.column.name === 'alarmLevel'"
-              :value="data.row.alarmLevel"
-            ></alarm-label>
-            <template v-if="data.column.name === 'theme'">
-              {{
-                data.row.alarmValue != null &&
-                data.row.alarmValue != "" &&
-                JSON.parse(data.row.alarmValue).label
-              }}
-            </template>
-            <template v-if="data.column.name === 'indicatorLabel'">
-              {{
-                (data.row.indicatorKey != null && data.row.indicatorKey !== ""
-                  ? data.row.indicatorKey.split(":")[1]
-                  : "") + data.row.indicatorLabel
-              }}
-            </template>
-          </template>
-        </hite-static-table>
-        <div class="ip-table-pagination" v-if="page && page.length > 0">
-          <el-pagination
-            @size-change="tableSizeChange"
-            @current-change="tableCurrentChange"
-            :current-page.sync="tableConfig.pageNum"
-            :page-sizes="[15, 30, 50, 100]"
-            :page-size="tableConfig.pageSize"
-            small
-            layout="total, sizes, prev, pager, next, jumper"
-            :total="tableConfig.total"
-            popper-class="select_bottom"
-          >
-          </el-pagination>
-        </div>
+        <alarm-timeline :list="pageCopy" />
       </div>
     </div>
   </div>
@@ -191,12 +147,14 @@ import { getTopology, alarmPlayback } from "@/api/topology";
 import resourceService from "@/api/cmdb/resourceService";
 
 import AlarmLabel from "@/app/components/alarm/label";
+import AlarmTimeline from "@/app/components/alarm/timeline/index.vue";
 
 import {
   nodesToG6,
   edgesToG6,
   combosToG6,
   isVirtualNode,
+  updateArrowColor,
 } from "../g6Assets/utils";
 import registryTopoNode from "../g6Assets/topoNode";
 import registryTopoNodeCard from "../g6Assets/topoNodeCard";
@@ -207,6 +165,7 @@ export default {
   name: "AlarmReplay",
   components: {
     AlarmLabel,
+    AlarmTimeline,
   },
 
   data() {
@@ -246,72 +205,6 @@ export default {
             trigger: "change",
           },
         ],
-      },
-      tableConfig: {
-        selectMode: false,
-        tableHeight: undefined,
-        refresh: {
-          topics: "",
-        },
-        cellStyleFun: ({ row, column, rowIndex, columnIndex }) => {
-          if (
-            column.property == "resourceLabel" ||
-            column.property == "detectorLabel"
-          ) {
-            return { color: "#18AFFF" };
-          }
-        },
-        columns: [
-          {
-            name: "alarmLabel",
-            label: "告警名称",
-            width: 200,
-            type: "router",
-            router: { name: "alarmDetail", params: "id" },
-            widthFixed: true,
-          },
-          {
-            name: "alarmLevel",
-            label: "告警等级",
-            type: "template",
-            enum: "monitor_detector_level",
-            width: 100,
-            widthFixed: true,
-          },
-          {
-            name: "alarmType",
-            label: "告警类型",
-            type: "enum",
-            enum: "monitor_detector_type",
-            width: 100,
-          },
-          {
-            name: "resourceLabel",
-            label: "资源名称",
-            width: 120,
-            type: "router",
-            router: {
-              name: "resourceView",
-              params: [
-                { paramKey: "meta", key: "resourceClass" },
-                { template: "resource" },
-                { paramKey: "id", key: "resourceId" },
-              ],
-            },
-            hidden: () => {
-              return !this.alarmType.includes("trap");
-            },
-          },
-          {
-            name: "alarmTime",
-            label: "告警时间",
-            type: Date,
-            width: 160,
-          },
-        ],
-        pageNum: 1,
-        pageSize: 15,
-        sort: { column: "alarmTime", order: "desc" },
       },
       page: [],
       pageCopy: [],
@@ -497,6 +390,8 @@ export default {
               });
               registryTopoCombo({
                 labelColor: config.labelColor,
+                theme: this.$$theme,
+                ref: this,
               });
               registryTopoEdge({
                 labelColor: config.lineTextColor,
@@ -551,11 +446,11 @@ export default {
               this.graph.render();
 
               this.graph.fitView(20);
+              this.resetTopo();
             });
         } else {
           this.$errorTip(message);
         }
-        this.tableConfig.tableHeight = this.$refs.topoContainer?.clientHeight;
       });
     },
 
@@ -563,7 +458,7 @@ export default {
       this.play = !this.play;
 
       if (this.play) {
-        let isLock = false
+        let isLock = false;
         this.playTimer = setInterval(() => {
           this.playNextTime = this.currentTime + this.interval * 1000;
           this.slider = this.currentTime;
@@ -573,10 +468,10 @@ export default {
             this.playTimer = null;
             return;
           }
-          if(isLock) {
-            return
+          if (isLock) {
+            return;
           }
-          isLock = true
+          isLock = true;
           alarmPlayback({
             currentTime: this.currentTime,
             playNextTime: this.playNextTime,
@@ -588,9 +483,8 @@ export default {
           }).then((res) => {
             if (res.status == 200) {
               this.page = res.data.alarmDataList ? res.data.alarmDataList : [];
-              this.pageCopy = JSON.parse(JSON.stringify(this.page))
-              this.tableConfig.total = this.page.length
-              isLock = false
+              this.pageCopy = JSON.parse(JSON.stringify(this.page));
+              isLock = false;
             } else {
               this.$errorTip(res.message);
               this.clearPlayTimer();
@@ -629,6 +523,7 @@ export default {
         alarmType: this.alarmType.join(","),
       }).then((res) => {
         if (res.status == 200) {
+          this.resetTopo();
           const { playNextTime, alarmDataList } = res.data;
           if (playNextTime) {
             this.slider = playNextTime;
@@ -637,15 +532,11 @@ export default {
             this.$errorTip("没有更多数据了");
           }
           if (alarmDataList?.length > 0) {
-            this.resetTopo();
             this.page = alarmDataList;
-            this.pageCopy = JSON.parse(JSON.stringify(this.page))
-            this.tableConfig.total = this.page.length
+            this.pageCopy = JSON.parse(JSON.stringify(this.page));
           } else {
-            this.resetTopo();
             this.page = [];
-            this.pageCopy = []
-            this.tableConfig.total = 0
+            this.pageCopy = [];
           }
         } else {
           this.$errorTip(res.message);
@@ -671,8 +562,7 @@ export default {
       }
       this.clearPlayTimer();
       this.page = [];
-      this.pageCopy = []
-      this.tableConfig.total = 0
+      this.pageCopy = [];
     },
     sliderChange(val) {
       let beforeDragPlay = this.play;
@@ -684,7 +574,7 @@ export default {
       this.currentTime = val;
       this.slider = this.currentTime;
       if (beforeDragPlay) {
-        let isLock = false
+        let isLock = false;
         this.play = true;
         this.playTimer = setInterval(() => {
           this.playNextTime = this.currentTime + this.interval * 1000;
@@ -695,10 +585,10 @@ export default {
             this.playTimer = null;
             return;
           }
-          if(isLock) {
-            return
+          if (isLock) {
+            return;
           }
-          isLock = true
+          isLock = true;
           alarmPlayback({
             currentTime: this.currentTime,
             playNextTime: this.playNextTime,
@@ -710,9 +600,8 @@ export default {
           }).then((res) => {
             if (res.status == 200) {
               this.page = res.data.alarmDataList ? res.data.alarmDataList : [];
-              this.pageCopy = JSON.parse(JSON.stringify(this.page))
-              this.tableConfig.total = this.page.length
-              isLock = false
+              this.pageCopy = JSON.parse(JSON.stringify(this.page));
+              isLock = false;
             } else {
               this.$errorTip(res.message);
               this.clearPlayTimer();
@@ -752,18 +641,31 @@ export default {
       this.graph.getNodes().forEach((item) => {
         const model = item.getModel();
         if (effectResourceId.includes(model.resourceId?.toString())) {
+          const maxLevel = Math.max(...resourceObj[model.resourceId].alarmLevel);
+          console.log('maxLevel',maxLevel);
           item.update({
             alarmCount: resourceObj[model.resourceId].alarmLevel.length,
-            maxLevel: Math.max(resourceObj[model.resourceId].alarmLevel),
+            maxLevel,
           });
         }
       });
       this.graph.getEdges().forEach((item) => {
-        const model = item.getModel();
+        let model = item.getModel();
         if (effectResourceId.includes(model.resourceId?.toString())) {
+        let model = item.getModel();
+        const alarmCount = resourceObj[model.resourceId].alarmLevel.length;
+        const maxLevel = Math.max(...resourceObj[model.resourceId].alarmLevel);
+        model = updateArrowColor(model, {
+          AlarmLevel: this.__getTopoAlarmLevel(),
+          updateModel: {
+            alarmCount,
+            maxLevel,
+          },
+        });
           item.update({
-            alarmCount: resourceObj[model.resourceId].alarmLevel.length,
-            maxLevel: Math.max(resourceObj[model.resourceId].alarmLevel),
+            alarmCount,
+            maxLevel,
+            style: model.style
           });
         }
       });
@@ -771,48 +673,35 @@ export default {
 
     resetTopo() {
       this.graph.getNodes().forEach((item) => {
+        const model = item.getModel();
+        const { config } = model;
+        if (config.resourceInfo) {
+          config.resourceInfo.workingState = "online";
+        }
         item.update({
+          maxLevel: null,
           alarmCount: 0,
+          config,
         });
       });
       this.graph.getEdges().forEach((item) => {
+        let model = item.getModel();
+        model = updateArrowColor(model, {
+          AlarmLevel: this.__getTopoAlarmLevel(),
+          updateModel: {
+            alarmCount: 0,
+            maxLevel: null,
+            workingState: "online",
+            deviceOff: false,
+          },
+        });
         item.update({
           alarmCount: 0,
           maxLevel: null,
+          workingState: "online",
+          style: model.style,
         });
       });
-    },
-    tableSizeChange(val) {
-      this.tableConfig.pageSize = val;
-      this.tableConfig.pageNum = 1;
-    },
-    tableCurrentChange(val) {
-      this.tableConfig.pageNum = val
-    },
-    sortChange(sort) {
-      if (!sort) {
-        return
-      }
-      this.orderPage(sort.column, sort.order)
-    },
-    orderPage(orderColName, orderRank) {
-      if (this.pageCopy.length > 0) {
-        this.pageCopy.sort((a, b) => {
-          if (orderRank === 'desc') {
-            if (Number.isNaN(Number(b[orderColName]))) {
-              return (b[orderColName] + '').localeCompare(a[orderColName] + '')
-            } else {
-              return b[orderColName] - a[orderColName]
-            }
-          } else {
-            if (Number.isNaN(Number(a[orderColName]))) {
-              return (a[orderColName] + '').localeCompare(b[orderColName] + '')
-            } else {
-              return a[orderColName] - b[orderColName]
-            }
-          }
-        })
-      }
     },
   },
 };
@@ -908,11 +797,12 @@ export default {
     }
   }
   .right-table-container {
-    width: 682px;
+    width: 630px;
     height: 100%;
     background: var(--basic-bg-color);
     display: flex;
     flex-direction: column;
+    border-left: 1px solid var(--basic-border-color);
   }
   .alarm-play-table {
     flex: 1;

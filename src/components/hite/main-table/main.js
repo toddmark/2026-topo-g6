@@ -133,7 +133,12 @@ export default {
         }
         this.$set(this.quickFilterForm, item.name, [])
       });
-      return columnGroup;
+
+      if(columnGroup.length === 0) {
+        return false;
+      } else {
+        return columnGroup;
+      }
     },
 
     quickFilterNums() {
@@ -498,9 +503,17 @@ export default {
         for (let key in this.quickFilterForm) {
           const selected = this.quickFilterForm[key];
           if (selected.length > 0) {
-            filters.push(this.__newFilter({
-              "column": key, "comparison": "IN", "params": selected, "condition": "AND",
-            }));
+            const currentColumn = this.search.columns.find(item => item.value === key);
+            if(currentColumn.enumMultiple) {
+              //NMS2-7947 报表通知页面，筛选通讯方式失败
+              filters.push(this.__newFilter({
+                "column": key, "comparison": "LIKE", "params": selected[0], "condition": "AND",
+              }));
+            } else {
+              filters.push(this.__newFilter({
+                "column": key, "comparison": "IN", "params": selected, "condition": "AND",
+              }));
+            }
           }
         }
         config.filters = this.__andFilters(config.filters, filters);

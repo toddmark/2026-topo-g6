@@ -48,6 +48,7 @@ export default {
       });
       registryTopoCombo({
         labelColor: this.config.labelColor,
+        ref: this,
       });
       registryTopoEdge({
         labelColor: this.config.lineTextColor,
@@ -354,6 +355,11 @@ export default {
             //   endArrow: { path: G6.Arrow.triangle(10, 20, 25), d: 0 },
             //   startArrow: { path: G6.Arrow.triangle(10, 20, 25), d: 0 },
           },
+          labelCfg: {
+            style: {
+              fontFamily: "monospace", //  解决残影
+            }
+          }
         },
         defaultCombo: {
           type: "topo-combo",
@@ -508,6 +514,7 @@ export default {
         if (this.needToFitview) {
           this.graph.zoomTo(1);
           this.graph.fitCenter();
+          this.needToFitview = false;
         }
       } else {
         if (!this.config.width || !this.config.height) {

@@ -19,6 +19,7 @@
       :hideMap="{}" @close="closeResultDialog" :title="mode === 'quick' ? '快速发现' : '高级发现'"></result-dialog>
   </el-dialog>
 </template>
+
 <script>
 
 import discoveryService from "@/api/discovery/discover.js";
@@ -100,14 +101,8 @@ export default {
       credential: { parameters: {} },
       snmpChanged: false,
       allCredentials: false,//控制快速发现的默认访问凭据
+      advanceModePlan: {},
     };
-  },
-  computed: {
-    advanceModePlan() {
-      const newObj = utils.jsonCopy(this.discovery.plan);
-      newObj.credentialList = [];
-      return newObj;
-    }
   },
   created() { },
   methods: {
@@ -249,6 +244,12 @@ export default {
 
     changeMode(mode) {
       this.mode = mode;
+      if (mode === "advance") {
+        const newObj = utils.jsonCopy(this.discovery.plan);
+        newObj.credentialList = [];
+
+        this.advanceModePlan = newObj;
+      }
     },
 
     findSnmpPublic() {

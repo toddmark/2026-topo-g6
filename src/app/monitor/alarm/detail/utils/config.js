@@ -1,0 +1,86 @@
+export const getPerfIndicatorItemTableConfig = (args = {}) => {
+  const { vm } = args;
+  const form = vm.formData();
+
+  const columns = [
+    { name: "indicatorLabel", label: "指标名称", width: 100 },
+    // { name: "itemName", label: "指标项标识", width: 80 },
+    { name: "itemLabel", label: "指标项名称", width: 100 },
+    {
+      name: "keyValueLabel",
+      label: "键值",
+      width: 80,
+      hidden: () => {
+        return !vm.isCollectionType;
+      },
+    },
+    { name: "value", label: "告警值", type: "template", width: 100 },
+  ];
+
+  if (form.alarmStatus === "RECOVER") {
+    columns.push({
+      name: "recoverValue",
+      label: "恢复值",
+      type: "template",
+      width: 100,
+    });
+  }
+
+  return {
+    height: 300,
+    selectMode: false,
+    columns,
+    operation: {
+      width: 80,
+      actions: [
+        {
+          label: "历史数据",
+          icon: "&#xe633;",
+          act: vm.showRecoverChart,
+          hide: true,
+          validate: (row, index) => {
+            return (
+              row.dataType != "string" &&
+              row.dataType != "enum" &&
+              !row.isKey &&
+              row.dataType != "timetick" &&
+              (row.indicatorName != "host_info" ||
+                (row.indicatorName == "host_info" &&
+                  row.itemName != "uptime")) &&
+              (row.indicatorName != "system" ||
+                (row.indicatorName == "system" && row.itemName != "upTime")) &&
+              !vm.resourceDeleted
+            );
+          },
+        },
+        {
+          label: "实时数据",
+          icon: "&#xe632;",
+          act: vm.showAlarmChart,
+          hide: true,
+          validate: (row, index) => {
+            return (
+              row.dataType != "string" &&
+              row.dataType != "enum" &&
+              !row.isKey &&
+              row.dataType != "timetick" &&
+              row.indicatorName != "ip_status" &&
+              row.indicatorName != "dev_status" &&
+              vm.form.resourceClass != "Link" &&
+              vm.form.resourceClass != "PhysicalLink" &&
+              (row.indicatorName != "host_info" ||
+                (row.indicatorName == "host_info" &&
+                  row.itemName != "uptime")) &&
+              (row.indicatorName != "system" ||
+                (row.indicatorName == "system" && row.itemName != "upTime")) &&
+              !vm.resourceDeleted
+            );
+          },
+        },
+      ],
+    },
+    sort: { column: "value", order: "desc" },
+    pageNum: 1,
+    pageSize: 15,
+  };
+};

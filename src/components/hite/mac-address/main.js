@@ -4,6 +4,7 @@ import {
   extractIPAddresses,
   getCursorPosition,
   isError,
+  splitMacAddress,
 } from "./utils/index";
 
 export default {
@@ -50,6 +51,10 @@ export default {
     disabled: {
       type: Boolean,
       default: false,
+    },
+    dotSign: {
+      type: String,
+      default: ":",
     },
     isDispatchChange: {
       type: Boolean,
@@ -130,7 +135,9 @@ export default {
       if (value) {
         if (this.validate({ value })) {
           // 同步value至address
-          this.address = value.split(":").map((item) => ({ value: item }));
+          this.address = splitMacAddress({ mac: value }).map((item) => ({
+            value: item,
+          }));
 
           // 小于六个，用"00"补齐
           if (this.address.length < 6) {

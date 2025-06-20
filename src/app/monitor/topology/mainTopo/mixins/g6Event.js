@@ -21,6 +21,7 @@ export default {
   },
   methods: {
     createNode(evt, type, model) {
+      this.unSaveChange = true;
       const typeStyle = {
         normal: "topo-node",
         card: "topo-node-card",
@@ -48,7 +49,6 @@ export default {
           label: "",
         };
       }
-      this.unSaveChange = true;
       tempModel = globalConfigApplyElement(tempModel, this.config);
 
       if ("virtualNode" === type) {
@@ -60,6 +60,7 @@ export default {
     },
 
     createCombo(evt) {
+      this.unSaveChange = true;
       const comboId = `temp_${(Math.random() + 1)
         .toString(36)
         .substring(7)}_${new Date().getSeconds()}`;
@@ -277,7 +278,7 @@ export default {
             if (id) {
               getTopology(id).then((res) => {
                 if (res.status === 200) {
-                  leftTree.nodeClick({
+                  leftTree?.nodeClick({
                     id,
                     isLeaf,
                   });

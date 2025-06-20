@@ -325,7 +325,6 @@ import {
   Grid,
   formatEdgeLabel,
   isWholeNetTopo,
-  renderHull,
   executeAnimation,
   updateArrowColor,
   globalConfigApplyElement,
@@ -386,6 +385,10 @@ export default {
     },
     topologyId: {
       type: Number,
+    },
+    mountId:  {
+      type: String,
+      default: "topo-container"
     },
     theme: {
       type: String,
@@ -460,8 +463,8 @@ export default {
       //   syncRule: [],
       // },
       unSaveChange: false,
-      mountNodeId: this.topologyId
-        ? `mountNode-${this.topologyId}`
+      mountNodeId: this.mountId
+        ? `mountNode-${this.mountId}`
         : "mountNode",
       deleteElementIds: [],
       deleteLineIds: [],
@@ -490,9 +493,7 @@ export default {
       alarmLevel: this.__getTopoAlarmLevel(),
       isSubnet: false,
       observerUtil: new ResizeObserverUtil(),
-      currentHull: null,
       lldpViewVisible: false,
-      updateHullLock: false,
       needToFitview: false,
     };
   },
@@ -518,30 +519,28 @@ export default {
       this.resizeObserver.observe(this.$refs.topoTool.$el);
     }
 
-    // try {
-    //   document.addEventListener(
-    //     "localUpdated",
-    //     (event) => {
-    //       if (
-    //         this.config === null ||
-    //         ["#ffffff", "#000000"].includes(this.config.labelColor)
-    //       ) {
-    //         this.changeLabelColor(
-    //           event.value === "light" ? "#000000" : "#ffffff"
-    //         );
-    //       }
-    //     },
-    //     false
-    //   );
-    // } catch (error) {
-    //   console.error("error", error);
-    // }
+    try {
+      document.addEventListener(
+        "localUpdated",
+        (event) => {
+          // 监听主题切换， src\views\frame\components\UserPrefer.vue
+          if (!this.isEdit) {
+            this.initTopo();
+          }
+        },
+        false
+      );
+    } catch (error) {
+      console.error("error", error);
+    }
   },
 
   activated() {
     if (!this.graph) {
       this.initTopo();
     }
+    //CRSC-1041 200.12的1/17口启用后，200.17离线样式和链路的疑似离线样式未自动恢复
+    this.updateWorkingState();
   },
 
   beforeDestroy() {
@@ -637,11 +636,6 @@ export default {
             { topoLabel: data.label }
           );
 
-          if (!data.config) {
-            // 初始化颜色
-            this.config.labelColor =
-              this.$$theme === "dark" ? "#ffffff" : "#000000";
-          }
           this.config.syncResourceClass =
             data.syncResourceClass.split(",") || [];
           if (data.syncIp) {
@@ -716,13 +710,8 @@ export default {
                     oldModel.fromResourceId === item.toId &&
                     oldModel.toResourceId === item.fromId
                   ) {
-                    if (oldModel.config?.arrow) {
-                      if (oldModel.config.arrow === "left") {
-                        oldModel.config.arrow = "right";
-                      } else {
-                        oldModel.config.arrow = "left";
-                      }
-                    }
+                    // 链路资源详情可以切换起点终点
+                    oldModel.config.needSwapPort = true;
                   }
                 }
 
@@ -804,6 +793,7 @@ export default {
               }
 
               if (
+                data.elements.length > 0 &&
                 data.elements.every(
                   (item) => item.x === null && item.y === null
                 )
@@ -1045,11 +1035,13 @@ export default {
       // }
       this.isSubnet = isSubnet;
       this.renderTopoTool = false;
-      this.$refs["topoTool"].isEdit = false;
-      this.$refs["topoTool"].showAddList = false;
-      this.$refs["topoTool"].helpVisible = false;
-      this.$refs["topoTool"].statisVisible = false;
-      this.$refs["topoTool"].showSaveTip = false;
+      if (this.$refs["topoTool"]) {
+        this.$refs["topoTool"].isEdit = false;
+        this.$refs["topoTool"].showAddList = false;
+        this.$refs["topoTool"].helpVisible = false;
+        this.$refs["topoTool"].statisVisible = false;
+        this.$refs["topoTool"].showSaveTip = false;
+      }
       this.$refs["rightAttrBox"].drawer = false;
       this.deletedNodes = [];
       if (id) {
@@ -1390,26 +1382,13 @@ export default {
       const target = allNodes.filter(
         (node) => node.getModel().resourceId === item.toId
       )[0];
-      edge.source = source.getModel().id;
-      edge.target = target.getModel().id;
-      //this.graph.addItem("edge", edge);
-      this.$nextTick(() => {
-        if (this.isEdit) {
-          this.save(() => {
-            setTimeout(() => {
-              this.getTopologyData(this.currentTopoId).then((res) => {
-                this.applyGlobalConfigOnNewElement(item);
-              });
-            }, 1000);
-          });
-        } else {
-          setTimeout(() => {
-            this.getTopologyData(this.currentTopoId).then((res) => {
-              this.applyGlobalConfigOnNewElement(item);
-            });
-          }, 1000);
-        }
-      });
+      const sourceModel = source.getModel();
+      edge.source = sourceModel.id;
+      const targetModel = target.getModel();
+      edge.target = targetModel.id;
+      this.graph.addItem("edge", edge);
+      // !如果hotfix合并到这里有冲突，那么无脑用 dev 分支的代码就行 此注释在 2025年7月前有效
+      this.applyGlobalConfigOnNewElement(item);
     },
 
     applyGlobalConfigOnNewElement(item) {
@@ -1497,6 +1476,13 @@ export default {
             this.$refs.RightMenuDiscoverEntry.visible = true;
           });
         }
+      }
+    },
+
+    updateWorkingState() {
+      // * 这里本来是要做局部刷新的，但是whatever, too much overworking
+      if(!this.isEdit) {
+        this.refreshTopo();
       }
     },
   },

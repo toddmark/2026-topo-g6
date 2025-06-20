@@ -26,7 +26,7 @@
         </el-form>
         <div class="split-line" v-if="$slots.headers && ifShowSplitLine"></div>
         <slot name="headers"></slot>
-        <div v-if="search.mode === 'keywords' && quickFilterCondition.length > 0" class="float-right">
+        <div v-if="search.mode === 'keywords' && quickFilterCondition?.length > 0" class="float-right">
           <el-popover popper-class="float-right-pop" v-model="quickFilterVisible" placement="bottom" width="240">
             <div class="quick-filter-content">
               <div v-for="(item, index) in quickFilterCondition">
@@ -48,6 +48,7 @@
             </hite-button-group>
           </el-popover>
         </div>
+        <slot name="headers-right"></slot>
       </div>
       <!-- add form-item because of NMS2-2748 -->
       <el-form v-if="search.mode == 'advanced'" @submit.native.prevent>

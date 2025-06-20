@@ -1,13 +1,12 @@
 import G6 from "@antv/g6";
 
 const TopoCombo = (options, unregister) => {
-
   if (unregister) {
     G6.registerCombo('topo-combo', {}, 'rect');
     return;
   }
 
-  const { labelColor } = options;
+  const { labelColor, ref } = options;
   let lastImgSrc = "";
 
   const collapseIcon = (x, y, r) => {
@@ -206,7 +205,7 @@ const TopoCombo = (options, unregister) => {
 
         labelText.attr({
           'opacity': showLabel ? 1 : 0,
-          // fill: cfg.labelCfg.style.fill,
+          fill: ref.$$theme === 'dark' ? '#fff' : '#000',
           x: Math.round(x),
           y: Math.round(y),
           fontSize: Math.round(fontSize),

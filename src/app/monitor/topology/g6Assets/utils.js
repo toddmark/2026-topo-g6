@@ -179,6 +179,10 @@ const edgesToServer = (g6EdgesData, clearId = true) => {
   const result = [];
   g6EdgesData.forEach((item) => {
     const { id, source, target, type, style, config } = item.getModel();
+    /* 绘制而不保存的链路, 这玩意需要统一控制
+      1. type === "topo-edge-terminal":  ip定位产生的终端链路
+      2. config?.notSave: 数据库中间件产生的虚拟关系线
+    */
     if (type === "topo-edge-terminal" || config?.notSave) {
       return;
     }
@@ -416,7 +420,8 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
         edge.config.controlPoints = [];
       }
     }
-    if (edge.config?.curveOffset != null) {
+    if (edge.config?.curveOffset) {
+      // config 用来存储的， 另一个用来绘制的，总感觉怪怪的
       edge.curveOffset = edge.config?.curveOffset;
     }
 
@@ -464,11 +469,15 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
                 edge.source?.toString()
             )[0];
           }
-          let width = 50;
+          let width =
+            topoConfig.nodeStyle === "card"
+              ? topoConfig.nodeSize * 2
+              : topoConfig.nodeSize;
           if (fromNode) {
             // 拓扑图存在，更新的逻辑
             const model = fromNode.getModel();
             width = model.width || width;
+            console.log("ww", width);
             if (model.type === "topo-node-card") {
               width = width;
             } else {
@@ -512,7 +521,10 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
                 edge.target?.toString()
             )[0];
           }
-          let width = 50;
+          let width =
+            topoConfig.nodeStyle === "card"
+              ? topoConfig.nodeSize * 2
+              : topoConfig.nodeSize;
           if (toNode) {
             // 拓扑图存在，更新的逻辑
             const model = toNode.getModel();
@@ -556,6 +568,19 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
     // 字段同步逻辑
     if (edge.config?.resourceInfo?.monitorState) {
       edge.monitorState = edge.config?.resourceInfo?.monitorState;
+    }
+
+    if (edge.config.needSwapPort) {
+      const target = edge.target;
+      edge.target = edge.source;
+      edge.source = target;
+      if (edge.config?.arrow) {
+        if (edge.config.arrow === "left") {
+          edge.config.arrow = "right";
+        } else if (edge.config.arrow === "right") {
+          edge.config.arrow = "left";
+        }
+      }
     }
 
     result.push(edge);
@@ -1214,79 +1239,58 @@ const formatBytes = (bytes, decimals = 2) => {
 
 let lock = false;
 const renderHull = (graph, nodesIds, combosId = [], config = null) => {
-  if (config) {
-    if (config.nodeStyle !== "normal") {
-      return;
-    }
-  }
-  // if (nodesIds.length === 1) {
-  //   // !一个风暴节点，会画个圆，难看
-  //   return;
-  // }
-
-  if (lock) {
-    return;
-  }
-  lock = true;
-  const mode = graph.getCurrentMode();
-  // if (mode !== 'default') {
-  //   return;
-  // }
-  const hullMap = graph.getHulls();
-  const hull = hullMap?.["storm-hull"];
-  if (!nodesIds || nodesIds.length === 0) {
-    if (hull) {
-      graph.removeHulls();
-    }
-    lock = false;
-    return;
-  }
-
-  if (combosId.length > 0) {
-    Array.from(new Set(combosId)).forEach((item) => {
-      const combo = graph.findById(item);
-      const model = combo.getModel();
-      //* 网络风暴不应该锁定分组，但要默认展开发生风暴的分组
-      graph.expandCombo(combo);
-      model.config.collapsed = false;
-      graph.updateCombo(combo, {
-        ...model,
-      });
-    });
-  }
-  if (!hull) {
-    // graph.removeHulls();
-
-    if (combosId.length > 0) {
-      Array.from(new Set(combosId)).forEach((item) => {
-        const combo = graph.findById(item);
-        const model = combo.getModel();
-        //* 网络风暴不应该锁定分组，但要默认展开发生风暴的分组
-        graph.expandCombo(combo);
-        model.config.collapsed = false;
-        graph.updateCombo(combo, {
-          ...model,
-        });
-      });
-    }
-    lock = false;
-    // return;
-
-    return graph.createHull({
-      id: "storm-hull",
-      type: "bubble",
-      members: nodesIds,
-      padding: nodesIds.length > 2 ? 10 : 70,
-      style: {
-        fill: "#FF4F4F",
-        stroke: "#FF0000",
+  const allNodes = graph.getNodes();
+  allNodes.forEach((node) => {
+    const model = node.getModel();
+    const { config } = model;
+    node.update({
+      config: {
+        ...config,
+        stormActive: false,
       },
     });
-  } else {
-    hull.updateData(nodesIds);
-    lock = false;
-    return hull;
-  }
+  });
+  nodesIds.forEach((id) => {
+    const node = graph.findById(id);
+    const model = node.getModel();
+    const { config } = model;
+    if (node) {
+      node.update({
+        config: {
+          ...config,
+          stormActive: true,
+        },
+      });
+    }
+  });
+
+  const allEdges = graph.getEdges();
+  allEdges.forEach((edge) => {
+    const model = edge.getModel();
+    const targetNode = graph.findById(model.target);
+    const sourceNode = graph.findById(model.source);
+    const targetNodeModel = targetNode.getModel();
+    const sourceNodeModel = sourceNode.getModel();
+
+    if (
+      targetNodeModel.config.stormActive &&
+      sourceNodeModel.config.stormActive
+    ) {
+      edge.update({
+        config: {
+          ...model.config,
+          stormActive: true
+        }
+      })
+    } else {
+      edge.update({
+        config: {
+          ...model.config,
+          stormActive: false
+        }
+      })
+    }
+  });
 };
 
 const formatUptime = (timeStamp) => {
@@ -1311,7 +1315,7 @@ const getDefaultColor = () => {
 
 /**
  * 该方法仅用来更新已存在的箭头颜色，并不用于新增箭头
- * 由于链路的颜色箭头不能同步在 topoEdge.js 里处理，所以用该方法补足同步处理过程
+ * 由于链路的颜色箭头不能同步在 topoEdge.js(afterDraw 只能处理自定义的元素，箭头不是自定义) 里处理，所以用该方法补足同步处理过程
  * @param {*} edgeModel 链路对象 getModle() 的返回值
  * @param {*} options 按需定义字段
  * @returns 注意调用该函数时，需要同时把 return 值（即edgeModel)写入节点的 update 方法中，才能正常更新。如 item.update({style: edgeModel.style})
@@ -1323,7 +1327,9 @@ const updateArrowColor = (edgeModel, options) => {
   if (options.updateModel) {
     edgeModel = { ...edgeModel, ...options.updateModel };
   }
+
   const result = formatEdgeColor(edgeModel, { AlarmLevel: options.AlarmLevel });
+
   if (edgeModel.style.startArrow && edgeModel.style.opacity !== 0) {
     edgeModel.style.startArrow.fill = result.stroke;
     edgeModel.style.startArrow.stroke = result.stroke;
@@ -1467,7 +1473,10 @@ const formatTextColor = ({ fill, ref }) => {
     if (ref.matchingThemeColor) {
       fill = ref.$$theme === "dark" ? "#ffffff" : "#000000";
     }
-  } else if (ref.config?.backgroundSet.bgImg === "") {
+  } else if (
+    ref.config?.backgroundSet.bgImg === "" &&
+    !ref.config?.backgroundSet.usePureColor
+  ) {
     // 阻止底色与主题色相同导致文本看不清
     if (fill === "#000000" && ref.$$theme === "dark") {
       fill = "#ffffff";

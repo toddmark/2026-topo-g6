@@ -337,12 +337,7 @@ export default {
       this.showDiscoverColl();
     },
     zoomOut() {
-      const { infos: infosDom, discoverCollapse } = this.$refs;
-      const discoverCollapseDom = discoverCollapse.$el;
-      this.$zoomOut({
-        zoomDom: discoverCollapseDom,
-        parentDom: infosDom,
-      });
+      this.$zoomOut();
 
       this.discoverInfoZoom = false;
       this.showDiscoverColl();
@@ -471,11 +466,13 @@ export default {
     },
     "record.name": {
       handler: debounce(function (val) {
-        const { path } = this.$route;
-        this.$updateVisitedView({
-          path,
-          subTitle: val,
-        });
+        if (this.mode === 'router') {
+          const { path } = this.$route;
+          this.$updateVisitedView({
+            path,
+            subTitle: val,
+          });
+        }
       }, 300),
       immediate: true,
     },

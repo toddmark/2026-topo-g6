@@ -154,10 +154,6 @@ aside {
   color: #F84040 !important;
 }
 
-.ip-offline-column {
-  color: var(--ip-offline-font-color) !important;
-}
-
 .yellow-column {
   color: #F2AE00 !important;
 }
@@ -1101,6 +1097,15 @@ aside {
       float: left;
       margin-top: 8px;
     }
+    & > .right-icon {
+      float: right;
+      width: 32px;
+      height: 32px;
+      .iconfont {
+        font-size: 16px;
+        color: #39ADFF;
+      }
+    }
     .input-with-select {
       width: 400px;
     }
@@ -1209,6 +1214,10 @@ aside {
       left: 0px;
       right: 0px;
       background: var(--pagination-before-border-color);
+    }
+
+    .el-pagination__jump .el-pagination__editor.el-input {
+      width: 80px;
     }
   }
 }
@@ -1453,4 +1462,5 @@ div.tox-tinymce-aux {
   top: 0;
   background: var(--basic-bg-color);
   z-index: 111;
+  padding: 8px;
 }

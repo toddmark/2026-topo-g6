@@ -25,7 +25,12 @@ import AlarmInput from "@/app/components/alarm/input";
 
 import { getKeywords } from "./utils/index";
 import VideoPlayDialog from "./detail/components/videoPlayDialog/index.vue";
-import { getVideoDialogCfg } from "./utils/config";
+import {
+  getVideoDialogCfg,
+  getDefaultTrapRuleForm,
+  formatIpCollectedValue,
+  formatCollectedValue,
+} from "./utils/config";
 
 export default {
   name: "AlarmDetailForm",
@@ -175,24 +180,7 @@ export default {
       snapshotDataDialogVisible: false,
       snapshotData: null,
       trapRuleDialogVisible: false,
-      trapRuleForm: {
-        alarmConfig: {},
-        enable: true,
-        ip: "",
-        label: "",
-        flag: "",
-        level: 1,
-        oid: "",
-        alarmSpecific: "",
-        restoreConfig: {},
-        trapType: "",
-        restoreTrapType: "",
-        restoreOid: "",
-        restoreCustom: false,
-        restoreSpecific: "",
-        version: "",
-        noticeMethodId: null,
-      },
+      trapRuleForm: getDefaultTrapRuleForm(),
       trapRuleRules: {
         label: [{ required: true, message: "不能为空", trigger: "blur" }],
         version: [{ required: true, message: "不能为空", trigger: "change" }],
@@ -428,25 +416,20 @@ export default {
           );
           try {
             if (res.data.alarmType === "ip") {
-              this.form.alarmValue =
-                res.data.alarmValue != null && res.data.alarmValue != ""
-                  ? res.data.alarmValue
-                  : {};
-              this.form.alarmValue.variable =
-                this.form.alarmValue.variable != null &&
-                this.form.alarmValue.variable != ""
-                  ? this.form.alarmValue.variable
-                  : {};
+              this.form.alarmValue = formatIpCollectedValue({
+                value: res.data.alarmValue,
+              });
+
+              this.form.recoverValue = formatIpCollectedValue({
+                value: res.data.recoverValue,
+              });
             } else {
-              this.form.alarmValue =
-                res.data.alarmValue != null && res.data.alarmValue != ""
-                  ? JSON.parse(res.data.alarmValue)
-                  : {};
-              this.form.alarmValue.variable =
-                this.form.alarmValue.variable != null &&
-                this.form.alarmValue.variable != ""
-                  ? JSON.parse(this.form.alarmValue.variable)
-                  : {};
+              this.form.alarmValue = formatCollectedValue({
+                value: res.data.alarmValue,
+              });
+              this.form.recoverValue = formatCollectedValue({
+                value: res.data.recoverValue,
+              });
             }
           } catch (error) {
             console.log(error);
@@ -463,7 +446,7 @@ export default {
       });
     },
     goback() {
-      this.$backPage({ to: { name: "alarm" }, close: true });
+      this.$emit("goback");
     },
     goFaReport(reportId) {
       this.$toPage({ name: "analysisResultDetail", params: { id: reportId } });
@@ -797,22 +780,7 @@ export default {
     },
     closeTrapRuleDialog() {
       const flag = this.trapRuleForm.flag;
-      this.trapRuleForm = {
-        alarmConfig: {},
-        enable: true,
-        ip: "",
-        label: "",
-        flag: flag,
-        level: 1,
-        oid: "",
-        restoreConfig: {},
-        trapType: "",
-        restoreTrapType: "",
-        restoreOid: "",
-        restoreCustom: false,
-        version: "",
-        noticeMethodId: null,
-      };
+      this.trapRuleForm = getDefaultTrapRuleForm({ flag });
       this.oids = [];
       this.restoreOids = [];
       this.ips = [];
@@ -870,28 +838,7 @@ export default {
             if (noticeMethod) {
               noticeMethodId = noticeMethod.value;
             }
-            this.trapRuleForm = {
-              alarmConfig: {
-                filters: [],
-              },
-              enable: true,
-              ip: "",
-              label: "",
-              flag: "1",
-              level: 1,
-              oid: "",
-              alarmSpecific: "",
-              restoreConfig: {
-                filters: [],
-              },
-              trapType: "",
-              restoreTrapType: "",
-              restoreOid: "",
-              restoreCustom: false,
-              restoreSpecific: "",
-              version: "V1",
-              noticeMethodId: noticeMethodId,
-            };
+            this.trapRuleForm.noticeMethodId = noticeMethodId;
             this.noTrapRule = true;
             this.$nextTick(() => {
               this.showfilterPanel = true;

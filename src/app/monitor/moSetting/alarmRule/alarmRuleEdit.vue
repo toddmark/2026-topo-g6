@@ -2,8 +2,9 @@
   <div class="container alarmRuleEdit-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button @click="goback">返回</hite-button>
-        <hite-button @click="save" :disabled="!unsave">保存</hite-button>
+        <hite-button key="back" @click="goback">返回</hite-button>
+        <hite-button key="save" @click="save" :disabled="!unsave">保存</hite-button>
+        <hite-button key="add" @click="goAdd">新增</hite-button>
       </div>
       <section class="main-content">
         <hite-form
@@ -92,7 +93,7 @@
                 <hite-row>
                   <hite-col :span="24">
                     <hite-form-item label="">
-                      <hite-tip>通配符：${告警规则}、${告警等级}、${告警类型}、${当前值}、${告警时间}、${IP}、${资源名称}</hite-tip>
+                      <hite-tip>通配符：${告警规则}、${告警等级}、${告警类型}、${当前值}、${告警时间}、${实例}、${IP}、${资源名称}</hite-tip>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -127,7 +128,7 @@
                 </hite-row>
                 <hite-row v-if="form.indicator !=null && form.indicator != '' && form.resourceClass != 'Link' && form.resourceClass != 'PhysicalLink'">
                   <hite-col :span="12">
-                    <hite-form-item label="快照指标" prop="snapshotIndicator">
+                    <hite-form-item label="参考指标" prop="snapshotIndicator">
                       <hite-reference :items="form.snapshotIndicator" paramKey="id" paramLabel="label" @closeItem="closeSnapshotIndicator" placeholder="请选择">
                         <div class="append-icon" @click="openSnapshotIndicatorDialog">
                           <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
@@ -225,7 +226,7 @@
         <hite-button @click="confirmFaPkg">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="快照指标" :visible.sync="dialogSnapshotIndicatorVisible" width="1275px" height="80%" @close="dialogSnapshotIndicatorVisible = false">
+    <hite-dialog title="参考指标" :visible.sync="dialogSnapshotIndicatorVisible" width="1275px" height="80%" @close="dialogSnapshotIndicatorVisible = false">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="snapshotIndicatorTable" v-model="indicatorTableConfig" :page="indicatorPage" @load="getIndicatorList">

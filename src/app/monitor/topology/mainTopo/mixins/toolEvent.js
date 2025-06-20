@@ -85,7 +85,7 @@ export default {
             this.unSaveChange = false;
           } else {
             this.config = this.lastSaveConfig;
-            this.graph.changeData(saveData);
+            // this.graph.changeData(saveData);
             fullCall();
           }
           this.updateCurrentHull();
@@ -339,16 +339,20 @@ export default {
           this.unSaveChange = true;
           // console.log("🚀 ~ emitToolsClick ~ renderData:", renderData)
 
-          const selectedNodes = this.graph.findAllByState('node', 'selected');
-          if (selectedNodes.length > 1 && !['dagre'].includes(topoToolVue.layoutType)) {
+          const selectedNodes = this.graph.findAllByState("node", "selected");
+          if (
+            selectedNodes.length > 1 &&
+            !["dagre"].includes(topoToolVue.layoutType)
+          ) {
             const layoutItem = layoutConfig[topoToolVue.layoutType];
             const subgraphLayout = new G6.Layout[layoutItem.type](layoutItem);
 
             subgraphLayout.init({
-              nodes: selectedNodes.filter(item => !item.getModel().config.isLock).map(item => item.getModel()),
+              nodes: selectedNodes
+                .filter((item) => !item.getModel().config.isLock)
+                .map((item) => item.getModel()),
               // edges: selectedEdges,
             });
-
 
             // 执行布局
             subgraphLayout.execute();
@@ -358,7 +362,7 @@ export default {
             return;
           }
 
-          if (['dagre'].includes(topoToolVue.layoutType)) {
+          if (["dagre"].includes(topoToolVue.layoutType)) {
             // !布局树形特殊处理 http://192.168.7.24:8585/browse/NMS2-2017
             if (!layoutConfig[topoToolVue.layoutType]) {
               layoutConfig = { type: topoToolVue.layoutType };
@@ -370,20 +374,24 @@ export default {
             this.graph.fitView(20);
             setTimeout(() => {
               this.graph.positionsAnimate();
-            }, 0)
-
+            }, 0);
           } else {
-            const subgraphLayout = new G6.Layout[layoutConfig[topoToolVue.layoutType].type](layoutConfig[topoToolVue.layoutType]);
-            const lockedCombos = renderData.combos.filter(item => item.config.isLock).map(item => item.id);
+            const subgraphLayout = new G6.Layout[
+              layoutConfig[topoToolVue.layoutType].type
+            ](layoutConfig[topoToolVue.layoutType]);
+            const lockedCombos = renderData.combos
+              .filter((item) => item.config.isLock)
+              .map((item) => item.id);
 
-            const renderDataNodes = renderData.nodes.filter(item =>
-              !item.config.isLock &&
-              (item.comboId ? !lockedCombos.includes(item.comboId) : true)
+            const renderDataNodes = renderData.nodes.filter(
+              (item) =>
+                !item.config.isLock &&
+                (item.comboId ? !lockedCombos.includes(item.comboId) : true)
             );
 
             subgraphLayout.init({
               nodes: renderDataNodes,
-              combos: renderData.combos.filter(item => !item.config.isLock),
+              combos: renderData.combos.filter((item) => !item.config.isLock),
               // edges: renderData.edges,
             });
 
@@ -799,6 +807,11 @@ export default {
         return;
       }
 
+      if (nodes.length === 0 && edges.length !== 0 && edges.every((item) => item.getModel().config?.notSave)) {
+        this.$message.error("选择的元素不可删除");
+        return;
+      }
+
       const result = await this.$hiteConfirm(
         "是否删除所选节点或链路？",
         "提示",
@@ -896,6 +909,7 @@ export default {
     },
 
     batchDelete(val) {
+      this.unSaveChange = true;
       val.forEach((item) => {
         const node = this.graph.findById(item);
         if (node) {

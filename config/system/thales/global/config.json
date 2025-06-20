@@ -4,5 +4,6 @@
   "loginMode": "inner",
   "loginUrl": "",
   "rightTopCornerRing": true,
-  "sysConfig": "thales"
+  "sysConfig": "thales",
+  "isHideCredPwdSwitch": false
 }

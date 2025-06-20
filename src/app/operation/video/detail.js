@@ -133,6 +133,8 @@ export default {
 
       if (result.data) {
         this.form = result.data;
+        this.$nextTick(() => this.$refs.form.clearValidate());
+
         this.settingsForm = {
           frameRate: null,
           inspectFrameNum: null,

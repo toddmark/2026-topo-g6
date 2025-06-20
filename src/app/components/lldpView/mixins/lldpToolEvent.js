@@ -249,7 +249,6 @@ export default {
             // 图实例根据数据更新节点位置
             this.graph.positionsAnimate();
           }
-
           break;
 
         case "alignType":

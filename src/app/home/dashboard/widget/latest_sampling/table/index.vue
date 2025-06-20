@@ -9,7 +9,7 @@
               <div :class="['expand-content', {'expand-content-absolute': expand.row.zoom}]"
                 :id="'expand-row' + expand.row.name">
                 <div class="expand-left"
-                  v-if="dashboardMetaId != null && (!$$dialogOpen || showHistoryChartVisible || showRealTimeChartVisible)">
+                  v-if="dashboardMetaId != null && !isUseInDialog">
                   <span class="expand-left-btn" @click="zoomExpand(expand.row)">
                     <i class="iconfont zoom" :title="expand.row.zoom? '缩小': '放大'">{{ expand.row.zoom? '&#xe6ac;':
                       '&#xe6ab;' }}</i>
@@ -179,6 +179,8 @@ import RealTimeChart from "./realTimeChart.vue";
 import errNotice from "@/app/home/components/err-notice/index.vue"
 import metricsService from "@/api/monitor/metricsService.js"
 
+const maxChildTableHeight = 300;
+
 export default {
   name: 'tableChart',
   components: {
@@ -234,6 +236,7 @@ export default {
           {name: "lastValue", label: "最近采集值", width: 100, type: "template"},
           {name: "operation", label: "操作", width: 80, widthFixed: true, type: "template"}
         ],
+        height: maxChildTableHeight,
         tableHeight: undefined,
         sort: {},
       },
@@ -257,10 +260,14 @@ export default {
       chartTableParentRow: null,
       orderColName: null,
       orderRank: null,
+      isUseInDialog: false,
       refreshTable: true
     }
   },
   computed: {
+  },
+  created() {
+    this.isUseInDialog = this.checkDialogContext();
   },
   mounted() {
     this.init()
@@ -491,7 +498,7 @@ export default {
               columns: [
                 {name: "keyValue", label: "键值", width: 200, widthFixed:true},
               ],
-              tableHeight: undefined,
+              height: maxChildTableHeight,
               sort: {},
             })
           }
@@ -820,14 +827,18 @@ export default {
             if(expandRightTableWrapper) {
               const tableHeight = expandRightTableWrapper.offsetHeight
               this.indicatorItemsTableConfig.tableHeight = tableHeight
+              this.indicatorItemsTableConfig.height = undefined
               if(row.type === 'collection') {
                 row.indicatorItemsKeysTableConfig.tableHeight = tableHeight
+                row.indicatorItemsKeysTableConfig.height = undefined
               }
             }
           } else {
             this.indicatorItemsTableConfig.tableHeight = undefined
+            this.indicatorItemsTableConfig.height = maxChildTableHeight
             if(row.type === 'collection') {
               row.indicatorItemsKeysTableConfig.tableHeight = undefined
+              row.indicatorItemsKeysTableConfig.height = maxChildTableHeight
             }
           }
           this.refreshTable = true

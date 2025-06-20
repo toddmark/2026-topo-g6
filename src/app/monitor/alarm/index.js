@@ -54,7 +54,7 @@ export default {
           { name: "alarmLabel", label: "告警名称", width: 120, type: "router", router: { name: "alarmDetail", params: "id" } },
           { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width: 100, widthFixed: true },
           {
-            name: "indicatorLabel", label: "指标名称", type: 'template', width: 100
+            name: "indicatorLabel", label: "指标名称", type: 'template', width: 170, widthFixed: true
           },
           { name: "alarmTime", label: "告警时间", type: Date, width: 170, widthFixed: true },
           { name: "duration", label: "持续时长", width: 150, widthFixed: true, search: false, sortable: false },
@@ -72,7 +72,7 @@ export default {
           width: 70,
           actions: [
             {
-              label: "恢复", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", hide: true, validate: (row, index, action) => {
+              label: "人工恢复", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", hide: true, validate: (row, index, action) => {
                 action.hide = this.isSelectHistoryNode;
                 return row.alarmStatus == 'ALARM' ;
               }
@@ -156,7 +156,7 @@ export default {
           width: 70,
           actions: [
             {
-              label: "恢复", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index, action) => {
+              label: "人工恢复", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index, action) => {
                 action.hide = this.isSelectHistoryNode;
                 return row.alarmStatus == 'ALARM' ;
               }
@@ -226,7 +226,7 @@ export default {
           width: 70,
           actions: [
             {
-              label: "恢复", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index, action) => {
+              label: "人工恢复", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index, action) => {
                 action.hide = this.isSelectHistoryNode;
                 return row.alarmStatus == 'ALARM' ;
               }
@@ -258,7 +258,8 @@ export default {
         columns:[
           { name: "alarmLabel", label: "告警名称", width:120, type:"router", router: {name: "alarmDetail", params: "id"}},
           { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width:100, widthFixed: true},
-          { name: "resourceMac", label: "MAC地址", width:100 },
+          { name: "ipAlarmStrategy", label: "IP告警类型", type: 'enum', enum: "ip_alarm_type", width: 120, widthFixed: true},
+          { name: "resourceMac", label: "MAC地址", width: 160, widthFixed: true },
           { name: "alarmTime", label: "告警时间", type: Date, width:170, widthFixed: true},
           { name: "duration", label: "持续时长", width:150, widthFixed: true, search: false, sortable: false },
           { name: "recoverTime", label: "恢复时间", type: Date, width:170, widthFixed: true, hidden: () => {
@@ -272,7 +273,7 @@ export default {
           width: 70,
           actions: [
             {
-              label: "恢复", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index, action) => {
+              label: "人工恢复", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index, action) => {
                 action.hide = this.isSelectHistoryNode;
                 return row.alarmStatus == 'ALARM' ;
               }

@@ -261,6 +261,14 @@ export default {
         });
       }
     },
+    goAdd() {
+      this.$toPage({
+        name: 'alarmRuleAdd',
+        params: {
+          resourceClass: this.form.resourceClass
+        },
+      })
+    },
     closeIndicator() {
       this.form.indicator = null
     },

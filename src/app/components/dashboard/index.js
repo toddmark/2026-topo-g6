@@ -136,26 +136,23 @@ export default {
     isBusy(item, val) {
       this.$set(item, 'busy', val)
     },
+    zoomIn({ item }) {
+      this.$zoom({
+        zoomDom: document.querySelector("#widget-item" + item.i),
+      });
+
+      item.zoom = true;
+    },
+    zoomOut({ item }) {
+      this.$zoomOut();
+
+      item.zoom = false;
+    },
     zoomWidget(item) {
-      item.zoom = !item.zoom
-      const ele = document.querySelectorAll('.widget-item' + item.i)
-      if (ele && ele.length > 0) {
-        ele.forEach(e => {
-          e.parentNode.removeChild(e)
-        })
-      }
       if (item.zoom) {
-        let dashboardContainer = null
-        if (this.params && this.params.resourceId != null) {
-          dashboardContainer = document.querySelector('#performance-detail' + this.params.resourceId)
-        }
-        if (!dashboardContainer) {
-          dashboardContainer = document.querySelector('#dm' + this.dashboardMetaId)
-        }
-        dashboardContainer.appendChild(ele[0])
+        this.zoomOut({ item });
       } else {
-        const gridItem = document.querySelector('#grid-item' + item.i)
-        gridItem.appendChild(ele[0])
+        this.zoomIn({ item });
       }
     },
 
@@ -172,6 +169,8 @@ export default {
             this.panelSumIndialog = true;
           }
         }, 200)
+      } else {
+        this.panelSumIndialog = true;
       }
     }
   }

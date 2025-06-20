@@ -1,9 +1,9 @@
 @font-face {
   font-family: "iconfont"; /* Project id 4027779 */
-  src: url('iconfont.woff2?t=1743042184531') format('woff2'),
-       url('iconfont.woff?t=1743042184531') format('woff'),
-       url('iconfont.ttf?t=1743042184531') format('truetype'),
-       url('iconfont.svg?t=1743042184531#iconfont') format('svg');
+  src: url('iconfont.woff2?t=1750124456106') format('woff2'),
+       url('iconfont.woff?t=1750124456106') format('woff'),
+       url('iconfont.ttf?t=1750124456106') format('truetype'),
+       url('iconfont.svg?t=1750124456106#iconfont') format('svg');
 }
 
 .iconfont {
@@ -14,16 +14,40 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+.icon-biaoqianye:before {
+  content: "\e6fd";
+}
+
+.icon-gengduo1:before {
+  content: "\e6fe";
+}
+
+.icon-a-tihuantupian2:before {
+  content: "\e6fc";
+}
+
+.icon-IPdingwei1:before {
+  content: "\e6f6";
+}
+
+.icon-daoru1:before {
+  content: "\e6f9";
+}
+
+.icon-daoruguanlixinxi:before {
+  content: "\e6fa";
+}
+
+.icon-daochu:before {
+  content: "\e6fb";
+}
+
 .icon-huanyuanweizhi:before {
   content: "\e6f7";
 }
 
 .icon-beifenweizhi:before {
   content: "\e6f8";
-}
-
-.icon-a-MQTTzhuanfa1:before {
-  content: "\e6f6";
 }
 
 .icon-ziyuantongji:before {

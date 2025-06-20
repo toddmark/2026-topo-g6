@@ -3,11 +3,11 @@
     class="link-refresh-dialog">
     <div class="dialog-wrapper link-refresh-content" v-loading="loading">
       <hite-row>
-        <hite-col :span="12">
-          <TopoBox style="height: 740px;" v-if="!loading && isTopoMode()" ref="topoBox" :data="topo.data"
+        <hite-col v-if="!loading && isTopoMode()" key="topo" :span="12">
+          <TopoBox style="height: 740px;" ref="topoBox" :data="topo.data"
             :initParams="topo.initParams" :layoutMap="topo.layoutMap" @afterFirstLayout="afterFirstLayout" />
         </hite-col>
-        <hite-col :span="12">
+        <hite-col key="drawer" :span="isTopoMode() ? 12 : 24">
           <div :class="isTopoMode() ? 'linkRefresh-right-drawer' : ''">
             <div class="drawer-container">
               <LinkRefreshTableVue v-if="linkTableGet" ref="linkTable" :list="linkTable" :resourceIds="resourceIds"

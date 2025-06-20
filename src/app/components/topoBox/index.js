@@ -40,13 +40,15 @@ export default {
 
       switch (type) {
         case "zoomOut":
-          graph.zoom(1.1);
+          const { x: outX, y: outY } = graph.getGraphCenterPoint();
+          graph.zoom(1.1, { x: outX, y: outY });
           break;
         case "zoomIn":
-          graph.zoom(0.9);
+          const { x: inX, y: inY } = graph.getGraphCenterPoint();
+          graph.zoom(0.9, { x: inX, y: inY });
           break;
         case "adjust":
-          graph.fitView([20, 20, 200, 20]);
+          graph.fitView([20, 20, 20, 20]);
           break;
         case "restore":
           graph.zoomTo(1);

@@ -240,8 +240,8 @@
                       :options="trapReceivePortOpts"
                       allow-create
                       filterable
-                      default-first-option
                       multiple
+                      default-first-option
                       placeholder="请选择"
                     ></hite-select>
                   </hite-form-item>
@@ -287,8 +287,8 @@
                     :options="syslogReceivePortOpts"
                     allow-create
                     filterable
-                    default-first-option
                     multiple
+                    default-first-option
                     placeholder="请选择"
                   ></hite-select>
                 </hite-form-item>

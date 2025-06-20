@@ -43,17 +43,15 @@
                   </hite-col>
                 </hite-row>
                 <template v-if="form.type === 'INDICATOR'">
-                  <hite-row>
-                    <hite-col :span="13" v-if="form.indicator != null && form.indicator != ''">
-                      <hite-form-item label="指标分析" prop="checkedIndicatorItems">
-                        <hite-checkbox-group v-model="form.checkedIndicatorItems" @change="indicatorItemsChange"
-                          style="white-space:normal;">
-                          <hite-checkbox v-for="item in indicatorItemsOptions" :label="item.name" :key="item.name">
-                            {{ item.label }}
-                          </hite-checkbox>
-                        </hite-checkbox-group>
-                      </hite-form-item>
-                    </hite-col>
+                  <hite-row v-if="form.indicator != null && form.indicator != ''">
+                    <hite-form-item class="form-item-indic-anal" label="指标分析" prop="checkedIndicatorItems">
+                      <hite-checkbox-group v-model="form.checkedIndicatorItems" @change="indicatorItemsChange"
+                        style="white-space:normal;">
+                        <hite-checkbox v-for="item in indicatorItemsOptions" :label="item.name" :key="item.name">
+                          {{ item.label }}
+                        </hite-checkbox>
+                      </hite-checkbox-group>
+                    </hite-form-item>
                   </hite-row>
                   <hite-row v-for="(item, index) in form.items" :key="item.name">
                     <hite-form-item :label="item.label" :prop="'item#' + item.name" v-if="item.enable">
@@ -214,6 +212,14 @@
 
       .iconfont-move {
         color: #39ADFF;
+      }
+    }
+  }
+  .form-item-indic-anal {
+    width: fit-content;
+    ::v-deep {
+      .el-form-item__content {
+        padding-top: 2px;
       }
     }
   }

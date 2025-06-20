@@ -45,7 +45,7 @@ export default {
     //       },
     //     ],
     //     storm_topology_change: [
-    //       '{"alarmResourceIds":[1638,2693,2645,9,10,11,107,108,77,78,79,80,81,83,84,539,540,541,542,543]}',
+    //       '{"alarmResourceIds":[45,203,41,31,10,11,107,108,77,78,79,80,81,83,84,539,540,541,542,543]}',
     //     ],
     //     topology_resource_working_state_change: [
     //       { onOffStatusEnum: "OFFLINE", resourceId: 58, time: 1712037810667 },
@@ -76,9 +76,9 @@ export default {
     //   // this.listenWebsocket(mock);
     //   // this.listenLineColorStyle(mock);
     //   // this.listenLineDashStyle(mock);
-    //   // this.socketGraphChange(mock);
+    //   this.socketGraphChange(mock);
     //   // this.listenNodeState(mock);
-    //   this.refreshCurrentTopoByWS(mock);
+    //   // this.refreshCurrentTopoByWS(mock);
     // }, 4000);
   },
 
@@ -161,8 +161,7 @@ export default {
           if (updateTree) {
             // 更新子图告警数量
             this.$nextTick(() => {
-              console.log('!!',this.getLeftTree);
-              this.getLeftTree().getCategoryTree();
+              this.getLeftTree()?.getCategoryTree();
             });
           }
         }
@@ -323,9 +322,13 @@ export default {
               linesChange[model.resourceId].workingState = "ONLINE";
             }
 
+            // 这个topic 下面更新的是 workingState, 所以需要注意在updateArrowColor 也要更新
             model = updateArrowColor(model, {
               AlarmLevel: this.__getTopoAlarmLevel(),
-              updateModel: { deviceOff },
+              updateModel: {
+                deviceOff,
+                workingState: linesChange[model.resourceId].workingState,
+              },
             });
             // 画布更新
             this.setLog({
@@ -352,10 +355,6 @@ export default {
     socketGraphChange(val) {
       // 网络风暴
       if (val.storm_topology_change) {
-        if (this.updateHullLock) {
-          return;
-        }
-        this.updateHullLock = true;
         const stormList = JSON.parse(
           val.storm_topology_change[0]
         ).alarmResourceIds;
@@ -378,19 +377,7 @@ export default {
               return model.id;
             });
 
-          this.currentHull = renderHull(
-            this.graph,
-            nodesIds,
-            combosId,
-            this.config
-          );
-          this.updateHullLock = false;
-        } else {
-          if (this.currentHull) {
-            this.graph.removeHulls();
-            this.currentHull = null;
-          }
-          this.updateHullLock = false;
+          renderHull(this.graph, nodesIds, combosId, this.config);
         }
       }
     },
@@ -539,9 +526,9 @@ export default {
                   // 正常有状态的设备
                   if (
                     source.config?.resourceInfo?.workingState?.toUpperCase() !==
-                    "OFFLINE" &&
+                      "OFFLINE" &&
                     target.config?.resourceInfo?.workingState?.toUpperCase() !==
-                    "OFFLINE"
+                      "OFFLINE"
                   ) {
                     setToFalse = true;
                   }

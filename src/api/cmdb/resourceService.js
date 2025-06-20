@@ -104,6 +104,14 @@ const updateStatus = (status, instances) => {
   });
 }
 
+const updateColumn = (data) => {
+  return cmdbRequest({
+    url: '/api/v1/resource/object/updateColumn',
+    method: 'put',
+    data,
+  });
+};
+
 const pageResource = (config, ignore) => {
   let model = JSON.parse(JSON.stringify(config));
   let filters = [filterUtils.newFilter({ column: "metaClass", comparison: "N_I", params: "Link,Subnet" })];
@@ -374,6 +382,7 @@ export default {
   listResourceLinks,
   updateTemplate,
   updateStatus,
+  updateColumn,
   topoPeek,
   getByIp,
   getByName,

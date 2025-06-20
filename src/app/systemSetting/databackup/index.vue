@@ -39,7 +39,7 @@
     </div>
     <hite-dialog title="设置" :visible.sync="dialogSettingBackupVisible" width="600px" @close="closeSettingDialog">
       <div class="dialog-wrapper backup-dialog-wrapper" v-loading="settingFormLoading">
-        <hite-form :model="settingForm" :rules="settingRules" label-position="left" label-width="128px"
+        <hite-form :model="settingForm" :rules="settingRules" label-position="right" label-width="100px"
           ref="settingForm" class="dialog-form">
           <hite-row>
             <hite-col :span="24">
@@ -54,7 +54,7 @@
               </hite-form-item>
             </hite-col>
             <hite-col :span="24">
-              <hite-form-item label="范围" prop="time">
+              <hite-form-item label="时间" prop="time">
                 <div class="time">
                   <hite-select
                     v-if="'week' === settingForm.cycle"

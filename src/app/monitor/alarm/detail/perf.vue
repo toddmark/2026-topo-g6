@@ -88,7 +88,7 @@
         </hite-collapse-item>
         <hite-collapse-item title="告警值" name="2">
           <main class="content">
-            <hite-form-item label="">
+            <hite-form-item class="form-item-alarm-value" :label="form.indicatorLabel">
               <template v-if="form.detectorExpression.isOffAlarm">
                 <hite-static-table
                   ref="indicatorItemTable"
@@ -97,12 +97,12 @@
                   key="1"
                 >
                   <template v-slot:row="data">
-                    <template v-if="data.column.name == 'value'">
-                      <hite-enum v-model="data.row.value" :enum="data.row.dict" v-if="data.row.dataType == 'enum'"/>
-                      <span v-else>
-                        {{ data.row.value + data.row.unit }}
-                      </span>
-                    </template>
+                    <hite-cell-tooltip
+                      v-if="['value', 'recoverValue'].includes(data.column.name)"
+                      :value="
+                        getDisplayValue({ row: data.row, column: data.column })
+                      "
+                    />
                   </template>
                 </hite-static-table>
               </template>
@@ -117,17 +117,12 @@
                       key="indicatorItemPage"
                     >
                       <template v-slot:row="data">
-                        <template v-if="data.column.name == 'value'">
-                          <hite-enum v-model="data.row.value" :enum="data.row.dict" v-if="data.row.dataType == 'enum'"/>
-                          <el-tooltip
-                            v-else
-                            effect="dark"
-                            :content="data.row.value + data.row.unit"
-                            placement="top-start"
-                          >
-                            <span>{{ formatValue({ row: data.row }) }}</span>
-                          </el-tooltip>
-                        </template>
+                        <hite-cell-tooltip
+                          v-if="['value', 'recoverValue'].includes(data.column.name)"
+                          :value="
+                            getDisplayValue({ row: data.row, column: data.column })
+                          "
+                        />
                       </template>
                     </hite-static-table>
                   </el-tab-pane>
@@ -140,17 +135,12 @@
                       key="allIndicatorItems"
                     >
                       <template v-slot:row="data">
-                        <template v-if="data.column.name == 'value'">
-                          <hite-enum v-model="data.row.value" :enum="data.row.dict" v-if="data.row.dataType == 'enum'"/>
-                          <el-tooltip
-                            v-else
-                            effect="dark"
-                            :content="data.row.value + data.row.unit"
-                            placement="top-start"
-                          >
-                            <span>{{ formatValue({ row: data.row }) }}</span>
-                          </el-tooltip>
-                        </template>
+                        <hite-cell-tooltip
+                          v-if="['value', 'recoverValue'].includes(data.column.name)"
+                          :value="
+                            getDisplayValue({ row: data.row, column: data.column })
+                          "
+                        />
                       </template>
                     </hite-static-table>
                   </el-tab-pane>
@@ -564,7 +554,7 @@
                       </hite-row>
                       <hite-row v-if="form.detectorExpression.indicator !=null && form.detectorExpression.indicator != '' && form.detectorExpression.resourceClass != 'Link' && form.detectorExpression.resourceClass != 'PhysicalLink'">
                         <hite-col :span="12">
-                          <hite-form-item label="快照指标" prop="snapshotIndicator">
+                          <hite-form-item label="参考指标" prop="snapshotIndicator">
                             <hite-input :value="form.detectorExpression.snapshotIndicator?form.detectorExpression.snapshotIndicator.label: ''" readonly="readonly"></hite-input>
                           </hite-form-item>
                         </hite-col>
@@ -704,6 +694,7 @@
   import AlarmInput from '@/app/components/alarm/input';
   import { ensureLineLeftPosition, initFishboneData } from "@/app/monitor/alarm/detail/common.js";
   import { getObject, getArray } from "@/utils/index";
+  import { getPerfIndicatorItemTableConfig } from "./utils/config.js";
   import { formatUnit } from "./utils/index.js";
 
 
@@ -730,39 +721,9 @@
         this._filterPanelValidator({expressions: value, columnName: '指标项名称', comparisonName: '比较符', paramsName: '阈值' } )(rule, value, callback)
       };
       return {
-        indicatorItemTableConfig: {
-          height: 300,
-          selectMode: false,
-          columns: [
-            { name: "indicatorLabel", label: "指标名称", width: 100 },
-            // { name: "itemName", label: "指标项标识", width: 80 },
-            { name: "itemLabel", label: "指标项名称", width: 100 },
-            {
-              name: "keyValueLabel", label: "键值", width: 80, hidden: () => {
-                return !this.isCollectionType
-              }
-            },
-            { name: "value", label: "采集值", type: 'template', width: 100 }
-          ],
-          operation: {
-            width: 80,
-            actions: [
-              {
-                label: "历史数据", icon: "&#xe633;", act: this.showRecoverChart, hide: true, validate: (row, index) => {
-                  return row.dataType != 'string' && row.dataType != 'enum' && !row.isKey && row.dataType != 'timetick' && (row.indicatorName != 'host_info' || (row.indicatorName == 'host_info' && row.itemName != 'uptime')) && (row.indicatorName != 'system' || (row.indicatorName == 'system' && row.itemName != 'upTime')) && !this.resourceDeleted;
-                }
-              },
-              {
-                label: "实时数据", icon: "&#xe632;", act: this.showAlarmChart, hide: true, validate: (row, index) => {
-                  return row.dataType != 'string' && row.dataType != 'enum' && !row.isKey && row.dataType != 'timetick' && row.indicatorName != 'ip_status' && row.indicatorName != 'dev_status' && this.form.resourceClass != 'Link' && this.form.resourceClass != 'PhysicalLink' && (row.indicatorName != 'host_info' || (row.indicatorName == 'host_info' && row.itemName != 'uptime')) && (row.indicatorName != 'system' || (row.indicatorName == 'system' && row.itemName != 'upTime')) && !this.resourceDeleted;
-                }
-              }
-            ]
-          },
-          sort: { column: 'value', order: 'desc' },
-          pageNum: 1,
-          pageSize: 15,
-        },
+        indicatorItemTableConfig: getPerfIndicatorItemTableConfig({
+          vm: this,
+        }),
         rules: {},
         newMetricsForm: {
           resourceClass: '',
@@ -873,10 +834,6 @@
         }
         return utils.timestampToString(time, 'YYYY-MM-dd HH:mm:ss')
       },
-      formatValue(args = {}) {
-        const { row } = args;
-        return formatUnit({ vm: this, ...row });
-      },
       downFile(fileCode) {
         fileService.download(fileCode)
       },
@@ -937,7 +894,8 @@
             this.indicatorItemPage = []
             this.allIndicatorItems = [];
             if (this.form.alarmValue) {
-              // const alarmValue = JSON.parse(this.form.alarmValue)
+              const recoverValue = getArray(this.form.recoverValue);
+
               this.form.alarmValue.forEach(item => {
                 const entry = Object.entries(item)[0];
                 const indicatorItemName = entry[0];
@@ -945,6 +903,14 @@
                 const indicatorItem = metricsItems.find(
                   (c) => c.name === indicatorItemName
                 );
+                const recoverItem = recoverValue.find(recoverItem => {
+                  // 判断两个对象是否具有相同的键
+                  const recoverItemKeysStr = Object.keys(recoverItem).sort().join();
+                  const alarmItemKeysStr = Object.keys(item).sort().join();
+                  const isSameKeys = recoverItemKeysStr === alarmItemKeysStr;
+
+                  return isSameKeys;
+                });
 
                 // 如果存在该指标项
                 if (indicatorItem) {
@@ -966,6 +932,7 @@
                       dataType: indicatorItem.dataType,
                       value: indicatorItemValue,
                       unit: indicatorItem.unit,
+                      recoverValue: recoverItem != null ? recoverItem[indicatorItemName] : null,
                       keyValue:
                         this.form.indicatorKey != null &&
                         this.form.indicatorKey !== ""
@@ -1009,6 +976,8 @@
             this.indicatorItemPage = []
 
             if (this.form.alarmValue) {
+              const recoverValue = getArray(this.form.recoverValue);
+
               this.form.alarmValue.forEach(alarmValueItem => {
                 let indicator = null;
                 let indicatorItem = null;
@@ -1019,6 +988,12 @@
                   indicatorItem = indicator.items.find((item) => item.name === alarmValueItem.indicatorItem);
                 }
 
+                const recoverItem = recoverValue.find((recoverItem) => {
+                  return ["indicator", "indicatorItem"].every(
+                    (key) => recoverItem[key] === alarmValueItem[key]
+                  );
+                });
+
                 this.indicatorItemPage.push({
                   indicatorLabel: indicator?.label,
                   itemName: indicatorItem?.name,
@@ -1026,6 +1001,7 @@
                   keyValueLabel: this.form.indicatorKey != null && this.form.indicatorKey !== ''? this.form.indicatorKey.split(':').slice(1).join(':'): '',
                   value: alarmValueItem?.value,
                   unit: indicatorItem?.unit || "",
+                  recoverValue: recoverItem?.value,
                   resourceClass: this.form.resourceClass,
                   resourceId: this.form.resourceId,
                   indicatorId: indicator?.id,
@@ -1040,6 +1016,28 @@
             this.$errorTip(res.message)
           }
         })
+      },
+      getDisplayValue(args = {}) {
+        const { row, column } = args;
+        const { dataType, dict } = row;
+        const originalValue = row[column.name];
+
+        if (this.__isEmptyStrOrNull(originalValue)) {
+          return originalValue;
+        } else if (dataType === "enum") {
+          return this.__translateByEnum(dict, originalValue);
+        } else {
+          const { unit, indicatorName, itemName } = row;
+          const params = {
+            vm: this,
+            unit,
+            indicatorName,
+            itemName,
+            value: originalValue,
+          };
+
+          return formatUnit(params);
+        }
       },
       queryNoticeMethodOptions() {
         const config = {
@@ -1149,6 +1147,16 @@
           border-bottom-color: var(--el-collapse-item-border-color) !important;
         }
       }
+    }
+  }
+}
+
+.form-item-alarm-value {
+  ::v-deep {
+    .el-form-item__label {
+      line-height: 1 !important;
+      padding-top: 9px !important;
+      white-space: normal !important;
     }
   }
 }

@@ -118,6 +118,13 @@ export default {
     },
 
     confirm() {
+      if (!this.file) {
+        this.$message({
+          message: "请上传文件！",
+          type: "warning",
+        });
+        return;
+      }
       const formData = new FormData();
       formData.append("file", this.file);
       importPosition(this.currentTopoId, formData).then((res) => {

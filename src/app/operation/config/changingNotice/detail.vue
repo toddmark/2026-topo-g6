@@ -185,40 +185,42 @@
                       </el-tabs>
                     </hite-form-item>
                   </el-col>
-                  <el-col :span="24" v-if="noticeTab !== 'weChatBOT'">
-                    <hite-form-item label="接收人员" key="receiverType">
-                      <hite-radio-group
-                        v-model="form.receiverType"
-                        :options="receiverTypeOptions"
-                        @change="handleReceiverTypeChange"
-                      />
-                    </hite-form-item>
-                  </el-col>
-                  <template v-if="form.receiverType === 1 && noticeTab !== 'weChatBOT'">
-                    <el-col :span="12">
-                      <hite-form-item label="账户" prop="accountIds">
-                        <hite-select
-                          v-model="form.accountIds"
-                          :options="accountOptions"
-                          :placeholder="ifDetailMode? '': '请选择'"
-                          multiple
-                          filterable
-                          default-first-option
-                        ></hite-select>
+                  <template v-if="!['weChatBOT', 'dingTalk'].includes(noticeTab)">
+                    <el-col :span="24">
+                      <hite-form-item label="接收人员" key="receiverType">
+                        <hite-radio-group
+                          v-model="form.receiverType"
+                          :options="receiverTypeOptions"
+                          @change="handleReceiverTypeChange"
+                        />
                       </hite-form-item>
                     </el-col>
-                    <el-col :span="12">
-                      <hite-form-item label="账户组" prop="accountGroupIds">
-                        <hite-select
-                          v-model="form.accountGroupIds"
-                          :options="accountGroupOptions"
-                          :placeholder="ifDetailMode? '': '请选择'"
-                          multiple
-                          filterable
-                          default-first-option
-                        ></hite-select>
-                      </hite-form-item>
-                    </el-col>
+                    <template v-if="form.receiverType === 1">
+                      <el-col :span="12">
+                        <hite-form-item label="账户" prop="accountIds">
+                          <hite-select
+                            v-model="form.accountIds"
+                            :options="accountOptions"
+                            :placeholder="ifDetailMode? '': '请选择'"
+                            multiple
+                            filterable
+                            default-first-option
+                          ></hite-select>
+                        </hite-form-item>
+                      </el-col>
+                      <el-col :span="12">
+                        <hite-form-item label="账户组" prop="accountGroupIds">
+                          <hite-select
+                            v-model="form.accountGroupIds"
+                            :options="accountGroupOptions"
+                            :placeholder="ifDetailMode? '': '请选择'"
+                            multiple
+                            filterable
+                            default-first-option
+                          ></hite-select>
+                        </hite-form-item>
+                      </el-col>
+                    </template>
                   </template>
                 </el-row>
               </main>

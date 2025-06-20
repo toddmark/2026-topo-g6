@@ -13,6 +13,8 @@
             <el-input class="label-input" v-model="renameLabel" v-if="renameId === item.id"></el-input>
             <svg-icon icon-class="rename" title="重命名" class="li-btn" class-name="rename" v-if="renameId !== item.id && $hasPermission('index:dashboard:edit')" @click="renameDashboard(item)" />
             <i :class="['li-btn iconfont', {'li-btn-disabled': item.flag === '0'}]" v-if="renameId !== item.id && $hasPermission('index:dashboard:del')" @click="item.flag !== '0'? delDashboard(item): null">&#xe691;</i>
+            <i :class="['li-btn iconfont']" v-if="isDevMode" @click="exportDashboard({ item })" title="导出">&#xe6ed;</i>
+            <i :class="['li-btn iconfont']" v-if="isDevMode" @click="openNameKeyDialog({ item })" title="编辑name字段">&#xe692;</i>
             <i class="li-btn el-icon-check" v-if="renameId === item.id" @click="rename(item)"></i>
             <i class="li-btn el-icon-close" v-if="renameId === item.id"  @click="unRename(item)"></i>
           </li>
@@ -122,7 +124,7 @@
                   </div>
                 </div>
                 <div class="widget-item-body">
-                  <component :is="item.name + '-chart'" :key="item.i" :ref="item.i" 
+                  <component :is="item.name + '-chart'" :key="item.i" :ref="item.i"
                     :settingData="item.config" :dashboardType="dashboardType" @isBusy="val => isBusy(item, val)"
                     v-if="item.config.hasSetting"/>
                   <p class="no-setting" v-else>请配置面板</p>
@@ -164,7 +166,7 @@
         <hite-button @click="dialogAdd">保存</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="面板" :visible.sync="dialogAddWidgetVisible" width="1275px" height="80%" @close="closeDialogAddWidget">
+    <hite-dialog title="选择面板" :visible.sync="dialogAddWidgetVisible" width="1275px" height="80%" @close="closeDialogAddWidget">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="table" v-model="widgetTableConfig" v-if="dialogAddWidgetVisible" :page="widgetPage" @load="getWidgetList"
@@ -177,7 +179,7 @@
         <hite-button :disabled="selectedWidget == null" @click="confirmAddWidget">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="面板" :visible.sync="dialogSettingWidgetVisible" width="1200px" @close="closeSettingWidgetDialog">
+    <hite-dialog :title="dialogSettingWidgetTitle" :visible.sync="dialogSettingWidgetVisible" width="1200px" @close="closeSettingWidgetDialog">
       <div class="dialog-wrapper">
         <component :is="copyItem.name + '-setting'" v-if="dialogSettingWidgetVisible" :ref="copyItem.name + 'Setting'" :data="copyItem" :dashboardType="dashboardType"/>
       </div>
@@ -186,6 +188,13 @@
         <hite-button @click="confirmSettingWidget">确定</hite-button>
       </div>
     </hite-dialog>
+    <NameKeyDialog
+      v-if="nameKeyDialogCfg.visible"
+      :visible="nameKeyDialogCfg.visible"
+      :id="nameKeyDialogCfg.id"
+      @success="handleNameKeyDialogSuccess"
+      @close="closeNameKeyDialog"
+    />
     <hite-beeper type="websocket" :topics="'dashboard_change_' + activeId" @beep="refreshDetail"></hite-beeper>
     <hite-beeper type="websocket" topics="dashboard_delete" @beep="refreshDashboardList"></hite-beeper>
     <hite-beeper type="websocket" topics="dashboard_label_change" @beep="getDashboardList"></hite-beeper>
@@ -439,7 +448,7 @@
       to {
         transform: rotate(360deg);
       }
-      
+
     }
   }
   .widgetDialog-container {

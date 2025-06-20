@@ -36,7 +36,7 @@
 
       <div class="tag-group tab-item-container" :data-path="path" v-for="[path, item] in visitedViewsGroup">
         <el-dropdown v-if="item && item.length > 1" @command="handleCommand" :show-timeout="0">
-          <el-button>
+          <el-button class="tag-group-btn">
             <span :class="$route.path.includes(path) && 'active'" class="tag-group-title">
               <i class="el-icon-folder"></i>
               {{ item[0].title }}{{ `(${item.length})` }}
@@ -667,6 +667,10 @@ export default {
 <style lang="scss" scoped>
 .tag-group-title {
   font-weight: 400;
+}
+.tag-group-btn {
+  background: var(--tags-view-btn-bg);
+  border: 1px solid var(--tags-view-border-color);
 }
 </style>
 

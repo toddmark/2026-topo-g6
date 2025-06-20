@@ -157,6 +157,7 @@ const TopoNode = (options, unregister) => {
                 text,
                 fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
                 fill,
+                fontFamily: "monospace", //  解决残影
               },
               draggable: true,
               zIndex: 999,
@@ -211,7 +212,7 @@ const TopoNode = (options, unregister) => {
                 attrs: {
                   // ...style,
                   x: width / 2,
-                  y: Math.round(height + indexHeight - 8),
+                  y: Math.round(height + indexHeight - 4),
                   // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
                   textAlign: 'center',
                   textBaseline: 'middle',
@@ -219,6 +220,7 @@ const TopoNode = (options, unregister) => {
                   text: label,
                   fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
                   fill,
+                  fontFamily: "monospace", //  解决残影
                 },
                 draggable: true,
                 zIndex: 999,
@@ -320,6 +322,20 @@ const TopoNode = (options, unregister) => {
             draggable: true,
           });
 
+        } else if(config.stormActive) {
+          group.addShape('rect', {
+            attrs: {
+              x: 0,
+              y: 0,
+              width,
+              height,
+              radius: 4, // 左上、右上、右下、左下
+              fill: "#e6363e",
+              fillOpacity: 0.2,
+            },
+            name: 'storm-node-rect-shape',
+            draggable: true,
+          });
         }
 
         if (config?.resourceInfo?.isRM) {

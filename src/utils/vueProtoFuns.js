@@ -1,5 +1,5 @@
 import utils from '@/utils/utils';
-import { path2Value } from "@/utils/index";
+import { path2Value, removeElement } from "@/utils/index";
 import filterUtils from "@/utils/filterUtils";
 import formUtils from "@/app/form/service/formUtils";
 import axios from 'axios';
@@ -92,43 +92,57 @@ export default {
         return { action: "cancel" };
       });
   },
-  $zoom({ zoomDom, cb } = {}) {
+  $zoom(args = {}) {
     // #app-main 预定义app-main
     const appMain = document.getElementById("app-main");
-    // 获取页面的根元素
-    const container = appMain.children[0];
+    const {
+      zoomDom,
+      cb,
+      className = "",
+      container = appMain.children[0],
+    } = args;
     // fragment放置元素
     const fragment = document.createDocumentFragment();
+
     // 放置zoom内容的容器
     const zoomTarget = document.createElement("div");
+    const classList = ["zoom-target", className].filter((cls) => cls);
     // 固定类名，会在公共的index.scss中定义
-    zoomTarget.className = "zoom-target";
+    zoomTarget.className = classList.join(" ");
+
+    // 占位元素,用于记录zoomDom的位置
+    const placeholderDom = document.createElement("div");
 
     // 存储容器到私有属性，用于zoomOut时销毁
     this._zoomTarget = zoomTarget;
+    // 存储zoomDom到私有属性，用于zoomOut时放置回原位置
+    this._zoomDom = zoomDom;
+    // 存储placeholderDom到私有属性，用于zoomOut时放置回原位置
+    this._placeholderDom = placeholderDom;
 
     // cb中可对容器进行一些处理
     if (typeof cb === "function") {
       cb({ zoomTarget });
     }
 
+    zoomDom.parentNode.insertBefore(placeholderDom, zoomDom);
     zoomTarget.appendChild(zoomDom);
     fragment.appendChild(zoomTarget);
     container.appendChild(fragment);
   },
-  $zoomOut({ zoomDom, parentDom }) {
+  $zoomOut() {
+    const parentDom = this._placeholderDom.parentNode;
     // zoomDom放置回原父dom
-    parentDom.appendChild(zoomDom);
+    parentDom.insertBefore(this._zoomDom, this._placeholderDom);
 
-    // 销毁zoomDom
-    const zoomTarget = this._zoomTarget;
-    const parentNode = zoomTarget.parentNode;
-    if (parentNode && parentNode.contains(zoomTarget)) {
-      // 从 DOM 树中删除 node 节点，除非它已经被删除了。
-      parentNode.removeChild(zoomTarget);
-    }
+    // 销毁zoomTarget
+    removeElement(this._zoomTarget);
+    // 销毁placeholderDom
+    removeElement(this._placeholderDom);
 
     this._zoomTarget = null;
+    this._zoomDom = null;
+    this._placeholderDom = null;
   },
   $commonHiteConfirm(params = {}) {
     const {
@@ -155,6 +169,30 @@ export default {
         });
         return { action: "cancel" };
       });
+  },
+  async $getResourceInfo(args = {}) {
+    const { form = this.__getMetaForm("Resource", "RESOURCE", "config"), id } =
+      args;
+
+    const result = { success: false, deleted: false, res: null,data: null, message: "" };
+
+    try {
+      const res = await formDataService.get(form, id);
+
+      if (res.status == 200) {
+        result.success = true;
+        result.data = getObject(res.data);
+      } else if (res.status == 404) {
+        result.deleted = true;
+      }
+
+      result.res = res;
+      result.message = res.message;
+    } catch (error) {
+      result.message = error.message;
+    }
+
+    return result;
   },
   $isResourceDeleted({ form, id }) {
     return formDataService.get(form, id).then((res) => {
@@ -1175,6 +1213,19 @@ export default {
       })
 
     })
+  },
+  checkDialogContext() {
+    let parent = this.$parent;
+
+    while (parent) {
+      if (parent.$options.name === "ElDialog") {
+        return true;
+      }
+
+      parent = parent.$parent;
+    }
+
+    return false;
   },
   getOnlineStatusClassName(status) {
     let cls = "";

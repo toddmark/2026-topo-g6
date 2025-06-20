@@ -9,6 +9,7 @@
       placeholder="请选择"
       @closeItem="handleCloseItem"
       @clickItem="handleItemClick"
+      :clickable="false"
     >
       <div class="append-icon" @click="openTopoTreeDialog">
         <i class="iconfont" style="font-size: 16px; color: #39adff">&#xe693;</i>
@@ -35,7 +36,7 @@
     <hite-dialog :title="clickItem? clickItem.label: ''" :visible.sync="dialogPreviewVisible" width="932px" @close="dialogPreviewVisible = false">
       <div class="dialog-wrapper">
         <template v-if="dialogPreviewVisible">
-          <TopologyChart :settingData="{treeCheck: clickItem.id}" style="width: 900px; height: 356px; margin: 0 auto;"/>
+          <TopologyChart :settingData="{treeCheck: [`${clickItem.id}`]}" style="width: 900px; height: 356px; margin: 0 auto;"/>
         </template>
       </div>
       <div slot="footer" class="dialog-footer">

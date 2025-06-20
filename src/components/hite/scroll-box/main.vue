@@ -5,12 +5,22 @@
     </div>
     <div class="suspension-panel">
       <slot name="suspension-before"></slot>
-      <div class="btn-wrapper" v-show="showToTopBtn" title="回到顶部">
+      <div
+        v-if="isShowToTopBtn"
+        class="btn-wrapper"
+        v-show="showToTopBtn"
+        title="回到顶部"
+      >
         <el-button class="btn to-top-btn" circle @click="scrollToTop">
           <i class="iconfont">&#xe66d;</i>
         </el-button>
       </div>
-      <div class="btn-wrapper" v-show="showToBottomBtn" title="回到底部">
+      <div
+        v-if="isShowToBottomBtn"
+        class="btn-wrapper"
+        v-show="showToBottomBtn"
+        title="回到底部"
+      >
         <el-button class="btn to-bottom-btn" circle @click="scrollToBottom">
           <i class="iconfont">&#xe66e;</i>
         </el-button>
@@ -29,6 +39,16 @@ import MutationObserverUtil from "@/utils/mutationObserverUtil";
 
 export default {
   name: "HiteScrollBox",
+  props: {
+    isShowToTopBtn: {
+      type: Boolean,
+      default: true,
+    },
+    isShowToBottomBtn: {
+      type: Boolean,
+      default: true,
+    },
+  },
   data() {
     return {
       showToTopBtn: true, // 控制显示/隐藏到顶部按钮
