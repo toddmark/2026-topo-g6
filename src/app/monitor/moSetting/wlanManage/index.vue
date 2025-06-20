@@ -24,10 +24,10 @@
 </template>
 
 <script>
-import AC from "./AC.vue";
-import AP from "./AP.vue";
-import Current from "./Current.vue";
-import SSID from "./SSID.vue";
+import AC from "./AC/index.vue";
+import AP from "./AP/index.vue";
+import Current from "./Current/index.vue";
+import SSID from "./SSID/index.vue";
 import Overview from "./overview/index.vue";
 
 export default {
