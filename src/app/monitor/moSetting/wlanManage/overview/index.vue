@@ -15,6 +15,7 @@
       <hite-col :span="12" class="w49">
         <UserConnTrend />
       </hite-col>
+      <hite-col :span="24" class="placeholder h4"></hite-col>
       <hite-col :span="24">
         <WlanTopo />
       </hite-col>
@@ -29,7 +30,6 @@ import ApStatistic from './comps/ApStatistic.vue';
 import LiuliangTrend from './comps/LiuliangTrend.vue';
 import UserConnTrend from './comps/UserConnTrend.vue';
 import WlanTopo from './comps/WlanTopo.vue';
-
 
 
 export default {

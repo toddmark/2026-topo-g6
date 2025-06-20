@@ -99,9 +99,6 @@ export default {
             right: 20,
             bottom: 20,
           },
-          tooltip: {
-            className: 'port-detail-tooltip',
-          },
           legend: {
             data: ['用户连接数']
           },

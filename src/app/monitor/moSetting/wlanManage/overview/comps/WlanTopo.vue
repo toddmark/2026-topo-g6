@@ -3,11 +3,11 @@
     <!-- -->
     <div class="widget-item">
       <div class="widget-item-header">
-        <div class="title">流量趋势</div>
+        <div class="title">WLAN拓扑图</div>
       </div>
       <div class="widget-item-body">
-        <div class="wlan-topo-container" style="width:100%; height: 500px;">
-          <div class="wlan-mount-node" id="wlan-topo"></div>
+        <div class="wlan-topo-container">
+          <div class="wlan-mount-node" ref="topo-canvas" style="width:100%; height: 500px;" id="wlan-topo"></div>
         </div>
       </div>
     </div>
@@ -16,6 +16,7 @@
 
 <script>
 import wlanService from '@/api/monitor/wlanService';
+import { getDefaultTopoNodeData } from '@/app/monitor/topology/config';
 import registryTopoNode from '@/app/monitor/topology/g6Assets/topoNode';
 import G6 from "@antv/g6";
 
@@ -25,7 +26,7 @@ export default {
 
   data() {
     return {
-
+      graph: null
     };
   },
 
@@ -35,41 +36,63 @@ export default {
 
   methods: {
     init() {
-      registryTopoNode({ labelColor: '#000' });
-      // 创建 G6 图实例
-      const data = {
-        // 点集
-        nodes: [
-          {
-            id: 'node1',
-            x: 100,
-            y: 200,
+      registryTopoNode({ labelColor: '#000', ref: this });
+      wlanService.wlanTopology().then(res => {
+        const nodes = [];
+        const edges = [];
+        if (res.status === 200 && res.data.length > 0) {
+          res.data.forEach(item => {
+            let apModel = getDefaultTopoNodeData({ nodeParams: { ...item, id: item.ip } });
+            apModel.config.resourceInfo.label = item.ip;
+            nodes.push(apModel)
+            if (item.apList.length > 0) {
+              item.apList.forEach(apItem => {
+                let acModel = getDefaultTopoNodeData({ nodeParams: { ...apItem, id: apItem.ip } });
+                acModel.config.resourceInfo.label = apItem.ip;
+                nodes.push(acModel)
+                edges.push({
+                  source: apItem.ip,
+                  target: item.ip
+                })
+              })
+            }
+          });
+        }
+        // 创建 G6 图实例
+        const data = {
+          // 点集
+          nodes,
+          // 边集
+          edges,
+        };
+
+        this.graph = new G6.Graph({
+          container: 'wlan-topo', // 指定图画布的容器 id
+          // 画布宽高
+          width: this.$refs['topo-canvas'].clientWidth,
+          height: this.$refs['topo-canvas'].clientHeight,
+
+          modes: {
+            default: [],
           },
-          {
-            id: 'node2',
-            x: 300,
-            y: 200,
+          defaultNode: {
+            type: "topo-node",
           },
-        ],
-        // 边集
-        edges: [
-          // 表示一条从 node1 节点连接到 node2 节点的边
-          {
-            source: 'node1',
-            target: 'node2',
+          defaultEdge: {
+            color: "#66bc57",
+            lineWidth: 2,
           },
-        ],
-      };
-      const graph = new G6.Graph({
-        container: 'wlan-topo', // 指定图画布的容器 id
-        // 画布宽高
-        width: '100%',
-        height: '100%',
+          layout: {
+            type: "radial"
+          }
+
+        });
+        // 读取数据
+        this.graph.data(data);
+        // 渲染图
+        this.graph.render();
+        console.log(this.graph.save())
       });
-      // 读取数据
-      graph.data(data);
-      // 渲染图
-      graph.render();
     }
   },
 };
