@@ -33,11 +33,6 @@ export const getRules = (args = {}) => {
   return {
     oldPwd: [
       { required: true, message: "不能为空", trigger: ["change", "blur"] },
-      {
-        validator: (rule, value, callback) =>
-          validateOldPwd(rule, value, callback, { vm }),
-        trigger: ["change", "blur"],
-      },
     ],
     newPwd: [
       { required: true, message: "不能为空", trigger: ["change", "blur"] },
