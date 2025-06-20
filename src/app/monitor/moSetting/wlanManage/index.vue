@@ -28,16 +28,16 @@ import AC from "./AC.vue";
 import AP from "./AP.vue";
 import Current from "./Current.vue";
 import SSID from "./SSID.vue";
+import Overview from "./overview/index.vue";
 
 export default {
   name: "wlanManage",
-  comments: { AC, AP, SSID, Current },
   data() {
     return {
       currType: "overview",
-      currComponent: null,
+      currComponent: Overview,
       wlanOptions: [
-        // { key: "overview", label: "概览" },
+        { key: "overview", label: "概览", component: Overview },
         { key: "ac", label: "AC", component: AC },
         { key: "ap", label: "AP", component: AP },
         { key: "ssid", label: "SSID", component: SSID },

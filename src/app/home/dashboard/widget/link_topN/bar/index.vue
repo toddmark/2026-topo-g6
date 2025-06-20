@@ -283,10 +283,7 @@ export default {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-top: 8px;
-    padding-bottom: 4px;
-    padding-right: 8px;
-    padding-left: 20px;
+    padding: 4px;
     .unit {
       color: var(--basic-font-color);
       font-size: 12px;
@@ -301,7 +298,7 @@ export default {
         color: var(--basic-font-color);
         border: 1px solid var(--dashboard-widget-item-border);
         cursor: pointer;
-  
+
         &:nth-child(n + 2) {
           margin-left: -1px;
         }
