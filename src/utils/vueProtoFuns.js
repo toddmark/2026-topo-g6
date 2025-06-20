@@ -707,35 +707,30 @@ export default {
     //   return ''
     // }
   },
-  __formatDuration(time1, time2) {
-    if (time1 == null || time1 === '') {
-      return ''
+  // time 单位 s
+  __formatTimeDifference({ time }) {
+    if (time == null || time == "") {
+      return "";
     }
-    if (time2 == null) {
-      time2 = parseInt(new Date().getTime());
-    }
-    if(time2 <= time1) {
-      return "1秒"
-    }
-    let now = Math.ceil((time2 - time1) / 1000); // 测试要求秒往上取整
+
     let d = 0;
     let h = -1;
     let m = -1;
     let s = -1;
-    if (now < 60) {
-      s = now
-    } else if (3600 > now && now >= 60) {
-      m = Math.floor(now / 60)
-      s = (now - m * 60)
-    } else if (86400 > now && now >= 3600) {
-      h = Math.floor(now / 3600)
-      m = Math.floor((now - h * 3600) / 60)
-      s = now - h * 3600 - m * 60
-    } else if (now >= (86400)) {
-      d = Math.floor(now / 86400)
-      h = Math.floor((now - d * 86400) / 3600)
-      m = Math.floor((now - d * 86400 - h * 3600) / 60)
-      s = now - d * 86400 - h * 3600 - m * 60
+    if (time < 60) {
+      s = time
+    } else if (3600 > time && time >= 60) {
+      m = Math.floor(time / 60)
+      s = (time - m * 60)
+    } else if (86400 > time && time >= 3600) {
+      h = Math.floor(time / 3600)
+      m = Math.floor((time - h * 3600) / 60)
+      s = time - h * 3600 - m * 60
+    } else if (time >= (86400)) {
+      d = Math.floor(time / 86400)
+      h = Math.floor((time - d * 86400) / 3600)
+      m = Math.floor((time - d * 86400 - h * 3600) / 60)
+      s = time - d * 86400 - h * 3600 - m * 60
     }
     let result = ''
     if (d > 0) {
@@ -751,6 +746,18 @@ export default {
       result += s + "秒"
     }
     return result
+  },
+  __formatDuration(time1, time2) {
+    if (time1 == null || time1 === '') {
+      return ''
+    }
+    if (time2 == null) {
+      time2 = parseInt(new Date().getTime());
+    }
+    if(time2 <= time1) {
+      return "1秒"
+    }
+    return this.__formatTimeDifference({ time: Math.ceil((time2 - time1) / 1000) })
     // if(d > 0) {
     //   return d + "天" + h + "时" + m + "分" + s + "秒"
     // } else if(h > 0) {
@@ -1227,14 +1234,27 @@ export default {
 
     return false;
   },
+  getWorkingStateColor(state) {
+    let cls = "";
+
+    if (state === "online") {
+      cls = "green-column";
+    } else if (state === "offline") {
+      cls = "red-column";
+    } else {
+      cls = "gray-column";
+    }
+
+    return cls;
+  },
   getOnlineStatusClassName(status) {
     let cls = "";
 
-    if (status === "1") {
+    if (["1", 1].includes(status)) {
       cls = "green-column";
-    } else if (status === "0") {
+    } else if (["0", 0].includes(status)) {
       cls = "red-column";
-    } else if (status === "-1") {
+    } else if (["-1", -1].includes(status)) {
       cls = "unknown-column";
     }
 
