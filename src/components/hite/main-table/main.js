@@ -133,7 +133,6 @@ export default {
         }
         this.$set(this.quickFilterForm, item.name, [])
       });
-
       if(columnGroup.length === 0) {
         return false;
       } else {
@@ -504,7 +503,8 @@ export default {
           const selected = this.quickFilterForm[key];
           if (selected.length > 0) {
             const currentColumn = this.search.columns.find(item => item.value === key);
-            if(currentColumn.enumMultiple) {
+            console.log(`😍 combineQuickFilter this.search`, this.search)
+            if(currentColumn?.enumMultiple) {
               //NMS2-7947 报表通知页面，筛选通讯方式失败
               filters.push(this.__newFilter({
                 "column": key, "comparison": "LIKE", "params": selected[0], "condition": "AND",

@@ -188,7 +188,13 @@
             <hite-col :span="24">
               <hite-form-item label="执行结果" key="result">
                 <screen :messages="messages"></screen>
-                <!-- {{ testResultTable }} -->
+                <div v-if="testResultTable.length > 0"  style="height: 400px; overflow:auto;">
+                  <hite-static-table
+                    :value="testResultTable"
+                    :config="testResultTableConfig"
+                  >
+                  </hite-static-table>
+                </div>
               </hite-form-item>
             </hite-col>
           </hite-row>
@@ -311,6 +317,11 @@ export default {
         sort: { column: 'updatedTime', order: 'desc' },
       },
       testResultTable: [], // 测试返回结果(表格)
+      testResultTableConfig: {
+        selectMode: false,
+        columns: [],
+        tableHeight: 400,
+      },
     }
   },
   watch: {
