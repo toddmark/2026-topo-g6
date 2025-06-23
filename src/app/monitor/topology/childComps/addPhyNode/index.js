@@ -220,6 +220,23 @@ export default {
         //   nodeItem.setState("selected", true);
         // });
 
+        // 这里需要去查询资源的最大告警等级和告警总数,然后更新设备状态
+        this.updateAlarmInfoByAPI(graphNodes).then((res) => {
+          const currentNodes = this.graph.getNodes();
+          res.forEach((item, index) => {
+            const node = currentNodes.find(
+              (current) => current.getModel().resourceId === item.resourceId
+            );
+            if (node) {
+              const model = node.getModel();
+              node.update({
+                maxLevel: item.maxLevel,
+                alarmCount: item.alarmCount,
+              });
+            }
+          });
+        });
+
         // render link
         this.createLink().then((res) => {
           // 聚焦到最后一个创建的节点
@@ -321,8 +338,10 @@ export default {
               const targetModel = target.getModel();
               edge.target = targetModel.id;
               if (
-                sourceModel.config.resourceInfo.workingState.toUpperCase() === "OFFLINE" ||
-                targetModel.config.resourceInfo.workingState.toUpperCase() === "OFFLINE"
+                sourceModel.config.resourceInfo.workingState.toUpperCase() ===
+                  "OFFLINE" ||
+                targetModel.config.resourceInfo.workingState.toUpperCase() ===
+                  "OFFLINE"
               ) {
                 edge.deviceOff = true;
               }
@@ -330,6 +349,17 @@ export default {
               let isExist = this.graph.findById(edge.id);
               if (allEdgesResourceIds.includes(item.id)) {
                 isExist = true;
+              }
+
+              if (edge.monitorState !== "0") {
+                if (
+                  sourceModel.config?.resourceInfo?.workingState?.toUpperCase() ===
+                    "OFFLINE" ||
+                  targetModel.config?.resourceInfo?.workingState?.toUpperCase() ===
+                    "OFFLINE"
+                ) {
+                  edge.deviceOff = true;
+                }
               }
 
               if (!isExist) {
@@ -379,6 +409,23 @@ export default {
                 this.graph.emit("aftercreateedge");
               }
             });
+
+            this.updateAlarmInfoByAPI(createEdge).then((res) => {
+              const currentEdges = this.graph.getEdges();
+              res.forEach((item, index) => {
+                const edge = currentEdges.find(
+                  (current) => current.getModel().resourceId === item.resourceId
+                );
+                if (edge) {
+                  const model = edge.getModel();
+                  edge.update({
+                    maxLevel: item.maxLevel,
+                    alarmCount: item.alarmCount,
+                  });
+                }
+              });
+            });
+
             resolve();
           });
         });
@@ -518,6 +565,40 @@ export default {
       } else {
         return "unknown-color";
       }
+    },
+
+    updateAlarmInfoByAPI(modelArr) {
+      /*@param modelArr: getModel() 的数组集合*/
+      let newModelArr = structuredClone(modelArr);
+      return new Promise((resolve, reject) => {
+        if (newModelArr instanceof Array) {
+          const resourceIds = newModelArr.map((item) => {
+            return item.resourceId;
+          });
+          alarmService
+            .getAlarmLevelAndCountByResourceId(resourceIds)
+            .then((res) => {
+              if (res.status === 200 && res.data.length > 0) {
+                newModelArr = newModelArr.map((item) => {
+                  const newState = res.data.find(
+                    (alarm) => alarm.resourceId === item.resourceId
+                  );
+                  if (newState) {
+                    return {
+                      ...item,
+                      maxLevel: newState.alarmLevel,
+                      alarmCount: newState.alarmCount,
+                    };
+                  } else {
+                    return {};
+                  }
+                });
+                newModelArr = newModelArr.filter((item) => item.resourceId);
+                resolve(newModelArr);
+              }
+            });
+        }
+      });
     },
   },
 };
