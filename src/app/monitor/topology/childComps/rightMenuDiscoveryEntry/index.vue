@@ -154,7 +154,7 @@ export default {
                 "conditions": this.discovery.plan.ipRanges,
                 "description": "",
                 "flag": "1",
-                "name": this.snmpChanged,
+                "name": this.snmpChanged.replace(/[^a-zA-Z0-9_]/g, '') + '_' + new Date().getMilliseconds(),
                 "parameters": {
                   "snmpVersion": "2c",
                   "port": 161,

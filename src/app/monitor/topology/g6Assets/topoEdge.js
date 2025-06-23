@@ -501,8 +501,7 @@ const TopoEdge = (options, unregister) => {
       // })
     }
 
-    if (config.stormActive) {
-      console.log(path.attrs);
+    if (config?.stormActive) {
       const shape = group.get("children")[0];
       const start = shape.getPoint(0);
       const end = shape.getPoint(1);
