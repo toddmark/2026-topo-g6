@@ -41,7 +41,7 @@ export const getDefaultTopoNodeData = (args = {}) => {
     height: 50,
     style: {
       text: {
-        color: "#eee",
+        color: "#000",
       },
     },
     labelCfg: {},
@@ -55,6 +55,7 @@ export const getDefaultTopoNodeData = (args = {}) => {
       virtualNode: {},
       nodeLabelType: [nodeLabelOptions[1].value],
       isLock: false,
+      resourceInfo: {},
     },
     showHalo: false,
     showLabel: true,

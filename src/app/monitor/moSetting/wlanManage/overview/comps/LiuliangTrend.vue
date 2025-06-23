@@ -1,0 +1,193 @@
+<template>
+  <div>
+    <!-- -->
+    <div class="widget-item">
+      <div class="widget-item-header">
+        <div class="title">流量趋势</div>
+      </div>
+      <div class="widget-item-body">
+        <div class="barChart-container">
+          <div class="item-selected"><span class="unit">Kbps</span>
+            <div class="item-wrapper">
+              <span :class="{ 'active': item.value == showIndicatorItem }" v-for="item in showItemsArray"
+                @click="itemChange(item.value)">
+                {{ item.name }}
+              </span>
+            </div>
+          </div>
+          <div ref="chart" style="width: 100%; height: 240px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+import * as echarts from 'echarts';
+import onThemeChanged from "@/app/home/mixins/onThemeChanged.js"
+import wlanService from '@/api/monitor/wlanService';
+import utils from '@/utils/utils.js'
+
+export default {
+  name: 'liuliangTrend',
+  mixins: [onThemeChanged],
+  data() {
+    return {
+      myChart: null,
+      options: null,
+      showIndicatorItem: 24,
+      showItemsArray: [{
+        name: '24h',
+        value: 24
+      }, {
+        name: '3d',
+        value: 3,
+      }, {
+        name: '7d',
+        value: 7,
+      }, {
+        name: '30d',
+        value: 30,
+      }],
+      form: {
+        beginTime: new Date().getTime() - 86400000,
+        endTime: new Date().getTime(),
+      }
+    }
+  },
+  mounted() {
+    this.init()
+  },
+  beforeDestroy() {
+    if (this.myChart) {
+      this.myChart.dispose();
+      this.myChart = null;
+    }
+  },
+  methods: {
+    async init() {
+      let res = null
+      let xData = [];
+      let XDataValue = [];
+      res = await wlanService.wlanAcIfstream({
+        "beginTime": this.form.beginTime,
+        "endTime": this.form.endTime
+      });
+
+      if (res.status == 200) {
+        res.data.length > 0 && res.data[0]?.trends.forEach(item => {
+          xData.push(item.time);
+          XDataValue.push(item.value);
+        });
+        if (!this.$refs.chart) {
+          return
+        }
+        if (this.myChart == null || this.myChart.isDisposed()) {
+          this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
+        }
+        this.options = {
+          toolbox: {
+            show: false
+          },
+          // legend: {
+          //   type: 'scroll',
+          //   show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
+          // },
+          grid: {
+            top: 60,
+            left: 20,
+            right: 20,
+            bottom: 20,
+          },
+          tooltip: {
+            className: 'port-detail-tooltip',
+          },
+          legend: {
+            data: ['速率']
+          },
+          xAxis: {
+            type: 'category',
+            data: xData,
+            axisLine: {
+              "lineStyle": {
+                "color": this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+              }
+            },
+            axisLabel: {
+              color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+              formatter: function (value, index) {
+                return utils.timestampToString(value, 'MM-dd HH:mm')
+              }
+            }
+          },
+          yAxis: {
+            type: 'value',
+            minInterval: 1,
+            splitLine: {
+              lineStyle: {
+                color: [
+                  this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+                ]
+              }
+            },
+            axisTick: {
+              lineStyle: {
+                color: this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+              }
+            },
+            axisLabel: {
+              color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+              formatter: function (value) {
+                if (parseFloat(value).toString() === "NaN") {
+                  return value
+                }
+                return Math.floor(100 * parseFloat(value)) / 100
+              }
+            }
+          },
+          series: [
+            {
+              name: '速率',
+              data: XDataValue,
+              type: 'bar',
+              itemStyle: {
+                color: '#2F8FFF'
+              },
+            }
+          ]
+        }
+        setTimeout(() => {
+          this.myChart.setOption(this.options, true)
+        }, 100)
+      }
+    },
+    refreshSize() {
+      this.myChart && this.myChart.resize()
+    },
+
+    itemChange(value) {
+      if (value === 24) {
+        const times = new Date()
+        this.form.beginTime = times.getTime() - 86400000
+        this.form.endTime = times.getTime()
+      } else if (value === 3) {
+        const times = new Date()
+        this.form.beginTime = times.getTime() - 86400000 * 3
+        this.form.endTime = times.getTime()
+      } else if (value === 7) {
+        const times = new Date()
+        this.form.beginTime = times.getTime() - 86400000 * 7
+        this.form.endTime = times.getTime()
+      } else if (value === 30) {
+        const times = new Date()
+        this.form.beginTime = times.getTime() - 86400000 * 30
+        this.form.endTime = times.getTime()
+      }
+      this.showIndicatorItem = value;
+      this.init();
+    }
+  }
+}
+</script>
+
+<style lang="scss" scoped></style>
