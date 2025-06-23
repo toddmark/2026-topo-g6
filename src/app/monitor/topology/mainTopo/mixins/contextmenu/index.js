@@ -37,7 +37,7 @@ export default {
         } else {
           // 右键单个图元的判断条件
           const mode = this.graph.getCurrentMode();
-          if (mode === 'default' && config.isVirtualNode) {
+          if (mode === 'default' && config?.isVirtualNode) {
             items.push({
               label: "删除图元",
               onClick: () => {
@@ -50,7 +50,7 @@ export default {
               },
             })
           }
-          if (config.isVirtualEdge || config.hasDeleted) {
+          if (config?.isVirtualEdge || config?.hasDeleted) {
             return false;
           }
 
