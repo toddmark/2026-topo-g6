@@ -350,7 +350,7 @@
             </span>
           </template>
           <DragCheckListVue
-            :listData="contextMenuTreeData"
+            :listData="contextMenuTreeData.filter(item => item.name !== 'resourceDelete')"
             ref="contextMenuList"
             @check="contextMenuCheck"
             :disabled="!contextMenuBtnEdit"

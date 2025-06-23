@@ -390,10 +390,10 @@ export default {
         contextMenuTreeData: [],
       },
       topoConfig: {},
-      contextMenuTreeData: JSON.parse(JSON.stringify(EDGE_RIGHT_MENU)),
+      contextMenuTreeData: structuredClone(EDGE_RIGHT_MENU),
       tipInfoTreeData: [],
       linkLabelOptions,
-      EDGE_RIGHT_MENU,
+      EDGE_RIGHT_MENU: EDGE_RIGHT_MENU.filter(item => item.id !== 4),
     };
   },
 
@@ -618,7 +618,7 @@ export default {
       this.contextMenuBtnEdit = false;
       this.form.config.contextMenuBtnEdit = false;
       this.form.config.contextMenuInfo = [];
-      this.contextMenuTreeData = JSON.parse(JSON.stringify(EDGE_RIGHT_MENU));
+      this.contextMenuTreeData = structuredClone(this.EDGE_RIGHT_MENU);
       this.$refs.contextMenuList?.setCheckedKeys(
         this.origin.contextMenuTreeData
       );
@@ -626,13 +626,13 @@ export default {
     },
 
     getContextMenuInfo(metaClass) {
-      this.origin.contextMenuTreeData = JSON.parse(JSON.stringify(EDGE_RIGHT_MENU));
+      this.origin.contextMenuTreeData = structuredClone(this.EDGE_RIGHT_MENU);
       const { config } = this.form;
 
       if (config.contextMenuInfo && config.contextMenuInfo.length > 0) {
         this.contextMenuTreeData = config.contextMenuInfo;
       } else {
-        this.contextMenuTreeData = JSON.parse(JSON.stringify(EDGE_RIGHT_MENU));
+        this.contextMenuTreeData = structuredClone(this.EDGE_RIGHT_MENU);
       }
       this.$nextTick(() => {
         this.$refs.contextMenuList?.setCheckedKeys(this.contextMenuTreeData);
