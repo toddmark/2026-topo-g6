@@ -71,7 +71,7 @@
           </div>
         </div>
         <div class="not-used-switch-container">
-          未使用过IP
+          空闲IP
           <hite-switch
             v-model="form.isShowNeverUsed"
             class="not-used-switch"
@@ -304,8 +304,15 @@
     >
       <div class="custom-menus">
         <ul>
-          <li @click="openIpAllocateDialog">IP分配</li>
-          <li @click="openPingDialog">Ping测试</li>
+          <li key="ping" @click="openPingDialog">Ping测试</li>
+          <li key="ipAllocate" @click="openIpAllocateDialog">IP分配</li>
+          <li
+            v-if="menuProps.isShowCancelAllocate"
+            key="cancelAllocate"
+            @click="handleCancelAllocate"
+          >
+            取消分配
+          </li>
         </ul>
       </div>
     </position-tooltip>

@@ -11,6 +11,7 @@ import ScanBtn from "../scanBtn/index.vue";
 import IpAllocateDialog from "../ipAllocateDialog/index.vue";
 import Description from "../description/index.vue";
 import OfflineTimeSelect from "../offlineTimeSelect/index.vue";
+import { allocate } from "../ipAllocateDialog/utils/request";
 import {
   getGroupName,
   formatDuration,
@@ -73,6 +74,8 @@ export default {
         visible: false,
         x: 0,
         y: 0,
+        ipData: null,
+        isShowCancelAllocate: false,
       },
       monitorStatusDialogCfg: getMonitorStatusDialogCfg(),
       act: getDefaultConfig(),
@@ -217,6 +220,7 @@ export default {
       this.menuProps.visible = true;
       this.menuProps.x = e.clientX;
       this.menuProps.y = e.clientY;
+      this.menuProps.isShowCancelAllocate = item._used;
     },
     handleOutsideClick() {
       // 点击其他地方时隐藏菜单
@@ -228,6 +232,24 @@ export default {
     },
     closeIpAllocateDialog() {
       this.ipAllocateDialogConfig.visible = false;
+    },
+    async handleCancelAllocate() {
+      const { ip } = this.contextMenuItem;
+      const data = {
+        bizBusiness: "",
+        bizDepartment: "",
+        bizUser: "",
+        ip,
+      };
+      this.loading = true;
+      const { result, message } = await allocate([data]);
+      this.loading = false;
+
+      if (result) {
+        this.$success(`IP取消分配成功`);
+      } else {
+        this.$errorTip(`IP取消分配失败:${message}`);
+      }
     },
     openPingDialog() {
       const toolName = "ping";

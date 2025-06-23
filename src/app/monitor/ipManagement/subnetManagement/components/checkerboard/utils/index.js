@@ -103,7 +103,13 @@ export const getIsUsed = (args = {}) => {
   // 是否已分配
   const { _used } = data;
 
-  return statusIsUsed || _used;
+  // 如果筛选范围为空，那么在线、离线都算作已使用
+  if (isEmptyStrOrNull(durationDays)) {
+    return statusIsUsed || _used;
+  } else {
+    // 如果筛选范围不为空，那么只有在线的算作已使用
+    return statusIsUsed;
+  }
 };
 
 export const isShowLastType = (args = {}) => {
