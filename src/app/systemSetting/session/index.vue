@@ -63,7 +63,7 @@
                     </el-col>
                   </div>
                   <el-col :span="10">
-                    <el-input v-model="filter.params"></el-input>
+                    <el-input v-model="filter.params" @keyup.enter.native="onFilterSearch"></el-input>
                   </el-col>
                   <el-col :span="4">
                     <i
