@@ -125,11 +125,20 @@ export default {
 
       let columnGroup = [];
       columns?.forEach(item => {
-        if (item.enum) {
-          const enumsOptions = this.__getOptions(item.enum)
-          columnGroup.push([item, enumsOptions]);
-        } else if(item.options) {
-          columnGroup.push([item, item.options])
+        let searchable = true;
+        if (item.search === false || item.search === "false" || item.type === "expand") {
+          searchable = false;
+        } else if (typeof item.hidden === "function") {
+          const ifHidden = item.hidden();
+          searchable = !ifHidden;
+        }
+        if(searchable) {
+          if (item.enum) {
+            const enumsOptions = this.__getOptions(item.enum)
+            columnGroup.push([item, enumsOptions]);
+          } else if(item.options) {
+            columnGroup.push([item, item.options])
+          }
         }
         this.$set(this.quickFilterForm, item.name, [])
       });
@@ -186,7 +195,6 @@ export default {
           }
 
           let searchable = true;
-
           if (column.search === false || column.search === "false" || column.type === "expand") {
             searchable = false;
           } else if (typeof column.hidden === "function") {
