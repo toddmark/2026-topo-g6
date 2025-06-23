@@ -221,7 +221,7 @@
                         <hite-placeholder :value="item.bizUser" />
                       </div>
                     </div>
-                    <div v-if="item.ipStatus === '0'" class="tooltip-form-item">
+                    <div v-if="[OFFLINE_STATUS, NEVER_ONLINE_STATUS].includes(item.ipStatus)" class="tooltip-form-item">
                       <div class="tooltip-form-label">离线时长：</div>
                       <div class="tooltip-form-value">
                         <hite-placeholder
