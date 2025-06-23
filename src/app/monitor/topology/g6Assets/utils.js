@@ -1488,6 +1488,18 @@ const formatTextColor = ({ fill, ref }) => {
   return fill;
 };
 
+const hasPermission = (str, permissions) => {
+  /**
+   * 判断权限
+   * @param {string} str 权限字符串
+   * @param {array} permissions 权限列表
+   */
+  if(!str || !permissions) {
+    return false;
+  }
+  return permissions.includes(str);
+}
+
 export {
   nodesToServer,
   getFloatImgModels,
@@ -1515,4 +1527,5 @@ export {
   globalConfigApplyElement,
   makeItemCapture,
   formatTextColor,
+  hasPermission,
 };
