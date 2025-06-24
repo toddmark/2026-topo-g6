@@ -34,6 +34,7 @@ export default {
       showWdList: true,
       dashboardId: null,
       panelSumIndialog: false,
+      isUseInDialog: false,
     }
   },
   activated() {
@@ -61,6 +62,7 @@ export default {
   created() {
     this.load()
     this.init()
+    this.isUseInDialog = this.checkDialogContext();
   },
   mounted() {
   },
@@ -139,6 +141,7 @@ export default {
     zoomIn({ item }) {
       this.$zoom({
         zoomDom: document.querySelector("#widget-item" + item.i),
+        container: this.isUseInDialog ? this.$refs.container : void 0,
       });
 
       item.zoom = true;
