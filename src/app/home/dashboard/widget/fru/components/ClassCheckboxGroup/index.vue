@@ -23,6 +23,7 @@
 <style lang="scss" scoped>
 .fru-class-checkbox-group {
   display: flex;
+  color: var(--basic-font-color);
   .title {
     margin-top: 12px;
     line-height: 22px;
