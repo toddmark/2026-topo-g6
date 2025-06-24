@@ -417,8 +417,8 @@ export default {
       let newRow = {
         resourceClass: column.resourceClass,
         resourceId: column.resourceId,
-        indicatorId: column.indicatorId,
-        indicatorName: column.indicatorName,
+        indicatorId: parent.id,
+        indicatorName: parent.name,
         indicatorLabel: parent.label,
         label: column.label,
         itemName: column.itemName,
