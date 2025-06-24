@@ -38,7 +38,7 @@ export const getTableConfig = (args = {}) => {
       },
       {
         name: "macManufacturer",
-        label: "MAC地址厂商",
+        label: "厂商",
         width: 145,
         widthFixed: true,
       },
