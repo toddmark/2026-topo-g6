@@ -5,7 +5,7 @@ export const getTableConfig = () => {
     rowKey: "_id",
     columns: [
       {
-        name: "acLabel",
+        name: "apName",
         label: "资源名称",
         type: "template",
         width: 150,

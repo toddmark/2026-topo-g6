@@ -43,10 +43,10 @@ export default {
       }
     },
     openResourceDialog({ row }) {
-      const { acMateClass, acResourceId } = row;
+      const { metaClass, id } = row;
       this.$refs.resourcePerformanceView.openDialog(
-        acMateClass,
-        acResourceId,
+        metaClass,
+        id,
         "resource"
       );
     },

@@ -25,9 +25,9 @@ export default {
       }
     },
     openAcPerformanceDialog(row) {
-      const { acMateClass, acResourceId } = row;
+      const { acMetaClass, acResourceId } = row;
       this.$refs.resourcePerformanceView.openDialog(
-        acMateClass,
+        acMetaClass,
         acResourceId,
         "performance"
       );

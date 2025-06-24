@@ -18,8 +18,8 @@
         >
           <template v-slot:row="data">
             <hite-cell-tooltip
-              v-if="data.column.name === 'acLabel'"
-              :value="data.row.acLabel"
+              v-if="data.column.name === 'apName'"
+              :value="data.row.apName"
               is-link
               @click="openResourceDialog({ row: data.row })"
             />
