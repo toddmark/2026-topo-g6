@@ -467,7 +467,7 @@ export default {
           alarmService.confirmAlarm(this.confirmForm).then((res) => {
             if (res.status === 200) {
               this.$message({
-                message: "确认成功",
+                message: "留言成功",
                 type: "success",
               });
               this.getAlarm();
