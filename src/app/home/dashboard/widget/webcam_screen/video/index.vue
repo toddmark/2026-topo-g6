@@ -127,7 +127,7 @@
                 this.flvPlayer = flvjs.createPlayer({
                   type: "flv",
                   isLive: true,
-                  url: `http://${flv_url}`,
+                  url: flv_url
                 });
 
                 this.flvPlayer.attachMediaElement(videoElement);

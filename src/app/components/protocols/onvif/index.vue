@@ -293,9 +293,8 @@ export default {
               this.flvPlayer = flvjs.createPlayer({
                 type: "flv",
                 // hasAudio: true,
-                url: `http://${flv_url}`,
-                // url: "http://192.168.7.25:8082/flv?port=1935&app=live&stream=694debed-9ddc-4d49-8e82-3ff93ab5be49",
-                // url: "http://1011.hlsplay.aodianyun.com/demo/game.flv",
+                url: flv_url,
+                // url: "flv?port=1935&app=live&stream=694debed-9ddc-4d49-8e82-3ff93ab5be49&sampling_ip=127.0.0.1",
               }, {
                 isLive: true,                       // 确认是直播流
                 autoCleanupSourceBuffer: false, // 禁用自动缓存清理
