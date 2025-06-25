@@ -2,7 +2,6 @@
   <div class="alarm-timeline">
     <div class="alarm-level-filter-container">
       <alarm-level-filter
-        v-if="list.length > 0 && alarmLevelOptions.length > 0"
         v-model="checkedAlarmLevels"
         :options="alarmLevelOptions"
         @change="handleAlarmLevelChange"
