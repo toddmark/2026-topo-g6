@@ -1,0 +1,34 @@
+//* 这个页面收纳 hportal 下的各种权限控制场景
+const PermissionCheck = {};
+
+//src\app\resource\db\discoveryMixin.js
+PermissionCheck.hasDiscovery = ({ metaName, self }) => {
+  //权限控制
+  const permissions = self.$store.getters.permissions;
+  if (permissions) {
+    if (!permissions.includes(`cmdb:resource:${metaName}:discover`)) {
+      return false;
+    }
+  }
+  //ipDevice和unknownSwitch特殊处理，
+  if (metaName === "ipDevice" || metaName === "unknownSwitch") {
+    return true;
+  }
+
+  return (
+    !self.__isMeta(metaName, "Link") &&
+    !self.__isMeta(metaName, "Subnet") &&
+    !self.__isMeta(metaName, "device") &&
+    !self.__isMeta(metaName, "database") &&
+    !self.__isMeta(metaName, "middleware")
+  );
+};
+
+PermissionCheck.hasTopoAdd = ({ self }) => {
+  const permissions = self.$store.getters.permissions;
+  if (permissions) {
+    return permissions.includes(`monitor:topology:add`);
+  }
+};
+
+export default PermissionCheck;

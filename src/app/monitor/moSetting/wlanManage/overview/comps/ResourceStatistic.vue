@@ -145,7 +145,7 @@ export default {
       margin-top: 12px;
       margin-bottom: 12px;
       font-weight: bold;
-      color: #262626;
+      color: var(--basic-font-color);
     }
 
     .data {

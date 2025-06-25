@@ -171,8 +171,12 @@ export default {
           this.graph.fitCenter();
           break;
         case "fullscreen":
-          const mountedDom = document.getElementById("mountNode");
+          const mountedDom = document.getElementById(this.mountNodeId);
           mountedDom.requestFullscreen();
+          setTimeout(() => {
+            const body = document.body;
+            this.graph.changeSize(body.clientWidth, body.clientHeight);
+          }, 100);
           break;
         case "adjust":
           // this.graph.fitView(0);

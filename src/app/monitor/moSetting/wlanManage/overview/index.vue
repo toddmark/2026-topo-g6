@@ -1,7 +1,7 @@
 <template>
   <div class="wlan-overview-index">
     <!-- -->
-    <hite-row class="hite-row-center">
+    <hite-row class="hite-row-center overview">
       <hite-col :span="12" class="mr4 w49">
         <ResourceStatistic />
       </hite-col>
@@ -255,6 +255,9 @@ export default {
 }
 </style>
 <style lang="scss" scoped>
+.overview {
+  color: var(--basic-font-color);
+}
 .mr4 {
   margin-right: 4px;
 }

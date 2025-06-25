@@ -3,7 +3,7 @@ import getEdgeClickItems from "./edges";
 import getCanvasMenu from "./canvas";
 import { createTopoGraph } from "./nodesEvent";
 import { isFloatImgById } from "../../../g6Assets/utils";
-
+import { needCheckRules } from "./permissionRule";
 
 export default {
   methods: {
@@ -15,7 +15,7 @@ export default {
       if (event.item) {
         const type = event.item.getType();
         const model = event.item.getModel();
-        if (model.type === 'topo-node-terminal') {
+        if (model.type === "topo-node-terminal") {
           return false;
         }
 
@@ -30,58 +30,70 @@ export default {
           // 选中多个图元
           items.push({
             label: "创建拓扑图",
+            name: "createTopoGraph",
             onClick: () => {
               createTopoGraph(this);
             },
-          })
+          });
         } else {
           // 右键单个图元的判断条件
           const mode = this.graph.getCurrentMode();
-          if (mode === 'default' && config?.isVirtualNode) {
+          if (mode === "default" && config?.isVirtualNode) {
             items.push({
               label: "删除图元",
               onClick: () => {
-                this.graph.setItemState(event.item, 'selected', true);
+                this.graph.setItemState(event.item, "selected", true);
                 this.delete({
                   callback: () => {
                     this.save();
-                  }
+                  },
                 });
               },
-            })
+            });
           }
           if (config?.isVirtualEdge || config?.hasDeleted) {
             return false;
           }
 
           if (config?.contextMenuInfo?.length > 0) {
-            const checkedLength = config.contextMenuInfo.filter(item => item.checked).length;
+            const checkedLength = config.contextMenuInfo.filter(
+              (item) => item.checked
+            ).length;
             if (checkedLength === 0) {
               return false;
             }
           }
         }
 
-        if (type === 'node') {
+        if (type === "node") {
           // 物理图元右键
           const nodes = getNodes(this, event);
           if (nodes) {
-            items = items.concat(nodes)
+            items = items.concat(nodes);
           }
         }
-        if (type === 'edge') {
+        if (type === "edge") {
           // 编辑态没有右键
           if (this.$refs["topoTool"].isEdit) {
             return;
           }
           // 链路右键
           const edges = getEdgeClickItems(this, event.item);
-          items = items.concat(edges)
+          items = items.concat(edges);
         }
-        if (items.length === 0 || items.every(item => item.label === '')) {
+        if (items.length === 0 || items.every((item) => item.label === "")) {
           return false;
         }
 
+        items = items.filter((item) => {
+          const checkFilter = needCheckRules.find(
+            (checkItem) => checkItem[0] === item.name
+          );
+          if (checkFilter) {
+            return checkFilter[1]({ self: this });
+          }
+          return true;
+        });
 
         this.$contextmenu({
           items,
@@ -104,7 +116,6 @@ export default {
           });
         }
       }
-
     },
   },
 };

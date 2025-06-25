@@ -503,22 +503,24 @@ const TopoEdge = (options, unregister) => {
 
     if (config?.stormActive) {
       const shape = group.get("children")[0];
-      const start = shape.getPoint(0);
-      const end = shape.getPoint(1);
-      group.addShape("path", {
-        attrs: {
-          path: [
-            ["M", start.x, start.y],
-            ["L", end.x, end.y],
-          ],
-          stroke: "#e6363e",
-          strokeOpacity: 0.2,
-          lineWidth: 8,
-          lineAppendWidth: 5,
-        },
-        zIndex: -1,
-        name: "storm-node-rect-shape",
-      });
+      if (shape && shape.getPoint) {
+        const start = shape.getPoint(0);
+        const end = shape.getPoint(1);
+        group.addShape("path", {
+          attrs: {
+            path: [
+              ["M", start.x, start.y],
+              ["L", end.x, end.y],
+            ],
+            stroke: "#e6363e",
+            strokeOpacity: 0.2,
+            lineWidth: 8,
+            lineAppendWidth: 5,
+          },
+          zIndex: -1,
+          name: "storm-node-rect-shape",
+        });
+      }
     }
 
     // toBack 非常重要 @antv/g6-pc/es/behavior/create-edge.js 130 行，因为groupByTypes = false,创建边的时候，需要将边放在最底部

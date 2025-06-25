@@ -1342,7 +1342,7 @@ export default {
           return;
         this.$nextTick(() => {
           graph.changeSize(container.clientWidth, container.clientHeight);
-          const mountNode = document.getElementById("mountNode");
+          const mountNode = document.getElementById(this.mountNodeId);
           if (mountNode) {
             mountNode.style.width = container.clientWidth + "px";
             mountNode.style.height = container.clientHeight + "px";

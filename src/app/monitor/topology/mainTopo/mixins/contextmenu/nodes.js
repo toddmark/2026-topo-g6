@@ -1,15 +1,16 @@
 import toolService from "@/api/operation/toolService";
-import { name2Config } from "@/app/components/protocols/utils/config.js"
+import { name2Config } from "@/app/components/protocols/utils/config.js";
 
-import credentialService from '@/api/monitor/credentialService.js';
+import credentialService from "@/api/monitor/credentialService.js";
 import { alignOptions, layoutOptions } from "../../../constant";
 import { deleteEventHandle } from "./nodesEvent";
 import resourceService from "@/api/cmdb/resourceService";
+import { needCheckRules } from "./permissionRule";
 
 // this: mainTopo
 
 function fetchCredential(id, type, fn) {
-  credentialService.getResourceCredential(id).then(res => {
+  credentialService.getResourceCredential(id).then((res) => {
     if (res.status == 200) {
       if (res.data != null) {
         let ifNot = true;
@@ -19,26 +20,25 @@ function fetchCredential(id, type, fn) {
             const credentialObj = res.data[key];
             credentialService.get(credentialObj.credential).then((res) => {
               if (res.status === 200) {
-                if (typeof fn === 'function') {
+                if (typeof fn === "function") {
                   fn(res);
                 }
               } else {
                 // this.$message.error(res.message);
                 this.$errorTip(res.message);
               }
-            })
+            });
           }
         }
         if (ifNot) {
           fn();
         }
-
       }
     }
-  })
+  });
 }
 
-async function contextEvent({mainTopo, type, model, event}) {
+async function contextEvent({ mainTopo, type, model, event }) {
   switch (type) {
     case "real_time_alarm":
       // 实时告警
@@ -50,7 +50,7 @@ async function contextEvent({mainTopo, type, model, event}) {
       //   },
       //   query: { excludeAlarmType: 'storm', source: 'topo' },
       // });
-      mainTopo.openCurrAlarmDialog(model.resourceId)
+      mainTopo.openCurrAlarmDialog(model.resourceId);
       break;
     case "indicator_detail":
       //性能详情
@@ -61,7 +61,11 @@ async function contextEvent({mainTopo, type, model, event}) {
       //     id: model.resourceId
       //   }
       // });
-      mainTopo.openResourcePerformanceDialog(model.resourceClass, model.resourceId, 'performance')
+      mainTopo.openResourcePerformanceDialog(
+        model.resourceClass,
+        model.resourceId,
+        "performance"
+      );
       break;
     case "config_detail":
       //资源详情
@@ -73,7 +77,11 @@ async function contextEvent({mainTopo, type, model, event}) {
       //     template: 'resource',
       //   }
       // });
-      mainTopo.openResourcePerformanceDialog(model.resourceClass, model.resourceId, 'resource')
+      mainTopo.openResourcePerformanceDialog(
+        model.resourceClass,
+        model.resourceId,
+        "resource"
+      );
       break;
 
     case "ping":
@@ -88,11 +96,11 @@ async function contextEvent({mainTopo, type, model, event}) {
         props: {
           ...pingConfig.props,
           ipAddress: {
-            readonlys: [true, true, true, true]
-          }
+            readonlys: [true, true, true, true],
+          },
         },
         visible: true,
-      }
+      };
       break;
 
     case "snmp_conn":
@@ -126,12 +134,12 @@ async function contextEvent({mainTopo, type, model, event}) {
 
     case "web":
       // web 访问
-      resourceService.getResourceById(model.resourceId).then(res => {
+      resourceService.getResourceById(model.resourceId).then((res) => {
         const { webUrl } = res.data;
         if (webUrl?.length > 0) {
           window.open(webUrl, "_blank");
         }
-      })
+      });
       break;
 
     case "telnet":
@@ -170,7 +178,6 @@ async function contextEvent({mainTopo, type, model, event}) {
       mainTopo.sqlConfig = sqlNewConfig;
       break;
 
-
     case "downLinkNode":
       const { resourceId: id } = model;
       mainTopo.downLinkConfig.id = id;
@@ -196,7 +203,7 @@ async function contextEvent({mainTopo, type, model, event}) {
       break;
 
     default:
-      console.log('type', type);
+      console.log("type", type);
       // mainTopo.$message.info('click ' + type);
       break;
   }
@@ -204,7 +211,6 @@ async function contextEvent({mainTopo, type, model, event}) {
 
 // 此函数控制当需要在接口返回后，重新定义右键菜单时的场景
 function showContextMenu(menuList, model, mainTopo, event) {
-
   let result = [];
 
   // !前端特殊处理的菜单逻辑
@@ -218,16 +224,16 @@ function showContextMenu(menuList, model, mainTopo, event) {
         "kyland",
         "3onedata",
         "cisco",
-        "fiberroad"
+        "fiberroad",
       ];
       if (includeCls.includes(model.resourceClass)) {
-        if (menuList.every(item => item.name !== "deviceControl")) {
+        if (menuList.every((item) => item.name !== "deviceControl")) {
           menuList.push({
-            "id": "deviceControl",
-            "label": "设备管控",
-            "name": "deviceControl",
-            "checked": true
-          })
+            id: "deviceControl",
+            label: "设备管控",
+            name: "deviceControl",
+            checked: true,
+          });
         }
       }
 
@@ -248,35 +254,40 @@ function showContextMenu(menuList, model, mainTopo, event) {
     }
 
     const toolChildren = [];
-    const toolsType = menuList.filter(item => item.type === 'tool').map(item => item.name);
+    const toolsType = menuList
+      .filter((item) => item.type === "tool")
+      .map((item) => item.name);
 
-    menuList.forEach(item => {
+    menuList.forEach((item) => {
       if (item.checked) {
+        // 非二级目录的【常用工具】栏
         if (!toolsType.includes(item.name)) {
           result.push({
             label: item.label,
+            name: item.name,
             onClick: () => {
               if (model.config.hasDeleted) {
                 mainTopo.$message.error("资源已删除");
                 return;
               }
-              contextEvent({mainTopo, type: item.name, model, event});
+              contextEvent({ mainTopo, type: item.name, model, event });
             },
-          })
+          });
         } else {
           toolChildren.push({
             label: item.label,
+            name: item.name,
             onClick: () => {
               if (model.config.hasDeleted) {
                 mainTopo.$message.error("资源已删除");
                 return;
               }
-              contextEvent({mainTopo, type: item.name, model, event});
+              contextEvent({ mainTopo, type: item.name, model, event });
             },
-          })
+          });
         }
       }
-    })
+    });
 
     const commonToolExcludeClass = ["hubDevice"];
 
@@ -284,8 +295,8 @@ function showContextMenu(menuList, model, mainTopo, event) {
       if (toolChildren.length > 0) {
         result.push({
           label: "常用工具",
-          children: toolChildren
-        })
+          children: toolChildren,
+        });
       }
     }
 
@@ -294,23 +305,39 @@ function showContextMenu(menuList, model, mainTopo, event) {
 
     // 删除资源
     // result.push(deleteEventHandle(allSelectedNodes, allSelectedEdges, mainTopo, event))
+  }
 
+  if (model) {
+    result = result.filter((item) => {
+      const checkFilter = needCheckRules.find(
+        (checkItem) => checkItem[0] === item.name
+      );
+      // 如果找到校验条件，则根据校验条件返回结果，否则一律返回true
+      if (checkFilter) {
+        return checkFilter[1]({
+          metaName: model.resourceClass,
+          self: mainTopo,
+        });
+      }
+      return true;
+    });
   }
 
   setTimeout(() => {
-    const menuContainer = document.getElementsByClassName("custom-topo-context")[0];
+    const menuContainer = document.getElementsByClassName(
+      "custom-topo-context"
+    )[0];
     const { bottom, height } = menuContainer.getBoundingClientRect();
 
     if (bottom > 940) {
-      menuContainer.style.top = 940 - height + 'px';
+      menuContainer.style.top = 940 - height + "px";
     }
-  }, 100)
+  }, 100);
 
   return result;
 }
 
 const getNodes = (mainTopo, event) => {
-
   const model = event.item.getModel();
 
   let { config } = model;
@@ -321,33 +348,40 @@ const getNodes = (mainTopo, event) => {
   const allSelectedNodes = mainTopo.graph.findAllByState("node", "selected");
   const allSelectedEdges = mainTopo.graph.findAllByState("edge", "selected");
 
-  const physicsNodes = allSelectedNodes.filter(item => {
+  const physicsNodes = allSelectedNodes.filter((item) => {
     const model = item.getModel();
-    return !model?.config.isVirtualNode && model.resourceClass !== 'Subnet' && !model?.config?.hasDeleted && model.type !== 'topo-node-terminal'
+    return (
+      !model?.config.isVirtualNode &&
+      model.resourceClass !== "Subnet" &&
+      !model?.config?.hasDeleted &&
+      model.type !== "topo-node-terminal"
+    );
   });
 
   if (physicsNodes.length === 2) {
-    const resourceIds = physicsNodes.map(item => {
+    const resourceIds = physicsNodes.map((item) => {
       return item.getModel().resourceId;
-    })
+    });
     if (mainTopo.$store.getters.resourceMeta.PhysicalLink) {
       result.push({
         label: "创建物理链路",
         onClick: () => {
-          mainTopo.$refs["addPhyLink"].toggleVisible({ fromId: resourceIds[0], toId: resourceIds[1] });
+          mainTopo.$refs["addPhyLink"].toggleVisible({
+            fromId: resourceIds[0],
+            toId: resourceIds[1],
+          });
         },
-      })
+      });
     }
 
     // showContextMenu();
     // return result;
   }
 
-
   // 运行态
-  if (mode === 'default') {
+  if (mode === "default") {
     // 运行态选中多个物理图元
-    if (physicsNodes.length >= 2 && mode === 'default') {
+    if (physicsNodes.length >= 2 && mode === "default") {
       //创建网络风暴规则
       if (mainTopo.$$hiteConfig.topo.config.node.createStorm) {
         result.push({
@@ -356,26 +390,31 @@ const getNodes = (mainTopo, event) => {
             mainTopo.$toPage({
               name: "stormSettingAdd",
               params: {
-                resourceId: physicsNodes.map(item => item.getModel().resourceId),
-              }
+                resourceId: physicsNodes.map(
+                  (item) => item.getModel().resourceId
+                ),
+              },
             });
           },
-        })
+        });
       }
       result.push({
         label: "链路识别",
         onClick: () => {
           // get topo selected
-          const selectedNodes = mainTopo.graph.findAllByState('node', 'selected');
-          const resourceIds = selectedNodes.map(item => item.getModel().resourceId);
+          const selectedNodes = mainTopo.graph.findAllByState(
+            "node",
+            "selected"
+          );
+          const resourceIds = selectedNodes.map(
+            (item) => item.getModel().resourceId
+          );
           mainTopo.$refs.linkRefresh.showDialog(resourceIds);
         },
-      })
+      });
 
       showContextMenu();
     } else {
-
-
       let originData = [];
       // if (config.isVirtualNode || (event.item.hasState('selected') && allSelectedNodes.length > 1)) {
       //   // 事件在虚拟图元，或者选中多个图元时，在物理节点上右键，不做右键菜单展示
@@ -383,9 +422,13 @@ const getNodes = (mainTopo, event) => {
       // }
       if (allSelectedNodes.length < 2) {
         // 需要去查询预置数据
-        if (!config.contextMenuInfo
-          || (config.contextMenuInfo?.length === 0 && !config?.hasDeleted && model.resourceId)) {
-            // 一定要判断 model.resourceId 因为topology.default 是不合适的类型
+        if (
+          !config.contextMenuInfo ||
+          (config.contextMenuInfo?.length === 0 &&
+            !config?.hasDeleted &&
+            model.resourceId)
+        ) {
+          // 一定要判断 model.resourceId 因为topology.default 是不合适的类型
           toolService.getContextMenu(model.resourceClass).then((res) => {
             // <div  class="contextmenu_menu_item contextmenu_menu_item_clickable menu_item menu_item__available">
             //   <span  class="menu_item_label"></span>
@@ -412,7 +455,12 @@ const getNodes = (mainTopo, event) => {
                       mainTopo.$message.error("资源已删除");
                       return;
                     }
-                    contextEvent({mainTopo, type: item.columnValue, model, event});
+                    contextEvent({
+                      mainTopo,
+                      type: item.columnValue,
+                      model,
+                      event,
+                    });
                   },
                 });
               }
@@ -420,11 +468,12 @@ const getNodes = (mainTopo, event) => {
               return list;
             }, []);
 
-            const overContextMenu = mainTopo.$$hiteConfig.topo.config.node.overContextMenu;
+            const overContextMenu =
+              mainTopo.$$hiteConfig.topo.config.node.overContextMenu;
             if (overContextMenu) {
-              originData = originData.filter(item => {
+              originData = originData.filter((item) => {
                 return overContextMenu.includes(item.name);
-              })
+              });
             }
 
             originData = showContextMenu(originData, model, mainTopo, event);
@@ -437,8 +486,7 @@ const getNodes = (mainTopo, event) => {
               zIndex: 9999,
               minWidth: 150,
             });
-
-          })
+          });
         }
 
         // 配置了右键菜单
@@ -450,33 +498,37 @@ const getNodes = (mainTopo, event) => {
   }
 
   if (allSelectedNodes.length > 1) {
-    const layoutBtns = [{
-      label: "对齐方式",
-      children: alignOptions.map(item => ({
-        label: item.label,
-        onClick: () => {
-          mainTopo.$refs.topoTool.changeAlignType(item);
-        },
-      }))
-    }, {
-      label: "布局方式",
-      children: layoutOptions.map(item => ({
-        label: item.label,
-        onClick: () => {
-          mainTopo.$refs.topoTool.changeLayoutType(item);
-        },
-      }))
-    }]
+    const layoutBtns = [
+      {
+        label: "对齐方式",
+        children: alignOptions.map((item) => ({
+          label: item.label,
+          onClick: () => {
+            mainTopo.$refs.topoTool.changeAlignType(item);
+          },
+        })),
+      },
+      {
+        label: "布局方式",
+        children: layoutOptions.map((item) => ({
+          label: item.label,
+          onClick: () => {
+            mainTopo.$refs.topoTool.changeLayoutType(item);
+          },
+        })),
+      },
+    ];
 
     result.push(...layoutBtns);
   }
 
   if (allSelectedNodes.length > 1) {
-    result.push(deleteEventHandle(allSelectedNodes, allSelectedEdges, mainTopo))
+    result.push(
+      deleteEventHandle(allSelectedNodes, allSelectedEdges, mainTopo)
+    );
   }
 
   return result;
-
-}
+};
 
 export default getNodes;

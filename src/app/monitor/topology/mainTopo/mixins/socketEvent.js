@@ -410,7 +410,6 @@ export default {
       }
 
       if (val.topology_element_add || val.topology_line_add) {
-        console.log("!!!", val);
 
         this.setLog({
           topic: "topology_element_line_add",
