@@ -310,6 +310,7 @@
   import { ensureLineLeftPosition, initFishboneData } from "@/app/monitor/alarm/detail/common.js"
 
   export default {
+    name: "SyslogDetail",
     components: {
       AlarmLabel,
       conditionTableVue,

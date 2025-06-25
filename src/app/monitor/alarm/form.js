@@ -1,7 +1,7 @@
 import { mapActions } from "vuex";
 import alarmService from "@/api/monitor/alarmService.js";
 import resourcePicker from "@/app/components/resource/picker/index.vue";
-import { getArray } from "@/utils/index.js";
+import { getArray, tryParse } from "@/utils/index.js";
 import { levelOrderTraversal } from "@/utils/tree";
 import fileService from "@/api/file/fileService.js";
 import kbLabelService from "@/api/kb/kbSetting/kbLabel/kbLabelService";
@@ -26,8 +26,14 @@ import AlarmInput from "@/app/components/alarm/input";
 import { getKeywords } from "./utils/index";
 import VideoPlayDialog from "./detail/components/videoPlayDialog/index.vue";
 import {
+  OFFLINE_ALARM_TYPE,
+  TRAP_ALARM_SOURCE,
+  OFFLINE_ALARM_SOURCE,
+} from "./detail/utils/constant";
+import {
   getVideoDialogCfg,
   getDefaultTrapRuleForm,
+  getStatus2SourceKey,
   formatIpCollectedValue,
   formatCollectedValue,
 } from "./utils/config";
@@ -231,6 +237,10 @@ export default {
           confirmInfo: "",
         },
       },
+      OFFLINE_ALARM_TYPE,
+      TRAP_ALARM_SOURCE,
+      OFFLINE_ALARM_SOURCE,
+      status2SourceKey: getStatus2SourceKey(),
       delayTimeOptions: [
         {
           label: "不延迟",
@@ -390,6 +400,7 @@ export default {
       return alarmService.getAlarm(this.form.id).then((res) => {
         if (res.status == 200) {
           this.form = res.data ? res.data : {};
+          this.form.dataSource = tryParse(this.form.dataSource, {});
           if (!this.form.detectorExpression) {
             this.form.detectorExpression = {};
           }
@@ -397,7 +408,7 @@ export default {
             this.form.syslogExpression = JSON.parse(res.data.syslogExpression);
           }
           if (
-            this.form.alarmType == "perf" &&
+            ["perf", "offline"].includes(this.form.alarmType) &&
             this.form.snapshotIndicatorValue
           ) {
             this.snapshotData = JSON.parse(this.form.snapshotIndicatorValue);

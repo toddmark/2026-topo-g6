@@ -1,3 +1,5 @@
+import { OFFLINE_RECOVER_SOURCE } from "./constant";
+
 export const getPerfIndicatorItemTableConfig = (args = {}) => {
   const { vm } = args;
   const form = vm.formData();
@@ -17,7 +19,11 @@ export const getPerfIndicatorItemTableConfig = (args = {}) => {
     { name: "value", label: "告警值", type: "template", width: 100 },
   ];
 
-  if (form.alarmStatus === "RECOVER") {
+  // 由离线规则恢复告警，列加入”恢复值“
+  if (
+    form.alarmStatus === "RECOVER" &&
+    form.dataSource.recoverSource === OFFLINE_RECOVER_SOURCE
+  ) {
     columns.push({
       name: "recoverValue",
       label: "恢复值",
@@ -82,5 +88,34 @@ export const getPerfIndicatorItemTableConfig = (args = {}) => {
     sort: { column: "value", order: "desc" },
     pageNum: 1,
     pageSize: 15,
+  };
+};
+
+export const getOfflineRecoverTableConfigInTrapAlarm = (args = {}) => {
+  return {
+    height: 300,
+    selectMode: false,
+    columns: [
+      {
+        name: "indicatorLabel",
+        label: "指标名称",
+        sortable: false,
+        width: 100,
+      },
+      {
+        name: "indicatorItemLabel",
+        label: "指标项名称",
+        sortable: false,
+        width: 100,
+      },
+      {
+        name: "value",
+        label: "采集值",
+        type: "template",
+        sortable: false,
+        width: 100,
+      },
+    ],
+    sort: { column: "value", order: "desc" },
   };
 };

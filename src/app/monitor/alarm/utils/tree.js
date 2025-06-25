@@ -45,11 +45,12 @@ export const getAllCount = async (params) => {
               trapHisCount = d.count;
             }
             trapSum += d.count;
-          } else if (d.alarmType == "perf") {
+          } else if (["perf", "offline"].includes(d.alarmType)) {
+            // 离线告警的数量算在性能告警中
             if (d.alarmStatus == "ALARM") {
-              perfCurrCount = d.count;
+              perfCurrCount += d.count;
             } else {
-              perfHisCount = d.count;
+              perfHisCount += d.count;
             }
             perfSum += d.count;
           } else if (d.alarmType == "storm") {

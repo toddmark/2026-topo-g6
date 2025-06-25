@@ -147,14 +147,10 @@
             v-if="form.faReportId"
             >故障分析</hite-button
           >
-          <hite-button
-            key="searchKnowledge"
-            @click="openSearchKbDialog()"
+          <hite-button key="searchKnowledge" @click="openSearchKbDialog()"
             >知识查询</hite-button
           >
-          <hite-button
-            key="addKnowledge"
-            @click="openAddKbDialog()"
+          <hite-button key="addKnowledge" @click="openAddKbDialog()"
             >新增知识</hite-button
           >
         </div>
@@ -164,27 +160,37 @@
           :hideMap="hideMap"
         />
         <detail-perf
-          v-if="form.alarmType == 'perf'"
+          v-else-if="form.alarmType == 'perf'"
           ref="detail"
           :hideMap="hideMap"
           @refreshAlarmStatus="refreshAlarmStatus"
         />
         <detail-storm
-          v-if="form.alarmType == 'storm'"
+          v-else-if="form.alarmType == 'storm'"
           ref="detail"
           :hideMap="hideMap"
           :id="form.id"
         />
         <detail-syslog
-          v-if="form.alarmType == 'syslog'"
+          v-else-if="form.alarmType == 'syslog'"
           ref="detail"
           :hideMap="hideMap"
         />
         <detail-trap
-          v-if="form.alarmType == 'trap'"
+          v-else-if="form.alarmType == 'trap'"
           ref="detail"
           :hideMap="hideMap"
         />
+        <template v-else-if="form.alarmType == OFFLINE_ALARM_TYPE">
+          <detail-trap
+            v-if="form.dataSource.alarmSource == TRAP_ALARM_SOURCE"
+            ref="detail"
+          />
+          <detail-perf
+            v-else-if="form.dataSource.alarmSource == OFFLINE_ALARM_SOURCE"
+            ref="detail"
+          />
+        </template>
       </section>
     </hite-scroll-box>
     <hite-dialog
