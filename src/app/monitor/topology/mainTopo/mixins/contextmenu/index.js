@@ -3,7 +3,7 @@ import getEdgeClickItems from "./edges";
 import getCanvasMenu from "./canvas";
 import { createTopoGraph } from "./nodesEvent";
 import { isFloatImgById } from "../../../g6Assets/utils";
-import { needCheckRules } from "./permissionRule";
+import { filterByPermission } from "./permissionRule";
 
 export default {
   methods: {
@@ -85,15 +85,9 @@ export default {
           return false;
         }
 
-        items = items.filter((item) => {
-          const checkFilter = needCheckRules.find(
-            (checkItem) => checkItem[0] === item.name
-          );
-          if (checkFilter) {
-            return checkFilter[1]({ self: this });
-          }
-          return true;
-        });
+        // 权限校验逻辑
+        items = filterByPermission({menuItems: items, self: this});
+        // 权限校验逻辑 end
 
         this.$contextmenu({
           items,
@@ -105,7 +99,8 @@ export default {
       }
 
       if (!event.item && event.target.isCanvas()) {
-        const items = getCanvasMenu(this);
+        let items = getCanvasMenu(this);
+        items = filterByPermission({ menuItems: items, self: this });
         if (items.length > 0) {
           this.$contextmenu({
             items,

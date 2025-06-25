@@ -5,7 +5,7 @@ import credentialService from "@/api/monitor/credentialService.js";
 import { alignOptions, layoutOptions } from "../../../constant";
 import { deleteEventHandle } from "./nodesEvent";
 import resourceService from "@/api/cmdb/resourceService";
-import { needCheckRules } from "./permissionRule";
+import { filterByPermission } from "./permissionRule";
 
 // this: mainTopo
 
@@ -307,21 +307,11 @@ function showContextMenu(menuList, model, mainTopo, event) {
     // result.push(deleteEventHandle(allSelectedNodes, allSelectedEdges, mainTopo, event))
   }
 
+  // 权限校验逻辑
   if (model) {
-    result = result.filter((item) => {
-      const checkFilter = needCheckRules.find(
-        (checkItem) => checkItem[0] === item.name
-      );
-      // 如果找到校验条件，则根据校验条件返回结果，否则一律返回true
-      if (checkFilter) {
-        return checkFilter[1]({
-          metaName: model.resourceClass,
-          self: mainTopo,
-        });
-      }
-      return true;
-    });
+    result= filterByPermission({menuItems: result, self: mainTopo});
   }
+  // 权限校验逻辑 end
 
   setTimeout(() => {
     const menuContainer = document.getElementsByClassName(
@@ -527,6 +517,9 @@ const getNodes = (mainTopo, event) => {
       deleteEventHandle(allSelectedNodes, allSelectedEdges, mainTopo)
     );
   }
+  // 权限校验逻辑
+  result = filterByPermission({menuItems: result, self: mainTopo});
+  // 权限校验逻辑 end
 
   return result;
 };

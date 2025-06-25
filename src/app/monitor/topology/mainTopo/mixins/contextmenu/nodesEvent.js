@@ -98,6 +98,7 @@ const createTopoGraph = (self) => {
 const deleteEventHandle = (allSelectedNodes, allSelectedEdges, mainTopo, event) => {
   return {
     label: "删除资源",
+    name: "resourceDelete",
     onClick: () => {
       const deleteGroup = [];
       const deleteItems = [];

@@ -18,7 +18,7 @@ const getCanvasMenu = (mainTopo) => {
 
   result.push({
     label: "新增资源",
-    name: "add-new-resource",
+    name: "resourceAdd",
     onClick: () => {
       mainTopo.$refs.addResource.selectMetaAdd.visible = true;
     }

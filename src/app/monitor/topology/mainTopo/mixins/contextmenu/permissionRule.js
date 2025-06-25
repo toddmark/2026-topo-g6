@@ -10,10 +10,7 @@ const needCheckRules = [
     // 设备刷新
     "resourceRefresh",
     ({ metaName, self }) => {
-      return PermissionCheck.hasDiscovery({
-        metaName,
-        self,
-      });
+      return PermissionCheck.hasDiscovery({ metaName, self });
     },
   ],
   [
@@ -23,6 +20,32 @@ const needCheckRules = [
       return PermissionCheck.hasTopoAdd({ self });
     },
   ],
+  [
+    // 删除资源
+    "resourceDelete",
+    ({ metaName, self }) => {
+      return PermissionCheck.hasResourceDelete({ metaName, self });
+    },
+  ],
+  [
+    // 新增资源
+    "resourceAdd",
+    ({ metaName, self }) => {
+      return PermissionCheck.hasResourceAdd({ metaName, self });
+    },
+  ]
 ];
 
-export { needCheckRules };
+const filterByPermission = ({menuItems, self, metaName='network' }) => {
+  return menuItems.filter((item) => {
+    const checkFilter = needCheckRules.find(
+      (checkItem) => checkItem[0] === item.name
+    );
+    if (checkFilter) {
+      return checkFilter[1]({ self, metaName });
+    }
+    return true;
+  });
+};
+
+export { filterByPermission };

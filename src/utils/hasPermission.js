@@ -31,4 +31,18 @@ PermissionCheck.hasTopoAdd = ({ self }) => {
   }
 };
 
+PermissionCheck.hasResourceAdd = ({ metaName = "network", self }) => {
+  const permissions = self.$store.getters.permissions;
+  if (permissions) {
+    return permissions.includes(`cmdb:resource:${metaName}:add`);
+  }
+};
+
+PermissionCheck.hasResourceDelete = ({ metaName = "network", self }) => {
+  const permissions = self.$store.getters.permissions;
+  if (permissions) {
+    return permissions.includes(`cmdb:resource:${metaName}:del`);
+  }
+};
+
 export default PermissionCheck;
