@@ -320,7 +320,8 @@ export default {
             for (let col of this.search.columns) {
               if (col.enumName != null && col.enumName != '') {
                 const dictionaryCache = this.$store.getters.dictionaryInfo;
-                const options = dictionaryCache[col.enumName].options;
+                const dictInfo = dictionaryCache[col.enumName];
+                const options = getArray(dictInfo?.options);
                 const ks = []
 
                 if (col.enumMultiple) {
@@ -328,7 +329,7 @@ export default {
                   keywordsArr.forEach(keywords => {
                     for (let option of options) {
                       if (option.label.toLowerCase().includes(keywords.toLowerCase())) {
-                        const enumValue = this.changeType(dictionaryCache[col.enumName], option.value)
+                        const enumValue = this.changeType(dictInfo, option.value)
                         ks.push(enumValue)
                       }
                     }
@@ -342,8 +343,7 @@ export default {
                     condition: "or"
                   })
                 } else {
-                  const dictInfo = dictionaryCache[col.enumName]
-                  if (dictInfo.dataType === "boolean") {
+                  if (dictInfo?.dataType === "boolean") {
                     for (let option of options) {
                       if (option.label.toLowerCase().includes(this.search.keywords.toLowerCase())) {
                         const enumValue = this.changeType(dictInfo, option.value)
