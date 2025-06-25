@@ -40,6 +40,7 @@ const batchImportNewDeviceToDB = (data = {}) => {
     url: "api/v1/monitor/newDevice/confirm/batch",
     method: "post",
     data: { newDeviceIdList: ids, topologyList },
+    timeout: 0,
   });
 }
 
