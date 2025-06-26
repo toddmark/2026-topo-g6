@@ -295,7 +295,6 @@ export default {
             cb({ node, level, parent }) {
               const children = getArray(node.children);
               const ifDefaultChecked = checkedKeysSet.has(node.name);
-              const ifCustomFlagMenu = node.flag === "1";
               const isGroup = node.type === "group";
 
               // 如果是group类型，并且没有子节点，则不显示
@@ -304,7 +303,7 @@ export default {
                 return false;
               }
 
-              if (ifDefaultChecked || ifCustomFlagMenu) {
+              if (ifDefaultChecked) {
                 node.disabled = true;
                 checkedKeys.push(node.id);
               }

@@ -233,7 +233,6 @@ export default {
             cb: ({ node, level, parent }) => {
               const children = getArray(node.children);
               const ifDefaultChecked = checkedKeysSet.has(node.name);
-              const ifCustomFlagMenu = node.flag === "1";
               const isGroup = node.type === "group";
 
 
@@ -249,7 +248,7 @@ export default {
                 return false;
               }
 
-              if (ifDefaultChecked || ifCustomFlagMenu) {
+              if (ifDefaultChecked) {
                 node.disabled = true;
                 checkedKeys.push(node.id);
               } else if (this.permissionIdList.includes(node.viewId)) {
