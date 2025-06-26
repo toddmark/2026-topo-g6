@@ -657,17 +657,9 @@ export default {
         resourceId: item.resourceId,
       }));
 
-      // 根据规则结果取资源详情
-      const res = await resourceService.topoPeek(nodeResourceIds);
-      let originNodeData = res.data;
+      let originNodeData = serverData.deviceList;
       const createdNodes = [];
-
-      let hasDeletedNodes = serverData.deviceList.filter(item => !nodeResourceIds.map(item => item.resourceId).includes(item.id));
-      hasDeletedNodes = hasDeletedNodes.map(item => {
-        return { ...item, hasDeleted: true }
-      })
-      originNodeData.push(...hasDeletedNodes);
-      let hasDeletedNum = 0;
+      let posIndex = 0;
       originNodeData.forEach((item) => {
         let stormNode = positions.filter(
           (posItem) => posItem.resourceId === item.id
@@ -676,8 +668,8 @@ export default {
         const maxRight = Math.max(...positions.map((item) => item.x));
         const minTop = Math.min(...positions.map((item) => item.y));
         if (!stormNode) {
-          hasDeletedNum += 1;
-          stormNode = { resourceId: item.id, x: maxRight + 100 * hasDeletedNum, y: minTop };
+          posIndex += 1;
+          stormNode = { resourceId: item.id, x: maxRight + 100 * posIndex, y: minTop };
         }
 
         let img = this.__getMetaIcon(item.metaClass);

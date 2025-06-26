@@ -5,71 +5,23 @@
         <div class="play-control-item">
           <label>播放控制</label>
           <div class="item-content item-content-btns">
-            <el-tooltip
-              class="item"
-              effect="dark"
-              content="上一次"
-              placement="top"
-            >
-              <hite-button
-                icon="&#xe6d1;"
-                circle
-                class="replay-btn"
-                :disabled="
-                  !form.timeRange || form.timeRange[0] === form.timeRange[1]
-                "
-                @click.stop="changeOperate('pre')"
-              >
+            <el-tooltip class="item" effect="dark" content="上一次" placement="top">
+              <hite-button icon="&#xe6d1;" circle class="replay-btn" :disabled="!form.timeRange || form.timeRange[0] === form.timeRange[1]
+                " @click.stop="changeOperate('pre')">
               </hite-button>
             </el-tooltip>
-            <el-tooltip
-              v-if="play"
-              class="item"
-              effect="dark"
-              content="暂停"
-              placement="top"
-            >
-              <hite-button
-                icon="&#xe6d4;"
-                circle
-                class="replay-btn"
-                @click="alarmPlay"
-              >
+            <el-tooltip v-if="play" class="item" effect="dark" content="暂停" placement="top">
+              <hite-button icon="&#xe6d4;" circle class="replay-btn" @click="alarmPlay">
               </hite-button>
             </el-tooltip>
-            <el-tooltip
-              v-else
-              class="item"
-              effect="dark"
-              content="播放"
-              placement="top"
-            >
-              <hite-button
-                icon="&#xe6d3;"
-                circle
-                class="replay-btn"
-                :disabled="
-                  !form.timeRange || form.timeRange[0] === form.timeRange[1]
-                "
-                @click="alarmPlay"
-              >
+            <el-tooltip v-else class="item" effect="dark" content="播放" placement="top">
+              <hite-button icon="&#xe6d3;" circle class="replay-btn" :disabled="!form.timeRange || form.timeRange[0] === form.timeRange[1]
+                " @click="alarmPlay">
               </hite-button>
             </el-tooltip>
-            <el-tooltip
-              class="item"
-              effect="dark"
-              content="下一次"
-              placement="top"
-            >
-              <hite-button
-                icon="&#xe6d2;"
-                circle
-                class="replay-btn"
-                :disabled="
-                  !form.timeRange || form.timeRange[0] === form.timeRange[1]
-                "
-                @click="changeOperate('next')"
-              >
+            <el-tooltip class="item" effect="dark" content="下一次" placement="top">
+              <hite-button icon="&#xe6d2;" circle class="replay-btn" :disabled="!form.timeRange || form.timeRange[0] === form.timeRange[1]
+                " @click="changeOperate('next')">
               </hite-button>
             </el-tooltip>
           </div>
@@ -77,27 +29,16 @@
         <div class="play-control-item">
           <label>时间范围</label>
           <div class="item-content">
-            <el-date-picker
-              v-model="form.timeRange"
-              @change="timeRangeChange"
-              type="datetimerange"
-              range-separator="至"
-              start-placeholder="开始日期"
-              end-placeholder="结束日期"
-              value-format="yyyy-MM-dd HH:mm:ss"
-              :picker-options="pickerOptions"
-            >
+            <el-date-picker v-model="form.timeRange" @change="timeRangeChange" type="datetimerange" range-separator="至"
+              start-placeholder="开始日期" end-placeholder="结束日期" value-format="yyyy-MM-dd HH:mm:ss"
+              :picker-options="pickerOptions">
             </el-date-picker>
           </div>
         </div>
         <div class="play-control-item">
           <label>播放频率</label>
           <div class="item-content">
-            <hite-select
-              v-model="interval"
-              placeholder="请选择"
-              :options="options"
-            >
+            <hite-select v-model="interval" placeholder="请选择" :options="options">
             </hite-select>
           </div>
         </div>
@@ -105,28 +46,17 @@
           <label>告警类型</label>
           <div class="item-content">
             <hite-checkbox-group class="check-list" v-model="alarmType">
-              <el-checkbox
-                v-for="(item, index) in alarmOptions"
-                :label="item.value"
-                :key="item.value"
-                >{{ item.label }}</el-checkbox
-              >
+              <el-checkbox v-for="(item, index) in alarmOptions" :label="item.value" :key="item.value">{{ item.label
+                }}</el-checkbox>
             </hite-checkbox-group>
           </div>
         </div>
       </div>
       <div class="play-control-footer">
         <div class="play-control-item">
-          <el-slider
-            class="slider"
-            v-model="slider"
-            :disabled="!form.timeRange"
-            :show-tooltip="false"
+          <el-slider class="slider" v-model="slider" :disabled="!form.timeRange" :show-tooltip="false"
             :min="form.timeRange ? +new Date(form.timeRange[0]) : 0"
-            :max="form.timeRange ? +new Date(form.timeRange[1]) : 1"
-            :marks="marks"
-            @change="sliderChange"
-          ></el-slider>
+            :max="form.timeRange ? +new Date(form.timeRange[1]) : 1" :marks="marks" @change="sliderChange"></el-slider>
         </div>
       </div>
     </div>
@@ -273,7 +203,7 @@ export default {
     timestampToDate(str) {
       return moment(str).format("YYYY-MM-DD HH:mm:ss");
     },
-    loadPage(config) {},
+    loadPage(config) { },
     getTopology(id) {
       this.topologyId = id;
       getTopology(id).then((res) => {
@@ -642,29 +572,46 @@ export default {
         const model = item.getModel();
         if (effectResourceId.includes(model.resourceId?.toString())) {
           const maxLevel = Math.max(...resourceObj[model.resourceId].alarmLevel);
-          console.log('maxLevel',maxLevel);
           item.update({
             alarmCount: resourceObj[model.resourceId].alarmLevel.length,
             maxLevel,
+          });
+        } else {
+          item.update({
+            alarmCount: 0,
+            maxLevel: 0,
           });
         }
       });
       this.graph.getEdges().forEach((item) => {
         let model = item.getModel();
         if (effectResourceId.includes(model.resourceId?.toString())) {
-        let model = item.getModel();
-        const alarmCount = resourceObj[model.resourceId].alarmLevel.length;
-        const maxLevel = Math.max(...resourceObj[model.resourceId].alarmLevel);
-        model = updateArrowColor(model, {
-          AlarmLevel: this.__getTopoAlarmLevel(),
-          updateModel: {
-            alarmCount,
-            maxLevel,
-          },
-        });
+          let model = item.getModel();
+          const alarmCount = resourceObj[model.resourceId].alarmLevel.length;
+          const maxLevel = Math.max(...resourceObj[model.resourceId].alarmLevel);
+          model = updateArrowColor(model, {
+            AlarmLevel: this.__getTopoAlarmLevel(),
+            updateModel: {
+              alarmCount,
+              maxLevel,
+            },
+          });
           item.update({
             alarmCount,
             maxLevel,
+            style: model.style
+          });
+        } else {
+          model = updateArrowColor(model, {
+            AlarmLevel: this.__getTopoAlarmLevel(),
+            updateModel: {
+              alarmCount: 0,
+              maxLevel: 0,
+            },
+          });
+          item.update({
+            alarmCount: 0,
+            maxLevel: 0,
             style: model.style
           });
         }
@@ -712,17 +659,21 @@ export default {
   height: 100%;
   display: flex;
   flex-direction: column;
+
   .graph-container {
     // width: calc(100% - 600px);
     // height: calc(100vh - 120px);
     height: 100%;
     flex: 1;
   }
+
   .play-control {
     padding: 10px 118px 20px 30px;
     border-bottom: 1px solid var(--basic-border-color);
+
     .replay-btn {
       line-height: 22px;
+
       ::v-deep i {
         display: inline-block;
         font-size: 14px !important;
@@ -730,29 +681,36 @@ export default {
         height: 22px !important;
         width: 22px !important;
       }
+
       border-color: var(--basic-border-color);
       padding: 0;
+
       &:hover {
         scale: 1.2;
         transition: all 0.2s;
       }
     }
+
     .slider {
       padding-left: 150px;
       padding-right: 150px;
       margin: 0 auto;
+
       ::v-deep .el-slider__runway {
         .el-slider__stop {
           background: transparent;
         }
+
         .el-slider__marks {
           .el-slider__marks-text {
             white-space: nowrap;
+
             &:first-of-type {
               margin-top: 0;
               top: 50%;
               transform: translate(-150px, -50%);
             }
+
             &:last-of-type {
               margin-top: 0;
               top: 50%;
@@ -762,8 +720,10 @@ export default {
         }
       }
     }
+
     .play-control-header {
       display: flex;
+
       .play-control-item {
         display: flex;
         justify-content: flex-start;
@@ -771,31 +731,37 @@ export default {
         font-size: 14px;
         height: 32px;
         line-height: 32px;
-        > label {
+
+        >label {
           font-weight: 400;
           color: var(--basic-font-color);
           margin-right: 8px;
           width: 56px;
         }
+
         .item-content {
           flex: 1;
           min-width: 100px;
+
           &.item-content-btns {
             width: 102px;
           }
         }
+
         &:nth-child(n + 2) {
           margin-left: 30px;
         }
       }
     }
-    .play-control-footer {
-    }
+
+    .play-control-footer {}
+
     .check-list {
       position: relative;
       top: 2px;
     }
   }
+
   .right-table-container {
     width: 630px;
     height: 100%;
@@ -804,10 +770,12 @@ export default {
     flex-direction: column;
     border-left: 1px solid var(--basic-border-color);
   }
+
   .alarm-play-table {
     flex: 1;
     overflow: hidden;
   }
+
   .time {
     padding-left: 20px;
     padding-right: 20px;
@@ -816,12 +784,14 @@ export default {
     display: flex;
     justify-content: space-between;
   }
+
   .alarm-container {
     flex: 1;
     overflow: hidden;
     display: flex;
     padding-right: 4px;
   }
+
   .ip-table-pagination {
     height: 41px;
     padding-top: 1px;
