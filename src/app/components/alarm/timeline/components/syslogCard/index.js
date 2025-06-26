@@ -32,5 +32,13 @@ export default {
       this.$toResourceDetail({ id, metaClass });
     },
     formateDate,
+    //http://192.168.7.24:8585/browse/NMS2-8187
+    getLogContent({ data }) {
+      let result = data.alarmValue ? JSON.parse(data.alarmValue).label : "";
+      if (!result) {
+        result = JSON.parse(data.alarmValue).content;
+      }
+      return result;
+    },
   },
 };

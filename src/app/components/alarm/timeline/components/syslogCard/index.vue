@@ -59,9 +59,7 @@
               <div class="label">日志内容：</div>
               <div class="value">
                 <hite-placeholder
-                  :value="
-                    data.alarmValue ? JSON.parse(data.alarmValue).label : ''
-                  "
+                  :value="getLogContent({data})"
                 />
               </div>
             </div>
