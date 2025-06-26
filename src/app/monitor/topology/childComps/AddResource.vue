@@ -92,7 +92,7 @@ import formService from "@/api/form/formService.js";
 import formDataService from "@/api/form/formDataService.js";
 import formBody from "@/app/form/running/body.vue";
 import metaResource from "@/app/components/meta/resource/index.vue";
-import { fn } from "clipboard";
+import PermissionCheck from "@/utils/hasPermission";
 
 export default {
   name: "HportalAddResource",
@@ -131,10 +131,8 @@ export default {
 
   computed: {
     isShowRefreshCkb() {
-      const includeMetas = ["ipDevice", "unknownSwitch"];
-      const isIncludeMeta = includeMetas.includes(this.meta);
-
-      return isIncludeMeta || !this.__isMeta(this.meta, "device");
+      console.log('this',this.meta);
+      return PermissionCheck.hasDiscovery({metaName: this.meta, self: this});
     },
   },
 

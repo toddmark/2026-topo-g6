@@ -101,7 +101,7 @@ export default {
       scrollStep: 100,
       moveStep: 200,
       customMenuId: this.randomName(12),
-      tranlateX: 0,
+      tranlateX: 0, // useless
     };
   },
   computed: {
@@ -171,7 +171,6 @@ export default {
           const dragWrapper = info.dragWrapper;
           const containerWidth = info.containerWidth;
           const ifScroll = info.ifScroll;
-            console.log(`😍 setTimeout ifScroll`, ifScroll)
           if (ifScroll) {
             for (let i = 0; i < this.visitedViews.length; i++) {
               const ifExistInVisitedViews =
@@ -571,7 +570,6 @@ export default {
         Object.entries(group).forEach((item) => {
           if (tag.path.includes(item[0]) && item[1].length === 1) {
             delete group[item[0]];
-            console.log("🚀 ~ this.$closePage ~ group:", group, tag);
           }
         });
       });
