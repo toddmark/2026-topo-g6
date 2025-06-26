@@ -98,9 +98,10 @@ export default {
       leftDisabled: false,
       rightDisabled: true,
       posIndex: 0,
-      scrollStep: 10,
-      moveStep: 40,
+      scrollStep: 100,
+      moveStep: 200,
       customMenuId: this.randomName(12),
+      tranlateX: 0,
     };
   },
   computed: {
@@ -170,6 +171,7 @@ export default {
           const dragWrapper = info.dragWrapper;
           const containerWidth = info.containerWidth;
           const ifScroll = info.ifScroll;
+            console.log(`😍 setTimeout ifScroll`, ifScroll)
           if (ifScroll) {
             for (let i = 0; i < this.visitedViews.length; i++) {
               const ifExistInVisitedViews =
@@ -188,12 +190,8 @@ export default {
                 ) {
                   // 激活的tab标签在可见区域右侧被遮挡
                   this.rightDisabled = false;
-                  dragWrapper.style.transform =
-                    "translateX(-" +
-                    (posEle.offsetLeft +
-                      posEle.offsetWidth -
-                      (containerWidth - 28)) +
-                    "px)";
+                  this.tranlateX = posEle.offsetLeft + posEle.offsetWidth - (containerWidth - 28);
+                  dragWrapper.style.transform = "translateX(-" + (this.tranlateX) + "px)";
                   if (i >= this.visitedViews.length - 1) {
                     this.leftDisabled = true;
                   }
@@ -206,6 +204,7 @@ export default {
                   if (i <= 0) {
                     this.rightDisabled = true;
                   }
+                  this.tranlateX = tranlateX;
                 }
                 break;
               }
@@ -228,19 +227,14 @@ export default {
                   left: containerLeft,
                   right: containerRight,
                 } = info.tagsViewContainer.getBoundingClientRect();
+                const tabItemsTotalWidth = info.tabItemsTotalWidth;
                 if (rect.left > containerRight || rect.left < containerLeft) {
                   const dragWrapperWidth =
                     dragWrapper.getBoundingClientRect().width;
-                  let tranlateX = Math.abs(rect.left - containerWidth / 2);
-                  // 左边 24 右边 28 容器宽度 containerWidth
-                  if (tranlateX > dragWrapperWidth - containerWidth - 24 - 28) {
-                    tranlateX = dragWrapperWidth - containerWidth;
-                  }
-                  if (rect.left < 0) {
-                    tranlateX = containerWidth / 2 - rect.left;
-                  }
+                  let tranlateX = - currentTagDom.offsetLeft + containerWidth - rect.width - 30;
+
                   dragWrapper.style.transform =
-                    "translateX(-" + tranlateX + "px)";
+                    "translateX(" + tranlateX + "px)";
                 }
               }
             }
@@ -668,6 +662,7 @@ export default {
 .tag-group-title {
   font-weight: 400;
 }
+
 .tag-group-btn {
   background: var(--tags-view-btn-bg);
   border: 1px solid var(--tags-view-border-color);

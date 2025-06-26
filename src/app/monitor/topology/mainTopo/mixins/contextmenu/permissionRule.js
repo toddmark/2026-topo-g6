@@ -1,10 +1,11 @@
+import PermissionCheck from "@/utils/hasPermission";
+
 /**
  *  needCheckName<Array> {
  *   [0]<string>: item.name,
  *   [1]<boolean>: check permission result
  * }
  */
-import PermissionCheck from "@/utils/hasPermission";
 const needCheckRules = [
   [
     // 设备刷新
