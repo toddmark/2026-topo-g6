@@ -37,6 +37,15 @@ export default {
     list: {
       handler(val) {
         this.alarmLevelOptions = getAlarmLevelOptions({ list: val });
+
+        const { checkedAlarmLevels } = this;
+
+        if (checkedAlarmLevels.length > 0) {
+          val = val.filter((item) =>
+            checkedAlarmLevels.includes(item.alarmLevel)
+          );
+        }
+
         this.resetPageConfig({ list: val });
       },
       immediate: true,
