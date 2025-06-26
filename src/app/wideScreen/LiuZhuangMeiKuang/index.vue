@@ -22,7 +22,7 @@ export default {
   data() {
     return {
       timer: null,
-      interval: 10000,
+      interval: 5,
       playIndex: 1,
       topo3: null,
       topo4: null,
@@ -74,8 +74,12 @@ export default {
             const form = JSON.parse(res.data);
             this.topo3 = this.getTopoId(form.topo1.id[0]);
             this.topo4 = this.getTopoId(form.topo2.id[0]);
-            this.topo1Label = form.topo1.label;
-            this.topo2Label = form.topo2.label;
+            if (form.topo1.label) {
+              this.topo1Label = form.topo1.label;
+            }
+            if (form.topo2.label) {
+              this.topo2Label = form.topo2.label;
+            }
           } catch (error) {
 
           }

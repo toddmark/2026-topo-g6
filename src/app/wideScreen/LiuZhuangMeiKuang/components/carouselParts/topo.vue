@@ -1,7 +1,10 @@
 <template>
   <div class="container" ref="containerWrapper">
     <div class="header">
-      <h1 class="title">{{title}}</h1>
+      <h1 class="title">
+        <img class="logo" src="/static/images/industrialScreen/liuzhuangmeikuang/logo.svg" alt="">
+        {{title}}
+      </h1>
       <span class="set" @click="openSet"
         ><img src="/static/images/custom/zjm/config-btn.svg"
       /></span>
@@ -64,7 +67,7 @@ export default {
   .topo-container {
     margin: 0 auto;
     width: 100vw;
-    height: 75vh;
+    height: 80vh;
   }
 
   .header {
@@ -93,6 +96,10 @@ export default {
       background-clip: text;
       -webkit-background-clip: text; // 背景被裁减为文字的前景色
       -webkit-text-fill-color: transparent; // 文字填充为透明，优先级比color高。
+      .logo {
+        position: relative;
+        top: 5px;
+      }
     }
 
     .set {
