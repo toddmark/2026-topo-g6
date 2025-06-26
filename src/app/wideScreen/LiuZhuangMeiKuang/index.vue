@@ -1,0 +1,121 @@
+<template>
+  <div class="carousel-container" @mousemove="mousemoveOnContainer">
+    <secondVue :class="playIndex === 1 ? 'active' : 'unActive'" />
+    <topoVue :title="topo1Label" :topologyId="topo3" :class="playIndex === 2 ? 'active' : 'unActive'"
+      @stopPlay="stopPlay" @autoPlay="autoPlay" />
+    <topoVue :title="topo2Label" :topologyId="topo4" :class="playIndex === 3 ? 'active' : 'unActive'"
+      @stopPlay="stopPlay" @autoPlay="autoPlay" />
+  </div>
+</template>
+
+<script>
+import secondVue from "./components/carouselParts/second.vue";
+import topoVue from "./components/carouselParts/topo.vue";
+import settingService from "@/api/monitor/settingService.js";
+
+export default {
+  name: "HportalIndex",
+  components: {
+    secondVue,
+    topoVue,
+  },
+  data() {
+    return {
+      timer: null,
+      interval: 10000,
+      playIndex: 1,
+      topo3: null,
+      topo4: null,
+      topo1Label: '中煤新集刘庄矿业网管运营大屏',
+      topo2Label: '中煤新集刘庄矿业网管运营大屏',
+      moveTimer: null,
+      configShow: false,
+    };
+  },
+
+  beforeDestroy() {
+    clearInterval(this.timer);
+  },
+  mounted() {
+    this.autoPlay();
+    this.getTopoIds();
+  },
+
+  methods: {
+    autoPlay(payload) {
+      if (payload) {
+        this.configShow = payload.configShow;
+      }
+      this.timer = setInterval(() => {
+        this.playIndex++;
+        if (this.playIndex > 3) {
+          this.playIndex = 1;
+        }
+      }, this.interval * 1000);
+    },
+
+    stopPlay(payload) {
+      if (payload) {
+        this.configShow = payload.configShow;
+      }
+      clearInterval(this.timer);
+      this.timer = null;
+    },
+    getTopoId(string) {
+      if (typeof string === "string") {
+        return parseInt(string.split("-")[0]);
+      }
+      return 0;
+    },
+    getTopoIds() {
+      settingService.get("liuzhuangmeikuang_widescreen_config").then((res) => {
+        if (res.status === 200) {
+          try {
+            const form = JSON.parse(res.data);
+            this.topo3 = this.getTopoId(form.topo1.id[0]);
+            this.topo4 = this.getTopoId(form.topo2.id[0]);
+            this.topo1Label = form.topo1.label;
+            this.topo2Label = form.topo2.label;
+          } catch (error) {
+
+          }
+        }
+      });
+    },
+    mousemoveOnContainer() {
+      this.stopPlay();
+      clearTimeout(this.moveTimer);
+      if (this.configShow) {
+        return;
+      }
+      this.moveTimer = setTimeout(() => {
+        this.autoPlay();
+        this.isMove = false;
+      }, 1000);
+    },
+  },
+};
+</script>
+
+<style lang="scss" scoped>
+.carousel-container {
+  width: 100%;
+  height: 100%;
+}
+
+.active {
+  position: relative;
+  width: 100%;
+  z-index: 1;
+  opacity: 1;
+  pointer-events: initial;
+}
+
+.unActive {
+  position: absolute;
+  width: 100%;
+  z-index: -99;
+  opacity: 0;
+  pointer-events: none;
+}
+</style>

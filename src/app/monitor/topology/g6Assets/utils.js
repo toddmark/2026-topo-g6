@@ -6,8 +6,8 @@ const nodesToServer = (g6NodesData) => {
   const result = [];
   g6NodesData.forEach((item) => {
     const { x, y, width, height, img, label, type, id } = item.getModel();
-    if (type === 'topo-node-terminal') {
-      return
+    if (type === "topo-node-terminal") {
+      return;
     }
 
     // 过滤悬浮背景节点
@@ -16,7 +16,7 @@ const nodesToServer = (g6NodesData) => {
     }
 
     let tempItem = {
-      ...item.getModel()
+      ...item.getModel(),
     };
 
     if (tempItem.config === undefined) {
@@ -25,12 +25,12 @@ const nodesToServer = (g6NodesData) => {
 
     if (id.includes("temp")) {
       tempItem.tempId = tempItem.id;
-      delete tempItem.id
+      delete tempItem.id;
     } else {
       tempItem = { ...tempItem, id };
     }
 
-    if (tempItem.type.includes('topo-node')) {
+    if (tempItem.type.includes("topo-node")) {
       tempItem.config.nodeType = tempItem.type;
       tempItem.type = "node";
     } else {
@@ -54,7 +54,7 @@ const nodesToServer = (g6NodesData) => {
     result.push(tempItem);
   });
   return result;
-}
+};
 
 // 表结构到节点对象
 const nodesToG6 = (serverNodesData, options) => {
@@ -79,7 +79,7 @@ const nodesToG6 = (serverNodesData, options) => {
       label: label || "",
     };
 
-    if (['node', 'virtualNode'].includes(item.type)) {
+    if (["node", "virtualNode"].includes(item.type)) {
       if (config && config.nodeType) {
         node.type = config.nodeType;
       } else {
@@ -112,7 +112,9 @@ const nodesToG6 = (serverNodesData, options) => {
   });
 
   // 处理同步数据中，没有 x y 的情况。暂定没有位置信息的节点，统一放置在左下角，水平对齐
-  const nodesWithoutPos = result.filter(item => item.x === null || item.y === null);
+  const nodesWithoutPos = result.filter(
+    (item) => item.x === null || item.y === null
+  );
   if (nodesWithoutPos.length > 0) {
     const minX = Math.min(...allX);
     const maxY = Math.max(...allY);
@@ -127,20 +129,18 @@ const nodesToG6 = (serverNodesData, options) => {
       }
       // item.width = item.width === null ? 50 : item.width;
       // item.height = item.height === null ? 50 : item.height;
-    })
+    });
   }
 
-
   return result;
-}
-
+};
 
 // 链路对象到表结构
 const edgesToServer = (g6EdgesData, clearId = true) => {
   const result = [];
-  g6EdgesData.forEach(item => {
+  g6EdgesData.forEach((item) => {
     const { id, source, target, type, style, config } = item.getModel();
-    if (type === 'topo-edge-terminal' || config?.notSave) {
+    if (type === "topo-edge-terminal" || config?.notSave) {
       return;
     }
 
@@ -150,11 +150,11 @@ const edgesToServer = (g6EdgesData, clearId = true) => {
 
     let tempLine = {
       ...item.getModel(),
-    }
+    };
     // source
     if (!isNaN(parseInt(source))) {
       tempLine.fromId = Number(source);
-    } else if (source?.includes('temp')) {
+    } else if (source?.includes("temp")) {
       // 新建的节点还未入库
       tempLine.tempFromId = source;
       if (clearId) {
@@ -165,7 +165,7 @@ const edgesToServer = (g6EdgesData, clearId = true) => {
     // target
     if (!isNaN(parseInt(target))) {
       tempLine.toId = Number(target);
-    } else if (target?.includes('temp')) {
+    } else if (target?.includes("temp")) {
       // 新建的节点还未入库
       tempLine.tempToId = target;
       if (clearId) {
@@ -181,7 +181,7 @@ const edgesToServer = (g6EdgesData, clearId = true) => {
       };
     } else {
       if (clearId) {
-        delete tempLine.id
+        delete tempLine.id;
       }
     }
 
@@ -217,9 +217,9 @@ const edgesToServer = (g6EdgesData, clearId = true) => {
     }
 
     result.push(tempLine);
-  })
+  });
   return result;
-}
+};
 
 // 表结构到链路对象
 const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
@@ -229,25 +229,42 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
   }
 
   const result = [];
-  serverEdgesData.forEach(item => {
-    let { shape, label, config, style, id, fromId, toId,
-      fromResourceId, toResourceId, tempFromId, tempToId, type, source, target } = item;
-
+  serverEdgesData.forEach((item) => {
+    let {
+      shape,
+      label,
+      config,
+      style,
+      id,
+      fromId,
+      toId,
+      fromResourceId,
+      toResourceId,
+      tempFromId,
+      tempToId,
+      type,
+      source,
+      target,
+    } = item;
 
     let tempId = "";
 
     if (id === undefined) {
-      tempId = `temp_${(Math.random() + 1).toString(36).substring(7)}_${new Date().getSeconds()}`;
+      tempId = `temp_${(Math.random() + 1)
+        .toString(36)
+        .substring(7)}_${new Date().getSeconds()}`;
     } else {
       // !如果编辑未保存的临时节点，那么不修改id
-      if (id.toString().includes('temp')) {
+      if (id.toString().includes("temp")) {
         tempId = id;
       } else {
-        tempId = `${id.toString().includes('edge') ? id : (id || resourceId) + '-edge'}`;
+        tempId = `${
+          id.toString().includes("edge") ? id : (id || resourceId) + "-edge"
+        }`;
       }
     }
 
-    let resultLabel = '';
+    let resultLabel = "";
     if (config && config.resourceInfo) {
       // 物理链路
       resultLabel = formatEdgeLabel(item);
@@ -264,12 +281,29 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
       polyline: "topo-polyline",
       cubic: "topo-cubic",
       arc: "topo-arc",
-    }
-    let edgeSource = fromId?.toString() || fromResourceId?.toString() || tempFromId?.toString() || source
-    let edgeTarget = toId?.toString() || toResourceId?.toString() || tempToId?.toString() || target
-    if (typeof id == "string" && id.includes("temp")) { // 临时边，有可能两个节点也是临时的
-      edgeSource = source || fromId?.toString() || fromResourceId?.toString() || tempFromId?.toString()
-      edgeTarget = target || toId?.toString() || toResourceId?.toString() || tempToId?.toString()
+    };
+    let edgeSource =
+      fromId?.toString() ||
+      fromResourceId?.toString() ||
+      tempFromId?.toString() ||
+      source;
+    let edgeTarget =
+      toId?.toString() ||
+      toResourceId?.toString() ||
+      tempToId?.toString() ||
+      target;
+    if (typeof id == "string" && id.includes("temp")) {
+      // 临时边，有可能两个节点也是临时的
+      edgeSource =
+        source ||
+        fromId?.toString() ||
+        fromResourceId?.toString() ||
+        tempFromId?.toString();
+      edgeTarget =
+        target ||
+        toId?.toString() ||
+        toResourceId?.toString() ||
+        tempToId?.toString();
     }
 
     let textColorFill = style?.text?.color || topoConfig.lineTextColor;
@@ -279,8 +313,8 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
       }
       style.text = { color: topoConfig.lineTextColor };
     }
-    if (options.mode === 'widget') {
-      textColorFill = options.theme === 'dark' ? '#ffffff' : '#000000';
+    if (options.mode === "widget") {
+      textColorFill = options.theme === "dark" ? "#ffffff" : "#000000";
     }
     let edge = {
       ...item,
@@ -293,7 +327,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
         ...style,
         lineWidth: style?.lineWidth || 2,
         lineDash: style?.lineDash === 1 ? 1 : [style?.lineDash],
-        stroke: "#5dbc50"
+        stroke: "#5dbc50",
       },
       labelCfg: {
         style: {
@@ -301,7 +335,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
           fontSize: config?.fontSize || 12,
         },
       },
-    }
+    };
 
     if (config && config.disableLineDash) {
       edge.style.lineDash = edge.style.lineDash[0];
@@ -318,7 +352,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
         edge.config = {
           ...edge.config,
           linkLabelType: [],
-        }
+        };
       }
     } else {
       if (edge.config?.linkLabelType) {
@@ -327,7 +361,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
         edge.config = {
           ...edge.config,
           linkLabelType: [],
-        }
+        };
       }
     }
 
@@ -353,15 +387,13 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
         length -= 1;
       }
       edge.labelCfg.refY = length * 7 || 0;
-
     } else {
       edge.labelCfg = {
-        refY: 0
-      }
+        refY: 0,
+      };
     }
 
-
-    if (edge.type === 'topo-polyline') {
+    if (edge.type === "topo-polyline") {
       // 折线
       edge.style.startArrow = false;
       edge.style.endArrow = false;
@@ -381,7 +413,9 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
           let fromNode = graph?.findById(edge.source.toString());
           if (!fromNode && currentNodes) {
             fromNode = currentNodes.filter(
-              (item) => item.getModel().resourceId?.toString() === edge.source?.toString()
+              (item) =>
+                item.getModel().resourceId?.toString() ===
+                edge.source?.toString()
             )[0];
           }
           let width = 50;
@@ -411,10 +445,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
               lineDash: [0],
               d: width / 2,
             };
-
           }
-
-
         } else {
           edge.style.startArrow = {
             path: G6.Arrow.vee(10, 10, 25),
@@ -429,7 +460,9 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
           let toNode = graph?.findById(edge.target.toString());
           if (!toNode && currentNodes) {
             toNode = currentNodes.filter(
-              (item) => item.getModel().resourceId?.toString() === edge.target?.toString()
+              (item) =>
+                item.getModel().resourceId?.toString() ===
+                edge.target?.toString()
             )[0];
           }
           let width = 50;
@@ -458,9 +491,8 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
               stroke: result.stroke,
               lineDash: [0],
               d: width / 2,
-            }
+            };
           }
-
         } else {
           edge.style.endArrow = {
             path: G6.Arrow.vee(10, 10, 25),
@@ -473,21 +505,20 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
       }
     }
 
-
     // 字段同步逻辑
     if (edge.config?.resourceInfo?.monitorState) {
       edge.monitorState = edge.config?.resourceInfo?.monitorState;
     }
 
     result.push(edge);
-  })
+  });
   return result;
-}
+};
 
 const getAlignType = (type, nodeItems) => {
-  const yAxis = ['verticalAvg'];
-  let sortableX = []
-  let sortableY = []
+  const yAxis = ["verticalAvg"];
+  let sortableX = [];
+  let sortableY = [];
   if (yAxis.includes(type)) {
     sortableY = nodeItems.sort((a, b) => {
       return a.getModel().y - b.getModel().y;
@@ -498,19 +529,21 @@ const getAlignType = (type, nodeItems) => {
     });
   }
 
+  let nodes = nodeItems.map((item) => item.getModel());
+  const allX = nodes.map((item) => item.x);
+  const { allMinX, allMaxX, allMinY, allMaxY } = nodeItems.reduce(
+    (acc, cur) => {
+      const itemBox = cur.getBBox();
+      acc.allMinX.push(itemBox.minX);
+      acc.allMaxX.push(itemBox.maxX);
+      acc.allMinY.push(itemBox.minY);
+      acc.allMaxY.push(itemBox.maxY);
+      return acc;
+    },
+    { allMinX: [], allMaxX: [], allMinY: [], allMaxY: [] }
+  );
 
-  let nodes = nodeItems.map(item => item.getModel());
-  const allX = nodes.map(item => item.x);
-  const { allMinX, allMaxX, allMinY, allMaxY } = nodeItems.reduce((acc, cur) => {
-    const itemBox = cur.getBBox();
-    acc.allMinX.push(itemBox.minX);
-    acc.allMaxX.push(itemBox.maxX);
-    acc.allMinY.push(itemBox.minY);
-    acc.allMaxY.push(itemBox.maxY);
-    return acc;
-  }, { allMinX: [], allMaxX: [], allMinY: [], allMaxY: [] })
-
-  const allY = nodes.map(item => item.y);
+  const allY = nodes.map((item) => item.y);
   const minX = Math.min(...allMinX);
   const maxX = Math.max(...allMaxX);
   const minY = Math.min(...allMinY);
@@ -520,67 +553,85 @@ const getAlignType = (type, nodeItems) => {
   const result = [];
   switch (type) {
     case "left":
-      nodeItems.forEach(item => {
-        result.push({ node: item, model: { ...item.getModel(), x: Math.round(minX) } })
-      })
+      nodeItems.forEach((item) => {
+        result.push({
+          node: item,
+          model: { ...item.getModel(), x: Math.round(minX) },
+        });
+      });
       break;
     case "right":
-      nodeItems.forEach(item => {
+      nodeItems.forEach((item) => {
         const itemBox = item.getBBox();
-        result.push({ node: item, model: { ...item.getModel(), x: Math.round(maxX - itemBox.width) } })
-      })
+        result.push({
+          node: item,
+          model: { ...item.getModel(), x: Math.round(maxX - itemBox.width) },
+        });
+      });
       break;
     case "centerHorizontal":
-      nodeItems.forEach(item => {
+      nodeItems.forEach((item) => {
         const itemBox = item.getBBox();
-        result.push({ node: item, model: { ...item.getModel(), x: centerX - itemBox.width / 2 } })
-      })
+        result.push({
+          node: item,
+          model: { ...item.getModel(), x: centerX - itemBox.width / 2 },
+        });
+      });
       break;
     case "verticalCenter":
-      nodeItems.forEach(item => {
+      nodeItems.forEach((item) => {
         const itemBox = item.getBBox();
-        result.push({ node: item, model: { ...item.getModel(), y: centerY - itemBox.height / 2 } })
-      })
+        result.push({
+          node: item,
+          model: { ...item.getModel(), y: centerY - itemBox.height / 2 },
+        });
+      });
       break;
     case "top":
-      nodeItems.forEach(item => {
-        result.push({ node: item, model: { ...item.getModel(), y: Math.round(minY) } })
-      })
+      nodeItems.forEach((item) => {
+        result.push({
+          node: item,
+          model: { ...item.getModel(), y: Math.round(minY) },
+        });
+      });
       break;
     case "bottom":
-      nodeItems.forEach(item => {
+      nodeItems.forEach((item) => {
         const itemBox = item.getBBox();
-        result.push({ node: item, model: { ...item.getModel(), y: Math.round(maxY - itemBox.height) } })
-      })
+        result.push({
+          node: item,
+          model: { ...item.getModel(), y: Math.round(maxY - itemBox.height) },
+        });
+      });
       break;
     case "horizontalAvg":
       const startX = sortableX[0].getBBox().x;
       const avgX = (sortableX.at(-1).getBBox().x - startX) / (nodes.length - 1);
       sortableX.forEach((item, index) => {
         const offX = startX + index * avgX;
-        result.push({ node: item, model: { ...item.getModel(), x: offX } })
-      })
+        result.push({ node: item, model: { ...item.getModel(), x: offX } });
+      });
       break;
     case "verticalAvg":
       const startY = sortableY[0].getBBox().y;
       const avgY = (sortableY.at(-1).getBBox().y - startY) / (nodes.length - 1);
       sortableY.forEach((item, index) => {
         const offY = startY + index * avgY;
-        result.push({ node: item, model: { ...item.getModel(), y: offY } })
-      })
+        result.push({ node: item, model: { ...item.getModel(), y: offY } });
+      });
       break;
 
     default:
       break;
   }
   return result;
-}
-
+};
 
 const combosToServer = (g6CombosData) => {
   const result = [];
-  g6CombosData.forEach(item => {
-    const { config, x, y, width, height, img, label, type, id } = item.getModel();
+  g6CombosData.forEach((item) => {
+    const { config, x, y, width, height, img, label, type, id } =
+      item.getModel();
     let tempItem = {
       ...item.getModel(),
       x: parseInt(x),
@@ -589,7 +640,7 @@ const combosToServer = (g6CombosData) => {
 
     if (id.includes("temp")) {
       tempItem.tempId = tempItem.id;
-      delete tempItem.id
+      delete tempItem.id;
     } else {
       tempItem = { ...tempItem, id };
     }
@@ -607,8 +658,8 @@ const combosToServer = (g6CombosData) => {
       tempItem.config.collapsed = collapsed;
     } else {
       tempItem.config = {
-        collapsed: collapsed
-      }
+        collapsed: collapsed,
+      };
     }
 
     if (!tempItem.img) {
@@ -627,14 +678,14 @@ const combosToServer = (g6CombosData) => {
     }
 
     result.push(tempItem);
-  })
+  });
 
   return result;
-}
+};
 
 const combosToG6 = (serverCombosData, topoConfig) => {
   const result = [];
-  serverCombosData.forEach(item => {
+  serverCombosData.forEach((item) => {
     if (item.type !== "group") {
       return;
     }
@@ -649,7 +700,7 @@ const combosToG6 = (serverCombosData, topoConfig) => {
           fill: style.labelColor || topoConfig.labelColor,
         },
       },
-    }
+    };
 
     if (combo.type === "group") {
       combo.type = "topo-combo";
@@ -692,13 +743,12 @@ const combosToG6 = (serverCombosData, topoConfig) => {
   });
 
   return result;
-}
+};
 
 const executeAnimation = (node, graph, focus = true) => {
-
-  graph.get('canvas').set('localRefresh', false)
+  graph.get("canvas").set("localRefresh", false);
   // graph.stopAnimate();
-  let targetImg = node.get('group').findAll(() => true);
+  let targetImg = node.get("group").findAll(() => true);
   const { type } = node.getModel();
 
   // normal style
@@ -706,31 +756,33 @@ const executeAnimation = (node, graph, focus = true) => {
   if (focus) {
     graph.stopAnimate();
     graph.focusItem(node, true, {
-      easing: 'easeCubic',
+      easing: "easeCubic",
       duration: 400,
     });
   }
 
   if (type === "topo-node") {
-    const hideItems = []
-    targetImg.forEach(item => {
+    const hideItems = [];
+    targetImg.forEach((item) => {
       const { width, height, r, x, y, fontSize } = item.attrs;
-      const name = item.get('name');
+      const name = item.get("name");
 
       // 不响应动画
-      if ([
-        "alarm-marker-shape",
-        "alarm-text-shape",
-        "performance-circle-shape",
-        "breath-circle-shape",
-        "rm-device-node-image-shape"
-      ].includes(name)) {
+      if (
+        [
+          "alarm-marker-shape",
+          "alarm-text-shape",
+          "performance-circle-shape",
+          "breath-circle-shape",
+          "rm-device-node-image-shape",
+        ].includes(name)
+      ) {
         item.hide();
         hideItems.push(item);
         return;
       }
 
-      if (name.includes("node-text-shape") || name === 'link-ip-shape') {
+      if (name.includes("node-text-shape") || name === "link-ip-shape") {
         item.animate(
           (ratio) => {
             const diff = ratio <= 0.5 ? ratio * 100 : (1 - ratio) * 100;
@@ -742,8 +794,8 @@ const executeAnimation = (node, graph, focus = true) => {
           },
           {
             duration: 2000,
-            easing: 'easeCubic',
-          },
+            easing: "easeCubic",
+          }
         );
       } else {
         const sizeRatio = width / height;
@@ -759,38 +811,43 @@ const executeAnimation = (node, graph, focus = true) => {
           },
           {
             duration: 2000,
-            easing: 'easeCubic',
+            easing: "easeCubic",
             callback: () => {
-              hideItems.forEach(item => {
+              hideItems.forEach((item) => {
                 item.show();
-              })
-            }
-          },
+              });
+            },
+          }
         );
       }
-    })
-  } else if (type === 'topo-node-card') {
-    const hideItems = []
-    targetImg.forEach(item => {
+    });
+  } else if (type === "topo-node-card") {
+    const hideItems = [];
+    targetImg.forEach((item) => {
       const { width, height, r, x, y, fontSize } = item.attrs;
-      const name = item.get('name');
+      const name = item.get("name");
 
       // 不响应动画
-      if ([
-        // 'card-node-image-shape',
-        "card-alarm-marker-shape",
-        "card-alarm-text-shape",
-        "card-breath-circle-shape",
-        "rm-device-node-image-shape"
-      ].includes(name)) {
+      if (
+        [
+          // 'card-node-image-shape',
+          "card-alarm-marker-shape",
+          "card-alarm-text-shape",
+          "card-breath-circle-shape",
+          "rm-device-node-image-shape",
+        ].includes(name)
+      ) {
         item.hide();
         hideItems.push(item);
         return;
       }
 
-      if (name.includes("card-node-text-rect-shape") || name === 'link-ip-shape') {
+      if (
+        name.includes("card-node-text-rect-shape") ||
+        name === "link-ip-shape"
+      ) {
         // 卡片模式文字底图色块
-        const textHeight = item.attr('height');
+        const textHeight = item.attr("height");
 
         item.animate(
           (ratio) => {
@@ -800,13 +857,13 @@ const executeAnimation = (node, graph, focus = true) => {
               x: x - diff / 2,
               y: y + diff / 4,
               width: parseInt(width + diff),
-              height: parseInt(textHeight + diff * 0.8 / sizeRatio),
+              height: parseInt(textHeight + (diff * 0.8) / sizeRatio),
             };
           },
           {
             duration: 2000,
-            easing: 'easeCubic',
-          },
+            easing: "easeCubic",
+          }
         );
       } else if (name.includes("card-node-text-shape-")) {
         //卡片文字
@@ -821,8 +878,8 @@ const executeAnimation = (node, graph, focus = true) => {
           },
           {
             duration: 2000,
-            easing: 'easeCubic',
-          },
+            easing: "easeCubic",
+          }
         );
       } else {
         const sizeRatio = width / height;
@@ -838,21 +895,21 @@ const executeAnimation = (node, graph, focus = true) => {
           },
           {
             duration: 2000,
-            easing: 'easeCubic',
+            easing: "easeCubic",
             callback: () => {
-              hideItems.forEach(item => {
+              hideItems.forEach((item) => {
                 item.show();
-              })
-            }
-          },
+              });
+            },
+          }
         );
       }
-    })
-  } else if (type === 'topo-node-terminal') {
-    const hideItems = []
-    targetImg.forEach(item => {
+    });
+  } else if (type === "topo-node-terminal") {
+    const hideItems = [];
+    targetImg.forEach((item) => {
       const { width, height, r, x, y, fontSize } = item.attrs;
-      const name = item.get('name');
+      const name = item.get("name");
 
       if (name.includes("node-terminal-text-shape")) {
         item.animate(
@@ -866,8 +923,8 @@ const executeAnimation = (node, graph, focus = true) => {
           },
           {
             duration: 2000,
-            easing: 'easeCubic',
-          },
+            easing: "easeCubic",
+          }
         );
       } else {
         const sizeRatio = width / height;
@@ -883,21 +940,21 @@ const executeAnimation = (node, graph, focus = true) => {
           },
           {
             duration: 2000,
-            easing: 'easeCubic',
+            easing: "easeCubic",
             callback: () => {
-              hideItems.forEach(item => {
+              hideItems.forEach((item) => {
                 item.show();
-              })
-            }
-          },
+              });
+            },
+          }
         );
       }
-    })
+    });
   }
 
   setTimeout(() => {
-    graph.get('canvas').set('localRefresh', true);
-  }, 3000)
+    graph.get("canvas").set("localRefresh", true);
+  }, 3000);
 };
 
 const isFloatImgById = (id) => {
@@ -909,13 +966,15 @@ const isFloatImgById = (id) => {
 
 const isVirtualNode = (model) => {
   return model.config?.isVirtualNode;
-}
+};
 
 const Grid = {
   show: () => {
     const appMain = document.getElementsByClassName("app-main")[0];
     const gridDiv = document.getElementsByClassName("g6-grid-container")[0];
-    const templateDiv = document.getElementsByClassName("template_resize_container")[0];
+    const templateDiv = document.getElementsByClassName(
+      "template_resize_container"
+    )[0];
     if (appMain) {
       // appMain.style.background = "none";
     }
@@ -923,8 +982,7 @@ const Grid = {
       templateDiv.style.background = "none";
     }
     gridDiv.style.display = "block";
-    gridDiv.style.backgroundColor =
-      "var(--basic-bg-color)";
+    gridDiv.style.backgroundColor = "var(--basic-bg-color)";
   },
   hide: (parent) => {
     const appMain = document.getElementsByClassName("app-main")[0];
@@ -934,7 +992,9 @@ const Grid = {
     } else {
       gridDiv = document.getElementsByClassName("g6-grid-container")[0];
     }
-    const templateDiv = document.getElementsByClassName("template_resize_container")[0];
+    const templateDiv = document.getElementsByClassName(
+      "template_resize_container"
+    )[0];
     if (appMain) {
       appMain.style.background = "";
     }
@@ -944,12 +1004,11 @@ const Grid = {
     if (gridDiv) {
       gridDiv.style.display = "none";
     }
-
-  }
-}
+  },
+};
 
 const formatEdgeLabel = (edgeModel) => {
-  let resultLabel = '';
+  let resultLabel = "";
   const { config } = edgeModel;
   if (!config) {
     return;
@@ -960,54 +1019,51 @@ const formatEdgeLabel = (edgeModel) => {
     if (config.linkLabelType.includes(linkLabelOptions[0].value)) {
       resultLabel = labelName;
     }
-
   } else {
     // 物理链路
     if (config.resourceInfo) {
-
-      const { label, metaClass, ip, fromPortName, toPortName, } = config.resourceInfo;
+      const { label, metaClass, ip, fromPortName, toPortName } =
+        config.resourceInfo;
       const switchLabel = config.linkLabelType || [];
 
       if (switchLabel.length === 0) {
-        resultLabel = ""
+        resultLabel = "";
       }
 
       if (switchLabel.includes("labelName") && labelName) {
         // 链路名称
-        resultLabel += labelName + '\n';
+        resultLabel += labelName + "\n";
       }
 
       if (switchLabel.includes("label") && label) {
         // 资源名称
-        resultLabel += label + '\n';
+        resultLabel += label + "\n";
       }
 
       if (switchLabel.includes("port")) {
         // resultLabel += `[${fromPortName || '空'}]-[${toPortName || '空'}]\n`;
       }
     }
-
   }
 
   return resultLabel;
-}
+};
 
 const formatEdgeColor = (edgeModel, options) => {
-  let { deviceOff, style, workingState, stpStatus, maxLevel, monitorState } = edgeModel;
+  let { deviceOff, style, workingState, stpStatus, maxLevel, monitorState } =
+    edgeModel;
   let { AlarmLevel, alarmFilter } = options;
 
   let result = {
     stroke: "#5dbc50",
     lineDash: style.lineDash,
-  }
-
+  };
 
   //!颜色优先级： 一端离线 = 离线状态 < 告警等级
 
   if (!alarmFilter) {
     alarmFilter = 1;
   }
-
 
   // 离线状态
   if (stpStatus && stpStatus !== "0") {
@@ -1028,85 +1084,85 @@ const formatEdgeColor = (edgeModel, options) => {
 
   // 告警等级
   if (
-    AlarmLevel[maxLevel]?.color
-    && maxLevel >= alarmFilter
-    && monitorState !== '0'
+    AlarmLevel[maxLevel]?.color &&
+    maxLevel >= alarmFilter &&
+    monitorState !== "0"
   ) {
     result.stroke = AlarmLevel[maxLevel]?.color;
   }
 
   return result;
-}
+};
 
 // combo收起时，逻辑链路颜色
 const formatComboCollapsedEdgeColor = (cfg, options) => {
   let { style, attrs } = cfg;
   let { AlarmLevel, alarmFilter } = options;
-  const maxLevel = attrs.maxLevel || 0
+  const maxLevel = attrs.maxLevel || 0;
 
   let result = {
     stroke: "#5dbc50",
     lineDash: style.lineDash,
-  }
+  };
 
   if (!alarmFilter) {
     alarmFilter = 1;
   }
 
-  if (
-    AlarmLevel[maxLevel]?.color
-    && maxLevel >= alarmFilter
-  ) {
+  if (AlarmLevel[maxLevel]?.color && maxLevel >= alarmFilter) {
     result.stroke = AlarmLevel[maxLevel]?.color;
   }
 
   return result;
-}
+};
 
 const getPosIndex = (target, edgeShape) => {
   let wantPos = 0;
   const shape = edgeShape;
   for (let i = 0; i <= 200; i++) {
     const indexPoint = shape.getPoint(i / 200);
-    const distance = Math.sqrt(Math.pow(target.x - indexPoint.x, 2) + Math.pow(target.y - indexPoint.y, 2));
+    const distance = Math.sqrt(
+      Math.pow(target.x - indexPoint.x, 2) +
+        Math.pow(target.y - indexPoint.y, 2)
+    );
     if (distance < 5) {
       wantPos = i;
     }
   }
   return wantPos;
-}
+};
 
 const isWholeNetTopo = (name) => {
-  return name === 'default_topology';
-}
+  return name === "default_topology";
+};
 
 const formatBytes = (bytes, decimals = 2) => {
   // if (!+bytes) return '0 Bytes'
-  if (bytes.toString().includes('bit/s')) {
-    if (bytes.toString().includes('E')) {
-      bytes = bytes.replace('bit/s', '');
-      const [value, unit] = bytes.split('E');
+  if (bytes.toString().includes("bit/s")) {
+    if (bytes.toString().includes("E")) {
+      bytes = bytes.replace("bit/s", "");
+      const [value, unit] = bytes.split("E");
       bytes = parseFloat(value / 8) * Math.pow(10, unit);
     } else {
       bytes = parseFloat(bytes) / 8;
     }
   }
 
-  const k = 1024
-  const dm = decimals < 0 ? 0 : decimals
-  const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB']
+  const k = 1024;
+  const dm = decimals < 0 ? 0 : decimals;
+  const sizes = ["Bytes", "KB", "MB", "GB", "TB", "PB", "EB", "ZB", "YB"];
 
-  const i = Math.floor(Math.log(bytes) / Math.log(k))
+  const i = Math.floor(Math.log(bytes) / Math.log(k));
   if (isNaN(i) || !isFinite(i)) {
-    return '0 bit'
+    return "0 bit";
   }
-  return `${parseFloat((bytes / Math.pow(k, i)).toFixed(dm))} ${sizes[i]}`
-}
+  return `${parseFloat((bytes / Math.pow(k, i)).toFixed(dm))} ${sizes[i]}`;
+};
 
-let lock = false
+let lock = false;
 const renderHull = (graph, nodesIds, combosId = [], config = null) => {
   if (config) {
-    if (config.nodeStyle !== 'normal') {
+    if (config.nodeStyle !== "normal") {
       return;
     }
   }
@@ -1116,25 +1172,25 @@ const renderHull = (graph, nodesIds, combosId = [], config = null) => {
   // }
 
   if (lock) {
-    return
+    return;
   }
-  lock = true
+  lock = true;
   const mode = graph.getCurrentMode();
   // if (mode !== 'default') {
   //   return;
   // }
-  const hullMap = graph.getHulls()
-  const hull = hullMap?.['storm-hull']
+  const hullMap = graph.getHulls();
+  const hull = hullMap?.["storm-hull"];
   if (!nodesIds || nodesIds.length === 0) {
     if (hull) {
       graph.removeHulls();
     }
-    lock = false
+    lock = false;
     return;
   }
 
   if (combosId.length > 0) {
-    Array.from(new Set(combosId)).forEach(item => {
+    Array.from(new Set(combosId)).forEach((item) => {
       const combo = graph.findById(item);
       const model = combo.getModel();
       //* 网络风暴不应该锁定分组，但要默认展开发生风暴的分组
@@ -1143,13 +1199,13 @@ const renderHull = (graph, nodesIds, combosId = [], config = null) => {
       graph.updateCombo(combo, {
         ...model,
       });
-    })
+    });
   }
   if (!hull) {
     // graph.removeHulls();
 
     if (combosId.length > 0) {
-      Array.from(new Set(combosId)).forEach(item => {
+      Array.from(new Set(combosId)).forEach((item) => {
         const combo = graph.findById(item);
         const model = combo.getModel();
         //* 网络风暴不应该锁定分组，但要默认展开发生风暴的分组
@@ -1158,9 +1214,9 @@ const renderHull = (graph, nodesIds, combosId = [], config = null) => {
         graph.updateCombo(combo, {
           ...model,
         });
-      })
+      });
     }
-    lock = false
+    lock = false;
     // return;
 
     return graph.createHull({
@@ -1175,29 +1231,30 @@ const renderHull = (graph, nodesIds, combosId = [], config = null) => {
     });
   } else {
     hull.updateData(nodesIds);
-    lock = false
-    return hull
+    lock = false;
+    return hull;
   }
-
-}
+};
 
 const formatUptime = (timeStamp) => {
   let time = Number(timeStamp);
   const day = Math.floor(time / 100 / 86400);
   let str = "";
   if (day > 0) {
-    str = day + '天';
+    str = day + "天";
   }
-  const hours = Math.floor(time / 100 % 86400 / 3600);
+  const hours = Math.floor(((time / 100) % 86400) / 3600);
   if (hours > 0) {
-    str += hours + '小时';
+    str += hours + "小时";
   }
   return str;
-}
+};
 
 const getDefaultColor = () => {
-  return window.localStorage.getItem('theme') === 'dark' ? "#ffffff" : "#000000";
-}
+  return window.localStorage.getItem("theme") === "dark"
+    ? "#ffffff"
+    : "#000000";
+};
 
 /**
  * 由于链路的颜色箭头不能同步在 topoEdge.js 里处理，所以用该方法补足同步处理过程
@@ -1222,13 +1279,17 @@ const updateArrowColor = (edgeModel, options) => {
     edgeModel.style.endArrow.stroke = result.stroke;
   }
   return edgeModel;
-}
+};
 
 const formatTextColor = ({ fill, ref }) => {
   if (ref.mode === "widget") {
     // 是否匹配主题色，默认true
     if (ref.matchingThemeColor) {
       fill = ref.$$theme === "dark" ? "#ffffff" : "#000000";
+    }
+    // 工业大屏用
+    if (ref.theme === "dark") {
+      fill = ref.theme === "dark" ? "#ffffff" : "#000000";
     }
   } else if (ref.config?.backgroundSet.bgImg === "") {
     // 阻止底色与主题色相同导致文本看不清
