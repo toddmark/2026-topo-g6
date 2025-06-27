@@ -35,25 +35,11 @@ export default {
       dashboardId: null,
       panelSumIndialog: false,
       isUseInDialog: false,
+      zoomItem: null,
     }
   },
   activated() {
-    for (let w of this.widgets) {
-      this.$set(w, 'zoom', false)
-    }
-    let dashboardContainer = null
-    if (this.params && this.params.resourceId != null) {
-      dashboardContainer = document.querySelector('#performance-detail' + this.params.resourceId)
-    }
-    if (!dashboardContainer) {
-      dashboardContainer = document.querySelector('#dm' + this.dashboardMetaId)
-    }
-    const ele = dashboardContainer.querySelectorAll('.widget-item')
-    if (ele && ele.length > 0) {
-      ele.forEach(e => {
-        e.parentNode.removeChild(e)
-      })
-    }
+    this.zoomOut();
     this.showWdList = true
   },
   deactivated() {
@@ -144,11 +130,14 @@ export default {
         container: this.isUseInDialog ? this.$refs.container : void 0,
       });
 
+      this.zoomItem = item;
       item.zoom = true;
     },
-    zoomOut({ item }) {
-      this.$zoomOut();
+    zoomOut({ item = this.zoomItem } = {}) {
+      if (!item) return;
 
+      this.$zoomOut();
+      this.zoomItem = null;
       item.zoom = false;
     },
     zoomWidget(item) {
