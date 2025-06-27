@@ -96,6 +96,7 @@
                         paramKey="userId"
                         paramLabel="userName"
                         @closeItem="closePerson"
+                        @clickItem="clickPerson"
                         placeholder="请输入"
                       >
                         <div
