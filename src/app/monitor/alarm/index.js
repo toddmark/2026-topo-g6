@@ -8,6 +8,7 @@ import { HISTORY } from "./utils/constant";
 import { deleteAlarm, deleteAllAlarms } from "./utils/request";
 import RecoverDialog from "./components/recoverDialog/index.vue";
 import { getRecoverDialogCfg } from "./utils/config";
+import { getAlarmTypeArray, getAlarmTypeString } from "./utils/index";
 
 export default {
   name: 'alarm',
@@ -448,6 +449,8 @@ export default {
     loadPage(config) {
       config.filters = [...config.filters, ...this.config.filters]
       config = { ...this.config, ...config }
+      config.alarmType = getAlarmTypeArray({ currType: config.alarmType });
+
       if(!this.isExport) {
         alarmService.queryAlarmList(config).then(res => {
           if (res.status == 200) {
@@ -829,8 +832,10 @@ export default {
       })
     },
     detectDelayAlarm() {
+      const alarmType = getAlarmTypeArray({ currType: this.currTreeType });
+
       const config = {
-        alarmType: this.currTreeType,
+        alarmType,
         filters: [
           this.__newFilter({
             column: 'valid',
@@ -842,6 +847,7 @@ export default {
         pageNum: 1,
         pageSize: 1
       }
+
       alarmService.queryAlarmDealyList(config).then(res => {
         if (res.status == 200) {
           if(res.data.rows && res.data.rows.length > 0) {
@@ -875,7 +881,10 @@ export default {
         })
       ]
       config.filters = [...config.filters, ...this.delayAlarmConfig.filters]
-      config.alarmType = this.currTreeType
+
+      const alarmType = getAlarmTypeArray({ currType: this.currTreeType });
+      config.alarmType = alarmType
+
       alarmService.queryAlarmDealyList(config).then(res => {
         if (res.status == 200) {
           this.delayAlarmPage = res.data.rows
@@ -933,9 +942,9 @@ export default {
       const { action } = await this.$commonHiteConfirm({ text: "确认清空吗?" });
       if (action === "cancel") return;
 
-      const { success, data, message } = await deleteAllAlarms({
-        alarmType: this.currTreeType,
-      });
+      const alarmType = getAlarmTypeString({ currType: this.currTreeType });
+
+      const { success, data, message } = await deleteAllAlarms({ alarmType });
 
       if (success) {
         this.$deleteInfo(data);
