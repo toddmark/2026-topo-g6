@@ -14,6 +14,13 @@ export const getRecoverDialogCfg = () => {
   };
 };
 
+export const getStatus2SourceKey = () => {
+  return {
+    ALARM: "alarmSource",
+    RECOVER: "recoverSource",
+  };
+};
+
 export const getDefaultTrapRuleForm = (args = {}) => {
   const { flag } = args;
 

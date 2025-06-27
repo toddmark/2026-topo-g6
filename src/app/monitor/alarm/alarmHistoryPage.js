@@ -4,6 +4,7 @@ import formDataService from "@/api/form/formDataService.js";
 import { getString, tryParse } from "@/utils/index";
 import { getTreeDataWithCount, getTreeData } from "./utils/tree";
 import AlarmLabel from '@/app/components/alarm/label';
+import { getAlarmTypeArray } from "./utils/index";
 // setAlarmLevelRingConifg
 
 export default {
@@ -324,6 +325,7 @@ export default {
       config = { ...this.config, ...config }
       const model = JSON.parse(JSON.stringify(config));
       model.filters = this.__andFilters(model.filters, this.alarmTimeLineConfig.filters)
+      model.alarmType = getAlarmTypeArray({ currType: model.alarmType });
 
       if (!this.isExport) {
         alarmService.queryAlarmList(model).then((res) => {

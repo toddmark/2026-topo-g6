@@ -147,7 +147,7 @@
               </hite-col>
             </hite-row>
             <hite-row>
-              <hite-form-item label="">
+              <hite-form-item label="告警值">
                 <hite-static-table
                   ref="trapTable"
                   :value="variableList"
@@ -157,6 +157,97 @@
                 </hite-static-table>
               </hite-form-item>
             </hite-row>
+            <template v-if="form.alarmStatus === 'RECOVER'">
+              <template
+                v-if="form.dataSource.recoverSource == TRAP_RECOVER_SOURCE"
+              >
+                <hite-row>
+                  <hite-col :span="24">
+                    <hite-form-item label="恢复来源" prop="recoverSource">
+                      <hite-input
+                        :value="trapLog.label"
+                        readonly
+                        :class="{
+                          'router-input': trapLog.label,
+                        }"
+                        @click.native="
+                          toTrapLogDetail({ id: trapLog.id })
+                        "
+                      ></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row
+                  v-if="form.recoverValue && form.recoverValue.version == 'V1'"
+                >
+                  <hite-col :span="12">
+                    <hite-form-item label="Trap类型" prop="ruleTrapType">
+                      <hite-select
+                        :value="form.recoverValue && form.recoverValue.type"
+                        enum="generic_trap"
+                        disabled
+                      ></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="企业OID" prop="ruleOid">
+                      <hite-input
+                        :value="form.recoverValue && form.recoverValue.oid"
+                        readonly
+                      ></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row
+                  v-if="form.recoverValue && form.recoverValue.version == 'V1'"
+                >
+                  <hite-col :span="12">
+                    <hite-form-item label="企业特征码" prop="specificTrap">
+                      <hite-input
+                        :value="
+                          form.recoverValue && form.recoverValue.specificTrap
+                        "
+                        readonly
+                      ></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-form-item label="恢复值">
+                    <hite-static-table
+                      ref="trapTable"
+                      :value="trapRecoverVariableList"
+                      :config="trapTableConfig"
+                      key="trapTable"
+                    >
+                    </hite-static-table>
+                  </hite-form-item>
+                </hite-row>
+              </template>
+              <hite-row
+                v-else-if="
+                  form.dataSource.recoverSource == OFFLINE_RECOVER_SOURCE
+                "
+              >
+                <hite-form-item label="恢复值">
+                  <hite-static-table
+                    ref="perfRecoverTable"
+                    :value="offlineRecoverValueList"
+                    :config="offlineRecoverTableConfig"
+                    key="perfRecoverTable"
+                  >
+                    <template v-slot:row="data">
+                      <hite-cell-tooltip
+                        v-if="['value'].includes(data.column.name)"
+                        :value="
+                          getDisplayValue({ row: data.row, column: data.column })
+                        "
+                      />
+                    </template>
+                  </hite-static-table>
+                </hite-form-item>
+              </hite-row>
+            </template>
           </main>
         </hite-collapse-item>
 
@@ -360,11 +451,17 @@
   import moTemplateService from "@/api/monitor/moTemplateService.js";
   import resourceService from "@/api/cmdb/resourceService.js";
   import utils from '@/utils/utils.js'
+  import { getArray, getObject } from "@/utils/index";
   import AlarmLabel from '@/app/components/alarm/label';
   import FishboneChart from "@/app/monitor/alarm/detail/fishbone-chart.vue";
   import { ensureLineLeftPosition, initFishboneData } from "@/app/monitor/alarm/detail/common.js"
+  import { TRAP_RECOVER_SOURCE, OFFLINE_RECOVER_SOURCE } from "./utils/constant";
+  import { getOfflineRecoverTableConfigInTrapAlarm } from "./utils/config";
+  import { getMetricsIfOffline, queryTrapInfo } from "./utils/request";
+  import { formatUnit } from "./utils/index.js";
 
   export default {
+    name: "TrapDetail",
     components: {
       AlarmLabel,
       FishboneChart
@@ -389,15 +486,26 @@
           ],
           sort: {},
         },
+        offlineRecoverTableConfig: getOfflineRecoverTableConfigInTrapAlarm({
+          vm: this,
+        }),
         rules: {},
         alarmRuleDetailVisible: false,
         delayOptions: [{ value: 0, label: "0次" }, { value: 1, label: "1次" }, { value: 2, label: "2次" }, { value: 3, label: "3次" }],
         templateOptions: [],
         fishboneData: [],
         variableList: [],
+        trapRecoverVariableList: [],
+        offlineRecoverValueList: [],
+        trapLog: {
+          id: null,
+          label: "",
+        },
         showMore: false,
         showEllipsis: false,
         isCollectionType: false,
+        TRAP_RECOVER_SOURCE,
+        OFFLINE_RECOVER_SOURCE,
         columns: [],
         snmpOptions: [{
           label: 'V1',
@@ -510,8 +618,201 @@
           })
         }
 
+        if (this.form.alarmStatus === 'RECOVER') {
+          // 由离线告警恢复
+          if (this.form.dataSource.recoverSource === this.OFFLINE_RECOVER_SOURCE) {
+            this.getPerfRecoverValueList();
+          } else if (this.form.dataSource.recoverSource === this.TRAP_RECOVER_SOURCE) {
+            // 由trap恢复告警
+            this.initTrapRecoverVariableList();
+            this.initTrapRecoverSource();
+          }
+        }
+
         ensureLineLeftPosition(this.fishboneData)
         this.getNodeTemplateList()
+      },
+      // 请求trap信息来源
+      async initTrapRecoverSource() {
+        const { trapId } = getObject(this.form.recoverValue);
+        const { success, data, message } = await queryTrapInfo({
+          trapId,
+          vm: this,
+        });
+
+        if (success) {
+          if (data && this.form.recoverValue) {
+            this.trapLog = data;
+          }
+        } else {
+          this.$errorTip(message);
+        }
+      },
+      // 请求由trap恢复的oid数据
+      initTrapRecoverVariableList() {
+        this.trapRecoverVariableList = []
+
+        if (this.form.recoverValue && this.form.recoverValue.variable != null) {
+          const oids = Object.keys(this.form.recoverValue.variable)
+          this.$getTrapRecognize(oids).then(recogs => {
+            for (let [k, v] of Object.entries(this.form.recoverValue.variable)) {
+              let showValue = v
+              const findOid = recogs[k]
+              if(findOid && findOid.enumType === 5) { // 值类型是端口，需要显示描述
+                if(this.form.resourceId != null) {
+                  resourceService.getResourceById(this.form.resourceId, "ports").then(res => {
+                    if (res.status == 200) {
+                      if(res.data.ports && res.data.ports.length > 0) {
+                        const portInfo = res.data.ports.find(port => port.index == v)
+                        if(portInfo && portInfo.name != null && portInfo.name !== '') {
+                          showValue += "(" + portInfo.name + ")"
+                        }
+                      }
+                    }
+                    this.trapRecoverVariableList.push({
+                      key: k,
+                      value: showValue,
+                      label: findOid.mibNodeLabel != null && findOid.mibNodeLabel !== ''? findOid.mibNodeLabel: findOid.mibNodeName,
+                      originValue: v
+                    })
+                  })
+                } else {
+                  this.trapRecoverVariableList.push({
+                    key: k,
+                    value: showValue,
+                    label: findOid.mibNodeLabel != null && findOid.mibNodeLabel !== ''? findOid.mibNodeLabel: findOid.mibNodeName,
+                    originValue: v
+                  })
+                }
+              } else if(findOid && findOid.enumType === 4) { // 值类型是OID，则根据值还需要在查询一边oid详情
+                this.$getTrapRecognize([v]).then(recog => {
+                  const oidDetail = recog[v]
+                  if(oidDetail) {
+                    showValue += "(" + (oidDetail.mibNodeLabel != null && oidDetail.mibNodeLabel !== ''? oidDetail.mibNodeLabel: oidDetail.mibNodeName) + ")"
+                  }
+                  this.trapRecoverVariableList.push({
+                    key: k,
+                    value: showValue,
+                    label: findOid.mibNodeLabel != null && findOid.mibNodeLabel !== ''? findOid.mibNodeLabel: findOid.mibNodeName,
+                    originValue: v
+                  })
+                })
+              } else if(findOid && findOid.enumType === 2) { // 值类型是自定义字典，需要用翻译库oid的字典项翻译值
+                if(findOid && findOid.enumList) {
+                  const enumInfo = JSON.parse(findOid.enumList).find(option => option.value == v)
+                  if(enumInfo) {
+                    showValue += "(" +enumInfo.name + ")"
+                  }
+                }
+                this.trapRecoverVariableList.push({
+                  key: k,
+                  value: showValue,
+                  label: findOid.mibNodeLabel != null && findOid.mibNodeLabel !== ''? findOid.mibNodeLabel: findOid.mibNodeName,
+                  originValue: v
+                })
+              } else if(findOid && findOid.enumType === 1) { // 值类型是系统字典，需要用系统字典项翻译值
+                if(findOid && findOid.sysEnum) {
+                  const dictInfo = this.$store.getters.dictionaryInfo[findOid.sysEnum].find(option => option.value == v)
+                  if(dictInfo) {
+                    showValue += "(" +dictInfo.label + ")"
+                  }
+                }
+                this.trapRecoverVariableList.push({
+                  key: k,
+                  value: showValue,
+                  label: findOid? findOid.label: '',
+                  originValue: v
+                })
+              } else { // 其它类型不翻译
+                let label = ''
+                if(findOid) {
+                  label = findOid.mibNodeLabel != null && findOid.mibNodeLabel !== ''? findOid.mibNodeLabel: findOid.mibNodeName
+                }
+                this.trapRecoverVariableList.push({
+                  key: k,
+                  value: showValue,
+                  label: label,
+                  originValue: v
+                })
+              }
+            }
+          })
+        }
+      },
+      toTrapLogDetail(args = {}) {
+        const { id } = args;
+
+        this.$toPage({
+          name: "trapDetail",
+          params: {
+            id,
+          },
+        });
+      },
+      // 获取离线告警恢复的oid数据
+      async getPerfRecoverValueList(args = {}) {
+        const recoverValue = getArray(this.form.recoverValue);
+        const { success, rows, message } = await getMetricsIfOffline({
+          resourceClass: this.form.resourceClass,
+        });
+
+        let offlineRecoverValueList = [];
+
+        if (success) {
+          offlineRecoverValueList = recoverValue.map((recoverItem) => {
+            recoverItem = { ...recoverItem };
+            const findedIndicator = rows.find(
+              (row) => row.name === recoverItem.indicator
+            );
+
+            if (findedIndicator) {
+              recoverItem.indicatorLabel = findedIndicator.label;
+            } else {
+              recoverItem.indicatorLabel = recoverItem.indicator;
+            }
+
+            const findedIndicatorItem = findedIndicator?.items.find(
+              (item) => item.name === recoverItem.indicatorItem
+            );
+
+            if (findedIndicatorItem) {
+              recoverItem.indicatorItemLabel = findedIndicatorItem.label;
+              recoverItem.dataType = findedIndicatorItem.dataType;
+              recoverItem.dict = findedIndicatorItem.dict;
+              recoverItem.unit = findedIndicatorItem.unit;
+            } else {
+              recoverItem.indicatorItemLabel = recoverItem.indicatorItem;
+            }
+
+            return recoverItem;
+          });
+        } else {
+          this.$errorTip(message);
+        }
+
+        this.offlineRecoverValueList = offlineRecoverValueList;
+      },
+      getDisplayValue(args = {}) {
+        const { row, column } = args;
+        const { dataType, dict } = row;
+        const originalValue = row[column.name];
+
+        if (this.__isEmptyStrOrNull(originalValue)) {
+          return originalValue;
+        } else if (dataType === "enum") {
+          return this.__translateByEnum(dict, originalValue);
+        } else {
+          const { unit, indicator, indicatorItem } = row;
+          const params = {
+            vm: this,
+            unit,
+            indicatorName: indicator,
+            itemName: indicatorItem,
+            value: originalValue,
+          };
+
+          return formatUnit(params);
+        }
       },
       getNodeTemplateList() {
         if (!this.form.detectorExpression.resourceClass) {

@@ -36,15 +36,13 @@
             </hite-form-item>
           </hite-col>
           <hite-col :span="12">
-            <hite-form-item label="告警类型">
-              <hite-radio-group
-                v-model="form.alarmType"
-                :options="[
-                  { label: '性能告警', value: 'perf' },
-                  { label: 'Syslog告警', value: 'syslog' },
-                  { label: 'Trap告警', value: 'trap' },
-                ]"
-              />
+            <hite-form-item class="form-item-alarm-type" label="告警类型">
+              <hite-checkbox-group v-model="form.alarmType">
+                <hite-checkbox key="offline" label="offline">离线告警</hite-checkbox>
+                <hite-checkbox key="perf" label="perf">性能告警</hite-checkbox>
+                <hite-checkbox key="syslog" label="syslog">Syslog告警</hite-checkbox>
+                <hite-checkbox key="trap" label="trap">Trap告警</hite-checkbox>
+              </hite-checkbox-group>
             </hite-form-item>
             <hite-form-item label="告警状态">
               <hite-radio-group
@@ -186,7 +184,7 @@ export default {
           } else {
             const forms = [];
             res.data.map((item) => {
-              item.alarmType = item.alarmType[0] || "";
+              item.alarmType = item.alarmType || [];
               forms.push(item);
             });
             this.forms.dataArray = forms;
@@ -201,7 +199,7 @@ export default {
           index: this.forms.dataArray.length.toString(),
           title: "",
           alarmLevel: [],
-          alarmType: 'perf',
+          alarmType: ['offline', 'perf'],
           alarmStatus: "",
         });
       }
@@ -246,6 +244,18 @@ export default {
       border-radius: 4px 4px 4px 4px;
       border: 1px solid var(--basic-border-color);
       cursor: pointer;
+    }
+  }
+}
+
+.form-item-alarm-type {
+  ::v-deep {
+    .el-checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      .el-checkbox {
+        line-height: 32px;
+      }
     }
   }
 }
