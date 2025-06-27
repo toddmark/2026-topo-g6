@@ -5,8 +5,6 @@ export const getPerfIndicatorItemTableConfig = (args = {}) => {
   const form = vm.formData();
 
   const columns = [
-    { name: "indicatorLabel", label: "指标名称", width: 100 },
-    // { name: "itemName", label: "指标项标识", width: 80 },
     { name: "itemLabel", label: "指标项名称", width: 100 },
     {
       name: "keyValueLabel",
