@@ -152,6 +152,15 @@ async function contextEvent({mainTopo, type, model, event}) {
       mainTopo.onvifConfig = onvifNewConfig;
       break;
 
+    case "opcua":
+      const opcuaNewConfig = name2Config("opcua");
+      opcuaNewConfig.params.ipAddress = model.config.resourceInfo.ip;
+      opcuaNewConfig.props.autoFetchCredential = true;
+      opcuaNewConfig.props.defaultResourceId = model.resourceId;
+      opcuaNewConfig.visible = true;
+      mainTopo.opcuaConfig = opcuaNewConfig;
+      break;
+
     case "jdbc":
       const jdbcNewConfig = name2Config("jdbc");
       jdbcNewConfig.params.ipAddress = model.config.resourceInfo.ip;
