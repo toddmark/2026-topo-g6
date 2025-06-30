@@ -379,7 +379,6 @@ export default {
       return treeData
     },
     recursiveData(datas, nodeLevel, params) {
-      // !这 tm 递归用索引还叫递归吗？
       const res = []
       if(datas && datas.length > 0) {
         for(let i = 0; i < datas.length; i++) {
