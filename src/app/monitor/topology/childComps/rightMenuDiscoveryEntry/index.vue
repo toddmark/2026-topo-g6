@@ -273,7 +273,7 @@ export default {
       credentialService.page(config).then((res) => {
         if (res.data.total > 0) {
           //新增了3个预置访问凭据，这里还是取最早的那个
-          this.credential = res.data.rows.find(item => item.parameters?.communityRead === "public");
+          this.credential = res.data.rows.find(item => item.parameters?.snmpVersion === "2c");
           this.discovery.plan.credentialList = [this.credential.id];
           if (!this.credential.parameters) {
             this.credential.parameters = {
