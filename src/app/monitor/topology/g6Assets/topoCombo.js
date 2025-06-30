@@ -44,8 +44,8 @@ const TopoCombo = (options, unregister) => {
       const rect = group.addShape('rect', {
         attrs: {
           ...style,
-          x: -style.height / 2 - cfg.padding[0],
-          y: -style.width / 2 - cfg.padding[3],
+          x: Math.round(-style.height / 2 - cfg.padding[0]),
+          y: Math.round(-style.width / 2 - cfg.padding[3]),
           width: style.width,
           height: style.height,
           radius: 4,

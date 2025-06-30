@@ -483,11 +483,11 @@ export default {
           // 悬浮图层丢下去
           const model = item.getModel();
           if (isFloatImgById(model.id)) {
-            console.log('ddd',model.id);
+            console.log("ddd", model.id);
             item.toBack();
           }
         });
-      })
+      });
 
       graph.on("node:dragend", (evt) => {
         this.nodeDragend(evt);
@@ -525,7 +525,10 @@ export default {
         //   anchorPos: null
         // })
         this.graph.getCombos()?.map((item) => {
-          item.toBack();
+          const model = item.getModel();
+          if (!model.collapsed) {
+            item.toBack();
+          }
         });
       });
 

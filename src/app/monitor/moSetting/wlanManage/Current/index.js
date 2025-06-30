@@ -25,7 +25,7 @@ export default {
     },
     startTimer() {
       this.timer = setTimeout(() => {
-        this.setOnlineTime();
+        // this.setOnlineTime();
         this.restartTimer();
       }, 1000);
     },

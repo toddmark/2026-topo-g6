@@ -25,6 +25,7 @@ export const getTableConfig = (args = {}) => {
         name: "onlineStatus",
         label: "状态",
         type: "template",
+        enum: "ip_monitor_status",
         width: 80,
         widthFixed: true,
       },
