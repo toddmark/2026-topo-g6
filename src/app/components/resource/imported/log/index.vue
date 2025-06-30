@@ -49,6 +49,7 @@
               :page="messages"
               :immediate="false"
               @load="queryMessages"
+              @logImport="refresh"
               @setLoading="setLoading"
             ></imported-table>
           </div>
