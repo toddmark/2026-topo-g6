@@ -1,3 +1,4 @@
+import { extractNumbers } from "@/utils/index";
 import { KEY_CODE, IPTHRESHOLD } from "./utils/config";
 import {
   isIP4,
@@ -251,7 +252,7 @@ export default {
     },
     inputEvent({ item, index, event }) {
       let val = item.value.trim();
-      val = val ? parseInt(val) : val;
+      val = val ? extractNumbers(val) : val;
       const { type } = this;
       let value = "";
 

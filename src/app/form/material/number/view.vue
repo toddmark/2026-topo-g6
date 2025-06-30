@@ -12,7 +12,7 @@
           v-else></el-input-number>
         <div class="convertBtn" v-if="element.parameters.unitConvert && !localReadonly" :title="showConvertValue? '显示原始值': '显示转换值'" @click="showConvertValue = !showConvertValue">
           <i class="iconfont" style="font-size: 16px; line-height: 30px;">{{showConvertValue? '&#xe6dc;': '&#xe6db;'}}</i>
-        </div>  
+        </div>
       </div>
     </hite-form-item>
   </hite-form>
@@ -186,5 +186,6 @@ export default {
     padding-right: 12px;
     border-radius: 4px;
     border: 1px solid var(--basic-border-color);
+    color: #39adff;
   }
 </style>

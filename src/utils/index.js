@@ -237,6 +237,12 @@ export function toPureNumber({ value }) {
   return NaN; // 或者可以返回0或其他默认值
 }
 
+export function extractNumbers(str) {
+  str = getString();
+  // 使用正则表达式移除非数字字符
+  return str.replace(/[^\d]/g, "");
+};
+
 export function splitString({
   data,
   symbol = ",",
