@@ -277,6 +277,7 @@ export default {
           onInit(graph);
         }
         graph.data(data);
+        console.log('ddd',JSON.stringify(data));
         graph.render();
 
         // 四周padding
@@ -378,13 +379,14 @@ export default {
       return treeData
     },
     recursiveData(datas, nodeLevel, params) {
+      // !这 tm 递归用索引还叫递归吗？
       const res = []
       if(datas && datas.length > 0) {
         for(let i = 0; i < datas.length; i++) {
           const item = datas[i]
           if(nodeLevel === 2) {
             const nodeData = {
-              id: nodeLevel + '#' + item.indicator + '#' + item.seq,
+              id: nodeLevel + '#' + item.indicator + '#' + item.seq + Math.random().toString(16).slice(2),
               name: item.alias || item.label,
               nodeInfo: {
                 nodeLevel: nodeLevel,
@@ -402,7 +404,7 @@ export default {
               collapsed = false
             }
             const nodeData = {
-              id: nodeLevel + '#' + params.indicator + '_' + item.item + '#' + item.seq,
+              id: nodeLevel + '#' + params.indicator + '_' + item.item + '#' + item.seq + item.seq + Math.random().toString(16).slice(2),
               name: item.label,
               collapsed: collapsed,
               nodeInfo: {

@@ -500,7 +500,7 @@ const getNodes = (mainTopo, event) => {
       },
       {
         label: "布局方式",
-        children: layoutOptions.map((item) => ({
+        children: layoutOptions.filter(item => item.value !== 'dagre').map((item) => ({
           label: item.label,
           onClick: () => {
             mainTopo.$refs.topoTool.changeLayoutType(item);

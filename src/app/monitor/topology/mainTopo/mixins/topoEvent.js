@@ -477,10 +477,17 @@ export default {
         this.nodeDragstart(evt);
       });
 
-      // graph.on("node:drag", (evt) => {
-      //   const { item } = evt;
-      //   console.log('item.', item.shouldUpdate, item);
-      // })
+      graph.on("node:drag", (evt) => {
+        const { item } = evt;
+        this.graph.getNodes().forEach((item) => {
+          // 悬浮图层丢下去
+          const model = item.getModel();
+          if (isFloatImgById(model.id)) {
+            console.log('ddd',model.id);
+            item.toBack();
+          }
+        });
+      })
 
       graph.on("node:dragend", (evt) => {
         this.nodeDragend(evt);
@@ -781,6 +788,7 @@ export default {
           const model = item.getModel();
           if (isFloatImgById(model.id)) {
             item.toBack();
+            item.show();
           } else {
             item.toFront();
           }

@@ -1228,6 +1228,7 @@ export default {
           };
 
           let node = this.graph.addItem("node", model);
+          node.hide();
           if (!this.isEdit) {
             node.enableCapture(false);
           }
