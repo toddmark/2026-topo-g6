@@ -514,7 +514,7 @@ export default {
                   });
                 }
               });
-            } else if (onOffStatusEnum === "ONLINE") {
+            } else {
               // 当设备恢复在线时，需要查找相关链路，或许相关链路的两端状态，均为在线，且链路本身也在线时，关闭疑似告警状态(deviceOff)
               relativeEdge.forEach((item) => {
                 let model = item.getModel();

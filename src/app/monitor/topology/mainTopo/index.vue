@@ -1198,7 +1198,6 @@ export default {
         if (!imgList[i]) {
           continue;
         }
-        // const { img, label, width, height, x, y, isLock } = item;
         const { id, img, label, x, y, width, height, isLock } = imgList[i];
         // 先清空再添加
         let nodeList = this.graph.getNodes();
@@ -1232,15 +1231,13 @@ export default {
           if (!this.isEdit) {
             node.enableCapture(false);
           }
-          setTimeout(() => {
-            node.toBack();
-          }, 700);
 
           if (isLock) {
             node.lock();
           } else {
             node.unlock();
           }
+          this.sortLayerOrder();
         };
       }
     },
@@ -1387,7 +1384,7 @@ export default {
       const targetModel = target.getModel();
       edge.target = targetModel.id;
       this.graph.addItem("edge", edge);
-      // !如果hotfix合并到这里有冲突，那么无脑用 dev 分支的代码就行 此注释在 2025年7月前有效
+
       this.applyGlobalConfigOnNewElement(item);
     },
 

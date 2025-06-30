@@ -703,7 +703,7 @@ export default {
 
       // 右键事件的统一入口 src\app\monitor\topology\mainTopo\mixins\contextmenu\index.js@onContextmenu
       graph.on("contextmenu", (evt) => {
-        if(this.mode !== 'widget') {
+        if (this.mode !== "widget") {
           this.onContextmenu(evt);
         }
       });
@@ -769,20 +769,25 @@ export default {
           fn();
         }
         // this.graph.get('canvas').set('localRefresh', true)
-        this.graph.getEdges()?.forEach((item) => {
-          item.toBack();
-        });
         this.graph.getCombos()?.forEach((item) => {
           item.toBack();
         });
+
+        // this.graph.getEdges()?.forEach((item) => {
+        //   item.toFront();
+        // });
 
         this.graph.getNodes()?.forEach((item) => {
           const model = item.getModel();
           if (isFloatImgById(model.id)) {
             item.toBack();
+          } else {
+            item.toFront();
           }
         });
-      }, 500);
+
+        // 这个非得用1s加载。因为开发环境和生产环境表现不一致，尽可能排序在后面统一执行
+      }, 1000);
     },
     updateCurrentHull() {
       if (this.currentHull && !this.updatingHull) {

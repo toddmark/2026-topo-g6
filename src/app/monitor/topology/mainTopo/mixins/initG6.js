@@ -11,7 +11,7 @@ import {
   isVirtualNode,
   Grid,
   renderHull,
-updateArrowColor
+  updateArrowColor,
 } from "../../g6Assets/utils";
 
 import alarmService from "@/api/monitor/alarmService";
@@ -358,8 +358,8 @@ export default {
           labelCfg: {
             style: {
               fontFamily: "monospace", //  解决残影
-            }
-          }
+            },
+          },
         },
         defaultCombo: {
           type: "topo-combo",
@@ -436,14 +436,12 @@ export default {
       const graph = this.graph;
 
       graph.on("afterrender", () => {
-        setTimeout(() => {
-          this.graph?.getNodes()?.forEach((item) => {
-            item.toFront();
-          });
-          this.graph?.getCombos()?.forEach((item) => {
-            item.toBack();
-          });
-        }, 600);
+        this.graph?.getNodes()?.forEach((item) => {
+          item.toFront();
+        });
+        this.graph?.getCombos()?.forEach((item) => {
+          item.toBack();
+        });
       });
 
       // NMS2-6802删除链路故障修复添加监听链路的删除事件
@@ -522,63 +520,8 @@ export default {
         }
       }
 
-      const readyToSort = [];
-      const subnetIds = [];
-      this.graph.getNodes()?.forEach((item) => {
-        const model = item.getModel();
+      this.sortAndUpdateVirtualNode();
 
-        //handle lock
-        if (model.config.isLock) {
-          item.lock();
-        }
-
-        // 示意图元层级排序
-        if (model.config.nodeLayer) {
-          readyToSort.push({ node: item, layer: model.config.nodeLayer });
-        }
-
-        // 子图查询统计
-        if (model.config.isVirtualNode) {
-          const { virtualNode } = model.config;
-          if (virtualNode.id) {
-            subnetIds.push({ id: virtualNode.id, node: item });
-          }
-        }
-      });
-
-      // 子图查询
-
-      if (subnetIds.length > 0) {
-        alarmStatistic(subnetIds.map((item) => item.id)).then((res) => {
-          if (res.data?.length > 0) {
-            res.data.forEach((item) => {
-              if (item.alarmCount?.length > 0) {
-                const maxLevel = Math.max(
-                  ...item.alarmCount.map((item) => item.level)
-                );
-
-                const maxCount = item.alarmCount.filter(
-                  (item) => item.level === maxLevel
-                )[0];
-                const topologyId = item.topologyId;
-                subnetIds.forEach((item) => {
-                  if (item.id === topologyId) {
-                    const model = item.node.getModel();
-                    item.node.update({
-                      alarmCount: maxCount.count,
-                      maxLevel: maxCount.level,
-                    });
-                  }
-                });
-              }
-            });
-          }
-        });
-      }
-
-      readyToSort.sort((a, b) => {
-        return a.layer - b.layer;
-      });
 
       // render minimap
       if (this.config.backgroundSet) {
@@ -680,9 +623,35 @@ export default {
           });
           item.update(model);
         }
-
       });
+    },
+    sortAndUpdateVirtualNode() {
+      const readyToSort = [];
+      const subnetIds = [];
+      this.graph.getNodes()?.forEach((item) => {
+        const model = item.getModel();
 
+        //handle lock
+        if (model.config.isLock) {
+          item.lock();
+        }
+
+        // 示意图元层级排序
+        if (model.config.nodeLayer) {
+          readyToSort.push({ node: item, layer: model.config.nodeLayer });
+        }
+
+        // 子图查询统计
+        if (model.config.isVirtualNode) {
+          const { virtualNode } = model.config;
+          if (virtualNode.id) {
+            subnetIds.push({ id: virtualNode.id, node: item });
+          }
+        }
+      });
+      readyToSort.sort((a, b) => {
+        return a.layer - b.layer;
+      });
       //! this is a stupid code, but can't find a better solution.
       // *todo 这段逻辑等合入dev以后可以优化到 sortLayerOrder 函数中
       setTimeout(() => {
@@ -692,6 +661,35 @@ export default {
           item.node.toFront();
         });
       }, 1000);
+
+      // 子图查询
+      if (subnetIds.length > 0) {
+        alarmStatistic(subnetIds.map((item) => item.id)).then((res) => {
+          if (res.data?.length > 0) {
+            res.data.forEach((item) => {
+              if (item.alarmCount?.length > 0) {
+                const maxLevel = Math.max(
+                  ...item.alarmCount.map((item) => item.level)
+                );
+
+                const maxCount = item.alarmCount.filter(
+                  (item) => item.level === maxLevel
+                )[0];
+                const topologyId = item.topologyId;
+                subnetIds.forEach((item) => {
+                  if (item.id === topologyId) {
+                    const model = item.node.getModel();
+                    item.node.update({
+                      alarmCount: maxCount.count,
+                      maxLevel: maxCount.level,
+                    });
+                  }
+                });
+              }
+            });
+          }
+        });
+      }
     },
   },
 };
