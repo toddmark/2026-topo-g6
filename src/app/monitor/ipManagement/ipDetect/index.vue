@@ -234,6 +234,17 @@
       ></hite-beeper>
     </hite-dialog>
     <hite-beeper
+      v-if="
+        addScanForm.id != null &&
+        dialogScanTableVisible &&
+        (__isEmptyStrOrNull(addScanForm.state) ||
+          addScanForm.state === 'WAITING')
+      "
+      type="timer"
+      :timeout="3"
+      @beep="refreshScanTableList"
+    ></hite-beeper>
+    <hite-beeper
       :type="'timer'"
       :timeout="1"
       @beep="refreshRunningListCost"

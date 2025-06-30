@@ -432,6 +432,9 @@ export default {
       }
       return res;
     },
+    refreshScanTableList() {
+      this.getScanTableList(this.addScanForm.id);
+    },
     getScanTableList(taskId) {
       return ipDetectService.getIpDetect(taskId).then(res => {
         if(res.status == 200) {
