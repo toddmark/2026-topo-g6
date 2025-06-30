@@ -237,6 +237,7 @@ export default {
       this.isReadingAll = true;
       userMessage.readAllMessage({ type }).then(res => {
         if (res.status == 200) {
+          this.$success("正在全部标记已读中，稍后完成");
         } else {
           // this.$message.error("全部已读失败：" + res.message);
           this.$errorTip("全部已读失败：" + res.message);

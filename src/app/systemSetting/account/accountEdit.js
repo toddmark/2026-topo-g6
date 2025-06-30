@@ -175,6 +175,15 @@ export default {
       this.userItems = null
     },
 
+    clickPerson(data) {
+      const { userId: id } = data;
+
+      this.$toPage({
+        name: 'personDetail',
+        params: { id },
+      }, false);
+    },
+
     loadPagePerson(config) {
       let filters = [];
       let staticFilter = {

@@ -97,6 +97,7 @@ export default {
       collapseValue: getDefaultNames(),
       monacoEditorConfig: getMonacoEditorConfig(),
       discParamsDlCfg: getDiscParamsDlCfg(),
+      processingTimeout: 1,
       recordId: null, // 入库记录id
       selectedTab: "importProgress",
     };
@@ -112,6 +113,7 @@ export default {
       return recordService.get(this.id).then(res => {
         if (res.status == 200) {
           this.record = res.data;
+          this.record.serverTime = res.data.serverTime || Date.now();
           this.$emit('recordStatus', this.record.status)
           if (this.record.status != "processing" && this.record.status != "wait") {
             this.cost = this.__formatDuration(this.record.startTime, this.record.endTime);
@@ -221,16 +223,25 @@ export default {
         importedLogRef.checkFirstOrder();
       }
     },
-    refresh(){
+    refresh() {
       this.load();
       if (this.record.status == "processing") {
-        this.cost = this.__formatDuration(this.record.startTime);
+        this.cost = this.__formatDuration(
+          this.record.startTime,
+          this.record.serverTime
+        );
       }
     },
     refreshCost() {
       if (this.record.status == "processing") {
-        this.cost = this.__formatDuration(this.record.startTime);
+        this.cost = this.__formatDuration(
+          this.record.startTime,
+          this.record.serverTime
+        );
       }
+    },
+    refreshServertime() {
+      this.record.serverTime += this.processingTimeout * 1000;
     },
     metaChange(data,node,c) {
       this.current = data;
