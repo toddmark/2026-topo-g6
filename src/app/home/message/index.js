@@ -480,8 +480,10 @@ export default {
             const msgList = getArray(msg[this.topic]);
             const config = getObject(msgList[0]);
 
-            if (this.selectedData.type === Number(config.type)) {
+            if (Number(this.selectedData.type) === Number(config.type)) {
               this.$refs.table?.reloadData();
+            } else {
+              this.refreshCount();
             }
           },
           5000,
