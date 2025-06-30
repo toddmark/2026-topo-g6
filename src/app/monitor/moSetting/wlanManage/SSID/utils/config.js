@@ -22,6 +22,7 @@ export const getTableConfig = (args = {}) => {
         type: "list",
         listKey: "apList",
         path: "apName",
+        search: false,
       },
       {
         name: "bssid",
@@ -30,6 +31,7 @@ export const getTableConfig = (args = {}) => {
         type: "list",
         listKey: "apList",
         path: "bssid",
+        search: false,
       },
     ],
   };
