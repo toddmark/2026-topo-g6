@@ -117,6 +117,7 @@ export default {
       } else {
         this.$errorTip(message);
       }
+      this.$emit("logImport");
 
       this.$emit("setLoading", { value: false });
     },

@@ -9,8 +9,8 @@
           @load="loadPage"
         >
           <template #headers>
-            <hite-button @click="openAddDialog">新增 </hite-button>
-            <hite-button @click="batchDelIpDetect">删除 </hite-button>
+            <hite-button key="add" @click="openAddDialog">新增 </hite-button>
+            <hite-button key="delete" @click="batchDelIpDetect">删除 </hite-button>
           </template>
           <template v-slot:row="data">
             <a
