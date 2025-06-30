@@ -47,8 +47,10 @@ export const getTableConfig = (args = {}) => {
         name: "workingState",
         label: "运行状态",
         type: "template",
+        enum: "monitor_working_state",
         width: 100,
         widthFixed: true,
+        search: true,
       },
     ],
     operation: {

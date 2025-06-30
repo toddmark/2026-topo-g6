@@ -28,13 +28,12 @@
           :value="__translateByEnum('monitor_state', data.row.monitorState)"
         />
 
-        <hite-cell-tooltip
+        <hite-enum
           v-if="data.column.name === 'workingState'"
           :class="getWorkingStateColor(data.row.workingState)"
-          :value="
-            __translateByEnum('monitor_working_state', data.row.workingState)
-          "
-        />
+          :value="data.row.workingState"
+          :enum="data.column.enum"
+        ></hite-enum>
       </template>
     </hite-main-table>
 
