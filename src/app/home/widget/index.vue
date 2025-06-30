@@ -12,7 +12,9 @@
           <component :is="chartName + '-setting'" :ref="chartName + 'Setting'" :data="{label: previewLabel,config: {id: previewId }}" :dashboardType="dashboardType"/>
         </template>
         <template v-else>
-          <component :is="chartName + '-chart'" :ref="chartName + 'Chart'" :settingData="chartData" :dashboardType="dashboardType" style="width: 900px; height: 356px; margin: 0 auto;"/>
+          <div class="chart-container">
+            <component :is="chartName + '-chart'" :ref="chartName + 'Chart'" :settingData="chartData" :dashboardType="dashboardType" style="width: 900px; height: 356px; margin: 0 auto;"/>
+          </div>
         </template>
       </div>
       <div slot="footer" class="dialog-footer">
@@ -25,6 +27,12 @@
 
 <script src="./index.js">
 </script>
+
+<style lang="scss" scoped>
+.chart-container {
+  position: relative;
+}
+</style>
 
 <style lang="scss">
   .widget-container {
