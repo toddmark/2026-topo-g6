@@ -33,11 +33,13 @@ export const getTableConfig = (args = {}) => {
         width: 150,
       },
       {
-        name: "runState",
+        name: "workingState",
         label: "运行状态",
         type: "template",
+        enum: "monitor_working_state",
         width: 100,
         widthFixed: true,
+        search: true,
       },
     ],
     // operation: {

@@ -14,11 +14,13 @@
           @click="openAcPerformanceDialog(data.row)"
         />
 
-        <hite-cell-tooltip
-          v-if="data.column.name === 'runState'"
-          :class="getOnlineStatusClassName(data.row.runState)"
-          :value="__translateByEnum('ap_status_type', data.row.runState)"
-        />
+        <hite-enum
+          v-if="data.column.name === 'workingState'"
+          :class="getWorkingStateColor(data.row.workingState)"
+          :value="data.row.workingState"
+          :enum="data.column.enum"
+        ></hite-enum>
+
       </template>
     </hite-main-table>
 
