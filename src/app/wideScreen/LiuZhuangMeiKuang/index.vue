@@ -22,7 +22,7 @@ export default {
   data() {
     return {
       timer: null,
-      interval: 5000,
+      interval: 5,
       playIndex: 1,
       topo3: null,
       topo4: null,

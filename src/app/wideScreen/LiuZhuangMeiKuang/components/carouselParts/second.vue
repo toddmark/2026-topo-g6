@@ -256,7 +256,7 @@ export default {
 .container {
   color: #fff;
   background-image: url("/static/images/custom/zjm/background.png");
-  background-size: cover;
+  background-size: 100vw 100vh;
   background-repeat: no-repeat;
   background-position: center;
 
