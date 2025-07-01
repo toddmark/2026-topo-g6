@@ -35,6 +35,7 @@ const tagsView = {
               subTitle: newTag.subTitle,
               path: newTag.path,
               fullPath: newTag.fullPath,
+              name: newTag.name,
             }]
           } else {
             const isExist = state.groupMap[item].find(item => item.path === newTag.path);
@@ -44,6 +45,7 @@ const tagsView = {
                 subTitle: newTag.subTitle,
                 path: newTag.path,
                 fullPath: newTag.fullPath,
+                name: newTag.name,
               });
             }
             // 找出不在分组map的view，或者在分组map但长度为1的，因为长度为1时，不需要分组

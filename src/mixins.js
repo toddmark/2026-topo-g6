@@ -1,4 +1,4 @@
-import Vue from 'vue';
+import Vue from "vue";
 import {
   getOpenPageParams,
   bindFromRouteToNextPageVnode,
@@ -12,7 +12,10 @@ import store from "@/store/index.js";
 Vue.mixin({
   beforeRouteLeave(to, from, next) {
     //console.log("leave to", to);
-    localStorage.setItem('lastView', window.location.origin + window.location.pathname + '#' + to.fullPath)
+    localStorage.setItem(
+      "lastView",
+      window.location.origin + window.location.pathname + "#" + to.fullPath
+    );
     if (to.query == null) {
       this.$set(to, "query", {});
     }
@@ -27,7 +30,7 @@ Vue.mixin({
   },
   beforeRouteEnter(to, from, next) {
     //console.log("enter to", to);
-    next(vm => {
+    next((vm) => {
       bindFromRouteToNextPageVnode({ to, from, vm });
     });
   },
@@ -41,7 +44,7 @@ Vue.mixin({
       unsaveCloseInfo: "页面有未保存的更改，确定要离开么?",
       unwatchList: [],
       // !为什么不跟上面的 $命名 规则保持一致呢, noodle code？
-    }
+    };
   },
   computed: {
     $$theme() {
@@ -49,27 +52,27 @@ Vue.mixin({
     },
     $$colors() {
       return [
-        '#4BC53F',
-        '#2F8FFF',
-        '#3DB8BF',
-        '#9269B8',
-        '#2D66A7',
-        '#F2A25F',
-        '#7466FB',
-        '#74CCEF',
-        '#667698',
-        '#80AAFF',
-        '#A1A8E8',
-        '#607FA7',
-        '#FBA44F',
-        '#D46965',
-        '#8BB9B6',
-        '#72A461',
-        '#F5E33F',
-        '#AB83A4',
-        '#82CDA2',
-        '#617BD6'
-      ]
+        "#4BC53F",
+        "#2F8FFF",
+        "#3DB8BF",
+        "#9269B8",
+        "#2D66A7",
+        "#F2A25F",
+        "#7466FB",
+        "#74CCEF",
+        "#667698",
+        "#80AAFF",
+        "#A1A8E8",
+        "#607FA7",
+        "#FBA44F",
+        "#D46965",
+        "#8BB9B6",
+        "#72A461",
+        "#F5E33F",
+        "#AB83A4",
+        "#82CDA2",
+        "#617BD6",
+      ];
     },
     $$dialogOpen() {
       return this.$store.getters.dialog > 0;
@@ -90,8 +93,8 @@ Vue.mixin({
       return height > 850;
     },
     $$organizationTree() {
-      return store.getters.organizationTree
-    }
+      return store.getters.organizationTree;
+    },
   },
   methods: {
     $backPage(params = {}) {
@@ -99,11 +102,11 @@ Vue.mixin({
       this.__toPage(toPageParams);
     },
     $toPage(to, close) {
-      console.log(to)
+      console.log(to);
       this.$nextTick(() => {
-        const openParams = getOpenPageParams({ vm: this, to, close })
+        const openParams = getOpenPageParams({ vm: this, to, close });
         this.__toPage(openParams);
-      })
+      });
     },
     __toPage(params = {}) {
       let { to, close } = params;
@@ -137,11 +140,12 @@ Vue.mixin({
             confirmButtonClass: "el-button--mini",
             cancelButtonText: "取消",
             confirmButtonText: "确定",
-            type: "warning"
-          }).then(() => {
-            toNextPage();
-          }).catch(err => {
-          });
+            type: "warning",
+          })
+            .then(() => {
+              toNextPage();
+            })
+            .catch((err) => {});
         } else {
           toNextPage();
         }
@@ -155,7 +159,7 @@ Vue.mixin({
       this.$router.push(to);
     },
     findAppMain(arr) {
-      let fd = null
+      let fd = null;
       for (let vc of arr) {
         if (vc.myName == "appMain") {
           fd = vc;
@@ -171,36 +175,42 @@ Vue.mixin({
       return fd;
     },
     __deleteCache(rt) {
-      rt = rt || this.$route
+      rt = rt || this.$route;
       this.$deleteStore(rt);
       let root = this.$root;
       let appMain = this.findAppMain(root.$children);
       this.$deleteCache(rt.path, appMain);
     },
-    $closeCurrent(callback) { // 关闭当前页，地址栏就是本页面
+    $closeCurrent(callback) {
+      // 关闭当前页，地址栏就是本页面
       if (this.$pageDirty) {
         this.$hiteConfirm(this.unsaveCloseInfo, "提示", {
           cancelButtonClass: "el-button--mini",
           confirmButtonClass: "el-button--mini",
           cancelButtonText: "取消",
           confirmButtonText: "确定",
-          type: "warning"
-        }).then(() => {
-          this.__deleteCache();
-          callback && callback()
-        }).catch(err => {
-        });
+          type: "warning",
+        })
+          .then(() => {
+            this.__deleteCache();
+            callback && callback();
+          })
+          .catch((err) => {});
       } else {
         this.__deleteCache();
-        callback && callback()
+        callback && callback();
       }
     },
-    $closePage(routeInfo, callback) { // 关闭页面，不一定当前页面就是当前页
+    $closePage(routeInfo, callback) {
+      // 关闭页面，不一定当前页面就是当前页
       let root = this.$root;
       let appMain = this.findAppMain(root.$children);
-      const instance = this._findRouterComponentInstance(routeInfo.path, appMain)
+      const instance = this._findRouterComponentInstance(
+        routeInfo.path,
+        appMain
+      );
       if (!instance) {
-        return
+        return;
       }
       if (instance.unsave) {
         this.$hiteConfirm(this.unsaveCloseInfo, "提示", {
@@ -208,15 +218,16 @@ Vue.mixin({
           confirmButtonClass: "el-button--mini",
           cancelButtonText: "取消",
           confirmButtonText: "确定",
-          type: "warning"
-        }).then(() => {
-          this.__deleteCache(routeInfo);
-          callback && callback()
-        }).catch(err => {
-        });
+          type: "warning",
+        })
+          .then(() => {
+            this.__deleteCache(routeInfo);
+            callback && callback();
+          })
+          .catch((err) => {});
       } else {
         this.__deleteCache(routeInfo);
-        callback && callback()
+        callback && callback();
       }
     },
     $closeOthers() {
@@ -232,16 +243,15 @@ Vue.mixin({
       }
       const visitedViewsGroup = this.$store.state.tagsView.visitedViewsGroup;
       for (let [path, arr] of visitedViewsGroup) {
-        if(arr) {
-          arr.forEach(route => {
-            if (!route.path.includes(path)) {
-              this.__deleteCache(route)
+        if (arr) {
+          arr.forEach((route) => {
+            if (route.path.includes(path)) {
+              this.__deleteCache(route);
             }
-          })
+          });
         }
       }
       this.$store.dispatch("tagsView/clearGroup");
-
     },
     $refreshPage(view, options = null) {
       let to = this.$route;
@@ -250,7 +260,7 @@ Vue.mixin({
       this.$deleteCache(view.path, appMain);
       let { fullPath } = to;
       this.$router.replace({
-        path: '/redirect' + fullPath
+        path: "/redirect" + fullPath,
       });
       if (options) {
         this.$store.state.tagsView.refreshPath = options;
@@ -268,9 +278,9 @@ Vue.mixin({
       let cvs = this.$store.state.tagsView.cachedViews;
       for (let i = 0; i < cvs.length; i++) {
         if (cvs[i] === rt.name) {
-          cvs.splice(i, 1)
+          cvs.splice(i, 1);
           console.log("delete cvs:" + rt.name);
-          break
+          break;
         }
       }
     },
@@ -282,7 +292,12 @@ Vue.mixin({
       let cs = appMain.$children;
       let componentInstance = null;
       for (let c of cs) {
-        if (c.$vnode && c.$vnode.parent && c.$vnode.parent.componentInstance && c.$vnode.parent.componentInstance.cache) {
+        if (
+          c.$vnode &&
+          c.$vnode.parent &&
+          c.$vnode.parent.componentInstance &&
+          c.$vnode.parent.componentInstance.cache
+        ) {
           componentInstance = c.$vnode.parent.componentInstance;
         }
       }
@@ -292,12 +307,12 @@ Vue.mixin({
       let cache = componentInstance.cache;
       let keys = componentInstance.keys;
 
-      let key = ""
-      keys.map(item => {
+      let key = "";
+      keys.map((item) => {
         if (item == path) {
           key = item;
         }
-      })
+      });
       if (cache[key]) {
         if (keys.length) {
           var index = keys.indexOf(key);
@@ -305,10 +320,10 @@ Vue.mixin({
             keys.splice(index, 1);
           }
         }
-        cache[key].componentInstance.$destroy() // 执行组件的destory钩子函数
+        cache[key].componentInstance.$destroy(); // 执行组件的destory钩子函数
         cache[key] = null;
         delete cache[key];
-        console.log("cache deleted" + key)
+        console.log("cache deleted" + key);
 
         this.$store.dispatch("tagsView/removeGroupRoute", key);
       }
@@ -330,7 +345,7 @@ Vue.mixin({
       if (err == null || err == "") {
         this.$message.error(msg);
       } else {
-        if (typeof err === 'object') {
+        if (typeof err === "object") {
           if (err.message != null && err.message != "") {
             this.$message.error(msg + ":" + err.message);
           } else {
@@ -351,7 +366,7 @@ Vue.mixin({
       }
       this.$message({
         message: msg,
-        type: 'warning'
+        type: "warning",
       });
     },
     $batchInfo(params = {}) {
@@ -435,7 +450,9 @@ Vue.mixin({
       console.log(data);
       if (data.success == 0) {
         if (data.fail > 0) {
-          this.$errorTip("删除失败 " + data.fail + " 条 。失败原因: [" + data.message + "]");
+          this.$errorTip(
+            "删除失败 " + data.fail + " 条 。失败原因: [" + data.message + "]"
+          );
         } else {
           this.$success("删除成功");
         }
@@ -443,7 +460,15 @@ Vue.mixin({
         if (data.fail == 0) {
           this.$success("成功删除 " + data.success + " 条");
         } else {
-          this.$errorTip("删除完成, 成功 " + data.success + " 条, 失败 " + data.fail + " 条。失败原因: [" + data.message + "]");
+          this.$errorTip(
+            "删除完成, 成功 " +
+              data.success +
+              " 条, 失败 " +
+              data.fail +
+              " 条。失败原因: [" +
+              data.message +
+              "]"
+          );
         }
       }
     },
@@ -462,50 +487,60 @@ Vue.mixin({
     $watchPropsChange(props, callback) {
       if (Array.isArray(props)) {
         if (props && props.length > 0) {
-          props.forEach(prop => {
-            const unwatch = this.$watch(prop, (newVal, oldVal) => {
-              callback && callback(newVal, oldVal)
-              this.unsave = true
-            }, {
-              deep: true
-            })
-            this.unwatchList.push(unwatch)
-          })
+          props.forEach((prop) => {
+            const unwatch = this.$watch(
+              prop,
+              (newVal, oldVal) => {
+                callback && callback(newVal, oldVal);
+                this.unsave = true;
+              },
+              {
+                deep: true,
+              }
+            );
+            this.unwatchList.push(unwatch);
+          });
         }
       } else {
-        if (props != null && props != '') {
-          const unwatch = this.$watch([props], (newVal, oldVal) => {
-            callback && callback(newVal, oldVal)
-            this.unsave = true
-          }, {
-            deep: true
-          })
-          this.unwatchList.push(unwatch)
+        if (props != null && props != "") {
+          const unwatch = this.$watch(
+            [props],
+            (newVal, oldVal) => {
+              callback && callback(newVal, oldVal);
+              this.unsave = true;
+            },
+            {
+              deep: true,
+            }
+          );
+          this.unwatchList.push(unwatch);
         }
       }
     },
     // 根据组织名称匹配组织id
     $getOrgIdByOrgName(orgName) {
-      let id = null
+      let id = null;
       preorderTraversal({
         root: this.$$organizationTree,
         cb: ({ node, parentList }) => {
-          const namePath = [...parentList, node].map((item) => item.name).join("/")
+          const namePath = [...parentList, node]
+            .map((item) => item.name)
+            .join("/");
           const finded = namePath === orgName;
 
           if (finded) {
-            id = node.id
+            id = node.id;
           }
 
           return finded;
         },
       });
-      return id
-    }
+      return id;
+    },
   },
   beforeDestroy() {
     if (this.unwatchList && this.unwatchList.length > 0) {
-      this.unwatchList.forEach(unwatch => unwatch())
+      this.unwatchList.forEach((unwatch) => unwatch());
     }
-  }
-})
+  },
+});
