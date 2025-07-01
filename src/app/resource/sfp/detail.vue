@@ -37,7 +37,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="型号" prop="model">
-                      <hite-input v-model="form.model" placeholder="请选择" />
+                      <hite-input v-model="form.model" :placeholder="iptPlaceholder" />
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
@@ -54,7 +54,7 @@
                     <hite-form-item label="厂商" prop="manufacturer">
                       <hite-input
                         v-model="form.manufacturer"
-                        placeholder="请输入"
+                        :placeholder="iptPlaceholder"
                       />
                     </hite-form-item>
                   </hite-col>
@@ -86,11 +86,11 @@
                               :key="scope.row[scope.column.name]"
                               :prop="scope.row[scope.column.name]"
                             >
-                              <hite-input-number
+                              <el-input-number
                                 v-model="form[scope.row[scope.column.name]]"
                                 :max="99999"
                                 :controls="false"
-                                placeholder="请输入"
+                                :placeholder="iptPlaceholder"
                               />
                             </hite-form-item>
                           </template>
@@ -118,11 +118,11 @@
                               :key="scope.row[scope.column.name]"
                               :prop="scope.row[scope.column.name]"
                             >
-                              <hite-input-number
+                              <el-input-number
                                 v-model="form[scope.row[scope.column.name]]"
                                 :max="99999"
                                 :controls="false"
-                                placeholder="请输入"
+                                :placeholder="iptPlaceholder"
                               />
                             </hite-form-item>
                           </template> </template

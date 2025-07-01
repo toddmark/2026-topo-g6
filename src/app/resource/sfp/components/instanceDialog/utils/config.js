@@ -4,11 +4,12 @@ export const getTableConfig = (params = {}) => {
   return {
     selectMode: "multi",
     propHeight: "100%",
+    rowKey: "_uuid",
     columns: [
       {
         name: "resourceLabel",
         label: "资源名称",
-        width: 220,
+        width: 200,
         widthFixed: true,
         sortable: false,
       },
@@ -16,10 +17,11 @@ export const getTableConfig = (params = {}) => {
         name: "resourceIp",
         label: "管理IP",
         type: "IP",
-        width: 150,
+        width: 140,
         widthFixed: true,
         sortable: false,
       },
+      { name: "portName", label: "端口名称", width: 170, widthFixed: true },
       {
         name: "rxPowerHighAlarm",
         label: "接收功率过高告警阈值",

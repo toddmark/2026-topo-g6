@@ -21,9 +21,8 @@ export const validateTx = (args = {}) => {
   ];
 
   const empty = isAllEmpty({ keys, form });
-  const someOneZero = isSomeOneZero({ keys, form });
 
-  return { empty, someOneZero };
+  return { empty };
 };
 
 // 校验发送功率
@@ -37,9 +36,8 @@ export const validateRx = (args = {}) => {
   ];
 
   const empty = isAllEmpty({ keys, form });
-  const someOneZero = isSomeOneZero({ keys, form });
 
-  return { empty, someOneZero };
+  return { empty };
 };
 
 // 校验温度
@@ -53,7 +51,6 @@ export const validateTemp = (args = {}) => {
   ];
 
   const empty = isAllEmpty({ keys, form });
-  const someOneZero = isSomeOneZero({ keys, form });
 
-  return { empty, someOneZero };
+  return { empty };
 };
