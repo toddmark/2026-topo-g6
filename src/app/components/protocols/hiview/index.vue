@@ -21,7 +21,7 @@
               <hite-form-item label="IP地址" prop="ipAddress" key="ipAddress">
                 <ip-picker
                   v-model="config.params.ipAddress"
-                  :meta="config.props.metaClass"
+                  :meta="config.props.metaClass || 'hirschmann'"
                   :defaultResourceId="config.props.defaultResourceId"
                   :readonlys="[started, started, started, started]"
                 />
