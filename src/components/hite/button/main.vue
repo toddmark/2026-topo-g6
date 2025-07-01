@@ -106,7 +106,7 @@ export default {
 
 <style lang="scss" scoped>
 .el-icon-disabled, .iconfont-disabled {
-  color: #8E8E8E !important;
+  color: var(--icon-disabled) !important;
 }
 ::v-deep {
   .svg-icon.svg-icon-disabled {
