@@ -36,21 +36,21 @@
         />
       </el-tab-pane>
 
-      <el-tab-pane label="月" v-if="shouldHide('mouth')">
-        <CrontabMouth
-          @update="updateContabValue"
-          :check="checkNumber"
-          :cron="contabValueObj"
-          ref="cronmouth"
-        />
-      </el-tab-pane>
-
       <el-tab-pane label="周" v-if="shouldHide('week')">
         <CrontabWeek
           @update="updateContabValue"
           :check="checkNumber"
           :cron="contabValueObj"
           ref="cronweek"
+        />
+      </el-tab-pane>
+
+      <el-tab-pane label="月" v-if="shouldHide('mouth')">
+        <CrontabMouth
+          @update="updateContabValue"
+          :check="checkNumber"
+          :cron="contabValueObj"
+          ref="cronmouth"
         />
       </el-tab-pane>
 
