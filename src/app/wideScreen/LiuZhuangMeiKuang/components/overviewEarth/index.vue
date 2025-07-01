@@ -269,6 +269,7 @@ export default {
       position: absolute;
       left: 50%;
       top: 50%;
+      background: none;
       transform: translate(-145px, -50%);
       font-weight: 700;
       font-size: 26px;
@@ -289,8 +290,8 @@ export default {
     }
 
     .ball {
-      width: 98px;
-      height: 98px;
+      width: 96px;
+      height: 96px;
       position: absolute;
       background: url("/static/images/custom/zjm/bg-bubble.svg");
       background-size: contain;

@@ -1,5 +1,5 @@
 <template>
-  <div class="container" ref="containerWrapper">
+  <div class="container liuzhuangmeikuang" ref="containerWrapper">
     <!-- -->
     <div class="scale-layer" ref="scaleLayer">
       <div class="header">
@@ -14,7 +14,7 @@
       <div class="main-content">
         <div class="left" v-if="config" :style="scale < 1 ? 'left: -200px;' : ''">
           <div class="industrial-screen-resource-count">
-            <industrial-screen-resource-count :showTab="false" :config="config.resourceCountConfig" />
+            <industrial-screen-resource-count class="remove-bg" :showTab="false" :config="config.resourceCountConfig" />
           </div>
 
           <div class="industrial-screen-network-top5">
@@ -34,7 +34,7 @@
         </div>
         <div class="right" v-if="config">
           <div class="industrial-screen-alarm">
-            <industrial-screen-alarm :config="config.currentAlarmConfig" />
+            <industrial-screen-alarm class="remove-bg" :config="config.currentAlarmConfig" />
           </div>
           <div class="industrial-screen-health">
             <industrial-screen-health :config="config.healthConfig" />
@@ -283,6 +283,7 @@ export default {
       background-clip: text;
       -webkit-background-clip: text; // 背景被裁减为文字的前景色
       -webkit-text-fill-color: transparent; // 文字填充为透明，优先级比color高。
+
       .logo {
         position: relative;
         top: 5px;
@@ -611,10 +612,21 @@ export default {
   width: 480px;
   height: 300px;
 }
+
 </style>
 
 <style lang="scss">
 .zjm-label-tip {
   width: 300px;
+}
+.liuzhuangmeikuang {
+  .remove-bg {
+    .base-header {
+      background: none;
+    }
+    &.base-container .base-header-left {
+      background: none;
+    }
+  }
 }
 </style>
