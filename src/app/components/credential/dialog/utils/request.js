@@ -94,7 +94,7 @@ export const getSelectedProtocol = async (args = {}) => {
     result.res = res;
     result.message = res.message;
   } catch (err) {
-    result.message = err;
+    result.message = err.message;
   }
 
   return result;
