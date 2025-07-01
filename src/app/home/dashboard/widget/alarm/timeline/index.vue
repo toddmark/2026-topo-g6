@@ -179,9 +179,7 @@
                         当前数据：
                       </span>
                       <span class="content-item-text-rows">
-                        {{
-                          item.alarmValue != null && item.alarmValue != '' ? ('[' + JSON.parse(item.alarmValue).ip + '][' + JSON.parse(item.alarmValue).mac + '][' + JSON.parse(item.alarmValue).linkIp + '][' + JSON.parse(item.alarmValue).linkPort + ']') : '--'
-                        }}
+                        {{ getIpAlarmCurrentValue(item) }}
                       </span>
                     </div>
                   </div>
@@ -281,6 +279,7 @@ import fileService from "@/api/file/fileService.js";
 import turnPage from "@/app/home/components/turn-page/index.vue";
 import AlarmDetailDialog from "@/app/components/alarm/detailDialog/index.vue";
 import { getAlarmDetailDialogCfg } from "./utils/config";
+import { getIpAlarmCurrentValue } from "./utils/index";
 
 export default {
   name: 'timelineChart',
@@ -392,6 +391,7 @@ export default {
     }
   },
   methods: {
+    getIpAlarmCurrentValue,
     initAlarmLevelCount() {
       this.alarmLevelCount = {}
       const options = this.__getEnum('monitor_detector_level').options
