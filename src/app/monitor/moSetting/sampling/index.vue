@@ -390,6 +390,12 @@
         <hite-button @click="confirmTrapReceive">保存</hite-button>
       </div>
     </hite-dialog>
+    <hite-beeper
+      v-if="isOpenBeeper"
+      type="timer"
+      :timeout="3"
+      @beep="refreshPage"
+    ></hite-beeper>
   </div>
 </template>
 
