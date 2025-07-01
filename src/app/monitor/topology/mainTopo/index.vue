@@ -168,6 +168,7 @@
     <TelnetVue v-show="telnetConfig" :config="telnetConfig" />
     <OnvifVue v-if="onvifConfig && onvifConfig.visible" :config="onvifConfig" />
     <JdbcVue v-if="jdbcConfig && jdbcConfig.visible" :config="jdbcConfig" />
+    <HiviewVue v-if="hiviewConfig && hiviewConfig.visible" :config="hiviewConfig" />
     <SqlVue v-if="sqlConfig && sqlConfig.visible" :config="sqlConfig" />
     <!--end: ↓ 右键菜单组件 ↓ -->
 
@@ -299,6 +300,7 @@ import SnmpVue from "@/app/components/protocols/snmp/index.vue";
 import TelnetVue from "@/app/components/protocols/telnet/index.vue";
 import OnvifVue from "@/app/components/protocols/onvif/index.vue";
 import JdbcVue from "@/app/components/protocols/jdbc/index.vue";
+import HiviewVue from "@/app/components/protocols/hiview/index.vue";
 import SqlVue from "@/app/components/protocols/sql/index.vue";
 
 // 工具
@@ -356,6 +358,7 @@ import {
 } from "../constant";
 import {
   getJdbcConfig,
+  getHiviewConfig,
   getOnvifConfig,
   getPingConfig,
   getSnmpConfig,
@@ -422,6 +425,7 @@ export default {
     TelnetVue,
     OnvifVue,
     JdbcVue,
+    HiviewVue,
     SqlVue,
     CleanDeletedVue,
     DownLinkDialog,
@@ -478,6 +482,7 @@ export default {
       telnetConfig: getTelnetConfig(),
       onvifConfig: getOnvifConfig(),
       jdbcConfig: getJdbcConfig(),
+      hiviewConfig: getHiviewConfig(),
       sqlConfig: getSqlConfig(),
       bgSetDialogCfg: getBgSetDialogCfg(),
       downLinkConfig: {

@@ -40,9 +40,9 @@
         v-if="showCancelButton"
         type="default"
         @click="handleAction('cancel')"
-        >取消</hite-button
+        >{{ cancelButtonText }}</hite-button
       >
-      <hite-button @click="handleAction('confirm')">确定</hite-button>
+      <hite-button @click="handleAction('confirm')">{{ confirmButtonText }}</hite-button>
     </span>
   </hite-dialog>
 </template>
@@ -85,8 +85,8 @@ export default {
       showConfirmButton: true,
       showCancelButton: false,
       action: "",
-      confirmButtonText: "",
-      cancelButtonText: "",
+      confirmButtonText: "确定",
+      cancelButtonText: "取消",
       confirmButtonLoading: false,
       cancelButtonLoading: false,
       confirmButtonClass: "",
