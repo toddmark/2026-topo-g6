@@ -81,6 +81,9 @@ export const getTableConfig = (args = {}) => {
           label: "删除",
           icon: "delete",
           act: vm.singleDel,
+          validate: (row, index) => {
+            return row.flag === "1";
+          },
         },
       ],
     },
