@@ -228,19 +228,47 @@ export default {
       toolService.testConnection(id, this.credential.id).then(res => {
         if (res.status == 200) {
           let data = res.data;
+          const isSnmp = this.credential.protocol === "snmp";
 
-          if (this.credential.protocol === "snmp") {
-            const result = getObject(res.data);
-            data = result.read && result.write;
-          }
+          if (isSnmp) {
+            const resData = getObject(res.data);
+            const { read, write } = resData;
+            // 读、写都成功
+            let result = -1
 
-          if (data === true) {
-            this.test.result = 1;
-            this.test.message = "";
-            this.confirmReconnect(row, resolve, reject);
+            // 都成功
+            if (read && write) {
+              result = 1;
+            } else if (read || write) {
+              // 只有一个
+              result = 2
+            }
+
+            let message = "";
+
+            if (read) {
+              message = "SNMP读测试：成功";
+            } else {
+              message = "SNMP读测试：失败";
+            }
+
+            if (write) {
+              message += "、SNMP写测试：成功";
+            } else {
+              message += "、SNMP写测试：失败";
+            }
+
+            this.test.result = result;
+            this.test.message = message;
           } else {
-            this.test.result = -1;
-            this.test.message = res.message;
+            if (data === true) {
+              this.test.result = 1;
+              this.test.message = "";
+              this.confirmReconnect(row, resolve, reject);
+            } else {
+              this.test.result = -1;
+              this.test.message = res.message;
+            }
           }
         } else {
           this.test.message = res.message;
@@ -341,6 +369,12 @@ export default {
   computed: {
     usedTitle() {
       return "绑定资源(" + this.usedConfig.total + ")";
-    }
+    },
+    failMessage() {
+      const title = this.credential.protocol === "snmp" ? "" : "失败";
+      const message = this.test.message || "";
+
+      return [title, message].filter(Boolean).join("：");
+    },
   }
 };
