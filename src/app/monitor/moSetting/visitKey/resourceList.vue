@@ -70,7 +70,7 @@
           type="error"
           v-if="test.result === -1"
           :closable="false"
-          >失败{{ test.message ? `: ${test.message}` : "" }}</el-alert
+          >{{ failMessage }}</el-alert
         >
         <el-alert
           effect="dark"
@@ -79,6 +79,14 @@
           v-if="test.result === 1"
           :closable="false"
           >成功</el-alert
+        >
+        <el-alert
+          effect="dark"
+          center
+          type="warning"
+          v-if="test.result === 2"
+          :closable="false"
+          >{{ failMessage }}</el-alert
         >
       </div>
       <div slot="footer" class="dialog-footer">
