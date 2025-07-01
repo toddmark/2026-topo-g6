@@ -50,6 +50,7 @@ export const getTableConfig = (args = {}) => {
         name: "_onlineTimeCN",
         label: "在线时长",
         width: 200,
+        search: false,
       },
     ],
   };

@@ -99,6 +99,13 @@ export default {
             right: 20,
             bottom: 20,
           },
+          tooltip: {
+            className: 'port-detail-tooltip',
+            formatter: function (params, ticket, callback) {
+              const { name, value } = params;
+              return utils.timestampToString(name, 'MM-dd HH:mm') + ': ' + value;
+            }
+          },
           legend: {
             data: ['用户连接数']
           },
