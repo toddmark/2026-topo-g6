@@ -1,6 +1,7 @@
 import formService from "@/api/form/formService.js";
 import formDataService from "@/api/form/formDataService.js";
 import formBody from "@/app/form/running/body.vue";
+import { mounted } from "vue2-ace-editor";
 
 export default {
   components: {
@@ -25,7 +26,6 @@ export default {
     this.id = this.$route?.params?.id || this.$attrs.id
 
     this.formName = this.__getMetaForm(this.meta, "RESOURCE", "performance");
-
     let res = await formService.get(this.formName);
     if (res.status == 200) {
       this.form = res.data;
@@ -39,6 +39,7 @@ export default {
           } else {
             val = (this.object.ip != null && this.object.ip != '' && this.object.ip.trim()) || (this.object.label != null && this.object.label != '' && this.object.label.trim())
           }
+          console.log("update", this.formName);
           const { path } = this.$route;
           this.$updateVisitedView({
             path,
