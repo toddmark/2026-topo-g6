@@ -73,7 +73,7 @@ export default {
           // 画布宽高
           width: this.$refs['topo-canvas'].clientWidth,
           height: this.$refs['topo-canvas'].clientHeight,
-
+          linkCenter: true,
           modes: {
             default: ['drag-canvas', ],
           },
@@ -93,7 +93,6 @@ export default {
         this.graph.data(data);
         // 渲染图
         this.graph.render();
-        console.log(this.graph.save())
       });
     }
   },
