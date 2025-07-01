@@ -583,7 +583,7 @@ export default {
 
 .industrial-screen-link-top10 {
   position: absolute;
-  left: -70px;
+  left: -50px;
   bottom: 0px;
   width: 897px;
   height: 300px;
