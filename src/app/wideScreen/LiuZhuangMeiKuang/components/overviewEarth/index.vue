@@ -6,6 +6,9 @@
           class="chart_wrapper"
           :style="'width:' + 572 * ratio + 'px; height:' + 440 * ratio + 'px;'"
         >
+          <div class="earth">
+            近24小时运行概览
+          </div>
           <div class="inner-chart_wrapper">
             <div class="bg-webm">
               <video autoplay loop>
@@ -258,6 +261,21 @@ export default {
         top: -240px;
         left: -420px;
       }
+    }
+
+    .earth {
+      width: 260px;
+      height: 260px;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-145px, -50%);
+      font-weight: 700;
+      font-size: 26px;
+      color: var(--basic-bg-color);
+      line-height: 260px;
+      text-align: center;
+      z-index: 1;
     }
 
     .ellipse {

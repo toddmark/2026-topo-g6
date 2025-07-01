@@ -18,6 +18,10 @@ export default {
           ipCountChartColors: ['#52BC47', '#F84040', '#7E7E7E'],
         }
       }
+    },
+    showTab: {
+      type: Boolean,
+      default: true,
     }
   },
   data() {

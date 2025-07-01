@@ -1,47 +1,27 @@
 <template>
-  <hite-dialog
-    title="考核评分配置"
-    :visible.sync="visible"
-    :append-to-body="false"
-    width="60%"
-    top="10vh"
-    @close="closeDialog"
-  >
-    <hite-form
-      :model="form"
-      label-position="right"
-      label-width="200px"
-      ref="form"
-      class="widescreen-form"
-      v-loading="loading"
-    >
+  <hite-dialog title="拓扑图设置" :visible.sync="visible" :append-to-body="false" width="60%" top="10vh"
+    @close="closeDialog">
+    <hite-form :model="form" label-position="right" label-width="200px" ref="form" class="widescreen-form"
+      v-loading="loading">
       <hite-row>
         <hite-col :span="12">
           <hite-form-item label="第二张拓扑" prop="period">
-            <el-cascader
-              v-model="form.topo1.id"
-              :options="treeData"
-              @change="treeCheck('topo1')"
-            ></el-cascader>
+            <el-cascader v-model="form.topo1.id" :options="treeData"></el-cascader>
           </hite-form-item>
         </hite-col>
         <hite-col :span="12">
           <hite-form-item label="标题" prop="period">
-            <hite-input v-model="form.topo1.label"/>
+            <hite-input v-model="form.topo1.label" />
           </hite-form-item>
         </hite-col>
         <hite-col :span="12">
           <hite-form-item label="第三张拓扑" prop="period">
-            <el-cascader
-              v-model="form.topo2.id"
-              :options="treeData"
-              @change="treeCheck('topo2')"
-            ></el-cascader>
+            <el-cascader v-model="form.topo2.id" :options="treeData"></el-cascader>
           </hite-form-item>
         </hite-col>
         <hite-col :span="12">
           <hite-form-item label="标题" prop="period">
-            <hite-input v-model="form.topo2.label"/>
+            <hite-input v-model="form.topo2.label" />
           </hite-form-item>
         </hite-col>
       </hite-row>
@@ -59,12 +39,24 @@ import { getCategoryTree } from "@/api/topology";
 
 export default {
   name: "HportalTopoConfig",
+  props: {
+    widescreenConfig: Object,
+  },
   watch: {
     visible(newVal) {
       if (newVal) {
         this.getCategoryTree();
+        this.$emit("stopPlay", { configShow: true });
       } else {
-        this.$emit("autoPlay", {configShow: true});
+        this.$emit("autoPlay", { configShow: false });
+      }
+    },
+    widescreenConfig(newVal) {
+      if (newVal) {
+        this.form.topo1.id = newVal.topo1?.id;
+        this.form.topo1.label = newVal.topo1?.label;
+        this.form.topo2.id = newVal.topo2?.id;
+        this.form.topo2.label = newVal.topo2?.label;
       }
     },
   },
@@ -73,8 +65,8 @@ export default {
     return {
       visible: false,
       form: {
-        topo1: {id: "", label: ""},
-        topo2: {id: "", label: ""},
+        topo1: { id: "", label: "" },
+        topo2: { id: "", label: "" },
       },
 
       loading: false,
@@ -82,7 +74,7 @@ export default {
     };
   },
 
-  mounted() {},
+  mounted() { },
 
   methods: {
     getCategoryTree() {
@@ -135,15 +127,12 @@ export default {
         settingService
           .set("liuzhuangmeikuang_widescreen_config", JSON.stringify(this.form))
           .then((res) => {
-            console.log("res");
+            window.location.reload();
           });
       }
     },
     closeDialog() {
       this.visible = false;
-    },
-    treeCheck(val) {
-      window.localStorage.setItem(val, parseInt(this.form[val][0]));
     },
   },
 };
@@ -151,18 +140,22 @@ export default {
 <style lang="scss" scoped>
 .widescreen-form {
   padding-top: 15px;
+
   .time {
     display: flex;
     justify-content: flex-start;
     align-items: center;
+
     .time-picker {
       flex: 1;
     }
+
     ::v-deep {
       .el-input__prefix {
         line-height: 32px;
       }
     }
+
     .separator {
       color: var(--basic-font-color);
       padding-left: 2px;

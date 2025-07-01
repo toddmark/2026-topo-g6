@@ -15,7 +15,7 @@
     <div class="topo-container" v-if="topologyId">
       <MainTopo mode="widget" :topologyId="topologyId"  theme="dark" :matchingThemeColor="true"/>
     </div>
-    <TopoConfigVue ref="config" @autoPlay="autoPlay"/>
+    <TopoConfigVue ref="config" @autoPlay="autoPlay" :widescreenConfig="config"/>
   </div>
 </template>
 
@@ -30,6 +30,7 @@ export default {
   props: {
     topologyId: Number,
     title: String,
+    config: Object,
   },
 
   components: {
@@ -51,8 +52,8 @@ export default {
       this.$refs.config.visible = true;
       this.$emit('stopPlay',{configShow: true});
     },
-    autoPlay() {
-      this.$emit("autoPlay");
+    autoPlay(payload) {
+      this.$emit("autoPlay", payload);
     }
   },
 };

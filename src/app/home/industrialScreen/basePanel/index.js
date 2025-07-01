@@ -14,6 +14,10 @@ export default {
     tabChangeSeconds: {
       type: Number,
       default: 15
+    },
+    showTab: {
+      type: Boolean,
+      default: true
     }
   },
   data() {

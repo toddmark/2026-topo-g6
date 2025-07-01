@@ -2,9 +2,9 @@
   <div class="carousel-container" @mousemove="mousemoveOnContainer">
     <secondVue :class="playIndex === 1 ? 'active' : 'unActive'" />
     <topoVue :title="topo1Label" :topologyId="topo3" :class="playIndex === 2 ? 'active' : 'unActive'"
-      @stopPlay="stopPlay" @autoPlay="autoPlay" />
+      @stopPlay="stopPlay" @autoPlay="autoPlay" :config="widescreenConfig" />
     <topoVue :title="topo2Label" :topologyId="topo4" :class="playIndex === 3 ? 'active' : 'unActive'"
-      @stopPlay="stopPlay" @autoPlay="autoPlay" />
+      @stopPlay="stopPlay" @autoPlay="autoPlay" :config="widescreenConfig"/>
   </div>
 </template>
 
@@ -30,6 +30,7 @@ export default {
       topo2Label: '中煤新集刘庄矿业网管运营大屏',
       moveTimer: null,
       configShow: false,
+      widescreenConfig: {},
     };
   },
 
@@ -72,6 +73,7 @@ export default {
         if (res.status === 200) {
           try {
             const form = JSON.parse(res.data);
+            this.widescreenConfig = form;
             this.topo3 = this.getTopoId(form.topo1.id[0]);
             this.topo4 = this.getTopoId(form.topo2.id[0]);
             if (form.topo1.label) {

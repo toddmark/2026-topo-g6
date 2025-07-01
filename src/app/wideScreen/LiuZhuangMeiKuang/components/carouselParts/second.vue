@@ -14,7 +14,7 @@
       <div class="main-content">
         <div class="left" v-if="config" :style="scale < 1 ? 'left: -200px;' : ''">
           <div class="industrial-screen-resource-count">
-            <industrial-screen-resource-count :config="config.resourceCountConfig" />
+            <industrial-screen-resource-count :showTab="false" :config="config.resourceCountConfig" />
           </div>
 
           <div class="industrial-screen-network-top5">
@@ -108,7 +108,7 @@ export default {
     industrialScreenService.getSettings().then((res) => {
       if (res.status === 200) {
         this.config = res.data;
-        this.title = res.data.title;
+        // this.title = res.data.title;
         this.$nextTick(() => {
           this.handleResize();
           // window.addEventListener('resize', this.handleResize);
