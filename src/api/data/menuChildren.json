@@ -295,6 +295,26 @@
       "title": "资源详情"
     }
   ],
+  "sfp": [
+    {
+      "name": "sfpAdd",
+      "path": "add",
+      "url": "resource/sfp/detail.vue",
+      "title": "新增光模块"
+    },
+    {
+      "name": "sfpEdit",
+      "path": "edit/:id",
+      "url": "resource/sfp/detail.vue",
+      "title": "编辑光模块"
+    },
+    {
+      "name": "sfpDetail",
+      "path": "detail/:id",
+      "url": "resource/sfp/detail.vue",
+      "title": "光模块详情"
+    }
+  ],
   "assetDB": [
     {
       "name": "assetAdd",
