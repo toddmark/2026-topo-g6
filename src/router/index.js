@@ -3,15 +3,17 @@ import Router from 'vue-router'
 import { getToken } from '@/utils/auth'
 import { toLoginPage } from "@/utils/index";
 
+
 Vue.use(Router)
 
-import frame from '@/views/frame/index.vue'
+import { constantRoutes } from './constant';
 
 /**
  * asyncRoutes
  * the routes that need to be dynamically loaded based on user roles
  */
 export const asyncRoutes = [
+  constantRoutes
 ]
 
 const createRouter = () => {
@@ -20,39 +22,6 @@ const createRouter = () => {
    * a base page that does not have permission requirements
    * all roles can be accessed
    */
-  const constantRoutes = [
-    {
-      path: '/redirect',
-      component: frame,
-      hidden: true,
-      children: [
-        {
-          path: '/redirect/:path*',
-          component: () => import('@/views/redirect/index')
-        }
-      ]
-    },
-    {
-      path: '/login',
-      component: () => import('@/views/login/index'),
-      hidden: true
-    },
-    {
-      path: '/auth-redirect',
-      component: () => import('@/views/login/auth-redirect'),
-      hidden: true
-    },
-    {
-      path: '/industrial-screen',
-      component: () => import('@/app/home/industrialScreen/index.vue'),
-      hidden: true
-    },
-    {
-      path: '/widesreen/zjm',
-      component: () => import('@/app/wideScreen/zjm/index.vue'),
-      hidden: true
-    }
-  ]
 
   return new Router({
     // mode: 'history', // require service support
