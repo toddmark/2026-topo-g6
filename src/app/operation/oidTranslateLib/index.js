@@ -53,7 +53,16 @@ export default {
           width: 80,
           actions: [
             {name: "edit", label: "编辑", icon: "edit", act: this.oidTranslateLibEdit, permission: "operation:oidTranslate:edit"},
-            {name: "del", label: "删除", icon: "delete", act: this.delOidTranslateLib, permission: "operation:oidTranslate:del"}
+            {
+              name: "del",
+              label: "删除",
+              icon: "delete",
+              act: this.delOidTranslateLib,
+              permission: "operation:oidTranslate:del",
+              validate: (row, index) => {
+                return row.flag == "1";
+              },
+            },
           ]
         },
         sort: { column: 'updatedTime',order: 'desc'},
