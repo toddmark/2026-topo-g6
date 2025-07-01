@@ -1,5 +1,7 @@
+import { getArray } from "@/utils";
 import { syslogLevel, syslogType } from "../constant";
 
+// 获取采样表单的默认值
 export const getDefaultSamplingForm = () => {
   return {
     ipRange: [],
@@ -9,6 +11,7 @@ export const getDefaultSamplingForm = () => {
   };
 };
 
+// 获取Trap接收表单的默认值
 export const getDefaultTrapReceiveForm = () => {
   return {
     id: null,
@@ -19,6 +22,7 @@ export const getDefaultTrapReceiveForm = () => {
   };
 };
 
+// 获取Syslog接收表单的默认值
 export const getDefaultSyslogReceiveForm = () => {
   return {
     id: null,
@@ -36,6 +40,60 @@ export const getDefaultSyslogReceiveForm = () => {
   };
 };
 
+// 将正在变更状态的项添加到变更映射表中
+export const addToChangingMap = (args = {}) => {
+  const { row, changingStatusItemsMap } = args;
+  changingStatusItemsMap.set(row.id, row);
+};
+
+// 从变更映射表中移除已完成变更的项
+export const removeFromChangingMap = (args = {}) => {
+  const { row, changingStatusItemsMap } = args;
+  changingStatusItemsMap.delete(row.id);
+};
+
+// 判断是否有正在改变的项
+// 检查是否存在正在变更状态的项
+// @param {Object} args - 包含rows（行数据）和changingStatusItemsMap（状态变更映射表）
+// @returns {Object} 返回是否有正在变更的状态
+export const isSomeChanging = (args = {}) => {
+  const { rows, changingStatusItemsMap, removeFromChangingMap } = args;
+  const allMemberList = rows.reduce((allMemberList, row) => {
+    const memberList = getArray(row.memberList);
+    return [...allMemberList, ...memberList];
+  }, []);
+
+  const { ifSomeChanging } = allMemberList.reduce(
+    (acc, item) => {
+      let { ifSomeChanging } = acc; // 总计算，只要有一个改变，就为true
+      let itemStillChanging = false; // 当前的item是否改变
+      const changingItem = changingStatusItemsMap.get(item.id);
+
+      if (changingItem) {
+        const isFinished = changingItem.runningStatus === item.runningStatus;
+
+        if (isFinished) {
+          removeFromChangingMap({ row: item, changingStatusItemsMap });
+        }
+
+        itemStillChanging = !isFinished;
+      } else {
+        itemStillChanging = false;
+      }
+
+      ifSomeChanging = ifSomeChanging || itemStillChanging;
+
+      return { ifSomeChanging };
+    },
+    { ifSomeChanging: false }
+  );
+
+  return { ifSomeChanging };
+};
+
+// 判断是否显示启动服务按钮
+// @param {Object} args - 包含当前行数据
+// @returns {boolean} 返回是否显示启动服务按钮
 export const isShowStartServiceBtn = (args = {}) => {
   const { row } = args;
   const isSamplingOpenned = row._parentRow.status === "1";
@@ -44,6 +102,9 @@ export const isShowStartServiceBtn = (args = {}) => {
   return isSamplingOpenned && isOutServicing;
 };
 
+// 判断是否显示停止服务按钮
+// @param {Object} args - 包含当前行数据
+// @returns {boolean} 返回是否显示停止服务按钮
 export const isShowStopServiceBtn = (args = {}) => {
   const { row } = args;
   const isSamplingOpenned = row._parentRow.status === "1";

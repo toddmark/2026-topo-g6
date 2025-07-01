@@ -8,6 +8,9 @@ import {
   getDefaultSamplingForm,
   getDefaultTrapReceiveForm,
   getDefaultSyslogReceiveForm,
+  addToChangingMap,
+  removeFromChangingMap,
+  isSomeChanging,
   isShowStartServiceBtn,
   isShowStopServiceBtn,
 } from "./utils";
@@ -208,6 +211,9 @@ export default {
       allType: true,
       resourceNameLabelMap: {},
       // syslog接收设置dialog -- end
+      // 执行后服务需要一段时间才能完成启动/停止，状态是通过时间来计算的，后端没法依据事件消息主动通知前端，前端可以按照一定频率刷新该页面
+      isOpenBeeper: false, // 是否开启轮询页面列表的定时器
+      changingStatusItemsMap: new Map(), // 正在启动/停止的服务列表，key: 服务id, value: 对象数据
     }
 
   },
@@ -220,12 +226,25 @@ export default {
       // config.type = "sampling";
       appAccoutService.page(config).then(res => {
         if (res.status == 200) {
-          this.page = res.data.rows;
+          const rows = getArray(res.data.rows);
+          this.page = rows;
           this.tableConfig.total = res.data.total;
+
+          // 是否有一些服务正在开启或关闭中
+          const { ifSomeChanging } = isSomeChanging({
+            rows,
+            changingStatusItemsMap: this.changingStatusItemsMap,
+            removeFromChangingMap,
+          });
+
+          this.isOpenBeeper = ifSomeChanging;
         } else {
           this.$error("查询失败", res);
         }
       })
+    },
+    refreshPage() {
+      this.loadPage();
     },
     handleInstallModeChange({ data, value }) {
       // 非分布式部署时
@@ -685,10 +704,16 @@ export default {
       });
 
       if (success) {
-        this.$success(`采集服务启动成功`);
+        this.$success(`启动成功`);
         this.loadPage();
+
+        // 正在启动/停止的服务列表，添加该服务
+        addToChangingMap({
+          row: { ...row, runningStatus: "1" },
+          changingStatusItemsMap: this.changingStatusItemsMap,
+        });
       } else {
-        this.$error(`采集服务启动失败`, message);
+        this.$error(`启动失败`, message);
       }
     },
     async stopServiceStatus(row) {
@@ -699,10 +724,16 @@ export default {
       });
 
       if (success) {
-        this.$success(`采集服务启动成功`);
+        this.$success(`停用成功`);
         this.loadPage();
+
+        // 正在启动/停止的服务列表，添加该服务
+        addToChangingMap({
+          row: { ...row, runningStatus: "0" },
+          changingStatusItemsMap: this.changingStatusItemsMap,
+        });
       } else {
-        this.$error(`采集服务启动失败`, message);
+        this.$error(`停用失败`, message);
       }
     },
     async restart(row) {
