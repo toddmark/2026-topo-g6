@@ -666,14 +666,21 @@ export default {
         //     this.$refs.indicatorTable.toggleRowSelection(ip, true)
         //   }
         // })
-        for(let ip of this.indicatorPage) {
-          if(this.alarmRulePage[ip.indicator] && this.alarmRulePage[ip.indicator].length > 0) {
-            if(this.alarmRulePage[ip.indicator].findIndex(item => item.catInterval > ip.interval) >= 0) {
+        for (let ip of this.indicatorPage) {
+          if (
+            this.alarmRulePage[ip.indicator] &&
+            this.alarmRulePage[ip.indicator].length > 0
+          ) {
+            const target = this.alarmRulePage[ip.indicator].find(
+              (item) => item.catInterval > ip.interval
+            );
+
+            if (target) {
               this.$message({
-                message: '复检频率不能大于采集频率',
-                type: 'warning'
+                message: `[${ip.label}]-[${target.label}]，复检频率不能大于采集频率`,
+                type: "warning",
               });
-              return
+              return;
             }
           }
         }
