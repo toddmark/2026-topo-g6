@@ -41,6 +41,10 @@ export default {
       if(this.isTabChanging){
         return;
       }
+      if(!this.showTab) {
+        this.$emit('applyTabChange', 0)
+        return;
+      }
       if (typeof nextTabIndex === 'number') {
         this.nextTabIndex = nextTabIndex
         this.ignoreBeepCount = 1; //跳过一次自动切换,避免人工刚切换又自动切回去

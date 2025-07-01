@@ -32,7 +32,7 @@
             <industrial-screen-performance2-top10 :config="config.linkTop10Config" />
           </div>
         </div>
-        <div class="right" v-if="config">
+        <div class="right" v-if="config" :style="scale < 1 ? 'left: 230px;' : ''">
           <div class="industrial-screen-alarm">
             <industrial-screen-alarm class="remove-bg" :config="config.currentAlarmConfig" />
           </div>
@@ -314,7 +314,7 @@ export default {
       position: relative;
       width: 490px;
       left: -50px;
-      top: -20px;
+      top: -60px;
       min-width: 360px;
 
       .title {
@@ -475,7 +475,7 @@ export default {
     .right {
       position: relative;
       left: 90px;
-      top: -20px;
+      top: -60px;
       width: 490px;
       padding-left: 120px;
     }
@@ -583,8 +583,8 @@ export default {
 
 .industrial-screen-link-top10 {
   position: absolute;
-  left: -60px;
-  bottom: -50px;
+  left: -70px;
+  bottom: 0px;
   width: 897px;
   height: 300px;
 }
@@ -612,18 +612,19 @@ export default {
   width: 480px;
   height: 300px;
 }
-
 </style>
 
 <style lang="scss">
 .zjm-label-tip {
   width: 300px;
 }
+
 .liuzhuangmeikuang {
   .remove-bg {
     .base-header {
       background: none;
     }
+
     &.base-container .base-header-left {
       background: none;
     }
