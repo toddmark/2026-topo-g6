@@ -44,6 +44,5 @@ export default {
       const { metaClass, id } = row;
       this.$refs.resourcePerformanceView.openDialog(metaClass, id, "resource");
     },
-
   },
 };

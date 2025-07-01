@@ -14,6 +14,12 @@
           @click="openAcPerformanceDialog(data.row)"
         />
 
+        <hite-cell-tooltip
+          v-if="data.column.name === 'monitorState'"
+          :class="getOnlineStatusClassName(data.row.monitorState)"
+          :value="__translateByEnum('monitor_state', data.row.monitorState)"
+        />
+
         <hite-enum
           v-if="data.column.name === 'workingState'"
           :class="getWorkingStateColor(data.row.workingState)"

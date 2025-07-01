@@ -33,6 +33,13 @@ export const getTableConfig = (args = {}) => {
         width: 150,
       },
       {
+        name: "monitorState",
+        label: "管理状态",
+        type: "template",
+        width: 100,
+        widthFixed: true,
+      },
+      {
         name: "workingState",
         label: "运行状态",
         type: "template",
@@ -42,22 +49,22 @@ export const getTableConfig = (args = {}) => {
         search: true,
       },
     ],
-    // operation: {
-    //   width: 150,
-    //   actions: [
-    //     {
-    //       name: "performance",
-    //       label: "性能详情",
-    //       icon: "&#xe6e5;",
-    //       act: vm.openPerformanceDialog,
-    //     },
-    //     {
-    //       name: "resource",
-    //       label: "资源详情",
-    //       icon: "&#xe6e4;",
-    //       act: vm.openResourceDialog,
-    //     },
-    //   ],
-    // },
+    operation: {
+      width: 150,
+      actions: [
+        {
+          name: "performance",
+          label: "性能详情",
+          icon: "&#xe6e5;",
+          act: vm.openPerformanceDialog,
+        },
+        {
+          name: "resource",
+          label: "资源详情",
+          icon: "&#xe6e4;",
+          act: vm.openResourceDialog,
+        },
+      ],
+    },
   };
 };
