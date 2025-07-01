@@ -870,7 +870,7 @@ export default {
       }
 
       .active {
-        color: var(--tags-view-item-active-color);
+        color: #39ADFF;
       }
 
       ::v-deep {
@@ -925,7 +925,7 @@ export default {
     justify-content: space-between;
 
     &.active {
-      color: var(--tags-view-item-active-color);
+      color: #39ADFF;
     }
 
     .tab-group-item-btn {
