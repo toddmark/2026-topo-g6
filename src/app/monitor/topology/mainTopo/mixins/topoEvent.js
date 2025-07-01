@@ -483,7 +483,6 @@ export default {
           // 悬浮图层丢下去
           const model = item.getModel();
           if (isFloatImgById(model.id)) {
-            console.log("ddd", model.id);
             item.toBack();
           }
         });

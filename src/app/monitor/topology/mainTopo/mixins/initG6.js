@@ -174,9 +174,6 @@ export default {
         return true;
       };
 
-      const dragComboShouldEnd = (e, targetItem, self) => {
-        return false;
-      };
 
       const adjustSize = {
         width: this.config.width
@@ -236,7 +233,6 @@ export default {
             {
               type: "drag-combo",
               shouldUpdate: dragComboShouldUpdate,
-              shouldEnd: dragComboShouldEnd,
             },
             // "collapse-expand-combo",
           ],
@@ -267,7 +263,6 @@ export default {
             {
               type: "drag-combo",
               shouldUpdate: dragComboShouldUpdate,
-              shouldEnd: dragComboShouldEnd,
             },
             // "collapse-expand-combo",
           ],
