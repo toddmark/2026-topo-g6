@@ -8,7 +8,7 @@ export const getTableConfig = (params = {}) => {
       {
         name: "resourceLabel",
         label: "资源名称",
-        width: 220,
+        width: 190,
         widthFixed: true,
         sortable: false,
       },
@@ -17,6 +17,13 @@ export const getTableConfig = (params = {}) => {
         label: "管理IP",
         type: "IP",
         width: 150,
+        widthFixed: true,
+        sortable: false,
+      },
+      {
+        name: "portName",
+        label: "端口名称",
+        width: 200,
         widthFixed: true,
         sortable: false,
       },
