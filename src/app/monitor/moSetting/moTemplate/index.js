@@ -931,10 +931,18 @@ export default {
                 messageFormat: "${资源名称} ${IP} 发生 ${告警规则}，当前值：${当前值}",
               }
               // this.templateChange(this.form.id)
-              res.data.catInterval = 15
               if(!this.alarmRulePage[this.activeIndicator]) {
                 this.$set(this.alarmRulePage, this.activeIndicator, [])
               }
+
+              const indicatorRow = this.indicatorPage.find(item => item.indicator === this.activeIndicator)
+
+              let catInterval = 15
+              if (indicatorRow && indicatorRow.interval < catInterval) {
+                catInterval = indicatorRow.interval
+              }
+
+              res.data.catInterval = catInterval
               this.alarmRulePage[this.activeIndicator].push(res.data)
               // const indicatorRow = this.indicatorPage.find(ip => ip.indicator == this.activeIndicator)
               // this.$refs.indicatorTable.toggleRowSelection(indicatorRow, true)
