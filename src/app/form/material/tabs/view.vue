@@ -5,11 +5,11 @@
         <span class="label__customize" slot="label">
           {{ child.label }}<i class="iconfont tab-error-tip" title="有校验项不通过" v-if="tabsValidateResult[child.name] != null && tabsValidateResult[child.name] === false">&#xe681;</i>
         </span>
-        <form-tab-view :ref="child.name" v-if="ac == child.name" v-model="value" :mode="mode" :element="child"
-          :form="form" :temp="temp" :in-sight="true" :readonly="readonly" @dirty="setDirty">
+        <form-tab-view :ref="child.name" v-if="ac == child.name" v-model="shell.currentValue" :mode="mode" :element="child"
+          :form="form" :temp="temp" :in-sight="true" :readonly="readonly" @finishInitData="$emit('finishInitData')" @dirty="setDirty">
         </form-tab-view>
-        <form-tab-view :ref="child.name" v-else v-model="value" :mode="mode" :element="child" :form="form" :temp="temp"
-          :in-sight="false" :readonly="readonly" @dirty="setDirty">
+        <form-tab-view :ref="child.name" v-else v-model="shell.currentValue" :mode="mode" :element="child" :form="form" :temp="temp"
+          :in-sight="false" :readonly="readonly" @finishInitData="$emit('finishInitData')" @dirty="setDirty">
         </form-tab-view>
       </el-tab-pane>
     </template>

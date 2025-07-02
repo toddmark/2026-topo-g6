@@ -3,6 +3,7 @@ import scriptUtils from "@/app/form/service/scriptUtils";
 import warehouse from "@/app/form/material/warehouse.js";
 
 export default {
+  name: "FormPadView",
   model: {
     prop: ["value"],
     event: ["change"],

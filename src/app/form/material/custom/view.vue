@@ -9,6 +9,7 @@
       :form="form"
       :data="data"
       :readonly="readonly"
+      @finishInitData="$emit('finishInitData')"
       @dirty="setDirty"
     ></component>
     <span v-if="element.parameters.mode === 'html'" v-html="html" @click="onClick"></span>

@@ -12,6 +12,7 @@
           :form="form"
           :mode="mode"
           ref="form"
+          @finishInitData="finishInitData"
           @dirty="onDirty"
         ></form-body>
       </section>

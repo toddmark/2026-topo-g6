@@ -874,7 +874,7 @@ export default {
                   this.collapseValue.push(key);
                 }
                 const credentialObj = res.data[key];
-                credentialService.get(credentialObj.credential).then((res) => {
+                return credentialService.get(credentialObj.credential).then((res) => {
                   len--;
                   if (res.status === 200) {
                     // this.form = res.data ? res.data : {};
@@ -901,7 +901,10 @@ export default {
             this.afterInitCheckList = true
           })
         })
-        .catch((err) => {});
+        .catch((err) => {})
+        .finally(() => {
+          this.$emit("finishInitData");
+        });
     },
 
     getStatus(item) {

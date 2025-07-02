@@ -1,6 +1,6 @@
 <template>
   <div>
-    <hite-dialog :title="type === 'performance'? '性能详情': type === 'resource'? '资源详情': '详情'" :visible.sync="ipTableVisible" :width="type === 'performance'? '1400px': '1200px'" :before-close="beforeCloseDialog">
+    <hite-dialog v-if="ipTableVisible" :title="type === 'performance'? '性能详情': type === 'resource'? '资源详情': '详情'" :visible.sync="ipTableVisible" :width="type === 'performance'? '1400px': '1200px'" :before-close="beforeCloseDialog">
       <div class="dialog-wrapper">
         <performance-detail v-if="type === 'performance'" :meta="meta" :id="id"/>
         <!-- <resource-view v-else-if="type === 'resource' && mode === 'readonly'" :meta="meta" :id="id"/> -->

@@ -18,6 +18,7 @@ export default {
       meta: "",
       form: {},
       object: null,
+      finishedInitData: false,
     };
   },
   created() {
@@ -31,6 +32,10 @@ export default {
     })
   },
   methods: {
+    finishInitData() {
+      this.finishedInitData = true;
+      this.unsave = false;
+    },
     getDetail() {
       return new Promise((resolve, reject) => {
         formService.get(this.formName).then(res => {
@@ -39,6 +44,7 @@ export default {
             formDataService.get(this.formName, this.id).then(objectRes => {
               if (objectRes.status == 200) {
                 this.object = objectRes.data;
+                console.log("this.object", this.object);
                 if(this.$attrs.id == null) {
                   const val = (this.object.ip != null && this.object.ip != '' && this.object.ip.trim()) || (this.object.label != null && this.object.label != '' && this.object.label.trim())
                   const { path } = this.$route;
@@ -123,7 +129,9 @@ export default {
       })
     },
     onDirty() {
-      this.unsave = true;
+      if (this.finishedInitData) {
+        this.unsave = true;
+      }
     },
   },
 };
