@@ -26,7 +26,7 @@
                 :value="data.row.sourceLabel"
                 @click="$toPage({name: 'alarmDetail', params:{id: data.row.sourceId}})"
               /> -->
-              <a @click="$toPage({name: 'alarmDetail', params:{id: data.row.sourceId}})" style="color:#18AFFF">{{ data.row.sourceLabel }}</a>
+              <a @click="$toAlarmDetail({ id: data.row.sourceId })" style="color:#18AFFF">{{ data.row.sourceLabel }}</a>
             </template>
             <span v-if="data.column.name == 'costTime'">{{ data.row.costTime != null && data.row.costTime !== ''? __formatDiff(data.row.costTime): '' }}</span>
           </template>

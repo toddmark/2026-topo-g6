@@ -9,6 +9,7 @@ import server from '@/api/server.js';
 import { getArray, getObject } from "@/utils/index";
 import moment from 'moment';
 import formDataService from "@/api/form/formDataService.js";
+import alarmService from "@/api/monitor/alarmService.js";
 import MessageBox from '@/components/packages/message-box/index.js';
 import factorJson from "@/app/monitor/moSetting/metrics/factor_1024.json"
 import trapOidJson from "@/app/monitor/trap/trapOidJson.json"
@@ -233,6 +234,40 @@ export default {
       this.$message.warning("该资源已删除");
     } else if (resourceStatus === "requestFailed") {
       this.$error("读取资源失败", res);
+    }
+  },
+  async $isAlarmInfoDeleted(args = {}) {
+    const { id } = args;
+    const result = { success: false, res: null, data: null, message: "" };
+
+    try {
+      const res = await alarmService.getAlarm(id);
+
+      if (res.status == 200) {
+        result.success = true;
+        result.data = res.data;
+      }
+    } catch (err) {
+      result.message = err.message;
+    }
+
+    return result;
+  },
+  async $toAlarmDetail(args = {}) {
+    const { id } = args;
+    const { success, data, message } = await this.$isAlarmInfoDeleted({ id });
+
+    if (success) {
+      if (data) {
+        this.$toPage({
+          name: "alarmDetail",
+          params: { id },
+        });
+      } else {
+        this.$errorTip("告警已删除");
+      }
+    } else {
+      this.$errorTip(message);
     }
   },
   $isIpDeleted(params = {}) {
