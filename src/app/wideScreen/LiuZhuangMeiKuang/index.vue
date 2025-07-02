@@ -1,31 +1,34 @@
 <template>
   <div class="carousel-container" @mousemove="mousemoveOnContainer">
-    <secondVue :class="playIndex === 1 ? 'active' : 'unActive'" />
-    <topoVue :title="topo1Label" :topologyId="topo3" :class="playIndex === 2 ? 'active' : 'unActive'"
+    <index :class="playIndex === 1 ? 'active' : 'unActive'" />
+    <topoVue key="topo1" :title="topo1Label" :topologyId="topo1" :class="playIndex === 2 ? 'active' : 'unActive'"
       @stopPlay="stopPlay" @autoPlay="autoPlay" :config="widescreenConfig" />
-    <topoVue :title="topo2Label" :topologyId="topo4" :class="playIndex === 3 ? 'active' : 'unActive'"
+    <topoVue key="topo2" :title="topo2Label" :topologyId="topo2" :class="playIndex === 3 ? 'active' : 'unActive'"
       @stopPlay="stopPlay" @autoPlay="autoPlay" :config="widescreenConfig"/>
   </div>
 </template>
 
 <script>
+import index from "./components/carouselParts/index.vue";
 import secondVue from "./components/carouselParts/second.vue";
 import topoVue from "./components/carouselParts/topo.vue";
 import settingService from "@/api/monitor/settingService.js";
 
+
 export default {
   name: "HportalIndex",
   components: {
+    index,
     secondVue,
     topoVue,
   },
   data() {
     return {
       timer: null,
-      interval: 5,
+      interval: 20000,
       playIndex: 1,
-      topo3: null,
-      topo4: null,
+      topo1: null,
+      topo2: null,
       topo1Label: '中煤新集刘庄矿业网管运营大屏',
       topo2Label: '中煤新集刘庄矿业网管运营大屏',
       moveTimer: null,
@@ -74,8 +77,8 @@ export default {
           try {
             const form = JSON.parse(res.data);
             this.widescreenConfig = form;
-            this.topo3 = this.getTopoId(form.topo1.id[0]);
-            this.topo4 = this.getTopoId(form.topo2.id[0]);
+            this.topo1 = this.getTopoId(form.topo1.id.at(-1));
+            this.topo2 = this.getTopoId(form.topo2.id.at(-1));
             if (form.topo1.label) {
               this.topo1Label = form.topo1.label;
             }

@@ -12,8 +12,8 @@
         <hite-lottie :options="headerBgLottieOptions" />
       </div>
     </div>
-    <div class="topo-container" v-if="topologyId">
-      <MainTopo mode="widget" :topologyId="topologyId"  theme="dark" :matchingThemeColor="true"/>
+    <div class="topo-container">
+      <MainTopo mode="widget" v-if="topologyId" :topologyId="topologyId"  theme="dark" :matchingThemeColor="true"/>
     </div>
     <TopoConfigVue ref="config" @autoPlay="autoPlay" :widescreenConfig="config"/>
   </div>
