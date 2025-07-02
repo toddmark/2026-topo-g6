@@ -281,7 +281,8 @@ export default {
 
   },
   methods: {
-    initPortEvent() {
+    initPortEvent(args = {}) {
+      const { openContextMenu } = args;
       const graph = this.graph;
 
       graph.on("canvas:dragend", (evt) => {
@@ -419,8 +420,17 @@ export default {
       });
 
       graph.on("contextmenu", (evt) => {
+        const { item } = evt;
+        const model = item.getModel();
+        const { portData } = model;
+        const { x, y } = graph.getClientByPoint(evt.x, evt.y);
 
-      })
+        openContextMenu({
+          data: portData,
+          x,
+          y,
+        });
+      });
 
     },
     fetchTooltipMenu(portType, data) {

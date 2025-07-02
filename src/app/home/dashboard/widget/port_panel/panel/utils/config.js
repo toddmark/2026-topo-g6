@@ -25,6 +25,15 @@ const formatPortName = (str) => {
   return name;
 };
 
+export const getContextMenuProps = () => {
+  return {
+    visible: false,
+    x: 0,
+    y: 0,
+    options: [],
+  };
+};
+
 export const getSecurityConfigParams = async (args = {}) => {
   const { ifAdminStatus, portData, resourceId, credentialObj } = args;
   const { credential: credentialName, protocol } = credentialObj;
