@@ -7,20 +7,20 @@
       </div>
       <div class="widget-item-body">
         <div class="barChart-container">
-          <div class="item-selected"><span class="unit">Kbps</span>
+          <div class="item-selected">
+            <span :class="{ 'show-me': !showTable, 'hide': showTable }" class="unit">Kbps</span>
             <div class="item-wrapper">
               <span :class="{ 'active': item.value == showIndicatorItem }" v-for="item in showItemsArray"
                 @click="itemChange(item.value)">
                 {{ item.name }}
               </span>
-              <img src="static/images/widget/wd-performance-line.svg"
-                style="width: 32px; height: 32px; cursor: pointer;" alt="折线" @click="changeToChart">
-              <img src="static/images/widget/wd-performance-table.svg"
-                style="width: 32px; height: 32px; cursor: pointer;" alt="折线" @click="changeToChart">
+              <img v-if="showTable" src="static/images/widget/wd-performance-line.svg" alt="折线" @click="changeToChart">
+              <img v-else src="static/images/widget/wd-performance-table.svg" alt="折线" @click="changeToChart">
             </div>
           </div>
-          <div :class="{'show-me': !showTable}" ref="chart" style="width: 100%; height: 240px;"></div>
-          <div class="table-chart" :class="{'show-me': showTable}">
+          <div :class="{ 'show-me': !showTable, 'hide': showTable }" ref="chart" style="width: 100%; height: 240px;">
+          </div>
+          <div class="table-chart" :class="{ 'show-me': showTable, 'hide': !showTable }">
             <hite-static-table :value="page" :config="tableConfig">
             </hite-static-table>
           </div>
@@ -68,11 +68,7 @@ export default {
           { name: "time", label: "时间", type: Date, width: 180, widthFixed: true },
           { name: "value", label: "值", width: 100 },
         ],
-        tableHeight: undefined,
-        sort: { column: 'time', order: 'asc' },
-        showIndex: true,
-        pageNum: 1,
-        pageSize: 10,
+        tableHeight: 200,
       },
       page: [],
     }
@@ -100,6 +96,7 @@ export default {
         res.data.length > 0 && res.data[0]?.trends.forEach(item => {
           xData.push(item.time);
           XDataValue.push(item.value);
+          this.page.push({time: item.time, value: item.value})
         });
         if (!this.$refs.chart) {
           return
@@ -232,13 +229,15 @@ export default {
 <style lang="scss" scoped>
 .barChart-container {
   position: relative;
+
   .item-wrapper {
     position: absolute;
     right: 0;
-    top: 0;
+    top: -6px;
     width: 180px;
     z-index: 2;
   }
+
   .table-chart {
     position: absolute;
     left: 0;
@@ -246,6 +245,16 @@ export default {
     width: 100%;
     height: 100%;
     z-index: 1;
+  }
+
+  .show-me {
+    opacity: 1;
+    pointer-events: initial;
+  }
+
+  .hide {
+    opacity: 0;
+    pointer-events: none;
   }
 }
 </style>

@@ -201,7 +201,7 @@ export default {
 
     .item-selected {
       position: absolute;
-      top: 0;
+      top: 0px;
       left: 0;
       width: 100%;
       z-index: 1;
@@ -229,16 +229,22 @@ export default {
           border: 1px solid var(--dashboard-widget-item-border);
           cursor: pointer;
 
-          &:nth-child(n + 2) {
-            margin-left: -1px;
-          }
-
           &.active {
             position: relative;
             color: #39ADFF;
             border: 1px solid #39ADFF;
             z-index: 1;
           }
+        }
+
+        img {
+          display: inline-block;
+          width: 32px;
+          height: 32px;
+          cursor: pointer;
+          position: relative;
+          top: 11px;
+          left: -5px;
         }
       }
 
@@ -258,6 +264,7 @@ export default {
 .overview {
   color: var(--basic-font-color);
 }
+
 .mr4 {
   margin-right: 4px;
 }
