@@ -1,7 +1,11 @@
 <template>
   <div class="fru-container">
     <div class="fru-list" v-if="form && form.length > 0">
-      <layout :fruClassList="form" :settingData="settingData" />
+      <layout
+        :fruClassList="form"
+        :settingData="settingData"
+        :columnsNumber="settingData.layout"
+      />
     </div>
     <no-data v-else-if="isBeeper"></no-data>
     <hite-beeper
