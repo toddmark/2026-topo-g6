@@ -113,7 +113,7 @@
                       />
                     </hite-form-item>
                   </hite-col>
-                  <hite-col :span="12">
+                  <hite-col v-if="ifShowPort" :span="12">
                     <hite-form-item label="端口" prop="port">
                       <el-input-number
                         class="interface-number"
@@ -137,6 +137,22 @@
                     <hite-form-item label="密码" prop="password">
                       <hite-input-password
                         v-model="form.password"
+                        placeholder="请输入"
+                      />
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col v-if="ifShowProgId" :span="12">
+                    <hite-form-item label="progId" prop="progId">
+                      <hite-input
+                        v-model="form.progId"
+                        placeholder="请输入"
+                      />
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col v-if="ifShowClsId" :span="12">
+                    <hite-form-item label="clsId" prop="clsId">
+                      <hite-input
+                        v-model="form.clsId"
                         placeholder="请输入"
                       />
                     </hite-form-item>
@@ -194,7 +210,7 @@
                                     <hite-input v-model="form.performanceTopic" :maxlength="200"
                                                 placeholder="请输入"></hite-input>
                                   </hite-form-item>
-                                  <hite-form-item label="实时发送" class="northInterface-form-item" label-width="120px"
+                                  <hite-form-item v-if="ifShowPerformanceSyncEnable" label="实时发送" class="northInterface-form-item" label-width="120px"
                                                   prop="performanceSyncEnable" key="performanceSyncEnable">
                                     <el-checkbox v-model="form.performanceSyncEnable"></el-checkbox>
                                   </hite-form-item>

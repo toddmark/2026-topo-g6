@@ -1,5 +1,6 @@
 export const MQTT = "MQTT";
 export const OPCUA = "OPCUA";
+export const OPCDA = "OPCDA";
 
 export const getTableConfig = function () {
   return {
@@ -140,16 +141,29 @@ export const getDefaultHistoryDialog = ({ vm } = {}) => {
   return defaultHistoryDialog;
 };
 
-export const typeOpts = [
-  {
-    label: "MQTT",
-    value: MQTT,
-  },
-  {
-    label: "OPCUA",
-    value: OPCUA,
-  },
-];
+export const getTypeOpts = (args = {}) => {
+  const { isWin = false } = args;
+
+  const typeOpts = [
+    {
+      label: "MQTT",
+      value: MQTT,
+    },
+    {
+      label: "OPCUA",
+      value: OPCUA,
+    },
+  ];
+
+  if (isWin) {
+    typeOpts.push({
+      label: "OPCDA",
+      value: "OPCDA",
+    });
+  }
+
+  return typeOpts;
+};
 
 export const ENUM = {
   resource: "resource",
