@@ -13,9 +13,17 @@
                 @click="itemChange(item.value)">
                 {{ item.name }}
               </span>
+              <img src="static/images/widget/wd-performance-line.svg"
+                style="width: 32px; height: 32px; cursor: pointer;" alt="折线" @click="changeToChart">
+              <img src="static/images/widget/wd-performance-table.svg"
+                style="width: 32px; height: 32px; cursor: pointer;" alt="折线" @click="changeToChart">
             </div>
           </div>
-          <div ref="chart" style="width: 100%; height: 240px;"></div>
+          <div :class="{'show-me': !showTable}" ref="chart" style="width: 100%; height: 240px;"></div>
+          <div class="table-chart" :class="{'show-me': showTable}">
+            <hite-static-table :value="page" :config="tableConfig">
+            </hite-static-table>
+          </div>
         </div>
       </div>
     </div>
@@ -52,7 +60,21 @@ export default {
       form: {
         beginTime: new Date().getTime() - 86400000,
         endTime: new Date().getTime(),
-      }
+      },
+      showTable: false,
+      tableConfig: {
+        selectMode: false,
+        columns: [
+          { name: "time", label: "时间", type: Date, width: 180, widthFixed: true },
+          { name: "value", label: "值", width: 100 },
+        ],
+        tableHeight: undefined,
+        sort: { column: 'time', order: 'asc' },
+        showIndex: true,
+        pageNum: 1,
+        pageSize: 10,
+      },
+      page: [],
     }
   },
   mounted() {
@@ -199,9 +221,31 @@ export default {
       }
       this.showIndicatorItem = value;
       this.init();
-    }
+    },
+    changeToChart() {
+      this.showTable = !this.showTable;
+    },
   }
 }
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.barChart-container {
+  position: relative;
+  .item-wrapper {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 180px;
+    z-index: 2;
+  }
+  .table-chart {
+    position: absolute;
+    left: 0;
+    top: 40px;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+}
+</style>
