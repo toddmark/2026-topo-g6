@@ -753,6 +753,9 @@ export default {
       });
 
       graph.on("edge:click", (evt) => {
+        if(this.mode ==='widget') {
+          return false;
+        }
         const { item, target } = evt;
         const model = item.getModel();
         if (!model.isComboEdge) {
@@ -766,6 +769,9 @@ export default {
       });
 
       graph.on("edge:dblclick", (evt) => {
+        if(this.mode ==='widget') {
+          return false;
+        }
         // evt.target = circle 删除 = path 打开编辑态
         const { item } = evt;
         const model = item.getModel();
