@@ -1,4 +1,5 @@
 import G6 from "@antv/g6";
+import { formatTextColor } from "@/app/monitor/topology/g6Assets/utils";
 import { nodeLabelOptions } from "../config/constant";
 
 
@@ -145,6 +146,8 @@ const TopoNode = (options, unregister) => {
               text = ip;
             }
 
+            const fill = formatTextColor({fill: style.text?.color || labelColor || '#263238', ref});
+
             group.addShape('text', {
               attrs: {
                 // ...style,
@@ -155,7 +158,7 @@ const TopoNode = (options, unregister) => {
                 textBaseline: 'middle',
                 text,
                 fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
-                fill: style.text?.color || labelColor || '#263238',
+                fill,
               },
               draggable: true,
               zIndex: 999,
@@ -202,6 +205,8 @@ const TopoNode = (options, unregister) => {
               let ruleStrLen = regStr.test(label) ? 8 : 15;
               ruleStrLen = Math.round(width * ruleStrLen / 50);
 
+              const fill = formatTextColor({fill: style.text?.color || labelColor || '#263238', ref});
+
               group.addShape('text', {
                 attrs: {
                   // ...style,
@@ -213,7 +218,7 @@ const TopoNode = (options, unregister) => {
                   // text: label.length > 10 ? (label.substr(0, ruleStrLen)) : label,
                   text: label,
                   fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
-                  fill: style.text?.color || labelColor || '#263238',
+                  fill,
                 },
                 draggable: true,
                 zIndex: 999,
@@ -574,7 +579,7 @@ const TopoNode = (options, unregister) => {
             name: 'alarm-text-shape',
           });
         }
-        
+
         // if (
         //   alarmCount > 0 &&
         //   !config.hasDeleted &&

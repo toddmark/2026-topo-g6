@@ -1,4 +1,5 @@
 import G6 from "@antv/g6";
+import { formatTextColor } from "@/app/monitor/topology/g6Assets/utils";
 import { nodeLabelOptions } from "../config/constant";
 
 
@@ -83,6 +84,8 @@ const lldpNode = (options, unregister) => {
         let indexHeight = 0;
         if(nodeData.ip != null && nodeData.ip !== '') {
           indexHeight += 20;
+          const fill = formatTextColor({fill: style.text?.color || labelColor || '#263238', ref});
+
           group.addShape('text', {
             attrs: {
               // ...style,
@@ -93,7 +96,7 @@ const lldpNode = (options, unregister) => {
               textBaseline: 'middle',
               text: nodeData.ip,
               fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
-              fill: style.text?.color || labelColor || '#263238',
+              fill,
             },
             draggable: true,
             zIndex: 999,
@@ -102,6 +105,7 @@ const lldpNode = (options, unregister) => {
         }
         if(nodeData.mac != null && nodeData.mac !== '') {
           indexHeight += 20;
+          const fill = formatTextColor({fill: style.text?.color || labelColor || '#263238', ref});
           group.addShape('text', {
             attrs: {
               // ...style,
@@ -112,7 +116,7 @@ const lldpNode = (options, unregister) => {
               textBaseline: 'middle',
               text: nodeData.mac,
               fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
-              fill: style.text?.color || labelColor || '#263238',
+              fill,
             },
             draggable: true,
             zIndex: 999,
@@ -121,6 +125,8 @@ const lldpNode = (options, unregister) => {
         }
         if(nodeData.sysName != null && nodeData.sysName !== '') {
           indexHeight += 20;
+          const fill = formatTextColor({fill: style.text?.color || labelColor || '#263238', ref});
+
           group.addShape('text', {
             attrs: {
               // ...style,
@@ -131,7 +137,7 @@ const lldpNode = (options, unregister) => {
               textBaseline: 'middle',
               text: nodeData.sysName,
               fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
-              fill: style.text?.color || labelColor || '#263238',
+              fill,
             },
             draggable: true,
             zIndex: 999,
