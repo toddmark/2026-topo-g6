@@ -47,6 +47,7 @@
           <!-- <hite-lottie :options="imageJson.midRightImage" /> -->
         </div>
 
+        <div class="container-panel-modify">
         <div class="industrial-screen-resource-count">
           <industrial-screen-resource-count class="remove-bg" :showTab="false" :config="config.resourceCountConfig" />
         </div>
@@ -78,6 +79,7 @@
           },
         ]">
           <OverviewEarth :form="centerData[0]" />
+        </div>
         </div>
         <hite-beeper type="timer" :timeout="1" @beep="updateDate"></hite-beeper>
         <hite-beeper v-if="config" type="timer" :timeout="config.pageRefreshSeconds"
@@ -322,6 +324,11 @@
       cursor: pointer;
       z-index: 9999;
     }
+  }
+  .container-panel-modify {
+    transform: scale(0.95);
+    position: relative;
+    top:-60px;
   }
 }
 </style>
