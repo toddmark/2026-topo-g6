@@ -30,7 +30,7 @@
             <hite-lottie :options="headerBgLottieOptions" />
           </div>
         </div>
-        <span class="industrial-screen-date">{{ date }}</span>
+        <!-- <span class="industrial-screen-date">{{ date }}</span> -->
 
         <div class="industrial-screen-bottom-image"></div>
         <div class="industrial-screen-top-image2"></div>
