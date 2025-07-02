@@ -78,7 +78,7 @@
               config.topoGtConfig && config.topoGtConfig.active,
           },
         ]">
-          <OverviewEarth :form="centerData[0]" />
+          <OverviewEarth v-if="centerData" :form="centerData[0]" />
         </div>
         </div>
         <hite-beeper type="timer" :timeout="1" @beep="updateDate"></hite-beeper>

@@ -662,6 +662,9 @@ export default {
       });
 
       graph.on("node:click", (evt) => {
+        if(this.mode ==='widget') {
+          return false;
+        }
         const currentMode = graph.getCurrentMode();
         const { item: node } = evt;
         if (currentMode === "default") {
@@ -675,6 +678,9 @@ export default {
       });
 
       graph.on("node:dblclick", (evt) => {
+        if(this.mode ==='widget') {
+          return false;
+        }
         const { item } = evt;
         const { id, config, resourceId, resourceClass } = item.getModel();
 
