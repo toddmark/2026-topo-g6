@@ -93,6 +93,20 @@ export default {
           //   type: 'scroll',
           //   show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
           // },
+          dataZoom: [{
+            type: 'slider',
+            orient: 'horizontal',
+            bottom: 15,
+            height: 20,
+            xAxisIndex: 0,
+            labelFormatter: params => {
+              let str = utils.timestampToString(xData[params], 'MM-dd HH:mm').replace(' ', '\n')
+              return str
+            },
+            textStyle: {
+              color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626"
+            }
+          }],
           grid: {
             top: 60,
             left: 20,
