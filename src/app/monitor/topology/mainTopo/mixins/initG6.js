@@ -170,7 +170,10 @@ export default {
           : this.$refs.topoContainer?.clientHeight - 40,
       };
 
-      let plugins = [tooltip({ $$hiteConfig: this.$$hiteConfig }), grid];
+      let plugins = [
+        tooltip({ $$hiteConfig: this.$$hiteConfig, self: this }),
+        grid,
+      ];
       if (this.mode === "widget") {
         // plugins = [];
       } else {
@@ -189,10 +192,22 @@ export default {
             {
               type: "zoom-canvas",
               enableOptimize: this.topoData.nodes.length > 50,
+              shouldBegin: () => {
+                if (this.mode === "widget") {
+                  return false;
+                }
+                return true;
+              },
             },
             {
               type: "drag-canvas",
               enableOptimize: this.topoData.nodes.length > 50,
+              shouldBegin: () => {
+                if (this.mode === "widget") {
+                  return false;
+                }
+                return true;
+              },
             },
             {
               type: "brush-select",
@@ -200,6 +215,12 @@ export default {
             },
             {
               type: "drag-node",
+              shouldBegin: () => {
+                if (this.mode === "widget") {
+                  return false;
+                }
+                return true;
+              },
               shouldUpdate: dragNodeUpdate,
               shouldEnd: dragNodeShouldEnd,
             },
@@ -207,10 +228,22 @@ export default {
               type: "click-select",
               multiple: true,
               trigger: "ctrl",
+              shouldBegin: () => {
+                if (this.mode === "widget") {
+                  return false;
+                }
+                return true;
+              },
             },
             // "drag-combo",
             {
               type: "drag-combo",
+              shouldBegin: () => {
+                if (this.mode === "widget") {
+                  return false;
+                }
+                return true;
+              },
               shouldUpdate: dragComboShouldUpdate,
               shouldEnd: dragComboShouldEnd,
             },

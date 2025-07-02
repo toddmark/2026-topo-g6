@@ -150,6 +150,7 @@ export default {
 
   methods: {
     onClick(alarmType) {
+      return;
       let now = new Date().getTime();
       let endTime = moment(now).format("YYYY-MM-DD HH:mm:ss");
       let startTime = moment(now - 24 * 3600 * 1000).format(
@@ -230,7 +231,7 @@ export default {
   background: none;
 
   .clickable {
-    cursor: pointer;
+    // cursor: pointer;
   }
 
   .operational_overview-wrapper {
