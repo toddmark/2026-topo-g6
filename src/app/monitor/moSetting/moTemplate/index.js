@@ -504,7 +504,7 @@ export default {
         this.$refs.resourceTree.setCurrentKey(this.nodeName)
         return
       }
-      if(this.unsave) {
+      if(this.unsave && this.mode === "edit") {
         this.$hiteConfirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
