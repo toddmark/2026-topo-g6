@@ -44,13 +44,13 @@ export default {
           res.data.forEach(item => {
             let apModel = getDefaultTopoNodeData({ nodeParams: { ...item, id: item.ip } });
             apModel.config.resourceInfo.label = item.ip;
-            apModel.img = 'meta_network_wirelessAP';
+            apModel.img = 'meta_network_wirelessAC';
             nodes.push(apModel)
             if (item.apList.length > 0) {
               item.apList.forEach(apItem => {
                 let acModel = getDefaultTopoNodeData({ nodeParams: { ...apItem, id: apItem.ip } });
                 acModel.config.resourceInfo.label = apItem.ip;
-                acModel.img = 'meta_network_wirelessAC';
+                acModel.img = 'meta_network_wirelessAP';
                 nodes.push(acModel)
                 edges.push({
                   source: apItem.ip,
