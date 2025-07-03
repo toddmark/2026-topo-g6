@@ -180,7 +180,6 @@ export default {
           });
 
           const { nodeList, linkList } = await queryTopoPeek(data, this);
-          this.topo.layoutMap = getLayoutMap();
           this.topo.data = {
             nodes: nodesToG6(nodeList),
             edges: edgesToG6(
@@ -190,6 +189,7 @@ export default {
               this.graph.save().edges.map((item) => item.resourceId)
             ),
           };
+          this.topo.layoutMap = getLayoutMap(this.topo.data);
 
           this.getLinkTalble();
         } else {

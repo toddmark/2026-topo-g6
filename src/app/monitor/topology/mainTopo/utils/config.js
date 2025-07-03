@@ -40,7 +40,6 @@ export const getLinkTableConfig = () => {
 
 export const getLayoutMap = (params = {}) => {
   const { nodes = [] } = params;
-
   const layoutMap = {
     // label: "同心圆",
     concentric: {
