@@ -178,6 +178,14 @@ async function contextEvent({ mainTopo, type, model, event }) {
       mainTopo.jdbcConfig = jdbcNewConfig;
       break;
 
+    case "hiview":
+      const hiviewNewConfig = name2Config("hiview");
+      hiviewNewConfig.params.ipAddress = model.config.resourceInfo.ip;
+      hiviewNewConfig.props.defaultResourceId = model.resourceId;
+      hiviewNewConfig.visible = true;
+      mainTopo.hiviewConfig = hiviewNewConfig;
+      break;
+
     case "sql_execute":
       const sqlNewConfig = name2Config("sql_execute");
       sqlNewConfig.params.ipAddress = model.config.resourceInfo.ip;

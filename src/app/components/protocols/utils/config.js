@@ -482,6 +482,25 @@ export const getJdbcConfig = () => {
   };
 };
 
+export const getHiviewConfig = () => {
+  return {
+    tool: {
+      name: "hiview",
+      type: "hiview",
+      label: "Hiview",
+    },
+    params: {
+      ipAddress: "",
+      username: "",
+      password: "",
+    },
+    props: {
+      metaClass: "hirschmann",
+      defaultResourceId: void 0,
+    },
+  };
+};
+
 export const getConfigMap = () => {
   const configMap = {
     ping: getPingConfig(),
@@ -502,6 +521,7 @@ export const getConfigMap = () => {
     jdbc: getJdbcConfig(),
     ipmi: getIpmiConfig(),
     sql_execute: getSqlConfig(),
+    hiview: getHiviewConfig(),
   };
 
   return configMap;
