@@ -1714,7 +1714,6 @@ export default {
       // 如果此拓扑图有此IP或者MAC，则不出现定位按钮
       if (searchLabelIsIp || searchLabelIsMac) {
         if (searchLabelIsIp) {
-          console.log(this.searchResult);
           const ipOptions = this.searchResult.find(
             (s) => s.name === "manageIP"
           ).options;
