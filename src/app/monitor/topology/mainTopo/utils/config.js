@@ -59,7 +59,7 @@ export const getLayoutMap = (params = {}) => {
       maxIteration: 1000, // 可选
       // focusNode: '70640', // 可选
       unitRadius: 300, // 可选
-      preventOverlap: false, // 可选，必须配合 nodeSize
+      preventOverlap: true, // 可选，必须配合 nodeSize
       nodeSize: 50, // 可选
       strictRadial: false, // 可选
       workerEnabled: true,

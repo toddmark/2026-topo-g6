@@ -244,10 +244,11 @@ export default {
               type: "click-select",
               multiple: true,
               trigger: "ctrl",
-              shouldBegin: () => {
+              shouldBegin: (e) => {
                 if (this.mode === "widget") {
                   return false;
                 }
+                // NMS2-6933修复，如果点击的是告警角标，则禁止选中
                 return !e.target.get("name")?.includes("alarm-");
               },
             },

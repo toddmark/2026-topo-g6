@@ -337,6 +337,7 @@ export default {
         color: #262626;
         height: 22px;
         line-height: 22px;
+        cursor: default;
       }
     }
   }
