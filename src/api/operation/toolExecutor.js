@@ -21,7 +21,7 @@ export default class ToolExecutor {
     }
   };
 
-  connect = ({ samplingId, type, onOpen = defaultFn, onClose = defaultFn, onMessage = defaultFn, onError = defaultFn, onEnd = defaultFn } = {}) => {
+  connect = ({ samplingId, type, onOpen = defaultFn, onClose = defaultFn, onMessage = defaultFn, onError = defaultFn, onEnd = defaultFn, onFinally = defaultFn } = {}) => {
     return new Promise((resolve, reject) => {
       let sessionId = store.getters.token;
       this.url = server.getServer().monitor + "/ws/tool?samplingId=" + samplingId + "&type=" + type + '&Token=' + sessionId;
@@ -36,6 +36,7 @@ export default class ToolExecutor {
       this.sock.onopen = () => {
         console.log('onopen');
         onOpen();
+        onFinally();
       }
 
       this.sock.onmessage = (message) => {
@@ -45,10 +46,13 @@ export default class ToolExecutor {
           let data = JSON.parse(message.data);
           if (data.progress == "end") {
             onEnd({ message, data });
+            onFinally();
           } else if (data.progress == "error") {
             onError({ message, data, content: data.content });
+            onFinally();
           } else {
             onMessage(data.content);
+            onFinally();
             console.log(data.content);
           }
         }
@@ -64,6 +68,7 @@ export default class ToolExecutor {
         }
 
         onClose(e);
+        onFinally();
       };
     });
   }
