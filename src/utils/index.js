@@ -676,6 +676,13 @@ export function timeoutPromise(params = {}) {
   });
 }
 
+export function replacePrefix(args = {}) {
+  const { original = "", search = "", replacement = "" } = args;
+  const escaped = search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const regex = new RegExp(`^(${escaped})(.*)`);
+  return original.replace(regex, replacement + "$2");
+}
+
 export function waitEventLoop(fn) {
   let isFirstEventLoop = false;
 
