@@ -834,7 +834,6 @@ const executeAnimation = (node, graph, focus = true) => {
   if (focus) {
     graph.stopAnimate();
     if (canvasDom) {
-      console.log(`☢️ executeAnimation canvasDom`, canvasDom);
       canvasDom.style.pointerEvents ='none';
     }
     graph.focusItem(node, true, {
