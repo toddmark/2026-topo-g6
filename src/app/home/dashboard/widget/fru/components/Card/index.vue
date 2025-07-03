@@ -1,35 +1,30 @@
 <template>
-  <div class="fru-card">
-    <div class="fru-icon">
-      <hite-img :code="data.fruFileCode" style="width: 100%; height: 100%" />
-    </div>
-    <div class="fru-info">
-      <div class="fru-info-item">
-        <hite-tooltip
-          effect="dark"
-          :content="'标识：' + data.fruTypeName"
-          placement="top-start"
-        >
-          <span class="info-text">{{ "标识：" + data.fruTypeName }}</span>
-        </hite-tooltip>
+  <card-tooltip :attributeList="tooltipAttributeList">
+    <div class="fru-card">
+      <div class="fru-icon">
+        <hite-img :code="data.fruFileCode" style="width: 100%; height: 100%" />
       </div>
-      <div
-        class="fru-info-item"
-        v-for="(attrItem, attrIndex) in fruAttributeList"
-        :key="attrIndex"
-      >
-        <hite-tooltip
-          effect="dark"
-          :content="attrItem.key + '：' + attrItem.value"
-          placement="top-start"
+      <div class="fru-info">
+        <div
+          class="fru-info-item"
+          v-for="(attrItem, attrIndex) in displayAttrList"
+          :key="attrIndex"
         >
-          <span class="info-text">{{
-            attrItem.key + "：" + attrItem.value
-          }}</span>
-        </hite-tooltip>
+          <hite-tooltip
+            effect="dark"
+            :content="attrItem.key + '：' + attrItem.value"
+            placement="top-start"
+            manual
+            :value="false"
+          >
+            <span class="info-text">{{
+              attrItem.key + "：" + attrItem.value
+            }}</span>
+          </hite-tooltip>
+        </div>
       </div>
     </div>
-  </div>
+  </card-tooltip>
 </template>
 
 <script src="./index.js"></script>
