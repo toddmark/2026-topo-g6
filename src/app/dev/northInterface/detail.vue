@@ -11,10 +11,13 @@
         >编辑
         </hite-button
         >
-        <hite-button v-if="ifAddMode || ifEditMode" key="save" @click="save"
-        >保存
-        </hite-button
-        >
+        <hite-button
+          v-if="ifAddMode || ifEditMode"
+          key="save"
+          :loading="saving"
+          @click="save"
+          >保存
+        </hite-button>
         <hite-button
           v-if="ifEditMode"
           key="add"

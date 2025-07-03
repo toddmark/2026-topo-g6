@@ -56,6 +56,7 @@ export default {
         },
       },
       page: [],
+      loading: false,
       historyDialog: getDefaultHistoryDialog({ vm: this }),
     };
   },
@@ -87,6 +88,9 @@ export default {
     },
     changeState(row) {
       const { id, state } = row;
+
+      this.loading = true;
+
       northInterfaceService.enableOutbound(id).then((res) => {
         if (res.status === 200) {
           this.$message({
@@ -97,6 +101,9 @@ export default {
         } else {
           this.$errorTip((state ? "停用失败：" : "启用失败：") + res.message);
         }
+      })
+      .finally(() => {
+        this.loading = false;
       });
     },
     openHistory(row) {

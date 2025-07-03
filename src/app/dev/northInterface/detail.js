@@ -32,6 +32,7 @@ export default {
       resourceTree: [],
       resourceTreeLevel: 1,
       indicatorDialog: getDefaultIndicatorDialog(),
+      saving: false, // 是否正在保存
       MQTT,
       OPCDA,
     };
@@ -225,6 +226,8 @@ export default {
             resourceTree,
           });
 
+          this.saving = true;
+
           request(form).then((res) => {
             if (res.status === 200) {
               this.$message({
@@ -249,6 +252,9 @@ export default {
             } else {
               this.$errorTip(res.message);
             }
+          })
+          .finally(() => {
+            this.saving = false;
           });
         } else {
           return false;
