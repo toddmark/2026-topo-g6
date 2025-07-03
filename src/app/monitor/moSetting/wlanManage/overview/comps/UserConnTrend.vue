@@ -126,10 +126,10 @@ export default {
             }
           }],
           grid: {
-            top: 60,
-            left: 20,
-            right: 20,
-            bottom: 20,
+            top: 50,
+            left: 40,
+            right: 60,
+            bottom: 40,
           },
           tooltip: {
             className: 'port-detail-tooltip',
