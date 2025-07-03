@@ -449,6 +449,7 @@ export default {
       });
 
       graph.on("canvas:click", (evt) => {
+        this.graph.stopAnimate();
         this.canvasClick(evt);
       });
 

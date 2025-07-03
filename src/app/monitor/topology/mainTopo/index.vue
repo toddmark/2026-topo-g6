@@ -1366,7 +1366,8 @@ export default {
     updateWorkingState() {
       // * 这里本来是要做局部刷新的，但是whatever, too much overworking
       if (!this.isEdit) {
-        this.refreshTopo();
+        // this.refreshTopo();
+        //*todo 需要获取数据然后根据resourceID刷新节点和链路的状态
       }
     },
   },

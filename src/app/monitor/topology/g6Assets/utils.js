@@ -830,11 +830,16 @@ const executeAnimation = (node, graph, focus = true) => {
 
   // normal style
 
+  const canvasDom = graph.getContainer().getElementsByTagName("canvas")[0];
   if (focus) {
     graph.stopAnimate();
+    if (canvasDom) {
+      console.log(`☢️ executeAnimation canvasDom`, canvasDom);
+      canvasDom.style.pointerEvents ='none';
+    }
     graph.focusItem(node, true, {
       easing: "easeCubic",
-      duration: 400,
+      duration: 200,
     });
   }
 
@@ -870,7 +875,7 @@ const executeAnimation = (node, graph, focus = true) => {
             };
           },
           {
-            duration: 2000,
+            duration: 1000,
             easing: "easeCubic",
           }
         );
@@ -887,7 +892,7 @@ const executeAnimation = (node, graph, focus = true) => {
             };
           },
           {
-            duration: 2000,
+            duration: 1000,
             easing: "easeCubic",
             callback: () => {
               hideItems.forEach((item) => {
@@ -938,7 +943,7 @@ const executeAnimation = (node, graph, focus = true) => {
             };
           },
           {
-            duration: 2000,
+            duration: 1000,
             easing: "easeCubic",
           }
         );
@@ -954,7 +959,7 @@ const executeAnimation = (node, graph, focus = true) => {
             };
           },
           {
-            duration: 2000,
+            duration: 1000,
             easing: "easeCubic",
           }
         );
@@ -971,7 +976,7 @@ const executeAnimation = (node, graph, focus = true) => {
             };
           },
           {
-            duration: 2000,
+            duration: 1000,
             easing: "easeCubic",
             callback: () => {
               hideItems.forEach((item) => {
@@ -999,7 +1004,7 @@ const executeAnimation = (node, graph, focus = true) => {
             };
           },
           {
-            duration: 2000,
+            duration: 1000,
             easing: "easeCubic",
           }
         );
@@ -1016,7 +1021,7 @@ const executeAnimation = (node, graph, focus = true) => {
             };
           },
           {
-            duration: 2000,
+            duration: 1000,
             easing: "easeCubic",
             callback: () => {
               hideItems.forEach((item) => {
@@ -1031,7 +1036,8 @@ const executeAnimation = (node, graph, focus = true) => {
 
   setTimeout(() => {
     graph.get("canvas").set("localRefresh", true);
-  }, 3000);
+    canvasDom.style.pointerEvents ='';
+  }, 1000);
 };
 
 const isFloatImgById = (id) => {
@@ -1282,16 +1288,16 @@ const renderHull = (graph, nodesIds, combosId = [], config = null) => {
       edge.update({
         config: {
           ...model.config,
-          stormActive: true
-        }
-      })
+          stormActive: true,
+        },
+      });
     } else {
       edge.update({
         config: {
           ...model.config,
-          stormActive: false
-        }
-      })
+          stormActive: false,
+        },
+      });
     }
   });
 };
@@ -1501,11 +1507,11 @@ const hasPermission = (str, permissions) => {
    * @param {string} str 权限字符串
    * @param {array} permissions 权限列表
    */
-  if(!str || !permissions) {
+  if (!str || !permissions) {
     return false;
   }
   return permissions.includes(str);
-}
+};
 
 export {
   nodesToServer,
