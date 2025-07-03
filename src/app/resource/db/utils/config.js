@@ -96,6 +96,12 @@ export const getCommonImportTableConfig = () => {
         widthFixed: true,
       },
       {
+        name: "mac",
+        label: "MAC地址",
+        width: 150,
+        widthFixed: true,
+      },
+      {
         name: "servicePort",
         label: "服务端口",
         width: 100,
@@ -184,6 +190,9 @@ const getCommonLabel2KeyForImport = () => {
     },
     ["管理IP"]: {
       key: "ip",
+    },
+    ["MAC地址"]: {
+      key: "mac",
     },
     ["服务端口"]: {
       key: "servicePort",

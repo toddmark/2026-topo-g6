@@ -626,6 +626,7 @@ import devicePanelService from "@/api/dev/devicePanelService.js";
 import onThemeChanged from "@/app/home/mixins/onThemeChanged.js"
 import resourceService from "@/api/cmdb/resourceService.js";
 import PositionTooltip from "@/app/components/positionTooltip/index.vue"
+import { getArray } from "@/utils/index";
 
 import SelectCredetialDialog from './components/selectCredetialDialog/index.vue';
 import { fetchCredentials, securityConfig } from "./utils/request";
@@ -824,7 +825,7 @@ export default {
       const { value, data } = item;
 
       if (["ifAdminStatusStop", "ifAdminStatusStart"].includes(value)) {
-        this.handlePortStatusChange({ item: data });
+        this.handlePortStatusChange({ item: data, operationType: value });
       } else if (value === "editVlan") {
         this.editPortForm.type = "vlan";
         this.editPortForm.portIndex = data.index;
@@ -1471,8 +1472,40 @@ export default {
       const y = e.clientY + 10;
       this.openContextMenu({ data: item, x, y });
     },
+    validatePort(args = {}) {
+      const { changingItem } = args;
+
+      return new Promise((resolve) => {
+        const portList = getArray(this.form.baseInfo?.portList);
+        const { count: enableCount } = portList.reduce(
+          (acc, item) => {
+            if (item.ifOperStatus == 1) {
+              acc.count++;
+            }
+            return acc;
+          },
+          { count: 0 }
+        );
+
+        const isCurrentEnable = changingItem.ifOperStatus === 1;
+        const isOnlyOneEnable = enableCount === 1;
+        const currentIsOnlyEnablePort = isCurrentEnable && isOnlyOneEnable;
+
+        resolve({ currentIsOnlyEnablePort });
+      });
+    },
     async handlePortStatusChange(args = {}) {
-      const { item } = args;
+      const { item, operationType } = args;
+
+      // 禁用端口时，判断是否是唯一连接口
+      if (operationType === "ifAdminStatusStop") {
+        const { currentIsOnlyEnablePort } = await this.validatePort({ changingItem: item });
+
+        if (currentIsOnlyEnablePort) {
+          return this.$warn("该端口是该设备唯一的连接口，不可禁用！");
+        }
+      }
+
       const { resourceId } = this.settingData;
 
       this.loading = true;
