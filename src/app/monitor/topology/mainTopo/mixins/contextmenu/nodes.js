@@ -160,6 +160,15 @@ async function contextEvent({ mainTopo, type, model, event }) {
       mainTopo.onvifConfig = onvifNewConfig;
       break;
 
+    case "opcua":
+      const opcuaNewConfig = name2Config("opcua");
+      opcuaNewConfig.params.ipAddress = model.config.resourceInfo.ip;
+      opcuaNewConfig.props.autoFetchCredential = true;
+      opcuaNewConfig.props.defaultResourceId = model.resourceId;
+      opcuaNewConfig.visible = true;
+      mainTopo.opcuaConfig = opcuaNewConfig;
+      break;
+
     case "jdbc":
       const jdbcNewConfig = name2Config("jdbc");
       jdbcNewConfig.params.ipAddress = model.config.resourceInfo.ip;
@@ -167,6 +176,14 @@ async function contextEvent({ mainTopo, type, model, event }) {
       jdbcNewConfig.props.defaultResourceId = model.resourceId;
       jdbcNewConfig.visible = true;
       mainTopo.jdbcConfig = jdbcNewConfig;
+      break;
+
+    case "hiview":
+      const hiviewNewConfig = name2Config("hiview");
+      hiviewNewConfig.params.ipAddress = model.config.resourceInfo.ip;
+      hiviewNewConfig.props.defaultResourceId = model.resourceId;
+      hiviewNewConfig.visible = true;
+      mainTopo.hiviewConfig = hiviewNewConfig;
       break;
 
     case "sql_execute":

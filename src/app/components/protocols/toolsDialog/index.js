@@ -16,6 +16,7 @@ import mqttTool from "../mqtt/index.vue";
 import jdbcTool from "../jdbc/index.vue";
 import ipmiTool from "../ipmi/index.vue";
 import sqlTool from "../sql/index.vue";
+import hiviewTool from "../hiview/index.vue";
 
 export default {
   name: "ToolsDialog",
@@ -38,6 +39,7 @@ export default {
     jdbcTool,
     ipmiTool,
     sqlTool,
+    hiviewTool,
   },
   props: {
     config: {

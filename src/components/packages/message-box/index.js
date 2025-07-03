@@ -14,6 +14,8 @@ const defaults = {
   center: false,
   width: "420px",
   top: "35vh",
+  confirmButtonText: "确定",
+  cancelButtonText: "取消",
   //....
 };
 let currentMsg, instance;

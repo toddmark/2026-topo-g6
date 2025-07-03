@@ -90,10 +90,12 @@
     <PingVue v-if="pingConfig && pingConfig.visible" :config="pingConfig" />
     <SnmpConnVue v-if="snmpConnConfig && snmpConnConfig.visible" :config="snmpConnConfig" />
     <SshVue v-show="sshConfig" :config="sshConfig" />
+    <OpcuaVue v-show="opcuaConfig" :config="opcuaConfig" />
     <SnmpVue v-if="snmpConfig && snmpConfig.visible" :config="snmpConfig" />
     <TelnetVue v-show="telnetConfig" :config="telnetConfig" />
     <OnvifVue v-if="onvifConfig && onvifConfig.visible" :config="onvifConfig" />
     <JdbcVue v-if="jdbcConfig && jdbcConfig.visible" :config="jdbcConfig" />
+    <HiviewVue v-if="hiviewConfig && hiviewConfig.visible" :config="hiviewConfig" />
     <SqlVue v-if="sqlConfig && sqlConfig.visible" :config="sqlConfig" />
     <!--end: ↓ 右键菜单组件 ↓ -->
 
@@ -171,10 +173,12 @@ import ImportPosition from "../childComps/importPosition.vue";
 import PingVue from "@/app/components/protocols/ping/index.vue";
 import SnmpConnVue from "@/app/components/protocols/snmpConn/index.vue";
 import SshVue from "@/app/components/protocols/ssh/index.vue";
+import OpcuaVue from "@/app/components/protocols/opcua/index.vue";
 import SnmpVue from "@/app/components/protocols/snmp/index.vue";
 import TelnetVue from "@/app/components/protocols/telnet/index.vue";
 import OnvifVue from "@/app/components/protocols/onvif/index.vue";
 import JdbcVue from "@/app/components/protocols/jdbc/index.vue";
+import HiviewVue from "@/app/components/protocols/hiview/index.vue";
 import SqlVue from "@/app/components/protocols/sql/index.vue";
 
 // 工具
@@ -232,12 +236,14 @@ import {
 } from "../constant";
 import {
   getJdbcConfig,
+  getHiviewConfig,
   getOnvifConfig,
   getPingConfig,
   getSnmpConfig,
   getSnmpConnConfig,
   getSqlConfig,
   getSSHConfig,
+  getOpcUaConfig,
   getTelnetConfig,
 } from "@/app/components/protocols/utils/config";
 import { getBgSetDialogCfg } from "./utils/config";
@@ -294,10 +300,12 @@ export default {
     PingVue,
     SnmpConnVue,
     SshVue,
+    OpcuaVue,
     SnmpVue,
     TelnetVue,
     OnvifVue,
     JdbcVue,
+    HiviewVue,
     SqlVue,
     CleanDeletedVue,
     DownLinkDialog,
@@ -350,10 +358,12 @@ export default {
       pingConfig: getPingConfig(),
       snmpConnConfig: getSnmpConnConfig(),
       sshConfig: getSSHConfig(),
+      opcuaConfig: getOpcUaConfig(),
       snmpConfig: getSnmpConfig(),
       telnetConfig: getTelnetConfig(),
       onvifConfig: getOnvifConfig(),
       jdbcConfig: getJdbcConfig(),
+      hiviewConfig: getHiviewConfig(),
       sqlConfig: getSqlConfig(),
       bgSetDialogCfg: getBgSetDialogCfg(),
       downLinkConfig: {

@@ -1,5 +1,11 @@
 <template>
-  <hite-tooltip class="link-tooltip-container" :manual="manual" :content="value" effect="dark" placement="top">
+  <hite-tooltip
+    class="link-tooltip-container"
+    :manual="manual"
+    :content="content"
+    effect="dark"
+    placement="top"
+  >
     <div class="link-tooltip">
       <hite-placeholder :value="value" use-default-slot>
         <a
@@ -40,6 +46,21 @@ export default {
     manual: {
       type: Boolean,
       default: false,
+    },
+  },
+  computed: {
+    content() {
+      const value = this.value;
+      if (value === null || value === undefined) {
+        return "";
+      }
+      if (typeof value === "object") {
+        return JSON.stringify(value);
+      }
+      if (Array.isArray(value)) {
+        return value.join(", ");
+      }
+      return String(value);
     },
   },
   methods: {

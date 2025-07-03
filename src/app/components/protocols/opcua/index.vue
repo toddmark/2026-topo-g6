@@ -4,7 +4,7 @@
       class="common-dialog"
       :visible.sync="config.visible"
       :title="config.tool.label"
-      width="1000px"
+      width="1050px"
       top="20vh"
       @close="closeTool"
     >
@@ -93,7 +93,7 @@
             </hite-col>
           </hite-row>
           <hite-row
-            v-if="result"
+            v-if="showSuccessIcon && result"
             :span="24"
             :gutter="20"
             style="margin-right: 25px"
@@ -106,27 +106,20 @@
               </hite-form-item>
             </hite-col>
           </hite-row>
+          <opcua-result v-if="needConnect && result" :config="config" />
         </hite-form>
       </div>
       <span slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeTool">取消</hite-button>
+        <template v-if="result">
+          <hite-button key="clear" :disabled="executing" @click="clearResult">
+            清除结果
+          </hite-button>
+        </template>
         <hite-button type="primary" :loading="started" @click="executeTool"
           >执行</hite-button
         >
       </span>
-    </hite-dialog>
-    <hite-dialog
-      class="xterm-dialog"
-      :title="`${config.params.ipAddress} SSH命令下发`"
-      :visible.sync="xtermVisiable"
-      key="visitKey-dialog"
-      width="800px"
-      :showClose="true"
-      @close="handleVxtermClose"
-    >
-      <div class="dialog-wrapper">
-        <v-xterm ref="vxterm" v-if="xtermVisiable" :config="config"></v-xterm>
-      </div>
     </hite-dialog>
   </div>
 </template>
@@ -137,21 +130,30 @@ import toolService from "@/api/operation/toolService.js";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
 import ipPicker from "@/app/components/ip-picker/index.vue";
 import { validateIp } from "@/components/hite/ip/rule";
-import { getObject } from "@/utils/index";
+import { getObject, getArray } from "@/utils/index";
 import { getDefaultConfig } from "../utils/config";
 import { protocolOptions,opcuaAuthTypes,opcuaSecurityPolicies,opcuaMessageSecurityModes } from "../utils/constant";
-import vXterm from "../xterm/index.vue";
+import OpcuaResult from "./components/result/main.vue";
+import { getOpcuaParams } from "./utils/index";
 
 export default {
   components: {
     samplingSelect,
-    vXterm,
     ipPicker,
+    OpcuaResult,
   },
   props: {
     config: {
       type: Object,
       default: () => getDefaultConfig(),
+    },
+    needConnect: {
+      type: Boolean,
+      default: true,
+    },
+    showSuccessIcon: {
+      type: Boolean,
+      default: false,
     },
   },
   data() {
@@ -171,10 +173,10 @@ export default {
         opcuaSecurityPolicy: [{required: true, message: '不能为空', trigger: 'change'}],
         opcuaMessageSecurityMode: [{required: true, message: '不能为空', trigger: 'change'}],
       },
+      executing: false,
       result: false,
       started: false,
       messages: [],
-      xtermVisiable: false,
       protocolOptions,
       opcuaAuthTypes,
       opcuaSecurityPolicies,
@@ -221,9 +223,6 @@ export default {
     closeTool() {
       this.config.visible = false;
 
-      // xterm显示的时候不要重置config
-      if (this.xtermVisiable) return;
-
       this.$nextTick(() => {
         this.config.tool = {};
         this.config.params = {};
@@ -243,7 +242,7 @@ export default {
         const { samplingId: appId } = this.config.params;
         const { type } = this.config.tool;
         const params = { appId, type };
-        const data = cloneDeep(this.config.params);
+        const data = getOpcuaParams({ params: this.config.params });
 
         if (data.protocol === "-1") {
           delete data.protocol;
@@ -256,14 +255,9 @@ export default {
           .then((res) => {
             if (res.status === 200) {
               this.result = true;
-              setTimeout(() => {
-                this.xtermVisiable = true;
-                this.config.visible = false;
-              }, 600);
             } else {
               const msg = res.message || "失败";
-              // this.$message.error(msg);
-              this.$errorTip(res.message);
+              this.$errorTip(msg);
             }
           })
           .finally(() => {
@@ -272,18 +266,19 @@ export default {
       })
       .catch(() => {});
     },
-    handleVxtermClose() {
-      this.xtermVisiable = false;
-      this.result = false;
-      this.closeTool();
-    },
     handleCredentialSelect(credential) {
       if (credential) {
         const parameters = getObject(credential.parameters);
+        this.config.params.opcuaAuthType = parameters.opcuaAuthType;
+        this.config.params.opcuaSecurityPolicy = parameters.opcuaSecurityPolicy;
+        this.config.params.opcuaMessageSecurityMode = parameters.opcuaMessageSecurityMode;
         this.config.params.username = parameters.username;
         this.config.params.password = parameters.password;
         this.config.params.port = parameters.port;
       } else {
+        this.config.params.opcuaAuthType = 1;
+        this.config.params.opcuaSecurityPolicy = "None";
+        this.config.params.opcuaMessageSecurityMode = "None";
         this.config.params.username = "";
         this.config.params.password = "";
         this.config.params.port = void 0;
