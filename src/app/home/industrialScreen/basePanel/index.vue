@@ -5,7 +5,7 @@
         <img class="base-header-bg" src="/static/images/industrialScreen/panel_header_icon.png" alt="bg"/>
         <span class="base-header-title">{{ title }}</span>
       </div>
-      <div class="base-header-right flex-row" v-if="tabs.length">
+      <div class="base-header-right flex-row" v-if="tabs.length && showTab">
         <template v-for="(tab,index) in tabs">
           <div class="base-header-tab-activated flex-col" v-show="tab===tabs[currentTabIndex]">
             <div class="base-header-tab-top flex-col">

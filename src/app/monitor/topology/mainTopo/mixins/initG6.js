@@ -186,7 +186,10 @@ export default {
           : this.$refs.topoContainer?.clientHeight - 40,
       };
 
-      let plugins = [tooltip({ $$hiteConfig: this.$$hiteConfig }), grid];
+      let plugins = [
+        tooltip({ $$hiteConfig: this.$$hiteConfig, self: this }),
+        grid,
+      ];
       if (this.mode === "widget") {
         // plugins = [];
       } else {
@@ -205,18 +208,35 @@ export default {
             {
               type: "zoom-canvas",
               enableOptimize: this.topoData.nodes.length > 50,
+              shouldBegin: () => {
+                if (this.mode === "widget") {
+                  return false;
+                }
+                return true;
+              },
             },
             {
               type: "drag-canvas",
               enableOptimize: this.topoData.nodes.length > 50,
+              shouldBegin: () => {
+                if (this.mode === "widget") {
+                  return false;
+                }
+                return true;
+              },
             },
             {
-              type: "brush-select",
+              type: this.mode !== 'widget' ? "brush-select" : "",
               shouldUpdate: brushSelectShouldUpdate,
             },
             {
               type: "drag-node",
-              shouldBegin: dragNodeShouldStart,
+              shouldBegin: () => {
+                if (this.mode === "widget") {
+                  return false;
+                }
+                return true;
+              },
               shouldUpdate: dragNodeUpdate,
               shouldEnd: dragNodeShouldEnd,
             },
@@ -224,14 +244,22 @@ export default {
               type: "click-select",
               multiple: true,
               trigger: "ctrl",
-              shouldBegin: (e) => {
-                // NMS2-6933修复，如果点击的是告警角标，则禁止选中
+              shouldBegin: () => {
+                if (this.mode === "widget") {
+                  return false;
+                }
                 return !e.target.get("name")?.includes("alarm-");
               },
             },
             // "drag-combo",
             {
               type: "drag-combo",
+              shouldBegin: () => {
+                if (this.mode === "widget") {
+                  return false;
+                }
+                return true;
+              },
               shouldUpdate: dragComboShouldUpdate,
             },
             // "collapse-expand-combo",
@@ -651,7 +679,7 @@ export default {
       // *todo 这段逻辑等合入dev以后可以优化到 sortLayerOrder 函数中
       setTimeout(() => {
         this.$refs.addPhyNode?.createHostToSoftwareLink({ event: "initG6" });
-        // 数值越大，越在顶上
+        // 数值越大，越在底下
         readyToSort.forEach((item) => {
           item.node.toFront();
         });

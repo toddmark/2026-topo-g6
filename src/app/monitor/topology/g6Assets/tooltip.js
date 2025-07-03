@@ -1,8 +1,7 @@
 import G6 from '@antv/g6';
 
 
-const tooltip = (config) => {
-  const { $$hiteConfig } = config;
+const tooltip = ({$$hiteConfig, self}) => {
 
   return new G6.Tooltip({
     offsetX: 10,
@@ -10,6 +9,9 @@ const tooltip = (config) => {
     // the types of items that allow the tooltip show up
     // 允许出现 tooltip 的 item 类型
     shouldBegin: (evt) => {
+      if(self.mode ==='widget') {
+        return false;
+      }
       // !决定tooltip 是否出现，这里是先决条件(同步)，后续逻辑在 \mainTopo\mixins\topoEvent.js @getTipInfo(异步)
       const model = evt.item.getModel();
       const toolPanel = document.getElementById('topo-header-tools-panel');

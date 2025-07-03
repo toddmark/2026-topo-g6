@@ -4,6 +4,7 @@ export const getTableConfig = (params = {}) => {
   return {
     selectMode: "multi",
     propHeight: "100%",
+    rowKey: "_uuid",
     columns: [
       {
         name: "resourceLabel",

@@ -1,6 +1,9 @@
 import sfpService from "@/api/sfp/sfpService.js";
 import { getObject, getArray, getNumber, copyObject } from "@/utils/index";
+import utils from "@/utils/utils";
 import { getThresholdKeys } from "../../../utils/config";
+
+const { uuid } = utils;
 
 export const queryList = async (config) => {
   const result = { success: false, res: null, list: [], total: 0, message: "" };
@@ -12,7 +15,11 @@ export const queryList = async (config) => {
       const resData = getObject(res.data);
 
       result.success = true;
-      result.list = getArray(resData.rows);
+      result.list = getArray(resData.rows).map((item) => {
+        const newItem = { ...item };
+        newItem._uuid = uuid();
+        return newItem;
+      });
       result.total = getNumber(resData.total);
     }
 

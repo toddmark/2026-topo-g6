@@ -14,6 +14,10 @@ export default {
     tabChangeSeconds: {
       type: Number,
       default: 15
+    },
+    showTab: {
+      type: Boolean,
+      default: true
     }
   },
   data() {
@@ -35,6 +39,10 @@ export default {
   methods: {
     applyChangeTab(nextTabIndex) {
       if(this.isTabChanging){
+        return;
+      }
+      if(!this.showTab) {
+        this.$emit('applyTabChange', 0)
         return;
       }
       if (typeof nextTabIndex === 'number') {

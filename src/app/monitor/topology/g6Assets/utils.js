@@ -440,6 +440,10 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
         const fontSize = edge.labelCfg?.style?.fontSize || 12;
         edge.labelCfg.refY = fontSize;
       }
+    } else {
+      edge.labelCfg = {
+        refY: 0,
+      };
     }
 
     if (edge.type === "topo-polyline") {
@@ -585,7 +589,6 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
 
     result.push(edge);
   });
-
   return result;
 };
 
@@ -1472,6 +1475,10 @@ const formatTextColor = ({ fill, ref }) => {
     // 是否匹配主题色，默认true
     if (ref.matchingThemeColor) {
       fill = ref.$$theme === "dark" ? "#ffffff" : "#000000";
+    }
+    // 工业大屏用
+    if (ref.theme === "dark") {
+      fill = ref.theme === "dark" ? "#ffffff" : "#000000";
     }
   } else if (
     ref.config?.backgroundSet.bgImg === "" &&

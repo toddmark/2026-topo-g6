@@ -15,7 +15,10 @@ export default {
       if (event.item) {
         const type = event.item.getType();
         const model = event.item.getModel();
-        if (model.type === "topo-node-terminal") {
+        if(this.mode ==='widget') {
+          return false;
+        }
+        if (model.type === 'topo-node-terminal') {
           return false;
         }
 

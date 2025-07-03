@@ -3,7 +3,7 @@
     class="common-dialog instance-dialog"
     :title="title"
     :visible="visible"
-    width="1300px"
+    width="1400px"
     top="11vh"
     @close="close"
   >
