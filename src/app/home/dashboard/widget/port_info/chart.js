@@ -1,0 +1,73 @@
+import TableChart from './table/index.vue'
+import onSizeChanged from "@/app/home/mixins/onSizeChanged.js"
+
+export default {
+  name: 'portInfoWidgetChart',
+  mixins: [onSizeChanged],
+  components: {
+    TableChart,
+  },
+  props: {
+    settingData: {
+      type: Object
+    },
+    params: {
+      type: Object,
+      default: null
+    },
+    dashboardType: {
+      type: String
+    }
+  },
+  data() {
+    return {
+      showChart: true,
+      busy: false,
+    }
+  },
+  created() {
+    if(this.params != null && this.params != '') {
+      if(this.params.resourceId != null && this.params.resourceId != '') {
+        this.settingData.resourceId = this.params.resourceId
+      }
+      if(this.params.indicator != null) {
+        this.settingData.indicator = this.params.indicator
+      }
+      if(this.params.indicatorItem != null) {
+        this.settingData.indicatorItem = this.params.indicatorItem
+      }
+      if(this.params.orderItem != null) {
+        this.settingData.orderItem = this.params.orderItem
+      }
+      if(this.params.orderType != null) {
+        this.settingData.orderType = this.params.orderType
+      }
+      if(this.params.isPage != null) {
+        this.settingData.isPage = this.params.isPage
+      }
+      if(this.params.defaultPageSize != null) {
+        this.settingData.defaultPageSize = this.params.defaultPageSize
+      }
+    }
+  },
+  mounted() {
+    this.$watchSizeChanged(this.$refs.widgetChart, this.refreshSize, 200);
+  },
+  computed: {
+  },
+  methods: {
+    refreshChart() {
+      this.showChart = false
+      this.$nextTick(() => {
+        this.showChart = true
+      })
+    },
+    refreshSize() {
+      this.$refs.table && this.$refs.table.refreshSize()
+    },
+    isBusy(val) {
+      this.busy = val
+      this.$emit('isBusy', val)
+    },
+  },
+};
