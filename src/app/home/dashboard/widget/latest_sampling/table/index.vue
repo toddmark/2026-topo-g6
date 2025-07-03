@@ -86,7 +86,7 @@
                               style="width: 16px; height: 16px; font-size: 16px; color: #39ADFF; cursor: pointer;"
                               @click="showRealTimeChart(scope.row)"
                               v-if="scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.indicatorName != 'ip_status' && scope.row.indicatorName != 'dev_status' && settingData.resourceClass != 'Link' && settingData.resourceClass != 'PhysicalLink' && (scope.row.indicatorName != 'host_info' || (scope.row.indicatorName == 'host_info' && scope.row.itemName != 'uptime'))  && (scope.row.indicatorName != 'system' || (scope.row.indicatorName == 'system' && scope.row.itemName != 'upTime'))">&#xe632;</i> -->
-                            <i class="iconfont" title="实时数据"
+                            <i class="iconfont" title="图表数据"
                               style="width: 16px; height: 16px; font-size: 16px; color: #39ADFF; cursor: pointer;"
                               @click="showChartTable({ row: scope.row, column: scope.column, parent: expand.row   })"
                               v-if="showChartTableBtn(scope.row)">&#xe632;</i>
