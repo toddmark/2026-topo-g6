@@ -480,8 +480,8 @@ export default {
       && row.dataType != 'timetick'
       && row.indicatorName != 'ip_status'
       && row.indicatorName != 'dev_status'
-      && settingData.resourceClass != 'Link'
-      && settingData.resourceClass != 'PhysicalLink'
+      && this.settingData.resourceClass != 'Link'
+      && this.settingData.resourceClass != 'PhysicalLink'
       && (row.indicatorName != 'host_info' || (row.indicatorName == 'host_info' && row.itemName != 'uptime'))
       && (row.indicatorName != 'system' || (row.indicatorName == 'system' && row.itemName != 'upTime'));
     },
