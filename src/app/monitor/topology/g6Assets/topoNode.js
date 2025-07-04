@@ -157,7 +157,7 @@ const TopoNode = (options, unregister) => {
                 text,
                 fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
                 fill,
-                fontFamily: "monospace", //  解决残影
+                fontFamily: "Fira Sans", //  解决残影
               },
               draggable: true,
               zIndex: 999,
@@ -220,7 +220,7 @@ const TopoNode = (options, unregister) => {
                   text: label,
                   fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
                   fill,
-                  fontFamily: "monospace", //  解决残影
+                  fontFamily: "Fira Sans", //  解决残影
                 },
                 draggable: true,
                 zIndex: 999,
