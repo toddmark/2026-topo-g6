@@ -177,9 +177,20 @@ export default {
         paste_data_images: true,
         advlist_number_styles: "default",
         imagetools_cors_hosts: ["www.tinymce.com", "codepen.io"],
-        default_link_target: "_blank",
         link_title: false,
-        nonbreaking_force_tab: true, // inserting nonbreaking space &nbsp; need Nonbreaking Space Plugin
+        link_type_dialog: false,
+        link_context_toolbar: true,
+        link_quicklink: true,
+        link_assume_external_targets: false,
+        target_list: false,
+        link_target_list: false,
+        relative_urls: true,
+        remove_script_host: true,
+        quickbars_insert_toolbar: 'quicklink quickimage quicktable',
+        extended_valid_elements: 'a[href|rel|class]',
+        valid_elements: '*[*],a[href|rel|class]',
+        custom_elements: 'a',
+        nonbreaking_force_tab: true,
         images_upload_handler: async (blobInfo, succFun, failFun) => {
           const file = blobInfo.blob();
           const ifFileType = file instanceof File;
