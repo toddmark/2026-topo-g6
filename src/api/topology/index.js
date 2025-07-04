@@ -299,14 +299,15 @@ export const exportPosition = (id) => {
       a.href = url
       a.target = "_blank"
       fileName && (a.download = fileName)
-      a.click()
+      if(blob.size > 100) {
+        a.click()
+      }
       //释放之前创建的URL对象
       window.URL.revokeObjectURL(url)
     }
   }
   //发送请求
   xhr.send()
-  console.log("🚀 ~ exportPosition ~ xhr:", xhr)
 }
 
 // 导入拓扑图
