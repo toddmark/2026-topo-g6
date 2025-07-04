@@ -196,7 +196,7 @@
                                   <hite-form-item label="资源topic" class="northInterface-form-item" label-width="120px"
                                                   prop="resourceTopic" key="resourceTopic">
                                     <hite-input v-model="form.resourceTopic" :maxlength="200"
-                                                placeholder="请输入"></hite-input>
+                                                placeholder="请输入" :disabled="resourceTopicDisabled"></hite-input>
                                   </hite-form-item>
                                   <hite-form-item label="发送频率(分钟)" class="northInterface-form-item"
                                                   label-width="120px" prop="resourceFrequency" key="resourceFrequency">
@@ -211,7 +211,7 @@
                                   <hite-form-item label="性能topic" class="northInterface-form-item" label-width="120px"
                                                   prop="performanceTopic" key="performanceTopic">
                                     <hite-input v-model="form.performanceTopic" :maxlength="200"
-                                                placeholder="请输入"></hite-input>
+                                                placeholder="请输入" :disabled="performanceTopicDisabled"></hite-input>
                                   </hite-form-item>
                                   <hite-form-item v-if="ifShowPerformanceSyncEnable" label="实时发送" class="northInterface-form-item" label-width="120px"
                                                   prop="performanceSyncEnable" key="performanceSyncEnable">
@@ -231,7 +231,7 @@
                                   <hite-form-item label="告警topic" class="northInterface-form-item" label-width="120px"
                                                   prop="alarmTopic" key="alarmTopic">
                                     <hite-input v-model="form.alarmTopic" :maxlength="200"
-                                                placeholder="请输入"></hite-input>
+                                                placeholder="请输入" :disabled="alarmTopicDisabled"></hite-input>
                                   </hite-form-item>
                                   <hite-form-item label="实时发送" class="northInterface-form-item" label-width="120px"
                                                   prop="alarmSyncEnable" key="alarmSyncEnable">
@@ -262,7 +262,7 @@
                                   <hite-form-item label="通断topic" class="northInterface-form-item" label-width="120px"
                                                   prop="stateTopic" key="stateTopic">
                                     <hite-input v-model="form.stateTopic" :maxlength="200"
-                                                placeholder="请输入"></hite-input>
+                                                placeholder="请输入" :disabled="stateTopicDisabled"></hite-input>
                                   </hite-form-item>
                                   <hite-form-item label="实时发送" class="northInterface-form-item" label-width="120px"
                                                   prop="stateSyncEnable" key="stateSyncEnable">

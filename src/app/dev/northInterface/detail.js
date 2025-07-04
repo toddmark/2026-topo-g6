@@ -108,6 +108,18 @@ export default {
     ifShowPerformanceSyncEnable() {
       return ![this.OPCDA].includes(this.form.type);
     },
+    resourceTopicDisabled() {
+      return this.OPCDA === this.form.type;
+    },
+    performanceTopicDisabled() {
+      return this.OPCDA === this.form.type;
+    },
+    alarmTopicDisabled() {
+      return this.OPCDA === this.form.type;
+    },
+    stateTopicDisabled() {
+      return this.OPCDA === this.form.type;
+    },
   },
   watch: {
     "form.label": {
@@ -382,6 +394,13 @@ export default {
 
       if (!this.ifShowPerformanceSyncEnable) {
         this.form.performanceSyncEnable = false;
+      }
+
+      if (this.form.type === this.OPCDA) {
+        this.form.resourceTopic = "resource";
+        this.form.performanceTopic = "performance";
+        this.form.alarmTopic = "alarm";
+        this.form.stateTopic = "state";
       }
     },
   },
