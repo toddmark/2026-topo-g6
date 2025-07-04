@@ -243,6 +243,55 @@ export function extractNumbers(str) {
   return str.replace(/[^\d]/g, "");
 };
 
+export function getDecimalPlaces(args = {}) {
+  const { num, defaultFractionDigits = 2 } = args;
+  // 处理非数字输入
+  if (typeof num !== "number" || isNaN(num)) {
+    return defaultFractionDigits;
+  }
+
+  // 处理0和整数情况
+  if (num === 0 || !isFinite(num)) {
+    return defaultFractionDigits;
+  }
+
+  // 转换为字符串（保留符号）
+  let str = num.toString();
+
+  // 处理科学计数法
+  if (str.includes("e")) {
+    const match = str.match(/^([-]?\d)\.?(\d*)e-(\d+)$/);
+    if (match) {
+      const [, sign, integer, fraction, exponent] = match;
+      const absInteger = integer.replace("-", "");
+      const zeros = Math.max(
+        0,
+        parseInt(exponent) - (fraction ? fraction.length : 0) - 1
+      );
+      str = `${sign || ""}0.${"0".repeat(zeros)}${absInteger}${fraction || ""}`;
+    }
+  }
+
+  // 使用正则表达式匹配小数部分
+  const decimalMatch = str.match(/\.(\d+)/);
+  if (!decimalMatch) return defaultFractionDigits;
+
+  const decimalPart = decimalMatch[1];
+
+  // 匹配前导零和第一个非零数字
+  const leadingZeroMatch = decimalPart.match(/^(0*)([1-9](\d*))?/);
+  if (!leadingZeroMatch || !leadingZeroMatch[2]) return defaultFractionDigits;
+
+  const leadingZeros = leadingZeroMatch[1].length;
+  const afterFirstNonZero = leadingZeroMatch[3] || "";
+
+  // 计算有效数字长度（最多取2位）
+  const significantDigits = Math.min(2, afterFirstNonZero.length + 1);
+
+  // 总保留位数 = 前导零个数 + 有效数字长度
+  return leadingZeros + significantDigits;
+}
+
 export function splitString({
   data,
   symbol = ",",

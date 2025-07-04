@@ -1,3 +1,4 @@
+import faultAnalyzerService from "@/api/monitor/faultAnalyzerService.js";
 import moTemplateService from "@/api/monitor/moTemplateService.js";
 import metricsService from '@/api/monitor/metricsService.js';
 import alarmRuleService from '@/api/monitor/alarmRuleService.js';
@@ -116,6 +117,21 @@ export default {
         },
       },
       indicatorPage: [],
+
+      dialogFaPkgVisible: false,
+      faPkgTableConfig: {
+        selectMode: "single",
+        columns: [
+          { name: "label", label: "分析器名称", width:120},
+          { name: "resourceClass", label: "资源类型", type: 'meta', search: false, width:80},
+          { name: "description", label: "描述", width:150, sortable:false },
+          { name: "lastTime", label: "最后执行时间", type: Date, width:180, widthFixed: true},
+          { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true}
+        ],
+        sort: { column: 'updatedTime', order: 'desc' },
+      },
+      faPkgPage: [],
+
       tempData: {},
       tempAlarmRuleData: {},
       rules: {
@@ -911,6 +927,13 @@ export default {
           if (this.newAlarmRuleForm.noticeMethodId === "") {
             this.newAlarmRuleForm.noticeMethodId = null;
           }
+
+          if(this.newAlarmRuleForm.faPkg){
+            this.newAlarmRuleForm.faPkgId = this.newAlarmRuleForm.faPkg.id;
+          }else{
+            this.newAlarmRuleForm.faPkgId = null;
+          }
+
           alarmRuleService.saveAlarmRule(this.newAlarmRuleForm).then(res => {
             if (res.status === 200) {
               this.$message({
@@ -962,6 +985,38 @@ export default {
           return false;
         }
       });
+    },
+    closeFaPkg() {
+      this.newAlarmRuleForm.faPkg = null
+    },
+    openFaPkgDialog() {
+      this.faPkgTableConfig.pageNum = 1
+      this.dialogFaPkgVisible=true
+    },
+    getFaPkgList(config) {
+      if(!config) {
+        config = {filters: []}
+      }
+      faultAnalyzerService.queryFaultAnalyzerPageByResourceClass(this.newAlarmRuleForm.resourceClass,config).then(res => {
+        if(res.status == 200) {
+          this.faPkgPage = res.data.rows
+          this.faPkgTableConfig.total = res.data.total
+        } else {
+          this.$errorTip(res.message)
+        }
+      })
+    },
+    confirmFaPkg () {
+      const selectedFaPkg = this.$refs.faPkgTable.getSelection()
+      if (selectedFaPkg == null) {
+        this.$message({
+          message: '请选择故障分析器',
+          type: 'warning'
+        });
+        return
+      }
+      this.newAlarmRuleForm.faPkg = selectedFaPkg
+      this.dialogFaPkgVisible = false
     },
     delMoTemplate() {
       this.$hiteConfirm('确认删除吗?', '提示', {

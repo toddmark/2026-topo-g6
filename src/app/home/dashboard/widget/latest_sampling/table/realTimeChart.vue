@@ -11,9 +11,11 @@
     </div>
   </div>
 </template>
+
 <script>
 import * as echarts from 'echarts';
 import jsonData from "@/app/monitor/topology/g6Assets/loading.json";
+import { getDecimalPlaces } from "@/utils/index";
 import utils from '@/utils/utils.js'
 import WidgetExecutor from '@/api/home/widget/widgetExecutor.js';
 import formatTargetUnit from "@/app/home/mixins/formatTargetUnit.js"
@@ -164,7 +166,8 @@ export default {
             if(targetUnit) {
               return this.__tFormatTargetUnit({value, unit: this.chartData.unit, targetUnit, indicatorName: this.chartData.indicatorName, itemName: this.chartData.indicatorItemName|| this.chartData.config.itemName})
             } else {
-              return this.__indicatoItemFormatUnit({value: value, unit: this.chartData.unit, indicatorName: this.chartData.indicatorName, itemName: this.chartData.indicatorItemName || this.chartData.config.itemName})
+              const fixed = getDecimalPlaces({num: value})
+              return this.__indicatoItemFormatUnit({value: value, unit: this.chartData.unit, fixed, indicatorName: this.chartData.indicatorName, itemName: this.chartData.indicatorItemName || this.chartData.config.itemName})
             }
           }
         }
