@@ -9,7 +9,7 @@
               <div :class="['expand-content', {'expand-content-absolute': expand.row.zoom}]"
                 :id="'expand-row' + expand.row.name">
                 <div class="expand-left"
-                  v-if="dashboardMetaId != null && !isUseInDialog">
+                  v-if="dashboardMetaId != null">
                   <span class="expand-left-btn" @click="zoomExpand(expand.row)">
                     <i class="iconfont zoom" :title="expand.row.zoom? '缩小': '放大'">{{ expand.row.zoom? '&#xe6ac;':
                       '&#xe6ab;' }}</i>
