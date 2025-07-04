@@ -119,7 +119,7 @@ export default {
           if (res.status == 200) {
             this.tableData = res.data;
           } else {
-            this.$refs.errNotice.open(res.message);
+            this.$refs.errNotice.open("暂无数据");
           }
         });
     },
