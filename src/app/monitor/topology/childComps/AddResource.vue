@@ -226,8 +226,16 @@ export default {
     confirmAndRefresh() {
       this.confirm(() => {
         // 这里调用资源刷新
-        this.initUIFace();
-        this.parent.$refs.deviceRefresh.showDialog(this.model);
+        const notRefreshClass = ['hubDevice', 'macDevice', 'middleware', 'database'];
+        console.log(`☢️ this.confirm notRefreshClass`, notRefreshClass)
+        const metaClass = this.model.config.resourceInfo.metaClass;
+        let isRefresh = notRefreshClass.every(item => {
+          return !this.__isMeta(metaClass, item);
+        });
+        if(isRefresh) {
+          this.initUIFace();
+          this.parent.$refs.deviceRefresh.showDialog(this.model);
+        }
       });
     },
 

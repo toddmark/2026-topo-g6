@@ -239,6 +239,9 @@ export default {
       this.updateCurrentHull();
     },
     nodeClick(evt) {
+      if (this.mode == "widget") {
+        return;
+      }
       const currentMode = this.graph.getCurrentMode();
       const { item: node } = evt;
 
@@ -261,6 +264,9 @@ export default {
     },
 
     nodeDblclick(evt) {
+      if (this.mode == "widget") {
+        return;
+      }
       const { item } = evt;
       const { id, config, resourceId, resourceClass } = item.getModel();
 
@@ -332,6 +338,9 @@ export default {
       }
     },
     edgeClick(evt) {
+      if (this.mode == "widget") {
+        return;
+      }
       const { item, target } = evt;
       const model = item.getModel();
       if (!model.isComboEdge) {
@@ -344,6 +353,9 @@ export default {
       }
     },
     edgeDblclick(evt) {
+      if (this.mode == "widget") {
+        return;
+      }
       // evt.target = circle 删除 = path 打开编辑态
       const { item } = evt;
       const model = item.getModel();

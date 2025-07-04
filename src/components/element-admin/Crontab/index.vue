@@ -89,10 +89,10 @@
                 <span>{{ contabValueObj.day }}</span>
               </td>
               <td>
-                <span>{{ contabValueObj.mouth }}</span>
+                <span>{{ contabValueObj.week }}</span>
               </td>
               <td>
-                <span>{{ contabValueObj.week }}</span>
+                <span>{{ contabValueObj.mouth }}</span>
               </td>
               <td>
                 <span>{{ contabValueObj.year }}</span>
@@ -132,7 +132,7 @@ import CrontabResult from "./Crontab-Result.vue";
 export default {
   data() {
     return {
-      tabTitles: ["秒", "分钟", "小时", "日", "月", "周", "年"],
+      tabTitles: ["秒", "分钟", "小时", "日","周", "月",  "年"],
       tabActive: 0,
       myindex: 0,
       contabValueObj: {
