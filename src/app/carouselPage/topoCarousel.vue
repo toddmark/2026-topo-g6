@@ -7,7 +7,7 @@
       </div>
     </div>
     <div class="topo-container" v-if="topologyId">
-      <MainTopo mode="widget" :matchingThemeColor="false" :topologyId="topologyId"  theme="dark"/>
+      <MainTopo mode="widget" :matchingThemeColor="false" :topologyId="topologyId" :mountId="topologyId.toString()" theme="dark"/>
     </div>
   </div>
 </template>
@@ -56,8 +56,8 @@ export default {
   background-position: center;
   .topo-container {
     margin: 0 auto;
-    width: 1000px;
-    height: 65vh;
+    width: 100vw;
+    height: 85vh;
   }
 
   .header {

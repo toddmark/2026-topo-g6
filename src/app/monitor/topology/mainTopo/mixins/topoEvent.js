@@ -779,9 +779,9 @@ export default {
           fn();
         }
         // this.graph.get('canvas').set('localRefresh', true)
-        this.graph.getCombos()?.forEach((item) => {
-          item.toBack();
-        });
+        // this.graph.getCombos()?.forEach((item) => {
+        //   item.toBack();
+        // });
 
         // this.graph.getEdges()?.forEach((item) => {
         //   item.toFront();

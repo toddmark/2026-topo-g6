@@ -152,7 +152,7 @@
     <hite-dialog title="图表数据" :visible.sync="showChartTableVisible" width="900px"
       @close="closeChartTable">
       <div class="dialog-wrapper">
-        <el-radio-group style="margin-left: 20px;margin-top: 10px;" v-model="showChartType" @change="changeChartType">
+        <el-radio-group class="now-and-past-panel" v-model="showChartType" @change="changeChartType">
           <el-radio label="history">历史数据</el-radio>
           <el-radio label="real">实时数据</el-radio>
         </el-radio-group>
@@ -888,6 +888,11 @@ export default {
       }
     }
   }
+}
+.now-and-past-panel {
+  position: absolute;
+  left: 350px;
+  top: 53px;
 }
 </style>
 <style lang="scss">

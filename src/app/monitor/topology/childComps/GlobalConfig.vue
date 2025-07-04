@@ -315,6 +315,8 @@ export default {
           ...initForm,
           ...this.config,
         };
+        this.form.labelColor = getDefaultColor();
+        this.form.lineTextColor = getDefaultColor();
 
         if (this.graph) {
           if (this.graph.getNodes().length > 300) {
