@@ -26,6 +26,9 @@
         >新增
         </hite-button
         >
+        <hite-tip v-if="ifShowOpcdaTip" class="opcda-tip" key="opcdaTip"
+          >选择OPCDA作为接口类型时，请确保您的系统已安装OPCDA运行环境，否则无法正常使用。</hite-tip
+        >
       </div>
       <section class="main-content">
         <hite-collapse>
@@ -457,6 +460,10 @@
       }
     }
   }
+}
+
+.opcda-tip {
+  margin-left: 8px;
 }
 
 .checkbox-group-wrapper {

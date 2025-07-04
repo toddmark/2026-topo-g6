@@ -108,6 +108,9 @@ export default {
     ifShowPerformanceSyncEnable() {
       return ![this.OPCDA].includes(this.form.type);
     },
+    ifShowOpcdaTip() {
+      return this.OPCDA === this.form.type;
+    },
     resourceTopicDisabled() {
       return this.OPCDA === this.form.type;
     },
