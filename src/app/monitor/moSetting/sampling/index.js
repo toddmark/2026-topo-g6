@@ -52,7 +52,6 @@ export default {
             widthFixed: true,
           },
           { name: "status", label: "管理状态", type: "template", width: 120 },
-          { name: "runningStatus", label: "运行状态", type: "template", width: 120 },
           { name: "description", label: "描述", width: 350 },
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
         ],
@@ -681,6 +680,16 @@ export default {
         .then(() => {
           this.$success(`${typeCN}成功`);
           this.loadPage();
+
+          const memberList = getArray(row.memberList);
+
+          memberList.forEach((member) => {
+            // 正在启动/停止的服务列表，添加该服务
+            addToChangingMap({
+              row: { ...member, runningStatus: data.status },
+              changingStatusItemsMap: this.changingStatusItemsMap,
+            });
+          })
         })
         .catch((err) => {
           this.$error(`${typeCN}失败`, err);
