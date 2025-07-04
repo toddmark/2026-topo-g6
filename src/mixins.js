@@ -245,8 +245,10 @@ Vue.mixin({
       for (let [path, arr] of visitedViewsGroup) {
         if (arr) {
           arr.forEach((route) => {
-            if (route.path.includes(path)) {
-              this.__deleteCache(route);
+            if(arr.length>1) {
+              if (route.path.includes(path)) {
+                this.__deleteCache(route);
+              }
             }
           });
         }
