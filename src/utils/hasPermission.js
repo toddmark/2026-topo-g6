@@ -10,8 +10,9 @@ PermissionCheck.hasDiscovery = ({ metaName, self }) => {
       return false;
     }
   }
-  //ipDevice和unknownSwitch特殊处理，
-  if (metaName === "ipDevice" || metaName === "unknownSwitch") {
+  //ipDevice、snmpDevice和unknownSwitch特殊处理，
+  const includeMetas = ["ipDevice", "snmpDevice", "unknownSwitch"]
+  if (includeMetas.includes(metaName)) {
     return true;
   }
 

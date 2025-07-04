@@ -42,7 +42,7 @@
                           <template v-if="scope.column.name == 'preValue'">
                             <hite-tooltip effect="dark" placement="top"
                               :content="__formatDiff(scope.row.preValue * 10)+''"
-                              v-if="(scope.row.indicatorName == 'system' && scope.row.itemName == 'upTime') || (scope.row.indicatorName == 'host_info' && scope.row.itemName == 'uptime')">
+                              v-if="isTargetUptime({ row: scope.row })">
                               <span class="key-col-data">
                                 {{ __formatDiff(scope.row.preValue * 10) }}
                               </span>
@@ -61,7 +61,7 @@
                           <template v-if="scope.column.name == 'lastValue'">
                             <hite-tooltip effect="dark" placement="top"
                               :content="__formatDiff(scope.row.lastValue * 10)+''"
-                              v-if="(scope.row.indicatorName == 'system' && scope.row.itemName == 'upTime') || (scope.row.indicatorName == 'host_info' && scope.row.itemName == 'uptime')">
+                              v-if="isTargetUptime({ row: scope.row })">
                               <span class="key-col-data">
                                 {{ __formatDiff(scope.row.lastValue * 10) }}
                               </span>
@@ -178,6 +178,7 @@ import HistoryChart from "./historyChart.vue";
 import RealTimeChart from "./realTimeChart.vue";
 import errNotice from "@/app/home/components/err-notice/index.vue"
 import metricsService from "@/api/monitor/metricsService.js"
+import { getString } from "@/utils/index";
 
 const maxChildTableHeight = 300;
 
@@ -463,16 +464,29 @@ export default {
     showChartTableBtn(row) {
       return this.showHistoryChartBtn(row) || this.showRealTimeChartBtn(row);
     },
+    isTargetUptime({ row }) {
+      const indicatorName = getString(row.indicatorName);
+      const isTargetIndic = ["host_info", "system", "snmp_system"].includes(
+        indicatorName
+      );
+      const itemName = getString(row.itemName);
+      const isUptime = itemName.toLowerCase() === "uptime";
+
+      return isTargetIndic && isUptime;
+    },
     showHistoryChartBtn(row) {
+      const isNotTargetUptime = !this.isTargetUptime({ row });
       // 历史条件，历史原因未知，不敢动，从template抄来的条件
       return row.dataType != 'string'
         && row.dataType != 'enum'
         && !row.isKey
         && row.dataType != 'timetick'
         && (row.indicatorName != 'host_info' || (row.indicatorName == 'host_info' && row.itemName != 'uptime'))
-        && (row.indicatorName != 'system' || (row.indicatorName == 'system' && row.itemName != 'upTime'));
+        && (row.indicatorName != 'system' || (row.indicatorName == 'system' && row.itemName != 'upTime'))
+        && isNotTargetUptime;
     },
     showRealTimeChartBtn(row) {
+      const isNotTargetUptime = !this.isTargetUptime({ row });
       // 历史条件，历史原因未知，不敢动，从template抄来的条件
       return row.dataType != 'string'
       && row.dataType != 'enum'
@@ -483,7 +497,8 @@ export default {
       && settingData.resourceClass != 'Link'
       && settingData.resourceClass != 'PhysicalLink'
       && (row.indicatorName != 'host_info' || (row.indicatorName == 'host_info' && row.itemName != 'uptime'))
-      && (row.indicatorName != 'system' || (row.indicatorName == 'system' && row.itemName != 'upTime'));
+      && (row.indicatorName != 'system' || (row.indicatorName == 'system' && row.itemName != 'upTime'))
+      && isNotTargetUptime;
     },
     loadExpandData(row) { //加载row行的展开数据
       this.$emit('isBusy', true)
