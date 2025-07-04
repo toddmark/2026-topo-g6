@@ -1,40 +1,15 @@
 <template>
-  <hite-dialog
-    class="common-dialog lldpview-dialog"
-    key="downLinkDialog"
-    :visible.sync="topoToolVisible"
-    title="LLDP视图"
-    width="80%"
-    top="7vh"
-    :show-close="true"
-    @close="dialogCloseHandler"
-  >
+  <hite-dialog class="common-dialog lldpview-dialog" key="downLinkDialog" :visible.sync="topoToolVisible" title="LLDP视图"
+    width="80%" top="7vh" :show-close="true" @close="dialogCloseHandler">
     <div class="dialog-wrapper" ref="lldpContainer" v-loading="topoToolLoading">
-      <lldpTopoTool
-        ref="topoTool"
-        @lldpToolsClick="lldpToolsClick"
-        v-bind="$attrs"
-        :topoConfig="config"
-        :topologyId="topologyId"
-        :alarmLevel="alarmLevel"
-        :isSubnet="isSubnet"
-        @exportLLDPView="exportLLDPView"
-        @refreshTopo="refreshTopo"
-        :lldpTopoData="lldpTopoData"
-        :graph="graph"
-        :lldpNodesTotalNum="lldpNodesTotalNum"
-        v-if="graph"
-      />
-      <div
-        class="topo-graph" style="position: relative; width: 100%; height: calc(100% - 40px); overflow: hidden;"
-      >
+      <lldpTopoTool ref="topoTool" @lldpToolsClick="lldpToolsClick" v-bind="$attrs" :topoConfig="config"
+        :topologyId="topologyId" :alarmLevel="alarmLevel" :isSubnet="isSubnet" @exportLLDPView="exportLLDPView"
+        @refreshTopo="refreshTopo" :lldpTopoData="lldpTopoData" :graph="graph" :lldpNodesTotalNum="lldpNodesTotalNum"
+        v-if="graph" />
+      <div class="topo-graph" style="position: relative; width: 100%; height: calc(100% - 40px); overflow: hidden;">
         <div class="llpd-topo-tooltip" ref="llpdTopoTooltip"></div>
         <div ref="mountNode" class="mount-node" :id="mountNodeId"></div>
-        <div
-          id="llpdTopoToolsMinimap"
-          class="llpd-topo-tools-minimap"
-          ref="llpdTopoToolsMinimap"
-        ></div>
+        <div id="llpdTopoToolsMinimap" class="llpd-topo-tools-minimap" ref="llpdTopoToolsMinimap"></div>
       </div>
     </div>
     <err-notice ref="errNotice"></err-notice>
@@ -78,7 +53,7 @@ import registryTopoNode from "@/app/components/lldpView/asserts/topoNode";
 import registryTopoNodeCard from "@/app/components/lldpView/asserts/topoNodeCard";
 import registryTopoCombo from "@/app/components/lldpView/asserts/topoCombo";
 import registryTopoEdge from "@/app/components/lldpView/asserts/topoEdge";
-import {debounce} from "lodash";
+import { debounce } from "lodash";
 
 const originConfigInit = {
   canvasX: 0,
@@ -137,7 +112,7 @@ export default {
       config: { ...originConfigInit, ...this.topoConfig },
       topoData: { edges: [], combos: [], nodes: [] },
       // lldpTopoData: { nodesObj: {}, edgesObj: {} },
-      lldpTopoData: {nodes: [], edges: []},
+      lldpTopoData: { nodes: [], edges: [] },
       lldpViewOriginalDataMap: {},
       noDiscoveryTopoLines: [],
       mountNodeId: this.topologyId
@@ -151,7 +126,7 @@ export default {
       topoToolLoading: false,
       isHover: false,
       timer: null,
-      resizeObserver:null,
+      resizeObserver: null,
       lldpNodeKeys: [],
       lldpNodesTotalNum: 0,
       isRefreshTopo: false
@@ -181,7 +156,7 @@ export default {
 
       // 对每个节点应用全局的nodeLabelType
       data.elements && data.elements.forEach(ele => {
-        if(!ele.config) {
+        if (!ele.config) {
           ele.config = {}
         }
         ele.config.nodeLabelType = this.topoConfig.nodeLabelType
@@ -189,20 +164,20 @@ export default {
 
       // 对每条线应用全局的linkLabelType
       data.lines && data.lines.forEach(line => {
-        if(!line.config) {
+        if (!line.config) {
           line.config = {}
         }
         line.config.linkLabelType = this.topoConfig.linkLabelType
       })
 
-      this.lldpTopoData = {nodes: [], edges: []}
+      this.lldpTopoData = { nodes: [], edges: [] }
       this.noDiscoveryTopoLines = []
 
       // 获取lldp数据
-      const { data: lldpData, status: lldpStatus, message: lldpMessage} = await getLLDPView(id)
+      const { data: lldpData, status: lldpStatus, message: lldpMessage } = await getLLDPView(id)
 
       if (lldpStatus == 200) {
-        if(lldpData) {
+        if (lldpData) {
           this.lldpViewOriginalDataMap = lldpData;
           // lldp数据的相关链路id
           this.noDiscoveryTopoLines = lldpData.lines || []
@@ -213,14 +188,14 @@ export default {
           const height = this.topoConfig.nodeSize || 50
           this.lldpNodeKeys && this.lldpNodeKeys.forEach(key => {
             const fromData = lldpData[key]
-            if(fromData && fromData.length > 0) {
+            if (fromData && fromData.length > 0) {
               const topoNodeData = data.elements.find(ele => ele.resourceId == key)
               const fromNodeId = topoNodeData.id
               const fromNodeEdgePort = []
               fromData.forEach(item => {
-                if(topoNodeData) {
+                if (topoNodeData) {
                   const findNodeData = data.elements.find(ele => ele.resourceId == item.resourceId)
-                  if(findNodeData) { // 如果这个lldp节点，在拓扑中也有，则不渲染这个lldp节点，以拓扑中的节点为准
+                  if (findNodeData) { // 如果这个lldp节点，在拓扑中也有，则不渲染这个lldp节点，以拓扑中的节点为准
                     // const toNodeId = findNodeData.id
                     // const edge = {...item, type: 'lldp-line', fromResourceId: key, toResourceId: item.resourceId,
                     //   isLLDPEdge: true,
@@ -236,10 +211,11 @@ export default {
                     // this.lldpTopoData.edges.push(edge)
                   } else {
                     const toNodeId = getLldpNodeId(item.resourceId, key, item.chassisId, item.ifIndex)
-                    if(!nodeList[toNodeId]) {
-                      const node = { type: 'node', id: toNodeId,
+                    if (!nodeList[toNodeId]) {
+                      const node = {
+                        type: 'node', id: toNodeId,
                         linkTopoNodeResourceId: [key],
-                        topoNodeInfo: {[key]: topoNodeData},
+                        topoNodeInfo: { [key]: topoNodeData },
                         ip: item.ip,
                         datas: [item],
                         isLLDPNode: true,
@@ -259,8 +235,9 @@ export default {
                       nodeList[toNodeId].topoNodeInfo[key] = topoNodeData
                       nodeList[toNodeId].datas.push(item)
                     }
-                    if(!fromNodeEdgePort.includes(item.ifIndex)) {
-                      const edge = {...item, type: 'lldp-line', fromResourceId: key, toResourceId: item.resourceId,
+                    if (!fromNodeEdgePort.includes(item.ifIndex)) {
+                      const edge = {
+                        ...item, type: 'lldp-line', fromResourceId: key, toResourceId: item.resourceId,
                         isLLDPEdge: true,
                         fromId: fromNodeId,
                         toId: toNodeId,
@@ -383,7 +360,7 @@ export default {
                 }
               }
             }
-            if(element.resourceId != null) {
+            if (element.resourceId != null) {
               // element.config.lldpNodeNum = this.lldpTopoData[element.resourceId]?.nodes.length || 0
               const resourceLldpList = getArray(
                 this.lldpViewOriginalDataMap[element.resourceId]
@@ -399,14 +376,14 @@ export default {
           });
           let lldpEdges = null
           let lldpNodes = null
-          if(this.lldpTopoData.nodes && this.lldpTopoData.nodes.length > 0) {
+          if (this.lldpTopoData.nodes && this.lldpTopoData.nodes.length > 0) {
             lldpNodes = [...this.lldpTopoData.nodes]
           }
-          if(this.lldpTopoData.edges && this.lldpTopoData.edges.length > 0) {
+          if (this.lldpTopoData.edges && this.lldpTopoData.edges.length > 0) {
             lldpEdges = [...this.lldpTopoData.edges]
           }
 
-          if(lldpEdges) {
+          if (lldpEdges) {
             this.topoData.edges.push(...lldpEdgesToG6(lldpEdges, this.config, this.graph, {
               AlarmLevel: this.__getTopoAlarmLevel(),
             }));
@@ -422,7 +399,7 @@ export default {
           this.topoData.nodes = nodesToG6(data.elements, {
             theme: this.$$theme,
           });
-          if(lldpNodes) {
+          if (lldpNodes) {
             this.topoData.nodes.push(...lldpNodesToG6(lldpNodes, {
               theme: this.$$theme,
             }));
@@ -680,7 +657,7 @@ export default {
           this.graph?.getCombos()?.forEach((item) => {
             item.toBack();
           });
-          // this.graph && this.lldpNodeLayout()
+          this.graph && this.lldpNodeLayout()
         }, 600);
       });
 
@@ -691,10 +668,9 @@ export default {
 
       // 画布渲染
       graph.render();
-      // this.lldpNodeLayout()
+      this.initAdjustZoom()
 
-      this.graph.fitView([20, 20, 20, 20]);
-
+      this.renderBackgroundImg(this.config.backgroundSet);
 
       if (typeof this.config.eagleEye === "boolean") {
         const domEagleEye =
@@ -787,11 +763,78 @@ export default {
         });
       }, 1000);
     },
+    // 调整缩放比例，如果渲染范围比画布大，则缩小，但不放大
+    initAdjustZoom() {
+      const group = this.graph.getGroup();
+      const bbox = group.getCanvasBBox();
+
+      // 计算图的尺寸
+      const graphWidth = bbox.maxX - bbox.minX;
+      const graphHeight = bbox.maxY - bbox.minY;
+
+      // 容器尺寸
+      const containerWidth = this.graph.getWidth();
+      const containerHeight = this.graph.getHeight();
+
+      // 计算所需缩放比例
+      const scaleX = (containerWidth) / graphWidth;
+      const scaleY = (containerHeight) / graphHeight;
+      const targetScale = Math.min(scaleX, scaleY);
+
+      // 当前缩放比例
+      const currentScale = this.graph.getZoom();
+
+      // 仅当需要缩小时调整
+      if (targetScale < currentScale) {
+        this.graph.zoomTo(targetScale);
+        // 居中显示
+        const center = {
+          x: containerWidth / 2 - (bbox.maxX - bbox.minX) * targetScale / 2,
+          y: containerHeight / 2 - (bbox.maxY - bbox.minY) * targetScale / 2,
+        };
+        this.graph.moveTo(center.x, center.y);
+      }
+    },
     dialogCloseHandler() {
       this.$emit('close')
-      if(this.isRefreshTopo) {
+      if (this.isRefreshTopo) {
         this.$emit('refreshTopo')
       }
+    },
+    renderBackgroundImg(backgroundSet) {
+      // console.log("🚀 ~ renderBackgroundImg ~ backgroundSet:", backgroundSet)
+      // !该方法的渲染层级逻辑较为繁琐，需要参考DOM节点层级实际情况再修改！注意，层级指的是 dom 节点树。
+      // !头都秃了
+      if (!this.graph) {
+        return;
+      }
+      if (!backgroundSet) {
+        backgroundSet = this.config.backgroundSet;
+      } else {
+        backgroundSet = { ...this.config.backgroundSet, ...backgroundSet };
+        this.config.backgroundSet = backgroundSet;
+      }
+      const miniMapDom =
+        document.getElementsByClassName("llpd-topo-tools-minimap")[0];
+      const canvas = this.$refs.mountNode.getElementsByTagName("canvas")[0];
+      if (backgroundSet.usePureColor) {
+        this.$refs.mountNode.style = `background-color: ${backgroundSet.color};`;
+        if (miniMapDom) {
+          miniMapDom.style.backgroundColor = backgroundSet.color;
+        }
+      } else if (backgroundSet.bgImg) {
+        const imgUrl = `background-image: url(ops/api/v1/icon/download/${backgroundSet.bgImg});`;
+        const { bgStyle, bgImg } = backgroundSet;
+        if (bgStyle || bgImg) {
+          this.$refs.mountNode.style = imgUrl + bgStyle;
+        }
+      } else {
+        // !to origin
+        const correctDOM = this.$refs.mountNode.firstChild;
+        correctDOM.style.removeProperty("background-image");
+        this.$refs.mountNode.removeAttribute("style");
+      }
+
     },
     exportLLDPView() {
       this.topoToolLoading = true
@@ -800,7 +843,6 @@ export default {
       })
     },
     lldpNodeLayout() {
-      // 马上需求就改了，这个方法可以不跑
       if (
         this.lldpNodeKeys &&
         this.lldpNodeKeys.length > 0 &&
@@ -881,7 +923,7 @@ export default {
               // 更新节点位置
               const graphNode = this.graph.findById(node.id);
               if (graphNode) {
-                // graphNode.update({ x, y });
+                graphNode.update({ x, y });
               }
             });
           }
@@ -898,7 +940,7 @@ export default {
         this.isRefreshTopo = true
       }, 5000)
     },
-    resizeGraph: debounce(function() {
+    resizeGraph: debounce(function () {
       if (!this.graph || this.graph.get('destroyed')) {
         return;
       }
@@ -920,12 +962,15 @@ export default {
       height: 86vh;
       display: flex;
       flex-direction: column;
+
       .el-dialog__header {
         min-height: 36px;
       }
+
       .el-dialog__body {
         flex: 1;
         overflow: hidden;
+
         .dialog-wrapper {
           height: 100%;
           padding: 0;
@@ -933,16 +978,19 @@ export default {
       }
     }
   }
+
   .mount-node {
     position: relative;
     height: 100%;
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+
     &:fullscreen {
       background-color: var(--basic-bg-color);
     }
   }
+
   .llpd-topo-tools-minimap {
     position: absolute;
     right: 4px;
@@ -950,6 +998,7 @@ export default {
     border: 1px solid #e2e2e2;
     background: var(--basic-bg-color);
   }
+
   .llpd-topo-tooltip {
     position: relative;
     left: 0;
@@ -968,9 +1017,11 @@ export default {
   border-radius: 4px 4px 4px 4px;
   opacity: 0;
   border: 1px solid #cdcdcd;
+
   ul {
     margin: 0;
     padding: 0;
+
     .tip-item {
       margin: 0;
       margin-top: 5px;
@@ -984,6 +1035,7 @@ export default {
       position: relative;
       height: 20px;
       justify-content: flex-start;
+
       .label {
         display: inline-block;
         white-space: pre;
@@ -992,6 +1044,7 @@ export default {
         overflow: hidden;
         text-overflow: ellipsis;
       }
+
       .value {
         margin-left: 10px;
         width: 150px;
@@ -999,19 +1052,23 @@ export default {
         white-space: pre;
         text-overflow: ellipsis;
         overflow: hidden;
+
         .green-value {
           color: #52bc47;
         }
+
         .red-value {
           color: #ec3f3f;
         }
       }
+
       .tooltip-loading {
         position: absolute;
         right: 0;
         top: 0;
       }
     }
+
     .el-progress-bar__innerText {
       // color: var(--basic-font-color);
       color: #000;
