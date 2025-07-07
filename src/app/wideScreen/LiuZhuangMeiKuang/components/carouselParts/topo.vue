@@ -13,7 +13,7 @@
       </div>
     </div>
     <div class="topo-container">
-      <MainTopo mode="widget" v-if="topologyId" :topologyId="topologyId"  theme="dark" :matchingThemeColor="true"/>
+      <MainTopo mode="widget" v-if="topologyId" :mountId="topologyId.toString()" :topologyId="topologyId"  theme="dark" :matchingThemeColor="true"/>
     </div>
     <TopoConfigVue ref="config" @autoPlay="autoPlay" :widescreenConfig="config"/>
   </div>

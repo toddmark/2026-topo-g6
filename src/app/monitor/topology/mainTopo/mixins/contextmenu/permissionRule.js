@@ -1,4 +1,5 @@
 import PermissionCheck from "@/utils/hasPermission";
+import { result } from "lodash";
 
 /**
  *  needCheckName<Array> {
@@ -34,14 +35,29 @@ const needCheckRules = [
     ({ metaName, self }) => {
       return PermissionCheck.hasResourceAdd({ metaName, self });
     },
-  ]
+  ],
+  [
+    //创建物理链路
+    "createPhyLink",
+    ({ metaName, self }) => {
+      return PermissionCheck.hasResourceAdd({ metaName: "PhysicalLink", self });
+    },
+  ],
+  [
+    //创建网络风暴规则
+    "createStormRule",
+    ({metaName, self}) => {
+      return PermissionCheck.hasStormAdd({ metaName, self });
+    },
+  ],
 ];
 
-const filterByPermission = ({menuItems, self, metaName='network' }) => {
+const filterByPermission = ({ menuItems, self, metaName = "network" }) => {
   return menuItems.filter((item) => {
     const checkFilter = needCheckRules.find(
       (checkItem) => checkItem[0] === item.name
     );
+
     if (checkFilter) {
       return checkFilter[1]({ self, metaName });
     }
