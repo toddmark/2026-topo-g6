@@ -45,10 +45,17 @@ const update = (plan) => {
     data: plan
   })
 }
+const hasIpLicense = () => {
+  return monitorRequest({
+    url: 'api/v1/discovery/plan/hasIpLicense',
+    method: 'get',
+  })
+}
 
 export default {
   page,
   get,
   deletes,
-  save
+  save,
+  hasIpLicense,
 }

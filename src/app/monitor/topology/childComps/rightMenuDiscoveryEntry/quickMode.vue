@@ -29,6 +29,19 @@
                   </div>
                 </hite-form-item>
 
+                <hite-form-item  v-if="!hasIpLicense"
+                  label="排除类型"
+                  prop="excludeMetaClasses"
+                  key="excludeMetaClasses"
+                >
+                  <meta-resource
+                    v-model="plan.excludeMetaClasses"
+                    :multiple="true"
+                    ignore="Link"
+                    :disabled="disabled"
+                  ></meta-resource>
+                </hite-form-item>
+
                 <hite-form-item label="拓扑图" prop="topologyList" key="topologyList">
                   <topo-select v-model="plan.topologyList" @change="changeTopoList"></topo-select>
                 </hite-form-item>
@@ -47,6 +60,8 @@
 
 <script>
 import samplingSelect from "@/app/components/sampling-select/index.vue";
+import metaResource from "@/app/components/meta/resource/index.vue";
+import planService from "@/api/discovery/planService";
 // import topoSelect from "@/app/components/topo/select/index.vue";
 
 export default {
@@ -56,9 +71,11 @@ export default {
     plan: {},
     snmpValue: "",
     updateForm: Function,
+    disabled:false,
   },
 
   components: {
+    metaResource,
     samplingSelect,
     topoSelect: () => import('@/app/components/topo/select/index.vue'),
     // topoSelect,
@@ -76,6 +93,7 @@ export default {
           },
         ],
       },
+      hasIpLicense:false,
     };
   },
 
@@ -84,7 +102,9 @@ export default {
       this.snmpRead = newVal;
     }
   },
-
+  created() {
+    this.fetchIpLicense();
+  },
   mounted() {
     this.snmpRead = this.snmpValue;
   },
@@ -102,7 +122,28 @@ export default {
 
     changeTopoList(e) {
       this.$emit('updateForm', 'topologyList', e)
-    }
+    },
+    fetchIpLicense() {
+      planService.hasIpLicense()
+        .then((res) => {
+          console.log('接口响应:', res);
+          this.hasIpLicense = res.status === 200 ? res.data : false;
+          // 没有ip认证数量，排除ip设备
+          if (!this.hasIpLicense) {
+            if (!this.plan.excludeMetaClasses) {
+              this.$set(this.plan, 'excludeMetaClasses', []);
+            }
+            this.plan.excludeMetaClasses.push("ipDevice");
+          }
+        })
+        .catch(() => {
+          // 失败默认排除ip设备
+          if (!this.plan.excludeMetaClasses) {
+            this.$set(this.plan, 'excludeMetaClasses', []);
+          }
+          this.plan.excludeMetaClasses.push("ipDevice");
+        });
+    },
   },
 
 };

@@ -147,6 +147,8 @@
 
     <ResourceFulled />
 
+    <DiscoverLicenseLimit />
+
     <hite-beeper
       topics="storm_alarm_notice"
       @beep="listenStormNotice"

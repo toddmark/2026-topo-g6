@@ -15,7 +15,7 @@
       ref="discoveryRecordDetail">
     </discovery-record-detail>
     <div slot="footer" class="dialog-footer">
-      <hite-button type="default" v-if="viewSwitch === 'quick' || (viewSwitch === 'record' && (recordStatus === 'interrupted' || recordStatus === 'succeed'))" @click="close()">关闭</hite-button>
+      <hite-button type="default" v-if="viewSwitch === 'quick' || (viewSwitch === 'record' && (recordStatus === 'interrupted' || recordStatus === 'succeed' || recordStatus === 'succeed_limit'))" @click="close()">关闭</hite-button>
       <hite-button @click="start" v-if="viewSwitch === 'quick'">开始发现</hite-button>
       <hite-button @click="stop" v-if="viewSwitch === 'record' && (recordStatus == 'processing' || recordStatus == 'wait')">终止发现</hite-button>
     </div>
