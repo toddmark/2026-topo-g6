@@ -282,7 +282,9 @@ export default {
     },
 
     confirmReconnect(row, resolve, reject) {
-      this.test.resourceId = row.id;
+      if (row) {
+        this.test.resourceId = row.id;
+      }
       const status = 0;
       credentialService.setCredential(this.credential.id, this.credential.protocol, this.test.resourceId, status).then(res => {
         if (res.status == 200) {

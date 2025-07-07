@@ -20,6 +20,7 @@ export default {
       hideMap: { samplingAppId: true },
       initQuerySamplingFinished: false,
       queryPlanFinished: false,
+      hasIpLicense:false,
     };
   },
   computed: {
@@ -63,7 +64,7 @@ export default {
   },
   created() {
     this.plan = getDefaultPlan({ vm: this });
-
+    this.fetchIpLicense();
     if (this.ifViewMode || this.ifEditMode) {
       this.get().then(() => {
         this.$nextTick(() => {
@@ -160,6 +161,20 @@ export default {
     },
     closeAutoDiscoverDialog() {
       this.sampling = getAutoDiscoveryDialogCfg();
+    },
+    fetchIpLicense() {
+      planService.hasIpLicense()
+        .then((res) => {
+          this.hasIpLicense = res.status === 200 ? res.data : false;
+          // 没有ip认证数量，排除ip设备
+          if (!this.hasIpLicense) {
+            this.plan.excludeMetaClasses = [...this.plan.excludeMetaClasses, "ipDevice"];
+          }
+        })
+        .catch(() => {
+          // 失败默认排除ip设备
+          this.plan.excludeMetaClasses = [...this.plan.excludeMetaClasses, "ipDevice"];
+        });
     },
   },
 };

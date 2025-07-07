@@ -65,7 +65,7 @@ export default {
             callback(new Error('有索引未填写！'));
             break;
           }
-          let itemSignature = valueItem.resourceClass+"/"+valueItem.resourceId+"/"+valueItem.indicatorName+"/"+valueItem.key;
+          let itemSignature = valueItem.resourceClass+"/"+valueItem.resourceId+"/"+valueItem.indicatorName+"/"+valueItem.itemName+"/"+valueItem.key;
           if(existItems.some(item=>item===itemSignature)){
             callback(new Error('存在重复的项！'));
             break;

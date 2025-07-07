@@ -1,4 +1,4 @@
-import { getArray } from "@/utils";
+import { getArray, getObject } from "@/utils";
 import { syslogLevel, syslogType } from "../constant";
 
 // 获取采样表单的默认值
@@ -50,6 +50,55 @@ export const addToChangingMap = (args = {}) => {
 export const removeFromChangingMap = (args = {}) => {
   const { row, changingStatusItemsMap } = args;
   changingStatusItemsMap.delete(row.id);
+};
+
+export const getManageRange = (args = {}) => {
+  const { samplingRow, serviceRow, resourceNameLabelMap } = args;
+  const ipRange = getArray(serviceRow.ipRange);
+  const metaClassList = getArray(serviceRow.metaClassList);
+  const ipRangeStr = ipRange.join(", ");
+  const resourceClassStr = metaClassList
+    .map((res) => {
+      return resourceNameLabelMap[res];
+    })
+    .join(", ");
+  const isDefaultSampling = samplingRow.appId === "default-sampling"; // 是否为系统默认采集器
+
+  let manageRange = "";
+
+  // 指标采集
+  if (serviceRow.type === "sampling") {
+    if (isDefaultSampling) {
+      // 系统默认采集器，指标采集的管理范围为空
+      manageRange = "";
+    } else {
+      manageRange = [resourceClassStr, ipRangeStr]
+        .filter((item) => Boolean(item))
+        .join(", ");
+    }
+  } else if (serviceRow.type === "trap") {
+    // 日志采集
+    const trapInfo = getObject(serviceRow._trapInfo);
+    const syslogInfo = getObject(serviceRow._syslogInfo);
+
+    if (trapInfo.ip === syslogInfo.ip && trapInfo.ip) {
+      manageRange = `Trap, Syslog(${trapInfo.ip})`;
+    } else {
+      const manageRangeList = [];
+
+      if (trapInfo.ip) {
+        manageRangeList.push(`Trap(${trapInfo.ip})`);
+      }
+
+      if (syslogInfo.ip) {
+        manageRangeList.push(`Syslog(${syslogInfo.ip})`);
+      }
+
+      manageRange = manageRangeList.join(", ");
+    }
+  }
+
+  return manageRange;
 };
 
 // 判断是否有正在改变的项
