@@ -7,13 +7,15 @@ import { levelOrderTraversal } from "@/utils/tree";
 import { getForm, extractForm, getDefaultIndicatorDialog } from "./utils";
 import {
   MQTT,
-  typeOpts,
+  OPCDA,
+  getTypeOpts,
   methodOpts,
   methodMap,
   getDefaultForm,
   getRules,
   ENUM,
 } from "./utils/config";
+import { queryIsWin } from "./utils/request";
 
 export default {
   name: "NorthInterfaceDetail",
@@ -22,7 +24,7 @@ export default {
     return {
       form: getDefaultForm(),
       rules: getRules(),
-      typeOpts,
+      typeOpts: getTypeOpts(),
       methodOpts,
       methodMap,
       currentTab: ENUM.resource,
@@ -30,7 +32,9 @@ export default {
       resourceTree: [],
       resourceTreeLevel: 1,
       indicatorDialog: getDefaultIndicatorDialog(),
+      saving: false, // 是否正在保存
       MQTT,
+      OPCDA,
     };
   },
   computed: {
@@ -86,11 +90,38 @@ export default {
 
       return methods;
     },
+    ifShowPort() {
+      return ![this.OPCDA].includes(this.form.type);
+    },
     ifShowUname() {
-      return [this.MQTT].includes(this.form.type);
+      return [this.MQTT, this.OPCDA].includes(this.form.type);
     },
     ifShowPwd() {
-      return [this.MQTT].includes(this.form.type);
+      return [this.MQTT, this.OPCDA].includes(this.form.type);
+    },
+    ifShowProgId() {
+      return [this.OPCDA].includes(this.form.type);
+    },
+    ifShowClsId() {
+      return [this.OPCDA].includes(this.form.type);
+    },
+    ifShowPerformanceSyncEnable() {
+      return ![this.OPCDA].includes(this.form.type);
+    },
+    ifShowOpcdaTip() {
+      return this.OPCDA === this.form.type;
+    },
+    resourceTopicDisabled() {
+      return this.OPCDA === this.form.type;
+    },
+    performanceTopicDisabled() {
+      return this.OPCDA === this.form.type;
+    },
+    alarmTopicDisabled() {
+      return this.OPCDA === this.form.type;
+    },
+    stateTopicDisabled() {
+      return this.OPCDA === this.form.type;
     },
   },
   watch: {
@@ -123,6 +154,8 @@ export default {
           ps.push(p1);
         }
 
+        ps.push(this.getIsWin());
+
         Promise.allSettled(ps).then(() => {
           resolve();
           this.getResourceTree();
@@ -139,6 +172,15 @@ export default {
           this.$errorTip(res.message);
         }
       });
+    },
+    async getIsWin() {
+      const { success, data, message } = await queryIsWin();
+
+      if (success) {
+        this.typeOpts = getTypeOpts({ isWin: data });
+      } else {
+        this.$errorTip(message);
+      }
     },
     getResourceTree() {
       const rt = "Resource";
@@ -199,6 +241,8 @@ export default {
             resourceTree,
           });
 
+          this.saving = true;
+
           request(form).then((res) => {
             if (res.status === 200) {
               this.$message({
@@ -223,6 +267,9 @@ export default {
             } else {
               this.$errorTip(res.message);
             }
+          })
+          .finally(() => {
+            this.saving = false;
           });
         } else {
           return false;
@@ -346,6 +393,17 @@ export default {
 
       if (!this.ifShowPwd) {
         this.form.password = "";
+      }
+
+      if (!this.ifShowPerformanceSyncEnable) {
+        this.form.performanceSyncEnable = false;
+      }
+
+      if (this.form.type === this.OPCDA) {
+        this.form.resourceTopic = "resource";
+        this.form.performanceTopic = "performance";
+        this.form.alarmTopic = "alarm";
+        this.form.stateTopic = "state";
       }
     },
   },

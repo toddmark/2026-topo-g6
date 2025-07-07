@@ -11,10 +11,13 @@
         >编辑
         </hite-button
         >
-        <hite-button v-if="ifAddMode || ifEditMode" key="save" @click="save"
-        >保存
-        </hite-button
-        >
+        <hite-button
+          v-if="ifAddMode || ifEditMode"
+          key="save"
+          :loading="saving"
+          @click="save"
+          >保存
+        </hite-button>
         <hite-button
           v-if="ifEditMode"
           key="add"
@@ -22,6 +25,9 @@
           @click="goAdd"
         >新增
         </hite-button
+        >
+        <hite-tip v-if="ifShowOpcdaTip" class="opcda-tip" key="opcdaTip"
+          >选择OPCDA作为接口类型时，请确保您的系统已安装OPCDA运行环境，否则无法正常使用。</hite-tip
         >
       </div>
       <section class="main-content">
@@ -113,7 +119,7 @@
                       />
                     </hite-form-item>
                   </hite-col>
-                  <hite-col :span="12">
+                  <hite-col v-if="ifShowPort" :span="12">
                     <hite-form-item label="端口" prop="port">
                       <el-input-number
                         class="interface-number"
@@ -137,6 +143,22 @@
                     <hite-form-item label="密码" prop="password">
                       <hite-input-password
                         v-model="form.password"
+                        placeholder="请输入"
+                      />
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col v-if="ifShowProgId" :span="12">
+                    <hite-form-item label="progId" prop="progId">
+                      <hite-input
+                        v-model="form.progId"
+                        placeholder="请输入"
+                      />
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col v-if="ifShowClsId" :span="12">
+                    <hite-form-item label="clsId" prop="clsId">
+                      <hite-input
+                        v-model="form.clsId"
                         placeholder="请输入"
                       />
                     </hite-form-item>
@@ -177,7 +199,7 @@
                                   <hite-form-item label="资源topic" class="northInterface-form-item" label-width="120px"
                                                   prop="resourceTopic" key="resourceTopic">
                                     <hite-input v-model="form.resourceTopic" :maxlength="200"
-                                                placeholder="请输入"></hite-input>
+                                                placeholder="请输入" :disabled="resourceTopicDisabled"></hite-input>
                                   </hite-form-item>
                                   <hite-form-item label="发送频率(分钟)" class="northInterface-form-item"
                                                   label-width="120px" prop="resourceFrequency" key="resourceFrequency">
@@ -192,9 +214,9 @@
                                   <hite-form-item label="性能topic" class="northInterface-form-item" label-width="120px"
                                                   prop="performanceTopic" key="performanceTopic">
                                     <hite-input v-model="form.performanceTopic" :maxlength="200"
-                                                placeholder="请输入"></hite-input>
+                                                placeholder="请输入" :disabled="performanceTopicDisabled"></hite-input>
                                   </hite-form-item>
-                                  <hite-form-item label="实时发送" class="northInterface-form-item" label-width="120px"
+                                  <hite-form-item v-if="ifShowPerformanceSyncEnable" label="实时发送" class="northInterface-form-item" label-width="120px"
                                                   prop="performanceSyncEnable" key="performanceSyncEnable">
                                     <el-checkbox v-model="form.performanceSyncEnable"></el-checkbox>
                                   </hite-form-item>
@@ -212,7 +234,7 @@
                                   <hite-form-item label="告警topic" class="northInterface-form-item" label-width="120px"
                                                   prop="alarmTopic" key="alarmTopic">
                                     <hite-input v-model="form.alarmTopic" :maxlength="200"
-                                                placeholder="请输入"></hite-input>
+                                                placeholder="请输入" :disabled="alarmTopicDisabled"></hite-input>
                                   </hite-form-item>
                                   <hite-form-item label="实时发送" class="northInterface-form-item" label-width="120px"
                                                   prop="alarmSyncEnable" key="alarmSyncEnable">
@@ -243,7 +265,7 @@
                                   <hite-form-item label="通断topic" class="northInterface-form-item" label-width="120px"
                                                   prop="stateTopic" key="stateTopic">
                                     <hite-input v-model="form.stateTopic" :maxlength="200"
-                                                placeholder="请输入"></hite-input>
+                                                placeholder="请输入" :disabled="stateTopicDisabled"></hite-input>
                                   </hite-form-item>
                                   <hite-form-item label="实时发送" class="northInterface-form-item" label-width="120px"
                                                   prop="stateSyncEnable" key="stateSyncEnable">
@@ -438,6 +460,10 @@
       }
     }
   }
+}
+
+.opcda-tip {
+  margin-left: 8px;
 }
 
 .checkbox-group-wrapper {
