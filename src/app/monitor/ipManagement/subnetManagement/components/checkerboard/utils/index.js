@@ -88,9 +88,9 @@ export const getIsUsed = (args = {}) => {
     if (durationDays && typeof data.offlineTime === "number") {
       const actualDuration = Date.now() - data.offlineTime;
       const isInFrame = actualDuration < durationDays * 24 * 60 * 60 * 1000;
-      // 离线时长在范围内，那么离线的也是已使用
+      // 离线时长在范围内，那么当前的状态也是已使用
       if (isInFrame) {
-        usedStatuses.push(OFFLINE_STATUS);
+        usedStatuses.push(data.ipStatus);
       }
     } else {
       // 没有离线范围durationDays，那么离线的也是已使用
