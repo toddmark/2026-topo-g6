@@ -372,6 +372,7 @@ const getNodes = (mainTopo, event) => {
     if (mainTopo.$store.getters.resourceMeta.PhysicalLink) {
       result.push({
         label: "创建物理链路",
+        name: "createPhyLink",
         onClick: () => {
           mainTopo.$refs["addPhyLink"].toggleVisible({
             fromId: resourceIds[0],
@@ -393,6 +394,7 @@ const getNodes = (mainTopo, event) => {
       if (mainTopo.$$hiteConfig.topo.config.node.createStorm) {
         result.push({
           label: "创建网络风暴规则",
+          name: "createStormRule",
           onClick: () => {
             mainTopo.$toPage({
               name: "stormSettingAdd",

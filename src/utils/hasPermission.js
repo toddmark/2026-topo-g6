@@ -45,4 +45,11 @@ PermissionCheck.hasResourceDelete = ({ metaName = "network", self }) => {
   }
 };
 
+PermissionCheck.hasStormAdd = ({ metaName = "network", self }) => {
+  const permissions = self.$store.getters.permissions;
+  if (permissions) {
+    return permissions.includes("monitor:netStorm:add");
+  }
+};
+
 export default PermissionCheck;
