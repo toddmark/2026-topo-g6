@@ -98,13 +98,13 @@ export const handleHubPath = ({ nodes, linkList, hubList, graph }) => {
   return needToDraw;
 }
 
-export const drawHubPath = ({ needToDraw, linkList, hubList, self }) => {
-  const center = self.graph.getViewPortCenterPoint();
-  const graphCenter = self.graph.getCanvasByPoint(center.x, center.y);
-  const startPoint = {
-    x: center.x - graphCenter.x,
-    y: center.y - graphCenter.y,
-  };
+export const drawHubPath = ({ needToDraw, linkList, hubList, self, startPoint }) => {
+  // const center = self.graph.getViewPortCenterPoint();
+  // const graphCenter = self.graph.getCanvasByPoint(center.x, center.y);
+  // const startPoint = {
+  //   x: center.x - graphCenter.x,
+  //   y: center.y - graphCenter.y,
+  // };
 
 
   const currentDrawResource = self.graph.getNodes().map(item => item.getModel().resourceId);
@@ -181,8 +181,6 @@ export const drawHubPath = ({ needToDraw, linkList, hubList, self }) => {
           const target = allNodes.filter(
             (node) => node.getModel().resourceId === newLink.toId
           )[0];
-
-
 
           edge.source = source.getModel().id;
           edge.target = target.getModel().id;

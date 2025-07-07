@@ -542,7 +542,18 @@ export default {
                   hubList,
                   graph: this.graph,
                 });
-                drawHubPath({ needToDraw, linkList, hubList, self: this });
+                const startPoint = {
+                  x: Math.max(...nodes.map((item) => item.x)),
+                  y: Math.min(...nodes.map((item) => item.y)),
+                };
+                console.log(`☢️ getHubLink startPoint`, startPoint)
+                drawHubPath({
+                  needToDraw,
+                  linkList,
+                  hubList,
+                  self: this,
+                  startPoint,
+                });
               }
             }
           }
