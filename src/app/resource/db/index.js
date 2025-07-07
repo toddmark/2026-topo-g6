@@ -757,8 +757,12 @@ export default {
                 })
               }
 
+              const totalGap = (actions.length - 1) * 8;
+              const totalWidth =  actions.length * 19;
+              const paddingWidth = 12 * 2;
+
               let operation = {
-                width: actions.length * 38,
+                width: totalGap + totalWidth + paddingWidth,
                 actions: actions
               };
               let tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);
