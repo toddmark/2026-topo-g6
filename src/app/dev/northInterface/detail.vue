@@ -216,7 +216,7 @@
                                     <hite-input v-model="form.performanceTopic" :maxlength="200"
                                                 placeholder="请输入" :disabled="performanceTopicDisabled"></hite-input>
                                   </hite-form-item>
-                                  <hite-form-item v-if="ifShowPerformanceSyncEnable" label="实时发送" class="northInterface-form-item" label-width="120px"
+                                  <hite-form-item label="实时发送" class="northInterface-form-item" label-width="120px"
                                                   prop="performanceSyncEnable" key="performanceSyncEnable">
                                     <el-checkbox v-model="form.performanceSyncEnable"></el-checkbox>
                                   </hite-form-item>

@@ -105,9 +105,6 @@ export default {
     ifShowClsId() {
       return [this.OPCDA].includes(this.form.type);
     },
-    ifShowPerformanceSyncEnable() {
-      return ![this.OPCDA].includes(this.form.type);
-    },
     ifShowOpcdaTip() {
       return this.OPCDA === this.form.type;
     },
@@ -393,10 +390,6 @@ export default {
 
       if (!this.ifShowPwd) {
         this.form.password = "";
-      }
-
-      if (!this.ifShowPerformanceSyncEnable) {
-        this.form.performanceSyncEnable = false;
       }
 
       if (this.form.type === this.OPCDA) {
