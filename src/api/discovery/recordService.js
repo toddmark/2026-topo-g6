@@ -135,6 +135,20 @@ const importBySyncMessageStatus = (data = []) => {
   });
 };
 
+const succeedLimit = (id) => {
+  return monitorRequest({
+    url: 'api/v1/discovery/record/succeedLimit',
+    method: 'get',
+  })
+}
+
+const ignoreSucceedLimit = (id) => {
+  return monitorRequest({
+    url: 'api/v1/discovery/record/ignoreSucceedLimit',
+    method: 'get',
+  })
+}
+
 
 export default {
   page,
@@ -151,4 +165,6 @@ export default {
   queryNewDeviceOrders,
   queryNewDeviceMessages,
   queryNewDeviceByDataId,
+  succeedLimit,
+  ignoreSucceedLimit,
 }

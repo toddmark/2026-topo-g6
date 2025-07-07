@@ -51,6 +51,15 @@ export default {
           parseInt(this.currentTopoId),
           // parseInt(this.defaultTopoId)
         ];
+
+        // 👇 每次弹窗打开时，主动调用 fetchIpLicense
+        this.$nextTick(() => {
+          if (this.mode === 'quick' && this.$refs.quickMode?.fetchIpLicense) {
+            this.$refs.quickMode.fetchIpLicense();
+          } else if (this.mode === 'advance' && this.$refs.advanceMode?.fetchIpLicense) {
+            this.$refs.advanceMode.fetchIpLicense();
+          }
+        });
       } else {
         this.credential = { parameters: {} };
         this.snmpChanged = false;

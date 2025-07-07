@@ -196,6 +196,8 @@ export default {
         res = "失败";
       } else if (this.record.status == "succeed") {
         res = "成功";
+      } else if (this.record.status == "succeed_limit") {
+        res = "成功(许可数量不足)";
       } else if (this.record.status == "wait") {
         res = "等待";
       }
@@ -470,7 +472,7 @@ export default {
         // count改变的话请求
         const isCountChange = val.count !== oldVal.count;
         const isZeroCount = val.count === 0;
-        if (isCountChange || isZeroCount) {
+        if (isCountChange || isZeroCount || this.record.status === "succeed") {
           this.handleCurrentChange(val);
         }
       }

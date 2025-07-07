@@ -6,6 +6,7 @@ import {
   TagsView,
   NetStorm,
   ResourceFulled,
+  DiscoverLicenseLimit,
 } from "./components";
 
 import ResizeMixin from "./mixin/ResizeHandler";
@@ -37,6 +38,7 @@ export default {
     Breadcrumb,
     NetStorm,
     ResourceFulled,
+    DiscoverLicenseLimit,
   },
   data() {
     return {

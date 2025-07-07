@@ -17,6 +17,7 @@
             </template>
             <span v-if="scope.column.name == 'status'">
               <span style="color:#52BC47" v-if="scope.row.status == 'succeed'">成功</span>
+              <span style="color:#52BC47" v-if="scope.row.status == 'succeed_limit'">成功(许可数量不足)</span>
               <span style="color:#F2AE00" v-if="scope.row.status == 'processing'">进行中</span>
               <span style="color:#4679FC" v-if="scope.row.status == 'interrupted'">中断</span>
               <span style="color:#F84040" v-if="scope.row.status == 'failed'">失败</span>

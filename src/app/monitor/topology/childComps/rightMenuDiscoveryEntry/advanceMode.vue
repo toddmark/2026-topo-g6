@@ -19,6 +19,7 @@
 import discoveryService from "@/api/discovery/discover.js";
 import metaResource from "@/app/components/meta/resource/index.vue";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
+import planService from "@/api/discovery/planService";
 export default {
   name: "HportalAdvanceMode",
   props: {
@@ -30,11 +31,12 @@ export default {
       hideMap: {
         samplingAppId: false,
       },
+      hasIpLicense:false,
     };
   },
-
-  mounted() { },
-
+  created() {
+    this.fetchIpLicense();
+  },
   methods: {
     onMethodChange(val) {
       if (val == "recursion") {
@@ -44,6 +46,26 @@ export default {
 
     changeMode(e) {
       this.$emit("changeMode", e);
+    },
+    fetchIpLicense() {
+      planService.hasIpLicense()
+        .then((res) => {
+          this.hasIpLicense = res.status === 200 ? res.data : false;
+          // 没有ip认证数量，排除ip设备
+          if (!this.hasIpLicense) {
+            if (!this.plan.excludeMetaClasses) {
+              this.$set(this.plan, 'excludeMetaClasses', []);
+            }
+            this.plan.excludeMetaClasses.push("ipDevice");
+          }
+        })
+        .catch(() => {
+          // 失败默认排除ip设备
+          if (!this.plan.excludeMetaClasses) {
+            this.$set(this.plan, 'excludeMetaClasses', []);
+          }
+          this.plan.excludeMetaClasses.push("ipDevice");
+        });
     },
   },
 };
