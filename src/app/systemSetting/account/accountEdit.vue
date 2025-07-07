@@ -79,7 +79,7 @@
                         paramLabel="userName"
                         @closeItem="closePerson"
                         @clickItem="clickPerson"
-                        placeholder="请输入"
+                        placeholder="请选择"
                       >
                         <div
                           class="append-icon"
