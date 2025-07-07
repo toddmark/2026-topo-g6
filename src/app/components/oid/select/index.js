@@ -15,6 +15,18 @@ export default {
   },
   props: {
     value: {},
+    disabled: {
+      type: Boolean,
+      default: false,
+    },
+  },
+  inject: {
+    elForm: {
+      default: "",
+    },
+    elFormItem: {
+      default: "",
+    },
   },
   data() {
     return {
@@ -43,6 +55,9 @@ export default {
       set(val) {
         this.$emit("change", val);
       },
+    },
+    inputDisabled() {
+      return this.disabled || (this.elForm || {}).disabled;
     },
   },
   created() {},
