@@ -834,7 +834,7 @@ const executeAnimation = (node, graph, focus = true) => {
   if (focus) {
     graph.stopAnimate();
     if (canvasDom) {
-      canvasDom.style.pointerEvents ='none';
+      canvasDom.style.pointerEvents = "none";
     }
     graph.focusItem(node, true, {
       easing: "easeCubic",
@@ -1035,7 +1035,7 @@ const executeAnimation = (node, graph, focus = true) => {
 
   setTimeout(() => {
     graph.get("canvas").set("localRefresh", true);
-    canvasDom.style.pointerEvents ='';
+    canvasDom.style.pointerEvents = "";
   }, 1000);
 };
 
@@ -1350,6 +1350,7 @@ const updateArrowColor = (edgeModel, options) => {
 };
 
 const globalConfigApplyElement = (model, config, options = {}) => {
+  console.log(`☢️ globalConfigApplyElement config`, config);
   /**
    * config: 全局设置 {
    *    nodeSize: 图元尺寸,
@@ -1371,16 +1372,16 @@ const globalConfigApplyElement = (model, config, options = {}) => {
   }
   let newModel = structuredClone(model);
   const {
-    nodeSize,
+    nodeSize = 50,
     nodeStyle,
-    nodeFontSize,
+    nodeFontSize = 12,
     labelColor,
     nodeLabelType,
     lineShape,
     lineDash,
     lineArrow,
     lineWidth,
-    lineFontSize,
+    lineFontSize = 12,
     lineTextColor,
     linkLabelType,
   } = config;
