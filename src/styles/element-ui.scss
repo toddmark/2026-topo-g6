@@ -731,6 +731,17 @@ button.el-picker-panel__icon-btn {
     border: var(--el-button--default-border);
     color: var(--basic-font-color);
   }
+
+  &.icon-button {
+    border: 1px solid var(--basic-border-color);
+    background: var(--left-menu-bg);
+
+    &:hover,
+    &:focus {
+      border: 1px solid var(--basic-border-color);
+      background: var(--left-menu-bg);
+    }
+  }
 }
 
 .el-button--primary {

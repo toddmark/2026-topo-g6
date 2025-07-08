@@ -40,10 +40,13 @@ Vue.mixin({
       $$banMessage: false,
       $$dirtyInfo: "页面有未保存的更改，确定要离开么?",
       // !为什么不跟上面的 $命名 规则保持一致呢, noodle code？
+      // 在 Vue 中，以$、_开头的属性，例如：$private、_private；它们是不会被 Vue 代理
       unsave: false,
       unsaveCloseInfo: "页面有未保存的更改，确定要离开么?",
       unwatchList: [],
       // !为什么不跟上面的 $命名 规则保持一致呢, noodle code？
+      unwatchMap: new Map(),
+      unsaveObj: {},
     };
   },
   computed: {
@@ -519,6 +522,61 @@ Vue.mixin({
         }
       }
     },
+    $addToWatchMap(args = {}) {
+      const { props, callback } = args;
+
+      if (!Array.isArray(props)) {
+        if (this.__isNotEmpty(props)) {
+          props = [props];
+        }
+      }
+
+      if (Array.isArray(props)) {
+        if (props && props.length > 0) {
+          props.forEach((prop) => {
+            const unwatch = this.$watch(
+              prop,
+              (newVal, oldVal) => {
+                callback && callback(newVal, oldVal);
+                this.$set(this.unsaveObj, prop, true);
+              },
+              {
+                deep: true,
+              }
+            );
+            this.$setUnwatchMap({ prop, unwatch });
+          });
+        }
+      }
+    },
+    $setUnwatchMap(args = {}) {
+      const { prop, unwatch } = args;
+      this.unwatchMap.set(prop, { unwatch });
+    },
+    $deleteUnwatchMap(args = {}) {
+      const { props } = args;
+
+      if (!Array.isArray(props)) {
+        if (this.__isNotEmpty(props)) {
+          props = [props];
+        }
+      }
+
+      if (Array.isArray(props)) {
+        props.forEach((prop) => {
+          const { unwatch } = this.unwatchMap.get(prop);
+
+          unwatch();
+          this.$set(this.unsaveObj, prop, false);
+          this.unwatchMap.delete(prop);
+        });
+      }
+    },
+    $clearUnwatchMap() {
+      const props = Array.from(this.unwatchMap.keys());
+      this.$deleteUnwatchMap({ props });
+      this.unwatchMap.clear();
+    },
     // 根据组织名称匹配组织id
     $getOrgIdByOrgName(orgName) {
       let id = null;
@@ -544,5 +602,7 @@ Vue.mixin({
     if (this.unwatchList && this.unwatchList.length > 0) {
       this.unwatchList.forEach((unwatch) => unwatch());
     }
+
+    this.$clearUnwatchMap();
   },
 });

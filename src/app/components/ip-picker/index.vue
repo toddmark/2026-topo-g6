@@ -92,7 +92,7 @@ export default {
   watch: {
     value: {
       handler(v) {
-        this.currentValue = v;
+        this.currentValue = v || "";
       },
       immediate: true
     },

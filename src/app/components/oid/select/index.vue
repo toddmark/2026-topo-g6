@@ -18,7 +18,7 @@
         ></hite-autocomplete>
       </div>
 
-      <div class="append-input">
+      <div v-if="!inputDisabled" class="append-input">
         <div class="button-item" @click="toggleShowOidLabel" :title="btnTip">
           <hite-button
             class="button-item-btn"
