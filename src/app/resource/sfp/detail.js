@@ -110,6 +110,9 @@ export default {
         name: "sfpAdd",
       });
     },
+    handleIptNumFocus() {
+      this.unsave = true;
+    },
     isRxPowerNumberCol({ name }) {
       return this.rxPowerNumColNames.includes(name);
     },
