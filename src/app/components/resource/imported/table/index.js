@@ -112,7 +112,6 @@ export default {
 
       if (success) {
         this.$emit("setLoading", { value: false });
-        this.reloadData();
         this.$success("入库操作成功，请在入库日志中查看结果");
       } else {
         this.$errorTip(message);
