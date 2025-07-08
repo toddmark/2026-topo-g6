@@ -610,6 +610,7 @@
       <el-tooltip
         v-if="!isEdit && !isWholeNetTopo(toolConfig.name)"
         content="导入"
+        v-permission="handlePermission()"
         placement="bottom"
       >
         <span @click="clickToolItem('importPosition')" class="tools-item">
