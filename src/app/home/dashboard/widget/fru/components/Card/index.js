@@ -25,7 +25,7 @@ export default {
     fruTypeNameItem() {
       return {
         key: "标识",
-        value: this.data.fruTypeName,
+        value: this.data.id,
       };
     },
     displayAttrList() {
