@@ -310,6 +310,11 @@ export default {
                 if (ifDefaultChecked) {
                   node.disabled = true;
                   checkedKeys.push(node.id);
+
+                  // 将默认选中的节点放入数据中，保存时生效
+                  if (!this.tableDataBackToRole.permissionIdList.includes(node.viewId)) {
+                    this.tableDataBackToRole.permissionIdList.push(node.viewId);
+                  }
                 } else if (this.tableDataBackToRole.permissionIdList.includes(node.viewId)) {
                   checkedKeys.push(node.id);
                 }
