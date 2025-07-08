@@ -373,6 +373,7 @@ export default {
           if (res.status == 200) {
             this.edit.data = res.data;
             this.edit.visible = true;
+            this.$addToWatchMap({ props: ["edit.data"] });
           } else {
             this.$error("查询失败", res);
           }
@@ -396,7 +397,17 @@ export default {
         }
       });
     },
-    closeEdit() {
+    async closeEdit() {
+      if (this.unsaveObj[`edit.data`]) {
+        const { action } = await this.$commonHiteConfirm({
+          text: "有数据未保存，要返回吗?",
+        });
+
+        if (action !== "confirm") return;
+      }
+
+      this.$deleteUnwatchMap({ props: ["edit.data"] });
+
       this.edit.visible = false;
       this.$refs.edit.resetFields();
     },
