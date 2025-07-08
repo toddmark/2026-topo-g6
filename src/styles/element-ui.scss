@@ -1945,7 +1945,15 @@ button.el-picker-panel__icon-btn {
 .el-cascader {
   width: 100%;
 
+  &:not(.is-disabled):hover .el-input__inner {
+    border-color: var(--select-el-input__inner-hover-border);
+  }
+
   .el-input {
+    .el-icon-arrow-down {
+      color: #495778;
+    }
+
     .el-input__inner {
       &[readonly] {
         color: var(--basic-font-color);

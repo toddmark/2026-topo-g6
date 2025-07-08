@@ -6,8 +6,9 @@
       v-on="$listeners"
       :options="organizationTree"
       :props="compProps"
-      :placeholder="$attrs.disabled || props.disabled ? '' : '请选择'"
+      :placeholder="placeholder"
       :clearable="clearable"
+      :filterable="filterable"
       :size="size"
     ></el-cascader>
   </div>
@@ -33,6 +34,14 @@ export default {
     size: {
       type: String,
       default: "mini",
+    },
+    placeholder: {
+      type: String,
+      default: "",
+    },
+    filterable: {
+      type: Boolean,
+      default: true,
     },
   },
   watch: {
