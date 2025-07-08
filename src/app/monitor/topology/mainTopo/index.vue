@@ -732,6 +732,14 @@ export default {
 
       const nodes = this.graph.getNodes();
       topologySaveData.elements = nodesToServer(nodes);
+
+      const combos = this.graph.getCombos();
+      topologySaveData.elements = topologySaveData.elements.concat(
+        combosToServer(combos)
+      );
+
+      const edges = this.graph.getEdges();
+      topologySaveData.lines = edgesToServer(edges);
       const floatImgModelsMap = getFloatImgModelsMap({ nodes });
 
       if (topologySaveData.config.backgroundSet?.floatImg) {
@@ -751,44 +759,7 @@ export default {
         }
       }
 
-      //validate same resourid
-      const groupByResourceId = Object.groupBy(
-        topologySaveData.elements.filter((item) => item.type !== "virtualNode"),
-        ({ resourceId }) => resourceId
-      );
-
-      for (let item in groupByResourceId) {
-        if (item && groupByResourceId[item].length > 1) {
-          console.error(
-            "保存时触发的重复IP",
-            groupByResourceId[item][0].ip,
-            `重复数量：${groupByResourceId[item].length}个`,
-            `移除${groupByResourceId[item].length - 1}个`
-          );
-
-          const needRemoveDuplicate = [];
-          groupByResourceId[item].forEach((nodeData, index) => {
-            const node = this.graph.findById(nodeData.id);
-            if (index > 0) {
-              // 同资源有一个以上的图元，说明资源有重复
-              needRemoveDuplicate.push(nodeData.id || nodeData.tempId);
-            }
-          });
-          // 默认删除 id 数字比较大的
-          topologySaveData.elements = topologySaveData.elements.filter(
-            (item) => !needRemoveDuplicate.includes(item.id || item.tempId)
-          );
-          this.deleteElementIds.push(...needRemoveDuplicate);
-        }
-      }
-
-      const combos = this.graph.getCombos();
-      topologySaveData.elements = topologySaveData.elements.concat(
-        combosToServer(combos)
-      );
-
-      const edges = this.graph.getEdges();
-      topologySaveData.lines = edgesToServer(edges);
+      this.removeDuplicationResourceWhenSave({topologySaveData});
 
       if (topologySaveData.config.syncResourceClass) {
         topologySaveData.syncResourceClass =

@@ -488,5 +488,69 @@ export default {
         this.sortLayerOrder();
       }
     },
+
+    removeDuplicationResourceWhenSave({topologySaveData}) {
+
+      //validate same resourid
+      const groupByResourceId = Object.groupBy(
+        topologySaveData.elements.filter((item) => item.type !== "virtualNode"),
+        ({ resourceId }) => resourceId
+      );
+      const groupLineByResourceId = Object.groupBy(
+        topologySaveData.lines.filter((item) => item.resourceId),
+        ({ resourceId }) => resourceId
+      );
+
+
+      for (let item in groupByResourceId) {
+        if (item && groupByResourceId[item].length > 1) {
+          console.error(
+            "保存时触发的重复IP",
+            groupByResourceId[item][0].ip,
+            `重复数量：${groupByResourceId[item].length}个`,
+            `移除${groupByResourceId[item].length - 1}个`
+          );
+
+          const needRemoveDuplicate = [];
+          groupByResourceId[item].forEach((nodeData, index) => {
+            const node = this.graph.findById(nodeData.id);
+            if (index > 0) {
+              // 同资源有一个以上的图元，说明资源有重复
+              needRemoveDuplicate.push(nodeData.id || nodeData.tempId);
+            }
+          });
+          // 默认删除 id 数字比较大的
+          topologySaveData.elements = topologySaveData.elements.filter(
+            (item) => !needRemoveDuplicate.includes(item.id || item.tempId)
+          );
+          this.deleteElementIds.push(...needRemoveDuplicate);
+        }
+      }
+
+      for (let item in groupLineByResourceId) {
+        if (item && groupLineByResourceId[item].length > 1) {
+          console.error(
+            "保存时触发的重复IP",
+            groupLineByResourceId[item][0].ip,
+            `重复数量：${groupLineByResourceId[item].length}个`,
+            `移除${groupLineByResourceId[item].length - 1}个`
+          );
+
+          const needRemoveDuplicate = [];
+          groupLineByResourceId[item].forEach((nodeData, index) => {
+            const node = this.graph.findById(nodeData.id);
+            if (index > 0) {
+              // 同资源有一个以上的图元，说明资源有重复
+              needRemoveDuplicate.push(nodeData.id || nodeData.tempId);
+            }
+          });
+          // 默认删除 id 数字比较大的
+          topologySaveData.lines = topologySaveData.lines.filter(
+            (item) => !needRemoveDuplicate.includes(item.id || item.tempId)
+          );
+          this.deleteLineIds.push(...needRemoveDuplicate);
+        }
+      }
+    }
   },
 };
