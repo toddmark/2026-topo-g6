@@ -146,7 +146,7 @@ const tagsView = {
       if (entriesViews.length > 0) {
         for (let [path, views] of entriesViews) {
           if (view.path.includes(path)) {
-            const currentView = views.find(visitedView => {
+            const currentView = views?.find(visitedView => {
               return visitedView.path === view.path
             })
             if (currentView) {
