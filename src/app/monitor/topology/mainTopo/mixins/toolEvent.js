@@ -86,6 +86,9 @@ export default {
           } else {
             this.config = this.lastSaveConfig;
             // this.graph.changeData(saveData);
+            this.graph.getNodes().forEach((node) => {
+              node.update({});
+            });
             fullCall();
           }
           this.updateCurrentHull();
@@ -97,6 +100,12 @@ export default {
           this.graph.setMode("editNode");
           Grid.show();
           // this.graph.changeData(this.graph.save());
+          this.graph.getNodes().forEach((node) => {
+            node.update({});
+          });
+          this.graph.getEdges().forEach((edge) => {
+            edge.update({});
+          });
           this.graph.getCombos().forEach((item) => {
             item.update({});
           });

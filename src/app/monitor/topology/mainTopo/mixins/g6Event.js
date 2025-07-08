@@ -530,8 +530,8 @@ export default {
       for (let item in groupLineByResourceId) {
         if (item && groupLineByResourceId[item].length > 1) {
           console.error(
-            "保存时触发的重复IP",
-            groupLineByResourceId[item][0].ip,
+            "保存时触发的重复ID",
+            groupLineByResourceId[item][0].id,
             `重复数量：${groupLineByResourceId[item].length}个`,
             `移除${groupLineByResourceId[item].length - 1}个`
           );

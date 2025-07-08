@@ -590,7 +590,6 @@ const TopoNode = (options, unregister) => {
         const mode = ref.graph?.getCurrentMode();
 
         // alarmCount = 100;
-
         if (
           alarmCount > 0 &&
           !config.hasDeleted &&
