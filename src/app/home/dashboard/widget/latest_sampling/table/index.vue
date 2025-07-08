@@ -261,7 +261,8 @@ export default {
       orderColName: null,
       orderRank: null,
       isUseInDialog: false,
-      refreshTable: true
+      refreshTable: true,
+      notShowName: ["cs_tcp_connect"]
     }
   },
   computed: {
@@ -413,6 +414,9 @@ export default {
       this.showRealTimeChartVisible = true
     },
     beforeShowChartTable({row, column, parent}) {
+      if (this.notShowName.includes(column.indicatorName)) {
+        return false;
+      }
       //想不出好名字，这个函数是要做数据格式转换和校验
       let newRow = {
         resourceClass: column.resourceClass,
@@ -428,7 +432,7 @@ export default {
         dataType: column.dataType,
         isKey: column.isKey,
       }
-      if(!this.showChartTableBtn(newRow)) {
+      if (!this.showChartTableBtn(newRow)) {
         return false;
       }
       return newRow;
@@ -461,6 +465,9 @@ export default {
       }
     },
     showChartTableBtn(row) {
+      if (this.notShowName.includes(row.indicatorName)) {
+        return false;
+      }
       return this.showHistoryChartBtn(row) || this.showRealTimeChartBtn(row);
     },
     showHistoryChartBtn(row) {
