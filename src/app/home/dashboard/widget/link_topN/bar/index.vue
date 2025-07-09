@@ -175,6 +175,10 @@ export default {
           }
           const series = [{
             type: 'bar',
+            label: {
+              show: true,
+              position: "inside",
+            },
             data: seriesData
           }]
           this.options = {
