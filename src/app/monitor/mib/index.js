@@ -281,7 +281,7 @@ export default {
         this.currNode = null
         this.currNodeType = null
         this.originCategory = null
-        this.$refs.mibTree.reload()
+        this.$refs.mibTree.queryAllMibTree()
         this.$refs.form.clearValidate()
         this.mode = 'review'
         this.$nextTick(() => {
@@ -501,7 +501,7 @@ export default {
                     message: "保存成功",
                     type: 'success'
                   });
-                  this.$refs.mibTree.reload()
+                  this.$refs.mibTree.queryAllMibTree()
                   this.form = {
                     id: null,
                     category: '',
@@ -584,7 +584,7 @@ export default {
 
             mibService.uploadMibFile(formData, this.importForm.manufacturer, this.importForm.initTrapAlarmConfig).then(res => {
               if(res.status === 200) {
-                this.$refs.mibTree.reload()
+                this.$refs.mibTree.queryAllMibTree()
                 this.dialogImportVisible = false
                 const logs = res.data
                 if(logs && logs.length > 0) {
