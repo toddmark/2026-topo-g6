@@ -164,6 +164,9 @@ export default {
       };
 
       const dragComboShouldUpdate = (e, targetItem, self) => {
+        if (self.mode === "widget") {
+          return false;
+        }
         const model = e.item.getModel();
         const { config } = model;
         if (config.isLock) {
@@ -255,13 +258,7 @@ export default {
             // "drag-combo",
             {
               type: "drag-combo",
-              shouldBegin: () => {
-                if (this.mode === "widget") {
-                  return false;
-                }
-                return true;
-              },
-              shouldUpdate: dragComboShouldUpdate,
+              shouldUpdate: (e, targetItem) => {return dragComboShouldUpdate(e, targetItem, this)},
             },
             // "collapse-expand-combo",
           ],
@@ -291,7 +288,7 @@ export default {
             // "drag-combo",
             {
               type: "drag-combo",
-              shouldUpdate: dragComboShouldUpdate,
+              shouldUpdate: (e, targetItem) => {return dragComboShouldUpdate(e, targetItem, this)},
             },
             // "collapse-expand-combo",
           ],
@@ -684,7 +681,7 @@ export default {
         readyToSort.forEach((item) => {
           item.node.toFront();
         });
-      }, 1000);
+      }, 500);
 
       // 子图查询
       if (subnetIds.length > 0) {

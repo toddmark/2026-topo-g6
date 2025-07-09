@@ -792,13 +792,12 @@ export default {
           if (isFloatImgById(model.id)) {
             item.toBack();
             item.show();
-          } else {
+          } else if(!isVirtualNode(model)) {
             item.toFront();
           }
         });
 
-        // 这个非得用1s加载。因为开发环境和生产环境表现不一致，尽可能排序在后面统一执行
-      }, 1000);
+      }, 500);
     },
     updateCurrentHull() {
       if (this.currentHull && !this.updatingHull) {

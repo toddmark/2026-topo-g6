@@ -1513,6 +1513,17 @@ const hasPermission = (str, permissions) => {
   return permissions.includes(str);
 };
 
+// 是否响应用户交互
+const shouldInteraction = ({ self }) => {
+  if (self.mode == "widget") {
+    return false;
+  }
+  if(document.fullscreenElement) {
+    return false;
+  }
+  return true;
+};
+
 export {
   nodesToServer,
   getFloatImgModels,
@@ -1541,4 +1552,5 @@ export {
   makeItemCapture,
   formatTextColor,
   hasPermission,
+  shouldInteraction,
 };

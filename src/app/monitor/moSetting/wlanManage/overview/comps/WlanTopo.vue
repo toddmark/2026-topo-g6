@@ -26,7 +26,9 @@ export default {
 
   data() {
     return {
-      graph: null
+      graph: null,
+      matchingThemeColor: true,
+      mode: "widget"
     };
   },
 

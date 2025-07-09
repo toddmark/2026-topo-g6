@@ -7,6 +7,7 @@ import {
   isFloatImgById,
   edgesToServer,
   getPosIndex,
+  shouldInteraction,
 } from "../../g6Assets/utils";
 
 export default {
@@ -239,7 +240,7 @@ export default {
       this.updateCurrentHull();
     },
     nodeClick(evt) {
-      if (this.mode == "widget") {
+      if (!shouldInteraction({ self: this })) {
         return;
       }
       const currentMode = this.graph.getCurrentMode();
@@ -253,7 +254,9 @@ export default {
           getTopology(topologyId).then((res) => {
             if (res.status === 200) {
               const { elements } = res.data;
-              const allResourceIds = elements.filter(item => !!item.resourceId).map((item) => item.resourceId);
+              const allResourceIds = elements
+                .filter((item) => !!item.resourceId)
+                .map((item) => item.resourceId);
               this.openCurrAlarmDialog(allResourceIds.join(","));
             }
           });
@@ -264,7 +267,7 @@ export default {
     },
 
     nodeDblclick(evt) {
-      if (this.mode == "widget") {
+      if (!shouldInteraction({ self: this })) {
         return;
       }
       const { item } = evt;
@@ -338,7 +341,7 @@ export default {
       }
     },
     edgeClick(evt) {
-      if (this.mode == "widget") {
+      if (!shouldInteraction({ self: this })) {
         return;
       }
       const { item, target } = evt;
@@ -353,7 +356,7 @@ export default {
       }
     },
     edgeDblclick(evt) {
-      if (this.mode == "widget") {
+      if (!shouldInteraction({ self: this })) {
         return;
       }
       // evt.target = circle 删除 = path 打开编辑态
@@ -489,8 +492,7 @@ export default {
       }
     },
 
-    removeDuplicationResourceWhenSave({topologySaveData}) {
-
+    removeDuplicationResourceWhenSave({ topologySaveData }) {
       //validate same resourid
       const groupByResourceId = Object.groupBy(
         topologySaveData.elements.filter((item) => item.type !== "virtualNode"),
@@ -500,7 +502,6 @@ export default {
         topologySaveData.lines.filter((item) => item.resourceId),
         ({ resourceId }) => resourceId
       );
-
 
       for (let item in groupByResourceId) {
         if (item && groupByResourceId[item].length > 1) {
@@ -551,6 +552,6 @@ export default {
           this.deleteLineIds.push(...needRemoveDuplicate);
         }
       }
-    }
+    },
   },
 };

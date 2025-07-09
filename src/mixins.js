@@ -328,7 +328,6 @@ Vue.mixin({
         cache[key].componentInstance.$destroy(); // 执行组件的destory钩子函数
         cache[key] = null;
         delete cache[key];
-        console.log("cache deleted" + key);
 
         this.$store.dispatch("tagsView/removeGroupRoute", key);
       }

@@ -1740,6 +1740,7 @@ export default {
 
     searchFocus() {
       this.getTopoSearchResult();
+      this.checkIfIpOrMac(this.searchLabel);
     },
 
     startLocationNode() {
@@ -2325,6 +2326,7 @@ export default {
     },
     jumpInFromLocationTable() {
       const flag = this.checkIfIpOrMac(this.searchLabel);
+      console.log(`☢️ jumpInFromLocationTable flag`, flag)
       if (flag) {
         let item = this.graph.find("node", (node) => {
           return this.searchLabelIsIp

@@ -39,8 +39,8 @@
               :options="[
                 { label: '执行中', value: 0 },
                 { label: '成功', value: 1 },
-                { label: '中断', value: 2 },
-                { label: '失败', value: 3 },
+                { label: '失败', value: 2 },
+                { label: '中断', value: 3 },
               ]"
             ></hite-enum>
           </template>
