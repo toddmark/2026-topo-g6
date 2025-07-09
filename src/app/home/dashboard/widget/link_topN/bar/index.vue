@@ -320,7 +320,7 @@ export default {
       font-size: 12px;
     }
     .item-wrapper {
-      width: 120px;
+      width: 150px;
       ::v-deep {
         .hite-select .el-input .el-input__inner {
           height: 22px;
