@@ -234,6 +234,9 @@ export default {
       this.ipAllocateDialogConfig.visible = false;
     },
     async handleCancelAllocate() {
+      const { action } = await this.$commonHiteConfirm({ text: "确认取消分配吗?" });
+      if (action === "cancel") return;
+
       const { ip } = this.contextMenuItem;
       const data = {
         bizBusiness: "",
