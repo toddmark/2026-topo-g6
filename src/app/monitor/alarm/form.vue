@@ -185,10 +185,12 @@
           <detail-trap
             v-if="form.dataSource.alarmSource == TRAP_ALARM_SOURCE"
             ref="detail"
+            :hideMap="hideMap"
           />
           <detail-perf
             v-else-if="form.dataSource.alarmSource == OFFLINE_ALARM_SOURCE"
             ref="detail"
+            :hideMap="hideMap"
           />
         </template>
       </section>
