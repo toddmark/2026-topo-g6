@@ -30,7 +30,7 @@
                 </hite-form-item>
                 <div aria-placeholder="placeholder" style="height: 74px"></div>
                 <hite-form-item>
-                  <hite-button type="primary" @click="backup">备份</hite-button>
+                  <hite-button :disabled="backupForm.checkOptions.length ===0" type="primary" @click="backup">备份</hite-button>
                 </hite-form-item>
                 <el-divider></el-divider>
                 <hite-form-item label="状态">
@@ -122,7 +122,7 @@
                   <hite-button
                     type="primary"
                     @click="clickImport"
-                    :disabled="importTimer !== null"
+                    :disabled="backupForm.importCheckOptions.length ===0 || importTimer !== null"
                     >导入</hite-button
                   >
                 </hite-form-item>
@@ -363,11 +363,8 @@ export default {
     topicImport(e) {
       try {
         const content = e[this.topicsUUID];
-        console.log("content",content);
         const maxProcess = Math.max(...content);
-        console.log("maxProcess",maxProcess);
         if (!isNaN(maxProcess)) {
-          console.log("111111");
           if (maxProcess > this.importProcess) {
             if (maxProcess > 95) {
               clearInterval(this.importTimer);
@@ -377,8 +374,6 @@ export default {
           }
         } else {
           const errorMsg = JSON.parse(content[0]);
-          console.log("222222");
-          console.log("errorMsg",errorMsg);
           clearInterval(this.importTimer);
           this.importProcess = 0;
           this.importTimer = null;

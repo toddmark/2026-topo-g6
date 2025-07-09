@@ -213,9 +213,9 @@ const edgesToServer = (g6EdgesData, clearId = true) => {
     if (tempLine.controlPoints?.length >= 0) {
       tempLine.config.controlPoints = tempLine.controlPoints;
     }
-    if (tempLine.curveOffset != null) {
-      tempLine.config.curveOffset = tempLine.curveOffset;
-    }
+    // if (tempLine.curveOffset != null) {
+    //   tempLine.config.curveOffset = tempLine.curveOffset;
+    // }
 
     result.push(tempLine);
   })
