@@ -3,8 +3,11 @@
     <div class="item-selected">
       <span class="unit" v-if="settingData.graphProps.findIndex(p => p === 'showUnit') > -1">{{ targetUnit }}</span>
       <div class="item-wrapper">
-        <span :class="{active: item.id == showIndicatorItem.id}" @click="itemChange(item)"
-              v-for="item in settingData.showItemsArray" :key="item.id">{{ item.label }}</span>
+        <hite-select
+          :value="itemValue"
+          :options="itemOptions"
+          @change="handleItemChange"
+        ></hite-select>
       </div>
     </div>
     <div ref="chart" style="width: 100%; height: calc(100% - 36px);"></div>
@@ -21,6 +24,7 @@ import errNotice from "@/app/home/components/err-notice/index.vue"
 import noData from "@/app/home/components/no-data"
 import onThemeChanged from "@/app/home/mixins/onThemeChanged.js"
 import formatTargetUnit from "@/app/home/mixins/formatTargetUnit.js"
+import { getArray, getObject } from "@/utils/index";
 
 export default {
   name: 'barChart',
@@ -44,7 +48,32 @@ export default {
       showNoData: false,
       showIndicatorItem: null,
       targetUnit: '',
+      splitSign: ":::",
     }
+  },
+  computed: {
+    itemOptions() {
+      const showItemsArray = getArray(this.settingData.showItemsArray);
+      const options = showItemsArray.map((item) => {
+        const { label, indicatorName, name } = item;
+        return {
+          label,
+          value: `${name}${this.splitSign}${indicatorName}`,
+        }
+      });
+
+      return options;
+    },
+    itemValue() {
+      const showIndicatorItem = getObject(this.showIndicatorItem);
+      const { indicatorName, name } = showIndicatorItem;
+
+      if (name && indicatorName) {
+        return `${name}${this.splitSign}${indicatorName}`;
+      } else {
+        return "";
+      }
+    },
   },
   created() {
     const defaultIndicator = this.settingData.orderItem.split('#')[0]
@@ -263,10 +292,12 @@ export default {
     refreshSize() {
       this.myChart && this.myChart.resize()
     },
-    itemChange(param) {
-      this.showIndicatorItem = this.settingData.showItemsArray.find(item => item.indicatorName == param.indicatorName && item.name == param.name)
+    handleItemChange(val) {
+      const [name, indicatorName] = val.split(this.splitSign);
+
+      this.showIndicatorItem = this.settingData.showItemsArray.find(item => item.indicatorName == indicatorName && item.name == name)
       this.init()
-    }
+    },
   },
 }
 </script>
@@ -289,24 +320,18 @@ export default {
       font-size: 12px;
     }
     .item-wrapper {
-      span {
-        font-size: 14px;
-        height: 24px;
-        text-align: center;
-        line-height: 22px;
-        padding: 0 4px;
-        color: var(--basic-font-color);
-        border: 1px solid var(--dashboard-widget-item-border);
-        cursor: pointer;
-
-        &:nth-child(n + 2) {
-          margin-left: -1px;
+      width: 120px;
+      ::v-deep {
+        .hite-select .el-input .el-input__inner {
+          height: 22px;
+          line-height: 20px;
         }
-        &.active {
-          position: relative;
-          color: #39ADFF;
-          border: 1px solid #39ADFF;
-          z-index: 1;
+        .el-input__suffix {
+          height: 20px;
+          line-height: 20px;
+        }
+        .hite-select .el-input .el-select__caret {
+          line-height: 20px;
         }
       }
     }
