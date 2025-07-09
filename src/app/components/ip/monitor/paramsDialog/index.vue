@@ -33,6 +33,7 @@
               <el-input-number
                 v-model="settings.otherInterval"
                 :min="10"
+                :max="999999999"
                 :controls="false"
                 placeholder="请输入"
                 style="width: 100%"

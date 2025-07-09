@@ -53,7 +53,7 @@ export const saveSettings = async (reqData) => {
       result.message = res.message;
     }
   } catch (err) {
-    result.message = `保存失败：${err}`;
+    result.message = `保存失败：${err.message}`;
   }
 
   return result;
