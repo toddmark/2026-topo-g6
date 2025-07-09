@@ -32,7 +32,7 @@
             <hite-row>
               <hite-col :span="12">
                 <hite-form-item label="资源名称" prop="resourceId">
-                  <hite-input v-model="form.resourceLabel" :readonly="true" :class="{'router-input': form.resourceLabel}" @click.native="toPerformanceDetail" v-if="!__isMeta(form.resourceClass, 'database') && !__isMeta(form.resourceClass, 'middleware') && !__isMeta(form.resourceClass, 'device')"></hite-input>
+                  <hite-input v-model="form.resourceLabel" :readonly="true" :class="{'router-input': form.resourceLabel && !this.isUseInDialog}" @click.native="toPerformanceDetail" v-if="!__isMeta(form.resourceClass, 'database') && !__isMeta(form.resourceClass, 'middleware') && !__isMeta(form.resourceClass, 'device')"></hite-input>
                   <hite-input v-model="form.resourceLabel" :readonly="true" v-else></hite-input>
                 </hite-form-item>
               </hite-col>
@@ -238,7 +238,7 @@
                     <hite-link :border="true" @click="popAlarmRuleDetail" style="flex: 1;">{{
                       form.detectorLabel
                     }}</hite-link>
-                    <svg-icon title="修改告警规则" icon-class="setting" style="width: 16px; height: 16px; margin-left: 8px; cursor: pointer;" @click="updateAlarmRuleDialog"  v-if="form.alarmStatus == 'ALARM'"/>
+                    <svg-icon v-if="!isUseInDialog && form.alarmStatus == 'ALARM'" title="修改告警规则" icon-class="setting" style="width: 16px; height: 16px; margin-left: 8px; cursor: pointer;" @click="updateAlarmRuleDialog"/>
                   </hite-form-item>
                 </hite-col>
                 <hite-col :span="12">
@@ -797,9 +797,7 @@
         this._filterPanelValidator({expressions: value, columnName: '指标项名称', comparisonName: '比较符', paramsName: '阈值' } )(rule, value, callback)
       };
       return {
-        indicatorItemTableConfig: getPerfIndicatorItemTableConfig({
-          vm: this,
-        }),
+        indicatorItemTableConfig: {},
         rules: {},
         newMetricsForm: {
           resourceClass: '',
@@ -849,6 +847,7 @@
           ],
         },
         alarmValuesTabName: "indicatorItemPage",
+        isUseInDialog: false,
         updateAlarmRuleVisible: false,
         saveAlarmRuleLoading: false
       }
@@ -862,7 +861,11 @@
       },
     },
     created() {
-      this.init()
+      this.init();
+      this.isUseInDialog = this.checkDialogContext();
+      this.indicatorItemTableConfig = getPerfIndicatorItemTableConfig({
+        vm: this,
+      });
     },
     methods: {
       init() {

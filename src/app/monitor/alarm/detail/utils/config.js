@@ -30,11 +30,18 @@ export const getPerfIndicatorItemTableConfig = (args = {}) => {
     });
   }
 
-  return {
+  const tableConfig = {
     height: 300,
     selectMode: false,
     columns,
-    operation: {
+    sort: { column: "value", order: "desc" },
+    pageNum: 1,
+    pageSize: 15,
+  };
+
+  // 如果不在弹框中使用，显示操作列
+  if (!vm.isUseInDialog) {
+    tableConfig.operation = {
       width: 80,
       actions: [
         {
@@ -82,11 +89,10 @@ export const getPerfIndicatorItemTableConfig = (args = {}) => {
           },
         },
       ],
-    },
-    sort: { column: "value", order: "desc" },
-    pageNum: 1,
-    pageSize: 15,
-  };
+    };
+  }
+
+  return tableConfig;
 };
 
 export const getOfflineRecoverTableConfigInTrapAlarm = (args = {}) => {

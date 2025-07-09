@@ -31,7 +31,7 @@
             <hite-row>
               <hite-col :span="12">
                 <hite-form-item label="资源名称" prop="resourceId">
-                  <hite-input v-model="form.resourceLabel" :readonly="true" :class="{'router-input': form.resourceLabel}" @click.native="toPerformanceDetail" v-if="!__isMeta(form.resourceClass, 'database') && !__isMeta(form.resourceClass, 'middleware') && !__isMeta(form.resourceClass, 'device')"></hite-input>
+                  <hite-input v-model="form.resourceLabel" :readonly="true" :class="{'router-input': form.resourceLabel && !this.isUseInDialog}" @click.native="toPerformanceDetail" v-if="!__isMeta(form.resourceClass, 'database') && !__isMeta(form.resourceClass, 'middleware') && !__isMeta(form.resourceClass, 'device')"></hite-input>
                   <hite-input v-model="form.resourceLabel" :readonly="true" v-else></hite-input>
                 </hite-form-item>
               </hite-col>
@@ -507,6 +507,7 @@
         TRAP_RECOVER_SOURCE,
         OFFLINE_RECOVER_SOURCE,
         columns: [],
+        isUseInDialog: false,
         snmpOptions: [{
           label: 'V1',
           value: 'V1'
@@ -523,6 +524,7 @@
     },
     created() {
       this.init()
+      this.isUseInDialog = this.checkDialogContext();
     },
     methods: {
       init() {
