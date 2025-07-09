@@ -103,9 +103,7 @@ export default {
     }
   },
   created() {
-    if (this.autoFetchCredential && this.defaultResourceId) {
-      this.emitResourceChange({ resourceId: this.defaultResourceId });
-    }
+    this.emitResourceChange({ resourceId: this.defaultResourceId });
   },
   methods: {
     loadResourcePage(config) {
@@ -208,6 +206,11 @@ export default {
           }
         );
         promiseList.push(getSamplingPromise);
+      }
+
+      // 什么都没有请求，return
+      if (promiseList.length === 0) {
+        return;
       }
 
       await Promise.all(promiseList);
