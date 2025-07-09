@@ -22,6 +22,7 @@ export default {
       hideMap: {
         fishboneData: true, // 隐藏鱼骨图
         confirmDataList: true, // 隐藏留言信息
+        messageBtn: true, // 隐藏留言按钮
       },
     };
   },

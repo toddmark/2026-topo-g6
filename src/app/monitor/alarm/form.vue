@@ -1,7 +1,7 @@
 <template>
   <div class="alarm-detail-form">
     <hite-scroll-box :isShowToTopBtn="false" :isShowToBottomBtn="false">
-      <template slot="suspension-before">
+      <template v-if="!hideMap.messageBtn" slot="suspension-before">
         <div
           class="leave-message-entry-container"
           v-permission="['monitor:alarm:message']"
