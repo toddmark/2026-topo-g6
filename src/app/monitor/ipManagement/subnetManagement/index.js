@@ -54,6 +54,9 @@ export default {
       this.setCurrentNode(firstNode);
     });
   },
+  activated() {
+    this.refresh();
+  },
   methods: {
     async querySubnet() {
       const { tree } = await querySubnet({
