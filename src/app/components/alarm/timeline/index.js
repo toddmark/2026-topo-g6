@@ -57,6 +57,7 @@ export default {
       this.pageConfig.pageNum = 1;
       this.pager.setPageNum({ pageNum: 1 });
       this.pager.setList({ list });
+      this.$refs.mainList.loadPage();
     },
     handleAlarmLevelChange(checkedAlarmLevels) {
       let list = this.list;

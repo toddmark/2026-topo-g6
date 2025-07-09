@@ -9,6 +9,7 @@
     </div>
     <div class="main-list-container">
       <hite-main-list
+        ref="mainList"
         :list="pageList"
         :currentPage.sync="pageConfig.pageNum"
         :pageSize="pageConfig.pageSize"
