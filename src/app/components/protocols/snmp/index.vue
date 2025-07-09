@@ -188,6 +188,13 @@
             <hite-col :span="24">
               <hite-form-item label="执行结果" key="result">
                 <screen :messages="messages"></screen>
+                <div v-if="testResultTable.length > 0"  style="height: 400px; overflow:auto;">
+                  <hite-static-table
+                    :value="testResultTable"
+                    :config="testResultTableConfig"
+                  >
+                  </hite-static-table>
+                </div>
               </hite-form-item>
             </hite-col>
           </hite-row>
@@ -308,6 +315,13 @@ export default {
         ],
         sort: { column: 'updatedTime', order: 'desc' },
       },
+      testResultTable: [], // 测试返回结果(表格)
+      testResultTableConfig: {
+        selectMode: false,
+        columns: [],
+        tableHeight: 400,
+      },
+
     }
   },
   watch: {
@@ -489,7 +503,10 @@ export default {
     onMsg(msg) {
       const ifHasTableViewString = msg.startsWith("table@");
 
-      if (ifHasTableViewString) return;
+      if (ifHasTableViewString) {
+        this.receiveResult(msg);
+        return
+      };
 
       this.addMessage(msg);
     },
@@ -502,6 +519,29 @@ export default {
     },
     addMessage(message) {
       this.executing && this.messages.push(message);
+    },
+    receiveResult(finalData) {
+      let tableDataStr = null
+      if (finalData.startsWith('table@')) {
+        tableDataStr = finalData.substr(6)
+        if (this.testResultTable == null) {
+          this.testResultTable = []
+        }
+        if (tableDataStr != null && tableDataStr != '') {
+          let tableData = JSON.parse(tableDataStr)
+          this.testResultTable = tableData.objects ? tableData.objects : []
+          this.testResultTableConfig.columns = tableData.columns.map(col => ({
+            name: col,
+            label: col,
+            width: 100,
+          }))
+        }
+      } else {
+        if (this.testResult == null) {
+          this.testResult = []
+        }
+        this.testResult.push(finalData)
+      }
     },
   },
 };
