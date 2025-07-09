@@ -14,7 +14,7 @@
     <el-tooltip
       class="item"
       effect="dark"
-      content="可分配IP默认范围为未分配且未在线过的IP，可通配置扩大范围。"
+      content="可分配IP默认范围为未分配且未在线过的IP，可通过配置扩大范围。"
       placement="top"
     >
       <span class="icon-wrapper"><i class="iconfont">&#xe6b1;</i></span>
