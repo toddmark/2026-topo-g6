@@ -31,6 +31,9 @@ export default {
       })
     })
   },
+  beforeDestroy() {
+    this.$clearUnwatchMap();
+  },
   methods: {
     finishInitData() {
       this.finishedInitData = true;
@@ -60,6 +63,8 @@ export default {
                 // this.$message.error("加载数据失败:" + objectRes.message);
                 this.$errorTip("加载数据失败:" + objectRes.message);
               }
+
+              this.$addToWatchMap({ props: ["object"] });
             });
           } else {
             reject()

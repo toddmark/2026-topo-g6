@@ -29,7 +29,18 @@ export default {
   mounted() {},
 
   methods: {
-    close() {
+    async close() {
+      if (this.mode === "edit") {
+        if (this.$refs.resourceEdit.unsaveObj[`object`]) {
+          const { action } = await this.$commonHiteConfirm({
+            text: "有数据未保存，要返回吗?",
+          });
+
+          if (action !== "confirm") return;
+        }
+
+        this.$refs.resourceEdit.$deleteUnwatchMap({ props: ["object"] });
+      }
       this.$emit("close");
     },
     async toResourceView(row) {
