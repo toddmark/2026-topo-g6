@@ -390,6 +390,7 @@ export default {
       }))
     },
     showHistoryChart({ row, parent }) {
+      const isMultiInstance = this.expandRows[0]?.showType;
       this.indicatorItemsChartForm.resourceClass = row.resourceClass
       this.indicatorItemsChartForm.resourceId = row.resourceId
       this.indicatorItemsChartForm.indicatorId = row.indicatorId
@@ -397,10 +398,15 @@ export default {
       this.indicatorItemsChartForm.itemName = row.itemName
       this.indicatorItemsChartForm.alias = row.keyValue != null && row.keyValue != '' ? row.indicatorLabel + '-' + row.label + '-' + row.keyValue : row.indicatorLabel + '-' + row.label
       this.indicatorItemsChartForm.unit = row.unit
-      this.indicatorItemsChartForm.keyValue = parent.componentId
+      if (isMultiInstance) {
+        this.indicatorItemsChartForm.keyValue = row.keyValue
+      } else {
+        this.indicatorItemsChartForm.keyValue = parent.componentId
+      }
       this.showHistoryChartVisible = true
     },
     showRealTimeChart({ row, parent }) {
+      const isMultiInstance = this.expandRows[0]?.showType;
       this.indicatorItemsChartForm.resourceClass = row.resourceClass
       this.indicatorItemsChartForm.resourceId = row.resourceId
       this.indicatorItemsChartForm.indicatorId = row.indicatorId
@@ -408,7 +414,11 @@ export default {
       this.indicatorItemsChartForm.itemName = row.itemName
       this.indicatorItemsChartForm.alias = row.keyValue != null && row.keyValue != '' ? row.indicatorLabel + '-' + row.label + '-' + row.keyValue : row.indicatorLabel + '-' + row.label
       this.indicatorItemsChartForm.unit = row.unit
-      this.indicatorItemsChartForm.keyValue = parent.componentId
+      if (isMultiInstance) {
+        this.indicatorItemsChartForm.keyValue = row.keyValue
+      } else {
+        this.indicatorItemsChartForm.keyValue = parent.componentId
+      }
       this.indicatorItemsChartForm.lastValue = row.lastValue
       this.indicatorItemsChartForm.lastTime = row.lastTime
       this.showRealTimeChartVisible = true
