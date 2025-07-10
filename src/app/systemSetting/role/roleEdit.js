@@ -864,7 +864,7 @@ export default {
       roleService.editRole(this.tableDataBackToRole).then(res => {
         if (res.status === 200) {
           this.$message({
-            message: '编辑成功',
+            message: '保存成功',
             type: 'success'
           });
           // roleService.refreshCache(this.$route.params.id)

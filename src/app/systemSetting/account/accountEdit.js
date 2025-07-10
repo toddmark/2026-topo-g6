@@ -417,7 +417,7 @@ export default {
         accountService.editAccount(this.tableDataBackToAccount).then(res => {
           if (res.status === 200) {
             this.$message({
-              message: '编辑成功',
+              message: '保存成功',
               type: 'success'
             });
             // this.$toPage({ name: "account", }, true)
