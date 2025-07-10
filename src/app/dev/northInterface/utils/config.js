@@ -196,6 +196,37 @@ export const methodOpts = [
   },
 ];
 
+export const getDefaultPerfData = () => {
+  return {
+    performanceSyncEnable: false,
+    performanceTopic: "performance",
+    performanceConfig: "",
+    performanceFrequency: 5,
+    performanceNext: "",
+  };
+};
+
+export const getDefaultAlarmData = () => {
+  return {
+    alarmSyncEnable: false,
+    alarmTopic: "alarm",
+    alarmFrequency: 1,
+    alarmNext: "",
+    _alarmType: ["perf"],
+    _alarmStatus: ["ALARM"],
+  };
+};
+
+export const getDefaultStateData = () => {
+  return {
+    stateSyncEnable: false,
+    stateTopic: "state",
+    stateResourceClass: null,
+    stateFrequency: 1,
+    stateNext: "",
+  };
+};
+
 export const methodMap = methodOpts.reduce((map, opt) => {
   map.set(opt.value, opt);
   return map;
@@ -220,26 +251,13 @@ export const getDefaultForm = () => {
     resourceNext: "",
 
     performanceEnable: false,
-    performanceSyncEnable: false,
-    performanceTopic: "performance",
-    performanceConfig: "",
-    performanceFrequency: 5,
-    performanceNext: "",
+    ...getDefaultPerfData(),
 
     alarmEnable: false,
-    alarmSyncEnable: false,
-    alarmTopic: "alarm",
-    alarmFrequency: 1,
-    alarmNext: "",
-    _alarmType: ["perf"],
-    _alarmStatus: ["ALARM"],
+    ...getDefaultAlarmData(),
 
     stateEnable: true,
-    stateSyncEnable: false,
-    stateTopic: "state",
-    stateResourceClass: null,
-    stateFrequency: 1,
-    stateNext: "",
+    ...getDefaultStateData(),
   };
 };
 

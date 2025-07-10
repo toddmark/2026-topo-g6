@@ -14,6 +14,9 @@ import {
   getDefaultForm,
   getRules,
   ENUM,
+  getDefaultPerfData,
+  getDefaultAlarmData,
+  getDefaultStateData,
 } from "./utils/config";
 import { queryIsWin } from "./utils/request";
 
@@ -380,6 +383,26 @@ export default {
       } else {
         if (this.currentTab === value) {
           this.currentTab = this.methods[0].value;
+        }
+      }
+
+      if (checked) {
+        // 当前选中告警
+        if (this.ENUM.alarm === value) {
+          this.form = {
+            ...this.form,
+            ...getDefaultAlarmData(),
+          };
+        } else if (this.ENUM.performance === value) {
+          this.form = {
+            ...this.form,
+            ...getDefaultPerfData(),
+          };
+        } else if (this.ENUM.state === value) {
+          this.form = {
+            ...this.form,
+            ...getDefaultStateData(),
+          };
         }
       }
     },
