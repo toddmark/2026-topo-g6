@@ -4,7 +4,7 @@ import indicatorSelect from "@/app/components/indicator/select/index.vue";
 import Setting from "@/app/home/components/setting/index.vue"
 
 export default {
-  name: 'widgetSetting',
+  name: 'PerformanceTopNSettings',
   components: {
     resourceMeta,
     resourcePicker,
