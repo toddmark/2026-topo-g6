@@ -33,7 +33,13 @@
               </hite-col>
               <hite-col :span="12">
                 <hite-form-item label="管理IP">
-                  <el-input v-model="form.manageIP" readonly />
+                  <ip-picker
+                    v-if="visible"
+                    v-model="form.manageIP"
+                    :readonlys="[true, true, true, true]"
+                    need-fetch-sampling
+                    @resource-change="ipPickerResourceChange"
+                  />
                 </hite-form-item>
               </hite-col>
               <hite-col :span="12">
@@ -677,6 +683,7 @@ import {
 } from "@/components/hite/credential/utils/config.js";
 import SamplingSelect from "@/app/components/sampling-select/index.vue";
 import ResultDialog from "@/app/components/discover/resultDialog/index.vue";
+import ipPicker from "@/app/components/ip-picker/index.vue";
 import { getResultCfg } from "./utils/config";
 import Util from "./util";
 
@@ -690,6 +697,7 @@ export default {
     credentialSelect,
     SamplingSelect,
     ResultDialog,
+    ipPicker,
   },
 
   data() {
@@ -943,6 +951,12 @@ export default {
       }
       this.getCredential();
       this.visible = true;
+    },
+
+    ipPickerResourceChange({ sampling }) {
+      if (sampling) {
+        this.form.collectorId = sampling.appId;
+      }
     },
 
     isSnmp({ value }) {
