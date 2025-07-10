@@ -1476,6 +1476,7 @@ const makeItemCapture = (items, update = false) => {
 };
 
 const formatTextColor = ({ fill, ref }) => {
+  console.trace(`☢️ formatTextColor fill`, fill)
   if (ref.mode === "widget") {
     // 是否匹配主题色，默认true
     if (ref.matchingThemeColor) {

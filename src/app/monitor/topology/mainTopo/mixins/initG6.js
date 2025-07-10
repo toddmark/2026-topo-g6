@@ -586,13 +586,14 @@ export default {
             }
             return model.id;
           });
-
-        this.currentHull = renderHull(
-          this.graph,
-          nodesIds,
-          combosId,
-          this.config
-        );
+        if(nodesIds.length > 0) {
+          this.currentHull = renderHull(
+            this.graph,
+            nodesIds,
+            combosId,
+            this.config
+          );
+        }
       });
 
       // render one part offline node to set line color
