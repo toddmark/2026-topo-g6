@@ -102,7 +102,11 @@ export default {
     },
     search() {
       this.queryBy = this.type;
-      this.$refs.statusTable.reloadData();
+
+      // nextTick保证queryBy传到<status-table />组件后，再刷新
+      this.$nextTick(() => {
+        this.$refs.statusTable.reloadData();
+      })
     },
     async submit() {
       const errorMessage = await this.validate();

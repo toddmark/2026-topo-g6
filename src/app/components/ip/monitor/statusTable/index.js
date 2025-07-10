@@ -72,7 +72,6 @@ export default {
     async reloadData() {
       const promiseList = [];
 
-      promiseList.push(this.queryRecentStatus());
       promiseList.push(this.queryPage());
 
       this.emitLoading(true);
@@ -82,8 +81,9 @@ export default {
     emitLoading(value) {
       this.$emit("loading-change", value);
     },
-    async queryRecentStatus() {
-      const { ip, defaultSource } = this;
+    async queryRecentStatus(args = {}) {
+      const { ip } = args;
+      const { defaultSource } = this;
       const { success, message, data } = await queryRecentStatus({
         ip,
         defaultSource,
@@ -110,6 +110,12 @@ export default {
 
         if (!this.isSomeHasData) {
           this.$warn("暂无数据");
+        }
+
+        if (ipStatusList.length > 0) {
+          // 使用queryPage返回的ip查询，这个ip是查询到的ip
+          const { ip } = ipStatusList[0];
+          return this.queryRecentStatus({ ip });
         }
       } else {
         this.$errorTip(`查询失败：${message}`);
