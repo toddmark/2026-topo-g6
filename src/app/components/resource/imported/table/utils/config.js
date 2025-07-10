@@ -1,6 +1,7 @@
 export const getMessageTableConfig = ({ vm }) => {
   return {
     selectMode: false,
+    propHeight: "100%",
     columns: [
       {
         name: "metaClass",
