@@ -528,6 +528,17 @@ export default {
       }
     },
 
+    getSystemComparisonIgnore(args = {}) {
+      const { filter } = args;
+      const ignoreSigns = ["EXIT", "NOT_EXIT"];
+
+      if (!filter.type || filter.type === "text") {
+        ignoreSigns.push("IS_N", "IS_NN");
+      }
+
+      return ignoreSigns;
+    },
+
     changeHandle(index, val, filter) {
       //介于和在列表中的paramsFR等暂时不清空
       this.changeCom({ index, filter })

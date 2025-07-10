@@ -100,7 +100,7 @@
               <div v-else>
                 <el-col :span="4">
                   <hite-select v-model="filter.comparison" :enum="'system_comparison'"
-                    :ignore="(!filter.type || filter.type == 'text') ? ['IS_N', 'IS_NN'] : []"
+                    :ignore="getSystemComparisonIgnore({ filter })"
                     @change="changeCom({ index, filter })" first>
                   </hite-select>
                 </el-col>
