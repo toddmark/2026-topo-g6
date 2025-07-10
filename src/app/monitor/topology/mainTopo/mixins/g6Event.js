@@ -9,6 +9,7 @@ import {
   getPosIndex,
   shouldInteraction,
 } from "../../g6Assets/utils";
+import { node } from "clipboard";
 
 export default {
   data() {
@@ -16,8 +17,6 @@ export default {
       edgeAnchor: null,
       hoverTimer: null,
       viewTimer: null,
-      zoomToActual: true,
-      lastzoomToActual: false,
     };
   },
   methods: {
@@ -465,21 +464,17 @@ export default {
       this.tempCanvasPos.canvasY = matrix[7];
 
       if (evt.action === "zoom") {
-        const currentZoom = this.graph.getZoom();
-        let { nodeSize } = this.config;
-        nodeSize = nodeSize || 50;
-
-        if (currentZoom > 5 / nodeSize) {
-          this.zoomToActual = true;
-        } else {
-          this.zoomToActual = false;
-        }
-        if (!this.viewTimer && this.lastzoomToActual !== this.zoomToActual) {
+        if (!this.viewTimer) {
           this.viewTimer = setTimeout(() => {
-            const nowData = this.graph.save();
-            this.graph.changeData(nowData);
+            // const nowData = this.graph.save();
+            // this.graph.changeData(nowData);
+            this.graph.getNodes().forEach(node => {
+              node.update({});
+            })
+            this.graph.getEdges().forEach(edge => {
+              edge.update({});
+            })
             this.viewTimer = null;
-            this.lastzoomToActual = this.zoomToActual;
 
             // udpate hull
             this.updateCurrentHull();
