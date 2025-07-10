@@ -66,6 +66,10 @@ export default {
       type: String,
       default: "",
     },
+    indicatorType: {
+      type: String,
+      default: "",
+    },
     forceShowHeader: {
       type: Boolean,
       default() {
@@ -241,11 +245,33 @@ export default {
     filterSystemComparison(type) {
       const dictionaryCache = this.$store.getters.dictionaryInfo;
       let options = dictionaryCache['system_comparison'].options;
-      if(!type || type !== 'NUMBER') {
-        options = options.filter(option => !['GT', 'LT', 'GE', 'LE', 'BT'].includes(option.value))
+
+      if (!type || type !== "NUMBER") {
+        const excludeSigns = ["GT", "LT", "GE", "LE", "BT"];
+        options = options.filter((option) => !excludeSigns.includes(option.value));
       }
-      return options
-    }
+
+      // 非多实例指标去掉 “存在”、“不存在” 比较符
+      if (!this.isCollectionType) {
+        const excludeSigns = ["EXIT", "NOT_EXIT"];
+        options = options.filter((option) => !excludeSigns.includes(option.value));
+      }
+
+      return options;
+    },
+
+    filterNumberComparison() {
+      const dictionaryCache = this.$store.getters.dictionaryInfo;
+      let options = dictionaryCache['number_comparison'].options;
+
+      // 非多实例指标去掉 “存在”、“不存在” 比较符
+      if (!this.isCollectionType) {
+        const excludeSigns = ["EXIT", "NOT_EXIT"];
+        options = options.filter((option) => !excludeSigns.includes(option.value));
+      }
+
+      return options;
+    },
   },
   watch: {
     currentValue: {
@@ -271,6 +297,10 @@ export default {
   computed: {
     expressionShow() {
       return this.calExpression(this.currentValue.filters, 1);
+    },
+    // 指标是否是多实例
+    isCollectionType() {
+      return this.indicatorType === "collection";
     },
     showHeader() {
       return !!this.headerTitles && this.headerTitles.length > 0
