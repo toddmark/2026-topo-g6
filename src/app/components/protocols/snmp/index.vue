@@ -465,6 +465,7 @@ export default {
       });
     },
     executeTool() {
+      this.testResultTable = [];
       this.validate()
         .then(() => {
           const { samplingId } = this.config.params;
