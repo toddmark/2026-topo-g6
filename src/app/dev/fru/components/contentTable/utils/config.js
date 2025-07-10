@@ -48,7 +48,7 @@ export const getTableConfig = (params = {}) => {
         },
       ],
     },
-    sort: { column: "ip", order: "asc", type: "IP" },
+    sort: { column: "priority", order: "asc", type: "INTEGER" },
   };
 };
 

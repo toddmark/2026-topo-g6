@@ -1,6 +1,6 @@
 import IpTable from "./components/ipTable/index.vue";
 import MacTable from "./components/macTable/index.vue";
-import { queryPage } from "./utils/request";
+import { queryPage, queryRecentStatus } from "./utils/request";
 
 export default {
   name: "MonitorStatusTable",
@@ -65,7 +65,7 @@ export default {
   },
   methods: {
     init() {
-      if (this.ip || this.mac) {
+      if (this.ip) {
         this.reloadData();
       }
     },
@@ -81,24 +81,41 @@ export default {
     emitLoading(value) {
       this.$emit("loading-change", value);
     },
-    async queryPage() {
-      const { ip, mac, queryBy, defaultSource } = this;
+    async queryRecentStatus(args = {}) {
+      const { ip } = args;
+      const { defaultSource } = this;
+      const { success, message, data } = await queryRecentStatus({
+        ip,
+        defaultSource,
+      });
 
-      const { success, message, ipStatusList, macInfoList, statusData } =
-        await queryPage({
-          ip,
-          mac,
-          queryBy,
-          defaultSource,
-        });
+      if (success) {
+        this.statusData = data;
+      } else {
+        this.$errorTip(`查询失败：${message}`);
+      }
+    },
+    async queryPage() {
+      const { ip, mac, queryBy } = this;
+
+      const { success, message, ipStatusList, macInfoList } = await queryPage({
+        ip,
+        mac,
+        queryBy,
+      });
 
       if (success) {
         this.listMap["ip-table"].list = ipStatusList;
         this.listMap["mac-table"].list = macInfoList;
-        this.statusData = statusData;
 
         if (!this.isSomeHasData) {
           this.$warn("暂无数据");
+        }
+
+        if (ipStatusList.length > 0) {
+          // 使用queryPage返回的ip查询，这个ip是查询到的ip
+          const { ip } = ipStatusList[0];
+          return this.queryRecentStatus({ ip });
         }
       } else {
         this.$errorTip(`查询失败：${message}`);

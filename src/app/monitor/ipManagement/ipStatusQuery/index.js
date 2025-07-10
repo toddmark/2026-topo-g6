@@ -39,7 +39,6 @@ export default {
       maxMac: [255, 255, 255, 255, 255, 254],
       debounceUtil: new DebounceUtil(),
       setting: getMonitorParamsDialogCfg(),
-      isShowStatusTable: false,
       loading: false,
     };
   },
@@ -94,12 +93,6 @@ export default {
         this.focusCrtIpt();
       }, 0);
     },
-    refreshTable() {
-      this.isShowStatusTable = false;
-      this.$nextTick(() => {
-        this.isShowStatusTable = true;
-      });
-    },
     validate() {
       return new Promise((resolve) =>
         this.$refs.searchForm.validateField(this.type, (errorMessage) =>
@@ -109,7 +102,11 @@ export default {
     },
     search() {
       this.queryBy = this.type;
-      this.refreshTable();
+
+      // nextTick保证queryBy传到<status-table />组件后，再刷新
+      this.$nextTick(() => {
+        this.$refs.statusTable.reloadData();
+      })
     },
     async submit() {
       const errorMessage = await this.validate();

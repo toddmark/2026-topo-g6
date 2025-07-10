@@ -128,6 +128,7 @@
                       v-if="showfilterPanel"
                       v-model="form.expressions"
                       :columns="columns"
+                      :indicatorType="indicatorType"
                       :headerTitles="[
                         '参数',
                         '指标项名称',
@@ -162,7 +163,13 @@
                   </hite-radio-group>
                 </hite-form-item>
                 <hite-form-item label="参数设置" prop="recoverExpressions" v-if="form.customRecover && form.indicator !=null && form.indicator != ''">
-                  <hite-filter-panel v-model="form.recoverExpressions" :columns="columns" v-if="showfilterPanel" :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']"></hite-filter-panel>
+                  <hite-filter-panel
+                    v-model="form.recoverExpressions"
+                    :columns="columns"
+                    :indicatorType="indicatorType"
+                    v-if="showfilterPanel"
+                    :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']"
+                  ></hite-filter-panel>
                 </hite-form-item>
               </main>
             </hite-collapse-item>
