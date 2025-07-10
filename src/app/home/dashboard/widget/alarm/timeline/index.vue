@@ -167,9 +167,7 @@
                         准入名单：
                       </span>
                       <span class="content-item-text-rows">
-                        {{
-                          item.detectorExpression ? ('[' + item.detectorExpression.ip + '][' + item.detectorExpression.mac + '][' + item.detectorExpression.linkIp + '][' + item.detectorExpression.linkPort + ']') : '--'
-                        }}
+                        {{ getAlarmWhitelisted(item) }}
                       </span>
                     </div>
                   </div>
@@ -279,7 +277,7 @@ import fileService from "@/api/file/fileService.js";
 import turnPage from "@/app/home/components/turn-page/index.vue";
 import AlarmDetailDialog from "@/app/components/alarm/detailDialog/index.vue";
 import { getAlarmDetailDialogCfg } from "./utils/config";
-import { getIpAlarmCurrentValue } from "./utils/index";
+import { getIpAlarmCurrentValue, getAlarmWhitelisted } from "./utils/index";
 
 export default {
   name: 'timelineChart',
@@ -400,6 +398,7 @@ export default {
   },
   methods: {
     getIpAlarmCurrentValue,
+    getAlarmWhitelisted,
     initAlarmLevelCount() {
       this.alarmLevelCount = {}
       const options = this.__getEnum('monitor_detector_level').options
