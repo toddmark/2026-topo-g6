@@ -23,6 +23,7 @@ const createTopoGraph = (self) => {
           // this.$message.error(res.message);
           self.$errorTip(res.message, {
             confirmFn: () => {
+              //NMS2-6505 新增拓扑图，名称重复，提示拓扑图已存在，确认后应返回输入拓扑图名称的框体
               createTopoGraph(self);
             }
           });
@@ -85,7 +86,7 @@ const createTopoGraph = (self) => {
             topologySave(topologySaveData).then((res) => {
               // *3. 切换到新图
               leftTreeVue.getCategoryTree(() => {
-                // leftTreeVue.nodeClick({ id: treeId, isLeaf: true });
+                leftTreeVue.nodeClick({ id: treeId, isLeaf: true });
                 self.$success("子图创建，切换成功！")
               })
             })
