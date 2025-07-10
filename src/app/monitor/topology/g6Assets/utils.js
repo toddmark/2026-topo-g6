@@ -1350,7 +1350,6 @@ const updateArrowColor = (edgeModel, options) => {
 };
 
 const globalConfigApplyElement = (model, config, options = {}) => {
-  console.log(`☢️ globalConfigApplyElement config`, config);
   /**
    * config: 全局设置 {
    *    nodeSize: 图元尺寸,
