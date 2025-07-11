@@ -40,6 +40,7 @@ export const getTableConfig = (args = {}) => {
         name: "monitorState",
         label: "管理状态",
         type: "template",
+        enum: "monitor_state",
         width: 100,
         widthFixed: true,
       },

@@ -106,16 +106,16 @@ const deleteEventHandle = (allSelectedNodes, allSelectedEdges, mainTopo, event) 
         const model = item.getModel();
         if (model.resourceId) {
           deleteGroup.push(model.resourceId)
+          deleteItems.push(item);
         }
-        deleteItems.push(item);
       })
 
       allSelectedEdges.forEach(item => {
         const model = item.getModel();
         if (model.resourceId) {
           deleteGroup.push(model.resourceId)
+          deleteItems.push(item);
         }
-        deleteItems.push(item);
       })
 
       if (event && event.item) {
