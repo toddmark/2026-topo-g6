@@ -86,6 +86,7 @@ const createTopoGraph = (self) => {
             topologySave(topologySaveData).then((res) => {
               // *3. 切换到新图
               leftTreeVue.getCategoryTree(() => {
+                //NMS2-8508 【泰雷兹】快捷创建拓扑图后，弹出的提示不对“子图创建，切换成功”
                 leftTreeVue.nodeClick({ id: treeId, isLeaf: true });
                 self.$success("子图创建，切换成功！")
               })
