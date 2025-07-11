@@ -17,6 +17,7 @@ export default {
   data() {
     return {
       tableConfig: {
+        propHeight: "100%",
         refresh: {
           topics: "panel_change"
         },
@@ -25,9 +26,9 @@ export default {
         ],
         operation: {
           actions: [
-            { name: "edit", label: "编辑", icon: "edit", isPermission: 'false', act: this.goEdit }, 
+            { name: "edit", label: "编辑", icon: "edit", isPermission: 'false', act: this.goEdit },
             { name: "copy", label: "复制", icon: "&#xe67e;", isPermission: 'false', act: this.popCopy },
-            { name: "del", label: "删除", icon: "delete", isPermission: 'false', act: this.del, 
+            { name: "del", label: "删除", icon: "delete", isPermission: 'false', act: this.del,
               validate: (row, index) => { return row.flag == "1"; }
             }
           ]
@@ -59,7 +60,7 @@ export default {
       devicePanelService.page(config).then(res => {
         if (res.status == 200) {
           this.page = res.data.rows;
-          
+
           this.tableConfig.total = res.data.total;
         } else {
           // this.$message.error(res.message);
