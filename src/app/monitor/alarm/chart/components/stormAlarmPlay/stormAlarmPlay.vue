@@ -281,10 +281,6 @@ export default {
   watch: {
     sliderValue(val) {
       if (val < this.playlist.length) {
-        let lastTopoList = null;
-        if (this.playlist[val - 1]) {
-          lastTopoList = this.getCurrentTopoAlarmStorm(this.playlist[val - 1]);
-        }
         const topoList = this.getCurrentTopoAlarmStorm(this.playlist[val]);
         const cacheConnector = {};
         this.tableList = this.playlist[val].stormDataList.filter((item) => {
@@ -323,12 +319,10 @@ export default {
         topoList.forEach((item, index) => {
           const node = this.graph.findById(item.id);
           let update = true;
-          if (lastTopoList) {
-            let lastNode = lastTopoList[index];
-            if (val > 1 && lastNode) {
-              // 第一次更新不用判断，必须走
-              update = item.alarmCount !== lastNode.alarmCount;
-            }
+
+          const model = node.getModel();
+          if(model.stormAlarmCount === item.alarmCount) {
+            update = false;
           }
 
           if (node && update) {
@@ -970,7 +964,6 @@ export default {
       this.myChart.on('timelinechanged', (params) => {
         this.sliderValue = params.currentIndex;
       });
-      console.log('!!!', this.myChart);
 
     },
 
