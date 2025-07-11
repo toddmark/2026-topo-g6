@@ -108,6 +108,7 @@ export default {
       isReadingAll: false, // 是否正在处理全部已读
       // 当前选中节点的数据
       selectedData: treeData[0],
+      showTable: true,
       // 请求锁
       requestId: "",
       // 请求是否正在loading
@@ -459,8 +460,10 @@ export default {
     handleNodeClick(data) {
       this.alarmConfig.pageNum = 1;
       this.selectedData = data;
+
+      this.showTable = false;
       this.$nextTick(() => {
-        this.$refs.table?.reloadData();
+        this.showTable = true;
       });
     },
     refreshCount() {

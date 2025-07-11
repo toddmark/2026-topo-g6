@@ -24,8 +24,18 @@
               <!-- <hite-main-table ref="table" v-if="select.visible" v-model="select.config" :page="select.page" @load="loadPage"
                 @selectionChange="selectChange">
               </hite-main-table> -->
-              <form-list ref="table" v-if="select.visible" :form="form" :multiple="multiple" :meta="meta" :filters="filters" :ignore="ignore" :readonly="readonly"
-              @selectionChange="selectChange"></form-list>
+              <form-list
+                ref="table"
+                v-if="select.visible"
+                :form="form"
+                :multiple="multiple"
+                :meta="meta"
+                :filters="filters"
+                :ignore="ignore"
+                :readonly="readonly"
+                :selected="value"
+                @selectionChange="selectChange"
+              ></form-list>
             </hite-form-item>
           </hite-form>
         </div>

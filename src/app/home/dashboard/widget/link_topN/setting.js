@@ -3,6 +3,7 @@ import formService from '@/api/form/formService.js';
 import formDataService from "@/api/form/formDataService.js";
 import IndicatorItemCascader from '@/app/components/indicator/cascader/index.vue'
 import Setting from "@/app/home/components/setting/index.vue"
+import { getArray } from "@/utils/index";
 
 export default {
   name: 'widgetSetting',
@@ -283,7 +284,19 @@ export default {
       })
     },
     loadLinkPage(config) {
-      formDataService.page(this.formName, config, this.root).then(res => {
+      const model = JSON.parse(JSON.stringify(config));
+      const linkLabels = getArray(this.form.linkLabels);
+      const linkIds = linkLabels.map((item) => item.id);
+      const filters = [
+        this.__newFilter({
+          column: "id",
+          comparison: "N_I",
+          params: linkIds,
+        }),
+      ];
+      model.filters = this.__andFilters(model.filters, filters);
+
+      formDataService.page(this.formName, model, this.root).then(res => {
         if (res.status == 200) {
           this.linkPage = res.data.rows;
           this.linkTableConfig.total = res.data.total;
@@ -313,11 +326,15 @@ export default {
         });
         return
       }
-      this.form.linkIds = selection.map(item => item.id).join(',')
-      this.form.linkLabels = selection.map(item => ({
+
+      const oldLinkLabels = getArray(this.form.linkLabels);
+      const newLinkLabels = selection.map((item) => ({
         id: item.id,
-        label: item.label
-      }))
+        label: item.label,
+      }));
+      this.form.linkLabels = [...oldLinkLabels, ...newLinkLabels];
+      this.form.linkIds = this.form.linkLabels.map((item) => item.id).join(",");
+
       this.linkTableVisible = false
     },
     closeLinkIds(param) {
