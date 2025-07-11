@@ -469,6 +469,7 @@ export default {
       });
     },
     executeTool() {
+      this.testResultTable = [];
       this.validate()
         .then(() => {
           const { samplingId } = this.config.params;
@@ -508,10 +509,9 @@ export default {
       const ifHasTableViewString = msg.startsWith("table@");
 
       if (ifHasTableViewString) {
-        console.log("🚀 ~ onMsg ~ ifHasTableViewString:", ifHasTableViewString, msg)
         this.receiveResult(msg);
-        return;
-      }
+        return
+      };
 
       this.addMessage(msg);
     },

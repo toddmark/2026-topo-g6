@@ -1,5 +1,5 @@
 <template>
-  <div class="container north-interface-container">
+  <div class="container north-interface-container" v-loading="loading">
     <div class="main-wrapper">
       <div class="main-content">
         <hite-main-table

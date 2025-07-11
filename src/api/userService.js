@@ -103,6 +103,13 @@ const queryAllUserInfo = (type) => {
   })
 }
 
+const isWin = () => {
+  return opsRequest({
+    url: "/api/v1/pipeline/outbound/isWin",
+    method: "get",
+  });
+};
+
 const setSkin = (skin) => {
   return ssoRequest({
     url: `/api/v1/sso/account/updateSkin/${skin}`,
@@ -131,6 +138,7 @@ export default {
   clearAllMessage,
   delMessage,
   queryAllUserInfo,
+  isWin,
   setSkin,
   auth
 }
