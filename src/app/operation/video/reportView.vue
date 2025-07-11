@@ -155,6 +155,7 @@
                   auto-commit
                   :imgSize="24"
                   :disabled="true"
+                  svg2Base64
                 />
               </div>
               <div

@@ -47,7 +47,7 @@
         >
           <template v-if="!!icon">
             <div class="img-container" style="height: 100%; width: 100%">
-              <hite-img :code="icon" class="main-icon" />
+              <hite-img :code="icon" class="main-icon" :svg2Base64="svg2Base64" />
             </div>
           </template>
           <template v-else>
@@ -116,6 +116,10 @@ export default {
     popoverWidth: {
       type: Number,
       default: 400,
+    },
+    svg2Base64: {
+      type: Boolean,
+      default: false,
     },
     showDel: {
       type: Boolean,
