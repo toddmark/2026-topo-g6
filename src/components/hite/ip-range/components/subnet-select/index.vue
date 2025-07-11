@@ -37,6 +37,7 @@
 
 .keywords-container {
   margin: 0 5px 5px;
+  min-width: 130px;
 }
 
 .subnet-select {
