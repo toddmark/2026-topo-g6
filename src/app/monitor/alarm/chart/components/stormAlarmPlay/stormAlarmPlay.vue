@@ -70,9 +70,9 @@
       <div ref="mountNode" class="mount-node" id="storm-play-topo"></div>
     </div>
     <div class="lineChart-container">
-      <div style="height: 120px" ref="chart" />
+      <div style="height: 220px" ref="chart" />
     </div>
-    <div class="play-control">
+    <!-- <div class="play-control">
       <el-slider class="slider" v-model="sliderValue" :min="0" :max="playlist.length > 0 ? playlist.length - 1 : 1"
         :format-tooltip="formatTooltip">
       </el-slider>
@@ -84,7 +84,7 @@
 
         <i class="button el-icon-caret-right" @click="stepClick('right')"></i>
       </div>
-    </div>
+    </div> -->
     <hite-static-table class="storm-timer-table" ref="table" :value="tableList" :config="tableConfig"
       @sortChange="sortChange">
       <template v-slot:row="data">
@@ -101,25 +101,25 @@
           <span v-if="data.row.portName" :class="data.row.inPktException && 'exception-text'">{{
             data.row.inPkt || "未响应"
           }}</span>
-          <span v-else >--</span>
+          <span v-else>--</span>
         </template>
         <template v-if="data.column.name === 'outPkt'">
           <span v-if="data.row.portName" :class="data.row.outPktException && 'exception-text'">{{
             data.row.outPkt || "未响应"
           }}</span>
-          <span v-else >--</span>
+          <span v-else>--</span>
         </template>
         <template v-if="data.column.name === 'outDiscard'">
           <span v-if="data.row.portName" :class="data.row.outDiscardException && 'exception-text'">{{
             data.row.outDiscard || "未响应"
           }}</span>
-          <span v-else >--</span>
+          <span v-else>--</span>
         </template>
         <template v-if="data.column.name === 'inDiscard'">
           <span v-if="data.row.portName" :class="data.row.inDiscardException && 'exception-text'">{{
             data.row.inDiscard || "未响应"
           }}</span>
-          <span v-else >--</span>
+          <span v-else>--</span>
         </template>
       </template>
     </hite-static-table>
@@ -281,10 +281,6 @@ export default {
   watch: {
     sliderValue(val) {
       if (val < this.playlist.length) {
-        let lastTopoList = null;
-        if (this.playlist[val - 1]) {
-          lastTopoList = this.getCurrentTopoAlarmStorm(this.playlist[val - 1]);
-        }
         const topoList = this.getCurrentTopoAlarmStorm(this.playlist[val]);
         const cacheConnector = {};
         this.tableList = this.playlist[val].stormDataList.filter((item) => {
@@ -323,12 +319,10 @@ export default {
         topoList.forEach((item, index) => {
           const node = this.graph.findById(item.id);
           let update = true;
-          if (lastTopoList) {
-            let lastNode = lastTopoList[index];
-            if (val > 1 && lastNode) {
-              // 第一次更新不用判断，必须走
-              update = item.alarmCount !== lastNode.alarmCount;
-            }
+
+          const model = node.getModel();
+          if(model.stormAlarmCount === item.alarmCount) {
+            update = false;
           }
 
           if (node && update) {
@@ -859,36 +853,56 @@ export default {
         this.topoConfig.translate = [matrix[6], matrix[7]];
       });
 
-      this.playStorm();
+      // 时间轴用echarts timeline控制，这里不需要自动播放了
+      // this.playStorm();
       this.loading = false;
 
       this.initEcharts(serverData);
     },
 
     initEcharts(serverData) {
+      const collectorTime = serverData.stormPlayNodeList.map((item) => {
+        return item.collectorTime;
+      });
       // init chart
       this.myChart = echarts.init(this.$refs.chart, "hiteTheme");
       this.option = {
         grid: {
-          left: 0,    // 左侧距离（百分比或像素值）
+          left: 15,    // 左侧距离（百分比或像素值）
           right: 30,    // 右侧距离
           top: 30,       // 顶部距离（像素值）
-          bottom: 0,  // 底部距离
+          bottom: 60,  // 底部距离
           containLabel: true,
         },
         xAxis: {
           type: "category",
-          data: [],
+          data: collectorTime,
           axisLine: {
             lineStyle: {
               color: this.$$theme == "dark" ? "#555B67" : "#DEDEDE",
             },
           },
           axisLabel: {
+            show: false,
             color: this.$$theme == "dark" ? "#FFFFFF" : "#262626",
             // showMinLabel: true,
             showMaxLabel: true,
             hideOverlap: false,
+            // formatter: function (value) {
+            //   return utils.timestampToString(value, "HH:mm:ss");
+            // },
+          },
+        },
+        timeline: {
+          axisType: "category",
+          data: collectorTime,
+          left: -4,
+          right: -10,
+          bottom: 0,
+          playInterval: 1000,
+          autoPlay: true,
+          symbol: "none",
+          label: {
             formatter: function (value) {
               return utils.timestampToString(value, "HH:mm:ss");
             },
@@ -931,9 +945,6 @@ export default {
         },
       };
 
-      this.option.xAxis.data = serverData.stormPlayNodeList.map((item) => {
-        return item.collectorTime;
-      });
 
       this.option.series[0].data = serverData.stormPlayNodeList.map((item) => {
         return item.errorRate;
@@ -949,6 +960,11 @@ export default {
       this.option.series[0].symbolSize =
         this.option.series[0].data.length === 1 ? 4 : 0;
       this.myChart.setOption(this.option);
+
+      this.myChart.on('timelinechanged', (params) => {
+        this.sliderValue = params.currentIndex;
+      });
+
     },
 
     refreshSize() {
@@ -1231,6 +1247,7 @@ export default {
   height: calc(100vh - 140px);
   width: 100%;
   position: relative;
+  margin-top: 20px;
 }
 
 .header-tools {
