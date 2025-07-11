@@ -400,10 +400,12 @@ export default {
             });
           break;
         case "zoomOut":
-          this.graph.zoom(1.1);
+          const { x: outX, y: outY } = this.graph.getGraphCenterPoint();
+          this.graph.zoom(1.1, { x: outX, y: outY });
           break;
         case "zoomIn":
-          this.graph.zoom(0.9);
+          const { x: inX, y: inY } = this.graph.getGraphCenterPoint();
+          this.graph.zoom(0.9, { x: inX, y: inY });
           break;
         case "restore":
           this.graph.zoomTo(1);
@@ -1252,7 +1254,7 @@ export default {
 
 .header-tools {
   position: relative;
-
+  user-select: none;
   .tools {
     &-item {
       display: inline-block;
