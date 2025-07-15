@@ -31,6 +31,7 @@
 <script>
 import * as echarts from 'echarts';
 import widgetService from '@/api/home/widget/widgetService.js';
+import { getDecimalPlaces } from "@/utils/index";
 import utils from '@/utils/utils.js'
 import formatTargetUnit from "@/app/home/mixins/formatTargetUnit.js"
 
@@ -168,7 +169,8 @@ export default {
                 if(targetUnit) {
                   return this.__tFormatTargetUnit({value, unit: this.chartData.unit, targetUnit, indicatorName: this.chartData.indicatorName, itemName: this.chartData.indicatorItemName})
                 } else {
-                  return this.__indicatoItemFormatUnit({value: value, unit: this.chartData.unit, indicatorName: this.chartData.indicatorName, itemName: this.chartData.indicatorItemName})
+                  const fixed = getDecimalPlaces({num: value})
+                  return this.__indicatoItemFormatUnit({value: value, unit: this.chartData.unit, fixed, indicatorName: this.chartData.indicatorName, itemName: this.chartData.indicatorItemName})
                 }
               }
             }
@@ -403,7 +405,8 @@ export default {
                 if(targetUnit) {
                   return this.__tFormatTargetUnit({value, unit: this.chartData.unit, targetUnit, indicatorName: this.chartData.indicatorName, itemName: this.chartData.indicatorItemName})
                 } else {
-                  return this.__indicatoItemFormatUnit({value: value, unit: this.chartData.unit, indicatorName: this.chartData.indicatorName, itemName: this.chartData.indicatorItemName})
+                  const fixed = getDecimalPlaces({num: value})
+                  return this.__indicatoItemFormatUnit({value: value, unit: this.chartData.unit, fixed, indicatorName: this.chartData.indicatorName, itemName: this.chartData.indicatorItemName})
                 }
               }
             }
