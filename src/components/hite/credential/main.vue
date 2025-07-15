@@ -866,6 +866,9 @@ export default {
           if (res.status == 200) {
             if (res.data != null) {
               let len = res.data.length;
+
+              const promiseList = [];
+
               for (let key in res.data) {
                 this.$set(this.set, key, true);
                 this.$set(this.data, key, { ...res.data[key], parameters: {} });
@@ -874,7 +877,7 @@ export default {
                   this.collapseValue.push(key);
                 }
                 const credentialObj = res.data[key];
-                return credentialService.get(credentialObj.credential).then((res) => {
+                const reqPromise = credentialService.get(credentialObj.credential).then((res) => {
                   len--;
                   if (res.status === 200) {
                     // this.form = res.data ? res.data : {};
@@ -889,8 +892,14 @@ export default {
                   if (len === 0) {
                     this.finishInitData = true;
                   }
+                }).catch((err) => {
+                  console.log(err)
                 });
+
+                promiseList.push(reqPromise);
               }
+
+              return Promise.all(promiseList);
             } else {
               this.finishInitData = true;
             }
