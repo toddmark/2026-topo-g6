@@ -164,9 +164,20 @@
             <hite-form-item label="字符长度" prop="length" v-if="propForm.dataType == 'STRING'">
               <hite-input v-model="propForm.length" placeholder="请输入"></hite-input>
             </hite-form-item>
-            <hite-form-item label="小数位数" prop="decimals"
-              v-if="propForm.dataType === 'FLOAT' || propForm.dataType === 'DOUBLE'">
-              <hite-input v-model="propForm.decimals" placeholder="请输入"></hite-input>
+            <hite-form-item
+              label="小数位数"
+              prop="decimals"
+              v-if="
+                propForm.dataType === 'FLOAT' || propForm.dataType === 'DOUBLE'
+              "
+            >
+              <hite-input-number
+                v-model="propForm.decimals"
+                placeholder="请输入"
+                :max="10"
+                :min="0"
+                :controls="false"
+              ></hite-input-number>
             </hite-form-item>
             <hite-form-item label="字典" prop="meta.relationType" v-if="propForm.dataType == 'ENUM'">
               <enum-select v-model="propForm.settings.enum" placeholder="请选择"></enum-select>
