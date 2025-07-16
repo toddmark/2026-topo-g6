@@ -10,21 +10,18 @@ export const getTableConfig = () => {
         label: "用户名",
         width: 120,
         widthFixed: true,
-        sortable: false,
       },
       {
         name: "loginCount",
         label: "登录次数",
         width: 120,
         type: "template",
-        sortable: false,
       },
       {
         name: "loginTimeCount",
         label: "登录时长",
         width: 110,
         type: "template",
-        sortable: false,
       },
       {
         name: "loginIps",
