@@ -1,4 +1,6 @@
 import {ssoRequest} from '@/api/restful-api'
+import server from "@/api/server.js";
+import { getToken } from "@/utils/auth";
 
 const queryBackupList = (params) => {
   return ssoRequest({
@@ -86,6 +88,44 @@ const backupStart = (params) => {
     method: "post",
   });
 };
+//下载备份文件
+const downloadBackupFile = (id) => {
+  return new Promise((resolve, reject) => {
+    const href =
+      server.getServer().ops + "/api/v1/monitor/data/backup/download/" + id;
+    let xhr = new XMLHttpRequest();
+    xhr.open("GET", href, true);
+    xhr.setRequestHeader("token", getToken());
+    xhr.responseType = "blob";
+    xhr.onload = function (e) {
+      if (this.status == 200) {
+        let fileName = null;
+        let contentDisposition = xhr.getResponseHeader("Content-disposition");
+        if (contentDisposition) {
+          fileName = window.decodeURI(
+            contentDisposition.split("=")[1],
+            "UTF-8"
+          );
+          if (fileName.indexOf(";") >= 0)
+            fileName = fileName.substring(0, fileName.indexOf(";"));
+        }
+        let blob = this.response;
+        let a = document.createElement("a");
+        //创键临时url对象
+        let url = URL.createObjectURL(blob);
+        a.href = url;
+        a.target = "_blank";
+        fileName && (a.download = fileName);
+        a.click();
+        //释放之前创建的URL对象
+        window.URL.revokeObjectURL(url);
+        resolve();
+      }
+    };
+    //发送请求
+    xhr.send();
+  });
+};
 
 export default {
   queryBackupList,
@@ -99,4 +139,5 @@ export default {
   getBackupItems,
   getLastBackupItem,
   backupStart,
+  downloadBackupFile,
 }

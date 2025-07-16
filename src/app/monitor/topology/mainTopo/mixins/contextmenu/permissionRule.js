@@ -2,9 +2,9 @@ import PermissionCheck from "@/utils/hasPermission";
 import { result } from "lodash";
 
 /**
- *  needCheckName<Array> {
- *   [0]<string>: item.name,
- *   [1]<boolean>: check permission result
+ *  needCheckRules<Array> {
+ *   [0]<string>: string,
+ *   [1]<Function>: Function():boolean
  * }
  */
 const needCheckRules = [
