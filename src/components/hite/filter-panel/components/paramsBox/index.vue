@@ -28,6 +28,7 @@
           key="SAMPLING_VALUE"
           class="collected-value-cls"
           :data="data"
+          :columns="columns"
           :readonly="readonly"
         />
       </div>

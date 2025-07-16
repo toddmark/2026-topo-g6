@@ -14,6 +14,12 @@ export default {
         return {};
       },
     },
+    columns: {
+      type: Array,
+      default() {
+        return [];
+      },
+    },
     readonly: {
       type: Boolean,
       default() {

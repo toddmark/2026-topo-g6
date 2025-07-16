@@ -5,6 +5,8 @@
       v-model="data.params"
       :column="data.$$column"
       :comparison="data.comparison"
+      :data="data"
+      :columns="columns"
       :readonly="readonly || !data.column"
       style="width: 100%"
     ></range-params>
@@ -13,6 +15,8 @@
       v-model="data.params"
       :column="data.$$column"
       :comparison="data.comparison"
+      :data="data"
+      :columns="columns"
       :readonly="readonly || !data.column"
       style="width: 100%"
     ></params>

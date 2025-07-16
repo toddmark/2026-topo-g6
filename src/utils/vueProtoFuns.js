@@ -947,6 +947,36 @@ export default {
 
     return result;
   },
+  __formatUnit(args = {}) {
+    let formattedValue = "";
+    let { unit, indicatorName, itemName, value } = args;
+
+    if (unit) {
+      formattedValue = this.__indicatoItemFormatUnit({
+        indicatorName,
+        itemName,
+        value,
+        unit,
+      });
+    } else {
+      // 判断是否是基本信息的运行时长
+      if (isSystemUpTime({ indicatorName, itemName })) {
+        // 是，则默认单位为 '1/100秒'
+        unit = "1/100秒";
+
+        formattedValue = this.__indicatoItemFormatUnit({
+          indicatorName,
+          itemName,
+          value,
+          unit,
+        });
+      } else {
+        formattedValue = value;
+      }
+    }
+
+    return formattedValue;
+  },
   // 根据指标项是否在factor_1024.json配置文件中，判断 divisor，数据千进制
   __indicatoItemFormatUnit({ indicatorName, itemName, value, unit, defalutValue, fixed = 2 }) {
     let divisor = 1000
