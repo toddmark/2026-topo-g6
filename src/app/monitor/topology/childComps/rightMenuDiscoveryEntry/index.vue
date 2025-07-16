@@ -56,6 +56,7 @@ export default {
         this.$nextTick(() => {
           if (this.mode === 'quick' && this.$refs.quickMode?.fetchIpLicense) {
             this.$refs.quickMode.fetchIpLicense();
+            this.$refs.quickMode.allCredentials = false;
           } else if (this.mode === 'advance' && this.$refs.advanceMode?.fetchIpLicense) {
             this.$refs.advanceMode.fetchIpLicense();
           }

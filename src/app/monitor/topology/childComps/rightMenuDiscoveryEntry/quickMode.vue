@@ -126,7 +126,6 @@ export default {
     fetchIpLicense() {
       planService.hasIpLicense()
         .then((res) => {
-          console.log('接口响应:', res);
           this.hasIpLicense = res.status === 200 ? res.data : false;
           // 没有ip认证数量，排除ip设备
           if (!this.hasIpLicense) {
