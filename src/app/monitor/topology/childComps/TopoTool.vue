@@ -790,7 +790,7 @@ export default {
       }
       this.layoutType = item.value;
       this.clickToolItem("layoutType");
-      this.disabledDagreLayout = false;
+      // this.disabledDagreLayout = false;
     },
     changeAlignType(item) {
       this.alignType = item.value;
