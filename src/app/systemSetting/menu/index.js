@@ -8,6 +8,7 @@ import dashboardService from '@/api/home/dashboard/dashboardService.js';
 import { getString, getArray } from "@/utils/index";
 import { handleFilterData, levelOrderTraversal } from "@/utils/tree";
 import { validateCarouselTabs } from "./utils/index";
+import { queryAllRolesId } from "./utils/request";
 
 export default {
   name: 'hportalMenu',
@@ -544,7 +545,12 @@ export default {
           if (this.tempForm.title == '') {
             this.tempForm.title = this.tempForm.name
           }
+
+
+          const { idList } = await queryAllRolesId({ vm: this });
+
           this.form = this.tempForm
+          this.tempForm.roleIds = idList;
           //确定当前新增的node在树中的具体位置是this.tempData的子节点
           this.tempData.children.push(this.tempForm)
           this.dialogAddVisible = false
