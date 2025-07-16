@@ -57,7 +57,14 @@ export default {
         value: this.current,
       };
 
-      return this.__formatUnit(params);
+      let val = this.__formatUnit(params);
+
+      // 去除val中的单位
+      if (typeof val === "string") {
+        val = val.replace(unit, "");
+      }
+
+      return val;
     },
   },
   watch: {
