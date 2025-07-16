@@ -62,6 +62,12 @@ export default {
     rules() {
       return this.disabled ? {} : getRules({ vm: this });
     },
+    terminalLinkDisabled() {
+      const isDiscoverLinkClosed = this.plan.discoverLink == 0;
+      return (
+        isDiscoverLinkClosed || this.disableMap.terminalLink || this.disabled
+      );
+    },
     isShowBaseInfo() {
       const keys = ["label", "samplingAppId", "importMode"];
       return keys.some((key) => !this.hideMap[key]);
@@ -102,6 +108,11 @@ export default {
     },
     handleMetaChange() {
       this.plan.metaClasses = [];
+    },
+    handleDiscoverLinkChange() {
+      if (this.plan.discoverLink == 0) {
+        this.plan.terminalLink = 0;
+      }
     },
     validate() {
       return new Promise((resolve) => this.$refs.form.validate(resolve));
