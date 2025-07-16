@@ -9,14 +9,12 @@ export const getTableConfig = () => {
         width: 150,
         type: "IP",
         widthFixed: true,
-        sortable: false,
       },
       {
         name: "action",
         label: "动作",
         width: 120,
         widthFixed: true,
-        sortable: false,
       },
       {
         name: "time",
@@ -24,13 +22,11 @@ export const getTableConfig = () => {
         type: Date,
         width: 180,
         widthFixed: true,
-        sortable: false,
       },
       {
         name: "content",
         label: "内容",
         width: 180,
-        sortable: false,
       },
     ],
     sort: {},
