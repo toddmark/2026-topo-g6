@@ -1,5 +1,6 @@
 export const MQTT = "MQTT";
 export const OPCUA = "OPCUA";
+export const OPCDA = "OPCDA";
 
 export const getTableConfig = function () {
   return {
@@ -140,16 +141,29 @@ export const getDefaultHistoryDialog = ({ vm } = {}) => {
   return defaultHistoryDialog;
 };
 
-export const typeOpts = [
-  {
-    label: "MQTT",
-    value: MQTT,
-  },
-  {
-    label: "OPCUA",
-    value: OPCUA,
-  },
-];
+export const getTypeOpts = (args = {}) => {
+  const { isWin = false } = args;
+
+  const typeOpts = [
+    {
+      label: "MQTT",
+      value: MQTT,
+    },
+    {
+      label: "OPCUA",
+      value: OPCUA,
+    },
+  ];
+
+  if (isWin) {
+    typeOpts.push({
+      label: "OPCDA",
+      value: "OPCDA",
+    });
+  }
+
+  return typeOpts;
+};
 
 export const ENUM = {
   resource: "resource",
@@ -182,6 +196,37 @@ export const methodOpts = [
   },
 ];
 
+export const getDefaultPerfData = () => {
+  return {
+    performanceSyncEnable: false,
+    performanceTopic: "performance",
+    performanceConfig: "",
+    performanceFrequency: 5,
+    performanceNext: "",
+  };
+};
+
+export const getDefaultAlarmData = () => {
+  return {
+    alarmSyncEnable: false,
+    alarmTopic: "alarm",
+    alarmFrequency: 1,
+    alarmNext: "",
+    _alarmType: ["perf"],
+    _alarmStatus: ["ALARM"],
+  };
+};
+
+export const getDefaultStateData = () => {
+  return {
+    stateSyncEnable: false,
+    stateTopic: "state",
+    stateResourceClass: null,
+    stateFrequency: 1,
+    stateNext: "",
+  };
+};
+
 export const methodMap = methodOpts.reduce((map, opt) => {
   map.set(opt.value, opt);
   return map;
@@ -206,26 +251,13 @@ export const getDefaultForm = () => {
     resourceNext: "",
 
     performanceEnable: false,
-    performanceSyncEnable: false,
-    performanceTopic: "performance",
-    performanceConfig: "",
-    performanceFrequency: 5,
-    performanceNext: "",
+    ...getDefaultPerfData(),
 
     alarmEnable: false,
-    alarmSyncEnable: false,
-    alarmTopic: "alarm",
-    alarmFrequency: 1,
-    alarmNext: "",
-    _alarmType: ["perf"],
-    _alarmStatus: ["ALARM"],
+    ...getDefaultAlarmData(),
 
     stateEnable: true,
-    stateSyncEnable: false,
-    stateTopic: "state",
-    stateResourceClass: null,
-    stateFrequency: 1,
-    stateNext: "",
+    ...getDefaultStateData(),
   };
 };
 

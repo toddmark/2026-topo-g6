@@ -196,6 +196,11 @@ export function getAllSubstrings({ str, sort }) {
   return substrings;
 }
 
+export function isSystemUpTime({ indicatorName, itemName }) {
+  const SYSTEM_UP_TIME = "system.upTime";
+  return SYSTEM_UP_TIME === `${indicatorName}.${itemName}`;
+};
+
 export function tryParse(jsonString, defaultValue = {}, ifShowErr = true) {
   try {
     return JSON.parse(jsonString);

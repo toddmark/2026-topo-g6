@@ -22,8 +22,13 @@
       </el-date-picker>
     </template>
     <template v-else>
-      <el-input v-model="current" v-if="comparison == 'BT' || !readonly" :readonly="readonly"></el-input>
-      <span style="color: var(--basic-font-color)" v-else>{{ current }}</span>
+      <template v-if="readonly">
+        <el-input v-if="comparison == 'BT'" :value="getReadonlyValue()" readonly></el-input>
+        <span v-else style="color: var(--basic-font-color)">{{ getReadonlyValue() }}</span>
+      </template>
+      <template v-else>
+        <el-input v-model="current"></el-input>
+      </template>
     </template>
   </div>
 </template>

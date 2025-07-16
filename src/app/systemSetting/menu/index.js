@@ -1,12 +1,11 @@
-import { cloneDeep } from "lodash";
-
 import menuService from '@/api/systemSetting/menu/menuService.js';
 import roleService from "@/api/systemSetting/role/roleService";
 import imgSetting from '@/app/components/imgSetting'
 import formSelect from '@/app/components/form/select'
+import RoleSelectTable from '@/app/components/role/selectTable/index.vue';
 import { getCategoryTree } from "@/api/topology";
 import dashboardService from '@/api/home/dashboard/dashboardService.js';
-import { getString } from "@/utils/index";
+import { getString, getArray } from "@/utils/index";
 import { handleFilterData, levelOrderTraversal } from "@/utils/tree";
 import { validateCarouselTabs } from "./utils/index";
 
@@ -14,7 +13,8 @@ export default {
   name: 'hportalMenu',
   components: {
     imgSetting,
-    formSelect
+    formSelect,
+    RoleSelectTable,
   },
   data() {
     return {
@@ -133,6 +133,21 @@ export default {
         path: [
           { required: true, message: '不能为空', trigger: 'blur' }
         ],
+        roleIds: [
+          {
+            type: "array",
+            required: true,
+            message: "不能为空",
+            validator: (rule, value, callback) => {
+              const val = getArray(this.form.roleIds);
+              if (val.length === 0) {
+                callback(new Error("不能为空"));
+              } else {
+                callback();
+              }
+            }
+          },
+        ],
       },
       addRules: {
         name: [
@@ -158,6 +173,7 @@ export default {
       dashboardPage: [],
       hasNewOrg: false,
       hasDeleteOrg: false,
+      roleTableLoaded: true,
       lastForm: null
     }
 
@@ -203,6 +219,7 @@ export default {
         this.isSelectNodeLeaf = false
         this.getData().then(() => {
           this.form = this.treeData[0]
+          this.refreshRoleTable();
           resolve()
           this.initCarouselOptions()
           if (this.form.type === 'dashboard' && this.form.parameters.props.dashboardName) {
@@ -236,6 +253,12 @@ export default {
       recombineTree(this.carouselOptions);
       this.getCategoryTree();
     },
+    refreshRoleTable() {
+      this.roleTableLoaded = false;
+      this.$nextTick(() => {
+        this.roleTableLoaded = true;
+      });
+    },
     refresh() {
       this.getData().then(() => {
         this.form = this.treeData[0]
@@ -253,8 +276,14 @@ export default {
     iconChange() {
 
     },
+    handleRoleChange() {
+      this.$refs.form.validateField('roleIds');
+    },
     canEditor() {
       this.edite = true
+      this.$nextTick(() => {
+        this.$refs.form.clearValidate();
+      })
     },
     // 返回
     async exitEditing() {
@@ -421,6 +450,12 @@ export default {
         }
 
       }
+
+      this.refreshRoleTable();
+
+      this.$nextTick(() => {
+        this.$refs.form.clearValidate();
+      })
     },
     menuTypeChange(val) {
       if (val === 'dashboard' && (!this.form.parameters || !this.form.parameters.props || !this.form.parameters.props.dashboardName)) {

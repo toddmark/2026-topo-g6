@@ -1,4 +1,4 @@
-import { getArray, convertSeconds } from "@/utils/index";
+import { getArray, convertSeconds, copyObject } from "@/utils/index";
 import {
   getTableConfig,
   getDefaultForm,
@@ -70,23 +70,19 @@ export default {
       this.$refs.table.reloadData();
     },
     async loadPage(config) {
+      const model = copyObject(config);
       const valid = await this.validate();
 
       if (!valid) {
         return;
       }
 
-      const { pageNum, pageSize } = config;
       const [startTime, endTime] = this.form.timeRange;
-      const data = {
-        startTime,
-        endTime,
-        pageNum,
-        pageSize,
-      };
+      model.startTime = startTime;
+      model.endTime = endTime;
 
       this.loading = true;
-      const { success, list, total, message } = await queryList(data);
+      const { success, list, total, message } = await queryList(model);
       this.loading = false;
 
       if (!success) {

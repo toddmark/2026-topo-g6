@@ -3,6 +3,7 @@ import alarmRuleService from '@/api/monitor/alarmRuleService.js';
 import moTemplateService from "@/api/monitor/moTemplateService.js";
 import noticeMethodService from "@/api/monitor/noticeMethodService";
 import AlarmInput from '@/app/components/alarm/input';
+import { getArray } from "@/utils/index";
 import { debounce } from "lodash";
 
 export default {
@@ -99,7 +100,13 @@ export default {
           if(this.form.indicator) {
             metricsService.getMetrics(this.form.indicator.id).then(res => {
               if(res.status == 200) {
-                this.columns = res.data.items
+                const items = getArray(res.data.items);
+                this.columns = items.map(item => {
+                  return {
+                    ...item,
+                    indicatorName: this.form.indicator.name,
+                  }
+                })
               } else {
                 // this.$message.error(res.message);
                 this.$errorTip(res.message)

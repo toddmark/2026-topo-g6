@@ -122,6 +122,7 @@
                         '阈值',
                         '关联条件',
                       ]"
+                      :headerTitlesMap="{ unit: '单位' }"
                       :resourceClass="form.resourceClass"
                       use-params-select
                     ></hite-filter-panel>
@@ -155,6 +156,9 @@
                     :indicatorType="indicatorType"
                     v-if="showfilterPanel"
                     :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']"
+                    :headerTitlesMap="{ unit: '单位' }"
+                    :resourceClass="form.resourceClass"
+                    use-params-select
                   ></hite-filter-panel>
                 </hite-form-item>
               </main>

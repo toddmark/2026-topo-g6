@@ -6,7 +6,7 @@ import indicatorItemCascader from '@/app/components/indicator/cascader/index.vue
 import Setting from "@/app/home/components/setting/index.vue"
 
 export default {
-  name: 'widgetSetting',
+  name: 'PerformanceWidgetSetting',
   components: {
     resourceMeta,
     resourcePicker,

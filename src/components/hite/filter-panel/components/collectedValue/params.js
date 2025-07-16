@@ -25,6 +25,18 @@ export default {
         return false;
       },
     },
+    data: {
+      type: Object,
+      default() {
+        return {};
+      },
+    },
+    columns: {
+      type: Array,
+      default() {
+        return [];
+      },
+    },
   },
   data() {
     return {};
@@ -34,6 +46,25 @@ export default {
   methods: {
     refresh() {
       console.log("param refresh:" + this.column);
+    },
+    getReadonlyValue() {
+      const indicatorItem = getObject(this.indicatorItem);
+      const { unit, indicatorName, name: itemName } = indicatorItem;
+      const params = {
+        unit,
+        indicatorName,
+        itemName,
+        value: this.current,
+      };
+
+      let val = this.__formatUnit(params);
+
+      // 去除val中的单位
+      if (typeof val === "string") {
+        val = val.replace(unit, "");
+      }
+
+      return val;
     },
   },
   watch: {
@@ -65,6 +96,13 @@ export default {
         return column;
       },
       set(value) {},
+    },
+    indicatorItem() {
+      const indicatorItem = this.columns.find(
+        (item) => item.name === this.data.column
+      );
+
+      return indicatorItem;
     },
   },
 };

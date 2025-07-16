@@ -66,6 +66,7 @@
     <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
+
 <script>
 import * as echarts from 'echarts';
 import widgetService from '@/api/home/widget/widgetService.js';
@@ -77,7 +78,7 @@ import onThemeChanged from "@/app/home/mixins/onThemeChanged.js"
 import formatTargetUnit from "@/app/home/mixins/formatTargetUnit.js"
 
 export default {
-  name: 'lineChart',
+  name: 'PerformanceLineChart',
   mixins: [onThemeChanged, formatTargetUnit],
   components: {
     errNotice,
@@ -360,12 +361,13 @@ export default {
               data: lineData
             })
           })
+
           if (this.form.length > leftYAxisIndexs.length) {
             let unitMaxObj = {}
             let unitMinObj = {}
             this.form.forEach((item, index) => {
               if (!leftYAxisIndexs.includes(index)) {
-                if ((item.unit == null || item.unit == '')) {
+                if ((item.unit == null || item.unit == '')) { // 没有单位
                   unitMaxObj['no-unit'] = {value: 0}
                   unitMinObj['no-unit'] = {value: 0}
                   item.data.forEach(d => {
@@ -382,16 +384,17 @@ export default {
                     }
                   })
                 } else {
-                  unitMaxObj[item.unit] = {
+                  unitMaxObj[item.unit] = unitMaxObj[item.unit] || {
                     value: 0,
                     indicatorName: item.indicatorName,
                     indicatorItemName: item.indicatorItemName
                   }
-                  unitMinObj[item.unit] = {
+                  unitMinObj[item.unit] = unitMinObj[item.unit] || {
                     value: 0,
                     indicatorName: item.indicatorName,
                     indicatorItemName: item.indicatorItemName
                   }
+
                   item.data.forEach(d => {
                     if (unitMaxObj[item.unit] == null) {
                       unitMaxObj[item.unit] = {value: d.value}

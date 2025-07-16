@@ -10,6 +10,18 @@ export default {
   },
   props: {
     value: {},
+    data: {
+      type: Object,
+      default() {
+        return {};
+      },
+    },
+    columns: {
+      type: Array,
+      default() {
+        return [];
+      },
+    },
   },
   data() {
     return {

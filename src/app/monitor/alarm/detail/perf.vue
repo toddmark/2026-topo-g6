@@ -764,7 +764,6 @@
   import { ensureLineLeftPosition, initFishboneData } from "@/app/monitor/alarm/detail/common.js";
   import { getObject, getArray } from "@/utils/index";
   import { getPerfIndicatorItemTableConfig } from "./utils/config.js";
-  import { formatUnit } from "./utils/index.js";
   import {
     OFFLINE_ALARM_TYPE,
     OFFLINE_RECOVER_SOURCE,
@@ -1263,7 +1262,7 @@
             value: originalValue,
           };
 
-          return formatUnit(params);
+          return this.__formatUnit(params);
         }
       },
       queryNoticeMethodOptions() {
