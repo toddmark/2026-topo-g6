@@ -13,6 +13,8 @@ export const getDefaultPlan = ({ vm }) => {
       excludeMetaClasses: [],
       depthLimit: 3,
       discoverLink: 1, // 发现链路，0：不发现，1：发现
+      terminalLink: 1, // 终端链路，0：不发现，1：发现
+      profinetScan: 0, // profinet扫描，0：不扫描，1：扫描
       credentialList: [], // 访问凭据列表
     };
   }
