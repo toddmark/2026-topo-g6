@@ -186,20 +186,53 @@
               ></topo-select>
             </hite-form-item>
           </hite-col>
-          <hite-col :span="24" :gutter="20" v-if="!hideMap.discoverLink">
-            <hite-form-item
-              label="链路识别"
-              prop="discoverLink"
-              key="discoverLink"
-            >
-              <hite-checkbox
-                class="link-switch"
-                v-model="plan.discoverLink"
-                :trueLabel="1"
-                :falseLabel="0"
-                :disabled="disableMap.discoverLink || disabled"
-              />
-            </hite-form-item>
+          <hite-col :span="24">
+            <hite-col :span="8" :gutter="20" v-if="!hideMap.discoverLink">
+              <hite-form-item
+                label="链路识别"
+                prop="discoverLink"
+                key="discoverLink"
+              >
+                <hite-checkbox
+                  class="link-switch"
+                  v-model="plan.discoverLink"
+                  :trueLabel="1"
+                  :falseLabel="0"
+                  :disabled="disableMap.discoverLink || disabled"
+                  @change="handleDiscoverLinkChange"
+                />
+              </hite-form-item>
+            </hite-col>
+            <hite-col :span="8" :gutter="20" v-if="!hideMap.terminalLink">
+              <hite-form-item
+                label="终端链路"
+                prop="terminalLink"
+                key="terminalLink"
+              >
+                <hite-checkbox
+                  class="link-switch"
+                  v-model="plan.terminalLink"
+                  :trueLabel="1"
+                  :falseLabel="0"
+                  :disabled="terminalLinkDisabled"
+                />
+              </hite-form-item>
+            </hite-col>
+            <hite-col :span="8" :gutter="20" v-if="!hideMap.profinetScan">
+              <hite-form-item
+                label="profinet扫描"
+                prop="profinetScan"
+                key="profinetScan"
+              >
+                <hite-checkbox
+                  class="link-switch"
+                  v-model="plan.profinetScan"
+                  :trueLabel="1"
+                  :falseLabel="0"
+                  :disabled="disableMap.profinetScan || disabled"
+                />
+              </hite-form-item>
+            </hite-col>
           </hite-col>
         </main>
       </hite-collapse-item>
