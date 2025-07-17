@@ -254,6 +254,7 @@ export default {
         translate: [0, 0],
         zoom: 1,
       },
+      playStormData: null,
       alarmData: null,
     };
   },
@@ -335,6 +336,11 @@ export default {
           }
         });
       }
+    },
+    $$theme: {
+      handler(val) {
+        this.initEcharts(this.playStormData);
+      },
     },
   },
 
@@ -603,6 +609,7 @@ export default {
         const id = this.$route.params.id;
         stormService.playStormAlarmById(id).then((res) => {
           if (res.status === 200) {
+            this.playStormData = res.data;
             this.initG6(res.data);
             this.sliderValue = 0;
           } else {
@@ -920,7 +927,7 @@ export default {
           interval: 25,
           axisLine: {
             lineStyle: {
-              color: this.$$theme == "dark" ? "#555B67" : "#DEDEDE",
+              color: this.$$theme == "dark" ? "#FFFFFF" : "#262626",
             },
           },
           axisLabel: {
