@@ -32,6 +32,8 @@ export const getTableConfig = () => {
         name: "reason",
         label: "失败原因",
         width: 250,
+        search: false,
+        sortable: false,
       },
     ],
   };
