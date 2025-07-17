@@ -60,7 +60,6 @@ export default {
           { validator: validatePwdExpired, trigger: ["blur", "change"] }
         ],
         mobile: [
-          { required: true, message: "不能为空", trigger: "blur" },
           { min: 11, message: "手机号要为11位", trigger: "blur" },
           {
             pattern: /^1[3-9][0-9]{9}$/,
