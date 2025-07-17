@@ -1,4 +1,4 @@
-import { convertSeconds } from "@/utils/index";
+import { convertSeconds, copyObject } from "@/utils/index";
 import { getTableConfig, getInfoList } from "./utils/config";
 import { queryList } from "./utils/request";
 
@@ -49,18 +49,15 @@ export default {
       this.$emit("close");
     },
     async loadPage(config) {
-      const { pageNum, pageSize } = config;
+      const model = copyObject(config);
       const { startTime, endTime, operator } = this;
-      const data = {
-        startTime,
-        endTime,
-        pageNum,
-        pageSize,
-        operator,
-      };
+
+      model.startTime = startTime;
+      model.endTime = endTime;
+      model.operator = operator;
 
       this.loading = true;
-      const { success, list, total, message } = await queryList(data);
+      const { success, list, total, message } = await queryList(model);
       this.loading = false;
 
       if (!success) {

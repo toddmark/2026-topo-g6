@@ -12,7 +12,7 @@ export const importAccounts = async ({ list } = {}) => {
   };
 
   list = list.map((row) => {
-    const { mobile, description, roleLabelList, name, email } = row;
+    const { mobile, description, roleLabelList, name, email,bindIpAddress } = row;
     return {
       mobile,
       description,
@@ -21,6 +21,7 @@ export const importAccounts = async ({ list } = {}) => {
       ),
       name,
       email,
+      bindIpAddress,
     };
   });
 
