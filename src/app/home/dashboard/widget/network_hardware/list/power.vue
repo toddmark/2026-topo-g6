@@ -22,7 +22,11 @@
             <div class="hardware-info-item">
               <span class="info-title">功率：</span>
               <hite-tooltip effect="dark" :content="item.value != null && item.value != ''? __tFormatUnit({value: item.value, unit: item.unit}) : '--'" :disabled="item.value == null || item.value == ''" placement="top-start">
-                <span class="info-text">{{ item.value != null && item.value != ''? __tFormatUnit({value: item.value, unit: item.unit}) : '--' }}</span>
+                <span class="info-text">{{
+                  __isNotEmpty(item.value) && ![0, "0"].includes(item.value)
+                    ? __tFormatUnit({ value: item.value, unit: item.unit })
+                    : "--"
+                }}</span>
               </hite-tooltip>
             </div>
           </div>
