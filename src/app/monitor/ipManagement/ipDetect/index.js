@@ -318,8 +318,10 @@ export default {
               this.dialogAddScanVisible = false
               this.openScanTableDialog(this.addScanForm.id)
 
-              // 为了防止在socket建立之前扫描结束，所以需要先查询一下当前状态
-              this.getIpDetect({ id: this.addScanForm.id });
+              // 延迟500ms查询，防止下面列表没有数据
+              setTimeout(() => {
+                this.getIpDetect({ id: this.addScanForm.id });
+              }, 1000);
             } else {
               this.$errorTip(res.message)
             }
@@ -378,6 +380,8 @@ export default {
 
         if (res.status === 200) {
           this.addScanForm = res.data;
+          this.scanPage = res.data.results;
+          this.scanTableConfig.total = res.data.results.length;
         } else {
           this.$errorTip(res.message);
         }
