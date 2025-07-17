@@ -1,14 +1,18 @@
+import loadingJSON from "@/app/monitor/topology/g6Assets/loading.json";
 import MonacoEditorDialog from "@/app/components/monaco/monacoEditorDialog/index.vue";
 import DebounceUtil from "@/utils/lodash/debounceUtil";
 import { getObject } from "@/utils/index";
+import ImportFailedDialog from "../ImportFailedDialog/index.vue";
 import ImportedNewDeviceTable from "../NewDeviceTable/index.vue";
 import LogOriginTable from "../LogOriginTable/index.vue";
-import { queryOrders, queryMessages } from "./utils/request";
+import { queryOrders, queryMessages, queryFailedList } from "./utils/request";
+import { getImportFailedDialogCfg } from "./utils/config";
 
 export default {
   name: "ImportedLog",
   components: {
     MonacoEditorDialog,
+    ImportFailedDialog,
     ImportedNewDeviceTable,
     LogOriginTable,
   },
@@ -26,7 +30,22 @@ export default {
       messageLoading: false,
       debounceUtil: new DebounceUtil(),
       recordId: "newDevice",
+      importFailedDialogCfg: getImportFailedDialogCfg(),
+      lottieOptions: { jsonData: loadingJSON },
+      loadingText: "入库执行中...",
     };
+  },
+  computed: {
+    // 是否有正在执行的 log
+    isProcessing() {
+      return this.timelines.some(
+        (timeline) => timeline.status === "processing"
+      );
+    },
+    // 是否选中的 log 正在执行
+    isSelectedLogProcessing() {
+      return this.selectedLog && this.selectedLog.status === "processing";
+    },
   },
   created() {
     this.checkFirstOrder();
@@ -53,8 +72,15 @@ export default {
         this.messageLoading = false;
         return;
       }
-      this.messageLoading = true;
+
       this.selectedLog = { ...line };
+
+      // 如果是 processing 状态，不请求消息
+      if (line.status === "processing") {
+        this.messageLoading = false;
+      } else {
+        this.messageLoading = true;
+      }
     },
     refreshImportedDeviceTable() {
       this.queryMessages();
@@ -97,6 +123,11 @@ export default {
         selected: selectedLog && line.orderId === selectedLog.orderId,
       };
     },
+    getFailNumCls({ line }) {
+      return {
+        "fail-link": line.failedCount > 0,
+      };
+    },
     reRenderImportedResult() {
       this.isShowImportedResult = false;
       this.$nextTick(() => {
@@ -107,18 +138,23 @@ export default {
       this.setSeletedLog({ line });
       this.reRenderImportedResult();
     },
+    handleFailClick({ e, line }) {
+      if (line.failedCount === 0) return;
+      e.stopPropagation();
+      this.openImportFailedDialog({ line });
+    },
     refreshOrders({ selectedLog } = {}) {
       this.messageLoading = true;
       this.queryOrders().then(() => {
         let line = this.timelines[0];
 
         if (selectedLog) {
-          const exist = this.timelines.find(
+          const existItem = this.timelines.find(
             (timeline) => timeline.orderId === selectedLog.orderId
           );
 
-          if (exist) {
-            line = selectedLog;
+          if (existItem) {
+            line = existItem;
           }
         }
 
@@ -142,6 +178,19 @@ export default {
     },
     cancelLoading() {
       this.messageLoading = false;
+    },
+    async openImportFailedDialog(args = {}) {
+      const { line } = args;
+      const { recordId } = this;
+      const { orderId } = line;
+      this.importFailedDialogCfg = getImportFailedDialogCfg();
+      this.importFailedDialogCfg.visible = true;
+      this.importFailedDialogCfg.title = `入库失败清单 - ${line.title}`;
+      this.importFailedDialogCfg.recordId = recordId;
+      this.importFailedDialogCfg.orderId = orderId;
+    },
+    closeImportFailedDialog() {
+      this.importFailedDialogCfg = getImportFailedDialogCfg();
     },
   },
 };

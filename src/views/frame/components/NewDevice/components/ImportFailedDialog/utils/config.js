@@ -1,7 +1,7 @@
 export const getTableConfig = () => {
   return {
     selectMode: false,
-    height: 700,
+    propHeight: 550,
     columns: [
       {
         name: "metaClass",
