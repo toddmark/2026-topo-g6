@@ -66,6 +66,7 @@ export const getImportDialogConfig = () => {
           width: 100,
         },
         { name: "mobile", label: "手机号", width: 130, widthFixed: true },
+        { name: "bindIpAddress", label: "绑定IP", width: 130, widthFixed: true },
         { name: "email", label: "邮箱", width: 180, widthFixed: true },
         {
           name: "roleLabelList",
@@ -89,6 +90,9 @@ export const label2KeyForImport = {
   },
   ["手机号"]: {
     key: "mobile",
+  },
+  ["绑定IP"]: {
+    key: "bindIpAddress",
   },
   ["邮箱"]: {
     key: "email",
