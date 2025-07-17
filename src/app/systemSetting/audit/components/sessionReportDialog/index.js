@@ -70,12 +70,12 @@ export default {
       this.$refs.table.reloadData();
     },
     async loadPage(config) {
-      const model = copyObject(config);
       const valid = await this.validate();
 
       if (!valid) {
         return;
       }
+      const model = copyObject(config);
 
       const [startTime, endTime] = this.form.timeRange;
       model.startTime = startTime;
