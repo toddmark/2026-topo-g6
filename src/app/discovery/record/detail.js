@@ -52,6 +52,10 @@ export default {
     isDevMode() {
       return sessionStorage.getItem("devMode") === "devManager";
     },
+    isShowRefreshTimer() {
+      const needRefresh = ["processing", "wait"];
+      return needRefresh.includes(this.record.status);
+    },
   },
   created() {
     this.id = this.mode === 'component'? this.discoveryDetailId: this.$route.params.id
