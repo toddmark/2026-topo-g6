@@ -105,9 +105,9 @@ export const nodeLabelOptions = getNodeLabelOptions();
 
 export const linkLabelOptions = [
   // { value: "none", label: "不显示" },
-  { value: "labelName", label: "链路名称" },
+  { value: "labelName", label: "线路名称" },
   { value: "label", label: "资源名称" },
-  { value: "port", label: "端口" },
+  { value: "port", label: "端口名称" },
 ];
 
 export const topoNodeData = getDefaultTopoNodeData();

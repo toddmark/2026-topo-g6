@@ -29,7 +29,7 @@
                   />
                 </hite-form-item>
               </hite-col>
-              <hite-col :span="12">
+              <!-- <hite-col :span="12">
                 <hite-form-item label="图元风格" prop="label">
                   <el-radio-group
                     :disabled="!showNodeStyle"
@@ -56,7 +56,7 @@
                     />
                   </el-popover>
                 </hite-form-item>
-              </hite-col>
+              </hite-col> -->
               <hite-col :span="12" class="mt10">
                 <hite-form-item label="文本大小" prop="label">
                   <el-input-number

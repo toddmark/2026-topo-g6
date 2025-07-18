@@ -20,14 +20,14 @@
     >
       <el-tab-pane v-for="tab in tabs" :name="tab.index" :key="tab.title">
         <span slot="label">
-          <el-badge
+          <!-- <el-badge
             :hidden="tab.count < 1"
             :value="tab.count"
             class="item"
             :max="99"
           >
+          </el-badge> -->
             {{ tab.title }}
-          </el-badge>
         </span>
       </el-tab-pane>
       <hite-main-table

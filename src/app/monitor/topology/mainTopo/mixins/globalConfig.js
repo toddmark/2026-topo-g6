@@ -17,6 +17,9 @@ export default {
             ...newVal,
           };
         }
+        if (this.$refs.topoTool.handlePermission()) {
+          this.$refs.topoTool.showSaveTip = true;
+        }
         return;
       }
       if (typeof name === "string") {

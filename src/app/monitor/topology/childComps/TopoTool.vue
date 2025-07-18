@@ -422,7 +422,7 @@
       </el-tooltip>
 
       <!-- 自动发现 -->
-      <el-tooltip key="find" v-if="graph" content="自动发现" placement="bottom"
+      <el-tooltip key="find" v-if="graph && !isEdit" content="自动发现" placement="bottom"
         v-permission="['monitor:topology:discover']">
         <span @click="clickToolItem('find')" class="tools-item">
           <hite-svg-theme icon="#icon-faxian-tuoputu" />
