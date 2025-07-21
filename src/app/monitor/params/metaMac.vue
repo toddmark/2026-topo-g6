@@ -82,7 +82,8 @@ export default {
     this.getTreeData().then(() => {
       this.config.columns = [
         { name: "name", label: "mac", width: 150, widthFixed: true },
-        { name: "_manufacturer", label: "厂商", width: 200 },
+        { name: "_manufacturerCn", label: "中文厂商", width: 200 },
+        { name: "_manufacturerEn", label: "英文厂商", width: 200 },
       ]
       this.showTable = true
     })
