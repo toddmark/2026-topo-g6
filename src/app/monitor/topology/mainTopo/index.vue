@@ -1306,12 +1306,8 @@ export default {
       // }
       // executeAnimation(node, this.graph);
     },
-    openResourcePerformanceDialog(resourceClass, resourceId, type) {
-      this.$refs.resourcePerformanceView.openDialog(
-        resourceClass,
-        resourceId,
-        type
-      );
+    openResourcePerformanceDialog(...args) {
+      this.$refs.resourcePerformanceView.openDialog(...args);
     },
     openCurrAlarmDialog(resourceId) {
       this.$refs.currAlarmDialog.openDialog(resourceId);

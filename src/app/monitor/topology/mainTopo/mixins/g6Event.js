@@ -1,4 +1,5 @@
 import { getTopology } from "@/api/topology";
+import { getObject } from "@/utils/index";
 import { floatBg, nodeLabelOptions } from "../../constant";
 import { getTopoNodeData } from "../../config";
 import {
@@ -270,7 +271,8 @@ export default {
         return;
       }
       const { item } = evt;
-      const { id, config, resourceId, resourceClass } = item.getModel();
+      const model = item.getModel();
+      const { id, config, resourceId, resourceClass } = model;
 
       const mode = this.graph.getCurrentMode();
       if (mode === "default") {
@@ -304,10 +306,16 @@ export default {
         );
 
         if (resourceId && !ifTargetMeta && !config?.hasDeleted) {
+          const resourceInfo = getObject(model.config?.resourceInfo);
+
           this.openResourcePerformanceDialog(
             resourceClass,
             resourceId,
-            "performance"
+            "performance",
+            {
+              label: resourceInfo.label,
+              ip: resourceInfo.ip,
+            }
           );
         }
       } else if (mode === "editNode") {
@@ -425,10 +433,15 @@ export default {
       } else {
         // 运行态
         if (model.resourceId && model.resourceClass) {
+          const resourceInfo = getObject(model.config?.resourceInfo);
+
           this.openResourcePerformanceDialog(
             model.resourceClass,
             model.resourceId,
-            "performance"
+            "performance",
+            {
+              label: resourceInfo.label,
+            }
           );
         }
       }

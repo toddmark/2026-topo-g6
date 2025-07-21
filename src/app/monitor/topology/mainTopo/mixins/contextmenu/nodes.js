@@ -2,6 +2,7 @@ import toolService from "@/api/operation/toolService";
 import { name2Config } from "@/app/components/protocols/utils/config.js";
 
 import credentialService from "@/api/monitor/credentialService.js";
+import { getObject } from "@/utils/index";
 import { alignOptions, layoutOptions } from "../../../constant";
 import { deleteEventHandle } from "./nodesEvent";
 import resourceService from "@/api/cmdb/resourceService";
@@ -39,6 +40,8 @@ function fetchCredential(id, type, fn) {
 }
 
 async function contextEvent({ mainTopo, type, model, event }) {
+  const resourceInfo = getObject(model.config?.resourceInfo);
+
   switch (type) {
     case "real_time_alarm":
       // 实时告警
@@ -64,7 +67,11 @@ async function contextEvent({ mainTopo, type, model, event }) {
       mainTopo.openResourcePerformanceDialog(
         model.resourceClass,
         model.resourceId,
-        "performance"
+        "performance",
+        {
+          label: resourceInfo.label,
+          ip: resourceInfo.ip,
+        }
       );
       break;
     case "config_detail":
@@ -80,7 +87,11 @@ async function contextEvent({ mainTopo, type, model, event }) {
       mainTopo.openResourcePerformanceDialog(
         model.resourceClass,
         model.resourceId,
-        "resource"
+        "resource",
+        {
+          label: resourceInfo.label,
+          ip: resourceInfo.ip,
+        }
       );
       break;
 

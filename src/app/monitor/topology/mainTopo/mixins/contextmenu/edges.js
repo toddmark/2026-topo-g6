@@ -1,3 +1,4 @@
+import { getObject } from "@/utils/index";
 import { hasPermission } from "../../../g6Assets/utils";
 import { EDGE_RIGHT_MENU } from "../../utils/config";
 import { deleteEventHandle } from "./nodesEvent";
@@ -33,6 +34,8 @@ const getEdgeClickItems = (mainTopo, item) => {
   if (config) {
     config.contextMenuInfo.forEach((item) => {
       if (item.checked) {
+        const resourceInfo = getObject(model.config?.resourceInfo);
+
         switch (item.id) {
           case 1:
             // 实时告警
@@ -52,7 +55,10 @@ const getEdgeClickItems = (mainTopo, item) => {
                 mainTopo.openResourcePerformanceDialog(
                   model.resourceClass,
                   model.resourceId,
-                  "performance"
+                  "performance",
+                  {
+                    label: resourceInfo.label,
+                  }
                 );
               },
             });
@@ -65,7 +71,10 @@ const getEdgeClickItems = (mainTopo, item) => {
                 mainTopo.openResourcePerformanceDialog(
                   model.resourceClass,
                   model.resourceId,
-                  "resource"
+                  "resource",
+                  {
+                    label: resourceInfo.label,
+                  }
                 );
               },
             });
