@@ -102,10 +102,12 @@ export default {
       console.log("onError", data);
     },
     handleNodeExpand(data, node) {
-      console.log("handleNodeExpand", data);
+      console.log("handleNodeExpand", data, node);
       this.defaultExpandedKeys.push(data.nodeId);
+      this.handleNodeClick(data);
     },
     handleNodeCollapse(data, node) {
+      console.log("handleNodeCollapse", data, node);
       postOrderTraversal({
         root: data,
         cb: (...args) => {
@@ -116,6 +118,8 @@ export default {
           );
         },
       });
+
+      this.handleNodeClick(data);
     },
     handleNodeClick(data) {
       this.currentNode = data;

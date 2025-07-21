@@ -19,7 +19,6 @@
             :filter-node-method="filterNode"
             @node-expand="handleNodeExpand"
             @node-collapse="handleNodeCollapse"
-            @node-click="handleNodeClick"
           />
         </div>
       </hite-form-item>
