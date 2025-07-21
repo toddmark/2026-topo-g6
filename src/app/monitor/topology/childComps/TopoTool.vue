@@ -268,11 +268,11 @@
         </el-tooltip>
 
         <!-- 删除 -->
-        <el-tooltip key="delete" content="删除" placement="bottom">
+        <!-- <el-tooltip key="delete" content="删除" placement="bottom">
           <span @click="clickToolItem('delete')" class="tools-item">
             <hite-svg-theme :icon="'#icon-shanchu'" />
           </span>
-        </el-tooltip>
+        </el-tooltip> -->
 
         <!-- 清空已删除 -->
         <el-tooltip v-if="hasDeletedNodes" key="cleanDelete" content="清空已删除" placement="bottom">

@@ -218,6 +218,13 @@ async function contextEvent({ mainTopo, type, model, event }) {
       // 这里是单击事件
       deleteEventHandle([], [], mainTopo, event).onClick();
       break;
+    case "topoDelete":
+      const node = mainTopo.graph.findById(model.id);
+      node.setState("selected", true);
+      mainTopo.$refs.topoTool.clickToolItem('delete', {cancel: () => {
+        node.setState("selected", false);
+      }});
+      break;
 
     default:
       console.log("type", type);
@@ -322,6 +329,19 @@ function showContextMenu(menuList, model, mainTopo, event) {
 
     // 删除资源
     // result.push(deleteEventHandle(allSelectedNodes, allSelectedEdges, mainTopo, event))
+
+    result.push({
+      id: "topo-delete",
+      name: "topoDelete",
+      label: "删除",
+      onClick: () => {
+        if (model.config.hasDeleted) {
+          mainTopo.$message.error("资源已删除");
+          return;
+        }
+        contextEvent({ mainTopo, type: 'topoDelete', model, event });
+      },
+    })
   }
 
   // 权限校验逻辑

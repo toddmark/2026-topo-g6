@@ -150,7 +150,7 @@ export default {
           break;
 
         case "delete":
-          this.delete();
+          this.delete(value);
           break;
 
         case "cleanDelete":
@@ -831,7 +831,12 @@ export default {
         {
           type: "warning",
         }
-      );
+      ).catch((res) => {
+        if(options?.cancel && typeof options.cancel === 'function') {
+          options.cancel();
+        }
+      });
+
       if (result !== "confirm") {
         return;
       }
