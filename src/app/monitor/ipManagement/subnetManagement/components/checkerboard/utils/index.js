@@ -116,7 +116,7 @@ export const isShowLastType = (args = {}) => {
   const { data } = args;
   const { ipStatus, lastType } = data;
 
-  return ipStatus === ONLINE_STATUS && lastType != null;
+  return ipStatus === ONLINE_STATUS && lastType != null && lastType !== "";
 };
 
 export const getIpStatusValue = (args = {}) => {
