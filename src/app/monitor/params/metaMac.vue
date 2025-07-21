@@ -6,7 +6,7 @@
         <hite-button @click="batchDel">删除</hite-button>
       </template>
     </hite-main-table>
-    <hite-dialog title="参数" :visible.sync="add.visible" width="30%" @close="closeAdd">
+    <hite-dialog title="参数" :visible.sync="add.visible" width="550px" @close="closeAdd">
       <hite-form v-if="add.visible" :model="add.data" :rules="rules" label-position="right" label-width="120px" ref="add"
         class="dialog-form">
         <hite-form-item label="mac" prop="name">
@@ -32,6 +32,7 @@
 import paramService from "@/api/monitor/paramService.js";
 import modelService from "@/api/monitor/modelService.js";
 import { tryParse } from "@/utils/index";
+import { formatMacData } from "./utils/index";
 
 export default {
   components: {
@@ -80,8 +81,8 @@ export default {
   created() {
     this.getTreeData().then(() => {
       this.config.columns = [
-        { name: "name", label: "mac", width: 100 },
-        { name: "value", label: "厂商", type: 'enum', options: this.modelOptions, width: 100 }
+        { name: "name", label: "mac", width: 150, widthFixed: true },
+        { name: "_manufacturer", label: "厂商", width: 200 },
       ]
       this.showTable = true
     })
@@ -91,7 +92,7 @@ export default {
       config.type = "mac";
       paramService.page(config).then(res => {
         if (res.status == 200) {
-          this.data = res.data.rows;
+          this.data = formatMacData(res.data.rows);
           this.config.total = res.data.total;
         } else {
           this.$error("读取失败", res);
