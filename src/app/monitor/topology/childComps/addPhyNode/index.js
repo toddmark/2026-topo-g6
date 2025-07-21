@@ -71,6 +71,7 @@ export default {
       page: [],
       addNewHost: [],
       addNewSoftware: [],
+      cursorEvent: null,
     };
   },
 
@@ -86,6 +87,12 @@ export default {
   },
 
   methods: {
+    showVisible(event) {
+      this.visible = true;
+      if (event) {
+        this.cursorEvent = event;
+      }
+    },
     queryList(config) {
       const resourceIds = this.graph
         .getNodes()
@@ -149,6 +156,12 @@ export default {
         startPoint.y = Math.min(...rightTop.y); // 取最小Y值为新的起始Y坐标
       }
 
+      if(this.cursorEvent) {
+        startPoint.x = this.cursorEvent.x - 100;
+        startPoint.y = this.cursorEvent.y;
+        this.cursorEvent = null;
+      }
+
       // 创建节点模型和布局计算
       const createNodes = [];
       const nodesResourceIds = [];
@@ -170,10 +183,7 @@ export default {
           resourceType: "2",
           label: item.label,
           img: this.__getResourceIcon(item),
-          type:
-            this.topoConfig.nodeStyle === "normal"
-              ? "topo-node"
-              : "topo-node-card",
+          type: this.topoConfig.nodeStyle === "normal" ? "topo-node" : "topo-node-card",
           config: { ...topoNodeData.config, resourceInfo: null },
           x: startPoint.x + 125 * col, // X坐标 = 起始X + 列号*125
           y: startPoint.y + 100 * row, // Y坐标 = 起始Y + 行号*100
@@ -205,8 +215,7 @@ export default {
 
         createNodes.forEach((item) => {
           const newModel = { ...item };
-          const resourceInfo =
-            list.filter((dItem) => dItem.id === item.resourceId)[0] || {};
+          const resourceInfo = list.filter((dItem) => dItem.id === item.resourceId)[0] || {};
           newModel.config.resourceInfo = { ...resourceInfo };
           newModel.img = resourceInfo.icon || newModel.img;
           newModel.ip = resourceInfo.ip;
@@ -225,7 +234,7 @@ export default {
           const currentNodes = this.graph.getNodes();
           res.forEach((item, index) => {
             const node = currentNodes.find(
-              (current) => current.getModel().resourceId === item.resourceId
+              (current) => current.getModel().resourceId === item.resourceId,
             );
             if (node) {
               const model = node.getModel();
@@ -303,10 +312,7 @@ export default {
           const allLinks = res.data.rows;
           let createEdge = [];
           allLinks.forEach((item) => {
-            if (
-              allResourceIds.includes(item.toId) &&
-              allResourceIds.includes(item.fromId)
-            ) {
+            if (allResourceIds.includes(item.toId) && allResourceIds.includes(item.fromId)) {
               // 资源都存在于拓扑图中，就可以划线
 
               let edge = {
@@ -328,20 +334,16 @@ export default {
                 toResourceId: item.toId,
               };
               const source = allNodes.filter(
-                (node) => node.getModel().resourceId === item.fromId
+                (node) => node.getModel().resourceId === item.fromId,
               )[0];
-              const target = allNodes.filter(
-                (node) => node.getModel().resourceId === item.toId
-              )[0];
+              const target = allNodes.filter((node) => node.getModel().resourceId === item.toId)[0];
               const sourceModel = source.getModel();
               edge.source = sourceModel.id;
               const targetModel = target.getModel();
               edge.target = targetModel.id;
               if (
-                sourceModel.config.resourceInfo.workingState.toUpperCase() ===
-                  "OFFLINE" ||
-                targetModel.config.resourceInfo.workingState.toUpperCase() ===
-                  "OFFLINE"
+                sourceModel.config.resourceInfo.workingState.toUpperCase() === "OFFLINE" ||
+                targetModel.config.resourceInfo.workingState.toUpperCase() === "OFFLINE"
               ) {
                 edge.deviceOff = true;
               }
@@ -353,10 +355,8 @@ export default {
 
               if (edge.monitorState !== "0") {
                 if (
-                  sourceModel.config?.resourceInfo?.workingState?.toUpperCase() ===
-                    "OFFLINE" ||
-                  targetModel.config?.resourceInfo?.workingState?.toUpperCase() ===
-                    "OFFLINE"
+                  sourceModel.config?.resourceInfo?.workingState?.toUpperCase() === "OFFLINE" ||
+                  targetModel.config?.resourceInfo?.workingState?.toUpperCase() === "OFFLINE"
                 ) {
                   edge.deviceOff = true;
                 }
@@ -390,8 +390,7 @@ export default {
             createEdge.forEach((item) => {
               const newModel = { ...item };
               const resourceInfo =
-                res.data.filter((dItem) => dItem.id === item.resourceId)[0] ||
-                {};
+                res.data.filter((dItem) => dItem.id === item.resourceId)[0] || {};
               newModel.config.resourceInfo = { ...resourceInfo };
               if (resourceInfo.stpStatus) {
                 newModel.stpStatus = resourceInfo.stpStatus;
@@ -400,9 +399,7 @@ export default {
               // 默认链路名称处理
               newModel.config.linkLabelType = this.topoConfig.linkLabelType;
               newModel.label = formatEdgeLabel(newModel);
-              const getCurrentId = this.graph
-                .getEdges()
-                .map((item) => item.getModel().id);
+              const getCurrentId = this.graph.getEdges().map((item) => item.getModel().id);
               // ！必须判断当前绘制了哪些temp的链路，因为此处的绘制与hubPathAlgorithm的绘制有逻辑重叠之处，无法彻底避免，或者说没有避免的必要
               if (!getCurrentId.includes(newModel.id)) {
                 this.graph.addItem("edge", newModel);
@@ -414,7 +411,7 @@ export default {
               const currentEdges = this.graph.getEdges();
               res.forEach((item, index) => {
                 const edge = currentEdges.find(
-                  (current) => current.getModel().resourceId === item.resourceId
+                  (current) => current.getModel().resourceId === item.resourceId,
                 );
                 if (edge) {
                   const model = edge.getModel();
@@ -444,9 +441,7 @@ export default {
             const initNewSoftware = allNodes
               .filter((item) => item.getModel().config?.hostId)
               .map((item) => item.getModel());
-            const allEdges = this.graph
-              .getEdges()
-              .map((item) => item.getModel());
+            const allEdges = this.graph.getEdges().map((item) => item.getModel());
             this.addNewSoftware = initNewSoftware;
           }
         }
@@ -457,10 +452,10 @@ export default {
           this.addNewSoftware.forEach((softwareItem) => {
             const currentHostId = softwareItem.config.hostId;
             const sourceNode = allNodes?.filter(
-              (item) => item.getModel().resourceId === softwareItem.resourceId
+              (item) => item.getModel().resourceId === softwareItem.resourceId,
             )[0];
             const targetNode = allNodes?.filter(
-              (item) => item.getModel().resourceId === currentHostId
+              (item) => item.getModel().resourceId === currentHostId,
             )[0];
 
             if (sourceNode && targetNode) {
@@ -471,8 +466,7 @@ export default {
               });
               // 如果画的线已经存在，那么不画
               let ifExist = allEdges.find(
-                (item) =>
-                  item.source === edge.source && item.target === edge.target
+                (item) => item.source === edge.source && item.target === edge.target,
               );
               if (!ifExist) {
                 this.graph.addItem("edge", edge);
@@ -485,19 +479,17 @@ export default {
           this.addNewHost.forEach((hostItem) => {
             const currentHostId = hostItem.resourceId;
             const sourceNode = allNodes?.filter(
-              (item) => item.getModel().resourceId === hostItem.resourceId
+              (item) => item.getModel().resourceId === hostItem.resourceId,
             )[0];
             const targetNode = allNodes?.filter(
-              (item) => item.getModel().config.hostId === currentHostId
+              (item) => item.getModel().config.hostId === currentHostId,
             );
 
             if (sourceNode && targetNode.length > 0) {
               targetNode.forEach((targetItem) => {
                 if (
                   this.addNewSoftware.some(
-                    (softwareItem) =>
-                      softwareItem.resourceId ===
-                      targetItem.getModel().resourceId
+                    (softwareItem) => softwareItem.resourceId === targetItem.getModel().resourceId,
                   )
                 ) {
                   return;
@@ -521,14 +513,12 @@ export default {
     checkifHasHublink(nodes) {
       const newAddResourceIds = this.graph
         .getNodes()
-        .filter(
-          (item) =>
-            item.getModel().id.includes("temp") && item.getModel().resourceId
-        )
+        .filter((item) => item.getModel().id.includes("temp") && item.getModel().resourceId)
         .map((item) => item.getModel().resourceId);
-      const currentNode = JSON.parse(
-        window.localStorage.getItem("currentTopoNode")
-      ) || { id: null, isLeaf: null };
+      const currentNode = JSON.parse(window.localStorage.getItem("currentTopoNode")) || {
+        id: null,
+        isLeaf: null,
+      };
 
       if (currentNode.id) {
         getHubLink(currentNode.id, newAddResourceIds).then((res) => {
@@ -546,7 +536,7 @@ export default {
                   x: Math.max(...nodes.map((item) => item.x)),
                   y: Math.min(...nodes.map((item) => item.y)),
                 };
-                console.log(`☢️ getHubLink startPoint`, startPoint)
+                console.log(`☢️ getHubLink startPoint`, startPoint);
                 drawHubPath({
                   needToDraw,
                   linkList,
@@ -586,28 +576,24 @@ export default {
           const resourceIds = newModelArr.map((item) => {
             return item.resourceId;
           });
-          alarmService
-            .getAlarmLevelAndCountByResourceId(resourceIds)
-            .then((res) => {
-              if (res.status === 200 && res.data.length > 0) {
-                newModelArr = newModelArr.map((item) => {
-                  const newState = res.data.find(
-                    (alarm) => alarm.resourceId === item.resourceId
-                  );
-                  if (newState) {
-                    return {
-                      ...item,
-                      maxLevel: newState.alarmLevel,
-                      alarmCount: newState.alarmCount,
-                    };
-                  } else {
-                    return {};
-                  }
-                });
-                newModelArr = newModelArr.filter((item) => item.resourceId);
-                resolve(newModelArr);
-              }
-            });
+          alarmService.getAlarmLevelAndCountByResourceId(resourceIds).then((res) => {
+            if (res.status === 200 && res.data.length > 0) {
+              newModelArr = newModelArr.map((item) => {
+                const newState = res.data.find((alarm) => alarm.resourceId === item.resourceId);
+                if (newState) {
+                  return {
+                    ...item,
+                    maxLevel: newState.alarmLevel,
+                    alarmCount: newState.alarmCount,
+                  };
+                } else {
+                  return {};
+                }
+              });
+              newModelArr = newModelArr.filter((item) => item.resourceId);
+              resolve(newModelArr);
+            }
+          });
         }
       });
     },

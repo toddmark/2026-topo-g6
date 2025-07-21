@@ -19,5 +19,6 @@ selenium-debug.log
 *.njsproj
 *.sln
 *.local
+.prettierrc
 
 yarn.lock

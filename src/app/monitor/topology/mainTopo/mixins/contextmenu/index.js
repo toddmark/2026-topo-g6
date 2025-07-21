@@ -15,10 +15,10 @@ export default {
       if (event.item) {
         const type = event.item.getType();
         const model = event.item.getModel();
-        if(this.mode ==='widget') {
+        if (this.mode === "widget") {
           return false;
         }
-        if (model.type === 'topo-node-terminal') {
+        if (model.type === "topo-node-terminal") {
           return false;
         }
 
@@ -59,9 +59,7 @@ export default {
           }
 
           if (config?.contextMenuInfo?.length > 0) {
-            const checkedLength = config.contextMenuInfo.filter(
-              (item) => item.checked
-            ).length;
+            const checkedLength = config.contextMenuInfo.filter((item) => item.checked).length;
             if (checkedLength === 0) {
               return false;
             }
@@ -89,7 +87,7 @@ export default {
         }
 
         // 权限校验逻辑
-        items = filterByPermission({menuItems: items, self: this});
+        items = filterByPermission({ menuItems: items, self: this });
         // 权限校验逻辑 end
 
         this.$contextmenu({
@@ -102,7 +100,7 @@ export default {
       }
 
       if (!event.item && event.target.isCanvas()) {
-        let items = getCanvasMenu(this);
+        let items = getCanvasMenu(this, event);
         items = filterByPermission({ menuItems: items, self: this });
         if (items.length > 0) {
           this.$contextmenu({

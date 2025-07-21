@@ -141,7 +141,7 @@ export default {
           break;
 
         case "addPhyNode":
-          this.$refs["addPhyNode"].visible = true;
+          this.$refs["addPhyNode"].showVisible(value);
           break;
 
         case "addEdge":
