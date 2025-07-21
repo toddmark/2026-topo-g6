@@ -11,7 +11,7 @@
           <template #headers>
             <hite-button permission="sso:role:add" @click="roleAdd">新增</hite-button>
             <hite-button permission="sso:role:del" @click="roleDelAll">删除</hite-button>
-            <upload-excel
+            <!-- <upload-excel
               v-permission="['sso:role:add']"
               key="import"
               class="import-btn"
@@ -27,7 +27,7 @@
               @click="exportResource"
               :loading="exportResourceLoading"
             >导出</hite-button
-            >
+            > -->
           </template>
         </hite-main-table>
 
