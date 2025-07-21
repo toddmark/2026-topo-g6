@@ -886,6 +886,7 @@ export default {
         xAxis: {
           type: "category",
           data: collectorTime,
+          boundaryGap: false,
           axisLine: {
             lineStyle: {
               color: this.$$theme == "dark" ? "#555B67" : "#DEDEDE",
@@ -900,22 +901,6 @@ export default {
             // formatter: function (value) {
             //   return utils.timestampToString(value, "HH:mm:ss");
             // },
-          },
-        },
-        timeline: {
-          axisType: "category",
-          data: collectorTime,
-          left: -4,
-          right: -10,
-          bottom: 0,
-          playInterval: 1000,
-          autoPlay: true,
-          symbol: "none",
-          loop: false,
-          label: {
-            formatter: function (value) {
-              return utils.timestampToString(value, "HH:mm:ss");
-            },
           },
         },
         yAxis: {
@@ -941,11 +926,28 @@ export default {
             },
           },
         },
+        timeline: {
+          axisType: "category",
+          data: collectorTime,
+          left: -4,
+          right: -10,
+          bottom: 0,
+          playInterval: 1000,
+          autoPlay: true,
+          symbol: "none",
+          loop: false,
+          label: {
+            formatter: function (value) {
+              return utils.timestampToString(value, "HH:mm:ss");
+            },
+          },
+        },
         series: [
           {
             data: [],
             type: "line",
             symbolSize: 0,
+            width:'10%'
           },
         ],
         tooltip: {
