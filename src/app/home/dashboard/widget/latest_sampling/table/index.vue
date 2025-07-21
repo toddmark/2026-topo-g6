@@ -669,7 +669,8 @@ export default {
         if (res.status == 200) {
           const list = res.data.map((item) => {
             item.selectClass = this.settingData.resourceClass;
-            item.zoom = false
+            // 保持zoom状态
+            item.zoom = row.zoom
             return item;
           });
 
