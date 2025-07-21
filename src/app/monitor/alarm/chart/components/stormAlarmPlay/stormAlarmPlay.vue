@@ -911,6 +911,7 @@ export default {
           playInterval: 1000,
           autoPlay: true,
           symbol: "none",
+          loop: false,
           label: {
             formatter: function (value) {
               return utils.timestampToString(value, "HH:mm:ss");
@@ -1256,7 +1257,7 @@ export default {
   height: calc(100vh - 140px);
   width: 100%;
   position: relative;
-  margin-top: 20px;
+  margin-top: 4px;
 }
 
 .header-tools {
