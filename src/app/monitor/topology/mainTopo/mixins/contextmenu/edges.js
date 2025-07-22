@@ -10,8 +10,7 @@ const getEdgeClickItems = (mainTopo, item) => {
   let result = [];
   const originContextMenu = EDGE_RIGHT_MENU;
   let RIGHT_MENU = [];
-  const overContextMenu =
-    mainTopo.$$hiteConfig.topo.config.edge.overContextMenu;
+  const overContextMenu = mainTopo.$$hiteConfig.topo.config.edge.overContextMenu;
   if (overContextMenu) {
     RIGHT_MENU = overContextMenu.map((item) => {
       return originContextMenu.find((originItem) => originItem.id === item);
@@ -49,11 +48,7 @@ const getEdgeClickItems = (mainTopo, item) => {
             result.push({
               label: item.label,
               onClick: () => {
-                mainTopo.openResourcePerformanceDialog(
-                  model.resourceClass,
-                  model.resourceId,
-                  "performance"
-                );
+                mainTopo.openResourcePerformanceDialog(model.resourceClass, model.resourceId, "performance");
               },
             });
             break;
@@ -62,36 +57,19 @@ const getEdgeClickItems = (mainTopo, item) => {
             result.push({
               label: item.label,
               onClick: () => {
-                mainTopo.openResourcePerformanceDialog(
-                  model.resourceClass,
-                  model.resourceId,
-                  "resource"
-                );
+                mainTopo.openResourcePerformanceDialog(model.resourceClass, model.resourceId, "resource");
               },
             });
             break;
           case 4:
             // toDetail.call(mainTopo, model.resourceId, model.resourceClass, 3)
-            if (
-              hasPermission(
-                "cmdb:resource:PhysicalLink:del",
-                mainTopo.$store.getters.permissions
-              )
-            ) {
+            if (hasPermission("cmdb:resource:PhysicalLink:del", mainTopo.$store.getters.permissions)) {
               result.push({
                 label: item.label,
                 onClick: () => {
-                  const allSelectedEdges = mainTopo.graph.findAllByState(
-                    "edge",
-                    "selected"
-                  );
+                  const allSelectedEdges = mainTopo.graph.findAllByState("edge", "selected");
                   if (allSelectedEdges.length > 0) {
-                    deleteEventHandle(
-                      [],
-                      allSelectedEdges,
-                      mainTopo,
-                      null
-                    ).onClick();
+                    deleteEventHandle([], allSelectedEdges, mainTopo, null).onClick();
                   } else {
                     deleteEventHandle([], [], mainTopo, {
                       item: edgeItem,
@@ -107,9 +85,7 @@ const getEdgeClickItems = (mainTopo, item) => {
   }
 
   setTimeout(() => {
-    const menuContainer = document.getElementsByClassName(
-      "custom-topo-context"
-    )[0];
+    const menuContainer = document.getElementsByClassName("custom-topo-context")[0];
     if (menuContainer) {
       menuContainer.style.opacity = 1;
     }
