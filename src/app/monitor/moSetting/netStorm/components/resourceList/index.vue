@@ -1,7 +1,7 @@
 <template>
   <div class="resource-list">
     <div v-if="!readonly" class="btns">
-      <el-button type="text" @click="openAddResourceDialog">增加</el-button>
+      <el-button type="text" @click="openAddResourceDialog">选择</el-button>
       <el-button @click="batchDeleteResource" type="text">删除</el-button>
     </div>
     <div class="resource-table-container">

@@ -7,7 +7,7 @@
     :element-progress-loading-text-dot="testingCfg.textDot"
   >
     <div class="btn-container">
-      <hite-button @click="openResourceDialog">增加</hite-button>
+      <hite-button @click="openResourceDialog">选择</hite-button>
       <hite-button @click="batchDel">删除</hite-button>
       <hite-button :loading="testing" @click="handleTest">测试</hite-button>
     </div>
