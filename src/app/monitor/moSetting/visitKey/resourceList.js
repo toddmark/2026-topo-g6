@@ -290,7 +290,6 @@ export default {
         if (res.status == 200) {
           this.closeReconnect();
           this.refresh();
-          this.$success("设置成功");
           if (resolve) {
             resolve(res);
           }
