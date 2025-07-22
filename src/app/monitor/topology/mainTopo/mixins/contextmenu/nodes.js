@@ -61,11 +61,7 @@ async function contextEvent({ mainTopo, type, model, event }) {
       //     id: model.resourceId
       //   }
       // });
-      mainTopo.openResourcePerformanceDialog(
-        model.resourceClass,
-        model.resourceId,
-        "performance"
-      );
+      mainTopo.openResourcePerformanceDialog(model.resourceClass, model.resourceId, "performance");
       break;
     case "config_detail":
       //资源详情
@@ -77,11 +73,7 @@ async function contextEvent({ mainTopo, type, model, event }) {
       //     template: 'resource',
       //   }
       // });
-      mainTopo.openResourcePerformanceDialog(
-        model.resourceClass,
-        model.resourceId,
-        "resource"
-      );
+      mainTopo.openResourcePerformanceDialog(model.resourceClass, model.resourceId, "resource");
       break;
 
     case "ping":
@@ -234,15 +226,7 @@ function showContextMenu(menuList, model, mainTopo, event) {
   if (menuList) {
     if (mainTopo.$$hiteConfig.topo.config.node.deviceControl) {
       // 赫斯曼、海斯科、Moxa、东土、三旺、思科
-      const includeCls = [
-        "hirschmann",
-        "hiscom",
-        "moxa_switch",
-        "kyland",
-        "3onedata",
-        "cisco",
-        "fiberroad",
-      ];
+      const includeCls = ["hirschmann", "hiscom", "moxa_switch", "kyland", "3onedata", "cisco", "fiberroad"];
       if (includeCls.includes(model.resourceClass)) {
         if (menuList.every((item) => item.name !== "deviceControl")) {
           menuList.push({
@@ -271,9 +255,7 @@ function showContextMenu(menuList, model, mainTopo, event) {
     }
 
     const toolChildren = [];
-    const toolsType = menuList
-      .filter((item) => item.type === "tool")
-      .map((item) => item.name);
+    const toolsType = menuList.filter((item) => item.type === "tool").map((item) => item.name);
 
     menuList.forEach((item) => {
       if (item.checked) {
@@ -326,14 +308,12 @@ function showContextMenu(menuList, model, mainTopo, event) {
 
   // 权限校验逻辑
   if (model) {
-    result= filterByPermission({menuItems: result, self: mainTopo});
+    result = filterByPermission({ menuItems: result, self: mainTopo });
   }
   // 权限校验逻辑 end
 
   setTimeout(() => {
-    const menuContainer = document.getElementsByClassName(
-      "custom-topo-context"
-    )[0];
+    const menuContainer = document.getElementsByClassName("custom-topo-context")[0];
     const { bottom, height } = menuContainer.getBoundingClientRect();
 
     if (bottom > 940) {
@@ -389,7 +369,11 @@ const getNodes = (mainTopo, event) => {
   // 运行态
   if (mode === "default") {
     // 运行态选中多个物理图元
-    if (physicsNodes.length >= 2 && mode === "default") {
+    if (
+      physicsNodes.length >= 2 &&
+      physicsNodes.filter((item) => mainTopo.__isMeta(item.getModel().resourceClass, "switch")).length >= 1 &&
+      mode === "default"
+    ) {
       //创建网络风暴规则
       if (mainTopo.$$hiteConfig.topo.config.node.createStorm) {
         result.push({
@@ -399,9 +383,7 @@ const getNodes = (mainTopo, event) => {
             mainTopo.$toPage({
               name: "stormSettingAdd",
               params: {
-                resourceId: physicsNodes.map(
-                  (item) => item.getModel().resourceId
-                ),
+                resourceId: physicsNodes.map((item) => item.getModel().resourceId),
               },
             });
           },
@@ -411,13 +393,8 @@ const getNodes = (mainTopo, event) => {
         label: "链路识别",
         onClick: () => {
           // get topo selected
-          const selectedNodes = mainTopo.graph.findAllByState(
-            "node",
-            "selected"
-          );
-          const resourceIds = selectedNodes.map(
-            (item) => item.getModel().resourceId
-          );
+          const selectedNodes = mainTopo.graph.findAllByState("node", "selected");
+          const resourceIds = selectedNodes.map((item) => item.getModel().resourceId);
           mainTopo.$refs.linkRefresh.showDialog(resourceIds);
         },
       });
@@ -433,9 +410,7 @@ const getNodes = (mainTopo, event) => {
         // 需要去查询预置数据
         if (
           !config.contextMenuInfo ||
-          (config.contextMenuInfo?.length === 0 &&
-            !config?.hasDeleted &&
-            model.resourceId)
+          (config.contextMenuInfo?.length === 0 && !config?.hasDeleted && model.resourceId)
         ) {
           // 一定要判断 model.resourceId 因为topology.default 是不合适的类型
           toolService.getContextMenu(model.resourceClass).then((res) => {
@@ -445,9 +420,8 @@ const getNodes = (mainTopo, event) => {
             // </div>
             originData = res.data.reduce((list, item) => {
               // 数据库、中间件先去掉“性能详情”按钮，外加未知设备
-              const ifTargetMeta = ["database", "middleware", "device"].some(
-                (resourceClass) =>
-                  mainTopo.__isMeta(model.resourceClass, resourceClass)
+              const ifTargetMeta = ["database", "middleware", "device"].some((resourceClass) =>
+                mainTopo.__isMeta(model.resourceClass, resourceClass)
               );
               // 是否是性能详情
               const ifIndicatorDetail = item.columnValue === "indicator_detail";
@@ -477,8 +451,7 @@ const getNodes = (mainTopo, event) => {
               return list;
             }, []);
 
-            const overContextMenu =
-              mainTopo.$$hiteConfig.topo.config.node.overContextMenu;
+            const overContextMenu = mainTopo.$$hiteConfig.topo.config.node.overContextMenu;
             if (overContextMenu) {
               originData = originData.filter((item) => {
                 return overContextMenu.includes(item.name);
@@ -519,12 +492,14 @@ const getNodes = (mainTopo, event) => {
       },
       {
         label: "布局方式",
-        children: layoutOptions.filter(item => item.value !== 'dagre').map((item) => ({
-          label: item.label,
-          onClick: () => {
-            mainTopo.$refs.topoTool.changeLayoutType(item);
-          },
-        })),
+        children: layoutOptions
+          .filter((item) => item.value !== "dagre")
+          .map((item) => ({
+            label: item.label,
+            onClick: () => {
+              mainTopo.$refs.topoTool.changeLayoutType(item);
+            },
+          })),
       },
     ];
 
@@ -532,12 +507,10 @@ const getNodes = (mainTopo, event) => {
   }
 
   if (allSelectedNodes.length > 1) {
-    result.push(
-      deleteEventHandle(allSelectedNodes, allSelectedEdges, mainTopo)
-    );
+    result.push(deleteEventHandle(allSelectedNodes, allSelectedEdges, mainTopo));
   }
   // 权限校验逻辑
-  result = filterByPermission({menuItems: result, self: mainTopo});
+  result = filterByPermission({ menuItems: result, self: mainTopo });
   // 权限校验逻辑 end
 
   return result;
