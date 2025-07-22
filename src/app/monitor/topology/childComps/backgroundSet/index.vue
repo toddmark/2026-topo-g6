@@ -1,21 +1,12 @@
 <template>
   <hite-dialog title="背景" :visible="visible" width="55%" @close="close">
-    <el-tabs
-      v-model="currentTab"
-      class="background-set"
-      tab-position="left"
-      @tab-click="tabClick"
-    >
+    <el-tabs v-model="currentTab" class="background-set" tab-position="left" @tab-click="tabClick">
       <el-tab-pane label="背景" name="bg">
         <div class="tab-content">
           <div class="background-set-content">
             <hite-form :inline="true">
               <hite-form-item label="形式">
-                <hite-select
-                  class="select"
-                  v-model="bgType"
-                  @change="changeUploadCategory"
-                >
+                <hite-select class="select" v-model="bgType" @change="changeUploadCategory">
                   <el-option label="图片" value="0"></el-option>
                   <el-option label="纯色" value="1"></el-option>
                 </hite-select>
@@ -30,40 +21,17 @@
                 </hite-select>
               </hite-form-item>
               <hite-form-item label="上传背景" v-if="bgType === '0'">
-                <el-link
-                  style="position: relative; top: 1px"
-                  type="primary"
-                  @click="openUpload"
-                  >点击上传</el-link
-                >
-                <input
-                  type="file"
-                  ref="fileInput"
-                  style="display: none"
-                  @change="uploaded"
-                  accept=".png,.jpg,.svg"
-                />
-                <span class="uploadBg-text-info"
-                  >(支持png、jpg、svg格式，建议分辨率：1920*1080)</span
-                >
+                <el-link style="position: relative; top: 1px" type="primary" @click="openUpload">点击上传</el-link>
+                <input type="file" ref="fileInput" style="display: none" @change="uploaded" accept=".png,.jpg,.svg" />
+                <span class="uploadBg-text-info">(支持png、jpg、svg格式，建议分辨率：1920*1080)</span>
               </hite-form-item>
               <hite-form-item label="颜色" v-if="bgType === '1'">
-                <hite-color-picker
-                  v-model="backgroundSet.color"
-                  show-alpha
-                  popper-class="bg-set-popper"
-                  class="bg-set-picker"
-                  @change="renderBackgroundImg"
-                ></hite-color-picker>
+                <hite-color-picker v-model="backgroundSet.color" show-alpha popper-class="bg-set-popper"
+                  class="bg-set-picker" @change="renderBackgroundImg"></hite-color-picker>
               </hite-form-item>
             </hite-form>
-            <BgImgListVue
-              v-if="bgType === '0'"
-              v-model="backgroundSet.bgImg"
-              :imgList="bgImgList"
-              @change="changeImg"
-              @refresh="getTopologyBg"
-            />
+            <BgImgListVue v-if="bgType === '0'" v-model="backgroundSet.bgImg" :imgList="bgImgList" @change="changeImg"
+              @refresh="getTopologyBg" />
           </div>
         </div>
       </el-tab-pane>
@@ -71,43 +39,17 @@
         <div class="tab-content">
           <hite-form :inline="true">
             <hite-form-item label="上传背景">
-              <el-link
-                style="position: relative; top: 1px"
-                type="primary"
-                @click="openUpload"
-                >点击上传</el-link
-              >
-              <input
-                type="file"
-                ref="fileInput"
-                style="display: none"
-                @change="uploaded"
-                accept=".png,.jpg,.svg"
-              />
-              <span class="uploadBg-text-info"
-                >(支持png、jpg、svg格式，建议分辨率：1920*1080)</span
-              >
+              <el-link style="position: relative; top: 1px" type="primary" @click="openUpload">点击上传</el-link>
+              <input type="file" ref="fileInput" style="display: none" @change="uploaded" accept=".png,.jpg,.svg" />
+              <span class="uploadBg-text-info">(支持png、jpg、svg格式，建议分辨率：1920*1080)</span>
             </hite-form-item>
           </hite-form>
-          <BgImgListVue
-            :category="uploadCategory"
-            v-model="backgroundSet.floatImg.img"
-            :imgList="floatImgList"
-            @change="changeImg"
-            @refresh="getTopologyBg('topology.floatBg')"
-            :addMode="true"
-          />
-          <div
-            class="selected-list"
-            v-if="bgType === '2' && selectedFloatImgList.length > 0"
-          >
+          <BgImgListVue :category="uploadCategory" v-model="backgroundSet.floatImg.img" :imgList="floatImgList"
+            @change="changeImg" @refresh="getTopologyBg('topology.floatBg')" :addMode="true" />
+          <div class="selected-list" v-if="bgType === '2' && selectedFloatImgList.length > 0">
             <p>已选背景</p>
-            <el-upload
-              class="background-set-upload-list"
-              action="https://jsonplaceholder.typicode.com/posts/"
-              :on-remove="handleRemove"
-              :file-list="selectedFloatImgList"
-            >
+            <el-upload class="background-set-upload-list" action="https://jsonplaceholder.typicode.com/posts/"
+              :on-remove="handleRemove" :file-list="selectedFloatImgList">
             </el-upload>
           </div>
         </div>
@@ -130,6 +72,14 @@ const imgCategory = {
   bg: "topology.bg",
   float: "topology.floatBg",
 };
+
+const BgStyleMap = {
+  "0": { value: "background-size: cover; background-repeat: no-repeat;background-position: 0 0;", label: "填充" },
+  "1": { value: "background-size: contain;background-repeat: no-repeat;background-position: 0 0;", label: "适应" },
+  "2": { value: "background-size: 100% 100%;background-repeat: no-repeat;background-position: center;", label: "拉伸" },
+  "3": { value: "background-size: auto;background-repeat: repeat;background-position: 0 0;", label: "平铺" },
+  "4": { value: "background-size: auto;background-repeat: no-repeat;background-position: center;", label: "居中" }
+}
 
 export default {
   name: "BackgroundSet",
@@ -159,6 +109,12 @@ export default {
     value: {
       handler(newVal) {
         this.backgroundSet = JSON.parse(JSON.stringify(newVal));
+        for (let key in Object.values(BgStyleMap)) {
+          if (BgStyleMap[key].value === newVal.bgStyle) {
+            this.bgStyle = key;
+          }
+
+        }
       },
       immediate: true,
     },
