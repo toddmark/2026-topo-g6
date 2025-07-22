@@ -388,7 +388,7 @@ export default {
           updateSampling({ data: this.edit.data })
             .then(() => {
               this.$success("更新成功");
-              this.closeEdit();
+              this.closeEdit({ needValidate: false });
               this.loadPage();
             })
             .catch((err) => {
@@ -397,13 +397,17 @@ export default {
         }
       });
     },
-    async closeEdit() {
-      if (this.unsaveObj[`edit.data`]) {
-        const { action } = await this.$commonHiteConfirm({
-          text: "有数据未保存，要返回吗?",
-        });
+    async closeEdit(args = {}) {
+      const { needValidate = true } = args;
 
-        if (action !== "confirm") return;
+      if (needValidate) {
+        if (this.unsaveObj[`edit.data`]) {
+          const { action } = await this.$commonHiteConfirm({
+            text: "有数据未保存，要返回吗?",
+          });
+
+          if (action !== "confirm") return;
+        }
       }
 
       this.$deleteUnwatchMap({ props: ["edit.data"] });
