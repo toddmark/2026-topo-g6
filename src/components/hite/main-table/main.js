@@ -281,10 +281,19 @@ export default {
     onPageNumChange(pageNum) {
       this.config.pageNum = pageNum;
       this.loadPage();
+      this.scrollToTop();
     },
     onSizeChange(pageSize) {
       this.$set(this.config, "pageSize", pageSize);
       this.loadPage();
+      this.scrollToTop();
+    },
+    scrollToTop() {
+      const staticTable = this.$refs.table;
+
+      if (staticTable) {
+        staticTable.scrollTo(0, 0);
+      }
     },
     getSelection() {
       return this.$refs.table.getSelection();

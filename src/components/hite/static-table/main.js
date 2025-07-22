@@ -616,6 +616,13 @@ export default {
       }
       return this.findParentEle(node.parentNode, target)
     },
+    scrollTo(...args) {
+      const bodyWrapper = this.$refs.table?.bodyWrapper;
+
+      if (bodyWrapper) {
+        bodyWrapper.scrollTo(...args);
+      }
+    },
     tableRowClassName({ row, rowIndex }) {
       let rowClass = this.config.selectMode == 'single' ? 'rowClassNameCursorPoint' : 'rowClassName'
       // if (row[this.rowKey] === this.currentIndex) { // currentIndex变化会引起列表重新渲染，引起卡顿
