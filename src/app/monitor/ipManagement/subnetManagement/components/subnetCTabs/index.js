@@ -45,8 +45,10 @@ export default {
         this.ifShowTabs = true;
       });
     },
-    reload() {
-      this.getScanStatus();
+    async reload() {
+      // 先获取扫描状态，再刷新子组件
+      await this.getScanStatus();
+
       if (this.$refs.checkerboard) {
         this.$refs.checkerboard.reload();
       }
