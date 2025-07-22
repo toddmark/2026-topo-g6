@@ -125,7 +125,7 @@
         <hite-form :model="testForm" :rules="testRules" label-position="right" label-width="80px" ref="testForm" class="dialog-form">
           <input type="hidden" v-model="testForm.code"/>
           <hite-row>
-            <hite-form-item v-if="isShowAccountFormItem" label="账号" prop="receiver">
+            <hite-form-item v-if="isShowAccountFormItem" label="邮箱账号" prop="receiver">
               <hite-input v-model="testForm.receiver" placeholder="请输入"></hite-input>
             </hite-form-item>
           </hite-row>
