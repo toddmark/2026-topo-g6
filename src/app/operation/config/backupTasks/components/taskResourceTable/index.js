@@ -315,6 +315,7 @@ export default {
         return;
       }
 
+      const excludeMetaClass = ["huaweiAP"];
       const filters = [
         this.__newFilter({
           column: "id",
@@ -325,6 +326,11 @@ export default {
           column: "monitorState",
           comparison: "EQ",
           params: "1",
+        }),
+        this.__newFilter({
+          column: "metaClass",
+          comparison: "N_I",
+          params: excludeMetaClass,
         }),
       ];
       model.filters = this.__andFilters(model.filters, filters);
