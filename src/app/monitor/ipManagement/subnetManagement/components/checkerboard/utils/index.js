@@ -1,5 +1,5 @@
 import { isEmptyStrOrNull, toPureNumber } from "@/utils/index";
-import { ONLINE_STATUS, OFFLINE_STATUS } from "./config";
+import { ONLINE_STATUS, OFFLINE_STATUS, UNKNOWN_STATUS } from "./config";
 
 export const getGroupName = ({ total = 255, groupSize = 20 } = {}) => {
   const groupName = [];
@@ -77,9 +77,9 @@ export const getIsUsed = (args = {}) => {
   let { data, durationDays } = args;
   const usedStatuses = [ONLINE_STATUS]; // 在线肯定是已使用
 
-  // 如果durationDays（筛选范围）为空，那么在线、离线都算作已使用
+  // 如果durationDays（筛选范围）为空，那么在线、离线、未检测都算作已使用
   if (isEmptyStrOrNull(durationDays)) {
-    usedStatuses.push(OFFLINE_STATUS);
+    usedStatuses.push(OFFLINE_STATUS, UNKNOWN_STATUS);
   } else {
     // 筛选范围不为空，首先在线的肯定是已使用，那么判断离线的时长是否在范围内
     // 如果在范围内，那么离线的也是已使用
@@ -93,8 +93,8 @@ export const getIsUsed = (args = {}) => {
         usedStatuses.push(data.ipStatus);
       }
     } else {
-      // 没有离线范围durationDays，那么离线的也是已使用
-      usedStatuses.push(OFFLINE_STATUS);
+      // 没有离线范围durationDays，那么离线、未检测的也是已使用
+      usedStatuses.push(OFFLINE_STATUS, UNKNOWN_STATUS);
     }
   }
 

@@ -66,7 +66,7 @@ export default {
       loading: false,
       form: {
         isShowNeverUsed: false,
-        durationDays: null,
+        durationDays: 1,
       },
       ipAllocateDialogConfig: getIpAllocateDialogConfig(),
       contextMenuItem: null,
