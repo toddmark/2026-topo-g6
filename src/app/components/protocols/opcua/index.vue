@@ -222,6 +222,7 @@ export default {
     },
     closeTool() {
       this.config.visible = false;
+      this.clearResult();
 
       this.$nextTick(() => {
         this.config.tool = {};
@@ -281,7 +282,7 @@ export default {
         this.config.params.opcuaMessageSecurityMode = "None";
         this.config.params.username = "";
         this.config.params.password = "";
-        this.config.params.port = void 0;
+        this.config.params.port = 4840;
         this.$nextTick(() => {
           this.$refs.form.clearValidate();
         });
