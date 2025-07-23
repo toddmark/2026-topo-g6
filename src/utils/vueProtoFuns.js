@@ -1,5 +1,10 @@
 import utils from '@/utils/utils';
-import { path2Value, removeElement, isSystemUpTime } from "@/utils/index";
+import {
+  path2Value,
+  removeElement,
+  isSystemUpTime,
+  getDecimalPlaces,
+} from "@/utils/index";
 import filterUtils from "@/utils/filterUtils";
 import formUtils from "@/app/form/service/formUtils";
 import axios from 'axios';
@@ -17,6 +22,7 @@ import mibOidService from '@/api/monitor/mibOidService.js';
 
 export default {
   path2Value,
+  __getDecimalPlaces: getDecimalPlaces,
   $hiteConfirm(message, title, options) {
     return MessageBox.confirm(message, title, options)
   },
