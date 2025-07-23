@@ -134,7 +134,7 @@ export const getTreeData = ({
   }
   let treeData = []
   const treeAlarmTypes = store.state.app.config.alarm.config.treeAlarmTypes
-  if(treeAlarmTypes.includes('perf') && (targetTypes == null || targetTypes.includes('perf')) && !excludeAlarmTypeArr.includes('perf')) {
+  if(treeAlarmTypes.includes('perf') && (targetTypes == null || targetTypes.includes('perf') || targetTypes.includes('offline')) && !excludeAlarmTypeArr.includes('perf')) {
     const perfData = {
       id: -1,
       label: "性能告警",
