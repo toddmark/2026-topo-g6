@@ -156,8 +156,8 @@ export default {
       console.log("handleNodeExpand", data, node);
       // 将节点ID添加到展开列表中
       this.defaultExpandedKeys.push(data.nodeId);
-      // 触发节点点击事件
-      this.handleNodeClick(data);
+      // 设置当前选中节点并查询节点数据
+      this.setCurrentNodeAndQuery(data);
     },
     /**
      * 处理节点折叠事件
@@ -179,18 +179,28 @@ export default {
         },
       });
 
-      // 触发节点点击事件
-      this.handleNodeClick(data);
+      // 设置当前选中节点并查询节点数据
+      this.setCurrentNodeAndQuery(data);
+    },
+    /**
+     * 设置当前选中节点并查询节点数据
+     * @param {Object} data 节点数据
+     */
+    setCurrentNodeAndQuery(data) {
+      // 设置当前选中节点
+      this.currentNode = data;
+      // 查询节点数据
+      this.queryNode(data);
     },
     /**
      * 处理节点点击事件
      * @param {Object} data 节点数据
      */
     handleNodeClick(data) {
-      // 设置当前选中节点
-      this.currentNode = data;
-      // 查询节点数据
-      this.queryNode(data);
+      // 只有变量节点点击时才查询节点数据，父节点点击时通过handleNodeExpand和handleNodeCollapse处理
+      if (data.nodeClass === "Variable") {
+        this.setCurrentNodeAndQuery(data);
+      }
     },
     /**
      * 查询节点数据
