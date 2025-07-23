@@ -2,6 +2,7 @@ import programService from "@/api/monitor/programService";
 import toolsDialog from "./protocols/toolsDialog/index.vue";
 import { getDefaultConfig, name2Config } from "./protocols/utils/config";
 import { protocol2Name, isShowTestBtn } from "./utils/config";
+import { isScriptHasVariable } from "./utils/index";
 
 export default {
   name: 'program',
@@ -160,6 +161,9 @@ export default {
       if (!config) return;
 
       if (name === "snmp") {
+        if (isScriptHasVariable({ script: row.script })) {
+          return this.$errorTip("采集脚本含有变量，测试不可用。");
+        }
         row.protocol = row.type;
         config.params.scriptContent = row.script;
         config.params.parameters.snmpVersion = "2c";
