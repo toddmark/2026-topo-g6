@@ -68,13 +68,14 @@ export default {
     async submit() {
       const valid = await this.validate();
 
-      if (!valid) return;
+      if (!valid) return Promise.resolve();
 
       const form = JSON.parse(JSON.stringify(this.form));
       const links = JSON.parse(JSON.stringify(this.links));
       const dResult = await deleteResource({ resourceId: form.id });
       if (!dResult.success) {
-        return this.$errorTip(`删除失败: ${dResult.message}`);
+        this.$errorTip(`删除失败: ${dResult.message}`);
+        return Promise.resolve();
       }
 
       form.id = null;
@@ -85,7 +86,8 @@ export default {
       );
       const cResult = await createResource({ resource: form });
       if (!cResult.success) {
-        return this.$errorTip(`创建失败: ${cResult.message}`);
+        this.$errorTip(`创建失败: ${cResult.message}`);
+        return Promise.resolve();
       }
 
       const id = cResult.data.id;
@@ -105,12 +107,15 @@ export default {
 
         const cLinkResult = await createResource({ resource: link });
         if (!cLinkResult.success) {
-          return this.$errorTip(`创建链路失败: ${cLinkResult.message}`);
+          this.$errorTip(`创建链路失败: ${cLinkResult.message}`);
+          return Promise.resolve();
         }
       }
 
       this.$success("修改成功！");
       this.close();
+
+      return Promise.resolve();
     },
     async confirm() {
       this.cfmLoading = true;
