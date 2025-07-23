@@ -1614,7 +1614,7 @@ export default {
             this.refreshPortStatus({ data });
           } else {
             this.loading = false
-            this.$errorTip('端口' + title + '失败:' + res.message);
+            this.$errorTip('端口' + title + '失败，' + res.message);
           }
         })
       }).catch(() => {
