@@ -559,7 +559,6 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
         }
       }
     }
-    console.log("edge", edge.style);
     result.push(edge);
   });
   return result;

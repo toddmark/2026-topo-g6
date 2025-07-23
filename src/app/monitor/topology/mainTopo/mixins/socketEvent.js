@@ -378,7 +378,14 @@ export default {
             });
 
           renderHull(this.graph, nodesIds, combosId, this.config);
+        } else {
+          // 清空网络风暴状态
+          renderHull(this.graph, [], [], this.config);
         }
+      }
+      // 清空网络风暴状态
+      if(val.storm_config_change) {
+        renderHull(this.graph, [], [], this.config);
       }
     },
 

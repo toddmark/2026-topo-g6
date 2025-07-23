@@ -131,6 +131,7 @@
     <hite-beeper type="websocket" topics="topology_line_delete" @beep="refreshCurrentTopoByWS"></hite-beeper>
     <hite-beeper type="websocket" topics="topology_resource_working_state_change" @beep="listenNodeState"></hite-beeper>
     <hite-beeper type="websocket" topics="storm_topology_change" @beep="socketGraphChange"></hite-beeper>
+    <hite-beeper type="websocket" topics="storm_config_change" @beep="socketGraphChange"></hite-beeper>
   </div>
 </template>
 
