@@ -658,6 +658,7 @@ export default {
               });
             })
             .finally(() => {
+              console.log('dddline',data.lines);
               this.topoData.edges = edgesToG6(
                 data.lines,
                 this.config,

@@ -121,6 +121,7 @@ export const lightCable = [
 
 export const floatBg = "floatBg";
 
+// 全局配置模块的表单数据，应当包含于originConfigInit数据
 export const originConfigInit = {
   canvasX: 0,
   canvasY: 0,
@@ -134,6 +135,7 @@ export const originConfigInit = {
   },
   labelColor: getDefaultColor(),
   lineTextColor: getDefaultColor(),
+  nodeSize: 50,
   eagleEye: true,
   topoAlarm: false,
   name: "",
