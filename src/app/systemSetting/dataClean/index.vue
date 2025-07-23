@@ -21,27 +21,27 @@
             <hite-row>
               <hite-col :span="12">
                 <hite-form-item label="trap信息保存天数" prop="trapKeepDays">
-                  <hite-input-number v-model="config.trapKeepDays" :min=1 :step=1 :controls="false"/>
+                  <hite-input-number v-model="config.trapKeepDays" :min=1 :max="99999999" :step=1 :controls="false"/>
                 </hite-form-item>
               </hite-col>
               <hite-col :span="12">
                 <hite-form-item label="Syslog信息保存天数" prop="syslogKeepDays">
-                  <hite-input-number v-model="config.syslogKeepDays" :min=1 :step=1 :controls="false"/>
+                  <hite-input-number v-model="config.syslogKeepDays" :min=1 :max="99999999" :step=1 :controls="false"/>
                 </hite-form-item>
               </hite-col>
               <hite-col :span="12">
                 <hite-form-item label="历史告警保存天数" prop="alarmKeepDays">
-                  <hite-input-number v-model="config.alarmKeepDays" :min=1 :step=1 :controls="false"/>
+                  <hite-input-number v-model="config.alarmKeepDays" :min=1 :max="99999999" :step=1 :controls="false"/>
                 </hite-form-item>
               </hite-col>
               <hite-col :span="12">
                 <hite-form-item label="用户消息保存天数" prop="messageKeepDays">
-                  <hite-input-number v-model="config.messageKeepDays" :min=1 :step=1 :controls="false"/>
+                  <hite-input-number v-model="config.messageKeepDays" :min=1 :max="99999999" :step=1 :controls="false"/>
                 </hite-form-item>
               </hite-col>
               <hite-col :span="12">
                 <hite-form-item label="北向接口发送记录保存天数" prop="outboundRecordKeepDays">
-                  <hite-input-number v-model="config.outboundRecordKeepDays" :min=1 :step=1 :controls="false"/>
+                  <hite-input-number v-model="config.outboundRecordKeepDays" :min=1 :max="99999999" :step=1 :controls="false"/>
                 </hite-form-item>
               </hite-col>
             </hite-row>
