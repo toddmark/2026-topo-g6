@@ -726,7 +726,8 @@ export default {
       })
     },
     changeUnit(value, row) {
-      return this.__indicatoItemFormatUnitNumber({indicatorName: row.indicatorName, itemName: row.itemName, value: value, unit: row.unit})
+      const fixed = this.__getDecimalPlaces({num: value})
+      return this.__indicatoItemFormatUnit({indicatorName: row.indicatorName, fixed, itemName: row.itemName, value: value, unit: row.unit})
     },
     changeUnitKey(value, column) {
       return this.__indicatoItemFormatUnitNumber({indicatorName: column.indicatorName, itemName: column.itemName, value: value, unit: column.unit})

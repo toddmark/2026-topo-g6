@@ -339,3 +339,23 @@ export const getPathInTree = ({ root, cb }) => {
 
   return path;
 };
+
+export const getLeafPathInTree = ({ root, cb }) => {
+  let path = null;
+
+  preorderTraversal({
+    root,
+    cb: (...args) => {
+      const [{ parentList, node }] = args;
+      const result = cb(...args);
+
+      if (result) {
+        path = [...parentList, node];
+      }
+
+      return result;
+    },
+  });
+
+  return path;
+};
