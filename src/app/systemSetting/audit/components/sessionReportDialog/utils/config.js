@@ -33,7 +33,7 @@ export const getTableConfig = () => {
       {
         name: "_operationTop",
         label: "操作Top10",
-        width: 120,
+        width: 160,
         type: "list",
         listKey: "_operationTop",
         path: "value",
