@@ -57,7 +57,7 @@
             <el-row v-for="(filter, index) in search.filters" :key="index" :gutter="20">
               <!-- select column start -->
               <el-col :span="6">
-                <hite-select v-model="filter.column" :options="search.columns" first
+                <hite-select v-model="filter.column" :options="advancedColumns" first
                   @change="(val) => changeHandle(index, val, filter)">
                 </hite-select>
               </el-col>

@@ -67,6 +67,7 @@ export const getTableConfig = (params = {}) => {
         label: "接入设备",
         width: 150,
         sortable: false,
+        advancedSearchable: false,
         type: "list",
       },
       {
@@ -74,6 +75,7 @@ export const getTableConfig = (params = {}) => {
         label: "接入端口",
         width: 298,
         sortable: false,
+        advancedSearchable: false,
         type: "list",
       },
       {
@@ -81,6 +83,7 @@ export const getTableConfig = (params = {}) => {
         label: "接入Vlan",
         width: 120,
         sortable: false,
+        advancedSearchable: false,
         type: "list",
       },
       {
