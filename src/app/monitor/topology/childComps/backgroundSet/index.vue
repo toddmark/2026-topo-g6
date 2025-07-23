@@ -113,8 +113,8 @@ export default {
           if (BgStyleMap[key].value === newVal.bgStyle) {
             this.bgStyle = key;
           }
-
         }
+        this.bgType =this.backgroundSet.usePureColor ?  "1" : "0";
       },
       immediate: true,
     },

@@ -143,7 +143,7 @@
 
 <script>
 import { nodeLabelOptions, linkLabelOptions, arrowOptions } from "../constant";
-import { edgesToG6, getDefaultColor, isFloatImgById } from "../g6Assets/utils";
+import { edgesToG6, getDefaultColor, isFloatImgById, isTerminalNode } from "../g6Assets/utils";
 
 const initForm = {
   nodeSize: 50,
@@ -263,7 +263,7 @@ export default {
 
       const allNodes = this.graph
         .getNodes()
-        .filter((item) => !isFloatImgById(item.getModel().id));
+        .filter((item) => !isFloatImgById(item.getModel().id) && !isTerminalNode(item.getModel()));
 
       allNodes.forEach((item) => {
         const model = item.getModel();
