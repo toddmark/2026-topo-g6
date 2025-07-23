@@ -227,7 +227,7 @@ export default {
       const {id} = row;
       toolService.testConnection(id, this.credential.id).then(res => {
         if (res.status == 200) {
-          let data = res.data;
+          let data = getObject(res.data);
           const isSnmp = this.credential.protocol === "snmp";
 
           if (isSnmp) {
@@ -260,11 +260,13 @@ export default {
 
             this.test.result = result;
             this.test.message = message;
+            this.refresh();
           } else {
-            if (data === true) {
+            if (data.connect === true) {
               this.test.result = 1;
               this.test.message = "";
-              this.confirmReconnect(row, resolve, reject);
+              this.closeReconnect();
+              this.refresh();
             } else {
               this.test.result = -1;
               this.test.message = res.message;
