@@ -3,6 +3,7 @@ import formService from '@/api/form/formService.js';
 import formDataService from "@/api/form/formDataService.js";
 import discoveryMixin from "@/app/resource/db/discoveryMixin.js"
 import { getArray } from "@/utils/index";
+import { filterTree } from "@/utils/tree";
 import metaResource from "@/app/components/meta/resource/index.vue";
 import UploadExcel from '@/components/element-admin/UploadExcel/index.vue'
 import ImportDialog from "./components/importDialog/index.vue";
@@ -245,31 +246,39 @@ export default {
       this.alterTreeDataProp(this.metaTree, newTreeData)
     },
     walk(arr, temp) {
-      let res = [];
-      if (arr.length > 0) {
-        for (let meta of arr) {
-          if (meta.settings.hidden) {
-            meta.children = []
-            res.push(meta);
-          } else {
-            const hasPermission = temp["cmdb:resource:" + meta.name + ":view"] || this.$ifLikeAdministrator();
-            if (hasPermission) {
-              const children = meta.children
-              if (children && children.length > 0) {
-                meta.children = []
-                res.push(meta);
-                meta.children = this.walk(children, temp);
+      const filteredTree = filterTree({
+        root: arr,
+        ifDeleteEmptyChildren: false,
+        condition: ({ node, level }) => {
+          // 如果该节点被设置为隐藏
+          if (node.settings.hidden) {
+            return false;
+          } else if (
+            temp["cmdb:resource:" + node.name + ":view"] ||
+            this.$ifLikeAdministrator()
+          ) {
+            // 有权限
+            // 如果是第一层，直接返回true
+            if (level === 1) {
+              return true;
+            } else {
+              if (
+                node.count > 0 ||
+                !this.hideZeroLeafNode ||
+                node.name === "Subnet"
+              ) {
+                return true;
               } else {
-                if(meta.count > 0 || !this.hideZeroLeafNode || meta.name === 'Subnet') {
-                  meta.children = []
-                  res.push(meta);
-                }
+                return false;
               }
             }
+          } else {
+            return false;
           }
-        }
-      }
-      return res;
+        },
+      });
+
+      return filteredTree;
     },
     alterTreeDataProp(oldTreeChildren, newTreeChildren) {
       if(!oldTreeChildren ) {
