@@ -48,6 +48,10 @@ export default {
       type: Boolean,
       default: false,
     },
+    isUseLoading: {
+      type: Boolean,
+      default: true,
+    },
   },
   data() {
     return {
@@ -106,6 +110,9 @@ export default {
           id: `${start}-${end}`,
         };
       });
+    },
+    finalLoading() {
+      return this.loading && this.isUseLoading;
     },
   },
   created() {
