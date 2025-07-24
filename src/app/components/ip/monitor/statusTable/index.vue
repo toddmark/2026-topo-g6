@@ -9,6 +9,8 @@
         :is="order"
         :list="listMap[order].list"
         :statusData="statusData"
+        :ip="queiedIp"
+        :mac="queiedMac"
       />
     </div>
   </div>
