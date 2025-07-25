@@ -59,7 +59,7 @@ export default {
       refreshKey: 0,
       resizeObserver: null,
       centerData: null,
-      title: "中煤新集刘庄矿业网管运营大屏",
+      title: "小庄煤矿网络监控预警系统",
       headerBgLottieOptions: {
         jsonData: headerBgJSON,
       },
@@ -69,6 +69,7 @@ export default {
     industrialScreenService.getSettings().then(res => {
       if (res.status === 200) {
         this.config = res.data;
+        // this.title = this.config.title;
         // this.config = fengJiaTaMock;
 
         this.$nextTick(() => {
