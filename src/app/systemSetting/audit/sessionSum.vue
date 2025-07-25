@@ -116,7 +116,9 @@ export default {
       },
       pickerOptions: {
         disabledDate(time) {
-          return time.getTime() > Date.now();
+          const todayEnd = new Date();
+          todayEnd.setHours(23, 59, 59, 999); // 设置为当天最后一刻
+          return time.getTime() > todayEnd.getTime();
         },
       },
       loginTimeCountTable: [],

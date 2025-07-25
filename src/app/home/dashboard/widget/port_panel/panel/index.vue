@@ -835,7 +835,7 @@ export default {
                   })
                 } else {
                   _this.loading = false
-                  _this.$errorTip('端口' + title + '失败:' + res.message);
+                  _this.$errorTip('端口' + title + '失败，' + res.message);
                 }
               })
             }).catch(() => {
@@ -1563,7 +1563,7 @@ export default {
             })
           } else {
             this.loading = false
-            this.$errorTip('端口' + title + '失败:' + res.message);
+            this.$errorTip('端口' + title + '失败，' + res.message);
           }
         })
       }).catch(() => {
