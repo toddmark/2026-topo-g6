@@ -1033,8 +1033,6 @@ export default {
       });
 
       let viewTimer = null;
-      let zoomToActual = true;
-      let lastzoomToActual = false;
       graph.on("viewportchange", (evt) => {
         let matrix = evt.matrix;
 
@@ -1066,21 +1064,16 @@ export default {
 
         if (evt.action === "zoom") {
           const currentZoom = this.graph.getZoom();
-          let { nodeSize } = this.config;
-          nodeSize = nodeSize || 50;
 
-          if (currentZoom > 5 / nodeSize) {
-            zoomToActual = true;
-          } else {
-            zoomToActual = false;
-          }
-          if (!viewTimer && lastzoomToActual !== zoomToActual) {
+          if (!viewTimer) {
             viewTimer = setTimeout(() => {
-              const nowData = this.graph.save();
-              this.graph.changeData(nowData);
               viewTimer = null;
-              lastzoomToActual = zoomToActual;
-
+              this.graph.getNodes().forEach(node => {
+                node.update({});
+              })
+              this.graph.getEdges().forEach(edge => {
+                edge.update({});
+              })
               // udpate hull
               this.updateCurrentHull();
               // end udpate hull

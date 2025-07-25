@@ -91,7 +91,7 @@
                 <hite-form-item
                   label="导入内容"
                   props="backupOptions"
-                  style="height: 112px"
+                  style="min-height: 140px"
                 >
                   <el-checkbox-group
                     v-model="backupForm.importCheckOptions"
