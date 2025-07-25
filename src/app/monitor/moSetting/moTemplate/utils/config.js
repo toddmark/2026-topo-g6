@@ -96,3 +96,9 @@ export const getTableColumns = (metaClass) => {
     return getDefaultColumns();
   }
 };
+
+export const getResourceDialogCfg = () => {
+  return {
+    visible: false,
+  };
+};
