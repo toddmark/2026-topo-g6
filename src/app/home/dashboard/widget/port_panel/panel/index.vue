@@ -588,9 +588,23 @@
                  @beep="repaintChart"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
 
-    <position-tooltip :show="show" :x="x" :y="y" :offsetX="offsetX" :offsetY="offsetY">
+    <position-tooltip key="detail-tooltip" :show="show" :x="x" :y="y" :offsetX="offsetX" :offsetY="offsetY">
       <div class="html-port-detail-tooltip" ref="htmlPortDetailTooltip">
       </div>
+    </position-tooltip>
+
+    <position-tooltip
+      key="contextMenu"
+      :show="contextMenuProps.visible"
+      :x="contextMenuProps.x"
+      :y="contextMenuProps.y"
+      :offsetX="6"
+      :offsetY="6"
+    >
+      <hite-context-menu-list
+        :options="contextMenuProps.options"
+        @click="handleContextMenuClick"
+      />
     </position-tooltip>
   </div>
 </template>
@@ -603,6 +617,10 @@ import devicePanelService from "@/api/dev/devicePanelService.js";
 import onThemeChanged from "@/app/home/mixins/onThemeChanged.js"
 import resourceService from "@/api/cmdb/resourceService.js";
 import PositionTooltip from "@/app/components/positionTooltip/index.vue"
+
+import {
+  getContextMenuProps,
+} from "./utils/config";
 
 export default {
   name: 'panelChart',
@@ -690,12 +708,13 @@ export default {
       y: 0,
       offsetX: 0,
       offsetY: 0,
+      contextMenuProps: getContextMenuProps(),
       loading: false,
       loadingTimer: {
         timer: null,
         lock: false,
         count: 0
-      }
+      },
     }
   },
   computed: {
@@ -716,6 +735,9 @@ export default {
   },
   mounted() {
     this.init()
+
+    // 添加点击其他地方时关闭菜单的事件监听
+    document.addEventListener("click", this.closeContextMenu);
   },
   beforeDestroy() {
     if (this.timer) {
@@ -726,18 +748,13 @@ export default {
     if (this.graph) {
       this.graph = null;
     }
-    const menus = document.body.querySelectorAll(".port-panel-context-menu-custom");
-    if(menus && menus.length > 0) {
-      for(const _menu of menus) {
-        _menu.parentNode.removeChild(_menu);
-      }
-    }
-    window.removeEventListener("click", this.hideCustomMenu);
+
+    // 组件销毁时移除事件监听
+    document.removeEventListener("click", this.closeContextMenu);
   },
   methods: {
     init() {
       this.$setThemeChangeCallbackName('repaintG6')
-      this.initRemoveContextMenu();
       this.getPortPanelData().then(() => {
         if (this.form.panel != null) {
           this.processPanelData()
@@ -752,121 +769,58 @@ export default {
       if (this.graph) {
         this.graph.destroy();
       }
-      const _this = this
-      const menu = new G6.Menu({
-        className: 'port-panel-context-menu',
-        offsetX: 6,
-        offsetY: 6,
-        itemTypes: ['node'],
-        getContent(e) {
-          const data = e.item.getModel().portData
-          let ul = '<ul class="port-panel-context-menu-ul">'
-          if(data.ifAdminStatus != null) {
-            const title = data.ifAdminStatus == 1? "端口禁用": "端口启用"
-            ul += '<li data-op-type="ifAdminStatus">' + title + '</li>'
-          }
-          ul += '<li data-op-type="editVlan">修改Vlan</li>' +
-            '<li data-op-type="editDesc">修改端口描述</li>' +
-            '</ul>'
-          return ul
-        },
-        handleMenuClick(target, item) {
-          const portType = item.getModel().portType
-          const opType = target.dataset['opType']
-          if (opType != null && opType == 'editVlan') {
-            const model = item.getModel()
-            _this.editPortForm.type = 'vlan'
-            _this.editPortForm.portIndex = model.portData.index
-            _this.editPortForm.value = model.portData.vlan
-            _this.editPortForm.currItem = model.portData
-            _this.dialogEditVlanVisible = true
-          } else if (opType != null && opType == 'ifAdminStatus') {
-            const model = item.getModel()
-            const data = model.portData
-            const title = data.ifAdminStatus == 1? '禁用': '启用'
-            _this.$hiteConfirm('确认'+ title +'此端口吗?', '提示', {
-              confirmButtonText: '确定',
-              cancelButtonText: '取消',
-              type: 'warning'
-            }).then(() => {
-              _this.editPortForm.type = 'adminStatus'
-              _this.editPortForm.portIndex = data.index
-              _this.editPortForm.value = data.ifAdminStatus == 1? 2: 1
-              _this.editPortForm.currItem = model.portData
-              const params = {..._this.editPortForm, indicatorName: 'iftable'}
-              //调用端口禁用/启用接口
-              _this.loading = true
-              resourceService.updatePort(params).then(res => {
-                if (res.status === 200) {
-                  _this.comparePortStatus(_this.editPortForm.portIndex, _this.editPortForm.value, portType).then(ret => {
-                    if(!ret) {
-                      _this.resetLoadingTimer()
-                      _this.loadingTimer.timer = setInterval(() => {
-                        if(!_this.loadingTimer.lock && _this.loadingTimer.count < 60) {
-                          _this.comparePortStatus(_this.editPortForm.portIndex, _this.editPortForm.value, portType, _this.loadingTimer).then(ret => {
-                            if(ret) {
-                              _this.resetLoadingTimer()
-                              if (_this.form.panel != null) {
-                                _this.processPanelData()
-                                _this.repaintG6WidthData()
-                              } else {
-                                _this.processHtmlData()
-                              }
-                              _this.loading = false
-                            }
-                          }).catch(() => {
-                            _this.resetLoadingTimer()
-                            _this.loading = false
-                          })
-                        } else if(_this.loadingTimer.count >= 60) {
-                          _this.resetLoadingTimer()
-                          _this.loading = false
-                        }
-                      }, 1000)
-                    } else {
-                      if (_this.form.panel != null) {
-                        _this.processPanelData()
-                        _this.repaintG6WidthData()
-                      } else {
-                        _this.processHtmlData()
-                      }
-                      _this.loading = false
-                    }
-                  })
-                } else {
-                  _this.loading = false
-                  _this.$errorTip('端口' + title + '失败:' + res.message);
-                }
-              })
-            }).catch(() => {
-              _this.$message({
-                type: 'info',
-                message: '已取消操作'
-              })
-            })
-
-          } else if (opType != null && opType == 'editDesc') {
-            const model = item.getModel()
-            _this.editPortForm.type = 'alias'
-            _this.editPortForm.portIndex = model.portData.index
-            _this.editPortForm.value = model.portData.description
-            _this.editPortForm.currItem = model.portData
-            _this.dialogEditDescVisible = true
-          }
-        },
-        itemTypes: ['node', 'canvas'],
-      });
       this.graph = new G6.Graph({
         container: this.mountNodeId, // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
         width: this.panelWidth,
         height: this.panelHeight,
         linkCenter: true,
-        plugins: [menu],
       });
       this.graph.data(this.graphData)
       this.graph.render()
       this.graph.zoom(this.zoom, { x: (this.panelWidth) / 2, y: (this.panelHeight) / 2 })
-      this.initPortEvent();
+      this.initPortEvent({
+        openContextMenu: this.openContextMenu,
+      });
+    },
+    openContextMenu(args = {}) {
+      const { data, x, y } = args;
+      const options = [];
+
+      if (data.ifAdminStatus == 1) {
+        options.push({ label: "端口禁用", value: "ifAdminStatusStop", data });
+      } else if (data.ifAdminStatus == 2) {
+        options.push({ label: "端口启用", value: "ifAdminStatusStart", data });
+      }
+
+      options.push({ label: "修改Vlan", value: "editVlan", data });
+      options.push({ label: "修改端口描述", value: "editDesc", data });
+
+      this.contextMenuProps.visible = true;
+      this.contextMenuProps.x = x;
+      this.contextMenuProps.y = y;
+      this.contextMenuProps.options = options;
+    },
+    closeContextMenu() {
+      this.contextMenuProps = getContextMenuProps();
+    },
+    handleContextMenuClick({ item }) {
+      const { value, data } = item;
+
+      if (["ifAdminStatusStop", "ifAdminStatusStart"].includes(value)) {
+        this.handlePortStatusChange({ item: data });
+      } else if (value === "editVlan") {
+        this.editPortForm.type = "vlan";
+        this.editPortForm.portIndex = data.index;
+        this.editPortForm.value = data.vlan;
+        this.editPortForm.currItem = data;
+        this.dialogEditVlanVisible = true;
+      } else if (value === "editDesc") {
+        this.editPortForm.type = "alias";
+        this.editPortForm.portIndex = data.index;
+        this.editPortForm.value = data.description;
+        this.editPortForm.currItem = data;
+        this.dialogEditDescVisible = true;
+      }
     },
     repaintChart() {
       this.getPortPanelData().then(() => {
@@ -1486,28 +1440,14 @@ export default {
       this.hiddenPortTableData = []
     },
     openMenu(item, e) {
-      const portMenu = document.body.querySelector('.port-panel-context-menu-custom')
-      portMenu && document.body.removeChild(portMenu);
-      const div = document.createElement('div')
-      div.className = "port-panel-context-menu-custom";
-      const ul = document.createElement('ul')
-      ul.className = "port-panel-context-menu-ul"
-      const statusLi = document.createElement('li')
-      statusLi.innerText = (item.ifAdminStatus == 1? '端口禁用': '端口启用')
-      statusLi.onclick = () => this.opPortStatus(item)
-      const vlanLi = document.createElement('li')
-      vlanLi.innerText = '修改Vlan'
-      vlanLi.onclick = () => this.opEditVlan(item)
-      const descLi = document.createElement('li')
-      descLi.innerText = '修改端口描述'
-      descLi.onclick = () => this.opEditDesc(item)
-      item.ifAdminStatus != null && ul.appendChild(statusLi)
-      ul.appendChild(vlanLi)
-      ul.appendChild(descLi)
-      div.appendChild(ul)
-      div.style.left = e.clientX + 10 + "px";
-      div.style.top = e.clientY + 10 + "px";
-      document.body.appendChild(div)
+      const x = e.clientX + 10;
+      const y = e.clientY + 10;
+      this.openContextMenu({ data: item, x, y });
+    },
+    async handlePortStatusChange(args = {}) {
+      const { item } = args;
+      // 直接调用接口去开关端口
+      this.opPortStatus(item);
     },
     opPortStatus(data) {
       const title = data.ifAdminStatus == 1? '禁用': '启用'
@@ -1525,42 +1465,7 @@ export default {
         this.loading = true
         resourceService.updatePort(params).then(res => {
           if (res.status === 200) {
-            this.comparePortStatus(this.editPortForm.portIndex, this.editPortForm.value, data.typeKey).then(ret => {
-              if(!ret) {
-                this.resetLoadingTimer()
-                this.loadingTimer.timer = setInterval(() => {
-                  if(!this.loadingTimer.lock && this.loadingTimer.count < 60) {
-                    this.comparePortStatus(this.editPortForm.portIndex, this.editPortForm.value, data.typeKey, this.loadingTimer).then(ret => {
-                      if(ret) {
-                        this.resetLoadingTimer()
-                        if (this.form.panel != null) {
-                          this.processPanelData()
-                          this.repaintG6WidthData()
-                        } else {
-                          this.processHtmlData()
-                        }
-                        this.loading = false
-                      }
-                    }).catch(() => {
-                      this.resetLoadingTimer()
-                      this.loading = false
-                    })
-
-                  } else if(this.loadingTimer.count >= 60) {
-                    this.resetLoadingTimer()
-                    this.loading = false
-                  }
-                }, 1000)
-              } else {
-                if (this.form.panel != null) {
-                  this.processPanelData()
-                  this.repaintG6WidthData()
-                } else {
-                  this.processHtmlData()
-                }
-                this.loading = false
-              }
-            })
+            this.refreshPortStatus({ data });
           } else {
             this.loading = false
             this.$errorTip('端口' + title + '失败:' + res.message);
@@ -1587,19 +1492,53 @@ export default {
       this.editPortForm.currItem = item
       this.dialogEditDescVisible = true
     },
-    hideCustomMenu(e) {
-      const menus = document.body.querySelectorAll(".port-panel-context-menu-custom");
-      if(menus && menus.length > 0) {
-        for(const _menu of menus) {
-          if(!_menu.contains(e.target)) {
-            _menu.parentNode.removeChild(_menu);
+    refreshPortStatus({ data }) {
+      this.comparePortStatus(
+        this.editPortForm.portIndex,
+        this.editPortForm.value,
+        data.typeKey
+      ).then((ret) => {
+        if (!ret) {
+          this.resetLoadingTimer();
+          this.loadingTimer.timer = setInterval(() => {
+            if (!this.loadingTimer.lock && this.loadingTimer.count < 60) {
+              this.comparePortStatus(
+                this.editPortForm.portIndex,
+                this.editPortForm.value,
+                data.typeKey,
+                this.loadingTimer
+              )
+                .then((ret) => {
+                  if (ret) {
+                    this.resetLoadingTimer();
+                    if (this.form.panel != null) {
+                      this.processPanelData();
+                      this.repaintG6WidthData();
+                    } else {
+                      this.processHtmlData();
+                    }
+                    this.loading = false;
+                  }
+                })
+                .catch(() => {
+                  this.resetLoadingTimer();
+                  this.loading = false;
+                });
+            } else if (this.loadingTimer.count >= 60) {
+              this.resetLoadingTimer();
+              this.loading = false;
+            }
+          }, 1000);
+        } else {
+          if (this.form.panel != null) {
+            this.processPanelData();
+            this.repaintG6WidthData();
+          } else {
+            this.processHtmlData();
           }
+          this.loading = false;
         }
-      }
-    },
-    initRemoveContextMenu() {
-      // 鼠标点击其他位置时隐藏菜单
-      window.addEventListener("click", this.hideCustomMenu);
+      });
     },
     getTramAlarmStatusColor(status) {
       if (status === 1) {
@@ -1916,35 +1855,6 @@ export default {
 
   li:hover {
     background: var(--tags-view-custom-menu-ul-bg);
-  }
-}
-.port-panel-context-menu, .port-panel-context-menu-custom {
-  width: 140px;
-  background: var(--basic-bg-color);
-  box-shadow: 0px 0px 6px 0px rgba(0,0,0,0.2);
-  border-radius: 4px 4px 4px 4px;
-  opacity: 1;
-  border: 1px solid var(--basic-border-color);
-  position: absolute;
-  z-index: 9999;
-  .port-panel-context-menu-ul {
-    padding: 0;
-    margin-top: 7px;
-    margin-bottom: 7px;
-    li {
-      padding: 0 27px;
-      height: 32px;
-      line-height: 32px;
-      color: var(--basic-font-color);
-      font-size: 14px;
-      font-weight: 400;
-      text-align: left;
-      cursor: pointer;
-      &:hover {
-        background: rgba(20,123,244,0.2);
-        color: #39ADFF;
-      }
-    }
   }
 }
 </style>
