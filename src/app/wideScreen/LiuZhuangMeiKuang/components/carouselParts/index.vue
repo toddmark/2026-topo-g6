@@ -23,7 +23,7 @@
 
         <div class="header">
           <h1 class="title">
-            <img class="logo" src="/static/images/industrialScreen/liuzhuangmeikuang/logo.svg" alt="">
+            <!-- <img class="logo" src="/static/images/industrialScreen/liuzhuangmeikuang/logo.svg" alt=""> -->
             {{ title }}
           </h1>
           <div class="header-bg">

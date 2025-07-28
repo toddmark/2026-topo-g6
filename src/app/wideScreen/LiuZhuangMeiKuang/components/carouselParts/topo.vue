@@ -2,7 +2,7 @@
   <div class="container" ref="containerWrapper">
     <div class="header">
       <h1 class="title">
-        <img class="logo" src="/static/images/industrialScreen/liuzhuangmeikuang/logo.svg" alt="">
+        <!-- <img class="logo" src="/static/images/industrialScreen/liuzhuangmeikuang/logo.svg" alt=""> -->
         {{title}}
       </h1>
       <span class="set" @click="openSet"
