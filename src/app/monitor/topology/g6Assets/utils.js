@@ -11,7 +11,7 @@ const nodesToServer = (g6NodesData) => {
     }
 
     // 过滤悬浮背景节点
-    if (id.includes(floatBg)) {
+    if (id?.includes(floatBg)) {
       return;
     }
 
@@ -23,7 +23,7 @@ const nodesToServer = (g6NodesData) => {
       tempItem.config = {};
     }
 
-    if (id.includes("temp")) {
+    if (id?.includes("temp")) {
       tempItem.tempId = tempItem.id;
       delete tempItem.id;
     } else {
