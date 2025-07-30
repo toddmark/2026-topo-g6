@@ -1,5 +1,7 @@
 'use strict';
 import {monitorRequest} from '@/api/restful-api'
+import server from '@/api/server.js'
+import { getToken } from '@/utils/auth'
 
 const queryTrapAlarmList = (params) => {
   return monitorRequest({
@@ -117,6 +119,48 @@ const updateSetting = (setting) => {
   })
 }
 
+const getArchiveList = () => {
+  return monitorRequest({
+    url: '/api/v1/monitor/trap/backUpList',
+    method: 'get',
+  })
+}
+
+const downloadArchive = (params) => {
+  return new Promise((resolve, reject) => {
+    const href = server.getServer().monitor + '/api/v1/monitor/trap/download/' + params.fileName
+    let xhr = new XMLHttpRequest()
+    xhr.open('GET', href, true)
+    xhr.setRequestHeader("token", getToken())
+    xhr.responseType = 'blob'
+    xhr.timeout = 30000
+    xhr.onload = function (e) {
+      if (this.status == 200) {
+        let fileName = null
+        let contentDisposition = xhr.getResponseHeader('Content-disposition')
+        if (contentDisposition) {
+          fileName = window.decodeURI(contentDisposition.split('=')[1], 'UTF-8')
+          if (fileName.indexOf(';') >= 0)
+            fileName = fileName.substring(0, fileName.indexOf(';'))
+        }
+        let blob = this.response
+        let a = document.createElement('a')
+        let url = URL.createObjectURL(blob)
+        a.href = url
+        a.target = "_blank"
+        fileName && (a.download = fileName)
+        a.click()
+        window.URL.revokeObjectURL(url)
+        resolve()
+      } else {
+        reject(this.message)
+      }
+    }
+    //发送请求
+    xhr.send(JSON.stringify(params))
+  })
+}
+
 export default {
   queryTrapAlarmList,
   deleteTrapAlarm,
@@ -133,4 +177,6 @@ export default {
   getTrapTree,
   getSetting,
   updateSetting,
+  getArchiveList,
+  downloadArchive,
 }

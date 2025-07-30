@@ -1,6 +1,8 @@
 import trapSettingService from '@/api/monitor/trapSettingService.js';
 import filterUtils from "@/utils/filterUtils";
 import {getArray} from "@/utils/index";
+import { getArchiveList, downloadArchive } from "./utils/request";
+import { getSltTbDlgCfg } from "./utils/config";
 
 export default {
   name: 'trap',
@@ -80,7 +82,8 @@ export default {
       settingTrapFormLoading: false,
       settingTrapRules: {
         trap_validity: { required: true, message: "不能为空", trigger: "change" },
-      }
+      },
+      sltTbDlgCfg: getSltTbDlgCfg(),
     }
   },
   watch: {
@@ -225,7 +228,7 @@ export default {
               const ifNotFirstPage = this.otherTableConfig.pageNum > 1;
               const totalPage = Math.ceil(this.otherTableConfig.total / this.otherTableConfig.pageSize);
               const ifLastPage = this.otherTableConfig.pageNum === totalPage;
-  
+
               if (ifDeleteAllInCurrentPage && ifLastPage && ifNotFirstPage) {
                 this.otherTableConfig.pageNum--;
               }
@@ -233,7 +236,7 @@ export default {
               const ifNotFirstPage = this.tableConfig.pageNum > 1;
               const totalPage = Math.ceil(this.tableConfig.total / this.tableConfig.pageSize);
               const ifLastPage = this.tableConfig.pageNum === totalPage;
-  
+
               if (ifDeleteAllInCurrentPage && ifLastPage && ifNotFirstPage) {
                 this.tableConfig.pageNum--;
               }
@@ -328,6 +331,42 @@ export default {
       } else if (resourceStatus === "requestFailed") {
         this.$error("读取资源失败", res);
       }
-    }
+    },
+    async openSltTbDlg() {
+      this.sltTbDlgCfg.visible = true;
+
+      this.sltTbDlgCfg.loading = true;
+      const { success, data, message } = await getArchiveList();
+      this.sltTbDlgCfg.loading = false;
+
+      if (!success) {
+        this.sltTbDlgCfg.visible = false;
+        this.$errorTip(message);
+        return;
+      }
+
+      this.sltTbDlgCfg.page = data;
+    },
+    closeSltTbDlg() {
+      this.sltTbDlgCfg = getSltTbDlgCfg();
+    },
+    async confirmSltTbDlg(data = {}) {
+      const { selection } = data;
+
+      selection.forEach((item) => {
+        // 去除文件名中的后缀
+        let { fileName } = item;
+
+        const index = fileName.lastIndexOf(".");
+        if (index > 0) {
+          fileName = fileName.slice(0, index);
+        }
+
+        trapSettingService.downloadArchive({ fileName });
+      });
+
+      this.closeSltTbDlg();
+      this.$message.success("下载操作成功");
+    },
   },
 };

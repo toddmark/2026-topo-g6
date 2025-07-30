@@ -24,7 +24,9 @@
       element-loading-spinner=" "
     >
       <hite-button type="default" @click="close">取消</hite-button>
-      <hite-button :loading="cfmBtnLoading" @click="confirm">确定</hite-button>
+      <hite-button :loading="cfmBtnLoading" @click="confirm">{{
+        cfmText
+      }}</hite-button>
     </div>
   </hite-dialog>
 </template>
@@ -33,7 +35,7 @@
 import { title } from "@/settings";
 
 export default {
-  name: "hite-select-table-dialog",
+  name: "HiteSelectTableDialog",
   props: {
     visible: {
       type: Boolean,
@@ -67,9 +69,12 @@ export default {
       type: Object,
       default: () => ({}),
     },
+    cfmText: {
+      type: String,
+      default: "确定",
+    },
   },
-  computed: {
-  },
+  computed: {},
   methods: {
     close() {
       this.$emit("close");
