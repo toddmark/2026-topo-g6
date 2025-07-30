@@ -1,4 +1,5 @@
 //! 记载节点的复杂事件
+import { groupBy } from "lodash";
 import {
   addTopology,
   topologySave,
@@ -58,7 +59,7 @@ const createTopoGraph = (self) => {
             });
 
             const lines = [];
-            const linesGroup = Object.groupBy(getAllEdge, (item) => item.id);
+            const linesGroup = groupBy(getAllEdge, (item) => item.id);
             Object.keys(linesGroup).forEach(item => {
               if (linesGroup[item].length > 1) {
                 delete linesGroup[item][0].id;

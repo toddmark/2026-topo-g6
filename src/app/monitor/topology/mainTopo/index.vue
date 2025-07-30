@@ -102,6 +102,7 @@
 
 <script>
 // import G6 from "@antv/g6";
+import { groupBy } from "lodash";
 
 // 组件
 import VueRulerTool from "vue-ruler-tool";
@@ -793,7 +794,7 @@ export default {
       topologySaveData.elements = nodesToServer(nodes);
 
       //validate same resourid
-      const groupByResourceId = Object.groupBy(
+      const groupByResourceId = groupBy(
         topologySaveData.elements.filter((item) => item.type !== "virtualNode"),
         ({ resourceId }) => resourceId
       );
