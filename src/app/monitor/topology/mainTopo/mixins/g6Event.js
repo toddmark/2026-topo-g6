@@ -1,3 +1,4 @@
+import { groupBy } from "lodash";
 import { getTopology } from "@/api/topology";
 import { floatBg, nodeLabelOptions } from "../../constant";
 import { getTopoNodeData } from "../../config";
@@ -489,11 +490,11 @@ export default {
 
     removeDuplicationResourceWhenSave({ topologySaveData }) {
       //validate same resourid
-      const groupByResourceId = Object.groupBy(
+      const groupByResourceId = groupBy(
         topologySaveData.elements.filter((item) => item.type !== "virtualNode"),
         ({ resourceId }) => resourceId
       );
-      const groupLineByResourceId = Object.groupBy(
+      const groupLineByResourceId = groupBy(
         topologySaveData.lines.filter((item) => item.resourceId),
         ({ resourceId }) => resourceId
       );
