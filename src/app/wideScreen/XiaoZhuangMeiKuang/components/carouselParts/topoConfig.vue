@@ -14,7 +14,7 @@
             <hite-input v-model="form.topo1.label" />
           </hite-form-item>
         </hite-col>
-        <hite-col :span="12">
+        <!-- <hite-col :span="12">
           <hite-form-item label="第三张拓扑" prop="period">
             <el-cascader v-model="form.topo2.id" :options="treeData"></el-cascader>
           </hite-form-item>
@@ -23,7 +23,7 @@
           <hite-form-item label="标题" prop="period">
             <hite-input v-model="form.topo2.label" />
           </hite-form-item>
-        </hite-col>
+        </hite-col> -->
       </hite-row>
     </hite-form>
     <div slot="footer" class="dialog-footer">

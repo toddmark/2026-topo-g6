@@ -3,8 +3,8 @@
     <index :class="playIndex === 1 ? 'active' : 'unActive'" />
     <topoVue key="topo1" :title="topo1Label" :topologyId="topo1" :class="playIndex === 2 ? 'active' : 'unActive'"
       @stopPlay="stopPlay" @autoPlay="autoPlay" :config="widescreenConfig" />
-    <topoVue key="topo2" :title="topo2Label" :topologyId="topo2" :class="playIndex === 3 ? 'active' : 'unActive'"
-      @stopPlay="stopPlay" @autoPlay="autoPlay" :config="widescreenConfig"/>
+    <!-- <topoVue key="topo2" :title="topo2Label" :topologyId="topo2" :class="playIndex === 3 ? 'active' : 'unActive'"
+      @stopPlay="stopPlay" @autoPlay="autoPlay" :config="widescreenConfig"/> -->
   </div>
 </template>
 
@@ -29,8 +29,8 @@ export default {
       playIndex: 1,
       topo1: null,
       topo2: null,
-      topo1Label: '中煤新集刘庄矿业网管运营大屏',
-      topo2Label: '中煤新集刘庄矿业网管运营大屏',
+      topo1Label: '小庄煤矿核心环网拓扑',
+      topo2Label: '小庄煤矿核心环网拓扑',
       moveTimer: null,
       configShow: false,
       widescreenConfig: {},
@@ -52,7 +52,7 @@ export default {
       }
       this.timer = setInterval(() => {
         this.playIndex++;
-        if (this.playIndex > 3) {
+        if (this.playIndex > 2) {
           this.playIndex = 1;
         }
       }, this.interval * 1000);

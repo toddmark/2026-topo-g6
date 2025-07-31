@@ -137,6 +137,7 @@
 
 <script>
 // import G6 from "@antv/g6";
+import { groupBy } from "lodash";
 
 // 组件
 import VueRulerTool from "vue-ruler-tool";
