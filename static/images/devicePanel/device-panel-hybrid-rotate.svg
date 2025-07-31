@@ -1,10 +1,6 @@
-<svg width="80" height="40" viewBox="0 0 80 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect x="40.375" y="0.375" width="39.25" height="39.25" fill="#D0D0D0" stroke="#0D0D0D" stroke-width="0.75"/>
-<rect x="48.5" y="8.5" width="23" height="23" fill="#232323" stroke="#0D0D0D"/>
-<circle cx="60" cy="20" r="6.125" fill="#C0BFBF" stroke="#8B8B8B" stroke-width="1.75"/>
-<circle cx="60" cy="20" r="3.5" fill="#606060"/>
-<rect x="0.375" y="0.375" width="40.25" height="39.25" fill="#D0D0D0" stroke="#0D0D0D" stroke-width="0.75"/>
-<path d="M9.05263 14.4333H4.5L4.5 32.5L35.5 32.5V14.4333H30.9474H30.4474V13.9333V10.9667H27.5789H27.0789V10.4667V7.5L12.9211 7.5V10.4667V10.9667H12.4211H9.55263V13.9333V14.4333H9.05263Z" fill="#232323" stroke="#0D0D0D"/>
+<svg width="79" height="40" viewBox="0 0 79 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="0.5" y="0.5" width="39" height="39" fill="#D0D0D0" stroke="#0D0D0D"/>
+<path d="M35.5 32.5V14.4336H30.4473V10.9668H27.0791V7.5L12.9209 7.5V10.9668H9.55273V14.4336H4.5L4.5 32.5L35.5 32.5Z" fill="#232323" stroke="#0D0D0D"/>
 <path d="M33 30L7 30L7 24L33 24V30Z" fill="black"/>
 <path d="M11.5 29H9L9 17H11.5L11.5 29Z" fill="#C0BFBF"/>
 <path d="M15.5 29H13L13 17H15.5L15.5 29Z" fill="#C0BFBF"/>
@@ -18,4 +14,11 @@
 <path d="M23.5 29H21V25H23.5V29Z" fill="#606060"/>
 <path d="M27.5 29H25V25H27.5V29Z" fill="#606060"/>
 <path d="M31.5 29H29V25H31.5V29Z" fill="#606060"/>
+<rect x="39.5" y="0.5" width="39" height="39" fill="#D0D0D0" stroke="#0D0D0D"/>
+<mask id="path-17-inside-1_43111_15926" fill="white">
+<path d="M66 8H77V33H41V8H52V7H66V8Z"/>
+</mask>
+<path d="M66 8H77V33H41V8H52V7H66V8Z" fill="#232323"/>
+<path d="M66 8H65V9H66V8ZM77 8H78V7H77V8ZM77 33V34H78V33H77ZM41 33H40V34H41V33ZM41 8V7H40V8H41ZM52 8V9H53V8H52ZM52 7V6H51V7H52ZM66 7H67V6H66V7ZM66 8V9H77V8V7H66V8ZM77 8H76V33H77H78V8H77ZM77 33V32H41V33V34H77V33ZM41 33H42V8H41H40V33H41ZM41 8V9H52V8V7H41V8ZM52 8H53V7H52H51V8H52ZM52 7V8H66V7V6H52V7ZM66 7H65V8H66H67V7H66Z" fill="#0D0D0D" mask="url(#path-17-inside-1_43111_15926)"/>
+<rect x="54" y="9" width="10" height="1" fill="#D9D9D9"/>
 </svg>
