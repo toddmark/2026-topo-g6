@@ -25,7 +25,6 @@
       ref="rightAttrBox"
       @updateNodeInfo="updateNodeInfo"
       @updateFloatImg="updateFloatImg"
-      :autoConnectEdge="autoConnectEdge"
       :currentTopoId="currentTopoId"
       :graph="graph"
     />
