@@ -26,7 +26,7 @@
               <hite-button @click="batchEnsureAlarm" v-if="(currTreeId < 0 || (currTreeId > 0 && currTreeId % 2 == 1)) && $hasPermission('monitor:alarm:recover')">确认</hite-button>
               <hite-button @click="exportAlarm" v-if="$$hiteConfig.alarm.config.perfExport" :loading="isExport">导出</hite-button>
               <hite-button @click="fullExportAlarm" v-if="$$hiteConfig.alarm.config.fullExport">导出</hite-button>
-              <hite-button @click="openTrapBackupList" v-if="currTreeType == 'trap' && currTreeId < 0">备份告警</hite-button>
+              <hite-button @click="openTrapBackupList" v-if="currTreeType == 'trap' && currTreeId < 0">归档下载</hite-button>
               <hite-button @click="openDelayAlarm" v-if="currTreeType !== 'storm' && (currTreeId < 0 || (currTreeId > 0 && currTreeId % 2 == 1)) && hasDelayAlarm">延迟告警</hite-button>
               <hite-button @click="allRecover" v-if="(currTreeId > 0 && currTreeId % 2 == 1) && selectAlarmCount > 0 && $hasPermission('monitor:alarm:recover')">全部恢复</hite-button>
             </template>
