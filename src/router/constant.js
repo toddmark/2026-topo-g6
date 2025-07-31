@@ -41,4 +41,14 @@ export const constantRoutes = [
     component: () => import("@/app/wideScreen/LiuZhuangMeiKuang/index.vue"),
     hidden: true,
   },
+  {
+    path: "/widesreen/datongSouthOamCenter",
+    component: () => import("@/app/wideScreen/hightway/datongSouthOamCenter/index.vue"),
+    hidden: true,
+  },
+  {
+    path: "/widesreen/sxHwOmCenter",
+    component: () => import("@/app/wideScreen/hightway/sxHwOmCenter/index.vue"),
+    hidden: true,
+  },
 ];

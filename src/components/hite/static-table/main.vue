@@ -18,7 +18,7 @@
             : undefined
         "
         fit
-        :stripe="$$theme == 'light' ? true : false" border lazy :data="tableData" :default-sort="config.sort"
+        :stripe="$$theme == 'light' ? true : false" :border="border" lazy :data="tableData" :default-sort="config.sort"
         @sort-change="sortChange" @current-change="onSingleSelect" @selection-change="onSelectionChange"
         @select-all="onManualSelectAllChange"
         @select="onManualSelectChange"
