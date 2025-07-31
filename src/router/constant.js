@@ -36,4 +36,9 @@ export const constantRoutes = [
     component: () => import("@/app/wideScreen/LiuZhuangMeiKuang/index.vue"),
     hidden: true,
   },
+  {
+    path: "/widesreen/xiaoZhuangMeiKuang",
+    component: () => import("@/app/wideScreen/LiuZhuangMeiKuang/index.vue"),
+    hidden: true,
+  },
 ];

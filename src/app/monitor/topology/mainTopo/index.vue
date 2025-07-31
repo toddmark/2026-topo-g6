@@ -25,6 +25,7 @@
       ref="rightAttrBox"
       @updateNodeInfo="updateNodeInfo"
       @updateFloatImg="updateFloatImg"
+      :autoConnectEdge="autoConnectEdge"
       :currentTopoId="currentTopoId"
       :graph="graph"
     />
@@ -136,6 +137,7 @@
 
 <script>
 // import G6 from "@antv/g6";
+import { groupBy } from "lodash";
 
 // 组件
 import VueRulerTool from "vue-ruler-tool";
@@ -205,7 +207,9 @@ import {
   Grid,
   formatEdgeLabel,
   isWholeNetTopo,
+  renderHull,
   executeAnimation,
+  getDefaultColor,
   updateArrowColor,
   globalConfigApplyElement,
 } from "../g6Assets/utils";

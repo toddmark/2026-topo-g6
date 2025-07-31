@@ -92,13 +92,13 @@ export default {
       cloud: {},
       resizeObserver: null,
       cloudChartDialogCfg: getCloudChartDialogCfg(),
-      onlineRateDialogCfg: getOnlineRateDialogCfg(),
+      onlineRateDialogCfg: getOnlineRateDialogCfg(gg),
       alarmDialogCfg: getAlarmDialogCfg(),
       peakDialogCfg: getPeakDialogCfg(),
       config: null,
       scale: 1,
       centerData: null,
-      title: "中煤新集刘庄矿业网管运营大屏",
+      title: "小庄煤矿核心环网拓扑",
     };
   },
 
