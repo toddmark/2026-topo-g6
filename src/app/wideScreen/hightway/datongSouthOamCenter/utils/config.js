@@ -4,6 +4,6 @@ export const $scaleMode = "16:9"; //目前支持参数 "16:9"、"stretch" (变�
 
 export const getDefaultConfig = () => {
   return {
-    title: "山西省高速大同南运维管理中心",
+    title: "山西省高速运维管理中心",
   };
 };
