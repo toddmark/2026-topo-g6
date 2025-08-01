@@ -3,7 +3,6 @@ import Sortable from "sortablejs";
 import indicatorService from '@/api/display/indicator';
 import { splitString, getArray, getObject } from "@/utils/index";
 import ListCell from "./components/listCell/index.vue";
-import meta from "@/utils/meta.js";
 import ExpandRows from "./utils/expandRows";
 
 export default {
@@ -52,6 +51,10 @@ export default {
       default() {
         return true;
       }
+    },
+    border: {
+      type: Boolean,
+      default: true,
     },
     forceShowOperation: {
       type: Boolean,
