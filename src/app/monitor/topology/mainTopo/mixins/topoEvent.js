@@ -1105,6 +1105,21 @@ export default {
         }
       });
 
+      // 保留方案，用于处理链路 changedata 时，线头冒出来
+      // graph.on("beforechangedata", (evt) => {
+      //   this.graph.getEdges().forEach(item => {
+      //     item.hide();
+      //   })
+      // })
+
+      // graph.on("afterchangedata", (evt) => {
+      //   setTimeout(() => {
+      //     this.graph.getEdges().forEach(item => {
+      //       item.show();
+      //     })
+      //   }, 700)
+      // })
+
       window.onresize = () => {
         if (!graph || graph.get("destroyed")) return;
         const container = document.getElementById("mountNode");
