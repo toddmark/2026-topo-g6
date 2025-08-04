@@ -359,4 +359,7 @@
       }
     }
   }
+  .alarm-container ::v-deep .alarm-label-column .cell {
+    white-space: pre;
+  }
 </style>
