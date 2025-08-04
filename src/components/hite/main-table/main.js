@@ -267,6 +267,8 @@ export default {
       if (this.search.columns != null && this.search.columns.length > 0) {
         if (this.search.mode == "keywords") {
           if (!this.__isNullOrBlank(this.search.keywords)) {
+            const keywords = this.search.keywords.trim();
+            
             for (let col of this.search.columns) {
               if (col.enumName != null && col.enumName != '') {
                 const dictionaryCache = this.$store.getters.dictionaryInfo;
@@ -274,7 +276,7 @@ export default {
                 const ks = []
 
                 if(col.enumMultiple) {
-                  const keywordsArr = this.search.keywords.split(',')
+                  const keywordsArr = keywords.split(',')
                   keywordsArr.forEach(keywords => {
                     for (let option of options) {
                       if (option.label.toLowerCase().includes(keywords.toLowerCase())) {
@@ -295,7 +297,7 @@ export default {
                   const dictInfo = dictionaryCache[col.enumName]
                   if(dictInfo.dataType === "boolean") {
                     for (let option of options) {
-                      if (option.label.toLowerCase().includes(this.search.keywords.toLowerCase())) {
+                      if (option.label.toLowerCase().includes(keywords.toLowerCase())) {
                         const enumValue = this.changeType(dictInfo, option.value)
                         if(enumValue === true) {
                           config.filters.push({
@@ -318,7 +320,7 @@ export default {
                     }
                   } else {
                     for (let option of options) {
-                      if (option.label.toLowerCase().includes(this.search.keywords.toLowerCase())) {
+                      if (option.label.toLowerCase().includes(keywords.toLowerCase())) {
                         const enumValue = this.changeType(dictInfo, option.value)
                         ks.push(enumValue)
                       }
@@ -335,7 +337,7 @@ export default {
               } else if (col.options != undefined && col.options.length > 0) {
                 let arr = [];
                 if(col.enumMultiple) {
-                  const keywordsArr = this.search.keywords.split(',')
+                  const keywordsArr = keywords.split(',')
                   keywordsArr.forEach(keywords => {
                     for (let option of col.options) {
                       if (option.label.toLowerCase().includes(keywords.toLowerCase())) {
@@ -354,7 +356,7 @@ export default {
                 } else {
                   if(typeof col.options[0].value === 'boolean') {
                     for (let option of col.options) {
-                      if (option.label.toLowerCase().includes(this.search.keywords.toLowerCase())) {
+                      if (option.label.toLowerCase().includes(keywords.toLowerCase())) {
                         if(option.value === true) {
                           config.filters.push({
                             column: col.value,
@@ -376,7 +378,7 @@ export default {
                     }
                   } else {
                     for (let option of col.options) {
-                      if (option.label.toLowerCase().includes(this.search.keywords.toLowerCase())) {
+                      if (option.label.toLowerCase().includes(keywords.toLowerCase())) {
                         arr.push(option.value)
                       }
                     }
@@ -392,7 +394,7 @@ export default {
               } else if (col.meta) {
                 const ks = []
                 for (let entry of Object.entries(this.resourceNameLabelMap)) {
-                  if (entry[1].toLowerCase().includes(this.search.keywords.toLowerCase())) {
+                  if (entry[1].toLowerCase().includes(keywords.toLowerCase())) {
                     ks.push(entry[0])
                   }
                 }
@@ -408,7 +410,7 @@ export default {
                   column: col.value,
                   type: col.type,
                   comparison: "like",
-                  params: this.search.keywords,
+                  params: keywords,
                   condition: "or"
                 });
               }
