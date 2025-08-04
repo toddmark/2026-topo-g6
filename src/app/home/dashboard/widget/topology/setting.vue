@@ -18,10 +18,20 @@
                   <hite-col :span="12">
                     <hite-form-item label="拓扑图" prop="treeCheck">
                       <el-cascader
+                        popper-class="topology-cascader"
                         v-model="form.treeCheck"
                         @change="treeCheck"
                         :options="treeData"
-                      ></el-cascader>
+                      >
+                        <template slot-scope="{ data }">
+                          <div
+                            class="topology-cascader-item"
+                            :title="data.label"
+                          >
+                            {{ data.label }}
+                          </div>
+                        </template>
+                      </el-cascader>
                     </hite-form-item>
                     <!-- <el-tree
                       ref="topoTree"
@@ -186,5 +196,17 @@ export default {
 };
 </script>
 
-<style lang="scss" scoped>
+<style lang="scss">
+.topology-cascader {
+  .topology-cascader-item {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 170px;
+  }
+
+  .el-cascader-panel .el-cascader-menu .el-cascader-node {
+    width: unset;
+  }
+}
 </style>
