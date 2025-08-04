@@ -1,5 +1,5 @@
 import G6 from "@antv/g6";
-import { getAlignType, executeAnimation, isFloatImgById, Grid, formatEdgeLabel, makeItemCapture } from "../../g6Assets/utils";
+import { getAlignType, executeAnimation, isFloatImgById, Grid, formatEdgeLabel, makeItemCapture, TopoAlarm } from "../../g6Assets/utils";
 import { mode } from "crypto-js";
 import { nodeLabelOptions, linkLabelOptions } from "../../constant";
 
@@ -180,18 +180,10 @@ export default {
           topoToolVue.toolConfig.topoAlarm = !topoToolVue.toolConfig.topoAlarm;
           if (topoToolVue.toolConfig.topoAlarm) {
             // 显示告警面板
-            this.$nextTick(() => {
-              // this.$refs.topoAlarm.$el.style.width = width + "px";
-              const dom = this.getLeftTree().$refs["treeMenuContainer"];
-              const topoAlarmDom = this.$refs.topoAlarm.$el;
-              dom.style.height = dom.clientHeight - topoAlarmDom.clientHeight + 'px';
-            })
+            TopoAlarm.show({self: this});
           } else {
             // 隐藏告警面板
-            this.$nextTick(() => {
-              const dom = this.getLeftTree().$refs["treeMenuContainer"];
-              dom.style.height = '';
-            })
+            TopoAlarm.hide({self: this});
           }
           break;
 

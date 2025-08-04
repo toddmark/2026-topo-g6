@@ -10,6 +10,7 @@ import {
   isVirtualNode,
   Grid,
   renderHull,
+  TopoAlarm,
 } from "../../g6Assets/utils";
 
 import alarmService from "@/api/monitor/alarmService";
@@ -645,13 +646,10 @@ export default {
 
       //http://192.168.7.24:8585/browse/NMS2-7735
       if (this.config.topoAlarm) {
-        const dom = this.getLeftTree().$refs["treeMenuContainer"];
-        dom.classList.add("isScroll");
+        TopoAlarm.show({self: this});
       } else {
-        const dom = this.getLeftTree().$refs["treeMenuContainer"];
-        dom.classList.remove("isScroll");
+        TopoAlarm.hide({self: this});
       }
-      // 随时准备去掉 end
     },
   },
 };
