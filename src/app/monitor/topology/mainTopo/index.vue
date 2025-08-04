@@ -256,6 +256,7 @@
 
 // 组件
 import VueRulerTool from "vue-ruler-tool";
+import { groupBy } from "lodash";
 
 import AddPhyNode from "../childComps/addPhyNode/index.vue";
 import AddPhyLink from "../childComps/AddPhyLink.vue";
@@ -963,7 +964,7 @@ export default {
       }
 
       //validate same resourid
-      const groupByResourceId = Object.groupBy(
+      const groupByResourceId = groupBy(
         topologySaveData.elements.filter((item) => item.type !== "virtualNode"),
         ({ resourceId }) => resourceId
       );

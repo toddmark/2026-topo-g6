@@ -690,6 +690,7 @@
 </template>
 
 <script lang="ts">
+import { groupBy } from "lodash";
 import DiscoveryDialog from "@/app/discovery/quick/dialog.vue";
 import TopoListLocation from "@/app/monitor/topology/childComps/TopoListLocation.vue";
 import metaResource from "@/app/components/meta/resource/index.vue";
@@ -1402,7 +1403,7 @@ export default {
         nodeList = nodeList.filter((item) => item.metaClass);
 
         const metaClassArr = Object.entries(
-          Object.groupBy(nodeList, (item) => item.metaClass)
+          groupBy(nodeList, (item) => item.metaClass)
         );
 
         metaClassArr.forEach((item) => {
