@@ -539,6 +539,10 @@ button.el-picker-panel__icon-btn {
         color: #3E4C6F;
       }
     }
+
+    & > .el-select__input {
+      color: var(--basic-font-color);
+    }
   }
 
   &.no-clear {
