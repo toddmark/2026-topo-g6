@@ -180,20 +180,18 @@ export default {
           topoToolVue.toolConfig.topoAlarm = !topoToolVue.toolConfig.topoAlarm;
           if (topoToolVue.toolConfig.topoAlarm) {
             // 显示告警面板
-            const isFixed =
-              this.$$hiteConfig.topo.config.topoAlarm.fixed;
-            if (!isFixed) {
-              const width = topoToolVue.$el.getBoundingClientRect().width
-              this.$nextTick(() => {
-                this.$refs.topoAlarm.$el.style.width = width + "px";
-              })
-            }
-            const dom = this.getLeftTree().$refs["treeMenuContainer"];
-            dom.classList.add("isScroll");
+            this.$nextTick(() => {
+              // this.$refs.topoAlarm.$el.style.width = width + "px";
+              const dom = this.getLeftTree().$refs["treeMenuContainer"];
+              const topoAlarmDom = this.$refs.topoAlarm.$el;
+              dom.style.height = dom.clientHeight - topoAlarmDom.clientHeight + 'px';
+            })
           } else {
             // 隐藏告警面板
-            const dom = this.getLeftTree().$refs["treeMenuContainer"];
-            dom.classList.remove("isScroll");
+            this.$nextTick(() => {
+              const dom = this.getLeftTree().$refs["treeMenuContainer"];
+              dom.style.height = '';
+            })
           }
           break;
 

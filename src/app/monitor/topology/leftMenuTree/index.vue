@@ -892,13 +892,12 @@ export default {
 .tree-menu-container {
   padding-top: 8px;
   padding-right: 4px;
-  padding-bottom: 120px;
   overflow: auto;
   width: 100%;
+  height: 100%;
   flex-shrink: 0;
   // border-right: 1px solid #d9d9d9;
   // border-right: 1px solid var(--leftside-body-border-color);
-  height: 95vh;
   background-color: var(--left-menu-bg);
   .search-panel {
     position: relative;
@@ -1044,9 +1043,6 @@ export default {
         }
       }
     }
-  }
-  &.isScroll {
-    height: 50vh;
   }
 }
 .popover-menu {

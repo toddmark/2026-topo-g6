@@ -351,6 +351,7 @@ import {
   getTelnetConfig,
 } from "@/app/components/protocols/utils/config";
 import { debounce } from "lodash";
+import { groupBy } from "lodash";
 
 const originConfigInit = {
   canvasX: 0,
@@ -963,7 +964,7 @@ export default {
       }
 
       //validate same resourid
-      const groupByResourceId = Object.groupBy(
+      const groupByResourceId = groupBy(
         topologySaveData.elements.filter((item) => item.type !== "virtualNode"),
         ({ resourceId }) => resourceId
       );
@@ -1892,7 +1893,6 @@ export default {
       }
 
       if (val.topology_element_add || val.topology_line_add) {
-        console.log("!!!", val);
         const currentTopo = this.currentTopoId;
         const nodeTopoId = val.topology_element_add?.some(
           (item) => item.topologyId == currentTopo

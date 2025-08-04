@@ -739,20 +739,23 @@ export default {
       const oldTableHeight = tableContent.getBoundingClientRect().height;
       const boxDom = this.parent.$refs["rightAttrBox"].$refs["rightDrawerBox"];
       const oldBoxDomHeight = boxDom?.getBoundingClientRect().height;
+      const leftTreeDom = this.parent.getLeftTree().$refs["treeMenuContainer"];
+      const oldLeftTreeDomHeight = leftTreeDom?.getBoundingClientRect().height;
       const onmousemove = (documentEvent) => {
         const offset = documentEvent.y - this.dragY;
-        let newTabHeigth = oldTabHeight - offset;
+        let newTabHeight = oldTabHeight - offset;
         let newTableHeight = oldTableHeight - offset;
-        if (newTabHeigth < 500) {
-          tabContent.style.height = newTabHeigth + "px";
+        if (newTabHeight < 500) {
+          tabContent.style.height = newTabHeight + "px";
           tableContent.style.height = newTableHeight + "px";
+          leftTreeDom.style.height = oldLeftTreeDomHeight + offset + "px";
 
           if (boxDom) {
             boxDom.style.height = oldBoxDomHeight + offset + "px";
           }
         }
       };
-      document.onmousemove = throttle(onmousemove, 50);
+      document.onmousemove = throttle(onmousemove, 20);
       document.onmouseup = () => {
         document.onmousemove = null;
         document.onmouseup = null;

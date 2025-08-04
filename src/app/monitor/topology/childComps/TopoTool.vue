@@ -704,6 +704,7 @@ import {
 } from "../constant.js";
 import { executeAnimation, isWholeNetTopo } from "../g6Assets/utils.js";
 import { getByIpOrMac } from "@/api/topology";
+import { groupBy } from "lodash";
 
 const SPECIAL = "~special~";
 export default {
@@ -1401,8 +1402,10 @@ export default {
         // 找出有效metaClass
         nodeList = nodeList.filter((item) => item.metaClass);
 
+
+
         const metaClassArr = Object.entries(
-          Object.groupBy(nodeList, (item) => item.metaClass)
+          groupBy(nodeList, (item) => item.metaClass)
         );
 
         metaClassArr.forEach((item) => {
