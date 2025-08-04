@@ -352,7 +352,6 @@ import {
   getTelnetConfig,
 } from "@/app/components/protocols/utils/config";
 import { debounce } from "lodash";
-import { groupBy } from "lodash";
 
 const originConfigInit = {
   canvasX: 0,

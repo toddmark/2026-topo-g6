@@ -705,7 +705,6 @@ import {
 } from "../constant.js";
 import { executeAnimation, isWholeNetTopo } from "../g6Assets/utils.js";
 import { getByIpOrMac } from "@/api/topology";
-import { groupBy } from "lodash";
 
 const SPECIAL = "~special~";
 export default {

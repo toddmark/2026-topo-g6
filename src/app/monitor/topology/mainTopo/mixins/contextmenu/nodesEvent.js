@@ -7,7 +7,6 @@ import {
 
 import resourceService from "@/api/cmdb/resourceService";
 import { isFloatImgById } from "../../../g6Assets/utils";
-import { groupBy } from "lodash";
 
 
 const createTopoGraph = (self) => {
