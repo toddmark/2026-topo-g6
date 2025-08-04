@@ -4,3 +4,7 @@ export const getNameKeyDialogCfg = () => {
     id: null,
   }
 }
+
+export const excludingNames = Object.freeze([
+  "subordinate_device",
+]);
