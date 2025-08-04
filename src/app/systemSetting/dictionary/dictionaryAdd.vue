@@ -22,7 +22,7 @@
                     <hite-form-item label="字典标识" prop="name">
                       <hite-input
                         v-model="form.name"
-                        maxlength="50"
+                        maxlength="20"
                         placeholder="请输入"
                       ></hite-input>
                     </hite-form-item>

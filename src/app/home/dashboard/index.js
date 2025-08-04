@@ -4,7 +4,7 @@ import Vue from "vue";
 import { GridLayout, GridItem } from "vue-grid-layout"
 import NameKeyDialog from "../components/nameKeyDialog/index.vue";
 import { exportDashboard } from "./utils/request.js";
-import { getNameKeyDialogCfg } from "./utils/config.js";
+import { getNameKeyDialogCfg, excludingNames } from "./utils/config.js";
 const files = require.context('@/app/home/dashboard/widget/', true, /setting.vue|chart.vue/);
 
 export default {
@@ -109,7 +109,15 @@ export default {
       })
     },
     getWidgetList(config) {
-      widgetService.queryWidgetList(config).then(res => {
+      const model = JSON.parse(JSON.stringify(config));
+
+      model.filters = this.__andFilter(model.filters, {
+        column: "name",
+        comparison: "N_I",
+        params: excludingNames,
+      });
+
+      widgetService.queryWidgetList(model).then(res => {
         if (res.status == 200) {
           this.widgetPage = res.data.rows
           this.widgetTableConfig.total = res.data.total

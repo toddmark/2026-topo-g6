@@ -243,7 +243,6 @@ export default {
       roles: [],
       accountFormRules: {
         mobile: [
-          { required: true, message: "不能为空", trigger: "blur" },
           { min: 11, message: "不能为空", trigger: "blur" },
           {
             pattern: /^1[3-9][0-9]{9}$/,

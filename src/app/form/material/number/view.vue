@@ -186,5 +186,6 @@ export default {
     padding-right: 12px;
     border-radius: 4px;
     border: 1px solid var(--basic-border-color);
+    color: #39adff;
   }
 </style>
