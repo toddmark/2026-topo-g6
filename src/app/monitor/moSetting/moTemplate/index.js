@@ -989,7 +989,11 @@ export default {
                 message: '成功',
                 type: 'success'
               })
-              this.getNodeTemplateList()
+              this.getNodeTemplateList().then(() => {
+                //NMS2-7081复制后应默认选中复制后的模板
+                this.form.id = res.data.id;
+                this.templateChange(res.data.id);
+              })
               this.copyVisible = false
             } else {
               // this.$message.error(res.message)
