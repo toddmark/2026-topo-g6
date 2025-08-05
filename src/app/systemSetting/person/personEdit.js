@@ -223,6 +223,14 @@ export default {
       }
       this.dialogAccountVisible = false
     },
+    clickAccount(data) {
+      const { accountId: id } = data;
+
+      this.$toPage({
+        name: 'accountInfo',
+        params: { id },
+      }, false);
+    },
     closeAccount(e) {
       this.form.accountId = null
       this.form.accountName = null
