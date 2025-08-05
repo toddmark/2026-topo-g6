@@ -614,11 +614,14 @@ export default {
       // })
 
       graph.on("node:dragend", (evt) => {
-        this.$refs.topoTool.showSaveTip = true;
         this.unSaveChange = true;
         this.isDraging = false;
         const { item } = evt;
-        const { id, x, y, parentId } = item.getModel();
+        const { id, x, y, parentId, config } = item.getModel();
+
+        if (!config.isLock) {
+          this.$refs.topoTool.showSaveTip = true;
+        }
 
         // keycode 处理在分组中拖拽不灵敏的情况
         // this.graph.updateCombos();
@@ -705,9 +708,14 @@ export default {
           }
 
           // 数据库、中间件先去掉“性能详情”按钮，外加未知设备
-          const ifTargetMeta = ["database", "middleware", "ipDevice", "hubDevice", "macDevice", "unknownSwitch"].some(
-            (target) => this.__isMeta(resourceClass, target)
-          );
+          const ifTargetMeta = [
+            "database",
+            "middleware",
+            "ipDevice",
+            "hubDevice",
+            "macDevice",
+            "unknownSwitch",
+          ].some((target) => this.__isMeta(resourceClass, target));
 
           if (resourceId && !ifTargetMeta && !config?.hasDeleted) {
             this.openResourcePerformanceDialog(
@@ -1068,12 +1076,12 @@ export default {
           if (!viewTimer) {
             viewTimer = setTimeout(() => {
               viewTimer = null;
-              this.graph.getNodes().forEach(node => {
+              this.graph.getNodes().forEach((node) => {
                 node.update({});
-              })
-              this.graph.getEdges().forEach(edge => {
+              });
+              this.graph.getEdges().forEach((edge) => {
                 edge.update({});
-              })
+              });
               // udpate hull
               this.updateCurrentHull();
               // end udpate hull
