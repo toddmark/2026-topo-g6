@@ -4,7 +4,6 @@
       <LeftMenuTree v-show="false" ref="leftTree" />
       <MainTopo
         mode="widget"
-        :matching-theme-color="false"
         :topologyId="topologyId"
         :getLeftTree="getLeftTree"
         @isBusy="isBusy"
