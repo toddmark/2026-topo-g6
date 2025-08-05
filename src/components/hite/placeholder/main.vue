@@ -5,11 +5,11 @@
         <slot></slot>
       </template>
       <template v-else>
-        <span class="hite-placeholder-value">{{ value }}</span>
+        <span :class="valueClass()">{{ value }}</span>
       </template>
     </template>
     <template v-else>
-      <span class="hite-placeholder-text">{{ placeholder }}</span>
+      <span :class="textClass()">{{ placeholder }}</span>
     </template>
   </span>
 </template>
@@ -26,10 +26,32 @@ export default {
       type: Boolean,
       default: false,
     },
+    placeholderClass: {
+      type: String,
+      default: "",
+    },
   },
   methods: {
     handleClick() {
       this.$emit("click");
+    },
+    valueClass() {
+      const classList = ["hite-placeholder-value"];
+
+      if (this.placeholderClass) {
+        classList.push(this.placeholderClass);
+      }
+
+      return classList;
+    },
+    textClass() {
+      const classList = ["hite-placeholder-text"];
+
+      if (this.placeholderClass) {
+        classList.push(this.placeholderClass);
+      }
+
+      return classList;
     },
   },
 };
