@@ -1292,6 +1292,7 @@ export default {
 
     })
   },
+  // 检查当前组件是否在对话框中
   checkDialogContext() {
     let parent = this.$parent;
 
