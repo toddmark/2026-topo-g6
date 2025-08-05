@@ -315,7 +315,7 @@ export default {
         return;
       }
 
-      const excludeMetaClass = ["huaweiAP"];
+      const excludeMetaClass = ["huaweiAP", "huaweiAC"];
       const filters = [
         this.__newFilter({
           column: "id",
