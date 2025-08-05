@@ -577,6 +577,16 @@ export default {
           .then((res) => {
             if (res.status == 200) {
               this.resourceId2Indicator = getObject(res.data);
+
+              // 将resourceId2Indicator中的 最近采集时间 设置到tableData中
+              tableData.forEach((item) => {
+                const indicators = this.resourceId2Indicator[item.id];
+                if (indicators) {
+                  item.indicatorLastSamplingTime =
+                    indicators.indicatorLastSamplingTime;
+                }
+              });
+
               this.tableData = [...this.tableData];
             }
           })
