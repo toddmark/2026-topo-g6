@@ -924,6 +924,8 @@ export default {
 }
 
 .virtual-node-tree {
+  height: 500px;
+  overflow: auto;
   .custom-tree-node {
     font-size: 14px;
     display: flex;
@@ -937,7 +939,7 @@ export default {
     }
   }
   .node-icon {
-    max-width: 150px;
+    max-width: 400px;
     overflow: hidden;
     text-overflow: ellipsis;
   }
