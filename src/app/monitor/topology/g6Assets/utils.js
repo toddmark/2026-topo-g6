@@ -1349,6 +1349,7 @@ const formatTextColor = ({ fill, ref }) => {
 const TopoAlarm = {
   show({ self }) {
     const dom = self.getLeftTree().$refs["treeMenuContainer"];
+    dom.style.height = "";
     dom.style.height = dom.clientHeight - 310 + "px";
   },
   hide({ self }) {
