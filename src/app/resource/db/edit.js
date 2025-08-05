@@ -102,6 +102,7 @@ export default {
             if (res.status == 200) {
               this.$success("保存成功");
               this.$refs.form.$afterSave(this.id);
+              this.$deleteUnwatchMap({ props: ["object"] });
               this.getDetail().then(() => {
                 this.$nextTick(() => {
                   this.unsave = false
