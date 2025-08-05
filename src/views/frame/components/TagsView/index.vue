@@ -935,6 +935,14 @@ export default {
           z-index: 9;
         }
       }
+      .el-button--default {
+        background: var(--tags-view-item-bg);
+        border: 1px solid var(--tags-view-border-color);
+        border-radius: 4px;
+      }
+    }
+    .tag-group .el-button--default:has(.active) {
+      background: var(--tags-view-item-active-bg);
     }
   }
 }
@@ -947,6 +955,7 @@ export default {
     align-items: center;
     justify-content: space-between;
     &.active {
+      background: var(--tags-view-item-active-bg);
       color: var(--tags-view-item-active-color);
     }
     .tab-group-item-btn {
