@@ -132,8 +132,6 @@
 .industrial-screen-container-wrapper {
   width: 100%;
   height: 100%;
-}
-.industrial-screen-container {
   background: linear-gradient(180deg, #0d0c1a 0%, #0c0c19 59%, #14243d 100%);
 }
 
