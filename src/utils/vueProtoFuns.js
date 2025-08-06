@@ -4,6 +4,7 @@ import {
   removeElement,
   isSystemUpTime,
   getDecimalPlaces,
+  getString,
 } from "@/utils/index";
 import filterUtils from "@/utils/filterUtils";
 import formUtils from "@/app/form/service/formUtils";
@@ -19,6 +20,7 @@ import MessageBox from '@/components/packages/message-box/index.js';
 import factorJson from "@/app/monitor/moSetting/metrics/factor_1024.json"
 import trapOidJson from "@/app/monitor/trap/trapOidJson.json"
 import mibOidService from '@/api/monitor/mibOidService.js';
+import { toLoginPage } from "@/utils/index";
 
 export default {
   path2Value,
@@ -27,6 +29,7 @@ export default {
     return MessageBox.confirm(message, title, options)
   },
   $errorTip(msg, options) {
+    msg = getString(msg);
     const h = this.$createElement;
     return MessageBox({
       title: '警告',
@@ -38,9 +41,17 @@ export default {
       customClass: 'hite-error-box',
       showCancelButton: false,
       confirmButtonText: '确定',
-      callback: (action) => {
-        if(action === 'confirm' && options?.confirmFn) {
-          options.confirmFn();
+      callback: async (action) => {
+        if (action === "confirm") {
+          if (msg.includes("请重新登录")) {
+            await this.$store.dispatch('user/clearOnLogout');
+            // login入口
+            toLoginPage({ query: { redirect: this.$route.fullPath } });
+          }
+
+          if (options?.confirmFn) {
+            options.confirmFn();
+          }
         }
       },
     })
