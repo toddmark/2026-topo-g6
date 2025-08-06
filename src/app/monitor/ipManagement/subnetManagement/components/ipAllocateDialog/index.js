@@ -74,54 +74,77 @@ export default {
     close() {
       this.$emit("close");
     },
-    confirm() {
-      this.$refs.form
-        .validate()
-        .then(async () => {
-          // 如果是同时修改多个，需要判断是否全为空则提示确认是否批量修改
-          if (!this.ifSingle) {
-            const ifAllEmpty = Object.keys(this.form).every((key) => {
-              const value = this.form[key];
-              return value === null || value === "";
-            });
+    customValidate() {
+      let valid = true;
+      const { bizBusiness, bizDepartment, bizUser } = this.form;
+      const isAllEmpty = [bizBusiness, bizDepartment, bizUser].every(
+        (item) => this.__isEmptyStrOrNull(item)
+      );
 
-            if (ifAllEmpty) {
-              const result = await this.$hiteConfirm(
-                "请确认是否批量修改为未分配？",
-                "提示",
-                {
-                  type: "warning",
-                }
-              );
-              if (result !== "confirm") {
-                return;
-              }
-            }
+      if (isAllEmpty) {
+        valid = false;
+      }
+
+      return valid;
+    },
+    validate() {
+      return new Promise((resolve) =>
+        this.$refs.form.validate((valid) => {
+          const customValid = this.customValidate();
+
+          if (!customValid) {
+            this.$warn("请至少选填一项");
           }
 
-          this.cfmBtnLoading = true;
-
-          let list = JSON.parse(JSON.stringify(this.list));
-
-          list = list.map((item) => {
-            return { ...item, ...this.form };
-          });
-
-          const { result, res, message } = await allocate(list);
-
-          if (result) {
-            this.$success(`IP分配成功`);
-            this.$emit("success");
-            this.close();
-          } else {
-            this.$errorTip(`IP分配失败:${message}`);
-          }
-
-          this.cfmBtnLoading = false;
+          resolve(valid && customValid);
         })
-        .catch((err) => {
-          console.log(err);
+      );
+    },
+    async confirm() {
+      const valid = await this.validate();
+
+      if (!valid) return;
+      
+      // 如果是同时修改多个，需要判断是否全为空则提示确认是否批量修改
+      if (!this.ifSingle) {
+        const ifAllEmpty = Object.keys(this.form).every((key) => {
+          const value = this.form[key];
+          return value === null || value === "";
         });
+
+        if (ifAllEmpty) {
+          const result = await this.$hiteConfirm(
+            "请确认是否批量修改为未分配？",
+            "提示",
+            {
+              type: "warning",
+            }
+          );
+          if (result !== "confirm") {
+            return;
+          }
+        }
+      }
+
+      this.cfmBtnLoading = true;
+
+      let list = JSON.parse(JSON.stringify(this.list));
+
+      list = list.map((item) => {
+        return { ...item, ...this.form };
+      });
+
+      const { result, res, message } = await allocate(list);
+
+      if (result) {
+        this.$success(`IP分配成功`);
+        this.$emit("success");
+        this.close();
+      } else {
+        this.$errorTip(`IP分配失败:${message}`);
+      }
+
+      this.cfmBtnLoading = false;
     },
   },
 };
