@@ -10,7 +10,6 @@ import AlarmLabel from '@/app/components/alarm/label';
 import AlarmInput from '@/app/components/alarm/input';
 import offlineRuleService from '@/api/monitor/offlineRuleService.js'
 import noticeMethodService from "@/api/monitor/noticeMethodService";
-import { getObject } from "@/utils/index";
 
 export default {
   name: 'moTemplate',
@@ -361,11 +360,6 @@ export default {
       const target = this.templateOptions.find((item) => item.value === this.form.id);
       const ifSelectDefaultTemplate = Boolean(target?.isDefault);
       return ifSelectDefaultTemplate;
-    },
-    // 指标多实例还是单实例
-    indicatorType() {
-      const indicator = getObject(this.newAlarmRuleForm.indicator);
-      return indicator.type;
     },
   },
   watch: {

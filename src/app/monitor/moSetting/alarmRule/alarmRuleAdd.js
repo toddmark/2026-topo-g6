@@ -3,7 +3,6 @@ import metricsService from '@/api/monitor/metricsService.js';
 import alarmRuleService from '@/api/monitor/alarmRuleService.js';
 import moTemplateService from "@/api/monitor/moTemplateService.js";
 import noticeMethodService from "@/api/monitor/noticeMethodService";
-import { getObject } from "@/utils/index";
 import AlarmInput from '@/app/components/alarm/input';
 import { CMDB_VALUE } from "@/components/hite/filter-panel/components/utils/config";
 
@@ -105,11 +104,6 @@ export default {
     // 指标名称是视频质量分析
     isVideoInspect() {
       return this.form.indicator?.name === "video_inspect";
-    },
-    // 指标多实例还是单实例
-    indicatorType() {
-      const indicator = getObject(this.form.indicator);
-      return indicator.type;
     },
   },
   watch: {

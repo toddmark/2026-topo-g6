@@ -128,7 +128,7 @@
                       v-if="showfilterPanel"
                       v-model="form.expressions"
                       :columns="columns"
-                      :indicatorType="indicatorType"
+                      :indicator="form.indicator"
                       :headerTitles="[
                         '参数',
                         '指标项名称',
@@ -167,7 +167,7 @@
                   <hite-filter-panel
                     v-model="form.recoverExpressions"
                     :columns="columns"
-                    :indicatorType="indicatorType"
+                    :indicator="form.indicator"
                     v-if="showfilterPanel"
                     :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']"
                     :headerTitlesMap="{ unit: '单位' }"
