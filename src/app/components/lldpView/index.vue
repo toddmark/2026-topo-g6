@@ -53,6 +53,7 @@ import registryTopoNode from "@/app/components/lldpView/asserts/topoNode";
 import registryTopoNodeCard from "@/app/components/lldpView/asserts/topoNodeCard";
 import registryTopoCombo from "@/app/components/lldpView/asserts/topoCombo";
 import registryTopoEdge from "@/app/components/lldpView/asserts/topoEdge";
+import { updateArrowColor } from "@/app/monitor/topology/g6Assets/utils.js";
 import { debounce } from "lodash";
 
 const originConfigInit = {
@@ -781,6 +782,57 @@ export default {
           item.node.toBack();
         });
       }, 1000);
+
+      // render one part offline node to set line color
+      // !这种逻辑破坏了从服务端状态渲染图元的规则，为了应对设备掉线而链路在线的场景
+      const allEdges = this.graph.getEdges();
+      allEdges.forEach((item) => {
+        const sourceModel = item.getSource().getModel();
+        const targetModel = item.getTarget().getModel();
+        let model = item.getModel();
+        if (
+          (sourceModel.config?.resourceInfo?.workingState?.toUpperCase() ===
+            "OFFLINE" ||
+            targetModel.config?.resourceInfo?.workingState?.toUpperCase() ===
+              "OFFLINE") &&
+          ["UNKNOWN", "ONLINE"].includes(model.workingState?.toUpperCase())
+        ) {
+          model.deviceOff = true;
+
+          // style.[arrow].d > 1 代表箭头存在
+          // if (model.style?.startArrow?.d > 1) {
+          //   model.style.startArrow.fill = "#ec3f3f";
+          //   model.style.startArrow.stroke = "#ec3f3f";
+          // }
+          // if (model.style?.endArrow?.d > 1) {
+          //   model.style.endArrow.fill = "#ec3f3f";
+          //   model.style.endArrow.stroke = "#ec3f3f";
+          // }
+
+          model = updateArrowColor(model, {
+            AlarmLevel: this.__getTopoAlarmLevel(),
+            updateModel: { deviceOff: model.deviceOff },
+          });
+          item.update(model);
+        } else {
+          model.deviceOff = false;
+          model = updateArrowColor(model, {
+            AlarmLevel: this.__getTopoAlarmLevel(),
+            updateModel: { deviceOff: model.deviceOff },
+          });
+          item.update(model);
+        }
+
+        // 停用不处理线路
+        if (model.config?.resourceInfo?.monitorState?.toString() === "0") {
+          model.deviceOff = false;
+          model = updateArrowColor(model, {
+            AlarmLevel: this.__getTopoAlarmLevel(),
+            updateModel: { deviceOff: model.deviceOff },
+          });
+          item.update(model);
+        }
+      });
     },
     // 调整缩放比例，如果渲染范围比画布大，则缩小，但不放大
     initAdjustZoom() {

@@ -856,7 +856,7 @@ const formatEdgeLabel = (edgeModel) => {
 }
 
 const formatEdgeColor = (edgeModel, options) => {
-  let { style, workingState, stpStatus, maxLevel } = edgeModel;
+  let { deviceOff, style, workingState, stpStatus, maxLevel } = edgeModel;
   let { AlarmLevel, alarmFilter } = options;
 
   let result = {
@@ -873,6 +873,11 @@ const formatEdgeColor = (edgeModel, options) => {
     result.lineDash = 1;
   } else {
     result.stroke = "#5dbc50"; // green
+  }
+
+  // 一端离线
+  if (deviceOff) {
+    result.stroke = "#ec3f3f";
   }
 
   // if (!alarmFilter) {
