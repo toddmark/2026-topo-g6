@@ -38,6 +38,7 @@ export const getTableConfig = () => {
         listKey: "_operationTop",
         path: "value",
         sortable: false,
+        tooltipSwitchOpening: false,
       },
     ],
     sort: {},
