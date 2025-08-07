@@ -48,7 +48,7 @@
           </el-table-column>
         </template>
         <template v-for="(column, index) in config.columns">
-          <el-table-column :show-overflow-tooltip="column.type != 'input' && column.type != 'template' && column.type != 'split' || column.showOverflowTooltip"
+          <el-table-column :show-overflow-tooltip="isShowOverflowTooltip({ column })"
             v-if="!column.hidden || (column.hidden && typeof column.hidden == 'function' && !column.hidden())" :key="column.name"
             :sortable="sortable == 'custom' ? (column.sortable == false? false: 'custom') : (column.sortable == false ? false : true )"
             :sort-method="typeof column.sortMethod === 'function' ? column.sortMethod : void 0"

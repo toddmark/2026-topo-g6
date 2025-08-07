@@ -636,6 +636,15 @@ export default {
         bodyWrapper.scrollTo(...args);
       }
     },
+    isShowOverflowTooltip(args = {}) {
+      const { column } = args;
+      // tooltip 开关是否打开，默认打开
+      const { tooltipSwitchOpening = true } = column;
+      const excludeTypes = ["input", "template", "split"];
+      const isTargetType = !excludeTypes.includes(column.type);
+
+      return tooltipSwitchOpening && (isTargetType || column.showOverflowTooltip);
+    },
     tableRowClassName({ row, rowIndex }) {
       let rowClass = this.config.selectMode == 'single' ? 'rowClassNameCursorPoint' : 'rowClassName'
       // if (row[this.rowKey] === this.currentIndex) { // currentIndex变化会引起列表重新渲染，引起卡顿
