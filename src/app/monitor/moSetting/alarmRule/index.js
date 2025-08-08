@@ -1,5 +1,5 @@
 import alarmRuleService from '@/api/monitor/alarmRuleService.js';
-import ResourceTree from '@/app/components/resource/tree';
+import ResourceCountTree from '@/app/components/resource/countTree/index.vue';
 import AlarmLabel from '@/app/components/alarm/label';
 import AlarmLevelDialog from "@/app/components/alarm/levelDialog/index.vue";
 import { getAlarmLevelDialogCfg } from "@/app/components/alarm/levelDialog/utils/config";
@@ -10,7 +10,7 @@ import CopyRuleDialog from "./components/copyRuleDialog/index.vue";
 export default {
   name: 'alarmRule',
   components: {
-    ResourceTree,
+    ResourceCountTree,
     AlarmLabel,
     CopyRuleDialog,
     AlarmLevelDialog,

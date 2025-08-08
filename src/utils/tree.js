@@ -320,6 +320,32 @@ export const getAllLeafNodes = ({
   return leafNodes;
 };
 
+// 获取第一个叶子节点
+export const getFirstLeafNode = ({
+  root,
+  format = (node) => node,
+  children = "children",
+}) => {
+  let firstLeafNode = null;
+
+  preorderTraversal({
+    root,
+    children,
+    cb: ({ node }) => {
+      if (!node[children] || node[children].length === 0) {
+        const formatData = format(node);
+
+        if (formatData != null) {
+          firstLeafNode = formatData;
+          return true;
+        }
+      }
+    },
+  });
+
+  return firstLeafNode;
+};
+
 export const getPathInTree = ({ root, cb }) => {
   let path = null;
 

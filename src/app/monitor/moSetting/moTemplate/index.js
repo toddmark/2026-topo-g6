@@ -3,7 +3,7 @@ import moTemplateService from "@/api/monitor/moTemplateService.js";
 import metricsService from '@/api/monitor/metricsService.js';
 import alarmRuleService from '@/api/monitor/alarmRuleService.js';
 import ResourcePicker from './components/resourcePicker/index.vue';
-import ResourceTree from '@/app/components/resource/tree';
+import ResourceCountTree from '@/app/components/resource/countTree/index.vue';
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 import IndicatorItem from '@/app/components/indicator/item/index.vue'
 import AlarmLabel from '@/app/components/alarm/label';
@@ -16,7 +16,7 @@ import { getResourceDialogCfg } from "./utils/config";
 export default {
   name: 'moTemplate',
   components: {
-    ResourceTree,
+    ResourceCountTree,
     resourceMeta,
     ResourcePicker,
     ResourceDialog,

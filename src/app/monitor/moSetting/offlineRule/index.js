@@ -1,4 +1,4 @@
-import ResourceTree from '@/app/components/resource/tree';
+import ResourceCountTree from '@/app/components/resource/countTree/index.vue';
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 import AlarmInput from '@/app/components/alarm/input';
 import offlineRuleService from '@/api/monitor/offlineRuleService.js'
@@ -7,7 +7,7 @@ import noticeMethodService from "@/api/monitor/noticeMethodService"
 export default {
   name: 'offlineRule',
   components: {
-    ResourceTree,
+    ResourceCountTree,
     resourceMeta,
     AlarmInput
   },
