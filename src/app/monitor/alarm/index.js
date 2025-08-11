@@ -275,7 +275,7 @@ export default {
       dialogTrapBackupFileLoading: false,
       trapBackupFileTableConfig: {
         selectMode: false,
-        height: 407,
+        height: 390,
         columns:[
           { name: "fileName", label: "文件", width:100},
         ],
