@@ -39,6 +39,8 @@
 
 <style lang="scss" scoped>
 .virtual-node-tree {
+  height: 600px;
+  overflow: auto;
   .custom-tree-node {
     font-size: 14px;
     display: flex;
