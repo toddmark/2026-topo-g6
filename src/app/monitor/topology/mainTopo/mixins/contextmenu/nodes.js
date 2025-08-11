@@ -382,7 +382,9 @@ const getNodes = (mainTopo, event) => {
             // </div>
             originData = res.data.reduce((list, item) => {
               // 数据库、中间件先去掉“性能详情”按钮，外加未知设备
-              const ifTargetMeta = ["database", "middleware", "device"].some(
+              const ifTargetMeta = [
+                // "database", "middleware",
+                "device"].some(
                 (resourceClass) =>
                   mainTopo.__isMeta(model.resourceClass, resourceClass)
               );
