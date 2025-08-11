@@ -9,17 +9,17 @@
           @load="loadPage"
         >
           <template #headers>
-            <hite-button
+            <hite-button key="add"
               @click="goAdd"
               permission="monitor:faPkg:add"
               >新增</hite-button
             >
-            <hite-button
+            <hite-button key="delete"
               @click="batchDelFaultAnalyzer"
               permission="monitor:faPkg:del"
               >删除</hite-button
             >
-            <hite-button
+            <hite-button key="setting"
               @click="openSettingDialog"
               permission="monitor:faPkg:config"
               >设置</hite-button

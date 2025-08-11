@@ -9,8 +9,8 @@
           @load="loadPage"
         >
           <template #headers>
-            <hite-button permission="monitor:program:add" @click="goAdd">新增</hite-button>
-            <hite-button permission="monitor:program:del" @click="batchDelProgram">删除</hite-button>
+            <hite-button key="add" permission="monitor:program:add" @click="goAdd">新增</hite-button>
+            <hite-button key="delete" permission="monitor:program:del" @click="batchDelProgram">删除</hite-button>
           </template>
         </hite-main-table>
       </div>
