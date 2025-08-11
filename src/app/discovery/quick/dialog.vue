@@ -1,7 +1,7 @@
 <template>
-  <el-dialog
+  <hite-dialog
     class="common-dialog"
-    :title="'资源刷新'"
+    :title="title"
     :visible="visible"
     width="1000px"
     height="80%"
@@ -23,7 +23,7 @@
       <hite-button type="default" @click="close()">取消</hite-button>
       <hite-button @click="start">开始发现</hite-button>
     </div>
-  </el-dialog>
+  </hite-dialog>
 </template>
 <script src="./dialog.js"></script>
 <style lang="scss" scoped>
