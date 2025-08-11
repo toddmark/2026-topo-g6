@@ -666,6 +666,7 @@
       </el-tooltip>
 
       <DiscoveryDialog
+        :title="'自动发现'"
         :plan="discovery.plan"
         :mode="discovery.mode"
         v-if="discovery.visible"
