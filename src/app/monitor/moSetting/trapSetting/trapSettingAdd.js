@@ -39,6 +39,7 @@ export default {
         restoreTrapType: "",
         restoreOid: "",
         restoreCustom: false,
+        timing: false,
         restoreSpecific: "",
         version: "V1",
         noticeMethodId: null
@@ -58,6 +59,14 @@ export default {
         ],
         restoreConfig: [
           { required: false, validator: validateRestoreConfig, trigger: 'change'  }
+        ],
+        timeout: [
+          {
+            required: true,
+            type: "number",
+            message: "不能为空",
+            trigger: "change",
+          },
         ],
       },
       snmpOptions: [{
