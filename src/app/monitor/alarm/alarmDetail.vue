@@ -240,7 +240,7 @@
         <hite-button @click="closeSnapshotDataDialog">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="Trap告警规则" :visible.sync="trapRuleDialogVisible" width="1700px" @close="closeTrapRuleDialog">
+    <hite-dialog class="trap-rule-dialog" title="Trap告警规则" :visible.sync="trapRuleDialogVisible" width="1700px" @close="closeTrapRuleDialog">
       <div class="dialog-wrapper" v-if="form.alarmType == 'trap'" v-loading="trapRuleDialogLoading">
         <div class="container trapSettingEdit-container">
           <section class="main-collapse-wrapper">
@@ -340,10 +340,16 @@
                   <hite-collapse-item title="恢复信息" name="3">
                     <main class="content">
                       <hite-row>
-                        <hite-col :span="12">
-                          <hite-form-item label="恢复方式" prop="restoreCustom">
+                        <hite-col :span="24">
+                          <hite-form-item class="restore-custom-form-item" label="恢复方式" prop="restoreCustom">
                             <hite-checkbox :value="true" disabled>人工恢复</hite-checkbox>
-                            <hite-checkbox v-model="trapRuleForm.restoreCustom">自定义</hite-checkbox>
+                            <hite-checkbox class="custom-checkbox" v-model="trapRuleForm.restoreCustom">自定义</hite-checkbox>
+                            <div class="timing-container">
+                              <hite-checkbox v-model="trapRuleForm.timing">定时恢复</hite-checkbox>
+                              <hite-tip v-if="trapRuleForm.timing">
+                                注意：开启告警定时恢复后仅会对所选的告警规则生效
+                              </hite-tip>
+                            </div>
                           </hite-form-item>
                         </hite-col>
                       </hite-row>
@@ -370,6 +376,20 @@
                         <hite-form-item label="参数设置" prop="restoreConfig" v-if="trapRuleForm.restoreCustom">
                           <hite-filter-panel v-model="trapRuleForm.restoreConfig" v-if="showfilterPanel" :headerTitles="['参数', 'OID', '比较符', '阈值', '关联条件']" columnType="input"></hite-filter-panel>
                         </hite-form-item>
+                      </hite-row>
+                      <hite-row v-if="trapRuleForm.timing">
+                        <hite-col :span="12">
+                          <hite-form-item label="时间(小时)" prop="timeout">
+                            <hite-input-number
+                              v-model="trapRuleForm.timeout"
+                              :max="168"
+                              :min="1"
+                              :controls="false"
+                              placeholder="请输入"
+                              style="width: 100%"
+                            />
+                          </hite-form-item>
+                        </hite-col>
                       </hite-row>
                     </main>
                   </hite-collapse-item>
@@ -923,6 +943,31 @@
           min-width: 56px !important;
         }
       }
+    }
+  }
+}
+
+.trap-rule-dialog {
+  .restore-custom-form-item {
+    .el-form-item__content {
+      display: flex;
+      align-items: center;
+      height: 32px;
+    }
+
+    .custom-checkbox {
+      margin-right: 30px;
+    }
+  }
+
+  .timing-container {
+    display: inline-flex;
+    align-items: center;
+    .alert-display {
+      white-space: nowrap;
+      flex: 1;
+      margin-left: 8px;
+      padding: 5px 8px;
     }
   }
 }

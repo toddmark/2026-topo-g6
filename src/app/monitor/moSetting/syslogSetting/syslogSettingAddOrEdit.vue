@@ -32,6 +32,7 @@
           label-position="right"
           label-width="120px"
           ref="form"
+          :disabled="ifDetailMode"
           class="content-form"
         >
           <hite-collapse>
@@ -150,13 +151,24 @@
               v-if="form.alarmCondition.length > 0"
             >
               <main class="content">
-                <hite-form-item label="恢复方式" prop="restoreCustom">
+                <hite-form-item class="restore-custom-form-item" label="恢复方式" prop="restoreCustom">
                   <hite-checkbox :value="true" disabled>人工恢复</hite-checkbox>
                   <hite-checkbox
+                    class="custom-checkbox"
                     v-model="form.restoreCustom"
                     :disabled="ifDetailMode"
                     >自定义</hite-checkbox
                   >
+                  <div class="timing-container">
+                    <hite-checkbox
+                      v-model="form.timing"
+                      :disabled="ifDetailMode"
+                      >定时恢复</hite-checkbox
+                    >
+                    <hite-tip v-if="form.timing">
+                      注意：开启告警定时恢复后仅会对所选的告警规则生效
+                    </hite-tip>
+                  </div>
                 </hite-form-item>
                 <hite-form-item
                   label="参数设置"
@@ -171,6 +183,20 @@
                     "
                   />
                 </hite-form-item>
+                <hite-row v-if="form.timing">
+                  <hite-col :span="12">
+                    <hite-form-item label="时间(小时)" prop="timeout">
+                      <hite-input-number
+                        v-model="form.timeout"
+                        :max="168"
+                        :min="1"
+                        :controls="false"
+                        placeholder="请输入"
+                        style="width: 100%"
+                      />
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
               </main>
             </hite-collapse-item>
             <hite-collapse-item title="通知方式" name="4">
@@ -222,6 +248,7 @@ export default {
         ip: "",
         flag: "1",
         restoreCustom: "",
+        timing: false,
         label: "",
         level: 0,
         type: 0,
@@ -245,6 +272,14 @@ export default {
             required: true,
             trigger: "change",
             validator: this.checkCondition,
+          },
+        ],
+        timeout: [
+          {
+            required: true,
+            type: "number",
+            message: "不能为空",
+            trigger: "change",
           },
         ],
       },
@@ -539,6 +574,31 @@ export default {
   .hint {
     background: #44b2ff;
     color: #ffffff;
+  }
+
+  .restore-custom-form-item {
+    ::v-deep {
+      .el-form-item__content {
+        display: flex;
+        align-items: center;
+        height: 32px;
+      }
+    }
+  }
+
+  .custom-checkbox {
+    margin-right: 30px;
+  }
+
+  .timing-container {
+    display: inline-flex;
+    align-items: center;
+    .alert-display {
+      white-space: nowrap;
+      flex: 1;
+      margin-left: 8px;
+      padding: 5px 8px;
+    }
   }
 }
 </style>
