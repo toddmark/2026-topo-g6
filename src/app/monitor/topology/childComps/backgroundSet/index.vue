@@ -18,7 +18,7 @@
             <el-option label="居中" value="4"></el-option>
           </hite-select>
         </hite-form-item>
-        <hite-form-item label="上传背景" v-if="bgType === '0'">
+        <hite-form-item class="bg-upload" label="上传背景" v-if="['0','2'].includes(bgType)">
           <el-link style="position: relative; top: 1px" type="primary" @click="openUpload">点击上传</el-link>
           <input type="file" ref="fileInput" style="display: none" @change="uploaded" accept=".png,.jpg,.svg" />
           <span class="uploadBg-text-info">(支持png、jpg、svg格式，建议分辨率：1920*1080)</span>
@@ -26,11 +26,6 @@
         <hite-form-item label="颜色" v-if="bgType === '1'">
           <hite-color-picker v-model="backgroundSet.color" show-alpha popper-class="bg-set-popper" class="bg-set-picker"
             @change="renderBackgroundImg"></hite-color-picker>
-        </hite-form-item>
-        <hite-form-item label="上传背景" v-if="bgType === '2'">
-          <el-link style="position: relative; top: 1px" type="primary" @click="openUpload">点击上传</el-link>
-          <input type="file" ref="fileInput" style="display: none" @change="uploaded" accept=".png,.jpg,.svg" />
-          <span class="uploadBg-text-info">(支持png、jpg、svg格式，建议分辨率：1920*1080)</span>
         </hite-form-item>
       </hite-form>
       <BgImgListVue v-if="bgType === '0'" v-model="backgroundSet.bgImg" :imgList="bgImgList" @change="changeImg"
@@ -361,13 +356,24 @@ export default {
 .uploadBg-text-info {
   position: relative;
   top: 2px;
-  color: #8c8c8c;
+  color: var(--basic-font-color);
 }
 .selected-list {
   margin-top: 20px;
+  color:var(--basic-font-color);
 }
 </style>
 <style lang="scss">
+.selected-list {
+  .el-upload-list__item {
+    &:hover {
+      background-color: var(--basic-bg-color);
+    }
+  }
+  .el-upload-list__item-name {
+    color:var(--basic-font-color);
+  }
+}
 .bg-set-popper {
   .el-color-dropdown__link-btn {
     display: none;
@@ -377,5 +383,8 @@ export default {
   .el-upload.el-upload--text {
     display: none;
   }
+}
+.bg-upload {
+  color: var(--basic-font-color);
 }
 </style>
