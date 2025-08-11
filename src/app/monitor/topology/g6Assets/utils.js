@@ -1479,6 +1479,13 @@ const globalConfigApplyElement = (model, config, options = {AlarmLevel: {}}) => 
   return newModel;
 };
 
+const getSpecialNodes = (graph) => {
+  const floatBgNodes = graph.getNodes().filter(item => isFloatImgById(item.getModel().id));
+  return {
+    floatBgNodes,
+  }
+}
+
 export {
   nodesToServer,
   nodesToG6,
@@ -1507,4 +1514,5 @@ export {
   formatTextColor,
   TopoAlarm,
   globalConfigApplyElement,
+  getSpecialNodes,
 };
