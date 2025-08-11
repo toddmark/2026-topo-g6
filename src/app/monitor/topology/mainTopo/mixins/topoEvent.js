@@ -5,6 +5,7 @@ import {
   edgesToServer,
   formatBytes,
   getPosIndex,
+  globalConfigApplyElement,
   isFloatImgById,
   isVirtualNode,
   renderHull,
@@ -391,6 +392,8 @@ export default {
           label: "",
         };
       }
+
+      tempModel = globalConfigApplyElement(tempModel, this.config);
       this.unSaveChange = true;
       this.graph.addItem("node", tempModel);
       return tempModel;

@@ -322,6 +322,7 @@ import {
   getFloatImgModelsMap,
   getDefaultColor,
   updateArrowColor,
+  globalConfigApplyElement,
 } from "../g6Assets/utils";
 
 // mixins
@@ -804,6 +805,7 @@ export default {
                   if (item.metaClass === "PhysicalLink") {
                     currentObj.config = {
                       linkLabelType: self.config.linkLabelType,
+                      syncGlobalConfig: true,
                     };
                   } else {
                     currentObj.config = {
@@ -2139,19 +2141,37 @@ export default {
       )[0];
       edge.source = source.getModel().id;
       edge.target = target.getModel().id;
-      //this.graph.addItem("edge", edge);
-      this.$nextTick(() => {
-        if (this.isEdit) {
-          this.save(() => {
-            setTimeout(() => {
-              this.getTopologyData(this.currentTopoId);
-            }, 1000);
-          });
-        } else {
-          setTimeout(() => {
-            this.getTopologyData(this.currentTopoId);
-          }, 1000);
-        }
+      this.graph.addItem("edge", edge);
+      // this.$nextTick(() => {
+      //   if (this.isEdit) {
+      //     this.save(() => {
+      //       setTimeout(() => {
+      //         this.getTopologyData(this.currentTopoId);
+      //       }, 1000);
+      //     });
+      //   } else {
+      //     setTimeout(() => {
+      //       this.getTopologyData(this.currentTopoId);
+      //     }, 1000);
+      //   }
+      // });
+      this.applyGlobalConfigOnNewElement(item);
+    },
+
+    applyGlobalConfigOnNewElement(item) {
+      // 找到新增的链路资源id，赋予全局样式
+      const newEdge = this.graph.getEdges().filter((edge) => {
+        return edge.getModel().resourceId === item.id;
+      });
+      if (newEdge.length > 0) {
+        const model = newEdge[0].getModel();
+        const newModel = globalConfigApplyElement(model, this.config, {
+          AlarmLevel: this.__getTopoAlarmLevel(),
+        });
+        newEdge[0].update(newModel);
+      }
+      this.save(() => {
+        // this empty fn only for skip tip
       });
     },
 

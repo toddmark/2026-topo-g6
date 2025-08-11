@@ -151,3 +151,10 @@ export const lightCable = ["link_sfp.fromTxPowerBm", "link_sfp.fromRxPowerBm", "
 export const floatBg = "floatBg";
 
 export const circleBg = ['', '#9FAEC9', '#52BC48', '#2D9EED', '#C23AB5', '#FFC739', '#E77104', '#DC2222'];
+
+export const arrowOptions = [
+  { value: "topo-line", label: "无", img: "topo-line" },
+  { value: "left-right", label: "双向箭头", img: "left-right" },
+  { value: "left", label: "单向箭头-左", img: "left" },
+  { value: "right", label: "单向箭头-右", img: "right" },
+];
