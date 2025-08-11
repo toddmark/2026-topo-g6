@@ -140,7 +140,10 @@
             </hite-form-item>
           </hite-row>
           <hite-row>
-            <hite-form-item label="标题" prop="title">
+            <hite-form-item v-if="currId === 4" label="标题" prop="title">
+              <el-input v-model="testForm.title" placeholder="请输入"></el-input>
+            </hite-form-item>
+            <hite-form-item v-else label="标题">
               <el-input v-model="testForm.title" placeholder="请输入"></el-input>
             </hite-form-item>
           </hite-row>

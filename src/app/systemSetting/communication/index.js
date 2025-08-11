@@ -39,6 +39,9 @@ export default {
           receiver: [
             { required: true, message: '不能为空', trigger: 'blur' }
           ],
+          title: [
+            { required: true, message: '不能为空', trigger: 'blur' }
+          ],
           content: [
             { required: true, message: '不能为空', trigger: 'blur' }
           ],
