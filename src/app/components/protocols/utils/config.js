@@ -370,6 +370,7 @@ export const getHttpConfig = () => {
       // password: "Centos76",
       resource: "",
       port: 8086,
+      location:"",
       samplingId: null,
     },
     props: {
