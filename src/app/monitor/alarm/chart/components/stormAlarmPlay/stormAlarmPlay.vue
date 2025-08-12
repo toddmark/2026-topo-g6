@@ -1259,7 +1259,7 @@ export default {
   height: calc(100vh - 140px);
   width: 100%;
   position: relative;
-  margin-top: 4px;
+  padding-top: 4px;
 }
 
 .header-tools {
