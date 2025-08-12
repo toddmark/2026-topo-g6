@@ -114,7 +114,7 @@
             v-model="confirmForm.confirmInfo"
             placeholder="请输入"
             type="textarea"
-            maxlength="1000"
+            maxlength="255"
             :rows="4"
           ></hite-input>
         </hite-form-item>

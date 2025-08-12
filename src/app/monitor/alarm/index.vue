@@ -134,7 +134,7 @@
       <hite-form :model="confirmForm" :rules="confirmRules" label-position="right" label-width="80px" ref="confirmForm"
         class="dialog-form leave-message-entry-form">
         <hite-form-item label="留言" prop="confirmInfo">
-          <hite-input v-model="confirmForm.confirmInfo" placeholder="请输入" type="textarea" maxlength="1000" :rows="4"></hite-input>
+          <hite-input v-model="confirmForm.confirmInfo" placeholder="请输入" type="textarea" maxlength="255" :rows="4"></hite-input>
         </hite-form-item>
         <hite-form-item label="文件" prop="fileCode" style="margin-bottom: 3px;">
           <a class="upload-file" style="color:#46A0FC; line-height: 32px;" @click="uploadFile">点击上传</a>
