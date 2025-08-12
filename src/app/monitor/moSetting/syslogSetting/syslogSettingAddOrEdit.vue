@@ -279,7 +279,7 @@ export default {
             required: true,
             type: "number",
             message: "不能为空",
-            trigger: "change",
+            trigger: ["change", "blur"],
           },
         ],
       },
