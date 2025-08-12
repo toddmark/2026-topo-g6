@@ -1,6 +1,7 @@
 <template>
   <el-dialog class="common-dialog" :title="'自动发现'" :visible="visible" width="1000px" height="80%" top="10vh"
-    @close="close">
+    @close="close"
+    :close-on-click-modal="false">
     <div class="wrapper">
       <main class="content" style="padding: 12px 1px 1px 1px">
         <quick-mode v-if="mode === 'quick' && currentTopoId" ref="quickMode" @changeMode="changeMode"

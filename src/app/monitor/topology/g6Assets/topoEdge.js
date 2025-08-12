@@ -152,7 +152,7 @@ const TopoEdge = (options, unregister) => {
     const mode = ref.graph?.getCurrentMode() || 'default';
 
 
-    // alarmCount = 10;
+    // alarmCount = 1;
     // maxLevel = 4;
 
     // 告警动画处理
