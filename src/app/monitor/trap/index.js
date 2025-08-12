@@ -264,10 +264,12 @@ export default {
         this.config.resourceClass = []
         this.config.filters = []
         this.addMetaClass({ node: data });
+        this.tableConfig.pageNum = 1;
         this.$refs.table.reloadData();
       } else if (data.name == "-1") {
         this.config.resourceClass = null
         this.config.filters = [filterUtils.newFilter({column: "resourceClass", comparison: "IS_N"})]
+        this.tableConfig.pageNum = 1;
         this.$refs.table.reloadData();
       }
     },
