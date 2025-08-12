@@ -85,7 +85,7 @@
               </hite-form-item>
             </hite-col>
             <hite-col :span="12" key="parameters.location" v-if="locationVisible">
-              <hite-form-item label="配置路径" prop="parameters.location" >
+              <hite-form-item label="状态URL" prop="parameters.location" >
                 <hite-input
                   v-model="form.parameters.location"
                   :placeholder="inputPlaceholder"
