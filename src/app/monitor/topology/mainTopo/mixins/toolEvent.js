@@ -1,5 +1,5 @@
 import G6 from "@antv/g6";
-import { getAlignType, executeAnimation, isFloatImgById, Grid, formatEdgeLabel, makeItemCapture, TopoAlarm } from "../../g6Assets/utils";
+import { getAlignType, executeAnimation, isFloatImgById, Grid, formatEdgeLabel, makeItemCapture, TopoAlarm, getSpecialNodes } from "../../g6Assets/utils";
 import { mode } from "crypto-js";
 import { nodeLabelOptions, linkLabelOptions } from "../../constant";
 
@@ -336,6 +336,13 @@ export default {
 
           if (['dagre', 'force'].includes(topoToolVue.layoutType)) {
             // !布局树形特殊处理 http://192.168.7.24:8585/browse/NMS2-2017
+            // 获取拓扑中非拓扑资源的元素
+            const specialNodes = getSpecialNodes(this.graph);
+            const cacheRemoveNodes = [];
+            specialNodes.floatBgNodes.forEach(node => {
+              cacheRemoveNodes.push(node.getModel());
+              this.graph.removeItem(node);
+            });
             if (!layoutConfig[topoToolVue.layoutType]) {
               layoutConfig = { type: topoToolVue.layoutType };
               this.graph.updateLayout(layoutConfig);
@@ -347,14 +354,21 @@ export default {
             setTimeout(() => {
               this.graph.positionsAnimate();
             }, 200)
+
+            // 这里应该优化为布局结束后回调 additem
+            setTimeout(() => {
+              cacheRemoveNodes.forEach(node => {
+                this.graph.addItem('node', node);
+              })
+            }, 2000);
           } else {
             this.graph.destroyLayout();
             const subgraphLayout = new G6.Layout[layoutConfig[topoToolVue.layoutType].type](layoutConfig[topoToolVue.layoutType]);
             const lockedCombos = renderData.combos.filter(item => item.config.isLock).map(item => item.id);
-
             const renderDataNodes = renderData.nodes.filter(item =>
               !item.config.isLock &&
-              (item.comboId ? !lockedCombos.includes(item.comboId) : true)
+              (item.comboId ? !lockedCombos.includes(item.comboId) : true) &&
+              !isFloatImgById(item.id)
             );
 
             subgraphLayout.init({

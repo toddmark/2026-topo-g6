@@ -1,4 +1,4 @@
-import { linkLabelOptions, topoNodeData, floatBg } from "../constant";
+import { linkLabelOptions, topoNodeData, floatBg, arrowOptions } from "../constant";
 import G6 from "@antv/g6";
 
 // 节点对象到表结构
@@ -510,6 +510,10 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
       edge.monitorState = edge.config?.resourceInfo?.monitorState;
     }
 
+    if (edge.config?.syncGlobalConfig) {
+      edge = globalConfigApplyElement(edge, topoConfig, options);
+      edge.config.syncGlobalConfig = false;
+    }
     result.push(edge);
   });
   return result;
@@ -1358,6 +1362,130 @@ const TopoAlarm = {
   },
 };
 
+const globalConfigApplyElement = (model, config, options = {AlarmLevel: {}}) => {
+  /**
+   * config: 全局设置 {
+   *    nodeSize: 图元尺寸,
+   *    nodeStyle: 图元风格
+   *    nodeFontSize: 文本大小
+   *    labelColor: 文本颜色
+   *    nodeLabelType: 图元下标
+   *    lineShape: 线条形状
+   *    lineDash: 实虚线
+   *    lineArrow: 箭头
+   *    lineWidth: 粗细
+   *    lineFontSize: 文本大小
+   *    lineTextColor: 文本颜色
+   *    linkLabelType: 链路下标
+   * }
+   */
+  if (!config) {
+    return model;
+  }
+  let newModel = structuredClone(model);
+  const {
+    nodeSize = 50,
+    nodeStyle,
+    nodeFontSize = 12,
+    labelColor,
+    nodeLabelType,
+    lineShape,
+    lineDash,
+    lineArrow,
+    lineWidth,
+    lineFontSize = 12,
+    lineTextColor,
+    linkLabelType,
+  } = config;
+
+  if (model.type.includes("node")) {
+    newModel.width = nodeSize;
+    newModel.height = nodeSize;
+    if (nodeStyle === "normal") {
+      newModel.type = "topo-node";
+    } else if (nodeStyle === "card") {
+      newModel.type = "topo-node-card";
+    }
+    if (newModel.config) {
+      // nodeFontSize
+      newModel.config.fontSize = nodeFontSize;
+      // nodeLabelType
+      newModel.config.nodeLabelType = nodeLabelType;
+    }
+    // labelColor
+    if (newModel.style?.text) {
+      newModel.style.text.color = labelColor;
+    }
+  }
+  if (
+    ["topo-line", "topo-quadratic", "topo-polyline", "topo-cubic"].includes(
+      model.type
+    )
+  ) {
+    // lineShape
+    if (model.type !== "topo-quadratic") {
+      newModel.type = lineShape;
+      newModel.shape = lineShape;
+    }
+    // lineDash
+    if (lineDash === 1) {
+      newModel.style.lineDash = 1;
+    } else if (lineDash === 4) {
+      newModel.style.lineDash = [4];
+    }
+    // lineArrow
+    if (lineArrow !== "topo-line") {
+      // 有箭头
+      const result = formatEdgeColor(newModel, {
+        AlarmLevel: options.AlarmLevel,
+      });
+      const arrowType = arrowOptions.map((item) => item.img);
+      const isAll = lineArrow === "left-right";
+      const start = lineArrow === "left";
+      const end = lineArrow === "right";
+      if (isAll || start) {
+        newModel.style.startArrow = {
+          path: G6.Arrow.vee(10, 10, nodeSize / 2),
+          fill: result.stroke,
+          stroke: result.stroke,
+          lineDash: [0],
+          d: nodeSize / 2,
+        };
+      }
+      if (isAll || end) {
+        newModel.style.endArrow = {
+          path: G6.Arrow.vee(10, 10, nodeSize / 2),
+          fill: result.stroke,
+          stroke: result.stroke,
+          lineDash: [0],
+          d: nodeSize / 2,
+        };
+      }
+    }
+    if (newModel.style) {
+      // lineWidth
+      newModel.style.lineWidth = lineWidth;
+      // lineTextColor
+      newModel.style.text = lineTextColor;
+    }
+    if (newModel.config) {
+      // lineLabelType
+      newModel.config.linkLabelType = linkLabelType;
+      // lineFontSize
+      newModel.config.fontSize = lineFontSize;
+    }
+  }
+
+  return newModel;
+};
+
+const getSpecialNodes = (graph) => {
+  const floatBgNodes = graph.getNodes().filter(item => isFloatImgById(item.getModel().id));
+  return {
+    floatBgNodes,
+  }
+}
+
 export {
   nodesToServer,
   nodesToG6,
@@ -1385,4 +1513,6 @@ export {
   updateArrowColor,
   formatTextColor,
   TopoAlarm,
+  globalConfigApplyElement,
+  getSpecialNodes,
 };

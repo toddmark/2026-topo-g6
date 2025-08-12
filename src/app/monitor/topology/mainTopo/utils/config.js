@@ -39,6 +39,7 @@ export const getLinkTableConfig = () => {
 };
 
 export const getLayoutMap = (params = {}) => {
+
   const { nodes = [] } = params;
 
   const layoutMap = {
