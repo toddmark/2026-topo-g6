@@ -10,7 +10,7 @@ import noData from "@/app/home/components/no-data"
 // import '../../../../../app/dev/health/mock.js';
 
 export default {
-  name: 'widgetChart',
+  name: 'healthChart',
   components: {
     HiteCol,
     turnPage,

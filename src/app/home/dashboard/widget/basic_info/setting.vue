@@ -13,7 +13,7 @@
                       <resource-meta
                         v-model="form.resourceClass"
                         :root="root"
-                        childFilter="network, host, Link, terminal"
+                        childFilter="network, host, Link, terminal, database, middleware"
                         ref="resourceClass"
                         @change="resourceClassChange"
                       ></resource-meta>
@@ -25,7 +25,7 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-              </main> 
+              </main>
             </hite-collapse-item>
           </hite-collapse>
         </hite-form>
