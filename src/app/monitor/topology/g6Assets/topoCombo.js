@@ -193,9 +193,9 @@ const TopoCombo = (options, unregister) => {
           }
         }
 
-        if (labelPos === 'inner' && collapsed) {
-          showLabel = false;
-        }
+        // if (labelPos === 'inner' && collapsed) {
+        //   showLabel = false;
+        // }
 
         if (collapsed) {
           let { img, width, height } = cfg.collapsedSubstituteIcon;
