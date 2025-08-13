@@ -1,12 +1,12 @@
 import RequestQueue from "@/utils/requestQueue";
 import { export_json_to_excel } from "@/utils/Export2Excel";
-import MetaResource from "@/app/components/meta/resource/index.vue";
+import resourceMeta from "@/app/components/meta/resource/index.vue";
 import { queryLinks, deleteResource, createResource } from "../utils/request";
 import { getTableConfig, getProcessCfg } from "./utils/config";
 
 export default {
   name: "MultiMetaDialog",
-  components: { MetaResource },
+  components: { resourceMeta },
   props: {
     visible: {
       type: Boolean,
@@ -16,7 +16,13 @@ export default {
       type: Array,
       default: () => [],
     },
+    // 忽略的资源类型
     ignore: {
+      type: String,
+      default: "",
+    },
+    // 资源类型下拉选项
+    childFilter: {
       type: String,
       default: "",
     },
@@ -26,7 +32,7 @@ export default {
       loading: false,
       processCfg: getProcessCfg(),
       cfmBtnLoading: false,
-      form: { metaClass: "hikcam" },
+      form: { metaClass: "" },
       rules: {
         metaClass: [{ required: true, message: "不能为空", trigger: "change" }],
       },

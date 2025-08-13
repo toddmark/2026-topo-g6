@@ -87,7 +87,9 @@ export default {
       return targetMeta;
     },
     isShowChangeMetaBtn() {
-      const targetMeta = ["ipDevice", "unknownCam"].includes(this.current.name);
+      const targetMeta = ["ipDevice", "unknownCam", "unknownSwitch"].includes(
+        this.current.name
+      );
       return (
         targetMeta &&
         (this.$ifLikeAdministrator() || [
@@ -730,7 +732,7 @@ export default {
                 act: this.rowAction
               }]
 
-              const ifHasChangeMeta = ['ipDevice', 'device', 'webcam', 'unknownCam'].includes(this.current.name);
+              const ifHasChangeMeta = ['ipDevice', 'device', 'webcam', 'unknownCam', 'unknownSwitch'].includes(this.current.name);
 
               if (ifHasChangeMeta) {
                 actions.splice(2, 0, {
@@ -740,7 +742,7 @@ export default {
                   hide: true,
                   permission: ({ row }) => this.$ifLikeAdministrator() || `cmdb:resource:${row.metaClass}:edit`,
                   validate: (row, index) => {
-                    return ["ipDevice", "unknownCam"].includes(row.metaClass);
+                    return ["ipDevice", "unknownCam", "unknownSwitch"].includes(row.metaClass);
                   },
                   act: this.rowAction
                 })
