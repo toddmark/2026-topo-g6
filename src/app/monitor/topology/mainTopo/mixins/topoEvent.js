@@ -3,6 +3,7 @@ import service from "@/api/display/indicator.js";
 import { lightCable, topoNodeData, floatBg } from "../../constant";
 import {
   edgesToServer,
+  floatImageTool,
   formatBytes,
   getPosIndex,
   isFloatImgById,
@@ -454,6 +455,7 @@ export default {
               );
               if (distance < 5) {
                 edgeAnchor = { item: evt.item, index };
+                floatImageTool(graph).disableInteract();
               }
             });
           }
@@ -471,6 +473,8 @@ export default {
             },
           });
           edgeAnchor = null;
+          floatImageTool(graph).enableInteract();
+          floatImageTool(graph).toBack();
         }
       });
 
@@ -528,6 +532,13 @@ export default {
           };
           edge.update({
             controlPoints,
+          });
+
+          graph.getNodes().forEach((node) => {
+            const model = node.getModel();
+            if(isFloatImgById(model.id) ){
+              node.toBack();
+            }
           });
         }
       });
@@ -610,7 +621,6 @@ export default {
 
       // graph.on("node:drag", (evt) => {
       //   const { item } = evt;
-      //   console.log('item.', item.shouldUpdate, item);
       // })
 
       graph.on("node:dragend", (evt) => {
@@ -847,6 +857,9 @@ export default {
             );
           }
         }
+        setTimeout(() => {
+          floatImageTool(graph).toBack();
+        }, 0)
       });
 
       graph.on("edge:mouseenter", (evt) => {
@@ -861,9 +874,9 @@ export default {
         if (tooltipDom) {
           this.mouseLeaveForTip(tooltipDom);
         }
-        item.update({
-          anchorPos: null,
-        });
+        // item.update({
+        //   anchorPos: null,
+        // });
         this.graph.getCombos()?.map((item) => {
           item.toBack();
         });
