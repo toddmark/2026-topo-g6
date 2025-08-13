@@ -551,6 +551,7 @@ export default {
               });
               this.$store.dispatch("app/setAlarmConfirmed", true);
               this.closeEnsure()
+              this.instantRemoveCurrentAlarmItem(params);
             } else {
               this.$errorTip(res.message)
             }
@@ -698,6 +699,13 @@ export default {
     },
     getIndicatorKeyLabel(indicatorKey, indicatorLabel) {
       return (indicatorKey != null && indicatorKey !== ''? indicatorKey.split(':').slice(1).join(':'): '') + indicatorLabel
+    },
+
+    instantRemoveCurrentAlarmItem(params) {
+      if (params.alarmIds.length === 1) {
+        const alarmId = params.alarmIds[0];
+        this.tempForm = this.tempForm.filter(item => item.id !== alarmId);
+      }
     }
   },
 }
