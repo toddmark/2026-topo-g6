@@ -153,7 +153,7 @@
                     </div>
                     <div class="tree-main" v-show="treeType=='resource'">
                       <div class="header-title">
-                        <div class="col column-name" :style="'width:' + (176 + (menuLevel - 1) * 24) + 'px;'">业务中心</div>
+                        <div class="col column-name" :style="'width:' + (176 + (menuLevel - 1) * 24) + 'px;'">资源类型</div>
                         <div class="col param-key" style="flex: 1; overflow: hidden; text-overflow: ellipsis;">权限</div>
                       </div>
                       <hite-tree

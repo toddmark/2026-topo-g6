@@ -1,7 +1,7 @@
 <template>
   <div class="mqtt-container">
     <!-- -->
-    <hite-button class="save-btn" @click="saveConfig">保存</hite-button>
+    <hite-button :disabled="!unsave" class="save-btn" @click="saveConfig">保存</hite-button>
 
     <hite-form
       :model="form"
@@ -176,6 +176,7 @@ export default {
       mqttService.getConfig().then((res) => {
         if (res.status === 200) {
           this.form = res.data;
+          this.$watchPropsChange(['form'])
         }
       });
     },
