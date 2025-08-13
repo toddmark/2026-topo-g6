@@ -491,6 +491,8 @@ export default {
             }
             this.$refs.errNotice.open("拓扑图已被删除");
             this.$emit("isBusy", false);
+            this.showGotoDefaultTopo();
+
             reject();
             return;
           } else {
@@ -1345,6 +1347,30 @@ export default {
         //*todo 需要获取数据然后根据resourceID刷新节点和链路的状态
       }
     },
+
+    showGotoDefaultTopo() {
+      let count = 2;
+      const timer = setInterval(() => {
+        if (count <= 0) {
+          this.gotoDefaultTopo();
+          clearInterval(timer);
+          return;
+        }
+        this.$message({
+          message: `拓扑图已被删除, ${count} 秒后自动跳转全网拓扑`,
+          type: 'warning',
+          duration: 1000
+        });
+        count--;
+      }, 1000);
+    },
+    gotoDefaultTopo() {
+      const tree = this.getLeftTree();
+      const defaultTopo = tree.treeData.find(item => item.name === "default_topology");
+      tree.nodeClick(defaultTopo);
+    },
+
+
   },
 
   watch: {
