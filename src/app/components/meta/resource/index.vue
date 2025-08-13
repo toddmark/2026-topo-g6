@@ -136,6 +136,10 @@ export default {
       type: Boolean,
       default: false,
     },
+    first: {
+      type: Boolean,
+      default: false,
+    },
     containRoot: { // 是否包含root
       type: Boolean,
       default: false,
@@ -222,6 +226,13 @@ export default {
         );
 
         calcLeafNumber({ children: this.options });
+      }
+
+      // 默认选中首个选项且当前是空值
+      if (this.first && this.__isEmptyStrOrNull(this.value)) {
+        if (this.__isNotEmpty(this.options[0]?.name)) {
+          this.$emit("input", this.options[0].name);
+        }
       }
     },
 
