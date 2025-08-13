@@ -1558,7 +1558,6 @@ export default {
     },
 
     listenWebsocket(val) {
-      console.log(`☢️ ~ listenWebsocket ~ val:`, val)
       try {
         // topology_alarm  告警topic
         // {"elementId":3,"resourceId":3,"count":2}
