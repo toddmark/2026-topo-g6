@@ -1,5 +1,5 @@
 import G6 from "@antv/g6";
-import { formatEdgeColor, formatComboCollapsedEdgeColor, getPosIndex } from "./utils";
+import { formatEdgeColor, formatComboCollapsedEdgeColor, getPosIndex, formatTextColor } from "./utils";
 
 /**
  * ! 线路的 label 逻辑与 topoNode 不同:
@@ -152,7 +152,7 @@ const TopoEdge = (options, unregister) => {
     const mode = ref.graph?.getCurrentMode() || 'default';
 
 
-    // alarmCount = 10;
+    // alarmCount = 1;
     // maxLevel = 4;
 
     // 告警动画处理
@@ -346,6 +346,7 @@ const TopoEdge = (options, unregister) => {
 
       if ((fromPortAbbr || fromPortName) && showPort) {
 
+        let fill = formatTextColor({ fill: style?.text?.color || labelColor, ref })
         const fromPortText = group.addShape('text', {
           zIndex: 99,
           attrs: {
@@ -354,7 +355,7 @@ const TopoEdge = (options, unregister) => {
             textAlign: 'center',
             textBaseline: 'middle',
             text: fromPortAbbr || fromPortName,
-            fill: style?.text?.color || labelColor,
+            fill,
             fontSize: config?.fontSize || 12,
           },
           // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
@@ -379,6 +380,7 @@ const TopoEdge = (options, unregister) => {
 
       if ((toPortAbbr || toPortName) && showPort) {
 
+        let fill = formatTextColor({ fill: style?.text?.color || labelColor, ref })
         const toPoint = shape.getPoint(1 - pointValue);
 
         const toPointText = group.addShape('text', {
@@ -389,7 +391,7 @@ const TopoEdge = (options, unregister) => {
             textAlign: 'center',
             textBaseline: 'middle',
             text: toPortAbbr || toPortName,
-            fill: style?.text?.color || labelColor,
+            fill,
             fontSize: config?.fontSize || 12,
           },
           // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性

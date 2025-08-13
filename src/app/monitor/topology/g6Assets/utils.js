@@ -1332,7 +1332,6 @@ const updateArrowColor = (edgeModel, options) => {
 const formatTextColor = ({ fill, ref }) => {
   if (ref.mode === "widget") {
     // 是否匹配主题色，默认true
-    console.log('ref',ref.config);
     const backgroundSet = ref.config.backgroundSet;
     // 当底色为空，纯色为false时，可以匹配主题色（即用户没有设置过颜色）
     if (ref.matchingThemeColor && backgroundSet.bgImg === "" && !backgroundSet.usePureColor) {

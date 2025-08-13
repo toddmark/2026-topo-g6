@@ -529,86 +529,87 @@ export default {
       handler: () => this.changeSize(),
     });
     this.initTopo();
+    this.listenThemeChange();
 
     // mock code
-    setInterval(() => {
-      const mock = {
-        topology_alarm: [
-          {
-            elementId: 357,
-            resourceId: 2258,
-            count: Math.round(Math.random() * 100) + 50,
-            maxLevel: 4,
-          },
-          {
-            elementId: 411,
-            resourceId: 382,
-            count: Math.round(Math.random() * 100) + 50,
-            maxLevel: 1,
-          },
-          {
-            elementId: 411,
-            resourceId: 448,
-            count: Math.round(Math.random() * 100) + 50,
-            maxLevel: 1,
-          },
-        ],
-        topology_indicator: [
-          {
-            elementId: 3,
-            resourceId: 61,
-            "link_status.per": 95,
-          },
-        ],
-        topology_line_stp_status_change: [
-          {
-            resourceId: 2986,
-            stpStatus: "xx",
-          },
-        ],
-        topology_line_working_state_change: [
-          {
-            resourceId: 2237,
-            workingState: "unknown",
-          },
-        ],
-        storm_topology_change: [
-          '{"alarmResourceIds":[1638,2693,2645,9,10,11,107,108,77,78,79,80,81,83,84,539,540,541,542,543]}',
-        ],
+    // setInterval(() => {
+    //   const mock = {
+    //     topology_alarm: [
+    //       {
+    //         elementId: 357,
+    //         resourceId: 2258,
+    //         count: Math.round(Math.random() * 100) + 50,
+    //         maxLevel: 4,
+    //       },
+    //       {
+    //         elementId: 411,
+    //         resourceId: 382,
+    //         count: Math.round(Math.random() * 100) + 50,
+    //         maxLevel: 1,
+    //       },
+    //       {
+    //         elementId: 411,
+    //         resourceId: 448,
+    //         count: Math.round(Math.random() * 100) + 50,
+    //         maxLevel: 1,
+    //       },
+    //     ],
+    //     topology_indicator: [
+    //       {
+    //         elementId: 3,
+    //         resourceId: 61,
+    //         "link_status.per": 95,
+    //       },
+    //     ],
+    //     topology_line_stp_status_change: [
+    //       {
+    //         resourceId: 2986,
+    //         stpStatus: "xx",
+    //       },
+    //     ],
+    //     topology_line_working_state_change: [
+    //       {
+    //         resourceId: 2237,
+    //         workingState: "unknown",
+    //       },
+    //     ],
+    //     storm_topology_change: [
+    //       '{"alarmResourceIds":[1638,2693,2645,9,10,11,107,108,77,78,79,80,81,83,84,539,540,541,542,543]}',
+    //     ],
 
-        topology_resource_working_state_change: [
-          { onOffStatusEnum: "OFFLINE", resourceId: 2646, time: 1712037810667 },
-          { onOffStatusEnum: "OFFLINE", resourceId: 92, time: 1712037810711 },
-          { onOffStatusEnum: "OFFLINE", resourceId: 110, time: 1712037809945 },
-        ],
-        topology_element_add: [
-          {
-            createdBy: "",
-            createdTime: 1744862812088,
-            flag: "1",
-            fromId: 19345,
-            fromResourceId: 9937,
-            id: 19849,
-            label: "你好cctv[FP/G(10)]_switch[xe1/28]",
-            resourceClass: "PhysicalLink",
-            resourceId: 10056,
-            stpStatus: "F",
-            toId: 19448,
-            toResourceId: 10053,
-            topologyId: 882,
-            updatedBy: "",
-            updatedTime: 1744862812088,
-            workingState: "unknown",
-          },
-        ],
-      };
-      this.listenWebsocket(mock);
-      // this.listenLineColorStyle(mock);
-      // this.listenLineDashStyle(mock);
-      // this.socketGraphChange(mock);
-      // this.listenNodeState(mock);
-      // this.refreshCurrentTopoByWS(mock);
-    }, 4000);
+    //     topology_resource_working_state_change: [
+    //       { onOffStatusEnum: "OFFLINE", resourceId: 2646, time: 1712037810667 },
+    //       { onOffStatusEnum: "OFFLINE", resourceId: 92, time: 1712037810711 },
+    //       { onOffStatusEnum: "OFFLINE", resourceId: 110, time: 1712037809945 },
+    //     ],
+    //     topology_element_add: [
+    //       {
+    //         createdBy: "",
+    //         createdTime: 1744862812088,
+    //         flag: "1",
+    //         fromId: 19345,
+    //         fromResourceId: 9937,
+    //         id: 19849,
+    //         label: "你好cctv[FP/G(10)]_switch[xe1/28]",
+    //         resourceClass: "PhysicalLink",
+    //         resourceId: 10056,
+    //         stpStatus: "F",
+    //         toId: 19448,
+    //         toResourceId: 10053,
+    //         topologyId: 882,
+    //         updatedBy: "",
+    //         updatedTime: 1744862812088,
+    //         workingState: "unknown",
+    //       },
+    //     ],
+    //   };
+    //   this.listenWebsocket(mock);
+    //   // this.listenLineColorStyle(mock);
+    //   // this.listenLineDashStyle(mock);
+    //   // this.socketGraphChange(mock);
+    //   // this.listenNodeState(mock);
+    //   // this.refreshCurrentTopoByWS(mock);
+    // }, 4000);
 
     const isFixed = this.$$hiteConfig.topo.config.topoAlarm.fixed;
     if (!isFixed) {
@@ -1557,6 +1558,7 @@ export default {
     },
 
     listenWebsocket(val) {
+      console.log(`☢️ ~ listenWebsocket ~ val:`, val)
       try {
         // topology_alarm  告警topic
         // {"elementId":3,"resourceId":3,"count":2}
@@ -2301,6 +2303,25 @@ export default {
       }
       // 判断资源结果
     },
+
+    listenThemeChange() {
+      window.addEventListener("themeChange", (e) => {
+        // store 数据更新有延迟，原因未知
+        this.$nextTick(() => {
+          if(this.graph) {
+            const nodes = this.graph.getNodes();
+            nodes.forEach((node) => {
+              node.update({});
+            });
+
+            const edges = this.graph.getEdges();
+            edges.forEach((edge) => {
+              edge.update({});
+            });
+          }
+        })
+      });
+    }
   },
 
   watch: {
