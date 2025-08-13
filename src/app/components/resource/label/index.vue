@@ -1,11 +1,16 @@
 <template>
-  <a
-    @click="toDetail"
-    style="color:#18AFFF"
-    v-if="!isNodeDeleted"
+  <span v-if="!isNodeDeleted">
+    <a
+      @click="toDetail"
+      style="color:#18AFFF"
+      v-if="!isUseInDialog"
     >
-    {{ label}}
-  </a>
+      {{ label }}
+    </a>
+    <span v-else>
+      {{ label }}
+    </span>
+  </span>
   <span style="color: var(--basic-font-color);" v-else>已删除</span>
 </template>
 <script src="./index.js">

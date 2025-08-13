@@ -17,11 +17,13 @@ export default {
       label: '',
       resourceClass: '',
       formName: '',
-      isNodeDeleted: false
+      isNodeDeleted: false,
+      isUseInDialog: false, // 是否在对话框中
     };
   },
   created() {
     this.getResourceDetail()
+    this.isUseInDialog = this.checkDialogContext();
   },
   watch: {
     value() {
