@@ -51,8 +51,8 @@ Vue.mixin({
       return [
         '#4BC53F',
         '#2F8FFF',
-        '#3DB8BF',
-        '#9269B8',
+        '#8C6BB3',
+        '#F46B5E',
         '#2D66A7',
         '#F2A25F',
         '#7466FB',
