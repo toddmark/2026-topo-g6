@@ -1,11 +1,12 @@
 <template>
-  <hite-dialog
+  <el-dialog
     class="common-dialog"
     :title="title"
     :visible="visible"
     width="1000px"
     height="80%"
     top="10vh"
+    :close-on-click-modal="false"
     @close="close"
   >
     <div class="wrapper">
@@ -23,7 +24,7 @@
       <hite-button type="default" @click="close()">取消</hite-button>
       <hite-button @click="start">开始发现</hite-button>
     </div>
-  </hite-dialog>
+  </el-dialog>
 </template>
 <script src="./dialog.js"></script>
 <style lang="scss" scoped>
