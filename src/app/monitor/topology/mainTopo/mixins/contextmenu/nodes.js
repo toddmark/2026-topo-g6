@@ -64,7 +64,10 @@ async function contextEvent({ mainTopo, type, model, event }) {
       //     id: model.resourceId
       //   }
       // });
-      mainTopo.openResourcePerformanceDialog(model.resourceClass, model.resourceId, "performance",
+      mainTopo.openResourcePerformanceDialog(
+        model.resourceClass,
+        model.resourceId,
+        "performance",
         {
           label: resourceInfo.label,
           ip: resourceInfo.ip,
@@ -81,7 +84,10 @@ async function contextEvent({ mainTopo, type, model, event }) {
       //     template: 'resource',
       //   }
       // });
-      mainTopo.openResourcePerformanceDialog(model.resourceClass, model.resourceId, "resource",
+      mainTopo.openResourcePerformanceDialog(
+        model.resourceClass,
+        model.resourceId,
+        "resource",
         {
           label: resourceInfo.label,
           ip: resourceInfo.ip,
