@@ -359,6 +359,9 @@ export default {
                   global: false // 缺省为 false
                 }
               },
+              emphasis: {
+                focus: "none",
+              },
               data: lineData
             })
           })
@@ -576,7 +579,9 @@ export default {
                       global: false // 缺省为 false
                     }
                   },
-
+                  emphasis: {
+                    focus: "none",
+                  },
                   data: lineData,
                 })
               }
@@ -965,6 +970,9 @@ export default {
                   global: false // 缺省为 false
                 }
               },
+              emphasis: {
+                focus: "none",
+              },
               data: lineData,
             })
           })
@@ -1181,6 +1189,9 @@ export default {
                       }],
                       global: false // 缺省为 false
                     }
+                  },
+                  emphasis: {
+                    focus: "none",
                   },
                   data: lineData,
                 })
