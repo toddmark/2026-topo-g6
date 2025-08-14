@@ -688,6 +688,10 @@ export default {
                 width: legendWidth,
                 overflow: 'truncate'
               },
+              // 翻页按钮颜色
+              pageIconColor: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+              // 翻页按钮不激活的颜色
+              pageIconInactiveColor: this.$$theme == 'dark' ? "#555B67" : "#DEDEDE",
             },
             dataZoom: [{
               type: 'slider',
