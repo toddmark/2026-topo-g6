@@ -1,6 +1,8 @@
+import { getArray } from "@/utils/index";
+
 // 判断列表中是否包含小数，需要注意数据为空的情况以及数据是数字内容的字符串，返回true或false
 export const isDataHasDecimal = (args = {}) => {
-  const { data } = args;
+  const data = getArray(args.data)
 
   return data.some((item) => {
     if (item.value === null || item.value === undefined || item.value === "") {
@@ -13,7 +15,7 @@ export const isDataHasDecimal = (args = {}) => {
 };
 
 export const isListHasDecimal = (args = {}) => {
-  const { list } = args;
+  const list = getArray(args.list)
 
   return list.some((item) => {
     return isDataHasDecimal({ data: item.data });
