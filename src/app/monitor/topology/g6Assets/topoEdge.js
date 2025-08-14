@@ -1,3 +1,7 @@
+
+/**
+ * 中间告警文字 name: "edge-alarm-text-shape",
+ */
 import G6 from "@antv/g6";
 import {
   formatEdgeColor,
