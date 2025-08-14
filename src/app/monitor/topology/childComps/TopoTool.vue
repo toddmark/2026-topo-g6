@@ -699,6 +699,7 @@ export default {
           meta: "all",
           mode: "",
           discoverLink: 1,
+          topologyList: [],
         },
       },
       nodeLabelType: [],
@@ -750,6 +751,9 @@ export default {
         this.alarmLevelSlider = newVal.alarmLevel;
       }
     },
+    currentTopoId(newVal) {
+      this.discovery.plan.topologyList = [parseInt(newVal)];
+    }
   },
 
   computed: {

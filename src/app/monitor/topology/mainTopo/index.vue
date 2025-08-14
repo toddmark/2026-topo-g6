@@ -2,7 +2,8 @@
   <div class="main-topo-container" :class="mode === 'widget' && 'widget'" ref="topoContainer">
     <TopoTool v-show="mode !== 'widget'" ref="topoTool" @emitToolsClick="emitToolsClick" v-bind="$attrs"
       :topoConfig="config" :graph="graph" :currentTopoId="currentTopoId" :alarmLevel="alarmLevel" :loadTopo="loadTopo"
-      :isSubnet="isSubnet" :isSaving="isSaving" :getLeftTree="getLeftTree" />
+      :isSubnet="isSubnet" :isSaving="isSaving" :getLeftTree="getLeftTree"
+/>
     <!-- !注意，此DOM层级禁止改动，会影响查看态，编辑态。网格，背景色，背景图等功能正常显示 -->
     <vue-ruler-tool :content-layout="{ left: -18, top: -18 }" :is-scale-revise="false" :visible.sync="isEdit"
       :step-length="50" :isHotKey="false" class="no-ruler">
