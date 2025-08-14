@@ -58,12 +58,20 @@ export const getTableConfig = (args = {}) => {
           label: "性能详情",
           icon: "&#xe6e5;",
           act: vm.openPerformanceDialog,
+          validate: (row,index) => {
+            return !!row.id;
+          },
+          hide: true,
         },
         {
           name: "resource",
           label: "资源详情",
           icon: "&#xe6e4;",
           act: vm.openResourceDialog,
+          validate: (row,index) => {
+            return !!row.id;
+          },
+          hide: true,
         },
       ],
     },
