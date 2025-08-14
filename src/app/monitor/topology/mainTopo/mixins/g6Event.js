@@ -491,7 +491,7 @@ export default {
     removeDuplicationResourceWhenSave({ topologySaveData }) {
       //validate same resourid
       const groupByResourceId = groupBy(
-        topologySaveData.elements.filter((item) => item.type !== "virtualNode"),
+        topologySaveData.elements.filter((item) => item.type !== "virtualNode" && item.resourceId),
         ({ resourceId }) => resourceId
       );
       const groupLineByResourceId = groupBy(

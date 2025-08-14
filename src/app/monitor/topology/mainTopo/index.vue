@@ -525,7 +525,6 @@ export default {
             data.config,
             { topoLabel: data.label }
           );
-          console.log('hti',this.config);
 
           this.config.syncResourceClass =
             data.syncResourceClass.split(",") || [];
