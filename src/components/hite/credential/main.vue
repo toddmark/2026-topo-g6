@@ -327,6 +327,22 @@
                   ></hite-select>
                 </hite-form-item>
               </hite-col>
+              <hite-col
+                :span="12"
+                v-if="data[item.value].protocol === 'http'"
+                key="httpResource"
+              >
+                <hite-form-item
+                  label="状态URL"
+                  prop="parameters.location"
+                  key="parameters.location"
+                >
+                  <hite-input
+                    v-model="data[item.value].parameters.location"
+                    readonly="readonly"
+                  ></hite-input>
+                </hite-form-item>
+              </hite-col>
 
               <template v-if="isSnmpV3(item)">
                 <hite-col :span="12">
