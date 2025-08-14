@@ -610,7 +610,8 @@
         </el-popover>
       </el-tooltip>
 
-      <DiscoveryDialog :plan="discovery.plan" :mode="discovery.mode" v-if="discovery.visible" @done="closeDiscovery">
+      <DiscoveryDialog :title="'自动发现'" :plan="discovery.plan" :mode="discovery.mode" v-if="discovery.visible"
+        @done="closeDiscovery">
       </DiscoveryDialog>
       <TopoListLocation :title="searchLabelIsIp ? 'IP定位' : searchLabelIsMac ? 'MAC定位' : ''" :searchLabel="searchLabel"
         :locationData="locationData" :getLeftTree="getLeftTree" ref="topoListLocation" />
