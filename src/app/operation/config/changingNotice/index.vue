@@ -9,8 +9,8 @@
           @load="loadPage"
         >
           <template #headers>
-            <hite-button permission="configBackup:notice:add" @click="add">新增</hite-button>
-            <hite-button permission="configBackup:notice:del" @click="batchDelete">删除</hite-button>
+            <hite-button key="add" permission="configBackup:notice:add" @click="add">新增</hite-button>
+            <hite-button key="delete" permission="configBackup:notice:del" @click="batchDelete">删除</hite-button>
           </template>
           <template v-slot:row="data">
             <span
