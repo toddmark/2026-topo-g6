@@ -260,7 +260,7 @@ export default {
         recoverExpressions: {},
         flag: "1",
         description: "",
-        messageFormat: "${资源名称} ${IP} 发生 ${告警规则}，当前值：${当前值}",
+        messageFormat: "${资源名称} ${IP} ${告警规则}，当前值：${当前值}",
         noticeMethodId: null,
       },
       newAlarmRuleColumns: [],
@@ -959,7 +959,7 @@ export default {
                 recoverExpressions: {},
                 flag: "1",
                 description: "",
-                messageFormat: "${资源名称} ${IP} 发生 ${告警规则}，当前值：${当前值}",
+                messageFormat: "${资源名称} ${IP} ${告警规则}，当前值：${当前值}",
               }
               // this.templateChange(this.form.id)
               if(!this.alarmRulePage[this.activeIndicator]) {
