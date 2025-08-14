@@ -142,7 +142,7 @@
                       <hite-input-number
                         v-model="form.timeout"
                         :max="168"
-                        :min="1"
+                        :min="0"
                         :controls="false"
                         placeholder="请输入"
                         style="width: 100%"
