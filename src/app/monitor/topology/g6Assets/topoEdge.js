@@ -311,7 +311,16 @@ const TopoEdge = (options, unregister) => {
         showBlock = true;
       }
 
-      if (showBlock) {
+      let isHubLink = false;
+      if (ref && ref.graph) {
+        const source = ref.graph.findById(cfg.source);
+        const target = ref.graph.findById(cfg.target);
+        if (source || target) {
+          isHubLink = source?.getModel().resourceClass === 'hubDevice' || target?.getModel().resourceClass === 'hubDevice';
+        }
+      }
+
+      if (showBlock && !isHubLink) {
         group.addShape("image", {
           attrs: {
             x: blockPoint.x - 10,
