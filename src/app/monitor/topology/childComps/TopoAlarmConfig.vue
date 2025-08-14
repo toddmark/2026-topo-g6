@@ -4,7 +4,7 @@
     <hite-dialog
       title="拓扑告警设置"
       :visible.sync="dialogVisible"
-      width="60%"
+      width="1000px"
       @close="dialogVisible = false"
     >
       <hite-form
@@ -19,7 +19,7 @@
           v-for="(form, index) in forms.dataArray"
           :key="index"
         >
-          <hite-col :span="12">
+          <hite-col :span="10">
             <hite-form-item
               :label="`${index + 1}. 标       题`"
               :prop="`dataArray.${index}.title`"
@@ -35,7 +35,7 @@
               />
             </hite-form-item>
           </hite-col>
-          <hite-col :span="12">
+          <hite-col :span="14">
             <hite-form-item class="form-item-alarm-type" label="告警类型">
               <hite-checkbox-group v-model="form.alarmType">
                 <hite-checkbox key="offline" label="offline">离线告警</hite-checkbox>
@@ -153,7 +153,9 @@ export default {
     },
   },
 
-  mounted() {},
+  mounted() {
+    this.forms = { dataArray: JSON.parse(JSON.stringify(this.alarmConf)) };
+  },
 
   methods: {
     confirm() {
