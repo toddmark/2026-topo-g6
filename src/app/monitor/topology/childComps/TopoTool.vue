@@ -676,7 +676,7 @@ export default {
       layoutType: "",
       searchLabel: "",
       diffs: 0,
-      alarmLevelOptions: alarmOpsTemp,
+      alarmLevelOptions: alarmOpsTemp.reverse(),
       alarmTypes: [
         {
           class: "bubble",
