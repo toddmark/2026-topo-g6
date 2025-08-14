@@ -634,6 +634,7 @@ export default {
       } else {
         this.contextMenuTreeData = structuredClone(this.EDGE_RIGHT_MENU);
       }
+      this.contextMenuTreeData = this.contextMenuTreeData.filter(item => item.id !== 4);
       this.$nextTick(() => {
         this.$refs.contextMenuList?.setCheckedKeys(this.contextMenuTreeData);
       });

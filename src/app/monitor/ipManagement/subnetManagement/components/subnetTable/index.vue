@@ -65,6 +65,11 @@
       :node="node"
       @close="closeAddDialog"
     />
+    <hite-beeper
+      type="timer"
+      :timeout="10"
+      @beep="emitRefresh"
+    ></hite-beeper>
   </div>
 </template>
 <script src="./index.js"></script>

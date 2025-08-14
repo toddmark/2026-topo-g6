@@ -1290,13 +1290,17 @@ aside {
     height: 36px;
     display: flex;
     align-items: center;
+    padding: 0 40px 0 24px;
 
     .el-dialog__title {
       font-size: 14px;
       font-weight: 600;
       color: var(--basic-font-color);
-      line-height: 22px;
-      display: inline-block;
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+
     }
 
     .el-dialog__headerbtn {

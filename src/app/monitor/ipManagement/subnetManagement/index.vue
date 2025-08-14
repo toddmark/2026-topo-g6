@@ -66,6 +66,7 @@
           :node="selectedData"
           :subnetResourceMap="subnetResourceMap"
           @clickSubnetTitle="clickSubnetTitle"
+          @refresh="refresh"
         />
         <AllSubnetPage
           ref="allSubnetPage"

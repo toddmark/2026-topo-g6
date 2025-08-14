@@ -59,6 +59,8 @@ export default {
       },
       // 最近状态数据
       statusData: {},
+      queiedIp: "",
+      queiedMac: "",
     };
   },
   // 计算属性
@@ -159,8 +161,14 @@ export default {
     async queryPage() {
       const { ip, mac, queryBy } = this;
 
-      // 调用API查询分页数据
-      const { success, message, ipStatusList, macInfoList } = await queryPage({
+      const {
+        success,
+        message,
+        ipStatusList,
+        macInfoList,
+        ip: queriedIP,
+        mac: queriedMac,
+      } = await queryPage({
         ip,
         mac,
         queryBy,
@@ -171,16 +179,18 @@ export default {
         this.listMap["ip-table"].list = ipStatusList;
         this.listMap["mac-table"].list = macInfoList;
 
+        // 设置查询到的IP和MAC
+        this.queiedIp = queriedIP;
+        this.queiedMac = queriedMac;
+
         // 检查是否有数据，无数据时显示警告
         if (!this.isSomeHasData) {
           this.$warn("暂无数据");
         }
 
-        // 如果有IP状态数据，查询第一个IP的最近状态
-        if (ipStatusList.length > 0) {
-          // 使用queryPage返回的ip查询，这个ip是查询到的ip
-          const { ip } = ipStatusList[0];
-          return this.queryRecentStatus({ ip });
+        // 如果有IP状态数据，查询IP的最近状态
+        if (queriedIP) {
+          return this.queryRecentStatus({ ip: queriedIP });
         }
       } else {
         // 查询失败，显示错误提示

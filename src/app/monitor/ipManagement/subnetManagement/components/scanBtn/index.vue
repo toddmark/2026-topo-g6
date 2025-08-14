@@ -16,14 +16,6 @@
       >扫描中
     </hite-button>
 
-    <span class="scan-progress" v-if="node.onScanning">
-      <hite-progress
-        class="dialog-content-value"
-        :stroke-width="22"
-        :percentage="node.scanProgress"
-        :showAnimation="false"
-      ></hite-progress>
-    </span>
     <scan-port-dialog
       v-if="scanPortDialogCfg.visible"
       :visible="scanPortDialogCfg.visible"

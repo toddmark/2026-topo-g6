@@ -220,6 +220,16 @@ export default {
           editor.on("FullscreenStateChanged", (e) => {
             _this.fullscreen = e.state;
           });
+
+          editor.on("init", function (e) {
+            // 获取右下角字的DOM,初始化默认点击一下
+            const wordCountButton = document.querySelector(
+              "button.tox-statusbar__wordcount"
+            );
+            if (wordCountButton) {
+              wordCountButton.click();
+            }
+          });
         },
         // it will try to keep these URLs intact
         // https://www.tiny.cloud/docs-3x/reference/configuration/Configuration3x@convert_urls/

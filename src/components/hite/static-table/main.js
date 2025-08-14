@@ -3,7 +3,6 @@ import Sortable from "sortablejs";
 import indicatorService from '@/api/display/indicator';
 import { splitString, getArray, getObject } from "@/utils/index";
 import ListCell from "./components/listCell/index.vue";
-import meta from "@/utils/meta.js";
 import ExpandRows from "./utils/expandRows";
 
 export default {
@@ -52,6 +51,10 @@ export default {
       default() {
         return true;
       }
+    },
+    border: {
+      type: Boolean,
+      default: true,
     },
     forceShowOperation: {
       type: Boolean,
@@ -625,6 +628,22 @@ export default {
         return node
       }
       return this.findParentEle(node.parentNode, target)
+    },
+    scrollTo(...args) {
+      const bodyWrapper = this.$refs.table?.bodyWrapper;
+
+      if (bodyWrapper) {
+        bodyWrapper.scrollTo(...args);
+      }
+    },
+    isShowOverflowTooltip(args = {}) {
+      const { column } = args;
+      // tooltip 开关是否打开，默认打开
+      const { tooltipSwitchOpening = true } = column;
+      const excludeTypes = ["input", "template", "split"];
+      const isTargetType = !excludeTypes.includes(column.type);
+
+      return tooltipSwitchOpening && (isTargetType || column.showOverflowTooltip);
     },
     tableRowClassName({ row, rowIndex }) {
       let rowClass = this.config.selectMode == 'single' ? 'rowClassNameCursorPoint' : 'rowClassName'

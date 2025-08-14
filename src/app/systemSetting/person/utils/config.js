@@ -42,7 +42,7 @@ export const getImportDialogConfig = () => {
         },
         {
           name: "idCard",
-          label: "身份证",
+          label: "身份证号",
           width: 100,
         },
       ],
@@ -70,7 +70,7 @@ export const label2KeyForImport = {
   ["通讯地址"]: {
     key: "address",
   },
-  ["身份证"]: {
+  ["身份证号"]: {
     key: "idCard",
   }
 };

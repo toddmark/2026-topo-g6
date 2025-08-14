@@ -1,30 +1,33 @@
 <template>
-  <div class="description-container">
-    <div class="tips-container">
-      <scan-tip :node="node" />
-    </div>
-    <div>
-      <div
-        v-for="item in list"
-        :key="item.title"
-        class="description-item"
-        :class="item.className"
-      >
-        <div class="icon"></div>
-        <div class="title">{{ item.title }}</div>
-        <div class="description">{{ item.description }}</div>
+  <div class="description-wrapper">
+    <div class="description-container">
+      <div class="tips-container">
+        <scan-tip :node="node" />
+      </div>
+      <div>
+        <div
+          v-for="item in list"
+          :key="item.title"
+          class="description-item"
+          :class="item.className"
+        >
+          <div class="icon"></div>
+          <div class="title">{{ item.title }}</div>
+          <div class="description">{{ item.description }}</div>
+        </div>
       </div>
     </div>
   </div>
 </template>
 <script src="./index.js"></script>
 <style lang="scss" scoped>
-.description-container {
+.description-wrapper {
   margin-left: 24px;
   margin-bottom: 16px;
+}
+.description-container {
   padding: 8px;
   background: var(--ip-address-status-bg-color);
-  width: 1250px;
 }
 .tips-container {
   overflow: hidden;

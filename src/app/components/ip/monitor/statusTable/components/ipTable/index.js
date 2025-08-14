@@ -11,6 +11,14 @@ export default {
       type: Array,
       default: () => [],
     },
+    ip: {
+      type: String,
+      default: "",
+    },
+    mac: {
+      type: String,
+      default: "",
+    },
   },
   data() {
     return {
@@ -22,8 +30,8 @@ export default {
     currentIp() {
       let currentIp = "";
 
-      if (this.statusData.ip) {
-        currentIp = `（${this.statusData.ip}）`;
+      if (this.ip) {
+        currentIp = `（${this.ip}）`;
       }
 
       return currentIp;

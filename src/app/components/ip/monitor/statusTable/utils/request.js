@@ -2,7 +2,7 @@
 import ipManagementService from "@/api/ip/ipManagementService.js"; // IP管理服务
 import ipRuleService from "@/api/monitor/ipRuleService.js"; // IP规则监控服务
 // 导入工具函数
-import { getObject, getArray } from "@/utils/index";
+import { getObject, getArray, getString } from "@/utils/index";
 // 导入配置常量
 import { SOURCE_IP, SOURCE_RESOURCE } from "./config";
 
@@ -24,6 +24,8 @@ export const queryPage = async ({ ip, mac, queryBy }) => {
   const result = {
     success: false,
     res: null,
+    mac: "",
+    ip: "",
     ipStatusList: [],
     macInfoList: [],
     message: "",
@@ -48,6 +50,8 @@ export const queryPage = async ({ ip, mac, queryBy }) => {
       result.ipStatusList = getArray(resData.ipStatusList);
       // 提取并设置MAC信息列表
       result.macInfoList = getArray(resData.macInfoList);
+      result.ip = getString(resData.ip);
+      result.mac = getString(resData.mac);
       result.success = true;
     }
 

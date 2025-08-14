@@ -36,6 +36,7 @@ export default {
       }
 
       this.settings = data;
+      this.$addToWatchMap({ props: ["settings"] });
       this.tcpPortOptions = tcpPortOptions;
     },
     save() {
@@ -57,7 +58,19 @@ export default {
       });
     },
     close() {
+      this.$deleteUnwatchMap({ props: ["settings"] });
       this.$emit("close");
+    },
+    async handleClose() {
+      if (this.unsaveObj[`settings`]) {
+        const { action } = await this.$commonHiteConfirm({
+          text: "有数据未保存，要返回吗?",
+        });
+
+        if (action !== "confirm") return;
+      }
+
+      this.close();
     },
     changePortsOptions(tcpPorts) {
       tcpPorts = getArray(tcpPorts);

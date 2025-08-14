@@ -29,7 +29,7 @@ export default {
         ip: "",
         label: "",
         flag: "1",
-        messageFormat: "${资源名称} ${IP} 发生 ${告警规则}，当前值：${当前值}",
+        messageFormat: "${资源名称} ${IP} ${告警规则}，当前值：${当前值}",
         level: 1,
         oid: "",
         alarmSpecific: "",

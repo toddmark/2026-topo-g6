@@ -131,6 +131,7 @@
     <hite-beeper type="websocket" topics="topology_line_delete" @beep="refreshCurrentTopoByWS"></hite-beeper>
     <hite-beeper type="websocket" topics="topology_resource_working_state_change" @beep="listenNodeState"></hite-beeper>
     <hite-beeper type="websocket" topics="storm_topology_change" @beep="socketGraphChange"></hite-beeper>
+    <hite-beeper type="websocket" topics="storm_config_change" @beep="socketGraphChange"></hite-beeper>
   </div>
 </template>
 
@@ -492,6 +493,8 @@ export default {
             }
             this.$refs.errNotice.open("拓扑图已被删除");
             this.$emit("isBusy", false);
+            this.showGotoDefaultTopo();
+
             reject();
             return;
           } else {
@@ -1164,11 +1167,13 @@ export default {
             correctDOM.style.removeProperty("background-image");
             miniMapDom.style.backgroundColor = backgroundSet.color;
           } else if (backgroundSet.bgImg) {
+            console.log('???!',);
             correctDOM.style.backgroundColor = "var(--basic-bg-color)";
             correctDOM.style.backgroundImage = `url(ops/api/v1/icon/download/${backgroundSet.bgImg})`;
             const styleString = correctDOM.getAttribute("style");
 
             correctDOM.style = styleString + backgroundSet.bgStyle;
+            miniMapDom.style.backgroundColor = "";
 
             // miniMapDom.style.backgroundImage = `url(ops/api/v1/icon/download/${backgroundSet.bgImg})`;
             // const minimapStyle = miniMapDom.getAttribute("style");
@@ -1340,6 +1345,30 @@ export default {
         //*todo 需要获取数据然后根据resourceID刷新节点和链路的状态
       }
     },
+
+    showGotoDefaultTopo() {
+      let count = 2;
+      const timer = setInterval(() => {
+        if (count <= 0) {
+          this.gotoDefaultTopo();
+          clearInterval(timer);
+          return;
+        }
+        this.$message({
+          message: `拓扑图已被删除, ${count} 秒后自动跳转全网拓扑`,
+          type: 'warning',
+          duration: 1000
+        });
+        count--;
+      }, 1000);
+    },
+    gotoDefaultTopo() {
+      const tree = this.getLeftTree();
+      const defaultTopo = tree.treeData.find(item => item.name === "default_topology");
+      tree.nodeClick(defaultTopo);
+    },
+
+
   },
 
   watch: {

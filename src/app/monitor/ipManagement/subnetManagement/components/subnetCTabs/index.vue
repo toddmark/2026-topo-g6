@@ -1,5 +1,14 @@
 <template>
-  <div class="subnet-c-tabs-container">
+  <div
+    class="subnet-c-tabs-container"
+    v-hite-mini-loading-progress="loading"
+    :element-progress-loading-text="localNode.loadingText"
+    :element-progress-loading-attrs="
+      JSON.stringify({ percentage: localNode.scanProgress || 0 })
+    "
+    :element-progress-loading-text-dot="localNode.loadingTextDot"
+    element-progress-loading-border="true"
+  >
     <el-tabs
       v-if="ifShowTabs"
       v-model="activeTab"
@@ -11,6 +20,7 @@
         <checkerboard
           ref="checkerboard"
           :node="localNode"
+          :is-use-loading="isCheckboardUseLoading"
           @start="reload"
         />
       </el-tab-pane>
@@ -26,7 +36,7 @@
     </el-tabs>
     <hite-beeper
       type="websocket"
-      :topics="'ip_scan_manual_'+node.subnet"
+      :topics="'ip_scan_manual_' + node.subnet"
       @beep="reload"
     ></hite-beeper>
   </div>

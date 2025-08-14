@@ -7,6 +7,7 @@ import resourceMeta from '@/app/components/meta/resource/index.vue'
 import toolsDialog from "./protocols/toolsDialog/index.vue";
 import { getDefaultConfig, name2Config } from "./protocols/utils/config";
 import { protocol2Name, isShowTestBtn } from "./utils/config";
+import { isScriptHasVariable } from "./utils/index";
 import indicatorSelect from "@/app/components/indicator/select/index.vue";
 
 export default {
@@ -317,6 +318,9 @@ export default {
       if (!config) return;
 
       if (name === "snmp") {
+        if (isScriptHasVariable({ script: form.script })) {
+          return this.$errorTip("采集脚本含有变量，测试不可用。");
+        }
         form.protocol = form.type;
         config.params.scriptContent = form.script;
         config.params.parameters.snmpVersion = "2c";

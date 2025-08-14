@@ -303,7 +303,7 @@ export default {
 
         // 数据库、中间件先去掉“性能详情”按钮，外加未知设备
         const ifTargetMeta = ["database", "middleware", "device"].some(
-          (target) => this.__isMeta(resourceClass, target)
+          (target) => this.__isMeta(resourceClass, target) && !['snmpDevice'].includes(resourceClass)
         );
 
         if (resourceId && !ifTargetMeta && !config?.hasDeleted) {
@@ -504,7 +504,7 @@ export default {
     removeDuplicationResourceWhenSave({ topologySaveData }) {
       //validate same resourid
       const groupByResourceId = groupBy(
-        topologySaveData.elements.filter((item) => item.type !== "virtualNode"),
+        topologySaveData.elements.filter((item) => item.type !== "virtualNode" && item.resourceId),
         ({ resourceId }) => resourceId
       );
       const groupLineByResourceId = groupBy(

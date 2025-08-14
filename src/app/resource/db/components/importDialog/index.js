@@ -92,6 +92,9 @@ export default {
         dialogClass: "import-result-dialog_visitKey",
         showCancelButton: false,
         confirmButtonText: "确定",
+        callback: () => {
+          this.close();
+        },
         width: "550px",
         top: "8vh",
       }).catch((res) => {

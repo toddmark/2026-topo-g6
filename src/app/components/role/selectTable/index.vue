@@ -3,7 +3,7 @@
     <div v-if="!disabled" class="btns-container">
       <div class="btns">
         <el-button key="add" type="text" @click="openRoleDialog"
-          >增加</el-button
+          >选择</el-button
         >
         <el-button key="del" @click="batchDel" type="text">删除</el-button>
       </div>

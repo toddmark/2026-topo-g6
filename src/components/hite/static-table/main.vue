@@ -18,7 +18,7 @@
             : undefined
         "
         fit
-        :stripe="$$theme == 'light' ? true : false" border lazy :data="tableData" :default-sort="config.sort"
+        :stripe="$$theme == 'light' ? true : false" :border="border" lazy :data="tableData" :default-sort="config.sort"
         @sort-change="sortChange" @current-change="onSingleSelect" @selection-change="onSelectionChange"
         @select-all="onManualSelectAllChange"
         @select="onManualSelectChange"
@@ -48,7 +48,7 @@
           </el-table-column>
         </template>
         <template v-for="(column, index) in config.columns">
-          <el-table-column :show-overflow-tooltip="column.type != 'input' && column.type != 'template' && column.type != 'split' || column.showOverflowTooltip"
+          <el-table-column :show-overflow-tooltip="isShowOverflowTooltip({ column })"
             v-if="!column.hidden || (column.hidden && typeof column.hidden == 'function' && !column.hidden())" :key="column.name"
             :sortable="sortable == 'custom' ? (column.sortable == false? false: 'custom') : (column.sortable == false ? false : true )"
             :sort-method="typeof column.sortMethod === 'function' ? column.sortMethod : void 0"

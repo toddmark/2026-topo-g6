@@ -316,6 +316,7 @@
                           <hite-filter-panel
                             v-model="newAlarmRuleForm.expressions"
                             :columns="newAlarmRuleColumns"
+                            :indicator="newAlarmRuleForm.indicator"
                             :headerTitles="[
                               '参数',
                               '指标项名称',
@@ -323,6 +324,7 @@
                               '阈值',
                               '关联条件',
                             ]"
+                            :headerTitlesMap="{ unit: '单位' }"
                             :resourceClass="form.resourceClass"
                             use-params-select
                           ></hite-filter-panel>
@@ -351,8 +353,15 @@
                       </hite-form-item>
                       <hite-form-item label="参数设置" prop="recoverExpressions"
                         v-if="newAlarmRuleForm.customRecover && newAlarmRuleForm.indicator != null && newAlarmRuleForm.indicator != ''">
-                        <hite-filter-panel v-model="newAlarmRuleForm.recoverExpressions" :columns="newAlarmRuleColumns"
-                          :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']"></hite-filter-panel>
+                        <hite-filter-panel
+                          v-model="newAlarmRuleForm.recoverExpressions"
+                          :columns="newAlarmRuleColumns"
+                          :indicator="newAlarmRuleForm.indicator"
+                          :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']"
+                          :headerTitlesMap="{ unit: '单位' }"
+                          :resourceClass="form.resourceClass"
+                          use-params-select
+                        ></hite-filter-panel>
                       </hite-form-item>
                     </main>
                   </hite-collapse-item>

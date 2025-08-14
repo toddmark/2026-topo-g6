@@ -193,11 +193,9 @@ export default {
           }
 
           let new_optionValue = Array.from(new Set(optionValue))
-          let new_optionLabel = Array.from(new Set(optionLabel))
-          if (new_optionValue.length != this.form.options.length
-            || new_optionLabel.length != this.form.options.length) {
+          if (new_optionValue.length != this.form.options.length) {
             this.$message({
-              message: '有选项值或选项名称重复',
+              message: '有选项值重复',
               type: 'warning',
             });
             return false;

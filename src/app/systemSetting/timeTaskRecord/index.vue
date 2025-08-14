@@ -86,8 +86,7 @@ export default {
           {
             name: "planLabel",
             label: "任务名称",
-            width: 100,
-            widthFixed: true,
+            width: 200,
           },
           {
             name: "executeTime",
@@ -107,8 +106,9 @@ export default {
             name: "duration",
             type: "template",
             label: "耗时",
-            width: 150,
+            width: 120,
             search: false,
+            widthFixed: true,
           },
           {
             name: "result",

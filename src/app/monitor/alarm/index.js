@@ -52,7 +52,7 @@ export default {
           }
         },
         columns: [
-          { name: "alarmLabel", label: "告警名称", width: 120, type: "router", router: { name: "alarmDetail", params: "id" } },
+          { name: "alarmLabel", label: "告警名称", width: 120, type: "router", router: { name: "alarmDetail", params: "id" }, className: "alarm-label-column" },
           { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width: 100, widthFixed: true },
           {
             name: "indicatorLabel", label: "指标名称", type: 'template', width: 170, widthFixed: true
@@ -103,7 +103,7 @@ export default {
           }
         },
         columns: [
-          { name: "alarmLabel", label: "告警名称", width: 120, type: "router", router: { name: "alarmDetail", params: "id" } },
+          { name: "alarmLabel", label: "告警名称", width: 120, type: "router", router: { name: "alarmDetail", params: "id" }, className: "alarm-label-column" },
           { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width: 100, widthFixed: true },
           {
             name: "_content", label: "日志内容", width: 150, search: false, hidden: () => {
@@ -187,7 +187,7 @@ export default {
           }
         },
         columns: [
-          { name: "alarmLabel", label: "告警规则", width: 120, type: "router", router: { name: "alarmDetail", params: "id" } },
+          { name: "alarmLabel", label: "告警规则", width: 120, type: "router", router: { name: "alarmDetail", params: "id" }, className: "alarm-label-column" },
           { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width: 100, widthFixed: true },
           { name: "alarmTime", label: "告警时间", type: Date, width: 170, widthFixed: true },
           { name: "duration", label: "持续时长", width: 150, widthFixed: true, search: false, sortable: false },
@@ -257,7 +257,7 @@ export default {
           }
         },
         columns:[
-          { name: "alarmLabel", label: "告警名称", width:120, type:"router", router: {name: "alarmDetail", params: "id"}},
+          { name: "alarmLabel", label: "告警名称", width:120, type:"router", router: {name: "alarmDetail", params: "id"}, className: "alarm-label-column"},
           { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width:100, widthFixed: true},
           { name: "ipAlarmStrategy", label: "IP告警类型", type: 'enum', enum: "ip_alarm_type", width: 120, widthFixed: true},
           { name: "resourceMac", label: "MAC地址", width: 160, widthFixed: true },
@@ -379,7 +379,7 @@ export default {
       delayAlarmTableConfig: {
         selectMode: false,
         columns:[
-          { name: "alarmLabel", label: "告警名称", width:150},
+          { name: "alarmLabel", label: "告警名称", width:150, className: "alarm-label-column"},
           { name: "resourceIp", label: "资源管理IP", type: "ip" ,width:150, widthFixed: true},
           { name: "resourceClass", label: "资源类型", type: "meta", width:150, widthFixed: true},
           { name: "resourceLabel", label: "资源名称", width:150},

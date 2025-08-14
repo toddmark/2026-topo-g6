@@ -12,7 +12,7 @@ export const getOperationTop = (args = {}) => {
     }
 
     if (isNotEmptyStrOrNull(action)) {
-      value += `:${action}`;
+      value += `：${action}`;
     }
 
     if (isNotEmptyStrOrNull(count)) {

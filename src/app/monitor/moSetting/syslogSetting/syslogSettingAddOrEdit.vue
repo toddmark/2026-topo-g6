@@ -330,7 +330,7 @@ export default {
       })
     } else {
       // 新增时
-      this.form.messageFormat = "${资源名称} ${IP} 发生 ${告警规则}，当前值：${当前值}";
+      this.form.messageFormat = "${资源名称} ${IP} ${告警规则}，当前值：${当前值}";
 
       noticeOptionsPromise.finally(() => {
         this.$nextTick(() => {

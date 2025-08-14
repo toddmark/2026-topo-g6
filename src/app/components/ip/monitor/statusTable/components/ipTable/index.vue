@@ -1,7 +1,9 @@
 <template>
   <div class="ip-table">
     <div class="recent-status">
-      <div class="title">最近状态{{ currentIp }}</div>
+      <div class="title">
+        最近状态<span class="ip">{{ currentIp }}</span>
+      </div>
       <div class="properties">
         <div v-for="prop in properties" :key="prop.key" class="property">
           <div class="label">{{ prop.label }}：</div>
@@ -44,6 +46,9 @@
     font-weight: 600;
     font-size: 14px;
     color: var(--basic-font-color);
+    .ip {
+      font-weight: 400;
+    }
   }
   .properties {
     display: flex;

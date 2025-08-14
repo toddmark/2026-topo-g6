@@ -4,6 +4,7 @@
       v-if="single"
       :visible="visible"
       :resource="list[0]"
+      :childFilter="childFilter"
       :ignore="ignore"
       v-on="$listeners"
     />
@@ -11,6 +12,7 @@
       v-else-if="multiple"
       :visible="visible"
       :list="list"
+      :childFilter="childFilter"
       :ignore="ignore"
       v-on="$listeners"
     />

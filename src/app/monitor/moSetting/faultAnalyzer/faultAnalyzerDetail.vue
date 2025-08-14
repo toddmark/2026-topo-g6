@@ -2,8 +2,19 @@
   <div class="container faultAnalyzerDetail-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button @click="goback">返回</hite-button>
-        <hite-button @click="faultAnalyzerAdd" permission="monitor:faPkg:add">新增</hite-button>
+        <hite-button key="back" @click="goback">返回</hite-button>
+        <hite-button
+          key="edit"
+          @click="faultAnalyzerEdit"
+          permission="monitor:faPkg:edit"
+          >编辑</hite-button
+        >
+        <hite-button
+          key="add"
+          @click="faultAnalyzerAdd"
+          permission="monitor:faPkg:add"
+          >新增</hite-button
+        >
       </div>
       <section class="main-content">
         <hite-form

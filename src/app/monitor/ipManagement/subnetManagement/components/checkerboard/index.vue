@@ -1,11 +1,6 @@
 <template>
-  <div class="ip-address-container" v-loading="loading">
-    <div
-      class="loading-container"
-      v-loading="loading"
-      element-loading-text=" "
-      element-loading-spinner=" "
-    >
+  <div class="ip-address-container" v-loading="finalLoading">
+    <div class="loading-container">
       <div class="ip-address-statistics">
         <div class="ip-address-count">
           <div class="ip-address-count-item ip-address-count-item-online">
@@ -221,7 +216,14 @@
                         <hite-placeholder :value="item.bizUser" />
                       </div>
                     </div>
-                    <div v-if="[OFFLINE_STATUS, NEVER_ONLINE_STATUS].includes(item.ipStatus)" class="tooltip-form-item">
+                    <div
+                      v-if="
+                        [OFFLINE_STATUS, NEVER_ONLINE_STATUS].includes(
+                          item.ipStatus
+                        )
+                      "
+                      class="tooltip-form-item"
+                    >
                       <div class="tooltip-form-label">离线时长：</div>
                       <div class="tooltip-form-value">
                         <hite-placeholder
@@ -277,7 +279,7 @@
           </div>
         </div>
       </div>
-      <description v-show="!loading" :node="node" />
+      <description v-show="!finalLoading" :node="node" />
     </div>
     <ip-allocate-dialog
       v-if="ipAllocateDialogConfig.visible"
@@ -325,12 +327,6 @@
 .ip-address-container {
   overflow: auto;
   height: 100%;
-
-  ::v-deep {
-    & > .el-loading-mask {
-      background-color: unset;
-    }
-  }
 
   .loading-container {
     width: fit-content;

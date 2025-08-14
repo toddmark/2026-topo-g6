@@ -1466,7 +1466,6 @@ export default {
       this.graph.removeItem(term_node);
       const term_edge = this.graph.findById("term_edge_id");
       this.graph.removeItem(term_edge);
-
       const nodes = this.graph.getNodes();
       if (nodes.length > 0) {
         nodes.forEach((item) => {
@@ -1624,11 +1623,16 @@ export default {
         this.locationData.topologyLocationModel
       ) {
         const resourceId = this.locationData.topologyLocationModel.resourceId;
-        const currentNode = this.graph.find("node", (node) => {
+        let currentNode = this.graph.find("node", (node) => {
           return node.getModel().resourceId === resourceId;
         });
+        const ips = this.locationData.topologyLocationModel.ips;
+        if (!currentNode && ips.length > 0) {
+          currentNode = this.graph.find("node", (node) => {
+            return ips.includes(node.getModel().ip) && ips.includes(this.searchLabel) ;
+          });
+        }
         if (!currentNode) {
-          console.trace("!!!");
           this.$message.error("没有找到");
           return;
         }

@@ -131,7 +131,7 @@ export default {
         outDiscard: "",
       };
     } else if (this.ifAddMode) {
-      this.form.messageFormat = "发生 ${告警规则}，当前值：${当前值}";
+      this.form.messageFormat = "${告警规则}，当前值：${当前值}";
     }
   },
   mounted() {
