@@ -37,6 +37,30 @@
           v-if="currentItems != null && currentItems.length > 0"
           :items="currentItems"
         />
+        <div v-show="leftMenuSwitch" class="menu-switch" @click="closeLeft">
+          <svg-icon
+            :icon-class="
+              showLeft ? 'menu-drawer-pinch' : 'menu-drawer-unfold'
+            "
+            :key="showLeft ? 'menu-drawer-pinch' : 'menu-drawer-unfold'"
+            style="width: 16px; height: 16px"
+            v-if="$$theme === 'dark'"
+          />
+          <svg-icon
+            :icon-class="
+              showLeft
+                ? 'menu-drawer-pinch-dark'
+                : 'menu-drawer-unfold-dark'
+            "
+            :key="
+              showLeft
+                ? 'menu-drawer-pinch-dark'
+                : 'menu-drawer-unfold-dark'
+            "
+            style="width: 16px; height: 16px"
+            v-else
+          />
+        </div>
         <div class="hidden-right">
           <div class="hidden-right-inner"></div>
         </div>
@@ -44,35 +68,11 @@
       <el-main class="right_main_section">
         <el-container style="padding: 0; height: 100%">
           <el-header style="padding: 0px 0px; height: auto">
-            <div class="breadcrumb-nav">
-              <div v-show="leftMenuSwitch" class="menu-switch" @click="closeLeft">
-                <svg-icon
-                  :icon-class="
-                    showLeft ? 'menu-drawer-pinch' : 'menu-drawer-unfold'
-                  "
-                  :key="showLeft ? 'menu-drawer-pinch' : 'menu-drawer-unfold'"
-                  style="width: 16px; height: 16px"
-                  v-if="$$theme === 'dark'"
-                />
-                <svg-icon
-                  :icon-class="
-                    showLeft
-                      ? 'menu-drawer-pinch-dark'
-                      : 'menu-drawer-unfold-dark'
-                  "
-                  :key="
-                    showLeft
-                      ? 'menu-drawer-pinch-dark'
-                      : 'menu-drawer-unfold-dark'
-                  "
-                  style="width: 16px; height: 16px"
-                  v-else
-                />
-              </div>
+            <!-- <div class="breadcrumb-nav">
               <div class="breadcrumb-container">
                 <breadcrumb class="item" />
               </div>
-            </div>
+            </div> -->
             <div class="tags-view-wrapper">
               <tags-view @changeTopNav="initLeftMenu" />
             </div>
@@ -227,6 +227,18 @@
     }
   }
 
+  .menu-switch {
+    position: absolute;
+    bottom: 0;
+    padding-left: 18px;
+    width: 100%;
+    height: 36px;
+    line-height: 36px;
+    text-align: left;
+    border-top: 1px solid var(--breadcrumb-nav-bg-border-color);
+    cursor: pointer;
+  }
+
   .breadcrumb-nav {
     margin: 0;
     padding: 0;
@@ -235,14 +247,6 @@
     align-items: center;
     flex-direction: row;
 
-    .menu-switch {
-      width: 36px;
-      height: 36px;
-      line-height: 36px;
-      text-align: center;
-      border-right: 1px solid var(--breadcrumb-nav-bg-border-color);
-      cursor: pointer;
-    }
 
     .breadcrumb-container {
       margin-left: 8px;
