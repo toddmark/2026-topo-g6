@@ -114,12 +114,17 @@ export default {
 }
 .custom-tree-node-icon {
   position: absolute;
-  top: 4px;
+  top: 2px;
 }
 .drag-check-list {
   ::v-deep .el-tree-node {
     border: 1px solid var(--basic-border-color);
     margin-bottom: 2px;
+    // height: 24px;
+    // line-height: 24px;
+  }
+  ::v-deep .el-tree-node__content {
+    height: 24px;
   }
   ::v-deep .el-tree-node__content > .el-tree-node__expand-icon {
     padding-left: 0;

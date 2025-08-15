@@ -120,5 +120,5 @@ export const EDGE_RIGHT_MENU = [
   { id: 1, label: "当前告警", checked: true },
   { id: 2, label: "性能详情", checked: true },
   { id: 3, label: "资源详情", checked: true },
-  { id: 4, label: "删除资源", checked: true },
+  { id: 4, label: "删除", checked: true },
 ];

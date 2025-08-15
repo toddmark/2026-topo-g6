@@ -130,8 +130,8 @@ export default {
   position: absolute;
   top: 0;
   right: 0;
-  height: calc(100vh - 125px);
-  background: var(--basic-bg-color);
+  height: calc(100vh - 89px);
+  background: var(--leftside-body-bg);
   border-left: 1px solid var(--leftside-body-border-color);
   overflow-y: auto;
   user-select: none;
@@ -145,16 +145,17 @@ export default {
     border-bottom: 1px solid var(--leftside-body-border-color);
     .el-collapse-item__header,
     .el-collapse-item__content {
-      padding: 10px 20px;
+      padding: 4px 10px;
     }
     .el-collapse-item__header,
     .el-collapse-item__wrap {
-      background: var(--basic-bg-color);
+      background: var(--leftside-body-bg);
       color: var(--text-color);
     }
 
     .el-collapse-item__header {
       position: relative;
+      padding-left: 26px;
       height: 40px;
       font-size: 14px;
       font-weight: bold;
@@ -164,7 +165,7 @@ export default {
       border-bottom: 1px solid var(--leftside-body-border-color);
     }
     .el-form-item--mini.el-form-item {
-      margin-bottom: 10px;
+      margin-bottom: 4px;
     }
   }
 }
@@ -231,9 +232,17 @@ export default {
   .node-edit-form,
   .edge-edit,
   .combo-edit {
+    .img-cover-box:hover{
+      .img-cover {
+        display: flex;
+      }
+    }
     .img-cover {
-      display: flex;
+      display: none;
       transform: translate(0, 6px);
+      width: 15px;
+      height: 15px;
+      padding: 3px;
     }
     .img-noImg {
       width: 100%;
@@ -270,9 +279,10 @@ export default {
 
     .multi-label {
       &-container {
-        margin: 10px -8px;
-        padding: 10px 8px;
+        margin: 0 -4px;
+        padding: 4px;
         background: var(--scrollbar-track-bg);
+        border-radius: 4px;
       }
       &-icon {
         margin-left: 15px;

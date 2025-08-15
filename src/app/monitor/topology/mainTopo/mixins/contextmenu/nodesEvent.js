@@ -101,7 +101,7 @@ const createTopoGraph = (self) => {
 
 const deleteEventHandle = (allSelectedNodes, allSelectedEdges, mainTopo, event) => {
   return {
-    label: "删除资源",
+    label: "删除",
     name: "resourceDelete",
     onClick: () => {
       const deleteGroup = [];
@@ -133,6 +133,8 @@ const deleteEventHandle = (allSelectedNodes, allSelectedEdges, mainTopo, event) 
 
       if (deleteGroup.length === 0) {
         // 删除图元
+
+        mainTopo.$refs.contextMenuDeleteDialog.show();
         mainTopo.delete({
           callback: () => {
             mainTopo.save();
@@ -143,7 +145,7 @@ const deleteEventHandle = (allSelectedNodes, allSelectedEdges, mainTopo, event) 
         mainTopo.$hiteConfirm('确认删除选中的资源吗?', '提示', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',
-          type: 'warning'
+          type: 'info',
         }).then(() => {
           resourceService.deletesByTopology(deleteGroup.join(',')).then(res => {
             if (res.status == 200) {

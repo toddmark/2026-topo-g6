@@ -112,6 +112,7 @@
       @refreshTopo="refreshTopo"
       :currentTopoId="currentTopoId"
     />
+    <ContextMenuDeleteDialog ref="contextMenuDeleteDialog" />
     <RightMenuDiscoverEntry
       ref="RightMenuDiscoverEntry"
       :currentTopoId="currentTopoId"
@@ -172,6 +173,8 @@ import LinkRefresh from "../childComps/linkRefresh/index.vue";
 import CurrAlarmDialog from "../childComps/CurrAlarmDialog.vue";
 import RightMenuDiscoverEntry from "../childComps/rightMenuDiscoveryEntry/index.vue";
 import ImportPosition from "../childComps/importPosition.vue";
+import ContextMenuDeleteDialog from "../childComps/ContextMenuDeleteDialog.vue";
+
 
 import PingVue from "@/app/components/protocols/ping/index.vue";
 import SnmpConnVue from "@/app/components/protocols/snmpConn/index.vue";
@@ -326,6 +329,7 @@ export default {
     errNotice,
     RightMenuDiscoverEntry,
     ImportPosition,
+    ContextMenuDeleteDialog,
   },
   computed: {
     isEdit() {
@@ -1403,7 +1407,7 @@ export default {
 
   position: relative;
   width: 100%;
-  height: calc(100vh - 120px);
+  height: calc(100vh - 84px);
   overflow: hidden;
 
   .topo-graph {
@@ -1466,8 +1470,8 @@ export default {
 }
 
 .topo-graph .g6-component-tooltip {
-  padding: 10px;
-  background-color: var(--basic-bg-color);
+  padding: 4px;
+  background-color: var(--alarm-detail-message-tooltip-bg);
   box-shadow: 2px 2px 10px 0px rgba(0, 0, 0, 0.25);
   border-radius: 4px 4px 4px 4px;
   opacity: 0;
@@ -1489,6 +1493,7 @@ export default {
       color: var(--basic-font-color);
       position: relative;
       height: 20px;
+      line-height: 20px;
       justify-content: flex-start;
 
       .label {

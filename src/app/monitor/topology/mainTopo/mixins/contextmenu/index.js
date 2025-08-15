@@ -43,7 +43,7 @@ export default {
           const mode = this.graph.getCurrentMode();
           if (mode === "default" && config?.isVirtualNode) {
             items.push({
-              label: "删除图元",
+              label: "删除",
               onClick: () => {
                 this.graph.setItemState(event.item, "selected", true);
                 this.delete({
