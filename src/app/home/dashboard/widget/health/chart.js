@@ -87,6 +87,21 @@ export default {
             if(["Link","PhysicalLink"].includes(this.form.metaClass)){
               let linkList = ["链路的各项指标正常","链路可能存在非严重性异常","链路出现关键性故障或性能严重下降，可能影响到网络服务的稳定性和可用性","链路状态无法获取或者通讯中断，无法确定其健康状况","链路断开或者链接设备处于离线状态"];
               this.fitnessStatusList.forEach((item,index)=> item.description=linkList[index])
+            } else if (
+              ["database", "middleware"].some((metaClass) =>
+                this.__isMeta(this.form.metaClass, metaClass)
+              )
+            ) {
+              let dbList = [
+                "应用的各项功能正常运作",
+                "应用可能存在非严重性异常",
+                "应用出现关键性故障或性能严重下降，可能影响到网络服务的稳定性和可用性",
+                "应用状态无法获取或者通讯中断，无法确定其健康状况",
+                "应用未连接到网络或者处于关闭状态",
+              ];
+              this.fitnessStatusList.forEach(
+                (item, index) => (item.description = dbList[index])
+              );
             }
           } else {
             this.errorMsg = res.message;
