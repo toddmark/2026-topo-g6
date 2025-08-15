@@ -121,6 +121,7 @@ export const lightCable = [
 
 export const floatBg = "floatBg";
 
+// 全局配置模块的表单数据，应当包含于originConfigInit数据
 export const originConfigInit = {
   canvasX: 0,
   canvasY: 0,
@@ -134,6 +135,7 @@ export const originConfigInit = {
   },
   labelColor: getDefaultColor(),
   lineTextColor: getDefaultColor(),
+  nodeSize: 50,
   eagleEye: true,
   topoAlarm: false,
   name: "",
@@ -145,21 +147,21 @@ export const originConfigInit = {
       title: "当前告警",
       alarmLevel: [],
       alarmStatus: "ALARM",
-      alarmType: ["perf"],
+      alarmType: ["offline", "perf"],
     },
     {
       index: "1",
       title: "历史告警",
       alarmLevel: [],
       alarmStatus: "RECOVER",
-      alarmType: ["perf"],
+      alarmType: ["offline", "perf"],
     },
     {
       index: "2",
       title: "Trap告警",
       alarmLevel: [],
       alarmStatus: "",
-      alarmType: ["trap"],
+      alarmType: [""],
     },
   ],
 };

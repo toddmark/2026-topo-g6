@@ -131,7 +131,7 @@
                       v-if="alarmValuesTabName === 'allIndicatorItems'"
                       ref="indicatorItemTable"
                       :value="allIndicatorItems"
-                      :config="indicatorItemTableConfig"
+                      :config="samplingIndicatorItemTableConfig"
                       key="allIndicatorItems"
                     >
                       <template v-slot:row="data">
@@ -763,7 +763,10 @@
   import AlarmInput from '@/app/components/alarm/input';
   import { ensureLineLeftPosition, initFishboneData } from "@/app/monitor/alarm/detail/common.js";
   import { getObject, getArray } from "@/utils/index";
-  import { getPerfIndicatorItemTableConfig } from "./utils/config.js";
+  import {
+    getPerfIndicatorItemTableConfig,
+    getPerfSamplingIndicatorItemTableConfig,
+  } from "./utils/config.js";
   import {
     OFFLINE_ALARM_TYPE,
     OFFLINE_RECOVER_SOURCE,
@@ -797,6 +800,7 @@
       };
       return {
         indicatorItemTableConfig: {},
+        samplingIndicatorItemTableConfig: {},
         rules: {},
         newMetricsForm: {
           resourceClass: '',
@@ -863,6 +867,9 @@
       this.init();
       this.isUseInDialog = this.checkDialogContext();
       this.indicatorItemTableConfig = getPerfIndicatorItemTableConfig({
+        vm: this,
+      });
+      this.samplingIndicatorItemTableConfig = getPerfSamplingIndicatorItemTableConfig({
         vm: this,
       });
     },

@@ -355,7 +355,7 @@ export default {
         { value: "topo-polyline", label: "折线" },
 
         // { value: "topo-arc", label: "圆弧" }, // label 为空无法进入编辑态，弃用
-        { value: "topo-cubic", label: "三次贝塞尔曲线" },
+        { value: "topo-cubic", label: "曲线" },
       ],
       typeOptions: [
         { value: 1, label: "实线", img: "topo-line" },
@@ -634,6 +634,7 @@ export default {
       } else {
         this.contextMenuTreeData = structuredClone(this.EDGE_RIGHT_MENU);
       }
+      this.contextMenuTreeData = this.contextMenuTreeData.filter(item => item.id !== 4);
       this.$nextTick(() => {
         this.$refs.contextMenuList?.setCheckedKeys(this.contextMenuTreeData);
       });

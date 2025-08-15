@@ -20,7 +20,7 @@
               </hite-tooltip>
             </div>
             <div class="hardware-info-item">
-              <span class="info-title">转速：</span>
+              <span class="info-title">{{ getValueTitle({ unit: item.unit }) }}</span>
               <hite-tooltip effect="dark" :content="item.value != null && item.value != ''? __tFormatUnit({value: item.value, unit: item.unit}) : '--'" :disabled="item.value == null || item.value == ''" placement="top-start">
                 <span class="info-text">{{ item.value != null && item.value != ''? __tFormatUnit({value: item.value, unit: item.unit}) : '--' }}</span>
               </hite-tooltip>
@@ -123,7 +123,17 @@ export default {
         return 'exception'
       }
       return ''
-    }
+    },
+    getValueTitle(args = {}) {
+      const { unit } = args;
+
+      // % 占空比，其他 转速
+      if (unit === "%") {
+        return "占空比：";
+      } else {
+        return "转速：";
+      }
+    },
   },
 };
 </script>

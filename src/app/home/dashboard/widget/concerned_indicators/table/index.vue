@@ -107,7 +107,7 @@
    import factorJson from "@/app/monitor/moSetting/metrics/factor_1024.json"
 
    export default {
-    name: 'tableChart',
+    name: 'ConcernedIndicatorsTableChart',
     components: {
       resourcePicker,
       errNotice,

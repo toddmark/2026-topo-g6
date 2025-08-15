@@ -12,7 +12,7 @@ const TopoNode = (options, unregister) => {
     return;
   }
 
-  const { labelColor, alarmLevel, ref, ALARMLEVEL: AlarmLevel } = options;
+  const { labelColor, alarmLevel, ref, ALARMLEVEL: AlarmLevel, noCursor } = options;
 
   G6.registerNode(
     'topo-node',
@@ -608,7 +608,7 @@ const TopoNode = (options, unregister) => {
               width = 50;
             }
 
-            const cursor = ref.mode === 'widget' ? 'default' : 'pointer'
+            const cursor = (ref.mode === 'widget' || noCursor)? 'default' : 'pointer'
             group.addShape('marker', {
               attrs: {
                 x: width,

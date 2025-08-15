@@ -191,6 +191,14 @@ export default {
       this.form.departmentId = this.tempDepartmentId
       this.dialogDepartmentVisible = false
     },
+    clickAccount(data) {
+      const { accountId: id } = data;
+
+      this.$toPage({
+        name: 'accountInfo',
+        params: { id },
+      }, false);
+    },
     closeAccount(e) {
       this.form.accountId = null
       this.form.accountName = null

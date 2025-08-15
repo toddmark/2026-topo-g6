@@ -4,6 +4,7 @@ import RequestQueue from "@/utils/requestQueue";
 import { timeoutPromise, getObject } from "@/utils/index";
 import { getDistributeScriptTableConfig } from "../../utils/config";
 import { getBatchCfg } from "./utils/config";
+import { escapeQuotes } from "./utils/index";
 
 export default {
   name: "DistributeScript",
@@ -88,7 +89,7 @@ export default {
       selection.forEach((item, index) => {
         const { config, ip, label, metaClass, id } = item;
         const data = {
-          config,
+          config: escapeQuotes(config),
           ip,
           label,
           metaClass,

@@ -11,13 +11,21 @@ export default {
       type: Array,
       default: () => [],
     },
+    ip: {
+      type: String,
+      default: "",
+    },
+    mac: {
+      type: String,
+      default: "",
+    },
   },
   computed: {
     currentMac() {
       let currentMac = "";
 
-      if (this.list[0]) {
-        currentMac = `（${this.list[0].mac}）`;
+      if (this.mac) {
+        currentMac = `（${this.mac}）`;
       }
 
       return currentMac;

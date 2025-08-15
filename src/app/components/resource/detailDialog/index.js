@@ -17,6 +17,12 @@ export default {
       type: String,
     },
     id: {},
+    label: {
+      type: String,
+    },
+    ip: {
+      type: String,
+    },
   },
 
   data() {
@@ -24,6 +30,34 @@ export default {
       mode: "readonly",
     };
   },
+
+  computed: {
+    title() {
+      const list = [];
+      const title = "资源详情";
+      const { label = "", ip = "" } = this;
+      let subTitle = "";
+
+      if (label) {
+        subTitle = label;
+
+        if (ip) {
+          subTitle += `(${ip})`;
+        }
+      } else {
+        subTitle = ip;
+      }
+
+      list.push(title);
+
+      if (subTitle) {
+        list.push(subTitle);
+      }
+
+      return list.join(" - ");
+    },
+  },
+
   watch: {},
 
   mounted() {},

@@ -222,6 +222,7 @@ export default {
     },
     closeTool() {
       this.config.visible = false;
+      this.clearResult();
 
       this.$nextTick(() => {
         this.config.tool = {};
@@ -278,10 +279,10 @@ export default {
       } else {
         this.config.params.opcuaAuthType = 1;
         this.config.params.opcuaSecurityPolicy = "None";
-        this.config.params.opcuaMessageSecurityMode = "None";
+        this.config.params.opcuaMessageSecurityMode = 1;
         this.config.params.username = "";
         this.config.params.password = "";
-        this.config.params.port = void 0;
+        this.config.params.port = 4840;
         this.$nextTick(() => {
           this.$refs.form.clearValidate();
         });
@@ -289,7 +290,11 @@ export default {
     },
     ipPickerResourceChange({ credentials, sampling }) {
       const { opcua: credential } = credentials;
+
+      // 如果有凭证信息，设置凭证信息
       this.handleCredentialSelect(credential);
+      // 清空结果
+      this.clearResult();
 
       if (sampling) {
         this.config.params.samplingId = sampling.appId;

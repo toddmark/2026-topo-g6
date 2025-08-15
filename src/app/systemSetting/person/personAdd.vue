@@ -19,7 +19,7 @@
                     </el-row>
                     <el-row>
                       <hite-form-item label="账户" prop="accountName">
-                        <hite-reference :items="accountItems" paramKey="accountId" paramLabel="accountName" @closeItem="closeAccount" placeholder="请选择">
+                        <hite-reference :items="accountItems" paramKey="accountId" paramLabel="accountName" @closeItem="closeAccount" @clickItem="clickAccount" placeholder="请选择">
                           <div class="append-icon" @click="dialogAccountVisible=true">
                             <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
                           </div>

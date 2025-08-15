@@ -1,4 +1,6 @@
+import { groupBy } from "lodash";
 import { getTopology } from "@/api/topology";
+import { getObject } from "@/utils/index";
 import { floatBg, nodeLabelOptions } from "../../constant";
 import { getTopoNodeData } from "../../config";
 import {
@@ -270,7 +272,8 @@ export default {
         return;
       }
       const { item } = evt;
-      const { id, config, resourceId, resourceClass } = item.getModel();
+      const model = item.getModel();
+      const { id, config, resourceId, resourceClass } = model;
 
       const mode = this.graph.getCurrentMode();
       if (mode === "default") {
@@ -300,14 +303,20 @@ export default {
 
         // 数据库、中间件先去掉“性能详情”按钮，外加未知设备
         const ifTargetMeta = ["database", "middleware", "device"].some(
-          (target) => this.__isMeta(resourceClass, target)
+          (target) => this.__isMeta(resourceClass, target) && !['snmpDevice'].includes(resourceClass)
         );
 
         if (resourceId && !ifTargetMeta && !config?.hasDeleted) {
+          const resourceInfo = getObject(model.config?.resourceInfo);
+
           this.openResourcePerformanceDialog(
             resourceClass,
             resourceId,
-            "performance"
+            "performance",
+            {
+              label: resourceInfo.label,
+              ip: resourceInfo.ip,
+            }
           );
         }
       } else if (mode === "editNode") {
@@ -425,10 +434,15 @@ export default {
       } else {
         // 运行态
         if (model.resourceId && model.resourceClass) {
+          const resourceInfo = getObject(model.config?.resourceInfo);
+
           this.openResourcePerformanceDialog(
             model.resourceClass,
             model.resourceId,
-            "performance"
+            "performance",
+            {
+              label: resourceInfo.label,
+            }
           );
         }
       }
@@ -489,11 +503,11 @@ export default {
 
     removeDuplicationResourceWhenSave({ topologySaveData }) {
       //validate same resourid
-      const groupByResourceId = Object.groupBy(
-        topologySaveData.elements.filter((item) => item.type !== "virtualNode"),
+      const groupByResourceId = groupBy(
+        topologySaveData.elements.filter((item) => item.type !== "virtualNode" && item.resourceId),
         ({ resourceId }) => resourceId
       );
-      const groupLineByResourceId = Object.groupBy(
+      const groupLineByResourceId = groupBy(
         topologySaveData.lines.filter((item) => item.resourceId),
         ({ resourceId }) => resourceId
       );

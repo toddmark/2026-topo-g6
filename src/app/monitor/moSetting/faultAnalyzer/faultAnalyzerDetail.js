@@ -96,6 +96,14 @@ export default {
         name: 'faultAnalyzerAdd'
       });
     },
+    faultAnalyzerEdit() {
+      this.$toPage({
+        name: 'faultAnalyzerEdit',
+        params: {
+          id: this.form.id
+        }
+      }, true);
+    },
     refreshTable() {
       this.tableLoaded = false;
       this.$nextTick(() => {

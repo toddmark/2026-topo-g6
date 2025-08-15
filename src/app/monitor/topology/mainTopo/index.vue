@@ -2,7 +2,8 @@
   <div class="main-topo-container" :class="mode === 'widget' && 'widget'" ref="topoContainer">
     <TopoTool v-show="mode !== 'widget'" ref="topoTool" @emitToolsClick="emitToolsClick" v-bind="$attrs"
       :topoConfig="config" :graph="graph" :currentTopoId="currentTopoId" :alarmLevel="alarmLevel" :loadTopo="loadTopo"
-      :isSubnet="isSubnet" :isSaving="isSaving" :getLeftTree="getLeftTree" />
+      :isSubnet="isSubnet" :isSaving="isSaving" :getLeftTree="getLeftTree"
+/>
     <!-- !注意，此DOM层级禁止改动，会影响查看态，编辑态。网格，背景色，背景图等功能正常显示 -->
     <vue-ruler-tool :content-layout="{ left: -18, top: -18 }" :is-scale-revise="false" :visible.sync="isEdit"
       :step-length="50" :isHotKey="false" class="no-ruler">
@@ -131,11 +132,13 @@
     <hite-beeper type="websocket" topics="topology_line_delete" @beep="refreshCurrentTopoByWS"></hite-beeper>
     <hite-beeper type="websocket" topics="topology_resource_working_state_change" @beep="listenNodeState"></hite-beeper>
     <hite-beeper type="websocket" topics="storm_topology_change" @beep="socketGraphChange"></hite-beeper>
+    <hite-beeper type="websocket" topics="storm_config_change" @beep="socketGraphChange"></hite-beeper>
   </div>
 </template>
 
 <script>
 // import G6 from "@antv/g6";
+import { groupBy } from "lodash";
 
 // 组件
 import VueRulerTool from "vue-ruler-tool";
@@ -205,7 +208,9 @@ import {
   Grid,
   formatEdgeLabel,
   isWholeNetTopo,
+  renderHull,
   executeAnimation,
+  getDefaultColor,
   updateArrowColor,
   globalConfigApplyElement,
 } from "../g6Assets/utils";
@@ -489,6 +494,8 @@ export default {
             }
             this.$refs.errNotice.open("拓扑图已被删除");
             this.$emit("isBusy", false);
+            this.showGotoDefaultTopo();
+
             reject();
             return;
           } else {
@@ -1161,11 +1168,13 @@ export default {
             correctDOM.style.removeProperty("background-image");
             miniMapDom.style.backgroundColor = backgroundSet.color;
           } else if (backgroundSet.bgImg) {
+            console.log('???!',);
             correctDOM.style.backgroundColor = "var(--basic-bg-color)";
             correctDOM.style.backgroundImage = `url(ops/api/v1/icon/download/${backgroundSet.bgImg})`;
             const styleString = correctDOM.getAttribute("style");
 
             correctDOM.style = styleString + backgroundSet.bgStyle;
+            miniMapDom.style.backgroundColor = "";
 
             // miniMapDom.style.backgroundImage = `url(ops/api/v1/icon/download/${backgroundSet.bgImg})`;
             // const minimapStyle = miniMapDom.getAttribute("style");
@@ -1306,12 +1315,8 @@ export default {
       // }
       // executeAnimation(node, this.graph);
     },
-    openResourcePerformanceDialog(resourceClass, resourceId, type) {
-      this.$refs.resourcePerformanceView.openDialog(
-        resourceClass,
-        resourceId,
-        type
-      );
+    openResourcePerformanceDialog(...args) {
+      this.$refs.resourcePerformanceView.openDialog(...args);
     },
     openCurrAlarmDialog(resourceId) {
       this.$refs.currAlarmDialog.openDialog(resourceId);
@@ -1341,6 +1346,30 @@ export default {
         //*todo 需要获取数据然后根据resourceID刷新节点和链路的状态
       }
     },
+
+    showGotoDefaultTopo() {
+      let count = 2;
+      const timer = setInterval(() => {
+        if (count <= 0) {
+          this.gotoDefaultTopo();
+          clearInterval(timer);
+          return;
+        }
+        this.$message({
+          message: `拓扑图已被删除, ${count} 秒后自动跳转全网拓扑`,
+          type: 'warning',
+          duration: 1000
+        });
+        count--;
+      }, 1000);
+    },
+    gotoDefaultTopo() {
+      const tree = this.getLeftTree();
+      const defaultTopo = tree.treeData.find(item => item.name === "default_topology");
+      tree.nodeClick(defaultTopo);
+    },
+
+
   },
 
   watch: {

@@ -4,8 +4,8 @@
       <div class="main-content">
         <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="getReportRuleList">
           <template #headers>
-            <hite-button permission="report:rule:add" @click="addReportRule">新增</hite-button>
-            <hite-button permission="report:rule:del" @click="batchDelReportRule">删除</hite-button>
+            <hite-button key="add" permission="report:rule:add" @click="addReportRule">新增</hite-button>
+            <hite-button key="delete" permission="report:rule:del" @click="batchDelReportRule">删除</hite-button>
           </template>
           <template v-slot:row="data">
             <hite-enum

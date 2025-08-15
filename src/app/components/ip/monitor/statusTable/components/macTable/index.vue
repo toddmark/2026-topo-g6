@@ -1,7 +1,9 @@
 <template>
   <div class="mac-table">
     <div class="recent-status">
-      <div class="title">MAC{{ currentMac }}</div>
+      <div class="title">
+        MAC<span class="mac">{{ currentMac }}</span>
+      </div>
     </div>
     <div class="table-container">
       <hite-static-table ref="table" :value="list" :config="tableConfig">
@@ -23,6 +25,9 @@
     font-weight: 600;
     font-size: 14px;
     color: var(--basic-font-color);
+    .mac {
+      font-weight: 400;
+    }
   }
 }
 </style>

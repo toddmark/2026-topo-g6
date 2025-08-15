@@ -9,10 +9,10 @@
           @load="getTaskPlanList"
         >
           <template #headers>
-            <hite-button permission="sso:timeTask:add" @click="addTimeTask"
+            <hite-button key="add" permission="sso:timeTask:add" @click="addTimeTask"
               >新增</hite-button
             >
-            <hite-button permission="sso:timeTask:del" @click="batchDelTimeTask"
+            <hite-button key="delete" permission="sso:timeTask:del" @click="batchDelTimeTask"
               >删除</hite-button
             >
           </template>

@@ -610,7 +610,8 @@
         </el-popover>
       </el-tooltip>
 
-      <DiscoveryDialog :plan="discovery.plan" :mode="discovery.mode" v-if="discovery.visible" @done="closeDiscovery">
+      <DiscoveryDialog :title="'自动发现'" :plan="discovery.plan" :mode="discovery.mode" v-if="discovery.visible"
+        @done="closeDiscovery">
       </DiscoveryDialog>
       <TopoListLocation :title="searchLabelIsIp ? 'IP定位' : searchLabelIsMac ? 'MAC定位' : ''" :searchLabel="searchLabel"
         :locationData="locationData" :getLeftTree="getLeftTree" ref="topoListLocation" />
@@ -621,6 +622,7 @@
 </template>
 
 <script lang="ts">
+import { groupBy } from "lodash";
 import DiscoveryDialog from "@/app/discovery/quick/dialog.vue";
 import TopoListLocation from "@/app/monitor/topology/childComps/TopoListLocation.vue";
 import metaResource from "@/app/components/meta/resource/index.vue";
@@ -674,7 +676,7 @@ export default {
       layoutType: "",
       searchLabel: "",
       diffs: 0,
-      alarmLevelOptions: alarmOpsTemp,
+      alarmLevelOptions: alarmOpsTemp.reverse(),
       alarmTypes: [
         {
           class: "bubble",
@@ -697,6 +699,7 @@ export default {
           meta: "all",
           mode: "",
           discoverLink: 1,
+          topologyList: [],
         },
       },
       nodeLabelType: [],
@@ -748,6 +751,9 @@ export default {
         this.alarmLevelSlider = newVal.alarmLevel;
       }
     },
+    currentTopoId(newVal) {
+      this.discovery.plan.topologyList = [parseInt(newVal)];
+    }
   },
 
   computed: {
@@ -1355,7 +1361,7 @@ export default {
         nodeList = nodeList.filter((item) => item.metaClass);
 
         const metaClassArr = Object.entries(
-          Object.groupBy(nodeList, (item) => item.metaClass)
+          groupBy(nodeList, (item) => item.metaClass)
         );
 
         metaClassArr.forEach((item) => {
@@ -1465,7 +1471,6 @@ export default {
       this.graph.removeItem(term_node);
       const term_edge = this.graph.findById("term_edge_id");
       this.graph.removeItem(term_edge);
-
       const nodes = this.graph.getNodes();
       if (nodes.length > 0) {
         nodes.forEach((item) => {
@@ -1623,11 +1628,16 @@ export default {
         this.locationData.topologyLocationModel
       ) {
         const resourceId = this.locationData.topologyLocationModel.resourceId;
-        const currentNode = this.graph.find("node", (node) => {
+        let currentNode = this.graph.find("node", (node) => {
           return node.getModel().resourceId === resourceId;
         });
+        const ips = this.locationData.topologyLocationModel.ips;
+        if (!currentNode && ips.length > 0) {
+          currentNode = this.graph.find("node", (node) => {
+            return ips.includes(node.getModel().ip) && ips.includes(this.searchLabel) ;
+          });
+        }
         if (!currentNode) {
-          console.trace("!!!");
           this.$message.error("没有找到");
           return;
         }

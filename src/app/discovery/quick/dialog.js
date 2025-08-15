@@ -10,6 +10,10 @@ export default {
     samplingSelect,
   },
   props: {
+    title: {
+      type: String,
+      default: "资源刷新"
+    },
     plan: {
       type: Object,
       required: true

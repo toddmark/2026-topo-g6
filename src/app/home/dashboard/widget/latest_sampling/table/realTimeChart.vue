@@ -250,7 +250,8 @@ export default {
             let str = ''
             params.forEach(param => {
               if(param.value[1] != null) {
-                str += param.marker + this.__indicatoItemFormatUnit({value: param.value[1], unit: param.value[2], indicatorName: this.chartData.indicatorName, itemName: this.chartData.indicatorItemName || this.chartData.config.itemName}) + "<br />";
+                const fixed = getDecimalPlaces({num: param.value[1]})
+                str += param.marker + this.__indicatoItemFormatUnit({value: param.value[1], unit: param.value[2], fixed, indicatorName: this.chartData.indicatorName, itemName: this.chartData.indicatorItemName || this.chartData.config.itemName}) + "<br />";
               }
             })
             if(str) {

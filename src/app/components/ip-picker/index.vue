@@ -59,7 +59,6 @@ export default {
     },
     defaultResourceId: {
       type: Number,
-      default: 0,
     },
     protocols: {
       type: Array,
@@ -186,7 +185,7 @@ export default {
 
       const promiseList = [];
 
-      if (this.needFetchCredential) {
+      if (this.needFetchCredential && this.__isNotEmpty(resourceId)) {
         const fetchCredentialPromise = this.fetchCredential({
           resourceId,
         }).then((res) => {
@@ -195,7 +194,7 @@ export default {
         promiseList.push(fetchCredentialPromise);
       }
 
-      if (this.needFetchSampling) {
+      if (this.needFetchSampling && this.currentValue) {
         const getSamplingPromise = getBindingSampling({ ip: this.currentValue }).then(
           (res) => {
             const { success, data } = res;

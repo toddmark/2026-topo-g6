@@ -1,6 +1,6 @@
 <template>
   <hite-dialog
-    title="资源详情"
+    :title="title"
     :visible="visible"
     width="1200px"
     top="5vh"

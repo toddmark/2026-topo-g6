@@ -10,7 +10,7 @@
                 <hite-row>
                   <hite-col :span="24">
                     <hite-form-item label="选择链路" prop="linkIds">
-                      <hite-reference :items="form.linkLabels" paramKey="id" paramLabel="label" multiple @closeItem="closeLinkIds" placeholder="请选择">
+                      <hite-reference :items="form.linkLabels" paramKey="id" :clickable="false" paramLabel="label" multiple @closeItem="closeLinkIds" placeholder="请选择">
                         <div class="append-icon" @click="openLinkTableDialog">
                           <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
                         </div>
@@ -19,7 +19,7 @@
                   </hite-col>
                   <hite-col :span="24">
                     <hite-form-item label="性能指标项" prop="showItems">
-                      <hite-reference :items="form.showItemsArray" paramKey="id" paramLabel="label" multiple @closeItem="closeShowItems" placeholder="请选择">
+                      <hite-reference :items="form.showItemsArray" paramKey="id" :clickable="false" paramLabel="label" multiple @closeItem="closeShowItems" placeholder="请选择">
                         <div class="append-icon" @click="openIndicatorItemDialog">
                           <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
                         </div>
@@ -97,7 +97,7 @@
           <div class="sync-body">
             <div class="body-title">待选指标项({{ unSelectedIndicatorItemsPage? unSelectedIndicatorItemsPage.length: 0 }})</div>
             <div class="left-table">
-              <hite-static-table class="newMetrics-static-table" ref="indicatorItemsTable" :config="indicatorItemsTableConfig" 
+              <hite-static-table class="newMetrics-static-table" ref="indicatorItemsTable" :config="indicatorItemsTableConfig"
                 :value="unSelectedIndicatorItemsPage" @selectionChange="indicatorItemsTableSelectionChange"
                 >
               </hite-static-table>
@@ -114,7 +114,7 @@
           <div class="sync-body">
             <div class="body-title">已选指标项({{ form.selIndicatorItemsPage? form.selIndicatorItemsPage.length: 0 }})</div>
             <div class="right-table">
-              <hite-static-table class="newMetrics-static-table" ref="selIndicatorItemsTable" :config="indicatorItemsTableConfig" 
+              <hite-static-table class="newMetrics-static-table" ref="selIndicatorItemsTable" :config="indicatorItemsTableConfig"
               :value="form.selIndicatorItemsPage" @selectionChange="selIndicatorItemsTableSelectionChange"
               >
               </hite-static-table>

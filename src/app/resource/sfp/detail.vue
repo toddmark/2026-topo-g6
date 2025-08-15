@@ -124,6 +124,7 @@
                                 :max="99999"
                                 :controls="false"
                                 :placeholder="iptPlaceholder"
+                                @focus="handleIptNumFocus"
                               />
                             </hite-form-item>
                           </template> </template

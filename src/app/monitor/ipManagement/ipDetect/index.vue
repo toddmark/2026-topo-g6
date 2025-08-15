@@ -212,27 +212,28 @@
       >
         <hite-button @click="closeScanTableDialog">关闭</hite-button>
       </div>
-      <hite-beeper
-        v-if="
-          addScanForm.id != null &&
-          dialogScanTableVisible &&
-          addScanForm.state === 'RUNNING'
-        "
-        :type="'timer'"
-        :timeout="1"
-        @beep="refreshCost"
-      ></hite-beeper>
-      <hite-beeper
-        v-if="addScanForm.id != null && dialogScanTableVisible"
-        :topics="progressTopic"
-        @beep="refreshProgress"
-      ></hite-beeper>
-      <hite-beeper
-        v-if="addScanForm.id != null && dialogScanTableVisible"
-        :topics="resultListTopic"
-        @beep="refreshResultList"
-      ></hite-beeper>
     </hite-dialog>
+
+    <hite-beeper
+      v-if="
+        addScanForm.id != null &&
+        dialogScanTableVisible &&
+        addScanForm.state === 'RUNNING'
+      "
+      :type="'timer'"
+      :timeout="1"
+      @beep="refreshCost"
+    ></hite-beeper>
+    <hite-beeper
+      v-if="addScanForm.id != null && dialogScanTableVisible"
+      :topics="progressTopic"
+      @beep="refreshProgress"
+    ></hite-beeper>
+    <hite-beeper
+      v-if="addScanForm.id != null && dialogScanTableVisible"
+      :topics="resultListTopic"
+      @beep="refreshResultList"
+    ></hite-beeper>
     <hite-beeper
       v-if="
         addScanForm.id != null &&

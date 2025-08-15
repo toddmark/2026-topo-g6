@@ -33,15 +33,11 @@
               @click="setToDefault">设为缺省</hite-button> -->
             <hite-button key="button7" v-show="mode !== 'edit' && form.id != null && !form.isDefault && form.flag === '1'"
               @click="delMoTemplate" permission="monitor:moTemplate:del">删除</hite-button>
-            <resource-count
-              v-permission="['monitor:moTemplate:edit']"
-              :key="form.id"
+            <hite-button
               v-if="form.id != null"
-              :template="form"
-              :templates="templateOptions"
-              :resourceClass="form.resourceClass"
-              style="padding-left: 8px"
-            ></resource-count>
+              v-permission="['monitor:moTemplate:edit']"
+              @click="openSetting"
+            >关联资源</hite-button>
           </div>
         </div>
         <section class="right-flexible-wrapper">
@@ -57,9 +53,19 @@
                           :readonly="mode == 'review'" maxlength="30"></hite-input>
                       </hite-form-item>
                     </hite-col>
-                    <hite-col :span="12">
-                      <hite-form-item label="标记">
-                        <hite-select v-model="form.flag" enum="system_flag" disabled></hite-select>
+                    <hite-col v-show="mode == 'review'" :span="12">
+                      <hite-form-item label="关联资源数" prop="resourceCount" key="resourceCount">
+                        <resource-picker
+                          v-permission="['monitor:moTemplate:edit']"
+                          ref="resourcePicker"
+                          :maxlength="50"
+                          :readonly="mode == 'review'"
+                          placeholder=""
+                          :template="form"
+                          :templates="templateOptions"
+                          :resourceClass="form.resourceClass"
+                          @openSetting="openSetting"
+                        />
                       </hite-form-item>
                     </hite-col>
                   </hite-row>
@@ -70,8 +76,8 @@
                       </hite-form-item>
                     </hite-col>
                     <hite-col :span="12">
-                      <hite-form-item label="缺省" prop="isDefault">
-                        <hite-checkbox v-model="form.isDefault" :disabled="mode == 'review' || oriIsDefault"></hite-checkbox>
+                      <hite-form-item label="标记">
+                        <hite-select v-model="form.flag" enum="system_flag" disabled></hite-select>
                       </hite-form-item>
                     </hite-col>
                   </hite-row>
@@ -80,6 +86,11 @@
                       <hite-form-item label="离线规则" prop="offlineRuleId">
                         <hite-select v-model="form.offlineRuleId" :options="offlineRuleOptions" v-if="mode == 'add'" first key="1"></hite-select>
                         <hite-select v-model="form.offlineRuleId" :options="offlineRuleOptions" v-else :disabled="mode == 'review'" key="2"></hite-select>
+                      </hite-form-item>
+                    </hite-col>
+                    <hite-col :span="12">
+                      <hite-form-item label="缺省" prop="isDefault">
+                        <hite-checkbox v-model="form.isDefault" :disabled="mode == 'review' || oriIsDefault"></hite-checkbox>
                       </hite-form-item>
                     </hite-col>
                   </hite-row>
@@ -305,6 +316,7 @@
                           <hite-filter-panel
                             v-model="newAlarmRuleForm.expressions"
                             :columns="newAlarmRuleColumns"
+                            :indicator="newAlarmRuleForm.indicator"
                             :headerTitles="[
                               '参数',
                               '指标项名称',
@@ -312,6 +324,7 @@
                               '阈值',
                               '关联条件',
                             ]"
+                            :headerTitlesMap="{ unit: '单位' }"
                             :resourceClass="form.resourceClass"
                             use-params-select
                           ></hite-filter-panel>
@@ -340,8 +353,15 @@
                       </hite-form-item>
                       <hite-form-item label="参数设置" prop="recoverExpressions"
                         v-if="newAlarmRuleForm.customRecover && newAlarmRuleForm.indicator != null && newAlarmRuleForm.indicator != ''">
-                        <hite-filter-panel v-model="newAlarmRuleForm.recoverExpressions" :columns="newAlarmRuleColumns"
-                          :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']"></hite-filter-panel>
+                        <hite-filter-panel
+                          v-model="newAlarmRuleForm.recoverExpressions"
+                          :columns="newAlarmRuleColumns"
+                          :indicator="newAlarmRuleForm.indicator"
+                          :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']"
+                          :headerTitlesMap="{ unit: '单位' }"
+                          :resourceClass="form.resourceClass"
+                          use-params-select
+                        ></hite-filter-panel>
                       </hite-form-item>
                     </main>
                   </hite-collapse-item>
@@ -431,6 +451,13 @@
         <hite-button @click="confirmSnapshotIndicator">确定</hite-button>
       </div>
     </hite-dialog>
+    <resource-dialog
+      v-if="resourceDialogCfg.visible"
+      :template="form"
+      :templates="templateOptions"
+      :resourceClass="form.resourceClass"
+      @close="closeSetting"
+    ></resource-dialog>
     <hite-beeper type="websocket" topics="meta_class_resource" @beep="getResourceTreeData"></hite-beeper>
   </div>
 </template>

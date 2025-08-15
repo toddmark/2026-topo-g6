@@ -31,7 +31,7 @@ export default {
 </script>
 
 <style lang="scss">
-.hite-autocomplete-popper {
+div.hite-autocomplete-popper {
   width: auto !important;
   background-color: var(--select-el-input__inner-bg);
   border: 1px solid var(--basic-border-color);

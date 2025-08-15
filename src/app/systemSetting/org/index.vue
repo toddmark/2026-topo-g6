@@ -49,7 +49,7 @@
 
       </div>
       <div class="rightsideCollapseBody" slot="rightside">
-        <div class="right-flexible-wrapper-top">
+        <div class="btns-wrapper">
           <template v-if="visible">
             <template v-if="edite">
               <hite-button key="save" permission="sso:department:save" @click="saveOrgTree">保存</hite-button>
@@ -274,6 +274,12 @@
 
 </style>
 <style lang="scss" scoped>
+  .btns-wrapper {
+    margin-bottom: 12px;
+    .import-btn {
+      margin: 0 8px;
+    }
+  }
   ::v-deep {
     .el-tree-node__content {
       width: 100%;
@@ -322,18 +328,6 @@
   }
 
   ::v-deep {
-    .rightsideCollapseBody .right-flexible-wrapper-top  {
-      padding-top: 8px;
-      display: flex;
-      flex-direction: row;
-      gap: 8px;
-    }
-    .right-flexible-wrapper-top .hite-button {
-      display: inline-block;
-    }
-    .rightsideCollapseBody .right-flexible-wrapper  {
-      padding-top: 16px;
-    }
     .rightsideCollapseBody .right-flexible-wrapper .content {
       padding-top: 16px;
     }

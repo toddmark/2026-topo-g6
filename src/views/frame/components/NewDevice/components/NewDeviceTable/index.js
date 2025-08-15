@@ -119,6 +119,8 @@ export default {
       this.resourceDetailDialogCfg.visible = true;
       this.resourceDetailDialogCfg.meta = row.metaClass;
       this.resourceDetailDialogCfg.id = data.id;
+      this.resourceDetailDialogCfg.label = row.label;
+      this.resourceDetailDialogCfg.ip = row.ip;
     },
     closeResourceDetailDialog() {
       this.resourceDetailDialogCfg = getResourceDetailDialogCfg();

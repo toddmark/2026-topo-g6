@@ -122,5 +122,7 @@ export const getResourceDetailDialogCfg = () => {
     visible: false,
     meta: "",
     id: "",
+    label: "",
+    ip: "",
   };
 };

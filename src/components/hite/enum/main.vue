@@ -6,9 +6,10 @@
 </template>
 
 <script>
-import store from "@/store/index";
 import { isEqual } from "lodash";
-import { preorderTraversal } from "@/utils/tree";
+import store from "@/store/index";
+import { getArray } from "@/utils/index";
+import { getLeafPathInTree } from "@/utils/tree";
 
 export default {
   name: "hite-enum",
@@ -62,23 +63,23 @@ export default {
             this.selValue = val.label;
         }
       }else if((this.enum == "failed" || this.enum == "") && this.options.length !=0){
-        for (let val of this.options){
-          if (Array.isArray(this.value)) {
-            this.setSelValueByArray();
-          } else {
-            if (typeof val === "object" && "value" in val) {
-              if (this.value === val.value){
-                this.selValue = val.label;
+        if (Array.isArray(this.value)) {
+          this.setSelValueByArray();
+        } else {
+          for (let val of this.options){
+              if (typeof val === "object" && "value" in val) {
+                if (this.value === val.value){
+                  this.selValue = val.label;
+                }
+              } else if (typeof val === "object" && "name" in val) {
+                if (this.value === val.name){
+                  this.selValue = val.label;
+                }
+              }else{
+                if (this.value === val){
+                  this.selValue = val;
+                }
               }
-            } else if (typeof val === "object" && "name" in val) {
-              if (this.value === val.name){
-                this.selValue = val.label;
-              }
-            }else{
-              if (this.value === val){
-                this.selValue = val;
-              }
-            }
           }
         }
       }else if((this.enum == "failed" || this.enum == "") && this.options.length ==0){
@@ -90,25 +91,37 @@ export default {
             });
       }
     },
+    /**
+     * 处理数组类型的value值，用于树形结构的路径显示
+     * 当value是数组时，表示选中了树形结构中某个叶子节点的完整路径
+     * 例如：value = [1, 2, 3] 表示选中了 根节点1 -> 子节点2 -> 叶子节点3 的路径
+     */
     setSelValueByArray() {
-      const lastValue = this.value[this.value.length - 1];
+      // 如果数组为空，显示空字符串
+      if (this.value.length === 0) {
+        this.selValue = "";
+      } else {
+        // 在树形options中查找与value路径匹配的叶子节点
+        const path = getLeafPathInTree({
+          root: this.options, // 树形选项数据
+          cb: ({ parentList, node }) => {
+            // 判断当前节点是否为叶子节点（没有子节点）
+            const isLeaf = getArray(node.children).length === 0;
+            // 构建从根节点到当前节点的完整路径值数组
+            const pathValue = [...parentList, node].map(
+              (item) => item.value
+            );
+            // 判断是否找到目标：必须是叶子节点且路径值与传入的value完全匹配
+            const ifTarget = isLeaf && isEqual(pathValue, this.value);
 
-      preorderTraversal({
-        root: this.options,
-        cb: ({ node, parentList }) => {
-          const isFindedLastValue = node.value === lastValue;
+            return ifTarget;
+          },
+        });
 
-          if (isFindedLastValue) {
-            const pathNodes = [...parentList, node];
-            const parentValues = pathNodes.map((item) => item.value);
-            const equal = isEqual(parentValues, this.value);
-
-            if (equal) {
-              this.selValue = pathNodes.map((item) => item.label).join("/");
-            }
-          }
-        },
-      });
+        // 将路径中每个节点的label用" / "连接，形成面包屑式的显示文本
+        // 例如："一级分类 / 二级分类 / 三级分类"
+        this.selValue = path.map((item) => item.label).join(" / ");
+      }
     },
   },
 };

@@ -39,6 +39,30 @@ export default {
     licensedContent() {
       const { total, used, remain } = this.authorizedData;
       const { samplingCount, ipDeviceCount } = this.form;
+
+      //计算ip节点和资源节点剩余，ip节点不足的时候，需要兼容资源节点
+      let nodeCountLeft = remain;
+      let nodeCountUsed = used;
+      let nodeIpCountUsed = 0;
+      let ipDeviceCountLeft = ipDeviceCount - this.deviceUsedCount;
+      let ipDeviceCountUsed = this.deviceUsedCount;
+      if(remain > 0 && ipDeviceCountLeft < 0){
+        if(remain + ipDeviceCountLeft > 0){
+          nodeIpCountUsed = -ipDeviceCountLeft;
+        } else {
+          nodeIpCountUsed = remain;
+        }
+        nodeCountUsed = nodeCountUsed + nodeIpCountUsed;
+        nodeCountLeft = total - nodeCountUsed;
+        ipDeviceCountUsed = this.deviceUsedCount - nodeIpCountUsed;
+        ipDeviceCountLeft = ipDeviceCountLeft + nodeIpCountUsed;
+      }
+      if(nodeCountLeft < 0){
+        nodeCountLeft = 0;
+      }
+      if(ipDeviceCountLeft < 0){
+        ipDeviceCountLeft = 0;
+      }
       let nodeDesc = '';
       let deviceDesc = '';
       const licensedContentList = [];
@@ -48,12 +72,15 @@ export default {
       if (typeof total === "number") {
         nodeDesc += `节点${total}个`;
 
-        if (typeof used === "number") {
-          usedAndRemain.push(`已用${used}个`);
+        if (typeof nodeCountUsed === "number") {
+          usedAndRemain.push(`已用${nodeCountUsed}个`);
+        }
+        if (nodeIpCountUsed > 0) {
+          usedAndRemain.push(`其中ip占用${nodeIpCountUsed}个`);
         }
 
-        if (typeof remain === "number") {
-          usedAndRemain.push(`剩余${remain}个`);
+        if (typeof nodeCountLeft === "number") {
+          usedAndRemain.push(`剩余${nodeCountLeft}个`);
         }
 
         if (usedAndRemain.length) {
@@ -71,8 +98,8 @@ export default {
       if (typeof ipDeviceCount === "number") {
         deviceDesc += `未知设备${ipDeviceCount}个`
         if(this.deviceUsedCount != null) {
-          ipDeviceUsedAndRemain.push(`已用${this.deviceUsedCount}个`)
-          ipDeviceUsedAndRemain.push(`剩余${Math.max(0, ipDeviceCount - this.deviceUsedCount)}个`)
+          ipDeviceUsedAndRemain.push(`已用${ipDeviceCountUsed}个`)
+          ipDeviceUsedAndRemain.push(`剩余${ipDeviceCountLeft}个`)
         }
         if (ipDeviceUsedAndRemain.length) {
           deviceDesc += `(${ipDeviceUsedAndRemain.join("，")})`
@@ -177,7 +204,7 @@ export default {
           this.authorizedData = {
             total: this.form.nodeCount,
             used: usedCount,
-            remain: Math.max(0, this.form.nodeCount - usedCount)
+            remain: this.form.nodeCount - usedCount
           }
         }else{
           // this.$message.error(res.message);

@@ -200,7 +200,16 @@
       @beep="refresh"></hite-beeper>
     <hite-beeper :id="'discovery_timmer_server' + id" v-if="this.record.status === 'processing'" :type="'timer'"
       :timeout="processingTimeout" @beep="refreshServertime"></hite-beeper>
-    <hite-beeper :id="'discovery_timmer_' + id" v-if="this.record.status === 'processing'" :type="'timer'"
+
+    <hite-beeper
+      v-if="isShowRefreshTimer"
+      :id="'discovery_timmer_refresh' + id"
+      :timeout="60"
+      type="timer"
+      @beep="refresh"
+    ></hite-beeper>
+
+      <hite-beeper :id="'discovery_timmer_' + id" v-if="this.record.status === 'processing'" :type="'timer'"
       :timeout="1" @beep="refreshCost"></hite-beeper>
     <hite-beeper
       v-if="importProgressData.loading && record.status !== 'wait'"

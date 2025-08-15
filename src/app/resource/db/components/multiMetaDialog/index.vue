@@ -24,11 +24,13 @@
           <hite-row>
             <hite-col :span="12">
               <hite-form-item label="转换类型" prop="metaClass">
-                <meta-resource
+                <resource-meta
                   v-model="form.metaClass"
-                  root="webcam"
+                  :childFilter="childFilter"
                   :ignore="ignore"
-                ></meta-resource>
+                  first
+                  only-show-leaf-node
+                ></resource-meta>
               </hite-form-item>
             </hite-col>
           </hite-row>

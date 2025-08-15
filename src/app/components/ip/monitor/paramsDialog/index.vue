@@ -5,7 +5,7 @@
     width="1000px"
     height="80%"
     :append-to-body="false"
-    @close="close"
+    @close="handleClose"
   >
     <div class="dialog-wrapper" v-loading="loading">
       <hite-form
@@ -123,8 +123,13 @@
       element-loading-text=" "
       element-loading-spinner=" "
     >
-      <hite-button type="default" @click="close">关闭</hite-button>
-      <hite-button :loading="cfmBtnLoading" @click="save">保存</hite-button>
+      <hite-button type="default" @click="handleClose">关闭</hite-button>
+      <hite-button
+        :loading="cfmBtnLoading"
+        :disabled="!unsaveObj[`settings`]"
+        @click="save"
+        >保存</hite-button
+      >
     </div>
   </hite-dialog>
 </template>

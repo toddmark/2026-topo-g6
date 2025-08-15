@@ -14,7 +14,10 @@
         >
           <div class="tooltip-form-label">{{ attrItem.key }}：</div>
           <div class="tooltip-form-value">
-            <hite-placeholder :value="attrItem.value" />
+            <hite-placeholder
+              placeholderClass="hite-placeholder-fru-value"
+              :value="attrItem.value"
+            />
           </div>
         </div>
       </div>
@@ -67,6 +70,12 @@
 
       &.tooltip-form-value-unknown {
         color: var(--ip-unknown-font-color);
+      }
+
+      ::v-deep {
+        .hite-placeholder-fru-value {
+          white-space: normal;
+        }
       }
     }
   }

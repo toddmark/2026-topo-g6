@@ -1,9 +1,4 @@
-import {
-  linkLabelOptions,
-  topoNodeData,
-  floatBg,
-  arrowOptions,
-} from "../constant";
+import { linkLabelOptions, topoNodeData, floatBg, arrowOptions } from "../constant";
 import G6 from "@antv/g6";
 
 // 节点对象到表结构
@@ -16,7 +11,7 @@ const nodesToServer = (g6NodesData) => {
     }
 
     // 过滤悬浮背景节点
-    if (id.includes(floatBg)) {
+    if (id?.includes(floatBg)) {
       return;
     }
 
@@ -26,9 +21,14 @@ const nodesToServer = (g6NodesData) => {
 
     if (tempItem.config === undefined) {
       tempItem.config = {};
+    } else {
+      // 风暴状态是实时的，所以不能存储
+      if (tempItem.config.stormActive) {
+        delete tempItem.config.stormActive;
+      }
     }
 
-    if (id.includes("temp")) {
+    if (id?.includes("temp")) {
       tempItem.tempId = tempItem.id;
       delete tempItem.id;
     } else {
@@ -151,9 +151,7 @@ const nodesToG6 = (serverNodesData, options) => {
   });
 
   // 处理同步数据中，没有 x y 的情况。暂定没有位置信息的节点，统一放置在左下角，水平对齐
-  const nodesWithoutPos = result.filter(
-    (item) => item.x === null || item.y === null
-  );
+  const nodesWithoutPos = result.filter((item) => item.x === null || item.y === null);
   if (nodesWithoutPos.length > 0) {
     const minX = Math.min(...allX);
     const maxY = Math.max(...allY);
@@ -250,6 +248,10 @@ const edgesToServer = (g6EdgesData, clearId = true) => {
 
     if (!tempLine.config) {
       tempLine.config = {};
+    } else {
+      if (tempLine.config.stormActive) {
+        delete tempLine.config.stormActive;
+      }
     }
 
     if (tempLine.controlPoints?.length >= 0) {
@@ -294,17 +296,13 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
     let tempId = "";
 
     if (id === undefined) {
-      tempId = `temp_${(Math.random() + 1)
-        .toString(36)
-        .substring(7)}_${new Date().getSeconds()}`;
+      tempId = `temp_${(Math.random() + 1).toString(36).substring(7)}_${new Date().getSeconds()}`;
     } else {
       // !如果编辑未保存的临时节点，那么不修改id
       if (id.toString().includes("temp")) {
         tempId = id;
       } else {
-        tempId = `${
-          id.toString().includes("edge") ? id : (id || resourceId) + "-edge"
-        }`;
+        tempId = `${id.toString().includes("edge") ? id : (id || resourceId) + "-edge"}`;
       }
     }
 
@@ -326,28 +324,12 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
       cubic: "topo-cubic",
       arc: "topo-arc",
     };
-    let edgeSource =
-      fromId?.toString() ||
-      fromResourceId?.toString() ||
-      tempFromId?.toString() ||
-      source;
-    let edgeTarget =
-      toId?.toString() ||
-      toResourceId?.toString() ||
-      tempToId?.toString() ||
-      target;
+    let edgeSource = fromId?.toString() || fromResourceId?.toString() || tempFromId?.toString() || source;
+    let edgeTarget = toId?.toString() || toResourceId?.toString() || tempToId?.toString() || target;
     if (typeof id == "string" && id.includes("temp")) {
       // 临时边，有可能两个节点也是临时的
-      edgeSource =
-        source ||
-        fromId?.toString() ||
-        fromResourceId?.toString() ||
-        tempFromId?.toString();
-      edgeTarget =
-        target ||
-        toId?.toString() ||
-        toResourceId?.toString() ||
-        tempToId?.toString();
+      edgeSource = source || fromId?.toString() || fromResourceId?.toString() || tempFromId?.toString();
+      edgeTarget = target || toId?.toString() || toResourceId?.toString() || tempToId?.toString();
     }
 
     let textColorFill = style?.text?.color || topoConfig.lineTextColor;
@@ -468,20 +450,16 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
           let fromNode = graph?.findById(edge.source.toString());
           if (!fromNode && currentNodes) {
             fromNode = currentNodes.filter(
-              (item) =>
-                item.getModel().resourceId?.toString() ===
-                edge.source?.toString()
+              (item) => item.getModel().resourceId?.toString() === edge.source?.toString()
             )[0];
           }
-          let width =
-            topoConfig.nodeStyle === "card"
-              ? topoConfig.nodeSize * 2
-              : topoConfig.nodeSize;
+          let width = topoConfig.nodeStyle === "card" ? topoConfig.nodeSize * 2 : topoConfig.nodeSize;
+
           if (fromNode) {
             // 拓扑图存在，更新的逻辑
             const model = fromNode.getModel();
-            width = model.width || width;
-            console.log("ww", width);
+            width = model.width || width ;
+            console.log('ww',width);
             if (model.type === "topo-node-card") {
               width = width;
             } else {
@@ -520,15 +498,10 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
           let toNode = graph?.findById(edge.target.toString());
           if (!toNode && currentNodes) {
             toNode = currentNodes.filter(
-              (item) =>
-                item.getModel().resourceId?.toString() ===
-                edge.target?.toString()
+              (item) => item.getModel().resourceId?.toString() === edge.target?.toString()
             )[0];
           }
-          let width =
-            topoConfig.nodeStyle === "card"
-              ? topoConfig.nodeSize * 2
-              : topoConfig.nodeSize;
+          let width = topoConfig.nodeStyle === "card" ? topoConfig.nodeSize * 2 : topoConfig.nodeSize;
           if (toNode) {
             // 拓扑图存在，更新的逻辑
             const model = toNode.getModel();
@@ -586,7 +559,6 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
         }
       }
     }
-
     result.push(edge);
   });
   return result;
@@ -707,8 +679,7 @@ const getAlignType = (type, nodeItems) => {
 const combosToServer = (g6CombosData) => {
   const result = [];
   g6CombosData.forEach((item) => {
-    const { config, x, y, width, height, img, label, type, id } =
-      item.getModel();
+    const { config, x, y, width, height, img, label, type, id } = item.getModel();
     let tempItem = {
       ...item.getModel(),
       x: parseInt(x),
@@ -923,10 +894,7 @@ const executeAnimation = (node, graph, focus = true) => {
         return;
       }
 
-      if (
-        name.includes("card-node-text-rect-shape") ||
-        name === "link-ip-shape"
-      ) {
+      if (name.includes("card-node-text-rect-shape") || name === "link-ip-shape") {
         // 卡片模式文字底图色块
         const textHeight = item.attr("height");
 
@@ -1046,6 +1014,10 @@ const isFloatImgById = (id) => {
   return id.includes(floatBg);
 };
 
+const isTerminalNode = (model) => {
+  return model.type === "topo-node-terminal";
+};
+
 const isVirtualNode = (model) => {
   return model.config?.isVirtualNode;
 };
@@ -1054,9 +1026,7 @@ const Grid = {
   show: () => {
     const appMain = document.getElementsByClassName("app-main")[0];
     const gridDiv = document.getElementsByClassName("g6-grid-container")[0];
-    const templateDiv = document.getElementsByClassName(
-      "template_resize_container"
-    )[0];
+    const templateDiv = document.getElementsByClassName("template_resize_container")[0];
     if (appMain) {
       // appMain.style.background = "none";
     }
@@ -1074,9 +1044,7 @@ const Grid = {
     } else {
       gridDiv = document.getElementsByClassName("g6-grid-container")[0];
     }
-    const templateDiv = document.getElementsByClassName(
-      "template_resize_container"
-    )[0];
+    const templateDiv = document.getElementsByClassName("template_resize_container")[0];
     if (appMain) {
       appMain.style.background = "";
     }
@@ -1104,8 +1072,7 @@ const formatEdgeLabel = (edgeModel) => {
   } else {
     // 物理链路
     if (config.resourceInfo) {
-      const { label, metaClass, ip, fromPortName, toPortName } =
-        config.resourceInfo;
+      const { label, metaClass, ip, fromPortName, toPortName } = config.resourceInfo;
       const switchLabel = config.linkLabelType || [];
 
       if (switchLabel.length === 0) {
@@ -1132,8 +1099,7 @@ const formatEdgeLabel = (edgeModel) => {
 };
 
 const formatEdgeColor = (edgeModel, options) => {
-  let { deviceOff, style, workingState, stpStatus, maxLevel, monitorState } =
-    edgeModel;
+  let { deviceOff, style, workingState, stpStatus, maxLevel, monitorState } = edgeModel;
   let { AlarmLevel, alarmFilter } = options;
 
   let result = {
@@ -1164,11 +1130,7 @@ const formatEdgeColor = (edgeModel, options) => {
   }
 
   // 告警等级
-  if (
-    AlarmLevel[maxLevel]?.color &&
-    maxLevel >= alarmFilter &&
-    monitorState !== "0"
-  ) {
+  if (AlarmLevel[maxLevel]?.color && maxLevel >= alarmFilter && monitorState !== "0") {
     result.stroke = AlarmLevel[maxLevel]?.color;
   }
 
@@ -1207,10 +1169,7 @@ const getPosIndex = (target, edgeShape) => {
   const shape = edgeShape;
   for (let i = 0; i <= 200; i++) {
     const indexPoint = shape.getPoint(i / 200);
-    const distance = Math.sqrt(
-      Math.pow(target.x - indexPoint.x, 2) +
-        Math.pow(target.y - indexPoint.y, 2)
-    );
+    const distance = Math.sqrt(Math.pow(target.x - indexPoint.x, 2) + Math.pow(target.y - indexPoint.y, 2));
     if (distance < 5) {
       wantPos = i;
     }
@@ -1280,10 +1239,7 @@ const renderHull = (graph, nodesIds, combosId = [], config = null) => {
     const targetNodeModel = targetNode.getModel();
     const sourceNodeModel = sourceNode.getModel();
 
-    if (
-      targetNodeModel.config.stormActive &&
-      sourceNodeModel.config.stormActive
-    ) {
+    if (targetNodeModel.config.stormActive && sourceNodeModel.config.stormActive) {
       edge.update({
         config: {
           ...model.config,
@@ -1316,9 +1272,7 @@ const formatUptime = (timeStamp) => {
 };
 
 const getDefaultColor = () => {
-  return window.localStorage.getItem("theme") === "dark"
-    ? "#ffffff"
-    : "#000000";
+  return window.localStorage.getItem("theme") === "dark" ? "#ffffff" : "#000000";
 };
 
 /**
@@ -1404,11 +1358,7 @@ const globalConfigApplyElement = (model, config, options = {}) => {
       newModel.style.text.color = labelColor;
     }
   }
-  if (
-    ["topo-line", "topo-quadratic", "topo-polyline", "topo-cubic"].includes(
-      model.type
-    )
-  ) {
+  if (["topo-line", "topo-quadratic", "topo-polyline", "topo-cubic"].includes(model.type)) {
     // lineShape
     if (model.type !== "topo-quadratic") {
       newModel.type = lineShape;
@@ -1485,10 +1435,7 @@ const formatTextColor = ({ fill, ref }) => {
     if (ref.theme === "dark") {
       fill = ref.theme === "dark" ? "#ffffff" : "#000000";
     }
-  } else if (
-    ref.config?.backgroundSet.bgImg === "" &&
-    !ref.config?.backgroundSet.usePureColor
-  ) {
+  } else if (ref.config?.backgroundSet.bgImg === "" && !ref.config?.backgroundSet.usePureColor) {
     // 阻止底色与主题色相同导致文本看不清
     if (fill === "#000000" && ref.$$theme === "dark") {
       fill = "#ffffff";
@@ -1517,39 +1464,85 @@ const shouldInteraction = ({ self }) => {
   if (self.mode == "widget") {
     return false;
   }
-  if(document.fullscreenElement) {
+  if (document.fullscreenElement) {
     return false;
   }
   return true;
 };
 
+const getSpecialNodes = (graph) => {
+  const cacheRemoveNodes = [];
+  const cacheRemoveEdges = [];
+  const floatBgNodes = graph.getNodes().filter((item) => isFloatImgById(item.getModel().id));
+  const lockedNodes = graph.getNodes().filter((item) => item.getModel().config.isLock);
+  return {
+    FloatBgNodesTool: {
+      remove() {
+        floatBgNodes.forEach((node) => {
+          cacheRemoveNodes.push(node.getModel());
+          graph.removeItem(node);
+        });
+      },
+      add() {
+        cacheRemoveNodes.forEach((node) => {
+          graph.addItem("node", node);
+        });
+      },
+    },
+    LockedNodesTool: {
+      remove() {
+        lockedNodes.forEach((node) => {
+          cacheRemoveNodes.push(node.getModel());
+          cacheRemoveEdges.push(
+            ...node.getEdges().map((edge) => edge.getModel())
+          );
+          graph.removeItem(node);
+        });
+      },
+      add() {
+        cacheRemoveNodes.forEach((node) => {
+          let revertItem = graph.addItem("node", node);
+          if (node.config.isLock) {
+            revertItem.lock();
+          }
+        });
+        cacheRemoveEdges.forEach((edge) => {
+          graph.addItem("edge", edge);
+        });
+      },
+    },
+  };
+};
+
 export {
-  nodesToServer,
+  combosToG6,
+  combosToServer,
+  edgesToG6,
+  edgesToServer,
+  executeAnimation,
+  formatBytes,
+  formatComboCollapsedEdgeColor,
+  formatEdgeColor,
+  formatEdgeLabel,
+  formatTextColor,
+  formatUptime,
+  getAlignType,
+  getDefaultColor,
   getFloatImgModels,
   getFloatImgModelsMap,
-  nodesToG6,
-  edgesToServer,
-  edgesToG6,
-  combosToServer,
-  combosToG6,
-  getAlignType,
-  executeAnimation,
-  isFloatImgById,
-  isVirtualNode,
-  Grid,
-  formatEdgeLabel,
-  formatEdgeColor,
-  formatComboCollapsedEdgeColor,
   getPosIndex,
-  isWholeNetTopo,
-  formatBytes,
-  renderHull,
-  formatUptime,
-  getDefaultColor,
-  updateArrowColor,
   globalConfigApplyElement,
-  makeItemCapture,
-  formatTextColor,
+  getSpecialNodes,
+  Grid,
   hasPermission,
+  isFloatImgById,
+  isTerminalNode,
+  isVirtualNode,
+  isWholeNetTopo,
+  makeItemCapture,
+  nodesToG6,
+  nodesToServer,
+  renderHull,
   shouldInteraction,
+  updateArrowColor,
 };

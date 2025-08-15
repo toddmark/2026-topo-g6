@@ -211,11 +211,13 @@ export default {
         this.form.orderItem = null
       } else {
         this.form.resourceClass = val.metaClass
-        // this.form.indicator = ''
-        // this.form.indicatorId = null
-        // this.form.metricsItemsPage = []
-        // this.form.indicatorItem = []
-        // this.form.orderItem = null
+        this.form.indicator = ''
+        this.form.indicatorLabel = ''
+        this.form.indicatorType = null
+        this.form.indicatorId = null
+        this.form.metricsItemsPage = []
+        this.form.indicatorItem = []
+        this.form.orderItem = null
       }
     },
     loadIndicator(indicator, first){

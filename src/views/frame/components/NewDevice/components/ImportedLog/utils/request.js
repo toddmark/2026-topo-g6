@@ -1,5 +1,5 @@
 import recordService from "@/api/discovery/recordService.js";
-import { getArray, getObject, getNumber } from "@/utils/index";
+import { getArray } from "@/utils/index";
 
 export const queryOrders = async (args = {}) => {
   const result = { success: false, res: null, data: [], message: "" };

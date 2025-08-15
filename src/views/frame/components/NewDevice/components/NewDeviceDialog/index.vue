@@ -90,13 +90,6 @@
       @confirm="addDevice"
     ></SelectTopoDialog>
 
-    <ImportFailedDialog
-      v-if="importFailedDialogCfg.visible"
-      :visible="importFailedDialogCfg.visible"
-      :list="importFailedDialogCfg.list"
-      @close="closeImportFailedDialog"
-    ></ImportFailedDialog>
-
     <hite-beeper
       type="websocket"
       topics="new_discovery_count"
@@ -141,7 +134,7 @@
 }
 
 .content-wrapper {
-  padding: 6px 8px 0;
+  padding: 5px 4px 0;
 }
 
 .dialog-table-wrapper {

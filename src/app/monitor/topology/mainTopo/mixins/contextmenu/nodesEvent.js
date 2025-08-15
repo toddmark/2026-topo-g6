@@ -1,4 +1,5 @@
 //! 记载节点的复杂事件
+import { groupBy, cloneDeep } from "lodash";
 import {
   addTopology,
   topologySave,
@@ -38,13 +39,16 @@ const createTopoGraph = (self) => {
             allSelectedNodes.forEach(item => {
               const edgesOnNode = item.getEdges();
               if (edgesOnNode.length > 0) {
-                edgesOnNode.forEach(item => {
-                  getAllEdge.push(item.getModel());
-                })
+                edgesOnNode.forEach((item) => {
+                  getAllEdge.push(cloneDeep(item.getModel()));
+                });
               }
             })
 
-            let elements = allSelectedNodes.map(item => item.getModel());
+            // getModel每次返回都是同一个对象引用，不能这么做，要复制一份
+            let elements = allSelectedNodes.map((item) =>
+              cloneDeep(item.getModel())
+            );
 
             // 用于id字段映射到资源id
             const graphIdToResourceIDMap = elements.reduce((acc, item) => {
@@ -60,7 +64,7 @@ const createTopoGraph = (self) => {
             });
 
             const lines = [];
-            const linesGroup = Object.groupBy(getAllEdge, (item) => item.id);
+            const linesGroup = groupBy(getAllEdge, (item) => item.id);
             Object.keys(linesGroup).forEach(item => {
               if (linesGroup[item].length > 1) {
                 delete linesGroup[item][0].id;

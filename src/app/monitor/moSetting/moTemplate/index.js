@@ -2,7 +2,7 @@ import faultAnalyzerService from "@/api/monitor/faultAnalyzerService.js";
 import moTemplateService from "@/api/monitor/moTemplateService.js";
 import metricsService from '@/api/monitor/metricsService.js';
 import alarmRuleService from '@/api/monitor/alarmRuleService.js';
-import resourceCount from './count.vue';
+import ResourcePicker from './components/resourcePicker/index.vue';
 import ResourceTree from '@/app/components/resource/tree';
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 import IndicatorItem from '@/app/components/indicator/item/index.vue'
@@ -10,13 +10,16 @@ import AlarmLabel from '@/app/components/alarm/label';
 import AlarmInput from '@/app/components/alarm/input';
 import offlineRuleService from '@/api/monitor/offlineRuleService.js'
 import noticeMethodService from "@/api/monitor/noticeMethodService";
+import ResourceDialog from "./components/resourceDialog/index.vue";
+import { getResourceDialogCfg } from "./utils/config";
 
 export default {
   name: 'moTemplate',
   components: {
     ResourceTree,
     resourceMeta,
-    resourceCount,
+    ResourcePicker,
+    ResourceDialog,
     IndicatorItem,
     AlarmLabel,
     AlarmInput
@@ -260,7 +263,7 @@ export default {
         recoverExpressions: {},
         flag: "1",
         description: "",
-        messageFormat: "${资源名称} ${IP} 发生 ${告警规则}，当前值：${当前值}",
+        messageFormat: "${资源名称} ${IP} ${告警规则}，当前值：${当前值}",
         noticeMethodId: null,
       },
       newAlarmRuleColumns: [],
@@ -331,6 +334,7 @@ export default {
         value: 15
       }],
       dialogSnapshotIndicatorVisible: false,
+      resourceDialogCfg: getResourceDialogCfg(),
       snapshotIndicatorTableConfig: {
         selectMode: "single",
         columns: [
@@ -503,7 +507,8 @@ export default {
             retryInterval: 0,
             persistence: false,
             indicatorId: row.id,
-            items: row.items
+            items: row.items,
+            type: row.type,
           }))
           this.indicatorTableConfig.total = res.data.total
         } else {
@@ -958,7 +963,7 @@ export default {
                 recoverExpressions: {},
                 flag: "1",
                 description: "",
-                messageFormat: "${资源名称} ${IP} 发生 ${告警规则}，当前值：${当前值}",
+                messageFormat: "${资源名称} ${IP} ${告警规则}，当前值：${当前值}",
               }
               // this.templateChange(this.form.id)
               if(!this.alarmRulePage[this.activeIndicator]) {
@@ -1056,6 +1061,14 @@ export default {
           message: '已取消操作'
         })
       })
+    },
+    openSetting() {
+      this.resourceDialogCfg.visible = true;
+    },
+    closeSetting() {
+      this.resourceDialogCfg = getResourceDialogCfg();
+      // 重新统计
+      this.$refs.resourcePicker.count();
     },
     closeCopyDialog() {
       this.copyVisible = false

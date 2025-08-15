@@ -66,9 +66,11 @@
                   <div class="show-button">
                     <hite-button-group>
                       <el-tooltip content="测试" placement="bottom">
-                        <hite-button
+                        <el-button
                           class="test-btn"
                           v-if="data[item.value].id"
+                          :loading="testLoadingMap[item.value]"
+                          type="text"
                           @click="
                             reconnect({
                               id: mode.id,
@@ -76,9 +78,9 @@
                               type: item.value,
                             })
                           "
-                          icon="&#xe690;"
-                        >
-                        </hite-button>
+                        ><i v-if="!testLoadingMap[item.value]" class="iconfont"
+                          >&#xe690;</i
+                        ></el-button>
                       </el-tooltip>
                       <el-tooltip content="替换" placement="bottom">
                         <hite-button
@@ -811,6 +813,8 @@ export default {
           { required: true, message: '不能为空', trigger: 'change' }
         ],
       },
+      // 测试按钮loading状态
+      testLoadingMap: {},
       afterInitCheckList: false
     };
   },
@@ -978,7 +982,7 @@ export default {
 
       const params = { ip, credentialId, metaClass };
 
-      toolService
+      return toolService
         .checkConnectionByIp({ params })
         .then((res) => {
           if (res.status == 200) {
@@ -1049,7 +1053,7 @@ export default {
 
     reconnectOnView({ id, credentialId, type }) {
       this.data[type].status = 0;
-      toolService
+      return toolService
         .testConnection(id, credentialId)
         .then((res) => {
           if (res.status == 200) {
@@ -1118,12 +1122,18 @@ export default {
         });
     },
 
-    reconnect(...args) {
+    async reconnect(...args) {
+      const [{ type }] = args;
+
+      this.$set(this.testLoadingMap, type, true);
+
       if (this.mode.type === "add") {
-        this.reconnectOnAdd(...args);
+        await this.reconnectOnAdd(...args);
       } else {
-        this.reconnectOnView(...args);
+        await this.reconnectOnView(...args);
       }
+
+      this.$set(this.testLoadingMap, type, false);
     },
 
     // 标记“连接状态”
@@ -1268,7 +1278,9 @@ export default {
   cursor: pointer;
 }
 .test-btn {
-  margin-right: 4px;
+  .iconfont {
+    font-size: 16px;
+  }
 }
 
 .top-form {

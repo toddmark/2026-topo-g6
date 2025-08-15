@@ -6,6 +6,7 @@ import {
   Grid,
   formatEdgeLabel,
   makeItemCapture,
+  getSpecialNodes,
 } from "../../g6Assets/utils";
 import { mode } from "crypto-js";
 import { nodeLabelOptions, linkLabelOptions, floatBg } from "../../constant";
@@ -375,6 +376,10 @@ export default {
             return;
           }
 
+          const specialNodes = getSpecialNodes(this.graph);
+          specialNodes.LockedNodesTool.remove();
+          specialNodes.FloatBgNodesTool.remove();
+
           if (["dagre"].includes(topoToolVue.layoutType)) {
             // !布局树形特殊处理 http://192.168.7.24:8585/browse/NMS2-2017
             if (!layoutConfig[topoToolVue.layoutType]) {
@@ -388,6 +393,7 @@ export default {
             setTimeout(() => {
               this.graph.positionsAnimate();
             }, 0);
+
           } else {
             const subgraphLayout = new G6.Layout[
               layoutConfig[topoToolVue.layoutType].type
@@ -399,7 +405,8 @@ export default {
             const renderDataNodes = renderData.nodes.filter(
               (item) =>
                 !item.config.isLock &&
-                (item.comboId ? !lockedCombos.includes(item.comboId) : true)
+                (item.comboId ? !lockedCombos.includes(item.comboId) : true) &&
+                !isFloatImgById(item.id)
             );
 
             subgraphLayout.init({
@@ -414,6 +421,12 @@ export default {
             // 图实例根据数据更新节点位置
             this.graph.positionsAnimate();
           }
+
+          // 这里应该优化为布局结束后回调 additem
+          setTimeout(() => {
+            specialNodes.LockedNodesTool.add();
+            specialNodes.FloatBgNodesTool.add();
+          }, 2000);
 
           break;
 

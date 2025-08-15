@@ -1,7 +1,7 @@
 <template>
   <el-dialog
     class="common-dialog"
-    :title="'资源刷新'"
+    :title="title"
     :visible="visible"
     width="1000px"
     height="80%"

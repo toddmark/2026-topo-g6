@@ -33,6 +33,8 @@
       v-if="resourceDetailDialogCfg.visible"
       :visible="resourceDetailDialogCfg.visible"
       :meta="resourceDetailDialogCfg.meta"
+      :label="resourceDetailDialogCfg.label"
+      :ip="resourceDetailDialogCfg.ip"
       :id="resourceDetailDialogCfg.id"
       @close="closeResourceDetailDialog"
     ></resource-detail-dialog>

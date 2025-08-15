@@ -1,3 +1,7 @@
+
+/**
+ * 中间告警文字 name: "edge-alarm-text-shape",
+ */
 import G6 from "@antv/g6";
 import {
   formatEdgeColor,
@@ -311,7 +315,16 @@ const TopoEdge = (options, unregister) => {
         showBlock = true;
       }
 
-      if (showBlock) {
+      let isHubLink = false;
+      if (ref && ref.graph) {
+        const source = ref.graph.findById(cfg.source);
+        const target = ref.graph.findById(cfg.target);
+        if (source || target) {
+          isHubLink = source?.getModel().resourceClass === 'hubDevice' || target?.getModel().resourceClass === 'hubDevice';
+        }
+      }
+
+      if (showBlock && !isHubLink) {
         group.addShape("image", {
           attrs: {
             x: blockPoint.x - 10,

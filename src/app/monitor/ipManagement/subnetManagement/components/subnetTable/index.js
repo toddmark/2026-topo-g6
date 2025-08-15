@@ -113,7 +113,6 @@ export default {
         });
     },
     reload() {
-      console.log("reloadData");
       this.$refs.table.reloadData();
     },
     async del(ids) {
@@ -150,6 +149,9 @@ export default {
       }
 
       this.del(selection.map((item) => item.resourceId));
+    },
+    emitRefresh() {
+      this.$emit("refresh");
     },
   },
 };

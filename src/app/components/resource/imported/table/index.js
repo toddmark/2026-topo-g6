@@ -95,6 +95,8 @@ export default {
       this.resourceDetailDialogCfg.visible = true;
       this.resourceDetailDialogCfg.meta = row.metaClass;
       this.resourceDetailDialogCfg.id = data.id;
+      this.resourceDetailDialogCfg.label = row.label;
+      this.resourceDetailDialogCfg.ip = row.ip;
     },
     closeResourceDetailDialog() {
       this.resourceDetailDialogCfg = getResourceDetailDialogCfg();
@@ -116,7 +118,11 @@ export default {
       } else {
         this.$errorTip(message);
       }
-      this.$emit("logImport");
+
+      // 由于入库是异步的，500ms后触发logImport
+      setTimeout(() => {
+        this.$emit("logImport");
+      }, 500);
 
       this.$emit("setLoading", { value: false });
     },

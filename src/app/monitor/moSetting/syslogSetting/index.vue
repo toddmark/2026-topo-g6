@@ -9,10 +9,10 @@
           @load="getSyslogAlarmList"
         >
           <template #headers>
-            <hite-button @click="addTrapSetting" permission="monitor:logRule:add"
+            <hite-button key="add" @click="addTrapSetting" permission="monitor:logRule:add"
               >新增</hite-button
             >
-            <hite-button @click="batchDelTrapSetting" permission="monitor:logRule:del"
+            <hite-button key="delete" @click="batchDelTrapSetting" permission="monitor:logRule:del"
               >删除</hite-button
             >
           </template>

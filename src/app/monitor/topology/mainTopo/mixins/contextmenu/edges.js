@@ -1,3 +1,4 @@
+import { getObject } from "@/utils/index";
 import { hasPermission } from "../../../g6Assets/utils";
 import { EDGE_RIGHT_MENU } from "../../utils/config";
 import { deleteEventHandle } from "./nodesEvent";
@@ -10,8 +11,7 @@ const getEdgeClickItems = (mainTopo, item) => {
   let result = [];
   const originContextMenu = EDGE_RIGHT_MENU;
   let RIGHT_MENU = [];
-  const overContextMenu =
-    mainTopo.$$hiteConfig.topo.config.edge.overContextMenu;
+  const overContextMenu = mainTopo.$$hiteConfig.topo.config.edge.overContextMenu;
   if (overContextMenu) {
     RIGHT_MENU = overContextMenu.map((item) => {
       return originContextMenu.find((originItem) => originItem.id === item);
@@ -33,6 +33,8 @@ const getEdgeClickItems = (mainTopo, item) => {
   if (config) {
     config.contextMenuInfo.forEach((item) => {
       if (item.checked) {
+        const resourceInfo = getObject(model.config?.resourceInfo);
+
         switch (item.id) {
           case 1:
             // 实时告警
@@ -49,10 +51,10 @@ const getEdgeClickItems = (mainTopo, item) => {
             result.push({
               label: item.label,
               onClick: () => {
-                mainTopo.openResourcePerformanceDialog(
-                  model.resourceClass,
-                  model.resourceId,
-                  "performance"
+                mainTopo.openResourcePerformanceDialog(model.resourceClass, model.resourceId, "performance",
+                  {
+                    label: resourceInfo.label,
+                  }
                 );
               },
             });
@@ -62,36 +64,23 @@ const getEdgeClickItems = (mainTopo, item) => {
             result.push({
               label: item.label,
               onClick: () => {
-                mainTopo.openResourcePerformanceDialog(
-                  model.resourceClass,
-                  model.resourceId,
-                  "resource"
+                mainTopo.openResourcePerformanceDialog(model.resourceClass, model.resourceId, "resource",
+                  {
+                    label: resourceInfo.label,
+                  }
                 );
               },
             });
             break;
           case 4:
             // toDetail.call(mainTopo, model.resourceId, model.resourceClass, 3)
-            if (
-              hasPermission(
-                "cmdb:resource:PhysicalLink:del",
-                mainTopo.$store.getters.permissions
-              )
-            ) {
+            if (hasPermission("cmdb:resource:PhysicalLink:del", mainTopo.$store.getters.permissions)) {
               result.push({
                 label: item.label,
                 onClick: () => {
-                  const allSelectedEdges = mainTopo.graph.findAllByState(
-                    "edge",
-                    "selected"
-                  );
+                  const allSelectedEdges = mainTopo.graph.findAllByState("edge", "selected");
                   if (allSelectedEdges.length > 0) {
-                    deleteEventHandle(
-                      [],
-                      allSelectedEdges,
-                      mainTopo,
-                      null
-                    ).onClick();
+                    deleteEventHandle([], allSelectedEdges, mainTopo, null).onClick();
                   } else {
                     deleteEventHandle([], [], mainTopo, {
                       item: edgeItem,
@@ -107,9 +96,7 @@ const getEdgeClickItems = (mainTopo, item) => {
   }
 
   setTimeout(() => {
-    const menuContainer = document.getElementsByClassName(
-      "custom-topo-context"
-    )[0];
+    const menuContainer = document.getElementsByClassName("custom-topo-context")[0];
     if (menuContainer) {
       menuContainer.style.opacity = 1;
     }

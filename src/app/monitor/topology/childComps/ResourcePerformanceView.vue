@@ -1,6 +1,6 @@
 <template>
   <div>
-    <hite-dialog v-if="ipTableVisible" :title="type === 'performance'? '性能详情': type === 'resource'? '资源详情': '详情'" :visible.sync="ipTableVisible" :width="type === 'performance'? '1400px': '1200px'" :before-close="beforeCloseDialog">
+    <hite-dialog v-if="ipTableVisible" :title="type === 'performance'? '性能详情': type === 'resource'? '资源详情': '详情'" :visible.sync="ipTableVisible" :width="type === 'performance'? '1700px': '1200px'" :before-close="beforeCloseDialog">
       <div class="dialog-wrapper">
         <performance-detail v-if="type === 'performance'" :meta="meta" :id="id"/>
         <template v-else-if="type === 'resource'">
@@ -47,7 +47,9 @@ export default {
       id: null,
       type: '',
       ipTableVisible: false,
-      mode: 'readonly'
+      mode: 'readonly',
+      label: "",
+      ip: "",
     };
   },
 
@@ -58,6 +60,34 @@ export default {
         this.$hasPermission(`cmdb:resource:${this.meta}:edit`)
       );
     },
+    title() {
+      const list = [];
+      const titleMap = {
+        performance: "性能详情",
+        resource: "资源详情",
+      };
+      const title = titleMap[this.type] || "详情";
+      const { label = "", ip = "" } = this;
+      let subTitle = "";
+
+      if (label) {
+        subTitle = label;
+
+        if (ip) {
+          subTitle += `(${ip})`;
+        }
+      } else {
+        subTitle = ip;
+      }
+
+      list.push(title);
+
+      if (subTitle) {
+        list.push(subTitle);
+      }
+
+      return list.join(" - ");
+    },
   },
 
   watch: {
@@ -66,10 +96,13 @@ export default {
   mounted() {},
 
   methods: {
-    openDialog(resourceClass, resourceId, type) {
+    openDialog(resourceClass, resourceId, type, data = {}) {
+      const { label = "", ip = "" } = data;
       this.meta = resourceClass
       this.id = resourceId
       this.type = type
+      this.label = label
+      this.ip = ip
       this.ipTableVisible = true
     },
     closeIpTableDialog() {

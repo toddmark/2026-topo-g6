@@ -36,6 +36,8 @@
       :visible="resourceDetailDialogCfg.visible"
       :meta="resourceDetailDialogCfg.meta"
       :id="resourceDetailDialogCfg.id"
+      :label="resourceDetailDialogCfg.label"
+      :ip="resourceDetailDialogCfg.ip"
       @close="closeResourceDetailDialog"
     ></resource-detail-dialog>
     <hite-dialog

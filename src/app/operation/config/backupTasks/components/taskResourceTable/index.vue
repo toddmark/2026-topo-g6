@@ -9,7 +9,7 @@
   >
     <div v-if="!disabled" class="btns-container">
       <div class="btns">
-        <el-button type="text" @click="openResourceDialog">增加</el-button>
+        <el-button type="text" @click="openResourceDialog">选择</el-button>
         <el-button @click="batchDelResource" type="text">删除</el-button>
         <el-button :loading="testing" @click="batchTest" type="text"
           >测试</el-button

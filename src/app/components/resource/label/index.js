@@ -17,7 +17,8 @@ export default {
       label: '',
       resourceClass: '',
       formName: '',
-      isNodeDeleted: false
+      isNodeDeleted: false,
+      isUseInDialog: this.checkDialogContext(),
     };
   },
   created() {

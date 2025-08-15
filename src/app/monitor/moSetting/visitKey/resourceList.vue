@@ -92,7 +92,7 @@
       <div slot="footer" class="dialog-footer">
         <template v-if="test.result === 1">
           <hite-button key="cancel" type="default" @click="closeReconnect">取消</hite-button>
-          <hite-button key="confirm" @click="confirmReconnect()">确认</hite-button>
+          <hite-button key="confirm" @click="closeReconnect">确认</hite-button>
         </template>
         <template v-else>
           <hite-button key="close" @click="closeReconnect">关闭</hite-button>

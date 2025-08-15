@@ -45,7 +45,7 @@
             <i
               class="iconfont"
               style="width: 16px; height: 16px"
-              :style="$$theme == 'dark' ? 'color: #C7D0E5' : 'color: #39ADFF'"
+              :style="$$theme == 'dark' ? 'color: #39ADFF' : 'color: #39ADFF'"
               >&#xe68a;</i
             >
           </div>
