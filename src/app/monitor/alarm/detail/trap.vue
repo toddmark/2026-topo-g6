@@ -458,7 +458,6 @@
   import { TRAP_RECOVER_SOURCE, OFFLINE_RECOVER_SOURCE } from "./utils/constant";
   import { getOfflineRecoverTableConfigInTrapAlarm } from "./utils/config";
   import { getMetricsIfOffline, queryTrapInfo } from "./utils/request";
-  import { formatUnit } from "./utils/index.js";
 
   export default {
     name: "TrapDetail",
@@ -813,7 +812,7 @@
             value: originalValue,
           };
 
-          return formatUnit(params);
+          return this.__formatUnit(params);
         }
       },
       getNodeTemplateList() {

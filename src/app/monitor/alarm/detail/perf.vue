@@ -744,6 +744,13 @@
         <hite-button @click="saveAlarmRule" :loading="saveAlarmRuleLoading">确定</hite-button>
       </div>
     </hite-dialog>
+    <perf-alarm-chart-dialog
+      v-if="perfAlarmChartDialogCfg.visible"
+      :visible="perfAlarmChartDialogCfg.visible"
+      :data="perfAlarmChartDialogCfg.data"
+      :isShowRealTime="perfAlarmChartDialogCfg.isShowRealTime"
+      @close="closePerfAlarmChartDialog"
+    ></perf-alarm-chart-dialog>
   </section>
 </template>
 
@@ -763,10 +770,13 @@
   import AlarmInput from '@/app/components/alarm/input';
   import { ensureLineLeftPosition, initFishboneData } from "@/app/monitor/alarm/detail/common.js";
   import { getObject, getArray } from "@/utils/index";
+  import PerfAlarmChartDialog from "@/app/monitor/alarm/chart/components/perfChartDialog/index.vue";
   import {
     getPerfIndicatorItemTableConfig,
     getPerfSamplingIndicatorItemTableConfig,
+    getPerfAlarmChartDialogCfg,
   } from "./utils/config.js";
+  import { ifShowRealTime } from "./utils/index.js";
   import {
     OFFLINE_ALARM_TYPE,
     OFFLINE_RECOVER_SOURCE,
@@ -783,7 +793,8 @@
       RealTimeChart,
       HistoryChart,
       FishboneChart,
-      AlarmInput
+      AlarmInput,
+      PerfAlarmChartDialog,
     },
     inject: ['formData'],
     props: {
@@ -811,6 +822,7 @@
           unit: '',
           keyValue: '',
         },
+        perfAlarmChartDialogCfg: getPerfAlarmChartDialogCfg(),
         trapLog: {},
         trapRecoverVariableList: [],
         trapTableConfig: {
@@ -1084,6 +1096,45 @@
       },
       downFile(fileCode) {
         fileService.download(fileCode)
+      },
+      openPerfAlarmChartDialog(row) {
+        const {
+          resourceClass,
+          resourceId,
+          indicatorId,
+          indicatorLabel,
+          indicatorName,
+          itemLabel,
+          itemName,
+          unit,
+          keyValue,
+          value,
+        } = row;
+        const { alarmTime } = this.form;
+
+        this.perfAlarmChartDialogCfg.visible = true;
+        this.perfAlarmChartDialogCfg.isShowRealTime = ifShowRealTime({
+          row,
+          vm: this,
+        });
+        this.perfAlarmChartDialogCfg.data = {
+          resourceClass,
+          resourceId,
+          indicatorId,
+          indicatorName,
+          itemName,
+          alias:
+            keyValue != null && keyValue != ""
+              ? indicatorLabel + "-" + itemLabel + "-" + keyValue
+              : indicatorLabel + "-" + itemLabel,
+          unit,
+          keyValue,
+          lastValue: value,
+          lastTime: alarmTime,
+        };
+      },
+      closePerfAlarmChartDialog() {
+        this.perfAlarmChartDialogCfg = getPerfAlarmChartDialogCfg();
       },
       showRecoverChart(row) {
         this.newMetricsForm.resourceClass = row.resourceClass

@@ -45,29 +45,9 @@ export const getPerfIndicatorItemTableConfig = (args = {}) => {
       width: 80,
       actions: [
         {
-          label: "历史数据",
-          icon: "&#xe633;",
-          act: vm.showRecoverChart,
-          hide: true,
-          validate: (row, index) => {
-            return (
-              row.dataType != "string" &&
-              row.dataType != "enum" &&
-              !row.isKey &&
-              row.dataType != "timetick" &&
-              (row.indicatorName != "host_info" ||
-                (row.indicatorName == "host_info" &&
-                  row.itemName != "uptime")) &&
-              (row.indicatorName != "system" ||
-                (row.indicatorName == "system" && row.itemName != "upTime")) &&
-              !vm.resourceDeleted
-            );
-          },
-        },
-        {
-          label: "实时数据",
+          label: "图表数据",
           icon: "&#xe632;",
-          act: vm.showAlarmChart,
+          act: vm.openPerfAlarmChartDialog,
           hide: true,
           validate: (row, index) => {
             return (
@@ -75,10 +55,6 @@ export const getPerfIndicatorItemTableConfig = (args = {}) => {
               row.dataType != "enum" &&
               !row.isKey &&
               row.dataType != "timetick" &&
-              row.indicatorName != "ip_status" &&
-              row.indicatorName != "dev_status" &&
-              vm.form.resourceClass != "Link" &&
-              vm.form.resourceClass != "PhysicalLink" &&
               (row.indicatorName != "host_info" ||
                 (row.indicatorName == "host_info" &&
                   row.itemName != "uptime")) &&
@@ -140,29 +116,9 @@ export const getPerfSamplingIndicatorItemTableConfig = (args = {}) => {
       width: 80,
       actions: [
         {
-          label: "历史数据",
-          icon: "&#xe633;",
-          act: vm.showRecoverChart,
-          hide: true,
-          validate: (row, index) => {
-            return (
-              row.dataType != "string" &&
-              row.dataType != "enum" &&
-              !row.isKey &&
-              row.dataType != "timetick" &&
-              (row.indicatorName != "host_info" ||
-                (row.indicatorName == "host_info" &&
-                  row.itemName != "uptime")) &&
-              (row.indicatorName != "system" ||
-                (row.indicatorName == "system" && row.itemName != "upTime")) &&
-              !vm.resourceDeleted
-            );
-          },
-        },
-        {
-          label: "实时数据",
+          label: "图表数据",
           icon: "&#xe632;",
-          act: vm.showAlarmChart,
+          act: vm.openPerfAlarmChartDialog,
           hide: true,
           validate: (row, index) => {
             return (
@@ -170,10 +126,6 @@ export const getPerfSamplingIndicatorItemTableConfig = (args = {}) => {
               row.dataType != "enum" &&
               !row.isKey &&
               row.dataType != "timetick" &&
-              row.indicatorName != "ip_status" &&
-              row.indicatorName != "dev_status" &&
-              vm.form.resourceClass != "Link" &&
-              vm.form.resourceClass != "PhysicalLink" &&
               (row.indicatorName != "host_info" ||
                 (row.indicatorName == "host_info" &&
                   row.itemName != "uptime")) &&
@@ -188,6 +140,14 @@ export const getPerfSamplingIndicatorItemTableConfig = (args = {}) => {
   }
 
   return tableConfig;
+};
+
+export const getPerfAlarmChartDialogCfg = (args = {}) => {
+  return {
+    visible: false,
+    data: null,
+    isShowRealTime: false,
+  };
 };
 
 export const getOfflineRecoverTableConfigInTrapAlarm = (args = {}) => {
