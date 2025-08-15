@@ -95,7 +95,17 @@ export const getHistoryTableConfig = (params = {}) => {
         widthFixed: true,
       },
       { name: "createdTime", label: "配置转移时间", type: "Date", width: 180 },
-      { name: "reason", label: "配置转移原因", width: 170 },
+      {
+        name: "reason",
+        label: "配置转移原因",
+        width: 170,
+        type: "enum",
+        options: [
+          { label: "任务调整", value: "任务调整" },
+          { label: "任务删除", value: "任务删除" },
+          { label: "资源删除", value: "资源删除" },
+        ],
+      },
     ],
     operation: {
       width: 120,
