@@ -82,7 +82,7 @@
 
     <GlobalConfigVue v-if="!loadTopo" ref="globalConfigDialog" :config="config" :graph="graph" :topoRef="this"
       @updateTopoConfig="updateTopoConfig" />
-    <LldpViewVue v-if="!loadTopo && lldpViewVisible" ref="lldpView" :topologyId="currentTopoId" :topoRef="this"
+    <LldpViewVue v-if="lldpViewVisible" ref="lldpView" :topologyId="currentTopoId" :topoRef="this"
       :topoConfig="config" @close="lldpViewClose" @refreshTopo="refreshTopo" />
     <IpLocation v-if="!loadTopo" ref="ipLocation" :topoRef="this" @searchNode="searchNode" />
 
