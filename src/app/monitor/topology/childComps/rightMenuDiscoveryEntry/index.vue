@@ -3,7 +3,7 @@
     @close="close" :close-on-click-modal="false">
     <div class="wrapper">
       <main class="content" style="padding: 12px 1px 1px 1px">
-        <quick-mode v-if="mode === 'quick' && currentTopoId" ref="quickMode" @changeMode="changeMode"
+        <quick-mode v-if="mode === 'quick' && currentTopoId && visible" ref="quickMode" @changeMode="changeMode"
           :plan="discovery.plan" :snmpValue="credential.parameters.communityRead" @updateForm="updateForm"
           :mode="mode" />
         <advance-mode v-if="mode === 'advance'" ref="advanceMode" @changeMode="changeMode" :plan="advanceModePlan"

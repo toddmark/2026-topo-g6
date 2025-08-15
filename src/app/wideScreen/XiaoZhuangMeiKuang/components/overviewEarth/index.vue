@@ -231,7 +231,7 @@ export default {
   background: none;
 
   .clickable {
-    // cursor: pointer;
+    cursor: default;
   }
 
   .operational_overview-wrapper {

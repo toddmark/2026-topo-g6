@@ -1470,34 +1470,79 @@ const shouldInteraction = ({ self }) => {
   return true;
 };
 
+const getSpecialNodes = (graph) => {
+  const cacheRemoveNodes = [];
+  const cacheRemoveEdges = [];
+  const floatBgNodes = graph.getNodes().filter((item) => isFloatImgById(item.getModel().id));
+  const lockedNodes = graph.getNodes().filter((item) => item.getModel().config.isLock);
+  return {
+    FloatBgNodesTool: {
+      remove() {
+        floatBgNodes.forEach((node) => {
+          cacheRemoveNodes.push(node.getModel());
+          graph.removeItem(node);
+        });
+      },
+      add() {
+        cacheRemoveNodes.forEach((node) => {
+          graph.addItem("node", node);
+        });
+      },
+    },
+    LockedNodesTool: {
+      remove() {
+        lockedNodes.forEach((node) => {
+          cacheRemoveNodes.push(node.getModel());
+          cacheRemoveEdges.push(
+            ...node.getEdges().map((edge) => edge.getModel())
+          );
+          graph.removeItem(node);
+        });
+      },
+      add() {
+        cacheRemoveNodes.forEach((node) => {
+          let revertItem = graph.addItem("node", node);
+          if (node.config.isLock) {
+            revertItem.lock();
+          }
+        });
+        cacheRemoveEdges.forEach((edge) => {
+          graph.addItem("edge", edge);
+        });
+      },
+    },
+  };
+};
+
 export {
-  nodesToServer,
+  combosToG6,
+  combosToServer,
+  edgesToG6,
+  edgesToServer,
+  executeAnimation,
+  formatBytes,
+  formatComboCollapsedEdgeColor,
+  formatEdgeColor,
+  formatEdgeLabel,
+  formatTextColor,
+  formatUptime,
+  getAlignType,
+  getDefaultColor,
   getFloatImgModels,
   getFloatImgModelsMap,
-  nodesToG6,
-  edgesToServer,
-  edgesToG6,
-  combosToServer,
-  combosToG6,
-  getAlignType,
-  executeAnimation,
-  isFloatImgById,
-  isVirtualNode,
-  Grid,
-  formatEdgeLabel,
-  formatEdgeColor,
-  formatComboCollapsedEdgeColor,
   getPosIndex,
-  isWholeNetTopo,
-  formatBytes,
-  renderHull,
-  formatUptime,
-  getDefaultColor,
-  updateArrowColor,
   globalConfigApplyElement,
-  makeItemCapture,
-  formatTextColor,
+  getSpecialNodes,
+  Grid,
   hasPermission,
-  shouldInteraction,
+  isFloatImgById,
   isTerminalNode,
+  isVirtualNode,
+  isWholeNetTopo,
+  makeItemCapture,
+  nodesToG6,
+  nodesToServer,
+  renderHull,
+  shouldInteraction,
+  updateArrowColor,
 };
