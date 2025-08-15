@@ -21,6 +21,15 @@ export default {
       finishedInitData: false,
     };
   },
+  watch: {
+    unsaveObj: {
+      handler(unsaveObj) {
+        this.$emit("updateUnsave", { unsaveObj });
+      },
+      deep: true,
+      immediate: true,
+    },
+  },
   created() {
     this.meta = this.propMeta || this.$route?.params?.meta || this.$attrs.meta;
     this.formName = this.__getMetaForm(this.meta, "RESOURCE", "config");

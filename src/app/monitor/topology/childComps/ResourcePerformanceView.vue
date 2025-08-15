@@ -9,6 +9,7 @@
             ref="resourceEdit"
             :meta="meta"
             :id="id"
+            @updateUnsave="updateUnsave"
           />
           <resource-view v-else :meta="meta" :id="id" />
         </template>
@@ -16,7 +17,13 @@
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeIpTableDialog">关闭</hite-button>
         <!-- <hite-button @click="edit" v-if="type === 'resource' && mode === 'readonly'" key="readonly">编辑</hite-button> -->
-        <hite-button @click="save" v-if="type === 'resource' && resourceEditable" key="edit">保存</hite-button>
+        <hite-button
+          v-if="type === 'resource' && resourceEditable"
+          key="edit"
+          :disabled="!unsave"
+          @click="save"
+          >保存</hite-button
+        >
       </div>
     </hite-dialog>
   </div>
@@ -47,7 +54,8 @@ export default {
       id: null,
       type: '',
       ipTableVisible: false,
-      mode: 'readonly'
+      mode: 'readonly',
+      unsave: false,
     };
   },
 
@@ -165,6 +173,10 @@ export default {
       } else if (resourceStatus === "requestFailed") {
         this.$error("读取资源失败", res);
       }
+    },
+    updateUnsave(args = {}) {
+      const { unsaveObj } = args;
+      this.unsave = unsaveObj.object;
     },
     edit () {
       this.mode = 'edit'
