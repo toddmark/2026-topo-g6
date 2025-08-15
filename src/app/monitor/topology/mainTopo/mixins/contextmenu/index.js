@@ -40,17 +40,19 @@ export default {
           });
         } else {
           // 右键单个图元的判断条件
+          // 示意图元的删除
           const mode = this.graph.getCurrentMode();
           if (mode === "default" && config?.isVirtualNode) {
             items.push({
               label: "删除",
               onClick: () => {
                 this.graph.setItemState(event.item, "selected", true);
-                this.delete({
-                  callback: () => {
-                    this.save();
-                  },
-                });
+                this.$refs.contextMenuDeleteDialog.virtualNodeDelete();
+                // this.delete({
+                //   callback: () => {
+                //     this.save();
+                //   },
+                // });
               },
             });
           }

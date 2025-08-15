@@ -6,7 +6,7 @@
         <svg-icon class="icon-left" icon-class="a-Group2894"></svg-icon>
         <span class="info"> 是否确认删除所选图元？ </span>
       </div>
-      <p class="tip">
+      <p v-if="isResource" class="tip">
         <hite-checkbox v-model="checkDeleteResource" class="tip-checkbox" />
         <span class="tip-p">
           同时彻底删除资源（从系统中彻底删除所选资源且相关的实时告警会自动恢复）
@@ -21,13 +21,24 @@
 </template>
 
 <script>
+import resourceService from "@/api/cmdb/resourceService";
+
 export default {
   name: 'DeleteDialog',
-
+  props: {
+    topoRef: {
+      type: Object,
+      default: null,
+    }
+  },
   data() {
     return {
       visible: false,
       checkDeleteResource: false,
+      type: "",
+      isResource: true,
+      deleteItems: [],
+      deleteGroup: [],
     };
   },
 
@@ -36,15 +47,69 @@ export default {
   },
 
   methods: {
+    init() {
+      this.checkDeleteResource = false;
+      this.type = "";
+      this.isResource = true;
+      this.deleteItems = [];
+      this.deleteGroup = [];
+    },
+    virtualNodeDelete() {
+      this.visible = true;
+      this.type = 'virtual-node';
+      this.isResource = false;
+    },
+    resourceDelete({ deleteGroup, deleteItems }) {
+      this.visible = true;
+      this.type = 'resource-node-delete';
+      this.deleteItems = deleteItems;
+      this.deleteGroup = deleteGroup;
+    },
+    singleNodeDelete(model) {
+      this.visible = true;
+      this.isResource = model.resourceId ? true : false;
+      // todo 处理单个图元的处理
+    },
     confirm() {
-      return new Promise((resolve, reject) => {
-        resolve(123);
-      });
+      if (this.type === 'virtual-node') {
+        this.topoRef.delete({
+          sourceType: 'component',
+          callback: () => {
+            this.topoRef.save();
+          }
+        });
+      }
+
+      if (this.type === 'resource-node-delete') {
+        if (this.checkDeleteResource) {
+          resourceService.deletesByTopology(this.deleteGroup.join(',')).then(res => {
+            if (res.status == 200) {
+              this.topoRef.$deleteInfo(res.data);
+              this.deleteItems.forEach(item => {
+                this.topoRef.graph.removeItem(item);
+              })
+              this.topoRef.graph.emit('aftercreateedge')
+            } else {
+              this.topoRef.$error("删除失败", res);
+            }
+          })
+        } else {
+          this.deleteItems.forEach(item => {
+            // deleteItems 既有图元也有链路，如果先删除了图元，就需要判断链路是否被销毁
+            if (!item.destroyed) {
+              this.topoRef.graph.removeItem(item);
+            }
+          });
+        }
+      }
+
+      this.visible = false;
     },
     cancel() {
       this.visible = false;
+      this.init();
     },
-    show(){
+    show() {
       this.visible = true;
     }
   },

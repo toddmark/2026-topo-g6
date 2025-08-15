@@ -112,7 +112,7 @@
       @refreshTopo="refreshTopo"
       :currentTopoId="currentTopoId"
     />
-    <ContextMenuDeleteDialog ref="contextMenuDeleteDialog" />
+    <ContextMenuDeleteDialog ref="contextMenuDeleteDialog"  :topoRef="this"/>
     <RightMenuDiscoverEntry
       ref="RightMenuDiscoverEntry"
       :currentTopoId="currentTopoId"

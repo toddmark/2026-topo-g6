@@ -225,16 +225,17 @@ async function contextEvent({ mainTopo, type, model, event }) {
       mainTopo.$refs.linkRefresh.showDialog([model.resourceId]);
       break;
 
-    case "resourceDelete":
-      // 这里是单击事件
-      deleteEventHandle([], [], mainTopo, event).onClick();
-      break;
+    // case "resourceDelete":
+    //   // 这里是单击事件
+    //   deleteEventHandle([], [], mainTopo, event).onClick();
+    //   break;
     case "topoDelete":
       const node = mainTopo.graph.findById(model.id);
       node.setState("selected", true);
-      mainTopo.$refs.topoTool.clickToolItem('delete', {cancel: () => {
-        node.setState("selected", false);
-      }});
+      mainTopo.$refs.contextMenuDeleteDialog.singleNodeDelete(model);
+      // mainTopo.$refs.topoTool.clickToolItem('delete', {cancel: () => {
+      //   node.setState("selected", false);
+      // }});
       break;
 
     default:

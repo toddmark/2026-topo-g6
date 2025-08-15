@@ -838,23 +838,22 @@ export default {
         return;
       }
 
-      const result = await this.$refs.contextMenuDeleteDialog.confirm();
-      console.log(`☢️ ~ delete ~ result:`, result)
+      if (!(options.sourceType && options.sourceType === "component")) {
+        const result = await this.$hiteConfirm(
+          "是否删除所选节点或链路？",
+          "提示",
+          {
+          type: "info",
+          }
+        ).catch((res) => {
+          if(options?.cancel && typeof options.cancel === 'function') {
+            options.cancel();
+          }
+        });
 
-      // const result = await this.$hiteConfirm(
-      //   "是否删除所选节点或链路？",
-      //   "提示",
-      //   {
-      //   type: "info",
-      //   }
-      // ).catch((res) => {
-      //   if(options?.cancel && typeof options.cancel === 'function') {
-      //     options.cancel();
-      //   }
-      // });
-
-      if (result !== "confirm") {
-        return;
+        if (result !== "confirm") {
+          return;
+        }
       }
 
       // !requirement changed!

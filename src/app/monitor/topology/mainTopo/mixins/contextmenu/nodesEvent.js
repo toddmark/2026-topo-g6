@@ -1,19 +1,19 @@
 //! 记载节点的复杂事件
 import { groupBy, cloneDeep } from "lodash";
-import {
-  addTopology,
-  topologySave,
-} from "@/api/topology";
+import { addTopology, topologySave } from "@/api/topology";
 
-import resourceService from "@/api/cmdb/resourceService";
 import { isFloatImgById } from "../../../g6Assets/utils";
-
 
 const createTopoGraph = (self) => {
   const leftTreeVue = self.getLeftTree();
-  leftTreeVue.openNameDialog('拓扑图', null, false,
+  leftTreeVue.openNameDialog(
+    "拓扑图",
+    null,
+    false,
     (label, form) => {
-      const currentTopoNode = JSON.parse(window.localStorage.getItem("currentTopoNode"));
+      const currentTopoNode = JSON.parse(
+        window.localStorage.getItem("currentTopoNode")
+      );
       // return;
       addTopology({
         label,
@@ -25,7 +25,7 @@ const createTopoGraph = (self) => {
           self.$errorTip(res.message, {
             confirmFn: () => {
               createTopoGraph(self);
-            }
+            },
           });
           return;
         }
@@ -34,16 +34,18 @@ const createTopoGraph = (self) => {
           // !一定要先去获取用户数据，因为要更新拓扑权限
           self.$store.dispatch("user/getUserInfo").finally(() => {
             // *2. 保存数据
-            const allSelectedNodes = self.graph.findAllByState("node", "selected").filter(item => !isFloatImgById(item.getModel().id));
+            const allSelectedNodes = self.graph
+              .findAllByState("node", "selected")
+              .filter((item) => !isFloatImgById(item.getModel().id));
             const getAllEdge = [];
-            allSelectedNodes.forEach(item => {
+            allSelectedNodes.forEach((item) => {
               const edgesOnNode = item.getEdges();
               if (edgesOnNode.length > 0) {
                 edgesOnNode.forEach((item) => {
                   getAllEdge.push(cloneDeep(item.getModel()));
                 });
               }
-            })
+            });
 
             // getModel每次返回都是同一个对象引用，不能这么做，要复制一份
             let elements = allSelectedNodes.map((item) =>
@@ -56,16 +58,16 @@ const createTopoGraph = (self) => {
               return acc;
             }, {});
 
-            elements = elements.map(item => {
-              const newItem = structuredClone(item)
+            elements = elements.map((item) => {
+              const newItem = structuredClone(item);
               newItem.tempId = item.id;
-              delete newItem.id
+              delete newItem.id;
               return newItem;
             });
 
             const lines = [];
             const linesGroup = groupBy(getAllEdge, (item) => item.id);
-            Object.keys(linesGroup).forEach(item => {
+            Object.keys(linesGroup).forEach((item) => {
               if (linesGroup[item].length > 1) {
                 delete linesGroup[item][0].id;
                 const line = linesGroup[item][0];
@@ -73,9 +75,9 @@ const createTopoGraph = (self) => {
                 line.tempToId = line.target;
                 delete line.fromId;
                 delete line.toId;
-                lines.push(line)
+                lines.push(line);
               }
-            })
+            });
 
             const topologySaveData = {
               id: res.data,
@@ -88,87 +90,66 @@ const createTopoGraph = (self) => {
               // *3. 切换到新图
               leftTreeVue.getCategoryTree(() => {
                 // leftTreeVue.nodeClick({ id: treeId, isLeaf: true });
-                self.$success("子图创建成功！")
-              })
-            })
+                self.$success("子图创建成功！");
+              });
+            });
           });
         }
       });
     },
-    '创建'
+    "创建"
   );
-}
+};
 
-const deleteEventHandle = (allSelectedNodes, allSelectedEdges, mainTopo, event) => {
+const deleteEventHandle = (
+  allSelectedNodes,
+  allSelectedEdges,
+  mainTopo,
+  event
+) => {
   return {
     label: "删除",
     name: "resourceDelete",
     onClick: () => {
       const deleteGroup = [];
       const deleteItems = [];
-      allSelectedNodes.forEach(item => {
+      allSelectedNodes.forEach((item) => {
         const model = item.getModel();
         if (model.resourceId) {
-          deleteGroup.push(model.resourceId)
+          deleteGroup.push(model.resourceId);
           deleteItems.push(item);
         }
-      })
+      });
 
-      allSelectedEdges.forEach(item => {
+      allSelectedEdges.forEach((item) => {
         const model = item.getModel();
         if (model.resourceId) {
-          deleteGroup.push(model.resourceId)
+          deleteGroup.push(model.resourceId);
           deleteItems.push(item);
         }
-      })
+      });
 
       if (event && event.item) {
         const model = event.item.getModel();
         if (model.resourceId) {
           // 右键物理资源的场景
-          deleteGroup.push(model.resourceId)
+          deleteGroup.push(model.resourceId);
           deleteItems.push(event.item);
         }
       }
 
       if (deleteGroup.length === 0) {
         // 删除图元
-
-        mainTopo.$refs.contextMenuDeleteDialog.show();
-        mainTopo.delete({
-          callback: () => {
-            mainTopo.save();
-          }
-        });
+        mainTopo.$refs.contextMenuDeleteDialog.virtualNodeDelete();
       } else {
         //删除资源
-        mainTopo.$hiteConfirm('确认删除选中的资源吗?', '提示', {
-          confirmButtonText: '确定',
-          cancelButtonText: '取消',
-          type: 'info',
-        }).then(() => {
-          resourceService.deletesByTopology(deleteGroup.join(',')).then(res => {
-            if (res.status == 200) {
-              mainTopo.$deleteInfo(res.data);
-              deleteItems.forEach(item => {
-                mainTopo.graph.removeItem(item);
-              })
-              mainTopo.graph.emit('aftercreateedge')
-            } else {
-              mainTopo.$error("删除失败", res);
-            }
-          })
-        }).catch(res => {
-
-        })
+        mainTopo.$refs.contextMenuDeleteDialog.resourceDelete({
+          deleteGroup,
+          deleteItems,
+        });
       }
-
-
     },
-  }
-}
+  };
+};
 
-export {
-  createTopoGraph,
-  deleteEventHandle
-}
+export { createTopoGraph, deleteEventHandle };
