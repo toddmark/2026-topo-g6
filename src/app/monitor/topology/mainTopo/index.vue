@@ -210,6 +210,7 @@ import {
   executeAnimation,
   updateArrowColor,
   globalConfigApplyElement,
+  allNodesIsSyncNode,
 } from "../g6Assets/utils";
 
 // mixins
@@ -383,6 +384,7 @@ export default {
       observerUtil: new ResizeObserverUtil(),
       lldpViewVisible: false,
       needToFitview: false,
+      needAutoLayout: false,
     };
   },
 
@@ -662,6 +664,7 @@ export default {
               });
             })
             .finally(() => {
+              this.needAutoLayout = allNodesIsSyncNode(structuredClone(data.elements));
               this.topoData.edges = edgesToG6(
                 data.lines,
                 this.config,

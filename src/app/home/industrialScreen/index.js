@@ -10,7 +10,7 @@ import IndustrialScreenTopoGt from "@/app/home/industrialScreen/topoGt/index.vue
 import IndustrialScreenTopoFengJiaTa from "@/app/home/industrialScreen/topoFengJiaTa/index.vue";
 import industrialScreenService from '@/api/home/industrialScreenService.js';
 import OverviewEarth from "./overviewEarth/index.vue";
-import Configdialog from "./configdialog/index.vue"
+import Configdialog from "./configDialog/index.vue"
 
 import widgetService from "@/api/home/widget/widgetService";
 import settingService from "@/api/monitor/settingService.js";

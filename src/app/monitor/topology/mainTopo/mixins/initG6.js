@@ -357,12 +357,19 @@ export default {
               },
             },
           ],
-          // layout: {
-          //   type: "Grid",
-          //   unitRadius: 50,
-          //   center: [500, 300],
-          // },
         },
+        // layout: {
+        //   type: "grid",
+        //   unitRadius: 50,
+        //   center: [500, 300],
+        // },
+
+        // layout:{
+        //   type: "forceAtlas2",
+        //   preventOverlap: true,
+        //   kr: 100,
+        //   kg: 1,
+        // },
         defaultNode: {
           type: "topo-node",
         },
@@ -442,7 +449,6 @@ export default {
             },
           },
         },
-
         edgeStateStyles: {
           selected: {
             lineWidth: 4,
@@ -646,6 +652,16 @@ export default {
           item.update(model);
         }
       });
+
+      if (this.needAutoLayout) {
+        this.graph.destroyLayout();
+        this.graph.updateLayout({
+          type: "forceAtlas2",
+          preventOverlap: true,
+          kr: 100,
+          kg: 1,
+        });
+      }
     },
     sortAndUpdateVirtualNode() {
       const readyToSort = [];

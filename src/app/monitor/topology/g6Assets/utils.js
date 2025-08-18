@@ -1470,6 +1470,14 @@ const shouldInteraction = ({ self }) => {
   return true;
 };
 
+const allNodesIsSyncNode = (data) => {
+  if (data.length === 0) {
+    return false;
+  } else {
+    return data.every((item) => item.x === null);
+  }
+};
+
 export {
   nodesToServer,
   getFloatImgModels,
@@ -1500,4 +1508,5 @@ export {
   hasPermission,
   shouldInteraction,
   isTerminalNode,
+  allNodesIsSyncNode,
 };
