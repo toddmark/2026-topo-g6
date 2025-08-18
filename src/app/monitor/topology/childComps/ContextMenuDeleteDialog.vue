@@ -39,6 +39,7 @@ export default {
       isResource: true,
       deleteItems: [],
       deleteGroup: [],
+      singleModel: null,
     };
   },
 
@@ -53,6 +54,7 @@ export default {
       this.isResource = true;
       this.deleteItems = [];
       this.deleteGroup = [];
+      this.singleModel = null;
     },
     virtualNodeDelete() {
       this.visible = true;
@@ -68,31 +70,42 @@ export default {
     singleNodeDelete(model) {
       this.visible = true;
       this.isResource = model.resourceId ? true : false;
-      // todo 处理单个图元的处理
+      this.type = 'single-node-delete';
+      this.singleModel = model;
+    },
+    onlyDeleteTopoNode() {
+      this.topoRef.delete({
+        sourceType: 'component',
+        callback: () => {
+          this.topoRef.save(() => {});
+        }
+      });
+    },
+    deleteResourceService(resourceId = '') {
+      resourceService.deletesByTopology(resourceId).then(res => {
+        if (res.status == 200) {
+          this.topoRef.$deleteInfo(res.data);
+          this.deleteItems.forEach(item => {
+            this.topoRef.graph.removeItem(item);
+          })
+          if(this.singleModel) {
+            const item = this.topoRef.graph.findById(this.singleModel.id);
+            this.topoRef.graph.removeItem(item);
+          }
+          this.topoRef.graph.emit('aftercreateedge')
+        } else {
+          this.topoRef.$error("删除失败", res);
+        }
+      })
     },
     confirm() {
       if (this.type === 'virtual-node') {
-        this.topoRef.delete({
-          sourceType: 'component',
-          callback: () => {
-            this.topoRef.save();
-          }
-        });
+        this.onlyDeleteTopoNode();
       }
 
       if (this.type === 'resource-node-delete') {
         if (this.checkDeleteResource) {
-          resourceService.deletesByTopology(this.deleteGroup.join(',')).then(res => {
-            if (res.status == 200) {
-              this.topoRef.$deleteInfo(res.data);
-              this.deleteItems.forEach(item => {
-                this.topoRef.graph.removeItem(item);
-              })
-              this.topoRef.graph.emit('aftercreateedge')
-            } else {
-              this.topoRef.$error("删除失败", res);
-            }
-          })
+          this.deleteResourceService(this.deleteGroup.join(','))
         } else {
           this.deleteItems.forEach(item => {
             // deleteItems 既有图元也有链路，如果先删除了图元，就需要判断链路是否被销毁
@@ -101,6 +114,18 @@ export default {
             }
           });
         }
+      }
+
+      if (this.type === 'single-node-delete') {
+        // todo 处理单个图元的删除
+        if (this.checkDeleteResource) {
+          // 勾选删除
+          this.deleteResourceService(this.singleModel.resourceId.toString())
+        } else {
+          // 不勾选删除，则删除图元
+          this.onlyDeleteTopoNode();
+        }
+        this.singleModel = null;
       }
 
       this.visible = false;
