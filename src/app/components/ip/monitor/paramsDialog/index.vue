@@ -77,20 +77,6 @@
             </hite-form-item>
           </hite-col>
           <hite-col :span="12">
-            <hite-form-item label="tcp端口" prop="tcpPorts">
-              <hite-select
-                v-model="settings.tcpPorts"
-                :options="tcpPortOptions"
-                allow-create
-                filterable
-                default-first-option
-                multiple
-                placeholder="请选择"
-                @change="changePortsOptions"
-              ></hite-select>
-            </hite-form-item>
-          </hite-col>
-          <hite-col :span="12">
             <hite-form-item label="是否开启ARP" prop="arpEnable">
               <hite-switch
                 v-model="settings.arpEnable"
