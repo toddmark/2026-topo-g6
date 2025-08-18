@@ -1,5 +1,6 @@
 import getNodes from "./nodes";
 import getEdgeClickItems from "./edges";
+import getComboClickItems from "./combo";
 import getCanvasMenu from "./canvas";
 import { createTopoGraph } from "./nodesEvent";
 import { isFloatImgById } from "../../../g6Assets/utils";
@@ -22,9 +23,9 @@ export default {
           return false;
         }
 
-        if (isFloatImgById(model.id)) {
-          return false;
-        }
+        // if (isFloatImgById(model.id)) {
+        //   return false;
+        // }
 
         const { config } = model;
 
@@ -42,20 +43,6 @@ export default {
           // 右键单个图元的判断条件
           // 示意图元的删除
           const mode = this.graph.getCurrentMode();
-          if (mode === "default" && config?.isVirtualNode) {
-            items.push({
-              label: "删除",
-              onClick: () => {
-                this.graph.setItemState(event.item, "selected", true);
-                this.$refs.contextMenuDeleteDialog.virtualNodeDelete();
-                // this.delete({
-                //   callback: () => {
-                //     this.save();
-                //   },
-                // });
-              },
-            });
-          }
           if (config?.isVirtualEdge || config?.hasDeleted) {
             return false;
           }
@@ -76,14 +63,17 @@ export default {
           }
         }
         if (type === "edge") {
-          // 编辑态没有右键
-          if (this.$refs["topoTool"].isEdit) {
-            return;
-          }
           // 链路右键
           const edges = getEdgeClickItems(this, event.item);
           items = items.concat(edges);
         }
+
+
+        if (type === 'combo') {
+          const combos = getComboClickItems(this, event.item);
+          items = items.concat(combos);
+        }
+
         if (items.length === 0 || items.every((item) => item.label === "")) {
           return false;
         }

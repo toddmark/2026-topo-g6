@@ -4,13 +4,16 @@
     <div class="content">
       <div class="icon-line">
         <svg-icon class="icon-left" icon-class="a-Group2894"></svg-icon>
-        <span class="info"> 是否确认删除所选图元？ </span>
+        <span class="info"> 是否确认删除？ </span>
       </div>
       <p v-if="isResource" class="tip">
         <hite-checkbox v-model="checkDeleteResource" class="tip-checkbox" />
         <span class="tip-p">
-          同时彻底删除资源（从系统中彻底删除所选资源且相关的实时告警会自动恢复）
+          同时删除资源
         </span>
+        <div class="bottom-tip">
+          <i class="el-icon-info" style="color: #4297ec;"></i>&ensp;彻底删除所选资源且相关的实时告警会自动恢复
+        </div>
       </p>
     </div>
     <div slot="footer" class="dialog-footer">
@@ -77,7 +80,7 @@ export default {
       this.topoRef.delete({
         sourceType: 'component',
         callback: () => {
-          this.topoRef.save(() => {});
+          this.topoRef.save(() => { });
         }
       });
     },
@@ -88,7 +91,7 @@ export default {
           this.deleteItems.forEach(item => {
             this.topoRef.graph.removeItem(item);
           })
-          if(this.singleModel) {
+          if (this.singleModel) {
             const item = this.topoRef.graph.findById(this.singleModel.id);
             this.topoRef.graph.removeItem(item);
           }
@@ -107,12 +110,7 @@ export default {
         if (this.checkDeleteResource) {
           this.deleteResourceService(this.deleteGroup.join(','))
         } else {
-          this.deleteItems.forEach(item => {
-            // deleteItems 既有图元也有链路，如果先删除了图元，就需要判断链路是否被销毁
-            if (!item.destroyed) {
-              this.topoRef.graph.removeItem(item);
-            }
-          });
+          this.onlyDeleteTopoNode();
         }
       }
 
@@ -144,6 +142,7 @@ export default {
 .content {
   padding: 20px 40px;
   font-size: 16px;
+  color: var(--basic-font-color);
 
   .icon-line {
     display: flex;
@@ -175,6 +174,15 @@ export default {
     display: inline-block;
     margin-left: 10px;
     width: 290px;
+  }
+
+  .bottom-tip {
+    margin-top: 6px;
+    margin-left: 40px;
+    background: rgba(20, 137, 244, 0.10);
+    padding: 2px;
+    width: 380px;
+    padding-left: 10px;
   }
 }
 </style>

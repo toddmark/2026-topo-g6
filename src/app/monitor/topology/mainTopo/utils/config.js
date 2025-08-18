@@ -117,8 +117,8 @@ export const getBgSetDialogCfg = () => {
 };
 
 export const EDGE_RIGHT_MENU = [
-  { id: 1, label: "当前告警", checked: true },
-  { id: 2, label: "性能详情", checked: true },
-  { id: 3, label: "资源详情", checked: true },
-  { id: 4, label: "删除", checked: true },
+  { id: 1, label: "当前告警", name: "real_time_alarm",  checked: true },
+  { id: 2, label: "性能详情", name: "indicator_detail", checked: true },
+  { id: 3, label: "资源详情", name: "config_detail", checked: true },
+  { id: 4, label: "删除", name: "delete", checked: true },
 ];

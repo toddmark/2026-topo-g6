@@ -655,7 +655,7 @@ export default {
               data.elements.forEach((element) => {
                 let deleted = false;
                 if (!isVirtualNode(element)) {
-                  if (!existedResourceIds.includes(element.resourceId)) {
+                  if (!existedResourceIds.includes(element.resourceId) && element.config?.resourceInfo) {
                     // 资源被删除
                     if (!element.config) {
                       element.config = {

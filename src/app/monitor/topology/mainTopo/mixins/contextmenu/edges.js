@@ -11,7 +11,8 @@ const getEdgeClickItems = (mainTopo, item) => {
   let result = [];
   const originContextMenu = EDGE_RIGHT_MENU;
   let RIGHT_MENU = [];
-  const overContextMenu = mainTopo.$$hiteConfig.topo.config.edge.overContextMenu;
+  const overContextMenu =
+    mainTopo.$$hiteConfig.topo.config.edge.overContextMenu;
   if (overContextMenu) {
     RIGHT_MENU = overContextMenu.map((item) => {
       return originContextMenu.find((originItem) => originItem.id === item);
@@ -41,6 +42,7 @@ const getEdgeClickItems = (mainTopo, item) => {
             // toDetail.call(mainTopo, model.resourceId, null, 1)
             result.push({
               label: item.label,
+              name: item.name,
               onClick: () => {
                 mainTopo.openCurrAlarmDialog(model.resourceId);
               },
@@ -50,8 +52,12 @@ const getEdgeClickItems = (mainTopo, item) => {
             // toDetail.call(mainTopo, model.resourceId, model.resourceClass, 2)
             result.push({
               label: item.label,
+              name: item.name,
               onClick: () => {
-                mainTopo.openResourcePerformanceDialog(model.resourceClass, model.resourceId, "performance",
+                mainTopo.openResourcePerformanceDialog(
+                  model.resourceClass,
+                  model.resourceId,
+                  "performance",
                   {
                     label: resourceInfo.label,
                   }
@@ -63,8 +69,12 @@ const getEdgeClickItems = (mainTopo, item) => {
             // toDetail.call(mainTopo, model.resourceId, model.resourceClass, 3)
             result.push({
               label: item.label,
+              name: item.name,
               onClick: () => {
-                mainTopo.openResourcePerformanceDialog(model.resourceClass, model.resourceId, "resource",
+                mainTopo.openResourcePerformanceDialog(
+                  model.resourceClass,
+                  model.resourceId,
+                  "resource",
                   {
                     label: resourceInfo.label,
                   }
@@ -74,13 +84,27 @@ const getEdgeClickItems = (mainTopo, item) => {
             break;
           case 4:
             // toDetail.call(mainTopo, model.resourceId, model.resourceClass, 3)
-            if (hasPermission("cmdb:resource:PhysicalLink:del", mainTopo.$store.getters.permissions)) {
+            if (
+              hasPermission(
+                "cmdb:resource:PhysicalLink:del",
+                mainTopo.$store.getters.permissions
+              )
+            ) {
               result.push({
                 label: item.label,
+                name: item.name,
                 onClick: () => {
-                  const allSelectedEdges = mainTopo.graph.findAllByState("edge", "selected");
+                  const allSelectedEdges = mainTopo.graph.findAllByState(
+                    "edge",
+                    "selected"
+                  );
                   if (allSelectedEdges.length > 0) {
-                    deleteEventHandle([], allSelectedEdges, mainTopo, null).onClick();
+                    deleteEventHandle(
+                      [],
+                      allSelectedEdges,
+                      mainTopo,
+                      null
+                    ).onClick();
                   } else {
                     deleteEventHandle([], [], mainTopo, {
                       item: edgeItem,
@@ -96,12 +120,19 @@ const getEdgeClickItems = (mainTopo, item) => {
   }
 
   setTimeout(() => {
-    const menuContainer = document.getElementsByClassName("custom-topo-context")[0];
+    const menuContainer = document.getElementsByClassName(
+      "custom-topo-context"
+    )[0];
     if (menuContainer) {
       menuContainer.style.opacity = 1;
     }
   }, 100);
 
+  // 编辑态只有删除
+  if (mainTopo.$refs["topoTool"].isEdit) {
+    result= result.filter(item => item.name === "delete")
+    return result;
+  }
   return result;
 };
 
