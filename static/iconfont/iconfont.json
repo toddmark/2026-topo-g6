@@ -6,6 +6,27 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "44928493",
+      "name": "力导向",
+      "font_class": "lidaoxiang",
+      "unicode": "e701",
+      "unicode_decimal": 59137
+    },
+    {
+      "icon_id": "44847646",
+      "name": "端口-不显示",
+      "font_class": "duankou-buxianshi",
+      "unicode": "e6ff",
+      "unicode_decimal": 59135
+    },
+    {
+      "icon_id": "44847645",
+      "name": "端口-显示",
+      "font_class": "duankou-xianshi",
+      "unicode": "e700",
+      "unicode_decimal": 59136
+    },
+    {
       "icon_id": "44576743",
       "name": "标签页",
       "font_class": "biaoqianye",
