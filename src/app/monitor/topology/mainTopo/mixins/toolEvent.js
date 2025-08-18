@@ -305,7 +305,7 @@ export default {
               // center: [0, 0],
               type: "grid",
               begin: [0, 0],
-              nodeSize: 150,
+              nodeSize: 300,
               preventOverlap: true,
               preventOverlapPadding: 600,
             },
