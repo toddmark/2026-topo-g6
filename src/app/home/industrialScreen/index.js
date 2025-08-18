@@ -9,14 +9,20 @@ import IndustrialScreenTopoRef from "@/app/home/industrialScreen/topoRef/index.v
 import IndustrialScreenTopoGt from "@/app/home/industrialScreen/topoGt/index.vue";
 import IndustrialScreenTopoFengJiaTa from "@/app/home/industrialScreen/topoFengJiaTa/index.vue";
 import industrialScreenService from '@/api/home/industrialScreenService.js';
+import OverviewEarth from "./overviewEarth/index.vue";
+import Configdialog from "./configdialog/index.vue"
+
+import widgetService from "@/api/home/widget/widgetService";
+import settingService from "@/api/monitor/settingService.js";
+import headerBgJSON from "/static/images/custom/zjm/header-bg.json";
 import { debounce } from "lodash";
 
 // import './mock.js';
-import fengJiaTaMock from "./topoFengJiaTa/mock.json";
-import midLeftJson from "./midLeft.json"
-import midRightJson from "./midRight.json"
-import midTopJson from "./midTop.json"
-import topJson from "./top.json"
+// import fengJiaTaMock from "./topoFengJiaTa/mock.json";
+// import midLeftJson from "./midLeft.json"
+// import midRightJson from "./midRight.json"
+// import midTopJson from "./midTop.json"
+// import topJson from "./top.json"
 
 const $designWidth = 1920;
 const $designHeight = 1080;
@@ -35,16 +41,18 @@ export default {
     industrialScreenPerformance2Top10,
     IndustrialScreenTopoGt,
     IndustrialScreenTopoFengJiaTa,
+    OverviewEarth,
+    Configdialog,
   },
   computed: {},
   data() {
     return {
-      imageJson: {
-        midLeftImage: { jsonData: midLeftJson },
-        midRightImage: { jsonData: midRightJson },
-        midTopImage: { jsonData: midTopJson },
-        topImage: { jsonData: topJson },
-      },
+      // imageJson: {
+      //   midLeftImage: { jsonData: midLeftJson },
+      //   midRightImage: { jsonData: midRightJson },
+      //   midTopImage: { jsonData: midTopJson },
+      //   topImage: { jsonData: topJson },
+      // },
       containerWidth: 0,
       containerHeight: 0,
       containerMarginLeft: 0,
@@ -53,7 +61,12 @@ export default {
       date: this.dateStr(),
       config: null,
       refreshKey: 0,
-      resizeObserver: null
+      resizeObserver: null,
+      centerData: null,
+      title: "海得工业智能网管软件",
+      headerBgLottieOptions: {
+        jsonData: headerBgJSON,
+      },
     }
   },
   mounted() {
@@ -74,6 +87,24 @@ export default {
         })
       }
     })
+    const params = {
+      config: {
+        hasSetting: true,
+        name: "network_hardware",
+        id: 19,
+        label: "24小时运行概览",
+        showLabel: "0",
+        frequency: 300,
+      },
+    };
+    widgetService
+      .queryWidgetByName("operational_overview", params)
+      .then((res) => {
+        if (res.status === 200) {
+          this.centerData = res.data;
+        }
+      });
+      this.getTitle();
   },
   beforeDestroy() {
     // window.removeEventListener('resize', this.handleResize);
@@ -122,5 +153,21 @@ export default {
         this.containerScaleY = this.containerHeight / $designHeight;
       });
     }, 200),
+    openSet() {
+      this.$refs.config.visible = true;
+      this.$emit('stopPlay',{configShow: true});
+    },
+    getTitle() {
+      settingService.get("industrial_widescreen_title").then((res) => {
+        if (res.status === 200) {
+          try {
+            const form = JSON.parse(res.data);
+            this.title = form.title;
+          } catch (error) {
+
+          }
+        }
+      });
+    },
   },
 }
