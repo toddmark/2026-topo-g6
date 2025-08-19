@@ -548,9 +548,10 @@ const getNodes = (mainTopo, event) => {
         }
       }
     }
-    if (config?.isVirtualNode) {
+    if (config?.isVirtualNode && allSelectedNodes.length === 1) {
       result.push({
         label: "删除",
+        name: "virtualNodeDelete",
         onClick: () => {
           mainTopo.graph.setItemState(event.item, "selected", true);
           mainTopo.$refs.contextMenuDeleteDialog.virtualNodeDelete();

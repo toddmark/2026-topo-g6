@@ -41,7 +41,6 @@ export default {
           });
         } else {
           // 右键单个图元的判断条件
-          // 示意图元的删除
           const mode = this.graph.getCurrentMode();
           if (config?.isVirtualEdge || config?.hasDeleted) {
             return false;
