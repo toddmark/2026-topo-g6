@@ -76,7 +76,7 @@ export default {
           usedAndRemain.push(`已用${nodeCountUsed}个`);
         }
         if (nodeIpCountUsed > 0) {
-          usedAndRemain.push(`其中ip占用${nodeIpCountUsed}个`);
+          usedAndRemain.push(`其中未知设备占用${nodeIpCountUsed}个`);
         }
 
         if (typeof nodeCountLeft === "number") {
