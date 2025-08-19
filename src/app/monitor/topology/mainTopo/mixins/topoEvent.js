@@ -751,15 +751,30 @@ export default {
         }
       });
 
+      document.addEventListener("fullscreenchange", this.fullScreenChange);
+
       window.onresize = () => {
         if (!graph || graph.get("destroyed")) return;
-        const container = document.getElementById("mountNode");
+        const container = document.getElementById(this.mountNodeId);
         if (!container || !container.scrollWidth || !container.scrollHeight)
           return;
         graph.changeSize(container.scrollWidth, container.scrollHeight);
       };
 
       this.sortLayerOrder();
+    },
+
+    fullScreenChange() {
+      if (document.fullscreenElement) {
+      } else {
+        const container = document.getElementsByClassName(
+          "main-topo-container"
+        )[0];
+        this.graph.changeSize(
+          container.clientWidth,
+          container.clientHeight
+        );
+      }
     },
 
     sortLayerOrder(fn) {

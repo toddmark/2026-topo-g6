@@ -451,6 +451,7 @@ export default {
       this.graph.destroy();
       this.graph.off();
       this.graph = null;
+      document.removeEventListener("fullscreenchange", this.fullScreenChange);
     }
 
     if (this.resizeObserver) {
