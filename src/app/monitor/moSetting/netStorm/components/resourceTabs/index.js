@@ -67,20 +67,11 @@ export default {
         this.ifResourceTopoShown || ifSelectResourceTopo;
     },
     addResource(params) {
-      resourceMutations.add({ ...params, uuid: this.uuid });
-
       // 等待渲染完成
       setTimeout(() => {
         if (this.$refs.resourceTopo) {
           const { list } = params;
-          const newNodes = nodesToG6({ nodes: list, vm: this });
-
-          newNodes.forEach((node) => {
-            this.$refs.resourceTopo.$refs.topo.G6UtilIns.graph.addItem(
-              "node",
-              node
-            );
-          });
+          this.$refs.resourceTopo.addNodes({ list });
         }
       }, 0);
     },
@@ -101,20 +92,11 @@ export default {
       }, 0);
     },
     addLink(params) {
-      linkMutations.add({ ...params, uuid: this.uuid });
-
       // 等待渲染完成
       setTimeout(() => {
         if (this.$refs.resourceTopo) {
           const { list } = params;
-          const newEdges = edgesToG6({ edges: list });
-
-          newEdges.forEach((edge) => {
-            this.$refs.resourceTopo.$refs.topo.G6UtilIns.graph.addItem(
-              "edge",
-              edge
-            );
-          });
+          this.$refs.resourceTopo.addLinks({ list });
         }
       }, 0);
     },

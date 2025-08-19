@@ -14,6 +14,7 @@ import AddResourceDialog from "../addResourceDialog/index.vue";
 import {
   edgesToG6,
   nodesToG6,
+  addXAndY,
   changeArrangementMode,
   getLayoutMap,
 } from "./utils/index";
@@ -134,20 +135,29 @@ export default {
       this.loading = loading;
     },
 
-    addResource({ resourceList, resourceLinks }) {
-      resourceMutations.add({ uuid: this.uuid, list: resourceList });
-      linkMutations.add({ uuid: this.uuid, list: resourceLinks });
+    addNodes({ list }) {
+      resourceMutations.add({ uuid: this.uuid, list });
+      let newNodes = nodesToG6({ nodes: list, vm: this });
 
-      const newNodes = nodesToG6({ nodes: resourceList, vm: this });
-      const newEdges = edgesToG6({ edges: resourceLinks });
+      newNodes = addXAndY({ nodes: newNodes, vm: this });
 
       newNodes.forEach((node) => {
         this.$refs.topo.G6UtilIns.graph.addItem("node", node);
       });
+    },
+
+    addLinks({ list }) {
+      linkMutations.add({ uuid: this.uuid, list });
+      const newEdges = edgesToG6({ edges: list });
 
       newEdges.forEach((edge) => {
         this.$refs.topo.G6UtilIns.graph.addItem("edge", edge);
       });
+    },
+
+    addResource({ resourceList, resourceLinks }) {
+      this.addNodes({ list: resourceList });
+      this.addLinks({ list: resourceLinks });
     },
 
     changePort({ model, list }) {
