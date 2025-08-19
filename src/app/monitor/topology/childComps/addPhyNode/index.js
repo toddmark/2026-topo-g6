@@ -2,7 +2,7 @@ import resourceService from "@/api/cmdb/resourceService";
 import ItemVue from "@/views/frame/components/LeftMenu/Item.vue";
 import { topoNodeData } from "../../constant";
 import recordService from "@/api/discovery/recordService";
-import { formatEdgeLabel } from "../../g6Assets/utils";
+import { edgesToG6, formatEdgeLabel, getDefaultColor, globalConfigApplyElement } from "../../g6Assets/utils";
 import alarmService from "@/api/monitor/alarmService";
 import { getHubLink } from "@/api/topology/index";
 import { drawHubPath, handleHubPath } from "./hubPathAlgorithm";
@@ -312,6 +312,7 @@ export default {
               let edge = {
                 ...item,
                 id: `temp_${item.id}`,
+                type: "topo-line",
                 config: { resourceInfo: null, arrow: "topo-line" },
                 source: "",
                 target: "",
@@ -362,6 +363,7 @@ export default {
                 }
               }
 
+
               if (!isExist) {
                 createEdge.push(edge);
               }
@@ -388,7 +390,7 @@ export default {
           }
           resourceService.topoPeek(edgesResourceIds).then((res) => {
             createEdge.forEach((item) => {
-              const newModel = { ...item };
+              let newModel = { ...item };
               const resourceInfo =
                 res.data.filter((dItem) => dItem.id === item.resourceId)[0] ||
                 {};
@@ -400,6 +402,14 @@ export default {
               // 默认链路名称处理
               newModel.config.linkLabelType = this.topoConfig.linkLabelType;
               newModel.label = formatEdgeLabel(newModel);
+              this.topoConfig.lineTextColor = getDefaultColor();
+              newModel = globalConfigApplyElement(newModel, this.topoConfig, {
+                AlarmLevel: this.__getTopoAlarmLevel(),
+              });
+              newModel = edgesToG6([newModel], this.topoConfig, this.graph, {
+                AlarmLevel: this.__getTopoAlarmLevel(),
+              })[0]
+
               const getCurrentId = this.graph
                 .getEdges()
                 .map((item) => item.getModel().id);
