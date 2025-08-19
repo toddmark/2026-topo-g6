@@ -913,16 +913,18 @@ export default {
         overflow: hidden;
         text-overflow: ellipsis;
       }
-      .blue-link {
-        cursor: pointer;
-        color: #39ADFF;
-      }
       ::v-deep .static-table-container > .table-wrapper > .static-table-wrapper .el-table__expanded-cell[class*=cell] {
         padding: 8px 8px 8px 0px;
       }
     }
   }
 }
+
+.blue-link {
+  cursor: pointer;
+  color: #39ADFF;
+}
+
 .now-and-past-panel {
   position: absolute;
   left: 350px;
