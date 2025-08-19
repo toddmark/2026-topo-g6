@@ -5,7 +5,7 @@ export const getDefaultPlan = ({ vm }) => {
   if (ifAddMode) {
     defaultPlan = {
       label: "",
-      importMode: "manual",
+      importMode: "auto",
       method: "direct",
       ipRanges: [],
       excludeIpRanges: [],
