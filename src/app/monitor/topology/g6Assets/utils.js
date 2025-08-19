@@ -1521,7 +1521,6 @@ const isNodeInCollapseCombo = (item, combo) => {
   }
   if (combo.collapsed) {
     let result =  combo.children.some((child) => child.id == item.id)
-    console.log('drr',result);
     return result;
   }
 }
