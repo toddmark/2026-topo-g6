@@ -151,6 +151,7 @@ import {
   formatEdgeLabel,
   getAlignType,
 } from "@/app/monitor/topology/g6Assets/utils";
+import { set } from "lodash";
 
 export default {
   name: "HportalStormAlarmPlay",
@@ -321,8 +322,8 @@ export default {
           const node = this.graph.findById(item.id);
           let update = true;
 
-          const model = node.getModel();
-          if(model.stormAlarmCount === item.alarmCount) {
+          const model = node?.getModel();
+          if(model && model.stormAlarmCount === item.alarmCount) {
             update = false;
           }
 
@@ -546,9 +547,7 @@ export default {
             }
 
             this.graph.fitView(20);
-            setTimeout(() => {
-              this.graph.positionsAnimate();
-            }, 0);
+            this.graph.positionsAnimate();
           } else {
             const subgraphLayout = new G6.Layout[
               layoutConfig[this.layoutType].type
@@ -574,6 +573,10 @@ export default {
 
             // 图实例根据数据更新节点位置
             this.graph.positionsAnimate();
+            setTimeout(() => {
+            this.graph.fitView(20);
+            this.graph.fitCenter();
+            }, 500);
           }
 
           break;

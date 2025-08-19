@@ -421,7 +421,7 @@ export default {
             this.graph.positionsAnimate();
           }
 
-          // 这里应该优化为布局结束后回调 additem
+          // 这里应该优化为布局结束后回调 additem, 应该有afterlayout 之类的方法
           setTimeout(() => {
             specialNodes.LockedNodesTool.add();
             specialNodes.FloatBgNodesTool.add();
