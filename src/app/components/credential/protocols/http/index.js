@@ -28,8 +28,15 @@ export default {
   },
   data() {
     return {
+      locationVisible:false,
       rules: this.ifDetailMode ? {} : getFormRules(),
     };
+  },
+  created() {
+    // 初始化时判断
+    if (this.form.parameters.resource === 'Nginx') {
+      this.locationVisible = true
+    }
   },
   computed: {
     inputPlaceholder() {
@@ -46,5 +53,12 @@ export default {
     protocolChange(val) {
       this.$emit("protocol-change", val);
     },
+    resourceChange(val) {
+      if(val === 'Nginx') {
+        this.locationVisible = true;
+      } else {
+        this.locationVisible = false;
+      }
+    }
   },
 };

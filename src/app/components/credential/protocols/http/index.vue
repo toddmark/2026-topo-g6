@@ -79,8 +79,18 @@
               <hite-form-item label="资源类型" prop="parameters.resource">
                 <hite-select
                   v-model="form.parameters.resource"
+                  @change="resourceChange"
                   enum="credential_http_type"
                 ></hite-select>
+              </hite-form-item>
+            </hite-col>
+            <hite-col :span="12" key="parameters.location" v-if="locationVisible">
+              <hite-form-item label="状态URL" prop="parameters.location" >
+                <hite-input
+                  v-model="form.parameters.location"
+                  :placeholder="inputPlaceholder"
+                  maxlength="50"
+                ></hite-input>
               </hite-form-item>
             </hite-col>
             <hite-col :span="24" key="description">

@@ -1478,6 +1478,37 @@ const allNodesIsSyncNode = (data) => {
   }
 };
 
+const floatImageTool = (graph) => {
+  const nodes = graph.getNodes();
+  return {
+    disableInteract() {
+      nodes.forEach((node) => {
+        const model = node.getModel();
+        if(isFloatImgById(model.id) ){
+          node.toBack();
+          node.enableCapture(false);
+        }
+      });
+    },
+    enableInteract()  {
+      nodes.forEach((node) => {
+        const model = node.getModel();
+        if(isFloatImgById(model.id) ){
+          node.enableCapture(true);
+        }
+      });
+    },
+    toBack() {
+      nodes.forEach((node) => {
+        const model = node.getModel();
+        if(isFloatImgById(model.id) ){
+          node.toBack();
+        }
+      });
+    }
+  }
+}
+
 export {
   nodesToServer,
   getFloatImgModels,
@@ -1509,4 +1540,5 @@ export {
   shouldInteraction,
   isTerminalNode,
   allNodesIsSyncNode,
+  floatImageTool,
 };
