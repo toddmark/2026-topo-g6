@@ -274,7 +274,10 @@ export default {
             // label: "辐射",
             radial: {
               type: "radial",
-              nodeSize: 600,
+              nodeSize: 50,
+              nodeSpacing: 100,
+              unitRadius: 300,
+              linkDistance: 300,
               preventOverlap: true, // 可选，必须配合 nodeSize
               strictRadial: false, // 可选
               workerEnabled: true,
