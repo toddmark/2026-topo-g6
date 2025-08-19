@@ -742,19 +742,22 @@ export default {
           break;
 
         case "exportPosition":
-          if (this.$refs.topoTool.showSaveTip) {
-            this.$hiteConfirm("导出前有未保存的位置变化，是否保存?", "提示", {
-              confirmButtonText: "保存",
-              cancelButtonText: "不保存",
-              type: "info",
-            }).then(() => {
-              this.save(() => {
-                exportPosition(this.currentTopoId);
+            if (
+              this.$refs.topoTool.handlePermission() &&
+              this.$refs.topoTool.showSaveTip
+            ) {
+              this.$hiteConfirm("导出前有未保存的位置变化，是否保存?", "提示", {
+                confirmButtonText: "保存",
+                cancelButtonText: "不保存",
+                type: "info",
+              }).then(() => {
+                this.save(() => {
+                  exportPosition(this.currentTopoId);
+                });
               });
-            });
-          } else {
-            exportPosition(this.currentTopoId);
-          }
+            } else {
+              exportPosition(this.currentTopoId);
+            }
           break;
 
         case "importPosition":
