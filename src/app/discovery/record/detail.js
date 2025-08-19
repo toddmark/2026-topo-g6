@@ -204,6 +204,11 @@ export default {
       // return this.record.status;
     },
     handleTabClick(ins) {
+      // 避免重复点击
+      if (ins.name === this.selectedTab) {
+        return;
+      }
+
       if (this.selectedTab === "importedLog") {
         const importedLogRef = this.$refs.importedLog;
 
