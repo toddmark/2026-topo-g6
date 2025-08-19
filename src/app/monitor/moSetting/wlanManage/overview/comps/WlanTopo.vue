@@ -16,7 +16,7 @@
 
 <script>
 import wlanService from '@/api/monitor/wlanService';
-import { getDefaultTopoNodeData } from '@/app/monitor/topology/config';
+import { getDefaultTopoNodeData } from '@/app/monitor/topology/config.js';
 import registryTopoNode from '@/app/monitor/topology/g6Assets/topoNode';
 import G6 from "@antv/g6";
 
@@ -69,7 +69,6 @@ export default {
           // 边集
           edges,
         };
-
         this.graph = new G6.Graph({
           container: 'wlan-topo', // 指定图画布的容器 id
           // 画布宽高
@@ -77,7 +76,7 @@ export default {
           height: this.$refs['topo-canvas'].clientHeight,
           linkCenter: true,
           modes: {
-            default: ['drag-canvas', ],
+            default: ['drag-canvas','drag-node', 'zoom-canvas'],
           },
           defaultNode: {
             type: "topo-node",
@@ -87,7 +86,10 @@ export default {
             lineWidth: 2,
           },
           layout: {
-            type: "radial"
+            type: "forceAtlas2",
+            preventOverlap: true,
+            kr: 500,
+            kg: 1,
           }
 
         });
@@ -95,6 +97,10 @@ export default {
         this.graph.data(data);
         // 渲染图
         this.graph.render();
+
+        this.graph.on("afterrender", () => {
+          this.graph.fitView(20);
+        })
       });
     }
   },
