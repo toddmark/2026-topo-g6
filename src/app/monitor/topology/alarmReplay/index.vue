@@ -11,7 +11,7 @@
               </hite-button>
             </el-tooltip>
             <el-tooltip v-if="play" class="item" effect="dark" content="暂停" placement="top">
-              <hite-button icon="&#xe6d4;" circle class="replay-btn" @click="alarmPlay">
+              <hite-button icon="&#xe6d4;" circle class="replay-btn" @click="stopPlay">
               </hite-button>
             </el-tooltip>
             <el-tooltip v-else class="item" effect="dark" content="播放" placement="top">
@@ -53,10 +53,11 @@
         </div>
       </div>
       <div class="play-control-footer">
-        <div class="play-control-item">
+        <div class="play-control-item" @mousedown="mousedown" @mouseup="mouseup">
           <el-slider class="slider" v-model="slider" :disabled="!form.timeRange" :show-tooltip="false"
             :min="form.timeRange ? +new Date(form.timeRange[0]) : 0"
-            :max="form.timeRange ? +new Date(form.timeRange[1]) : 1" :marks="marks" @change="sliderChange"></el-slider>
+            :max="form.timeRange ? +new Date(form.timeRange[1]) : 1" :marks="marks" @change="sliderChange"
+             ></el-slider>
         </div>
       </div>
     </div>
@@ -385,47 +386,46 @@ export default {
       });
     },
 
-    alarmPlay() {
-      this.play = !this.play;
-
-      if (this.play) {
-        let isLock = false;
-        this.playTimer = setInterval(() => {
-          this.playNextTime = this.currentTime + this.interval * 1000;
-          this.slider = this.currentTime;
-          if (this.currentTime > +new Date(this.form.timeRange[1])) {
-            clearInterval(this.playTimer);
-            this.play = false;
-            this.playTimer = null;
-            return;
+    stopPlay() {
+      this.play = false;
+      this.clearPlayTimer({ resetSlider: false });
+    },
+    alarmPlay(options) {
+      this.play = true;
+      let isLock = false;
+      this.playTimer = setInterval(() => {
+        this.playNextTime = this.currentTime + this.interval * 1000;
+        this.slider = this.currentTime;
+        if (this.currentTime > +new Date(this.form.timeRange[1])) {
+          clearInterval(this.playTimer);
+          this.play = false;
+          this.playTimer = null;
+          return;
+        }
+        if (isLock) {
+          return;
+        }
+        isLock = true;
+        alarmPlayback({
+          currentTime: this.currentTime,
+          playNextTime: this.playNextTime,
+          rangStartTime: this.form.timeRange[0],
+          rangEndTime: this.form.timeRange[1],
+          topologyId: Number(this.topologyId),
+          operate: null,
+          alarmType: this.alarmType.join(","),
+        }).then((res) => {
+          if (res.status == 200) {
+            this.page = res.data.alarmDataList ? res.data.alarmDataList : [];
+            this.pageCopy = JSON.parse(JSON.stringify(this.page));
+            isLock = false;
+          } else {
+            this.$errorTip(res.message);
+            this.clearPlayTimer();
           }
-          if (isLock) {
-            return;
-          }
-          isLock = true;
-          alarmPlayback({
-            currentTime: this.currentTime,
-            playNextTime: this.playNextTime,
-            rangStartTime: this.form.timeRange[0],
-            rangEndTime: this.form.timeRange[1],
-            topologyId: Number(this.topologyId),
-            operate: null,
-            alarmType: this.alarmType.join(","),
-          }).then((res) => {
-            if (res.status == 200) {
-              this.page = res.data.alarmDataList ? res.data.alarmDataList : [];
-              this.pageCopy = JSON.parse(JSON.stringify(this.page));
-              isLock = false;
-            } else {
-              this.$errorTip(res.message);
-              this.clearPlayTimer();
-            }
-          });
-          this.currentTime = this.playNextTime;
-        }, 1000);
-      } else {
-        this.clearPlayTimer({ resetSlider: false });
-      }
+        });
+        this.currentTime = this.playNextTime;
+      }, 1000);
     },
 
     changeOperate(type) {
@@ -541,6 +541,12 @@ export default {
           this.currentTime = this.playNextTime;
         }, 1000);
       }
+    },
+    mousedown(){
+      this.stopPlay();
+    },
+    mouseup() {
+      this.alarmPlay();
     },
     clearPlayTimer(params = {}) {
       const { resetSlider = true } = params;
