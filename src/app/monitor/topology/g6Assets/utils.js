@@ -559,8 +559,16 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
         }
       }
     }
+
+    // 同步全局设置
+    if (edge.config?.syncGlobalConfig) {
+      edge = globalConfigApplyElement(edge, topoConfig, options);
+      edge.config.syncGlobalConfig = false;
+    }
+
     result.push(edge);
   });
+
   return result;
 };
 
@@ -1404,12 +1412,22 @@ const globalConfigApplyElement = (model, config, options = {}) => {
       newModel.style.lineWidth = lineWidth;
       // lineTextColor
       newModel.style.text = lineTextColor;
+    } else {
+      newModel.style = {
+        lineWidth,
+        text: lineTextColor,
+      };
     }
     if (newModel.config) {
       // lineLabelType
       newModel.config.linkLabelType = linkLabelType;
       // lineFontSize
       newModel.config.fontSize = lineFontSize;
+    } else {
+      newModel.config = {
+        linkLabelType,
+        fontSize: lineFontSize,
+      };
     }
   }
 

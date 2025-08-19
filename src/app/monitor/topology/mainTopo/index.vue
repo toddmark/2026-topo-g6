@@ -588,7 +588,9 @@ export default {
                 if (!oldModel.config) {
                   if (item.metaClass === "PhysicalLink") {
                     oldModel.config = {
-                      linkLabelType: self.config.linkLabelType,
+                      // 可以注释掉，因为下面这行直接去做全局设置同步了
+                      // linkLabelType: self.config.linkLabelType,
+                      syncGlobalConfig: true,
                     };
                   } else {
                     oldModel.config = {
