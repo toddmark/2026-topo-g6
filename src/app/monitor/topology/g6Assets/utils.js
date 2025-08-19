@@ -1514,6 +1514,36 @@ const getSpecialNodes = (graph) => {
   };
 };
 
+const isNodeInCollapseCombo = (item, combo) => {
+  // 节点是否在组中且组处于收起状态
+  if(!combo || combo?.type != "topo-combo") {
+    return false;
+  }
+  if (combo.collapsed) {
+    let result =  combo.children.some((child) => child.id == item.id)
+    console.log('drr',result);
+    return result;
+  }
+}
+
+const shouldLayoutNodes = ({ nodes, combos }) => {
+  if (!nodes || nodes.length === 0) {
+    return nodes;
+  }
+  const lockedCombos = combos
+    .filter((item) => item.config.isLock)
+    .map((item) => item.id);
+  return nodes.filter((item) => {
+    let combo = combos.find((combo) => parseInt(combo.id) === parseInt(item.parentId));
+    return (
+      !item.config.isLock &&
+      (item.comboId ? !lockedCombos.includes(item.comboId) : true) &&
+      !isFloatImgById(item.id) &&
+      !isNodeInCollapseCombo(item, combo)
+    );
+  });
+};
+
 export {
   combosToG6,
   combosToServer,
@@ -1545,4 +1575,5 @@ export {
   renderHull,
   shouldInteraction,
   updateArrowColor,
+  shouldLayoutNodes,
 };

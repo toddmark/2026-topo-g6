@@ -7,6 +7,7 @@ import {
   formatEdgeLabel,
   makeItemCapture,
   getSpecialNodes,
+  shouldLayoutNodes,
 } from "../../g6Assets/utils";
 import { mode } from "crypto-js";
 import { nodeLabelOptions, linkLabelOptions, floatBg } from "../../constant";
@@ -398,16 +399,11 @@ export default {
             const subgraphLayout = new G6.Layout[
               layoutConfig[topoToolVue.layoutType].type
             ](layoutConfig[topoToolVue.layoutType]);
-            const lockedCombos = renderData.combos
-              .filter((item) => item.config.isLock)
-              .map((item) => item.id);
 
-            const renderDataNodes = renderData.nodes.filter(
-              (item) =>
-                !item.config.isLock &&
-                (item.comboId ? !lockedCombos.includes(item.comboId) : true) &&
-                !isFloatImgById(item.id)
-            );
+            const renderDataNodes = shouldLayoutNodes({
+              nodes: renderData.nodes,
+              combos: renderData.combos,
+            });
 
             subgraphLayout.init({
               nodes: renderDataNodes,
