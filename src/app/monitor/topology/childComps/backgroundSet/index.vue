@@ -44,9 +44,9 @@
               <span class="uploadBg-text-info">(支持png、jpg、svg格式，建议分辨率：1920*1080)</span>
             </hite-form-item>
           </hite-form>
-          <BgImgListVue :category="uploadCategory" v-model="backgroundSet.floatImg.img" :imgList="floatImgList"
+          <BgImgListVue :category="uploadCategory" v-model="selectedFloatImgList" :imgList="floatImgList"
             @change="changeImg" @refresh="getTopologyBg('topology.floatBg')" :addMode="true" />
-          <div class="selected-list" v-if="bgType === '2' && selectedFloatImgList.length > 0">
+          <div class="selected-list" v-if="currentTab === 'float' && selectedFloatImgList.length > 0">
             <p>已选背景</p>
             <el-upload class="background-set-upload-list" action="https://jsonplaceholder.typicode.com/posts/"
               :on-remove="handleRemove" :file-list="selectedFloatImgList">
