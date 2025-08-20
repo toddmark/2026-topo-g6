@@ -189,7 +189,7 @@
                       <hite-input-number
                         v-model="form.timeout"
                         :max="168"
-                        :min="1"
+                        :min="0"
                         :controls="false"
                         placeholder="请输入"
                         style="width: 100%"
@@ -278,7 +278,8 @@ export default {
           {
             required: true,
             type: "number",
-            message: "不能为空",
+            min: 1,
+            message: "不能为空，且时间范围在1-168小时",
             trigger: ["change", "blur"],
           },
         ],
@@ -356,6 +357,9 @@ export default {
         if (res.data) {
           const { ip } = res.data;
           this.form = res.data;
+          this.form.timeout = this.__isNotEmpty(this.form.timeout)
+            ? this.form.timeout
+            : void 0;
           if (ip.length > 0) {
             this.ips = res.data.ip.split(",");
           }

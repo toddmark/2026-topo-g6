@@ -64,7 +64,8 @@ export default {
           {
             required: true,
             type: "number",
-            message: "不能为空",
+            min: 1,
+            message: "不能为空，且时间范围在1-168小时",
             trigger: ["change", "blur"],
           },
         ],

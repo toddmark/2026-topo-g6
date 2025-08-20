@@ -61,7 +61,8 @@ export default {
           {
             required: true,
             type: "number",
-            message: "不能为空",
+            min: 1,
+            message: "不能为空，且时间范围在1-168小时",
             trigger: ["change", "blur"],
           },
         ],
@@ -106,6 +107,9 @@ export default {
       return trapSettingService.getTrapAlarm(this.form.id).then(res => {
         if(res.status == 200) {
           this.form = res.data
+          this.form.timeout = this.__isNotEmpty(this.form.timeout)
+            ? this.form.timeout
+            : void 0;
           this.oids = this.form.oid != null && this.form.oid != ''? this.form.oid.split(','): []
           this.restoreOids = this.form.restoreOid != null && this.form.restoreOid != ''? this.form.restoreOid.split(','): []
           this.oidOptions = []

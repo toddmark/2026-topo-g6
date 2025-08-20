@@ -941,9 +941,22 @@ button.el-picker-panel__icon-btn {
 }
 
 .el-table-filter {
+  background: var(--basic-bg-color);
+  border-color: var(--basic-border-color);
+  box-shadow: 0px 0px 16px 0px rgba(0,0,0,0.16);
   .el-table-filter__bottom {
-    button:nth-child(n + 2) {
-      margin-left: 8px;
+    border-color: var(--basic-border-color);
+    button {
+      color: var(--basic-font-color);
+      &:nth-child(n + 2) {
+        margin-left: 8px;
+      }
+      &.is-disabled {
+        color: #C0C4CC;
+      }
+      &:hover {
+        color: #39ADFF;
+      }
     }
   }
 }
