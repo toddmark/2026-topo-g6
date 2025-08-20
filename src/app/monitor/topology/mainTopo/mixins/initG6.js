@@ -564,6 +564,7 @@ export default {
 
       this.$emit("isBusy", false);
       this.lastSaveData = this.graph.save();
+      this.getLeftTree().renderDevice({nodes: this.lastSaveData.nodes, treeId: this.currentTopoId});
 
       alarmService.getTopologyAlarm().then((res) => {
         const combosId = [];
