@@ -147,6 +147,8 @@
 
     <ResourceFulled />
 
+    <BackButton v-if="backButtonSwtich" />
+
     <hite-beeper
       topics="storm_alarm_notice"
       @beep="listenStormNotice"

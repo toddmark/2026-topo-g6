@@ -10,6 +10,7 @@ import {
 
 import ResizeMixin from "./mixin/ResizeHandler";
 import Breadcrumb from "@/components/element-admin/Breadcrumb";
+import BackButton from "./components/BackButton/index.vue";
 import store from '@/store'
 import * as echarts from 'echarts';
 import { setAudioDetectFlag, getAudioDetectFlag } from "@/utils/checkAutoplaySupport";
@@ -37,6 +38,7 @@ export default {
     Breadcrumb,
     NetStorm,
     ResourceFulled,
+    BackButton,
   },
   data() {
     return {
@@ -57,6 +59,8 @@ export default {
       accountChangeVisible: false,
       tokenExpiredVisible: false,
       alarmInfo: {},
+      backButtonSwtich:
+        window.localStorage.getItem("showBackButton") === "true",
       detectAudioDialogData: {
         visible: false,
         resolve: null,
