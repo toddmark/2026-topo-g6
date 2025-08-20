@@ -139,7 +139,7 @@ export default {
       resourceMutations.add({ uuid: this.uuid, list });
       let newNodes = nodesToG6({ nodes: list, vm: this });
 
-      newNodes = addXAndY({ nodes: newNodes, vm: this });
+      newNodes = addXAndY({ nodes: newNodes, refTopo: this.$refs.topo });
 
       newNodes.forEach((node) => {
         this.$refs.topo.G6UtilIns.graph.addItem("node", node);
@@ -160,6 +160,10 @@ export default {
       this.addLinks({ list: resourceLinks });
     },
 
+    refreshTopo() {
+      this.$refs.topo.refresh();
+    },
+
     changePort({ model, list }) {
       const { resourceId } = model;
 
@@ -167,7 +171,7 @@ export default {
       portMutations.set({ uuid: this.uuid, resourceId, list });
 
       // 更新拓扑图
-      this.$refs.topo.refresh();
+      this.refreshTopo();
     },
 
     changeUnsaveTrue() {

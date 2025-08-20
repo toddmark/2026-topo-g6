@@ -38,9 +38,8 @@ export const edgesToG6 = ({ edges, nodes }) => {
 };
 
 // 获取默认起始点（基于视图中心）
-const getDefaultStartPoint = ({ vm }) => {
-  const { topo } = vm.$refs;
-  const { graph } = topo.G6UtilIns;
+const getDefaultStartPoint = ({ refTopo }) => {
+  const { graph } = refTopo.G6UtilIns;
   // 获取当前视图中心点坐标
   const center = graph.getViewPortCenterPoint();
   // 将视图中心点转换为画布坐标系
@@ -56,9 +55,8 @@ const getDefaultStartPoint = ({ vm }) => {
 };
 
 // 获取当前视图中所有节点的右上角坐标
-const getCurrentRightTopPoint = ({ vm }) => {
-  const { topo } = vm.$refs;
-  const { graph } = topo.G6UtilIns;
+const getCurrentRightTopPoint = ({ refTopo }) => {
+  const { graph } = refTopo.G6UtilIns;
   // 收集x,y坐标
   const xList = [];
   const yList = [];
@@ -69,8 +67,11 @@ const getCurrentRightTopPoint = ({ vm }) => {
 
   nodes.map((item) => {
     const model = item.getModel();
-    xList.push(model.x);
-    yList.push(model.y);
+
+    if ([model.x, model.y].every((item) => !isNaN(item))) {
+      xList.push(model.x);
+      yList.push(model.y);
+    }
   });
 
   // 当存在现有节点时，调整起始点到最右上方节点的右侧
@@ -88,11 +89,11 @@ export const getNodeId = ({ node }) => {
   return String(node.resourceId);
 };
 
-export const addXAndY = ({ nodes, vm }) => {
-  let startPoint = getCurrentRightTopPoint({ vm });
+export const addXAndY = ({ nodes, refTopo }) => {
+  let startPoint = getCurrentRightTopPoint({ refTopo });
 
   if (!startPoint) {
-    startPoint = getDefaultStartPoint({ vm });
+    startPoint = getDefaultStartPoint({ refTopo });
   }
 
   // 计算网格布局行列数，基于选中节点数量的平方根向上取整

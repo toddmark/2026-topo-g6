@@ -9,7 +9,12 @@ import {
 import ResourceList from "../resourceList/index.vue";
 import ResourceTopo from "../resourceTopo/index.vue";
 
-import { edgesToG6, nodesToG6, getNodeId } from "../resourceTopo/utils/index";
+import {
+  edgesToG6,
+  nodesToG6,
+  addXAndY,
+  getNodeId,
+} from "../resourceTopo/utils/index";
 
 export default {
   name: "ResourceTabs",
@@ -63,15 +68,38 @@ export default {
     handleTabClick(ins) {
       const ifSelectResourceTopo = ins.name === "resourceTopo";
 
+      // 如果拓扑图已经渲染过
+      if (this.ifResourceTopoShown) {
+        // 等一轮循环，再刷新拓扑图，防止节点位置重叠
+        setTimeout(() => {
+          this.$refs.resourceTopo.refreshTopo();
+        }, 0);
+      }
+
       this.ifResourceTopoShown =
         this.ifResourceTopoShown || ifSelectResourceTopo;
     },
     addResource(params) {
+      resourceMutations.add({ ...params, uuid: this.uuid });
+
       // 等待渲染完成
       setTimeout(() => {
         if (this.$refs.resourceTopo) {
           const { list } = params;
-          this.$refs.resourceTopo.addNodes({ list });
+          let newNodes = nodesToG6({ nodes: list, vm: this });
+
+          // 添加x、y坐标
+          newNodes = addXAndY({
+            nodes: newNodes,
+            refTopo: this.$refs.resourceTopo.$refs.topo,
+          });
+
+          newNodes.forEach((node) => {
+            this.$refs.resourceTopo.$refs.topo.G6UtilIns.graph.addItem(
+              "node",
+              node
+            );
+          });
         }
       }, 0);
     },
@@ -92,11 +120,20 @@ export default {
       }, 0);
     },
     addLink(params) {
+      linkMutations.add({ ...params, uuid: this.uuid });
+
       // 等待渲染完成
       setTimeout(() => {
         if (this.$refs.resourceTopo) {
           const { list } = params;
-          this.$refs.resourceTopo.addLinks({ list });
+          const newEdges = edgesToG6({ edges: list });
+
+          newEdges.forEach((edge) => {
+            this.$refs.resourceTopo.$refs.topo.G6UtilIns.graph.addItem(
+              "edge",
+              edge
+            );
+          });
         }
       }, 0);
     },
