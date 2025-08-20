@@ -809,6 +809,12 @@ export default {
           } else if(!isVirtualNode(model)) {
             item.toFront();
           }
+
+          if (model.isLock && !this.isEdit) {
+            item.enableCapture(false);
+          } else {
+            item.enableCapture(true);
+          }
         });
 
       }, 500);

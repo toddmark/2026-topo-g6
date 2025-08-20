@@ -15,7 +15,7 @@
               v-model="form.width"
               @change="updateNodeInfo"
               :min="500"
-              :max="6000"
+              :max="60000"
             ></el-slider>
           </el-form-item>
           <el-form-item label="节点坐标">

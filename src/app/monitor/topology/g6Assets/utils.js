@@ -1561,12 +1561,45 @@ const shouldLayoutNodes = ({ nodes, combos }) => {
   });
 };
 
+const floatImageTool = (graph) => {
+  const nodes = graph.getNodes();
+  return {
+    disableInteract() {
+      nodes.forEach((node) => {
+        const model = node.getModel();
+        if(isFloatImgById(model.id) ){
+          node.toBack();
+          node.enableCapture(false);
+        }
+      });
+    },
+    enableInteract()  {
+      nodes.forEach((node) => {
+        const model = node.getModel();
+        if(isFloatImgById(model.id) ){
+          node.enableCapture(true);
+        }
+      });
+    },
+    toBack() {
+      nodes.forEach((node) => {
+        const model = node.getModel();
+        if(isFloatImgById(model.id) ){
+          node.toBack();
+        }
+      });
+    }
+  }
+}
+
+
 export {
   combosToG6,
   combosToServer,
   edgesToG6,
   edgesToServer,
   executeAnimation,
+  floatImageTool,
   formatBytes,
   formatComboCollapsedEdgeColor,
   formatEdgeColor,
@@ -1578,8 +1611,8 @@ export {
   getFloatImgModels,
   getFloatImgModelsMap,
   getPosIndex,
-  globalConfigApplyElement,
   getSpecialNodes,
+  globalConfigApplyElement,
   Grid,
   hasPermission,
   isFloatImgById,
@@ -1591,6 +1624,6 @@ export {
   nodesToServer,
   renderHull,
   shouldInteraction,
-  updateArrowColor,
   shouldLayoutNodes,
+  updateArrowColor,
 };
