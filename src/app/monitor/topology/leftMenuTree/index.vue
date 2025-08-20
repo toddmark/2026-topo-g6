@@ -452,6 +452,14 @@ export default {
             return item;
           });
           // !特殊处理子网 end
+
+          // 如果当前展开了节点，那么节点展开状态保持不变
+          if(this.lastClickNode) {
+            const currentExpand = this.findNodeByTreeId(res.data, this.lastClickNode.id);
+            currentExpand.children = this.lastClickNode.children;
+          }
+          //end 如果当前展开了节点，那么节点展开状态保持不变
+
           this.treeData = res.data;
 
           if (this.currentNode?.id) {
@@ -933,34 +941,9 @@ export default {
               isDevice: true,
             };
           }
-        });
+        }).filter(item => item);
         this.lastClickNode = targetNode;
       }
-      // const secondLevelChilden = this.treeData[0]?.children;
-      // if (secondLevelChilden.length > 0) {
-      //   secondLevelChilden.forEach((item) => {
-      //     if (item.id === this.currentNode.id) {
-      //       const currentDevice = [];
-      //       nodes.forEach((item) => {
-      //         if (item.resourceId && !item.config.hasDeleted) {
-      //           let img = item.img;
-      //           img = `ops/api/v1/icon/download/${item.img}_icon`;
-
-      //           currentDevice.push({
-      //             id: item.resourceId,
-      //             label: item.config?.resourceInfo?.label || item.ip,
-      //             img,
-      //             data: item,
-      //             isDevice: true,
-      //           });
-      //         }
-      //       });
-      //       item.children = currentDevice;
-      //     } else {
-      //       item.children = [];
-      //     }
-      //   });
-      // }
     },
   },
 };
