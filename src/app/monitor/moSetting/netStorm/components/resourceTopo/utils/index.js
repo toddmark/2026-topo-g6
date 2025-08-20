@@ -149,7 +149,7 @@ export const getLayoutMap = (params = {}) => {
     // label: "环形",
     circular: {
       type: "circular",
-      radius: nodes.length * 10 + 100,
+      radius: nodes.length * 30 + 100,
       workerEnabled: true,
       workerScriptURL: `${location.origin}/static/js/antv.layout.min.js`,
     },
@@ -194,7 +194,7 @@ export const getLayoutMap = (params = {}) => {
 export const changeArrangementMode = ({ topoBox, params }) => {
   const { topo } = topoBox.$refs;
   const { graph } = topo.G6UtilIns;
-  const layoutMap = getLayoutMap({ nodes: topoBox.nodes });
+  const layoutMap = getLayoutMap({ nodes: topoBox.resourceList });
   const { layoutType } = params;
   const layoutConfig = layoutMap[layoutType];
 
