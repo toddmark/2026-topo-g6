@@ -167,10 +167,7 @@ export default {
       portMutations.set({ uuid: this.uuid, resourceId, list });
 
       // 更新拓扑图
-      const { graph } = this.$refs.topo.G6UtilIns;
-      const item = graph.findById(model.id);
-      model.portList = list;
-      graph.updateItem(item, model);
+      this.$refs.topo.refresh();
     },
 
     changeUnsaveTrue() {
