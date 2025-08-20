@@ -67,7 +67,7 @@ export default {
       const events = {};
 
       if (!this.readonly) {
-        events.nodeDblClick = (evt) => {
+        events.nodeClick = (evt) => {
           const { item } = evt;
           const model = item.getModel();
           this.$refs.portListDialog.toggleVisible({
