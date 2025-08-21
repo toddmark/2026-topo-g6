@@ -663,6 +663,8 @@
             </el-table-column>
             <el-table-column prop="offLine" sortable label="离线">
             </el-table-column>
+            <el-table-column prop="unknown" sortable label="未知">
+            </el-table-column>
           </el-table>
         </el-popover>
       </el-tooltip>
@@ -1423,6 +1425,7 @@ export default {
             count: item[1].length,
             onLine: 0,
             offLine: 0,
+            unknown: 0,
           };
 
           item[1].forEach((device) => {
@@ -1431,6 +1434,8 @@ export default {
               device.metaClass === "hubDevice"
             ) {
               row.onLine++;
+            } else if(device.workingState === 'unknown') {
+              row.unknown++;
             } else {
               row.offLine++;
             }
