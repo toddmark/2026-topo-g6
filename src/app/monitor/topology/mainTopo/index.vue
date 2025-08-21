@@ -904,6 +904,7 @@ export default {
 
               this.topoData.nodes = nodesToG6(data.elements, {
                 theme: this.$$theme,
+                topoConfig: this.config
               });
 
               if (this.$refs["topoTool"]) {

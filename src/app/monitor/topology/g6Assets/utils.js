@@ -58,7 +58,7 @@ const nodesToServer = (g6NodesData) => {
 
 // 表结构到节点对象
 const nodesToG6 = (serverNodesData, options) => {
-  const result = [];
+  let result = [];
   const allX = [];
   const allY = [];
   serverNodesData.forEach((item) => {
@@ -120,15 +120,18 @@ const nodesToG6 = (serverNodesData, options) => {
     const maxY = Math.max(...allY);
     const rectSize = Math.ceil(Math.sqrt(result.length));
 
-    result.forEach((item, index) => {
+    result = result.map((item, index) => {
       const row = Math.floor(index / rectSize);
       const col = (index % rectSize) + 1;
       if (item.x === null || item.y === null) {
         item.x = 125 * col + minX;
         item.y = 100 * row + maxY;
       }
+
+      item = globalConfigApplyElement(item, options.topoConfig);
       // item.width = item.width === null ? 50 : item.width;
       // item.height = item.height === null ? 50 : item.height;
+      return item;
     });
   }
 
