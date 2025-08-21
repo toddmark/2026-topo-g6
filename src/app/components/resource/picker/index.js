@@ -399,6 +399,8 @@ export default {
             }
             this.add.visible = false
             this.$emit('resouce-add', res.data)
+          }else if(res.status === 2001) {
+            // do nothing
           }else{
             this.$errorTip("保存失败:" +res.message);
           }
