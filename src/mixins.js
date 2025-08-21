@@ -247,9 +247,13 @@ Vue.mixin({
       let appMain = this.findAppMain(root.$children);
       this.$deleteCache(view.path, appMain);
       let { fullPath } = to;
-      this.$router.replace({
-        path: '/redirect' + fullPath
-      });
+      // 如果操作是删除其他标签页，那么不刷新当前
+      //http://192.168.7.24:8585/browse/NMS2-9329
+      if (options === null || options?.action === 'refresh') {
+        this.$router.replace({
+          path: '/redirect' + fullPath
+        });
+      }
       if (options) {
         this.$store.state.tagsView.refreshPath = options;
       }
