@@ -47,7 +47,7 @@
           <div class="item-content">
             <hite-checkbox-group class="check-list" v-model="alarmType">
               <el-checkbox v-for="(item, index) in alarmOptions" :label="item.value" :key="item.value">{{ item.label
-                }}</el-checkbox>
+              }}</el-checkbox>
             </hite-checkbox-group>
           </div>
         </div>
@@ -90,6 +90,7 @@ import registryTopoNode from "../g6Assets/topoNode";
 import registryTopoNodeCard from "../g6Assets/topoNodeCard";
 import registryTopoCombo from "../g6Assets/topoCombo";
 import registryTopoEdge from "../g6Assets/topoEdge";
+import EdgeTool from "../g6Class/edge.c.js";
 
 export default {
   name: "AlarmReplay",
@@ -370,6 +371,9 @@ export default {
                 },
               });
 
+              const handleParrallelEdge = new EdgeTool(this.topoData.edges);
+              handleParrallelEdge.getParrallelEdge()
+              handleParrallelEdge.setEdgeToParalle();
               // 数据初始化
               this.graph.data(this.topoData);
               // 画布渲染
@@ -377,6 +381,7 @@ export default {
 
               this.graph.fitView(20);
               this.resetTopo();
+
             });
         } else {
           this.$errorTip(message);
