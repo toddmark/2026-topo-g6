@@ -39,7 +39,7 @@ export default {
     Breadcrumb,
     NetStorm,
     ResourceFulled,
-    IframeApp
+    IframeApp,
     BackButton,
   },
   data() {
