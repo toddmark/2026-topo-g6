@@ -96,7 +96,10 @@ Vue.mixin({
   methods: {
     $backPage(params = {}) {
       const toPageParams = getBackPageParams({ vm: this, ...params });
-      this.__toPage(toPageParams);
+
+      if (toPageParams) {
+        this.__toPage(toPageParams);
+      }
     },
     $toPage(to, close) {
       console.log(to)

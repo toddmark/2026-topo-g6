@@ -4,6 +4,7 @@ const getters = {
   device: state => state.app.device,
   theme: state => state.app.theme,
   dialog: state => state.app.dialog,
+  isInIframe: state => state.app.isInIframe,
   visitedViews: state => state.tagsView.visitedViews,
   cachedViews: state => state.tagsView.cachedViews,
   token: state => state.user.token,

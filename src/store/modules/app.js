@@ -32,6 +32,8 @@ const state = {
   supportAutoplayAudio: false,
   // 是否点击过已确认告警
   alarmConfirmed: false,
+  // 是否在iframe中
+  isInIframe: window.self !== window.top,
   // 是否显示登录页
   loginPageShowing: true,
   // 是否关闭告警提示
