@@ -321,6 +321,14 @@ export default {
           ...this.config,
         };
 
+        const DefaultColor = ["#000000", "#ffffff"];
+        if (DefaultColor.includes(this.form.labelColor)) {
+          this.form.labelColor = getDefaultColor();
+        }
+        if (DefaultColor.includes(this.form.lineTextColor)) {
+          this.form.lineTextColor = getDefaultColor();
+        }
+
         if (this.graph) {
           if (this.graph.getNodes().length > 300) {
             this.showNodeStyle = false;
