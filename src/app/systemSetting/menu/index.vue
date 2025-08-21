@@ -378,7 +378,6 @@
                       v-if="roleTableLoaded"
                       v-model="form.roleIds"
                       :disabled="isReadonly"
-                      @change="handleRoleChange"
                     />
                   </hite-form-item>
                 </main>
