@@ -1,7 +1,7 @@
 import ipDetectService from '@/api/monitor/ipDetectService.js';
 import { getArray } from "@/utils/index";
 import { getPortOptions } from '../subnetManagement/components/scanPortDialog/utils/config';
-import { getFilteredNumber, ifAllNumber } from './utils/index';
+import { getFilteredPorts, ifAllVerificationPassed } from './utils/index';
 
 const getInitAddScanData = () => {
   return {
@@ -129,10 +129,10 @@ export default {
     "addScanForm.tcpPorts": {
       handler(val) {
         val = getArray(val);
-        const isAllNumber = ifAllNumber({ list: val });
+        const isAllVerificationPassed = ifAllVerificationPassed({ list: val });
 
-        if (!isAllNumber) {
-          this.addScanForm.tcpPorts = getFilteredNumber({ list: val });
+        if (!isAllVerificationPassed) {
+          this.addScanForm.tcpPorts = getFilteredPorts({ list: val });
         }
       },
       deep: true,
@@ -274,7 +274,7 @@ export default {
     },
     changeTcpPortsOptions(param) {
       if(param != null && param.length > 0) {
-        param = getFilteredNumber({ list: param });
+        param = getFilteredPorts({ list: param });
         param.forEach(p => {
           const index = this.portOptions.findIndex(po => po.value == p)
           if(index < 0) {
