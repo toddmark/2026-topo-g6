@@ -753,6 +753,7 @@ export default {
           if (boxDom) {
             boxDom.style.height = oldBoxDomHeight + offset + "px";
           }
+          this.parent.renderTopologyLayout(newTableHeight);
         }
       };
       document.onmousemove = throttle(onmousemove, 20);

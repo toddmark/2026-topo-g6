@@ -1357,7 +1357,12 @@ const TopoAlarm = {
   },
   hide({ self }) {
     const dom = self.getLeftTree().$refs["treeMenuContainer"];
+    const graphContainer = self.$refs.topoContainer;
     dom.style.height = "";
+    self.graph.changeSize(
+      graphContainer.clientWidth,
+      graphContainer.clientHeight
+    );
   },
 };
 

@@ -2320,7 +2320,17 @@ export default {
           }
         })
       });
-    }
+    },
+
+    renderTopologyLayout(offsetHeight) {
+      const container = this.$refs.topoContainer;
+      this.$nextTick(() => {
+        this.graph.changeSize(
+          container.clientWidth,
+          container.clientHeight - 40 - offsetHeight
+        );
+      });
+    },
   },
 
   watch: {
