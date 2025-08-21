@@ -127,8 +127,8 @@ export default {
       }
       return showLeft
     },
-    isIframe() {
-      return window.top !== window.self;
+    isInIframe() {
+      return this.$store.getters.isInIframe;
     }
   },
   watch: {

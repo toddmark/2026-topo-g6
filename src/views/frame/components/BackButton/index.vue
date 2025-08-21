@@ -11,10 +11,15 @@
   position: fixed;
   left: 0;
   top: 0;
-  padding: 10px;
+  padding: 8px 0 5px 12px;
   opacity: 0.5;
   &:hover {
     opacity: 1;
+  }
+  ::v-deep {
+    .el-button {
+      height: 32px;
+    }
   }
 }
 </style>

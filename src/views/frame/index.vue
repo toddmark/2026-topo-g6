@@ -1,6 +1,6 @@
 <template>
   <el-container style="padding: 0" class="app">
-    <template v-if="!isIframe">
+    <template v-if="!isInIframe">
       <el-header class="app_header" style="padding: 0; height: 48px">
         <div class="header-main">
           <div class="header_logo">
