@@ -2570,11 +2570,11 @@ export default {
         z-index: 1;
       }
     }
-    .hint {
-      border-top-left-radius: 50%;
-      border-bottom-left-radius: 50%;
+    // .hint {
+    //   border-top-left-radius: 50%;
+    //   border-bottom-left-radius: 50%;
       // background-color: #44b2ff;
-    }
+    // }
     // .general {
     //   background-color: #f2eb40;
     // }
