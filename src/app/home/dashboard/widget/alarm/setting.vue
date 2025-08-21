@@ -29,7 +29,12 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="告警类型" prop="alarmType">
-                      <hite-checkbox-group-enum v-model="form.alarmType" enum="monitor_detector_type" class="alarmType-checkbox-group" />
+                      <hite-checkbox-group-enum
+                        v-model="form.alarmType"
+                        enum="monitor_detector_type"
+                        :ignore="['offline']"
+                        class="alarmType-checkbox-group"
+                      />
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
