@@ -6,6 +6,7 @@ import {
   TagsView,
   NetStorm,
   ResourceFulled,
+  IframeApp
 } from "./components";
 
 import ResizeMixin from "./mixin/ResizeHandler";
@@ -37,6 +38,7 @@ export default {
     Breadcrumb,
     NetStorm,
     ResourceFulled,
+    IframeApp
   },
   data() {
     return {
@@ -121,6 +123,9 @@ export default {
       }
       return showLeft
     },
+    isIframe() {
+      return window.top !== window.self;
+    }
   },
   watch: {
     "$route": {
@@ -236,6 +241,9 @@ export default {
       // switchDiv.onmouseleave = function(e) {
       //   _this.switchIcon = _this.isUnfold? 'to-left': 'to-right'
       // }
+      if (!hiddenRight) {
+        return;
+      }
       hiddenRight.onmousedown = function (e) {
         let startX = e.clientX;
         document.onmousemove = function (e) {
