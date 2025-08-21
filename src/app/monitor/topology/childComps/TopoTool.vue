@@ -636,7 +636,9 @@
         content="资源统计"
         placement="bottom"
       >
-        <el-popover placement="bottom-start" v-model="statisVisible">
+        <el-popover placement="bottom-start" v-model="statisVisible"
+          popper-class="topo-toolbar-statistic"
+        >
           <span
             slot="reference"
             @click="clickToolItem('statistic')"
@@ -2686,5 +2688,8 @@ export default {
       }
     }
   }
+}
+.topo-toolbar-statistic.el-popper {
+  padding: 2px;
 }
 </style>
