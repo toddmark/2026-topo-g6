@@ -2553,6 +2553,10 @@ export default {
       display: inline-block;
       width: 25%;
       height: 8px;
+      &:first-child {
+        border-top-left-radius: 50%;
+        border-bottom-left-radius: 50%;
+      }
       &.last {
         position: absolute;
         top: 7px;
