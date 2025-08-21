@@ -210,7 +210,7 @@ export default {
               },
             },
             {
-              type: this.mode !== 'widget' ? "brush-select" : "",
+              type: this.mode !== "widget" ? "brush-select" : "",
               shouldUpdate: brushSelectShouldUpdate,
             },
             {
