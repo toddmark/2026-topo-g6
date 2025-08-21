@@ -920,12 +920,11 @@ export default {
               }
 
               return Promise.all(promiseList);
-            } else {
-              this.finishInitData = true;
             }
-          } else {
-            this.finishInitData = true;
           }
+        })
+        .then(() => {
+          this.finishInitData = true;
           this.$nextTick(() => {
             this.afterInitCheckList = true
           })

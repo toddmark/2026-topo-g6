@@ -47,6 +47,7 @@ export default {
     finishInitData() {
       this.finishedInitData = true;
       this.unsave = false;
+      this.$set(this.unsaveObj, "object", false)
     },
     getDetail() {
       return new Promise((resolve, reject) => {
@@ -146,6 +147,7 @@ export default {
     onDirty() {
       if (this.finishedInitData) {
         this.unsave = true;
+        this.$set(this.unsaveObj, "object", true)
       }
     },
   },
