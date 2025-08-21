@@ -651,7 +651,7 @@ export default {
     },
 
     clickDelete(data) {
-      if (data.children?.length > 0) {
+      if (data.children?.length > 0 && data.children.every(item => !item.isDevice)) {
         this.$message.error("当前文件夹下存在子级无法删除！");
         return;
       }
