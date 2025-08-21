@@ -92,7 +92,7 @@
             </hite-tooltip>
           </span>
         </div>
-        <div class="node-operate">
+        <div v-if="!data.isDevice" class="node-operate">
           <template v-if="data.name !== 'subnet'">
             <!-- 文件夹操作  -->
             <el-tooltip
