@@ -398,6 +398,7 @@ export default {
       delayAlarmPage: [],
       hasDelayAlarm: false,
       selectAlarmCount: 0,
+      delBtnLoading: false, // 清空按钮loading
       debounceUtil: new DebounceUtil(),
       defaultExpandedKeys: getAllKeys(),
     }
@@ -944,7 +945,9 @@ export default {
 
       const alarmType = getAlarmTypeString({ currType: this.currTreeType });
 
+      this.delBtnLoading = true;
       const { success, data, message } = await deleteAllAlarms({ alarmType });
+      this.delBtnLoading = false;
 
       if (success) {
         this.$deleteInfo(data);
