@@ -111,7 +111,7 @@
                 class="tab-group-item-btn"
                 v-if="isActive(view.path)"
                 @click.stop="
-                  refresh(view, { groupType: path, path: view.path, index })
+                  refresh(view, { groupType: path, path: view.path, index, action: 'refresh' })
                 "
               >
                 <i class="icon-item iconfont" title="刷新">&#xe61d;</i>
@@ -120,7 +120,7 @@
                 v-if="!isActive(view.path)"
                 class="tab-group-item-btn"
                 @click.stop="
-                  refresh(view, { groupType: path, path: view.path, index })
+                  refresh(view, { groupType: path, path: view.path, index, action: 'delete' })
                 "
               >
                 <i class="icon-item iconfont" title="关闭">&#xe62f;</i>
@@ -649,7 +649,6 @@ export default {
         Object.entries(group).forEach((item) => {
           if (tag.path.includes(item[0]) && item[1].length === 1) {
             delete group[item[0]];
-            console.log("🚀 ~ this.$closePage ~ group:", group, tag);
           }
         });
       });
@@ -715,6 +714,9 @@ export default {
       // _menu.style.top = e.clientY + scrollTop + 'px';
       _menu.style.left = e.clientX + 10 + "px";
       _menu.style.top = e.clientY + 10 + "px";
+      if (e.clientX + 75 > window.innerWidth) {
+        _menu.style.left = e.clientX - 75 + "px";
+      }
     },
     closeMenu() {
       this.visible = false;

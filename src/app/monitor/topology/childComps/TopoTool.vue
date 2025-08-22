@@ -636,7 +636,9 @@
         content="资源统计"
         placement="bottom"
       >
-        <el-popover placement="bottom-start" v-model="statisVisible">
+        <el-popover placement="bottom-start" v-model="statisVisible"
+          popper-class="topo-toolbar-statistic"
+        >
           <span
             slot="reference"
             @click="clickToolItem('statistic')"
@@ -660,6 +662,8 @@
             <el-table-column prop="onLine" sortable label="在线">
             </el-table-column>
             <el-table-column prop="offLine" sortable label="离线">
+            </el-table-column>
+            <el-table-column prop="unknown" sortable label="未知">
             </el-table-column>
           </el-table>
         </el-popover>
@@ -1421,6 +1425,7 @@ export default {
             count: item[1].length,
             onLine: 0,
             offLine: 0,
+            unknown: 0,
           };
 
           item[1].forEach((device) => {
@@ -1429,6 +1434,8 @@ export default {
               device.metaClass === "hubDevice"
             ) {
               row.onLine++;
+            } else if(device.workingState === 'unknown') {
+              row.unknown++;
             } else {
               row.offLine++;
             }
@@ -2546,6 +2553,10 @@ export default {
       display: inline-block;
       width: 25%;
       height: 8px;
+      &:first-child {
+        border-top-left-radius: 50%;
+        border-bottom-left-radius: 50%;
+      }
       &.last {
         position: absolute;
         top: 7px;
@@ -2563,11 +2574,11 @@ export default {
         z-index: 1;
       }
     }
-    .hint {
-      border-top-left-radius: 50%;
-      border-bottom-left-radius: 50%;
+    // .hint {
+    //   border-top-left-radius: 50%;
+    //   border-bottom-left-radius: 50%;
       // background-color: #44b2ff;
-    }
+    // }
     // .general {
     //   background-color: #f2eb40;
     // }
@@ -2686,5 +2697,8 @@ export default {
       }
     }
   }
+}
+.topo-toolbar-statistic.el-popper {
+  padding: 2px;
 }
 </style>

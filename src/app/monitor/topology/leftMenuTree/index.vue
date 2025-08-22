@@ -62,12 +62,14 @@
         slot-scope="{ data }"
       >
         <div class="node-icon">
-          <svg v-if="!data.isLeaf" class="hite-iconfont">
+
+          <svg v-if="!data.isLeaf && !data.isDevice" class="hite-iconfont">
             <use xlink:href="#icon-wenjianjia"></use>
           </svg>
-          <svg v-if="data.isLeaf" class="hite-iconfont">
+          <svg v-else-if="data.isLeaf" class="hite-iconfont">
             <use xlink:href="#icon-tu"></use>
           </svg>
+          <img class="img" v-else-if="data.isDevice" :src="data.img" />
           <span class="label-text">
             <hite-tooltip
               :content="data.label"
@@ -90,7 +92,7 @@
             </hite-tooltip>
           </span>
         </div>
-        <div class="node-operate">
+        <div v-if="!data.isDevice" class="node-operate">
           <template v-if="data.name !== 'subnet'">
             <!-- 文件夹操作  -->
             <el-tooltip
@@ -275,7 +277,7 @@ export default {
   components: {
     AddTreeNodeVue,
   },
-  props: ["isEdit"],
+  props: ["isEdit", "getGraph"],
   data() {
     const alarmOptions = this.__getTopoAlarmLevel();
     let alarmOpsTemp = [];
@@ -301,6 +303,7 @@ export default {
       expandedTree: [],
       alarmLevelOptions: alarmOpsTemp,
       hasSubnetTopology: false,
+      lastClickNode: null,
     };
   },
   watch: {
@@ -449,6 +452,13 @@ export default {
             return item;
           });
           // !特殊处理子网 end
+
+          // 如果当前展开了节点，那么节点展开状态保持不变
+          if(this.lastClickNode) {
+            const currentExpand = this.findNodeByTreeId(res.data, this.lastClickNode.id);
+            currentExpand.children = this.lastClickNode.children;
+          }
+          //end 如果当前展开了节点，那么节点展开状态保持不变
 
           this.treeData = res.data;
 
@@ -641,7 +651,7 @@ export default {
     },
 
     clickDelete(data) {
-      if (data.children?.length > 0) {
+      if (data.children?.length > 0 && data.children.every(item => !item.isDevice)) {
         this.$message.error("当前文件夹下存在子级无法删除！");
         return;
       }
@@ -736,39 +746,51 @@ export default {
     },
 
     nodeClick(data) {
-      if (data.isLeaf) {
-        this.currentNode = data;
-        // 只写入需要的数据，不要无脑往storage丢东西
-        window.localStorage.setItem(
-          "currentTopoNode",
-          JSON.stringify({
-            id: data.id,
-            isLeaf: data.isLeaf,
-            parentId: data.parentId,
-            sort: data.sort,
-            label: data.label,
-            name: data.name,
-          })
-        );
-
-        this.$refs.tree.setCurrentKey(`${data.id}-${data.isLeaf}`);
-
-        let isSubnet = false;
-        if (this.currentNode.name === "subnet") {
-          isSubnet = true;
-        }
-        // 更新拓扑图的逻辑
-        this.$emit("changeCurrentTopo", {
-          id: data.id,
-          isSubnet: isSubnet,
-          searchLabel: data.searchLabel,
-          locationData: data.locationData,
-        });
-      } else {
+      if (data.isDevice) {
         this.$refs.tree.setCurrentKey(
           `${this.currentNode.id}-${this.currentNode.isLeaf}`
         );
+        //to topo find
+        const graph = this.getGraph().graph;
+        if (graph) {
+          if (this.lastFocus && !this.lastFocus.destroyed) {
+            this.lastFocus.setState("selected", false);
+          }
+          const node = graph.findById(data.data.id);
+          node.setState("selected", true);
+          graph.focusItem(node);
+          this.lastFocus = node;
+        }
+        return;
       }
+
+      this.currentNode = data;
+      // 只写入需要的数据，不要无脑往storage丢东西
+      window.localStorage.setItem(
+        "currentTopoNode",
+        JSON.stringify({
+          id: data.id,
+          isLeaf: data.isLeaf,
+          parentId: data.parentId,
+          sort: data.sort,
+          label: data.label,
+          name: data.name,
+        })
+      );
+
+      this.$refs.tree.setCurrentKey(`${data.id}-${data.isLeaf}`);
+
+      let isSubnet = false;
+      if (this.currentNode.name === "subnet") {
+        isSubnet = true;
+      }
+      // 更新拓扑图的逻辑
+      this.$emit("changeCurrentTopo", {
+        id: data.id,
+        isSubnet: isSubnet,
+        searchLabel: data.searchLabel,
+        locationData: data.locationData,
+      });
     },
 
     nodeDrop(draggingNode, lastNode, type, event) {
@@ -884,6 +906,45 @@ export default {
       }
       return className;
     },
+    findNodeByTreeId(treeData, treeId) {
+      for (let i = 0; i < treeData.length; i++) {
+        const node = treeData[i];
+        // 检查当前节点是否匹配
+        if (node.id === treeId) {
+          return node;
+        }
+        // 如果有子节点，则递归查找
+        if (node.children && node.children.length > 0) {
+          const found = this.findNodeByTreeId(node.children, treeId);
+          if (found) {
+            return found;
+          }
+        }
+      }
+      return null;
+    },
+    renderDevice({nodes = [], treeId}) {
+      // 假设你想根据 treeId 查找节点
+      const targetNode = this.findNodeByTreeId(this.treeData, treeId);
+      if (this.lastClickNode) {
+        this.lastClickNode.children = null;
+      }
+      if (targetNode?.isLeaf) {
+        targetNode.children = nodes.map((item) => {
+          if (item.resourceId && !item.config.hasDeleted) {
+            let img = '/ops/api/v1/icon/download/' + item.img;
+            return {
+              id: item.resourceId,
+              label: item.config?.resourceInfo?.label || item.ip,
+              img,
+              data: item,
+              isDevice: true,
+            };
+          }
+        }).filter(item => item);
+        this.lastClickNode = targetNode;
+      }
+    },
   },
 };
 </script>
@@ -995,6 +1056,10 @@ export default {
         &.is-thales {
           width: calc(100% - 246px);
         }
+      }
+      .img {
+        margin-right: 4px;
+        height: 18px;
       }
     }
     .node-operate {

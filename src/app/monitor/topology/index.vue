@@ -11,6 +11,7 @@
           v-if="loadedUserDetail"
           ref="leftTree"
           @changeCurrentTopo="changeCurrentTopo"
+          :getGraph="getGraph"
         />
       </div>
       <div slot="rightside">
@@ -81,6 +82,9 @@ export default {
     },
     getLeftTree() {
       return this.$refs.leftTree;
+    },
+    getGraph() {
+      return this.$refs.mainTopo;
     },
     changeLoading(boolean, text) {
       const interval = new Date() - this.time;

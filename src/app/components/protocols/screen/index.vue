@@ -90,8 +90,10 @@ export default {
 <style lang="scss" >
 // !special style
 .dark-theme-screen {
-  .hite-placeholder-value {
-    color: #fff;
+  .hite-placeholder {
+    .hite-placeholder-value {
+      color: #fff;
+    }
   }
   &.static-table-container {
     .el-table {

@@ -904,6 +904,7 @@ export default {
 
               this.topoData.nodes = nodesToG6(data.elements, {
                 theme: this.$$theme,
+                topoConfig: this.config
               });
 
               if (this.$refs["topoTool"]) {
@@ -2320,7 +2321,17 @@ export default {
           }
         })
       });
-    }
+    },
+
+    renderTopologyLayout(offsetHeight) {
+      const container = this.$refs.topoContainer;
+      this.$nextTick(() => {
+        this.graph.changeSize(
+          container.clientWidth,
+          container.clientHeight - 40 - offsetHeight
+        );
+      });
+    },
   },
 
   watch: {

@@ -152,8 +152,8 @@ const TopoEdge = (options, unregister) => {
     const mode = ref.graph?.getCurrentMode() || 'default';
 
 
-    // alarmCount = 1;
-    // maxLevel = 4;
+    alarmCount = 99;
+    maxLevel = 4;
 
     // 告警动画处理
     const alarmCircle = shape.getPoint(0.5);
@@ -183,12 +183,13 @@ const TopoEdge = (options, unregister) => {
         group.addShape('text', {
           attrs: {
             x: alarmCircle.x,
-            y: alarmCircle.y + 2,
+            y: alarmCircle.y,
             textAlign: 'center',
             textBaseline: 'middle',
             text: Number(alarmCount) > 99 ? 99 : alarmCount,
             fill: 'white',
             fontSize: 12,
+            fontFamily: "SimHei",
             cursor: 'pointer',
           },
           // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
