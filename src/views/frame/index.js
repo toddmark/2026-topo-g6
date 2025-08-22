@@ -182,8 +182,7 @@ export default {
     this.addScrollListener();
     this.checkBrowser();
     window.addEventListener("message", (e) => {
-      console.log('e',e, this);
-      window.top.location.href = 'http://localhost:18061/#/home/iframealarm'
+      window.top.location.replace('/#/home/iframealarm');
     })
   },
   methods: {
