@@ -181,6 +181,10 @@ export default {
     this.checkIfAudioOpen();
     this.addScrollListener();
     this.checkBrowser();
+    window.addEventListener("message", (e) => {
+      console.log('e',e, this);
+      window.top.location.href = 'http://localhost:18061/#/home/iframealarm'
+    })
   },
   methods: {
     initLeftMenu() {

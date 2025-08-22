@@ -727,13 +727,28 @@ export default {
             (target) => this.__isMeta(resourceClass, target)
           );
 
-          if (resourceId && !ifTargetMeta && !config?.hasDeleted) {
-            this.openResourcePerformanceDialog(
-              resourceClass,
-              resourceId,
-              "performance"
-            );
+          if (window.top === window.self) {
+            if (resourceId && !ifTargetMeta && !config?.hasDeleted) {
+              this.openResourcePerformanceDialog(
+                resourceClass,
+                resourceId,
+                "performance"
+              );
+            }
+          } else {
+            window.postMessage({
+              type: "topoEvent",
+              data: {
+                type: "openResourcePerformanceDialog",
+                data: {
+                  resourceClass,
+                  resourceId,
+                  mode,
+                },
+              },
+            }, "*");
           }
+
         } else if (mode === "editNode") {
           // 编辑态todo
           if (config?.hasDeleted) {
