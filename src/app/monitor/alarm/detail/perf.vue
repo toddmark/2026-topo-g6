@@ -1247,6 +1247,25 @@
                   }
                 }
               })
+
+              // 如果当前告警指标项的指标名称不同，那么才会展示指标名称列
+              if (this.indicatorItemPage.length > 0) {
+                // 是否每行的指标名都相同
+                const isEveryItemIndicatorLabelSame =
+                  this.indicatorItemPage.every(
+                    (item) =>
+                      this.indicatorItemPage[0].indicatorLabel &&
+                      item.indicatorLabel ===
+                        this.indicatorItemPage[0].indicatorLabel
+                  );
+
+                this.indicatorItemTableConfig = getPerfIndicatorItemTableConfig(
+                  {
+                    vm: this,
+                    isHasIndicatorLabel: !isEveryItemIndicatorLabelSame,
+                  }
+                );
+              }
             }
           } else {
             // this.$message.error(res.message);
@@ -1305,6 +1324,25 @@
                   dict: indicatorItem.dict
                 })
               })
+
+              // 如果当前告警指标项的指标名称不同，那么才会展示指标名称列
+              if (this.indicatorItemPage.length > 0) {
+                // 是否每行的指标名都相同
+                const isEveryItemIndicatorLabelSame =
+                  this.indicatorItemPage.every(
+                    (item) =>
+                      this.indicatorItemPage[0].indicatorLabel &&
+                      item.indicatorLabel ===
+                        this.indicatorItemPage[0].indicatorLabel
+                  );
+
+                this.indicatorItemTableConfig = getPerfIndicatorItemTableConfig(
+                  {
+                    vm: this,
+                    isHasIndicatorLabel: !isEveryItemIndicatorLabelSame,
+                  }
+                );
+              }
             }
           } else {
             this.$errorTip(res.message)

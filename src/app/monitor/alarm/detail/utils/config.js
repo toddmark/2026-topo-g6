@@ -1,7 +1,7 @@
 import { OFFLINE_RECOVER_SOURCE } from "./constant";
 
 export const getPerfIndicatorItemTableConfig = (args = {}) => {
-  const { vm } = args;
+  const { vm, isHasIndicatorLabel = false } = args;
   const form = vm.formData();
 
   const columns = [
@@ -16,6 +16,10 @@ export const getPerfIndicatorItemTableConfig = (args = {}) => {
     },
     { name: "value", label: "告警值", type: "template", width: 100 },
   ];
+
+  if (isHasIndicatorLabel) {
+    columns.unshift({ name: "indicatorLabel", label: "指标名称", width: 100 });
+  }
 
   // 由离线规则恢复告警，列加入”恢复值“
   if (
