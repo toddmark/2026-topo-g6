@@ -13,7 +13,7 @@
         <div class="echarts-wrapper">
           <div class="echarts-container" id="echarts-container">
             <template v-for="(item, index) in layout">
-              <div v-if="elements[index].type=='text'" :key="item.i" :style="'text-align: '+ (elements[index].textAlignment? elements[index].textAlignment.toLowerCase(): 'left') 
+              <div v-if="elements[index].type=='text'" :key="item.i" :style="'text-align: '+ (elements[index].textAlignment? elements[index].textAlignment.toLowerCase(): 'left')
                 +'; position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px; border:'
                 + (elements[index].border? ('1px solid ' + ($$theme == 'dark'? '#495778': '#D9D9D9')): '0 none')+'; background-color:'
                 + (elements[index].backcolor?elements[index].backcolor:'transparent')+'; padding:'
@@ -26,9 +26,9 @@
               <line-chart :data="elements[index]" :chartHeight="item.h" :chartWidth="item.w" v-else-if="elements[index].type=='lineChart'" :key="item.i +'l'" :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'"/>
               <div v-if="elements[index].type=='table'" class="wd-table-wrapper static-table-container" :key="item.i +'t'" :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'">
                 <div class="table-wrapper">
-                  <el-table v-fit-col-width 
-                    class="report-table static-table-wrapper" 
-                    :data="elements[index].dataSource" 
+                  <el-table v-fit-col-width
+                    class="report-table static-table-wrapper"
+                    :data="elements[index].dataSource"
                     :max-height="elements[index].tableConfig && elements[index].tableConfig.tableHeight && elements[index].tableConfig.tableHeight > 0 ? elements[index].tableConfig.tableHeight : undefined"
                     :stripe="$$theme == 'light' ? true : false" border
                     header-row-class-name="headerRowClassName"
@@ -73,6 +73,7 @@
   .reportItemsDetail-container {
     .text-content {
       display: inline-block;
+      line-height: 32px;
       // white-space: nowrap;
       // color: var(--basic-font-color);
     }

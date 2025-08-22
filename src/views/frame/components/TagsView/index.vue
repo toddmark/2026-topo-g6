@@ -635,6 +635,9 @@ export default {
       // _menu.style.top = e.clientY + scrollTop + 'px';
       _menu.style.left = e.clientX + 10 + "px";
       _menu.style.top = e.clientY + 10 + "px";
+      if (e.clientX + 75 > window.innerWidth) {
+        _menu.style.left = e.clientX - 75 + "px";
+      }
     },
     closeMenu() {
       this.visible = false;

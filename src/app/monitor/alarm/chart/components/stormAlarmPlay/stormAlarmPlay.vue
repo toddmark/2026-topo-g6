@@ -402,7 +402,14 @@ export default {
               topology: { ...this.topoConfig, nodes: saveData.nodes },
             })
             .then((res) => {
-              this.$message.success(res.message);
+              if(res.status === 200) {
+                this.$message({
+                  message: '保存成功',
+                  type: 'success'
+                });
+              } else {
+                this.$errorTip(res.message)
+              }
             });
           break;
         case "zoomOut":
