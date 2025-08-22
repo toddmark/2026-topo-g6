@@ -723,7 +723,8 @@ export default {
           // 数据库、中间件先去掉“性能详情”按钮，外加未知设备
           const ifTargetMeta = [
             // "database", "middleware",
-            "device", "MongoDB", "Nacos", "HBase"].some(
+            "device", "MongoDB", "Nacos", "HBase", "Mosquitto", "Kafka", "InfluxDB"
+          ].some(
             (target) => this.__isMeta(resourceClass, target)
           );
 
