@@ -181,9 +181,10 @@ export default {
     this.checkIfAudioOpen();
     this.addScrollListener();
     this.checkBrowser();
-    window.addEventListener("message", (e) => {
-      window.top.location.replace('/#/home/iframealarm');
-    })
+    // window.addEventListener("message", (e) => {
+    //   const origin = 'http://192.168.7.25:8000'
+    //   window.top.location.replace(origin + '/#/home/iframealarm');
+    // })
   },
   methods: {
     initLeftMenu() {

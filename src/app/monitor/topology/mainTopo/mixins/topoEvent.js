@@ -736,17 +736,17 @@ export default {
               );
             }
           } else {
-            window.postMessage({
-              type: "topoEvent",
-              data: {
-                type: "openResourcePerformanceDialog",
-                data: {
-                  resourceClass,
-                  resourceId,
-                  mode,
-                },
-              },
-            }, "*");
+            // window.postMessage({
+            //   type: "topoEvent",
+            //   data: {
+            //     type: "openResourcePerformanceDialog",
+            //     data: {
+            //       resourceClass,
+            //       resourceId,
+            //       mode,
+            //     },
+            //   },
+            // }, "*");
           }
 
         } else if (mode === "editNode") {

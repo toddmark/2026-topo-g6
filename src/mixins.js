@@ -91,7 +91,11 @@ Vue.mixin({
     },
     $$organizationTree() {
       return store.getters.organizationTree
+    },
+    $$isInIframe() {
+      return store.getters.isInIframe;
     }
+
   },
   methods: {
     $backPage(params = {}) {
@@ -102,11 +106,20 @@ Vue.mixin({
       }
     },
     $toPage(to, close) {
-      console.log(to)
-      this.$nextTick(() => {
-        const openParams = getOpenPageParams({ vm: this, to, close })
-        this.__toPage(openParams);
-      })
+      const backButtonSwtich = window.localStorage.getItem("showBackButton") === "true";
+      if (this.$$isInIframe && !backButtonSwtich) {
+        const openParams = getOpenPageParams({ vm: this, to, close, isAddFromRoute: false })
+        const data = structuredClone(openParams.to);
+        data.type = "hite-outer-pagechange";
+        window.postMessage(data, "*");
+        console.log(`☢️ ~ $toPage ~ data:`, data)
+      } else {
+        console.log(to)
+        this.$nextTick(() => {
+          const openParams = getOpenPageParams({ vm: this, to, close })
+          this.__toPage(openParams);
+        })
+      }
     },
     __toPage(params = {}) {
       let { to, close } = params;

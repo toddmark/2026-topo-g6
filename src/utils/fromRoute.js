@@ -2,7 +2,7 @@ import { isObject, getObject } from "@/utils/index";
 
 // 打开页面时，添加fromRoute参数
 export const getOpenPageParams = (params = {}) => {
-  const { vm: currentVm, to, close } = params;
+  const { vm: currentVm, to, close, isAddFromRoute = true } = params;
   const toIsObject = isObject(to);
 
   if (toIsObject) {
@@ -11,7 +11,7 @@ export const getOpenPageParams = (params = {}) => {
     }
 
     // 如果close为true是替换当前页面，那么不记录来源页面
-    if (!close) {
+    if (!close && isAddFromRoute) {
       to.params.__fromRoute = currentVm.$route;
     }
   }
