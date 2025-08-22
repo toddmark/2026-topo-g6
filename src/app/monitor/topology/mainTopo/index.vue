@@ -1344,10 +1344,40 @@ export default {
     },
 
     updateWorkingState() {
-      // * 这里本来是要做局部刷新的，但是whatever, too much overworking
       if (!this.isEdit) {
-        // this.refreshTopo();
-        //*todo 需要获取数据然后根据resourceID刷新节点和链路的状态
+        getTopology(this.currentTopoId).then(res => {
+          if (res.status === 200 && res.data) {
+            const { elements, lines } = res.data;
+            const oldNodes = this.graph.getNodes();
+            const oldLines = this.graph.getEdges();
+
+            oldNodes.forEach(oldNode => {
+              const oldModelNode = oldNode.getModel();
+              const mathchNode = elements.find(item => item.resourceId === oldModelNode.resourceId);
+              if (mathchNode && !isNaN(mathchNode.maxLevel)) {
+                if (oldModelNode.maxLevel !== mathchNode.maxLevel) {
+                  oldNode.update({
+                    maxLevel: mathchNode.maxLevel,
+                    alarmCount: mathchNode.alarmCount,
+                  })
+                }
+              }
+            })
+
+            oldLines.forEach((oldLine) => {
+              const oldModelLine = oldLine.getModel();
+              const matchLine = lines.find(item => item.resourceId === oldModelLine.resourceId);
+              if (matchLine && !isNaN(matchLine.maxLevel)) {
+                if (oldModelLine.maxLevel !== matchLine.maxLevel) {
+                  oldLine.update({
+                    maxLevel: matchLine.maxLevel,
+                    alarmCount: mathchNode.alarmCount,
+                  })
+                }
+              }
+            })
+          }
+        })
       }
     },
 

@@ -46,6 +46,14 @@ export default {
       }
       callback();
     }
+
+    const checkEnumType = (rule, value, callback) => {
+      if (this.form.enumType === null) {
+        callback(new Error("请选择值类型"));
+        return;
+      }
+      callback();
+    }
     return {
       form: {
         mibNodeName: '',
@@ -64,6 +72,9 @@ export default {
         // ],
         oid: [
           {required: true, message: 'OID不能为空', trigger: 'blur'}
+        ],
+        enumType: [
+          {required: true, validator: checkEnumType, trigger: 'change'}
         ],
         sysEnum: [
           {required: true, validator: checkSysEnum, trigger: 'change'}
