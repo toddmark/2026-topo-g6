@@ -151,7 +151,7 @@
               <template
                 v-if="form.dataSource.recoverSource == TRAP_RECOVER_SOURCE"
               >
-                <hite-row>
+                <hite-row v-if="isShowRecoverSource">
                   <hite-col :span="24">
                     <hite-form-item label="恢复来源" prop="recoverSource">
                       <hite-input
@@ -202,7 +202,7 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <hite-row>
+                <hite-row v-if="isShowTrapRecoverVariableList">
                   <hite-form-item label="恢复值">
                     <hite-static-table
                       ref="trapTable"
@@ -874,6 +874,16 @@
       isOffline() {
         return this.form.alarmType === this.OFFLINE_ALARM_TYPE;
       },
+      // 是否展示恢复来源
+      isShowRecoverSource() {
+        return Boolean(this.trapLog.label);
+      },
+      // 是否展示trap恢复值
+      isShowTrapRecoverVariableList() {
+        return (
+          this.trapRecoverVariableList && this.trapRecoverVariableList.length > 0
+        );
+      },
     },
     created() {
       this.init();
@@ -1237,6 +1247,25 @@
                   }
                 }
               })
+
+              // 如果当前告警指标项的指标名称不同，那么才会展示指标名称列
+              if (this.indicatorItemPage.length > 0) {
+                // 是否每行的指标名都相同
+                const isEveryItemIndicatorLabelSame =
+                  this.indicatorItemPage.every(
+                    (item) =>
+                      this.indicatorItemPage[0].indicatorLabel &&
+                      item.indicatorLabel ===
+                        this.indicatorItemPage[0].indicatorLabel
+                  );
+
+                this.indicatorItemTableConfig = getPerfIndicatorItemTableConfig(
+                  {
+                    vm: this,
+                    isHasIndicatorLabel: !isEveryItemIndicatorLabelSame,
+                  }
+                );
+              }
             }
           } else {
             // this.$message.error(res.message);
@@ -1295,6 +1324,25 @@
                   dict: indicatorItem.dict
                 })
               })
+
+              // 如果当前告警指标项的指标名称不同，那么才会展示指标名称列
+              if (this.indicatorItemPage.length > 0) {
+                // 是否每行的指标名都相同
+                const isEveryItemIndicatorLabelSame =
+                  this.indicatorItemPage.every(
+                    (item) =>
+                      this.indicatorItemPage[0].indicatorLabel &&
+                      item.indicatorLabel ===
+                        this.indicatorItemPage[0].indicatorLabel
+                  );
+
+                this.indicatorItemTableConfig = getPerfIndicatorItemTableConfig(
+                  {
+                    vm: this,
+                    isHasIndicatorLabel: !isEveryItemIndicatorLabelSame,
+                  }
+                );
+              }
             }
           } else {
             this.$errorTip(res.message)

@@ -161,7 +161,7 @@
               <template
                 v-if="form.dataSource.recoverSource == TRAP_RECOVER_SOURCE"
               >
-                <hite-row>
+                <hite-row v-if="isShowRecoverSource">
                   <hite-col :span="24">
                     <hite-form-item label="恢复来源" prop="recoverSource">
                       <hite-input
@@ -212,7 +212,7 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <hite-row>
+                <hite-row v-if="isShowTrapRecoverVariableList">
                   <hite-form-item label="恢复值">
                     <hite-static-table
                       ref="trapTable"
@@ -226,7 +226,8 @@
               </template>
               <hite-row
                 v-else-if="
-                  form.dataSource.recoverSource == OFFLINE_RECOVER_SOURCE
+                  form.dataSource.recoverSource == OFFLINE_RECOVER_SOURCE &&
+                  isShowOfflineRecoverValueList
                 "
               >
                 <hite-form-item label="恢复值">
@@ -520,6 +521,21 @@
       form() {
         return this.formData()
       },
+      // 是否展示恢复来源
+      isShowRecoverSource() {
+        return Boolean(this.trapLog.label);
+      },
+      // 是否展示trap恢复值
+      isShowTrapRecoverVariableList() {
+        return (
+          this.trapRecoverVariableList && this.trapRecoverVariableList.length > 0
+        );
+      },
+      isShowOfflineRecoverValueList() {
+        return (
+          this.offlineRecoverValueList && this.offlineRecoverValueList.length > 0
+        );
+      }
     },
     created() {
       this.init()
