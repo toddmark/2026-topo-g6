@@ -209,6 +209,8 @@ export default {
         return;
       }
 
+      this.selectedTab = ins.name;
+
       if (this.selectedTab === "importedLog") {
         const importedLogRef = this.$refs.importedLog;
 

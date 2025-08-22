@@ -76,7 +76,7 @@
                     </div>
                   </div>
                 </template>
-                <el-tabs v-model="selectedTab" @tab-click="handleTabClick" type="card" style="height: calc(100vh - 440px);">
+                <el-tabs :value="selectedTab" @tab-click="handleTabClick" type="card" style="height: calc(100vh - 440px);">
                   <el-tab-pane label="执行结果" name="importProgress">
                     <left-right-template :leftWidth="280" height="100%">
                       <div class="leftsideBody" slot="leftside">
