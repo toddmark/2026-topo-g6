@@ -397,7 +397,7 @@ export default {
       this.indicatorItemsChartForm.indicatorId = row.indicatorId
       this.indicatorItemsChartForm.indicatorName = row.indicatorName
       this.indicatorItemsChartForm.itemName = row.itemName
-      this.indicatorItemsChartForm.alias = row.keyValue != null && row.keyValue != '' ? row.indicatorLabel + '-' + row.label + '-' + row.keyValue : row.indicatorLabel + '-' + row.label
+      this.indicatorItemsChartForm.alias = row.keyValue != null && row.keyValue != '' ? row.indicatorLabel + '-' + row.label + '-' + row.keyLabel : row.indicatorLabel + '-' + row.label
       this.indicatorItemsChartForm.unit = row.unit
       if (isMultiInstance) {
         this.indicatorItemsChartForm.keyValue = row.keyValue
@@ -413,7 +413,7 @@ export default {
       this.indicatorItemsChartForm.indicatorId = row.indicatorId
       this.indicatorItemsChartForm.indicatorName = row.indicatorName
       this.indicatorItemsChartForm.itemName = row.itemName
-      this.indicatorItemsChartForm.alias = row.keyValue != null && row.keyValue != '' ? row.indicatorLabel + '-' + row.label + '-' + row.keyValue : row.indicatorLabel + '-' + row.label
+      this.indicatorItemsChartForm.alias = row.keyValue != null && row.keyValue != '' ? row.indicatorLabel + '-' + row.label + '-' + row.keyLabel : row.indicatorLabel + '-' + row.label
       this.indicatorItemsChartForm.unit = row.unit
       if (isMultiInstance) {
         this.indicatorItemsChartForm.keyValue = row.keyValue
@@ -440,6 +440,7 @@ export default {
         itemLabel: '',
         unit: column.unit,
         keyValue: row.keyValue,
+        keyLabel: row.keyLabel,
         dataType: column.dataType,
         isKey: column.isKey,
       }
@@ -565,7 +566,7 @@ export default {
               }
               row.value.forEach(v => {
                 const vData = row.valueType == 'preValue'? v.preData: v.data
-                const obj = { keyValue: v.componentId }
+                const obj = { keyValue: v.componentId, keyLabel: v.componentLabel }
                 if (row.items && row.items.length > 0) {
                   row.items.forEach(i => {
                     let val = vData[i.name]
@@ -809,7 +810,7 @@ export default {
       row.indicatorItemsKeysPage = []
       row.value.forEach(v => {
         const vData = row.valueType == 'preValue'? v.preData: v.data
-        const obj = { keyValue: v.componentId }
+        const obj = { keyValue: v.componentId, keyLabel: v.componentLabel }
         row.items.forEach(i => {
           let val = vData[i.name]
           if (i.dataType === 'enum' && i.dict != null && i.dict !== '') {
