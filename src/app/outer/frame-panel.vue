@@ -27,6 +27,7 @@ export default {
     } else {
       iframe.onload = this.postSystemInfo;
     }
+    window.addEventListener('message', this.routeChange);
   },
   activated() {
   },
@@ -35,21 +36,15 @@ export default {
       let userInfo = this.$store.state.user;
       var integrityurl = window.location.href;
       let msg = {type: "hite-outer-pageload", token: userInfo.token, url: integrityurl};
-      console.log(this.url);
-      console.log(msg);
       document.getElementById("iframe_edit_commonStored").contentWindow.postMessage(msg, this.url);
     },
     routeChange(event) {
       if (event.data.type == "hite-outer-pagechange") {
         this.$toPage({
           name: event.data.name,
-          params: {
-            hiteProps: JSON.stringify(event.data.params),
-          },
+          params: event.data.params,
           query: event.data.query,
-          meta: {
-            hiteProps: JSON.stringify(event.data.params),
-          }
+          meta: event.data.params
         });
       }
     },

@@ -111,10 +111,8 @@ Vue.mixin({
         const openParams = getOpenPageParams({ vm: this, to, close, isAddFromRoute: false })
         const data = structuredClone(openParams.to);
         data.type = "hite-outer-pagechange";
-        window.postMessage(data, "*");
-        console.log(`☢️ ~ $toPage ~ data:`, data)
+        window.top.postMessage(data, "*");
       } else {
-        console.log(to)
         this.$nextTick(() => {
           const openParams = getOpenPageParams({ vm: this, to, close })
           this.__toPage(openParams);
