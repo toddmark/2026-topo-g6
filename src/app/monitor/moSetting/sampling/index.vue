@@ -48,7 +48,7 @@
           <el-row>
             <el-col :span="12">
               <hite-form-item label="采集器名称" prop="label">
-                <hite-input v-model="add.data.label" :max="20" placeholder="请输入"></hite-input>
+                <hite-input v-model="add.data.label" :maxlength="50" placeholder="请输入"></hite-input>
               </hite-form-item>
             </el-col>
             <el-col :span="12">
@@ -93,7 +93,7 @@
                 <hite-input
                   v-model="edit.data.label"
                   placeholder="请输入"
-                  :maxlength="100"
+                  :maxlength="50"
                 ></hite-input>
               </hite-form-item>
             </el-col>
