@@ -4,9 +4,10 @@ import {
   bindFromRouteToNextPageVnode,
   getBackPageParams,
 } from "@/utils/fromRoute";
-import { getNumber } from "@/utils/index";
+import { getNumber, getArray, getToRouteName } from "@/utils/index";
 import { preorderTraversal } from "@/utils/tree";
 import store from "@/store/index.js";
+import menuChildren from "@/api/data/menuChildren.json";
 
 // 全局混入，关闭tab时清除组件缓存
 Vue.mixin({
@@ -105,20 +106,41 @@ Vue.mixin({
         this.__toPage(toPageParams);
       }
     },
+    openPageWidthParams(args = {}) {
+      this.$nextTick(() => {
+        const { vm, to, close } = args;
+        const openParams = getOpenPageParams({ vm, to, close });
+        this.__toPage(openParams);
+      })
+    },
     $toPage(to, close) {
-      const backButtonSwtich = window.localStorage.getItem("showBackButton") === "true";
-      if (this.$$isInIframe && !backButtonSwtich) {
-        const openParams = getOpenPageParams({ vm: this, to, close, isAddFromRoute: false })
+      const { name: fromRouteName } = this.$route;
+      const toRouteName = getToRouteName({ to });
+      // 判断是否 to 的路由是否是 from 的子路由
+      const children = getArray(menuChildren[fromRouteName]);
+      const isChildren = children.find(
+        (child) => child.name === toRouteName
+      );
+      const backButtonSwtich =
+        window.localStorage.getItem("showBackButton") === "true";
+
+      // 如果是子路由，直接打开
+      if (isChildren) {
+        this.openPageWidthParams({ vm: this, to, close });
+      } else if (this.$$isInIframe && !backButtonSwtich) {
+        // 如果是 iframe，且不显示返回按钮，那么通过 postMessage 打开
+        const openParams = getOpenPageParams({
+          vm: this,
+          to,
+          close,
+          isAddFromRoute: false,
+        });
         const data = structuredClone(openParams.to);
         data.type = "hite-outer-pagechange";
-        window.postMessage(data, "*");
-        console.log(`☢️ ~ $toPage ~ data:`, data)
+        window.postMessage(data, "http://10.1.20.54:2770/");
+        console.log(`☢️ ~ $toPage ~ data:`, data);
       } else {
-        console.log(to)
-        this.$nextTick(() => {
-          const openParams = getOpenPageParams({ vm: this, to, close })
-          this.__toPage(openParams);
-        })
+        this.openPageWidthParams({ vm: this, to, close });
       }
     },
     __toPage(params = {}) {
