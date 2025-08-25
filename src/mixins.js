@@ -137,8 +137,7 @@ Vue.mixin({
         });
         const data = structuredClone(openParams.to);
         data.type = "hite-outer-pagechange";
-        window.postMessage(data, "http://10.1.20.54:2770/");
-        console.log(`☢️ ~ $toPage ~ data:`, data);
+        window.top.postMessage(data, "*");
       } else {
         this.openPageWidthParams({ vm: this, to, close });
       }
