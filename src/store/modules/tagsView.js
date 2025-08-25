@@ -154,6 +154,7 @@ const tagsView = {
               Object.assign(currentView, view, { subTitle });
               state.tagViewLoading = false;
               state.visitedViewsGroup = Object.entries(state.groupMap);
+              console.log(`☢️ ~ state.visitedViewsGroup:`, state.visitedViewsGroup)
             }
           }
         }
