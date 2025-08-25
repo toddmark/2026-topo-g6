@@ -95,7 +95,7 @@ export default {
       if (typeof samplingCount === "number") {
         licensedContentList.push(`采集器${samplingCount}个`);
       }
-      if (typeof ipDeviceCount === "number") {
+      if (typeof ipDeviceCount === "number" && ipDeviceCount !== 0) {
         deviceDesc += `<br/>IP设备和未知交换机${ipDeviceCount}个`
         if(this.deviceUsedCount != null) {
           ipDeviceUsedAndRemain.push(`已用${ipDeviceCountUsed}个`)
