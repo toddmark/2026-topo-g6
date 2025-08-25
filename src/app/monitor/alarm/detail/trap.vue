@@ -558,7 +558,14 @@
                 if(this.form.resourceId != null) {
                   resourceService.getResourceById(this.form.resourceId, "ports").then(res => {
                     if (res.status == 200) {
-                      if(res.data.ports && res.data.ports.length > 0) {
+                      // 物理端口
+                      if (res.data.metaClass === "PhysicalLink") {
+                        if (this.form.resourceIp === res.data.fromIp) {
+                          showValue += "(" + res.data.fromPortName + ")"
+                        } else {
+                          showValue += "(" + res.data.toPortName + ")"
+                        }
+                      } else if(res.data.ports && res.data.ports.length > 0) {
                         const portInfo = res.data.ports.find(port => port.index == v)
                         if(portInfo && portInfo.name != null && portInfo.name !== '') {
                           showValue += "(" + portInfo.name + ")"
@@ -679,7 +686,14 @@
                 if(this.form.resourceId != null) {
                   resourceService.getResourceById(this.form.resourceId, "ports").then(res => {
                     if (res.status == 200) {
-                      if(res.data.ports && res.data.ports.length > 0) {
+                      // 物理端口
+                      if (res.data.metaClass === "PhysicalLink") {
+                        if (this.form.resourceIp === res.data.fromIp) {
+                          showValue += "(" + res.data.fromPortName + ")"
+                        } else {
+                          showValue += "(" + res.data.toPortName + ")"
+                        }
+                      } else if(res.data.ports && res.data.ports.length > 0) {
                         const portInfo = res.data.ports.find(port => port.index == v)
                         if(portInfo && portInfo.name != null && portInfo.name !== '') {
                           showValue += "(" + portInfo.name + ")"
