@@ -452,6 +452,13 @@ export default {
       config = { ...this.config, ...config }
       config.alarmType = getAlarmTypeArray({ currType: config.alarmType });
 
+      // 历史告警，恢复时间倒序查询
+      if (this.isSelectHistoryNode) {
+        config.sort = { column: "recoverTime", order: "desc" };
+      } else {
+        config.sort = { column: "alarmTime", order: "desc" };
+      }
+
       if(!this.isExport) {
         alarmService.queryAlarmList(config).then(res => {
           if (res.status == 200) {
