@@ -150,12 +150,6 @@ const TopoEdge = (options, unregister) => {
       });
     }
 
-    /* 链路颜色逻辑处理
-      1 workingState 链路通断
-      2 stpStatus 阻塞状态
-      3 用户自定义状态
-      优先级 为 1 > 2 > 3
-    */
     const result = formatComboCollapsedEdgeColor(cfg, {
       AlarmLevel,
       alarmFilter: alarmLevel,

@@ -626,8 +626,11 @@ export default {
               const targetNodeModel = this.graph
                 .findById(model.target)
                 .getModel();
+
+              let isSoftwareLink = this.__isMeta(sourceNodeModel.resourceClass, 'database');
               let deviceOff = false;
               if (
+                !isSoftwareLink &&
                 (sourceNodeModel.workingState?.toUpperCase() === "OFFLINE" ||
                   targetNodeModel.workingState?.toUpperCase() === "OFFLINE") &&
                 alarmCount === 0
