@@ -74,7 +74,7 @@ export default {
           {required: true, message: 'OID不能为空', trigger: 'blur'}
         ],
         enumType: [
-          {required: true, validator: checkEnumType, trigger: 'change'}
+          {required: true, validator: checkEnumType, trigger: 'input'}
         ],
         sysEnum: [
           {required: true, validator: checkSysEnum, trigger: 'change'}
