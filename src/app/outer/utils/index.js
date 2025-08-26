@@ -27,10 +27,10 @@ export const debouncedRouteChange = debounce((args = {}) => {
       return isTarget;
     },
   });
+  const name = targetNode.name;
 
   // 如果找到目标节点，打开目标节点
   if (targetNode) {
-    const name = targetNode.name;
     // 跳转到目标页面
     vm.$toPage(name);
 
@@ -53,7 +53,7 @@ export const debouncedRouteChange = debounce((args = {}) => {
     console.log(`☢️ ~ 路由跳转至:`, toPath);
 
     // 获取当前编辑区域的iframe
-    var iframe = document.getElementById("iframe_edit_commonStored");
+    var iframe = document.getElementById(`iframe_${name}`);
 
     // 更新iframe的redirect参数，实现内部路由跳转
     if (iframe && iframe.src) {
