@@ -31,11 +31,20 @@ export const debouncedRouteChange = debounce((args = {}) => {
   });
 
   // 如果找到目标节点，打开目标节点
-  if (targetNode) {
+  if (targetNode && false) {
     vm.$toPage(targetNode.name);
     // postMessage 到新菜单
   } else {
     // 如果没有找到目标节点，在当前iframe中打开
+    const toPath = data.to.fullPath;
+    console.log(`☢️ ~ toPath:`, toPath)
+    var iframe = document.getElementById("iframe_edit_commonStored");
+    // 替换iframe的src中的redirect参数为toPath
+    if (iframe) {
+      const url = new URL(iframe.src);
+      url.searchParams.set('redirect', toPath);
+      iframe.src = url.toString();
+    }
   }
 
 
