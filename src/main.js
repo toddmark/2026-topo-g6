@@ -285,8 +285,8 @@ async function tokenPassed(queryObj) {
     path += params
   }
   // location.replace(location.origin + location.pathname + '#' + path)
-    const targetPath = decodeURIComponent(path);
+  const targetPath = decodeURIComponent(path);
   const baseUri = `${window.location.origin}${window.location.pathname}`;
   history.replaceState({}, document.title, baseUri + `#${targetPath}`);
-  router.push(path);
+  router.push(targetPath);
 }
