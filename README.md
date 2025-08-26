@@ -158,7 +158,7 @@ revert: feat(component): add Button.vue component
 ```
 #### BREAKING CHANGE 示例
 ```html
-feat(user): change user login API response
+feat(router): rename dashboard route path
 
-BREAKING CHANGE: login 接口返回结构由 {token, user} 改为 {accessToken, userInfo}
+BREAKING CHANGE: 路由路径 /dashboard 被修改为 /home-dashboard，需更新相关链接
 ```
