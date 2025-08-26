@@ -153,10 +153,10 @@
       @close="closeChartTable">
       <div class="dialog-wrapper">
         <el-radio-group class="now-and-past-panel" v-model="showChartType" @change="changeChartType">
-          <el-radio label="history">历史数据</el-radio>
+          <el-radio v-if="chartTableParentRow && chartTableParentRow.persistence" label="history">历史数据</el-radio>
           <el-radio label="real">实时数据</el-radio>
         </el-radio-group>
-        <history-chart v-if="showHistoryChartVisible && showChartType === 'history'" :data="indicatorItemsChartForm"
+        <history-chart v-if="showHistoryChartVisible && showChartType === 'history' && chartTableParentRow && chartTableParentRow.persistence" :data="indicatorItemsChartForm"
           :frequency="this.settingData.frequency" @isBusy="isBusy" />
         <real-time-chart v-if="showRealTimeChartVisible && showChartType === 'real'" :data="indicatorItemsChartForm"
           @isBusy="isBusy" />
@@ -459,7 +459,15 @@ export default {
       this.showChartTableVisible = true;
       this.chartTableRow = row;
       this.chartTableParentRow = parent;
-      this.showHistoryChart({ row, parent })
+
+      // 如果是持久化指标，显示历史数据，否则显示实时数据
+      if (this.chartTableParentRow.persistence) {
+        this.showChartType = "history";
+        this.showHistoryChart({ row, parent });
+      } else {
+        this.showChartType = "real";
+        this.showRealTimeChart({ row, parent });
+      }
     },
     closeChartTable() {
       this.showChartTableVisible = false;
