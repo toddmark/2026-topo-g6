@@ -49,7 +49,11 @@ const tagsView = {
               });
             }
             // 找出不在分组map的view，或者在分组map但长度为1的，因为长度为1时，不需要分组
-            state.visitedViews = state.visitedViews.filter(tagItem => !tagItem.path.includes(item) || state.groupMap[item].length === 1);
+            state.visitedViews = state.visitedViews.filter(
+              (tagItem) =>
+                !tagItem.path.includes(item) ||
+                state.groupMap[item].length === 1
+            );
           }
         }
       })
@@ -126,6 +130,7 @@ const tagsView = {
       state.cachedViews = []
     },
     UPDATE_VISITED_VIEW: (state, view) => {
+      console.log(`☢️ ~ state, view:`, state, view)
       // 更新分组折叠里的tagView
       const entriesViews = Object.entries(state.groupMap);
 
@@ -154,7 +159,27 @@ const tagsView = {
               Object.assign(currentView, view, { subTitle });
               state.tagViewLoading = false;
               state.visitedViewsGroup = Object.entries(state.groupMap);
-              console.log(`☢️ ~ state.visitedViewsGroup:`, state.visitedViewsGroup)
+
+              // 需要查找当前views的 subtitle 是否重复，如果重复，那么修改subtitle 的值为资源名称
+              // 统计每个subtitle出现的次数
+              const subTitleMap = {};
+              views.forEach(viewItem => {
+                if (viewItem.subTitle) {
+                  subTitleMap[viewItem.subTitle] = (subTitleMap[viewItem.subTitle] || 0) + 1;
+                }
+              });
+
+              // 遍历所有具有重复subtitle的view，将其subtitle修改为resourceinfo
+              views.forEach(viewItem => {
+                if (viewItem.subTitle && subTitleMap[viewItem.subTitle] > 1) {
+                  if (
+                    viewItem.resourceInfo &&
+                    viewItem.resourceInfo !== viewItem.subTitle
+                  ) {
+                    viewItem.subTitle = viewItem.resourceInfo.label;
+                  }
+                }
+              });
             }
           }
         }
