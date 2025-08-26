@@ -315,6 +315,10 @@ export default {
         this.allCredentials = value;
       }
 
+      if (type === 'plan') {
+        this.discovery.plan = {...this.discovery.plan, ...value};
+      }
+
       // // 仅高铁逻辑
       // if (type === 'topologyList') {
       //   if (!this.discovery.plan.topologyList.includes(this.defaultTopoId)) {

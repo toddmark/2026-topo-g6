@@ -1,5 +1,6 @@
 import { linkLabelOptions, topoNodeData, floatBg, arrowOptions } from "../constant";
 import G6 from "@antv/g6";
+import EdgeTool from "../g6Class/edge.c";
 
 // 节点对象到表结构
 const nodesToServer = (g6NodesData) => {
@@ -364,8 +365,19 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
       },
     };
 
+    if (!edge.config) {
+      edge.config = {};
+    }
+
     if (config && config.disableLineDash) {
       edge.style.lineDash = edge.style.lineDash[0];
+    }
+
+
+    if (EdgeTool.isBlockLink(edge)) {
+      edge.config.disableLineDash = true;
+    } else {
+
     }
 
     // label 为空就不会渲染，需要所有的label 必须渲染的处理
@@ -1114,7 +1126,7 @@ const formatEdgeColor = (edgeModel, options) => {
   }
 
   // 离线状态
-  if (stpStatus && stpStatus !== "0") {
+  if (stpStatus && EdgeTool.isBlockLink(edgeModel)) {
     // 环网链路阻塞，绿色
     result.stroke = "#5dbc50";
     result.lineDash = 4;

@@ -6,6 +6,11 @@ class EdgeTool {
     this.edgesCollect = {};
     this.edgesCollectKeys = [];
   }
+
+  static isBlockLink(edge) {
+    return edge.stpStatus !== "0";
+  }
+
   getParrallelEdge() {
     // 收集以端点id组成key，包含链路的对象
     this.edges.forEach((edge, i) => {
