@@ -48,12 +48,12 @@
               :command="view">
               <span>{{ view.title }}{{ view.subTitle ? `-${view.subTitle}` : '' }}</span>
               <span class="tab-group-item-btn" v-if="isActive(view.path)" @click.stop="
-                refresh(view, { groupType: path, path: view.path, index })
+                refresh(view, { groupType: path, path: view.path, index, action: 'refresh' })
                 ">
                 <i class="icon-item iconfont" title="刷新">&#xe61d;</i>
               </span>
               <span v-if="!isActive(view.path)" class="tab-group-item-btn" @click.stop="
-                refresh(view, { groupType: path, path: view.path, index })
+                refresh(view, { groupType: path, path: view.path, index, action: 'delete' })
                 ">
                 <i class="icon-item iconfont" title="关闭">&#xe62f;</i>
               </span>
