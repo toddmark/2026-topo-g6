@@ -635,7 +635,7 @@ export default {
       // _menu.style.top = e.clientY + scrollTop + 'px';
       _menu.style.left = e.clientX + 10 + "px";
       _menu.style.top = e.clientY + 10 + "px";
-      if (e.clientX + 75 > window.innerWidth) {
+      if (e.clientX + 150 > window.innerWidth) {
         _menu.style.left = e.clientX - 75 + "px";
       }
     },
@@ -957,13 +957,11 @@ export default {
 .custom-menu ul {
   padding-left: 0;
   margin: 0;
-  padding-top: 4px;
-  padding-bottom: 4px;
 }
 
 .custom-menu li {
-  height: 40px;
-  line-height: 40px;
+  height: 36px;
+  line-height: 36px;
   font-size: 14px;
   font-weight: 400;
   color: var(--tags-view-custom-menu-ul-li-color);
