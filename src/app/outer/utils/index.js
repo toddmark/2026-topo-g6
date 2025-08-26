@@ -3,23 +3,8 @@ import { findNodeByLevelOrder } from "@/utils/tree";
 import { getString } from "@/utils/index";
 
 export const debouncedRouteChange = debounce((args = {}) => {
-  const { event, categories, vm } = args;
-  // const data = event.data;
-  const data = {
-    type: "hite-outer-pagechange",
-    href: "#/monitor/performance/detail/hiscom/51",
-    parentPath: "/monitor/performance",
-    to: {
-      name: "performanceDetail",
-      params: {
-        meta: "hiscom",
-        template: "resource",
-        id: 51,
-      },
-      query: {},
-      fullPath: "/monitor/performance/detail/hiscom/51",
-    },
-  };
+  const { event, categories, vm, queue } = args;
+  const data = event.data;
 
   const targetNode = findNodeByLevelOrder({
     root: categories,
@@ -31,9 +16,18 @@ export const debouncedRouteChange = debounce((args = {}) => {
   });
 
   // 如果找到目标节点，打开目标节点
-  if (targetNode && false) {
-    vm.$toPage(targetNode.name);
+  if (targetNode) {
+    const name = targetNode.name;
+    vm.$toPage(name);
     // postMessage 到新菜单
+    // setTimeout 0 等待渲染完成
+    queue.add({
+      func: () => {
+        const iframe = document.getElementById(`iframe_${name}`);
+        const postData = { ...data, type: "hite-inner-pagechange" };
+        iframe.contentWindow.postMessage(postData, "*");
+      }
+    });
   } else {
     // 如果没有找到目标节点，在当前iframe中打开
     const toPath = data.to.fullPath;
@@ -48,7 +42,6 @@ export const debouncedRouteChange = debounce((args = {}) => {
   }
 
 
-  console.log("event", event, node);
   // if (event.data.type == "hite-outer-pagechange") {
   //   this.$toPage({
   //     name: event.data.name,

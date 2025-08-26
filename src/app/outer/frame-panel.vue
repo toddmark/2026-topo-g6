@@ -1,11 +1,14 @@
 <template>
-  <iframe :src="url" key="url" frameborder="0" id="iframe_edit_commonStored" v-show="fullscreenLoading" width="100%" height="100%"
+  <iframe :src="url" key="url" frameborder="0" :id="computedId" v-show="fullscreenLoading" width="100%" height="100%"
           marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="auto"
           allow="microphone; camera; midi; encrypted-media;" allowfullscreen="true"></iframe>
 </template>
 
 <script>
 import { debouncedRouteChange } from "./utils/index";
+import Queue from "./utils/queue";
+
+const queue = new Queue();
 
 export default {
   name: "frame-panel",
@@ -16,6 +19,9 @@ export default {
     };
   },
   computed: {
+    computedId() {
+      return `iframe_${this.$route.name}`;
+    },
     categories() {
       const data = JSON.parse(localStorage.getItem("menu"));
       let user = this.$store.getters.userInfo;
@@ -43,7 +49,7 @@ export default {
   },
   mounted() {
     this.fullscreenLoading = true;
-    var iframe = document.getElementById("iframe_edit_commonStored");
+    var iframe = document.getElementById(this.computedId);
     if (iframe.attachEvent) {
       iframe.attachEvent("onload", this.postSystemInfo);
     } else {
@@ -58,13 +64,23 @@ export default {
       let userInfo = this.$store.state.user;
       var integrityurl = window.location.href;
       let msg = {type: "hite-outer-pageload", token: userInfo.token, url: integrityurl};
-      document.getElementById("iframe_edit_commonStored").contentWindow.postMessage(msg, this.url);
+      document.getElementById(this.computedId).contentWindow.postMessage(msg, this.url);
     },
     routeChange(event) {
       if (event.data.type == "hite-outer-pagechange") {
         const { categories } = this;
-        debouncedRouteChange({ event, categories, vm: this });
+        debouncedRouteChange({ event, categories, vm: this, queue });
+      } else if (event.data.type == "hite-outer-mounted") {
+        // 子iframe加载完成
+        this.runQueue();
       }
+    },
+    addQueue(args = {}) {
+      const { item } = args;
+      queue.add(item);
+    },
+    runQueue() {
+      queue.run();
     },
   },
 };
