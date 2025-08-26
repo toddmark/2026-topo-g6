@@ -606,6 +606,24 @@ export function getToRouteName(args = {}) {
   return to.name;
 }
 
+export function getToRouteParamsAndQuery(args = {}) {
+  const result = {
+    params: {},
+    query: {},
+  };
+
+  const { to } = args;
+
+  if (typeof to === "string") {
+    return result;
+  }
+
+  result.params = to.params;
+  result.query = to.query;
+
+  return result;
+}
+
 export function timeoutPromise(params = {}) {
   const { timeout = 0 } = params;
 

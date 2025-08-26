@@ -1,10 +1,12 @@
 <template>
-  <iframe :src="url" frameborder="0" id="iframe_edit_commonStored" v-show="fullscreenLoading" width="100%" height="100%"
+  <iframe :src="url" key="url" frameborder="0" id="iframe_edit_commonStored" v-show="fullscreenLoading" width="100%" height="100%"
           marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="auto"
           allow="microphone; camera; midi; encrypted-media;" allowfullscreen="true"></iframe>
 </template>
 
 <script>
+import { debouncedRouteChange } from "./utils/index";
+
 export default {
   name: "frame-panel",
   props: ["url"],
@@ -12,6 +14,26 @@ export default {
     return {
       fullscreenLoading: false,
     };
+  },
+  computed: {
+    categories() {
+      const data = JSON.parse(localStorage.getItem("menu"));
+      let user = this.$store.getters.userInfo;
+      let res = [];
+      for (let i = 0; i < data.length; i++) {
+        const devMode = sessionStorage.getItem("devMode");
+        if (
+          data[i].name == "dev" &&
+          user.name != "dev" &&
+          devMode != "devManager"
+        ) {
+          continue;
+        } else {
+          res.push(data[i]);
+        }
+      }
+      return res;
+    },
   },
   created() {
     window.addEventListener('message', this.routeChange);
@@ -40,12 +62,8 @@ export default {
     },
     routeChange(event) {
       if (event.data.type == "hite-outer-pagechange") {
-        this.$toPage({
-          name: event.data.name,
-          params: event.data.params,
-          query: event.data.query,
-          meta: event.data.params
-        });
+        const { categories } = this;
+        debouncedRouteChange({ event, categories, vm: this });
       }
     },
   },

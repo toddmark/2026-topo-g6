@@ -4,7 +4,12 @@ import {
   bindFromRouteToNextPageVnode,
   getBackPageParams,
 } from "@/utils/fromRoute";
-import { getNumber, getArray, getToRouteName } from "@/utils/index";
+import {
+  getNumber,
+  getArray,
+  getToRouteName,
+  getToRouteParamsAndQuery,
+} from "@/utils/index";
 import { preorderTraversal } from "@/utils/tree";
 import store from "@/store/index.js";
 import menuChildren from "@/api/data/menuChildren.json";
@@ -128,15 +133,24 @@ Vue.mixin({
       if (isChildren) {
         this.openPageWidthParams({ vm: this, to, close });
       } else if (this.$$isInIframe && !backButtonSwtich) {
-        // 如果是 iframe，且不显示返回按钮，那么通过 postMessage 打开
-        const openParams = getOpenPageParams({
-          vm: this,
-          to,
+        const { params, query } = getToRouteParamsAndQuery({ to });
+        const target = this.$router.resolve({ name: toRouteName, params, query });
+        const { href, route } = target;
+        const { meta } = route;
+        const { pRouteNames } = meta;
+        const data = {
+          type: "hite-outer-pagechange",
+          href,
+          parentPath: `/${pRouteNames.join('/')}`,
+          to: {
+            name: route.name,
+            params: route.params,
+            query: route.query,
+            fullPath: route.fullPath,
+          },
           close,
-          isAddFromRoute: false,
-        });
-        const data = structuredClone(openParams.to);
-        data.type = "hite-outer-pagechange";
+        };
+        console.log(data);
         window.top.postMessage(data, "*");
       } else {
         this.openPageWidthParams({ vm: this, to, close });
