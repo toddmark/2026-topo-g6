@@ -698,6 +698,7 @@ export default {
           meta: "all",
           mode: "",
           discoverLink: 1,
+          terminalLink: 1,
         },
       },
       nodeLabelType: [],

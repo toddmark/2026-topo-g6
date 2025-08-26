@@ -31,6 +31,25 @@ import ResultDialog from "@/app/components/discover/resultDialog/index.vue";
 import credential from "@/app/resource/db/credential";
 import utils from "@/utils/utils";
 
+const getDiscoveryPlan = () => {
+  return structuredClone({
+    plan: {
+      label: "拓扑发现",
+      ipRanges: [],
+      metaClasses: [],
+      method: "direct",
+      meta: "all",
+      mode: "",
+      importMode: "auto",
+      discoverLink: 1,
+      terminalLink: 1,
+      depthLimit: 3,
+      topologyList: [],
+      credentialList: []
+    }
+  });
+};
+
 export default {
   components: {
     quickMode,
@@ -64,19 +83,7 @@ export default {
       } else {
         this.credential = { parameters: {} };
         this.snmpChanged = false;
-        this.discovery.plan = {
-          label: "拓扑发现",
-          ipRanges: [],
-          metaClasses: [],
-          method: "direct",
-          meta: "all",
-          mode: "",
-          importMode: "auto",
-          discoverLink: 1,
-          depthLimit: 3,
-          topologyList: [],
-          credentialList: []
-        };
+        this.discovery.plan = getDiscoveryPlan();
       }
     },
   },
@@ -86,21 +93,7 @@ export default {
       mode: "quick",
       meta: "custom",
       visible: false,
-      discovery: {
-        plan: {
-          label: "拓扑发现",
-          ipRanges: [],
-          metaClasses: [],
-          method: "direct",
-          meta: "all",
-          mode: "",
-          importMode: "auto",
-          discoverLink: 1,
-          depthLimit: 3,
-          topologyList: [],
-          credentialList: []
-        },
-      },
+      discovery: getDiscoveryPlan(),
       disableMap: {
         // 禁用控制，都不写，则不控制
       },
@@ -186,7 +179,7 @@ export default {
         })
       } else {
         //选择全部访问凭据
-        if(this.allCredentials){
+        if (this.allCredentials) {
           this.discovery.plan.credentialList = [];
         }
         this.start();
@@ -318,7 +311,7 @@ export default {
         }
       }
       //自动发现是否勾选所有访问凭据
-      if(type === 'allCredentials') {
+      if (type === 'allCredentials') {
         this.allCredentials = value;
       }
 
