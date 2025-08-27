@@ -48,7 +48,7 @@ export default {
     setAlarmCountConfig(val) {
       alarmService.setAlarmLevelRingConifg(val).then((res) => {
         if (res.status === 200) {
-          this.$success(res.message);
+          this.$success("操作成功");
           this.$emit("setAlarmCountConfig", Number(val));
         }
       });
