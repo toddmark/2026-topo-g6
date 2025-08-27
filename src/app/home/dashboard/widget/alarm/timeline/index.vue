@@ -28,7 +28,7 @@
       <div class="alarm-type-wrapper">
         <span class="alarm-type-title">告警类型：</span>
         <div class="alarm-types">
-          <div class="alarm-type-label" v-for="item in settingData.alarmType"
+          <div class="alarm-type-label" v-for="item in alarmTypes"
                :class="{active: currTypeArr.includes(item)}" @click="filterType(item)" :key="item">
             <hite-enum :value="item" enum="monitor_detector_type" class="type-name"></hite-enum>
             <i class="level-check iconfont">&#xe63a;</i>
@@ -269,9 +269,11 @@
     <hite-beeper type="websocket" topics="alarm_change" @beep="repaintChart"></hite-beeper>
   </div>
 </template>
+
 <script>
 import widgetService from '@/api/home/widget/widgetService.js';
 import alarmService from '@/api/monitor/alarmService.js'
+import { getArray } from "@/utils/index";
 import utils from '@/utils/utils.js'
 import fileService from "@/api/file/fileService.js";
 import turnPage from "@/app/home/components/turn-page/index.vue";
@@ -386,7 +388,12 @@ export default {
         return false
       }
       return true
-    }
+    },
+    alarmTypes() {
+      const alarmTypes = getArray(this.settingData.alarmType);
+      const ignoreAlarmTypes = ["offline"];
+      return alarmTypes.filter((type) => !ignoreAlarmTypes.includes(type));
+    },
   },
   watch: {
     "$store.state.app.alarmConfirmed": {

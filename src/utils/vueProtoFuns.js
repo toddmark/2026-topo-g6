@@ -5,6 +5,7 @@ import {
   isSystemUpTime,
   getDecimalPlaces,
   getString,
+  toLoginPage,
 } from "@/utils/index";
 import filterUtils from "@/utils/filterUtils";
 import formUtils from "@/app/form/service/formUtils";
@@ -20,7 +21,6 @@ import MessageBox from '@/components/packages/message-box/index.js';
 import factorJson from "@/app/monitor/moSetting/metrics/factor_1024.json"
 import trapOidJson from "@/app/monitor/trap/trapOidJson.json"
 import mibOidService from '@/api/monitor/mibOidService.js';
-import { toLoginPage } from "@/utils/index";
 
 export default {
   path2Value,

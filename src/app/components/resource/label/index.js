@@ -18,11 +18,12 @@ export default {
       resourceClass: '',
       formName: '',
       isNodeDeleted: false,
-      isUseInDialog: this.checkDialogContext(),
+      isUseInDialog: false, // 是否在对话框中
     };
   },
   created() {
     this.getResourceDetail()
+    this.isUseInDialog = this.checkDialogContext();
   },
   watch: {
     value() {

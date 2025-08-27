@@ -16,6 +16,10 @@ export const getFormRules = () => {
     "parameters.resource": [
       { required: true, message: "不能为空", trigger: "change" },
     ],
+    location: [{ required: true, message: "不能为空", trigger: "blur" }],
+    "parameters.location": [
+      { required: true, message: "不能为空", trigger: "change" },
+    ],
   };
 
   return rules;

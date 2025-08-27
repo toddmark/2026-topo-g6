@@ -83,6 +83,7 @@
     float: right;
     height: 32px;
     line-height: 32px;
+    margin-right: 0;
     .el-icon-document {
       line-height: 32px;
       color: var(--basic-font-color);

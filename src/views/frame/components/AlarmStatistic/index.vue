@@ -5,7 +5,7 @@
       :value="count"
       :max="99"
     >
-      <el-tooltip content="当前告警" effect="dark" placement="bottom">
+      <el-tooltip :value="!contextMenuVisible" content="当前告警" effect="dark" placement="bottom">
         <div
           class="msg-wrapper"
           @click="toMonitorAlarmPage"
@@ -15,6 +15,13 @@
         </div>
       </el-tooltip>
     </el-badge>
+    <contextMenuVue
+      :visible="contextMenuVisible"
+      :list="levelEnumOptions"
+      :alarmLevelRingConfig="alarmLevelRingConfig"
+      @updateVisible="hideVisible"
+      @setAlarmCountConfig="setAlarmCountConfig"
+    />
     <hite-beeper
       type="websocket"
       topics="alarm_change"
@@ -34,22 +41,27 @@ import AlarmLabel from "@/app/components/alarm/label";
 import DebounceUtil from "@/utils/lodash/debounceUtil";
 import { openNotify } from "./utils/index";
 import { levelMap } from "./utils/config";
+import contextMenuVue from './contextMenu.vue';
+
 
 export default {
   name: "AlarmStatistic",
-  components: { AlarmLabel },
+  components: { AlarmLabel, contextMenuVue },
   data() {
     const dictionaryCache = this.$store.getters.dictionaryInfo;
     const levelEnumOptions = [];
     dictionaryCache["monitor_detector_level"].options.forEach((op) => {
+      const color = this.__getAlarmLevelColorValue(op.value);
       levelEnumOptions.push({
         label: op.label,
         value: op.value,
+        color,
         onClick: () => {
           this.setAlarmCountConfig(op.value);
         },
       });
     });
+    levelEnumOptions.reverse();
     return {
       count: 0,
       maxAlarmLevel: 0,
@@ -57,6 +69,7 @@ export default {
       levelEnumOptions,
       alarmLevelRingConfig: 0,
       debounceUtil: new DebounceUtil(),
+      contextMenuVisible: false,
     };
   },
   watch: {
@@ -86,30 +99,9 @@ export default {
         ...item,
         icon:
           this.alarmLevelRingConfig.toString() === item.value.toString()
-            ? "el-icon-circle-check"
+            ? "circle-check"
             : "",
       }));
-    },
-    setAlarmCountConfig(val) {
-      alarmService.setAlarmLevelRingConifg(val).then((res) => {
-        if (res.status === 200) {
-          this.$success(res.message);
-          this.alarmLevelRingConfig = val;
-          this.updateCheck();
-          this.loadTotal();
-        }
-      });
-
-      let historyPageVue = this.$route.matched.filter(
-        (item) => item.name === "alarmHistoryPage"
-      );
-      if (historyPageVue.length > 0) {
-        historyPageVue = historyPageVue[0];
-        this.$route.params.alarmLevelRingConfig = val;
-        historyPageVue.instances.default.initQueryCondition().then(() => {
-          historyPageVue.instances.default.$refs.table.reloadData();
-        })
-      }
     },
 
     getAlarmCountConfig(fn) {
@@ -182,35 +174,25 @@ export default {
       });
     },
 
-    openContextMenu() {
-      if (!this.$$hiteConfig.global.config.rightTopCornerRing) {
-        return;
-      }
-      this.$contextmenu({
-        items: [
-          {
-            label: "告警等级设置",
-            icon: "el-icon-setting",
-            divided: true,
-            minWidth: 0,
-            children: this.levelEnumOptions,
-          },
-        ],
-        event,
-        //x: event.clientX,
-        //y: event.clientY,
-        customClass: "alarm-right-ring-custom-class common-contextmenu",
-        zIndex: 3001,
-        minWidth: 230,
-      });
-
+    openContextMenu(event) {
+      event.stopPropagation();
+      this.contextMenuVisible = true;
       return false;
     },
+    hideVisible(payload) {
+      this.contextMenuVisible = payload;
+    },
+    setAlarmCountConfig(val) {
+      this.alarmLevelRingConfig = val;
+      this.updateCheck();
+      this.loadTotal();
+    }
   },
 };
 </script>
 <style lang="scss" scoped>
 .alarm-statistic-msg-container {
+  position: relative;
   margin-right: 26px;
   .userbar-badge {
     ::v-deep {
@@ -486,6 +468,9 @@ div.hite-notification__alarm-tip {
 .alarm-right-ring-custom-class {
   .menu_item_icon {
     font-size: 18px;
+  }
+  .menu_item_label {
+    padding-left: 15px;
   }
 }
 </style>

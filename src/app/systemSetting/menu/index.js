@@ -134,21 +134,6 @@ export default {
         path: [
           { required: true, message: '不能为空', trigger: 'blur' }
         ],
-        roleIds: [
-          {
-            type: "array",
-            required: true,
-            message: "不能为空",
-            validator: (rule, value, callback) => {
-              const val = getArray(this.form.roleIds);
-              if (val.length === 0) {
-                callback(new Error("不能为空"));
-              } else {
-                callback();
-              }
-            }
-          },
-        ],
       },
       addRules: {
         name: [
@@ -276,9 +261,6 @@ export default {
     },
     iconChange() {
 
-    },
-    handleRoleChange() {
-      this.$refs.form.validateField('roleIds');
     },
     canEditor() {
       this.edite = true

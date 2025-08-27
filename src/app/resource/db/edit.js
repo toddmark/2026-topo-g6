@@ -21,6 +21,15 @@ export default {
       finishedInitData: false,
     };
   },
+  watch: {
+    unsaveObj: {
+      handler(unsaveObj) {
+        this.$emit("updateUnsave", { unsaveObj });
+      },
+      deep: true,
+      immediate: true,
+    },
+  },
   created() {
     this.meta = this.propMeta || this.$route?.params?.meta || this.$attrs.meta;
     this.formName = this.__getMetaForm(this.meta, "RESOURCE", "config");
@@ -38,6 +47,7 @@ export default {
     finishInitData() {
       this.finishedInitData = true;
       this.unsave = false;
+      this.$set(this.unsaveObj, "object", false)
     },
     getDetail() {
       return new Promise((resolve, reject) => {
@@ -137,6 +147,7 @@ export default {
     onDirty() {
       if (this.finishedInitData) {
         this.unsave = true;
+        this.$set(this.unsaveObj, "object", true)
       }
     },
   },

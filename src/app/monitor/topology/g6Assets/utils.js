@@ -1,5 +1,6 @@
 import { linkLabelOptions, topoNodeData, floatBg, arrowOptions } from "../constant";
 import G6 from "@antv/g6";
+import EdgeTool from "../g6Class/edge.c";
 
 // 节点对象到表结构
 const nodesToServer = (g6NodesData) => {
@@ -364,8 +365,19 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
       },
     };
 
+    if (!edge.config) {
+      edge.config = {};
+    }
+
     if (config && config.disableLineDash) {
       edge.style.lineDash = edge.style.lineDash[0];
+    }
+
+
+    if (EdgeTool.isBlockLink(edge)) {
+      edge.config.disableLineDash = true;
+    } else {
+
     }
 
     // label 为空就不会渲染，需要所有的label 必须渲染的处理
@@ -1122,9 +1134,11 @@ const formatEdgeColor = (edgeModel, options) => {
   }
 
   // 离线状态
-  if (stpStatus && stpStatus !== "0") {
-    // 环网链路阻塞，灰色
-    result.stroke = "#a8a8a8";
+  if (stpStatus && EdgeTool.isBlockLink(edgeModel)) {
+    // 环网链路阻塞，绿色
+    result.stroke = "#5dbc50";
+    result.lineDash = 4;
+
   } else if (workingState?.toUpperCase() === "OFFLINE") {
     result.stroke = "#EC3F3F"; //red
     result.lineDash = 1;
@@ -1559,6 +1573,12 @@ const shouldLayoutNodes = ({ nodes, combos }) => {
       !isNodeInCollapseCombo(item, combo)
     );
   });
+const allNodesIsSyncNode = (data) => {
+  if (data.length === 0) {
+    return false;
+  } else {
+    return data.every((item) => item.x === null);
+  }
 };
 
 const floatImageTool = (graph) => {
@@ -1591,7 +1611,6 @@ const floatImageTool = (graph) => {
     }
   }
 }
-
 
 export {
   combosToG6,
@@ -1626,4 +1645,6 @@ export {
   shouldInteraction,
   shouldLayoutNodes,
   updateArrowColor,
+  allNodesIsSyncNode,
+  floatImageTool,
 };

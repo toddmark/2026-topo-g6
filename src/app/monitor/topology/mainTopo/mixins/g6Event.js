@@ -115,7 +115,7 @@ export default {
             );
             if (distance < 5) {
               this.edgeAnchor = { item: evt.item, index };
-              floatImageTool(graph).disableInteract();
+              floatImageTool(this.graph).disableInteract();
             }
           });
         }
@@ -133,8 +133,9 @@ export default {
           },
         });
         this.edgeAnchor = null;
-        floatImageTool(graph).enableInteract();
-        floatImageTool(graph).toBack();
+        floatImageTool(this.graph).enableInteract();
+        floatImageTool(this.graph).toBack();
+
       }
     },
 
@@ -158,13 +159,13 @@ export default {
         edge.update({
           controlPoints,
         });
-        this.graph.getNodes().forEach((node) => {
-          const model = node.getModel();
-          if (isFloatImgById(model.id)) {
-            node.toBack();
-          }
-        });
 
+        this.graph.getNodes().forEach((node) => {
+            const model = node.getModel();
+            if(isFloatImgById(model.id) ){
+              node.toBack();
+            }
+        });
       }
     },
 

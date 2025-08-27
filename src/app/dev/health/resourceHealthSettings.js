@@ -42,7 +42,16 @@ export default {
   created() {
     metaService.getResourceTree().then(res => {
       if (res.status === 200) {
-        this.treeData = res.data.children.filter(node => node.name === "network" || node.name === "host" || node.name === "Link");
+        const includeMetaClasses = [
+          "network",
+          "host",
+          "Link",
+          "database",
+          "middleware",
+        ];
+        this.treeData = res.data.children.filter((node) =>
+          includeMetaClasses.includes(node.name)
+        );
         this.loadSettings(this.treeData[0].name).then(() => {
           this.$nextTick(() => {
             this.$watchPropsChange(['settings'])

@@ -30,7 +30,7 @@
               <hite-button key="delayBtn" @click="openDelayAlarm" v-if="currTreeType !== 'storm' && (currTreeId < 0 || (currTreeId > 0 && currTreeId % 2 == 1)) && hasDelayAlarm">延迟告警</hite-button>
               <hite-button key="allRecoverBtn" @click="allRecover" v-if="(currTreeId > 0 && currTreeId % 2 == 1) && selectAlarmCount > 0 && $hasPermission('monitor:alarm:recover')">全部恢复</hite-button>
               <hite-button v-if="isSelectHistoryNode" key="batchDelBtn" @click="batchDel">删除</hite-button>
-              <hite-button v-if="isSelectHistoryNode" key="delAllBtn" @click="delAll">清空</hite-button>
+              <hite-button v-if="isSelectHistoryNode" key="delAllBtn" :loading="delBtnLoading" @click="delAll">清空</hite-button>
             </template>
             <template v-slot:row="data">
               <alarm-label v-if="data.column.name === 'alarmLevel'" :value="data.row.alarmLevel"></alarm-label>

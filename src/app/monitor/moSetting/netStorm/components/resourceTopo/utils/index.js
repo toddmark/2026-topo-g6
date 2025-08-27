@@ -37,8 +37,78 @@ export const edgesToG6 = ({ edges, nodes }) => {
   });
 };
 
+// 获取默认起始点（基于视图中心）
+const getDefaultStartPoint = ({ refTopo }) => {
+  const { graph } = refTopo.G6UtilIns;
+  // 获取当前视图中心点坐标
+  const center = graph.getViewPortCenterPoint();
+  // 将视图中心点转换为画布坐标系
+  const graphCenter = graph.getCanvasByPoint(center.x, center.y);
+
+  // 初始化节点布局起始点坐标（基于视图中心调整）
+  const defautlStartPoint = {
+    x: center.x - graphCenter.x, // 水平方向起始坐标
+    y: center.y - graphCenter.y, // 垂直方向起始坐标
+  };
+
+  return defautlStartPoint;
+};
+
+// 获取当前视图中所有节点的右上角坐标
+const getCurrentRightTopPoint = ({ refTopo }) => {
+  const { graph } = refTopo.G6UtilIns;
+  // 收集x,y坐标
+  const xList = [];
+  const yList = [];
+
+  let rightTopPoint = null;
+  // 收集所有现有节点的坐标，用于避免重叠
+  const nodes = graph.getNodes();
+
+  nodes.map((item) => {
+    const model = item.getModel();
+
+    if ([model.x, model.y].every((item) => !isNaN(item))) {
+      xList.push(model.x);
+      yList.push(model.y);
+    }
+  });
+
+  // 当存在现有节点时，调整起始点到最右上方节点的右侧
+  if (xList.length > 0 && yList.length > 0) {
+    rightTopPoint = {
+      x: Math.max(...xList),
+      y: Math.min(...yList),
+    };
+  }
+
+  return rightTopPoint;
+};
+
 export const getNodeId = ({ node }) => {
   return String(node.resourceId);
+};
+
+export const addXAndY = ({ nodes, refTopo }) => {
+  let startPoint = getCurrentRightTopPoint({ refTopo });
+
+  if (!startPoint) {
+    startPoint = getDefaultStartPoint({ refTopo });
+  }
+
+  // 计算网格布局行列数，基于选中节点数量的平方根向上取整
+  const rectSize = Math.ceil(Math.sqrt(nodes.length));
+
+  return nodes.map((node, index) => {
+    // 计算当前节点在网格中的行列位置
+    const row = Math.floor(index / rectSize); // 当前行号（从0开始）
+    const col = (index % rectSize) + 1; // 当前列号（从1开始）
+
+    node.x = startPoint.x + 125 * col;
+    node.y = startPoint.y + 100 * row;
+
+    return node;
+  });
 };
 
 export const nodesToG6 = ({ nodes, vm }) => {
@@ -79,7 +149,7 @@ export const getLayoutMap = (params = {}) => {
     // label: "环形",
     circular: {
       type: "circular",
-      radius: nodes.length * 10 + 100,
+      radius: nodes.length * 30 + 100,
       workerEnabled: true,
       workerScriptURL: `${location.origin}/static/js/antv.layout.min.js`,
     },
@@ -124,7 +194,7 @@ export const getLayoutMap = (params = {}) => {
 export const changeArrangementMode = ({ topoBox, params }) => {
   const { topo } = topoBox.$refs;
   const { graph } = topo.G6UtilIns;
-  const layoutMap = getLayoutMap({ nodes: topoBox.nodes });
+  const layoutMap = getLayoutMap({ nodes: topoBox.resourceList });
   const { layoutType } = params;
   const layoutConfig = layoutMap[layoutType];
 

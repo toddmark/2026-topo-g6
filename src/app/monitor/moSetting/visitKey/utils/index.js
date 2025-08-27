@@ -104,11 +104,12 @@ export const getTestConfig = ({ protocol, form }) => {
 
     config.visible = true;
   } else if (name === "http") {
-    const { username: username, password, port, resource } = form.parameters;
+    const { username: username, password, port, resource, location } = form.parameters;
     config.params.username = username;
     config.params.password = password;
     config.params.port = port;
     config.params.resource = resource;
+    config.params.location = location;
 
     config.visible = true;
   } else if (name === "jedis") {

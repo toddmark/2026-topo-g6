@@ -14,6 +14,7 @@ import AddResourceDialog from "../addResourceDialog/index.vue";
 import {
   edgesToG6,
   nodesToG6,
+  addXAndY,
   changeArrangementMode,
   getLayoutMap,
 } from "./utils/index";
@@ -66,7 +67,7 @@ export default {
       const events = {};
 
       if (!this.readonly) {
-        events.nodeDblClick = (evt) => {
+        events.nodeClick = (evt) => {
           const { item } = evt;
           const model = item.getModel();
           this.$refs.portListDialog.toggleVisible({
@@ -89,10 +90,12 @@ export default {
 
       switch (type) {
         case "zoomOut":
-          graph.zoom(1.1);
+          const {x: outX, y: outY} = graph.getGraphCenterPoint()
+          graph.zoom(1.1, {x: outX, y: outY});
           break;
         case "zoomIn":
-          graph.zoom(0.9);
+          const {x: inX, y: inY} = graph.getGraphCenterPoint()
+          graph.zoom(0.9, {x: inX, y: inY});
           break;
         case "adjust":
           graph.fitView([20, 20, 20, 20]);
@@ -134,20 +137,33 @@ export default {
       this.loading = loading;
     },
 
-    addResource({ resourceList, resourceLinks }) {
-      resourceMutations.add({ uuid: this.uuid, list: resourceList });
-      linkMutations.add({ uuid: this.uuid, list: resourceLinks });
+    addNodes({ list }) {
+      resourceMutations.add({ uuid: this.uuid, list });
+      let newNodes = nodesToG6({ nodes: list, vm: this });
 
-      const newNodes = nodesToG6({ nodes: resourceList, vm: this });
-      const newEdges = edgesToG6({ edges: resourceLinks });
+      newNodes = addXAndY({ nodes: newNodes, refTopo: this.$refs.topo });
 
       newNodes.forEach((node) => {
         this.$refs.topo.G6UtilIns.graph.addItem("node", node);
       });
+    },
+
+    addLinks({ list }) {
+      linkMutations.add({ uuid: this.uuid, list });
+      const newEdges = edgesToG6({ edges: list });
 
       newEdges.forEach((edge) => {
         this.$refs.topo.G6UtilIns.graph.addItem("edge", edge);
       });
+    },
+
+    addResource({ resourceList, resourceLinks }) {
+      this.addNodes({ list: resourceList });
+      this.addLinks({ list: resourceLinks });
+    },
+
+    refreshTopo() {
+      this.$refs.topo.refresh();
     },
 
     changePort({ model, list }) {
@@ -157,10 +173,7 @@ export default {
       portMutations.set({ uuid: this.uuid, resourceId, list });
 
       // 更新拓扑图
-      const { graph } = this.$refs.topo.G6UtilIns;
-      const item = graph.findById(model.id);
-      model.portList = list;
-      graph.updateItem(item, model);
+      this.refreshTopo();
     },
 
     changeUnsaveTrue() {

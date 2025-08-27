@@ -14,7 +14,6 @@ export default {
     return {
       settings: getSettings(),
       rules: getRules(),
-      tcpPortOptions: [],
       loading: false,
       cfmBtnLoading: false,
     };
@@ -26,7 +25,7 @@ export default {
     async querySettings() {
       this.loading = true;
       // 请求桌面信息，获取是否打开声音弹窗的开关
-      const { success, message, data, tcpPortOptions } = await querySettings();
+      const { success, message, data } = await querySettings();
       this.loading = false;
 
       if (!success) {
@@ -37,7 +36,6 @@ export default {
 
       this.settings = data;
       this.$addToWatchMap({ props: ["settings"] });
-      this.tcpPortOptions = tcpPortOptions;
     },
     save() {
       this.$refs.form.validate(async (valid) => {
@@ -71,21 +69,6 @@ export default {
       }
 
       this.close();
-    },
-    changePortsOptions(tcpPorts) {
-      tcpPorts = getArray(tcpPorts);
-      tcpPorts.forEach((p) => {
-        const reg = /^[0-9]+$/;
-        if (reg.test(p)) {
-          const index = this.tcpPortOptions.findIndex((po) => po.value == p);
-          if (index < 0) {
-            this.tcpPortOptions.push({
-              label: p,
-              value: p,
-            });
-          }
-        }
-      });
     },
   },
 };

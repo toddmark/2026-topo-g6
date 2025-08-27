@@ -10,8 +10,8 @@
       >
         <div class="label">{{ opt.label }}</div>
         <div class="icon-wrapper">
-          <i v-if="value[opt.value]" class="iconfont view">&#xe6e9;</i>
-          <i v-else class="iconfont hide">&#xe6e8;</i>
+          <i v-if="value[opt.value]" class="iconfont view" title="显示">&#xe6e9;</i>
+          <i v-else class="iconfont hide" title="隐藏">&#xe6e8;</i>
         </div>
       </div>
     </div>

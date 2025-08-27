@@ -76,7 +76,7 @@ export default {
           usedAndRemain.push(`已用${nodeCountUsed}个`);
         }
         if (nodeIpCountUsed > 0) {
-          usedAndRemain.push(`其中ip占用${nodeIpCountUsed}个`);
+          usedAndRemain.push(`其中未知设备占用${nodeIpCountUsed}个`);
         }
 
         if (typeof nodeCountLeft === "number") {
@@ -95,8 +95,8 @@ export default {
       if (typeof samplingCount === "number") {
         licensedContentList.push(`采集器${samplingCount}个`);
       }
-      if (typeof ipDeviceCount === "number") {
-        deviceDesc += `未知设备${ipDeviceCount}个`
+      if (typeof ipDeviceCount === "number" && ipDeviceCount !== 0) {
+        deviceDesc += `<br/>IP设备和未知交换机${ipDeviceCount}个`
         if(this.deviceUsedCount != null) {
           ipDeviceUsedAndRemain.push(`已用${ipDeviceCountUsed}个`)
           ipDeviceUsedAndRemain.push(`剩余${ipDeviceCountLeft}个`)

@@ -25,6 +25,11 @@ export const edgesToG6 = (edges, AlarmLevel) => {
       edge.style.stroke = "#9A9A9A";
     }
 
+    // stpStatus: "F"|"T" 代表绘制在起始端或结束端
+    if (["F", "T"].includes(edge.stpStatus)) {
+      edge.ifShowBlock = true;
+    }
+
     edge._label = edge.label;
     edge.label = "";
 

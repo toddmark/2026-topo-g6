@@ -14,6 +14,7 @@
 <script>
 import * as echarts from 'echarts';
 import jsonData from "@/app/monitor/topology/g6Assets/loading.json";
+import { getObject } from "@/utils/index";
 import utils from '@/utils/utils.js'
 import WidgetExecutor from '@/api/home/widget/widgetExecutor.js';
 import formatTargetUnit from "@/app/home/mixins/formatTargetUnit.js"
@@ -89,7 +90,13 @@ export default {
       this.$emit("close");
     },
     disconnected(e) {
-      this.$errorTip("连接错误！");
+      e = getObject(e);
+
+      // code 3000 为自动关闭（实时数据只采3分钟数据，向前端推送完数据后断开websocket连接）
+      // 所以不等于3000的都认为是错误
+      if (!e.code === 3000) {
+        this.$errorTip("连接错误！");
+      }
       this.loading = false;
       this.emitClose();
     },

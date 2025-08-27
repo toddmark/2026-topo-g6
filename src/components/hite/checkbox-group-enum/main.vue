@@ -1,6 +1,6 @@
 <template>
   <el-checkbox-group
-    v-model="selValue" 
+    v-model="selValue"
     :disabled="disabled"
     :min="min"
     :max="max"
@@ -28,6 +28,10 @@
       max: Number,
       size: String,
       fill: String,
+      ignore: {
+        type: Array,
+        default: () => [],
+      },
       textColor: String,
       enum: String,
     },
@@ -52,6 +56,11 @@
         }
         for (let val of temp) {
           let enumValue = this.changeType(dictionaryCache[this.enum], val.value)
+
+          if (this.ignore.includes(enumValue)) {
+            continue;
+          }
+
           this.checkOptions.push({
             label: val.label,
             value: enumValue,

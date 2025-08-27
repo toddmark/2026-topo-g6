@@ -50,6 +50,7 @@ export const getTableConfig = (args = {}) => {
         listKey: "details",
         path: "sourceIp",
         widthFixed: true,
+        sortable: false,
       },
       {
         name: "portName",
@@ -59,6 +60,7 @@ export const getTableConfig = (args = {}) => {
         listKey: "details",
         path: "portName",
         widthFixed: true,
+        sortable: false,
       },
       {
         name: "discoveryTime",

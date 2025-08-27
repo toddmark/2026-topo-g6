@@ -83,7 +83,7 @@
 
     <GlobalConfigVue v-if="!loadTopo" ref="globalConfigDialog" :config="config" :graph="graph" :topoRef="this"
       @updateTopoConfig="updateTopoConfig" />
-    <LldpViewVue v-if="!loadTopo && lldpViewVisible" ref="lldpView" :topologyId="currentTopoId" :topoRef="this"
+    <LldpViewVue v-if="lldpViewVisible" ref="lldpView" :topologyId="currentTopoId" :topoRef="this"
       :topoConfig="config" @close="lldpViewClose" @refreshTopo="refreshTopo" />
     <IpLocation v-if="!loadTopo" ref="ipLocation" :topoRef="this" @searchNode="searchNode" />
 
@@ -213,6 +213,7 @@ import {
   getDefaultColor,
   updateArrowColor,
   globalConfigApplyElement,
+  allNodesIsSyncNode,
 } from "../g6Assets/utils";
 
 // mixins
@@ -386,6 +387,7 @@ export default {
       observerUtil: new ResizeObserverUtil(),
       lldpViewVisible: false,
       needToFitview: false,
+      needAutoLayout: false,
     };
   },
 
@@ -668,6 +670,7 @@ export default {
               });
             })
             .finally(() => {
+              this.needAutoLayout = allNodesIsSyncNode(structuredClone(data.elements));
               this.topoData.edges = edgesToG6(
                 data.lines,
                 this.config,
@@ -1095,15 +1098,17 @@ export default {
           };
 
           let node = this.graph.addItem("node", model);
-          node.hide();
-          if (!this.isEdit) {
-            node.enableCapture(false);
-          }
+          if (node) {
+            node.hide();
+            if (!this.isEdit) {
+              node.enableCapture(false);
+            }
 
-          if (isLock) {
-            node.lock();
-          } else {
-            node.unlock();
+            if (isLock) {
+              node.lock();
+            } else {
+              node.unlock();
+            }
           }
           this.sortLayerOrder();
         };
@@ -1343,10 +1348,40 @@ export default {
     },
 
     updateWorkingState() {
-      // * 这里本来是要做局部刷新的，但是whatever, too much overworking
       if (!this.isEdit) {
-        // this.refreshTopo();
-        //*todo 需要获取数据然后根据resourceID刷新节点和链路的状态
+        getTopology(this.currentTopoId).then(res => {
+          if (res.status === 200 && res.data) {
+            const { elements, lines } = res.data;
+            const oldNodes = this.graph.getNodes();
+            const oldLines = this.graph.getEdges();
+
+            oldNodes.forEach(oldNode => {
+              const oldModelNode = oldNode.getModel();
+              const mathchNode = elements.find(item => item.resourceId === oldModelNode.resourceId);
+              if (mathchNode && !isNaN(mathchNode.maxLevel)) {
+                if (oldModelNode.maxLevel !== mathchNode.maxLevel) {
+                  oldNode.update({
+                    maxLevel: mathchNode.maxLevel,
+                    alarmCount: mathchNode.alarmCount,
+                  })
+                }
+              }
+            })
+
+            oldLines.forEach((oldLine) => {
+              const oldModelLine = oldLine.getModel();
+              const matchLine = lines.find(item => item.resourceId === oldModelLine.resourceId);
+              if (matchLine && !isNaN(matchLine.maxLevel)) {
+                if (oldModelLine.maxLevel !== matchLine.maxLevel) {
+                  oldLine.update({
+                    maxLevel: matchLine.maxLevel,
+                    alarmCount: mathchNode.alarmCount,
+                  })
+                }
+              }
+            })
+          }
+        })
       }
     },
 

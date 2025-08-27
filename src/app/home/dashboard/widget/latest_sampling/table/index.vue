@@ -153,10 +153,10 @@
       @close="closeChartTable">
       <div class="dialog-wrapper">
         <el-radio-group class="now-and-past-panel" v-model="showChartType" @change="changeChartType">
-          <el-radio label="history">历史数据</el-radio>
+          <el-radio v-if="chartTableParentRow && chartTableParentRow.persistence" label="history">历史数据</el-radio>
           <el-radio label="real">实时数据</el-radio>
         </el-radio-group>
-        <history-chart v-if="showHistoryChartVisible && showChartType === 'history'" :data="indicatorItemsChartForm"
+        <history-chart v-if="showHistoryChartVisible && showChartType === 'history' && chartTableParentRow && chartTableParentRow.persistence" :data="indicatorItemsChartForm"
           :frequency="this.settingData.frequency" @isBusy="isBusy" />
         <real-time-chart v-if="showRealTimeChartVisible && showChartType === 'real'" :data="indicatorItemsChartForm"
           @isBusy="isBusy" />
@@ -397,7 +397,7 @@ export default {
       this.indicatorItemsChartForm.indicatorId = row.indicatorId
       this.indicatorItemsChartForm.indicatorName = row.indicatorName
       this.indicatorItemsChartForm.itemName = row.itemName
-      this.indicatorItemsChartForm.alias = row.keyValue != null && row.keyValue != '' ? row.indicatorLabel + '-' + row.label + '-' + row.keyValue : row.indicatorLabel + '-' + row.label
+      this.indicatorItemsChartForm.alias = row.keyValue != null && row.keyValue != '' ? row.indicatorLabel + '-' + row.label + '-' + row.keyLabel : row.indicatorLabel + '-' + row.label
       this.indicatorItemsChartForm.unit = row.unit
       if (isMultiInstance) {
         this.indicatorItemsChartForm.keyValue = row.keyValue
@@ -413,7 +413,7 @@ export default {
       this.indicatorItemsChartForm.indicatorId = row.indicatorId
       this.indicatorItemsChartForm.indicatorName = row.indicatorName
       this.indicatorItemsChartForm.itemName = row.itemName
-      this.indicatorItemsChartForm.alias = row.keyValue != null && row.keyValue != '' ? row.indicatorLabel + '-' + row.label + '-' + row.keyValue : row.indicatorLabel + '-' + row.label
+      this.indicatorItemsChartForm.alias = row.keyValue != null && row.keyValue != '' ? row.indicatorLabel + '-' + row.label + '-' + row.keyLabel : row.indicatorLabel + '-' + row.label
       this.indicatorItemsChartForm.unit = row.unit
       if (isMultiInstance) {
         this.indicatorItemsChartForm.keyValue = row.keyValue
@@ -440,6 +440,7 @@ export default {
         itemLabel: '',
         unit: column.unit,
         keyValue: row.keyValue,
+        keyLabel: row.keyLabel,
         dataType: column.dataType,
         isKey: column.isKey,
       }
@@ -458,7 +459,15 @@ export default {
       this.showChartTableVisible = true;
       this.chartTableRow = row;
       this.chartTableParentRow = parent;
-      this.showHistoryChart({ row, parent })
+
+      // 如果是持久化指标，显示历史数据，否则显示实时数据
+      if (this.chartTableParentRow.persistence) {
+        this.showChartType = "history";
+        this.showHistoryChart({ row, parent });
+      } else {
+        this.showChartType = "real";
+        this.showRealTimeChart({ row, parent });
+      }
     },
     closeChartTable() {
       this.showChartTableVisible = false;
@@ -565,7 +574,7 @@ export default {
               }
               row.value.forEach(v => {
                 const vData = row.valueType == 'preValue'? v.preData: v.data
-                const obj = { keyValue: v.componentId }
+                const obj = { keyValue: v.componentId, keyLabel: v.componentLabel }
                 if (row.items && row.items.length > 0) {
                   row.items.forEach(i => {
                     let val = vData[i.name]
@@ -809,7 +818,7 @@ export default {
       row.indicatorItemsKeysPage = []
       row.value.forEach(v => {
         const vData = row.valueType == 'preValue'? v.preData: v.data
-        const obj = { keyValue: v.componentId }
+        const obj = { keyValue: v.componentId, keyLabel: v.componentLabel }
         row.items.forEach(i => {
           let val = vData[i.name]
           if (i.dataType === 'enum' && i.dict != null && i.dict !== '') {
@@ -913,16 +922,18 @@ export default {
         overflow: hidden;
         text-overflow: ellipsis;
       }
-      .blue-link {
-        cursor: pointer;
-        color: #39ADFF;
-      }
       ::v-deep .static-table-container > .table-wrapper > .static-table-wrapper .el-table__expanded-cell[class*=cell] {
         padding: 8px 8px 8px 0px;
       }
     }
   }
 }
+
+.blue-link {
+  cursor: pointer;
+  color: #39ADFF;
+}
+
 .now-and-past-panel {
   position: absolute;
   left: 350px;

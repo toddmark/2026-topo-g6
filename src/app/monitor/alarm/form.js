@@ -982,7 +982,13 @@ export default {
           const delayLabel = this.delayTimeOptions.find(
             (item) => item.value === this.ensureForm.delayTime
           ).label;
-          params.confirmData.confirmInfo += "[告警延迟" + delayLabel + "]";
+
+          if (this.ensureForm.delayTime === 0) {
+            params.confirmData.confirmInfo += '[再次告警：' + delayLabel + ']'
+          } else {
+            params.confirmData.confirmInfo += '[告警延迟' + delayLabel + ']'
+          }
+
           alarmService.ensureDelayAlarm(params).then((res) => {
             if (res.status === 200) {
               this.$message({

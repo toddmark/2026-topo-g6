@@ -161,7 +161,7 @@
               <template
                 v-if="form.dataSource.recoverSource == TRAP_RECOVER_SOURCE"
               >
-                <hite-row>
+                <hite-row v-if="isShowRecoverSource">
                   <hite-col :span="24">
                     <hite-form-item label="恢复来源" prop="recoverSource">
                       <hite-input
@@ -212,7 +212,7 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <hite-row>
+                <hite-row v-if="isShowTrapRecoverVariableList">
                   <hite-form-item label="恢复值">
                     <hite-static-table
                       ref="trapTable"
@@ -226,7 +226,8 @@
               </template>
               <hite-row
                 v-else-if="
-                  form.dataSource.recoverSource == OFFLINE_RECOVER_SOURCE
+                  form.dataSource.recoverSource == OFFLINE_RECOVER_SOURCE &&
+                  isShowOfflineRecoverValueList
                 "
               >
                 <hite-form-item label="恢复值">
@@ -458,7 +459,6 @@
   import { TRAP_RECOVER_SOURCE, OFFLINE_RECOVER_SOURCE } from "./utils/constant";
   import { getOfflineRecoverTableConfigInTrapAlarm } from "./utils/config";
   import { getMetricsIfOffline, queryTrapInfo } from "./utils/request";
-  import { formatUnit } from "./utils/index.js";
 
   export default {
     name: "TrapDetail",
@@ -521,6 +521,21 @@
       form() {
         return this.formData()
       },
+      // 是否展示恢复来源
+      isShowRecoverSource() {
+        return Boolean(this.trapLog.label);
+      },
+      // 是否展示trap恢复值
+      isShowTrapRecoverVariableList() {
+        return (
+          this.trapRecoverVariableList && this.trapRecoverVariableList.length > 0
+        );
+      },
+      isShowOfflineRecoverValueList() {
+        return (
+          this.offlineRecoverValueList && this.offlineRecoverValueList.length > 0
+        );
+      }
     },
     created() {
       this.init()
@@ -543,7 +558,14 @@
                 if(this.form.resourceId != null) {
                   resourceService.getResourceById(this.form.resourceId, "ports").then(res => {
                     if (res.status == 200) {
-                      if(res.data.ports && res.data.ports.length > 0) {
+                      // 物理端口
+                      if (res.data.metaClass === "PhysicalLink") {
+                        if (this.form.resourceIp === res.data.fromIp) {
+                          showValue += "(" + res.data.fromPortName + ")"
+                        } else {
+                          showValue += "(" + res.data.toPortName + ")"
+                        }
+                      } else if(res.data.ports && res.data.ports.length > 0) {
                         const portInfo = res.data.ports.find(port => port.index == v)
                         if(portInfo && portInfo.name != null && portInfo.name !== '') {
                           showValue += "(" + portInfo.name + ")"
@@ -664,7 +686,14 @@
                 if(this.form.resourceId != null) {
                   resourceService.getResourceById(this.form.resourceId, "ports").then(res => {
                     if (res.status == 200) {
-                      if(res.data.ports && res.data.ports.length > 0) {
+                      // 物理端口
+                      if (res.data.metaClass === "PhysicalLink") {
+                        if (this.form.resourceIp === res.data.fromIp) {
+                          showValue += "(" + res.data.fromPortName + ")"
+                        } else {
+                          showValue += "(" + res.data.toPortName + ")"
+                        }
+                      } else if(res.data.ports && res.data.ports.length > 0) {
                         const portInfo = res.data.ports.find(port => port.index == v)
                         if(portInfo && portInfo.name != null && portInfo.name !== '') {
                           showValue += "(" + portInfo.name + ")"
@@ -813,7 +842,7 @@
             value: originalValue,
           };
 
-          return formatUnit(params);
+          return this.__formatUnit(params);
         }
       },
       getNodeTemplateList() {

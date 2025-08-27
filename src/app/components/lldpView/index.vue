@@ -141,7 +141,6 @@ export default {
     async init() {
       this.deletedNodes = [];
       await this.getTopologyData(this.topologyId)
-      this.topoToolLoading = false;
     },
     async getTopologyData(id) {
       this.graphTitle = "_LLDP视图__" + new Date().toLocaleString();
@@ -150,6 +149,7 @@ export default {
 
       if (!data) {
         this.$refs.errNotice.open("拓扑图已被删除");
+        this.topoToolLoading = false;
         return;
       } else {
         this.$refs.errNotice.close();
@@ -678,6 +678,7 @@ export default {
             item.toBack();
           });
           this.graph && this.lldpNodeLayout()
+          this.topoToolLoading = false;
         }, 600);
       });
 
@@ -994,14 +995,21 @@ export default {
               // 更新节点位置
               const graphNode = this.graph.findById(node.id);
               if (graphNode) {
-                graphNode.update({ x, y });
+                this.graph.updateItem(
+                  graphNode,
+                  {
+                    x: x,
+                    y: y,
+                  },
+                  false
+                );
               }
             });
           }
         });
 
         // 动画更新
-        this.graph.positionsAnimate();
+        this.graph.fitView(20);
       }
     },
     refreshTopo() {
