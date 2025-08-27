@@ -868,9 +868,9 @@ const formatEdgeColor = (edgeModel, options) => {
     result.stroke = "#f00";
     result.lineDash = 1;
   } else if (stpStatus && stpStatus !== "0") {
-    // 链路阻塞
-    result.stroke = "#a8a8a8";
-    result.lineDash = 1;
+    // 环网链路阻塞，绿色
+    result.stroke = "#5dbc50";
+    result.lineDash = 4;
   } else {
     result.stroke = "#5dbc50"; // green
   }
