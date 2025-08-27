@@ -42,7 +42,15 @@
                           <template v-if="scope.column.name == 'preValue'">
                             <hite-tooltip effect="dark" placement="top"
                               :content="__formatDiff(scope.row.preValue * 10)+''"
-                                v-if="(scope.row.indicatorName == 'system' && scope.row.itemName == 'upTime') || (scope.row.indicatorName == 'host_info' && scope.row.itemName == 'uptime')"
+                              v-if="
+                                [
+                                  'system',
+                                  'host_info',
+                                  'middleware_system',
+                                  'database_system',
+                                ].includes(scope.row.indicatorName) &&
+                                scope.row.itemName == 'upTime'
+                              "
                             >
                             <span class="key-col-data">
                               {{ __formatDiff(scope.row.preValue * 10) }}
@@ -60,7 +68,15 @@
                           <template v-if="scope.column.name == 'lastValue'">
                             <hite-tooltip effect="dark" placement="top"
                               :content="__formatDiff(scope.row.lastValue * 10)+''"
-                              v-if="(scope.row.indicatorName == 'system' && scope.row.itemName == 'upTime') || (scope.row.indicatorName == 'host_info' && scope.row.itemName == 'uptime')"
+                              v-if="
+                                [
+                                  'system',
+                                  'host_info',
+                                  'middleware_system',
+                                  'database_system',
+                                ].includes(scope.row.indicatorName) &&
+                                scope.row.itemName == 'upTime'
+                              "
                             >
                               <span class="key-col-data">
                                 {{ __formatDiff(scope.row.lastValue * 10) }}
