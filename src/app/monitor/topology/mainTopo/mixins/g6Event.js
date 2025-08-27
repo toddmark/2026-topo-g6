@@ -9,6 +9,7 @@ import {
   edgesToServer,
   getPosIndex,
   shouldInteraction,
+  floatImageTool,
 } from "../../g6Assets/utils";
 import { node } from "clipboard";
 
@@ -113,6 +114,7 @@ export default {
             );
             if (distance < 5) {
               this.edgeAnchor = { item: evt.item, index };
+              floatImageTool(this.graph).disableInteract();
             }
           });
         }
@@ -130,6 +132,9 @@ export default {
           },
         });
         this.edgeAnchor = null;
+        floatImageTool(this.graph).enableInteract();
+        floatImageTool(this.graph).toBack();
+
       }
     },
 
@@ -152,6 +157,13 @@ export default {
         };
         edge.update({
           controlPoints,
+        });
+
+        this.graph.getNodes().forEach((node) => {
+            const model = node.getModel();
+            if(isFloatImgById(model.id) ){
+              node.toBack();
+            }
         });
       }
     },
@@ -433,6 +445,9 @@ export default {
           );
         }
       }
+      setTimeout(() => {
+        floatImageTool(graph).toBack();
+      }, 0)
     },
 
     viewportchange(evt) {
