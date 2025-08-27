@@ -1092,15 +1092,17 @@ export default {
           };
 
           let node = this.graph.addItem("node", model);
-          node.hide();
-          if (!this.isEdit) {
-            node.enableCapture(false);
-          }
+          if (node) {
+            node.hide();
+            if (!this.isEdit) {
+              node.enableCapture(false);
+            }
 
-          if (isLock) {
-            node.lock();
-          } else {
-            node.unlock();
+            if (isLock) {
+              node.lock();
+            } else {
+              node.unlock();
+            }
           }
           this.sortLayerOrder();
         };

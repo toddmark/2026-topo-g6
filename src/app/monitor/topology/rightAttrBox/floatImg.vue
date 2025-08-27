@@ -18,6 +18,14 @@
               :max="6000"
             ></el-slider>
           </el-form-item>
+          <el-form-item label="">
+            <hite-input-number
+              controls-position="right"
+              v-model="form.width"
+              :min="500"
+              :max="6000"
+            ></hite-input-number>
+          </el-form-item>
           <el-form-item label="节点坐标">
             <div class="pos-input">
               <span class="label">X</span>
@@ -56,6 +64,8 @@
 </template>
 
 <script>
+import form from '../../alarm/form';
+
 export default {
   name: "HportalFloatImg",
   props: ["scale"],
