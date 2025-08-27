@@ -177,6 +177,14 @@ export default {
         return true;
       };
 
+      const dragComboShouldEnd = (e, targetItem, self) => {
+        if (self.mode === "widget") {
+          return false;
+        }
+        // 分组禁止拖入分组
+        return false;
+      };
+
 
       const adjustSize = {
         width: this.config.width
@@ -259,6 +267,7 @@ export default {
             {
               type: "drag-combo",
               shouldUpdate: (e, targetItem) => {return dragComboShouldUpdate(e, targetItem, this)},
+              shouldEnd: (e, targetItem) => {return dragComboShouldEnd(e, targetItem, this)},
             },
             // "collapse-expand-combo",
           ],
@@ -289,6 +298,7 @@ export default {
             {
               type: "drag-combo",
               shouldUpdate: (e, targetItem) => {return dragComboShouldUpdate(e, targetItem, this)},
+              shouldEnd: (e, targetItem) => {return dragComboShouldEnd(e, targetItem, this)},
             },
             // "collapse-expand-combo",
           ],

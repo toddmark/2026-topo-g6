@@ -446,7 +446,7 @@ export default {
         }
       }
       setTimeout(() => {
-        floatImageTool(graph).toBack();
+        floatImageTool(this.graph).toBack();
       }, 0)
     },
 
