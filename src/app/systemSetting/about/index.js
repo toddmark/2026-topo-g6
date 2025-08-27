@@ -121,6 +121,10 @@ export default {
         return endDate ? `${endDate}到期` : "";
       }
     },
+    isSegmentIpRole() {
+      return this.$store.getters.userInfo.ipRange.length !== 0 ;
+    }
+
   },
   created() {
     this.getData();

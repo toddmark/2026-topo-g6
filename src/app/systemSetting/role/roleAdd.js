@@ -10,7 +10,7 @@ import rowPermission from "@/api/data/rowPermission.json";
 import { postOrderTraversal, preorderTraversal, flatTree } from "@/utils/tree";
 import { getArray } from "@/utils/index";
 import TopoTable from "./components/topoTable";
-import { topo, _deleteId, _updateId, _viewId, type2Key, checkedKeysSet } from "./utils/constant";
+import { topo, _deleteId, _updateId, _viewId, type2Key, checkedKeysSet, defaultIpRangeRoleCheckedKeys } from "./utils/constant";
 
 export default {
   name: 'roleAdd',
@@ -26,7 +26,9 @@ export default {
         label: "",
         name: "",
         updatedBy: "",
-        updatedTime: ""
+        updatedTime: "",
+        isResTemplate: false,
+        ipRange: "",
       },
       tableAccountSelected: [],
       tableDataBackToRole: {
@@ -133,7 +135,11 @@ export default {
       resourceLevel: 1,
       menuRowPermission: null,
       rowPermissionType: 'menu',
-      initialData: null
+      initialData: null,
+      copyData: {
+        topo: null,
+        resource: null,
+      }
     }
   },
   computed: {
@@ -723,8 +729,12 @@ export default {
           this.tableDataBackToRole["label"] = this.form.label;
           this.tableDataBackToRole["description"] = this.form.description;
           this.tableDataBackToRole["flag"] = this.form.flag;
-          this.tableDataBackToRole["accountIdList"] = []
-          this.tableDataBackToRole["label"] = this.form.label
+          this.tableDataBackToRole["accountIdList"] = [];
+          this.tableDataBackToRole["label"] = this.form.label;
+          this.tableDataBackToRole["isResTemplate"] = this.form.isResTemplate;
+          if (this.form.isResTemplate) {
+            this.tableDataBackToRole["ipRange"] = this.form.ipRange.join(",");
+          }
           for (let i = 0; i < this.tableAccountSelected.length; i++) {
             this.tableDataBackToRole["accountIdList"].push(this.tableAccountSelected[i].id)
           }
@@ -834,6 +844,104 @@ export default {
           vs.push(update.id)
         }
       }
-    }
+    },
+
+    roleTemplateChange(val) {
+      // 资源限定权限
+      if (val === true) {
+        this.copyTopoTableData();
+        this.copyMenuTableData();
+      }
+      // 自定义权限
+      if (val === false) {
+        this.topoPermission.tableData = this.copyData.topo;
+        this.getMenuTree();
+      }
+    },
+    copyTopoTableData() {
+      this.copyData.topo = structuredClone(this.topoPermission.tableData);
+      // 过滤掉label为"全网拓扑"或符合IP子网格式的数据
+      const filteredData = this.filterTopoTableData();
+      this.topoPermission.tableData = filteredData;
+    },
+    filterTopoTableData() {
+      const filteredData = this.copyData.topo.filter(item => {
+        // 检查是否为"全网拓扑"
+        if (item.label === "全网拓扑") {
+          return false;
+        }
+        // 检查是否符合IP子网格式 (如: 1.1.1.0/24)
+        const ipSubnetRegex = /^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\/\d{1,2}$/;
+        if (ipSubnetRegex.test(item.label)) {
+          // 进一步验证IP地址的有效性
+          const ipParts = item.label.split('/')[0].split('.');
+          const subnetMask = parseInt(item.label.split('/')[1]);
+          const areValidIPParts = ipParts.every(part => parseInt(part) >= 0 && parseInt(part) <= 255);
+          const isValidSubnetMask = subnetMask >= 0 && subnetMask <= 32;
+          if (areValidIPParts && isValidSubnetMask) {
+            return false;
+          }
+        }
+        return true;
+      });
+      return filteredData;
+    },
+    copyMenuTableData() {
+      this.filterMenuTreeData().then(res => {
+        this.menuTreeData = res;
+      });
+    },
+
+    filterMenuTreeData(data) {
+      return menuService.queryMenu().then(res => {
+        const checkedKeys = [];
+        let devMenu = null;
+        this.addPermissionId(res.data, 'menu', 1)
+        const menuTreeData = postOrderTraversal({
+          root: res.data,
+          cb({ node, level, parent }) {
+            const children = getArray(node.children);
+            const ifDefaultChecked = defaultIpRangeRoleCheckedKeys.includes(
+              node.name
+            );
+            const isGroup = node.type === "group";
+
+            // 如果是group类型，并且没有子节点，则不显示
+            if (isGroup && children.length === 0) {
+              parent.children.splice(parent.children.indexOf(node), 1);
+              return false;
+            }
+
+            if (ifDefaultChecked) {
+              node.disabled = true;
+              checkedKeys.push(node.id);
+            }
+
+            if (children.length > 0) {
+              node.disabled = children.every((child) => child.disabled);
+            }
+
+            if (node.name === "dev") {
+              devMenu = node;
+            }
+          },
+        });
+
+        this.$nextTick(() => {
+          document.querySelectorAll('.menu-tree .el-tree-node__content').forEach(item => {
+            item.style.marginLeft = item.style.paddingLeft
+            item.style.paddingLeft = '0px'
+          })
+
+          this.$refs.menutree.setCheckedKeys(checkedKeys);
+          this.$nextTick(() => {
+            this.$refs.menutree.remove(devMenu);
+          });
+        })
+
+        return menuTreeData;
+      });
+    },
+
   },
 };
