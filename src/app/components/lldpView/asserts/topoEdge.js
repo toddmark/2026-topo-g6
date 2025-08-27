@@ -229,19 +229,6 @@ const TopoEdge = (options, unregister) => {
           },
           name: "block-port-shape"
         })
-
-        const middlePoint = shape.getPoint(0.55);
-
-        group.addShape('image', {
-          attrs: {
-            x: middlePoint.x - 10,
-            y: middlePoint.y - 10,
-            width: 20,
-            height: 20,
-            img: '/static/images/topo/blockLine.svg',
-          },
-          name: "block-line-shape"
-        })
       }
     }
 

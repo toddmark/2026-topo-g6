@@ -1,4 +1,3 @@
-import { getObject } from "@/utils/index";
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 import indicatorItem from '@/app/components/indicator/cascader/index.vue'
 import paramsBox from './components/paramsBox/index.vue'
@@ -67,9 +66,9 @@ export default {
       type: String,
       default: "",
     },
-    indicator: {
-      type: Object,
-      default: () => ({}),
+    indicatorType: {
+      type: String,
+      default: "",
     },
     forceShowHeader: {
       type: Boolean,
@@ -265,11 +264,8 @@ export default {
       const dictionaryCache = this.$store.getters.dictionaryInfo;
       let options = dictionaryCache['number_comparison'].options;
 
-      // 排除的指标类型，进程列表、CPU使用率
-      const excludeIndicatorNames = ["cs_process", "host_cpus"];
-      const isExcludeIndicator = excludeIndicatorNames.includes(this.indicator.name);
-      // 非多实例指标(即单实例指标) 或 排除的指标类型，去掉 “存在”、“不存在” 比较符
-      if (!this.isCollectionType || isExcludeIndicator) {
+      // 非多实例指标去掉 “存在”、“不存在” 比较符
+      if (!this.isCollectionType) {
         const excludeSigns = ["EXIT", "NOT_EXIT"];
         options = options.filter((option) => !excludeSigns.includes(option.value));
       }
@@ -304,7 +300,7 @@ export default {
     },
     // 指标是否是多实例
     isCollectionType() {
-      return this.indicator.type === "collection";
+      return this.indicatorType === "collection";
     },
     showHeader() {
       return !!this.headerTitles && this.headerTitles.length > 0

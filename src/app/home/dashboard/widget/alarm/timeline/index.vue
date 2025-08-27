@@ -390,7 +390,13 @@ export default {
       return true
     },
     alarmTypes() {
-      const alarmTypes = getArray(this.settingData.alarmType);
+      const enumOptions = this.__getEnum("monitor_detector_type")?.options;
+      // 按照 monitor_detector_type 的顺序排序
+      const alarmTypes = getArray(this.settingData.alarmType).sort(
+        (a, b) =>
+          enumOptions.findIndex((option) => option.value === a) -
+          enumOptions.findIndex((option) => option.value === b)
+      );
       const ignoreAlarmTypes = ["offline"];
       return alarmTypes.filter((type) => !ignoreAlarmTypes.includes(type));
     },

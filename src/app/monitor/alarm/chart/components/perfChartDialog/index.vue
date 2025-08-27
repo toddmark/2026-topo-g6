@@ -11,7 +11,6 @@
         >
           <hite-form-item label="" prop="timeRange">
             <el-radio-group v-model="form.timeRange" @input="timeRangeChange">
-              <el-radio v-if="isShowRealTime" label="realTime">实时数据</el-radio>
               <el-radio label="1">近24小时</el-radio>
               <el-radio label="7">近7天</el-radio>
               <el-radio label="30">近30天</el-radio>
@@ -33,6 +32,7 @@
                 >
                 </el-date-picker>
               </el-radio>
+              <el-radio v-if="isShowRealTime" label="realTime">实时数据</el-radio>
             </el-radio-group>
           </hite-form-item>
         </hite-form>
