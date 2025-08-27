@@ -1,6 +1,6 @@
 import { linkLabelOptions, topoNodeData, floatBg, arrowOptions } from "../constant";
 import G6 from "@antv/g6";
-import EdgeTool from "../g6Class/edge.c";
+import EdgeTool from "../g6Class/edge.c.js";
 
 // 节点对象到表结构
 const nodesToServer = (g6NodesData) => {
@@ -1573,6 +1573,7 @@ const shouldLayoutNodes = ({ nodes, combos }) => {
       !isNodeInCollapseCombo(item, combo)
     );
   });
+}
 const allNodesIsSyncNode = (data) => {
   if (data.length === 0) {
     return false;
@@ -1613,6 +1614,7 @@ const floatImageTool = (graph) => {
 }
 
 export {
+  allNodesIsSyncNode,
   combosToG6,
   combosToServer,
   edgesToG6,
@@ -1645,6 +1647,4 @@ export {
   shouldInteraction,
   shouldLayoutNodes,
   updateArrowColor,
-  allNodesIsSyncNode,
-  floatImageTool,
 };
