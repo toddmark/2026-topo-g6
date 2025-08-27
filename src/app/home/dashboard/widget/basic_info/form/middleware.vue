@@ -51,7 +51,7 @@
             <hite-tooltip effect="dark" :content="form.releaseVersion" :disabled="form.releaseVersion == null || form.releaseVersion == ''" placement="top-start">
               <td>{{ form.releaseVersion }}</td>
             </hite-tooltip>
-            <th>主机</th>
+            <th>承载主机</th>
             <hite-tooltip effect="dark" :content="form.hostId" :disabled="form.hostId == null || form.hostId == ''" placement="top-start">
               <td>
                 <resource-label v-model="form.hostId"></resource-label>
