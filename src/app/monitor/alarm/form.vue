@@ -996,7 +996,8 @@
 }
 
 ::v-deep .router-input {
-  .el-input__inner {
+  .el-input__inner,
+  .el-input__inner[readonly] {
     color: #18afff;
     cursor: pointer;
   }
