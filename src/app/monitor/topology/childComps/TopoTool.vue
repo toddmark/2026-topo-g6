@@ -87,7 +87,7 @@
             </div>
             <hite-svg-theme slot="reference" :icon="'#icon-duiqifangshi1'" />
 
-            <div class="topo-tools-align-type-style float-left">
+            <div v-loading="layoutDoing" class="topo-tools-align-type-style float-left">
               <p @click="changeLayoutType(item)" v-for="item in layoutOptions" :key="item.value" :class="[
                 'layout-item',
                 {
@@ -722,6 +722,7 @@ export default {
         visible: false,
         id: null,
       },
+      layoutDoing: false,
     };
   },
 
@@ -1371,8 +1372,8 @@ export default {
 
           item[1].forEach((device) => {
             if (
-              device.workingState === "online" ||
-              device.metaClass === "hubDevice"
+              device.workingState === "online"
+              // device.metaClass === "hubDevice"
             ) {
               row.onLine++;
             } else if (device.workingState === "unknown") {

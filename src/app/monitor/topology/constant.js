@@ -57,7 +57,7 @@ export const layoutOptions = [
   {
     value: "dagre",
     label: "树形",
-    icon: '#icon-a-ziyuan2',
+    icon: "#icon-a-ziyuan2",
   },
   {
     value: "radial",
@@ -176,3 +176,6 @@ export const arrowOptions = [
   { value: "left", label: "单向箭头-左", img: "left" },
   { value: "right", label: "单向箭头-右", img: "right" },
 ];
+
+// 不能使用子图布局的图
+export const layoutWithoutSub = ["dagre", "force"];
