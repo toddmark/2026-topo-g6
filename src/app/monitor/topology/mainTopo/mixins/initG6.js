@@ -672,6 +672,7 @@ export default {
           kg: 1,
         });
       }
+      console.log('!!',this.graph);
     },
     sortAndUpdateVirtualNode() {
       const readyToSort = [];

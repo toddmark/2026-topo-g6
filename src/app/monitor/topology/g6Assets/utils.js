@@ -1523,36 +1523,6 @@ const floatImageTool = (graph) => {
   }
 }
 
-/**
- * 检查节点的父节点是否处于折叠状态，如果是，则修改连线的lineDash样式
- * @param {object} sourceNodeModel 连线起始节点的数据模型
- * @param {object} targetNodeModel 连线终止节点的数据模型
- * @param {object} edgeModel 连线的数据模型
- * @param {object} graph G6图实例
- * @returns {object} 更新后的连线模型
- */
-const updateEdgeLineStyle = (sourceNodeModel, targetNodeModel, edgeModel, graph) => {
-  // 检查sourceNodeModel或targetNodeModel的parentId是否大于0
-  if ((sourceNodeModel?.parentId > 0) || (targetNodeModel?.parentId > 0)) {
-    // 获取对应的父节点
-    const sourceParentNode = sourceNodeModel?.parentId > 0 ? graph.findById(sourceNodeModel.parentId) : null;
-    const targetParentNode = targetNodeModel?.parentId > 0 ? graph.findById(targetNodeModel.parentId) : null;
-
-    // 检查父节点是否处于折叠状态
-    const isSourceParentCollapsed = sourceParentNode && !graph.getChildren(sourceParentNode).length;
-    const isTargetParentCollapsed = targetParentNode && !graph.getChildren(targetParentNode).length;
-
-    // 如果任一父节点处于折叠状态，则修改edge的style的lineDash为[4]
-    if (isSourceParentCollapsed || isTargetParentCollapsed) {
-      edgeModel.style = {
-        ...edgeModel.style,
-        lineDash: [4]
-      };
-    }
-  }
-  return edgeModel;
-};
-
 export {
   nodesToServer,
   getFloatImgModels,
@@ -1585,5 +1555,4 @@ export {
   isTerminalNode,
   allNodesIsSyncNode,
   floatImageTool,
-  updateEdgeLineStyle  // 导出新添加的函数
 };
