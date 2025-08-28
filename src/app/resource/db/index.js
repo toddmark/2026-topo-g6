@@ -699,33 +699,39 @@ export default {
           this.tableLoaded = false;
           formService.get(this.formName).then(res => {
             if (res.status == 200) {
-              const actions = [{
+              const actions = [];
+
+              actions.push({
                 name: "discovery",
                 label: "刷新",
                 icon: "&#xe6ec;",
                 hide: true,
                 act: this.rowAction,
                 validate: this.validateDiscovery
-              },
-              {
+              })
+
+              const linkRefresh = ['network', 'host', 'terminal', 'ipDevice', 'macDevice', 'unknownSwitch'];
+              if (linkRefresh.some(item => this.__isMeta(this.current.name, item))) {
+                actions.push({
+                  name: "linkRefresh",
+                  label: "链路识别",
+                  icon: "&#xe6eb;",
+                  permission: ({ row }) => this.$ifLikeAdministrator() || `cmdb:resource:${row.metaClass}:edit`,
+                  act: this.rowAction
+                })
+              }
+
+              actions.push({
                 name: "edit",
                 label: "编辑",
                 icon: "edit",
                 permission: ({ row }) => this.$ifLikeAdministrator() || `cmdb:resource:${row.metaClass}:edit`,
                 act: this.rowAction
-              },
-              {
-                name: "delete",
-                label: "删除",
-                icon: "delete",
-                permission: ({ row }) => this.$ifLikeAdministrator() || `cmdb:resource:${row.metaClass}:del`,
-                act: this.rowAction
-              }]
+              })
 
               const ifHasChangeMeta = ['ipDevice', 'device', 'webcam', 'unknownCam'].includes(this.current.name);
-
               if (ifHasChangeMeta) {
-                actions.splice(2, 0, {
+                actions.push({
                   name: "changeMeta",
                   label: "切换类型",
                   icon: "&#xe6bf;",
@@ -738,16 +744,13 @@ export default {
                 })
               }
 
-              const linkRefresh = ['network', 'host', 'terminal', 'ipDevice', 'macDevice', 'unknownSwitch'];
-              if (linkRefresh.some(item => this.__isMeta(this.current.name, item))) {
-                actions.splice(1, 0, {
-                  name: "linkRefresh",
-                  label: "链路识别",
-                  icon: "&#xe6eb;",
-                  permission: ({ row }) => this.$ifLikeAdministrator() || `cmdb:resource:${row.metaClass}:edit`,
-                  act: this.rowAction
-                })
-              }
+              actions.push({
+                name: "delete",
+                label: "删除",
+                icon: "delete",
+                permission: ({ row }) => this.$ifLikeAdministrator() || `cmdb:resource:${row.metaClass}:del`,
+                act: this.rowAction
+              })
 
               let operation = {
                 width: actions.length * 32,
