@@ -124,6 +124,7 @@
       </template>
     </hite-static-table>
     <GuessStormSource v-if="alarmData" :alarm="alarmData" />
+    <ResourcePerformanceView ref="resourcePerformanceView" @refreshTopo="refreshTopo" />
   </div>
   <!-- </hite-dialog> -->
 </template>
@@ -138,9 +139,11 @@ import resourceService from "@/api/cmdb/resourceService.js";
 import alarmService from "@/api/monitor/alarmService";
 import registryTopoNode from "@/app/monitor/topology/g6Assets/topoNode.js";
 import onSizeChanged from "@/app/home/mixins/onSizeChanged.js"
+import ResourcePerformanceView from "@/app/monitor/topology/childComps/ResourcePerformanceView.vue";
 import GuessStormSource from "../guessStormSource/index.vue";
 
 import { tooltip } from "./utils";
+import event from "./mixins/event";
 import {
   alignOptions,
   layoutOptions,
@@ -155,8 +158,8 @@ import { set } from "lodash";
 
 export default {
   name: "HportalStormAlarmPlay",
-  components: { GuessStormSource },
-  mixins: [onSizeChanged],
+  components: { GuessStormSource, ResourcePerformanceView },
+  mixins: [onSizeChanged, event],
   data() {
     return {
       loading: true,
@@ -612,20 +615,24 @@ export default {
     showDialog() {
       this.dialogVisible = !this.dialogVisible;
       if (this.dialogVisible) {
-        const id = this.$route.params.id;
-        stormService.playStormAlarmById(id).then((res) => {
-          if (res.status === 200) {
-            this.playStormData = res.data;
-            this.initG6(res.data);
-            this.sliderValue = 0;
-          } else {
-            this.$errorTip(res.message);
-          }
-        });
+        this.getStormData();
       }
     },
 
-    async initG6(serverData) {
+    getStormData(params = {}) {
+      const id = this.$route.params.id;
+      stormService.playStormAlarmById(id).then((res) => {
+        if (res.status === 200) {
+          this.playStormData = res.data;
+          this.initG6(res.data, params);
+          this.sliderValue = 0;
+        } else {
+          this.$errorTip(res.message);
+        }
+      });
+    },
+
+    async initG6(serverData, params = {}) {
       this.playlist = serverData.stormPlayNodeList;
       if (this.playlist.length === 1) {
         //! 什么是特殊时刻，这就是
@@ -642,6 +649,15 @@ export default {
         return;
       }
       let { zoom, translate, positions, resourceIds } = resTopoData;
+
+      if (params.focus) {
+        translate = params.focus;
+      }
+
+      if (params.zoom) {
+        zoom = params.zoom;
+      }
+
       // 没有位置数据，自己算
       if (!positions && resourceIds) {
         const rectSize = Math.ceil(Math.sqrt(resourceIds.length));
@@ -862,17 +878,31 @@ export default {
       this.graph.zoom(zoom || 1);
       this.graph.translate(translate[0] || 0, translate[1] || 0);
 
-      this.graph.on("viewportchange", (evt) => {
-        let matrix = evt.matrix;
-        this.topoConfig.zoom = matrix[0];
-        this.topoConfig.translate = [matrix[6], matrix[7]];
-      });
+      this.initTopoEvent();
 
       // 时间轴用echarts timeline控制，这里不需要自动播放了
       // this.playStorm();
       this.loading = false;
 
       this.initEcharts(serverData);
+    },
+
+    refreshTopo() {
+      const params = {};
+
+      if (this.topoConfig.zoom) {
+        params.zoom = this.topoConfig.zoom;
+      }
+
+      if (this.topoConfig.translate) {
+        params.focus = this.topoConfig.translate;
+      }
+
+      this.getStormData(params);
+    },
+
+    openResourcePerformanceDialog(...args) {
+      this.$refs.resourcePerformanceView.openDialog(...args);
     },
 
     initEcharts(serverData) {

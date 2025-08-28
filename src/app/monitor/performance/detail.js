@@ -12,7 +12,7 @@ export default {
   data() {
     return {
       id: null,
-      mode: { type: "view", id: this.$route?.params?.id || this.$attrs.id },
+      mode: { type: "view", id: this.$attrs.id || this.$route?.params?.id },
       formName: "",
       meta: "",
       form: {},
@@ -23,7 +23,7 @@ export default {
   },
   async mounted() {
     this.meta = this.$route?.params?.meta || this.$attrs.meta;
-    this.id = this.$route?.params?.id || this.$attrs.id
+    this.id = this.$attrs.id || this.$route?.params?.id;
 
     this.formName = this.__getMetaForm(this.meta, "RESOURCE", "performance");
     let res = await formService.get(this.formName);

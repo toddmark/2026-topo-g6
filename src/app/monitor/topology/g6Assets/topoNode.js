@@ -535,41 +535,115 @@ const TopoNode = (options, unregister) => {
 
       },
 
+      /**
+       * 渲染风暴告警效果
+       * @param {Object} cfg - 节点配置项
+       *   @property {string} id - 节点ID
+       *   @property {number} width - 节点宽度
+       *   @property {number} height - 节点高度
+       *   @property {string} img - 节点图片
+       *   @property {string} label - 节点标签
+       *   @property {boolean} showLabel - 是否显示标签
+       *   @property {boolean} showHalo - 是否显示光晕
+       *   @property {Object} style - 样式配置
+       *   @property {string} resourceId - 资源ID
+       *   @property {number} x - x坐标
+       *   @property {number} y - y坐标
+       *   @property {number} alarmCount - 告警数量
+       *   @property {number} performanceValue - 性能值
+       *   @property {Object} config - 配置项
+       *   @property {number} maxLevel - 最大级别
+       *   @property {number} stormAlarmCount - 风暴告警数量
+       *   @property {number} detectorSum - 检测器总数
+       *   @property {boolean} stormConnector - 是否显示风暴连接器
+       * @param {G6.Group} group - G6图形分组
+       */
       renderStormAlarm(cfg, group) {
+        // 解构配置项
         let {
           id, width, height, img, label,
           showLabel, showHalo, style, resourceId, x, y,
           alarmCount, performanceValue, config, maxLevel, stormAlarmCount, detectorSum, stormConnector
         } = cfg;
-        height = width;
 
-        const alarmWidth = Math.round(width * (stormAlarmCount / detectorSum));
-        group.addShape('rect', {
+        // 设置节点高度与宽度相同，确保是圆形
+        height = width;
+        // 计算圆心坐标
+        const circleX = width / 2;
+        const circleY = circleX;
+        // 圆环宽度
+        const lineWidth = 6;
+        // 计算外圆半径
+        const r = width / 2 + lineWidth + 2;
+
+        // 1. 绘制底圆（背景）
+        // 创建一个半透明的背景圆，作为进度条的底层
+        const backgroundCircle = group.addShape('circle', {
           attrs: {
-            x: 0,
-            y: 0,
-            width: alarmWidth,
-            height,
-            fill: "#FF4040",
-            fillOpacity: 0.8,
+              x: circleX,
+              y: circleY,
+              r,
+              fill: 'transparent',
+              stroke: '#d9d9d9',
+              lineWidth,
           },
-          name: 'node-storm-alarm-rect',
+          name: 'back-circle',
           draggable: true,
         });
 
+        // 2. 绘制进度圆环
+        // 计算圆周长
+        const circumference = 2 * Math.PI * r;
+        // 使用实际的风暴告警比例
+        const progressPercent = stormAlarmCount / detectorSum;
+        // 计算进度条长度和间隔
+        // dashValue: 实线部分长度（进度条）
+        // gapValue: 间隔部分长度
+        const dashValue = progressPercent * circumference;
+        const gapValue = circumference - dashValue;
+        const progressCircle = group.addShape('circle', {
+          attrs: {
+              x: circleX,
+              y: circleY,
+              r,
+              fill: 'transparent',
+              stroke: '#F84040',
+              lineWidth,
+              lineDash: [dashValue, gapValue], // 初始化为0进度
+          },
+          name: 'progress-circle',
+          draggable: true,
+        });
+        const degrees = -90;
+        const radians = degrees * Math.PI / 180;
+        // 将进度条旋转-90度，使其从12点方向开始
+        progressCircle.rotateAtStart(radians);
+
+        // 将背景元素移到最底层
+        const backOrders = [progressCircle, backgroundCircle];
+        backOrders.forEach((item) => {
+          item.toBack();
+        });
+
+        // 如果没有连接器或者所有检测器都触发了告警，则显示闪电图标
         if (!stormConnector || stormAlarmCount === detectorSum) {
+          // 计算图标位置和大小，使其居中显示
+          const iconSize = width / 50 * 25; // 图标大小是节点宽度的50%
+          const iconX = (width - iconSize) / 2;
+          const iconY = (height - iconSize) / 2;
+
+          // 添加闪电图标
           group.addShape('image', {
             attrs: {
-              x: (width - width / 50 * 25) / 2,
-              y: (height - width / 50 * 25) / 2,
-              width: width / 50 * 25,
-              height: width / 50 * 25,
+              x: iconX,
+              y: iconY,
+              width: iconSize,
+              height: iconSize,
               img: '/static/images/topo/lighting.svg',
             },
             name: 'node-storm-alarm-connector-rect',
             draggable: true,
           });
-
         }
 
       },
