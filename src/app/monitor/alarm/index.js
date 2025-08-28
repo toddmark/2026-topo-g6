@@ -398,6 +398,7 @@ export default {
       delayAlarmPage: [],
       hasDelayAlarm: false,
       selectAlarmCount: 0,
+      delBtnLoading: false, // 清空按钮loading
       debounceUtil: new DebounceUtil(),
       defaultExpandedKeys: getAllKeys(),
     }
@@ -450,6 +451,13 @@ export default {
       config.filters = [...config.filters, ...this.config.filters]
       config = { ...this.config, ...config }
       config.alarmType = getAlarmTypeArray({ currType: config.alarmType });
+
+      // 历史告警，恢复时间倒序查询
+      if (this.isSelectHistoryNode) {
+        config.sort = { column: "recoverTime", order: "desc" };
+      } else {
+        config.sort = { column: "alarmTime", order: "desc" };
+      }
 
       if(!this.isExport) {
         alarmService.queryAlarmList(config).then(res => {
@@ -944,7 +952,9 @@ export default {
 
       const alarmType = getAlarmTypeString({ currType: this.currTreeType });
 
+      this.delBtnLoading = true;
       const { success, data, message } = await deleteAllAlarms({ alarmType });
+      this.delBtnLoading = false;
 
       if (success) {
         this.$deleteInfo(data);

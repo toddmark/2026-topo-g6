@@ -418,6 +418,19 @@ const getNodes = (mainTopo, event) => {
         },
       });
 
+      result.push({
+        label: "拓扑发现",
+        name: "topo-discover",
+        onClick: () => {
+          const selectedNodes = mainTopo.graph.findAllByState("node", "selected");
+          const ips = selectedNodes.map((item) => item.getModel().ip);
+          mainTopo.$refs.RightMenuDiscoverEntry.visible = true;
+          mainTopo.$refs.RightMenuDiscoverEntry.updateForm("plan", {
+            ipRanges: ips,
+          });
+        }
+      });
+
       showContextMenu();
     } else {
       let originData = [];
@@ -439,8 +452,11 @@ const getNodes = (mainTopo, event) => {
             // </div>
             originData = res.data.reduce((list, item) => {
               // 数据库、中间件先去掉“性能详情”按钮，外加未知设备
-              const ifTargetMeta = ["database", "middleware", "device"].some((resourceClass) =>
-                mainTopo.__isMeta(model.resourceClass, resourceClass)
+              const ifTargetMeta = [
+                // "database", "middleware",
+                "device"].some(
+                (resourceClass) =>
+                  mainTopo.__isMeta(model.resourceClass, resourceClass)
               );
               // 是否是性能详情
               const ifIndicatorDetail = item.columnValue === "indicator_detail";

@@ -687,7 +687,7 @@ import ipPicker from "@/app/components/ip-picker/index.vue";
 import { getResultCfg } from "./utils/config";
 import Util from "./util";
 
-const onlyProtocol = ["snmp", "ssh", "telnet", "ipmi", "onvif"];
+const onlyProtocol = ["snmp", "ssh", "telnet", "ipmi", "onvif", "jedis", "jdbc"];
 
 export default {
   name: "DeviceRefresh",
@@ -946,6 +946,12 @@ export default {
         this.checkList = ["snmp", "ssh", "telnet", "ipmi"];
       } else if (this.__isMeta(this.form.metaClass, "webcam")) {
         this.checkList = ["snmp", "ssh", "telnet", "onvif"];
+      } else if (
+        ["database", "middleware"].some((cls) =>
+          this.__isMeta(this.form.metaClass, cls)
+        )
+      ) {
+        this.checkList = ["snmp", "ssh", "telnet", "jedis", "jdbc"];
       } else {
         this.checkList = ["snmp", "ssh", "telnet"];
       }

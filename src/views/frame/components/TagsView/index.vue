@@ -48,12 +48,12 @@
               :command="view">
               <span>{{ view.title }}{{ view.subTitle ? `-${view.subTitle}` : '' }}</span>
               <span class="tab-group-item-btn" v-if="isActive(view.path)" @click.stop="
-                refresh(view, { groupType: path, path: view.path, index })
+                refresh(view, { groupType: path, path: view.path, index, action: 'refresh' })
                 ">
                 <i class="icon-item iconfont" title="刷新">&#xe61d;</i>
               </span>
               <span v-if="!isActive(view.path)" class="tab-group-item-btn" @click.stop="
-                refresh(view, { groupType: path, path: view.path, index })
+                refresh(view, { groupType: path, path: view.path, index, action: 'delete' })
                 ">
                 <i class="icon-item iconfont" title="关闭">&#xe62f;</i>
               </span>
@@ -65,6 +65,24 @@
     <div class="switch-btn next-btn" :class="{ inactive: leftDisabled }" v-show="showSwitch" @click="moveLeft">
       <i class="switch-icon el-icon-arrow-right"></i>
     </div>
+
+    <!-- 右侧更多按钮 -->
+    <el-popover v-model="showMoreList" v-if="showSwitch" placement="top-start" width="240" trigger="hover" :visible-arrow="false">
+      <ul class="tag-view-more-btn-list">
+        <li v-for="(tag, index) in visitedViews" :class="[tag.path === $route.path ? 'active' : '']" >
+          <span class="tab-title"@click="changeTopNav(tag)">
+            <i class="iconfont tag-front-icon">&#xe6fd;</i>{{ getTabText(tag) }}
+          </span>
+          <span style="position: relative; top: -6px;" class="tab-item-btn" @click="handleClose(tag, index)">
+            <i class="icon-item iconfont" title="关闭">&#xe62f;</i>
+          </span>
+        </li>
+      </ul>
+      <div class="switch-btn more-btn" v-show="showSwitch" @click="moveLeft" slot="reference">
+        <i class="iconfont switch-icon">&#xe622;</i>
+      </div>
+    </el-popover>
+
     <!-- 自定义鼠标右键菜单 -->
     <div v-if="visitedViewsGroup.length + visitedViews.length > 1" :id="'cm' + customMenuId" class="custom-menu">
       <ul>
@@ -99,9 +117,10 @@ export default {
       rightDisabled: true,
       posIndex: 0,
       scrollStep: 100,
-      moveStep: 200,
+      moveStep: 244,
       customMenuId: this.randomName(12),
       tranlateX: 0, // useless
+      showMoreList: false,
     };
   },
   computed: {
@@ -454,6 +473,7 @@ export default {
           query: this.querys(tag),
           fullPath: tag.fullPath,
         });
+        this.showMoreList = false;
         this.$emit("changeTopNav");
       }
     },
@@ -635,6 +655,9 @@ export default {
       // _menu.style.top = e.clientY + scrollTop + 'px';
       _menu.style.left = e.clientX + 10 + "px";
       _menu.style.top = e.clientY + 10 + "px";
+      if (e.clientX + 150 > window.innerWidth) {
+        _menu.style.left = e.clientX - 75 + "px";
+      }
     },
     closeMenu() {
       this.visible = false;
@@ -718,8 +741,14 @@ export default {
 
     &.next-btn {
       border-left: 1px solid var(--tags-view-border-color);
+      right: 24px;
+    }
+
+    &.more-btn {
+      border-left: 1px solid var(--tags-view-border-color);
       right: 0;
     }
+
   }
 
   .drag-wrapper {
@@ -733,9 +762,9 @@ export default {
     right: 0;
 
     .tab-item-container {
-      flex: 1;
-      max-width: 250px;
-      min-width: 150px;
+      // flex: 1;
+      // max-width: 250px;
+      // min-width: 150px;
     }
 
     .tab-item {
@@ -749,6 +778,7 @@ export default {
       align-items: center;
       justify-content: space-between;
       border-radius: 4px;
+      width:240px;
 
       .tab-title {
         flex: 1;
@@ -954,13 +984,11 @@ export default {
 .custom-menu ul {
   padding-left: 0;
   margin: 0;
-  padding-top: 4px;
-  padding-bottom: 4px;
 }
 
 .custom-menu li {
-  height: 40px;
-  line-height: 40px;
+  height: 36px;
+  line-height: 36px;
   font-size: 14px;
   font-weight: 400;
   color: var(--tags-view-custom-menu-ul-li-color);
@@ -972,4 +1000,33 @@ export default {
 // .custom-menu li:hover {
 //   background: var(--tags-view-custom-menu-ul-bg);
 // }
+.tag-view-more-btn-list {
+  padding: 0;
+  margin: 0;
+  max-height: 400px;
+  overflow: auto;
+  li {
+    padding-left: 14px;
+    padding-bottom: 2px;
+    width: 220px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    &:hover {
+      background: var(--tags-view-custom-menu-ul-bg);
+    }
+    .tab-title {
+      display: inline-block;
+      width: 90%;
+    }
+    .tag-front-icon {
+      position: relative;
+      top: 2px;
+      font-size: 20px;
+      margin-right: 4px;
+    }
+  }
+}
+
 </style>

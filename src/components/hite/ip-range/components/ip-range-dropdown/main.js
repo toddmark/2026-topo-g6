@@ -185,8 +185,8 @@ export default {
 
         r = r + "-" + this._end;
       } else if (this._mode == "subnet") {
-        const end = this._end ? this._end : this.subnetOptions;
-        r = r + "/" + this._end;
+        const end = this._end ? this._end : this.subnetOptions[0]?.value;
+        r = r + "/" + end;
       }
       this.$emit("confirm", r);
       this.closeAdd();

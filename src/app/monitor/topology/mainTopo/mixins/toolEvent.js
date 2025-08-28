@@ -262,6 +262,13 @@ export default {
 
         case "layoutType":
           let layoutConfig = {
+            // 力导向
+            force: {
+              type: "forceAtlas2",
+              preventOverlap: true,
+              kr: 500,
+              kg: 1,
+            },
             // label: "同心圆",
             concentric: {
               type: "concentric",
@@ -303,19 +310,19 @@ export default {
               // center: [0, 0],
               type: "grid",
               begin: [0, 0],
-              nodeSize: 150,
+              nodeSize: 300,
               preventOverlap: true,
               preventOverlapPadding: 600,
             },
             // label: "弹力",
-            force: {
-              type: "force",
-              linkDistance: 150,
-              nodeStrength: 100,
-              edgeStrength: 1,
-              preventOverlap: true,
-              nodeSize: 600,
-            },
+            // force: {
+            //   type: "force",
+            //   linkDistance: 150,
+            //   nodeStrength: 100,
+            //   edgeStrength: 1,
+            //   preventOverlap: true,
+            //   nodeSize: 600,
+            // },
             "tree-layout": {
               type: "tree-layout",
             },
@@ -329,8 +336,8 @@ export default {
             //   animate: true,
             //   gravity: 100
             // },
-            // "forceAtlas2": {
-            //   type: 'forceAtlas2',
+            // forceAtlas2: {
+            //   type: "forceAtlas2",
             // },
             // "gForce": {
             //   type: 'forceAtlas2',
@@ -349,7 +356,10 @@ export default {
             //   gpuEnabled: true
             // },
           };
-          //
+
+          // 不能使用子图布局的图
+          const layoutWithoutSub = ["dagre", "force"];
+
           if (renderData.nodes.length > 200) {
             this.changeLoading(true, "拓扑布局中...");
           }
@@ -360,7 +370,7 @@ export default {
           const selectedNodes = this.graph.findAllByState("node", "selected");
           if (
             selectedNodes.length > 1 &&
-            !["dagre"].includes(topoToolVue.layoutType)
+            !layoutWithoutSub.includes(topoToolVue.layoutType)
           ) {
             const layoutItem = layoutConfig[topoToolVue.layoutType];
             const subgraphLayout = new G6.Layout[layoutItem.type](layoutItem);
@@ -384,7 +394,7 @@ export default {
           specialNodes.LockedNodesTool.remove();
           specialNodes.FloatBgNodesTool.remove();
 
-          if (["dagre"].includes(topoToolVue.layoutType)) {
+          if (layoutWithoutSub.includes(topoToolVue.layoutType)) {
             // !布局树形特殊处理 http://192.168.7.24:8585/browse/NMS2-2017
             if (!layoutConfig[topoToolVue.layoutType]) {
               layoutConfig = { type: topoToolVue.layoutType };
@@ -835,7 +845,11 @@ export default {
         return;
       }
 
-      if (nodes.length === 0 && edges.length !== 0 && edges.every((item) => item.getModel().config?.notSave)) {
+      if (
+        nodes.length === 0 &&
+        edges.length !== 0 &&
+        edges.every((item) => item.getModel().config?.notSave)
+      ) {
         this.$message.error("选择的元素不可删除");
         return;
       }

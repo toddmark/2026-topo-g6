@@ -229,6 +229,7 @@ export default {
         if (res.status == 200) {
           let data = getObject(res.data);
           const isSnmp = this.credential.protocol === "snmp";
+          const isTelnet = this.credential.protocol === "telnet";
 
           if (isSnmp) {
             const resData = getObject(res.data);
@@ -261,8 +262,21 @@ export default {
             this.test.result = result;
             this.test.message = message;
             this.refresh();
+          } else if (isTelnet) {
+            const resData = getObject(res.data);
+            const { connect } = resData;
+
+            if (connect) {
+              this.test.result = 1;
+              this.test.message = "";
+              this.closeReconnect();
+              this.refresh();
+            } else {
+              this.test.result = -1;
+              this.test.message = res.message;
+            }
           } else {
-            if (data.connect === true) {
+            if (data === true) {
               this.test.result = 1;
               this.test.message = "";
               this.closeReconnect();

@@ -700,6 +700,7 @@ export default {
           mode: "",
           discoverLink: 1,
           topologyList: [],
+          terminalLink: 1,
         },
       },
       nodeLabelType: [],

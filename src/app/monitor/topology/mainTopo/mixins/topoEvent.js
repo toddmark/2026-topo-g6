@@ -12,6 +12,7 @@ import { debounce, get, throttle } from "lodash";
 import { getTopology } from "@/api/topology";
 import alarmService from "@/api/monitor/alarmService";
 import g6Event from "./g6Event";
+import EdgeTool from "../../g6Class/edge.c";
 
 export default {
   mixins: [g6Event],
@@ -302,23 +303,9 @@ export default {
         edges = this.topoData.edges;
       }
 
-      const edgesCollect = {};
-      // 收集以端点id组成key，包含链路的对象
-      edges.forEach((edge, i) => {
-        const model = edge;
-        const currentKey = `${model.source}-${model.target}`;
-        const reverseKey = `${model.target}-${model.source}`;
-
-        if (edgesCollect[currentKey] || edgesCollect[reverseKey]) {
-          if (edgesCollect[currentKey]) {
-            edgesCollect[currentKey].push(edge);
-          } else {
-            edgesCollect[reverseKey].push(edge);
-          }
-        } else {
-          edgesCollect[currentKey] = [edge];
-        }
-      });
+      const handleParrallelEdge = new EdgeTool(edges);
+      const edgesCollect = handleParrallelEdge.getParrallelEdge();
+      handleParrallelEdge.setEdgeToParalle();
 
       Object.keys(edgesCollect).forEach((item) => {
         if (edgesCollect[item].length > 1) {
@@ -332,13 +319,6 @@ export default {
             return edge;
           });
 
-          // if (!edgesCollect[item].some(item => item.config.hasParallelEdges)) {
-          G6.Util.processParallelEdges(
-            edgesCollect[item],
-            60,
-            "topo-quadratic"
-          );
-          // }
         } else if (
           edgesCollect[item].length === 1 &&
           edgesCollect[item][0].type === "topo-quadratic"
@@ -646,8 +626,11 @@ export default {
               const targetNodeModel = this.graph
                 .findById(model.target)
                 .getModel();
+
+              let isSoftwareLink = this.__isMeta(sourceNodeModel.resourceClass, 'database');
               let deviceOff = false;
               if (
+                !isSoftwareLink &&
                 (sourceNodeModel.workingState?.toUpperCase() === "OFFLINE" ||
                   targetNodeModel.workingState?.toUpperCase() === "OFFLINE") &&
                 alarmCount === 0

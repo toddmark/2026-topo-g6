@@ -44,6 +44,7 @@ export default {
           this.$updateVisitedView({
             path,
             subTitle: val,
+            resourceInfo: this.object,
           });
         }
       }else{

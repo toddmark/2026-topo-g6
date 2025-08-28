@@ -254,6 +254,7 @@ export default {
           mode: "res_comp",
           source: 'lldp',
           discoverLink: 1,
+          terminalLink: 1,
         },
       },
       nodeLabelType: [],

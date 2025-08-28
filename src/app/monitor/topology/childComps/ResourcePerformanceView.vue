@@ -1,6 +1,6 @@
 <template>
   <div>
-    <hite-dialog v-if="ipTableVisible" :title="type === 'performance'? '性能详情': type === 'resource'? '资源详情': '详情'" :visible.sync="ipTableVisible" :width="type === 'performance'? '1700px': '1200px'" :before-close="beforeCloseDialog">
+    <hite-dialog v-if="ipTableVisible" :title="title" :visible.sync="ipTableVisible" :width="type === 'performance'? '1700px': '1200px'" :before-close="beforeCloseDialog">
       <div class="dialog-wrapper">
         <performance-detail v-if="type === 'performance'" :meta="meta" :id="id"/>
         <template v-else-if="type === 'resource'">
@@ -9,6 +9,7 @@
             ref="resourceEdit"
             :meta="meta"
             :id="id"
+            @updateUnsave="updateUnsave"
           />
           <resource-view v-else :meta="meta" :id="id" />
         </template>
@@ -16,7 +17,13 @@
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeIpTableDialog">关闭</hite-button>
         <!-- <hite-button @click="edit" v-if="type === 'resource' && mode === 'readonly'" key="readonly">编辑</hite-button> -->
-        <hite-button @click="save" v-if="type === 'resource' && resourceEditable" key="edit">保存</hite-button>
+        <hite-button
+          v-if="type === 'resource' && resourceEditable"
+          key="edit"
+          :disabled="!unsave"
+          @click="save"
+          >保存</hite-button
+        >
       </div>
     </hite-dialog>
   </div>
@@ -50,6 +57,7 @@ export default {
       mode: 'readonly',
       label: "",
       ip: "",
+      unsave: false,
     };
   },
 
@@ -198,6 +206,10 @@ export default {
       } else if (resourceStatus === "requestFailed") {
         this.$error("读取资源失败", res);
       }
+    },
+    updateUnsave(args = {}) {
+      const { unsaveObj } = args;
+      this.unsave = unsaveObj.object;
     },
     edit () {
       this.mode = 'edit'

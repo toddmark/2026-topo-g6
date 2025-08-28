@@ -34,6 +34,7 @@ import widgetService from '@/api/home/widget/widgetService.js';
 import { getDecimalPlaces } from "@/utils/index";
 import utils from '@/utils/utils.js'
 import formatTargetUnit from "@/app/home/mixins/formatTargetUnit.js"
+import { isDataHasDecimal, getYAxisInterval } from "./utils/index.js"
 
 export default {
   name: 'historyChart',
@@ -110,6 +111,7 @@ export default {
           const yAxisOptions = []
           const legendData = []
           const seriesData = []
+          const isHasDecimal = isDataHasDecimal({ data: this.chartData.data })
 
           legendData.push({
             name: JSON.parse(this.chartData.config).alias,
@@ -137,7 +139,7 @@ export default {
           const targetUnit = this.__getTargetUnit(Math.max(Math.abs(max), Math.abs(min)), this.chartData.unit, this.chartData.indicatorName, this.chartData.indicatorItemName)
           yAxisOptions.push({
             type: 'value',
-            interval: (max - min) / 5,
+            interval: getYAxisInterval({ max, min, isHasDecimal }),
             splitNumber: 5,
             min: min,
             max: max,
@@ -347,6 +349,7 @@ export default {
           const yAxisOptions = []
           const legendData = []
           const seriesData = []
+          const isHasDecimal = isDataHasDecimal({ data: this.chartData.data })
 
           legendData.push({
             name: JSON.parse(this.chartData.config).alias,
@@ -374,7 +377,7 @@ export default {
           const targetUnit = this.__getTargetUnit(Math.max(Math.abs(max), Math.abs(min)), this.chartData.unit, this.chartData.indicatorName, this.chartData.indicatorItemName)
           yAxisOptions.push({
             type: 'value',
-            interval: (max - min) / 5,
+            interval: getYAxisInterval({ max, min, isHasDecimal }),
             splitNumber: 5,
             min: min,
             max: max,

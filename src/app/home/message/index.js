@@ -254,8 +254,14 @@ export default {
       const { action } = await this.$commonHiteConfirm({ text: "确认清空吗?" });
       if (action === "cancel") return;
 
-      const { type } = this.selectedData;
-      const { success, message } = await clearAllMessage({ type });
+      const { type, status } = this.selectedData;
+      const reqData = { type };
+
+      if (this.__isNotEmpty(status)) {
+        reqData.status = status;
+      }
+
+      const { success, message } = await clearAllMessage(reqData);
 
       if (success) {
         this.$refs.table.reloadData();

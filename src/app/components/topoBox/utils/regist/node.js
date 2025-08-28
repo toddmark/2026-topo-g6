@@ -231,6 +231,7 @@ export default function registryNode(options = {}, unregister) {
               r: portList.length > 99 ? width / 4 : width / 5,
               fill: "#3DB25E",
               symbol: 'circle',
+              cursor: 'pointer',
             },
             // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
             name: 'alarm-marker-shape',
@@ -245,6 +246,7 @@ export default function registryNode(options = {}, unregister) {
               text: portList.length > 99 ? 99 : portList.length,
               fill: 'white',
               fontSize: Math.round(width * 12 / 50),
+              cursor: 'pointer',
             },
             // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
             name: 'alarm-text-shape',

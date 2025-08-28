@@ -41,7 +41,7 @@
     line-height: 22px;
     color: var(--basic-font-color);
     &.modified {
-      color: #0d0dff;
+      color: rgb(45, 158, 237);
     }
     &.added {
       color: #339f28;
