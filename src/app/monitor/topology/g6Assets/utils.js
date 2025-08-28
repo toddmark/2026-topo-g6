@@ -1,6 +1,6 @@
 import { linkLabelOptions, topoNodeData, floatBg, arrowOptions } from "../constant";
 import G6 from "@antv/g6";
-import EdgeTool from "../g6Class/edge.c.js";
+import EdgeTool from "../g6Class/edgeClass/edge.c.js";
 
 // 节点对象到表结构
 const nodesToServer = (g6NodesData) => {
@@ -180,7 +180,7 @@ const edgesToServer = (g6EdgesData, clearId = true) => {
     const { id, source, target, type, style, config } = item.getModel();
     /* 绘制而不保存的链路, 这玩意需要统一控制
       1. type === "topo-edge-terminal":  ip定位产生的终端链路
-      2. config?.notSave: 数据库中间件产生的虚拟关系线
+      2. config?.notSave: 数据库中间件产生的虚拟关系线, 以及任何不需要保存的运行时的绘制链路，均可以用此属性
     */
     if (type === "topo-edge-terminal" || config?.notSave) {
       return;
@@ -577,6 +577,10 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
       edge = globalConfigApplyElement(edge, topoConfig, options);
       edge.config.syncGlobalConfig = false;
     }
+
+    edge.alarmCount = Math.floor(Math.random() * 99) + 1;
+    edge.maxLevel = Math.floor(Math.random() * 5) + 1;
+
 
     result.push(edge);
   });
@@ -1297,6 +1301,10 @@ const getDefaultColor = () => {
   return window.localStorage.getItem("theme") === "dark" ? "#ffffff" : "#000000";
 };
 
+const getLinkSubTitleColor = () => {
+  return window.localStorage.getItem("theme") === "dark" ? "#000000" : "#ffffff";
+}
+
 /**
  * 该方法仅用来更新已存在的箭头颜色，并不用于新增箭头
  * 由于链路的颜色箭头不能同步在 topoEdge.js(afterDraw 只能处理自定义的元素，箭头不是自定义) 里处理，所以用该方法补足同步处理过程
@@ -1629,6 +1637,7 @@ export {
   formatUptime,
   getAlignType,
   getDefaultColor,
+  getLinkSubTitleColor,
   getFloatImgModels,
   getFloatImgModelsMap,
   getPosIndex,

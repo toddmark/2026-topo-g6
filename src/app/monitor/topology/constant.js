@@ -143,6 +143,7 @@ export const originConfigInit = {
   nodeSize: 50,
   eagleEye: true,
   topoAlarm: false,
+  edgeCollapse: false,
   name: "",
   nodeStyle: "normal" || "card",
   alarmLevel: 0,

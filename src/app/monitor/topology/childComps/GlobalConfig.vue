@@ -1,15 +1,32 @@
 <template>
   <div>
     <!-- -->
-    <hite-dialog title="全局设置" :visible.sync="visible" width="60%" top="10vh" @close="closeDialog">
+    <hite-dialog
+      title="全局设置"
+      :visible.sync="visible"
+      width="60%"
+      top="10vh"
+      @close="closeDialog"
+    >
       <hite-collapse>
-        <hite-form :model="form" label-position="right" label-width="140px" ref="form" class="content-form">
+        <hite-form
+          :model="form"
+          label-position="right"
+          label-width="140px"
+          ref="form"
+          class="content-form"
+        >
           <hite-collapse-item title="图元" name="1">
             <hite-row class="content">
               <hite-col :span="12">
                 <hite-form-item label="图元尺寸" prop="label">
-                  <el-input-number controls-position="right" v-model="form.nodeSize" @change="updateForm('nodeSize')"
-                    :min="50" :max="200" />
+                  <el-input-number
+                    controls-position="right"
+                    v-model="form.nodeSize"
+                    @change="updateForm('nodeSize')"
+                    :min="50"
+                    :max="200"
+                  />
                 </hite-form-item>
               </hite-col>
               <!-- <hite-col :span="12">
@@ -29,22 +46,37 @@
               </hite-col> -->
               <hite-col :span="12" class="mt10">
                 <hite-form-item label="文本大小" prop="label">
-                  <el-input-number controls-position="right" v-model="form.nodeFontSize"
-                    @change="updateForm('nodeFontSize')" :min="12" :max="50" />
+                  <el-input-number
+                    controls-position="right"
+                    v-model="form.nodeFontSize"
+                    @change="updateForm('nodeFontSize')"
+                    :min="12"
+                    :max="50"
+                  />
                 </hite-form-item>
               </hite-col>
               <hite-col :span="12" class="mt10">
                 <hite-form-item label="文本颜色" prop="label">
-                  <hite-color-picker v-model="form.labelColor" @change="updateForm('labelColor')"
-                    class="text-edit-picker"></hite-color-picker>
+                  <hite-color-picker
+                    v-model="form.labelColor"
+                    @change="updateForm('labelColor')"
+                    class="text-edit-picker"
+                  ></hite-color-picker>
                 </hite-form-item>
               </hite-col>
               <hite-col :span="12" class="mt10">
                 <hite-form-item label="图元下标" prop="label">
                   <hite-checkbox-group v-model="form.nodeLabelType">
-                    <span class="checkbox-item" v-for="item in nodeLabelOptions">
-                      <hite-checkbox @change="updateForm('nodeLabelType')" class="topo-tool-check"
-                        :label="item.value">{{ item.label }}</hite-checkbox>
+                    <span
+                      class="checkbox-item"
+                      v-for="item in nodeLabelOptions"
+                    >
+                      <hite-checkbox
+                        @change="updateForm('nodeLabelType')"
+                        class="topo-tool-check"
+                        :label="item.value"
+                        >{{ item.label }}</hite-checkbox
+                      >
                     </span>
                   </hite-checkbox-group>
                 </hite-form-item>
@@ -54,78 +86,160 @@
           <hite-collapse-item title="链路" name="2">
             <hite-row class="content">
               <hite-col :span="12">
-                <hite-form-item label="线条形状" prop="label" class="edge-edit-line-shape">
-                  <hite-select v-model="form.lineShape" @change="updateForm('lineShape')" placeholder="请选择">
-                    <el-option v-for="item in shapeOptions" :key="item.value" :label="item.label" :value="item.value">
+                <hite-form-item
+                  label="线条形状"
+                  prop="label"
+                  class="edge-edit-line-shape"
+                >
+                  <hite-select
+                    v-model="form.lineShape"
+                    @change="updateForm('lineShape')"
+                    placeholder="请选择"
+                  >
+                    <el-option
+                      v-for="item in shapeOptions"
+                      :key="item.value"
+                      :label="item.label"
+                      :value="item.value"
+                    >
                       <span>
-                        <img :src="`/static/images/topo/arrow/${item.value}.svg`" />
+                        <img
+                          :src="`/static/images/topo/arrow/${item.value}.svg`"
+                        />
                         {{ item.label }}
                       </span>
                     </el-option>
                   </hite-select>
                   <div class="line-shape-selected">
-                    <img :src="`/static/images/topo/arrow/${form.lineShape}.svg`" />
+                    <img
+                      :src="`/static/images/topo/arrow/${form.lineShape}.svg`"
+                    />
                   </div>
                 </hite-form-item>
               </hite-col>
               <hite-col :span="12">
-                <hite-form-item label="实\虚线" prop="label" class="edge-edit-line-shape">
-                  <hite-select v-model="form.lineDash" @change="updateForm('lineDash')" placeholder="请选择">
-                    <el-option v-for="item in typeOptions" :key="item.value" :label="item.label" :value="item.value">
+                <hite-form-item
+                  label="实\虚线"
+                  prop="label"
+                  class="edge-edit-line-shape"
+                >
+                  <hite-select
+                    v-model="form.lineDash"
+                    @change="updateForm('lineDash')"
+                    placeholder="请选择"
+                  >
+                    <el-option
+                      v-for="item in typeOptions"
+                      :key="item.value"
+                      :label="item.label"
+                      :value="item.value"
+                    >
                       <span>
-                        <img :src="`/static/images/topo/arrow/${item.img}.svg`" />
+                        <img
+                          :src="`/static/images/topo/arrow/${item.img}.svg`"
+                        />
                         {{ item.label }}
                       </span>
                     </el-option>
                   </hite-select>
                   <div class="line-shape-selected">
-                    <img :src="`/static/images/topo/arrow/${form.lineDash === 1 ? 'topo-line' : 'dash'
-                      }.svg`" />
+                    <img
+                      :src="`/static/images/topo/arrow/${
+                        form.lineDash === 1 ? 'topo-line' : 'dash'
+                      }.svg`"
+                    />
                   </div>
                 </hite-form-item>
               </hite-col>
               <hite-col :span="12" class="mt10">
-                <hite-form-item label="箭头" prop="label" class="edge-edit-line-shape">
-                  <hite-select v-model="form.lineArrow" :disabled="form.lineShape === 'topo-polyline'" placeholder="请选择"
-                    @change="updateForm('lineArrow')">
-                    <el-option v-for="item in arrowOptions" :key="item.value" :label="item.label" :value="item.value">
+                <hite-form-item
+                  label="箭头"
+                  prop="label"
+                  class="edge-edit-line-shape"
+                >
+                  <hite-select
+                    v-model="form.lineArrow"
+                    :disabled="form.lineShape === 'topo-polyline'"
+                    placeholder="请选择"
+                    @change="updateForm('lineArrow')"
+                  >
+                    <el-option
+                      v-for="item in arrowOptions"
+                      :key="item.value"
+                      :label="item.label"
+                      :value="item.value"
+                    >
                       <span>
-                        <img :src="`/static/images/topo/arrow/${item.img}.svg`" />
+                        <img
+                          :src="`/static/images/topo/arrow/${item.img}.svg`"
+                        />
                         {{ item.label }}
                       </span>
                     </el-option>
                   </hite-select>
                   <div class="line-shape-selected">
-                    <img :src="`/static/images/topo/arrow/${form.lineArrow}.svg`" />
+                    <img
+                      :src="`/static/images/topo/arrow/${form.lineArrow}.svg`"
+                    />
                   </div>
                 </hite-form-item>
               </hite-col>
               <hite-col :span="12" class="mt10">
                 <hite-form-item label="粗细" prop="label">
-                  <el-input-number controls-position="right" v-model="form.lineWidth" @change="updateForm('lineWidth')"
-                    :step="0.1" :min="1" :max="10"></el-input-number>
+                  <el-input-number
+                    controls-position="right"
+                    v-model="form.lineWidth"
+                    @change="updateForm('lineWidth')"
+                    :step="0.1"
+                    :min="1"
+                    :max="10"
+                  ></el-input-number>
                 </hite-form-item>
               </hite-col>
               <hite-col :span="12" class="mt10">
                 <hite-form-item label="文本大小" prop="label">
-                  <el-input-number controls-position="right" @change="updateForm('lineFontSize')"
-                    v-model="form.lineFontSize" :min="12" :max="50" />
+                  <el-input-number
+                    controls-position="right"
+                    @change="updateForm('lineFontSize')"
+                    v-model="form.lineFontSize"
+                    :min="12"
+                    :max="50"
+                  />
                 </hite-form-item>
               </hite-col>
               <hite-col :span="12" class="mt10">
                 <hite-form-item label="文本颜色" prop="label">
-                  <hite-color-picker v-model="form.lineTextColor" @change="updateForm('lineTextColor')"
-                    class="text-edit-picker"></hite-color-picker>
+                  <hite-color-picker
+                    v-model="form.lineTextColor"
+                    @change="updateForm('lineTextColor')"
+                    class="text-edit-picker"
+                  ></hite-color-picker>
                 </hite-form-item>
               </hite-col>
               <hite-col :span="12" class="mt10">
                 <hite-form-item label="链路下标" prop="label">
                   <hite-checkbox-group v-model="form.linkLabelType">
-                    <span class="checkbox-item" v-for="item in linkLabelOptions">
-                      <hite-checkbox @change="updateForm('linkLabelType')" class="topo-tool-check"
-                        :label="item.value">{{ item.label }}</hite-checkbox>
+                    <span
+                      class="checkbox-item"
+                      v-for="item in linkLabelOptions"
+                    >
+                      <hite-checkbox
+                        @change="updateForm('linkLabelType')"
+                        class="topo-tool-check"
+                        :label="item.value"
+                        >{{ item.label }}</hite-checkbox
+                      >
                     </span>
                   </hite-checkbox-group>
+                </hite-form-item>
+              </hite-col>
+              <hite-col :span="12" class="mt10">
+                <hite-form-item label="下标背景" prop="label">
+                  <hite-color-picker
+                    v-model="form.linkSubTitleBgColor"
+                    @change="updateForm('linkSubTitleBgColor')"
+                    class="text-edit-picker"
+                  ></hite-color-picker>
                 </hite-form-item>
               </hite-col>
             </hite-row>
@@ -143,20 +257,40 @@
 
 <script>
 import { nodeLabelOptions, linkLabelOptions, arrowOptions } from "../constant";
-import { edgesToG6, getDefaultColor, isFloatImgById, isTerminalNode } from "../g6Assets/utils";
+import {
+  edgesToG6,
+  getDefaultColor,
+  getLinkSubTitleColor,
+  isFloatImgById,
+  isTerminalNode,
+} from "../g6Assets/utils";
+import { getLinkTableConfig } from "../mainTopo/utils/config";
 
 const initForm = {
+  // 图元尺寸
   nodeSize: 50,
+  // 文本大小
   nodeFontSize: 12,
+  // 图元下标
   nodeLabelType: [nodeLabelOptions[1].value],
+  // 文本颜色
   labelColor: getDefaultColor(),
+  // 线条形状
   lineShape: "topo-line",
+  // 实\虚线
   lineDash: 1,
+  // 箭头
   lineArrow: "topo-line",
+  // 粗细
   lineWidth: 2,
+  // 文本大小
   lineFontSize: 12,
+  // 文本颜色
   lineTextColor: getDefaultColor(),
+  // 链路下标
   linkLabelType: [],
+  // 卡片风格
+  linkSubTitleBgColor: getLinkSubTitleColor(),
   nodeStyle: "normal",
 };
 
@@ -229,10 +363,10 @@ export default {
     },
   },
 
-  mounted() { },
+  mounted() {},
 
   methods: {
-    updateForm(type) { },
+    updateForm(type) {},
 
     confirmDialog() {
       // 数据回填
@@ -251,6 +385,7 @@ export default {
         lineFontSize,
         lineTextColor,
         linkLabelType,
+        linkSubTitleBgColor,
       } = this.form;
 
       const nodes = this.graph.findAllByState("node", "selected");
@@ -263,7 +398,11 @@ export default {
 
       const allNodes = this.graph
         .getNodes()
-        .filter((item) => !isFloatImgById(item.getModel().id) && !isTerminalNode(item.getModel()));
+        .filter(
+          (item) =>
+            !isFloatImgById(item.getModel().id) &&
+            !isTerminalNode(item.getModel())
+        );
 
       allNodes.forEach((item) => {
         const model = item.getModel();
@@ -337,6 +476,7 @@ export default {
 
         configNew.fontSize = lineFontSize;
         configNew.linkLabelType = linkLabelType;
+        configNew.linkSubTitleBgColor = linkSubTitleBgColor;
 
         if (
           lineShape === "topo-quadratic" &&

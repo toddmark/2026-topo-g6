@@ -12,7 +12,7 @@ import { debounce, get, throttle } from "lodash";
 import { getTopology } from "@/api/topology";
 import alarmService from "@/api/monitor/alarmService";
 import g6Event from "./g6Event";
-import EdgeTool from "../../g6Class/edge.c";
+import EdgeTool from "../../g6Class/edgeClass/edge.c";
 
 export default {
   mixins: [g6Event],

@@ -16,6 +16,7 @@ import {
 
 import alarmService from "@/api/monitor/alarmService";
 import { alarmStatistic } from "@/api/topology";
+import { cloneDeep } from "lodash";
 
 export default {
   data() {
@@ -486,7 +487,7 @@ export default {
 
       // 数据初始化
       // graph.data(this.topoData); // 读取 Step 2 中的数据源到图上
-      const data = JSON.parse(JSON.stringify(this.topoData));
+      const data = cloneDeep(this.topoData);
       graph.data(data); // 读取 Step 2 中的数据源到图上
 
       // 保存之后会重新走 initG6 逻辑需要处理编辑态

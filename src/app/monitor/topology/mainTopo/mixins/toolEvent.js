@@ -12,16 +12,29 @@ import {
 import { mode } from "crypto-js";
 import { nodeLabelOptions, linkLabelOptions, floatBg } from "../../constant";
 import { exportPosition, getTopology, importPosition } from "@/api/topology";
+import CollapseEdge from "../../g6Class/edgeClass/collapseEdge.c";
 
 export default {
   data() {
     return {
       lastSearchItem: null,
       layoutCount: 0,
+      collapseEdges: null,
     };
   },
 
   mounted() {},
+
+  watch: {
+    graph(val) {
+      const graph = this.graph;
+      let edges = this.graph.save().edges;
+      this.collapseEdges = new CollapseEdge(edges);
+      if (this.config.edgeCollapse) {
+        this.collapseEdges.collapseMultiEdge({ graph });
+      }
+    },
+  },
 
   methods: {
     /**
@@ -115,6 +128,11 @@ export default {
           this.sortLayerOrder();
           this.updateCurrentHull();
           makeItemCapture(floatNodes, true);
+
+          if (this.config.edgeCollapse) {
+            this.collapseEdges.unCollapseMultiEdge({ graph: this.graph });
+            topoToolVue.toolConfig.edgeCollapse = false;
+          }
           break;
 
         case "save":
@@ -407,7 +425,6 @@ export default {
             setTimeout(() => {
               this.graph.positionsAnimate();
             }, 0);
-
           } else {
             const subgraphLayout = new G6.Layout[
               layoutConfig[topoToolVue.layoutType].type
@@ -755,30 +772,41 @@ export default {
           break;
 
         case "exportPosition":
-            if (
-              this.$refs.topoTool.handlePermission() &&
-              this.$refs.topoTool.showSaveTip
-            ) {
-              this.$hiteConfirm("导出前有未保存的位置变化，是否保存?", "提示", {
-                confirmButtonText: "保存",
-                cancelButtonText: "不保存",
-                type: "info",
-              }).then(() => {
-                this.save(() => {
-                  exportPosition(this.currentTopoId);
-                });
+          if (
+            this.$refs.topoTool.handlePermission() &&
+            this.$refs.topoTool.showSaveTip
+          ) {
+            this.$hiteConfirm("导出前有未保存的位置变化，是否保存?", "提示", {
+              confirmButtonText: "保存",
+              cancelButtonText: "不保存",
+              type: "info",
+            }).then(() => {
+              this.save(() => {
+                exportPosition(this.currentTopoId);
               });
-            } else {
-              exportPosition(this.currentTopoId);
-            }
+            });
+          } else {
+            exportPosition(this.currentTopoId);
+          }
           break;
 
         case "importPosition":
           this.$refs.importPosition.openDialog();
           break;
+
         case "gotoLastSaveData":
           this.refreshTopo();
           this.$refs.topoTool.showSaveTip = false;
+          break;
+
+        case "edgeCollapse":
+          topoToolVue.toolConfig.edgeCollapse =
+            !topoToolVue.toolConfig.edgeCollapse;
+          if (topoToolVue.toolConfig.edgeCollapse) {
+            this.collapseEdges.collapseMultiEdge({ graph: this.graph });
+          } else {
+            this.collapseEdges.unCollapseMultiEdge({ graph: this.graph });
+          }
           break;
 
         default:
@@ -859,10 +887,10 @@ export default {
           "是否删除所选节点或链路？",
           "提示",
           {
-          type: "info",
+            type: "info",
           }
         ).catch((res) => {
-          if(options?.cancel && typeof options.cancel === 'function') {
+          if (options?.cancel && typeof options.cancel === "function") {
             options.cancel();
           }
         });

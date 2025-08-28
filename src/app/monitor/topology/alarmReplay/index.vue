@@ -91,7 +91,7 @@ import registryTopoNode from "../g6Assets/topoNode";
 import registryTopoNodeCard from "../g6Assets/topoNodeCard";
 import registryTopoCombo from "../g6Assets/topoCombo";
 import registryTopoEdge from "../g6Assets/topoEdge";
-import EdgeTool from "../g6Class/edge.c.js";
+import EdgeTool from "../g6Class/edgeClass/edge.c.js";
 
 export default {
   name: "AlarmReplay",

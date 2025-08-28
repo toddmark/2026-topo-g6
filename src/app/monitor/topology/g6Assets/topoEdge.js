@@ -9,6 +9,9 @@ import {
   getPosIndex,
   formatTextColor,
 } from "./utils";
+import EdgeTool from "../g6Class/edgeClass/edge.c";
+
+
 
 /**
  * ! 线路的 label 逻辑与 topoNode 不同:
@@ -401,6 +404,7 @@ const TopoEdge = (options, unregister) => {
       const fromPoint = shape.getPoint(pointValue);
       let showPort = config.linkLabelType?.includes("port") || false;
 
+      // from 端链路下标
       if ((fromPortAbbr || fromPortName) && showPort && !needHideText) {
         const fromPortText = group.addShape("text", {
           zIndex: 99,
@@ -429,14 +433,14 @@ const TopoEdge = (options, unregister) => {
             height: fromPortTextSize.height + 4,
             x: fromPoint.x - fromPortTextSize.width / 2,
             y: fromPoint.y - fromPortTextSize.height / 2 - 3,
-            fill: "#ffffff",
+            fill: EdgeTool.getSubTitleColor(cfg),
             stroke: result.stroke || "#66bc57",
-            opacity: 0.4,
           },
           name: "fromPortName-text-rect",
         });
       }
 
+      // from 端链路下标
       if ((toPortAbbr || toPortName) && showPort && !needHideText) {
         const toPoint = shape.getPoint(1 - pointValue);
 
@@ -467,9 +471,8 @@ const TopoEdge = (options, unregister) => {
             height: toPointTextSize.height + 4,
             x: toPoint.x - toPointTextSize.width / 2,
             y: toPoint.y - toPointTextSize.height / 2 - 3,
-            fill: "#ffffff",
+            fill: EdgeTool.getSubTitleColor(cfg),
             stroke: result.stroke || "#66bc57",
-            opacity: 0.4,
           },
           name: "toPortName-text-rect",
         });
