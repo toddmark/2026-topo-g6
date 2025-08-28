@@ -82,7 +82,7 @@ export default {
   },
   data() {
     return {
-      propertyType: {"INTEGER":true,"DOUBLE":true,"FLOAT":true,"LONG":true},
+      propertyType: {"STRING":true,"INTEGER":true,"DOUBLE":true,"FLOAT":true,"LONG":true},
       validatorOptions: [
         { value: "none", label: "不校验" },
         { value: "pattern", label: "正则表达式" },
