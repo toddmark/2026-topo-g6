@@ -146,6 +146,7 @@ import {
   layoutOptions,
   nodeLabelOptions,
   linkLabelOptions,
+  layoutWithoutSub,
 } from "@/app/monitor/topology/constant.js";
 import {
   formatEdgeLabel,
@@ -476,12 +477,10 @@ export default {
             },
             // label: "弹力",
             force: {
-              type: "force",
-              linkDistance: 150,
-              nodeStrength: 100,
-              edgeStrength: 1,
+              type: "forceAtlas2",
               preventOverlap: true,
-              nodeSize: 600,
+              kr: 500,
+              kg: 1,
             },
             // "force2": {
             //   type: 'force2',
@@ -522,7 +521,7 @@ export default {
           const selectedNodes = this.graph.findAllByState("node", "selected");
           if (
             selectedNodes.length > 1 &&
-            !["dagre"].includes(this.layoutType)
+            !layoutWithoutSub.includes(this.layoutType)
           ) {
             const layoutItem = layoutConfig[this.layoutType];
 
@@ -543,7 +542,7 @@ export default {
             return;
           }
 
-          if (["dagre", "force"].includes(this.layoutType)) {
+          if (layoutWithoutSub.includes(this.layoutType)) {
             // !布局树形特殊处理 http://192.168.7.24:8585/browse/NMS2-2017
             if (!layoutConfig[this.layoutType]) {
               layoutConfig = { type: this.layoutType };
@@ -552,9 +551,9 @@ export default {
               this.graph.updateLayout(layoutConfig[this.layoutType]);
             }
 
-            this.graph.fitView(20);
+            // this.graph.positionsAnimate();
             setTimeout(() => {
-              this.graph.positionsAnimate();
+              this.graph.fitView(20);
             }, 0);
           } else {
             const subgraphLayout = new G6.Layout[
