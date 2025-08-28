@@ -12,9 +12,9 @@ export const importDepartments = async ({list} = {}) => {
   };
 
   list = list.map((row) => {
-    const {parents, name, category, description} = row;
+    const {parents, name, category, description, userName} = row;
     return {
-      parents, name, category, description,
+      parents, name, category, description,userName,
     };
   });
 
