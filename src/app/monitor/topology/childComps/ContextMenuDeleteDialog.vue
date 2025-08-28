@@ -11,7 +11,7 @@
         <span class="tip-p">
           同时删除资源
         </span>
-        <div class="bottom-tip">
+        <div v-if="checkDeleteResource" class="bottom-tip">
           <i class="el-icon-info" style="color: #4297ec;"></i>&ensp;彻底删除所选资源且相关的实时告警会自动恢复
         </div>
       </p>

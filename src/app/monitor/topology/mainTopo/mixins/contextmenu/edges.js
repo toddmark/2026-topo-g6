@@ -106,6 +106,7 @@ const getEdgeClickItems = (mainTopo, item) => {
                       null
                     ).onClick();
                   } else {
+                    edgeItem.setState('selected', true);
                     deleteEventHandle([], [], mainTopo, {
                       item: edgeItem,
                     }).onClick();
@@ -128,11 +129,12 @@ const getEdgeClickItems = (mainTopo, item) => {
     }
   }, 100);
 
-  // 编辑态只有删除
-  if (mainTopo.$refs["topoTool"].isEdit) {
+  // 编辑态, 示意线路只有删除
+  if (mainTopo.$refs["topoTool"].isEdit || model.config.isVirtualEdge) {
     result= result.filter(item => item.name === "delete")
     return result;
   }
+
   return result;
 };
 

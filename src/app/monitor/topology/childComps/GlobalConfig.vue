@@ -460,7 +460,10 @@ export default {
         const { config } = model;
 
         const styleNew = {};
-        styleNew.lineDash = lineDash;
+        // 需求变更全局配置只更新示意线路，物理链路不做处理
+        if (model.config.isVirtualEdge) {
+          styleNew.lineDash = lineDash;
+        }
         styleNew.lineWidth = lineWidth;
         styleNew.text = {
           color: lineTextColor,

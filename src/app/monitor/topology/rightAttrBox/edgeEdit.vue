@@ -327,7 +327,7 @@ const FormInit = {
     linkLabelType: [],
     fontSize: 12,
     disableLineShape: false,
-    disableLineShape: false,
+    disableLineDash: false,
   },
 
   style: {
@@ -493,6 +493,7 @@ export default {
           this.updateTipInfo(this.form.resourceClass);
           this.getContextMenuInfo(this.form.resourceClass);
         }
+
       } else {
         console.error(new Error("检测到 updateForm 方法 item 类型错误"));
       }

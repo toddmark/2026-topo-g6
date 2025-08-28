@@ -302,6 +302,7 @@ export default {
               edgeConfig: {
                 style: {
                   stroke: "#5dbc50",
+                  lineDash: [4, 4],
                 },
               },
 

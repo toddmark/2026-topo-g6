@@ -16,6 +16,7 @@ export default {
       if (event.item) {
         const type = event.item.getType();
         const model = event.item.getModel();
+        console.log(1)
         if (this.mode === "widget") {
           return false;
         }
@@ -42,7 +43,7 @@ export default {
         } else {
           // 右键单个图元的判断条件
           const mode = this.graph.getCurrentMode();
-          if (config?.isVirtualEdge || config?.hasDeleted) {
+          if (config?.hasDeleted) {
             return false;
           }
 

@@ -10,7 +10,7 @@ class EdgeTool {
   }
 
   static isBlockLink(edge) {
-    return edge.stpStatus !== "0";
+    return edge.stpStatus !== "0" && edge.resourceId;
   }
 
   static getSubTitleColor(edgeModel) {

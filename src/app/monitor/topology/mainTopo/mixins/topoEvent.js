@@ -292,7 +292,7 @@ export default {
           labelCfg: { refY: 0 },
           style: {
             lineWidth: 2,
-            lineDash: 1,
+            lineDash: [4],
           },
         });
       }

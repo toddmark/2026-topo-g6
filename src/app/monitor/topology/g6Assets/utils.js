@@ -373,7 +373,6 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
       edge.style.lineDash = edge.style.lineDash[0];
     }
 
-
     if (EdgeTool.isBlockLink(edge)) {
       edge.config.disableLineDash = true;
     } else {
@@ -578,8 +577,8 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
       edge.config.syncGlobalConfig = false;
     }
 
-    edge.alarmCount = Math.floor(Math.random() * 99) + 1;
-    edge.maxLevel = Math.floor(Math.random() * 5) + 1;
+    // edge.alarmCount = Math.floor(Math.random() * 99) + 1;
+    // edge.maxLevel = Math.floor(Math.random() * 5) + 1;
 
 
     result.push(edge);
