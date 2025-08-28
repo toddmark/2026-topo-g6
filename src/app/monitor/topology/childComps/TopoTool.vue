@@ -64,8 +64,8 @@
         </span>
       </el-tooltip>
 
-      <!-- 快照 -->
-      <el-tooltip key="snapshot" content="快照" placement="bottom">
+      <!-- 截图 -->
+      <el-tooltip key="snapshot" content="截图" placement="bottom">
         <span @click="clickToolItem('snapshot')" class="tools-item">
           <hite-svg-theme :icon="'#icon-kuaizhao'" />
         </span>
@@ -119,13 +119,9 @@
             <hite-svg-theme :icon="'#icon-beijingshezhi'" />
           </span>
         </el-tooltip>
-        <!-- 设置大小 -->
-        <el-tooltip key="sizeSet" content="尺寸设置" placement="bottom" v-if="false">
-          <span @click="clickToolItem('sizeSet')" class="tools-item">
-            <hite-svg-theme :icon="'#icon-beijingshezhi'" />
-          </span>
-        </el-tooltip>
       </template>
+
+      <el-divider v-if="isEdit" class="tools-divider" direction="vertical"></el-divider>
 
       <!-- 拓扑告警 -->
       <el-tooltip key="topoAlarm" content="拓扑告警" placement="bottom">
@@ -145,44 +141,6 @@
           </span>
         </el-tooltip>
       </template>
-
-      <!-- 卡片风格 -->
-      <el-tooltip v-if="false && showNodeStyle" key="nodeStyleCard" content="图元风格" placement="bottom">
-        <span class="tools-item">
-          <el-popover placement="bottom-start" trigger="click" :visible-arrow="false">
-            <div class="topo-tools-align-type-style">
-              <p class="node-style" :class="toolConfig.nodeStyle === 'card' && 'active'"
-                @click="clickToolItem('nodeStyleCard')">
-                <!-- <hite-svg-theme
-                    class="icon"
-                    :icon="'#icon-tuyuanfengge-kapian'"
-                  /> -->
-
-                <span class="icon">
-                  <svg-icon :icon-class="`topo-node-card-${$$theme}`" />
-                </span>
-                <span class="label">有边框</span>
-              </p>
-              <p class="node-style" :class="toolConfig.nodeStyle === 'normal' && 'active'"
-                @click="clickToolItem('nodeStyleNormal')">
-                <!-- <hite-svg-theme
-                    class="icon"
-                    :icon="'#icon-tuyuanfengge-jingdian'"
-                  /> -->
-
-                <span class="icon">
-                  <svg-icon :icon-class="`topo-node-normal-${$$theme}`" />
-                </span>
-                <span class="label">无边框</span>
-              </p>
-            </div>
-            <hite-svg-theme slot="reference" :icon="toolConfig.nodeStyle === 'normal'
-              ? '#icon-tuyuanfengge-jingdian'
-              : '#icon-tuyuanfengge-kapian'
-              " />
-          </el-popover>
-        </span>
-      </el-tooltip>
 
       <template v-if="isEdit">
         <!-- 告警设置 -->
@@ -261,7 +219,7 @@
           </span>
         </el-tooltip>
         <!-- 画线 -->
-        <el-tooltip key="addEdge" content="添加链路" placement="bottom">
+        <el-tooltip key="addEdge" content="添加示意线路" placement="bottom">
           <span @click="clickToolItem('addEdge')" class="tools-item" :class="activeType === 'addEdge' && 'active'">
             <hite-svg-theme icon="#icon-huaxian" />
           </span>
@@ -706,7 +664,6 @@ export default {
       linkLabelType: [],
       searchResult: [],
       lastSearchItem: null,
-      showNodeStyle: true,
       addResource: null,
       showAlarmSliderTip: true,
       helpVisible: false,
