@@ -50,6 +50,11 @@ export const layoutOptions = [
   //   icon: "#icon-a-ziyuan2",
   // },
   {
+    value: "force",
+    label: "力导向",
+    icon: "#icon-lidaoxiang",
+  },
+  {
     value: "dagre",
     label: "树形",
     icon: '#icon-a-ziyuan2',

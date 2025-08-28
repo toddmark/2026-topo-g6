@@ -10,6 +10,7 @@ import {
   edgesToServer,
   getPosIndex,
   shouldInteraction,
+  floatImageTool,
 } from "../../g6Assets/utils";
 import { node } from "clipboard";
 
@@ -114,6 +115,7 @@ export default {
             );
             if (distance < 5) {
               this.edgeAnchor = { item: evt.item, index };
+              floatImageTool(this.graph).disableInteract();
             }
           });
         }
@@ -131,6 +133,9 @@ export default {
           },
         });
         this.edgeAnchor = null;
+        floatImageTool(this.graph).enableInteract();
+        floatImageTool(this.graph).toBack();
+
       }
     },
 
@@ -153,6 +158,13 @@ export default {
         };
         edge.update({
           controlPoints,
+        });
+
+        this.graph.getNodes().forEach((node) => {
+            const model = node.getModel();
+            if(isFloatImgById(model.id) ){
+              node.toBack();
+            }
         });
       }
     },
@@ -194,11 +206,13 @@ export default {
       });
     },
     nodeDragend(evt) {
-      this.$refs.topoTool.showSaveTip = true;
       this.unSaveChange = true;
       this.isDraging = false;
       const { item } = evt;
-      const { id, x, y, parentId } = item.getModel();
+      const { id, x, y, parentId, config } = item.getModel();
+      if (!config?.isLock) {
+        this.$refs.topoTool.showSaveTip = true;
+      }
 
       // keycode 处理在分组中拖拽不灵敏的情况
       // this.graph.updateCombos();
@@ -446,6 +460,10 @@ export default {
           );
         }
       }
+      setTimeout(() => {
+        floatImageTool(this.graph).toBack();
+      }, 0);
+
     },
 
     viewportchange(evt) {

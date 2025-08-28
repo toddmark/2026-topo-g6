@@ -7,6 +7,7 @@ import {
   formatEdgeLabel,
   makeItemCapture,
   getSpecialNodes,
+  shouldLayoutNodes,
 } from "../../g6Assets/utils";
 import { mode } from "crypto-js";
 import { nodeLabelOptions, linkLabelOptions, floatBg } from "../../constant";
@@ -261,6 +262,13 @@ export default {
 
         case "layoutType":
           let layoutConfig = {
+            // 力导向
+            force: {
+              type: "forceAtlas2",
+              preventOverlap: true,
+              kr: 500,
+              kg: 1,
+            },
             // label: "同心圆",
             concentric: {
               type: "concentric",
@@ -273,7 +281,10 @@ export default {
             // label: "辐射",
             radial: {
               type: "radial",
-              nodeSize: 600,
+              nodeSize: 50,
+              nodeSpacing: 100,
+              unitRadius: 300,
+              linkDistance: 300,
               preventOverlap: true, // 可选，必须配合 nodeSize
               strictRadial: false, // 可选
               workerEnabled: true,
@@ -299,19 +310,19 @@ export default {
               // center: [0, 0],
               type: "grid",
               begin: [0, 0],
-              nodeSize: 150,
+              nodeSize: 300,
               preventOverlap: true,
               preventOverlapPadding: 600,
             },
             // label: "弹力",
-            force: {
-              type: "force",
-              linkDistance: 150,
-              nodeStrength: 100,
-              edgeStrength: 1,
-              preventOverlap: true,
-              nodeSize: 600,
-            },
+            // force: {
+            //   type: "force",
+            //   linkDistance: 150,
+            //   nodeStrength: 100,
+            //   edgeStrength: 1,
+            //   preventOverlap: true,
+            //   nodeSize: 600,
+            // },
             "tree-layout": {
               type: "tree-layout",
             },
@@ -325,8 +336,8 @@ export default {
             //   animate: true,
             //   gravity: 100
             // },
-            // "forceAtlas2": {
-            //   type: 'forceAtlas2',
+            // forceAtlas2: {
+            //   type: "forceAtlas2",
             // },
             // "gForce": {
             //   type: 'forceAtlas2',
@@ -345,7 +356,10 @@ export default {
             //   gpuEnabled: true
             // },
           };
-          //
+
+          // 不能使用子图布局的图
+          const layoutWithoutSub = ["dagre", "force"];
+
           if (renderData.nodes.length > 200) {
             this.changeLoading(true, "拓扑布局中...");
           }
@@ -356,7 +370,7 @@ export default {
           const selectedNodes = this.graph.findAllByState("node", "selected");
           if (
             selectedNodes.length > 1 &&
-            !["dagre"].includes(topoToolVue.layoutType)
+            !layoutWithoutSub.includes(topoToolVue.layoutType)
           ) {
             const layoutItem = layoutConfig[topoToolVue.layoutType];
             const subgraphLayout = new G6.Layout[layoutItem.type](layoutItem);
@@ -380,7 +394,7 @@ export default {
           specialNodes.LockedNodesTool.remove();
           specialNodes.FloatBgNodesTool.remove();
 
-          if (["dagre"].includes(topoToolVue.layoutType)) {
+          if (layoutWithoutSub.includes(topoToolVue.layoutType)) {
             // !布局树形特殊处理 http://192.168.7.24:8585/browse/NMS2-2017
             if (!layoutConfig[topoToolVue.layoutType]) {
               layoutConfig = { type: topoToolVue.layoutType };
@@ -398,16 +412,11 @@ export default {
             const subgraphLayout = new G6.Layout[
               layoutConfig[topoToolVue.layoutType].type
             ](layoutConfig[topoToolVue.layoutType]);
-            const lockedCombos = renderData.combos
-              .filter((item) => item.config.isLock)
-              .map((item) => item.id);
 
-            const renderDataNodes = renderData.nodes.filter(
-              (item) =>
-                !item.config.isLock &&
-                (item.comboId ? !lockedCombos.includes(item.comboId) : true) &&
-                !isFloatImgById(item.id)
-            );
+            const renderDataNodes = shouldLayoutNodes({
+              nodes: renderData.nodes,
+              combos: renderData.combos,
+            });
 
             subgraphLayout.init({
               nodes: renderDataNodes,
@@ -422,7 +431,7 @@ export default {
             this.graph.positionsAnimate();
           }
 
-          // 这里应该优化为布局结束后回调 additem
+          // 这里应该优化为布局结束后回调 additem, 应该有afterlayout 之类的方法
           setTimeout(() => {
             specialNodes.LockedNodesTool.add();
             specialNodes.FloatBgNodesTool.add();
@@ -746,19 +755,22 @@ export default {
           break;
 
         case "exportPosition":
-          if (this.$refs.topoTool.showSaveTip) {
-            this.$hiteConfirm("导出前有未保存的位置变化，是否保存?", "提示", {
-              confirmButtonText: "保存",
-              cancelButtonText: "不保存",
-              type: "info",
-            }).then(() => {
-              this.save(() => {
-                exportPosition(this.currentTopoId);
+            if (
+              this.$refs.topoTool.handlePermission() &&
+              this.$refs.topoTool.showSaveTip
+            ) {
+              this.$hiteConfirm("导出前有未保存的位置变化，是否保存?", "提示", {
+                confirmButtonText: "保存",
+                cancelButtonText: "不保存",
+                type: "info",
+              }).then(() => {
+                this.save(() => {
+                  exportPosition(this.currentTopoId);
+                });
               });
-            });
-          } else {
-            exportPosition(this.currentTopoId);
-          }
+            } else {
+              exportPosition(this.currentTopoId);
+            }
           break;
 
         case "importPosition":
@@ -833,7 +845,11 @@ export default {
         return;
       }
 
-      if (nodes.length === 0 && edges.length !== 0 && edges.every((item) => item.getModel().config?.notSave)) {
+      if (
+        nodes.length === 0 &&
+        edges.length !== 0 &&
+        edges.every((item) => item.getModel().config?.notSave)
+      ) {
         this.$message.error("选择的元素不可删除");
         return;
       }

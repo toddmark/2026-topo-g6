@@ -151,7 +151,7 @@
               <template
                 v-if="form.dataSource.recoverSource == TRAP_RECOVER_SOURCE"
               >
-                <hite-row>
+                <hite-row v-if="isShowRecoverSource">
                   <hite-col :span="24">
                     <hite-form-item label="恢复来源" prop="recoverSource">
                       <hite-input
@@ -202,7 +202,7 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <hite-row>
+                <hite-row v-if="isShowTrapRecoverVariableList">
                   <hite-form-item label="恢复值">
                     <hite-static-table
                       ref="trapTable"
@@ -744,6 +744,13 @@
         <hite-button @click="saveAlarmRule" :loading="saveAlarmRuleLoading">确定</hite-button>
       </div>
     </hite-dialog>
+    <perf-alarm-chart-dialog
+      v-if="perfAlarmChartDialogCfg.visible"
+      :visible="perfAlarmChartDialogCfg.visible"
+      :data="perfAlarmChartDialogCfg.data"
+      :isShowRealTime="perfAlarmChartDialogCfg.isShowRealTime"
+      @close="closePerfAlarmChartDialog"
+    ></perf-alarm-chart-dialog>
   </section>
 </template>
 
@@ -763,10 +770,13 @@
   import AlarmInput from '@/app/components/alarm/input';
   import { ensureLineLeftPosition, initFishboneData } from "@/app/monitor/alarm/detail/common.js";
   import { getObject, getArray } from "@/utils/index";
+  import PerfAlarmChartDialog from "@/app/monitor/alarm/chart/components/perfChartDialog/index.vue";
   import {
     getPerfIndicatorItemTableConfig,
     getPerfSamplingIndicatorItemTableConfig,
+    getPerfAlarmChartDialogCfg,
   } from "./utils/config.js";
+  import { ifShowRealTime } from "./utils/index.js";
   import {
     OFFLINE_ALARM_TYPE,
     OFFLINE_RECOVER_SOURCE,
@@ -783,7 +793,8 @@
       RealTimeChart,
       HistoryChart,
       FishboneChart,
-      AlarmInput
+      AlarmInput,
+      PerfAlarmChartDialog,
     },
     inject: ['formData'],
     props: {
@@ -811,6 +822,7 @@
           unit: '',
           keyValue: '',
         },
+        perfAlarmChartDialogCfg: getPerfAlarmChartDialogCfg(),
         trapLog: {},
         trapRecoverVariableList: [],
         trapTableConfig: {
@@ -861,6 +873,16 @@
       },
       isOffline() {
         return this.form.alarmType === this.OFFLINE_ALARM_TYPE;
+      },
+      // 是否展示恢复来源
+      isShowRecoverSource() {
+        return Boolean(this.trapLog.label);
+      },
+      // 是否展示trap恢复值
+      isShowTrapRecoverVariableList() {
+        return (
+          this.trapRecoverVariableList && this.trapRecoverVariableList.length > 0
+        );
       },
     },
     created() {
@@ -941,7 +963,14 @@
                 if(this.form.resourceId != null) {
                   resourceService.getResourceById(this.form.resourceId, "ports").then(res => {
                     if (res.status == 200) {
-                      if(res.data.ports && res.data.ports.length > 0) {
+                      // 物理端口
+                      if (res.data.metaClass === "PhysicalLink") {
+                        if (this.form.resourceIp === res.data.fromIp) {
+                          showValue += "(" + res.data.fromPortName + ")"
+                        } else {
+                          showValue += "(" + res.data.toPortName + ")"
+                        }
+                      } else if(res.data.ports && res.data.ports.length > 0) {
                         const portInfo = res.data.ports.find(port => port.index == v)
                         if(portInfo && portInfo.name != null && portInfo.name !== '') {
                           showValue += "(" + portInfo.name + ")"
@@ -1085,6 +1114,45 @@
       downFile(fileCode) {
         fileService.download(fileCode)
       },
+      openPerfAlarmChartDialog(row) {
+        const {
+          resourceClass,
+          resourceId,
+          indicatorId,
+          indicatorLabel,
+          indicatorName,
+          itemLabel,
+          itemName,
+          unit,
+          keyValue,
+          value,
+        } = row;
+        const { alarmTime } = this.form;
+
+        this.perfAlarmChartDialogCfg.visible = true;
+        this.perfAlarmChartDialogCfg.isShowRealTime = ifShowRealTime({
+          row,
+          vm: this,
+        });
+        this.perfAlarmChartDialogCfg.data = {
+          resourceClass,
+          resourceId,
+          indicatorId,
+          indicatorName,
+          itemName,
+          alias:
+            keyValue != null && keyValue != ""
+              ? indicatorLabel + "-" + itemLabel + "-" + keyValue
+              : indicatorLabel + "-" + itemLabel,
+          unit,
+          keyValue,
+          lastValue: value,
+          lastTime: alarmTime,
+        };
+      },
+      closePerfAlarmChartDialog() {
+        this.perfAlarmChartDialogCfg = getPerfAlarmChartDialogCfg();
+      },
       showRecoverChart(row) {
         this.newMetricsForm.resourceClass = row.resourceClass
         this.newMetricsForm.resourceId = row.resourceId
@@ -1186,6 +1254,25 @@
                   }
                 }
               })
+
+              // 如果当前告警指标项的指标名称不同，那么才会展示指标名称列
+              if (this.indicatorItemPage.length > 0) {
+                // 是否每行的指标名都相同
+                const isEveryItemIndicatorLabelSame =
+                  this.indicatorItemPage.every(
+                    (item) =>
+                      this.indicatorItemPage[0].indicatorLabel &&
+                      item.indicatorLabel ===
+                        this.indicatorItemPage[0].indicatorLabel
+                  );
+
+                this.indicatorItemTableConfig = getPerfIndicatorItemTableConfig(
+                  {
+                    vm: this,
+                    isHasIndicatorLabel: !isEveryItemIndicatorLabelSame,
+                  }
+                );
+              }
             }
           } else {
             // this.$message.error(res.message);
@@ -1244,6 +1331,25 @@
                   dict: indicatorItem.dict
                 })
               })
+
+              // 如果当前告警指标项的指标名称不同，那么才会展示指标名称列
+              if (this.indicatorItemPage.length > 0) {
+                // 是否每行的指标名都相同
+                const isEveryItemIndicatorLabelSame =
+                  this.indicatorItemPage.every(
+                    (item) =>
+                      this.indicatorItemPage[0].indicatorLabel &&
+                      item.indicatorLabel ===
+                        this.indicatorItemPage[0].indicatorLabel
+                  );
+
+                this.indicatorItemTableConfig = getPerfIndicatorItemTableConfig(
+                  {
+                    vm: this,
+                    isHasIndicatorLabel: !isEveryItemIndicatorLabelSame,
+                  }
+                );
+              }
             }
           } else {
             this.$errorTip(res.message)

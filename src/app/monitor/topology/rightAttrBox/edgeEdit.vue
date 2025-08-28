@@ -327,6 +327,7 @@ const FormInit = {
     linkLabelType: [],
     fontSize: 12,
     disableLineShape: false,
+    disableLineShape: false,
   },
 
   style: {

@@ -163,6 +163,10 @@ export default {
         graph.on("node:dblclick", event.nodeDblClick);
       }
 
+      if (event && typeof event.nodeClick === "function") {
+        graph.on("node:click", event.nodeClick);
+      }
+
       if (event && typeof event.nodeDragStart === "function") {
         graph.on("node:dragstart", event.nodeDragStart);
       }

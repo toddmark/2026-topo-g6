@@ -76,6 +76,7 @@ import {pageSizes} from '@/app/home/common/index.js'
 import noData from "@/app/home/components/no-data"
 import onThemeChanged from "@/app/home/mixins/onThemeChanged.js"
 import formatTargetUnit from "@/app/home/mixins/formatTargetUnit.js"
+import { getYAxisInterval, isListHasDecimal } from "./utils/index";
 
 export default {
   name: 'PerformanceLineChart',
@@ -165,6 +166,7 @@ export default {
           if (!this.form || this.form.length === 0) {
             return
           }
+          const isHasDecimal = isListHasDecimal({ list: this.form });
           const legendWidth = ((this.$refs.chart?.offsetWidth ||  730) - 400) > 50? (this.$refs.chart?.offsetWidth ||  730) - 400: 50
           let xAxisArr = []
           const yAxisOptions = []
@@ -258,7 +260,7 @@ export default {
           const targetUnit = this.__getTargetUnit(Math.max(Math.abs(max), Math.abs(min)), this.form[leftYAxisIndexs[0]].unit, this.form[leftYAxisIndexs[0]].indicatorName, this.form[leftYAxisIndexs[0]].indicatorItemName)
           yAxisOptions.push({
             type: 'value',
-            interval: (max - min) / 5,
+            interval: getYAxisInterval({max, min, isHasDecimal}),
             splitNumber: 5,
             min: min,
             max: max,
@@ -358,6 +360,9 @@ export default {
                   global: false // 缺省为 false
                 }
               },
+              emphasis: {
+                focus: "none",
+              },
               data: lineData
             })
           })
@@ -424,7 +429,11 @@ export default {
                     unitIndxObj['no-unit'] = unitIndx
                     yAxisOptions.push({
                       type: 'value',
-                      interval: (unitMaxObj['no-unit'].value - unitMinObj['no-unit'].value) / 5,
+                      interval: getYAxisInterval({
+                        max: unitMaxObj["no-unit"].value,
+                        min: unitMinObj["no-unit"].value,
+                        isHasDecimal,
+                      }),
                       splitNumber: 5,
                       min: unitMinObj['no-unit'].value,
                       max: unitMaxObj['no-unit'].value,
@@ -465,7 +474,11 @@ export default {
                     unitIndxObj[item.unit] = unitIndx
                     yAxisOptions.push({
                       type: 'value',
-                      interval: (unitMaxObj[item.unit].value - unitMinObj[item.unit].value) / 5,
+                      interval: getYAxisInterval({
+                        max: unitMaxObj[item.unit].value,
+                        min: unitMinObj[item.unit].value,
+                        isHasDecimal,
+                      }),
                       splitNumber: 5,
                       min: unitMinObj[item.unit].value,
                       max: unitMaxObj[item.unit].value,
@@ -569,7 +582,9 @@ export default {
                       global: false // 缺省为 false
                     }
                   },
-
+                  emphasis: {
+                    focus: "none",
+                  },
                   data: lineData,
                 })
               }
@@ -681,6 +696,10 @@ export default {
                 width: legendWidth,
                 overflow: 'truncate'
               },
+              // 翻页按钮颜色
+              pageIconColor: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+              // 翻页按钮不激活的颜色
+              pageIconInactiveColor: this.$$theme == 'dark' ? "#555B67" : "#DEDEDE",
             },
             dataZoom: [{
               type: 'slider',
@@ -759,6 +778,7 @@ export default {
           if (!this.form || this.form.length === 0) {
             return
           }
+          const isHasDecimal = isListHasDecimal({ list: this.form });
           const legendWidth = ((this.$refs.chart?.offsetWidth ||  730) - 400) > 50? (this.$refs.chart?.offsetWidth ||  730) - 400: 50
           let xAxisArr = []
           const yAxisOptions = []
@@ -853,7 +873,7 @@ export default {
           const targetUnit = this.__getTargetUnit(Math.max(Math.abs(max), Math.abs(min)), this.form[leftYAxisIndexs[0]].unit)
           yAxisOptions.push({
             type: 'value',
-            interval: (max - min) / 5,
+            interval: getYAxisInterval({max, min, isHasDecimal}),
             splitNumber: 5,
             min: min,
             max: max,
@@ -953,6 +973,9 @@ export default {
                   global: false // 缺省为 false
                 }
               },
+              emphasis: {
+                focus: "none",
+              },
               data: lineData,
             })
           })
@@ -1017,7 +1040,11 @@ export default {
                     unitIndxObj['no-unit'] = unitIndx
                     yAxisOptions.push({
                       type: 'value',
-                      interval: (unitMaxObj['no-unit'].value - unitMinObj['no-unit'].value) / 5,
+                      interval: getYAxisInterval({
+                        max: unitMaxObj[item.unit].value,
+                        min: unitMinObj[item.unit].value,
+                        isHasDecimal,
+                      }),
                       splitNumber: 5,
                       min: unitMinObj['no-unit'].value,
                       max: unitMaxObj['no-unit'].value,
@@ -1058,7 +1085,11 @@ export default {
                     unitIndxObj[item.unit] = unitIndx
                     yAxisOptions.push({
                       type: 'value',
-                      interval: (unitMaxObj[item.unit].value - unitMinObj[item.unit].value) / 5,
+                      interval: getYAxisInterval({
+                        max: unitMaxObj[item.unit].value,
+                        min: unitMinObj[item.unit].value,
+                        isHasDecimal,
+                      }),
                       splitNumber: 5,
                       min: unitMinObj[item.unit].value,
                       max: unitMaxObj[item.unit].value,
@@ -1161,6 +1192,9 @@ export default {
                       }],
                       global: false // 缺省为 false
                     }
+                  },
+                  emphasis: {
+                    focus: "none",
                   },
                   data: lineData,
                 })

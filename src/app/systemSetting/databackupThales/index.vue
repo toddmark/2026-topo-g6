@@ -333,6 +333,10 @@ export default {
         this.$message.error("请选择文件");
         return;
       }
+      if (this.backupForm.importCheckOptions.length === 0) {
+        this.$message.error("请选择导入内容");
+        return ;
+      }
       const formData = new FormData();
       formData.append("file", this.file);
       backupService

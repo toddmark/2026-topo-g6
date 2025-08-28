@@ -42,6 +42,8 @@ export default {
             if (res.status == 200) {
               this.$success("保存成功");
               this.$toPage("assetDB", true);
+            } else if(res.status === 2001) {
+              // do nothing
             } else {
               this.$error("保存失败", res);
             }

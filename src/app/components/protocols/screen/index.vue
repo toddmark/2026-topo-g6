@@ -1,12 +1,14 @@
 <template>
   <div class="screen" :class="{ 'screen-with-table': showTable }">
     <span class="html" v-html="html"></span>
-    <hite-static-table
-      v-if="showTable"
-      :config="tableConfig"
-      :value="tablePage"
-      class="dark-theme-screen"
-    ></hite-static-table>
+    <div class="screen-table-container">
+      <hite-static-table
+        v-if="showTable"
+        :config="tableConfig"
+        :value="tablePage"
+        class="dark-theme-screen"
+      ></hite-static-table>
+    </div>
     <div id="message_end" style="height: 1px"></div>
   </div>
 </template>
@@ -28,7 +30,7 @@ export default {
       tablePage: [],
       tableConfig: {
         selectMode: false,
-        propHeight: 210,
+        propHeight: "100%",
         columns: [
           {
             label: "id",
@@ -122,20 +124,28 @@ export default {
     color: rgba(255, 255, 255, 1);
     font-size: 14px;
     font-family: PingFang SC-Regular;
-    font-weight: NaN;
     text-align: left;
     line-height: 22px;
+  }
+  .screen-table-container {
+    flex: 1;
+    overflow: hidden;
+    ::v-deep {
+      .static-table-container {
+        height: 100%;
+      }
+    }
   }
   &.screen-with-table {
     height: 450px;
     display: flex;
     flex-direction: column;
     .html {
-      flex: 1;
+      max-height: 50%;
       overflow: auto;
     }
     .static-table-container {
-      margin-top: 16px;
+      padding-top: 5px;
     }
   }
 }

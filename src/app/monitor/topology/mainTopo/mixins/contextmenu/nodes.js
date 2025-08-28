@@ -463,6 +463,19 @@ const getNodes = (mainTopo, event) => {
         },
       });
 
+      result.push({
+        label: "拓扑发现",
+        name: "topo-discover",
+        onClick: () => {
+          const selectedNodes = mainTopo.graph.findAllByState("node", "selected");
+          const ips = selectedNodes.map((item) => item.getModel().ip);
+          mainTopo.$refs.RightMenuDiscoverEntry.visible = true;
+          mainTopo.$refs.RightMenuDiscoverEntry.updateForm("plan", {
+            ipRanges: ips,
+          });
+        }
+      });
+
       showContextMenu();
     } else {
       let originData = [];

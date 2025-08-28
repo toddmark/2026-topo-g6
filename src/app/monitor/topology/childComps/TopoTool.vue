@@ -547,8 +547,8 @@
         <hite-button class="btn" type="default" @click="clickToolItem('gotoLastSaveData')">还原</hite-button>
       </div>
 
-      <el-tooltip key="statistic" class="statistic" v-permission="handlePermission()" content="资源统计" placement="bottom">
-        <el-popover placement="bottom-start" v-model="statisVisible">
+      <el-tooltip key="statistic" v-permission="handlePermission()" content="资源统计" placement="bottom">
+        <el-popover placement="bottom-start" popper-class="topo-toolbar-statistic" v-model="statisVisible">
           <span slot="reference" @click="clickToolItem('statistic')" class="tools-item">
             <hite-svg-theme icon="#icon-ziyuantongji" />
           </span>
@@ -658,6 +658,7 @@ export default {
           mode: "",
           discoverLink: 1,
           topologyList: [],
+          terminalLink: 1,
         },
       },
       nodeLabelType: [],
@@ -2233,10 +2234,6 @@ export default {
       font-size: 12px;
     }
   }
-
-  .statistic {
-    margin-left: auto;
-  }
 }
 </style>
 
@@ -2651,5 +2648,8 @@ export default {
       }
     }
   }
+}
+.topo-toolbar-statistic.el-popper {
+  padding: 2px;
 }
 </style>

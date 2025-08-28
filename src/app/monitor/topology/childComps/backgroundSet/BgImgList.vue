@@ -45,6 +45,12 @@ export default {
         newVal = "";
       }
       this.stateValue = newVal;
+      if (newVal instanceof Array) {
+        this.hasChoose = newVal.reduce((acc, cur) => {
+          acc[cur.img] = cur.name;
+          return acc;
+        }, {});
+      }
     },
   },
 

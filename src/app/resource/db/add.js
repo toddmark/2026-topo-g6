@@ -65,6 +65,7 @@ export default {
             this.$nextTick(() => {
               this.$toPage({name: "resourceEdit", params: {id: res.data.id, meta: res.data.metaClass}}, true);
             })
+          }else if(res.status === 2001){
           }else{
             this.$errorTip("保存失败:" +res.message);
           }

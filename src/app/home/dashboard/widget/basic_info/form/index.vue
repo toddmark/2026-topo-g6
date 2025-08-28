@@ -7,6 +7,8 @@
     <network :settingData="settingData" v-else-if="settingData.resouceGenera === 'network'" @isBusy="isBusy"/>
     <physical-link :settingData="settingData" v-else-if="settingData.resouceGenera === 'Link'" @isBusy="isBusy"/>
     <terminal :settingData="settingData" v-else-if="settingData.resouceGenera === 'terminal'" @isBusy="isBusy"/>
+    <database :settingData="settingData" v-else-if="settingData.resouceGenera === 'database'" @isBusy="isBusy"/>
+    <middleware :settingData="settingData" v-else-if="settingData.resouceGenera === 'middleware'" @isBusy="isBusy"/>
   </div>
 </template>
 <script>
@@ -15,6 +17,8 @@ import bmc from "./bmc.vue"
 import network from "./network.vue"
 import physicalLink from "./physicalLink.vue"
 import terminal from "./terminal.vue"
+import database from "./database.vue"
+import middleware from "./middleware.vue"
 
 export default {
   name: "formChart",
@@ -23,7 +27,9 @@ export default {
     server,
     network,
     physicalLink,
-    terminal
+    terminal,
+    database,
+    middleware
   },
   props: {
     settingData: {

@@ -151,6 +151,7 @@ import {
   formatEdgeLabel,
   getAlignType,
 } from "@/app/monitor/topology/g6Assets/utils";
+import { set } from "lodash";
 
 export default {
   name: "HportalStormAlarmPlay",
@@ -321,8 +322,8 @@ export default {
           const node = this.graph.findById(item.id);
           let update = true;
 
-          const model = node.getModel();
-          if(model.stormAlarmCount === item.alarmCount) {
+          const model = node?.getModel();
+          if(model && model.stormAlarmCount === item.alarmCount) {
             update = false;
           }
 
@@ -402,7 +403,14 @@ export default {
               topology: { ...this.topoConfig, nodes: saveData.nodes },
             })
             .then((res) => {
-              this.$message.success(res.message);
+              if(res.status === 200) {
+                this.$message({
+                  message: '保存成功',
+                  type: 'success'
+                });
+              } else {
+                this.$errorTip(res.message)
+              }
             });
           break;
         case "zoomOut":
@@ -437,7 +445,10 @@ export default {
             // label: "辐射",
             radial: {
               type: "radial",
-              nodeSize: 600,
+              nodeSize: 50,
+              nodeSpacing: 100,
+              unitRadius: 300,
+              linkDistance: 300,
               preventOverlap: true, // 可选，必须配合 nodeSize
               strictRadial: false, // 可选
               workerEnabled: true,
@@ -546,9 +557,7 @@ export default {
             }
 
             this.graph.fitView(20);
-            setTimeout(() => {
-              this.graph.positionsAnimate();
-            }, 0);
+            this.graph.positionsAnimate();
           } else {
             const subgraphLayout = new G6.Layout[
               layoutConfig[this.layoutType].type
@@ -574,6 +583,10 @@ export default {
 
             // 图实例根据数据更新节点位置
             this.graph.positionsAnimate();
+            setTimeout(() => {
+            this.graph.fitView(20);
+            this.graph.fitCenter();
+            }, 500);
           }
 
           break;

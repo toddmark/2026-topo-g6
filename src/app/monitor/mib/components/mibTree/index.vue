@@ -76,7 +76,7 @@ export default {
   created() {
     this.debounceUtil.add(this.triggerFilter, 500);
 
-    const dictionaryManufacturer = this.$store.getters.dictionaryInfo.network_manufacturer
+    const dictionaryManufacturer = this.$store.getters.dictionaryInfo.manufacturer_mib
     this.manufacturerOptions['common'] = '公共MIB库'
     dictionaryManufacturer.options.forEach(op => {
       this.manufacturerOptions[op.value] = op.label

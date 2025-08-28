@@ -2,12 +2,86 @@ import G6 from "@antv/g6";
 import { nodeLabelOptions, TOPO_EDGE, TOPO_QUADRATIC } from "../constant";
 import store from "@/store/index";
 
+const addBlock = (args = {}) => {
+  const { G6UtilIns, group, shape, cfg } = args;
+  const { stpStatus } = cfg;
+  const { graph } = G6UtilIns;
+  let blockPoint = shape.getPoint(0.2);
+  const totalLength = shape.getTotalLength();
+
+  let pointValue = 0.2;
+  if (totalLength <= 200) {
+    pointValue = 0.4;
+  } else if (totalLength <= 250 && totalLength > 200) {
+    pointValue = 0.35;
+  } else if (totalLength <= 300 && totalLength > 250) {
+    pointValue = 0.3;
+  } else if (totalLength <= 400 && totalLength > 300) {
+    pointValue = 0.3;
+  } else if (totalLength <= 500 && totalLength > 400) {
+    pointValue = 0.3;
+  } else if (totalLength > 500 && totalLength <= 1200) {
+    const ratio = Math.round((totalLength - 200) / 100);
+    pointValue = 0.2 - ratio * 0.01;
+  } else {
+    const ratio = Math.round((totalLength - 1200) / 500);
+    pointValue = 0.1 - ratio * 0.005;
+    if (pointValue < 0.05) {
+      pointValue = 0.05;
+    }
+  }
+
+  if (stpStatus === "F") {
+    blockPoint = shape.getPoint(pointValue);
+  } else if (stpStatus === "T") {
+    blockPoint = shape.getPoint(1 - pointValue);
+  }
+
+  let isHubLink = false;
+  if (graph) {
+    const source = graph.findById(cfg.source);
+    const target = graph.findById(cfg.target);
+    if (source || target) {
+      isHubLink =
+        source?.getModel().resourceClass === "hubDevice" ||
+        target?.getModel().resourceClass === "hubDevice";
+    }
+  }
+
+  if (!isHubLink) {
+    group.addShape("image", {
+      attrs: {
+        x: blockPoint.x - 10,
+        y: blockPoint.y - 10,
+        width: 20,
+        height: 20,
+        img: "/static/images/topo/blockPort.svg",
+      },
+      name: "block-port-shape",
+    });
+
+    const middlePoint = shape.getPoint(0.55);
+
+    group.addShape("image", {
+      attrs: {
+        x: middlePoint.x - 10,
+        y: middlePoint.y - 10,
+        width: 20,
+        height: 20,
+        img: "/static/images/topo/blockLine.svg",
+      },
+      name: "block-line-shape",
+    });
+  }
+};
+
 export default function registryEdge(options = {}, unregister) {
   if (unregister) {
     G6.registerEdge(TOPO_NODE, {}, "image");
     return;
   }
 
+  const { G6UtilIns } = options;
   const labelColor = options.labelColor
     ? options.labelColor
     : store.getters.theme === "dark"
@@ -28,7 +102,8 @@ export default function registryEdge(options = {}, unregister) {
     // maxLevel = 4;
 
     const centerImage = shape.getPoint(0.5);
-    let { ifShowQuestMark, ifShowAdd } = cfg;
+    let { ifShowQuestMark, ifShowAdd, ifShowBlock } = cfg;
+
     if (ifShowQuestMark) {
       group.addShape('image', {
         attrs: {
@@ -138,21 +213,9 @@ export default function registryEdge(options = {}, unregister) {
 
     }
 
-
-    /* 链路颜色逻辑处理
-      1 workingState 链路通断
-      2 stpStatus 阻塞状态
-      3 用户自定义状态
-      优先级 为 1 > 2 > 3
-    */
-    // path.attrs.lineDash = [4] || result.lineDash;
-
-    let blockPoint = shape.getPoint(0.2);
-    let showBlock = false;
-
-    const totalLength = shape.getTotalLength();
-
-
+    if (ifShowBlock) {
+      addBlock({ G6UtilIns, group, shape, cfg });
+    }
 
     // toBack 非常重要 @antv/g6-pc/es/behavior/create-edge.js 130 行，因为groupByTypes = false,创建边的时候，需要将边放在最底部
     group.toBack();

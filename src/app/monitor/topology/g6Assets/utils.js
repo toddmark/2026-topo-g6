@@ -1,5 +1,6 @@
 import { linkLabelOptions, topoNodeData, floatBg, arrowOptions } from "../constant";
 import G6 from "@antv/g6";
+import EdgeTool from "../g6Class/edge.c.js";
 
 // 节点对象到表结构
 const nodesToServer = (g6NodesData) => {
@@ -364,8 +365,19 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
       },
     };
 
+    if (!edge.config) {
+      edge.config = {};
+    }
+
     if (config && config.disableLineDash) {
       edge.style.lineDash = edge.style.lineDash[0];
+    }
+
+
+    if (EdgeTool.isBlockLink(edge)) {
+      edge.config.disableLineDash = true;
+    } else {
+
     }
 
     // label 为空就不会渲染，需要所有的label 必须渲染的处理
@@ -559,8 +571,16 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
         }
       }
     }
+
+    // 同步全局设置
+    if (edge.config?.syncGlobalConfig) {
+      edge = globalConfigApplyElement(edge, topoConfig, options);
+      edge.config.syncGlobalConfig = false;
+    }
+
     result.push(edge);
   });
+
   return result;
 };
 
@@ -1114,9 +1134,11 @@ const formatEdgeColor = (edgeModel, options) => {
   }
 
   // 离线状态
-  if (stpStatus && stpStatus !== "0") {
-    // 环网链路阻塞，灰色
-    result.stroke = "#a8a8a8";
+  if (stpStatus && EdgeTool.isBlockLink(edgeModel)) {
+    // 环网链路阻塞，绿色
+    result.stroke = "#5dbc50";
+    result.lineDash = 4;
+
   } else if (workingState?.toUpperCase() === "OFFLINE") {
     result.stroke = "#EC3F3F"; //red
     result.lineDash = 1;
@@ -1404,12 +1426,22 @@ const globalConfigApplyElement = (model, config, options = {}) => {
       newModel.style.lineWidth = lineWidth;
       // lineTextColor
       newModel.style.text = lineTextColor;
+    } else {
+      newModel.style = {
+        lineWidth,
+        text: lineTextColor,
+      };
     }
     if (newModel.config) {
       // lineLabelType
       newModel.config.linkLabelType = linkLabelType;
       // lineFontSize
       newModel.config.fontSize = lineFontSize;
+    } else {
+      newModel.config = {
+        linkLabelType,
+        fontSize: lineFontSize,
+      };
     }
   }
 
@@ -1514,12 +1546,81 @@ const getSpecialNodes = (graph) => {
   };
 };
 
+const isNodeInCollapseCombo = (item, combo) => {
+  // 节点是否在组中且组处于收起状态
+  if(!combo || combo?.type != "topo-combo") {
+    return false;
+  }
+  if (combo.collapsed) {
+    let result =  combo.children.some((child) => child.id == item.id)
+    return result;
+  }
+}
+
+const shouldLayoutNodes = ({ nodes, combos }) => {
+  if (!nodes || nodes.length === 0) {
+    return nodes;
+  }
+  const lockedCombos = combos
+    .filter((item) => item.config.isLock)
+    .map((item) => item.id);
+  return nodes.filter((item) => {
+    let combo = combos.find((combo) => parseInt(combo.id) === parseInt(item.parentId));
+    return (
+      !item.config.isLock &&
+      (item.comboId ? !lockedCombos.includes(item.comboId) : true) &&
+      !isFloatImgById(item.id) &&
+      !isNodeInCollapseCombo(item, combo)
+    );
+  });
+}
+const allNodesIsSyncNode = (data) => {
+  if (data.length === 0) {
+    return false;
+  } else {
+    return data.every((item) => item.x === null);
+  }
+};
+
+const floatImageTool = (graph) => {
+  const nodes = graph.getNodes();
+  return {
+    disableInteract() {
+      nodes.forEach((node) => {
+        const model = node.getModel();
+        if(isFloatImgById(model.id) ){
+          node.toBack();
+          node.enableCapture(false);
+        }
+      });
+    },
+    enableInteract()  {
+      nodes.forEach((node) => {
+        const model = node.getModel();
+        if(isFloatImgById(model.id) ){
+          node.enableCapture(true);
+        }
+      });
+    },
+    toBack() {
+      nodes.forEach((node) => {
+        const model = node.getModel();
+        if(isFloatImgById(model.id) ){
+          node.toBack();
+        }
+      });
+    }
+  }
+}
+
 export {
+  allNodesIsSyncNode,
   combosToG6,
   combosToServer,
   edgesToG6,
   edgesToServer,
   executeAnimation,
+  floatImageTool,
   formatBytes,
   formatComboCollapsedEdgeColor,
   formatEdgeColor,
@@ -1531,8 +1632,8 @@ export {
   getFloatImgModels,
   getFloatImgModelsMap,
   getPosIndex,
-  globalConfigApplyElement,
   getSpecialNodes,
+  globalConfigApplyElement,
   Grid,
   hasPermission,
   isFloatImgById,
@@ -1544,5 +1645,6 @@ export {
   nodesToServer,
   renderHull,
   shouldInteraction,
+  shouldLayoutNodes,
   updateArrowColor,
 };

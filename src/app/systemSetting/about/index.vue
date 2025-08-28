@@ -37,7 +37,7 @@
               <hite-col :span="24">
                 <div class="content-text">
                   <div class="label">许可定义：</div>
-                  <div class="value">{{ licensedContent }}</div>
+                  <div class="value" v-html="licensedContent"></div>
                 </div>
               </hite-col>
             </hite-row>

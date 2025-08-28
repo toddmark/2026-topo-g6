@@ -39,12 +39,10 @@ Vue.mixin({
       $pageDirty: false,
       $$banMessage: false,
       $$dirtyInfo: "页面有未保存的更改，确定要离开么?",
-      // !为什么不跟上面的 $命名 规则保持一致呢, noodle code？
       // 在 Vue 中，以$、_开头的属性，例如：$private、_private；它们是不会被 Vue 代理
       unsave: false,
       unsaveCloseInfo: "页面有未保存的更改，确定要离开么?",
       unwatchList: [],
-      // !为什么不跟上面的 $命名 规则保持一致呢, noodle code？
       unwatchMap: new Map(),
       unsaveObj: {},
     };
@@ -55,27 +53,27 @@ Vue.mixin({
     },
     $$colors() {
       return [
-        "#4BC53F",
-        "#2F8FFF",
-        "#3DB8BF",
-        "#9269B8",
-        "#2D66A7",
-        "#F2A25F",
-        "#7466FB",
-        "#74CCEF",
-        "#667698",
-        "#80AAFF",
-        "#A1A8E8",
-        "#607FA7",
-        "#FBA44F",
-        "#D46965",
-        "#8BB9B6",
-        "#72A461",
-        "#F5E33F",
-        "#AB83A4",
-        "#82CDA2",
-        "#617BD6",
-      ];
+        '#4BC53F',
+        '#2F8FFF',
+        '#8C6BB3',
+        '#F46B5E',
+        '#2D66A7',
+        '#F2A25F',
+        '#7466FB',
+        '#74CCEF',
+        '#667698',
+        '#80AAFF',
+        '#A1A8E8',
+        '#607FA7',
+        '#FBA44F',
+        '#D46965',
+        '#8BB9B6',
+        '#72A461',
+        '#F5E33F',
+        '#AB83A4',
+        '#82CDA2',
+        '#617BD6'
+      ]
     },
     $$dialogOpen() {
       return this.$store.getters.dialog > 0;
@@ -264,9 +262,13 @@ Vue.mixin({
       let appMain = this.findAppMain(root.$children);
       this.$deleteCache(view.path, appMain);
       let { fullPath } = to;
-      this.$router.replace({
-        path: "/redirect" + fullPath,
-      });
+      // 如果操作是删除其他标签页，那么不刷新当前
+      //http://192.168.7.24:8585/browse/NMS2-9329
+      if (options === null || options?.action === 'refresh') {
+        this.$router.replace({
+          path: '/redirect' + fullPath
+        });
+      }
       if (options) {
         this.$store.state.tagsView.refreshPath = options;
       }
