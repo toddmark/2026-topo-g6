@@ -868,6 +868,10 @@ export default {
         this.topoConfig.translate = [matrix[6], matrix[7]];
       });
 
+      this.graph.on("afteranimate", (evt) => {
+        this.graph.fitView(20, false, true);
+      });
+
       // 时间轴用echarts timeline控制，这里不需要自动播放了
       // this.playStorm();
       this.loading = false;
