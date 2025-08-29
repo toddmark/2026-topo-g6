@@ -71,6 +71,7 @@
 import * as echarts from 'echarts';
 import widgetService from '@/api/home/widget/widgetService.js';
 import utils from '@/utils/utils.js'
+import { timeoutPromise } from "@/utils/index.js";
 import errNotice from "@/app/home/components/err-notice/index.vue"
 import {pageSizes} from '@/app/home/common/index.js'
 import noData from "@/app/home/components/no-data"
@@ -160,12 +161,15 @@ export default {
           key: item.key,
           config: item.config
         }))
-      }).then(res => {
+      }).then(async (res) => {
         if (res.status == 200) {
           this.form = res.data[0].list
           if (!this.form || this.form.length === 0) {
             return
           }
+
+          // 等待dom渲染完成
+          await timeoutPromise();
           const isHasDecimal = isListHasDecimal({ list: this.form });
           const legendWidth = ((this.$refs.chart?.offsetWidth ||  730) - 400) > 50? (this.$refs.chart?.offsetWidth ||  730) - 400: 50
           let xAxisArr = []
