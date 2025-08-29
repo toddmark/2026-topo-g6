@@ -13,7 +13,7 @@
         <i class="iconfont">&#xe683;</i>
       </div></el-tooltip
     >
-    <new-device></new-device>
+    <new-device v-if="$ifLikeAdministrator()"></new-device>
     <alarm-statistic v-if="$$hiteConfig.alarm.config.userbarAlarm"></alarm-statistic>
     <user-message v-show="$$hiteConfig.global.config.userMessage"></user-message>
     <div class="userbar-right">

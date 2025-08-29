@@ -55,6 +55,29 @@ export const resourceMutations = {
     const resource = findResource({ uuid, resourceId });
     return resource;
   },
+  sort({ uuid, sort }) {
+    if (!sort) {
+      return;
+    }
+
+    const { column, order } = sort;
+    const state = root[uuid];
+    state.resourceList.sort((a, b) => {
+      if (order === "desc") {
+        if (Number.isNaN(Number(b[column]))) {
+          return (b[column] + "").localeCompare(a[column] + "");
+        } else {
+          return b[column] - a[column];
+        }
+      } else {
+        if (Number.isNaN(Number(a[column]))) {
+          return (a[column] + "").localeCompare(b[column] + "");
+        } else {
+          return a[column] - b[column];
+        }
+      }
+    });
+  },
 };
 
 export const portMutations = {

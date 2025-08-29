@@ -41,6 +41,9 @@ export default {
     singleDeleteResource(row) {
       this.$emit("delete-resource", { list: [row] });
     },
+    handleSortChange(sort) {
+      this.$emit("sortChange", sort);
+    },
     batchDeleteResource() {
       const selection = this.$refs.resourceTable.getSelection();
       this.$emit("delete-resource", { list: selection });

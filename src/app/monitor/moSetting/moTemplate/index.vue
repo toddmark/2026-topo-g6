@@ -316,7 +316,7 @@
                           <hite-filter-panel
                             v-model="newAlarmRuleForm.expressions"
                             :columns="newAlarmRuleColumns"
-                            :indicator="newAlarmRuleForm.indicator"
+                            :indicatorType="indicatorType"
                             :headerTitles="[
                               '参数',
                               '指标项名称',
@@ -356,7 +356,7 @@
                         <hite-filter-panel
                           v-model="newAlarmRuleForm.recoverExpressions"
                           :columns="newAlarmRuleColumns"
-                          :indicator="newAlarmRuleForm.indicator"
+                          :indicatorType="indicatorType"
                           :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']"
                           :headerTitlesMap="{ unit: '单位' }"
                           :resourceClass="form.resourceClass"

@@ -27,9 +27,8 @@
                     <template v-if="!expand.row.showType">
                       <span class="title">键值</span>
                       <div class="select-btn">
-                        <hite-select v-if="expand.row.hasOwnProperty('value')" v-model="expand.row.componentId"
-                          :options="expand.row.keyOptions" placeholder="请选择"
-                          @change="keyValueChange(expand.row)"></hite-select>
+                        <hite-select v-if="expand.row.hasOwnProperty('value')" v-model="expand.row.componentId" :options="expand.row.keyOptions" placeholder="请选择"
+                                    @change="keyValueChange(expand.row)"></hite-select>
                       </div>
                     </template>
                   </div>
@@ -42,12 +41,21 @@
                           <template v-if="scope.column.name == 'preValue'">
                             <hite-tooltip effect="dark" placement="top"
                               :content="__formatDiff(scope.row.preValue * 10)+''"
-                              v-if="isTargetUptime({ row: scope.row })">
-                              <span class="key-col-data">
-                                {{ __formatDiff(scope.row.preValue * 10) }}
-                              </span>
-                            </hite-tooltip>
-                            <hite-tooltip effect="dark" placement="top"
+                              v-if="
+                                [
+                                  'system',
+                                  'host_info',
+                                  'middleware_system',
+                                  'database_system',
+                                ].includes(scope.row.indicatorName) &&
+                                scope.row.itemName == 'upTime'
+                              "
+                            >
+                            <span class="key-col-data">
+                              {{ __formatDiff(scope.row.preValue * 10) }}
+                            </span>
+                          </hite-tooltip>
+                          <hite-tooltip effect="dark" placement="top"
                               :content="scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.preValue != null && scope.row.preValue !== ''? changeUnit(scope.row.preValue, scope.row): scope.row.preValue != null && scope.row.preValue !== ''? scope.row.preValue: '--'"
                               v-else>
                               <span class="key-col-data">
@@ -61,7 +69,16 @@
                           <template v-if="scope.column.name == 'lastValue'">
                             <hite-tooltip effect="dark" placement="top"
                               :content="__formatDiff(scope.row.lastValue * 10)+''"
-                              v-if="isTargetUptime({ row: scope.row })">
+                              v-if="
+                                [
+                                  'system',
+                                  'host_info',
+                                  'middleware_system',
+                                  'database_system',
+                                ].includes(scope.row.indicatorName) &&
+                                scope.row.itemName == 'upTime'
+                              "
+                            >
                               <span class="key-col-data">
                                 {{ __formatDiff(scope.row.lastValue * 10) }}
                               </span>
@@ -173,6 +190,7 @@
 </template>
 
 <script>
+import { cloneDeep } from "lodash";
 import widgetService from '@/api/home/widget/widgetService.js';
 import HistoryChart from "./historyChart.vue";
 import RealTimeChart from "./realTimeChart.vue";
@@ -456,6 +474,16 @@ export default {
       }
     },
     showChartTable({ row, parent }) {
+      row = cloneDeep(row);
+
+      if ([row.keyValue, row.keyLabel].every(this.__isEmptyStrOrNull)) {
+        const option = parent.value.find(v => v.componentId === parent.componentId);
+        if (option) {
+          row.keyValue = option.componentId;
+          row.keyLabel = option.componentLabel;
+        }
+      }
+
       this.showChartTableVisible = true;
       this.chartTableRow = row;
       this.chartTableParentRow = parent;

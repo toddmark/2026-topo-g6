@@ -30,6 +30,11 @@ export const getImportDialogConfig = () => {
           label: "描述",
           width: 100,
         },
+        {
+          name: "userName",
+          label: "负责人",
+          width: 100,
+        },
       ],
     },
     list: [],
@@ -48,6 +53,9 @@ export const label2KeyForImport = {
   },
   ["描述"]: {
     key: "description",
+  },
+  ["负责人"]: {
+    key: "userName",
   }
 };
 

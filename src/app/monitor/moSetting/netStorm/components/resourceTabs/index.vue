@@ -13,6 +13,7 @@
         @add-link="addLink"
         @add-port="addPort"
         @delete-port="deletePort"
+        @sortChange="sortChange"
         :readonly="readonly"
       />
     </el-tab-pane>

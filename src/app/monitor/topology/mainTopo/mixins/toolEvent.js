@@ -10,7 +10,7 @@ import {
   shouldLayoutNodes,
 } from "../../g6Assets/utils";
 import { mode } from "crypto-js";
-import { nodeLabelOptions, linkLabelOptions, floatBg } from "../../constant";
+import { nodeLabelOptions, linkLabelOptions, floatBg, layoutWithoutSub } from "../../constant";
 import { exportPosition, getTopology, importPosition } from "@/api/topology";
 
 export default {
@@ -357,8 +357,15 @@ export default {
             // },
           };
 
-          // 不能使用子图布局的图
-          const layoutWithoutSub = ["dagre", "force"];
+
+          if (topoToolVue.layoutDoing) {
+            return;
+          } else {
+            topoToolVue.layoutDoing = true;
+            this.timer = setTimeout(() => {
+              topoToolVue.layoutDoing = false;
+            }, 1000);
+          }
 
           if (renderData.nodes.length > 200) {
             this.changeLoading(true, "拓扑布局中...");

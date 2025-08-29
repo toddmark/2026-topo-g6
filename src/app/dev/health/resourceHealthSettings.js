@@ -31,8 +31,8 @@ export default {
   },
   computed: {
     isTopType() {
-      return this.currentTypeName === "network" || this.currentTypeName === "host" || this.currentTypeName === "Link";
-    }
+      return ["network", "host","Link", "middleware", "database"].includes(this.currentTypeName);
+    },
   },
   watch: {
     filterText(val) {

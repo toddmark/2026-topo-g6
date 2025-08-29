@@ -96,7 +96,7 @@ export default {
         licensedContentList.push(`采集器${samplingCount}个`);
       }
       if (typeof ipDeviceCount === "number" && ipDeviceCount !== 0) {
-        deviceDesc += `<br/>IP设备和未知交换机${ipDeviceCount}个`
+        deviceDesc += `IP设备和未知交换机${ipDeviceCount}个`
         if(this.deviceUsedCount != null) {
           ipDeviceUsedAndRemain.push(`已用${ipDeviceCountUsed}个`)
           ipDeviceUsedAndRemain.push(`剩余${ipDeviceCountLeft}个`)
@@ -121,6 +121,10 @@ export default {
         return endDate ? `${endDate}到期` : "";
       }
     },
+    isSegmentIpRole() {
+      return this.$store.getters.userInfo.ipRange.length !== 0 ;
+    }
+
   },
   created() {
     this.getData();

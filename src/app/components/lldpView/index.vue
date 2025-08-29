@@ -187,55 +187,36 @@ export default {
           const nodeList = {}
           const width = this.topoConfig.nodeSize || 50
           const height = this.topoConfig.nodeSize || 50
-          // 链路去重记录，key为 fromNodeId_toNodeId_ifIndex_chassisId
-          const edgeDeduplicationMap = {};
           this.lldpNodeKeys && this.lldpNodeKeys.forEach(key => {
-            // key为 fromNodeResourceId
-            const toList = lldpData[key]
-            if (toList && toList.length > 0) {
-              const fromDataInTopo = data.elements.find(ele => ele.resourceId == key)
-              const fromNodeId = fromDataInTopo.id
+            const fromData = lldpData[key]
+            if (fromData && fromData.length > 0) {
+              const topoNodeData = data.elements.find(ele => ele.resourceId == key)
+              const fromNodeId = topoNodeData.id
               const fromNodeEdgePort = []
-              toList.forEach(item => {
-                if (fromDataInTopo) {
-                  const toDataInTopo = data.elements.find(ele => ele.resourceId == item.resourceId)
-                  if (toDataInTopo) {
-                    // ifIndex：fromNode的端口索引，toIndex：toNode的端口索引
-                    const { ifIndex, toIndex } = item;
-                    // 生成去重key, 用于过滤重复的链路数据，key值由fromNode的端口索引、toNode的端口索引、toNode的资源id、fromNode的资源id组成
-                    // 通过sort()方法确保key值的顺序一致，避免重复的key值
-                    const edgeKey = [
-                      ifIndex,
-                      toIndex,
-                      toDataInTopo.resourceId,
-                      fromDataInTopo.resourceId,
-                    ].sort().toString();
-
-                    // 如果去重map中不存在该key，则添加
-                    if (!edgeDeduplicationMap[edgeKey]) {
-                      edgeDeduplicationMap[edgeKey] = true;
-
-                      const toNodeId = toDataInTopo.id
-                      const edge = {...item, type: 'lldp-line', fromResourceId: key, toResourceId: item.resourceId,
-                        isLLDPEdge: true,
-                        fromId: fromNodeId,
-                        toId: toNodeId,
-                        id: getLldpEdgeId(fromNodeId, toNodeId, item.ifIndex, item.chassisId),
-                        config: {
-                          nodeType: "lldp-line",
-                          linkLabelType: this.topoConfig.linkLabelType
-                        },
-                        style: this.topoConfig.style
-                      }
-                      this.lldpTopoData.edges.push(edge)
-                    }
+              fromData.forEach(item => {
+                if (topoNodeData) {
+                  const findNodeData = data.elements.find(ele => ele.resourceId == item.resourceId)
+                  if (findNodeData) { // 如果这个lldp节点，在拓扑中也有，则不渲染这个lldp节点，以拓扑中的节点为准
+                    // const toNodeId = findNodeData.id
+                    // const edge = {...item, type: 'lldp-line', fromResourceId: key, toResourceId: item.resourceId,
+                    //   isLLDPEdge: true,
+                    //   fromId: fromNodeId,
+                    //   toId: toNodeId,
+                    //   id: getLldpEdgeId(fromNodeId, toNodeId, item.ifIndex, item.chassisId),
+                    //   config: {
+                    //     nodeType: "lldp-line",
+                    //     linkLabelType: this.topoConfig.linkLabelType
+                    //   },
+                    //   style: this.topoConfig.style
+                    // }
+                    // this.lldpTopoData.edges.push(edge)
                   } else {
                     const toNodeId = getLldpNodeId(item.resourceId, key, item.chassisId, item.ifIndex)
                     if (!nodeList[toNodeId]) {
                       const node = {
                         type: 'node', id: toNodeId,
                         linkTopoNodeResourceId: [key],
-                        topoNodeInfo: { [key]: fromDataInTopo },
+                        topoNodeInfo: { [key]: topoNodeData },
                         ip: item.ip,
                         datas: [item],
                         isLLDPNode: true,
@@ -252,7 +233,7 @@ export default {
                       nodeList[toNodeId] = node
                     } else {
                       nodeList[toNodeId].linkTopoNodeResourceId.push(key)
-                      nodeList[toNodeId].topoNodeInfo[key] = fromDataInTopo
+                      nodeList[toNodeId].topoNodeInfo[key] = topoNodeData
                       nodeList[toNodeId].datas.push(item)
                     }
                     if (!fromNodeEdgePort.includes(item.ifIndex)) {

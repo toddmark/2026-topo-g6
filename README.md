@@ -59,8 +59,106 @@ npm run echo
 
 rest服务器配置
 
-
 ### 发布
 
 ### 构建生产环境
 npm run build:prod
+
+
+## Git Commit Message 规范模板
+### Commit Message 格式
+```html
+<type>[(scope)]: <subject>
+// 空行
+[body]
+// 空行
+[footer]
+```
+
+### 字段说明
+
+| 字段      | 是否必填 | 描述                            |
+|---------|------|-------------------------------|
+| type    | 必填   | 提交类型（比如 feat、fix 等）           |
+| scope   | 选填   | 影响范围（比如 module、file 等）        |
+| subject | 必填   | 简短描述（不超 50 字符）                |
+| body    | 选填   | 详细描述（可多行）                     |
+| footer  | 选填   | 关联 issue、BREAKING CHANGES 等   |
+
+### 常用 type 列表
+
+| type     | 含义                 |
+|----------|--------------------|
+| feat     | 新功能                |
+| fix      | 修复 Bug             |
+| docs     | 文档更新               |
+| style    | 代码格式（不影响功能，如空格等）   |
+| refactor | 代码重构（既不是新功能也不是修复）  |
+| perf     | 性能优化               |
+| test     | 增加或修改测试            |
+| chore    | 构建流程或辅助工具变动        |
+| revert   | 回滚某次提交             |
+
+### 写作规范
+#### subject
+*   不能以大写字母开头
+*	不在末尾加句号
+*	不超过 50 个字符
+#### body
+*	使用英文或中英文均可，但不要中英文混杂
+*	解释为什么而不是仅做什么
+#### footer
+*	如果是破坏性改动（BREAKING CHANGE），一定写在 footer
+*	如果关联 issue，比如：
+
+### Commit 示例
+#### 新增功能
+```html
+feat(component): add Button.vue component
+
+- 新增通用 Button 组件
+- 支持 primary、secondary 两种类型
+```
+#### 修复 bug
+```html
+fix(router): correct redirect path after login
+
+修复登录后跳转路径错误的问题
+```
+#### 样式修改
+```html
+style(login): adjust margin for input fields
+```
+#### 重构
+```html
+refactor(store): migrate user module to pinia
+
+- 将 user vuex module 替换为 pinia
+- 简化了 state 管理逻辑
+```
+#### 文档
+```html
+docs(readme): add project setup instructions
+```
+#### 性能优化
+```html
+perf(list): improve rendering performance on large data
+
+使用虚拟列表优化大数据渲染性能
+```
+#### 构建配置
+```html
+chore(deps): upgrade vue-router to 4.2.0
+```
+#### 回滚
+```html
+revert: feat(component): add Button.vue component
+
+由于 UI 样式不符合设计稿，暂时回滚
+```
+#### BREAKING CHANGE 示例
+```html
+feat(router): rename dashboard route path
+
+BREAKING CHANGE: 路由路径 /dashboard 被修改为 /home-dashboard，需更新相关链接
+```
