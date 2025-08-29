@@ -2,6 +2,7 @@ import trapSettingService from '@/api/monitor/trapSettingService.js';
 import filterUtils from "@/utils/filterUtils";
 import {getArray} from "@/utils/index";
 import { getAllLeafNodes } from "@/utils/tree";
+import { clear } from "./utils/request";
 
 export default {
   name: 'trap',
@@ -78,6 +79,7 @@ export default {
       settingTrapForm: {
         trap_validity: 31
       },
+      clearBtnLoading: false,
       currentNode: null,
       settingTrapFormLoading: false,
       settingTrapRules: {
@@ -257,6 +259,21 @@ export default {
           })
         })
       })
+    },
+    async clear() {
+      const { action } = await this.$commonHiteConfirm({ text: "确认清空Trap信息吗?" });
+      if (action === "cancel") return;
+
+      this.clearBtnLoading = true;
+      const { success, message } = await clear();
+      this.clearBtnLoading = false;
+
+      if (success) {
+        this.$success("清空操作成功");
+        this.refreshData();
+      } else {
+        this.$errorTip("清空操作失败:" + message);
+      }
     },
     nodeClick(data, node) {
       this.currentNode = data;
