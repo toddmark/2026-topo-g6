@@ -47,13 +47,15 @@
             </hite-tooltip>
           </tr> -->
           <tr class="tr">
-            <th>实例</th>
-            <hite-tooltip effect="dark" :content="form.instanceName" :disabled="form.instanceName == null || form.instanceName == ''" placement="top-start">
-              <td>{{ form.instanceName }}</td>
-            </hite-tooltip>
             <th>版本</th>
             <hite-tooltip effect="dark" :content="form.releaseVersion" :disabled="form.releaseVersion == null || form.releaseVersion == ''" placement="top-start">
               <td>{{ form.releaseVersion }}</td>
+            </hite-tooltip>
+            <th>承载主机</th>
+            <hite-tooltip effect="dark" :content="form.hostId" :disabled="form.hostId == null || form.hostId == ''" placement="top-start">
+              <td>
+                <resource-label v-model="form.hostId"></resource-label>
+              </td>
             </hite-tooltip>
           </tr>
           <tr class="tr">
@@ -68,11 +70,9 @@
                 </div>
               </td>
             </hite-tooltip>
-            <th>主机</th>
-            <hite-tooltip effect="dark" :content="form.hostId" :disabled="form.hostId == null || form.hostId == ''" placement="top-start">
-              <td>
-                <resource-label v-model="form.hostId"></resource-label>
-              </td>
+            <th>端口</th>
+            <hite-tooltip effect="dark" :content="form.servicePort" :disabled="form.servicePort == null || form.servicePort == ''" placement="top-start">
+              <td>{{ form.servicePort }}</td>
             </hite-tooltip>
           </tr>
           <tr class="tr">
@@ -85,10 +85,6 @@
                   <div class="alarm-level unknown" v-else>未知</div>
                 </div>
               </td>
-            </hite-tooltip>
-            <th>端口</th>
-            <hite-tooltip effect="dark" :content="form.servicePort" :disabled="form.servicePort == null || form.servicePort == ''" placement="top-start">
-              <td>{{ form.servicePort }}</td>
             </hite-tooltip>
           </tr>
           <tr class="tr-auto">

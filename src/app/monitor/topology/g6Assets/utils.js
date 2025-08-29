@@ -470,7 +470,6 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
             // 拓扑图存在，更新的逻辑
             const model = fromNode.getModel();
             width = model.width || width ;
-            console.log('ww',width);
             if (model.type === "topo-node-card") {
               width = width;
             } else {

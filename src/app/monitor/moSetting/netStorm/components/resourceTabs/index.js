@@ -103,6 +103,9 @@ export default {
         }
       }, 0);
     },
+    sortChange(sort) {
+      resourceMutations.sort({ sort, uuid: this.uuid });
+    },
     deleteResource(params) {
       resourceMutations.delete({ ...params, uuid: this.uuid });
 

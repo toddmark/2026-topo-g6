@@ -26,7 +26,9 @@ export default {
         label: "",
         name: "",
         updatedBy: "",
-        updatedTime: ""
+        updatedTime: "",
+        roleTemplate: "custom",
+        ipRange: "",
       },
       tableAccountSelected: [],
       tableDataBackToRole: {
@@ -834,6 +836,15 @@ export default {
           vs.push(update.id)
         }
       }
+    },
+
+    roleTemplateChange(val) {
+    console.log(`☢️ ~ val:`, val)
+      if(val === 'ipRange') {
+        const copyData = structuredClone(this.topoPermission.tableData);
+        console.log(`☢️ ~ copyData:`, copyData)
+      }
+
     }
   },
 };

@@ -10,6 +10,7 @@
         :config="resourceTableConfig"
         :value="list"
         :readonly="readonly"
+        @sortChange="handleSortChange"
       >
         <template v-slot:row="scope">
           <template v-if="scope.column.name == 'portLabel'">

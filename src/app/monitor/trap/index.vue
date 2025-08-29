@@ -21,7 +21,8 @@
           <hite-main-table ref="table" v-model="tableTab" v-if="showTable" :page="page" @load="queryTrapList">
             <template #headers>
               <!-- <hite-button @click="settingTrap">设置</hite-button> -->
-              <hite-button @click="batchDelTrap" permission="monitor:trap:del">删除</hite-button>
+              <hite-button key="batchDel" @click="batchDelTrap" permission="monitor:trap:del">删除</hite-button>
+              <hite-button key="clear" :loading="clearBtnLoading" @click="clear" permission="monitor:trap:del">清空</hite-button>
             </template>
             <template v-slot:row="data">
               <template v-if="data.column.name =='manageIp'">
@@ -52,7 +53,7 @@
         <hite-button @click="confirmSettingTrap">保存</hite-button>
       </div>
     </hite-dialog>
-    <!-- <hite-beeper type="websocket" topics="monitor_trap_change" @beep="refreshData"></hite-beeper> -->
+    <hite-beeper type="websocket" topics="monitor_trap_change" @beep="refreshData"></hite-beeper>
   </div>
 </template>
 

@@ -48,7 +48,7 @@ export default {
     setAlarmCountConfig(val) {
       alarmService.setAlarmLevelRingConifg(val).then((res) => {
         if (res.status === 200) {
-          this.$success(res.message);
+          this.$success("操作成功");
           this.$emit("setAlarmCountConfig", Number(val));
         }
       });
@@ -81,6 +81,7 @@ export default {
   border: 1px solid #e0e3ea;
 
   .title {
+    color: var(--basic-font-color);
     margin: 10px;
     margin-left: 22px;
     margin-top: 15px;
@@ -143,7 +144,7 @@ export default {
     }
 
     &:hover {
-      background-color: rgba(243, 246, 249, 1);
+      background-color: var(--alarm-detail-message-tooltip-bg);
     }
 
     cursor: pointer;

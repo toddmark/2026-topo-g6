@@ -1,4 +1,5 @@
 import { renderHull, updateArrowColor } from "../../g6Assets/utils";
+import GraphTool from "../../g6Class/graph.c";
 
 export default {
   mounted() {
@@ -251,6 +252,10 @@ export default {
             }
           });
         }
+
+        const graphTool = new GraphTool(this.graph);
+        graphTool.clearEagleEye();
+
       } catch (error) {
         console.trace("error", error);
       }
@@ -279,6 +284,9 @@ export default {
             });
           }
         });
+
+        const graphTool = new GraphTool(this.graph);
+        graphTool.clearEagleEye();
       }
     },
 
@@ -382,6 +390,8 @@ export default {
           // 清空网络风暴状态
           renderHull(this.graph, [], [], this.config);
         }
+        const graphTool = new GraphTool(this.graph);
+        graphTool.clearEagleEye();
       }
       // 清空网络风暴状态
       if(val.storm_config_change) {
@@ -437,6 +447,8 @@ export default {
             this.refreshTopo({ notMove: true });
           }
         }
+        const graphTool = new GraphTool(this.graph);
+        graphTool.clearEagleEye();
       }
     },
 
@@ -570,6 +582,9 @@ export default {
             }
           }
         });
+
+        const graphTool = new GraphTool(this.graph);
+        graphTool.clearEagleEye();
       }
     },
   },

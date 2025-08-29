@@ -958,7 +958,7 @@ export default {
 
       if (success) {
         this.$deleteInfo(data);
-        this.refresh();
+        this.reloadTable();
       } else {
         this.$errorTip(`删除失败:${message}`);
       }

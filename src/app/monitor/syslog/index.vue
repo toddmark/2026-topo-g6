@@ -20,7 +20,8 @@
         <div class="right-flexible-wrapper">
           <hite-main-table v-if="showTable" ref="table" v-model="tableConfig" :page="page" @load="queryList">
             <template #headers>
-              <hite-button @click="batchDelTrap" permission="monitor:syslog:del">删除</hite-button>
+              <hite-button key="batchDel" @click="batchDelTrap" permission="monitor:syslog:del">删除</hite-button>
+              <hite-button key="clear" :loading="clearBtnLoading" @click="clear" permission="monitor:syslog:del">清空</hite-button>
             </template>
             <template v-slot:row="data">
               <template v-if="data.column.name =='manageIp'">
@@ -36,7 +37,7 @@
         </div>
       </div>
     </left-right-template>
-    <!-- <hite-beeper type="websocket" topics="monitor_trap_change" @beep="refreshData"></hite-beeper> -->
+    <hite-beeper type="websocket" topics="monitor_syslog_change" @beep="refreshData"></hite-beeper>
   </div>
 </template>
 
@@ -45,6 +46,7 @@ import syslogSettingService from "@/api/monitor/syslogSettingService.js";
 import filterUtils from "@/utils/filterUtils";
 import { syslogLevel, syslogType } from "../moSetting/sampling/constant";
 import { getArray } from "@/utils/index";
+import { clear } from "./utils/request";
 
 export default {
   name: "syslog",
@@ -135,6 +137,7 @@ export default {
         },
         sort: { column: "id", order: "desc" },
       },
+      clearBtnLoading: false,
       page: [],
       currentNode: null,
       multipleSelection: [],
@@ -320,6 +323,21 @@ export default {
             });
           });
       });
+    },
+    async clear() {
+      const { action } = await this.$commonHiteConfirm({ text: "确认清空Syslog信息吗?" });
+      if (action === "cancel") return;
+
+      this.clearBtnLoading = true;
+      const { success, message } = await clear();
+      this.clearBtnLoading = false;
+
+      if (success) {
+        this.$success("清空操作成功");
+        this.refreshData();
+      } else {
+        this.$errorTip("清空操作失败:" + message);
+      }
     },
     nodeClick(data, node) {
       this.currentNode = data;

@@ -71,6 +71,9 @@ export default {
       if (typeof item === "boolean") {
         this.drawer = item;
       } else {
+        if (!item) {
+          return;
+        }
         // 节点和链路的判断
         this.editType = item.type.includes("topo-node") ? "node" : "edge";
         // 浮动背景（地图）判断

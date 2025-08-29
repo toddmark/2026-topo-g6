@@ -19,8 +19,11 @@ export const createHostToSoftwareEdge = ({ sourceNode, targetNode, self }) => {
       },
     },
   };
-  edge.source = sourceNode.getModel().id;
-  edge.target = targetNode.getModel().id;
+  const sourceNodeModel = sourceNode.getModel();
+  const targetNodeModel = targetNode.getModel();
+  edge.source = sourceNodeModel.id;
+  edge.target = targetNodeModel.id;
+
   edge.id = `temp_${(Math.random() + 1)
     .toString(36)
     .substring(7)}_${new Date().getSeconds()}`;

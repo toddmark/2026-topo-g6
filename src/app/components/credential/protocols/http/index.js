@@ -34,7 +34,7 @@ export default {
   },
   created() {
     // 初始化时判断
-    if (this.form.parameters.resource === 'Nginx') {
+    if (this.form.parameters.resource === 'Nginx' || this.form.parameters.resource === 'ApacheHttpServer') {
       this.locationVisible = true
     }
   },
@@ -54,7 +54,7 @@ export default {
       this.$emit("protocol-change", val);
     },
     resourceChange(val) {
-      if(val === 'Nginx') {
+      if(val === 'Nginx' || val  === 'ApacheHttpServer') {
         this.locationVisible = true;
       } else {
         this.locationVisible = false;
