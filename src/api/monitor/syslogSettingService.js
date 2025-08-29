@@ -73,6 +73,14 @@ const deleteSyslogAlarmConfig = (params) => {
   })
 }
 
+// 清空
+const clearSyslog = (params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/syslog/clear',
+    method: 'delete',
+  })
+}
+
 const syslogList = (params) => {
   return monitorRequest({
     url: '/api/v1/monitor/syslog/list',
@@ -114,6 +122,7 @@ export default {
   syslogAlarmConfiglist,
   syslogAlarmConfigEnable,
   deleteSyslogAlarmConfig,
+  clearSyslog,
   syslogList,
   syslogId,
   deleteSyslog,

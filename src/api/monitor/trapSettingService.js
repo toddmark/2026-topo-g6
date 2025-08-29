@@ -17,6 +17,13 @@ const deleteTrapAlarm = (idList) => {
   })
 }
 
+// 清空
+const clearTrap = () => {
+  return monitorRequest({
+    url: '/api/v1/monitor/trap/clear',
+    method: 'delete',
+  })
+}
 
 const saveTrapAlarm = (params) => {
   return monitorRequest({
@@ -98,6 +105,7 @@ const getTrapTree = (id) => {
 export default {
   queryTrapAlarmList,
   deleteTrapAlarm,
+  clearTrap,
   saveTrapAlarm,
   editTrapAlarm,
   updateAlarmLevel,
