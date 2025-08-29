@@ -468,7 +468,6 @@ export default {
               const sourceModel = sourceNode.getModel();
               const targetModel = targetNode.getModel();
               if (sourceModel.parentId && targetModel.parentId) {
-                console.log('',sourceModel.parentId, targetModel.parentId);
                 const sourceCombo = this.graph.findById(sourceModel.parentId);
                 const targetCombo = this.graph.findById(targetModel.parentId);
                 if (sourceCombo.getModel().collapsed && targetCombo.getModel().collapsed) {
@@ -561,7 +560,6 @@ export default {
                   x: Math.max(...nodes.map((item) => item.x)),
                   y: Math.min(...nodes.map((item) => item.y)),
                 };
-                console.log(`☢️ getHubLink startPoint`, startPoint)
                 drawHubPath({
                   needToDraw,
                   linkList,

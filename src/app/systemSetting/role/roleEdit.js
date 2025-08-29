@@ -27,7 +27,7 @@ export default {
         name: "",
         updatedBy: "",
         updatedTime: "",
-        isResTemplate: false,
+        type: "custom",
         ipRange: "",
       },
       tableAccountSelected: [],
@@ -862,8 +862,8 @@ export default {
       this.tableDataBackToRole["description"] = this.form.description;
       this.tableDataBackToRole["flag"] = this.form.flag;
       this.tableDataBackToRole["accountIdList"] = []
-      this.tableDataBackToRole["isResTemplate"] = this.form.isResTemplate;
-      if (this.form.isResTemplate) {
+      this.tableDataBackToRole["type"] = this.form.type;
+      if (this.form.type) {
         this.tableDataBackToRole["ipRange"] = this.form.ipRange.join(",");
       }
       for (let i = 0; i < this.tableAccountSelected.length; i++) {
