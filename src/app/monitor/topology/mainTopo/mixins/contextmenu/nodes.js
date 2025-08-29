@@ -2,7 +2,7 @@ import toolService from "@/api/operation/toolService";
 import { name2Config } from "@/app/components/protocols/utils/config.js";
 
 import credentialService from "@/api/monitor/credentialService.js";
-import { alignOptions, layoutOptions } from "../../../constant";
+import { alignOptions, layoutOptions, layoutWithoutSub } from "../../../constant";
 import { deleteEventHandle } from "./nodesEvent";
 import resourceService from "@/api/cmdb/resourceService";
 import { filterByPermission } from "./permissionRule";
@@ -509,7 +509,7 @@ const getNodes = (mainTopo, event) => {
       {
         label: "布局方式",
         children: layoutOptions
-          .filter((item) => item.value !== "dagre")
+          .filter((item) => !layoutWithoutSub.includes(item.value))
           .map((item) => ({
             label: item.label,
             onClick: () => {

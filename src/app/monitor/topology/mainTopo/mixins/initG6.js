@@ -4,7 +4,7 @@ import registryTopoNodeCard from "../../g6Assets/topoNodeCard";
 import registryTopoNodeTerminal from "../../g6Assets/topoNodeTerminal";
 import registryTopoCombo from "../../g6Assets/topoCombo";
 import registryTopoEdge from "../../g6Assets/topoEdge";
-import registryLayoutTree from "../../g6Assets/layout/tree";
+// import registryLayoutTree from "../../g6Assets/layout/tree";
 import tooltip from "../../g6Assets/tooltip";
 import {
   isFloatImgById,
@@ -57,7 +57,7 @@ export default {
         ref: this,
       });
 
-      registryLayoutTree();
+      // registryLayoutTree();
 
       const grid = new G6.Grid({
         img: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIwIDBIMVYxSDIwVjBaIiBmaWxsPSIjREZERkRGIiBmaWxsLW9wYWNpdHk9IjAuNSIvPgo8cGF0aCBkPSJNMSAyMEwxIDBMMi4wMjY1NmUtMDYgMEwyLjAyNjU2ZS0wNiAyMEgxWiIgZmlsbD0iI0RGREZERiIgZmlsbC1vcGFjaXR5PSIwLjUiLz4KPC9zdmc+Cg==",
@@ -672,7 +672,6 @@ export default {
           kg: 1,
         });
       }
-      console.log('!!',this.graph);
     },
     sortAndUpdateVirtualNode() {
       const readyToSort = [];

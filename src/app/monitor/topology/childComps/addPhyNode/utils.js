@@ -20,9 +20,7 @@ export const createHostToSoftwareEdge = ({ sourceNode, targetNode, self }) => {
     },
   };
   const sourceNodeModel = sourceNode.getModel();
-  console.log(`☢️ ~ createHostToSoftwareEdge ~ sourceNodeModel:`, sourceNodeModel)
   const targetNodeModel = targetNode.getModel();
-  console.log(`☢️ ~ createHostToSoftwareEdge ~ targetNodeModel:`, targetNodeModel)
   edge.source = sourceNodeModel.id;
   edge.target = targetNodeModel.id;
 
