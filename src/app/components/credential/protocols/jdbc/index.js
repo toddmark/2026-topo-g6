@@ -39,12 +39,40 @@ export default {
       return this.ifDetailMode ? "" : "请选择";
     },
   },
+  created() {
+    this.handleResourceChange(this.form.parameters.resource);
+  },
   methods: {
     validate(cb) {
       this.$refs.form.validate(cb);
     },
     protocolChange(val) {
       this.$emit("protocol-change", val);
+    },
+    handleResourceChange(val) {
+      const requiredVals = ["oracle"];
+
+      // 如果是oracle，必填
+      if (requiredVals.includes(val)) {
+        this.rules["parameters.database"] = [
+          {
+            required: true,
+            message: "不能为空",
+            trigger: "change",
+          },
+        ];
+      } else {
+        // 如果不是oracle，非必填
+        this.rules["parameters.database"] = [
+          {
+            required: false,
+            message: "不能为空",
+            trigger: "change",
+          },
+        ];
+        // 如果不是oracle数据库，清除数据库必填校验
+        this.$refs.form.clearValidate("parameters.database");
+      }
     },
   },
 };
