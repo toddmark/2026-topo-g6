@@ -727,6 +727,10 @@ export default {
           this.tableDataBackToRole["flag"] = this.form.flag;
           this.tableDataBackToRole["accountIdList"] = []
           this.tableDataBackToRole["label"] = this.form.label
+          this.tableDataBackToRole["isResTemplate"] = this.form.isResTemplate;
+          if (this.form.isResTemplate) {
+            this.tableDataBackToRole["ipRange"] = this.form.ipRange.join(",");
+          }
           for (let i = 0; i < this.tableAccountSelected.length; i++) {
             this.tableDataBackToRole["accountIdList"].push(this.tableAccountSelected[i].id)
           }
@@ -839,7 +843,6 @@ export default {
     },
 
     roleTemplateChange(val) {
-    console.log(`☢️ ~ val:`, val)
       if(val === 'ipRange') {
         const copyData = structuredClone(this.topoPermission.tableData);
         console.log(`☢️ ~ copyData:`, copyData)
