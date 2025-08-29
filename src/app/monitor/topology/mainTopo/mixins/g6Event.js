@@ -253,6 +253,16 @@ export default {
       });
 
       this.updateCurrentHull();
+
+      console.log('evt',evt.item);
+      const combo = this.graph.findById(evt.item.getModel().parentId);
+      const allChildren = evt.item.getContainer().getChildren();
+      allChildren.forEach(item=>{
+        console.log('item',item.getBBox());
+      })
+      combo.update({
+        size: [1000,100]
+      })
     },
     nodeClick(evt) {
       if (!shouldInteraction({ self: this })) {

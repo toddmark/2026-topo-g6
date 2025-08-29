@@ -76,11 +76,14 @@ export default {
 
       const brushSelectShouldUpdate = (item, targetItem, self) => {
         const nodeModel = item.getModel();
-        const combo = this.graph.findById(nodeModel.parentId);
-        if (combo) {
-          const comboModel = combo.getModel();
-          if (comboModel.config.isLock) {
-            return false;
+        if (item.getType() === "node") {
+          const combo = this.graph.findById(nodeModel.parentId);
+          if (combo) {
+            const comboModel = combo.getModel();
+            // 当节点在分组中且分组被锁定时，节点不可被选中
+            if (comboModel.config.isLock) {
+              return false;
+            }
           }
         }
 
@@ -231,6 +234,7 @@ export default {
             },
             {
               type: this.mode !== 'widget' ? "brush-select" : "",
+              includeCombos: true,
               shouldUpdate: brushSelectShouldUpdate,
             },
             {
@@ -274,6 +278,7 @@ export default {
             },
             {
               type: "brush-select",
+              includeCombos: true,
               shouldUpdate: brushSelectShouldUpdate,
             },
             {
@@ -393,8 +398,8 @@ export default {
         },
         defaultCombo: {
           type: "topo-combo",
-          size: [200, 100], // The minimum size of the Combo
-          padding: [30, 20, 20, 20],
+          size: [400 , 200], // The minimum size of the Combo
+          padding: [50,50,50,50],
           style: {
             stroke: "#548fed",
             fill: "#548fed",

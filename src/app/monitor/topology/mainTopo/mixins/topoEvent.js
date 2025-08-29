@@ -542,23 +542,21 @@ export default {
             selectedRect.map((item) => {
               group.removeChild(item);
             });
-            this.graph.focusItem(config.selectedItem);
-            config.selectedItem.setState("selected", true);
           }
           const collapsed = !config.collapsed;
 
           setTimeout(() => {
             //NMS2-1885 组收缩后鹰眼效果不同步
             this.graph.emit("canvas:click", evt);
+            // 一定要异步更新这个状态，否则会触发 topoCombo.js 的 reactSelectedStyleWhenCollapsed 方法导致异常绘制
+            item.update({
+              config: {
+                ...config,
+                collapsed: !config.collapsed,
+              },
+            });
           }, 100);
 
-          item.update({
-            config: {
-              ...config,
-              collapsed: !config.collapsed,
-              selectedItem: null,
-            },
-          });
           // 点击编辑不要选中
           // setTimeout(() => {
           //   item.setState("selected", false);
