@@ -12,10 +12,12 @@ import {
   Grid,
   renderHull,
   updateArrowColor,
+  TopoAlarmTool,
 } from "../../g6Assets/utils";
 
 import alarmService from "@/api/monitor/alarmService";
 import { alarmStatistic } from "@/api/topology";
+
 
 export default {
   data() {
@@ -684,6 +686,16 @@ export default {
           node.setState('selected', true);
         })
       }
+      //end 选中所有没有x y 坐标的图元
+
+      // 打开告警的图，需要处理高度
+      if (this.config.topoAlarm) {
+        TopoAlarmTool.show({ self: this })
+      } else {
+        TopoAlarmTool.hide({ self: this })
+      }
+      //end 打开告警的图，需要处理高度
+
     },
     sortAndUpdateVirtualNode() {
       const readyToSort = [];

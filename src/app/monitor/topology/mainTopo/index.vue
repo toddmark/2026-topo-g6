@@ -396,18 +396,20 @@ export default {
     });
     this.initTopo();
 
-    const isFixed = this.$$hiteConfig.topo.config.topoAlarm.fixed;
-    if (!isFixed) {
-      this.resizeObserver = new ResizeObserver((entries) => {
-        for (const entry of entries) {
-          const width = entry.target.getBoundingClientRect().width;
-          if (this.$refs.topoAlarm) {
-            this.$refs.topoAlarm.$el.style.width = width + "px";
-          }
-        }
-      });
-      this.resizeObserver.observe(this.$refs.topoTool.$el);
-    }
+    // 2025.12 月以后可以删除下面的13行的注释代码
+    // const isFixed = this.$$hiteConfig.topo.config.topoAlarm.fixed;
+    // console.log(`☢️ ~ mounted ~ isFixed:`, isFixed)
+    // if (!isFixed) {
+    //   this.resizeObserver = new ResizeObserver((entries) => {
+    //     for (const entry of entries) {
+    //       const width = entry.target.getBoundingClientRect().width;
+    //       if (this.$refs.topoAlarm) {
+    //         this.$refs.topoAlarm.$el.style.width = width + "px";
+    //       }
+    //     }
+    //   });
+    //   this.resizeObserver.observe(this.$refs.topoTool.$el);
+    // }
 
     try {
       document.addEventListener(

@@ -235,6 +235,15 @@ export default {
           break;
 
         case "snapshot":
+          const canvas = this.graph.get('canvas');
+          const canvasBox = canvas.getCanvasBBox();
+          const currentZoom = this.graph.getZoom();
+
+          if (canvasBox.width/currentZoom > 15000 || canvasBox.height/currentZoom > 15000) {
+            this.$message.error("图片过大无法导出,请缩减图元距离和大小");
+            return;
+          }
+
           const appDom = document.getElementsByClassName("app-main")[0];
           const bgColor = window.getComputedStyle(appDom).backgroundColor;
           let finalBgcolor = bgColor;
@@ -244,19 +253,16 @@ export default {
           } else {
             finalBgcolor = bgColor;
           }
-          const currentZoom = this.graph.getZoom();
           this.changeLoading(true, "拓扑图导出中...");
           this.graph.zoomTo(1);
 
+
           setTimeout(() => {
-            let title =
-              this.graphTitle.split("__")[0] +
-              "__" +
-              new Date().toLocaleString();
-            this.graph.downloadFullImage(title, "image/png", {
-              backgroundColor: finalBgcolor,
-              padding: [15, 15, 15, 15],
-            });
+            let title = this.graphTitle.split("__")[0] + "__" + new Date().toLocaleString();
+              this.graph.downloadFullImage(title, "image/png", {
+                backgroundColor: finalBgcolor,
+                padding: [15, 15, 15, 15],
+              });
             this.graph.zoomTo(currentZoom);
             this.changeLoading(false);
           }, 1000);

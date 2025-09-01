@@ -15,7 +15,7 @@
               v-model="form.width"
               @change="updateNodeInfo"
               :min="500"
-              :max="6000"
+              :max="50000"
             ></el-slider>
           </el-form-item>
           <el-form-item label="">
@@ -23,7 +23,7 @@
               controls-position="right"
               v-model="form.width"
               :min="500"
-              :max="6000"
+              :max="50000"
             ></hite-input-number>
           </el-form-item>
           <el-form-item label="节点坐标">
