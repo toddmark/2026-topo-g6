@@ -9,7 +9,7 @@ import { postOrderTraversal, flatTree } from "@/utils/tree";
 import { getArray } from "@/utils/index";
 import { getCategoryTree } from "@/api/topology";
 import TopoTable from "./components/topoTable";
-import { topo, _viewId, _updateId, _deleteId, type2Key, checkedKeysSet } from "./utils/constant";
+import { topo, _viewId, _updateId, _deleteId, type2Key, checkedKeysSet, defaultIpRangeRoleCheckedKeys } from "./utils/constant";
 import { ignoreMenu } from "@/views/frame/constant";
 
 export default {
@@ -232,8 +232,13 @@ export default {
             root: res.data,
             cb: ({ node, level, parent }) => {
               const children = getArray(node.children);
-              const ifDefaultChecked = checkedKeysSet.has(node.name);
               const isGroup = node.type === "group";
+              let ifDefaultChecked = false;
+              if (this.form.type === "ipRange") {
+                ifDefaultChecked = defaultIpRangeRoleCheckedKeys.includes(node.name);
+              } else {
+                ifDefaultChecked = checkedKeysSet.has(node.name);
+              }
 
 
               // '工业大屏模板'
@@ -530,6 +535,9 @@ export default {
       roleService.queryRoleById(this.$route.params.id).then(res => {
         if (res.status === 200) {
           this.form = res.data ? res.data : {}
+          if (this.form.ipRange) {
+            this.form.ipRange = [this.form.ipRange];
+          }
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
@@ -629,6 +637,18 @@ export default {
           this.$error("读取失败", res.message);
         }
       })
+    },
+    roleTemplateChange(val) {
+      // 资源限定权限
+      if (val === 'custom') {
+        this.topoPermission.tableData = this.copyData.topo;
+        this.getMenuTree();
+      }
+      // 自定义权限
+      if (val === 'ipRange') {
+        this.copyTopoTableData();
+        this.copyMenuTableData();
+      }
     },
   },
 };

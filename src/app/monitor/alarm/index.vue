@@ -45,12 +45,7 @@
               </template>
               <template v-if="data.column.name === 'indicatorLabel'">
                 <hite-cell-tooltip
-                  :value="
-                    (data.row.indicatorKey != null &&
-                    data.row.indicatorKey !== ''
-                      ? data.row.indicatorKey.split(':').slice(1).join(':')
-                      : '') + data.row.indicatorLabel
-                  "
+                  :value="data.row.indicatorLabel"
                 />
               </template>
               <template v-if="data.column.name == 'resourceLabel'">

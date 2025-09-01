@@ -107,8 +107,12 @@ const nodesToG6 = (serverNodesData, options) => {
       // combos 类型需要另外处理
       return;
     }
-    allX.push(x);
-    allY.push(y);
+    if (x) {
+      allX.push(x);
+    }
+    if (y) {
+      allY.push(y);
+    }
     if (!config) {
       item.config = topoNodeData.config;
     }
@@ -155,16 +159,15 @@ const nodesToG6 = (serverNodesData, options) => {
   const nodesWithoutPos = result.filter((item) => item.x === null || item.y === null);
   if (nodesWithoutPos.length > 0) {
     const minX = Math.min(...allX);
-    const maxY = Math.max(...allY);
-    const rectSize = Math.ceil(Math.sqrt(result.length));
+    const minY = Math.min(...allY);
+    const rectSize = Math.ceil(Math.sqrt(nodesWithoutPos.length));
 
-    result.forEach((item, index) => {
+    nodesWithoutPos.forEach((item, index) => {
       const row = Math.floor(index / rectSize);
       const col = (index % rectSize) + 1;
-      if (item.x === null || item.y === null) {
-        item.x = 125 * col + minX;
-        item.y = 100 * row + maxY;
-      }
+      item.x = 125 * col + minX;
+      item.y = 100 * row + minY;
+      item.syncNode = true;
       // item.width = item.width === null ? 50 : item.width;
       // item.height = item.height === null ? 50 : item.height;
     });
@@ -598,7 +601,7 @@ const getAlignType = (type, nodeItems) => {
   }
 
   let nodes = nodeItems.map((item) => item.getModel());
-  const allX = nodes.map((item) => item.x);
+  const allX = nodes.map((item) => item.x).filter((item) => item !== null);
   const { allMinX, allMaxX, allMinY, allMaxY } = nodeItems.reduce(
     (acc, cur) => {
       const itemBox = cur.getBBox();
@@ -611,7 +614,7 @@ const getAlignType = (type, nodeItems) => {
     { allMinX: [], allMaxX: [], allMinY: [], allMaxY: [] }
   );
 
-  const allY = nodes.map((item) => item.y);
+  const allY = nodes.map((item) => item.y).filter((item) => item !== null);
   const minX = Math.min(...allMinX);
   const maxX = Math.max(...allMaxX);
   const minY = Math.min(...allMinY);
@@ -1612,6 +1615,25 @@ const floatImageTool = (graph) => {
   }
 }
 
+const TopoAlarmTool = {
+  show({ self }) {
+    const graphContainer = self.$refs.topoContainer;
+    console.log(`☢️ ~ show ~ graphContainer:`, graphContainer)
+    self.graph.changeSize(
+      graphContainer.clientWidth,
+      graphContainer.clientHeight
+    );
+  },
+  hide({ self }) {
+    const graphContainer = self.$refs.topoContainer;
+    self.graph.changeSize(
+      graphContainer.clientWidth,
+      graphContainer.clientHeight
+    );
+  },
+};
+
+
 export {
   allNodesIsSyncNode,
   combosToG6,
@@ -1645,5 +1667,6 @@ export {
   renderHull,
   shouldInteraction,
   shouldLayoutNodes,
+  TopoAlarmTool,
   updateArrowColor,
 };

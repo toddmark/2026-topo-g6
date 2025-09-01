@@ -6,8 +6,7 @@ import {
   Grid,
   formatEdgeLabel,
   makeItemCapture,
-  getSpecialNodes,
-  shouldLayoutNodes,
+  TopoAlarmTool,
 } from "../../g6Assets/utils";
 import { mode } from "crypto-js";
 import { nodeLabelOptions, linkLabelOptions, floatBg, layoutWithoutSub } from "../../constant";
@@ -32,6 +31,7 @@ export default {
      * @returns
      */
     emitToolsClick(topoToolVue, type, value) {
+      // 事件代理在 src\app\monitor\topology\childComps\TopoTool\index.js
       const renderData = this.graph?.save() || {};
       const floatNodes = this.graph
         .getNodes()
@@ -224,6 +224,9 @@ export default {
                 this.$refs.topoAlarm.$el.style.width = width + "px";
               });
             }
+            TopoAlarmTool.show({ self: this });
+          } else {
+            TopoAlarmTool.hide({ self: this });
           }
           break;
 
