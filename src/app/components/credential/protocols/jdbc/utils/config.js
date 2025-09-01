@@ -19,6 +19,14 @@ export const getFormRules = () => {
     "parameters.resource": [
       { required: true, message: "不能为空", trigger: "change" },
     ],
+    // 动态判断required
+    "parameters.database": [
+      {
+        required: false,
+        message: "不能为空",
+        trigger: "change",
+      },
+    ],
   };
 
   return rules;

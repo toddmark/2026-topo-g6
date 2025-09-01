@@ -88,6 +88,7 @@
                 <hite-select
                   v-model="form.parameters.resource"
                   enum="credential_jdbc_type"
+                  @change="handleResourceChange"
                 ></hite-select>
               </hite-form-item>
             </hite-col>

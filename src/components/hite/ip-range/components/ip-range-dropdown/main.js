@@ -94,13 +94,12 @@ export default {
         }
       },
       set(val) {
+        console.log(val);
         const networkAddress = val;
         const [begin, end] = networkAddress.split("/");
         this._begin = begin;
-
-        if (end) {
-          this._end = end;
-        }
+        // 如果end为空，使用上一次的end，防止end被清空
+        this._end = end || this._end;
       },
     },
   },

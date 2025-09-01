@@ -464,6 +464,16 @@ export default {
             )[0];
 
             if (sourceNode && targetNode) {
+              let needToHide = false;
+              const sourceModel = sourceNode.getModel();
+              const targetModel = targetNode.getModel();
+              if (sourceModel.parentId && targetModel.parentId) {
+                const sourceCombo = this.graph.findById(sourceModel.parentId);
+                const targetCombo = this.graph.findById(targetModel.parentId);
+                if (sourceCombo.getModel().collapsed && targetCombo.getModel().collapsed) {
+                  needToHide = true;
+                }
+              }
               const edge = createHostToSoftwareEdge({
                 sourceNode,
                 targetNode,
@@ -475,12 +485,16 @@ export default {
                   item.source === edge.source && item.target === edge.target
               );
               if (!ifExist) {
-                this.graph.addItem("edge", edge);
+                const newEdge = this.graph.addItem("edge", edge);
+                if (needToHide) {
+                  this.graph.hideItem(newEdge)
+                }
               }
             }
           });
         }
 
+        // 下面的代码针对先添加中间件，再添加主机时，才会走。这是个多对一的关系。
         if (this.addNewHost.length > 0) {
           this.addNewHost.forEach((hostItem) => {
             const currentHostId = hostItem.resourceId;
@@ -546,7 +560,6 @@ export default {
                   x: Math.max(...nodes.map((item) => item.x)),
                   y: Math.min(...nodes.map((item) => item.y)),
                 };
-                console.log(`☢️ getHubLink startPoint`, startPoint)
                 drawHubPath({
                   needToDraw,
                   linkList,

@@ -237,7 +237,7 @@ export default {
               },
             },
             {
-              type: this.mode !== 'widget' ? "brush-select" : "",
+              type: this.mode !== "widget" ? "brush-select" : "",
               shouldUpdate: brushSelectShouldUpdate,
             },
             {
@@ -671,6 +671,18 @@ export default {
           kr: 100,
           kg: 1,
         });
+      }
+
+      // 选中所有没有x y 坐标的图元
+      const nodesWithoutPosition = this.graph.getNodes().filter(node => {
+        const model = node.getModel();
+        return model.syncNode;
+      });
+
+      if (nodesWithoutPosition.length > 0) {
+        nodesWithoutPosition.forEach(node => {
+          node.setState('selected', true);
+        })
       }
     },
     sortAndUpdateVirtualNode() {

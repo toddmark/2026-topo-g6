@@ -77,7 +77,11 @@ import {pageSizes} from '@/app/home/common/index.js'
 import noData from "@/app/home/components/no-data"
 import onThemeChanged from "@/app/home/mixins/onThemeChanged.js"
 import formatTargetUnit from "@/app/home/mixins/formatTargetUnit.js"
-import { getYAxisInterval, isListHasDecimal } from "./utils/index";
+import {
+  getYAxisInterval,
+  getYAxisTopValue,
+  isListHasDecimal,
+} from "./utils/index";
 
 export default {
   name: 'PerformanceLineChart',
@@ -267,7 +271,7 @@ export default {
             interval: getYAxisInterval({max, min, isHasDecimal}),
             splitNumber: 5,
             min: min,
-            max: max,
+            max: getYAxisTopValue({max, min, isHasDecimal}),
             position: 'left',
             axisLine: {
               show: true,
@@ -440,7 +444,11 @@ export default {
                       }),
                       splitNumber: 5,
                       min: unitMinObj['no-unit'].value,
-                      max: unitMaxObj['no-unit'].value,
+                      max: getYAxisTopValue({
+                        max: unitMaxObj["no-unit"].value,
+                        min: unitMinObj["no-unit"].value,
+                        isHasDecimal,
+                      }),
                       position: 'right',
                       offset: 70 * (unitIndx - 1),
                       axisLine: {
@@ -485,7 +493,11 @@ export default {
                       }),
                       splitNumber: 5,
                       min: unitMinObj[item.unit].value,
-                      max: unitMaxObj[item.unit].value,
+                      max: getYAxisTopValue({
+                        max: unitMaxObj[item.unit].value,
+                        min: unitMinObj[item.unit].value,
+                        isHasDecimal,
+                      }),
                       position: 'right',
                       offset: 70 * (unitIndx - 1),
                       axisLine: {
@@ -880,7 +892,7 @@ export default {
             interval: getYAxisInterval({max, min, isHasDecimal}),
             splitNumber: 5,
             min: min,
-            max: max,
+            max: getYAxisTopValue({max, min, isHasDecimal}),
             position: 'left',
             axisLine: {
               show: true,
@@ -1051,7 +1063,11 @@ export default {
                       }),
                       splitNumber: 5,
                       min: unitMinObj['no-unit'].value,
-                      max: unitMaxObj['no-unit'].value,
+                      max: getYAxisTopValue({
+                        max: unitMaxObj[item.unit].value,
+                        min: unitMinObj[item.unit].value,
+                        isHasDecimal,
+                      }),
                       position: 'right',
                       offset: 70 * (unitIndx - 1),
                       axisLine: {
@@ -1096,7 +1112,11 @@ export default {
                       }),
                       splitNumber: 5,
                       min: unitMinObj[item.unit].value,
-                      max: unitMaxObj[item.unit].value,
+                      max: getYAxisTopValue({
+                        max: unitMaxObj[item.unit].value,
+                        min: unitMinObj[item.unit].value,
+                        isHasDecimal,
+                      }),
                       position: 'right',
                       offset: 70 * (unitIndx - 1),
                       axisLine: {
