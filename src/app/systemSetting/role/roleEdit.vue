@@ -130,7 +130,7 @@
                     <el-radio label="ipRange">网段限定</el-radio>
                   </hite-radio-group>
                 </hite-form-item>
-                <hite-form-item v-if="form.type ==='ipRange'" label="IP网段">
+                <hite-form-item v-if="form.type ==='ipRange'" label="IP网段" prop="ipRange">
                   <hite-ip-range
                     v-model="form.ipRange"
                     :multiple="true"

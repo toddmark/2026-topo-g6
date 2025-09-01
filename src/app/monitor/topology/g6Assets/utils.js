@@ -1525,36 +1525,56 @@ const floatImageTool = (graph) => {
   }
 }
 
+const TopoAlarmTool = {
+  show({ self }) {
+    const graphContainer = self.$refs.topoContainer;
+    console.log(`☢️ ~ show ~ graphContainer:`, graphContainer)
+    self.graph.changeSize(
+      graphContainer.clientWidth,
+      graphContainer.clientHeight
+    );
+  },
+  hide({ self }) {
+    const graphContainer = self.$refs.topoContainer;
+    self.graph.changeSize(
+      graphContainer.clientWidth,
+      graphContainer.clientHeight
+    );
+  },
+};
+
+
 export {
-  nodesToServer,
+  allNodesIsSyncNode,
+  combosToG6,
+  combosToServer,
+  edgesToG6,
+  edgesToServer,
+  executeAnimation,
+  floatImageTool,
+  formatBytes,
+  formatComboCollapsedEdgeColor,
+  formatEdgeColor,
+  formatEdgeLabel,
+  formatTextColor,
+  formatUptime,
+  getAlignType,
+  getDefaultColor,
   getFloatImgModels,
   getFloatImgModelsMap,
-  nodesToG6,
-  edgesToServer,
-  edgesToG6,
-  combosToServer,
-  combosToG6,
-  getAlignType,
-  executeAnimation,
-  isFloatImgById,
-  isVirtualNode,
-  Grid,
-  formatEdgeLabel,
-  formatEdgeColor,
-  formatComboCollapsedEdgeColor,
   getPosIndex,
-  isWholeNetTopo,
-  formatBytes,
-  renderHull,
-  formatUptime,
-  getDefaultColor,
-  updateArrowColor,
   globalConfigApplyElement,
-  makeItemCapture,
-  formatTextColor,
+  Grid,
   hasPermission,
-  shouldInteraction,
+  isFloatImgById,
   isTerminalNode,
-  allNodesIsSyncNode,
-  floatImageTool,
+  isVirtualNode,
+  isWholeNetTopo,
+  makeItemCapture,
+  nodesToG6,
+  nodesToServer,
+  renderHull,
+  shouldInteraction,
+  TopoAlarmTool,
+  updateArrowColor,
 };

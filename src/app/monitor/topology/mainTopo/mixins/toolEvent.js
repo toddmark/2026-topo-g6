@@ -6,6 +6,7 @@ import {
   Grid,
   formatEdgeLabel,
   makeItemCapture,
+  TopoAlarmTool,
 } from "../../g6Assets/utils";
 import { mode } from "crypto-js";
 import { nodeLabelOptions, linkLabelOptions, floatBg, layoutWithoutSub } from "../../constant";
@@ -222,6 +223,9 @@ export default {
                 this.$refs.topoAlarm.$el.style.width = width + "px";
               });
             }
+            TopoAlarmTool.show({ self: this });
+          } else {
+            TopoAlarmTool.hide({ self: this });
           }
           break;
 
