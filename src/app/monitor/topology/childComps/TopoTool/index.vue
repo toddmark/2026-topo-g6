@@ -633,8 +633,8 @@ import {
   layoutOptions,
   nodeLabelOptions,
   linkLabelOptions,
-} from "../constant.js";
-import { executeAnimation, isWholeNetTopo } from "../g6Assets/utils.js";
+} from "../../constant.js";
+import { executeAnimation, isWholeNetTopo } from "../../g6Assets/utils.js";
 import { getByIpOrMac } from "@/api/topology";
 
 const SPECIAL = "~special~";
@@ -1372,11 +1372,11 @@ export default {
 
           item[1].forEach((device) => {
             if (
-              device.workingState === "online"
+              device.workingState.toLowerCase() === "online"
               // device.metaClass === "hubDevice"
             ) {
               row.onLine++;
-            } else if (device.workingState === "unknown") {
+            } else if (device.workingState.toLowerCase() === "unknown") {
               row.unknown++;
             } else {
               row.offLine++;

@@ -144,7 +144,7 @@ import VueRulerTool from "vue-ruler-tool";
 
 import AddPhyNode from "../childComps/addPhyNode/index.vue";
 import AddPhyLink from "../childComps/AddPhyLink.vue";
-import TopoTool from "../childComps/TopoTool.vue";
+import TopoTool from "../childComps/TopoTool/TopoTool.vue";
 import RightAttrBox from "../rightAttrBox/index.vue";
 import TopoAlarm from "../childComps/TopoAlarm.vue";
 import TopoAlarmConfigVue from "../childComps/TopoAlarmConfig.vue";
