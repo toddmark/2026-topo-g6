@@ -31,6 +31,7 @@ export default {
      * @returns
      */
     emitToolsClick(topoToolVue, type, value) {
+      // 事件代理在 src\app\monitor\topology\childComps\TopoTool\index.js
       const renderData = this.graph?.save() || {};
       const floatNodes = this.graph
         .getNodes()
