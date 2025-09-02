@@ -158,6 +158,8 @@ export default {
       this.discovery.plan.meta = "custom";
       this.discovery.plan.metaClasses = [row.metaClass];
       this.discovery.plan.discoverLink = 1;
+      this.discovery.plan.terminalLink = 1;
+      this.discovery.plan.profinetScan = 0;
 
       //增加特殊参数，用于对未知设备和未知交换机进行识别
       if (
