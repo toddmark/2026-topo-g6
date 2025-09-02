@@ -49,7 +49,7 @@ const loadDictionary = () => {
 
 const loadResourceMeta = () => {
   return new Promise((resolve, reject) => {
-    metaService.getResourceTree().then(res => {
+    metaService.getResourceTree({ all: true }).then(res => {
       if (res.status == 200) {
         let tree = res.data;
         store.dispatch('meta/cacheResourceTree', tree);
