@@ -353,6 +353,13 @@ export default {
   }
 }
 
+.userbar-badge {
+  ::v-deep {
+    .el-badge__content {
+      background-color: #f84040;
+    }
+  }
+}
 .userbar-badge-urgency {
   ::v-deep {
     .el-badge__content {
