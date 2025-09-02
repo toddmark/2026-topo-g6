@@ -476,12 +476,10 @@ export default {
     showChartTable({ row, parent }) {
       row = cloneDeep(row);
 
-      if ([row.keyValue, row.keyLabel].every(this.__isEmptyStrOrNull)) {
-        const option = parent.value.find(v => v.componentId === parent.componentId);
-        if (option) {
-          row.keyValue = option.componentId;
-          row.keyLabel = option.componentLabel;
-        }
+      const option = parent.value.find(v => v.componentId === parent.componentId);
+      if (option) {
+        row.keyValue = option.componentId;
+        row.keyLabel = option.componentLabel;
       }
 
       this.showChartTableVisible = true;
