@@ -16,18 +16,18 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="24">
-                    <hite-form-item label="生效IP网段" prop="includeListArray">
+                    <hite-form-item label="生效IP网段" prop="ipRanges">
                       <hite-ip-range
-                        v-model="form.includeListArray"
+                        v-model="form.ipRanges"
                         :multiple="true"
                         default-mode="range"
                       ></hite-ip-range>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="24">
-                    <hite-form-item label="排除IP网段" prop="excludeListArray">
+                    <hite-form-item label="排除IP网段" prop="excludeIpRanges">
                       <hite-ip-range
-                        v-model="form.excludeListArray"
+                        v-model="form.excludeIpRanges"
                         :multiple="true"
                         default-mode="range"
                       ></hite-ip-range>

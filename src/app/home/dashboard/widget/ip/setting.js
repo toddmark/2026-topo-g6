@@ -27,13 +27,13 @@ export default {
         label: "",
         showLabel: "1",
         frequency: -1,
-        includeListArray: [],
-        excludeListArray: [],
+        ipRanges: [],
+        excludeIpRanges: [],
       },
       rules: {
         label: [{ required: true, message: "不能为空", trigger: "blur" }],
-        includeListArray: [{ required: true, validator: checkIncludeList }],
-        excludeListArray: [{ validator: checkExcludeList }],
+        ipRanges: [{ required: true, validator: checkIncludeList }],
+        excludeIpRanges: [{ validator: checkExcludeList }],
       },
     };
   },
@@ -54,8 +54,8 @@ export default {
         this.form.label = this.localData.label;
         this.form.showLabel = this.localData.showLabel;
         this.form.frequency = this.localData.frequency;
-        this.form.includeListArray = this.localData.config.includeListArray;
-        this.form.excludeListArray = this.localData.config.excludeListArray;
+        this.form.ipRanges = this.localData.config.ipRanges;
+        this.form.excludeIpRanges = this.localData.config.excludeIpRanges;
       } else {
         this.form.id = this.localData.config.id;
         this.form.label = this.localData.label;

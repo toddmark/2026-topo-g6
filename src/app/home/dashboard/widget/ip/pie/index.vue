@@ -52,8 +52,8 @@ export default {
   },
   methods: {
     init() {
-      const { excludeListArray, includeListArray } = this.settingData;
-      const reqData = { excludeListArray, includeListArray };
+      const { excludeIpRanges, ipRanges } = this.settingData;
+      const reqData = { excludeIpRanges, ipRanges };
       widgetService.queryWidgetByName
         .call(this, "ip", reqData)
         .then((res) => {
