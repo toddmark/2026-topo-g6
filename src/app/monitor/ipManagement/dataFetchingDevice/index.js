@@ -70,16 +70,16 @@ export default {
             name: "devStatus",
             label: "协议状态",
             type: "template",
+            enum: "dev_status",
             width: 100,
-            search: false,
             widthFixed: true,
           },
           {
             name: "ipStatus",
             label: "Ping状态",
             type: "template",
+            enum: "ip_monitor_status",
             width: 100,
-            search: false,
             widthFixed: true,
           },
           {
