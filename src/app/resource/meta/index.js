@@ -680,6 +680,12 @@ export default {
     },
     noImageIconClass() {
       return this.$$theme === 'dark' ? "close-white" : "close";
-    }
+    },
+    isShowAvatar() {
+      const excludeMetas = ["Link"];
+      return !excludeMetas.some((excludeMeta) =>
+        this.__isMeta(this.meta.name, excludeMeta)
+      );
+    },
   }
 };
