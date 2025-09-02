@@ -176,7 +176,7 @@
         <history-chart v-if="showHistoryChartVisible && showChartType === 'history' && chartTableParentRow && chartTableParentRow.persistence" :data="indicatorItemsChartForm"
           :frequency="this.settingData.frequency" @isBusy="isBusy" />
         <real-time-chart v-if="showRealTimeChartVisible && showChartType === 'real'" :data="indicatorItemsChartForm"
-          @isBusy="isBusy" />
+          @isBusy="isBusy" @close="closeChartTable" />
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="closeChartTable">确定</hite-button>

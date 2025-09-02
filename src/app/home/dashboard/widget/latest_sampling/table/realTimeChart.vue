@@ -90,7 +90,11 @@ export default {
       });
     },
     disconnected(e) {
-
+      this.$errorTip("连接错误", {
+        confirmFn: () => {
+          this.$emit("close");
+        },
+      });
     },
     onMsg(msg) {
       this.chartData = msg
