@@ -35,12 +35,20 @@
           <div class="form-wrapper">
             <hite-main-table ref="table" v-if="tableLoaded" v-model="tableConfig" :page="page" @load="loadPage" :meta="current" :ignore="ignore">
               <template #headers>
-                <hite-button key="ipTable" @click="openIpTableDialog">IP定位</hite-button>
                 <template v-if="$hasPermission('monitor:performance:enable')">
                   <hite-button key="batchEnable" @click="batch(true);">启用</hite-button>
                   <hite-button key="batchDisable" @click="batch(false);">停用</hite-button>
                   <hite-button v-if="hasDiscovery(current,true)" key="batchRefresh" @click="openBatchResourceDiscovery(current)">刷新</hite-button>
                 </template>
+              </template>
+              <template #headers-right>
+                <el-button
+                  class="right-icon icon-button"
+                  key="locate"
+                  title="IP定位"
+                  @click="openIpTableDialog"
+                  ><i class="iconfont">&#xe6f6;</i></el-button
+                >
               </template>
               <template v-slot:row="data">
                 <hite-enum
