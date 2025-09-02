@@ -4,12 +4,7 @@ export const allocate = async (list) => {
   const result = { res: null, result: false, message: "IP分配失败" };
 
   try {
-    const data = list.map((item) => {
-      let { bizBusiness, bizDepartment, bizUser, ip } = item;
-      return { bizBusiness, bizDepartment, bizUser, ip };
-    });
-
-    const res = await ipManagementService.importIpUse(data);
+    const res = await ipManagementService.importIpUse(list);
 
     if (res.status === 200) {
       result.result = true;

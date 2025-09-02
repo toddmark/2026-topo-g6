@@ -20,6 +20,10 @@ export default {
         bizBusiness: "",
         bizDepartment: null,
         bizUser: "",
+        bizLabel: "",
+        bizType: "",
+        bizLocation: "",
+        bizComment: "",
       },
       rules: {},
       cfmBtnLoading: false,
@@ -76,10 +80,24 @@ export default {
     },
     customValidate() {
       let valid = true;
-      const { bizBusiness, bizDepartment, bizUser } = this.form;
-      const isAllEmpty = [bizBusiness, bizDepartment, bizUser].every(
-        (item) => this.__isEmptyStrOrNull(item)
-      );
+      const {
+        bizBusiness,
+        bizDepartment,
+        bizUser,
+        bizLabel,
+        bizType,
+        bizLocation,
+        bizComment,
+      } = this.form;
+      const isAllEmpty = [
+        bizBusiness,
+        bizDepartment,
+        bizUser,
+        bizLabel,
+        bizType,
+        bizLocation,
+        bizComment,
+      ].every((item) => this.__isEmptyStrOrNull(item));
 
       if (isAllEmpty) {
         valid = false;
@@ -104,7 +122,7 @@ export default {
       const valid = await this.validate();
 
       if (!valid) return;
-      
+
       // 如果是同时修改多个，需要判断是否全为空则提示确认是否批量修改
       if (!this.ifSingle) {
         const ifAllEmpty = Object.keys(this.form).every((key) => {

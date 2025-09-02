@@ -194,7 +194,7 @@
                         </div>
                       </hite-placeholder>
                     </div>
-                    <div class="tooltip-form-item">
+                    <div v-if="item.bizBusiness" class="tooltip-form-item">
                       <div class="tooltip-form-label">业务分类：</div>
                       <div class="tooltip-form-value">
                         <hite-placeholder
@@ -204,16 +204,40 @@
                         />
                       </div>
                     </div>
-                    <div class="tooltip-form-item">
+                    <div v-if="item.bizDepartment" class="tooltip-form-item">
                       <div class="tooltip-form-label">使用部门：</div>
                       <div class="tooltip-form-value">
                         <hite-placeholder :value="item.bizDepartment" />
                       </div>
                     </div>
-                    <div class="tooltip-form-item">
+                    <div v-if="item.bizUser" class="tooltip-form-item">
                       <div class="tooltip-form-label">使用人员：</div>
                       <div class="tooltip-form-value">
                         <hite-placeholder :value="item.bizUser" />
+                      </div>
+                    </div>
+                    <div v-if="item.bizLabel" class="tooltip-form-item">
+                      <div class="tooltip-form-label">设备名称：</div>
+                      <div class="tooltip-form-value">
+                        <hite-placeholder :value="item.bizLabel" />
+                      </div>
+                    </div>
+                    <div v-if="item.bizType" class="tooltip-form-item">
+                      <div class="tooltip-form-label">设备类型：</div>
+                      <div class="tooltip-form-value">
+                        <hite-placeholder :value="item.bizType" />
+                      </div>
+                    </div>
+                    <div v-if="item.bizLocation" class="tooltip-form-item">
+                      <div class="tooltip-form-label">设备地理位置：</div>
+                      <div class="tooltip-form-value">
+                        <hite-placeholder :value="item.bizLocation" />
+                      </div>
+                    </div>
+                    <div v-if="item.bizComment" class="tooltip-form-item">
+                      <div class="tooltip-form-label">备注：</div>
+                      <div class="tooltip-form-value">
+                        <hite-placeholder :value="item.bizComment" />
                       </div>
                     </div>
                     <div
@@ -647,7 +671,6 @@
 
 .tooltip-form {
   width: 300px;
-  max-height: 450px;
   overflow-y: auto;
   padding: 12px 18px;
 
