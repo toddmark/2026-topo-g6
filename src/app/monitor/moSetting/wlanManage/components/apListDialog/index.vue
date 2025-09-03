@@ -20,7 +20,7 @@
             <hite-cell-tooltip
               v-if="data.column.name === 'apName'"
               :value="data.row.apName"
-              is-link
+              :is-link="data.id"
               @click="openResourceDialog({ row: data.row })"
             />
 
