@@ -935,7 +935,7 @@ export default {
   flex-shrink: 0;
   // border-right: 1px solid #d9d9d9;
   // border-right: 1px solid var(--leftside-body-border-color);
-  height: 800px;
+  height: calc(100vh - 130px);
   background-color: var(--left-menu-bg);
   .search-panel {
     position: relative;
