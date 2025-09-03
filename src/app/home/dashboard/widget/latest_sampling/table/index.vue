@@ -123,6 +123,13 @@
                               </span>
                             </hite-tooltip>
                             <hite-tooltip effect="dark" placement="top"
+                                          :content="scope.row[scope.column.name]"
+                                          v-else-if="scope.column.dataType == 'boolean'">
+                              <span class="key-col-data">
+                                {{ scope.row[scope.column.name]}}
+                              </span>
+                            </hite-tooltip>
+                            <hite-tooltip effect="dark" placement="top"
                               :content="scope.column.dataType != 'string' && scope.column.dataType != 'enum' && !scope.column.isKey && scope.column.dataType != 'timetick' && scope.row[scope.column.name] != null && scope.row[scope.column.name] !== ''? changeUnitKey(scope.row[scope.column.name], scope.column)+'': scope.row[scope.column.name] != null && scope.row[scope.column.name] !== ''? scope.row[scope.column.name]+'': '--'"
                               v-else>
                               <span :class="['key-col-data',{'blue-link': beforeShowChartTable({row: scope.row,column: scope.column,parent: expand.row})}]"
