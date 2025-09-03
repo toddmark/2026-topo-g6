@@ -28,6 +28,7 @@ export const edgesToG6 = (edges, AlarmLevel) => {
     // stpStatus: "F"|"T" 代表绘制在起始端或结束端
     if (["F", "T"].includes(edge.stpStatus)) {
       edge.ifShowBlock = true;
+      edge.style.lineDash = [4];
     }
 
     edge._label = edge.label;
