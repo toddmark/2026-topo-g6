@@ -5,7 +5,9 @@ class GraphTool {
   }
 
   clearEagleEye() {
-    this.graph.emit('afterrender');
+    if (this.graph) {
+      this.graph.emit('afterrender');
+    }
   }
 }
 

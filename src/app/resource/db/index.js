@@ -204,10 +204,12 @@ export default {
               this.current = this.metaTree[0];
             }
             this.$nextTick(() => {
-              this.$refs.tree.setCurrentKey(this.current.name);
-              this.$nextTick(() => {
-                this.currentNode = this.$refs.tree.getNode(this.current.name)
-              })
+              if (this.current) {
+                this.$refs.tree.setCurrentKey(this.current.name);
+                this.$nextTick(() => {
+                  this.currentNode = this.$refs.tree.getNode(this.current.name)
+                })
+              }
             });
           }
         } else {
@@ -255,6 +257,7 @@ export default {
             res.push(meta);
           } else {
             const hasPermission = temp["cmdb:resource:" + meta.name + ":view"] || this.$ifLikeAdministrator();
+            console.log(`☢️ ~ walk ~ hasPermission:`, temp["cmdb:resource:" + meta.name + ":view"])
             if (hasPermission) {
               const children = meta.children
               if (children && children.length > 0) {

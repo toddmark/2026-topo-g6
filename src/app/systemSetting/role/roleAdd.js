@@ -895,7 +895,6 @@ export default {
 
     roleTemplateChange(val) {
       this.refreshMenuTree = false;
-      this.tableDataBackToRole.permissionIdList = [];
       // 资源限定权限
       if (val === 'custom') {
         this.topoPermission.tableData = this.copyData.topo;
