@@ -1631,6 +1631,7 @@ export default {
       const { resourceId } = this.settingData;
 
       this.loading = true;
+      this.vlanCfmBtnLoading = true;
       const params = await getParamsByOtherCredential({
         editPortForm: this.editPortForm,
         portData,
@@ -1639,12 +1640,14 @@ export default {
       });
       const securityConfigRes = await securityConfig(params);
       this.loading = false;
+      this.vlanCfmBtnLoading = false;
 
       if (!securityConfigRes.success || !securityConfigRes.data) {
         return this.$errorTip(securityConfigRes.message);
       } else if (securityConfigRes.data) {
         // 提示成功
         this.$success(securityConfigRes.message);
+        this.closeEditVlanDialog();
         this.repaintChart();
       }
     },
