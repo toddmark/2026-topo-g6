@@ -379,7 +379,6 @@ export default {
       // get anchor
       const mode = this.graph.getCurrentMode();
       const targetName = evt.target.get("name");
-
       // 编辑态
       if (mode === "editNode") {
         // 双击链路的特殊逻辑
@@ -435,6 +434,9 @@ export default {
         const result = edgesToServer([item], false)[0];
         this.$refs["rightAttrBox"].toggleVisible(result, this.config);
         this.editId = model.id;
+      } else if (mode === "editEdge") {
+        this.$message.error("【添加链路】无双击功能")
+        return;
       } else {
         // 运行态
         if (model.resourceId && model.resourceClass) {
