@@ -9,6 +9,10 @@ export default {
       type: Object,
       default: () => ({}),
     },
+    type: {
+      type: String,
+      default: "",
+    },
   },
   data() {
     return {
@@ -20,14 +24,14 @@ export default {
       this.$emit("close");
     },
     async confirm() {
-      const { credentialName, portData } = this;
+      const { credentialName, portData, type } = this;
       const option = this.options.find(
         (option) => option.value === credentialName
       );
 
       if (option) {
         const { credential } = option;
-        this.$emit("confirm", { credentialObj: credential, portData });
+        this.$emit("confirm", { credentialObj: credential, portData, type });
       }
     },
   },
