@@ -36,7 +36,7 @@ export const getTableConfig = ({ vm, resourceClass }) => {
         enum: BUSSINESS_TYPE,
       },
       { name: "bizType", label: "设备类型", width: 80 },
-      { name: "bizLabel", label: "设备名称", width: 80 },
+      { name: "bizLabel", label: "设备别名", width: 80 },
       { name: "bizLocation", label: "设备地理位置", width: 120 },
       { name: "bizComment", label: "备注", width: 150 },
     ],
@@ -98,7 +98,7 @@ export const label2Key = {
   ["设备类型"]: {
     key: "bizType",
   },
-  ["设备名称"]: {
+  ["设备别名"]: {
     key: "bizLabel",
   },
   ["设备地理位置"]: {
