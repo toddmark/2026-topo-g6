@@ -211,6 +211,7 @@ import {
   updateArrowColor,
   globalConfigApplyElement,
   allNodesIsSyncNode,
+  floatImageTool,
 } from "../g6Assets/utils";
 
 // mixins
@@ -1096,7 +1097,7 @@ export default {
           let node = this.graph.addItem("node", model);
           node.hide();
           if (!this.isEdit) {
-            node.enableCapture(false);
+            floatImageTool(this.graph).disableInteract();
           }
 
           if (isLock) {

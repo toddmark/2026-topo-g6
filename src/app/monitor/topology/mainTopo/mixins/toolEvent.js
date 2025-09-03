@@ -1,13 +1,5 @@
 import G6 from "@antv/g6";
-import {
-  getAlignType,
-  executeAnimation,
-  isFloatImgById,
-  Grid,
-  formatEdgeLabel,
-  makeItemCapture,
-  TopoAlarmTool,
-} from "../../g6Assets/utils";
+import { getAlignType, executeAnimation, isFloatImgById, Grid, formatEdgeLabel, floatImageTool } from "../../g6Assets/utils";
 import { mode } from "crypto-js";
 import { nodeLabelOptions, linkLabelOptions, floatBg, layoutWithoutSub } from "../../constant";
 import { exportPosition, getTopology, importPosition } from "@/api/topology";
@@ -93,8 +85,8 @@ export default {
             });
             fullCall();
           }
-          this.updateCurrentHull();
-          makeItemCapture(floatNodes, false);
+          this.updateCurrentHull()
+          floatImageTool(this.graph).disableInteract();
           break;
 
         case "edit":
@@ -113,8 +105,8 @@ export default {
           });
           this.renderBackgroundImg();
           this.sortLayerOrder();
-          this.updateCurrentHull();
-          makeItemCapture(floatNodes, true);
+          this.updateCurrentHull()
+          floatImageTool(this.graph).enableInteract();
           break;
 
         case "save":
