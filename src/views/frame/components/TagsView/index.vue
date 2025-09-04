@@ -1026,6 +1026,8 @@ export default {
     .tab-title {
       display: inline-block;
       width: 90%;
+      text-overflow: ellipsis;
+      overflow: hidden;
     }
     .tag-front-icon {
       position: relative;

@@ -850,7 +850,7 @@ export default {
       }
 
       const result = await this.$hiteConfirm(
-        "是否删除所选节点或链路？",
+        "是否删除所选？",
         "提示",
         {
           type: "warning",
