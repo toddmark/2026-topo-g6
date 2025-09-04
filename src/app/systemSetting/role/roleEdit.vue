@@ -287,6 +287,7 @@
       border: 1px solid var(--static-table-wrapper-border-color);
       border-right: none;
       // margin-right: 32px;
+      cursor: pointer;
       ul {
         width: 88px;
         padding: 0;
