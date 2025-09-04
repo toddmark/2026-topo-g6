@@ -257,7 +257,6 @@ export default {
             res.push(meta);
           } else {
             const hasPermission = temp["cmdb:resource:" + meta.name + ":view"] || this.$ifLikeAdministrator();
-            console.log(`☢️ ~ walk ~ hasPermission:`, temp["cmdb:resource:" + meta.name + ":view"])
             if (hasPermission) {
               const children = meta.children
               if (children && children.length > 0) {

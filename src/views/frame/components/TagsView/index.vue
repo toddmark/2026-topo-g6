@@ -79,7 +79,8 @@
         </li>
       </ul>
       <div class="switch-btn more-btn" v-show="showSwitch" @click="moveLeft" slot="reference">
-        <i class="iconfont switch-icon">&#xe622;</i>
+        <!-- <i class="iconfont switch-icon">&#xe622;</i> -->
+        更多<i class="el-icon-arrow-down el-icon--right"></i>
       </div>
     </el-popover>
 
@@ -741,12 +742,18 @@ export default {
 
     &.next-btn {
       border-left: 1px solid var(--tags-view-border-color);
-      right: 24px;
+      right: 64px;
     }
 
     &.more-btn {
-      border-left: 1px solid var(--tags-view-border-color);
+      width: 64px;
+      height: 36px;
+      top: 2px;
+      border: 1px solid var(--tags-view-border-color);
       right: 0;
+      border-radius: 4px;
+      line-height: 36px;
+      font-size: 14px;
     }
 
   }
