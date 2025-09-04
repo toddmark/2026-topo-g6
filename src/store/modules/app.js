@@ -1,5 +1,6 @@
 import orgService from '@/api/systemSetting/org/orgService'
 import Cookies from 'js-cookie';
+import { queryNtpClient } from "../utils/app/request";
 
 const state = {
   sidebar: {
@@ -28,6 +29,10 @@ const state = {
   systemFavicon: "",
   // 版权名称
   systemAuthorization: "",
+  // 系统时间
+  systemTime: void 0,
+  // 当前所用ntp服务地址
+  activeNtpServer: null,
   // 是否支持音频自动播放
   supportAutoplayAudio: false,
   // 是否点击过已确认告警
@@ -102,6 +107,11 @@ const mutations = {
       // add ts to refresh favicon to empty
       faviconDom.href = `/favicon_empty.ico?ts=${Date.now()}`;
     }
+  },
+  SET_SYSTEM_TIME: (state, data) => {
+    const { dateTime, activeNtpServer } = data;
+    state.systemTime = dateTime;
+    state.activeNtpServer = activeNtpServer;
   },
   SET_SHOW_HELP_CENTER_DIALOG: (state, showHelpCenterDialog) => {
     state.showHelpCenterDialog = showHelpCenterDialog;
@@ -186,6 +196,15 @@ const actions = {
         reject(error)
       })
     })
+  },
+  setSystemTime({ commit }, data) {
+    commit("SET_SYSTEM_TIME", data);
+  },
+  async querySystemTime({ commit }) {
+    const { data } = await queryNtpClient();
+    const { dateTime, activeNtpServer } = data;
+
+    commit("SET_SYSTEM_TIME", { dateTime, activeNtpServer });
   },
   openHelpCenterDialog({ commit }) {
     commit('SET_SHOW_HELP_CENTER_DIALOG', true);
