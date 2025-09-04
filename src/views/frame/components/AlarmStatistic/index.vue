@@ -5,7 +5,7 @@
       :value="count"
       :max="99"
     >
-      <el-tooltip :value="!contextMenuVisible" content="当前告警" effect="dark" placement="bottom">
+      <el-tooltip content="当前告警" effect="dark" placement="bottom" >
         <div
           class="msg-wrapper"
           @click="toMonitorAlarmPage"
