@@ -22,6 +22,7 @@
             <hite-input-number
               controls-position="right"
               v-model="form.width"
+              @change="updateNodeInfo"
               :min="500"
               :max="50000"
             ></hite-input-number>
