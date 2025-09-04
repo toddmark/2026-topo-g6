@@ -3,6 +3,7 @@ import formService from '@/api/form/formService.js';
 import formDataService from "@/api/form/formDataService.js";
 import discoveryMixin from "@/app/resource/db/discoveryMixin.js"
 import { getArray } from "@/utils/index";
+import DebounceUtil from "@/utils/lodash/debounceUtil";
 import metaResource from "@/app/components/meta/resource/index.vue";
 import UploadExcel from '@/components/element-admin/UploadExcel/index.vue'
 import ImportDialog from "./components/importDialog/index.vue";
@@ -99,11 +100,18 @@ export default {
     },
   },
   created() {
+    // 3000ms内，只执行最后一次，避免socket频繁推送时，导致页面频繁刷新
+    this.debounceUtil.add(this.refreshTree, 3000);
+    this.debounceUtil.add(this.refreshPage, 3000);
   },
   mounted() {
     this.cacheHosts().then(() => {
       this.refreshTree(true);
     })
+  },
+  beforeDestroy() {
+    this.debounceUtil.removeAll();
+    this.debounceUtil = null;
   },
   data() {
     return {
@@ -184,7 +192,8 @@ export default {
       ipPage: [],
       ipPageCopy: [],
       hideZeroLeafNode: true,
-      treeDataCopy: []
+      treeDataCopy: [],
+      debounceUtil: new DebounceUtil(),
     }
   },
   methods: {
