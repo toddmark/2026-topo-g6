@@ -223,6 +223,26 @@ export default function registryNode(options = {}, unregister) {
           });
         }
 
+        if (config?.resourceInfo?.isSRM) {
+          const realWidth = width / 50 * 28;
+          const realHeight = height / 50 * 16;
+          let y = 0;
+          if (config.resourceInfo.isRM) {
+            y += height / 50 * 16;
+          }
+          group.addShape('image', {
+            attrs: {
+              x: -realWidth / 2,
+              y,
+              width: realWidth,
+              height: realHeight,
+              img: '/static/images/topo/SRM.svg',
+            },
+            name: 'rm-device-node-srm-image-shape',
+            draggable: true,
+          });
+        }
+
         if (portList) {
           group.addShape('marker', {
             attrs: {
