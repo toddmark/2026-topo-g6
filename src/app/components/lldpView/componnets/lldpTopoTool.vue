@@ -125,21 +125,11 @@
 
               <div class="help-item">
                 <div class="help-item-img">
-                  <!-- <img src="/static/images/topo/lldp-quick-help/loop-block-link.png"> -->
-                  <svg-icon icon-class="lldp-loop-block-link" style="width: 60px; height: 20px;" />
-                </div>
-                <div class="help-item-text">
-                  环网阻塞链路
-                </div>
-              </div>
-
-              <div class="help-item">
-                <div class="help-item-img">
                   <!-- <img src="/static/images/topo/lldp-quick-help/loop-block-port.png"> -->
                   <svg-icon icon-class="lldp-loop-block-port" style="width: 60px; height: 20px;" />
                 </div>
                 <div class="help-item-text">
-                  环网阻塞端口
+                  阻塞链路与端口
                 </div>
               </div>
 
