@@ -265,26 +265,26 @@ body.light {
   --ip-address-status-bg-color: #FBFBFB;
   --ip-address-status-item-bg-color: #F2F2F2;
 
-  --ip-online-used-example-url: url(/static/images/ip/example-online-used-light.svg);
-  --ip-online-unused-example-url: url(/static/images/ip/example-online-light.svg);
-  --ip-offline-used-example-url: url(/static/images/ip/example-offline-used-light.svg);
-  --ip-offline-unused-example-url: url(/static/images/ip/example-offline-light.svg);
-  --ip-unknown-used-example-url: url(/static/images/ip/example-unknown-used-light.svg);
-  --ip-unknown-unused-example-url: url(/static/images/ip/example-unknown-light.svg);
+  --ip-online-used-example-url: url(~static/images/ip/example-online-used-light.svg);
+  --ip-online-unused-example-url: url(~static/images/ip/example-online-light.svg);
+  --ip-offline-used-example-url: url(~static/images/ip/example-offline-used-light.svg);
+  --ip-offline-unused-example-url: url(~static/images/ip/example-offline-light.svg);
+  --ip-unknown-used-example-url: url(~static/images/ip/example-unknown-used-light.svg);
+  --ip-unknown-unused-example-url: url(~static/images/ip/example-unknown-light.svg);
 
-  --ip-start-end-url: url(/static/images/ip/start-end-light.svg);
-  --ip-unknown-url: url(/static/images/ip/unknown-light.svg);
-  --ip-online-url: url(/static/images/ip/online-light.svg);
-  --ip-offline-url: url(/static/images/ip/offline-light.svg);
+  --ip-start-end-url: url(~static/images/ip/start-end-light.svg);
+  --ip-unknown-url: url(~static/images/ip/unknown-light.svg);
+  --ip-online-url: url(~static/images/ip/online-light.svg);
+  --ip-offline-url: url(~static/images/ip/offline-light.svg);
 
-  --ip-used: url(/static/images/ip/used-light.svg);
-  --ip-whitelisted: url(/static/images/ip/whitelisted-light.svg);
+  --ip-used: url(~static/images/ip/used-light.svg);
+  --ip-whitelisted: url(~static/images/ip/whitelisted-light.svg);
 
-  --ip-online-footer-url: url(/static/images/ip/footer-online-light.svg);
-  --ip-offline-footer-url: url(/static/images/ip/footer-offline-light.svg);
-  --ip-unknown-footer-url: url(/static/images/ip/footer-unknown-light.svg);
-  --ip-used-footer-url: url(/static/images/ip/footer-used-light.svg);
-  --ip-whitelisted-footer-url: url(/static/images/ip/footer-whitelisted-light.svg);
+  --ip-online-footer-url: url(~static/images/ip/footer-online-light.svg);
+  --ip-offline-footer-url: url(~static/images/ip/footer-offline-light.svg);
+  --ip-unknown-footer-url: url(~static/images/ip/footer-unknown-light.svg);
+  --ip-used-footer-url: url(~static/images/ip/footer-used-light.svg);
+  --ip-whitelisted-footer-url: url(~static/images/ip/footer-whitelisted-light.svg);
 
   // ip在线字体颜色
   --ip-online-font-color: #4AB83E;

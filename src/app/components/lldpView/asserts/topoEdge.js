@@ -176,7 +176,7 @@ const TopoEdge = (options, unregister) => {
           y: middlePoint.y - 7,
           width: 14,
           height: 14,
-          img: '/static/images/topo/lineHelp.svg',
+          img: require('@static/images/topo/lineHelp.svg'),
         },
         name: "block-line-shape"
       })
@@ -225,7 +225,7 @@ const TopoEdge = (options, unregister) => {
             y: blockPoint.y - 10,
             width: 20,
             height: 20,
-            img: '/static/images/topo/blockPort.svg',
+            img: require('@static/images/topo/blockPort.svg'),
           },
           name: "block-port-shape"
         })
@@ -431,7 +431,7 @@ const TopoEdge = (options, unregister) => {
         y: middlePoint.y - 7,
         width: 14,
         height: 14,
-        img: '/static/images/topo/linkPlus.svg',
+        img: require('@static/images/topo/linkPlus.svg'),
       },
       name: "block-line-shape"
     })

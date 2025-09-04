@@ -451,7 +451,7 @@
                     </span>
                   </div>
                   <div class="offset-left item">
-                    <img class="special-num" src="/static/images/topo/help/alarmDes.svg" alt="" />
+                    <img class="special-num" src="@static/images/topo/help/alarmDes.svg" alt="" />
                     <span>数字含义：资源实时告警数量</span><br />
                     <span>颜色含义：资源实时告警的最高异常等级颜色</span>
                   </div>
@@ -460,53 +460,53 @@
               <div class="card-panel top-box">
                 <div class="col-one">
                   <div class="item">
-                    <img src="/static/images/topo/help/bubble.svg" alt="" />
+                    <img src="@static/images/topo/help/bubble.svg" alt="" />
                     <span>告警气泡效果</span>
                   </div>
                   <div class="item">
-                    <img src="/static/images/topo/help/animation.svg" alt="" />
+                    <img src="@static/images/topo/help/animation.svg" alt="" />
                     <span>告警闪烁效果</span>
                   </div>
                   <div class="item">
-                    <img src="/static/images/topo/help/offline.svg" alt="" />
+                    <img src="@static/images/topo/help/offline.svg" alt="" />
                     <span>资源离线状态</span>
                   </div>
                   <div class="item">
-                    <img src="/static/images/topo/help/performance.svg" alt="" />
+                    <img src="@static/images/topo/help/performance.svg" alt="" />
                     <span>性能光圈效果</span>
                   </div>
                   <div class="item">
-                    <img src="/static/images/topo/help/rm.svg" alt="" />
+                    <img src="@static/images/topo/help/rm.svg" alt="" />
                     <span>环网管理器</span>
                   </div>
                   <div class="item">
-                    <img src="/static/images/topo/help/childRm.svg" alt="" />
+                    <img src="@static/images/topo/help/childRm.svg" alt="" />
                     <span>子环网管理器</span>
                   </div>
                 </div>
                 <div class="col-two">
                   <div class="item">
-                    <img src="/static/images/topo/help/normalLink.svg" alt="" />
+                    <img src="@static/images/topo/help/normalLink.svg" alt="" />
                     <span>正常链路</span>
                   </div>
                   <div class="item">
-                    <img src="/static/images/topo/help/errorLink.svg" alt="" />
+                    <img src="@static/images/topo/help/errorLink.svg" alt="" />
                     <span>告警链路</span>
                   </div>
                   <div class="item">
-                    <img src="/static/images/topo/help/deviceOff.svg" alt="" />
+                    <img src="@static/images/topo/help/deviceOff.svg" alt="" />
                     <span>疑似掉线链路</span>
                   </div>
                   <div class="item">
-                    <img src="/static/images/topo/help/rBlockPort.svg" alt="" />
+                    <img src="@static/images/topo/help/rBlockPort.svg" alt="" />
                     <span>阻塞链路与端口</span>
                   </div>
                   <div class="item">
-                    <img src="/static/images/topo/help/softLink.svg" alt="" />
+                    <img src="@static/images/topo/help/softLink.svg" alt="" />
                     <span>软件连接链路</span>
                   </div>
                   <div class="item">
-                    <img src="/static/images/topo/help/logicalLink.svg" alt="" />
+                    <img src="@static/images/topo/help/logicalLink.svg" alt="" />
                     <span>示意链路</span>
                   </div>
                 </div>
@@ -515,7 +515,7 @@
                 <div class="col-one">
                   <div class="item">
                     <div class="title">红色包裹内为网络风暴波及的设备</div>
-                    <img class="net-storm" src="/static/images/topo/help/netStorm.svg" alt="" />
+                    <img class="net-storm" src="@static/images/topo/help/netStorm.svg" alt="" />
                   </div>
                   <div class="item">
                     <div>

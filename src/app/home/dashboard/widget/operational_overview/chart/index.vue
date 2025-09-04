@@ -80,7 +80,7 @@ export default {
       left: 50%;
       top: 50%;
       transform: translate(-145px, -50%);
-      background: url('/static/images/widget/wd_run_overview_earth.webp');
+      background: url('~static/images/widget/wd_run_overview_earth.webp');
       font-weight: 700;
       font-size: 20px;
       color: #262626;
@@ -103,7 +103,7 @@ export default {
       width: 98px;
       height: 98px;
       position: absolute;
-      background: url('/static/images/widget/wd_run_overview_ball.svg');
+      background: url('~static/images/widget/wd_run_overview_ball.svg');
       text-align: center;
 
       &.perf {

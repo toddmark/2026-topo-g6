@@ -6,6 +6,8 @@ import {
   getDecimalPlaces,
   getString,
   toLoginPage,
+  getUrlByCode,
+  addVersionOnUrl,
 } from "@/utils/index";
 import filterUtils from "@/utils/filterUtils";
 import formUtils from "@/app/form/service/formUtils";
@@ -25,6 +27,8 @@ import mibOidService from '@/api/monitor/mibOidService.js';
 export default {
   path2Value,
   __getDecimalPlaces: getDecimalPlaces,
+  $getUrlByCode: getUrlByCode,
+  $addVersionOnUrl: addVersionOnUrl,
   $hiteConfirm(message, title, options) {
     return MessageBox.confirm(message, title, options)
   },
@@ -701,11 +705,6 @@ export default {
     } else {
       let dt = new Date(v);
       return dt
-    }
-  },
-  __getImgSrc(code) {
-    if (code != null && code != '') {
-      return `ops/api/v1/icon/download/${code}`;
     }
   },
   //时间戳格式化，diff单位：毫秒

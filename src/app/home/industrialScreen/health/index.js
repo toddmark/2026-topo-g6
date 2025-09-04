@@ -56,6 +56,9 @@ export default {
         }
       });
     },
+    getDeviceImage(name) {
+      return require("@static/images/industrialScreen/"+name+ ".svg");
+    },
   },
   beforeDestroy() {
 

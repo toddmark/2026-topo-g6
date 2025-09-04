@@ -58,13 +58,13 @@
                   <hite-select v-model="form.lineShape" @change="updateForm('lineShape')" placeholder="请选择">
                     <el-option v-for="item in shapeOptions" :key="item.value" :label="item.label" :value="item.value">
                       <span>
-                        <img :src="`/static/images/topo/arrow/${item.value}.svg`" />
+                        <img :src="getLineShapeImg(item.value)" />
                         {{ item.label }}
                       </span>
                     </el-option>
                   </hite-select>
                   <div class="line-shape-selected">
-                    <img :src="`/static/images/topo/arrow/${form.lineShape}.svg`" />
+                    <img :src="getLineShapeImg(form.lineShape)" />
                   </div>
                 </hite-form-item>
               </hite-col>
@@ -73,14 +73,13 @@
                   <hite-select v-model="form.lineDash" @change="updateForm('lineDash')" placeholder="请选择">
                     <el-option v-for="item in typeOptions" :key="item.value" :label="item.label" :value="item.value">
                       <span>
-                        <img :src="`/static/images/topo/arrow/${item.img}.svg`" />
+                        <img :src="getLineShapeImg(item.img)" />
                         {{ item.label }}
                       </span>
                     </el-option>
                   </hite-select>
                   <div class="line-shape-selected">
-                    <img :src="`/static/images/topo/arrow/${form.lineDash === 1 ? 'topo-line' : 'dash'
-                      }.svg`" />
+                    <img :src="getLineShapeImg(form.lineDash === 1 ? 'topo-line' : 'dash')" />
                   </div>
                 </hite-form-item>
               </hite-col>
@@ -90,13 +89,13 @@
                     @change="updateForm('lineArrow')">
                     <el-option v-for="item in arrowOptions" :key="item.value" :label="item.label" :value="item.value">
                       <span>
-                        <img :src="`/static/images/topo/arrow/${item.img}.svg`" />
+                        <img :src="getLineShapeImg(item.img)" />
                         {{ item.label }}
                       </span>
                     </el-option>
                   </hite-select>
                   <div class="line-shape-selected">
-                    <img :src="`/static/images/topo/arrow/${form.lineArrow}.svg`" />
+                    <img :src="getLineShapeImg(form.lineArrow)" />
                   </div>
                 </hite-form-item>
               </hite-col>
@@ -387,6 +386,10 @@ export default {
       this.form = {
         ...initForm,
       };
+    },
+
+    getLineShapeImg(value) {
+      return require(`@static/images/topo/arrow/${value}.svg`);
     },
   },
 };

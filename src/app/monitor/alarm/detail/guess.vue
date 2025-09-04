@@ -3,7 +3,7 @@
     <div class="row-title">
       <div class="prefix-icon">
         <img
-          src="/static/images/topo/lighting.svg"
+          src="@static/images/topo/lighting.svg"
           width="100%"
           height="100%"
         />

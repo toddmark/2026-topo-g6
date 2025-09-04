@@ -132,7 +132,7 @@
               style="display: flex; flex-direction: column; align-items: center"
             >
               <img
-                src="/static/images/health_100.svg"
+                src="@static/images/health_100.svg"
                 style="width: 800px; height: 320px; display: flex"
               />
               <div class="score_100_font">当前摄像头质量健康</div>

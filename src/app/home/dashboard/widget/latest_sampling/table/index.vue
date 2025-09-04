@@ -291,9 +291,6 @@ export default {
   },
   mounted() {
     this.init()
-    window.repaintTable = () => {
-      this.repaintTable();
-    }
   },
   methods: {
     init() {

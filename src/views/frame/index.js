@@ -566,7 +566,7 @@ export default {
         const h = image.height
         this.systemLogoWidth = w / h * 39
       };
-      image.src = 'ops/api/v1/icon/download/' + systemLogo;
+      image.src = $getUrlByCode(systemLogo);
     },
     scrollHandler(event) {
       const container = this.$refs.headerMenu;

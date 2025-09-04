@@ -418,7 +418,7 @@ export default {
           },
           collapsedSubstituteIcon: {
             show: true,
-            img: "ops/api/v1/icon/download/topology_group_default",
+            img: $getUrlByCode("topology_group_default"),
             width: 72,
             height: 72,
           },

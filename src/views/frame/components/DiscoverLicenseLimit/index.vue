@@ -13,7 +13,7 @@
             <div class="body-left">
               <img
                 class="fulled-icon"
-                src="/static/images/resource/fulled/icon.svg"
+                src="@static/images/resource/fulled/icon.svg"
                 alt=""
               />
             </div>

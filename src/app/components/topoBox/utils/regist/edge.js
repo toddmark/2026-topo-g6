@@ -55,7 +55,7 @@ const addBlock = (args = {}) => {
         y: blockPoint.y - 10,
         width: 20,
         height: 20,
-        img: "/static/images/topo/blockPort.svg",
+        img: require("@static/images/topo/blockPort.svg"),
       },
       name: "block-port-shape",
     });
@@ -68,7 +68,7 @@ const addBlock = (args = {}) => {
         y: middlePoint.y - 10,
         width: 20,
         height: 20,
-        img: "/static/images/topo/blockLine.svg",
+        img: require("@static/images/topo/blockLine.svg"),
       },
       name: "block-line-shape",
     });
@@ -111,7 +111,7 @@ export default function registryEdge(options = {}, unregister) {
           y: centerImage.y - 10,
           width: 20,
           height: 20,
-          img: '/static/images/topo/question.svg',
+          img: require('@static/images/topo/question.svg'),
         },
         name: "block-port-shape"
       })
@@ -135,7 +135,7 @@ export default function registryEdge(options = {}, unregister) {
           y: centerImage.y - 7,
           width: 14,
           height: 14,
-          img: "/static/images/topo/linkPlus.svg",
+          img: require("@static/images/topo/linkPlus.svg"),
         },
         name: "block-line-shape",
       });

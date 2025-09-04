@@ -41,12 +41,12 @@ const lldpNode = (options, unregister) => {
 
         const mode = ref.graph?.getCurrentMode();
 
-        let whichImg = '/static/images/topo/lldp-default-node.svg';
+        let whichImg = require('@static/images/topo/lldp-default-node.svg');
         const nodeData =  datas[0]
         if(nodeData.resourceId && nodeData.metaClass) { // 有resourceId，则取metaClass对应的图片
           const metaClassIcon = ref.__getMetaIcon(nodeData.metaClass)
           if(metaClassIcon) {
-            whichImg = `ops/api/v1/icon/download/${metaClassIcon}`
+            whichImg = $getUrlByCode(metaClassIcon)
           }
         }
 

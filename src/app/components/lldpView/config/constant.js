@@ -124,7 +124,7 @@ export const lldpNodeData = {
     },
   },
   labelCfg: {},
-  img: "/static/images/topo/lldp-default-node.svg",
+  img: require('@static/images/topo/lldp-default-node.svg'),
   config: {
     nodeType: "lldp-node",
     tipInfo: [],

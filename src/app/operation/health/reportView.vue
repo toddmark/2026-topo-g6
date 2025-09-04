@@ -47,11 +47,11 @@
           <div class="report-details" v-if="reportComputed.issueCount>0" style="display: flex;flex-direction: column;">
             <div v-for="category in report.categoryList" :key="category.name" v-if="category.itemList && category.itemList.length" class="report-detail" style="display: flex;flex-direction: column;background: #FBFBFB;border-radius: 4px 4px 4px 4px;margin-top: 5px;padding: 16px 45px 1px 45px;" >
               <div class="category" style="display: flex; align-items: center;padding-bottom: 11px;">
-                <img :src="'/static/images/health/health_'+category.name+'.svg'" style="width: 16px; height: 16px;" />
+                <img :src="getHealthCategory(category.name)" style="width: 16px; height: 16px;" />
                 <span class="category-label" style="font-size: 14px;font-weight: 600;color: #262626;line-height: 22px;padding-left: 8px">{{category.description}}</span>
               </div>
               <div v-for="item in category.itemList" :key="item.name" v-if="item.ipList && item.ipList.length" class="item" style="display: flex;padding-bottom: 10px;">
-                <img :src="'/static/images/health/health_point.svg'" style="width: 16px; height: 16px;padding: 8px 5px 2px 5px" />
+                <img src="@static/images/health/health_point.svg" style="width: 16px; height: 16px;padding: 8px 5px 2px 5px" />
                 <span style="padding-left: 8px;display: flex;flex-wrap: wrap;">
                   <span class="item-label" style="display: flex;font-size: 14px;font-weight: 400;color: #262626;line-height: 22px;">{{item.label}}：</span>
                   <span v-for="ip in item.ipList" :key="ip" class="ip" style="display: flex;font-size: 14px;font-weight: 400;color: #262626;line-height: 22px;height: 24px;background: #F4F4F5;border-radius: 4px 4px 4px 4px;opacity: 1;border: 1px solid #E9E9EB;margin-right: 4px;margin-bottom: 10px; padding: 1px 8px 1px 8px;">{{ip}}</span>
@@ -60,7 +60,7 @@
             </div>
           </div>
           <div class="report-details" v-if="reportComputed.issueCount===0" style="display: flex;flex-direction: column;align-items: center;">
-            <img src="/static/images/health_100.svg"  style="width: 800px; height: 320px; display: flex;" />
+            <img src="@static/images/health_100.svg"  style="width: 800px; height: 320px; display: flex;" />
             <div class="score_100_font" style="display: flex;height: 24px;font-size: 16px;color: #262626;line-height: 24px;">当前网络环境健康</div>
           </div>
           <div class="report-end" style="min-height: 200px;display: flex;flex-direction: column;align-items: center;">

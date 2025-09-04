@@ -325,7 +325,7 @@ const TopoEdge = (options, unregister) => {
             y: blockPoint.y - 10,
             width: 20,
             height: 20,
-            img: "/static/images/topo/blockPort.svg",
+            img: require("@static/images/topo/blockPort.svg"),
           },
           name: "block-port-shape",
         });

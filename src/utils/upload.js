@@ -151,7 +151,7 @@ export const uploadBase64Img = async (params = {}) => {
 
   results.forEach(({ fullMatch, code, data, status }) => {
     if (status === "fulfilled") {
-      const url = `ops/api/v1/icon/download/${data}`;
+      const url = $getUrlByCode(data);
       content = content.replace(fullMatch, `<img src="${url}" />`);
     } else {
       const fullMatchWithFailClass = addStyleToImgString(fullMatch, {

@@ -13,13 +13,13 @@
             <div class="bg-webm">
               <video autoplay loop>
                 <source
-                  src="/static/images/custom/zjm/centerEarth.webm"
+                  src="@static/images/custom/zjm/centerEarth.webm"
                   type="video/webm"
                 />
               </video>
               <video autoplay loop>
                 <source
-                  src="/static/images/custom/zjm/centerEarthLine.webm"
+                  src="@static/images/custom/zjm/centerEarthLine.webm"
                   type="video/webm"
                 />
               </video>
@@ -294,7 +294,7 @@ export default {
       width: 96px;
       height: 96px;
       position: absolute;
-      background: url("/static/images/custom/zjm/bg-bubble.svg");
+      background: url("~static/images/custom/zjm/bg-bubble.svg");
       background-size: contain;
       text-align: center;
 

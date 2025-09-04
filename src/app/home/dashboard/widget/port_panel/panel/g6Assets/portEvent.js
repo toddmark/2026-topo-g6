@@ -141,7 +141,7 @@ export default {
                   ])
                   imgShape.setMatrix(newImgShapeMatrix)
                 };
-                image.src = 'ops/api/v1/icon/download/' + img;
+                image.src = $getUrlByCode(img);
               } else {
                 imgShape = group.addShape('image', {
                   attrs: {
@@ -149,7 +149,7 @@ export default {
                     y: -nodeHeight / 2,
                     width: nodeWidth,
                     height: nodeHeight,
-                    img: 'ops/api/v1/icon/download/' + img,
+                    img: $getUrlByCode(img),
                   },
                   name: 'port-image-shape',
                   draggable: false,

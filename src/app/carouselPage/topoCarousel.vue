@@ -50,7 +50,7 @@ export default {
 
 <style lang="scss" scoped>
 .container {
-  background-image: url("/static/images/custom/zjm/topobg.png");
+  background-image: url("~static/images/custom/zjm/topobg.png");
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;

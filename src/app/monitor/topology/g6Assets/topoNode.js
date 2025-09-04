@@ -47,8 +47,8 @@ const TopoNode = (options, unregister) => {
         this.renderHaloCircie(cfg, group);
 
         const zoomImg = [
-          '/static/images/topo/node_default.png',
-          `${img.includes('/static') ? img : `ops/api/v1/icon/download/${img}`} `
+          require("@static/images/topo/node_default.png"),
+          $addVersionOnUrl(`${img.includes('/static') ? img : `ops/api/v1/icon/download/${img}`}`)
         ];
         let whichImg = zoomImg[1];
         let zoom = null;
@@ -288,7 +288,7 @@ const TopoNode = (options, unregister) => {
               y: (height - width / 50 * 25) / 2,
               width: width / 50 * 25,
               height: width / 50 * 25,
-              img: '/static/images/topo/hasDelete.svg',
+              img: require("@static/images/topo/hasDelete.svg"),
             },
             name: 'delete-node-image-shape',
             draggable: true,
@@ -315,7 +315,7 @@ const TopoNode = (options, unregister) => {
               y: (height - width / 50 * 25) / 2,
               width: width / 50 * 25,
               height: width / 50 * 25,
-              img: '/static/images/topo/offline.svg',
+              img: require("@static/images/topo/offline.svg"),
             },
             name: 'offline-node-image-shape',
             draggable: true,
@@ -346,7 +346,7 @@ const TopoNode = (options, unregister) => {
               y: 0,
               width: realWidth,
               height: realHeight,
-              img: '/static/images/topo/RM.svg',
+              img: require("@static/images/topo/RM.svg"),
             },
             name: 'rm-device-node-image-shape',
             draggable: true,
@@ -366,7 +366,7 @@ const TopoNode = (options, unregister) => {
               y,
               width: realWidth,
               height: realHeight,
-              img: '/static/images/topo/SRM.svg',
+              img: require("@static/images/topo/SRM.svg"),
             },
             name: 'rm-device-node-srm-image-shape',
             draggable: true,
@@ -639,7 +639,7 @@ const TopoNode = (options, unregister) => {
               y: iconY,
               width: iconSize,
               height: iconSize,
-              img: '/static/images/topo/lighting.svg',
+              img: require("@static/images/topo/lighting.svg"),
             },
             name: 'node-storm-alarm-connector-rect',
             draggable: true,

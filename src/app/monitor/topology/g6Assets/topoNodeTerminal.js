@@ -31,7 +31,7 @@ const TopoNodeTerminal = (options, unregister) => {
         } = cfg;
         width = width || 50;
         height = height || 50;
-        img = img || '/static/images/topo/terminal-location-node.svg';
+        img = img || require("@static/images/topo/terminal-location-node.svg");
         const keyShape = group.addShape('image', {
           attrs: {
             x: 0,

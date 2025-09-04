@@ -604,7 +604,7 @@ export default {
           },
           collapsedSubstituteIcon: {
             show: true,
-            img: "ops/api/v1/icon/download/topology_group_default",
+            img: this.$getUrlByCode("topology_group_default"),
             width: 72,
             height: 72,
           },
@@ -876,7 +876,7 @@ export default {
           miniMapDom.style.backgroundColor = backgroundSet.color;
         }
       } else if (backgroundSet.bgImg) {
-        const imgUrl = `background-image: url(ops/api/v1/icon/download/${backgroundSet.bgImg});`;
+        const imgUrl = `background-image: url(${this.$getUrlByCode(backgroundSet.bgImg)});`;
         const { bgStyle, bgImg } = backgroundSet;
         if (bgStyle || bgImg) {
           this.$refs.mountNode.style = imgUrl + bgStyle;

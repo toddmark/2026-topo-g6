@@ -21,7 +21,7 @@
           systemLogoWidth +
           'px; height: 45px; vertical-align: middle;'
         "
-        :src="'ops/api/v1/icon/download/' + systemLogo"
+        :src="$getUrlByCode(systemLogo)"
       />
       <svg-icon
         v-else
@@ -538,7 +538,7 @@ export default {
         const h = image.height;
         this.systemLogoWidth = (w / h) * 45;
       };
-      image.src = "ops/api/v1/icon/download/" + systemLogo;
+      image.src = $getUrlByCode(systemLogo);
     },
     resizeLoginImg() {
       let nowWidth = this.$refs.loginContainer.offsetWidth;
@@ -559,7 +559,7 @@ export default {
   min-height: 100px;
   width: 100%;
   min-width: 600px;
-  background: url(/static/images/login.svg) no-repeat;
+  background: url(~static/images/login.svg) no-repeat;
   background-size: cover;
   // background-size: 100% 100%;
   user-select: none;

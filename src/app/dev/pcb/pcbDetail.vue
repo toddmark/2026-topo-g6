@@ -88,7 +88,7 @@
               </main>
               <section class="designer-content">
                 <div class="canvas" :style="{width: form.width + 'px', height: form.height + 'px'}">
-                  <div :id="mountNodeId" key="3" style="display: flex; justify-content: center; align-items: center;" :style="form.background? 'background: url(ops/api/v1/icon/download/' + form.background + ')  50% 50% no-repeat; height: 100%;': ''"></div>
+                  <div :id="mountNodeId" key="3" style="display: flex; justify-content: center; align-items: center;" :style="form.background? `background: url(${$getUrlByCode(form.background)})` + ' 50% 50% no-repeat; height: 100%;': ''"></div>
                 </div>
               </section>
             </el-tab-pane>
@@ -98,7 +98,7 @@
     </section>
   </div>
 </template>
-  
+
 <script src="./pcbDetail.js">
 </script>
 
@@ -148,7 +148,7 @@
           height: 16px;
           background: var(--leftside-body-border-color);
         }
-        
+
       }
     }
     .designer-content {

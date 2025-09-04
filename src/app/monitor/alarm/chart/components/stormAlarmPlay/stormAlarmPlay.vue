@@ -753,7 +753,7 @@ export default {
 
       // const allResourceId = [];
 
-      let img = "/static/images/topo/collector.svg";
+      let img = require("@static/images/topo/collector.svg");
       const maxX = Math.max(...this.topoData.nodes.map((item) => item.x));
       const maxY = Math.max(...this.topoData.nodes.map((item) => item.y));
 

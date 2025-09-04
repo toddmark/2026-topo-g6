@@ -34,6 +34,7 @@ module.exports = {
       'vue$': 'vue/dist/vue.common.js',
       '@': resolve('src'),
       'static': resolve('static'),
+      '@static': resolve('static'),
     }
   },
   module: {
@@ -74,11 +75,11 @@ module.exports = {
         }
       },
       {
-        test: /\.(jpe?g|gif|svg)(\?.*)?$/,
+        test: /\.(jpe?g|gif|webp|svg)(\?.*)?$/,
         loader: 'url-loader',
-        exclude: [resolve('static/images'),resolve('src/icons')],
+        exclude: [resolve('src/icons')],
         options: {
-          limit: 10000000,
+          limit: 4096,
           name: utils.assetsPath('img/[name].[hash:7].[ext]?v=' + version)
         }
       },
@@ -86,7 +87,7 @@ module.exports = {
         test: /\.png$/,
         loader: 'url-loader',
         options: {
-          limit: 10000000,
+          limit: 4096,
           name: utils.assetsPath('img/[name].[hash:7].[ext]?v=' + version)
         }
       },

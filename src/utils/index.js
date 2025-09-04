@@ -201,6 +201,24 @@ export function isSystemUpTime({ indicatorName, itemName }) {
   return SYSTEM_UP_TIME === `${indicatorName}.${itemName}`;
 };
 
+export function getUrlByCode(code) {
+  if (code != null && code != "") {
+    return $addVersionOnUrl(`ops/api/v1/icon/download/${code}`);
+  }
+}
+window.$getUrlByCode = getUrlByCode;
+
+export function addVersionOnUrl(url) {
+  url = getString(url).trim();
+
+  let sign = url.indexOf("?") > -1 ? "&" : "?";
+
+  url += `${sign}v=${PRO_VERSION}`;
+
+  return url;
+}
+window.$addVersionOnUrl = addVersionOnUrl;
+
 export function tryParse(jsonString, defaultValue = {}, ifShowErr = true) {
   try {
     return JSON.parse(jsonString);

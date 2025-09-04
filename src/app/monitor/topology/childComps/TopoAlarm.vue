@@ -7,7 +7,7 @@
     <div v-if="$$hiteConfig.topo.config.topoAlarm.fixed" class="fixed-drag">
       <img
         @mousedown="mousedown"
-        :src="`/static/images/topo/toolbarBtn/drag-${$$theme}.svg`"
+        :src="getDragImg()"
         draggable="false"
       />
     </div>
@@ -752,6 +752,10 @@ export default {
         document.onmousemove = null;
         document.onmouseup = null;
       };
+    },
+
+    getDragImg() {
+      return require(`@static/images/topo/toolbarBtn/drag-${this.$$theme}.svg`);
     },
   },
 };

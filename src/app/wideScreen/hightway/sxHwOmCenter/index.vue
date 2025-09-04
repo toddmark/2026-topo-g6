@@ -80,7 +80,7 @@
   position: absolute;
   width: 1920px;
   height: 1080px;
-  background: url("/static/images/industrialScreen/highway/bg.png")
+  background: url("~static/images/industrialScreen/highway/bg.png")
     no-repeat;
   background-size: 100% auto;
   transform-origin: 0 0;
@@ -131,7 +131,7 @@
     position: absolute;
     width: 1920px;
     height: 120px;
-    background-image: url("/static/images/industrialScreen/highway/title_bg.png");
+    background-image: url("~static/images/industrialScreen/highway/title_bg.png");
   }
 
   .industrial-screen-top-image2 {
@@ -139,7 +139,7 @@
     width: 600px;
     height: 140px;
     left: 660px;
-    background-image: url("/static/images/industrialScreen/highway/title_bg2.png");
+    background-image: url("~static/images/industrialScreen/highway/title_bg2.png");
   }
 
   .industrial-screen-bottom-image {
@@ -147,14 +147,14 @@
     width: 1920px;
     height: 500px;
     bottom: 0;
-    background-image: url("/static/images/industrialScreen/highway/bottom_bg.png");
+    background-image: url("~static/images/industrialScreen/highway/bottom_bg.png");
   }
 
   .industrial-screen-title_bg {
     position: absolute;
     width: 1920px;
     height: 120px;
-    background-image: url("/static/images/industrialScreen/highway/title_bg.png");
+    background-image: url("~static/images/industrialScreen/highway/title_bg.png");
   }
 
   .map-container {

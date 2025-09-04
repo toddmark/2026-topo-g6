@@ -122,13 +122,13 @@
               :disabled="item.disabled"
             >
               <span>
-                <img :src="`/static/images/topo/arrow/${item.value}.svg`" />
+                <img :src="getTopoArrowImg(item.value)" />
                 {{item.label}}
               </span>
             </el-option>
           </hite-select>
           <div class="line-shape-selected">
-            <img :src="`/static/images/topo/arrow/${form.shape}.svg`" />
+            <img :src="getTopoArrowImg(form.shape)" />
           </div>
         </hite-form-item>
         <hite-form-item
@@ -158,16 +158,16 @@
               :value="item.value"
             >
               <span>
-                <img :src="`/static/images/topo/arrow/${item.img}.svg`" />
+                <img :src="getTopoArrowImg(item.img)" />
                 {{ item.label }}
               </span>
             </el-option>
           </hite-select>
           <div class="line-shape-selected">
             <img
-              :src="`/static/images/topo/arrow/${
+              :src="getTopoArrowImg(
                 form.style.lineDash === 1 ? 'topo-line' : 'dash'
-              }.svg`"
+              )"
             />
           </div>
         </hite-form-item>
@@ -188,13 +188,13 @@
               :value="item.value"
             >
               <span>
-                <img :src="`/static/images/topo/arrow/${item.img}.svg`" />
+                <img :src="getTopoArrowImg(item.img)" />
                 {{ item.label }}
               </span>
             </el-option>
           </hite-select>
           <div class="line-shape-selected">
-            <img :src="`/static/images/topo/arrow/${form.config.arrow}.svg`" />
+            <img :src="getTopoArrowImg(form.config.arrow)" />
           </div>
         </el-form-item>
 
@@ -496,6 +496,10 @@ export default {
       } else {
         console.error(new Error("检测到 updateForm 方法 item 类型错误"));
       }
+    },
+
+    getTopoArrowImg(val) {
+      return require(`@static/images/topo/arrow/${val}.svg`);
     },
 
     handleChange(val) {},

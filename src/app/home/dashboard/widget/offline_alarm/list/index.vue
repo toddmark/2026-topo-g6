@@ -65,7 +65,7 @@ export default {
           this.$refs.errNotice.open(res.message)
         }
       })
-  
+
     },
     toAlarm(hours) {
       this.$toPage({
@@ -95,7 +95,7 @@ export default {
   overflow-x: auto;
   margin: 0 auto;
   background: var(--dashboard-chart-bg);
-  
+
   .offline_alarm-body {
     min-width: 500px;
     min-height: 260px;
@@ -157,24 +157,24 @@ export default {
           white-space: nowrap;
         }
         &.offline_alarm-item-2 {
-          background: url('/static/images/widget/wd_offline_alarm_2.svg');
+          background: url('~static/images/widget/wd_offline_alarm_2.svg');
         }
         &.offline_alarm-item-4 {
-          background: url('/static/images/widget/wd_offline_alarm_4.svg');
+          background: url('~static/images/widget/wd_offline_alarm_4.svg');
         }
         &.offline_alarm-item-6 {
-          background: url('/static/images/widget/wd_offline_alarm_6.svg');
+          background: url('~static/images/widget/wd_offline_alarm_6.svg');
         }
         &.offline_alarm-item-8 {
-          background: url('/static/images/widget/wd_offline_alarm_8.svg');
+          background: url('~static/images/widget/wd_offline_alarm_8.svg');
         }
         &.offline_alarm-item-12 {
-          background: url('/static/images/widget/wd_offline_alarm_12.svg');
+          background: url('~static/images/widget/wd_offline_alarm_12.svg');
         }
         &.offline_alarm-item-24 {
-          background: url('/static/images/widget/wd_offline_alarm_24.svg');
+          background: url('~static/images/widget/wd_offline_alarm_24.svg');
         }
-        
+
       }
     }
   }

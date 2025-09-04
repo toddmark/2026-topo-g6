@@ -4,7 +4,7 @@
     <div class="health-container">
       <hite-lottie :options="bgImage" class="health-bg-image"/>
       <div class="health-device-bg"></div>
-      <img class="health-device-image" v-if="isReady" :src="'/static/images/industrialScreen/'+this.config.resourceClass[this.currentIndex].name+ '.svg'" />
+      <img class="health-device-image" v-if="isReady" :src="getDeviceImage(this.config.resourceClass[this.currentIndex].name)" />
       <span class="health-device-label" v-if="isReady">{{this.config.resourceClass[this.currentIndex].label}}</span>
       <span class="health-normal-count" v-if="isReady">{{this.healthDataList[this.currentIndex].normal}}</span>
       <span class="health-warning-count" v-if="isReady">{{this.healthDataList[this.currentIndex].warning}}</span>
@@ -44,7 +44,7 @@
     height: 208px;
     top: -22px;
     left: 0;
-    background-image: url(/static/images/industrialScreen/health_bg.png);
+    background-image: url("~static/images/industrialScreen/health_bg.png");
     background-size: 100% 100%;
   }
 

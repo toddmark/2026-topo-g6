@@ -62,7 +62,7 @@
                       @dragend="dragEndElement"
                       draggable="true"
                     >
-                      <img src="/static/images/devicePanel/device-panel-electric-rotate.svg"  style="width: 24px; height: 24px; vertical-align: middle;">
+                      <img src="@static/images/devicePanel/device-panel-electric-rotate.svg"  style="width: 24px; height: 24px; vertical-align: middle;">
                     </span>
                   </el-tooltip>
                 </div>
@@ -73,7 +73,7 @@
                       @dragend="dragEndElement"
                       draggable="true"
                     >
-                      <img src="/static/images/devicePanel/device-panel-optical-rotate.svg"  style="width: 24px; height: 24px; vertical-align: middle;">
+                      <img src="@static/images/devicePanel/device-panel-optical-rotate.svg"  style="width: 24px; height: 24px; vertical-align: middle;">
                     </span>
                   </el-tooltip>
                 </div>
@@ -84,7 +84,7 @@
                       @dragend="dragEndElement"
                       draggable="true"
                     >
-                      <img src="/static/images/devicePanel/device-panel-hybrid-rotate.svg"  style="width: 48px; height: 24px; vertical-align: middle;">
+                      <img src="@static/images/devicePanel/device-panel-hybrid-rotate.svg"  style="width: 48px; height: 24px; vertical-align: middle;">
                     </span>
                   </el-tooltip>
                 </div>
@@ -146,7 +146,7 @@
               </main>
               <section class="designer-content">
                 <div class="canvas" :style="{width: form.width + 'px', height: form.height + 'px'}">
-                  <div :id="mountNodeId" key="3" style="display: flex; justify-content: center; align-items: center;" :style="form.background? 'background: url(ops/api/v1/icon/download/' + form.background + ')  50% 50% no-repeat; height: 100%;': ''"></div>
+                  <div :id="mountNodeId" key="3" style="display: flex; justify-content: center; align-items: center;" :style="form.background? `background: url(${$getUrlByCode(form.background)})` + ' 50% 50% no-repeat; height: 100%;': ''"></div>
                 </div>
               </section>
             </el-tab-pane>

@@ -49,7 +49,7 @@
       &:first-child {
         margin-left: 0;
       }
-      background-image: url("/static/images/industrialScreen/highway/datongSouthOamCenter/alarm_count_bg.svg");
+      background-image: url("~static/images/industrialScreen/highway/datongSouthOamCenter/alarm_count_bg.svg");
     }
   }
 }

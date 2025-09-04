@@ -255,7 +255,7 @@ export default {
 <style lang="scss" scoped>
 .container {
   color: #fff;
-  background-image: url("/static/images/custom/zjm/background.png");
+  background-image: url("~static/images/custom/zjm/background.png");
   background-size: 100vw 100vh;
   background-repeat: no-repeat;
   background-position: center;

@@ -1079,7 +1079,7 @@ export default {
         });
 
         const imgDom = document.createElement("img");
-        const src = "ops/api/v1/icon/download/" + img;
+        const src = $getUrlByCode(img);
         imgDom.src = src;
         imgDom.onload = () => {
           const model = {
@@ -1145,7 +1145,7 @@ export default {
             miniMapDom.style.backgroundColor = backgroundSet.color;
           }
         } else if (backgroundSet.bgImg) {
-          const imgUrl = `background-image: url(ops/api/v1/icon/download/${backgroundSet.bgImg});`;
+          const imgUrl = `background-image: url(${getUrlByCode(backgroundSet.bgImg)});`;
           const { bgStyle, bgImg } = backgroundSet;
           if (bgStyle || bgImg) {
             this.$refs.mountNode.style = imgUrl + bgStyle;
@@ -1176,13 +1176,13 @@ export default {
           } else if (backgroundSet.bgImg) {
             console.log('???!',);
             correctDOM.style.backgroundColor = "var(--basic-bg-color)";
-            correctDOM.style.backgroundImage = `url(ops/api/v1/icon/download/${backgroundSet.bgImg})`;
+            correctDOM.style.backgroundImage = `url(${getUrlByCode(backgroundSet.bgImg)})`;
             const styleString = correctDOM.getAttribute("style");
 
             correctDOM.style = styleString + backgroundSet.bgStyle;
             miniMapDom.style.backgroundColor = "";
 
-            // miniMapDom.style.backgroundImage = `url(ops/api/v1/icon/download/${backgroundSet.bgImg})`;
+            // miniMapDom.style.backgroundImage = `url(${getUrlByCode(backgroundSet.bgImg)})`;
             // const minimapStyle = miniMapDom.getAttribute("style");
             // miniMapDom.style = minimapStyle + backgroundSet.bgStyle;
           } else if (backgroundSet.bgImg === "") {

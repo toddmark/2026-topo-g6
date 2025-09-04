@@ -17,7 +17,7 @@
               <span :class="{active: timeSelected == '7d'}" @click="tableTimeChange(7)">7d</span>
               <span :class="{active: timeSelected == '30d'}" @click="tableTimeChange(30)">30d</span>
             </div>
-            <img src="static/images/widget/wd-performance-line.svg" style="width: 32px; height: 32px; cursor: pointer;"
+            <img src="@static/images/widget/wd-performance-line.svg" style="width: 32px; height: 32px; cursor: pointer;"
                  alt="折线" @click="changeToChart">
           </div>
         </div>

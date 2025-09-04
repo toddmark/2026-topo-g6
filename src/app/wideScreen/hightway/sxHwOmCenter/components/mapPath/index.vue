@@ -41,7 +41,7 @@
 .map-path {
   width: 100%;
   height: 100%;
-  background-image: url("/static/images/industrialScreen/highway/sxHwOmCenter/map.svg");
+  background-image: url("~static/images/industrialScreen/highway/sxHwOmCenter/map.svg");
   background-size: 100% 100%;
   position: relative;
 
@@ -52,7 +52,7 @@
     transform: translateY(-50%);
     width: 138px;
     height: 466px;
-    background-image: url("/static/images/industrialScreen/highway/sxHwOmCenter/arc_left.png");
+    background-image: url("~static/images/industrialScreen/highway/sxHwOmCenter/arc_left.png");
     background-size: 100% 100%;
   }
 
@@ -63,7 +63,7 @@
     transform: translateY(-50%);
     width: 138px;
     height: 466px;
-    background-image: url("/static/images/industrialScreen/highway/sxHwOmCenter/arc_right.png");
+    background-image: url("~static/images/industrialScreen/highway/sxHwOmCenter/arc_right.png");
     background-size: 100% 100%;
   }
 }
@@ -74,7 +74,7 @@
   top: -20px;
   width: 502px;
   height: 203px;
-  background-image: url("/static/images/industrialScreen/highway/sxHwOmCenter/group.png");
+  background-image: url("~static/images/industrialScreen/highway/sxHwOmCenter/group.png");
   background-size: 100% 100%;
   cursor: initial;
 }
@@ -82,7 +82,7 @@
 .position {
   width: 100px;
   height: 100px;
-  background-image: url("/static/images/industrialScreen/highway/sxHwOmCenter/position_green.png");
+  background-image: url("~static/images/industrialScreen/highway/sxHwOmCenter/position_green.png");
   background-size: 100% 100%;
   position: absolute;
   .position-title {
@@ -104,7 +104,7 @@
   .position-title-left {
     left: -83px;
     top: 27px;
-    background-image: url("/static/images/industrialScreen/highway/position_title_left.svg");
+    background-image: url("~static/images/industrialScreen/highway/position_title_left.svg");
     .text {
       right: 16px;
     }
@@ -112,7 +112,7 @@
   .position-title-right {
     right: -83px;
     top: 27px;
-    background-image: url("/static/images/industrialScreen/highway/position_title_right.svg");
+    background-image: url("~static/images/industrialScreen/highway/position_title_right.svg");
     .text {
       left: 16px;
     }
@@ -120,9 +120,9 @@
 
   &.position-fault {
     cursor: pointer;
-    background-image: url("/static/images/industrialScreen/highway/sxHwOmCenter/position_red.png");
+    background-image: url("~static/images/industrialScreen/highway/sxHwOmCenter/position_red.png");
     .position-title-left {
-      background-image: url("/static/images/industrialScreen/highway/position_title_left_fault.svg");
+      background-image: url("~static/images/industrialScreen/highway/position_title_left_fault.svg");
     }
   }
 }

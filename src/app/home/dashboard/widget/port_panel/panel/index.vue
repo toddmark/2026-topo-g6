@@ -54,7 +54,7 @@
                   <div class="text-ellipsis-wrapper">
                     <div class="text-ellipsis-row">
                       <div class="count-item">
-                        <img src="/static/images/widget/wd-port-electric-connect.svg" style="width: 16px; height: 16px;">
+                        <img src="@static/images/widget/wd-port-electric-connect.svg" style="width: 16px; height: 16px;">
                         <span class="text-state-info">
                           <span style="color: #52BC47; margin-left: 4px; margin-right: 4px;">连接</span>
                           <hite-tooltip effect="dark" :content="connectedCount" placement="top">
@@ -63,7 +63,7 @@
                         </span>
                       </div>
                       <div class="count-item">
-                        <img src="/static/images/widget/wd-port-electric-off.svg" style="width: 16px; height: 16px;">
+                        <img src="@static/images/widget/wd-port-electric-off.svg" style="width: 16px; height: 16px;">
                         <span class="text-state-info">
                           <span style="color: #9B9B9B; margin-left: 4px; margin-right: 4px;">断开</span>
                           <hite-tooltip effect="dark" :content="disconnectedCount" placement="top">
@@ -74,7 +74,7 @@
                     </div>
                     <div class="text-ellipsis-row">
                       <div class="count-item">
-                        <img src="/static/images/widget/wd-port-electric-disabled.svg" style="width: 16px; height: 16px;">
+                        <img src="@static/images/widget/wd-port-electric-disabled.svg" style="width: 16px; height: 16px;">
                         <span class="text-state-info">
                           <span style="color: #F84040; margin-left: 4px; margin-right: 4px;">禁用</span>
                           <hite-tooltip effect="dark" :content="disabledCount" placement="top">
@@ -83,7 +83,7 @@
                         </span>
                       </div>
                       <div class="count-item" v-if="unknownCount > 0">
-                        <img src="/static/images/widget/wd-port-electric-unknown.svg" style="width: 16px; height: 16px;">
+                        <img src="@static/images/widget/wd-port-electric-unknown.svg" style="width: 16px; height: 16px;">
                         <span class="text-state-info">
                           <span style="color: #9B9B9B; margin-left: 4px; margin-right: 4px;">未知</span>
                           <hite-tooltip effect="dark" :content="unknownCount" placement="top">
@@ -152,7 +152,7 @@
                     <div class="text-ellipsis-wrapper">
                       <div class="text-ellipsis-row">
                         <div class="count-item">
-                          <img src="/static/images/widget/wd-port-electric-connect.svg" style="width: 16px; height: 16px;">
+                          <img src="@static/images/widget/wd-port-electric-connect.svg" style="width: 16px; height: 16px;">
                           <span class="text-state-info">
                             <span style="color: #52BC47; margin-left: 4px; margin-right: 4px;">连接</span>
                             <hite-tooltip effect="dark" :content="connectedCount" placement="top">
@@ -161,7 +161,7 @@
                           </span>
                         </div>
                         <div class="count-item">
-                          <img src="/static/images/widget/wd-port-electric-off.svg" style="width: 16px; height: 16px;">
+                          <img src="@static/images/widget/wd-port-electric-off.svg" style="width: 16px; height: 16px;">
                           <span class="text-state-info">
                             <span style="color: #9B9B9B; margin-left: 4px; margin-right: 4px;">断开</span>
                             <hite-tooltip effect="dark" :content="disconnectedCount" placement="top">
@@ -172,7 +172,7 @@
                       </div>
                       <div class="text-ellipsis-row">
                         <div class="count-item">
-                          <img src="/static/images/widget/wd-port-electric-disabled.svg" style="width: 16px; height: 16px;">
+                          <img src="@static/images/widget/wd-port-electric-disabled.svg" style="width: 16px; height: 16px;">
                           <span class="text-state-info">
                             <span style="color: #F84040; margin-left: 4px; margin-right: 4px;">禁用</span>
                             <hite-tooltip effect="dark" :content="disabledCount" placement="top">
@@ -181,7 +181,7 @@
                           </span>
                         </div>
                         <div class="count-item" v-if="unknownCount > 0">
-                          <img src="/static/images/widget/wd-port-electric-unknown.svg" style="width: 16px; height: 16px;">
+                          <img src="@static/images/widget/wd-port-electric-unknown.svg" style="width: 16px; height: 16px;">
                           <span class="text-state-info">
                             <span style="color: #9B9B9B; margin-left: 4px; margin-right: 4px;">未知</span>
                             <hite-tooltip effect="dark" :content="unknownCount" placement="top">
@@ -201,7 +201,7 @@
           </template>
           <div class="canvas-segment panel-canvas"
             :style="'width: ' + panelWidth + 'px; height:' + panelHeight + 'px;'">
-            <img class="panel-background" :src="'ops/api/v1/icon/download/' + backgroundImg" v-if="backgroundImg" :style="'transform: translate(-50%, -50%) scale(' + zoom * 100 + '%)'">
+            <img class="panel-background" :src="$getUrlByCode(backgroundImg)" v-if="backgroundImg" :style="'transform: translate(-50%, -50%) scale(' + zoom * 100 + '%)'">
             <div :id="mountNodeId" key="3" style="display: flex; justify-content: center; align-items: center; width: 100%; height: 100%; overflow: hidden; position: absolute; left: 0px; top: 0px;"></div>
           </div>
           <template v-if="form.panel.shardType == 1 || form.panel.shardType == 4">
@@ -256,7 +256,7 @@
                     <div class="text-ellipsis-wrapper">
                       <div class="text-ellipsis-row">
                         <div class="count-item">
-                          <img src="/static/images/widget/wd-port-electric-connect.svg" style="width: 16px; height: 16px;">
+                          <img src="@static/images/widget/wd-port-electric-connect.svg" style="width: 16px; height: 16px;">
                           <span class="text-state-info">
                             <span style="color: #52BC47; margin-left: 4px; margin-right: 4px;">连接</span>
                             <hite-tooltip effect="dark" :content="connectedCount" placement="top">
@@ -265,7 +265,7 @@
                           </span>
                         </div>
                         <div class="count-item">
-                          <img src="/static/images/widget/wd-port-electric-off.svg" style="width: 16px; height: 16px;">
+                          <img src="@static/images/widget/wd-port-electric-off.svg" style="width: 16px; height: 16px;">
                           <span class="text-state-info">
                             <span style="color: #9B9B9B; margin-left: 4px; margin-right: 4px;">断开</span>
                             <hite-tooltip effect="dark" :content="disconnectedCount" placement="top">
@@ -276,7 +276,7 @@
                       </div>
                       <div class="text-ellipsis-row">
                         <div class="count-item">
-                          <img src="/static/images/widget/wd-port-electric-disabled.svg" style="width: 16px; height: 16px;">
+                          <img src="@static/images/widget/wd-port-electric-disabled.svg" style="width: 16px; height: 16px;">
                           <span class="text-state-info">
                             <span style="color: #F84040; margin-left: 4px; margin-right: 4px;">禁用</span>
                             <hite-tooltip effect="dark" :content="disabledCount" placement="top">
@@ -285,7 +285,7 @@
                           </span>
                         </div>
                         <div class="count-item" v-if="unknownCount > 0">
-                          <img src="/static/images/widget/wd-port-electric-unknown.svg" style="width: 16px; height: 16px;">
+                          <img src="@static/images/widget/wd-port-electric-unknown.svg" style="width: 16px; height: 16px;">
                           <span class="text-state-info">
                             <span style="color: #9B9B9B; margin-left: 4px; margin-right: 4px;">未知</span>
                             <hite-tooltip effect="dark" :content="unknownCount" placement="top">
@@ -349,7 +349,7 @@
                   <div class="text-ellipsis-wrapper">
                     <div class="text-ellipsis-row">
                       <div class="count-item">
-                        <img src="/static/images/widget/wd-port-electric-connect.svg" style="width: 16px; height: 16px;">
+                        <img src="@static/images/widget/wd-port-electric-connect.svg" style="width: 16px; height: 16px;">
                         <span class="text-state-info">
                           <span style="color: #52BC47; margin-left: 4px; margin-right: 4px;">连接</span>
                           <hite-tooltip effect="dark" :content="connectedCount" placement="top">
@@ -358,7 +358,7 @@
                         </span>
                       </div>
                       <div class="count-item">
-                        <img src="/static/images/widget/wd-port-electric-off.svg" style="width: 16px; height: 16px;">
+                        <img src="@static/images/widget/wd-port-electric-off.svg" style="width: 16px; height: 16px;">
                         <span class="text-state-info">
                           <span style="color: #9B9B9B; margin-left: 4px; margin-right: 4px;">断开</span>
                           <hite-tooltip effect="dark" :content="disconnectedCount" placement="top">
@@ -369,7 +369,7 @@
                     </div>
                     <div class="text-ellipsis-row">
                       <div class="count-item">
-                        <img src="/static/images/widget/wd-port-electric-disabled.svg" style="width: 16px; height: 16px;">
+                        <img src="@static/images/widget/wd-port-electric-disabled.svg" style="width: 16px; height: 16px;">
                         <span class="text-state-info">
                           <span style="color: #F84040; margin-left: 4px; margin-right: 4px;">禁用</span>
                           <hite-tooltip effect="dark" :content="disabledCount" placement="top">
@@ -378,7 +378,7 @@
                         </span>
                       </div>
                       <div class="count-item" v-if="unknownCount > 0">
-                        <img src="/static/images/widget/wd-port-electric-unknown.svg" style="width: 16px; height: 16px;">
+                        <img src="@static/images/widget/wd-port-electric-unknown.svg" style="width: 16px; height: 16px;">
                         <span class="text-state-info">
                           <span style="color: #9B9B9B; margin-left: 4px; margin-right: 4px;">未知</span>
                           <hite-tooltip effect="dark" :content="unknownCount" placement="top">
@@ -482,7 +482,7 @@
                 <div class="text-ellipsis-wrapper">
                   <div class="text-ellipsis-row">
                     <div class="count-item">
-                      <img src="/static/images/widget/wd-port-electric-connect.svg" style="width: 16px; height: 16px;">
+                      <img src="@static/images/widget/wd-port-electric-connect.svg" style="width: 16px; height: 16px;">
                       <span class="text-state-info">
                         <span style="color: #52BC47; margin-left: 4px; margin-right: 4px;">连接</span>
                         <hite-tooltip effect="dark" :content="connectedCount" placement="top">
@@ -491,7 +491,7 @@
                       </span>
                     </div>
                     <div class="count-item">
-                      <img src="/static/images/widget/wd-port-electric-off.svg" style="width: 16px; height: 16px;">
+                      <img src="@static/images/widget/wd-port-electric-off.svg" style="width: 16px; height: 16px;">
                       <span class="text-state-info">
                         <span style="color: #9B9B9B; margin-left: 4px; margin-right: 4px;">断开</span>
                         <hite-tooltip effect="dark" :content="disconnectedCount" placement="top">
@@ -502,7 +502,7 @@
                   </div>
                   <div class="text-ellipsis-row">
                     <div class="count-item">
-                      <img src="/static/images/widget/wd-port-electric-disabled.svg" style="width: 16px; height: 16px;">
+                      <img src="@static/images/widget/wd-port-electric-disabled.svg" style="width: 16px; height: 16px;">
                       <span class="text-state-info">
                         <span style="color: #F84040; margin-left: 4px; margin-right: 4px;">禁用</span>
                         <hite-tooltip effect="dark" :content="disabledCount" placement="top">
@@ -511,7 +511,7 @@
                       </span>
                     </div>
                     <div class="count-item" v-if="unknownCount > 0">
-                      <img src="/static/images/widget/wd-port-electric-unknown.svg" style="width: 16px; height: 16px;">
+                      <img src="@static/images/widget/wd-port-electric-unknown.svg" style="width: 16px; height: 16px;">
                       <span class="text-state-info">
                         <span style="color: #9B9B9B; margin-left: 4px; margin-right: 4px;">未知</span>
                         <hite-tooltip effect="dark" :content="unknownCount" placement="top">
