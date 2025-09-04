@@ -163,6 +163,7 @@ export default {
         const col = (index % rectSize) + 1; // 当前列号（从1开始）
 
         // 生成节点坐标：每列间距125px，每行间距100px
+        const crv = (this.topoConfig.nodeSize || 50) / 50
         const addModel = {
           mac: item.mac,
           resourceClass: item.metaClass,
@@ -175,8 +176,8 @@ export default {
               ? "topo-node"
               : "topo-node-card",
           config: { ...topoNodeData.config, resourceInfo: null },
-          x: startPoint.x + 125 * col, // X坐标 = 起始X + 列号*125
-          y: startPoint.y + 100 * row, // Y坐标 = 起始Y + 行号*100
+          x: startPoint.x + 125 * crv * col, // X坐标 = 起始X + 列号*125
+          y: startPoint.y + 100 * crv * row, // Y坐标 = 起始Y + 行号*100
         };
 
         // 分类存储主机和软件资源
