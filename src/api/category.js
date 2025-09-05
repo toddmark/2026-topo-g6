@@ -6,6 +6,19 @@ import menuChildren from "@/api/data/menuChildren.json";
 import { markNodeLevel } from "@/utils/tree";
 
 let homePage = "";
+// 根据权限控制一级菜单逻辑
+function filterMenuByPermission(menu) {
+  let result = menu.filter((item) => {
+    if (item.name === "dev") {
+      return true;
+    }
+    let show = item.children?.some((item) => {
+      return !!item.permission;
+    });
+    return show;
+  });
+  return result;
+}
 export default {
   async init() {
     let res = await menuService.queryMenu();
@@ -21,6 +34,7 @@ export default {
       // let permissionObj = {}
       // searchPermissionData(menu, permissionObj)
       // store.dispatch('permission/addPermissions', permissionObj)
+      menu = filterMenuByPermission(menu);
       localStorage.setItem("menu", JSON.stringify(menu));
       this.setRouterData(menu);
     } else {
