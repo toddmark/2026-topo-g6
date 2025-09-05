@@ -418,12 +418,13 @@ const getNodes = (mainTopo, event) => {
         },
       });
 
+      // NMS2-9627 拓扑图框选多个设备后，右键，描述应该为设备刷新
       result.push({
-        label: "拓扑发现",
+        label: "设备刷新",
         name: "topo-discover",
         onClick: () => {
           const selectedNodes = mainTopo.graph.findAllByState("node", "selected");
-          const ips = selectedNodes.map((item) => item.getModel().ip);
+          const ips = selectedNodes.map((item) => item.getModel().ip).filter(item => item);
           mainTopo.$refs.RightMenuDiscoverEntry.visible = true;
           mainTopo.$refs.RightMenuDiscoverEntry.updateForm("plan", {
             ipRanges: ips,

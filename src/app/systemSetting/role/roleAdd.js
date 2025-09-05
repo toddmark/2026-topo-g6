@@ -293,61 +293,97 @@ export default {
       })
     },
     getMenuTree() {
+
       menuService.queryMenu().then(res => {
         if (res.status == 200) {
           const checkedKeys = [];
           let devMenu = null;
 
-          this.addPermissionId(res.data, 'menu', 1)
+          this.addPermissionId(res.data, "menu", 1);
+          const normalRule = ({ node, level, parent }) => {
+            const children = getArray(node.children);
+            let ifDefaultChecked = false;
+            ifDefaultChecked = checkedKeysSet.has(node.name);
+            const isGroup = node.type === "group";
+
+            // 如果是group类型，并且没有子节点，则不显示
+            if (isGroup && children.length === 0) {
+              parent.children.splice(parent.children.indexOf(node), 1);
+              return false;
+            }
+
+            if (ifDefaultChecked) {
+              node.disabled = true;
+              checkedKeys.push(node.id);
+            }
+
+            if (children.length > 0) {
+              node.disabled = children.every((child) => child.disabled);
+            }
+
+            if (node.name === "dev") {
+              devMenu = node;
+            }
+          };
+
+          const ipRangeRule = ({ node, level, parent }) => {
+            const children = getArray(node.children);
+
+            let ifDefaultChecked = false;
+            ifDefaultChecked = defaultIpRangeRoleCheckedKeys.includes(
+              node.name
+            );
+            const isGroup = node.type === "group";
+
+            // 如果是group类型，并且没有子节点，则不显示
+            if (isGroup && children.length === 0) {
+              parent.children.splice(parent.children.indexOf(node), 1);
+              return false;
+            }
+
+            if (ifDefaultChecked) {
+              checkedKeys.push(node.id);
+            } else {
+              node.disabled = true;
+            }
+
+            if (children.length > 0) {
+              node.disabled = children.every((child) => child.disabled);
+            }
+
+            if (node.name === "dev") {
+              devMenu = node;
+            }
+          };
 
           this.menuTreeData = postOrderTraversal({
             root: res.data,
             cb: ({ node, level, parent }) => {
-              const children = getArray(node.children);
-              let ifDefaultChecked = false;
               if (this.form.type === "ipRange") {
-                ifDefaultChecked = defaultIpRangeRoleCheckedKeys.includes(node.name);
+                ipRangeRule({ node, level, parent });
               } else {
-                ifDefaultChecked = checkedKeysSet.has(node.name);
-              }
-              const isGroup = node.type === "group";
-
-              // 如果是group类型，并且没有子节点，则不显示
-              if (isGroup && children.length === 0) {
-                parent.children.splice(parent.children.indexOf(node), 1);
-                return false;
-              }
-
-              if (ifDefaultChecked) {
-                node.disabled = true;
-                checkedKeys.push(node.id);
-              }
-
-              if (children.length > 0) {
-                node.disabled = children.every((child) => child.disabled);
-              }
-
-              if (node.name === "dev") {
-                devMenu = node;
+                normalRule({ node, level, parent });
               }
             },
           });
           this.refreshMenuTree = true;
 
           this.$nextTick(() => {
-            document.querySelectorAll('.menu-tree .el-tree-node__content').forEach(item => {
-              item.style.marginLeft = item.style.paddingLeft
-              item.style.paddingLeft = '0px'
-            })
+            document
+              .querySelectorAll(".menu-tree .el-tree-node__content")
+              .forEach((item) => {
+                item.style.marginLeft = item.style.paddingLeft;
+                item.style.paddingLeft = "0px";
+              });
 
             this.$refs.menutree.setCheckedKeys(checkedKeys);
             this.$nextTick(() => {
               this.$refs.menutree.remove(devMenu);
             });
-          })
+          });
         } else {
           // this.$message.error(res.message);
-          this.$errorTip(res.message)
+          this.$errorTip(res.message);
         }
       })
     },
@@ -859,7 +895,6 @@ export default {
 
     roleTemplateChange(val) {
       this.refreshMenuTree = false;
-      this.tableDataBackToRole.permissionIdList = [];
       // 资源限定权限
       if (val === 'custom') {
         this.topoPermission.tableData = this.copyData.topo;

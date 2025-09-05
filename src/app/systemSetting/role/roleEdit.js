@@ -302,43 +302,69 @@ export default {
             let devMenu = null;
 
             this.addPermissionId(res.data, 'menu', 1)
+            const normalRule = ({ node, level, parent }) => {
+              const children = getArray(node.children);
+              let ifDefaultChecked = false;
+              ifDefaultChecked = checkedKeysSet.has(node.name);
+              const isGroup = node.type === "group";
+
+              // 如果是group类型，并且没有子节点，则不显示
+              if (isGroup && children.length === 0) {
+                parent.children.splice(parent.children.indexOf(node), 1);
+                return false;
+              }
+
+              if (ifDefaultChecked) {
+                node.disabled = true;
+                checkedKeys.push(node.id);
+              }
+
+              if (children.length > 0) {
+                node.disabled = children.every((child) => child.disabled);
+              }
+
+              if (node.name === "dev") {
+                devMenu = node;
+              }
+            };
+
+            const ipRangeRule = ({ node, level, parent }) => {
+              const children = getArray(node.children);
+
+              let ifDefaultChecked = false;
+              ifDefaultChecked = defaultIpRangeRoleCheckedKeys.includes(
+                node.name
+              );
+              const isGroup = node.type === "group";
+
+              // 如果是group类型，并且没有子节点，则不显示
+              if (isGroup && children.length === 0) {
+                parent.children.splice(parent.children.indexOf(node), 1);
+                return false;
+              }
+
+              if (ifDefaultChecked) {
+                checkedKeys.push(node.id);
+              } else {
+                node.disabled = true;
+              }
+
+              if (children.length > 0) {
+                node.disabled = children.every((child) => child.disabled);
+              }
+
+              if (node.name === "dev") {
+                devMenu = node;
+              }
+            };
 
             this.menuTreeData = postOrderTraversal({
               root: res.data,
               cb: ({ node, level, parent }) => {
-                const children = getArray(node.children);
-                let ifDefaultChecked = false;
                 if (this.form.type === "ipRange") {
-                  ifDefaultChecked = defaultIpRangeRoleCheckedKeys.includes(node.name);
+                  ipRangeRule({ node, level, parent });
                 } else {
-                  ifDefaultChecked = checkedKeysSet.has(node.name);
-                }
-                const isGroup = node.type === "group";
-
-                // 如果是group类型，并且没有子节点，则不显示
-                if (isGroup && children.length === 0) {
-                  parent.children.splice(parent.children.indexOf(node), 1);
-                  return false;
-                }
-
-                if (ifDefaultChecked) {
-                  node.disabled = true;
-                  checkedKeys.push(node.id);
-
-                  // 将默认选中的节点放入数据中，保存时生效
-                  if (!this.tableDataBackToRole.permissionIdList.includes(node.viewId)) {
-                    this.tableDataBackToRole.permissionIdList.push(node.viewId);
-                  }
-                } else if (this.tableDataBackToRole.permissionIdList.includes(node.viewId) && node.viewId) {
-                  checkedKeys.push(node.id);
-                }
-
-                if (children.length > 0) {
-                  node.disabled = children.every((child) => child.disabled);
-                }
-
-                if (node.name === "dev") {
-                  devMenu = node;
+                  normalRule({ node, level, parent });
                 }
               },
             });

@@ -37,7 +37,14 @@ export default {
           return time.getTime() > Date.now();
         },
       },
+      isShowHistoryChart: true,
     };
+  },
+  computed: {
+    isShowRealTimeChart() {
+      const timeValues = [this.form.beginTime, this.form.endTime];
+      return timeValues.every((v) => this.__isEmptyStrOrNull(v));
+    },
   },
   created() {
     if (this.form.timeRange !== "custom") {
@@ -67,6 +74,9 @@ export default {
         const times = new Date();
         this.form.beginTime = times.getTime() - 86400000 * 30;
         this.form.endTime = times.getTime();
+      } else if (val === "realTime") {
+        this.form.beginTime = null;
+        this.form.endTime = null;
       }
     },
     datePickerChange(val) {

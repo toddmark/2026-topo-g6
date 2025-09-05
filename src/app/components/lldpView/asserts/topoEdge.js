@@ -530,9 +530,11 @@ const TopoEdge = (options, unregister) => {
   }
 
   function lldpQuadraticAfterDraw(cfg, group) {
+    const path = group.getChildren()[0];
     const shape = group.get('children').filter(item => item.get('name') === 'edge-shape')[0];
+    const mode = ref.graph?.getCurrentMode() || 'default';
 
-    let { config, style } = cfg;
+    let { config, style, stpStatus } = cfg;
 
     let showPort = config.linkLabelType?.includes("port") || false;
     if ((cfg.fromPortName || cfg.portDesc) && showPort) {
@@ -618,6 +620,62 @@ const TopoEdge = (options, unregister) => {
             stroke: '#9A9A9A',
           },
           name: "toPortName-text-rect"
+        })
+      }
+    }
+
+    const result = formatEdgeColor(cfg, { AlarmLevel, alarmFilter: alarmLevel });
+    path.attrs.stroke = result.stroke;
+    // 在编辑折线时某些情况会出现 虚线变实线，在最后输出的地方拦截处理
+    if (result.lineDash === 4) {
+      path.attrs.lineDash = [4];
+    }
+
+    let blockPoint = shape.getPoint(0.2);
+    let showBlock = false;
+
+    const totalLength = shape.getTotalLength();
+    if (mode === 'default' && !ref.isDraging) {
+      let pointValue = 0.2;
+      if (totalLength <= 200) {
+        pointValue = 0.4
+      } else if (totalLength <= 250 && totalLength > 200) {
+        pointValue = 0.35
+      } else if (totalLength <= 300 && totalLength > 250) {
+        pointValue = 0.3
+      } else if (totalLength <= 400 && totalLength > 300) {
+        pointValue = 0.3
+      } else if (totalLength <= 500 && totalLength > 400) {
+        pointValue = 0.3
+      } else if (totalLength > 500 && totalLength <= 1200) {
+        const ratio = Math.round((totalLength - 200) / 100);
+        pointValue = 0.2 - ratio * 0.01
+      } else {
+        const ratio = Math.round((totalLength - 1200) / 500);
+        pointValue = 0.1 - ratio * 0.005
+        if (pointValue < 0.05) {
+          pointValue = 0.05;
+        }
+      }
+
+      if (stpStatus === "F") {
+        blockPoint = shape.getPoint(pointValue);
+        showBlock = true;
+      } else if (stpStatus === "T") {
+        blockPoint = shape.getPoint(1 - pointValue);
+        showBlock = true;
+      }
+
+      if (showBlock) {
+        group.addShape('image', {
+          attrs: {
+            x: blockPoint.x - 10,
+            y: blockPoint.y - 10,
+            width: 20,
+            height: 20,
+            img: '/static/images/topo/blockPort.svg',
+          },
+          name: "block-port-shape"
         })
       }
     }

@@ -1618,10 +1618,9 @@ const floatImageTool = (graph) => {
 const TopoAlarmTool = {
   show({ self }) {
     const graphContainer = self.$refs.topoContainer;
-    console.log(`☢️ ~ show ~ graphContainer:`, graphContainer)
     self.graph.changeSize(
       graphContainer.clientWidth,
-      graphContainer.clientHeight
+      graphContainer.clientHeight - 300
     );
   },
   hide({ self }) {

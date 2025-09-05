@@ -6,6 +6,27 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "45424826",
+      "name": "更新资产信息",
+      "font_class": "gengxinzichanxinxi",
+      "unicode": "e704",
+      "unicode_decimal": 59140
+    },
+    {
+      "icon_id": "45112417",
+      "name": "向右",
+      "font_class": "xiangyou",
+      "unicode": "e702",
+      "unicode_decimal": 59138
+    },
+    {
+      "icon_id": "45112418",
+      "name": "向左",
+      "font_class": "xiangzuo",
+      "unicode": "e703",
+      "unicode_decimal": 59139
+    },
+    {
       "icon_id": "44928493",
       "name": "力导向",
       "font_class": "lidaoxiang",

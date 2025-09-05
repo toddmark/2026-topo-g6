@@ -2,7 +2,12 @@
   <div class="container moTemplate-container">
     <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
-        <resource-tree :nodeClick="moNodeClick" ref="resourceTree" @getFirstAbstractionNode="getFirstAbstractionNode" />
+        <resource-tree
+          :nodeClick="moNodeClick"
+          ref="resourceTree"
+          @getFirstAbstractionNode="getFirstAbstractionNode"
+          :ignore="['Subnet', 'macDevice', 'hubDevice']"
+        />
       </div>
       <div class="rightsideCollapseBody" slot="rightside" v-loading="loading">
         <div class="main-mask" v-if="isShowNoTemp">

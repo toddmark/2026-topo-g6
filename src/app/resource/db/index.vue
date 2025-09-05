@@ -154,8 +154,8 @@
       </div>
     </hite-dialog>
     <hite-beeper type="websocket" :topics="['meta_object_resource_create','meta_object_resource_delete']" @beep="refreshTree"></hite-beeper>
-    <hite-beeper type="websocket" topics="meta_object_resource_change" @beep="refreshPage"></hite-beeper>
-    <hite-beeper type="websocket" topics="meta_class" @beep="metaTreeChanges"></hite-beeper>
+    <hite-beeper type="websocket" topics="meta_object_resource_change" @beep="debounceUtil.call(refreshPage)"></hite-beeper>
+    <hite-beeper type="websocket" topics="meta_class" @beep="debounceUtil.call(metaTreeChanges)"></hite-beeper>
     <import-management-info-dialog
       v-if="importManagementInfoDialogConfig.visible"
       v-model="importManagementInfoDialogConfig.visible"

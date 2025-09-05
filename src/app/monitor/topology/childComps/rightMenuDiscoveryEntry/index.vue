@@ -83,7 +83,7 @@ export default {
       } else {
         this.credential = { parameters: {} };
         this.snmpChanged = false;
-        this.discovery.plan = getDiscoveryPlan();
+        this.discovery = getDiscoveryPlan();
       }
     },
   },

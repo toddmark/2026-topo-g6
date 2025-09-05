@@ -37,6 +37,7 @@ export default {
     this.getDetail().then(() => {
       this.$nextTick(() => {
         this.$watchPropsChange(['object'] )
+        this.$addToWatchMap({ props: ["object"] });
       })
     })
   },
@@ -46,6 +47,9 @@ export default {
   methods: {
     finishInitData() {
       this.finishedInitData = true;
+      this.resetUnsaveValue();
+    },
+    resetUnsaveValue() {
       this.unsave = false;
       this.$set(this.unsaveObj, "object", false)
     },
@@ -73,8 +77,6 @@ export default {
                 // this.$message.error("加载数据失败:" + objectRes.message);
                 this.$errorTip("加载数据失败:" + objectRes.message);
               }
-
-              this.$addToWatchMap({ props: ["object"] });
             });
           } else {
             reject()
@@ -112,10 +114,10 @@ export default {
             if (res.status == 200) {
               this.$success("保存成功");
               this.$refs.form.$afterSave(this.id);
-              this.$deleteUnwatchMap({ props: ["object"] });
               this.getDetail().then(() => {
                 this.$nextTick(() => {
                   this.unsave = false
+                  this.resetUnsaveValue();
                 })
               })
               resolve()

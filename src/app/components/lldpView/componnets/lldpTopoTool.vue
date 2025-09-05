@@ -135,7 +135,7 @@
                   <svg-icon icon-class="lldp-loop-block-port" style="width: 60px; height: 20px;" />
                 </div>
                 <div class="help-item-text">
-                  环网阻塞端口
+                  阻塞链路与端口
                 </div>
               </div>
 

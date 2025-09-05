@@ -123,6 +123,13 @@
                               </span>
                             </hite-tooltip>
                             <hite-tooltip effect="dark" placement="top"
+                                          :content="scope.row[scope.column.name]"
+                                          v-else-if="scope.column.dataType == 'boolean'">
+                              <span class="key-col-data">
+                                {{ scope.row[scope.column.name]}}
+                              </span>
+                            </hite-tooltip>
+                            <hite-tooltip effect="dark" placement="top"
                               :content="scope.column.dataType != 'string' && scope.column.dataType != 'enum' && !scope.column.isKey && scope.column.dataType != 'timetick' && scope.row[scope.column.name] != null && scope.row[scope.column.name] !== ''? changeUnitKey(scope.row[scope.column.name], scope.column)+'': scope.row[scope.column.name] != null && scope.row[scope.column.name] !== ''? scope.row[scope.column.name]+'': '--'"
                               v-else>
                               <span :class="['key-col-data',{'blue-link': beforeShowChartTable({row: scope.row,column: scope.column,parent: expand.row})}]"
@@ -176,7 +183,7 @@
         <history-chart v-if="showHistoryChartVisible && showChartType === 'history' && chartTableParentRow && chartTableParentRow.persistence" :data="indicatorItemsChartForm"
           :frequency="this.settingData.frequency" @isBusy="isBusy" />
         <real-time-chart v-if="showRealTimeChartVisible && showChartType === 'real'" :data="indicatorItemsChartForm"
-          @isBusy="isBusy" />
+          @isBusy="isBusy" @close="closeChartTable" />
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="closeChartTable">确定</hite-button>
@@ -473,12 +480,10 @@ export default {
     showChartTable({ row, parent }) {
       row = cloneDeep(row);
 
-      if ([row.keyValue, row.keyLabel].every(this.__isEmptyStrOrNull)) {
-        const option = parent.value.find(v => v.componentId === parent.componentId);
-        if (option) {
-          row.keyValue = option.componentId;
-          row.keyLabel = option.componentLabel;
-        }
+      const option = parent.value.find(v => v.componentId === parent.componentId);
+      if (option) {
+        row.keyValue = option.componentId;
+        row.keyLabel = option.componentLabel;
       }
 
       this.showChartTableVisible = true;

@@ -87,6 +87,21 @@ export const getTableConfig = (params = {}) => {
         type: "list",
       },
       {
+        name: "bizLabel",
+        label: "设备名称",
+        width: 130,
+      },
+      {
+        name: "bizType",
+        label: "设备类型",
+        width: 130,
+      },
+      {
+        name: "bizLocation",
+        label: "设备地理位置",
+        width: 130,
+      },
+      {
         name: "bizBusiness",
         label: "业务分类",
         width: 130,
@@ -101,6 +116,11 @@ export const getTableConfig = (params = {}) => {
       {
         name: "bizUser",
         label: "使用人",
+        width: 100,
+      },
+      {
+        name: "bizComment",
+        label: "备注",
         width: 100,
       },
       {

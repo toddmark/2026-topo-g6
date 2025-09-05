@@ -5,7 +5,7 @@
       :value="count"
       :max="99"
     >
-      <el-tooltip :value="!contextMenuVisible" content="当前告警" effect="dark" placement="bottom">
+      <el-tooltip content="当前告警" effect="dark" placement="bottom" >
         <div
           class="msg-wrapper"
           @click="toMonitorAlarmPage"
@@ -353,6 +353,13 @@ export default {
   }
 }
 
+.userbar-badge {
+  ::v-deep {
+    .el-badge__content {
+      background-color: #f84040;
+    }
+  }
+}
 .userbar-badge-urgency {
   ::v-deep {
     .el-badge__content {

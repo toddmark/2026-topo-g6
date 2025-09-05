@@ -1,13 +1,5 @@
 import G6 from "@antv/g6";
-import {
-  getAlignType,
-  executeAnimation,
-  isFloatImgById,
-  Grid,
-  formatEdgeLabel,
-  makeItemCapture,
-  TopoAlarmTool,
-} from "../../g6Assets/utils";
+import { getAlignType, executeAnimation, isFloatImgById, Grid, formatEdgeLabel, floatImageTool } from "../../g6Assets/utils";
 import { mode } from "crypto-js";
 import { nodeLabelOptions, linkLabelOptions, floatBg, layoutWithoutSub } from "../../constant";
 import { exportPosition, getTopology, importPosition } from "@/api/topology";
@@ -93,8 +85,8 @@ export default {
             });
             fullCall();
           }
-          this.updateCurrentHull();
-          makeItemCapture(floatNodes, false);
+          this.updateCurrentHull()
+          floatImageTool(this.graph).disableInteract();
           break;
 
         case "edit":
@@ -113,8 +105,8 @@ export default {
           });
           this.renderBackgroundImg();
           this.sortLayerOrder();
-          this.updateCurrentHull();
-          makeItemCapture(floatNodes, true);
+          this.updateCurrentHull()
+          floatImageTool(this.graph).enableInteract();
           break;
 
         case "save":
@@ -235,6 +227,15 @@ export default {
           break;
 
         case "snapshot":
+          const canvas = this.graph.get('canvas');
+          const canvasBox = canvas.getCanvasBBox();
+          const currentZoom = this.graph.getZoom();
+
+          if (canvasBox.width/currentZoom > 15000 || canvasBox.height/currentZoom > 15000) {
+            this.$message.error("图片过大无法导出,请缩减图元距离和大小");
+            return;
+          }
+
           const appDom = document.getElementsByClassName("app-main")[0];
           const bgColor = window.getComputedStyle(appDom).backgroundColor;
           let finalBgcolor = bgColor;
@@ -244,19 +245,16 @@ export default {
           } else {
             finalBgcolor = bgColor;
           }
-          const currentZoom = this.graph.getZoom();
           this.changeLoading(true, "拓扑图导出中...");
           this.graph.zoomTo(1);
 
+
           setTimeout(() => {
-            let title =
-              this.graphTitle.split("__")[0] +
-              "__" +
-              new Date().toLocaleString();
-            this.graph.downloadFullImage(title, "image/png", {
-              backgroundColor: finalBgcolor,
-              padding: [15, 15, 15, 15],
-            });
+            let title = this.graphTitle.split("__")[0] + "__" + new Date().toLocaleString();
+              this.graph.downloadFullImage(title, "image/png", {
+                backgroundColor: finalBgcolor,
+                padding: [15, 15, 15, 15],
+              });
             this.graph.zoomTo(currentZoom);
             this.changeLoading(false);
           }, 1000);
@@ -865,7 +863,7 @@ export default {
       }
 
       const result = await this.$hiteConfirm(
-        "是否删除所选节点或链路？",
+        "是否删除所选？",
         "提示",
         {
           type: "warning",

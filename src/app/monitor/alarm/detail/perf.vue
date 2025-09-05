@@ -243,7 +243,7 @@
                 </hite-col>
                 <hite-col :span="12">
                   <hite-form-item label="指标名称" prop="indicatorLabel">
-                    <hite-input v-if="$$dialogOpen" :value="form.indicatorLabel" disabled/>
+                    <hite-input v-if="isUseInDialog" :value="form.indicatorLabel" disabled/>
                     <indicator-label
                       v-else
                       :label="form.indicatorLabel"

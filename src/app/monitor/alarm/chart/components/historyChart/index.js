@@ -48,7 +48,11 @@ export default {
   },
   created() {},
   mounted() {
-    if (this.form.timeRange !== "custom") {
+    const { beginTime, endTime } = this.form;
+    // 时间不为空
+    if (
+      [beginTime, endTime].every((item) => this.__isNotEmpty(item))
+    ) {
       this.init();
     }
     window.addEventListener("resize", this.resize);
