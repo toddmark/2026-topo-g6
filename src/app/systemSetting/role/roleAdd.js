@@ -302,8 +302,7 @@ export default {
           this.addPermissionId(res.data, "menu", 1);
           const normalRule = ({ node, level, parent }) => {
             const children = getArray(node.children);
-            let ifDefaultChecked = false;
-            ifDefaultChecked = checkedKeysSet.has(node.name);
+            const ifDefaultChecked = checkedKeysSet.has(node.name);
             const isGroup = node.type === "group";
 
             // 如果是group类型，并且没有子节点，则不显示
@@ -311,10 +310,16 @@ export default {
               parent.children.splice(parent.children.indexOf(node), 1);
               return false;
             }
-
             if (ifDefaultChecked) {
               node.disabled = true;
               checkedKeys.push(node.id);
+            } else if (this.tableDataBackToRole.permissionIdList.includes(node.viewId)) {
+              // 此处跟编辑的逻辑是不同的。该场景仅处理在新建时，从网段限定切换到自定义时，需要同步 permissionIdList 的情况
+              // 因为 menuCheckChange 触发后会把数据剔除掉的场景，会遗漏网段限定勾选而自定义不勾选的情况,
+              const index = this.tableDataBackToRole.permissionIdList.indexOf(node.viewId);
+              if (index > -1) {
+                this.tableDataBackToRole.permissionIdList.splice(index, 1);
+              }
             }
 
             if (children.length > 0) {
@@ -343,6 +348,13 @@ export default {
 
             if (ifDefaultChecked) {
               checkedKeys.push(node.id);
+            } else if (this.tableDataBackToRole.permissionIdList.includes(node.viewId)) {
+              // 需要剔除 permissionIdList 中没有的，同时禁用该选择
+              node.disabled = true;
+              const index = this.tableDataBackToRole.permissionIdList.indexOf(node.viewId);
+              if (index > -1) {
+                this.tableDataBackToRole.permissionIdList.splice(index, 1);
+              }
             } else {
               node.disabled = true;
             }
@@ -740,7 +752,6 @@ export default {
 
     saveRole() {
       this.$refs.form.validate((valid) => {
-        console.log(`☢️ ~ valid:`, valid)
         if (valid) {
           var numReg = /^[a-zA-Z0-9_]+$/
           var numRe = new RegExp(numReg)
@@ -897,14 +908,22 @@ export default {
       this.refreshMenuTree = false;
       // 资源限定权限
       if (val === 'custom') {
+        // 处理拓扑图树
         this.topoPermission.tableData = this.copyData.topo;
+        // 处理菜单树
         this.getMenuTree();
       }
       // 自定义权限
       if (val === 'ipRange') {
-        this.getMenuTree();
+        // 处理拓扑图树
         this.copyTopoTableData();
+        // 处理菜单树
+        this.getMenuTree();
       }
+
+      setTimeout(() => {
+        console.log('per', this.tableDataBackToRole.permissionIdList)
+      }, 1000);
     },
 
     copyTopoTableData() {

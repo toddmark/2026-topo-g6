@@ -304,8 +304,7 @@ export default {
             this.addPermissionId(res.data, 'menu', 1)
             const normalRule = ({ node, level, parent }) => {
               const children = getArray(node.children);
-              let ifDefaultChecked = false;
-              ifDefaultChecked = checkedKeysSet.has(node.name);
+              const ifDefaultChecked = checkedKeysSet.has(node.name);
               const isGroup = node.type === "group";
 
               // 如果是group类型，并且没有子节点，则不显示
@@ -316,6 +315,13 @@ export default {
 
               if (ifDefaultChecked) {
                 node.disabled = true;
+                checkedKeys.push(node.id);
+
+                // 将默认选中的节点放入数据中，保存时生效
+                if (!this.tableDataBackToRole.permissionIdList.includes(node.viewId)) {
+                  this.tableDataBackToRole.permissionIdList.push(node.viewId);
+                }
+              } else if (this.tableDataBackToRole.permissionIdList.includes(node.viewId)) {
                 checkedKeys.push(node.id);
               }
 
@@ -345,6 +351,9 @@ export default {
 
               if (ifDefaultChecked) {
                 checkedKeys.push(node.id);
+              } else if (this.permissionIdList.includes(node.viewId)) {
+                // 需要剔除 permissionIdList 中没有的
+                // checkedKeys.push(node.id);
               } else {
                 node.disabled = true;
               }
