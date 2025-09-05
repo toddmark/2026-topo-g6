@@ -2,7 +2,11 @@
   <div class="container ntp-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button :loading="saving" :disabled="!unsave" @click="save"
+        <hite-button
+          v-permission="['system:ntpSetting:update']"
+          :loading="saving"
+          :disabled="!unsave"
+          @click="save"
           >保存</hite-button
         >
       </div>
