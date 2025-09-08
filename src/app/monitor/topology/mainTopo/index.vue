@@ -1339,13 +1339,15 @@ export default {
       if (resourceRes.status === 200) {
         if (resourceRes.data[0].count === 0) {
           window.localStorage.setItem("noResource", true);
-          this.$hiteConfirm("检测到没有资源，是否开始自动发现？", "提示", {
-            confirmButtonText: "确定",
-            cancelButtonText: "取消",
-            type: "warning",
-          }).then(() => {
-            this.$refs.RightMenuDiscoverEntry.visible = true;
-          });
+          if(this.$store.getters.userInfo.permissions.includes("resource:discoveryPlan:add")) {
+            this.$hiteConfirm("检测到没有资源，是否开始自动发现？", "提示", {
+              confirmButtonText: "确定",
+              cancelButtonText: "取消",
+              type: "warning",
+            }).then(() => {
+              this.$refs.RightMenuDiscoverEntry.visible = true;
+            });
+          }
         }
       }
     },
