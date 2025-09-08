@@ -351,7 +351,7 @@ export default {
 
               if (ifDefaultChecked) {
                 checkedKeys.push(node.id);
-              } else if (this.permissionIdList.includes(node.viewId)) {
+              } else if (this.tableDataBackToRole.permissionIdList.includes(node.viewId)) {
                 // 需要剔除 permissionIdList 中没有的
                 // checkedKeys.push(node.id);
               } else {
