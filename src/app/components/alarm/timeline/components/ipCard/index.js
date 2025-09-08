@@ -1,4 +1,5 @@
 import { formateDate } from "../../utils";
+import { getIpAlarmCurrentValue } from "./utils";
 
 export default {
   name: "IpCard",
@@ -36,20 +37,6 @@ export default {
 
       return "";
     },
-    getCurrentDataContent({ data }) {
-      const alarmValue = data.alarmValue ? JSON.parse(data.alarmValue) : null;
-
-      return alarmValue
-        ? "[" +
-            alarmValue.ip +
-            "][" +
-            alarmValue.mac +
-            "][" +
-            alarmValue.linkIp +
-            "][" +
-            alarmValue.linkPort +
-            "]"
-        : "";
-    },
+    getIpAlarmCurrentValue,
   },
 };

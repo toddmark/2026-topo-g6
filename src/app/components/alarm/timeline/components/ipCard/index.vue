@@ -66,7 +66,7 @@
             <div class="current-data common-label">
               <div class="label">当前数据：</div>
               <div class="value">
-                <hite-placeholder :value="getCurrentDataContent({ data })" />
+                <hite-placeholder :value="getIpAlarmCurrentValue({ data })" />
               </div>
             </div>
           </hite-col>
