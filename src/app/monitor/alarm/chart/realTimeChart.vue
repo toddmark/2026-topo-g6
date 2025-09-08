@@ -1,6 +1,6 @@
 <template>
   <div class="realTimeChart-container">
-    <div ref="chart" style="width: 100%; height: 100%;"></div>
+    <div ref="chart" style="width: 100%; height: calc(100% - 48px);"></div>
     <div class="loading" v-show="loading">
       <div class="loading-container">
         <div class="loading-icon">

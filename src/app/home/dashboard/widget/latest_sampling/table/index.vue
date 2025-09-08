@@ -969,8 +969,9 @@ export default {
 
 .now-and-past-panel {
   position: absolute;
-  left: 350px;
+  right: 10px;
   top: 53px;
+  z-index: 99;
 }
 </style>
 <style lang="scss">

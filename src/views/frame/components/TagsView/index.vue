@@ -780,6 +780,7 @@ export default {
       width: 64px;
       height: 36px;
       top: 2px;
+      color: var(--basic-font-color);
       border: 1px solid var(--tags-view-border-color);
       right: 0;
       border-radius: 4px;

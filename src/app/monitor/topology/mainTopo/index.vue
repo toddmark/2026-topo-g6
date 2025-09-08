@@ -909,7 +909,9 @@ export default {
         this.$refs["topoTool"].statisVisible = false;
         this.$refs["topoTool"].showSaveTip = false;
       }
-      this.$refs["rightAttrBox"].drawer = false;
+      if (this.$refs["rightAttrBox"]) {
+        this.$refs["rightAttrBox"].drawer = false;
+      }
       this.deletedNodes = [];
       if (id) {
         this.getTopologyData(id, () => { }).then(() => {
