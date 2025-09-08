@@ -1,5 +1,7 @@
 import G6 from "@antv/g6";
-import { formatEdgeColor, getPosIndex } from "./utils";
+import { formatEdgeColor } from "@/app/monitor/topology/g6Assets/utils.js"
+import { getPosIndex } from "./utils";
+
 
 /**
  * ! 线路的 label 逻辑与 topoNode 不同:
