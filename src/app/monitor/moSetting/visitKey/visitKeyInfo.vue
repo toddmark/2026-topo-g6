@@ -44,6 +44,7 @@
           <component
             :is="protocol"
             :form="form"
+            :credRoles="credRoles"
             :ifAddMode="ifAddMode"
             :ifEditMode="ifEditMode"
             :ifDetailMode="ifDetailMode"
