@@ -106,6 +106,13 @@ export default {
       this.discovery.plan.discoverLink = 1;
       this.discovery.plan.terminalLink = 1;
 
+      const isPlc = this.__isMeta(data.name, "plc");
+
+      // plc资源刷新时，开启profinet扫描
+      if (isPlc) {
+        this.discovery.plan.profinetScan = 1;
+      }
+
       //增加特殊参数，用于对未知设备和未知交换机进行识别
       if (
         data.name === "ipDevice" ||
@@ -139,6 +146,15 @@ export default {
       this.discovery.plan.meta = "custom";
       this.discovery.plan.metaClasses = [metaName];
       this.discovery.plan.discoverLink = 1;
+      this.discovery.plan.terminalLink = 1;
+      this.discovery.plan.profinetScan = 0;
+
+      const isPlc = this.__isMeta(metaName, "plc");
+
+      // plc资源刷新时，开启profinet扫描
+      if (isPlc) {
+        this.discovery.plan.profinetScan = 1;
+      }
 
       //增加特殊参数，用于对未知设备和未知交换机进行识别
       if (
@@ -161,6 +177,13 @@ export default {
       this.discovery.plan.discoverLink = 1;
       this.discovery.plan.terminalLink = 1;
       this.discovery.plan.profinetScan = 0;
+
+      const isPlc = this.__isMeta(row.metaClass, "plc");
+
+      // plc资源刷新时，开启profinet扫描
+      if (isPlc) {
+        this.discovery.plan.profinetScan = 1;
+      }
 
       //增加特殊参数，用于对未知设备和未知交换机进行识别
       if (

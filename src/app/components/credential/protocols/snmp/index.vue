@@ -173,7 +173,7 @@
       <hite-collapse-item title="资源范围" name="2">
         <main class="content">
           <hite-col :span="24">
-            <hite-form-item label="IP范围">
+            <hite-form-item label="IP范围" prop="conditions">
               <hite-ip-range
                 v-model="form.conditions"
                 :multiple="true"

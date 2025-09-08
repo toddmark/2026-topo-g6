@@ -145,7 +145,7 @@
             </hite-form-item>
           </hite-col>
           <hite-col :span="24" key="conditions">
-            <hite-form-item label="IP范围">
+            <hite-form-item label="IP范围" prop="conditions">
               <hite-ip-range
                 v-model="form.conditions"
                 :multiple="true"

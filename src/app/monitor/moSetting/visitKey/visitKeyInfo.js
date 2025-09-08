@@ -31,6 +31,8 @@ export default {
       act: getDefaultConfig(),
       name: "",
       properties: [],
+      // 创建访问凭据时账户的角色
+      credRoles: this.$store.getters.roles, // 用户角色 type: Array<string>
     };
   },
   computed: {
@@ -96,9 +98,14 @@ export default {
   },
   methods: {
     async getData() {
-      const { form, properties } = await getData({ name: this.name, vm: this });
+      const { form, properties, credRoles } = await getData({ name: this.name, vm: this });
       this.$set(this, "form", form);
+
       this.properties = properties;
+
+      if (credRoles.length > 0) {
+        this.credRoles = credRoles;
+      }
     },
     handleProtocolChange(protocol) {
       handleProtocolChange({ form: this.form, protocol });
