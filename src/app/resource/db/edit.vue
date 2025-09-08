@@ -8,6 +8,7 @@
       </div>
       <section class="main-content">
         <form-body
+          v-if="isShowFormBody"
           v-model="object"
           :form="form"
           :mode="mode"
