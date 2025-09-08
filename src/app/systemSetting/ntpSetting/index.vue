@@ -90,7 +90,7 @@
                     <hite-form-item label="上次同步时间">
                       <hite-input
                         :value="
-                          __formatTime(form.lastSyncTime, 'YYYY-MM-DD HH:mm:ss')
+                          __formatTime(lastSyncTime, 'YYYY-MM-DD HH:mm:ss')
                         "
                         placeholder=""
                         readonly
