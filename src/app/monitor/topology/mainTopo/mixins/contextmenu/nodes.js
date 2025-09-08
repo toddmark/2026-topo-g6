@@ -393,77 +393,82 @@ const getNodes = (mainTopo, event) => {
   // 运行态
   if (mode === "default") {
     // 运行态选中多个物理图元
-    if (
-      physicsNodes.length >= 2 &&
-      physicsNodes.filter((item) =>
-        mainTopo.__isMeta(item.getModel().resourceClass, "switch")
-      ).length >= 1 &&
-      mode === "default"
-    ) {
-      //创建网络风暴规则
-      if (mainTopo.$$hiteConfig.topo.config.node.createStorm) {
+    if (physicsNodes.length >= 2 && mode === "default") {
+      if (
+        physicsNodes.filter((item) =>
+          mainTopo.__isMeta(item.getModel().resourceClass, "switch")
+        ).length >= 1
+      ) {
+        //创建网络风暴规则
+        if (mainTopo.$$hiteConfig.topo.config.node.createStorm) {
+          result.push({
+            label: "创建网络风暴规则",
+            name: "createStormRule",
+            onClick: () => {
+              mainTopo.$toPage({
+                name: "stormSettingAdd",
+                params: {
+                  resourceId: physicsNodes.map(
+                    (item) => item.getModel().resourceId
+                  ),
+                },
+              });
+            },
+          });
+        }
+
         result.push({
-          label: "创建网络风暴规则",
-          name: "createStormRule",
+          label: "链路识别",
           onClick: () => {
-            mainTopo.$toPage({
-              name: "stormSettingAdd",
-              params: {
-                resourceId: physicsNodes.map(
-                  (item) => item.getModel().resourceId
-                ),
-              },
-            });
+            // get topo selected
+            const selectedNodes = mainTopo.graph.findAllByState(
+              "node",
+              "selected"
+            );
+            const resourceIds = selectedNodes.map(
+              (item) => item.getModel().resourceId
+            );
+            mainTopo.$refs.linkRefresh.showDialog(resourceIds);
           },
         });
       }
-      result.push({
-        label: "链路识别",
-        onClick: () => {
-          // get topo selected
-          const selectedNodes = mainTopo.graph.findAllByState(
-            "node",
-            "selected"
-          );
-          const resourceIds = selectedNodes.map(
-            (item) => item.getModel().resourceId
-          );
-          mainTopo.$refs.linkRefresh.showDialog(resourceIds);
-        },
-      });
 
-      // NMS2-9627 拓扑图框选多个设备后，右键，描述应该为设备刷新
-      result.push({
-        label: "设备刷新",
-        name: "topo-discover",
-        onClick: () => {
-          const selectedNodes = mainTopo.graph.findAllByState(
-            "node",
-            "selected"
-          );
-          const ips = selectedNodes
-            .map((item) => item.getModel().ip)
-            .filter((item) => item);
+      const notRefresh = ["macDevice", "hubDevice"];
+      if (physicsNodes.some(item => !notRefresh.includes(item.getModel().resourceClass))) {
 
-          const hideMap = {
-            label: true,
-            importMode: true,
-            method: true,
-            depthLimit: true,
-            excludeIpRanges: true,
-            meta: true,
-            excludeMetaClasses: true,
-            topologyList: true,
-          };
-          mainTopo.$refs.topoTool.discovery.hideMap = hideMap;
-          mainTopo.$refs.topoTool.discovery.plan.ipRanges = ips;
-          mainTopo.$refs.topoTool.discovery.visible = true;
-          // mainTopo.$refs.RightMenuDiscoverEntry.visible = true;
-          // mainTopo.$refs.RightMenuDiscoverEntry.updateForm("plan", {
-          //   ipRanges: ips,
-          // });
-        },
-      });
+        // NMS2-9627 拓扑图框选多个设备后，右键，描述应该为设备刷新
+        result.push({
+          label: "设备刷新",
+          name: "resource-discover",
+          onClick: () => {
+            const selectedNodes = mainTopo.graph.findAllByState(
+              "node",
+              "selected"
+            );
+            const ips = selectedNodes
+              .map((item) => item.getModel().ip)
+              .filter((item) => item);
+
+            const hideMap = {
+              label: true,
+              importMode: true,
+              method: true,
+              depthLimit: true,
+              excludeIpRanges: true,
+              meta: true,
+              excludeMetaClasses: true,
+              topologyList: true,
+            };
+            mainTopo.$refs.topoTool.discovery.hideMap = hideMap;
+            mainTopo.$refs.topoTool.discovery.plan.ipRanges = ips;
+            mainTopo.$refs.topoTool.discovery.visible = true;
+            // mainTopo.$refs.RightMenuDiscoverEntry.visible = true;
+            // mainTopo.$refs.RightMenuDiscoverEntry.updateForm("plan", {
+            //   ipRanges: ips,
+            // });
+          },
+        });
+      }
 
       showContextMenu();
     } else {
