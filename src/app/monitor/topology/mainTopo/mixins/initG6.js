@@ -80,7 +80,6 @@ export default {
         if (isFloatImgById(nodeModel.id)) {
           return false;
         }
-        console.log(`☢️ ~ brushSelectShouldUpdate ~ nodeModel:`, nodeModel)
         const combo = this.graph.findById(nodeModel.parentId);
         if (combo) {
           const comboModel = combo.getModel();

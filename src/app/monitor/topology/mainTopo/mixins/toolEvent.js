@@ -114,6 +114,11 @@ export default {
           break;
 
         case "find":
+          // 兼容拓扑图多选的不同展示
+          if (topoToolVue.discovery.hideMap) {
+            delete topoToolVue.discovery.hideMap
+          }
+          // end 兼容拓扑图多选的不同展示
           topoToolVue.discovery.visible = true;
           break;
 

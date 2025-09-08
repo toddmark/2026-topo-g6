@@ -192,6 +192,9 @@ export default {
           }
         }
       }
+      if (this.categories.length === 0) {
+        this.$errorTip("没有菜单，请联系管理员");
+      }
     },
     initLeftMenuSwitch() {
       const { isHideLeftMenu } = getObject(this.$route.meta);

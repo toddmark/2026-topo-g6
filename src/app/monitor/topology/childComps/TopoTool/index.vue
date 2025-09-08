@@ -598,7 +598,10 @@
         </el-popover>
       </el-tooltip>
 
-      <DiscoveryDialog :plan="discovery.plan" :mode="discovery.mode" v-if="discovery.visible" @done="closeDiscovery">
+      <DiscoveryDialog :plan="discovery.plan" :mode="discovery.mode" :hideMap="discovery.hideMap" v-if="discovery.visible"
+        @done="closeDiscovery"
+        @close="closeDiscovery"
+      >
       </DiscoveryDialog>
       <TopoListLocation :title="searchLabelIsIp ? 'IP定位' : searchLabelIsMac ? 'MAC定位' : ''" :searchLabel="searchLabel"
         :locationData="locationData" :getLeftTree="getLeftTree" ref="topoListLocation" />

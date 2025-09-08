@@ -77,6 +77,36 @@
             <i class="icon-item iconfont" title="关闭">&#xe62f;</i>
           </span>
         </li>
+        <template v-for="[path, item] in visitedViewsGroup">
+          <li v-if="item && item.length >1" class="li-group" :data-path="path" >
+            <div >
+              <div class="tag-group-btn-more">
+                <span :class="$route.path.includes(path) && 'active'" class="tab-title">
+                  <i style="margin-right: 1px;" class="tag-front-icon el-icon-folder"></i>
+                  {{ item[0].title }}{{ `(${item.length})` }}
+                </span>
+                <i style="position: relative; top: -9px;" class="title-arrow iconfont" title="关闭" @click="handleCloseGroup(path)">&#xe62f;</i>
+              </div>
+              <div class="tag-group-dropmenu-more" >
+                <div class="tag-group-dropmenu-more-item" :key="view.path" v-for="(view, index) in item"
+                  :class="isActive(view.path) && 'active'"
+                >
+                  <span @click="handleCommand(view)" class="tab-title">{{ view.title }}{{ view.subTitle ? `-${view.subTitle}` : '' }}</span>
+                  <span class="tab-group-more-item-btn" v-if="isActive(view.path)" @click.stop="
+                    refresh(view, { groupType: path, path: view.path, index, action: 'refresh' })
+                    ">
+                    <i class="icon-item iconfont" title="刷新">&#xe61d;</i>
+                  </span>
+                  <span v-if="!isActive(view.path)" class="tab-group-more-item-btn" @click.stop="
+                    refresh(view, { groupType: path, path: view.path, index, action: 'delete' })
+                    ">
+                    <i style="position: relative; top: -3px;" class="icon-item iconfont" title="关闭">&#xe62f;</i>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </li>
+        </template>
       </ul>
       <div class="switch-btn more-btn" v-show="showSwitch" @click="moveLeft" slot="reference">
         <!-- <i class="iconfont switch-icon">&#xe622;</i> -->
@@ -151,7 +181,8 @@ export default {
 
     tagViewLoading() {
       return this.$store.state.tagsView.tagViewLoading;
-    }
+    },
+
   },
   watch: {
     $route(val) {
@@ -898,7 +929,7 @@ export default {
     }
 
     .tag-group {
-      margin-left: 4px;
+      margin-left: 2px;
 
       &.tab-item-container {
         flex: none;
@@ -970,6 +1001,32 @@ export default {
     }
   }
 }
+.tag-group-dropmenu-more {
+  display: none;
+  position: absolute;
+  left: -240px;
+  top: 0;
+  width: 240px;
+  background: var(--tags-view-item-bg);
+  border: 1px solid var(--tags-view-border-color);
+  box-shadow: var(--tags-view-custom-menu-box-shadow);
+  border-radius: 4px 4px 4px 4px;
+  padding: 10px;
+  .tag-group-dropmenu-more-item {
+    width: 220px;
+    height: 30px;
+    overflow: hidden;
+    &:hover {
+      background: var(--tags-view-custom-menu-ul-bg);
+    }
+    .tab-title {
+      // width: 80%;
+    }
+    .tab-group-more-item-btn {
+      float: right;
+    }
+  }
+}
 
 /* 自定义右键菜单 */
 .custom-menu {
@@ -1010,8 +1067,6 @@ export default {
 .tag-view-more-btn-list {
   padding: 0;
   margin: 0;
-  max-height: 400px;
-  overflow: auto;
   li {
     padding-left: 14px;
     padding-bottom: 2px;
@@ -1020,8 +1075,18 @@ export default {
     white-space: nowrap;
     text-overflow: ellipsis;
     cursor: pointer;
+    position: relative;
     &:hover {
       background: var(--tags-view-custom-menu-ul-bg);
+      .tag-group-dropmenu-more {
+        display: block;
+      }
+    }
+    &.li-group {
+      height: 30px;
+      line-height: 30px;
+      overflow: initial;
+      text-overflow: initial;
     }
     .tab-title {
       display: inline-block;

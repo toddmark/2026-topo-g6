@@ -262,12 +262,14 @@ Vue.mixin({
       let appMain = this.findAppMain(root.$children);
       this.$deleteCache(view.path, appMain);
       let { fullPath } = to;
-      // 如果操作是删除其他标签页，那么不刷新当前
-      //http://192.168.7.24:8585/browse/NMS2-9329
+      // 如果操作是删除其他标签页，那么不刷新当前 //http://192.168.7.24:8585/browse/NMS2-9329
       if (options === null || options?.action === 'refresh') {
         this.$router.replace({
           path: '/redirect' + fullPath
         });
+      } else {
+        // 但是要防止其他分组中的不刷新 // http://192.168.7.24:8585/browse/NMS2-9727
+        this.$forceUpdate();
       }
       if (options) {
         this.$store.state.tagsView.refreshPath = options;
@@ -330,7 +332,6 @@ Vue.mixin({
         cache[key].componentInstance.$destroy(); // 执行组件的destory钩子函数
         cache[key] = null;
         delete cache[key];
-
         this.$store.dispatch("tagsView/removeGroupRoute", key);
       }
     },
