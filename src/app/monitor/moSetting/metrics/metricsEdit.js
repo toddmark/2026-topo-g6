@@ -308,7 +308,11 @@ export default {
             if (val.dataType === 'percent') {
               val.rawType = 'float';
             } else if (val.dataType === 'enum') {
-              val.rawType = this.$store.getters.dictionaryInfo[val.dict].dataType;
+              if(this.$store.getters.dictionaryInfo[val.dict].dataType === 'number'){
+                val.rawType = 'integer';
+              }else{
+                val.rawType = 'string';
+              }
             } else {
               val.rawType = val.dataType;
             }
