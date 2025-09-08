@@ -50,9 +50,9 @@
                         <hite-ip-address
                           v-model="form.ntpServerAddr"
                         ></hite-ip-address>
-                        <hite-tooltip
+                        <el-tooltip
                           effect="dark"
-                          placement="top-start"
+                          placement="top"
                           content="同步时间"
                         >
                           <div
@@ -62,7 +62,7 @@
                           >
                             <i class="iconfont">&#xe680;</i>
                           </div>
-                        </hite-tooltip>
+                        </el-tooltip>
                       </div>
                     </hite-form-item>
                   </hite-col>
