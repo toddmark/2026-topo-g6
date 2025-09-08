@@ -93,9 +93,13 @@ export default {
       }
     },
     updateNodeInfo() {
+      if(!this.form.width) {
+        this.form.width = 500;
+      }
       if (this.form.width) {
         this.form.height = this.form.width / this.scale;
       }
+      console.log('ff',this.form.width);
       this.$emit("updateFloatImg", this.form);
     },
   },
