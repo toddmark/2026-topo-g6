@@ -6,16 +6,17 @@ import { formatUptime, formatTextColor } from "./utils";
 
 
 const TopoNode = (options, unregister) => {
+  const { nodeName = "topo-node" } = options;
 
   if (unregister) {
-    G6.registerNode('topo-node', {}, 'image');
+    G6.registerNode(nodeName, {}, 'image');
     return;
   }
 
   const { labelColor, alarmLevel, ref, ALARMLEVEL: AlarmLevel } = options;
 
   G6.registerNode(
-    'topo-node',
+    nodeName,
     {
       // options: {
       //   style: {

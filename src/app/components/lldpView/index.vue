@@ -49,7 +49,7 @@ import lldpToolEvent from "@/app/components/lldpView/mixins/lldpToolEvent.js";
 import lldpTopoEvent from "@/app/components/lldpView/mixins/lldpTopoEvent.js";
 import lldpContextmenu from "@/app/components/lldpView/mixins/contextmenu/index.js";
 import registryLldpNode from "@/app/components/lldpView/asserts/lldpNode";
-import registryTopoNode from "@/app/components/lldpView/asserts/topoNode";
+import registryTopoNode from "@/app/monitor/topology/g6Assets/topoNode.js"
 import registryTopoNodeCard from "@/app/components/lldpView/asserts/topoNodeCard";
 import registryTopoCombo from "@/app/components/lldpView/asserts/topoCombo";
 import registryTopoEdge from "@/app/components/lldpView/asserts/topoEdge";
@@ -423,6 +423,7 @@ export default {
         alarmLevel: this.config.alarmLevel,
         ALARMLEVEL: this.__getTopoAlarmLevel(),
         ref: this,
+        nodeName: "lldp-topo-node",
       });
       registryTopoNodeCard({
         labelColor: this.config.labelColor,
