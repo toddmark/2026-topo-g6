@@ -140,6 +140,9 @@ export default {
             return;
           }
         }
+        if (!this.settings.customEffect) {
+          this.settings.config = null;
+        }
         resourceHealthSettingService.saveSettings(this.currentTypeName, this.settings).then(res => {
           if (res.status === 200) {
             this.$message({
