@@ -48,8 +48,6 @@ export default {
         !this.__isMeta(metaName, "Link") &&
         !this.__isMeta(metaName, "Subnet") &&
         !this.__isMeta(metaName, "device") &&
-        !this.__isMeta(metaName, "database") &&
-        !this.__isMeta(metaName, "middleware") &&
         !this.__isMeta(metaName, "Kafka") &&
         !this.__isMeta(metaName, "Mosquitto")
       );
