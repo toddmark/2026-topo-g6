@@ -233,6 +233,14 @@ export default {
             if (val.label == null || val.label == '') {
               val.label = val.name
             }
+
+            if (val.dataType === 'percent') {
+              val.rawType = 'float';
+            } else if (val.dataType === 'enum') {
+              val.rawType = this.$store.getters.dictionaryInfo[val.dict].dataType;
+            } else {
+              val.rawType = val.dataType;
+            }
           }
 
           let new_optionName = Array.from(new Set(optionName))
@@ -246,7 +254,7 @@ export default {
           }
 
           //校验多实例指标，至少存在一个指标项是唯一的可以做为索引
-          if (this.form.type === "collection" && !this.form.items.some(item=>item.isKey)) {
+          if (this.form.type === "collection" && !this.form.items.some(item => item.isKey)) {
             this.$message({
               message: '多实例指标要求至少存在一个"唯一"的索引指标项',
               type: 'warning',
