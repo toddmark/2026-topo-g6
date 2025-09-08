@@ -67,7 +67,7 @@
     </div>
 
     <!-- 右侧更多按钮 -->
-    <el-popover v-model="showMoreList" v-if="showSwitch" placement="top-start" width="240" trigger="hover" :visible-arrow="false">
+    <el-popover v-model="showMoreList" v-if="showSwitch" placement="top-start" width="840" trigger="hover" :visible-arrow="false">
       <ul class="tag-view-more-btn-list">
         <li v-for="(tag, index) in visitedViews" :class="[tag.path === $route.path ? 'active' : '']" >
           <span class="tab-title"@click="changeTopNav(tag)">
