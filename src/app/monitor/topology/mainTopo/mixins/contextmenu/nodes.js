@@ -53,6 +53,9 @@ async function contextEvent(mainTopo, type, model) {
       // });
       mainTopo.openCurrAlarmDialog(model.resourceId)
       break;
+    case "history_alarm":
+      mainTopo.openHistoryAlarmDialog(model.resourceId);
+      break;
     case "indicator_detail":
       //性能详情
       // mainTopo.$toPage({
@@ -243,12 +246,36 @@ function showContextMenu(menuList, model, mainTopo, event) {
       }
     }
 
+    // 如果菜单中有当前告警这个东西，那么给当前告警下面插一个历史告警的按钮
+    if (menuList.find(item => item.name === "real_time_alarm")) {
+      console.log('menli',menuList);
+      // menuList 中找到 item.name === '"real_time_alarm"' 的 item，然后在item 后面添加一个对象 historyAlarmItem
+      // 在"real_time_alarm"项后插入历史告警项
+      const realTimeAlarmIndex = menuList.findIndex(item => item.name === "real_time_alarm");
+      if (realTimeAlarmIndex !== -1) {
+        menuList.splice(realTimeAlarmIndex + 1, 0, {
+          id: "history_alarm",
+          label: "历史告警",
+          name: "history_alarm",
+          checked: true,
+          onClick: () => {
+            if (model.config.hasDeleted) {
+              mainTopo.$message.error("资源已删除");
+              return;
+            }
+            contextEvent(mainTopo, 'history_alarm', model);
+          },
+        });
+      }
+    }
+
     const toolChildren = [];
     const toolsType = menuList.filter(item => item.type === 'tool').map(item => item.name);
 
     menuList.forEach(item => {
       if (item.checked) {
         if (!toolsType.includes(item.name)) {
+          // 一级菜单
           result.push({
             label: item.label,
             onClick: () => {
@@ -260,6 +287,7 @@ function showContextMenu(menuList, model, mainTopo, event) {
             },
           })
         } else {
+          // 二级 工具菜单
           toolChildren.push({
             label: item.label,
             onClick: () => {

@@ -34,17 +34,16 @@
         </span>
       </el-popover>
     </div>
+      <!-- :default-expanded-keys=" currentNode ? [`${currentNode.id}-${currentNode.isLeaf}`] : [] " -->
     <el-tree
       class="menu-tree"
-      :default-expanded-keys="
-        currentNode ? [`${currentNode.id}-${currentNode.isLeaf}`] : []
-      "
       :data="treeData"
       :filter-node-method="
         (value, data, node) => this.$filterNode(value, data, node)
       "
       ref="tree"
       draggable
+      :expand-on-click-node="false"
       :allow-drop="allowDrop"
       @node-click="nodeClick"
       @node-drop="nodeDrop"

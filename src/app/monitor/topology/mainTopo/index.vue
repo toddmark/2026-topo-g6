@@ -187,6 +187,8 @@
       @refreshTopo="refreshTopo"
     />
     <CurrAlarmDialog ref="currAlarmDialog" />
+    <HistoryAlarmDialog ref="historyAlarmDialog" />"
+
     <RightMenuDiscoverEntry
       ref="RightMenuDiscoverEntry"
       :currentTopoId="currentTopoId"
@@ -285,6 +287,7 @@ import DeviceRefresh from "../childComps/deviceRefresh/index.vue";
 import LinkRefresh from "../childComps/linkRefresh/index.vue";
 
 import CurrAlarmDialog from "../childComps/CurrAlarmDialog.vue";
+import HistoryAlarmDialog from "../childComps/HistoryAlarmDialog.vue";
 import RightMenuDiscoverEntry from "../childComps/rightMenuDiscoveryEntry/index.vue";
 
 import PingVue from "@/app/components/protocols/ping/index.vue";
@@ -452,6 +455,7 @@ export default {
     IpLocation,
     ResourcePerformanceView,
     CurrAlarmDialog,
+    HistoryAlarmDialog,
     errNotice,
     RightMenuDiscoverEntry,
   },
@@ -2266,6 +2270,10 @@ export default {
     },
     openCurrAlarmDialog(resourceId) {
       this.$refs.currAlarmDialog.openDialog(resourceId);
+    },
+
+    openHistoryAlarmDialog(resourceId) {
+      this.$refs.historyAlarmDialog.openDialog(resourceId);
     },
 
     updatePosition(options) {
