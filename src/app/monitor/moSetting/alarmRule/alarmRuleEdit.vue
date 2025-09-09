@@ -131,9 +131,23 @@
                 <hite-row v-if="form.indicator !=null && form.indicator != '' && form.resourceClass != 'Link' && form.resourceClass != 'PhysicalLink'">
                   <hite-col :span="12">
                     <hite-form-item label="参考指标" prop="snapshotIndicator">
-                      <hite-reference :items="form.snapshotIndicator" paramKey="id" paramLabel="label" @closeItem="closeSnapshotIndicator" placeholder="请选择">
-                        <div class="append-icon" @click="openSnapshotIndicatorDialog">
-                          <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
+                      <hite-reference
+                        :items="form.snapshotIndicator"
+                        paramKey="id"
+                        paramLabel="label"
+                        @clickItem="clickIndicator"
+                        @closeItem="closeSnapshotIndicator"
+                        placeholder="请选择"
+                      >
+                        <div
+                          class="append-icon"
+                          @click="openSnapshotIndicatorDialog"
+                        >
+                          <i
+                            class="iconfont"
+                            style="font-size: 16px; color: #39adff"
+                            >&#xe693;</i
+                          >
                         </div>
                       </hite-reference>
                     </hite-form-item>
@@ -168,9 +182,20 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="故障分析器" prop="faPkg">
-                      <hite-reference :items="form.faPkg" paramKey="id" paramLabel="label" @closeItem="closeFaPkg" placeholder="请选择">
+                      <hite-reference
+                        :items="form.faPkg"
+                        paramKey="id"
+                        paramLabel="label"
+                        @clickItem="clickFaPkg"
+                        @closeItem="closeFaPkg"
+                        placeholder="请选择"
+                      >
                         <div class="append-icon" @click="openFaPkgDialog">
-                          <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
+                          <i
+                            class="iconfont"
+                            style="font-size: 16px; color: #39adff"
+                            >&#xe693;</i
+                          >
                         </div>
                       </hite-reference>
                     </hite-form-item>
