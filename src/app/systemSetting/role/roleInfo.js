@@ -270,7 +270,7 @@ export default {
             const isGroup = node.type === "group";
 
             // 如果是group类型，并且没有子节点，则不显示
-            if (isGroup && children.length === 0) {
+            if (isGroup && children.length === 0 && parent) {
               parent.children.splice(parent.children.indexOf(node), 1);
               return false;
             }

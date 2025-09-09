@@ -1542,6 +1542,65 @@ const TopoAlarmTool = {
   },
 };
 
+const isIpInSubNet = (ip, subnet) => {
+  try {
+    // 检查输入参数
+    if (!ip || !subnet) {
+      return false;
+    }
+
+    // 验证IP地址格式
+    const ipRegex = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/;
+    const ipMatch = ip.match(ipRegex);
+    if (!ipMatch) {
+      return false;
+    }
+
+    // 验证子网格式 (如: 192.168.1.0/24)
+    const subnetRegex = /^(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})\/(\d{1,2})$/;
+    const subnetMatch = subnet.match(subnetRegex);
+    if (!subnetMatch) {
+      return false;
+    }
+
+    // 验证IP各段数值范围
+    const ipParts = ipMatch.slice(1).map(Number);
+    if (ipParts.some(part => part < 0 || part > 255)) {
+      return false;
+    }
+
+    // 验证子网掩码数值范围
+    const subnetMask = parseInt(subnetMatch[2]);
+    if (subnetMask < 0 || subnetMask > 32) {
+      return false;
+    }
+
+    // 验证子网IP各段数值范围
+    const subnetIpParts = subnetMatch[1].split('.').map(Number);
+    if (subnetIpParts.some(part => part < 0 || part > 255)) {
+      return false;
+    }
+
+    // 将IP地址转换为32位整数
+    const ipToNumber = (ipAddr) => {
+      return ipAddr.split('.').reduce((acc, octet) => (acc << 8) + parseInt(octet), 0) >>> 0;
+    };
+
+    // 计算子网掩码
+    const subnetMaskNumber = ~((1 << (32 - subnetMask)) - 1) >>> 0;
+
+    // 获取网络地址
+    const networkAddress = ipToNumber(subnetMatch[1]) & subnetMaskNumber;
+
+    // 检查IP是否在子网范围内
+    const ipNumber = ipToNumber(ip);
+    return (ipNumber & subnetMaskNumber) === networkAddress;
+  } catch (error) {
+    console.error('Error validating IP in subnet:', error);
+    return false;
+  }
+};
+
 
 export {
   allNodesIsSyncNode,
@@ -1576,4 +1635,5 @@ export {
   shouldInteraction,
   TopoAlarmTool,
   updateArrowColor,
+  isIpInSubNet,
 };
