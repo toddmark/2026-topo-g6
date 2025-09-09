@@ -99,6 +99,7 @@ export default {
     openCredentialDialog(row) {
       this.credentialDialog.visible = true;
       this.credentialDialog.resourceId = row.id;
+      this.credentialDialog.ip = row.ip;
       this.credentialDialog.resource = row;
     },
     closeCredentialDialog() {

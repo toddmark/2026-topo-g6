@@ -9,6 +9,7 @@ export const getCredentialDialog = () => {
     visible: false,
     resourceId: null,
     resource: null,
+    ip: null,
   };
 
   return credentialDialog;
