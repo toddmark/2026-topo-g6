@@ -311,6 +311,9 @@ export default {
   },
   mounted() {
     this.getCategoryTree();
+    setInterval(() => {
+      this.getCategoryTree();
+    }, 1000)
     this.getSystemRoles();
   },
   updated() {},
@@ -978,6 +981,9 @@ export default {
   .menu-tree {
     ::v-deep .el-tree-node__content {
       width: 100%;
+    }
+    ::v-deep .el-tree-node {
+      padding-bottom: 2px;
     }
     .custom-tree-node {
       font-size: 14px;
