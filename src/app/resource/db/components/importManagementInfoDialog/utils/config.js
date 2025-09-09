@@ -14,7 +14,6 @@ export const getTableConfig = ({ vm, resourceClass }) => {
       }
     },
     columns: [
-      { name: "label", label: "资源名称", width: 100 },
       { name: "ip", label: "管理IP", type: "IP", width: 150, widthFixed: true },
       {
         name: "servicePort",
