@@ -72,10 +72,7 @@
         <template v-if="data.column.name == 'resourceLabel'">
           <hite-cell-tooltip
             :value="data.row.resourceLabel"
-            :is-link="
-              data.row.metaClass &&
-              !['ipDevice', 'unknownSwitch'].includes(data.row.metaClass)
-            "
+            :is-link="isResourceLabelLink({ data })"
             @click="() => handleResourceLabelClick(data)"
           />
         </template>

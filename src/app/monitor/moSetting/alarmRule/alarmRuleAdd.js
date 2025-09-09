@@ -338,6 +338,10 @@ export default {
       this.indicatorTableConfig.pageNum = 1
       this.dialogSnapshotIndicatorVisible=true
     },
+    clickFaPkg(item) {
+      const { id } = item;
+      this.$toPage({ name: "faultAnalyzerDetail", params: { id } });
+    },
     closeFaPkg() {
       this.form.faPkg = null
     },
