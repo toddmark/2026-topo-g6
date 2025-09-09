@@ -1434,7 +1434,7 @@ export default {
               device.metaClass === "hubDevice"
             ) {
               row.onLine++;
-            } else if(device.workingState === 'unknown') {
+            } else if(device.workingState.toUpperCase() === 'UNKNOWN') {
               row.unknown++;
             } else {
               row.offLine++;
