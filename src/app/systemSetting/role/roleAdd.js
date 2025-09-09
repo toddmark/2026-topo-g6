@@ -10,7 +10,7 @@ import rowPermission from "@/api/data/rowPermission.json";
 import { postOrderTraversal, preorderTraversal, flatTree } from "@/utils/tree";
 import { getArray, requestFullScreen } from "@/utils/index";
 import TopoTable from "./components/topoTable";
-import { topo, _deleteId, _updateId, _viewId, type2Key, checkedKeysSet, defaultIpRangeRoleCheckedKeys } from "./utils/constant";
+import { topo, _deleteId, _updateId, _viewId, type2Key, checkedKeysSet, defaultIpRangeRoleCheckedKeys, onlyReadMenu } from "./utils/constant";
 
 export default {
   name: 'roleAdd',
@@ -471,6 +471,12 @@ export default {
           } else if(['编辑', '修改'].includes(action.label)) {
             update = action
           }
+          if (this.form.type === 'ipRange') {
+            // 网段限定角色系统管理二级菜单不可用
+            if (onlyReadMenu.includes(data.name)) {
+              action.id = null;
+            }
+          }
         }
       }
       return (
@@ -481,12 +487,17 @@ export default {
           {
             node.isLeaf && isCheck && data.actions && data.actions.length > 0 &&
             <span class="node-btns">
-              <hite-checkbox-group class="check-group" value={this.tableDataBackToRole.permissionIdList} onInput={vs => {this.tableDataBackToRole.permissionIdList=vs.filter(v => v != null && v != '')}}
+              <hite-checkbox-group
+                class="check-group" value={this.tableDataBackToRole.permissionIdList}
+                onInput={vs => {this.tableDataBackToRole.permissionIdList=vs.filter(v => v != null && v != '')}}
                 onChange={vs => {this.checkCreateCheckbox(vs, create, update)}}
-                >
+              >
                 {
                   data.actions.map(action => (
-                    <hite-checkbox label={action.id} key={action.id} disabled={action.id == null || action.id == '' || (update && update.id == action.id && create && this.tableDataBackToRole.permissionIdList.includes(create.id))}>{action.label}</hite-checkbox>
+                    <hite-checkbox
+                      label={action.id} key={action.id}
+                      disabled={action.id == null || action.id == '' || (update && update.id == action.id && create && this.tableDataBackToRole.permissionIdList.includes(create.id))}>{action.label}
+                    </hite-checkbox>
                   ))
                 }
               </hite-checkbox-group>
@@ -921,9 +932,6 @@ export default {
         this.getMenuTree();
       }
 
-      setTimeout(() => {
-        console.log('per', this.tableDataBackToRole.permissionIdList)
-      }, 1000);
     },
 
     copyTopoTableData() {
