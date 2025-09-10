@@ -61,8 +61,6 @@ export default {
       accountChangeVisible: false,
       tokenExpiredVisible: false,
       alarmInfo: {},
-      backButtonSwtich:
-        window.localStorage.getItem("showBackButton") === "true",
       detectAudioDialogData: {
         visible: false,
         resolve: null,
@@ -154,6 +152,7 @@ export default {
     this.topics.push(this.sessionDeleteTopic)
     this.initLeftMenu()
     this.initLeftMenuSwitch()
+    this.initBubble();
   },
   mounted() {
 
@@ -207,6 +206,11 @@ export default {
     initLeftMenuSwitch() {
       const { isHideLeftMenu } = getObject(this.$route.meta);
       store.commit("menu/SET_LEFT_MENU_SWITCH", !isHideLeftMenu);
+    },
+    initBubble() {
+      // 认为不等于false就是true，即默认为true
+      const { bubble } = getObject(this.$route.query);
+      this.$store.dispatch("app/setBubble", bubble);
     },
     // 检查是否需要打开声音提示弹窗
     async checkIfAudioOpen() {

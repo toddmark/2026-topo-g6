@@ -1,4 +1,5 @@
 import Vue from 'vue';
+import { mapState } from "vuex";
 import {
   getOpenPageParams,
   bindFromRouteToNextPageVnode,
@@ -50,6 +51,9 @@ Vue.mixin({
     }
   },
   computed: {
+    ...mapState({
+      $$bubble: state => state.app.bubble,
+    }),
     $$theme() {
       return this.$store.getters.theme;
     },
@@ -126,13 +130,11 @@ Vue.mixin({
       const isChildren = children.find(
         (child) => child.name === toRouteName
       );
-      const backButtonSwtich =
-        window.localStorage.getItem("showBackButton") === "true";
 
       // 如果是子路由，直接打开
       if (isChildren) {
         this.openPageWidthParams({ vm: this, to, close });
-      } else if (this.$$isInIframe && !backButtonSwtich) {
+      } else if (this.$$isInIframe && this.$$bubble) {
         const { params, query } = getToRouteParamsAndQuery({ to });
         const target = this.$router.resolve({ name: toRouteName, params, query });
         const { href, route } = target;

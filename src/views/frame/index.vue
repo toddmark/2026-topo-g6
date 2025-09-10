@@ -164,7 +164,7 @@
 
     <ResourceFulled />
 
-    <BackButton v-if="backButtonSwtich" />
+    <BackButton v-if="!$$bubble" />
 
     <hite-beeper
       topics="storm_alarm_notice"
