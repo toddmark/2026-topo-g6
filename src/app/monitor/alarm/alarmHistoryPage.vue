@@ -163,6 +163,7 @@
 <style lang="scss" scoped>
   .alarmHistoryPage-container {
     .file-list {
+      color: var(--basic-font-color);
       float: right;
       height: 32px;
       line-height: 32px;
@@ -176,7 +177,7 @@
       }
       .file-remove {
         display: none;
-        color: #606266;
+        color: var(--basic-font-color);
         cursor: pointer;
       }
       &:hover {
