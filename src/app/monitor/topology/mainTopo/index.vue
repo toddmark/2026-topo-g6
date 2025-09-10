@@ -208,7 +208,6 @@ import {
   executeAnimation,
   updateArrowColor,
   globalConfigApplyElement,
-  allNodesIsSyncNode,
   floatImageTool,
 } from "../g6Assets/utils";
 
@@ -385,7 +384,6 @@ export default {
       observerUtil: new ResizeObserverUtil(),
       lldpViewVisible: false,
       needToFitview: false,
-      needAutoLayout: false,
     };
   },
 
@@ -675,7 +673,6 @@ export default {
                   return;
                 }
               }
-              this.needAutoLayout = allNodesIsSyncNode(structuredClone(data.elements));
               this.topoData.edges = edgesToG6(
                 data.lines,
                 this.config,

@@ -17,6 +17,7 @@ import {
 
 import alarmService from "@/api/monitor/alarmService";
 import { alarmStatistic } from "@/api/topology";
+import GraphTool from "../../g6Class/graph.c";
 
 
 export default {
@@ -668,14 +669,9 @@ export default {
         }
       });
 
-      if (this.needAutoLayout) {
-        this.graph.destroyLayout();
-        this.graph.updateLayout({
-          type: "forceAtlas2",
-          preventOverlap: true,
-          kr: 100,
-          kg: 1,
-        });
+      const graphTool = new GraphTool(this.graph);
+      if (graphTool.needAutoLayout) {
+        graphTool.autoLayout({self: this});
       }
 
       // 选中所有没有x y 坐标的图元

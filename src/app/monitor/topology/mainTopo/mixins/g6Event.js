@@ -435,7 +435,9 @@ export default {
         this.$refs["rightAttrBox"].toggleVisible(result, this.config);
         this.editId = model.id;
       } else if (mode === "editEdge") {
-        this.$message.error("【添加链路】无双击功能")
+        const result = edgesToServer([item], false)[0];
+        this.$refs["rightAttrBox"].toggleVisible(result, this.config);
+        this.editId = model.id;
         return;
       } else {
         // 运行态

@@ -500,7 +500,6 @@ export default {
 
     handleChange(val) {},
     lineShapeChange(value) {
-      console.log(this.form)
       if(value === 'topo-quadratic' || value === 'topo-arc' || value === 'topo-cubic') {
 
         if(Array.isArray(this.form.config.curveOffset)) {
