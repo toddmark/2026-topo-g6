@@ -129,10 +129,8 @@ export default {
       },
       page: [],
       config: {
-        alarmType: 'perf',
         alarmStatus: "RECOVER",
         filters: [],
-        resourceId: [11425]
       },
       visible: false,
     };
@@ -160,8 +158,14 @@ export default {
       this.visible = false;
     },
     loadPage(config) {
-      config.filters = [...config.filters, ...this.config.filters];
       config = { ...this.config, ...config };
+      config.filters = [this.__newFilter({
+        column: 'resourceId',
+        comparison: 'EQ',
+        params: this.resourceId,
+        condition: 'or'
+      })]
+
       alarmService
         .queryAlarmList(config)
         .then((res) => {
@@ -184,16 +188,8 @@ export default {
                 return item;
               });
             }
+            this.tableConfig.total = res.data.total;
             this.page = res.data.rows;
-            if (this.currTreeType == "perf") {
-              this.tableConfig.total = res.data.total;
-            } else if (["trap", "syslog"].includes(this.currTreeType)) {
-              this.tableConfigTrapSyslog.total = res.data.total;
-            } else if (this.currTreeType == "ip") {
-              this.tableConfigIp.total = res.data.total;
-            } else if (this.currTreeType == "storm") {
-              this.tableConfigNetstorm.total = res.data.total;
-            }
             this.isBeeper = true;
           } else {
             this.$errorTip(res.message);
