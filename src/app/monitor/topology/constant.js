@@ -166,7 +166,7 @@ export const originConfigInit = {
       title: "Trap告警",
       alarmLevel: [],
       alarmStatus: "",
-      alarmType: [""],
+      alarmType: ["trap"],
     },
   ],
 };
