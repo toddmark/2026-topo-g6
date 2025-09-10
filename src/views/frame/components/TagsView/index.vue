@@ -69,8 +69,8 @@
     <!-- 右侧更多按钮 -->
     <el-popover v-model="showMoreList" v-if="showSwitch" placement="top-start" width="240" trigger="hover" :visible-arrow="false">
       <ul class="tag-view-more-btn-list">
-        <li v-for="(tag, index) in visitedViews" :class="[tag.path === $route.path ? 'active' : '']" >
-          <span class="tab-title"@click="changeTopNav(tag)">
+        <li  v-for="(tag, index) in visitedViews" :class="[tag.path === $route.path ? 'active' : '']" >
+          <span :title="getTabText(tag)" class="tab-title"@click="changeTopNav(tag)">
             <i class="iconfont tag-front-icon">&#xe6fd;</i>{{ getTabText(tag) }}
           </span>
           <span style="position: relative; top: -6px;" class="tab-item-btn" @click="handleClose(tag, index)">
@@ -81,7 +81,7 @@
           <li v-if="item && item.length >1" class="li-group" :data-path="path" >
             <div >
               <div class="tag-group-btn-more">
-                <span :class="$route.path.includes(path) && 'active'" class="tab-title">
+                <span :class="$route.path.includes(path) && 'active'" class="tab-title" :title="item[0]">
                   <i style="margin-right: 1px;" class="tag-front-icon el-icon-folder"></i>
                   {{ item[0].title }}{{ `(${item.length})` }}
                 </span>
