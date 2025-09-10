@@ -396,7 +396,8 @@ const getNodes = (mainTopo, event) => {
     if (physicsNodes.length >= 2 && mode === "default") {
       if (
         physicsNodes.filter((item) =>
-          mainTopo.__isMeta(item.getModel().resourceClass, "switch")
+          mainTopo.__isMeta(item.getModel().resourceClass, "network")
+          || mainTopo.__isMeta(item.getModel().resourceClass, "host")
         ).length >= 1
       ) {
         //创建网络风暴规则

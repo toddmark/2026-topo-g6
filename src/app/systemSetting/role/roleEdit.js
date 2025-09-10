@@ -792,7 +792,7 @@ export default {
           if (res.status === 200) {
             this.form = res.data ? res.data : {}
             if (this.form.ipRange) {
-              this.form.ipRange = [this.form.ipRange];
+              this.form.ipRange = this.form.ipRange.split(',');
             }
           } else {
             // this.$message.error(res.message);

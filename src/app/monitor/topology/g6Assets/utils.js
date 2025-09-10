@@ -155,6 +155,7 @@ const nodesToG6 = (serverNodesData, options) => {
     result.push(node);
   });
 
+
   // 处理同步数据中，没有 x y 的情况。暂定没有位置信息的节点，统一放置在左下角，水平对齐
   const nodesWithoutPos = result.filter((item) => item.x === null || item.y === null);
   if (nodesWithoutPos.length > 0) {
@@ -162,11 +163,17 @@ const nodesToG6 = (serverNodesData, options) => {
     const minY = Math.min(...allY);
     const rectSize = Math.ceil(Math.sqrt(nodesWithoutPos.length));
 
-    nodesWithoutPos.forEach((item, index) => {
+    nodesWithoutPos.map((item, index) => {
       const row = Math.floor(index / rectSize);
       const col = (index % rectSize) + 1;
-      item.x = 125 * col + minX;
-      item.y = 100 * row + minY;
+      // 同步全局样式
+      const newModel = globalConfigApplyElement(item, options.config)
+      Object.keys(newModel).forEach(key => {
+        item[key] = newModel[key]
+      });
+      const gapValue = (item.width || 50) / 50;
+      item.x = 125 * gapValue * col + minX;
+      item.y = 100 * gapValue * row + minY;
       item.syncNode = true;
       // item.width = item.width === null ? 50 : item.width;
       // item.height = item.height === null ? 50 : item.height;
