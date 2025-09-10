@@ -707,6 +707,7 @@ export default {
 
               this.topoData.nodes = nodesToG6(data.elements, {
                 theme: this.$$theme,
+                config: this.config,
               });
 
               if (this.$refs["topoTool"]) {

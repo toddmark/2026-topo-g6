@@ -51,4 +51,9 @@ export const constantRoutes = [
     component: () => import("@/app/wideScreen/hightway/sxHwOmCenter/index.vue"),
     hidden: true,
   },
+  {
+    path: "/blank",
+    component: () => import("@/views/frame/components/developing.vue"),
+    hidden: true,
+  }
 ];

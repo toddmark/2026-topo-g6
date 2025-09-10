@@ -962,7 +962,7 @@ export default {
       }
 
       &-title {
-        width: 210px;
+        width: 230px;
         height: 20px;
         line-height: 20px;
         display: block;

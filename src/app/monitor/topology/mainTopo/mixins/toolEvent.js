@@ -758,6 +758,11 @@ export default {
           break;
 
         case "exportPosition":
+          const resourceNode = this.graph.getNodes();
+          if (resourceNode.length === 0) {
+            this.$error("无节点，导出失败");
+            return;
+          }
           if (this.$refs.topoTool.showSaveTip) {
             this.$hiteConfirm("导出前有未保存的位置变化，是否保存?", "提示", {
               confirmButtonText: "保存",

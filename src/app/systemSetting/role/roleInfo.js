@@ -569,8 +569,9 @@ export default {
       roleService.queryRoleById(this.$route.params.id).then(res => {
         if (res.status === 200) {
           this.form = res.data ? res.data : {}
+          console.log(`☢️ ~ this.form.ipRange:`, this.form.ipRange)
           if (this.form.ipRange) {
-            this.form.ipRange = [this.form.ipRange];
+            this.form.ipRange = this.form.ipRange.split(',');
           }
         } else {
           // this.$message.error(res.message);
