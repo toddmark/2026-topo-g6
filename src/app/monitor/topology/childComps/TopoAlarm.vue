@@ -803,6 +803,7 @@ export default {
     overflow: hidden;
     margin-left: 20px;
     .file-list {
+      color: var(--basic-font-color);
       max-width: 100%;
       display: inline-flex;
       float: right;
@@ -827,7 +828,7 @@ export default {
       }
       .file-remove {
         display: none;
-        color: #606266;
+        color: var(--basic-font-color);
         cursor: pointer;
       }
       &:hover {
