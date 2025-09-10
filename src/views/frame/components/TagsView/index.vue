@@ -1,11 +1,11 @@
 <template>
   <div id="tags-view-container" class="tags-view-container" ref="tagsViewContainer">
     <div v-if="tagViewLoading" class="loading"></div>
-    <div class="switch-btn pre-btn" :class="{ inactive: rightDisabled }" v-show="showSwitch" @click="moveRight">
+    <!-- <div class="switch-btn pre-btn" :class="{ inactive: rightDisabled }" v-show="showSwitch" @click="moveRight">
       <i class="switch-icon el-icon-arrow-left"></i>
-    </div>
+    </div> -->
     <vuedraggable ref="tagWrapper" class="drag-wrapper" :style="{
-      padding: showSwitch ? '2px 28px 2px 24px' : '2px 4px 2px 0px',
+      padding: showSwitch ? '2px 4px 2px 0px' : '2px 4px 2px 0px',
       right: showSwitch ? 'unset' : '0',
     }" chosen-class="chosen" force-fallback="true" group="people" animation="1000" :options="{ delay: 50 }"
       draggable=".tab-item-container">
@@ -62,9 +62,9 @@
         </el-dropdown>
       </div>
     </vuedraggable>
-    <div class="switch-btn next-btn" :class="{ inactive: leftDisabled }" v-show="showSwitch" @click="moveLeft">
+    <!-- <div class="switch-btn next-btn" :class="{ inactive: leftDisabled }" v-show="showSwitch" @click="moveLeft">
       <i class="switch-icon el-icon-arrow-right"></i>
-    </div>
+    </div> -->
 
     <!-- 右侧更多按钮 -->
     <el-popover v-model="showMoreList" v-if="showSwitch" placement="top-start" width="240" trigger="hover" :visible-arrow="false">
@@ -130,6 +130,7 @@ import { mapGetters } from "vuex";
 import { requestFullScreen } from "@/utils";
 import { getString } from "@/utils/index";
 import { getTabDomInfo } from "./utils";
+import { groupViews } from "@/store/utils/constant";
 
 export default {
   components: {
@@ -186,6 +187,7 @@ export default {
   },
   watch: {
     $route(val) {
+      this.currentRouteToLeftFirst(val);
       if (val.name != "topology") {
         const appMain = document.getElementsByClassName("app-main")[0];
         appMain.style = "";
@@ -222,7 +224,7 @@ export default {
           const dragWrapper = info.dragWrapper;
           const containerWidth = info.containerWidth;
           const ifScroll = info.ifScroll;
-          if (ifScroll) {
+          if (false && ifScroll) {
             for (let i = 0; i < this.visitedViews.length; i++) {
               const ifExistInVisitedViews =
                 this.visitedViews[i].path === val.path;
@@ -310,21 +312,21 @@ export default {
   mounted() {
     this.addViewTags();
     this.initContextMenu();
-    const container = this.$refs.tagsViewContainer;
-    container.addEventListener("mousewheel", this.tabsRoll);
-    if (window.addEventListener) {
-      //FF,火狐浏览器会识别该方法
-      container.addEventListener("DOMMouseScroll", this.tabsRoll, false);
-    } else {
-      container.onmousewheel = this.tabsRoll;
-    }
+    // const container = this.$refs.tagsViewContainer;
+    // container.addEventListener("mousewheel", this.tabsRoll);
+    // if (window.addEventListener) {
+    //   //FF,火狐浏览器会识别该方法
+    //   container.addEventListener("DOMMouseScroll", this.tabsRoll, false);
+    // } else {
+    //   container.onmousewheel = this.tabsRoll;
+    // }
     this.addResizeObserver();
   },
   beforeDestroy() {
     window.removeEventListener("click", this.hideCustomMenu);
-    const container = this.$refs.tagsViewContainer;
-    container.removeEventListener("mousewheel", this.tabsRoll);
-    container.onmousewheel = null;
+    // const container = this.$refs.tagsViewContainer;
+    // container.removeEventListener("mousewheel", this.tabsRoll);
+    // container.onmousewheel = null;
     this.removeResizeObserver();
   },
   methods: {
@@ -350,6 +352,7 @@ export default {
       this.observer = null;
     },
     scrollToLastTag() {
+      return;
       const containerWidth = document.querySelector(
         ".tags-view-container"
       ).offsetWidth;
@@ -707,6 +710,33 @@ export default {
     handleCommand(command) {
       this.changeTopNav(command);
     },
+    currentRouteToLeftFirst(val) {
+      const tagsDom = document.getElementById("tags-view-container");
+      const tagsWrapper = tagsDom.getElementsByClassName("drag-wrapper")[0];
+      if (tagsWrapper) {
+        const tagsList = Array.from(tagsWrapper.children);
+        let isInGroupTag = groupViews.some(item => val.path.includes(item));
+        const needToMove = tagsList.find(item => {
+          // 是否是分组tag
+          if (isInGroupTag) {
+            //优先找分组tag，找不到再找单页
+            if (val.path.includes(item.getAttribute("data-path")) && item.classList.contains("tag-group")) {
+              return true;
+            }
+          }
+
+          if (val.path === item.getAttribute("data-path")) {
+            return true;
+          }
+
+        })
+        // 把needToMove的dom节点 移动到最前面当前层级的最前面
+        if (needToMove) {
+          tagsWrapper.insertBefore(needToMove, tagsWrapper.firstChild);
+        }
+      }
+    }
+
   },
 };
 </script>
@@ -817,7 +847,7 @@ export default {
       align-items: center;
       justify-content: space-between;
       border-radius: 4px;
-      width:240px;
+      width:229px;
 
       .tab-title {
         flex: 1;
@@ -962,7 +992,7 @@ export default {
       }
 
       &-title {
-        width: 230px;
+        width: 219px;
         height: 20px;
         line-height: 20px;
         display: block;
