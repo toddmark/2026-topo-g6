@@ -193,7 +193,8 @@ export default {
         }
       }
       if (this.categories.length === 0) {
-        this.$errorTip("没有菜单，请联系管理员");
+        this.$errorTip("没有菜单，联系管理员请重新登录");
+        this.$router.replace({path: "/blank"})
       }
     },
     initLeftMenuSwitch() {

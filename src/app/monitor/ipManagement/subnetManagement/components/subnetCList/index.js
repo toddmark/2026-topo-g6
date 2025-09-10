@@ -110,6 +110,13 @@ export default {
 
       return cls;
     },
+    isResourceLabelLink(args = {}) {
+      const { data } = args;
+      const { metaClass } = data.row;
+      const excludeMetas = ['ipDevice', 'unknownSwitch'];
+
+      return metaClass && !excludeMetas.includes(metaClass);
+    },
     async handleResourceLabelClick(data) {
       const meta = "Resource";
       const formName = this.__getMetaForm(meta, "RESOURCE", "config");

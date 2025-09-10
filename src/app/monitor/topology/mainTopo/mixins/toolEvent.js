@@ -1,5 +1,5 @@
 import G6 from "@antv/g6";
-import { getAlignType, executeAnimation, isFloatImgById, Grid, formatEdgeLabel, floatImageTool } from "../../g6Assets/utils";
+import { getAlignType, executeAnimation, isFloatImgById, Grid, formatEdgeLabel, floatImageTool, TopoAlarmTool } from "../../g6Assets/utils";
 import { mode } from "crypto-js";
 import { nodeLabelOptions, linkLabelOptions, floatBg, layoutWithoutSub } from "../../constant";
 import { exportPosition, getTopology, importPosition } from "@/api/topology";
@@ -758,6 +758,11 @@ export default {
           break;
 
         case "exportPosition":
+          const resourceNode = this.graph.getNodes();
+          if (resourceNode.length === 0) {
+            this.$error("无节点，导出失败");
+            return;
+          }
           if (this.$refs.topoTool.showSaveTip) {
             this.$hiteConfirm("导出前有未保存的位置变化，是否保存?", "提示", {
               confirmButtonText: "保存",

@@ -155,6 +155,7 @@ const nodesToG6 = (serverNodesData, options) => {
     result.push(node);
   });
 
+
   // 处理同步数据中，没有 x y 的情况。暂定没有位置信息的节点，统一放置在左下角，水平对齐
   const nodesWithoutPos = result.filter((item) => item.x === null || item.y === null);
   if (nodesWithoutPos.length > 0) {
@@ -162,11 +163,17 @@ const nodesToG6 = (serverNodesData, options) => {
     const minY = Math.min(...allY);
     const rectSize = Math.ceil(Math.sqrt(nodesWithoutPos.length));
 
-    nodesWithoutPos.forEach((item, index) => {
+    nodesWithoutPos.map((item, index) => {
       const row = Math.floor(index / rectSize);
       const col = (index % rectSize) + 1;
-      item.x = 125 * col + minX;
-      item.y = 100 * row + minY;
+      // 同步全局样式
+      const newModel = globalConfigApplyElement(item, options.config)
+      Object.keys(newModel).forEach(key => {
+        item[key] = newModel[key]
+      });
+      const gapValue = (item.width || 50) / 50;
+      item.x = 125 * gapValue * col + minX;
+      item.y = 100 * gapValue * row + minY;
       item.syncNode = true;
       // item.width = item.width === null ? 50 : item.width;
       // item.height = item.height === null ? 50 : item.height;
@@ -1490,7 +1497,7 @@ const allNodesIsSyncNode = (data) => {
   if (data.length === 0) {
     return false;
   } else {
-    return data.every((item) => item.x === null);
+    return data.every((item) => item.x === null || item.x === 0 || item.x === Infinity);
   }
 };
 
@@ -1542,6 +1549,65 @@ const TopoAlarmTool = {
   },
 };
 
+const isIpInSubNet = (ip, subnet) => {
+  try {
+    // 检查输入参数
+    if (!ip || !subnet) {
+      return false;
+    }
+
+    // 验证IP地址格式
+    const ipRegex = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/;
+    const ipMatch = ip.match(ipRegex);
+    if (!ipMatch) {
+      return false;
+    }
+
+    // 验证子网格式 (如: 192.168.1.0/24)
+    const subnetRegex = /^(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})\/(\d{1,2})$/;
+    const subnetMatch = subnet.match(subnetRegex);
+    if (!subnetMatch) {
+      return false;
+    }
+
+    // 验证IP各段数值范围
+    const ipParts = ipMatch.slice(1).map(Number);
+    if (ipParts.some(part => part < 0 || part > 255)) {
+      return false;
+    }
+
+    // 验证子网掩码数值范围
+    const subnetMask = parseInt(subnetMatch[2]);
+    if (subnetMask < 0 || subnetMask > 32) {
+      return false;
+    }
+
+    // 验证子网IP各段数值范围
+    const subnetIpParts = subnetMatch[1].split('.').map(Number);
+    if (subnetIpParts.some(part => part < 0 || part > 255)) {
+      return false;
+    }
+
+    // 将IP地址转换为32位整数
+    const ipToNumber = (ipAddr) => {
+      return ipAddr.split('.').reduce((acc, octet) => (acc << 8) + parseInt(octet), 0) >>> 0;
+    };
+
+    // 计算子网掩码
+    const subnetMaskNumber = ~((1 << (32 - subnetMask)) - 1) >>> 0;
+
+    // 获取网络地址
+    const networkAddress = ipToNumber(subnetMatch[1]) & subnetMaskNumber;
+
+    // 检查IP是否在子网范围内
+    const ipNumber = ipToNumber(ip);
+    return (ipNumber & subnetMaskNumber) === networkAddress;
+  } catch (error) {
+    console.error('Error validating IP in subnet:', error);
+    return false;
+  }
+};
+
 
 export {
   allNodesIsSyncNode,
@@ -1576,4 +1642,5 @@ export {
   shouldInteraction,
   TopoAlarmTool,
   updateArrowColor,
+  isIpInSubNet,
 };

@@ -14,6 +14,9 @@ export default {
     resourceId: {
       type: Number,
     },
+    ip: {
+      type: String,
+    },
     credentialsSwitch: {
       type: Array,
       default: () => [],
@@ -94,9 +97,10 @@ export default {
       this.credentialOptions = credentialOptions;
     },
     async getSelectedProtocol() {
-      const { resourceId, credentialOptions } = this;
+      const { resourceId, ip, credentialOptions } = this;
       const { success, data, message } = await getSelectedProtocol({
         resourceId,
+        ip,
         credentialOptions,
       });
 

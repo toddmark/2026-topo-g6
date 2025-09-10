@@ -85,6 +85,7 @@
     <LldpViewVue v-if="lldpViewVisible" ref="lldpView" :topologyId="currentTopoId" :topoRef="this"
       :topoConfig="config" @close="lldpViewClose" @refreshTopo="refreshTopo" />
     <IpLocation v-if="!loadTopo" ref="ipLocation" :topoRef="this" @searchNode="searchNode" />
+    <can-be-use ref="canBeUse" />
 
     <!-- ↓ 右键菜单组件 ↓ -->
     <PingVue v-if="pingConfig && pingConfig.visible" :config="pingConfig" />
@@ -97,8 +98,6 @@
     <JdbcVue v-if="jdbcConfig && jdbcConfig.visible" :config="jdbcConfig" />
     <HiviewVue v-if="hiviewConfig && hiviewConfig.visible" :config="hiviewConfig" />
     <SqlVue v-if="sqlConfig && sqlConfig.visible" :config="sqlConfig" />
-    <!--end: ↓ 右键菜单组件 ↓ -->
-
     <DownLinkDialog v-if="downLinkConfig.visible" :id="downLinkConfig.id" :model="downLinkConfig.model"
       :topoConfig="config" @refreshTopo="refreshTopo" @close="handleDownLinkDialogClose"></DownLinkDialog>
     <DeviceControlVue ref="deviceControl" />
@@ -119,7 +118,6 @@
     />
 
     <!-- ↑ 右键菜单组件 ↑ -->
-
     <hite-beeper id="topology_alarm" type="websocket" topics="topology_alarm" @beep="listenWebsocket"></hite-beeper>
     <hite-beeper type="websocket" topics="topology_indicator" @beep="listenWebsocket"></hite-beeper>
     <hite-beeper type="websocket" topics="topology_line_stp_status_change" @beep="listenLineDashStyle"></hite-beeper>
@@ -210,7 +208,6 @@ import {
   executeAnimation,
   updateArrowColor,
   globalConfigApplyElement,
-  allNodesIsSyncNode,
   floatImageTool,
 } from "../g6Assets/utils";
 
@@ -221,6 +218,7 @@ import contextmenu from "./mixins/contextmenu/index.js";
 import initG6 from "./mixins/initG6";
 import socketEvent from "./mixins/socketEvent.js";
 import globalConfig from "./mixins/globalConfig";
+import canBeUse from "./mixins/canBeUse.js";
 
 import {
   getTopology,
@@ -263,6 +261,7 @@ export default {
     contextmenu, // 右键菜单事件
     initG6, // 初始化g6
     globalConfig, // 全局配置事件
+    canBeUse, //拓扑全局遮罩层
   ],
   props: {
     mode: {
@@ -385,7 +384,6 @@ export default {
       observerUtil: new ResizeObserverUtil(),
       lldpViewVisible: false,
       needToFitview: false,
-      needAutoLayout: false,
     };
   },
 
@@ -667,7 +665,14 @@ export default {
               });
             })
             .finally(() => {
-              this.needAutoLayout = allNodesIsSyncNode(structuredClone(data.elements));
+              if (this.$store.getters.userInfo.ipRange.length > 0) {
+                const subnet = this.$store.getters.userInfo.ipRange;
+                const resultIp = this.$refs.canBeUse.checkIp(data.elements, this.$store.getters.userInfo.ipRange);
+                if (!resultIp) {
+                  this.changeLoading(false)
+                  return;
+                }
+              }
               this.topoData.edges = edgesToG6(
                 data.lines,
                 this.config,
@@ -699,6 +704,7 @@ export default {
 
               this.topoData.nodes = nodesToG6(data.elements, {
                 theme: this.$$theme,
+                config: this.config,
               });
 
               if (this.$refs["topoTool"]) {

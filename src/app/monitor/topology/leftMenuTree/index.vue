@@ -979,6 +979,9 @@ export default {
     ::v-deep .el-tree-node__content {
       width: 100%;
     }
+    ::v-deep .el-tree-node {
+      padding-bottom: 2px;
+    }
     .custom-tree-node {
       font-size: 14px;
       display: flex;

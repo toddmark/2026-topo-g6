@@ -112,8 +112,14 @@ export default {
     getRecord() {
       return recordService.get(this.id).then(res => {
         if (res.status == 200) {
+          // 优先使用record中的serverTime，如果record中没有，则使用res.data中的serverTime，如果都没有，则使用当前时间
+          // 目的是防止耗时回跳，比如从17秒跳到16秒
+          if (this.record.serverTime) {
+            res.data.serverTime = this.record.serverTime;
+          } else {
+            res.data.serverTime = res.data.serverTime || Date.now();
+          }
           this.record = res.data;
-          this.record.serverTime = res.data.serverTime || Date.now();
           this.$emit('recordStatus', this.record.status)
           if (this.record.status != "processing" && this.record.status != "wait") {
             this.cost = this.__formatDuration(this.record.startTime, this.record.endTime);
