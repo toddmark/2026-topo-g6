@@ -279,6 +279,8 @@ export default {
           { required: true, validator: validateRecoverExpressions, trigger: 'change'  }
         ],
       },
+      // 正在拷贝
+      copyLoading: false,
       copyForm: {
         sourceId: null,
         label: ""
@@ -1070,6 +1072,7 @@ export default {
     confirmCopy() {
       this.$refs.copyForm.validate((valid) => {
         if (valid) {
+          this.copyLoading = true
           moTemplateService.copyTemplate(this.copyForm).then(res => {
             if (res.status === 200) {
               this.$message({
@@ -1086,6 +1089,8 @@ export default {
               // this.$message.error(res.message)
               this.$errorTip(res.message)
             }
+          }).finally(() => {
+            this.copyLoading = false
           })
         } else {
           return false;
