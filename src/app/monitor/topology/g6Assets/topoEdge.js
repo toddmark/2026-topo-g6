@@ -152,8 +152,8 @@ const TopoEdge = (options, unregister) => {
     const mode = ref.graph?.getCurrentMode() || 'default';
 
 
-    alarmCount = 99;
-    maxLevel = 4;
+    // alarmCount = 99;
+    // maxLevel = 4;
 
     // 告警动画处理
     const alarmCircle = shape.getPoint(0.5);
