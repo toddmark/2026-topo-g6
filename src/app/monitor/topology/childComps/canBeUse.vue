@@ -27,11 +27,12 @@ export default {
       }
       let result = true;
       subnet.forEach(netIp => {
-        result = data.some(item => isIpInSubNet(item.ip, netIp));
+        result = data.every(item => isIpInSubNet(item.ip, netIp));
         if (!result) {
           this.visible = true;
         }
       });
+      return result;
     }
   },
 };

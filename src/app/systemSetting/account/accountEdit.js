@@ -437,7 +437,6 @@ export default {
     chooseRoleAll() {
       this.multipleSelectionAll = []
       let selectionAll = this.$refs.tableAll.getSelection()
-      console.log(`☢️ ~ chooseRoleAll ~ selectionAll:`, )
       const ipRangeArrSelect = selectionAll.filter(item => item.type === 'ipRange');
       const ipRangeForm = this.form.tableRoleSelected.filter(item => item.type === 'ipRange');
       const total = ipRangeArrSelect.length + ipRangeForm.length;

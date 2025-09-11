@@ -1560,6 +1560,21 @@ const isIpInSubNet = (ip, subnet) => {
     }
     return true;
   }
+
+  // 检查输入的ip 是否在 192.168.200.1-192.168.200.200 之中
+  const ipRangeRegex = /^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$/;
+  if (ipRangeRegex.test(ip)) {
+    const ipParts = ip.split('.').map(part => parseInt(part, 10));
+    // 检查是否为 192.168.200.x 范围
+    if (ipParts[0] === 192 && ipParts[1] === 168 && ipParts[2] === 200) {
+      // 检查最后一个字段是否在 1-200 范围内
+      if (ipParts[3] >= 1 && ipParts[3] <= 200) {
+        return true;
+      }
+    }
+  }
+
+  return false;
 }
 
 
