@@ -1490,7 +1490,7 @@ const allNodesIsSyncNode = (data) => {
   if (data.length === 0) {
     return false;
   } else {
-    return data.every((item) => item.x === null);
+    return data.every((item) => item.x === null || item.x === 0 || item.x === Infinity);
   }
 };
 

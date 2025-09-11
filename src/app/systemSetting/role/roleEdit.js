@@ -10,7 +10,7 @@ import { levelOrderTraversal, postOrderTraversal, preorderTraversal, flatTree } 
 import { getArray } from "@/utils/index";
 import { getCategoryTree } from "@/api/topology";
 import TopoTable from "./components/topoTable";
-import { topo, _viewId, _updateId, _deleteId, type2Key, checkedKeysSet, defaultIpRangeRoleCheckedKeys } from "./utils/constant";
+import { topo, _viewId, _updateId, _deleteId, type2Key, checkedKeysSet, defaultIpRangeRoleCheckedKeys, onlyReadMenu } from "./utils/constant";
 
 export default {
   name: 'roleEdit',
@@ -571,6 +571,12 @@ export default {
             create = action
           } else if(['编辑', '修改'].includes(action.label)) {
             update = action
+          }
+          if (this.form.type === 'ipRange') {
+            // 网段限定角色系统管理二级菜单不可用
+            if (onlyReadMenu.includes(data.name)) {
+              action.id = null;
+            }
           }
         }
       }

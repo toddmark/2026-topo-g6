@@ -38,7 +38,7 @@ class GraphTool {
     }, 1000);
     setTimeout(() => {
       this.graph.fitView(20);
-    }, 1000);
+    }, 1200);
   }
 }
 
