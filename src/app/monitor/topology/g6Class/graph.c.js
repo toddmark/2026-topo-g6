@@ -5,8 +5,10 @@ class GraphTool {
   constructor(graph) {
     this.graph = graph || null;
     this.graphTool = null;
-    this.saveData = graph.save();
-    this.needAutoLayout = allNodesIsSyncNode(structuredClone(this.saveData.nodes));
+    if (graph) {
+      this.saveData = graph.save();
+      this.needAutoLayout = allNodesIsSyncNode(structuredClone(this.saveData.nodes));
+    }
   }
 
   clearEagleEye() {
@@ -17,6 +19,9 @@ class GraphTool {
 
 
   autoLayout({self}) {
+    if (!this.graph) {
+      return;
+    }
     const saveData = this.graph.save();
     const subgraphLayout = new G6.Layout["circular"]({
       type: "circular",

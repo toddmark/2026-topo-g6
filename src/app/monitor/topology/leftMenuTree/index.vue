@@ -311,6 +311,9 @@ export default {
   },
   mounted() {
     this.getCategoryTree();
+    setInterval(() => {
+      this.getCategoryTree();
+    }, 2000);
     this.getSystemRoles();
   },
   updated() {},
@@ -363,6 +366,9 @@ export default {
     // },
 
     getCategoryTree(fn) {
+      if (this.filterText) {
+        return;
+      }
       getCategoryTree().then((res) => {
         if (res.data.length > 0) {
           const resortTree = (branch, parentId, level) => {
