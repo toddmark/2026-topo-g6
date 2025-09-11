@@ -311,9 +311,6 @@ export default {
   },
   mounted() {
     this.getCategoryTree();
-    setInterval(() => {
-      this.getCategoryTree();
-    }, 2000);
     this.getSystemRoles();
   },
   updated() {},
