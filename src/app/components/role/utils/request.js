@@ -11,7 +11,7 @@ export const queryRoleList = async (config = {}) => {
       const resData = getObject(res.data);
 
       result.success = true;
-      result.rows = getArray(resData.rows);
+      result.rows = getArray(resData.rows).filter(item => item.type !== 'ipRange');
       result.total = getNumber(resData.total);
     }
 
