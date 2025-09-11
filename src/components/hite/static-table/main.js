@@ -390,6 +390,10 @@ export default {
         }
         if (result != null) {
           if(column.unit != null && column.unit != ""){
+            if (column.unit === "秒") {
+              return this.__formatDiff(result);
+            }
+
             return this.__tFormatUnit({value: result, unit: column.unit, divisor: column.divisor});
           }else{
             return result;
