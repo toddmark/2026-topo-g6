@@ -248,7 +248,6 @@ function showContextMenu(menuList, model, mainTopo, event) {
 
     // 如果菜单中有当前告警这个东西，那么给当前告警下面插一个历史告警的按钮
     if (menuList.find(item => item.name === "real_time_alarm")) {
-      console.log('menli',menuList);
       // menuList 中找到 item.name === '"real_time_alarm"' 的 item，然后在item 后面添加一个对象 historyAlarmItem
       // 在"real_time_alarm"项后插入历史告警项
       const realTimeAlarmIndex = menuList.findIndex(item => item.name === "real_time_alarm");

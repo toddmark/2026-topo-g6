@@ -941,6 +941,12 @@ export default {
             };
           }
         }).filter(item => item);
+        const treeDom = Array.from(this.$refs.tree.$el.querySelectorAll('[data-treeid]'));
+        const modifyDom = treeDom.find(item => {
+          return item.getAttribute('data-treeid') === targetNode.treeId;
+        });
+        modifyDom.previousElementSibling.classList.remove('is-leaf')
+
         this.lastClickNode = targetNode;
       }
     },

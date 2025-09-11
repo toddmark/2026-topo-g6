@@ -82,6 +82,7 @@ export default {
             width: 115,
             widthFixed: true,
           },
+          { name: "alarmType", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80},
           {
             name: "indicatorLabel",
             label: "指标名称",

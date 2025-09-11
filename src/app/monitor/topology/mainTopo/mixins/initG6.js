@@ -564,7 +564,10 @@ export default {
 
       this.$emit("isBusy", false);
       this.lastSaveData = this.graph.save();
-      this.getLeftTree().renderDevice({nodes: this.lastSaveData.nodes, treeId: this.currentTopoId});
+      setTimeout(() => {
+        // 赌一把tree 接口这时候已经初始化 treeData 了 在 leftMenuTree
+        this.getLeftTree().renderDevice({nodes: this.lastSaveData.nodes, treeId: this.currentTopoId});
+      }, 1000);
 
       alarmService.getTopologyAlarm().then((res) => {
         const combosId = [];
