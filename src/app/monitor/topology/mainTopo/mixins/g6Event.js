@@ -323,7 +323,7 @@ export default {
             "performance"
           );
         }
-      } else if (mode === "editNode") {
+      } else if (mode === "editNode" || mode === "editEdge") {
         // 编辑态todo
         if (config?.hasDeleted) {
           this.$hiteConfirm("当前资源已删除，是否选择删除图元?", "提示", {

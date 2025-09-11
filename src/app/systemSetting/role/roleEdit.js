@@ -156,6 +156,9 @@ export default {
         return selectedAccountMap;
       }, {});
     },
+    ifIpRole() {
+      return this.form.type === "ipRange";
+    }
   },
   watch: {
     "form.label": {
@@ -799,6 +802,8 @@ export default {
             this.form = res.data ? res.data : {}
             if (this.form.ipRange) {
               this.form.ipRange = this.form.ipRange.split(',');
+              this.tableConfigSelected.selectMode = false;
+              this.tableConfigSelected.operation = null;
             }
           } else {
             // this.$message.error(res.message);
