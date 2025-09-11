@@ -612,6 +612,21 @@ export default {
       if (browser === 'Chrome' && Number(version) < 100) {
         this.$warn("浏览器版本过低会导致部分功能无法实现！请重新安装");
       }
+    },
+    refreshMenu(val) {
+      if (val.menu && val.menu.length > 0) {
+        this.$hiteConfirm('检测到菜单变化，是否刷新？', "提示", {
+          cancelButtonClass: "el-button--mini",
+          confirmButtonClass: "el-button--mini",
+          cancelButtonText: "取消",
+          confirmButtonText: "确定",
+          type: "warning",
+        })
+          .then(() => {
+            window.location.reload()
+          })
+          .catch((err) => {});
+      }
     }
   },
   beforeCreate() {
