@@ -325,6 +325,8 @@ export default {
       const tableData = [];
       let resourceIdMap = {};
 
+      data = data.filter(item => item.label !== "全网拓扑");
+
       data.forEach((node) => {
         const { resourceId } = node;
 
