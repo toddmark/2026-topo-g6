@@ -437,9 +437,18 @@ export default {
     chooseRoleAll() {
       this.multipleSelectionAll = []
       let selectionAll = this.$refs.tableAll.getSelection()
-      console.log(`☢️ ~ chooseRoleAll ~ selectionAll:`, selectionAll)
-      const ipRangeArr = selectionAll.filter(item => item.type === 'ipRange');
-      if (ipRangeArr.length > 0 && selectionAll.length > 1) {
+      console.log(`☢️ ~ chooseRoleAll ~ selectionAll:`, )
+      const ipRangeArrSelect = selectionAll.filter(item => item.type === 'ipRange');
+      const ipRangeForm = this.form.tableRoleSelected.filter(item => item.type === 'ipRange');
+      const total = ipRangeArrSelect.length + ipRangeForm.length;
+      if (total > 1 || total > 0 && this.form.tableRoleSelected.length > 0) {
+        if (ipRangeArrSelect.length === 1 && ipRangeForm.length === 1) {
+          if (ipRangeArrSelect[0].id === ipRangeForm[0].id) {
+            // 什么都没做，就关闭，否则要走下面的权限角色判断校验
+            this.dialogRoleVisible = false
+            return;
+          }
+        }
         this.$message.error("网段限定角色不能与其他角色共同使用");
         return;
       }
