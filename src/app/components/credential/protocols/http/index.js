@@ -1,4 +1,5 @@
 import ResourceMeta from "@/app/components/meta/resource/index.vue";
+import { getObject } from "@/utils/index";
 import { getFormRules } from "./utils/config";
 
 export default {
@@ -35,15 +36,8 @@ export default {
   },
   data() {
     return {
-      locationVisible:false,
       rules: null,
     };
-  },
-  created() {
-    // 初始化时判断
-    if (this.form.parameters.resource === 'Nginx' || this.form.parameters.resource === 'ApacheHttpServer') {
-      this.locationVisible = true
-    }
   },
   computed: {
     inputPlaceholder() {
@@ -60,6 +54,11 @@ export default {
     },
     isConditionsRequired() {
       return !this.ifLikeAdministrator;
+    },
+    locationVisible() {
+      const parameters = getObject(this.form.parameters);
+      const { resource } = parameters;
+      return resource === 'Nginx' || resource === 'ApacheHttpServer';
     },
   },
   watch: {
@@ -84,12 +83,5 @@ export default {
         ? {}
         : getFormRules({ isConditionsRequired });
     },
-    resourceChange(val) {
-      if(val === 'Nginx' || val  === 'ApacheHttpServer') {
-        this.locationVisible = true;
-      } else {
-        this.locationVisible = false;
-      }
-    }
   },
 };
