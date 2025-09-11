@@ -248,6 +248,12 @@ export default {
             //   this.$emit("save");
             // },
           });
+
+          if (options) {
+            if (typeof options.cb === "function") {
+              options.cb();
+            }
+          }
         });
 
         // 创建主机与软件间的虚拟连接
@@ -272,11 +278,6 @@ export default {
           });
         }
 
-        if (options) {
-          if (typeof options.cb === "function") {
-            options.cb();
-          }
-        }
       });
     },
 

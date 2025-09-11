@@ -437,6 +437,7 @@ export default {
     chooseRoleAll() {
       this.multipleSelectionAll = []
       let selectionAll = this.$refs.tableAll.getSelection()
+      console.log(`☢️ ~ chooseRoleAll ~ selectionAll:`, selectionAll)
       const ipRangeArr = selectionAll.filter(item => item.type === 'ipRange');
       if (ipRangeArr.length > 0 && selectionAll.length > 1) {
         this.$message.error("网段限定角色不能与其他角色共同使用");
