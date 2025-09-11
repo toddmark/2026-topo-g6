@@ -106,9 +106,11 @@ export default {
             const bottomHeight =
               this.parent.$refs["topoAlarm"].$el.clientHeight || 310;
             const rightDrawerBoxDom = this.$refs["rightDrawerBox"];
-            rightDrawerBoxDom.style.height = `${
-              rightDrawerBoxDom.clientHeight - bottomHeight
-            }px`;
+            if (rightDrawerBoxDom.clientHeight > 800) {
+              rightDrawerBoxDom.style.height = `${
+                rightDrawerBoxDom.clientHeight - bottomHeight
+              }px`;
+            }
           }
         });
       }
