@@ -455,7 +455,9 @@ export default {
           // 如果当前展开了节点，那么节点展开状态保持不变
           if(this.lastClickNode) {
             const currentExpand = this.findNodeByTreeId(res.data, this.lastClickNode.id);
-            currentExpand.children = this.lastClickNode.children;
+            if (currentExpand) {
+              currentExpand.children = this.lastClickNode?.children;
+            }
           }
           //end 如果当前展开了节点，那么节点展开状态保持不变
 
@@ -698,7 +700,8 @@ export default {
                     // 不管成功还是失败，都要去刷新树，这里有可能同步更快导致500
                     setTimeout(() => {
                       this.getCategoryTree(successCall);
-                    }, 500);
+                      console.log("???")
+                    }, 2000);
                   });
                 }
               });

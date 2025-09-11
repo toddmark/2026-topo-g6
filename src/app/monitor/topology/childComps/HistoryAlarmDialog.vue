@@ -8,6 +8,7 @@
     >
       <div class="dialog-wrapper">
         <hite-main-table
+          v-if="visible"
           ref="table"
           :config="tableConfig"
           :page="page"
@@ -157,6 +158,7 @@ export default {
     closeIpTableDialog() {
       this.resourceId = null;
       this.visible = false;
+      this.tableConfig.pageNum = 1
     },
     loadPage(config) {
       config = { ...this.config, ...config };
