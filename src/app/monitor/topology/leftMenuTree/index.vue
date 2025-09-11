@@ -945,7 +945,10 @@ export default {
         const modifyDom = treeDom.find(item => {
           return item.getAttribute('data-treeid') === targetNode.treeId;
         });
-        modifyDom.previousElementSibling.classList.remove('is-leaf')
+        console.log('nodes',nodes);
+        if (nodes.length > 0) {
+          modifyDom.previousElementSibling.classList.remove('is-leaf')
+        }
 
         this.lastClickNode = targetNode;
       }
