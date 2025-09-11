@@ -1281,6 +1281,10 @@ aside {
   }
 }
 
+.visibility-hidden {
+  visibility: hidden;
+}
+
 .common-dialog {
   .el-dialog {
     will-change: left, top;

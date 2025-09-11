@@ -62,7 +62,7 @@
       </div>
     </div>
     <div class="alarm-container">
-      <div ref="topoContainer" class="graph-container" id="mountNode"></div>
+      <div v-hite-keep-size ref="topoContainer" class="graph-container" id="mountNode"></div>
       <div class="right-table-container">
         <alarm-timeline :list="pageCopy" />
       </div>

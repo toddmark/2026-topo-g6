@@ -1,4 +1,5 @@
 import orgService from '@/api/systemSetting/org/orgService'
+import { isLowResolution } from "@/utils/index";
 import Cookies from 'js-cookie';
 import { queryNtpClient } from "../utils/app/request";
 
@@ -19,6 +20,10 @@ const state = {
   // 是否在初始时自动搜索
   searchOnFirstTime: false,
   dialog: 0,
+  // 是否低分辨率
+  lowResolution: isLowResolution(),
+  // 低分辨率时的缩放比例
+  zoom: 0.75,
   // 系统名称
   systemName: "",
   // 系统logo

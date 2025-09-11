@@ -1,6 +1,6 @@
 <template>
   <div class="container moType-container">
-    <left-right-template :leftWidth="260" height="100%">
+    <left-right-template :leftWidth="230" height="100%">
       <div class="leftsideBody" slot="leftside">
         <div class="search-wrapper">
           <hite-input placeholder="关键字查询" v-model="filterText" class="search-input">

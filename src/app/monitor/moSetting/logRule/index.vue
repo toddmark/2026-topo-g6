@@ -1,6 +1,6 @@
 <template>
   <div class="container logRule-container">
-    <left-right-template :leftWidth="260" height="100%" :noresize="true">
+    <left-right-template :leftWidth="170" height="100%" :noresize="true">
       <div class="leftsideBody" slot="leftside">
         <div class="left-flexible-wrapper">
           <ul class="hite-ul">

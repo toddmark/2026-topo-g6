@@ -6,7 +6,7 @@
         :topologyId="topologyId" :alarmLevel="alarmLevel" :isSubnet="isSubnet" @exportLLDPView="exportLLDPView"
         @refreshTopo="refreshTopo" :lldpTopoData="lldpTopoData" :graph="graph" :lldpNodesTotalNum="lldpNodesTotalNum"
         v-if="graph" />
-      <div class="topo-graph" style="position: relative; width: 100%; height: calc(100% - 40px); overflow: hidden;">
+      <div v-hite-keep-size class="topo-graph" style="position: relative; width: 100%; height: calc(100% - 40px); overflow: hidden;">
         <div class="llpd-topo-tooltip" ref="llpdTopoTooltip"></div>
         <div ref="mountNode" class="mount-node" :id="mountNodeId"></div>
         <div id="llpdTopoToolsMinimap" class="llpd-topo-tools-minimap" ref="llpdTopoToolsMinimap"></div>

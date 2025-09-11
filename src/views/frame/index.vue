@@ -168,6 +168,7 @@
 // @import "@/styles/index.scss";
 
 .app {
+  height: 100%;
   display: flex;
   flex-direction: column;
   .app_header {
@@ -183,7 +184,7 @@
   .left_menu_container {
     position: relative;
     width: 220px;
-    height: calc(100vh - 48px);
+    height: 100%;
     background: var(--left-menu-bg);
     overflow: hidden;
     .hidden-right {

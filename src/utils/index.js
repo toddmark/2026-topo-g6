@@ -645,6 +645,17 @@ export function deepClone(source) {
   return targetObj
 }
 
+// 判断当前分辨率是不是低至1024X768
+export function isLowResolution() {
+  const width = window.screen.width;
+  const height = window.screen.height;
+
+  // 检查分辨率是否低于或等于1024x768
+  const lowResolution = width <= 1024 && height <= 768;
+
+  return lowResolution;
+}
+
 /**
  * @param {Array} arr
  * @returns {Array}

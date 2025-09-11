@@ -24,6 +24,7 @@ import removeAria from "@/directive/removeAria";
 import elTooltipFullscreen from "@/directive/el-tooltip-fullscreen";
 import hiteLoadingProgress from "@/directive/loading-progress";
 import hiteMiniLoadingProgress from "@/directive/mini-loading-progress";
+import hiteKeepSize from "@/directive/keep-size";
 import paramsDialogInstall from "@/app/components/discover/paramsDialog/utils/install"
 import discoverFormInstall from "@/app/components/discover/form/utils/install.js"
 Vue.use(elDragDialog);
@@ -33,6 +34,7 @@ Vue.use(removeAria);
 Vue.use(elTooltipFullscreen);
 Vue.use(hiteLoadingProgress);
 Vue.use(hiteMiniLoadingProgress);
+Vue.use(hiteKeepSize);
 /** dirctive end **/
 
 import "@/utils/checkAutoplaySupport";

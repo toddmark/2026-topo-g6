@@ -1,6 +1,6 @@
 <template>
   <div class="container">
-    <left-right-template :leftWidth="260">
+    <left-right-template :leftWidth="170">
       <div slot="leftside" class="leftsideBody">
         <div class="left-flexible-wrapper">
           <ul class="hite-ul">

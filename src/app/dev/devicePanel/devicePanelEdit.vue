@@ -335,7 +335,7 @@
                       </div>
                     </div>
                   </template>
-                  <div class="canvas-segment panel-canvas" :style="'width: ' + panelWidth + 'px; height:' + panelHeight + 'px;'">
+                  <div v-hite-keep-size class="canvas-segment panel-canvas" :style="'width: ' + panelWidth + 'px; height:' + panelHeight + 'px;'">
                     <img class="panel-background" :src="$getUrlByCode(form.background)" v-if="form.background" :style="'transform: translate(-50%, -50%)'">
                     <div :id="mountNodeId" key="3" style="display: flex; justify-content: center; align-items: center; width: 100%; height: 100%; overflow: hidden; position: absolute; left: 0px; top: 0px;"></div>
                   </div>

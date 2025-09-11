@@ -1,6 +1,11 @@
 <template>
   <div class="topo" ref="rootDom">
-    <div :id="id" class="topo-canvas-container" ref="topoDom"></div>
+    <div
+      v-hite-keep-size
+      :id="id"
+      class="topo-canvas-container"
+      ref="topoDom"
+    ></div>
     <div
       v-if="miniMapSwitch"
       v-show="ifShowMinimap"

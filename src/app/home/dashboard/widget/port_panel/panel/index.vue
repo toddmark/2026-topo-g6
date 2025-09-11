@@ -1,5 +1,5 @@
 <template>
-  <div :class="['panelChart-container', {'html-container': form.panel == null}]"  v-loading="loading">
+  <div v-hite-keep-size :class="['panelChart-container', {'html-container': form.panel == null}]" v-loading="loading">
     <div class="panel-wrapper">
       <section class="designer-content" ref="designerContent" v-if="form.panel != null">
         <div class="canvas"

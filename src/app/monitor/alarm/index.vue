@@ -1,6 +1,6 @@
 <template>
   <div class="container alarm-container">
-    <left-right-template :leftWidth="250" height="100%" mode="switch">
+    <left-right-template :leftWidth="190" height="100%" mode="switch">
       <div slot="leftside" class="leftsideBody">
         <div class="tree-wrapper">
           <hite-tree
