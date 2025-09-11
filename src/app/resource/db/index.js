@@ -100,9 +100,9 @@ export default {
     },
   },
   created() {
-    // 3000ms内，只执行最后一次，避免socket频繁推送时，导致页面频繁刷新
-    this.debounceUtil.add(this.refreshTree, 3000);
-    this.debounceUtil.add(this.refreshPage, 3000);
+    // 500ms内，只执行最后一次，避免socket频繁推送时，导致页面频繁刷新
+    this.debounceUtil.add(this.refreshTree, 500);
+    this.debounceUtil.add(this.refreshPage, 500);
   },
   mounted() {
     this.cacheHosts().then(() => {
@@ -231,6 +231,10 @@ export default {
       this.cacheHosts().then(() => {
         this.$refs.table.reloadData()
       })
+    },
+    refreshAll() {
+      this.refreshTree();
+      this.refreshPage();
     },
     metaTreeChanges() {
       this.cacheHosts().then(() => {
@@ -405,6 +409,7 @@ export default {
         formDataService.deletes(this.formName, selection).then(res => {
           if (res.status == 200) {
             this.$deleteInfo(res.data);
+            this.refreshAll();
           } else {
             this.$error("删除失败", res);
           }
@@ -499,6 +504,7 @@ export default {
       formDataService.deletes(this.formName, row.id).then(res => {
         if (res.status == 200) {
           this.$success("删除成功");
+          this.refreshAll();
         } else {
           // this.$message.error("删除失败:" + res.message);
           this.$errorTip("删除失败:" + res.message);
