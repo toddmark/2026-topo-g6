@@ -21,7 +21,7 @@ const defaultColumns = [
     widthFixed: true,
   },
   { name: "data.mac", label: "MAC地址", width: 150, widthFixed: true, sortable: false, search: false },
-  { name: "type", label: "状态", type: "enum", enum:"discovery_result_type", width: 80 }
+  { name: "type", label: "状态", type: "enum", enum:"discovery_result_type", width: 80, search: false }
 ]
 const linkColumns = [
   { name: "metaClass", label: "资源类型", width: 150, type:"meta", widthFixed: true},
@@ -31,7 +31,7 @@ const linkColumns = [
   { name: "data.toClassName", label: "终点资源", width: 100, sortable: false, search: false},
   { name: "data.toIp", label: "终点IP", width: 150, type:"ip", widthFixed: true, sortable: false, search: true},
   // { name: "cableType", label: "线缆类别", type: "enum", enum:"cable_type", width: 85, sortable: false, search: false, widthFixed: true },
-  { name: "type", label: "状态", type: "enum", enum:"discovery_result_type", width: 80, widthFixed: true }
+  { name: "type", label: "状态", type: "enum", enum:"discovery_result_type", width: 80, widthFixed: true, search: false }
 ]
 
 export const getMonacoEditorConfig = () => {
