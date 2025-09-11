@@ -35,8 +35,10 @@ export default {
             if (item.children && item.children.length > 0) {
               resortTree(item.children, item.id);
             }
-            // const { id, isLeaf } = item;
-            // item.disabled = !isLeaf;
+            const { id, isLeaf } = item;
+            if (!item.isLeaf && item.children.length === 0) {
+              item.disabled = true;
+            }
           });
         };
         resortTree(treeData, 0);
