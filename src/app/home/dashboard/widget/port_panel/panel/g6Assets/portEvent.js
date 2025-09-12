@@ -38,8 +38,7 @@ export default {
               nodeHeight = pcbSlotHeight || 50
               img = pcbSlotImg
             } else {
-              const portIcon = getObject(pcb.portIcon);
-              if(pcb && Object.keys(portIcon).length > 0) { // pcb不为空，说明是板卡中的端口
+              if(pcb && Object.keys(getObject(pcb.portIcon)).length > 0) { // pcb不为空，说明是板卡中的端口
                 nodeWidth = portType == 1 ? pcb.portIcon['electric'].width : portType == 2 ? pcb.portIcon['optical'].width : pcb.portIcon['hybrid'].width
                 nodeHeight = portType == 1 ? pcb.portIcon['electric'].height : portType == 2 ? pcb.portIcon['optical'].height : pcb.portIcon['hybrid'].height
                 if (blankNode) { // 空白
