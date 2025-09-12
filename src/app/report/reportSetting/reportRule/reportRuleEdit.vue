@@ -52,7 +52,7 @@
                       <hite-input v-model="form.description" type="textarea" placeholder="请输入"></hite-input>
                     </hite-form-item>
                 </hite-row>
-              </main> 
+              </main>
             </hite-collapse-item>
             <hite-collapse-item title="报表周期" name="2">
               <main class="content">
@@ -93,7 +93,7 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-              </main> 
+              </main>
             </hite-collapse-item>
             <hite-collapse-item title="资源参数" name="3">
               <main class="content">
@@ -105,7 +105,7 @@
                         :root="param.meta && param.meta.split(',').length > 1? '': param.meta"
                         :multiple="param.multiple"
                         :childFilter="childFilter[param.name]"
-                        v-if="param.type == 'ResourceClass'"
+                        v-if="param.type == 'ResourceClass' && !$isIpRangeRole()"
                       ></resource-meta>
                       <resource-picker
                         v-model="form.params[param.name]"
@@ -126,7 +126,7 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-              </main> 
+              </main>
             </hite-collapse-item>
             <hite-collapse-item title="报表通知" name="4">
               <main class="content">
@@ -137,7 +137,7 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-              </main> 
+              </main>
             </hite-collapse-item>
           </hite-collapse>
         </hite-form>
@@ -184,5 +184,5 @@
       }
     }
   }
-  
+
 </style>
