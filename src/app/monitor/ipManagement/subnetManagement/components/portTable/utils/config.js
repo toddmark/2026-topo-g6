@@ -39,9 +39,6 @@ export const getTableCfg = (params) => {
           label: "删除",
           icon: "delete",
           act: vm.singleDel,
-          validate: (row) => {
-            return vm.tableData.length !== 1;
-          },
         },
       ],
     },
