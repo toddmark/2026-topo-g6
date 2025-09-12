@@ -770,6 +770,7 @@ export default {
     },
 
     startLocationNode() {
+      console.log('!');
       const type = this.searchLabelIsIp ? "ip" : "mac";
       const term_node = this.graph.findById("term_node_id");
       this.graph.removeItem(term_node);
@@ -1086,7 +1087,7 @@ export default {
         attrs: {
           text: linkIp,
           x: boxWidth / 2,
-          y: Math.round(boxHeight + indexHeight - 8),
+          y: Math.round(boxHeight + indexHeight),
 
           fontSize: textFontSize,
           textAlign: "center",
