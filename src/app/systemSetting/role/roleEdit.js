@@ -352,12 +352,9 @@ export default {
                 return false;
               }
 
-              if (ifDefaultChecked) {
+              if (this.tableDataBackToRole.permissionIdList.includes(node.viewId)) {
                 checkedKeys.push(node.id);
-              } else if (this.tableDataBackToRole.permissionIdList.includes(node.viewId)) {
-                // 需要剔除 permissionIdList 中没有的
-                // checkedKeys.push(node.id);
-              } else {
+              } else if (!ifDefaultChecked) {
                 node.disabled = true;
               }
 
@@ -386,6 +383,7 @@ export default {
               //   item.style.marginLeft = item.style.paddingLeft
               //   item.style.paddingLeft = '0px'
               // })
+              console.log('checkedKeys',checkedKeys);
               this.$refs.menutree.setCheckedKeys(checkedKeys);
               this.$nextTick(() => {
                 this.$refs.menutree.remove(devMenu);
