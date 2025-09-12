@@ -89,7 +89,7 @@
                               v-if="scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.indicatorName != 'ip_status' && scope.row.indicatorName != 'dev_status' && settingData.resourceClass != 'Link' && settingData.resourceClass != 'PhysicalLink' && (scope.row.indicatorName != 'host_info' || (scope.row.indicatorName == 'host_info' && scope.row.itemName != 'uptime'))  && (scope.row.indicatorName != 'system' || (scope.row.indicatorName == 'system' && scope.row.itemName != 'upTime'))">&#xe632;</i> -->
                             <i class="iconfont" title="图表数据"
                               style="width: 16px; height: 16px; font-size: 16px; color: #39ADFF; cursor: pointer;"
-                              @click="showChartTable({ row: scope.row, column: scope.column, parent: expand.row   })"
+                              @click="handleChartCellClick({ row: scope.row, column: scope.column, parent: expand.row   })"
                               v-if="showChartTableBtn(scope.row)">&#xe632;</i>
                           </template>
                         </template>
@@ -382,7 +382,8 @@ export default {
             }
           }
         }
-        return {
+
+        const newItem = {
           resourceClass: this.settingData.resourceClass,
           resourceId: this.settingData.resourceId,
           indicatorId: row.id,
@@ -397,7 +398,16 @@ export default {
           preValue: preValue,
           lastValue: lastValue,
           isKey: i.isKey
+        };
+
+        const targetOriginalValue = row.value.find((item) => item.componentId === row.componentId);
+
+        if (targetOriginalValue) {
+          newItem.keyValue = targetOriginalValue.componentId;
+          newItem.keyLabel = targetOriginalValue.componentLabel;
         }
+
+        return newItem;
       }))
     },
     showHistoryChart({ row, parent }) {
@@ -468,15 +478,11 @@ export default {
     showChartTable({ row, parent }) {
       row = cloneDeep(row);
 
-      const option = parent.value.find(v => v.componentId === parent.componentId);
-      if (option) {
-        row.keyValue = option.componentId;
-        row.keyLabel = option.componentLabel;
-      }
-
       this.showChartTableVisible = true;
       this.chartTableRow = row;
       this.chartTableParentRow = parent;
+
+      this.chartTableParentRow.persistence = true
 
       // 如果是持久化指标，显示历史数据，否则显示实时数据
       if (this.chartTableParentRow.persistence) {
@@ -486,6 +492,9 @@ export default {
         this.showChartType = "real";
         this.showRealTimeChart({ row, parent });
       }
+    },
+    handleChartCellClick({ row, parent }) {
+      this.showChartTable({ row, parent });
     },
     closeChartTable() {
       this.showChartTableVisible = false;
@@ -795,7 +804,8 @@ export default {
               }
             }
           }
-          return {
+
+          const newItem = {
             resourceClass: this.settingData.resourceClass,
             resourceId: this.settingData.resourceId,
             indicatorId: row.id,
@@ -808,8 +818,17 @@ export default {
             dataType: i.dataType,
             preValue: preValue,
             lastValue: lastValue,
-            isKey: i.isKey
+            isKey: i.isKey,
+          };
+
+          const targetOriginalValue = row.value.find((item) => item.componentId === row.componentId);
+
+          if (targetOriginalValue) {
+            newItem.keyValue = targetOriginalValue.componentId;
+            newItem.keyLabel = targetOriginalValue.componentLabel;
           }
+
+          return newItem;
         }))
       } else {
         this.$set(row, 'itemPage', [])
