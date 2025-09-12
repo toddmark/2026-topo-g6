@@ -15,7 +15,7 @@
     >
     <new-device v-if="$ifLikeAdministrator()"></new-device>
     <alarm-statistic v-if="$$hiteConfig.alarm.config.userbarAlarm"></alarm-statistic>
-    <user-message v-show="$$hiteConfig.global.config.userMessage"></user-message>
+    <user-message v-show="$$hiteConfig.global.config.userMessage && !$isIpRangeRole()"></user-message>
     <div class="userbar-right">
       <div class="avatar-wraper" @click="openUserInfoDialog">
         <div class="avater-img">
