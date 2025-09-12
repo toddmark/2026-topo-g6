@@ -21,7 +21,7 @@
             alt=""
           />
         </div>
-        <div class="button" @click="gotoDetail(item, index)">
+        <div v-if="!$isIpRangeRole()"  class="button" @click="gotoDetail(item, index)">
           <span class="text">告警详情</span>
         </div>
         <div class="close" @click="closeNotice(item, index)">

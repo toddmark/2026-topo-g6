@@ -456,6 +456,9 @@ export default {
     });
     return hasAdminRole;
   },
+  $isIpRangeRole() {
+    return store.getters.userInfo.ipRange.length > 0
+  },
   __newFilter({ column, comparison, params, condition, type }) {
     return filterUtils.newFilter({ column, comparison, params, condition, type })
   },

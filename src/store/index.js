@@ -28,7 +28,4 @@ const store = new Vuex.Store({
 
 })
 
-// 绑到 window下面方便 es5
-window.vueStore = store;
-
 export default store
