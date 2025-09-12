@@ -187,7 +187,6 @@ export default {
   },
   watch: {
     $route(val) {
-      this.currentRouteToLeftFirst(val);
       if (val.name != "topology") {
         const appMain = document.getElementsByClassName("app-main")[0];
         appMain.style = "";
@@ -219,80 +218,83 @@ export default {
         document.getElementById("app").classList.add("transitionTabs");
       }
       this.$nextTick(() => {
-        setTimeout(() => {
-          const info = getTabDomInfo();
-          const dragWrapper = info.dragWrapper;
-          const containerWidth = info.containerWidth;
-          const ifScroll = info.ifScroll;
-          if (false && ifScroll) {
-            for (let i = 0; i < this.visitedViews.length; i++) {
-              const ifExistInVisitedViews =
-                this.visitedViews[i].path === val.path;
-              if (ifExistInVisitedViews) {
-                const posEle = document.querySelector(".tab-item-index" + i);
-                let transform = dragWrapper.style.transform;
-                transform = transform.substring(11, transform.length - 3);
-                if (transform.startsWith("-")) {
-                  transform = transform.substring(1);
-                }
-                transform = parseInt(transform);
-                if (
-                  posEle.offsetLeft + posEle.offsetWidth - transform >
-                  containerWidth - 28
-                ) {
-                  // 激活的tab标签在可见区域右侧被遮挡
-                  this.rightDisabled = false;
-                  this.tranlateX = posEle.offsetLeft + posEle.offsetWidth - (containerWidth - 28);
-                  dragWrapper.style.transform = "translateX(-" + (this.tranlateX) + "px)";
-                  if (i >= this.visitedViews.length - 1) {
-                    this.leftDisabled = true;
-                  }
-                } else if (transform > posEle.offsetLeft - 28) {
-                  // 激活的tab标签在可见区域左侧被遮挡
-                  this.leftDisabled = false;
-                  const tranlateX = Math.max(0, posEle.offsetLeft - 28);
-                  dragWrapper.style.transform =
-                    "translateX(-" + tranlateX + "px)";
-                  if (i <= 0) {
-                    this.rightDisabled = true;
-                  }
-                  this.tranlateX = tranlateX;
-                }
-                break;
-              }
-            }
-
-            // 首先找到标签页中的分组标签
-            const groupTags = dragWrapper.getElementsByClassName("tag-group");
-            if (groupTags.length > 0) {
-              const findActiveTag = Array.from(groupTags).filter((item) => {
-                return val.fullPath.includes(item.getAttribute("data-path"));
-              });
-              // 当前打开的标签在分组中
-              if (findActiveTag.length > 0) {
-                const currentTagDom = findActiveTag[0];
-                const rect = currentTagDom.getBoundingClientRect();
-
-                // 如果当前激活的标签左端点在坐标大于容器右端，说明标签在容器之外，则需要平移
-                const {
-                  width: containerWidth,
-                  left: containerLeft,
-                  right: containerRight,
-                } = info.tagsViewContainer.getBoundingClientRect();
-                const tabItemsTotalWidth = info.tabItemsTotalWidth;
-                if (rect.left > containerRight || rect.left < containerLeft) {
-                  const dragWrapperWidth =
-                    dragWrapper.getBoundingClientRect().width;
-                  let tranlateX = - currentTagDom.offsetLeft + containerWidth - rect.width - 30;
-
-                  dragWrapper.style.transform =
-                    "translateX(" + tranlateX + "px)";
-                }
-              }
-            }
-          }
-        }, 0);
+        this.currentRouteToLeftFirst(val);
       });
+      // this.$nextTick(() => {
+      //   setTimeout(() => {
+      //     const info = getTabDomInfo();
+      //     const dragWrapper = info.dragWrapper;
+      //     const containerWidth = info.containerWidth;
+      //     const ifScroll = info.ifScroll;
+      //     if (false && ifScroll) {
+      //       for (let i = 0; i < this.visitedViews.length; i++) {
+      //         const ifExistInVisitedViews =
+      //           this.visitedViews[i].path === val.path;
+      //         if (ifExistInVisitedViews) {
+      //           const posEle = document.querySelector(".tab-item-index" + i);
+      //           let transform = dragWrapper.style.transform;
+      //           transform = transform.substring(11, transform.length - 3);
+      //           if (transform.startsWith("-")) {
+      //             transform = transform.substring(1);
+      //           }
+      //           transform = parseInt(transform);
+      //           if (
+      //             posEle.offsetLeft + posEle.offsetWidth - transform >
+      //             containerWidth - 28
+      //           ) {
+      //             // 激活的tab标签在可见区域右侧被遮挡
+      //             this.rightDisabled = false;
+      //             this.tranlateX = posEle.offsetLeft + posEle.offsetWidth - (containerWidth - 28);
+      //             dragWrapper.style.transform = "translateX(-" + (this.tranlateX) + "px)";
+      //             if (i >= this.visitedViews.length - 1) {
+      //               this.leftDisabled = true;
+      //             }
+      //           } else if (transform > posEle.offsetLeft - 28) {
+      //             // 激活的tab标签在可见区域左侧被遮挡
+      //             this.leftDisabled = false;
+      //             const tranlateX = Math.max(0, posEle.offsetLeft - 28);
+      //             dragWrapper.style.transform =
+      //               "translateX(-" + tranlateX + "px)";
+      //             if (i <= 0) {
+      //               this.rightDisabled = true;
+      //             }
+      //             this.tranlateX = tranlateX;
+      //           }
+      //           break;
+      //         }
+      //       }
+
+      //       // 首先找到标签页中的分组标签
+      //       const groupTags = dragWrapper.getElementsByClassName("tag-group");
+      //       if (groupTags.length > 0) {
+      //         const findActiveTag = Array.from(groupTags).filter((item) => {
+      //           return val.fullPath.includes(item.getAttribute("data-path"));
+      //         });
+      //         // 当前打开的标签在分组中
+      //         if (findActiveTag.length > 0) {
+      //           const currentTagDom = findActiveTag[0];
+      //           const rect = currentTagDom.getBoundingClientRect();
+
+      //           // 如果当前激活的标签左端点在坐标大于容器右端，说明标签在容器之外，则需要平移
+      //           const {
+      //             width: containerWidth,
+      //             left: containerLeft,
+      //             right: containerRight,
+      //           } = info.tagsViewContainer.getBoundingClientRect();
+      //           const tabItemsTotalWidth = info.tabItemsTotalWidth;
+      //           if (rect.left > containerRight || rect.left < containerLeft) {
+      //             const dragWrapperWidth =
+      //               dragWrapper.getBoundingClientRect().width;
+      //             let tranlateX = - currentTagDom.offsetLeft + containerWidth - rect.width - 30;
+
+      //             dragWrapper.style.transform =
+      //               "translateX(" + tranlateX + "px)";
+      //           }
+      //         }
+      //       }
+      //     }
+      //   }, 0);
+      // });
     },
     visible(value) {
       if (value) {

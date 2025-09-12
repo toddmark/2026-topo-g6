@@ -383,7 +383,6 @@ export default {
               //   item.style.marginLeft = item.style.paddingLeft
               //   item.style.paddingLeft = '0px'
               // })
-              console.log('checkedKeys',checkedKeys);
               this.$refs.menutree.setCheckedKeys(checkedKeys);
               this.$nextTick(() => {
                 this.$refs.menutree.remove(devMenu);
@@ -442,6 +441,10 @@ export default {
           // 若取消check查看则编辑和删除禁用；
           node._disabled.update = !node._check.view;
           node._disabled.delete = !node._check.view;
+          // 网段权限角色禁止删除
+          if (this.form.type === 'ipRange') {
+            node._disabled.delete = true;
+          }
 
           tableData.push(node);
         }
@@ -578,6 +581,10 @@ export default {
           if (this.form.type === 'ipRange') {
             // 网段限定角色系统管理二级菜单不可用
             if (onlyReadMenu.includes(data.name)) {
+              action.id = null;
+            }
+            // 网段限定角色无新增拓扑权限
+            if (data.name === 'topology' && action.name === 'add') {
               action.id = null;
             }
           }

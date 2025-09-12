@@ -140,10 +140,11 @@ export default {
             return;
           }
         }
+        const paramsSettings = JSON.parse(JSON.stringify(this.settings));
         if (!this.settings.customEffect) {
-          this.settings.config = null;
+          paramsSettings.config = null;
         }
-        resourceHealthSettingService.saveSettings(this.currentTypeName, this.settings).then(res => {
+        resourceHealthSettingService.saveSettings(this.currentTypeName, paramsSettings).then(res => {
           if (res.status === 200) {
             this.$message({
               message: '保存成功',

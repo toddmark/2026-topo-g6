@@ -4,8 +4,8 @@
       <div class="main-content">
         <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="getReportTemplateList">
           <template #headers>
-            <hite-button permission="report:template:del" @click="batchDelReportTemplate">删除</hite-button>
-            <hite-button permission="report:template:add" @click="openImport">导入</hite-button>
+            <hite-button key="delete" permission="report:template:del" @click="batchDelReportTemplate">删除</hite-button>
+            <hite-button key="import" permission="report:template:add" @click="openImport">导入</hite-button>
           </template>
           <template v-slot:row="data">
             <!-- <template v-if="data.column.name == 'flag'">
