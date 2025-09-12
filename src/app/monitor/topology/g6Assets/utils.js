@@ -1543,25 +1543,74 @@ const TopoAlarmTool = {
 };
 
 const isIpInSubNet = (ip, subnet) => {
-  console.log(`☢️ ~ isIpInSubNet ~ ip:`, ip)
+  console.log(`☢️ ~ isIpInSubNet ~ ip, subnet:`, ip, subnet)
   if (!ip) {
     return false;
   }
-  // 检查是否符合IP子网格式 (如: 1.1.1.0/24)
-  const ipSubnetRegex = /^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\/\d{1,2}$/;
-  if (ipSubnetRegex.test(ip)) {
-    // 进一步验证IP地址的有效性
-    const ipParts = ip.split('/')[0].split('.');
-    const subnetMask = parseInt(ip.split('/')[1]);
-    const areValidIPParts = ipParts.every(part => parseInt(part) >= 0 && parseInt(part) <= 255);
-    const isValidSubnetMask = subnetMask >= 0 && subnetMask <= 32;
-    if (areValidIPParts && isValidSubnetMask) {
+  // 检查输入的ip 是否在 subnet 之中,subnet是一个网段格式如下：192.168.0.1-192.168.0.200
+  // 首先检查是否为IP范围格式 (如: 192.168.0.1-192.168.0.200)
+  const ipRangeFormatRegex = /^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}-\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$/;
+  if (ipRangeFormatRegex.test(subnet)) {
+    // 解析IP范围
+    const [startIp, endIp] = subnet.split('-');
+    const startIpParts = startIp.split('.').map(part => parseInt(part, 10));
+    const endIpParts = endIp.split('.').map(part => parseInt(part, 10));
+    const ipParts = ip.split('.').map(part => parseInt(part, 10));
+
+    // 验证输入的IP是否有效
+    const isValidIp = ipParts.every(part => part >= 0 && part <= 255);
+    if (!isValidIp) {
       return false;
     }
-    return true;
+
+    // 验证起始和结束IP是否有效
+    const isValidStartIp = startIpParts.every(part => part >= 0 && part <= 255);
+    const isValidEndIp = endIpParts.every(part => part >= 0 && part <= 255);
+    if (!isValidStartIp || !isValidEndIp) {
+      return false;
+    }
+
+    // 将IP地址转换为数字进行比较
+    const ipNum = (ipParts[0] << 24) + (ipParts[1] << 16) + (ipParts[2] << 8) + ipParts[3];
+    const startIpNum = (startIpParts[0] << 24) + (startIpParts[1] << 16) + (startIpParts[2] << 8) + startIpParts[3];
+    const endIpNum = (endIpParts[0] << 24) + (endIpParts[1] << 16) + (endIpParts[2] << 8) + endIpParts[3];
+
+    // 检查IP是否在范围内
+    return ipNum >= startIpNum && ipNum <= endIpNum;
   }
 
-  // 检查输入的ip 是否在 192.168.200.1-192.168.200.200 之中
+  // 检查是否为CIDR格式 (如: 192.168.1.0/24)
+  const cidrRegex = /^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\/\d{1,2}$/;
+  if (cidrRegex.test(subnet)) {
+    const [network, prefixLength] = subnet.split('/');
+    const prefix = parseInt(prefixLength);
+
+    if (prefix < 0 || prefix > 32) {
+      return false;
+    }
+
+    const ipParts = ip.split('.').map(part => parseInt(part, 10));
+    const networkParts = network.split('.').map(part => parseInt(part, 10));
+
+    // 验证IP和网络地址的有效性
+    const isValidIp = ipParts.every(part => part >= 0 && part <= 255);
+    const isValidNetwork = networkParts.every(part => part >= 0 && part <= 255);
+
+    if (!isValidIp || !isValidNetwork) {
+      return false;
+    }
+
+    // 将IP和网络地址转换为32位数字
+    const ipNum = (ipParts[0] << 24) + (ipParts[1] << 16) + (ipParts[2] << 8) + ipParts[3];
+    const networkNum = (networkParts[0] << 24) + (networkParts[1] << 16) + (networkParts[2] << 8) + networkParts[3];
+
+    // 创建子网掩码
+    const mask = ~((1 << (32 - prefix)) - 1);
+
+    // 检查IP是否在网络中
+    return (ipNum & mask) === (networkNum & mask);
+  }
+
   const ipRangeRegex = /^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$/;
   if (ipRangeRegex.test(ip)) {
     const ipParts = ip.split('.').map(part => parseInt(part, 10));

@@ -28,6 +28,7 @@ export default {
       let result = true;
       subnet.forEach(netIp => {
         result = data.every(item => isIpInSubNet(item.ip, netIp));
+        console.log(`☢️ ~ checkIp ~ result:`, result)
         if (!result) {
           this.visible = true;
         }

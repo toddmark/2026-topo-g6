@@ -672,6 +672,8 @@ export default {
                   this.changeLoading(false)
                   return;
                 }
+              } else {
+                this.$refs.canBeUse.visible = false;
               }
               this.topoData.edges = edgesToG6(
                 data.lines,

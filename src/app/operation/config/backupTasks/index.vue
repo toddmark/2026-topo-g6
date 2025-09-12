@@ -9,10 +9,10 @@
           @load="getTaskList"
         >
           <template #headers>
-            <hite-button permission="configBackup:rule:add" @click="add"
+            <hite-button key="add" permission="configBackup:rule:add" @click="add"
               >新增</hite-button
             >
-            <hite-button permission="configBackup:rule:del" @click="batchDel"
+            <hite-button key="del" permission="configBackup:rule:del" @click="batchDel"
               >删除</hite-button
             >
           </template>
