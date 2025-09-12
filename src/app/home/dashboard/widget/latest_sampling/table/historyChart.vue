@@ -579,7 +579,7 @@ export default {
     height: 32px;
     margin-top: 8px;
     margin-bottom: 8px;
-    padding-left: 50px;
+    padding-left: 10px;
 
     .date-picker {
       width: fit-content;

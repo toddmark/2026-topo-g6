@@ -711,6 +711,9 @@ export default {
       this.changeTopNav(command);
     },
     currentRouteToLeftFirst(val) {
+      if (!this.showSwitch) {
+        return;
+      }
       const tagsDom = document.getElementById("tags-view-container");
       const tagsWrapper = tagsDom.getElementsByClassName("drag-wrapper")[0];
       if (tagsWrapper) {
