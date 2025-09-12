@@ -154,21 +154,21 @@ export default {
     this.registerTheme()
 
     // !test
-    let count = 0;
-    setInterval(() => {
-      count++;
-      if (count > 10) {
-        return;
-      }
-      const mock = { "alarmLabel": "test", "alarmLevel": 3, "alarmStatus": "ALARM", "alarmTime": 1707015047010, "alarmType": "storm", "alarmValue": "399", "code": "6ddc8294f0a9477e899670829dd808ef", "createdBy": "", "createdTime": 1707015047612, "detectorExpression": "{\"alarmLevel\":3,\"collectorInPkt\":1500,\"collectorInPktEnable\":true,\"collectorInPktWeight\":0,\"connectedEnable\":true,\"connectedWeight\":1,\"cpu\":85,\"cpuEnable\":true,\"cpuWeight\":1,\"enable\":true,\"id\":4,\"inDiscard\":1000,\"inDiscardEnable\":true,\"inDiscardWeight\":1,\"inPkt\":1500,\"inPktEnable\":true,\"inPktWeight\":1,\"interval\":5,\"label\":\"test\",\"name\":\"\",\"outDiscard\":1000,\"outDiscardEnable\":true,\"outDiscardWeight\":1,\"outPkt\":1500,\"outPktEnable\":true,\"outPktWeight\":1,\"stormRate\":30}", "detectorId": 4, "detectorLabel": "test", "id": 6496, "updatedBy": "", "updatedTime": 1707015047612 };
-      mock.alarmTime = new Date().getTime();
-      mock.alarmLevel = Math.ceil(Math.random() * 5);
-      let data = {
-        "storm_alarm_notice": JSON.stringify(mock),
-      }
+    // let count = 0;
+    // setInterval(() => {
+    //   count++;
+    //   if (count > 10) {
+    //     return;
+    //   }
+    //   const mock = { "alarmLabel": "test", "alarmLevel": 3, "alarmStatus": "ALARM", "alarmTime": 1707015047010, "alarmType": "storm", "alarmValue": "399", "code": "6ddc8294f0a9477e899670829dd808ef", "createdBy": "", "createdTime": 1707015047612, "detectorExpression": "{\"alarmLevel\":3,\"collectorInPkt\":1500,\"collectorInPktEnable\":true,\"collectorInPktWeight\":0,\"connectedEnable\":true,\"connectedWeight\":1,\"cpu\":85,\"cpuEnable\":true,\"cpuWeight\":1,\"enable\":true,\"id\":4,\"inDiscard\":1000,\"inDiscardEnable\":true,\"inDiscardWeight\":1,\"inPkt\":1500,\"inPktEnable\":true,\"inPktWeight\":1,\"interval\":5,\"label\":\"test\",\"name\":\"\",\"outDiscard\":1000,\"outDiscardEnable\":true,\"outDiscardWeight\":1,\"outPkt\":1500,\"outPktEnable\":true,\"outPktWeight\":1,\"stormRate\":30}", "detectorId": 4, "detectorLabel": "test", "id": 6496, "updatedBy": "", "updatedTime": 1707015047612 };
+    //   mock.alarmTime = new Date().getTime();
+    //   mock.alarmLevel = Math.ceil(Math.random() * 5);
+    //   let data = {
+    //     "storm_alarm_notice": JSON.stringify(mock),
+    //   }
 
-      this.listenStormNotice(data);
-    }, 3000)
+    //   this.listenStormNotice(data);
+    // }, 3000)
     // !test end
 
     this.checkIfAudioOpen();
