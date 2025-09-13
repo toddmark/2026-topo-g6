@@ -800,6 +800,22 @@ export default {
         });
       }
 
+      if (this.form.type === "ipRange") {
+        if (data.type === 'group' && data.children.length > 0) {
+          const signalNode = data.children.find(item => item.viewId);
+          if (signalNode) {
+            if (checkedKeys.includes(signalNode.id)) {
+              selectedDataList.forEach((nodeData) => {
+                if(nodeData.viewId && !this.tableDataBackToRole.permissionIdList.includes(nodeData.viewId))
+                  this.tableDataBackToRole.permissionIdList.push(nodeData.viewId)
+              });
+            } else {
+              // 反选不用处理，走 checks = false 的逻辑
+            }
+          }
+        }
+      }
+
       this.unsave = true;
     },
     getData() {
