@@ -134,6 +134,7 @@ export default {
         },
       },
       propertiesValues: {},
+      loading: false,
       isPropEdit: false,
       propDetailVisible: false,
       propDetailData: {},
@@ -227,30 +228,34 @@ export default {
         })
       })
     },
-    metaChange(data, node) {
+    async metaChange(data, node) {
+      // 避免重复点击
+      if (this.loading) return;
+
+      this.loading = true;
+
       if(this.unsave) {
-        this.$hiteConfirm('有数据未保存，要继续吗?', '提示', {
-          confirmButtonText: '继续',
-          cancelButtonText: '取消',
-          type: 'warning'
-        }).then(() => {
-          this.getNodeInfo(data.name)
-        }).catch(() => {
-          this.$message({
-            type: 'info',
-            message: '已取消操作'
-          })
+        const { action } = await this.$commonHiteConfirm({
+          text: "有数据未保存，要继续吗?",
+        });
+
+        if (action !== "confirm") {
           this.$nextTick(() => {
             this.$refs.tree.setCurrentKey(this.meta.name);
           })
-        })
+          return;
+        };
+
+        await this.getNodeInfo(data.name).catch(() => {});
       } else if(data.name !== this.meta.name) {
-        this.getNodeInfo(data.name)
+        await this.getNodeInfo(data.name).catch(() => {});
       }
+
+      this.loading = false;
     },
     getNodeInfo(name) {
       this.toAdd = false
-      this.getMeta(name).then(() => {
+      return this.getMeta(name).then(() => {
         this.tabName = 'overview'
         this.$nextTick(() => {
           this.unsave = false
