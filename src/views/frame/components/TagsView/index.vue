@@ -67,9 +67,9 @@
     </div> -->
 
     <!-- 右侧更多按钮 -->
-    <el-popover v-model="showMoreList" v-if="showSwitch" placement="top-start" width="240" trigger="hover" :visible-arrow="false">
+    <el-popover v-model="showMoreList" v-if="showSwitch" placement="top-start" width="240"  trigger="manual" :visible-arrow="false">
       <ul class="tag-view-more-btn-list">
-        <li  v-for="(tag, index) in visitedViews" :class="[tag.path === $route.path ? 'active' : '']" >
+        <li v-for="(tag, index) in visitedViews" :class="[tag.path === $route.path ? 'active' : '']" >
           <span :title="getTabText(tag)" class="tab-title"@click="changeTopNav(tag)">
             <i class="iconfont tag-front-icon">&#xe6fd;</i>{{ getTabText(tag) }}
           </span>
@@ -78,7 +78,7 @@
           </span>
         </li>
         <template v-for="[path, item] in visitedViewsGroup">
-          <li v-if="item && item.length >1" class="li-group" :data-path="path" >
+          <li v-if="item && item.length >1" class="li-group" :data-path="path" @mouseenter="handleMouseOver" @mouseleave="handleMouseOut" >
             <div >
               <div class="tag-group-btn-more">
                 <span :class="$route.path.includes(path) && 'active'" class="tab-title" :title="item[0]">
@@ -87,11 +87,16 @@
                 </span>
                 <i style="position: relative; top: -9px;" class="title-arrow iconfont" title="关闭" @click="handleCloseGroup(path)">&#xe62f;</i>
               </div>
-              <div class="tag-group-dropmenu-more" >
+              <div class="tag-group-dropmenu-more" @mouseenter="dropMenuMouseEnter" @mouseleave="dropMenuMouseLeave">
                 <div class="tag-group-dropmenu-more-item" :key="view.path" v-for="(view, index) in item"
                   :class="isActive(view.path) && 'active'"
                 >
-                  <span @click="handleCommand(view)" class="tab-title">{{ view.title }}{{ view.subTitle ? `-${view.subTitle}` : '' }}</span>
+                  <span @click="handleCommand(view)"
+                    class="tab-title"
+                    :title="view.title + view.subTitle ? `-${view.subTitle}` : ''"
+                  >
+                    {{ view.title }}{{ view.subTitle ? `-${view.subTitle}` : '' }}
+                  </span>
                   <span class="tab-group-more-item-btn" v-if="isActive(view.path)" @click.stop="
                     refresh(view, { groupType: path, path: view.path, index, action: 'refresh' })
                     ">
@@ -108,7 +113,7 @@
           </li>
         </template>
       </ul>
-      <div class="switch-btn more-btn" v-show="showSwitch" @click="moveLeft" slot="reference">
+      <div class="switch-btn more-btn" v-show="showSwitch" @click.stop="showMoreList = !showMoreList" slot="reference">
         <!-- <i class="iconfont switch-icon">&#xe622;</i> -->
         更多<i class="el-icon-arrow-down el-icon--right"></i>
       </div>
@@ -132,6 +137,8 @@ import { getString } from "@/utils/index";
 import { getTabDomInfo } from "./utils";
 import { groupViews } from "@/store/utils/constant";
 
+const hoverTime = 200;
+
 export default {
   components: {
     vuedraggable,
@@ -153,6 +160,11 @@ export default {
       customMenuId: this.randomName(12),
       tranlateX: 0, // useless
       showMoreList: false,
+      morebtnTags: {
+        last: null,
+        current: null,
+        showDrop: false,
+      },
     };
   },
   computed: {
@@ -310,6 +322,11 @@ export default {
         });
       },
     },
+    showMoreList(value) {
+      if (value === false) {
+        this.hideSecondMenu();
+      }
+    }
   },
   mounted() {
     this.addViewTags();
@@ -326,6 +343,7 @@ export default {
   },
   beforeDestroy() {
     window.removeEventListener("click", this.hideCustomMenu);
+    document.removeEventListener("click", this.hideMoreMenu);
     // const container = this.$refs.tagsViewContainer;
     // container.removeEventListener("mousewheel", this.tabsRoll);
     // container.onmousewheel = null;
@@ -517,6 +535,7 @@ export default {
     initContextMenu() {
       // 鼠标点击其他位置时隐藏菜单
       window.addEventListener("click", this.hideCustomMenu);
+      document.addEventListener("click", this.hideMoreMenu);
     },
     hideCustomMenu() {
       let _menu = document.querySelector("#cm" + this.customMenuId);
@@ -524,6 +543,9 @@ export default {
         return;
       }
       _menu.style.display = "none";
+    },
+    hideMoreMenu (){
+      this.showMoreList = false;
     },
     isActive(path) {
       return path === this.$route.path;
@@ -711,6 +733,7 @@ export default {
     },
     handleCommand(command) {
       this.changeTopNav(command);
+      this.hideSecondMenu();
     },
     isElementInViewport (el) {
       var rect = el.getBoundingClientRect();
@@ -750,6 +773,37 @@ export default {
           }
         }
       }
+    },
+    handleMouseOver(e) {
+      setTimeout(() => {
+        const target = e.target;
+        this.morebtnTags.last = target;
+        this.morebtnTags.currnet = e.target.querySelector('.tag-group-dropmenu-more');
+        this.morebtnTags.currnet.style.left = target.getBoundingClientRect().left - 238 + 'px';
+        this.morebtnTags.currnet.style.top = target.getBoundingClientRect().top + 'px';
+        const body = document.body;
+        body.appendChild(this.morebtnTags.currnet);
+      }, hoverTime);
+    },
+    handleMouseOut(e){
+      const target = e.target;
+      setTimeout(() => {
+        if (!this.morebtnTags.showDrop) {
+          this.hideSecondMenu();
+        }
+        this.morebtnTags.showDrop = false;
+      }, hoverTime);
+    },
+    dropMenuMouseEnter(e) {
+      this.morebtnTags.showDrop = true;
+    },
+    dropMenuMouseLeave(e) {
+      this.morebtnTags.showDrop = false;
+      this.hideSecondMenu();
+      this.showMoreList = false;
+    },
+    hideSecondMenu() {
+      this.morebtnTags.last.appendChild(this.morebtnTags.currnet);
     }
 
   },
@@ -1037,7 +1091,6 @@ export default {
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     &.active {
       color: #39ADFF;
     }
@@ -1048,9 +1101,8 @@ export default {
   }
 }
 .tag-group-dropmenu-more {
-  display: none;
   position: absolute;
-  left: -240px;
+  left: 0;
   top: 0;
   width: 240px;
   background: var(--tags-view-item-bg);
@@ -1059,14 +1111,22 @@ export default {
   border-radius: 4px 4px 4px 4px;
   padding: 10px;
   .tag-group-dropmenu-more-item {
+    padding-left: 5px;
     width: 220px;
     height: 30px;
     overflow: hidden;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 32px;
     &:hover {
       background: var(--tags-view-custom-menu-ul-bg);
     }
     .tab-title {
-      // width: 80%;
+      display: inline-block;
+      width: 80%;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      white-space: nowrap;
     }
     .tab-group-more-item-btn {
       float: right;
@@ -1113,6 +1173,8 @@ export default {
 .tag-view-more-btn-list {
   padding: 0;
   margin: 0;
+  max-height: 300px;
+  overflow: auto;
   li {
     padding-left: 14px;
     padding-bottom: 2px;
@@ -1124,9 +1186,9 @@ export default {
     position: relative;
     &:hover {
       background: var(--tags-view-custom-menu-ul-bg);
-      .tag-group-dropmenu-more {
-        display: block;
-      }
+      // .tag-group-dropmenu-more {
+      //   display: none;
+      // }
     }
     &.li-group {
       height: 30px;
@@ -1146,6 +1208,9 @@ export default {
       font-size: 20px;
       margin-right: 4px;
     }
+  }
+  .tag-group-dropmenu-more {
+    display: none;
   }
 }
 

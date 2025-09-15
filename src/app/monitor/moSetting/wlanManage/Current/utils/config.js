@@ -34,12 +34,12 @@ export const getTableConfig = (args = {}) => {
         label: "AP",
         width: 150,
       },
-      {
-        name: "port",
-        label: "接入端口",
-        width: 150,
-        widthFixed: true,
-      },
+      // {
+      //   name: "port",
+      //   label: "接入端口",
+      //   width: 150,
+      //   widthFixed: true,
+      // },
       {
         name: "vlan",
         label: "VLAN",
