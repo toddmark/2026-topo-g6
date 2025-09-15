@@ -4,8 +4,8 @@
       <div class="main-content">
         <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="queryRules">
           <template #headers>
-            <hite-button permission="health:rule:add" @click="addRule">新增</hite-button>
-            <hite-button permission="health:rule:del" @click="batchDelRules">删除</hite-button>
+            <hite-button key="add" permission="health:rule:add" @click="addRule">新增</hite-button>
+            <hite-button key="del" permission="health:rule:del" @click="batchDelRules">删除</hite-button>
           </template>
           <template slot-scope="scope" slot="row">
             <span :class="changeStatusColor(scope.row.status)">
