@@ -3,6 +3,7 @@ import metricsService from '@/api/monitor/metricsService'
 import Shell from './programItems/shell.vue'
 import Snmp from './programItems/snmp.vue'
 import Sql from './programItems/sql.vue'
+import Opcua from './programItems/opcua.vue'
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 import toolsDialog from "./protocols/toolsDialog/index.vue";
 import { getDefaultConfig, name2Config } from "./protocols/utils/config";
@@ -16,6 +17,7 @@ export default {
     Snmp,
     Shell,
     Sql,
+    Opcua,
     resourceMeta,
     toolsDialog,
   },
@@ -152,6 +154,10 @@ export default {
         config.visible = true;
         this.act = config;
       } else if (name === "ssh") {
+        config.params.scriptContent = form.script;
+        config.visible = true;
+        this.act = config;
+      } else if (name === "opcua") {
         config.params.scriptContent = form.script;
         config.visible = true;
         this.act = config;

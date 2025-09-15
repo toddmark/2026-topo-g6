@@ -59,10 +59,37 @@ export const getSSHConfig = () => {
   };
 };
 
+export const getOpcUaConfig = () => {
+  return {
+    tool: {
+      name: "opcua",
+      type: "opcua",
+      label: "OPC-UA",
+    },
+    params: {
+      scriptContent: "",
+      ipAddress: "",
+      username: "",
+      password: "",
+      port: 4840,
+      opcuaAuthType: 1,
+      opcuaSecurityPolicy:'None',
+      opcuaMessageSecurityMode:1,
+      samplingId: null
+    },
+    props: {
+      metaClass: void 0,
+      autoFetchCredential: false,
+      defaultResourceId: void 0,
+    },
+  };
+};
+
 export const getConfigMap = () => {
   const configMap = {
     "snmp": getSnmpConfig(),
     "ssh": getSSHConfig(),
+    "opcua": getOPCUAConfig(),
   }
 
   return configMap;

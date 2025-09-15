@@ -101,6 +101,7 @@ export default {
   },
   created() {
     // 500ms内，只执行最后一次，避免socket频繁推送时，导致页面频繁刷新
+    this.debounceUtil.add(this.refreshAll, 500);
     this.debounceUtil.add(this.refreshTree, 500);
     this.debounceUtil.add(this.refreshPage, 500);
   },
@@ -217,6 +218,12 @@ export default {
                 this.$refs.tree.setCurrentKey(this.current.name);
                 this.$nextTick(() => {
                   this.currentNode = this.$refs.tree.getNode(this.current.name)
+
+                  // 如果当前节点不存在，说明当前节点被删除了，需要重新设置当前节点
+                  if (!this.currentNode) {
+                    this.current = this.metaTree[0];
+                    this.currentNode = this.$refs.tree.getNode(this.current.name)
+                  }
                 })
               }
             });
@@ -234,7 +241,7 @@ export default {
     },
     refreshAll() {
       this.refreshTree();
-      this.refreshPage();
+      this.repaintTable();
     },
     metaTreeChanges() {
       this.cacheHosts().then(() => {
@@ -338,6 +345,13 @@ export default {
     metaChange(data, node) {
       this.current = data;
       this.currentNode = node
+    },
+    // 重新渲染表格，否则会存在表格数据更新，但是UI没有更新的问题
+    repaintTable() {
+      this.tableLoaded = false;
+      this.$nextTick(() => {
+        this.tableLoaded = true;
+      })
     },
     loadPage(model) {
       this.currentSearchModel = JSON.parse(JSON.stringify(model));

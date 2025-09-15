@@ -99,6 +99,13 @@
                   ref="sql"
                   @childFn="receive"
                 ></sql>
+                <opcua
+                  v-if="form.type == 'opcua'"
+                  :params="form.parameters.params"
+                  :script="form.script"
+                  ref="opcua"
+                  @childFn="receive"
+                ></opcua>
               </main>
             </hite-collapse-item>
 
