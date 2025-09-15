@@ -11,7 +11,7 @@
         >编辑
         </hite-button
         >
-        <hite-button v-if="ifAddMode || ifEditMode" key="save" @click="save"
+        <hite-button v-if="ifAddMode || ifEditMode" key="save" @click="save" :disabled="ifEditMode && !unsave"
         >保存
         </hite-button
         >

@@ -245,7 +245,9 @@ export default {
                 );
               } else {
                 // 编辑成功后重新请求当前页数据
-                this.getInfo().then(() => this.getResourceTree());
+                this.init().then(() => {
+                  this.unsave = false;
+                });
               }
             } else {
               this.$errorTip(res.message);
