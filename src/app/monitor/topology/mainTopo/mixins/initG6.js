@@ -309,6 +309,11 @@ export default {
             // "collapse-expand-combo",
           ],
           editEdge: [
+            {
+              type: "click-select",
+              multiple: true,
+              trigger: "ctrl",
+            },
             "drag-canvas",
             "zoom-canvas",
             {

@@ -64,7 +64,8 @@ export default {
         resolve: null,
         reject: null,
       },
-      systemLogoWidth: 38
+      systemLogoWidth: 38,
+      menuChange: false
     }
   },
   mixins: [ResizeMixin],
@@ -149,7 +150,6 @@ export default {
     this.initLeftMenuSwitch()
   },
   mounted() {
-
     this.updateWidth()
     this.registerTheme()
 
@@ -614,18 +614,20 @@ export default {
       }
     },
     refreshMenu(val) {
-      if (val.menu && val.menu.length > 0) {
+      if (val.menu && val.menu.length > 0 && !this.menuChange) {
         this.$hiteConfirm('检测到菜单变化，是否刷新？', "提示", {
           cancelButtonClass: "el-button--mini",
           confirmButtonClass: "el-button--mini",
           cancelButtonText: "取消",
           confirmButtonText: "确定",
           type: "warning",
-        })
-          .then(() => {
-            window.location.reload()
-          })
-          .catch((err) => {});
+        }).then(() => {
+          this.menuChange = false;
+          window.location.reload()
+        }).catch((err) => {
+          this.menuChange = false;
+        });
+        this.menuChange = true;
       }
     }
   },

@@ -40,6 +40,9 @@ class GraphTool {
         kg: 1,
       });
       self.$message.success("自动布局完成");
+      self.save(() => {
+        // nothing
+      });
     }, 1000);
     setTimeout(() => {
       this.graph.fitView(20);
