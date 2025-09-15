@@ -35,7 +35,10 @@ export default {
   name: "HiteCellTooltip",
   props: {
     value: {},
-    isLink: {},
+    isLink: {
+      type: Boolean,
+      default: false,
+    },
     useDefaultSlot: {
       type: Boolean,
       default: false,

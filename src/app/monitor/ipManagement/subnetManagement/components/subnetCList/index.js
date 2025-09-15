@@ -115,7 +115,7 @@ export default {
       const { metaClass } = data.row;
       const excludeMetas = ['ipDevice', 'unknownSwitch'];
 
-      return metaClass && !excludeMetas.includes(metaClass);
+      return Boolean(metaClass && !excludeMetas.includes(metaClass));
     },
     async handleResourceLabelClick(data) {
       const meta = "Resource";

@@ -203,9 +203,8 @@ import HistoryChart from "./historyChart.vue";
 import RealTimeChart from "./realTimeChart.vue";
 import errNotice from "@/app/home/components/err-notice/index.vue"
 import metricsService from "@/api/monitor/metricsService.js"
-import { getString } from "@/utils/index";
+import { isTargetUptime } from "@/app/home/dashboard/utils/index";
 import { isTimeUnit } from "./utils/index";
-import { hasUptimeIndicators } from "./utils/config";
 
 const maxChildTableHeight = 300;
 
@@ -567,14 +566,10 @@ export default {
       return this.showHistoryChartBtn(row) || this.showRealTimeChartBtn(row);
     },
     isTargetUptime({ row }) {
-      const indicatorName = getString(row.indicatorName);
-      const isTargetIndic = hasUptimeIndicators.includes(
-        indicatorName
-      );
-      const itemName = getString(row.itemName);
-      const isUptime = itemName.toLowerCase() === "uptime";
-
-      return isTargetIndic && isUptime;
+      return isTargetUptime({
+        indicatorName: row.indicatorName,
+        itemName: row.itemName,
+      });
     },
     showHistoryChartBtn(row) {
       const isNotStringDataType = row.dataType != "string";

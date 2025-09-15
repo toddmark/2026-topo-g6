@@ -17,6 +17,7 @@
             :data="treeData"
             :default-expanded-keys="defaultExpandedKeys"
             :filter-node-method="filterNode"
+            :render-content="renderContent"
             @node-expand="handleNodeExpand"
             @node-collapse="handleNodeCollapse"
             @node-click="handleNodeClick"
@@ -46,5 +47,12 @@
   overflow: auto;
   min-height: 50px;
   padding: 8px;
+}
+::v-deep {
+  .custom-tree-node {
+    .node-label {
+      margin-left: 3px;
+    }
+  }
 }
 </style>
