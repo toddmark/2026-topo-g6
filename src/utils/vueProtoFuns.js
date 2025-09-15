@@ -802,6 +802,60 @@ export default {
     }
     return result
   },
+
+  //时间戳格式化，diff单位：毫秒
+  __formatDiffMs(diff) {
+    if (diff == null || diff === '') {
+      return ''
+    }
+
+    diff = Number(diff) / 1000;
+
+    let d = 0;
+    let h = -1;
+    let m = -1;
+    let s = -1;
+    if (diff < 60) {
+      s = diff
+    } else if (3600 > diff && diff >= 60) {
+      m = Math.floor(diff / 60)
+      s = (diff * 1000 - m * 60 * 1000) / 1000
+    } else if (86400 > diff && diff >= 3600) {
+      h = Math.floor(diff / 3600)
+      m = Math.floor((diff - h * 3600) / 60)
+      s = (diff * 1000 - h * 3600 * 1000 - m * 60 * 1000) / 1000
+    } else if (diff >= (86400)) {
+      d = Math.floor(diff / 86400)
+      h = Math.floor((diff - d * 86400) / 3600)
+      m = Math.floor((diff - d * 86400 - h * 3600) / 60)
+      s = (diff * 1000 - d * 86400 * 1000 - h * 3600 * 1000 - m * 60 * 1000) / 1000
+    }
+    let result = ''
+    if (d > 0) {
+      result += d + "天"
+    }
+    if (h > 0) {
+      result += h + "时"
+    }
+    if (m > 0) {
+      result += m + "分"
+    }
+    if (s > 0) {
+      result += s + "秒"
+    }
+    return result
+    // if(d > 0) {
+    //   return d + "天" + h + "时" + m + "分" + s + "秒"
+    // } else if(h > 0) {
+    //   return h + "时" + m + "分" + s + "秒"
+    // } else if(m > 0) {
+    //   return m + "分" + s + "秒"
+    // } else  if(s > 0) {
+    //   return s + "秒"
+    // } else {
+    //   return ''
+    // }
+  },
   __formatDuration(time1, time2) {
     if (time1 == null || time1 === '') {
       return ''

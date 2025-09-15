@@ -48,6 +48,14 @@
                             </span>
                           </hite-tooltip>
                           <hite-tooltip effect="dark" placement="top"
+                            :content="__formatDiffMs(scope.row.preValue)+''"
+                            v-else-if="isTimeUnit({ row: scope.row })"
+                          >
+                            <span class="key-col-data">
+                              {{ __formatDiffMs(scope.row.preValue) }}
+                            </span>
+                          </hite-tooltip>
+                          <hite-tooltip effect="dark" placement="top"
                               :content="scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.preValue != null && scope.row.preValue !== ''? changeUnit(scope.row.preValue, scope.row): scope.row.preValue != null && scope.row.preValue !== ''? scope.row.preValue: '--'"
                               v-else>
                               <span class="key-col-data">
@@ -65,6 +73,14 @@
                             >
                               <span class="key-col-data">
                                 {{ __formatDiff(scope.row.lastValue * 10) }}
+                              </span>
+                            </hite-tooltip>
+                            <hite-tooltip effect="dark" placement="top"
+                              :content="__formatDiffMs(scope.row.lastValue)+''"
+                              v-else-if="isTimeUnit({ row: scope.row })"
+                            >
+                              <span class="key-col-data">
+                                {{ __formatDiffMs(scope.row.lastValue) }}
                               </span>
                             </hite-tooltip>
                             <hite-tooltip effect="dark" placement="top"
@@ -188,6 +204,7 @@ import RealTimeChart from "./realTimeChart.vue";
 import errNotice from "@/app/home/components/err-notice/index.vue"
 import metricsService from "@/api/monitor/metricsService.js"
 import { getString } from "@/utils/index";
+import { isTimeUnit } from "./utils/index";
 import { hasUptimeIndicators } from "./utils/config";
 
 const maxChildTableHeight = 300;
@@ -288,6 +305,7 @@ export default {
     }
   },
   methods: {
+    isTimeUnit,
     init() {
       this.repaintTable().then(() => {
         this.isBeeper = true
