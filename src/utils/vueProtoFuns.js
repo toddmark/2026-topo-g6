@@ -46,7 +46,7 @@ export default {
           if (msg.includes("请重新登录")) {
             await this.$store.dispatch('user/clearOnLogout');
             // login入口
-            toLoginPage({ query: { redirect: this.$route.fullPath } });
+            toLoginPage();
           }
 
           if (options?.confirmFn) {

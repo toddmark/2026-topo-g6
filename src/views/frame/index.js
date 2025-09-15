@@ -339,7 +339,7 @@ export default {
         window.location.replace(loginUrl)
       } else {
         // login入口
-        toLoginPage({ query: { redirect: this.$route.fullPath } });
+        toLoginPage();
       }
     },
     async toLogout() {
@@ -353,7 +353,7 @@ export default {
         window.location.replace(loginUrl)
       } else {
         // login入口
-        toLoginPage({ query: { redirect: this.$route.fullPath } });
+        toLoginPage();
       }
     },
     registerTheme() {

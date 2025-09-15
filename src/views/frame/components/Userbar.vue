@@ -423,7 +423,7 @@ export default {
             window.location.replace(loginUrl);
           } else {
             // login入口
-            toLoginPage({ query: { redirect: this.$route.fullPath } });
+            toLoginPage();
           }
         } else if (res.status === 2000) {
           this.form.lastWrongOldPwd = data.old;
