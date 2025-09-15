@@ -1543,7 +1543,6 @@ const TopoAlarmTool = {
 };
 
 const isIpInSubNet = (ip, subnet) => {
-  console.log(`☢️ ~ isIpInSubNet ~ ip, subnet:`, ip, subnet)
   if (!ip) {
     return false;
   }

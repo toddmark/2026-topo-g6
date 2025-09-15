@@ -8,7 +8,7 @@ import {
   isVirtualNode,
   renderHull,
 } from "../../g6Assets/utils";
-import { debounce, get, throttle } from "lodash";
+import { debounce, get, set, throttle } from "lodash";
 import { getTopology } from "@/api/topology";
 import alarmService from "@/api/monitor/alarmService";
 import g6Event from "./g6Event";
@@ -664,6 +664,8 @@ export default {
                 collapsedEdges: true,
               };
             }
+          } else {
+            this.sortLayerOrder();
           }
         }
 
@@ -776,6 +778,14 @@ export default {
         const combosCount = this.graph.getCombos()?.length;
         if (!this.isDraging && combosCount > 0) {
           this.graph.updateCombos();
+          // NMS2-9965 组中有两个设备，这两个设备与组外同一个设备有链路时，点收起组，点击保存，链路会画偏
+          this.graph.getCombos()?.forEach(item => {
+            const model = item.getModel();
+            if (model.collapsed) {
+              this.graph.expandCombo(item);
+              this.graph.collapseCombo(item);
+            }
+          })
         }
         if (fn) {
           fn();
