@@ -467,6 +467,13 @@ export default {
       if (!this.showChartTableBtn(newRow)) {
         return false;
       }
+
+      const option = parent.keyOptions.find(v => v.value === row.keyValue);
+      if (option) {
+        newRow.keyValue = option.value;
+        newRow.keyLabel = option.label;
+      }
+
       return newRow;
     },
     showChartTableClick({row, column, parent}) {
@@ -494,7 +501,14 @@ export default {
       }
     },
     handleChartCellClick({ row, parent }) {
-      this.showChartTable({ row, parent });
+      const newRow = { ...row };
+      const option = parent.keyOptions.find(v => v.value === newRow.keyValue);
+      if (option) {
+        newRow.keyValue = option.value;
+        newRow.keyLabel = option.label;
+      }
+
+      this.showChartTable({ row: newRow, parent });
     },
     closeChartTable() {
       this.showChartTableVisible = false;
@@ -869,6 +883,9 @@ export default {
         const vData = row.valueType == 'preValue'? v.preData: v.data
         const obj = { keyValue: v.componentId, keyLabel: v.componentLabel }
         row.items.forEach(i => {
+          if (!vData) {
+            return
+          }
           let val = vData[i.name]
           if (i.dataType === 'enum' && i.dict != null && i.dict !== '') {
             if(val != null && val !== '') {
