@@ -179,3 +179,8 @@ export const arrowOptions = [
 
 // 不能使用子图布局的图
 export const layoutWithoutSub = ["dagre", "force"];
+
+// 不在 getTipValue 中统一查值的
+export const noTipValue = [
+  "currentAlarm",
+];
