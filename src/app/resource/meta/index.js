@@ -232,8 +232,6 @@ export default {
       // 避免重复点击
       if (this.loading) return;
 
-      this.loading = true;
-
       if(this.unsave) {
         const { action } = await this.$commonHiteConfirm({
           text: "有数据未保存，要继续吗?",
@@ -246,8 +244,10 @@ export default {
           return;
         };
 
+        this.loading = true;
         await this.getNodeInfo(data.name).catch(() => {});
       } else if(data.name !== this.meta.name) {
+        this.loading = true;
         await this.getNodeInfo(data.name).catch(() => {});
       }
 
