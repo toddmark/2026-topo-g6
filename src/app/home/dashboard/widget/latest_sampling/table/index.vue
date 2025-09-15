@@ -468,10 +468,18 @@ export default {
         return false;
       }
 
-      const option = parent.keyOptions.find(v => v.value === row.keyValue);
-      if (option) {
-        newRow.keyValue = option.value;
-        newRow.keyLabel = option.label;
+      if (parent.keyOptions && parent.keyOptions.length > 0) {
+        const option = parent.keyOptions.find(v => v.value === row.keyValue);
+        if (option) {
+          newRow.keyValue = option.value;
+          newRow.keyLabel = option.label;
+        }
+      } else if (parent.value && parent.value.length > 0) {
+        const option = parent.value.find(v => v.componentId === row.keyValue);
+        if (option) {
+          newRow.keyValue = option.componentId;
+          newRow.keyLabel = option.componentLabel;
+        }
       }
 
       return newRow;
@@ -502,10 +510,19 @@ export default {
     },
     handleChartCellClick({ row, parent }) {
       const newRow = { ...row };
-      const option = parent.keyOptions.find(v => v.value === newRow.keyValue);
-      if (option) {
-        newRow.keyValue = option.value;
-        newRow.keyLabel = option.label;
+
+      if (parent.keyOptions && parent.keyOptions.length > 0) {
+        const option = parent.keyOptions.find(v => v.value === newRow.keyValue);
+        if (option) {
+          newRow.keyValue = option.value;
+          newRow.keyLabel = option.label;
+        }
+      } else if (parent.value && parent.value.length > 0) {
+        const option = parent.value.find(v => v.componentId === newRow.keyValue);
+        if (option) {
+          newRow.keyValue = option.componentId;
+          newRow.keyLabel = option.componentLabel;
+        }
       }
 
       this.showChartTable({ row: newRow, parent });
@@ -879,6 +896,11 @@ export default {
         })
       })
       row.indicatorItemsKeysPage = []
+
+      if (!row.value || row.value.length === 0) {
+        return
+      }
+
       row.value.forEach(v => {
         const vData = row.valueType == 'preValue'? v.preData: v.data
         const obj = { keyValue: v.componentId, keyLabel: v.componentLabel }
