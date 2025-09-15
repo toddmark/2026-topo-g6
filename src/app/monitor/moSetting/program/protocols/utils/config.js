@@ -13,7 +13,7 @@ export const getSnmpConfig = () => {
       label: "SNMP",
     },
     params: {
-      ip: '',
+      ip: "",
       scriptContent: "",
       resourceClass: "resource",
       protocol: "snmp",
@@ -29,7 +29,7 @@ export const getSnmpConfig = () => {
       },
     },
     props: {
-      visitKeyItems: null
+      visitKeyItems: null,
     },
   };
 };
@@ -45,6 +45,7 @@ export const getSSHConfig = () => {
       scriptContent: "",
       resourceClass: "resource",
       protocol: "ssh",
+      appId: null,
       parameters: {
         username: "",
         password: "",
@@ -67,30 +68,29 @@ export const getOpcUaConfig = () => {
       label: "OPC-UA",
     },
     params: {
+      ip: "",
       scriptContent: "",
-      ipAddress: "",
-      username: "",
-      password: "",
-      port: 4840,
-      opcuaAuthType: 1,
-      opcuaSecurityPolicy:'None',
-      opcuaMessageSecurityMode:1,
-      samplingId: null
+      resourceClass: "resource",
+      protocol: "opcua",
+      parameters: {
+        port: 4840,
+        securityPolicy: "None",
+        messageSecurityMode: "None",
+        authType: 1,
+        username: "",
+        password: "",
+      },
     },
-    props: {
-      metaClass: void 0,
-      autoFetchCredential: false,
-      defaultResourceId: void 0,
-    },
+    props: {},
   };
 };
 
 export const getConfigMap = () => {
   const configMap = {
-    "snmp": getSnmpConfig(),
-    "ssh": getSSHConfig(),
-    "opcua": getOPCUAConfig(),
-  }
+    snmp: getSnmpConfig(),
+    ssh: getSSHConfig(),
+    opcua: getOpcUaConfig(),
+  };
 
   return configMap;
 };
@@ -116,23 +116,23 @@ export const resetConfig = (config) => {
 export const handlerTypeOpts = [
   {
     value: 1,
-    label: 'Get'
+    label: "Get",
   },
   {
     value: 2,
-    label: 'Get Next'
+    label: "Get Next",
   },
   {
     value: 3,
-    label: 'Table View'
+    label: "Table View",
   },
   {
     value: 4,
-    label: 'Set'
+    label: "Set",
   },
 ];
 
 export const versionOpts = [
-  { value: "2c", label: 'V1/V2C' },
-  { value: "3", label: 'V3' },
+  { value: "2c", label: "V1/V2C" },
+  { value: "3", label: "V3" },
 ];
