@@ -668,7 +668,6 @@ export default {
               if (this.$store.getters.userInfo.ipRange.length > 0 && data.elements.length > 0) {
                 const subnet = this.$store.getters.userInfo.ipRange;
                 const resultIp = this.$refs.canBeUse.checkIp(data.elements, subnet);
-                console.log('rr',resultIp);
                 if (!resultIp) {
                   this.changeLoading(false)
                   return;
