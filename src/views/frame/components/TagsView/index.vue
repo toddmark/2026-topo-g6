@@ -769,7 +769,38 @@ export default {
         if (needToMove) {
           let readyToGo = !this.isElementInViewport(needToMove);
           if (readyToGo) {
-            tagsWrapper.insertBefore(needToMove, tagsWrapper.firstChild);
+            // tagsWrapper.insertBefore(needToMove, tagsWrapper.firstChild);
+            const moveBox = needToMove.getBoundingClientRect();
+            //获得了moveBox 的x位置，发现它超出window.innerWidth，那么需要向左移动到小于window.innerWidth的值，就停止
+            const container = document.querySelector('.tags-view-container');
+            const dragWrapper = document.querySelector('.drag-wrapper');
+            if (container && dragWrapper) {
+              const containerRect = container.getBoundingClientRect();
+              let transform = dragWrapper.style.transform;
+
+              // 解析当前的transform值
+              let translateX = 0;
+              if (transform) {
+                const match = transform.match(/translateX\(([^)]+)\)/);
+                if (match) {
+                  translateX = parseInt(match[1]) || 0;
+                }
+              }
+
+              // 如果元素在可视区域右侧被遮挡
+              if (moveBox.right > containerRect.right) {
+                const distance = moveBox.right - containerRect.right;
+                translateX -= distance + 80; // 留10px边距
+              }
+              // 如果元素在可视区域左侧被遮挡
+              else if (moveBox.left < containerRect.left) {
+                const distance = containerRect.left - moveBox.left;
+                translateX += distance + 10; // 留10px边距
+              }
+
+              // 应用新的transform值
+              dragWrapper.style.transform = `translateX(${translateX}px)`;
+            }
           }
         }
       }
@@ -803,7 +834,7 @@ export default {
       this.showMoreList = false;
     },
     hideSecondMenu() {
-      this.morebtnTags.last.appendChild(this.morebtnTags.currnet);
+      this.morebtnTags.last?.appendChild(this.morebtnTags.currnet);
     }
 
   },

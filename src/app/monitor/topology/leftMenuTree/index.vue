@@ -527,6 +527,8 @@ export default {
           editCategory(paramsTreeNode).then((res) => {
             if (res.status !== 200) {
               this.$errorTip(res.message);
+            } else {
+              this.$success(res.message);
             }
             this.getCategoryTree();
           });
@@ -534,6 +536,8 @@ export default {
           editTopology(paramsTreeNode).then((res) => {
             if (res.status !== 200) {
               this.$errorTip(res.message);
+            }else {
+              this.$success(res.message);
             }
             this.getCategoryTree();
           });
@@ -579,6 +583,8 @@ export default {
                 },
               });
               return;
+            } else {
+              this.$success(res.message);
             }
             this.getCategoryTree();
           });
@@ -598,6 +604,8 @@ export default {
                 },
               });
               return;
+            } else {
+              this.$success(res.message);
             }
 
             //新增拓扑图，新增完后定位到新增节点
