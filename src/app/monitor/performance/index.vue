@@ -90,11 +90,11 @@
       <div class="dialog-wrapper">
         <div class="dialog-table" :style="{'padding-bottom': (!ipPage || ipPage.length == 0)? '10px': '0px'}">
           <div class="search-wrapper" style="display: flex; align-items: center; justify-content: flex-start;">
-            <hite-input placeholder="关键字查询" v-model="ipFilter" class="search-input" style="width: 350px" @keyup.enter.native="getIpPage">
-              <div class="search-suffix" slot="suffix">
-                <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
-              </div>
-            </hite-input>
+            <hite-ip-address
+              v-model="ipFilter"
+              style="width: 350px"
+              @enter="getIpPage"
+            />
             <hite-button @click="getIpPage" style="height: 32px; margin-left: 8px;">搜索</hite-button>
           </div>
           <hite-static-table
