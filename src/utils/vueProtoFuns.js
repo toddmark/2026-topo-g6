@@ -1,3 +1,4 @@
+import { Decimal } from "decimal.js";
 import utils from '@/utils/utils';
 import {
   path2Value,
@@ -809,7 +810,7 @@ export default {
       return ''
     }
 
-    diff = Number(diff) / 1000;
+    diff = Decimal(diff).div(1000);
 
     let d = 0;
     let h = -1;
