@@ -524,7 +524,6 @@ export default {
           const selected = this.quickFilterForm[key];
           if (selected.length > 0) {
             const currentColumn = this.search.columns.find(item => item.value === key);
-            console.log(`😍 combineQuickFilter this.search`, this.search)
             if(currentColumn?.enumMultiple) {
               //NMS2-7947 报表通知页面，筛选通讯方式失败
               filters.push(this.__newFilter({

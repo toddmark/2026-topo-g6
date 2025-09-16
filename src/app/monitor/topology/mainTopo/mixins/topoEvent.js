@@ -778,6 +778,8 @@ export default {
         const combosCount = this.graph.getCombos()?.length;
         if (!this.isDraging && combosCount > 0) {
           this.graph.updateCombos();
+          // 所谓：功能越多，代码越多; 代码越多，bug越多; bug越多，功能越少。故：功能越多，功能越少
+          // 下面这就是如此。就这样吧，增熵解万物
           // NMS2-9965 组中有两个设备，这两个设备与组外同一个设备有链路时，点收起组，点击保存，链路会画偏
           this.graph.getCombos()?.forEach(item => {
             const model = item.getModel();
