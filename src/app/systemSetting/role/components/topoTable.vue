@@ -67,7 +67,7 @@
               >
             </template>
           </el-table-column>
-          <el-table-column prop="delete" label="删除">
+          <el-table-column v-if="roleType === 'custom'" prop="delete" label="删除">
             <template slot="header" slot-scope="scope">
               <el-checkbox
                 :indeterminate="indeterminate[scope.column.property]"
@@ -135,6 +135,9 @@ export default {
       type: Boolean,
       default: false,
     },
+    roleType: {
+      type: String,
+    }
   },
   data() {
     return {};
@@ -215,6 +218,7 @@ export default {
         if (ifCheckAll) {
           this.disableAll.update = false;
           this.disableAll.delete = false;
+          console.log('this.disableAll',this.roleType);
         } else {
           this.disableAll.update = true;
           this.disableAll.delete = true;

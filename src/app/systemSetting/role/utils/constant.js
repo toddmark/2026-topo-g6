@@ -78,4 +78,4 @@ export const defaultIpRangeRoleCheckedKeys = [
   "about",
 ];
 
-export const onlyReadMenu = ["account", "accountGroup", "role", "person", "organization", "dictionary", "menu", "about"]
+export const onlyReadMenu = ["topology", "account", "accountGroup", "role", "person", "organization", "dictionary", "menu", "about"]

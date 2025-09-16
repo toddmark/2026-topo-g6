@@ -932,6 +932,33 @@ export default {
         this.getMenuTree();
       }
 
+      // 取消所有选择的 topoPermission
+      this.initTopoPermissionCheck();
+    },
+    initTopoPermissionCheck(){
+      this.topoPermission.tableData = this.topoPermission.tableData.map(item => {
+        item._check =  {
+          view: false,
+          update: false,
+          delete: false,
+        };
+        item._disabled = {
+          view: false,
+          update: true,
+          delete: true,
+        };
+        return item;
+      });
+      this.topoPermission.checkAll = {
+        view: false,
+        update: false,
+        delete: false,
+      };
+      this.topoPermission.disableAll = {
+        view: false,
+        update: true,
+        delete: true,
+      };
     },
 
     copyTopoTableData() {

@@ -195,6 +195,7 @@
                         :checkAll="topoPermission.checkAll"
                         :disableAll="topoPermission.disableAll"
                         :indeterminate="topoPermission.indeterminate"
+                        :roleType="form.type"
                         @check-change="handleTopoCheckChange"
                       >
                       </topo-table>
