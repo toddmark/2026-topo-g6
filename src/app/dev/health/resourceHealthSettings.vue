@@ -27,7 +27,7 @@
                 <main class="right-content">
                   <hite-form :model="settings" label-position="right" ref="settingsForm" label-width="80px" class="content-form">
                     <hite-form-item label="资源范围" prop="isDefault" v-if="!isTopType">
-                      <hite-radio-group v-model="settings.customEffect" :options="[{value:false, label:'继承父级定义'},{value:true, label:'自定义'}]" @change="customEffectChange" />
+                      <hite-radio-group v-model="settings.customEffect" :options="customEffectOptions" @change="customEffectChange" />
                     </hite-form-item>
                     <hite-form-item v-for="category in categoryList" :key="category.value+settings.customEffect" :label="category.label">
                       <div class="static-table-container" v-if="category.value==='normal'">
