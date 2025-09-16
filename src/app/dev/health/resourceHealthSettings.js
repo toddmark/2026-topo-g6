@@ -1,7 +1,7 @@
 import metaService from "@/api/cmdb/metaService";
 import resourceHealthSettingService from "@/api/monitor/resourceHealthSettingService";
 import healthDevSettingService from "@/api/operation/healthDevSettingService";
-import { filterTree } from "@/utils/tree";
+import { filterTree, findNodeByLevelOrder } from "@/utils/tree";
 // import './mock.js';
 
 export default {
@@ -46,17 +46,25 @@ export default {
         const excludeMetaClasses = [
           "terminal",
           "Subnet",
-          "hubDevice",
-          "ipDevice",
-          "macDevice",
-          "unknownSwitch",
+          "device",
         ];
+
         this.treeData = filterTree({
           root: res.data.children,
           condition: ({ node }) => {
             return node.name && !excludeMetaClasses.includes(node.name);
           },
         });
+
+        const snmpDeviceNode = findNodeByLevelOrder({
+          root: res.data.children,
+          condition: ({ node }) => node.name === "snmpDevice",
+        });
+        // 将snmpDeviceNode添加到treeData中
+        if (snmpDeviceNode) {
+          this.treeData.push(snmpDeviceNode);
+        }
+
         this.loadSettings(this.treeData[0].name).then(() => {
           this.$nextTick(() => {
             this.$watchPropsChange(['settings'])
