@@ -1,8 +1,8 @@
 <template>
   <div class="new-device-msg-container" v-show="count > 0">
-    <el-badge class="userbar-badge" :value="count" :max="99">
+    <el-badge class="userbar-badge" :value="count" :max="99" @click.native="openNewDeviceDialog">
       <el-tooltip content="新设备发现" effect="dark" placement="bottom">
-        <div class="msg-wrapper" @click="openNewDeviceDialog">
+        <div class="msg-wrapper">
           <i class="iconfont hite-msg">&#xe6c3;</i>
         </div>
       </el-tooltip>
@@ -70,6 +70,7 @@ export default {
       min-width: 20px;
       padding: 0 4px;
       background-color: #f84040;
+      cursor: pointer;
     }
   }
   .msg-wrapper {

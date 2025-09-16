@@ -4,12 +4,12 @@
       class="userbar-badge"
       :value="count"
       :max="99"
+      @click.native="toMonitorAlarmPage"
+      @contextmenu.native.prevent="openContextMenu"
     >
       <el-tooltip content="当前告警" effect="dark" placement="bottom" >
         <div
           class="msg-wrapper"
-          @click="toMonitorAlarmPage"
-          @contextmenu.prevent="openContextMenu"
         >
           <i class="iconfont hite-msg">&#xe6c9;</i>
         </div>
@@ -204,6 +204,7 @@ export default {
         line-height: 20px;
         min-width: 20px;
         padding: 0 4px;
+        cursor: pointer;
       }
     }
   }
