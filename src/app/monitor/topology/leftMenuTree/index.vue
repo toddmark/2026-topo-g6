@@ -342,7 +342,7 @@ export default {
       });
     },
     allowDrop(draggingNode, dropNode, type) {
-      if (this.$isIpRangeRole) {
+      if (this.$isIpRangeRole()) {
         return false;
       }
       if (type === "inner" && draggingNode.isLeaf === false) {
