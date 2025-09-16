@@ -6,7 +6,7 @@ import RoleSelectTable from '@/app/components/role/selectTable/index.vue';
 import { getCategoryTree } from "@/api/topology";
 import dashboardService from '@/api/home/dashboard/dashboardService.js';
 import { getString, getArray } from "@/utils/index";
-import { handleFilterData, levelOrderTraversal } from "@/utils/tree";
+import { handleFilterData, levelOrderTraversal} from "@/utils/tree";
 import { validateCarouselTabs } from "./utils/index";
 import { queryAllRolesId } from "./utils/request";
 
@@ -160,7 +160,8 @@ export default {
       hasNewOrg: false,
       hasDeleteOrg: false,
       roleTableLoaded: true,
-      lastForm: null
+      lastForm: null,
+      currentLeftMenu: null,
     }
 
   },
@@ -226,7 +227,8 @@ export default {
             children: data[i].children,
             value: data[i].name + '~~' + data[i].url,
             label: data[i].title,
-            disabled: ['outer','carousel'].includes(data[i].type) || data[i].name === 'menu',
+            name: data[i].name,
+            disabled: ['outer','carousel'].includes(data[i].type) || data[i].name === 'menu' ,
           }
           if (data[i].children && data[i].children.length === 0) {
             delete data[i].children;
@@ -390,6 +392,7 @@ export default {
       })
     },
     getMenuInfo(data, node) {
+      this.currentLeftMenu = data;
       this.toAdd = false
       this.dashboardLabel = ""
       //判断是不是叶子节点决定是否隐藏界面信息
@@ -836,8 +839,28 @@ export default {
         }
       });
     },
-    updateFormParameters(val) {
-      console.log("🚀 ~ updateFormParameters ~ val:", val)
+    findItem(data, name) {
+      for (let i = 0; i < data.length; i++) {
+        if (data[i].name === name) {
+          return data[i];
+        }
+        if (data[i].children && data[i].children.length > 0) {
+          const result = this.findItem(data[i].children, name);
+          if (result) {
+            return result;
+          }
+        }
+      }
+      return null;
+    },
+    carouselOptionsVisibleChange(visible) {
+      const currentName = this.currentLeftMenu.name;
+      // 查找carouselOptions里面的name 等于 currentName 的item
+      const targetItem = this.findItem(this.carouselOptions, currentName);
+      if (targetItem) {
+        // 如果找到了对应的项，可以在这里处理
+        targetItem.disabled = visible;
+      }
     }
   },
 };
