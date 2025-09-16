@@ -118,12 +118,14 @@ export const getTableConfig = (args = {}) => {
           name: "editLevel",
           label: "修改告警等级",
           icon: "&#xe6f2;",
+          permission: "monitor:alarmRule:edit",
           act: vm.showEditLevelDialog,
         },
         {
           name: "copy",
           label: "复制",
           icon: "&#xe6ea;",
+          permission: "monitor:alarmRule:edit",
           act: vm.showCopyDialog,
         },
         {
