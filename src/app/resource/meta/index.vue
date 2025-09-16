@@ -21,7 +21,7 @@
           <hite-button @click="saveMoType" :disabled="!unsave">保存</hite-button>
         </div>
         <section class="right-flexible-wrapper">
-          <div class="tab-content">
+          <div v-if="!loading" class="tab-content">
             <div class="form-wrapper">
               <hite-form :model="meta" :rules="rules" label-position="right" label-width="120px" ref="meta"
                 class="mo-form">
