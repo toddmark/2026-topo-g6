@@ -44,7 +44,7 @@ export const getTableConfig = (params = {}) => {
       },
       {
         name: "macManufacturer",
-        label: "MAC地址厂商",
+        label: "MAC厂商",
         width: 156,
         widthFixed: true,
       },
@@ -125,7 +125,7 @@ export const getTableConfig = (params = {}) => {
       },
       {
         name: "updatedTime",
-        label: "更新时间",
+        label: "最新采集时间",
         type: Date,
         width: 180,
         widthFixed: true,
