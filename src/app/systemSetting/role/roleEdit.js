@@ -804,7 +804,7 @@ export default {
 
       if (this.form.type === "ipRange") {
         if (data.type === 'group' && data.children.length > 0) {
-          const signalNode = data.children.find(item => item.viewId);
+          const signalNode = data.children.find(item => item.viewId && !item.disabled);
           if (signalNode) {
             if (checkedKeys.includes(signalNode.id)) {
               selectedDataList.forEach((nodeData) => {

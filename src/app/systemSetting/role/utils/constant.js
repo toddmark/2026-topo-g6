@@ -24,8 +24,8 @@ const defaultCheckedKeys = [
   "healthReports",
   "tool",
   "mib",
-  "knowledge",
-  "kbManagement",
+  // "knowledge",
+  // "kbManagement",
   "reportItems",
   "about",
 ];

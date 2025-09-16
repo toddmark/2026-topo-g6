@@ -21,11 +21,26 @@ function filterMenuByPermission(menu) {
     if (item.name === "dev") {
       return true;
     }
-    let show = item.children?.some((item) => {
-      return !!item.permission;
-    });
-    return show;
+    // 递归处理 item 和 item.children，当 item.permission 为空时，返回false 否则返回true
+
+    function checkPermissionRecursive(menuItem) {
+      // 如果当前项有权限定义，则返回true
+      if (menuItem.permission) {
+        return true;
+      }
+
+      // 如果没有子项，且没有权限定义，返回false
+      if (!menuItem.children || menuItem.children.length === 0) {
+        return false;
+      }
+
+      // 递归检查子项
+      return menuItem.children.some(child => checkPermissionRecursive(child));
+    }
+
+    return checkPermissionRecursive(item);
   });
+
   return result;
 }
 
