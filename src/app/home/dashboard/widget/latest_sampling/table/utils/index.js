@@ -30,7 +30,7 @@ export const getYAxisInterval = (args = {}) => {
 };
 
 export const isTimeUnit = (args = {}) => {
-  const timeUnit = ["ms", "s", "秒"];
+  const timeUnit = ["ms"];
   const { row } = args;
   const { unit } = row;
   const ifTimeUnit = timeUnit.includes(unit);
