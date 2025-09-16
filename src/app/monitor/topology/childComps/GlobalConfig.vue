@@ -387,6 +387,8 @@ export default {
       this.form = {
         ...initForm,
       };
+      this.form.labelColor = getDefaultColor();
+      this.form.lineTextColor = getDefaultColor();
     },
   },
 };

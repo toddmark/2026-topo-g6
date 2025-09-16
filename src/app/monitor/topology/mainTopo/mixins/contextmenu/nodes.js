@@ -398,6 +398,7 @@ const getNodes = (mainTopo, event) => {
         physicsNodes.filter((item) =>
           mainTopo.__isMeta(item.getModel().resourceClass, "network")
           || mainTopo.__isMeta(item.getModel().resourceClass, "host")
+          || mainTopo.__isMeta(item.getModel().resourceClass, "terminal")
         ).length >= 1
       ) {
         //创建网络风暴规则
@@ -418,6 +419,7 @@ const getNodes = (mainTopo, event) => {
           });
         }
 
+        // 有链路的设备，才能有链路……是的，很抽象
         result.push({
           label: "链路识别",
           onClick: () => {
