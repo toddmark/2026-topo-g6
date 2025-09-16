@@ -270,17 +270,14 @@ export default {
             const isGroup = node.type === "group";
 
             // 如果是group类型，并且没有子节点，则不显示
-            if (isGroup && children.length === 0 && parent) {
+            if (isGroup && children.length === 0) {
               parent.children.splice(parent.children.indexOf(node), 1);
               return false;
             }
 
-            if (ifDefaultChecked) {
+            if (this.permissionIdList.includes(node.viewId)) {
               checkedKeys.push(node.id);
-            } else if (this.permissionIdList.includes(node.viewId)) {
-              // 需要剔除 permissionIdList 中没有的
-              // checkedKeys.push(node.id);
-            } else {
+            } else if (!ifDefaultChecked) {
               node.disabled = true;
             }
 
