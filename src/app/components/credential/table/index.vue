@@ -2,8 +2,8 @@
   <el-form class="credential-table">
     <div v-if="!disabled" class="btns-container">
       <div class="btns">
-        <el-button key="add" type="text" @click="openCredentialDialog"
-          >新增</el-button
+        <hite-button key="add" permission="resource:credential:add" type="text" @click="openCredentialDialog"
+          >新增</hite-button
         >
         <el-button key="select" @click="openSelectCredentialDialog" type="text"
           >选择</el-button
