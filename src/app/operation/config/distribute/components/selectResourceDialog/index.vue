@@ -24,6 +24,7 @@
                   v-model="metaClass"
                   :clearable="false"
                   childFilter="switch"
+                  onlyShowLeafNode
                   @change="handleResourceMetaChange"
                   @after-filtered-tree="afterFilteredTree"
                 ></resource-meta>

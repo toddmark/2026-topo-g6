@@ -15,14 +15,7 @@
       :placeholder="placeholder"
       :clearable="clearable"
       :readonly="readonly"
-      :props="{
-        checkStrictly: true,
-        emitPath: false,
-        expandTrigger: 'hover',
-        value: 'name',
-        label: 'label',
-        multiple: multiple,
-      }"
+      :props="cascaderPropsComputed"
       :show-all-levels="false"
       @change="changeHandle"
       @expand-change="expandChange"
@@ -59,7 +52,7 @@
 </template>
 
 <script>
-import { getArray } from "@/utils/index";
+import { getArray, getObject } from "@/utils/index";
 import {
   filterNode,
   checkChildren,
@@ -67,6 +60,7 @@ import {
   calcCheckedDescendantNumber,
   checkMenuOnExpand,
 } from "./utils/index.js";
+import { getDefaultCascaderProps } from "./utils/config.js";
 
 export default {
   name: "ResourceMeta",
@@ -143,7 +137,11 @@ export default {
     containRoot: { // 是否包含root
       type: Boolean,
       default: false,
-    }
+    },
+    cascaderProps: {
+      type: Object,
+      default: () => ({})
+    },
   },
   data() {
     return {
@@ -151,6 +149,18 @@ export default {
       lastCasValue: "",
       options: [],
     };
+  },
+  computed: {
+    cascaderPropsComputed() {
+      const defaultCascaderProps = getDefaultCascaderProps();
+      const cascaderProps = getObject(this.cascaderProps);
+
+      return {
+        ...defaultCascaderProps,
+        multiple: this.multiple,
+        ...cascaderProps,
+      };
+    },
   },
   watch: {
     root: {
