@@ -498,7 +498,26 @@ export default {
               delete newobj.paramsBC
               delete newobj.paramsArr
               delete newobj.isBoolean
-              config.filters.push(JSON.parse(JSON.stringify(newobj)));
+
+              const isEmptyString = newobj.comparison === "IS_N" && newobj.params === "";
+
+              if (isEmptyString) {
+                const newFilters = [];
+                const originalCondition = JSON.parse(JSON.stringify(newobj));
+                const newCondition = JSON.parse(JSON.stringify(newobj));
+
+                originalCondition.condition = "OR";
+                newCondition.condition = "OR";
+                newCondition.comparison = "EQ";
+
+                newFilters.push(this.__newFilter(originalCondition));
+                newFilters.push(this.__newFilter(newCondition));
+                console.log(newFilters)
+                config.filters.push(this.__andFilters(config.filters, { filters: newFilters, condition: "AND" }));
+              } else {
+                console.log(config.filters)
+                config.filters.push(JSON.parse(JSON.stringify(newobj)));
+              }
             }
           }
         }
