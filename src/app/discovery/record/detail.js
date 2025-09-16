@@ -100,6 +100,8 @@ export default {
       processingTimeout: 1,
       recordId: null, // 入库记录id
       selectedTab: "importProgress",
+      _startServerTime: Date.now(), // 服务器开始时间
+      _startBroswerTime: Date.now(), // 浏览器开始时间
     };
   },
   methods: {
@@ -117,8 +119,14 @@ export default {
           if (this.record.serverTime) {
             res.data.serverTime = this.record.serverTime;
           } else {
+            // 如果record中没有serverTime，则使用res.data中的serverTime
             res.data.serverTime = res.data.serverTime || Date.now();
+            // 记录当前服务器开始时间
+            this._startServerTime = res.data.serverTime;
+            // 记录当前浏览器开始时间
+            this._startBroswerTime = Date.now();
           }
+
           this.record = res.data;
           this.$emit('recordStatus', this.record.status)
           if (this.record.status != "processing" && this.record.status != "wait") {
@@ -256,7 +264,10 @@ export default {
       }
     },
     refreshServertime() {
-      this.record.serverTime += this.processingTimeout * 1000;
+      // 计算当前时间与浏览器开始时间的差值
+      const diff = Date.now() - this._startBroswerTime;
+      // 将服务器开始时间加上差值，得到当前服务器时间
+      this.record.serverTime = this._startServerTime + diff;
     },
     metaChange(data,node,c) {
       this.current = data;
