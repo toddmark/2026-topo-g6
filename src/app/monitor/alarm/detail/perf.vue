@@ -238,7 +238,22 @@
                     <hite-link :border="true" @click="popAlarmRuleDetail" style="flex: 1;">{{
                       form.detectorLabel
                     }}</hite-link>
-                    <svg-icon v-if="!isUseInDialog && form.alarmStatus == 'ALARM'" title="修改告警规则" icon-class="setting" style="width: 16px; height: 16px; margin-left: 8px; cursor: pointer;" @click="updateAlarmRuleDialog"/>
+                    <svg-icon
+                      v-if="
+                        !isUseInDialog &&
+                        form.alarmStatus == 'ALARM' &&
+                        !$isIpRangeRole()
+                      "
+                      title="修改告警规则"
+                      icon-class="setting"
+                      style="
+                        width: 16px;
+                        height: 16px;
+                        margin-left: 8px;
+                        cursor: pointer;
+                      "
+                      @click="updateAlarmRuleDialog"
+                    />
                   </hite-form-item>
                 </hite-col>
                 <hite-col :span="12">
