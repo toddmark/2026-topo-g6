@@ -34,6 +34,18 @@ export default {
     isTopType() {
       return ["network", "host","Link", "middleware", "database"].includes(this.currentTypeName);
     },
+    customEffectOptions() {
+      const options = [];
+
+      // snmpDevice暂时不支持继承父级定义
+      if (this.currentTypeName !== "snmpDevice") {
+        options.push({value:false, label:'继承父级定义'});
+      }
+
+      options.push({value:true, label:'自定义'});
+
+      return options;
+    },
   },
   watch: {
     filterText(val) {
