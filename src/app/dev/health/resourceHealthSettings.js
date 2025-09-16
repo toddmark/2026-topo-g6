@@ -1,6 +1,7 @@
 import metaService from "@/api/cmdb/metaService";
 import resourceHealthSettingService from "@/api/monitor/resourceHealthSettingService";
 import healthDevSettingService from "@/api/operation/healthDevSettingService";
+import { filterTree } from "@/utils/tree";
 // import './mock.js';
 
 export default {
@@ -42,16 +43,20 @@ export default {
   created() {
     metaService.getResourceTree().then(res => {
       if (res.status === 200) {
-        const includeMetaClasses = [
-          "network",
-          "host",
-          "Link",
-          "database",
-          "middleware",
+        const excludeMetaClasses = [
+          "terminal",
+          "Subnet",
+          "hubDevice",
+          "ipDevice",
+          "macDevice",
+          "unknownSwitch",
         ];
-        this.treeData = res.data.children.filter((node) =>
-          includeMetaClasses.includes(node.name)
-        );
+        this.treeData = filterTree({
+          root: res.data.children,
+          condition: ({ node }) => {
+            return node.name && !excludeMetaClasses.includes(node.name);
+          },
+        });
         this.loadSettings(this.treeData[0].name).then(() => {
           this.$nextTick(() => {
             this.$watchPropsChange(['settings'])
