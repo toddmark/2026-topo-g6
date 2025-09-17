@@ -680,16 +680,16 @@ export default {
       }
 
       // 选中所有没有x y 坐标的图元
-      const nodesWithoutPosition = this.graph.getNodes().filter(node => {
-        const model = node.getModel();
-        return model.syncNode;
-      });
+      // const nodesWithoutPosition = this.graph.getNodes().filter(node => {
+      //   const model = node.getModel();
+      //   return model.syncNode;
+      // });
 
-      if (nodesWithoutPosition.length > 0) {
-        nodesWithoutPosition.forEach(node => {
-          node.setState('selected', true);
-        })
-      }
+      // if (nodesWithoutPosition.length > 0) {
+      //   nodesWithoutPosition.forEach(node => {
+      //     node.setState('selected', true);
+      //   })
+      // }
       //end 选中所有没有x y 坐标的图元
 
       // 打开告警的图，需要处理高度

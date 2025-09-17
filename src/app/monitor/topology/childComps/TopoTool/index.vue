@@ -430,7 +430,7 @@
       </el-tooltip>
 
       <!-- LLDP -->
-      <el-tooltip v-if="$$hiteConfig.topo.config.toolbar.lldpView && !isEdit" key="lldpView" content="LLDP视图"
+      <el-tooltip v-if="!$isIpRangeRole() && $$hiteConfig.topo.config.toolbar.lldpView && !isEdit" key="lldpView" content="LLDP视图"
         placement="bottom">
         <span class="tools-item" @click="clickToolItem('lldpView')">
           <hite-svg-theme :icon="'#icon-LLDPshitu'" />
@@ -558,7 +558,7 @@
           </el-option>
         </el-option-group>
       </hite-select> -->
-      <el-autocomplete ref="searchInput" class="tools-search" :popper-class="'topo-search-suggestion ' +
+      <el-autocomplete key="search-auto-topo" ref="searchInput" class="tools-search" :popper-class="'topo-search-suggestion ' +
         (searchOnlyIpOrMacBtn ? 'only-ip-mac' : '')
         " value-key="label" v-model="searchLabel" :fetch-suggestions="querySearch" placeholder="请输入内容"
         @select="autocompleteSelect" @keydown.native="onEnterInput" @input="checkIfIpOrMac" @focus="searchFocus">

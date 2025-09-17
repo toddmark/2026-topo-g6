@@ -1,4 +1,9 @@
-import { linkLabelOptions, topoNodeData, floatBg, arrowOptions } from "../constant";
+import {
+  linkLabelOptions,
+  topoNodeData,
+  floatBg,
+  arrowOptions,
+} from "../constant";
 import G6 from "@antv/g6";
 import EdgeTool from "../g6Class/edge.c";
 
@@ -156,7 +161,9 @@ const nodesToG6 = (serverNodesData, options) => {
   });
 
   // 处理同步数据中，没有 x y 的情况。暂定没有位置信息的节点，统一放置在左下角，水平对齐
-  const nodesWithoutPos = result.filter((item) => item.x === null || item.y === null);
+  let nodesWithoutPos = result.filter(
+    (item) => item.x === null || item.y === null
+  );
   if (nodesWithoutPos.length > 0) {
     const minX = Math.min(...allX);
     const minY = Math.min(...allY);
@@ -165,16 +172,150 @@ const nodesToG6 = (serverNodesData, options) => {
     nodesWithoutPos.forEach((item, index) => {
       const row = Math.floor(index / rectSize);
       const col = (index % rectSize) + 1;
-      item.x = 125 * col + minX;
-      item.y = 100 * row + minY;
+      // item.x = 125 * col + minX;
+      // item.y = 100 * row + minY;
       item.syncNode = true;
       // item.width = item.width === null ? 50 : item.width;
       // item.height = item.height === null ? 50 : item.height;
     });
+    nodesWithoutPos = calculateNodePositions(
+      nodesWithoutPos,
+      serverNodesData.filter((item) => item.x),
+      {
+        startX: minX,
+        startY: minY,
+        spacing: 80,
+        nodeSize: 80,
+        rowHeight: 80,
+      }
+    );
   }
 
   return result;
 };
+/**
+ * 计算新节点的位置，确保从左到右排列，每行最多10个节点，且不与现有节点重叠
+ * @param {Array} newNodes 要添加的新节点数据数组（至少包含id属性）
+ * @param {Object} options 布局选项
+ * @param {number} options.startX 起始X坐标
+ * @param {number} options.startY 起始Y坐标
+ * @param {number} options.spacing 节点之间的水平间距
+ * @param {number} options.nodeSize 节点大小（用于碰撞检测）
+ * @param {number} options.rowHeight 行高（换行时的垂直距离）
+ * @param {number} options.maxNodesPerRow 每行最多节点数，默认为10
+ * @returns {Array} 带有计算后x,y坐标的节点数组
+ */
+function calculateNodePositions(newNodes, existingNodes, options = {}) {
+  // 默认配置
+  const {
+    startX = 50,
+    startY = 100,
+    spacing = 80,
+    nodeSize = 40,
+    rowHeight = 100,
+    maxNodesPerRow = 10, // 新增：每行最多节点数，默认为10
+  } = options;
+
+  // 获取所有已有节点的位置信息
+  // const existingNodes = graph.getAllNodes().map((node) => node.getModel());
+
+  // 存储所有节点（包括现有和将要添加的）的位置，用于冲突检测
+  const allNodePositions = [
+    ...existingNodes.map((node) => ({ x: node.x, y: node.y })),
+  ];
+
+  // 当前行的节点计数和当前行号
+  let nodesInCurrentRow = 0;
+  let currentRow = 0;
+
+  // 计算每个新节点的位置
+  return newNodes.map((node) => {
+    // 检查是否需要换行（达到每行最大节点数）
+    if (nodesInCurrentRow >= maxNodesPerRow) {
+      currentRow++;
+      nodesInCurrentRow = 0;
+    }
+
+    // 计算初始位置：根据当前行和列
+    let x = startX + nodesInCurrentRow * spacing;
+    let y = startY + currentRow * rowHeight;
+
+    // 检查位置是否冲突，若冲突则调整
+    let conflict = checkPositionConflict(x, y, allNodePositions, nodeSize);
+
+    // 如果有冲突，尝试在当前行寻找下一个可用位置
+    let offset = 1;
+    while (conflict) {
+      // 计算偏移位置
+      let newX = startX + (nodesInCurrentRow + offset) * spacing;
+      let newY = y; // 先在当前行尝试
+
+      // 检查偏移位置是否超出当前行最大节点数限制
+      if (nodesInCurrentRow + offset >= maxNodesPerRow) {
+        // 超出当前行限制，换行
+        newY = startY + (currentRow + 1) * rowHeight;
+        newX = startX; // 新行的第一个位置
+      }
+
+      // 再次检查冲突
+      conflict = checkPositionConflict(newX, newY, allNodePositions, nodeSize);
+
+      if (!conflict) {
+        // 找到可用位置，更新坐标
+        x = newX;
+        y = newY;
+
+        // 如果换行了，更新行号和计数器
+        if (nodesInCurrentRow + offset >= maxNodesPerRow) {
+          currentRow++;
+          nodesInCurrentRow = 0;
+        }
+      } else {
+        offset++;
+      }
+
+      // 防止无限循环（实际应用中可根据需要调整）
+      if (offset > 20) {
+        console.warn("难以找到合适的位置，可能节点过于密集");
+        break;
+      }
+    }
+
+    // 更新当前行计数
+    nodesInCurrentRow++;
+
+    // 将计算好的位置添加到位置列表中，用于后续节点的冲突检测
+    allNodePositions.push({ x, y });
+    node.x = x;
+    node.y = y;
+
+    // 返回带有位置信息的节点
+    return {
+      ...node,
+      x,
+      y,
+    };
+  });
+}
+
+/**
+ * 检查指定位置是否与现有节点位置冲突
+ * @param {number} x 检查的X坐标
+ * @param {number} y 检查的Y坐标
+ * @param {Array} nodePositions 现有节点位置数组
+ * @param {number} nodeSize 节点大小
+ * @returns {boolean} 是否存在冲突
+ */
+function checkPositionConflict(x, y, nodePositions, nodeSize) {
+  const threshold = nodeSize / 2 + 5; // 冲突阈值（节点半径+额外间距）
+
+  return nodePositions.some((pos) => {
+    // 计算欧几里得距离
+    const distance = Math.sqrt(Math.pow(pos.x - x, 2) + Math.pow(pos.y - y, 2));
+    // 距离小于阈值则认为冲突
+    return distance < threshold;
+  });
+}
 
 // 链路对象到表结构
 const edgesToServer = (g6EdgesData, clearId = true) => {
@@ -300,13 +441,17 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
     let tempId = "";
 
     if (id === undefined) {
-      tempId = `temp_${(Math.random() + 1).toString(36).substring(7)}_${new Date().getSeconds()}`;
+      tempId = `temp_${(Math.random() + 1)
+        .toString(36)
+        .substring(7)}_${new Date().getSeconds()}`;
     } else {
       // !如果编辑未保存的临时节点，那么不修改id
       if (id.toString().includes("temp")) {
         tempId = id;
       } else {
-        tempId = `${id.toString().includes("edge") ? id : (id || resourceId) + "-edge"}`;
+        tempId = `${
+          id.toString().includes("edge") ? id : (id || resourceId) + "-edge"
+        }`;
       }
     }
 
@@ -328,12 +473,28 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
       cubic: "topo-cubic",
       arc: "topo-arc",
     };
-    let edgeSource = fromId?.toString() || fromResourceId?.toString() || tempFromId?.toString() || source;
-    let edgeTarget = toId?.toString() || toResourceId?.toString() || tempToId?.toString() || target;
+    let edgeSource =
+      fromId?.toString() ||
+      fromResourceId?.toString() ||
+      tempFromId?.toString() ||
+      source;
+    let edgeTarget =
+      toId?.toString() ||
+      toResourceId?.toString() ||
+      tempToId?.toString() ||
+      target;
     if (typeof id == "string" && id.includes("temp")) {
       // 临时边，有可能两个节点也是临时的
-      edgeSource = source || fromId?.toString() || fromResourceId?.toString() || tempFromId?.toString();
-      edgeTarget = target || toId?.toString() || toResourceId?.toString() || tempToId?.toString();
+      edgeSource =
+        source ||
+        fromId?.toString() ||
+        fromResourceId?.toString() ||
+        tempFromId?.toString();
+      edgeTarget =
+        target ||
+        toId?.toString() ||
+        toResourceId?.toString() ||
+        tempToId?.toString();
     }
 
     let textColorFill = style?.text?.color || topoConfig.lineTextColor;
@@ -376,11 +537,9 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
       edge.style.lineDash = edge.style.lineDash[0];
     }
 
-
     if (EdgeTool.isBlockLink(edge)) {
       edge.config.disableLineDash = true;
     } else {
-
     }
 
     // label 为空就不会渲染，需要所有的label 必须渲染的处理
@@ -465,15 +624,20 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
           let fromNode = graph?.findById(edge.source.toString());
           if (!fromNode && currentNodes) {
             fromNode = currentNodes.filter(
-              (item) => item.getModel().resourceId?.toString() === edge.source?.toString()
+              (item) =>
+                item.getModel().resourceId?.toString() ===
+                edge.source?.toString()
             )[0];
           }
-          let width = topoConfig.nodeStyle === "card" ? topoConfig.nodeSize * 2 : topoConfig.nodeSize;
+          let width =
+            topoConfig.nodeStyle === "card"
+              ? topoConfig.nodeSize * 2
+              : topoConfig.nodeSize;
 
           if (fromNode) {
             // 拓扑图存在，更新的逻辑
             const model = fromNode.getModel();
-            width = model.width || width ;
+            width = model.width || width;
             if (model.type === "topo-node-card") {
               width = width;
             } else {
@@ -512,10 +676,15 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
           let toNode = graph?.findById(edge.target.toString());
           if (!toNode && currentNodes) {
             toNode = currentNodes.filter(
-              (item) => item.getModel().resourceId?.toString() === edge.target?.toString()
+              (item) =>
+                item.getModel().resourceId?.toString() ===
+                edge.target?.toString()
             )[0];
           }
-          let width = topoConfig.nodeStyle === "card" ? topoConfig.nodeSize * 2 : topoConfig.nodeSize;
+          let width =
+            topoConfig.nodeStyle === "card"
+              ? topoConfig.nodeSize * 2
+              : topoConfig.nodeSize;
           if (toNode) {
             // 拓扑图存在，更新的逻辑
             const model = toNode.getModel();
@@ -693,7 +862,8 @@ const getAlignType = (type, nodeItems) => {
 const combosToServer = (g6CombosData) => {
   const result = [];
   g6CombosData.forEach((item) => {
-    const { config, x, y, width, height, img, label, type, id } = item.getModel();
+    const { config, x, y, width, height, img, label, type, id } =
+      item.getModel();
     let tempItem = {
       ...item.getModel(),
       x: parseInt(x),
@@ -908,7 +1078,10 @@ const executeAnimation = (node, graph, focus = true) => {
         return;
       }
 
-      if (name.includes("card-node-text-rect-shape") || name === "link-ip-shape") {
+      if (
+        name.includes("card-node-text-rect-shape") ||
+        name === "link-ip-shape"
+      ) {
         // 卡片模式文字底图色块
         const textHeight = item.attr("height");
 
@@ -1040,7 +1213,9 @@ const Grid = {
   show: () => {
     const appMain = document.getElementsByClassName("app-main")[0];
     const gridDiv = document.getElementsByClassName("g6-grid-container")[0];
-    const templateDiv = document.getElementsByClassName("template_resize_container")[0];
+    const templateDiv = document.getElementsByClassName(
+      "template_resize_container"
+    )[0];
     if (appMain) {
       // appMain.style.background = "none";
     }
@@ -1058,7 +1233,9 @@ const Grid = {
     } else {
       gridDiv = document.getElementsByClassName("g6-grid-container")[0];
     }
-    const templateDiv = document.getElementsByClassName("template_resize_container")[0];
+    const templateDiv = document.getElementsByClassName(
+      "template_resize_container"
+    )[0];
     if (appMain) {
       appMain.style.background = "";
     }
@@ -1086,7 +1263,8 @@ const formatEdgeLabel = (edgeModel) => {
   } else {
     // 物理链路
     if (config.resourceInfo) {
-      const { label, metaClass, ip, fromPortName, toPortName } = config.resourceInfo;
+      const { label, metaClass, ip, fromPortName, toPortName } =
+        config.resourceInfo;
       const switchLabel = config.linkLabelType || [];
 
       if (switchLabel.length === 0) {
@@ -1113,7 +1291,8 @@ const formatEdgeLabel = (edgeModel) => {
 };
 
 const formatEdgeColor = (edgeModel, options) => {
-  let { deviceOff, style, workingState, stpStatus, maxLevel, monitorState } = edgeModel;
+  let { deviceOff, style, workingState, stpStatus, maxLevel, monitorState } =
+    edgeModel;
   let { AlarmLevel, alarmFilter } = options;
 
   let result = {
@@ -1132,7 +1311,6 @@ const formatEdgeColor = (edgeModel, options) => {
     // 环网链路阻塞，绿色
     result.stroke = "#5dbc50";
     result.lineDash = 4;
-
   } else if (workingState?.toUpperCase() === "OFFLINE") {
     result.stroke = "#EC3F3F"; //red
     result.lineDash = 1;
@@ -1146,7 +1324,11 @@ const formatEdgeColor = (edgeModel, options) => {
   }
 
   // 告警等级
-  if (AlarmLevel[maxLevel]?.color && maxLevel >= alarmFilter && monitorState !== "0") {
+  if (
+    AlarmLevel[maxLevel]?.color &&
+    maxLevel >= alarmFilter &&
+    monitorState !== "0"
+  ) {
     result.stroke = AlarmLevel[maxLevel]?.color;
   }
 
@@ -1185,7 +1367,10 @@ const getPosIndex = (target, edgeShape) => {
   const shape = edgeShape;
   for (let i = 0; i <= 200; i++) {
     const indexPoint = shape.getPoint(i / 200);
-    const distance = Math.sqrt(Math.pow(target.x - indexPoint.x, 2) + Math.pow(target.y - indexPoint.y, 2));
+    const distance = Math.sqrt(
+      Math.pow(target.x - indexPoint.x, 2) +
+        Math.pow(target.y - indexPoint.y, 2)
+    );
     if (distance < 5) {
       wantPos = i;
     }
@@ -1255,7 +1440,10 @@ const renderHull = (graph, nodesIds, combosId = [], config = null) => {
     const targetNodeModel = targetNode.getModel();
     const sourceNodeModel = sourceNode.getModel();
 
-    if (targetNodeModel.config.stormActive && sourceNodeModel.config.stormActive) {
+    if (
+      targetNodeModel.config.stormActive &&
+      sourceNodeModel.config.stormActive
+    ) {
       edge.update({
         config: {
           ...model.config,
@@ -1288,7 +1476,9 @@ const formatUptime = (timeStamp) => {
 };
 
 const getDefaultColor = () => {
-  return window.localStorage.getItem("theme") === "dark" ? "#ffffff" : "#000000";
+  return window.localStorage.getItem("theme") === "dark"
+    ? "#ffffff"
+    : "#000000";
 };
 
 /**
@@ -1374,7 +1564,11 @@ const globalConfigApplyElement = (model, config, options = {}) => {
       newModel.style.text.color = labelColor;
     }
   }
-  if (["topo-line", "topo-quadratic", "topo-polyline", "topo-cubic"].includes(model.type)) {
+  if (
+    ["topo-line", "topo-quadratic", "topo-polyline", "topo-cubic"].includes(
+      model.type
+    )
+  ) {
     // lineShape
     if (model.type !== "topo-quadratic") {
       newModel.type = lineShape;
@@ -1451,7 +1645,10 @@ const formatTextColor = ({ fill, ref }) => {
     if (ref.theme === "dark") {
       fill = ref.theme === "dark" ? "#ffffff" : "#000000";
     }
-  } else if (ref.config?.backgroundSet.bgImg === "" && !ref.config?.backgroundSet.usePureColor) {
+  } else if (
+    ref.config?.backgroundSet.bgImg === "" &&
+    !ref.config?.backgroundSet.usePureColor
+  ) {
     // 阻止底色与主题色相同导致文本看不清
     if (fill === "#000000" && ref.$$theme === "dark") {
       fill = "#ffffff";
@@ -1490,7 +1687,9 @@ const allNodesIsSyncNode = (data) => {
   if (data.length === 0) {
     return false;
   } else {
-    return data.every((item) => item.x === null || item.x === 0 || item.x === Infinity);
+    return data.every(
+      (item) => item.x === null || item.x === 0 || item.x === Infinity
+    );
   }
 };
 
@@ -1500,16 +1699,16 @@ const floatImageTool = (graph) => {
     disableInteract() {
       nodes.forEach((node) => {
         const model = node.getModel();
-        if(isFloatImgById(model.id) ){
+        if (isFloatImgById(model.id)) {
           node.toBack();
           node.enableCapture(false);
         }
       });
     },
-    enableInteract()  {
+    enableInteract() {
       nodes.forEach((node) => {
         const model = node.getModel();
-        if(isFloatImgById(model.id) ){
+        if (isFloatImgById(model.id)) {
           node.enableCapture(true);
         }
       });
@@ -1517,13 +1716,13 @@ const floatImageTool = (graph) => {
     toBack() {
       nodes.forEach((node) => {
         const model = node.getModel();
-        if(isFloatImgById(model.id) ){
+        if (isFloatImgById(model.id)) {
           node.toBack();
         }
       });
-    }
-  }
-}
+    },
+  };
+};
 
 const TopoAlarmTool = {
   show({ self }) {
@@ -1548,31 +1747,43 @@ const isIpInSubNet = (ip, subnet) => {
   }
   // 检查输入的ip 是否在 subnet 之中,subnet是一个网段格式如下：192.168.0.1-192.168.0.200
   // 首先检查是否为IP范围格式 (如: 192.168.0.1-192.168.0.200)
-  const ipRangeFormatRegex = /^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}-\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$/;
+  const ipRangeFormatRegex =
+    /^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}-\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$/;
   if (ipRangeFormatRegex.test(subnet)) {
     // 解析IP范围
-    const [startIp, endIp] = subnet.split('-');
-    const startIpParts = startIp.split('.').map(part => parseInt(part, 10));
-    const endIpParts = endIp.split('.').map(part => parseInt(part, 10));
-    const ipParts = ip.split('.').map(part => parseInt(part, 10));
+    const [startIp, endIp] = subnet.split("-");
+    const startIpParts = startIp.split(".").map((part) => parseInt(part, 10));
+    const endIpParts = endIp.split(".").map((part) => parseInt(part, 10));
+    const ipParts = ip.split(".").map((part) => parseInt(part, 10));
 
     // 验证输入的IP是否有效
-    const isValidIp = ipParts.every(part => part >= 0 && part <= 255);
+    const isValidIp = ipParts.every((part) => part >= 0 && part <= 255);
     if (!isValidIp) {
       return false;
     }
 
     // 验证起始和结束IP是否有效
-    const isValidStartIp = startIpParts.every(part => part >= 0 && part <= 255);
-    const isValidEndIp = endIpParts.every(part => part >= 0 && part <= 255);
+    const isValidStartIp = startIpParts.every(
+      (part) => part >= 0 && part <= 255
+    );
+    const isValidEndIp = endIpParts.every((part) => part >= 0 && part <= 255);
     if (!isValidStartIp || !isValidEndIp) {
       return false;
     }
 
     // 将IP地址转换为数字进行比较
-    const ipNum = (ipParts[0] << 24) + (ipParts[1] << 16) + (ipParts[2] << 8) + ipParts[3];
-    const startIpNum = (startIpParts[0] << 24) + (startIpParts[1] << 16) + (startIpParts[2] << 8) + startIpParts[3];
-    const endIpNum = (endIpParts[0] << 24) + (endIpParts[1] << 16) + (endIpParts[2] << 8) + endIpParts[3];
+    const ipNum =
+      (ipParts[0] << 24) + (ipParts[1] << 16) + (ipParts[2] << 8) + ipParts[3];
+    const startIpNum =
+      (startIpParts[0] << 24) +
+      (startIpParts[1] << 16) +
+      (startIpParts[2] << 8) +
+      startIpParts[3];
+    const endIpNum =
+      (endIpParts[0] << 24) +
+      (endIpParts[1] << 16) +
+      (endIpParts[2] << 8) +
+      endIpParts[3];
 
     // 检查IP是否在范围内
     return ipNum >= startIpNum && ipNum <= endIpNum;
@@ -1581,27 +1792,34 @@ const isIpInSubNet = (ip, subnet) => {
   // 检查是否为CIDR格式 (如: 192.168.1.0/24)
   const cidrRegex = /^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\/\d{1,2}$/;
   if (cidrRegex.test(subnet)) {
-    const [network, prefixLength] = subnet.split('/');
+    const [network, prefixLength] = subnet.split("/");
     const prefix = parseInt(prefixLength);
 
     if (prefix < 0 || prefix > 32) {
       return false;
     }
 
-    const ipParts = ip.split('.').map(part => parseInt(part, 10));
-    const networkParts = network.split('.').map(part => parseInt(part, 10));
+    const ipParts = ip.split(".").map((part) => parseInt(part, 10));
+    const networkParts = network.split(".").map((part) => parseInt(part, 10));
 
     // 验证IP和网络地址的有效性
-    const isValidIp = ipParts.every(part => part >= 0 && part <= 255);
-    const isValidNetwork = networkParts.every(part => part >= 0 && part <= 255);
+    const isValidIp = ipParts.every((part) => part >= 0 && part <= 255);
+    const isValidNetwork = networkParts.every(
+      (part) => part >= 0 && part <= 255
+    );
 
     if (!isValidIp || !isValidNetwork) {
       return false;
     }
 
     // 将IP和网络地址转换为32位数字
-    const ipNum = (ipParts[0] << 24) + (ipParts[1] << 16) + (ipParts[2] << 8) + ipParts[3];
-    const networkNum = (networkParts[0] << 24) + (networkParts[1] << 16) + (networkParts[2] << 8) + networkParts[3];
+    const ipNum =
+      (ipParts[0] << 24) + (ipParts[1] << 16) + (ipParts[2] << 8) + ipParts[3];
+    const networkNum =
+      (networkParts[0] << 24) +
+      (networkParts[1] << 16) +
+      (networkParts[2] << 8) +
+      networkParts[3];
 
     // 创建子网掩码
     const mask = ~((1 << (32 - prefix)) - 1);
@@ -1612,7 +1830,7 @@ const isIpInSubNet = (ip, subnet) => {
 
   const ipRangeRegex = /^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$/;
   if (ipRangeRegex.test(ip)) {
-    const ipParts = ip.split('.').map(part => parseInt(part, 10));
+    const ipParts = ip.split(".").map((part) => parseInt(part, 10));
     // 检查是否为 192.168.200.x 范围
     if (ipParts[0] === 192 && ipParts[1] === 168 && ipParts[2] === 200) {
       // 检查最后一个字段是否在 1-200 范围内
@@ -1623,8 +1841,7 @@ const isIpInSubNet = (ip, subnet) => {
   }
 
   return false;
-}
-
+};
 
 export {
   allNodesIsSyncNode,
