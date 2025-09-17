@@ -69,7 +69,7 @@ export default {
         return;
       }
       const containerTipDom = document.getElementsByClassName("g6-component-tooltip")[0];
-      const currentAlarmTipDom = Array.from(containerTipDom.firstChild.children)
+      const currentAlarmTipDom = Array.from(containerTipDom.firstElementChild.children)
       .find(item => item.getAttribute("data-attr") === "currentAlarm");
 
       alarmService.getAlarmByResourceId(model.resourceId).then((res) => {
@@ -202,12 +202,15 @@ export default {
           outerSelf.amendTooltipPos(model, options);
 
           service.getData(resourceId, params).then((res) => {
-            const liItems = Array.from(tooltipDom.firstChild?.children).filter(
+            if (!tooltipDom.firstElementChild) {
+              return;
+            }
+            const liItems = Array.from(tooltipDom.firstElementChild?.children).filter(
               (item) => !noTipValue.includes(item.getAttribute("data-attr"))
             );
             if (res.data) {
               liItems &&
-                Array.from(liItems).forEach((item) => {
+                liItems.forEach((item) => {
                   const name = item.getAttribute("data-attr");
                   const valueDom = item.getElementsByClassName("value")[0];
                   if (tipObj[name]) {
