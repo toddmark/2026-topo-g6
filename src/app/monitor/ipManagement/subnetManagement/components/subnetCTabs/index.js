@@ -85,7 +85,7 @@ export default {
         this.localNode.onScanning = false;
         this.refresh();
       } else {
-        this.localNode.onScanning = true;
+        this.localNode = { ...this.localNode, ...result };
       }
     },
   },
