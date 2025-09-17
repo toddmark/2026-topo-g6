@@ -8,17 +8,13 @@
   >
     <div class="dialog-wrapper" v-loading="loading">
       <div class="dialog-table">
-        <el-form>
-          <el-form-item label="">
-            <hite-main-table
-              ref="table"
-              v-model="tableConfig"
-              :page="page"
-              @load="loadPage"
-            >
-            </hite-main-table>
-          </el-form-item>
-        </el-form>
+        <hite-main-table
+          ref="table"
+          v-model="tableConfig"
+          :page="page"
+          @load="loadPage"
+        >
+        </hite-main-table>
       </div>
     </div>
     <span
@@ -37,9 +33,4 @@
 <script src="./index.js"></script>
 
 <style lang="scss" scoped>
-.role-dialog {
-  .dialog-wrapper {
-    padding: 8px;
-  }
-}
 </style>
