@@ -651,6 +651,24 @@ export default {
       //http://192.168.7.24:8585/browse/NMS2-7735
       if (this.config.topoAlarm) {
         TopoAlarm.show({self: this});
+        const container = this.getLeftTree().$el;
+        const currentDom = container.querySelector('.is-current');
+        // currentDom 是一个长列表的item，container 是容器，现在要求currentDom 每次渲染都能在屏幕中显示
+        if (currentDom && container) {
+          // 确保currentDom在可视区域内
+          const containerRect = container.getBoundingClientRect();
+          const currentDomRect = currentDom.getBoundingClientRect();
+
+          // 判断currentDom是否在可视区域内
+          if (currentDomRect.top < containerRect.top ||
+              currentDomRect.bottom > containerRect.bottom) {
+            // 如果不在可视区域内，则滚动到可视区域
+            const containerScrollTop = container.scrollTop;
+            const offsetTop = currentDom.offsetTop;
+            container.scrollTop = offsetTop - container.clientHeight / 2;
+          }
+        }
+
       } else {
         TopoAlarm.hide({self: this});
       }

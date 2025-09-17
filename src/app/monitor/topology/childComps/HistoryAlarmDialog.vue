@@ -12,7 +12,6 @@
           ref="table"
           :config="tableConfig"
           :page="page"
-          :searchBar="false"
           @load="loadPage"
         >
           <template v-slot:row="data">
@@ -162,12 +161,12 @@ export default {
     },
     loadPage(config) {
       config = { ...this.config, ...config };
-      config.filters = [this.__newFilter({
+      config.filters.push(this.__newFilter({
         column: 'resourceId',
         comparison: 'EQ',
         params: this.resourceId,
         condition: 'or'
-      })]
+      }))
 
       alarmService
         .queryAlarmList(config)
