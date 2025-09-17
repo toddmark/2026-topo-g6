@@ -34,22 +34,24 @@
 
                 <hite-form-item
                   label="SNMP读共同体名"
-                  prop="snmpValue"
-                  key="snmpValue"
+                  prop="snmpRead"
+                  key="snmpRead"
                 >
                   <div style="display: flex; gap: 16px; align-items: center">
                     <!-- SNMP输入框 -->
                     <div style="flex: 1">
                       <hite-input
-                        v-model="snmpRead"
+                        v-model="plan.snmpRead"
                         :maxlength="20"
                         :disabled="disabledSnmp"
                         placeholder="请输入"
-                        @change="snmpReadChange"
                       />
                     </div>
                     <!-- 协议复选框 -->
-                    <div style="flex: none; white-space: nowrap">
+                    <div
+                      v-if="!$isIpRangeRole()"
+                      style="flex: none; white-space: nowrap"
+                    >
                       <hite-checkbox
                         v-model="allCredentials"
                         @change="allCredentialsChange"
@@ -124,18 +126,28 @@ export default {
     // topoSelect,
   },
   data() {
+    const isIpRangeRole = this.$isIpRangeRole();
+    const rules = {
+      ipRanges: [
+        {
+          required: true,
+          message: "不能为空",
+          trigger: "change",
+        },
+      ],
+    };
+    if (isIpRangeRole) {
+      rules.snmpRead = [
+        {
+          required: true,
+          message: "不能为空",
+          trigger: "change",
+        },
+      ];
+    }
     return {
-      snmpRead: "",
       allCredentials: false,
-      rules: {
-        ipRanges: [
-          {
-            required: true,
-            message: "不能为空",
-            trigger: "change",
-          },
-        ],
-      },
+      rules,
       // IP许可证状态，用于判断是否具有IP相关功能的使用权限
       hasIpLicense: false,
     };
@@ -144,20 +156,26 @@ export default {
   computed: {
     disabledSnmp() {
       const isSegmentIpRole = this.$store.getters.userInfo.ipRange;
-      return (isSegmentIpRole.length !== 0 && this.plan.ipRanges.length === 0) || this.allCredentials;
+      return (
+        (isSegmentIpRole.length !== 0 && this.plan.ipRanges.length === 0) ||
+        this.allCredentials
+      );
     },
   },
 
   watch: {
     snmpValue(newVal) {
-      this.snmpRead = newVal;
+      this.plan.snmpRead = newVal;
     },
+    "plan.snmpRead"(newVal) {
+      this.snmpReadChange(newVal);
+    }
   },
   created() {
     this.fetchIpLicense();
   },
   mounted() {
-    this.snmpRead = this.snmpValue;
+    this.plan.snmpRead = this.snmpValue;
   },
 
   methods: {

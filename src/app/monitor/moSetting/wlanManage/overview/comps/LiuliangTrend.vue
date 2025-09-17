@@ -134,8 +134,9 @@ export default {
           },
           tooltip: {
             className: 'port-detail-tooltip',
+            trigger: "axis",
             formatter: function (params) {
-              return `${utils.timestampToString(params.name, 'MM-dd HH:mm')}:   ${Math.round(params.data)}`
+              return `${utils.timestampToString(params[0]?.name, 'MM-dd HH:mm')}:   ${Math.round(params[0]?.data)}`
             }
           },
           legend: {
@@ -184,8 +185,8 @@ export default {
           series: [
             {
               name: '速率',
-              data: XDataValue.map(item => item == 0 ? 0.01 : item),
-              type: 'bar',
+              data: XDataValue,
+              type: 'line',
               itemStyle: {
                 color: '#2F8FFF'
               },

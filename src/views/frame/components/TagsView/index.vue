@@ -8,7 +8,7 @@
       padding: showSwitch ? '2px 4px 2px 0px' : '2px 4px 2px 0px',
       right: showSwitch ? 'unset' : '0',
     }" chosen-class="chosen" force-fallback="true" group="people" animation="1000" :options="{ delay: 50 }"
-      draggable=".tab-item-container">
+      draggable="not-not-tab-item-container">
       <!-- tab-item-container 不要设置其他样式，有其他样式在.tab-item中设置 -->
       <div class="tab-item-container" :class="['tab-item-index' + index]" v-for="(tag, index) in visitedViews"
         :key="tag.fullPath" :data-path="tag.fullPath">
@@ -331,22 +331,22 @@ export default {
   mounted() {
     this.addViewTags();
     this.initContextMenu();
-    // const container = this.$refs.tagsViewContainer;
-    // container.addEventListener("mousewheel", this.tabsRoll);
-    // if (window.addEventListener) {
-    //   //FF,火狐浏览器会识别该方法
-    //   container.addEventListener("DOMMouseScroll", this.tabsRoll, false);
-    // } else {
-    //   container.onmousewheel = this.tabsRoll;
-    // }
+    const container = this.$refs.tagsViewContainer;
+    container.addEventListener("mousewheel", this.tabsRoll);
+    if (window.addEventListener) {
+      //FF,火狐浏览器会识别该方法
+      container.addEventListener("DOMMouseScroll", this.tabsRoll, false);
+    } else {
+      container.onmousewheel = this.tabsRoll;
+    }
     this.addResizeObserver();
   },
   beforeDestroy() {
     window.removeEventListener("click", this.hideCustomMenu);
     document.removeEventListener("click", this.hideMoreMenu);
-    // const container = this.$refs.tagsViewContainer;
-    // container.removeEventListener("mousewheel", this.tabsRoll);
-    // container.onmousewheel = null;
+    const container = this.$refs.tagsViewContainer;
+    container.removeEventListener("mousewheel", this.tabsRoll);
+    container.onmousewheel = null;
     this.removeResizeObserver();
   },
   methods: {
@@ -419,7 +419,7 @@ export default {
       transform = parseInt(transform);
       if (direct === "L") {
         const distance =
-          dragWrapper.offsetWidth - transform - 24 - (containerWidth - 24);
+          dragWrapper.offsetWidth - transform + 45 - (containerWidth - 24);
         if (distance <= 0) {
           // 导航滚动条右侧剩余的宽度小于等于导航占据的宽度空间，则左移按钮失活
           return;

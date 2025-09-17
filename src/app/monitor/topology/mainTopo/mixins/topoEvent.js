@@ -105,7 +105,8 @@ export default {
           // options.tooltipDom.children[0]?.appendChild(li);
         } else {
           // 移除单条tip item dom
-          currentAlarmTipDom.remove();
+          const valueDom = currentAlarmTipDom.querySelector(".value");
+          valueDom.innerHTML = '--';
         }
       });
     },
