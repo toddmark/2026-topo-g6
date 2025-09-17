@@ -360,6 +360,20 @@ export default {
         formDataService.page(this.formName, model, this.current.name).then(res => {
           if (res.status == 200) {
             this.page = getArray(res.data?.rows);
+
+            // 物理链路需要特殊处理，有别名时，使用别名显示
+            if (this.__isMeta(this.current.name, "PhysicalLink")) {
+              this.page.forEach(row => {
+                // 存在别名
+                if (row.aliasLabel) {
+                  // 那么使用别名
+                  row.label = row.aliasLabel;
+                }
+                // 存储label，用于beforeSubmit判断是否变化
+                row._originalLabel = row.label;
+              })
+            }
+
             this.tableConfig.total = res.data.total;
             this.page.forEach(p => {
               if (Object.hasOwn(p, 'hostId') && p.hostId != null && p.hostId !== '') {
