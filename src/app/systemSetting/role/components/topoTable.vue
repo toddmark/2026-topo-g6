@@ -13,9 +13,9 @@
         cell-class-name="cellClassName"
         style="width: 100%"
       >
-        <el-table-column prop="label" label="拓扑图"> </el-table-column>
+        <el-table-column prop="label" label="拓扑图" width="260"> </el-table-column>
         <el-table-column label="操作权限">
-          <el-table-column prop="view" width="79">
+          <el-table-column prop="view">
             <template slot="header" slot-scope="scope">
               <el-checkbox
                 :indeterminate="indeterminate[scope.column.property]"
@@ -41,7 +41,7 @@
               >
             </template>
           </el-table-column>
-          <el-table-column prop="update" width="79">
+          <el-table-column prop="update">
             <template slot="header" slot-scope="scope">
               <el-checkbox
                 :indeterminate="indeterminate[scope.column.property]"
