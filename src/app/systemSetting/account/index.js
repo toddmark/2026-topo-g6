@@ -1,6 +1,7 @@
 import accountService from "@/api/systemSetting/account/accountService";
 import {validatePassword, validatePwdExpired} from "@/utils/validate";
 import {getArray} from "@/utils/index";
+import handleClipboard from "@/utils/clipboard";
 import UploadExcel from '@/components/element-admin/UploadExcel/index.vue'
 import ImportDialog from "./components/importDialog/index.vue";
 import {
@@ -154,7 +155,7 @@ export default {
             {
               name: "setTokenSeconds",
               label: "TOKEN设置",
-              icon: "quanjushezhi",
+              icon: "&#xe68c;",
               permission: "sso:account:edit",
               act: this.openTokenSettingDialog,
               validate: (row, index, action) => {
@@ -170,7 +171,7 @@ export default {
             {
               name: "generateToken",
               label: "生成TOKEN",
-              icon: "quanjushezhi",
+              icon: "&#xe67e;",
               permission: "sso:account:edit",
               act: this.generateToken,
               validate: (row, index, action) => {
@@ -548,7 +549,10 @@ export default {
       this.generateTokenForm = {
         token: ""
       };
-    }
+    },
+    copyToken(event) {
+      handleClipboard(this.generateTokenForm.token, event);
+    },
   },
 };
 

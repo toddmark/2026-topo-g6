@@ -191,6 +191,7 @@
             <span>{{generateTokenForm.token}}</span>
           </div>
           <div slot="footer" class="dialog-footer">
+            <hite-button @click="copyToken">复制TOKEN</hite-button>
             <hite-button type="default" @click="closeGenerateTokenDialog">关闭</hite-button>
           </div>
         </hite-dialog>
