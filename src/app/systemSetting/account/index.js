@@ -152,38 +152,38 @@ export default {
               permission: "sso:account:edit",
               act: this.openResetDialog
             },
-            {
-              name: "setTokenSeconds",
-              label: "TOKEN设置",
-              icon: "&#xe68c;",
-              permission: "sso:account:edit",
-              act: this.openTokenSettingDialog,
-              validate: (row, index, action) => {
-                if (this.$$hiteConfig.loginMode === 'outer') { //单点登录模式与token登录互斥
-                  action.hide = true;
-                }
-                if (row.flag === '0') {  //预置账户不允许开启token访问
-                  action.hide = true;
-                }
-                return !action.hide;
-              }
-            },
-            {
-              name: "generateToken",
-              label: "生成TOKEN",
-              icon: "&#xe67e;",
-              permission: "sso:account:edit",
-              act: this.generateToken,
-              validate: (row, index, action) => {
-                if (this.$$hiteConfig.loginMode === 'outer') { //单点登录模式与token登录互斥
-                  action.hide = true;
-                }
-                if (row.flag === '0') {  //预置账户不允许开启token访问
-                  action.hide = true;
-                }
-                return !action.hide && row.tokenSeconds >= 0;
-              }
-            },
+            // {
+            //   name: "setTokenSeconds",
+            //   label: "TOKEN设置",
+            //   icon: "&#xe68c;",
+            //   permission: "sso:account:edit",
+            //   act: this.openTokenSettingDialog,
+            //   validate: (row, index, action) => {
+            //     if (this.$$hiteConfig.loginMode === 'outer') { //单点登录模式与token登录互斥
+            //       action.hide = true;
+            //     }
+            //     if (row.flag === '0') {  //预置账户不允许开启token访问
+            //       action.hide = true;
+            //     }
+            //     return !action.hide;
+            //   }
+            // },
+            // {
+            //   name: "generateToken",
+            //   label: "生成TOKEN",
+            //   icon: "&#xe67e;",
+            //   permission: "sso:account:edit",
+            //   act: this.generateToken,
+            //   validate: (row, index, action) => {
+            //     if (this.$$hiteConfig.loginMode === 'outer') { //单点登录模式与token登录互斥
+            //       action.hide = true;
+            //     }
+            //     if (row.flag === '0') {  //预置账户不允许开启token访问
+            //       action.hide = true;
+            //     }
+            //     return !action.hide && row.tokenSeconds >= 0;
+            //   }
+            // },
             {
               name: "del",
               label: "删除",
@@ -208,9 +208,9 @@ export default {
     }
   },
   created() {
-    if (this.$$hiteConfig.loginMode !== 'outer') {
-      this.tableConfig.columns.splice(6, 0, {name: "tokenSeconds", label: "TOKEN有效期", type: "template", width: 80})
-    }
+    // if (this.$$hiteConfig.loginMode !== 'outer') {
+    //   this.tableConfig.columns.splice(6, 0, {name: "tokenSeconds", label: "TOKEN有效期", type: "template", width: 80})
+    // }
   },
   methods: {
     loadPage(config) {
