@@ -58,9 +58,7 @@
             <div class="log-content common-label">
               <div class="label">日志内容：</div>
               <div class="value">
-                <hite-placeholder
-                  :value="getLogContent({data})"
-                />
+                <hite-cell-tooltip :value="getLogContent({ data })" />
               </div>
             </div>
           </hite-col>
