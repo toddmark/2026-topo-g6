@@ -429,7 +429,7 @@ export default {
           },
           collapsedSubstituteIcon: {
             show: true,
-            img: "ops/api/v1/icon/download/topology_group_default",
+            img: "/static/images/topo/topology_group_default.svg",
             width: 72,
             height: 72,
           },

@@ -1141,6 +1141,7 @@ export default {
   box-shadow: var(--tags-view-custom-menu-box-shadow);
   border-radius: 4px 4px 4px 4px;
   padding: 10px;
+  z-index: 9999;
   .tag-group-dropmenu-more-item {
     padding-left: 5px;
     width: 220px;
