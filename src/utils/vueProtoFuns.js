@@ -809,14 +809,17 @@ export default {
     if (diff == null || diff === '') {
       return ''
     }
-
+    const originalDiff = diff;
     diff = Decimal(diff).div(1000);
 
     let d = 0;
     let h = -1;
     let m = -1;
     let s = -1;
-    if (diff < 60) {
+    // 小于1秒，直接返回毫秒
+    if (diff < 1) {
+      return originalDiff + "ms"
+    } else if (diff < 60) {
       s = diff
     } else if (3600 > diff && diff >= 60) {
       m = Math.floor(diff / 60)
