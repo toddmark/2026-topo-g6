@@ -367,7 +367,7 @@ export default {
         this.openCurrAlarmDialog(model.resourceId);
       }
     },
-    edgeDblclick(evt) {
+    async edgeDblclick(evt) {
       if (!shouldInteraction({ self: this })) {
         return;
       }
@@ -442,11 +442,25 @@ export default {
       } else {
         // 运行态
         if (model.resourceId && model.resourceClass) {
-          this.openResourcePerformanceDialog(
+          const formName = this.__getMetaForm(
             model.resourceClass,
-            model.resourceId,
+            "RESOURCE",
             "performance"
           );
+          const { resourceStatus, res } = await this.$isResourceDeleted({
+            form: formName,
+            id: model.resourceId,
+          });
+
+          if (resourceStatus === 'exist') {
+            this.openResourcePerformanceDialog(
+              model.resourceClass,
+              model.resourceId,
+              "performance"
+            );
+          } else {
+            this.$errorTip("资源已删除");
+          }
         }
       }
       setTimeout(() => {
