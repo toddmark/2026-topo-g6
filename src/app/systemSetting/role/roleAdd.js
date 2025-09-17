@@ -476,6 +476,11 @@ export default {
             if (onlyReadMenu.includes(data.name)) {
               action.id = null;
             }
+
+            // 网段限定角色无新增拓扑权限
+            if (data.name === 'topology' && action.name === 'add') {
+              action.id = null;
+            }
           }
         }
       }
