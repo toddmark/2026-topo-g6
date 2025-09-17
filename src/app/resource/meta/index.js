@@ -413,7 +413,7 @@ export default {
           metaService.create("resource", this.tempForm.parent, this.tempForm).then(res => {
             if (res.status === 200) {
               this.$message({
-                message: '成功',
+                message: '保存成功',
                 type: 'success'
               })
               this.meta.name = this.tempForm.name
@@ -549,7 +549,7 @@ export default {
             metaService.create("resource", this.meta.parent, this.meta).then(res => {
               if (res.status === 200) {
                 this.$message({
-                  message: '成功',
+                  message: '保存成功',
                   type: 'success'
                 })
                 this.tabName = 'overview'
@@ -564,7 +564,7 @@ export default {
             metaService.update("resource", this.meta.name, this.meta).then(res => {
               if (res.status === 200) {
                 this.$message({
-                  message: '成功',
+                  message: '保存成功',
                   type: 'success'
                 })
                 this.tabName = 'overview'
