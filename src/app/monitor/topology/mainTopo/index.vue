@@ -854,6 +854,10 @@ export default {
     },
 
     refreshTopo(options) {
+      const currentMode = this.graph.getCurrentMode();
+      if (currentMode !== "default") {
+        return;
+      }
       const params = {};
 
       if (this.config.zoom) {
