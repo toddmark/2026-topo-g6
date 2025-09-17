@@ -184,3 +184,6 @@ export const layoutWithoutSub = ["dagre", "force"];
 export const noTipValue = [
   "currentAlarm",
 ];
+
+// ipRange不展示的右键菜单
+export const ipRangeNoMenu = ["deviceLink", "downLinkNode"];
