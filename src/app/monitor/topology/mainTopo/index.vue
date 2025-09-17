@@ -266,7 +266,7 @@ export default {
   props: {
     mode: {
       type: String,
-      default: "",
+      default: "default",
     },
     topologyId: {
       type: Number,
@@ -1405,6 +1405,9 @@ export default {
     },
 
     showGotoDefaultTopo() {
+      if (this.mode !== 'default') {
+        return;
+      }
       let count = 2;
       const timer = setInterval(() => {
         if (count <= 0) {

@@ -261,7 +261,7 @@
             ></resource-picker>
           </hite-form-item>
           <hite-form-item
-            v-if="$$hiteConfig.topo.config.node.showHalo && form.resourceId && !['macDevice'].includes(form.resourceClass)"
+            v-if="isShowHalo()"
             label="光圈设置"
             iStyle="."
           >
@@ -274,7 +274,7 @@
             </hite-switch>
           </hite-form-item>
           <hite-form-item
-            v-if="form.resourceId && form.showHalo && !['macDevice'].includes(form.resourceClass)"
+            v-if="isShowHalo() && form.showHalo"
             label="性能指标"
             iStyle="."
           >
@@ -433,6 +433,7 @@ import { getCategoryTree } from "@/api/topology";
 import DragCheckListVue from "../childComps/DragCheckList.vue";
 import { nodeLabelOptions } from "../constant";
 import toolService from "@/api/operation/toolService";
+import { isShallow } from "vue";
 
 const FormInit = {
   config: {
@@ -908,6 +909,10 @@ export default {
       }
       this.updateNodeInfo();
     },
+
+    isShowHalo() {
+      return this.$$hiteConfig.topo.config.node.showHalo && this.form.resourceId && !['macDevice'].includes(this.form.resourceClass)
+    }
   },
 };
 </script>
