@@ -165,7 +165,7 @@ export default {
         column: 'resourceId',
         comparison: 'EQ',
         params: this.resourceId,
-        condition: 'or'
+        condition: 'and'
       }))
 
       alarmService
