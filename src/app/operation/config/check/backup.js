@@ -71,7 +71,7 @@ export default {
         pageSize: 10000,
         filters: [],
         order: "",
-        sort: { column: "updatedTime", order: "desc" },
+        sort: { column: "backupTime", order: "desc" },
       };
 
       config.filters = [
