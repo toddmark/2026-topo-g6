@@ -178,12 +178,13 @@ export default {
 
     init() {
       this.formName = this.__getMetaForm(this.meta, "RESOURCE", "config");
+      (this.object.metaClass = this.meta),
       formService
         .get(this.formName)
         .then((res) => {
           if (res.status == 200) {
             this.form = res.data;
-            this.$nextTick(() => {
+            setTimeout(() => {
               this.$refs.form.$el.addEventListener(
                 "click",
                 this.formContainerClick
@@ -193,9 +194,8 @@ export default {
               if (tabItems.length > 1) {
                 // 其实应该判断 tabItems 里面包含“基本信息”、“访问凭据”,但是就这样吧
                 this.tabItemsSum = tabItems.length;
-                console.log(`☢️ ~ init ~ tabItems.length:`, tabItems.length)
               }
-            });
+            }, 300);
           } else {
           }
         })
