@@ -586,7 +586,7 @@ const getNodes = (mainTopo, event) => {
     result.push(...layoutBtns);
   }
 
-  if (allSelectedNodes.length > 1) {
+  if (mode === "default" && allSelectedNodes.length > 1) {
     result.push(
       deleteEventHandle(allSelectedNodes, allSelectedEdges, mainTopo)
     );

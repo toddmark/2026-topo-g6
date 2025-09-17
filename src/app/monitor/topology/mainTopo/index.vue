@@ -266,7 +266,7 @@ export default {
   props: {
     mode: {
       type: String,
-      default: "",
+      default: "default",
     },
     topologyId: {
       type: Number,
@@ -854,6 +854,10 @@ export default {
     },
 
     refreshTopo(options) {
+      const currentMode = this.graph.getCurrentMode();
+      if (currentMode !== "default") {
+        return;
+      }
       const params = {};
 
       if (this.config.zoom) {
@@ -1401,6 +1405,9 @@ export default {
     },
 
     showGotoDefaultTopo() {
+      if (this.mode !== 'default') {
+        return;
+      }
       let count = 2;
       const timer = setInterval(() => {
         if (count <= 0) {
