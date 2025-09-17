@@ -30,7 +30,7 @@ export default {
         operation: {
           actions: [
             {
-              name: "stop", label: "终止发现", icon: "stop", act: this.stop, hide: true,
+              name: "stop", label: "终止发现", icon: "stop", permission: "resource:discoveryRecord:stop", act: this.stop, hide: true,
               validate: (row, index) => { return row.status == 'processing' || row.status == 'wait'; }
             },
             {
