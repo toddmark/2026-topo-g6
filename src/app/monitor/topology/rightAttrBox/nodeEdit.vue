@@ -261,7 +261,7 @@
             ></resource-picker>
           </hite-form-item>
           <hite-form-item
-            v-if="$$hiteConfig.topo.config.node.showHalo && form.resourceId"
+            v-if="$$hiteConfig.topo.config.node.showHalo && form.resourceId && !['macDevice'].includes(form.resourceClass)"
             label="光圈设置"
             iStyle="."
           >
@@ -274,7 +274,7 @@
             </hite-switch>
           </hite-form-item>
           <hite-form-item
-            v-if="form.resourceId && form.showHalo"
+            v-if="form.resourceId && form.showHalo && !['macDevice'].includes(form.resourceClass)"
             label="性能指标"
             iStyle="."
           >
