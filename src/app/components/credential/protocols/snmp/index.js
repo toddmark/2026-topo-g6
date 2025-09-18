@@ -36,6 +36,9 @@ export default {
     };
   },
   computed: {
+    ifV1() {
+      return this.form.parameters.snmpVersion === "1";
+    },
     ifV2() {
       return this.form.parameters.snmpVersion === "2c";
     },

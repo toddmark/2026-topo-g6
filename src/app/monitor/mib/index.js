@@ -218,7 +218,7 @@ export default {
       },
       nodeDel(data, node) {
         // 判断右侧详情对应的节点，是否是删除的文件的子孙节点
-        // if(this.currNode != null) { 
+        // if(this.currNode != null) {
         //   let isSon = false
         //   if(this.currNode.data.id == data.id) {
         //     isSon = true
@@ -373,14 +373,14 @@ export default {
         this.toolExecutor.send(this.testForm);
       },
       disconnected(e){
-        this.started = false; 
+        this.started = false;
       },
       onMsg(msg){
         this.receiveResult(msg);
       },
       onError(data) {
         this.$errorTip(data.content)
-      },  
+      },
       closeTestDialog() {
         this.toolExecutor.disconnect()
         this.dialogTestVisible = false
@@ -441,7 +441,7 @@ export default {
       },
       manufacturerChange() {
         if(this.originCategory != this.form.category) {
-          this.unsave = true     
+          this.unsave = true
         } else {
           this.unsave = false
         }
@@ -581,7 +581,7 @@ export default {
             this.importMibLoading = true
             const formData = new FormData()
             formData.append('file', this.$refs.fileInput.files[0])
-            
+
             mibService.uploadMibFile(formData, this.importForm.manufacturer, this.importForm.initTrapAlarmConfig).then(res => {
               if(res.status === 200) {
                 this.$refs.mibTree.reload()
@@ -630,7 +630,7 @@ export default {
           });
           return
         }
-        
+
         this.setVisitKey(selectedVisitKey);
         this.dialogVisitKeyVisible = false
       },
@@ -652,10 +652,16 @@ export default {
       setVisitKey(selectedVisitKey) {
         if (selectedVisitKey) {
           this.visitKeyItems = selectedVisitKey
+          const ifV1 = this.visitKeyItems?.parameters?.snmpVersion === "1";
           const ifV1OrV2 = this.visitKeyItems?.parameters?.snmpVersion === "2c";
           const ifV3 = this.visitKeyItems?.parameters?.snmpVersion === "3";
-  
-          if(ifV1OrV2) {
+
+          if(ifV1) {
+            this.testForm.version = 1
+            this.testForm.port = this.visitKeyItems.parameters.port
+            this.testForm.readCommunity = this.visitKeyItems.parameters.communityRead
+            this.testForm.writeCommunity = this.visitKeyItems.parameters.communityWrite
+          } else if(ifV1OrV2) {
             this.testForm.version = 2
             this.testForm.port = this.visitKeyItems.parameters.port
             this.testForm.readCommunity = this.visitKeyItems.parameters.communityRead
