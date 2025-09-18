@@ -431,7 +431,7 @@ import ImgSetting from "@/app/components/imgSetting";
 import IndicatorConfig from "@/app/monitor/topology/childComps/indicatorConfig.vue";
 import { getCategoryTree } from "@/api/topology";
 import DragCheckListVue from "../childComps/DragCheckList.vue";
-import { nodeLabelOptions } from "../constant";
+import { ipRangeNoMenu, nodeLabelOptions } from "../constant";
 import toolService from "@/api/operation/toolService";
 import { isShallow } from "vue";
 
@@ -875,6 +875,12 @@ export default {
     getContextMenuInfo(metaClass) {
       toolService.getContextMenu(metaClass).then((res) => {
         const originData = res.data.filter(item => item.selected)
+          .filter((item) => {
+            if (this.$isIpRangeRole()) {
+              return !ipRangeNoMenu.includes(item.columnValue)
+            }
+            return true ;
+          })
           .map((item) => {
             return {
               id: item.columnValue,

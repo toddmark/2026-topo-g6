@@ -9,6 +9,7 @@ export default {
     return {
       lastSearchItem: null,
       layoutCount: 0,
+      searchLoading: false,
     };
   },
 
@@ -587,6 +588,14 @@ export default {
           break;
 
         case "search":
+          if (this.searchLoading) {
+            return;
+          }
+          this.searchLoading = true;
+          setTimeout(() => {
+            this.searchLoading = false;
+          }, 1500);
+
           // !onselect 在这里 src\app\monitor\topology\childComps\TopoTool.vue changeSearchLabel
           // !这里是 onchange
           if (

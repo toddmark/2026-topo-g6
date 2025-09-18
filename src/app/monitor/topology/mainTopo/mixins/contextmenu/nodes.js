@@ -4,6 +4,7 @@ import { name2Config } from "@/app/components/protocols/utils/config.js";
 import credentialService from "@/api/monitor/credentialService.js";
 import {
   alignOptions,
+  ipRangeNoMenu,
   layoutOptions,
   layoutWithoutSub,
 } from "../../../constant";
@@ -419,21 +420,23 @@ const getNodes = (mainTopo, event) => {
           });
         }
 
-        // 有链路的设备，才能有链路……是的，很抽象
-        result.push({
-          label: "链路识别",
-          onClick: () => {
-            // get topo selected
-            const selectedNodes = mainTopo.graph.findAllByState(
-              "node",
-              "selected"
-            );
-            const resourceIds = selectedNodes.map(
-              (item) => item.getModel().resourceId
-            );
-            mainTopo.$refs.linkRefresh.showDialog(resourceIds);
-          },
-        });
+        if (!mainTopo.$isIpRangeRole()) {
+          // 有链路的设备，才能有链路……是的，很抽象
+          result.push({
+            label: "链路识别",
+            onClick: () => {
+              // get topo selected
+              const selectedNodes = mainTopo.graph.findAllByState(
+                "node",
+                "selected"
+              );
+              const resourceIds = selectedNodes.map(
+                (item) => item.getModel().resourceId
+              );
+              mainTopo.$refs.linkRefresh.showDialog(resourceIds);
+            },
+          });
+        }
       }
 
       const notRefresh = ["macDevice", "hubDevice"];
@@ -529,6 +532,10 @@ const getNodes = (mainTopo, event) => {
 
               return list;
             }, []);
+
+            if (mainTopo.$isIpRangeRole()) {
+              originData = originData.filter(item => !ipRangeNoMenu.includes(item.name));
+            }
 
             const overContextMenu =
               mainTopo.$$hiteConfig.topo.config.node.overContextMenu;
