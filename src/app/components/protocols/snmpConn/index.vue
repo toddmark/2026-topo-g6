@@ -46,7 +46,7 @@
               </hite-form-item>
             </hite-col>
 
-            <hite-col :span="12" v-if="config.params.version == 2">
+            <hite-col :span="12" v-if="[1, 2].some(val => config.params.version == val)">
               <hite-form-item
                 label="读共同体名"
                 prop="readCommunity"
@@ -97,7 +97,7 @@
               </hite-form-item>
             </hite-col>
 
-            <hite-col :span="12" v-if="config.params.version == 2">
+            <hite-col :span="12" v-if="[1, 2].some(val => config.params.version == val)">
               <hite-form-item
                 label="写共同体名"
                 prop="writeCommunity"
@@ -532,9 +532,19 @@ export default {
       const ifSnmp = this.config.props.visitKeyItems.protocol == "snmp";
 
       if (ifSnmp) {
+        const ifV1 = this.config.props.visitKeyItems?.parameters?.snmpVersion === "1";
         const ifV1OrV2 = this.config.props.visitKeyItems?.parameters?.snmpVersion === "2c";
         const ifV3 = this.config.props.visitKeyItems?.parameters?.snmpVersion === "3";
-        if (ifV1OrV2) {
+        if (ifV1) {
+          this.config.params.version = 1;
+          this.config.params.snmpVersion = "1";
+          this.config.params.port =
+            this.config.props.visitKeyItems.parameters.port;
+          this.config.params.readCommunity =
+            this.config.props.visitKeyItems.parameters.communityRead;
+          this.config.params.writeCommunity =
+            this.config.props.visitKeyItems.parameters.communityWrite;
+        } else if (ifV1OrV2) {
           this.config.params.version = 2;
           this.config.params.snmpVersion = "2c";
           this.config.params.port =
