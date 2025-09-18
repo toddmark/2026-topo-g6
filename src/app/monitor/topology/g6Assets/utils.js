@@ -1843,6 +1843,55 @@ const isIpInSubNet = (ip, subnet) => {
   return false;
 };
 
+const getSpecialNodes = (graph) => {
+  const cacheRemoveNodes = [];
+  const cacheRemoveEdges = [];
+  const floatBgNodes = graph
+    .getNodes()
+    .filter((item) => isFloatImgById(item.getModel().id));
+  const lockedNodes = graph
+    .getNodes()
+    .filter((item) => item.getModel().config.isLock || item.getModel().isLock);
+  return {
+    FloatBgNodesTool: {
+      remove() {
+        floatBgNodes.forEach((item) => {
+          cacheRemoveNodes.push(item);
+          graph.removeItem(item);
+        });
+      },
+      add() {
+
+      }
+    },
+    LockedNodesTool: {
+      remove() {
+        lockedNodes.forEach((node) => {
+          cacheRemoveNodes.push(node.getModel());
+          cacheRemoveEdges.push(
+            ...node.getEdges().map((edge) => edge.getModel())
+          );
+          graph.removeItem(node);
+        });
+      },
+      add() {
+        // 这里应该优化为布局结束后回调 additem
+        setTimeout(() => {
+          cacheRemoveNodes.forEach((node) => {
+            let revertItem = graph.addItem("node", node);
+            if (node.config.isLock) {
+              revertItem.lock();
+            }
+          });
+          cacheRemoveEdges.forEach((edge) => {
+            graph.addItem("edge", edge);
+          });
+        }, 2000);
+      },
+    },
+  };
+};
+
 export {
   allNodesIsSyncNode,
   combosToG6,
@@ -1877,4 +1926,5 @@ export {
   TopoAlarmTool,
   updateArrowColor,
   isIpInSubNet,
+  getSpecialNodes,
 };

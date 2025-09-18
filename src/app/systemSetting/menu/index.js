@@ -223,12 +223,13 @@ export default {
 
       function recombineTree(data) {
         for (let i = 0; i < data.length; i++) {
+          console.log('data', data[i], data[i].title)
           data[i] = {
             children: data[i].children,
             value: data[i].name + '~~' + data[i].url,
             label: data[i].title,
             name: data[i].name,
-            disabled: ['outer','carousel'].includes(data[i].type) || data[i].name === 'menu' ,
+            disabled: ['outer','carousel'].includes(data[i].type) || data[i].name === 'menu' || data[i].flag === '1' ,
           }
           if (data[i].children && data[i].children.length === 0) {
             delete data[i].children;
@@ -425,11 +426,27 @@ export default {
         this.form.title = this.form.name
       }
       if (this.form.type === 'carousel') {
+
         // 相当于get form 的过程
         if (!this.form.parameters.tabs) {
           this.form.parameters.tabs = this.carouselTabs;
         } else {
           this.carouselTabs = this.form.parameters.tabs;
+          this.carouselTabs.forEach(item => {
+            if (item.value) {
+              let leafId = item.value.at(-1);
+              if (leafId) {
+                leafId = leafId.split("-")[0];
+              }
+              // 查找leafId 是否在 this.carouselTopoTree 中
+              const found = this.findInTree(this.carouselTopoTree, leafId);
+              if (!found) {
+                // 如果未找到，可能需要处理无效的leafId
+                delete item.value;
+              }
+            }
+          });
+
         }
         if (!this.form.parameters.carouselInterval) {
           this.form.parameters.carouselInterval = 5;
@@ -853,6 +870,35 @@ export default {
       }
       return null;
     },
+    /**
+     * 在树结构中根据ID查找节点
+     * @param {Array} tree - 树结构数据
+     * @param {string} id - 要查找的节点ID
+     * @returns {Object|null} 找到的节点或null
+     */
+    findInTree(tree, id) {
+      if (!tree || !Array.isArray(tree) || !id) {
+        return null;
+      }
+
+      for (let i = 0; i < tree.length; i++) {
+        const node = tree[i];
+        // 检查当前节点的value是否包含指定的ID
+        if (node.isLeaf && node.id === Number(id) ) {
+          return node;
+        }
+
+        // 递归检查子节点
+        if (node.children && node.children.length > 0) {
+          const found = this.findInTree(node.children, id);
+          if (found) {
+            return found;
+          }
+        }
+      }
+
+      return null;
+    },
     carouselOptionsVisibleChange(visible) {
       const currentName = this.currentLeftMenu.name;
       // 查找carouselOptions里面的name 等于 currentName 的item
@@ -861,6 +907,6 @@ export default {
         // 如果找到了对应的项，可以在这里处理
         targetItem.disabled = visible;
       }
-    }
+    },
   },
 };

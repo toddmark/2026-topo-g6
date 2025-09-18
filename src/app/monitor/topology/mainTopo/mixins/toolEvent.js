@@ -1,5 +1,5 @@
 import G6 from "@antv/g6";
-import { getAlignType, executeAnimation, isFloatImgById, Grid, formatEdgeLabel, floatImageTool, TopoAlarmTool } from "../../g6Assets/utils";
+import { getAlignType, executeAnimation, isFloatImgById, Grid, formatEdgeLabel, floatImageTool, TopoAlarmTool, getSpecialNodes } from "../../g6Assets/utils";
 import { mode } from "crypto-js";
 import { nodeLabelOptions, linkLabelOptions, floatBg, layoutWithoutSub } from "../../constant";
 import { exportPosition, getTopology, importPosition } from "@/api/topology";
@@ -401,8 +401,14 @@ export default {
             return;
           }
 
+          const specialNodes = getSpecialNodes(this.graph);
+          specialNodes.LockedNodesTool.remove();
+          const renderDataAfterRemove = this.graph.save();
+
           if (layoutWithoutSub.includes(topoToolVue.layoutType)) {
+
             // !布局树形特殊处理 http://192.168.7.24:8585/browse/NMS2-2017
+
             if (!layoutConfig[topoToolVue.layoutType]) {
               layoutConfig = { type: topoToolVue.layoutType };
               this.graph.updateLayout(layoutConfig);
@@ -414,15 +420,16 @@ export default {
             setTimeout(() => {
               this.graph.positionsAnimate();
             }, 0);
+
           } else {
             const subgraphLayout = new G6.Layout[
               layoutConfig[topoToolVue.layoutType].type
             ](layoutConfig[topoToolVue.layoutType]);
-            const lockedCombos = renderData.combos
+            const lockedCombos = renderDataAfterRemove.combos
               .filter((item) => item.config.isLock)
               .map((item) => item.id);
 
-            const renderDataNodes = renderData.nodes.filter(
+            const renderDataNodes = renderDataAfterRemove.nodes.filter(
               (item) =>
                 !item.config.isLock &&
                 (item.comboId ? !lockedCombos.includes(item.comboId) : true)
@@ -430,7 +437,7 @@ export default {
 
             subgraphLayout.init({
               nodes: renderDataNodes,
-              combos: renderData.combos.filter((item) => !item.config.isLock),
+              combos: renderDataAfterRemove.combos.filter((item) => !item.config.isLock),
               // edges: renderData.edges,
             });
 
@@ -440,6 +447,7 @@ export default {
             // 图实例根据数据更新节点位置
             this.graph.positionsAnimate();
           }
+          specialNodes.LockedNodesTool.add();
 
           break;
 
