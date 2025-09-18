@@ -137,7 +137,7 @@ import { getString } from "@/utils/index";
 import { getTabDomInfo } from "./utils";
 import { groupViews } from "@/store/utils/constant";
 
-const hoverTime = 200;
+const hoverTime = 0;
 
 export default {
   components: {
@@ -535,7 +535,7 @@ export default {
     initContextMenu() {
       // 鼠标点击其他位置时隐藏菜单
       window.addEventListener("click", this.hideCustomMenu);
-      document.addEventListener("click", this.hideMoreMenu);
+      window.addEventListener("click", this.hideMoreMenu);
     },
     hideCustomMenu() {
       let _menu = document.querySelector("#cm" + this.customMenuId);
@@ -810,7 +810,7 @@ export default {
         const target = e.target;
         this.morebtnTags.last = target;
         this.morebtnTags.currnet = e.target.querySelector('.tag-group-dropmenu-more');
-        this.morebtnTags.currnet.style.left = target.getBoundingClientRect().left - 238 + 'px';
+        this.morebtnTags.currnet.style.left = target.getBoundingClientRect().left - 228 + 'px';
         this.morebtnTags.currnet.style.top = target.getBoundingClientRect().top + 'px';
         const body = document.body;
         body.appendChild(this.morebtnTags.currnet);
@@ -831,7 +831,7 @@ export default {
     dropMenuMouseLeave(e) {
       this.morebtnTags.showDrop = false;
       this.hideSecondMenu();
-      this.showMoreList = false;
+      // this.showMoreList = false;
     },
     hideSecondMenu() {
       this.morebtnTags.last?.appendChild(this.morebtnTags.currnet);
