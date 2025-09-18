@@ -8,7 +8,7 @@
       padding: showSwitch ? '2px 4px 2px 0px' : '2px 4px 2px 0px',
       right: showSwitch ? 'unset' : '0',
     }" chosen-class="chosen" force-fallback="true" group="people" animation="1000" :options="{ delay: 50 }"
-      draggable="not-not-tab-item-container">
+      draggable=".tab-item-container" @end="handleDrag">
       <!-- tab-item-container 不要设置其他样式，有其他样式在.tab-item中设置 -->
       <div class="tab-item-container" :class="['tab-item-index' + index]" v-for="(tag, index) in visitedViews"
         :key="tag.fullPath" :data-path="tag.fullPath">
@@ -68,7 +68,7 @@
 
     <!-- 右侧更多按钮 -->
     <el-popover v-model="showMoreList" v-if="showSwitch" placement="top-start" width="240"  trigger="manual" :visible-arrow="false">
-      <ul class="tag-view-more-btn-list">
+      <ul class="tag-view-more-btn-list" ref="moreBtnListRef">
         <li v-for="(tag, index) in visitedViews" :class="[tag.path === $route.path ? 'active' : '']" >
           <span :title="getTabText(tag)" class="tab-title"@click="changeTopNav(tag)">
             <i class="iconfont tag-front-icon">&#xe6fd;</i>{{ getTabText(tag) }}
@@ -835,6 +835,30 @@ export default {
     },
     hideSecondMenu() {
       this.morebtnTags.last?.appendChild(this.morebtnTags.currnet);
+    },
+    handleDrag(event) {
+      const {oldIndex, newIndex} = event;
+      if (this.showSwitch) {
+        const moreBtnList = this.$refs.moreBtnListRef.children;
+        console.log(`☢️ ~ handleDrag ~ moreBtnList:`, moreBtnList)
+        // moreBtnList 是一个HTMLCollection 的数据合集，根据 oldIndex 和 newIndex 获取对应的DOM元素,并且交换位置
+        if (oldIndex !== newIndex && moreBtnList.length > Math.max(oldIndex, newIndex)) {
+          // 将HTMLCollection转换为数组以便操作
+          const listArray = Array.from(moreBtnList);
+          const movedItem = listArray[oldIndex];
+          const parent = movedItem.parentNode;
+
+          if (newIndex > oldIndex) {
+            // 向后移动：将元素插入到目标位置之后
+            const targetItem = listArray[newIndex];
+            parent.insertBefore(movedItem, targetItem.nextSibling);
+          } else {
+            // 向前移动：将元素插入到目标位置之前
+            const targetItem = listArray[newIndex];
+            parent.insertBefore(movedItem, targetItem);
+          }
+        }
+      }
     }
 
   },
