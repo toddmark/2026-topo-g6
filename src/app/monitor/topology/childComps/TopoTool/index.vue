@@ -2,24 +2,24 @@
   <div class="header-tools">
     <div id="topo-header-tools-panel" class="tools-panel" :class="showAddList && 'active'"
       :data-isedit="isEdit.toString()">
-      <el-tooltip key="preview" v-if="isEdit && graph" content="退出编辑" v-permission="handlePermission()"
+      <el-tooltip key="preview" v-if="isEdit && graph && handlePermission()" content="退出编辑"
         placement="bottom">
         <span @click="clickToolItem('preview')" class="tools-item">
           <hite-svg-theme icon="#icon-tuichubianji" />
         </span>
       </el-tooltip>
-      <el-tooltip key="save" v-if="isEdit && graph" v-permission="handlePermission()" content="保存" placement="bottom">
+      <el-tooltip key="save" v-if="isEdit && graph && handlePermission()"  content="保存" placement="bottom">
         <span @click="clickToolItem('save')" class="tools-item" :class="isSaving ? 'not-allow' : ''">
           <hite-svg-theme icon="#icon-baocun" />
         </span>
       </el-tooltip>
-      <el-tooltip key="edit" v-if="!isEdit && graph" v-permission="handlePermission()" content="编辑" placement="bottom">
+      <el-tooltip key="edit" v-if="!isEdit && graph && handlePermission()"  content="编辑" placement="bottom">
         <span @click="clickToolItem('edit')" class="tools-item">
           <hite-svg-theme icon="#icon-bianji" />
         </span>
       </el-tooltip>
 
-      <div key="divider-alpha" v-if="graph" v-permission="handlePermission()">
+      <div key="divider-alpha" v-if="graph && handlePermission()" >
         <el-divider class="tools-divider" direction="vertical"></el-divider>
       </div>
 
@@ -348,7 +348,7 @@
       <template v-if="isEdit && graph && !isSubnet">
         <!-- 同步设置 thales版本 -->
         <template v-if="$$hiteConfig.topo.config.toolbar.syncDialog">
-          <el-tooltip v-permission="handlePermission()" key="syncDialog" content="同步设置" placement="bottom">
+          <el-tooltip v-if="handlePermission()"  key="syncDialog" content="同步设置" placement="bottom">
             <span @click="clickToolItem('syncDialog')" class="tools-item">
               <hite-svg-theme slot="reference" :icon="{
                 dark: '#icon-tongbushezhi',
@@ -414,8 +414,8 @@
         </span>
       </el-tooltip>
       <!-- 导入 -->
-      <el-tooltip key="import" v-if="!isEdit && !isWholeNetTopo(toolConfig.name)" content="导入"
-        v-permission="handlePermission()" placement="bottom">
+      <el-tooltip key="import" v-if="!isEdit && !isWholeNetTopo(toolConfig.name) && handlePermission()" content="导入"
+         placement="bottom">
         <span @click="clickToolItem('importPosition')" class="tools-item">
           <hite-svg-theme icon="#icon-huanyuanweizhi" />
         </span>
@@ -580,7 +580,7 @@
         </div>
       </el-autocomplete>
 
-      <div v-permission="handlePermission()" v-if="showSaveTip && !isEdit" class="save-tip">
+      <div  v-if="showSaveTip && !isEdit && handlePermission()" class="save-tip">
         <p class="text">
           <i class="el-icon-info icon" />
           提示：当前拓扑图图元位置已修改，是否保存？
@@ -589,7 +589,7 @@
         <hite-button class="btn" type="default" @click="clickToolItem('gotoLastSaveData')">还原</hite-button>
       </div>
 
-      <el-tooltip key="statistic" class="statistic" v-permission="handlePermission()" content="资源统计" placement="bottom">
+      <el-tooltip v-if="handlePermission()" key="statistic" class="statistic"  content="资源统计" placement="bottom">
         <el-popover placement="bottom-start" v-model="statisVisible">
           <span slot="reference" @click="clickToolItem('statistic')" class="tools-item">
             <hite-svg-theme icon="#icon-ziyuantongji" />
