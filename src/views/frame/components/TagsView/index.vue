@@ -840,7 +840,6 @@ export default {
       const {oldIndex, newIndex} = event;
       if (this.showSwitch) {
         const moreBtnList = this.$refs.moreBtnListRef.children;
-        console.log(`☢️ ~ handleDrag ~ moreBtnList:`, moreBtnList)
         // moreBtnList 是一个HTMLCollection 的数据合集，根据 oldIndex 和 newIndex 获取对应的DOM元素,并且交换位置
         if (oldIndex !== newIndex && moreBtnList.length > Math.max(oldIndex, newIndex)) {
           // 将HTMLCollection转换为数组以便操作
