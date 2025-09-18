@@ -17,7 +17,9 @@ import {
 
 import alarmService from "@/api/monitor/alarmService";
 import { alarmStatistic } from "@/api/topology";
-import GraphTool from "../../g6Class/graph.c";
+import GraphTool from "../../g6Class/graph.c.js";
+import NodeTool from "../../g6Class/node.c.js";
+
 
 
 export default {
@@ -520,6 +522,15 @@ export default {
       }
       // 画布渲染
       graph.render();
+
+
+      const nodeTool = new NodeTool(this.topoData);
+      const nullXNode = nodeTool.getNullXNode();
+      // nullXNode.forEach(item => {
+      //   const node = graph.findById(item.id);
+      //   node.hide();
+      // })
+      nodeTool.layoutNullPosNode(this.graph);
 
       if (
         options?.notMove &&
