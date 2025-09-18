@@ -223,12 +223,13 @@ export default {
 
       function recombineTree(data) {
         for (let i = 0; i < data.length; i++) {
+          console.log('data', data[i], data[i].title)
           data[i] = {
             children: data[i].children,
             value: data[i].name + '~~' + data[i].url,
             label: data[i].title,
             name: data[i].name,
-            disabled: ['outer','carousel'].includes(data[i].type) || data[i].name === 'menu' ,
+            disabled: ['outer','carousel'].includes(data[i].type) || data[i].name === 'menu' || data[i].flag === '1' ,
           }
           if (data[i].children && data[i].children.length === 0) {
             delete data[i].children;
