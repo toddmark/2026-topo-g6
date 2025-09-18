@@ -197,7 +197,7 @@
           </div>
         </div>
       </div>
-      <div class="more-message" v-if="showMore">
+      <div class="more-message" v-if="showMore && adaptive">
         <p>
           <span @click="goAlarm" class="more-text" :style="'cursor:' + (adaptive? 'pointer': 'not-allowed')">
             <i class="more-icon el-icon-d-arrow-right" :style="'color:' + (adaptive? '#18AFFF': 'var(--basic-font-color)')"></i><br/>
@@ -370,8 +370,12 @@ export default {
         }
       ).sort((a, b) => b.value - a.value),
       alarmLevelCount: alarmLevelCount,
-      sysConfig: ''
+      sysConfig: '',
+      isUseInDialog: false,
     }
+  },
+  created() {
+    this.isUseInDialog = this.checkDialogContext();
   },
   mounted() {
     // this.initAlarmLevelCount()
@@ -384,7 +388,7 @@ export default {
   },
   computed: {
     adaptive() {
-      if (this.$$dialogOpen) {
+      if (this.isUseInDialog) {
         return false
       }
       return true
