@@ -235,7 +235,7 @@
                       label: 'V1',
                       value: 1
                     }, {
-                      label: 'V1/V2C',
+                      label: 'V2C',
                       value: 2
                     }, {
                       label: 'V3',
