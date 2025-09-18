@@ -22,6 +22,12 @@
           key="nopage"
           v-else-if="showTable"
         >
+          <template v-slot:row="data">
+            <!-- 需要换行的列 -->
+            <template v-if="isWrapTextColumn({ column: data.column })">
+              <hite-cell-tooltip class="wrap-cell-tooltip" :value="data.row[data.column.name]" />
+            </template>
+          </template>
         </hite-static-table>
       </div>
       <div class="pagination" v-if="settingData.isPage">
@@ -256,7 +262,7 @@
               }
               filteredValue = this.changefilterContentType(metricsItem)
             }
-            return {
+            const column = {
               name: metricsItem.name,
               // label: metricsItem && metricsItem.unit? metricsItem.label + '('+ metricsItem.unit +')': metricsItem.label,
               label: label,
@@ -272,6 +278,12 @@
               filteredValue
             }
 
+            // 判断是否需要换行显示
+            if (this.isWrapTextColumn({ column })) {
+              column.type = "template";
+            }
+
+            return column;
           })
           if(data.objectList != null && data.objectList.length > 0) {
             this.page = data.objectList
@@ -486,7 +498,18 @@
         } else {
           return null
         }
-      }
+      },
+      isWrapTextColumn(args = {}) {
+        const { column } = args;
+        const { indicator } = this.settingData;
+        // mysql会话的执行SQL列需要换行显示
+        const wrapTextIndicators = ["mysql_process.info"];
+        const isWrapTextIndicator = wrapTextIndicators.includes(
+          `${indicator}.${column.name}`
+        );
+
+        return isWrapTextIndicator;
+      },
     },
   }
 </script>
@@ -678,6 +701,13 @@
         white-space: nowrap;
         height: 36px;
         line-height: 36px;
+      }
+    }
+    .wrap-cell-tooltip {
+      ::v-deep {
+        .link-tooltip-text {
+          white-space: initial !important;
+        }
       }
     }
   }
