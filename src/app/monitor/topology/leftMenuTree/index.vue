@@ -761,8 +761,16 @@ export default {
           const node = graph.findById(data.data.id);
           node.setState("selected", true);
           graph.focusItem(node);
+          console.log(`☢️ ~ node:`, node)
           this.lastFocus = node;
         }
+        return;
+      }
+
+      if (!data.isLeaf) {
+        // 点击文件夹切换展开状态
+        const currentState = this.$refs.tree.store.nodesMap[`${data.id}-${data.isLeaf}`].expanded;
+        this.$refs.tree.store.nodesMap[`${data.id}-${data.isLeaf}`].expanded = !currentState;
         return;
       }
 
