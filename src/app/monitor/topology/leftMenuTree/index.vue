@@ -700,7 +700,6 @@ export default {
                     // 不管成功还是失败，都要去刷新树，这里有可能同步更快导致500
                     setTimeout(() => {
                       this.getCategoryTree(successCall);
-                      console.log("???")
                     }, 2000);
                   });
                 }
@@ -761,7 +760,6 @@ export default {
           const node = graph.findById(data.data.id);
           node.setState("selected", true);
           graph.focusItem(node);
-          console.log(`☢️ ~ node:`, node)
           this.lastFocus = node;
         }
         return;
