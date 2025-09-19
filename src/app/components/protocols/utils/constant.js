@@ -33,7 +33,6 @@ export const handlerTypeOpts = [
 ];
 
 export const versionOpts = [
-  { value: 1, label: "V1" },
   { value: 2, label: "V1/V2C" },
   { value: 3, label: "V3" },
   // { value: 3, label: "v3" },
