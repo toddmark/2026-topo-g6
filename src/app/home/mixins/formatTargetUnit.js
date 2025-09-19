@@ -133,7 +133,7 @@ export default {
         if (str.endsWith(".00")) {
           str = str.substring(0, str.length);
         }
-  
+
         if(reg.test(unit)) {
           if(unitStr != null) {
             return str + (showUnit? unit.replaceAll(magnitudeStr, magnitudeStr.toLocaleUpperCase()).replaceAll(unitStr, 'B'): '')

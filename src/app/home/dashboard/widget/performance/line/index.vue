@@ -298,7 +298,8 @@ export default {
                   return value
                 }
                 if(targetUnit) {
-                  return this.__tFormatTargetUnit({value: value, unit: this.form[leftYAxisIndexs[0]].unit, targetUnit: targetUnit, indicatorName: this.form[leftYAxisIndexs[0]].indicatorName, itemName: this.form[leftYAxisIndexs[0]].indicatorItemName })
+                  const fixed = this.__getDecimalPlaces({num: value})
+                  return this.__tFormatTargetUnit({value: value, unit: this.form[leftYAxisIndexs[0]].unit, targetUnit: targetUnit, fixed, indicatorName: this.form[leftYAxisIndexs[0]].indicatorName, itemName: this.form[leftYAxisIndexs[0]].indicatorItemName })
                 } else {
                   return this.__indicatoItemFormatUnit({value: value, unit: this.form[leftYAxisIndexs[0]].unit, indicatorName: this.form[leftYAxisIndexs[0]].indicatorName, itemName: this.form[leftYAxisIndexs[0]].indicatorItemName})
                 }
