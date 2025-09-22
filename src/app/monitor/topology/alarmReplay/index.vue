@@ -72,7 +72,7 @@
                 circle
                 class="replay-btn"
                 :disabled="
-                  !form.timeRange[0] || form.timeRange[0] === form.timeRange[1]
+                  !form.timeRange || form.timeRange[0] === form.timeRange[1]
                 "
                 @click.stop="changeOperate('pre')"
               >
@@ -105,7 +105,7 @@
                 circle
                 class="replay-btn"
                 :disabled="
-                  !form.timeRange[0]|| form.timeRange[0] === form.timeRange[1]
+                  !form.timeRange|| form.timeRange[0] === form.timeRange[1]
                 "
                 @click="alarmPlay"
               >
@@ -122,7 +122,7 @@
                 circle
                 class="replay-btn"
                 :disabled="
-                  !form.timeRange[0] || form.timeRange[0] === form.timeRange[1]
+                  !form.timeRange || form.timeRange[0] === form.timeRange[1]
                 "
                 @click="changeOperate('next')"
               >
@@ -139,7 +139,7 @@
         </div>
       </div> -->
     </div>
-    <div v-if="form.timeRange[0]" class="time-scan-container" ref="timeScan">
+    <div v-if="form.timeRange && form.timeRange[0]" class="time-scan-container" ref="timeScan">
       <div :style="timeScanStyle" class="time-scan">
         <TimeRangeSlider
           :initialStart="0"
@@ -147,6 +147,8 @@
           :totalTime="timeLineTotalTime"
           :timeRange="form.timeRange"
           :interval="interval"
+          :currentTime="currentTime"
+          @range-change="rangeChange"
         />
       </div>
     </div>
@@ -330,7 +332,7 @@
     overflow: auto;
   }
   .time-scan {
-    min-width: 100%;
+    // min-width: 100%;
   }
 }
 </style>

@@ -642,5 +642,8 @@ export default {
         });
       });
     },
+    rangeChange(val) {
+      this.currentTime = val.currentTime;
+    }
   },
 };

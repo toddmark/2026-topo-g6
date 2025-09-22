@@ -49,13 +49,18 @@ export default {
     interval: {
       type: Number,
       default: 60
+    },
+    currentTime: {
+      type: Number,
+      default: 0
     }
+
   },
   data() {
     return {
-      // 范围选择的开始时间
+      // 范围选择的开始时间(秒)
       rangeStart: this.initialStart,
-      // 范围选择的结束时间
+      // 范围选择的结束时间(秒)
       rangeEnd: this.initialEnd,
       // 拖拽状态
       isDragging: false,
@@ -65,6 +70,8 @@ export default {
       dragStartX: 0,
       dragStartRangeStart: 0,
       dragStartRangeEnd: 0,
+      // 防抖定时器
+      rangeChangeTimer: null,
     };
   },
   computed: {
@@ -85,6 +92,26 @@ export default {
     duration() {
       return this.rangeEnd - this.rangeStart;
     },
+
+    // 计算刻度间隔
+    oneTick() {
+      return this.totalTime / this.interval;
+    }
+  },
+  watch: {
+    currentTime(newVal){
+      const offset = (newVal - new Date(this.timeRange[0]).getTime())/1000;
+      this.rangeEnd = offset;
+    },
+    timeRange(newVal) {
+      this.getTimeScanData();
+    },
+    rangeEnd(newVal) {
+      this.rangeEnd = Math.floor(newVal/this.interval) * this.interval;
+    }
+  },
+  mounted() {
+    this.getTimeScanData();
   },
   methods: {
     // 格式化时间显示 (秒转为 MM:SS)
@@ -209,7 +236,7 @@ export default {
       } else if (this.resizeType === "right") {
         let newEnd = this.dragStartRangeEnd + deltaTime;
         // 限制最小范围(例如10秒)
-        newEnd = Math.max(newEnd, this.rangeStart + 10);
+        newEnd = Math.max(newEnd, this.rangeStart);
         // 限制边界
         newEnd = Math.min(this.totalTime, newEnd);
         this.rangeEnd = newEnd;
@@ -232,11 +259,18 @@ export default {
 
     // 触发范围变更事件
     emitRangeChange() {
-      this.$emit("range-change", {
-        start: this.rangeStart,
-        end: this.rangeEnd,
-        duration: this.duration,
-      });
+      // 用debounce来限制触发频率
+      if (this.rangeChangeTimer) {
+        clearTimeout(this.rangeChangeTimer);
+      }
+      this.rangeChangeTimer = setTimeout(() => {
+        this.$emit("range-change", {
+          start: this.rangeStart,
+          end: this.rangeEnd,
+          duration: this.duration,
+          currentTime: new Date(this.timeRange[0]).getTime() + this.rangeEnd * 1000
+        });
+      }, 100); // 100ms的防抖延迟
     },
 
     // 触发容器滚动事件
@@ -257,19 +291,31 @@ export default {
 
       // 生成刻度线
       let ticks = '';
+      let count = 0;
 
-      const totlaLength = this.totalTime / this.interval;
+      const totalLength = this.oneTick;
 
-      for (let time = 0; time <= totlaLength; time ++) {
-
+      for (let time = 0; time <= totalLength; time ++) {
+        // 每隔10个刻度线添加一个时间标签
+        if (count % 20 === 0) {
+          const timeLabelStamp = new Date(this.timeRange[0]).getTime() + this.interval * time * 1000;
+          const timeLabel = this.__formatTime(timeLabelStamp);
+          ticks += `<div class="time-label" style="left: ${time * 10}px;">${timeLabel}</div>`;
+        }
+        count++;
         // 添加刻度线元素，固定宽度为5px
         ticks += `
           <div class="time-tick" style="left: ${time * 10}px; width: 3px;"></div>
         `;
       }
 
+
       // 添加刻度线容器
       return `<div class="time-ticks">${ticks}</div>`;
+    },
+
+    getTimeScanData() {
+      console.log(`☢️ ~ getTimeScanData ~ getTimeScanData:`)
     }
   },
 
@@ -279,6 +325,10 @@ export default {
     document.removeEventListener("mouseup", this.stopDrag);
     document.removeEventListener("mousemove", this.onResize);
     document.removeEventListener("mouseup", this.stopResize);
+    // 清理防抖定时器
+    if (this.rangeChangeTimer) {
+      clearTimeout(this.rangeChangeTimer);
+    }
   },
 };
 </script>
@@ -287,6 +337,7 @@ export default {
 .time-range-slider {
   .timeline {
     position: relative;
+    margin-left: 65px;
     width: 100%;
     height: 50px;
     border-radius: 4px;
@@ -308,19 +359,14 @@ export default {
       top: 0;
       height: 100%;
       background-color: rgba(64, 158, 255, 0.3);
-      border-radius: 4px;
       cursor: default;
       min-width: 10px;
-      z-index: 3;
 
       .handle {
         position: absolute;
-        top: 50%;
-        width: 8px;
-        height: 20px;
-        background-color: #409eff;
-        transform: translateY(-50%);
-        border-radius: 4px;
+        width: 3px;
+        height: 50px;
+        background-color: #004F87;
         cursor: col-resize;
 
         &.left-handle {
@@ -328,7 +374,7 @@ export default {
         }
 
         &.right-handle {
-          right: -4px;
+          right: -3px;
           z-index: 9;
         }
       }
@@ -340,7 +386,7 @@ export default {
         top: 5px;
         left: 0;
         right: 0;
-        height: 20px;
+        height: 86px;
         transform: translateY(-50%);
         z-index: 4;
         pointer-events: none;
@@ -352,8 +398,14 @@ export default {
           height: 22px;
           background-color: #909399;
         }
+        .time-label {
+          position: absolute;
+          margin-left: -65px;
+          bottom: 0;
+          width: 130px;
+          font-size: 12px;
+        }
       }
-
     }
   }
 }
