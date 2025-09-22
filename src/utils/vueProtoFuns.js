@@ -633,7 +633,8 @@ export default {
         ...alarmLevelObj[Number(item.value)],
         // name: this.$$hiteConfig.alarm.config.alarmLevelColor[item.value],
         label: item.label,
-        color: this.$$hiteConfig.alarm.config.alarmLevelColorValue[item.value]
+        color: this.$$hiteConfig.alarm.config.alarmLevelColorValue[item.value],
+        level: item.value
       };
     })
 

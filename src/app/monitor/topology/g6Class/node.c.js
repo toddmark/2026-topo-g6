@@ -17,7 +17,6 @@ class NodeTool {
     // const viewPoint = graph.getViewPort();
     // console.log(`☢️ ~ NodeTool ~ layoutNullPosNode ~ viewPoint:`, viewPoint)
     const viewPortCenterPoint = graph.getViewPortCenterPoint();
-    console.log(`☢️ ~ NodeTool ~ layoutNullPosNode ~ viewPortCenterPoint:`, viewPortCenterPoint)
     const startPos = graph.getPointByClient(viewPortCenterPoint.x, viewPortCenterPoint.y);
     const newPos = calculateNodePositions(this.nullPosNode, this.hasPosNode, {
       startX: startPos.x - viewPortCenterPoint.x,
@@ -36,7 +35,6 @@ class NodeTool {
         });
       }
     });
-    console.log(`☢️ ~ NodeTool ~ layoutNullPosNode ~ newPos:`, newPos)
   }
 }
 export default NodeTool;
