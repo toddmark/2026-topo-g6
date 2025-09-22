@@ -195,29 +195,13 @@
         <hite-button type="default" @click="closeTrapBackupList">取消</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog class="common-dialog" title="人工恢复" :visible.sync="dialogEnsureVisible" width="600px" @close="closeEnsure">
-      <hite-form :model="ensureForm" :rules="ensureRules" label-position="right" label-width="100px" ref="ensureForm"
-        class="dialog-form leave-message-entry-form">
-        <hite-form-item label="再次告警提醒" prop="delay" v-if="currTreeType !== 'storm'">
-          <hite-radio-group v-model="ensureForm.delayTime" :options="delayTimeOptions">
-          </hite-radio-group>
-        </hite-form-item>
-        <hite-form-item class="form-item-deleted" label="恢复后删除" prop="deleted">
-          <hite-checkbox
-            class="checkbox-is-delete"
-            v-model="ensureForm.deleted"
-          >人工恢复后删除当前告警记录，不会出现在历史告警中</hite-checkbox>
-        </hite-form-item>
-        <!-- 如果恢复后删除，确认信息不需要再展示 -->
-        <hite-form-item v-if="!ensureForm.deleted" label="确认信息" prop="confirmData.confirmInfo">
-          <hite-input v-model="ensureForm.confirmData.confirmInfo" placeholder="请输入" type="textarea" maxlength="1000" :rows="4"></hite-input>
-        </hite-form-item>
-      </hite-form>
-      <div slot="footer" class="dialog-footer">
-        <hite-button type="default" @click="closeEnsure">取消</hite-button>
-        <hite-button @click="confirmEnsureAlarm">确定</hite-button>
-      </div>
-    </hite-dialog>
+    <batch-recover-dialog
+      v-if="batchRecoverDialogCfg.visible"
+      :visible="batchRecoverDialogCfg.visible"
+      :form="batchRecoverDialogCfg.form"
+      :currTreeType="currTreeType"
+      @close="closeEnsure"
+    />
     <hite-dialog
       class="common-dialog"
       title="告警延迟"

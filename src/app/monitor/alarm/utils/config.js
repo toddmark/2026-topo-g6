@@ -26,17 +26,17 @@ export const getDefaultTrapRuleForm = (args = {}) => {
 
   return {
     alarmConfig: {
-      filters: []
+      filters: [],
     },
     enable: true,
     ip: "",
     label: "",
-    flag: flag ||"1",
+    flag: flag || "1",
     level: 1,
     oid: "",
     alarmSpecific: "",
     restoreConfig: {
-      filters: []
+      filters: [],
     },
     trapType: "",
     restoreTrapType: "",
@@ -46,7 +46,7 @@ export const getDefaultTrapRuleForm = (args = {}) => {
     version: "V1",
     noticeMethodId: null,
   };
-}
+};
 export const formatIpCollectedValue = (args = {}) => {
   let { value } = args;
 
@@ -69,4 +69,22 @@ export const formatCollectedValue = (args = {}) => {
       : {};
 
   return value;
+};
+
+export const getBatchRecoverDialogCfg = () => {
+  return {
+    visible: false,
+    form: {
+      alarmIds: [],
+      delayTime: 0,
+      confirmData: {
+        confirmInfo: "",
+      },
+      deleted: false,
+      timing: false,
+      timeout: null,
+      detectorId: null,
+      detectorLabel: "",
+    },
+  };
 };

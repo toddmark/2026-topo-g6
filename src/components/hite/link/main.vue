@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div v-if="isUseInDialog" class="hite-not-link">
+    <div v-if="isUseInDialog && notLinkSwitch" class="hite-not-link">
       <slot></slot>
     </div>
     <template v-else>
@@ -33,6 +33,11 @@
       border: {
         type: Boolean,
         default: false
+      },
+      // 是否进行非链接判断
+      notLinkSwitch: {
+        type: Boolean,
+        default: true,
       },
       disabled: Boolean,
       href: String,

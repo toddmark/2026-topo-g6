@@ -7,7 +7,8 @@ import AlarmLabel from '@/app/components/alarm/label';
 import DebounceUtil from "@/utils/lodash/debounceUtil";
 import { deleteAlarm, deleteAllAlarms } from "./utils/request";
 import RecoverDialog from "./components/recoverDialog/index.vue";
-import { getRecoverDialogCfg } from "./utils/config";
+import BatchRecoverDialog from "./components/batchRecoverDialog/index.vue";
+import { getRecoverDialogCfg, getBatchRecoverDialogCfg } from "./utils/config";
 import { getAlarmTypeArray, getAlarmTypeString } from "./utils/index";
 
 export default {
@@ -15,6 +16,7 @@ export default {
   components: {
     AlarmLabel,
     RecoverDialog,
+    BatchRecoverDialog,
   },
   data() {
     const { treeData } = getTreeData();
@@ -337,21 +339,13 @@ export default {
         sort: { column: 'alarmTime', order: 'desc'},
       },
       trapBackupPage: [],
-      ensureForm: {
-        alarmIds: [],
-        delayTime: 0,
-        confirmData: {
-          confirmInfo: "",
-        },
-        deleted: false,
-      },
       ensureRules: {
         'confirmData.confirmInfo': [
           { required: true, message: '不能为空', trigger: 'blur' }
         ]
       },
+      batchRecoverDialogCfg: getBatchRecoverDialogCfg(),
       recoverDialogCfg: getRecoverDialogCfg(),
-      dialogEnsureVisible: false,
       dialogDelayAlarmVisible: false,
       delayTimeOptions: [{
         label: "不延迟",
@@ -607,15 +601,13 @@ export default {
       })
     },
     closeEnsure() {
-      this.dialogEnsureVisible = false
-      this.ensureForm.alarmIds = []
-      this.ensureForm.delayTime = 0
-      this.ensureForm.confirmData.confirmInfo = ""
-      this.ensureForm.deleted = false;
+      this.batchRecoverDialogCfg = getBatchRecoverDialogCfg();
     },
-    ensureAlarm({ id }) {
-      this.ensureForm.alarmIds = [id]
-      this.dialogEnsureVisible = true
+    ensureAlarm({ id, detectorId, detectorLabel }) {
+      this.batchRecoverDialogCfg.form.alarmIds = [id]
+      this.batchRecoverDialogCfg.form.detectorId = detectorId
+      this.batchRecoverDialogCfg.form.detectorLabel = detectorLabel
+      this.batchRecoverDialogCfg.visible = true
     },
     batchEnsureAlarm() {
       let selection = this.$refs.table.getSelection();
@@ -634,49 +626,13 @@ export default {
         });
         return
       }
-      this.ensureForm.alarmIds = selection.map(item => item.id)
-      this.dialogEnsureVisible = true
-    },
-    confirmEnsureAlarm() {
-      this.$refs.ensureForm.validate(valid => {
-        if(valid) {
-          const params = JSON.parse(JSON.stringify(this.ensureForm))
-          if(this.currTreeType === 'storm') {
-            Reflect.deleteProperty(params, 'delayTime')
-          } else {
-            params.delayTime = params.delayTime <= 0? null: params.delayTime
-          }
-
-          // 如果恢复后删除，那么确认信息为空，因为都已经删除了，确认信息没有用了
-          if (params.deleted) {
-            params.confirmData.confirmInfo = "";
-          } else {
-            const delayLabel = this.delayTimeOptions.find(item => item.value === this.ensureForm.delayTime).label;
-
-            // 如果延迟时间是0，修改前缀
-            if (this.ensureForm.delayTime === 0) {
-              params.confirmData.confirmInfo += '[再次告警：' + delayLabel + ']'
-            } else {
-              params.confirmData.confirmInfo += '[告警延迟' + delayLabel + ']'
-            }
-          }
-
-          alarmService.ensureDelayAlarm(params).then(res => {
-            if (res.status === 200) {
-              this.$message({
-                message: '确认成功',
-                type: 'success',
-              });
-              this.$store.dispatch("app/setAlarmConfirmed", true);
-              this.closeEnsure()
-            } else {
-              this.$errorTip(res.message)
-            }
-          })
-        } else {
-          return false
-        }
-      })
+      this.batchRecoverDialogCfg.form.alarmIds = selection.map(item => item.id)
+      // 如果只有一条数据，设置detectorId和detectorLabel
+      if (selection.length === 1) {
+        this.batchRecoverDialogCfg.form.detectorId = selection[0].detectorId
+        this.batchRecoverDialogCfg.form.detectorLabel = selection[0].detectorLabel
+      }
+      this.batchRecoverDialogCfg.visible = true
     },
     openRecoverDialog(args = {}) {
       const { ids, tip, recoverAll = false, alarmType } = args;
