@@ -7,6 +7,9 @@ import {
 import { getNumber } from "@/utils/index";
 import { preorderTraversal } from "@/utils/tree";
 import store from "@/store/index.js";
+import utils from "@/utils/utils";
+
+const { uuid } = utils;
 
 // 全局混入，关闭tab时清除组件缓存
 Vue.mixin({
@@ -98,6 +101,8 @@ Vue.mixin({
     },
   },
   methods: {
+
+    $uuid: uuid,
     $backPage(params = {}) {
       const toPageParams = getBackPageParams({ vm: this, ...params });
       this.__toPage(toPageParams);
