@@ -58,7 +58,16 @@ export default {
     ...mapMutations({
       SET_SYSTEM_TIME: "app/SET_SYSTEM_TIME",
     }),
+    validate() {
+      return new Promise((resolve) =>
+        this.$refs.form.validate((valid) => resolve(valid))
+      );
+    },
     async save() {
+      const valid = await this.validate();
+
+      if (!valid) return;
+
       this.saving = true;
 
       const { lastSyncTime, ...form } = this.form;
