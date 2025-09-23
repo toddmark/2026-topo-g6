@@ -17,4 +17,5 @@ export const hasUptimeIndicators = Object.freeze([
   "middleware_system", // 中间件
   "database_system", // 数据库
   "snmp_system", // SNMP设备
+  "apache_server_status", // Apache服务器
 ]);
