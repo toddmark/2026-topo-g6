@@ -4,7 +4,8 @@ import { levelOrderTraversal } from "@/utils/tree.js";
 import { getArray } from "@/utils/index.js";
 import { CURRENT, HISTORY } from "./constant";
 
-export const getAllCount = async (params) => {
+export const getAllCount = async (params, args = {}) => {
+  const { isJoinOffline = true } = args;
   try {
     const res = await alarmService.getAlarmCount(params);
     if (res.status == 200) {
@@ -46,13 +47,17 @@ export const getAllCount = async (params) => {
             }
             trapSum += d.count;
           } else if (["perf", "offline"].includes(d.alarmType)) {
-            // 离线告警的数量算在性能告警中
-            if (d.alarmStatus == "ALARM") {
-              perfCurrCount += d.count;
-            } else {
-              perfHisCount += d.count;
+            // 性能告警中，加入离线告警类型，一起统计
+            // 但isJoinOffline为false时，不统计离线告警
+            if (isJoinOffline || d.alarmType == "perf") {
+              // 离线告警的数量算在性能告警中
+              if (d.alarmStatus == "ALARM") {
+                perfCurrCount += d.count;
+              } else {
+                perfHisCount += d.count;
+              }
+              perfSum += d.count;
             }
-            perfSum += d.count;
           } else if (d.alarmType == "storm") {
             if (d.alarmStatus == "ALARM") {
               netStormCurrCount = d.count;
@@ -337,8 +342,9 @@ export const getTreeData = ({
   return { treeData };
 };
 
-export const getTreeDataWithCount = async ({targetTypes = null, excludeAlarmType = null, onlyAlarmOrHistory = null, params = {}} = {}) => {
-  const counts = await getAllCount(params);
+export const getTreeDataWithCount = async (args = {}) => {
+  const {targetTypes = null, excludeAlarmType = null, onlyAlarmOrHistory = null, params = {}, isJoinOffline = true} = args;
+  const counts = await getAllCount(params, { isJoinOffline });
   const { treeData } = getTreeData({ ...counts, targetTypes, excludeAlarmType, onlyAlarmOrHistory});
   let firstCurrCount = null
   for(const node of treeData) {

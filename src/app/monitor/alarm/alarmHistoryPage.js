@@ -325,7 +325,7 @@ export default {
       config = { ...this.config, ...config }
       const model = JSON.parse(JSON.stringify(config));
       model.filters = this.__andFilters(model.filters, this.alarmTimeLineConfig.filters)
-      model.alarmType = getAlarmTypeArray({ currType: model.alarmType });
+      model.alarmType = getAlarmTypeArray({ currType: model.alarmType, isJoinOffline: this.$route.query.isJoinOffline });
 
       if (!this.isExport) {
         alarmService.queryAlarmList(model).then((res) => {
@@ -374,12 +374,16 @@ export default {
       }
     },
     initAlarmCount(params) {
-      return getTreeDataWithCount({ targetTypes: this.targetTypes, excludeAlarmType: this.excludeAlarmType, onlyAlarmOrHistory: this.onlyAlarmOrHistory, params }).then(
-        ({ treeData, firstCurrCount }) => {
-          this.treeData = treeData;
-          this.firstCurrCount = firstCurrCount;
-        }
-      );
+      return getTreeDataWithCount({
+        targetTypes: this.targetTypes,
+        excludeAlarmType: this.excludeAlarmType,
+        onlyAlarmOrHistory: this.onlyAlarmOrHistory,
+        params,
+        isJoinOffline: this.$route.query.isJoinOffline,
+      }).then(({ treeData, firstCurrCount }) => {
+        this.treeData = treeData;
+        this.firstCurrCount = firstCurrCount;
+      });
     },
     renderContent(h, { node, data }) {
       return (
