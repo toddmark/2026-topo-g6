@@ -54,9 +54,6 @@
               :class="pwdExpiredCls(scope.row)"
               :value="__formatTime(scope.row.pwdExpired, 'YYYY-MM-DD HH:mm:ss')"
             />
-            <span v-if="scope.column.name === 'tokenSeconds'">
-              {{scope.row.tokenSeconds===0?'永久':(scope.row.tokenSeconds>0?(scope.row.tokenSeconds+'秒'):'未启用')}}
-            </span>
           </template>
         </hite-main-table>
 
@@ -140,61 +137,6 @@
           :list="importDialogConfig.list"
           @close="closeImportDialog"
         ></import-dialog>
-
-        <hite-dialog
-          title="设置TOKEN有效期"
-          :visible.sync="tokenSettingDialogVisible"
-          width="560px"
-          height="336px"
-          destroy-on-close
-          @close="closeTokenSettingDialog"
-        >
-          <div class="dialog-wrapper dialog-form">
-            <div class="tip">
-              <div class="tip-icon">
-                <img src="@/icons/img/tips.png" style="width: 16px; height: 16px; vertical-align: middle" />
-                <span class="tip-content">-1: 不启用, 0: 不限期, >0: 有效期秒数</span>
-              </div>
-            </div>
-            <hite-form
-              :model="tokenSettingForm"
-              :rules="tokenSettingRules"
-              label-position="right"
-              label-width="110px"
-              ref="tokenSettingForm"
-              class="token-setting-content-form"
-            >
-              <hite-row>
-                <hite-col :span="24">
-                  <hite-form-item label="有效期" prop="tokenSeconds">
-                    <hite-input-number :precision="0" :min="-1" v-model="tokenSettingForm.tokenSeconds"></hite-input-number>
-                  </hite-form-item>
-                </hite-col>
-              </hite-row>
-            </hite-form>
-          </div>
-          <div slot="footer" class="dialog-footer">
-            <hite-button type="default" @click="closeTokenSettingDialog">取消</hite-button>
-            <hite-button :loading="cfmLoading" @click="saveTokenSeconds">确定</hite-button>
-          </div>
-        </hite-dialog>
-
-        <hite-dialog
-          title="生成TOKEN"
-          :visible.sync="generateTokenDialogVisible"
-          width="560px"
-          height="336px"
-          destroy-on-close
-          @close="closeGenerateTokenDialog"
-        >
-          <div class="dialog-wrapper dialog-form">
-            <span>{{generateTokenForm.token}}</span>
-          </div>
-          <div slot="footer" class="dialog-footer">
-            <hite-button @click="copyToken">复制TOKEN</hite-button>
-            <hite-button type="default" @click="closeGenerateTokenDialog">关闭</hite-button>
-          </div>
-        </hite-dialog>
       </div>
     </div>
   </div>
