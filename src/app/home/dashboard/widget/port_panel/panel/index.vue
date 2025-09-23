@@ -1670,6 +1670,8 @@ export default {
         this.loading = true
         resourceService.updatePort(params).then(res => {
           if (res.status === 200) {
+            // 提示成功
+            this.$success(res.message);
             this.refreshPortStatus({ data });
           } else {
             this.loading = false
