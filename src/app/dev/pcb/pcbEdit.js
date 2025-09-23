@@ -1,3 +1,4 @@
+import { copySampleArray } from "@/utils/index";
 import boardCardService from "@/api/dev/boardCardService.js";
 import iconService from "@/api/icon/iconService.js";
 import modelService from "@/api/monitor/modelService.js";
@@ -8,10 +9,13 @@ import pcbEvent from "@/app/dev/pcb/g6Assets/pcbEvent";
 import ResourceModel from "@/app/components/resource-model/index.vue";
 import {debounce} from "lodash";
 
+import PortAliasDialog from "../devicePanel/components/portAliasDialog/index.vue";
+import { getPortAliasDialogCfg } from "../devicePanel/utils/config";
+
 export default {
   name: "pcbEdit",
   mixins: [pcbEvent],
-  components: {metaResource, ImgSetting, ResourceModel},
+  components: {metaResource, ImgSetting, ResourceModel, PortAliasDialog},
   data() {
     return {
       formName: null,
@@ -71,7 +75,7 @@ export default {
       graphData: {nodes: []},
       dragElementType: "",
       portSettingVisible: false,
-      showTypeOptions: [{label: '序号', value: 1}, {label: '不显示', value: 3}],
+      showTypeOptions: [{label: '序号', value: 1}, {label: '端口别名', value: 4}, {label: '不显示', value: 3}],
       fontColorOptions: [{label: '白色', value: '#FFFFFF'}, {label: '黑色', value: '#000000'}],
       alignOptions: [
         {
@@ -95,7 +99,8 @@ export default {
       resourceClassOptions: [],
       showBackground: false,
       selectedItems: [],
-      maxLabelIndex: -1
+      maxLabelIndex: -1,
+      portAliasDialogCfg: getPortAliasDialogCfg(),
     }
   },
   created() {
@@ -188,7 +193,8 @@ export default {
               portType: dm.type,
               portIcon: this.form.portIcon,
               showType: this.form.showType,
-              fontColor: this.form.fontColor
+              fontColor: this.form.fontColor,
+              portAlias: dm.portAlias || dm.num, // 如果端口别名为空，则使用端口号
             }
           })
 
@@ -265,7 +271,7 @@ export default {
                   _this.graph.get('canvas').set('localRefresh', true)
                 }, 0)
               }
-              
+
             }
           },
         });
@@ -415,7 +421,8 @@ export default {
             type: node.portType,
             x: node.x,
             y: node.y,
-            num: node.label
+            num: node.label,
+            portAlias: node.portAlias || node.label,
           }))
           boardCardService.updateBoardCard(this.form).then(res => {
             if (res.status === 200) {
@@ -493,6 +500,22 @@ export default {
           }))
         }
       });
+    },
+    openPortAliasDialog() {
+      this.portAliasDialogCfg.visible = true;
+      this.portAliasDialogCfg.list = copySampleArray(
+        this.graphData.nodes
+      ).filter((item) => [1, 2].includes(item.portType));
+    },
+    closePortAliasDialog() {
+      this.portAliasDialogCfg = getPortAliasDialogCfg();
+    },
+    confirmPortAliasDialog(args = {}) {
+      const { list } = args;
+      this.closePortAliasDialog();
+
+      this.graphData.nodes = list;
+      this.repaintG6();
     },
   },
 };

@@ -1027,7 +1027,8 @@ export default {
             y: dm.y,
             portType: dm.type,
             portData: portData,
-            panel: this.form.panel
+            panel: this.form.panel,
+            portAlias: dm.portAlias,
           })
           portItemIndex++
         } else if (dm.type == 4) {
@@ -1051,7 +1052,8 @@ export default {
             pcbSlotImg: img,
             pcbSlotWidth: dm.width,
             pcbSlotHeight: dm.height,
-            panel: this.form.panel
+            panel: this.form.panel,
+            portAlias: dm.portAlias,
           })
           if(slot && pcb) {
             // let pcbElectricIndex = -1
@@ -1102,7 +1104,8 @@ export default {
                     portType: portInfo.type,
                     portData: portData,
                     pcb: pcb,
-                    panel: this.form.panel
+                    panel: this.form.panel,
+                    portAlias: portInfo.portAlias,
                   })
                 }
               }
