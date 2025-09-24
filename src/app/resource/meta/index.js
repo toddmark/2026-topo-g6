@@ -52,6 +52,7 @@ export default {
         //   resourceMetaId: null,
         // },
       },
+      originalMeta: {},
       tempForm: {
         name: "",
         label: "",
@@ -283,6 +284,7 @@ export default {
           // this.meta = { ...res.data, permission };
 
           this.meta = res.data;
+          this.originalMeta = JSON.parse(JSON.stringify(res.data));
           if(!Reflect.has(this.meta.settings, 'hidden')) {
             this.$set(this.meta.settings, 'hidden', false)
           }
@@ -531,6 +533,25 @@ export default {
         this.unsave = false
       })
     },
+    validateLabelFormatChange() {
+      return new Promise(async (resolve, reject) => {
+        // 如果名称格式由未定义变更为定义，需要提示
+        const isOriginalEmpty = !this.originalMeta.settings.labelFormat;
+        const isChange = isOriginalEmpty && this.meta.settings.labelFormat;
+
+        if (isChange) {
+          const { action } = await this.$commonHiteConfirm({
+            text: "修改名称格式后，会格式化修改所有该类型资源的名称，确定要修改吗?",
+          });
+
+          const isConfirm = action === "confirm";
+
+          resolve(isConfirm);
+        } else {
+          resolve(true);
+        }
+      });
+    },
     saveMoType() {
       this.$refs.meta.validate(async (valid) => {
         // const dataPermissionValid = await this.$refs.dataPermission.validate();
@@ -542,6 +563,13 @@ export default {
 
         // if (valid && dataPermissionValid) {
         if (valid) {
+          // 校验名称格式是否发生变化
+          const result = await this.validateLabelFormatChange();
+
+          if (!result) {
+            return;
+          }
+
           if (this.meta.label == '')
             this.meta.label = this.meta.name
 
@@ -691,6 +719,12 @@ export default {
       return !excludeMetas.some((excludeMeta) =>
         this.__isMeta(this.meta.name, excludeMeta)
       );
+    },
+    isNotAbstraction() {
+      return this.meta.abstraction === "0";
+    },
+    isAbstraction() {
+      return this.meta.abstraction === "1";
     },
   }
 };
