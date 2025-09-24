@@ -248,7 +248,11 @@ export default {
     },
     handleIpRangeDropdownConfirm(r) {
       if (this.multiple || this.data.length == 0) {
-        this.data.push(r);
+        if (Array.isArray(r)) {
+          this.data.push(...r);
+        } else {
+          this.data.push(r);
+        }
       } else {
         this.$set(this.data, 0, r);
       }
