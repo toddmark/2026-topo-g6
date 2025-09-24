@@ -1081,6 +1081,9 @@ export default {
         linkConfig.fontSize || 12 || Math.round((boxWidth * 12) / 50);
       let indexHeight = (16 * textFontSize) / 16;
       if (linkConfig.nodeLabelType && linkConfig.nodeLabelType.length > 0) {
+        if (typeof linkConfig.nodeLabelType === "string") {
+          linkConfig.nodeLabelType = [linkConfig.nodeLabelType];
+        }
         const labelShapes = linkConfig.nodeLabelType.map(
           (label) => `node-text-shape-${label}`
         );
