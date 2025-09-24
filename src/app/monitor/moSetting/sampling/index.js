@@ -805,10 +805,15 @@ export default {
     },
     // 跳转到采集器管理页面
     toSamplingManagementPage(row = {}) {
-      const { ip } = row;
+      let { ip } = row;
 
       if (!ip) {
         return;
+      }
+
+      const localIps = ["127.0.0.1", "localhost"];
+      if (localIps.includes(ip)) {
+        ip = window.location.hostname;
       }
 
       window.open(`http://${ip}:8088`, "_blank");

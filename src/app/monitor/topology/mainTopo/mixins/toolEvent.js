@@ -1,5 +1,5 @@
 import G6 from "@antv/g6";
-import { getAlignType, executeAnimation, isFloatImgById, Grid, formatEdgeLabel, floatImageTool } from "../../g6Assets/utils";
+import { getAlignType, executeAnimation, isFloatImgById, Grid, formatEdgeLabel, floatImageTool, TopoAlarmTool, getSpecialNodes, shouldLayoutNodes } from "../../g6Assets/utils";
 import { mode } from "crypto-js";
 import { nodeLabelOptions, linkLabelOptions, floatBg, layoutWithoutSub } from "../../constant";
 import { exportPosition, getTopology, importPosition } from "@/api/topology";
@@ -9,6 +9,7 @@ export default {
     return {
       lastSearchItem: null,
       layoutCount: 0,
+      searchLoading: false,
     };
   },
 
@@ -114,6 +115,11 @@ export default {
           break;
 
         case "find":
+          // 兼容拓扑图多选的不同展示
+          if (topoToolVue.discovery.hideMap) {
+            delete topoToolVue.discovery.hideMap
+          }
+          // end 兼容拓扑图多选的不同展示
           topoToolVue.discovery.visible = true;
           break;
 
@@ -401,9 +407,12 @@ export default {
           const specialNodes = getSpecialNodes(this.graph);
           specialNodes.LockedNodesTool.remove();
           specialNodes.FloatBgNodesTool.remove();
+          const renderDataAfterRemove = this.graph.save();
 
           if (layoutWithoutSub.includes(topoToolVue.layoutType)) {
+
             // !布局树形特殊处理 http://192.168.7.24:8585/browse/NMS2-2017
+
             if (!layoutConfig[topoToolVue.layoutType]) {
               layoutConfig = { type: topoToolVue.layoutType };
               this.graph.updateLayout(layoutConfig);
@@ -422,13 +431,13 @@ export default {
             ](layoutConfig[topoToolVue.layoutType]);
 
             const renderDataNodes = shouldLayoutNodes({
-              nodes: renderData.nodes,
-              combos: renderData.combos,
+              nodes: renderDataAfterRemove.nodes,
+              combos: renderDataAfterRemove.combos,
             });
 
             subgraphLayout.init({
               nodes: renderDataNodes,
-              combos: renderData.combos.filter((item) => !item.config.isLock),
+              combos: renderDataAfterRemove.combos.filter((item) => !item.config.isLock),
               // edges: renderData.edges,
             });
 
@@ -438,6 +447,7 @@ export default {
             // 图实例根据数据更新节点位置
             this.graph.positionsAnimate();
           }
+          specialNodes.LockedNodesTool.add();
 
           // 这里应该优化为布局结束后回调 additem, 应该有afterlayout 之类的方法
           setTimeout(() => {
@@ -592,6 +602,14 @@ export default {
           break;
 
         case "search":
+          if (this.searchLoading) {
+            return;
+          }
+          this.searchLoading = true;
+          setTimeout(() => {
+            this.searchLoading = false;
+          }, 1500);
+
           // !onselect 在这里 src\app\monitor\topology\childComps\TopoTool.vue changeSearchLabel
           // !这里是 onchange
           if (
@@ -763,6 +781,11 @@ export default {
           break;
 
         case "exportPosition":
+            const resourceNode = this.graph.getNodes();
+            if (resourceNode.length === 0) {
+              this.$error("无节点，导出失败");
+              return;
+            }
             if (
               this.$refs.topoTool.handlePermission() &&
               this.$refs.topoTool.showSaveTip

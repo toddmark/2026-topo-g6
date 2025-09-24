@@ -158,6 +158,7 @@
       :topics="`login_out_${token}`"
       @beep="tokenExpired"
     ></hite-beeper>
+    <hite-beeper type="websocket" topics="menu" @beep="refreshMenu"></hite-beeper>
   </el-container>
 </template>
 

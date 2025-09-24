@@ -278,6 +278,10 @@ export default {
     closeIndicator() {
       this.form.indicator = null
     },
+    clickIndicator(indicator) {
+      const { resourceClass: selectClass, id } = indicator;
+      this.$toPage({ name: "metricsDetail", params: { selectClass, id } });
+    },
     closeSnapshotIndicator() {
       this.form.snapshotIndicator = null
     },
@@ -358,6 +362,10 @@ export default {
     openSnapshotIndicatorDialog() {
       this.indicatorTableConfig.pageNum = 1
       this.dialogSnapshotIndicatorVisible=true
+    },
+    clickFaPkg(item) {
+      const { id } = item;
+      this.$toPage({ name: "faultAnalyzerDetail", params: { id } });
     },
     closeFaPkg() {
       this.form.faPkg = null

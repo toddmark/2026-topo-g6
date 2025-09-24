@@ -261,7 +261,7 @@
             ></resource-picker>
           </hite-form-item>
           <hite-form-item
-            v-if="$$hiteConfig.topo.config.node.showHalo && form.resourceId"
+            v-if="isShowHalo()"
             label="光圈设置"
             iStyle="."
           >
@@ -274,7 +274,7 @@
             </hite-switch>
           </hite-form-item>
           <hite-form-item
-            v-if="form.resourceId && form.showHalo"
+            v-if="isShowHalo() && form.showHalo"
             label="性能指标"
             iStyle="."
           >
@@ -431,8 +431,9 @@ import ImgSetting from "@/app/components/imgSetting";
 import IndicatorConfig from "@/app/monitor/topology/childComps/indicatorConfig.vue";
 import { getCategoryTree } from "@/api/topology";
 import DragCheckListVue from "../childComps/DragCheckList.vue";
-import { nodeLabelOptions } from "../constant";
+import { ipRangeNoMenu, nodeLabelOptions } from "../constant";
 import toolService from "@/api/operation/toolService";
+import { isShallow } from "vue";
 
 const FormInit = {
   config: {
@@ -874,6 +875,12 @@ export default {
     getContextMenuInfo(metaClass) {
       toolService.getContextMenu(metaClass).then((res) => {
         const originData = res.data.filter(item => item.selected)
+          .filter((item) => {
+            if (this.$isIpRangeRole()) {
+              return !ipRangeNoMenu.includes(item.columnValue)
+            }
+            return true ;
+          })
           .map((item) => {
             return {
               id: item.columnValue,
@@ -908,6 +915,10 @@ export default {
       }
       this.updateNodeInfo();
     },
+
+    isShowHalo() {
+      return this.$$hiteConfig.topo.config.node.showHalo && this.form.resourceId && !['macDevice'].includes(this.form.resourceClass)
+    }
   },
 };
 </script>

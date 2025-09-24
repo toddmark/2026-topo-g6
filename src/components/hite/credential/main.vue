@@ -49,13 +49,13 @@
             :model="data[item.value]"
           >
             <hite-row>
-              <hite-col :span="24" v-if="data[item.value].id">
+              <!-- <hite-col :span="24" v-if="data[item.value].id">
                 <hite-form-item label="连接状态" prop="name" key="status">
                   <div class="cred-status" :class="getStatusCls({ item })">{{
                     getStatusText({ item })
                   }}</div>
                 </hite-form-item>
-              </hite-col>
+              </hite-col> -->
 
               <hite-col :span="12">
                 <hite-form-item label="凭据标识" prop="name" key="name">

@@ -15,7 +15,7 @@
     >
     <new-device v-if="$ifLikeAdministrator()"></new-device>
     <alarm-statistic v-if="$$hiteConfig.alarm.config.userbarAlarm"></alarm-statistic>
-    <user-message v-show="$$hiteConfig.global.config.userMessage"></user-message>
+    <user-message v-show="$$hiteConfig.global.config.userMessage && !$isIpRangeRole()"></user-message>
     <div class="userbar-right">
       <div class="avatar-wraper" @click="openUserInfoDialog">
         <div class="avater-img">
@@ -243,7 +243,7 @@ export default {
       roles: [],
       accountFormRules: {
         mobile: [
-          { min: 11, message: "不能为空", trigger: "blur" },
+          { min: 11, message: "手机号格式错误", trigger: "blur" },
           {
             pattern: /^1[3-9][0-9]{9}$/,
             message: "手机号格式错误",
@@ -423,7 +423,7 @@ export default {
             window.location.replace(loginUrl);
           } else {
             // login入口
-            toLoginPage({ query: { redirect: this.$route.fullPath } });
+            toLoginPage();
           }
         } else if (res.status === 2000) {
           this.form.lastWrongOldPwd = data.old;

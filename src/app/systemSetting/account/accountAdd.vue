@@ -209,6 +209,11 @@
             :page="pageAll"
             @load="loadPageAll"
           >
+            <template v-slot:row="data">
+              <span v-if="data.column.name === 'type'">
+                {{ data.row.type === 'ipRange' ? '网段限定' :'自定义' }}
+              </span>
+            </template>
           </hite-main-table>
         </div>
       </div>

@@ -287,5 +287,16 @@ export default {
       const isNotFake = !data._isFakeNode;
       return isNotFake;
     },
+    renderContent(h, { node, data, store }) {
+      const { isLeaf } = node;
+      return (
+        <span class="custom-tree-node">
+          {isLeaf
+            ? h("svg-icon", { props: { iconClass: "child-node" } })
+            : h("svg-icon", { props: { iconClass: "folder" } })}
+          <span class="node-label">{node.label}</span>
+        </span>
+      );
+    },
   },
 };

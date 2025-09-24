@@ -79,7 +79,6 @@
               <hite-form-item label="资源类型" prop="parameters.resource">
                 <hite-select
                   v-model="form.parameters.resource"
-                  @change="resourceChange"
                   enum="credential_http_type"
                 ></hite-select>
               </hite-form-item>

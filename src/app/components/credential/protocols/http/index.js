@@ -1,4 +1,5 @@
 import ResourceMeta from "@/app/components/meta/resource/index.vue";
+import { getObject } from "@/utils/index";
 import { getFormRules } from "./utils/config";
 
 export default {
@@ -8,6 +9,13 @@ export default {
     form: {
       type: Object,
       default: () => ({}),
+    },
+    // 创建访问凭据时账户的角色
+    credRoles: {
+      type: Array,
+      default () {
+        return this.$store.getters.roles;
+      },
     },
     resourceMetaRoot: {
       type: String,
@@ -28,15 +36,8 @@ export default {
   },
   data() {
     return {
-      locationVisible:false,
-      rules: this.ifDetailMode ? {} : getFormRules(),
+      rules: null,
     };
-  },
-  created() {
-    // 初始化时判断
-    if (this.form.parameters.resource === 'Nginx' || this.form.parameters.resource === 'ApacheHttpServer') {
-      this.locationVisible = true
-    }
   },
   computed: {
     inputPlaceholder() {
@@ -45,6 +46,28 @@ export default {
     selectPlaceholder() {
       return this.ifDetailMode ? "" : "请选择";
     },
+    ifLikeAdministrator() {
+      const hasAdminRole = this.credRoles.some((role) => {
+        return ["administrator", "cmdbAdmin"].includes(role);
+      });
+      return hasAdminRole;
+    },
+    isConditionsRequired() {
+      return !this.ifLikeAdministrator;
+    },
+    locationVisible() {
+      const parameters = getObject(this.form.parameters);
+      const { resource } = parameters;
+      return resource === 'Nginx' || resource === 'ApacheHttpServer';
+    },
+  },
+  watch: {
+    credRoles() {
+      this.rules = this.getRules();
+    },
+  },
+  created() {
+    this.rules = this.getRules();
   },
   methods: {
     validate(cb) {
@@ -53,12 +76,12 @@ export default {
     protocolChange(val) {
       this.$emit("protocol-change", val);
     },
-    resourceChange(val) {
-      if(val === 'Nginx' || val  === 'ApacheHttpServer') {
-        this.locationVisible = true;
-      } else {
-        this.locationVisible = false;
-      }
-    }
+    getRules() {
+      const { isConditionsRequired } = this;
+
+      return this.ifDetailMode
+        ? {}
+        : getFormRules({ isConditionsRequired });
+    },
   },
 };

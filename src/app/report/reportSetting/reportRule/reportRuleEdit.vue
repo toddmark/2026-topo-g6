@@ -52,7 +52,7 @@
                       <hite-input v-model="form.description" type="textarea" placeholder="请输入"></hite-input>
                     </hite-form-item>
                 </hite-row>
-              </main> 
+              </main>
             </hite-collapse-item>
             <hite-collapse-item title="报表周期" name="2">
               <main class="content">
@@ -93,19 +93,19 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-              </main> 
+              </main>
             </hite-collapse-item>
             <hite-collapse-item title="资源参数" name="3">
               <main class="content">
                 <hite-row v-if="form.reportTemplateId != null && selectedTemplate != null && selectedTemplate.paramsList != null && selectedTemplate.paramsList.filter(param => param.type !== 'hidden').length > 0 && showParams">
                   <hite-col :span="param.cols? param.cols: 12" v-for="(param, index) in selectedTemplate.paramsList.filter(param => param.type !== 'hidden')" :key="index">
-                    <hite-form-item :label="param.label" :prop="'params.' + param.name">
+                    <hite-form-item v-if="!(ipRangeRole && param.type == 'ResourceClass')" :label="param.label" :prop="'params.' + param.name">
                       <resource-meta
                         v-model="form.params[param.name]"
                         :root="param.meta && param.meta.split(',').length > 1? '': param.meta"
                         :multiple="param.multiple"
                         :childFilter="childFilter[param.name]"
-                        v-if="param.type == 'ResourceClass'"
+                        v-if="param.type == 'ResourceClass' && !$isIpRangeRole()"
                       ></resource-meta>
                       <resource-picker
                         v-model="form.params[param.name]"
@@ -126,7 +126,7 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-              </main> 
+              </main>
             </hite-collapse-item>
             <hite-collapse-item title="报表通知" name="4">
               <main class="content">
@@ -137,7 +137,7 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-              </main> 
+              </main>
             </hite-collapse-item>
           </hite-collapse>
         </hite-form>
@@ -184,5 +184,5 @@
       }
     }
   }
-  
+
 </style>

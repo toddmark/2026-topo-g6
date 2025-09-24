@@ -18,6 +18,7 @@ export default {
       meta: "",
       form: {},
       object: null,
+      isShowFormBody: true,
       finishedInitData: false,
     };
   },
@@ -107,18 +108,26 @@ export default {
     toAdd() {
       this.$toPage({ name: "resourceAdd", params: { meta: this.meta }, query: { form: this.formName } });
     },
+    refreshFormBody() {
+      this.isShowFormBody = false;
+      this.$nextTick(() => {
+        this.isShowFormBody = true;
+      })
+    },
     save() {
       return new Promise((resolve, reject) => {
         this.$refs.form.$validate().then(res => {
+          this.$refs.form.$beforeSubmit();
           formDataService.save(this.formName, this.object).then(res => {
             if (res.status == 200) {
               this.$success("保存成功");
               this.$refs.form.$afterSave(this.id);
               this.getDetail().then(() => {
-                this.$nextTick(() => {
+                this.refreshFormBody();
+                setTimeout(() => {
                   this.unsave = false
                   this.resetUnsaveValue();
-                })
+                }, 0)
               })
               resolve()
             } else {

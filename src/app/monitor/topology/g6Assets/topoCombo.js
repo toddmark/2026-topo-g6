@@ -1,4 +1,5 @@
 import G6 from "@antv/g6";
+import { formatTextColor } from "./utils";
 
 const TopoCombo = (options, unregister) => {
   if (unregister) {
@@ -205,7 +206,7 @@ const TopoCombo = (options, unregister) => {
 
         labelText.attr({
           'opacity': showLabel ? 1 : 0,
-          fill: ref.$$theme === 'dark' ? '#fff' : '#000',
+          fill: formatTextColor({fill: cfg.labelCfg.style.fill, ref}),
           x: Math.round(x),
           y: Math.round(y),
           fontSize: Math.round(fontSize),

@@ -505,9 +505,14 @@ export default {
     handleChange(val) {},
     lineShapeChange(value) {
       if(value === 'topo-quadratic' || value === 'topo-arc' || value === 'topo-cubic') {
+
         if(Array.isArray(this.form.config.curveOffset)) {
           this.form.config.curveOffset = 0
         }
+      }
+      // NMS2-9802 链路编辑页面，选择折线后，设置一个折点，然后切换为弧线，弧线的弧度会被折点影响
+      if (value === 'topo-quadratic') {
+        this.form.curvePosition = 0.5;
       }
       this.updateNodeInfo()
     },

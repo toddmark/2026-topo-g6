@@ -45,6 +45,11 @@ export default {
           comparison: "EQ",
           params: "1",
         }),
+        this.__newFilter({
+          column: "type",
+          comparison: "NE",
+          params: "ipRange",
+        }),
       ];
       model.filters = this.__andFilters(model.filters, filters);
 

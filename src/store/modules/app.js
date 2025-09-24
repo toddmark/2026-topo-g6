@@ -38,6 +38,8 @@ const state = {
   systemTime: void 0,
   // 当前所用ntp服务地址
   activeNtpServer: null,
+  // 上次同步时间
+  lastSyncTime: void 0,
   // 是否支持音频自动播放
   supportAutoplayAudio: false,
   // 是否点击过已确认告警
@@ -114,9 +116,10 @@ const mutations = {
     }
   },
   SET_SYSTEM_TIME: (state, data) => {
-    const { dateTime, activeNtpServer } = data;
+    const { dateTime, activeNtpServer, lastSyncTime } = data;
     state.systemTime = dateTime;
     state.activeNtpServer = activeNtpServer;
+    state.lastSyncTime = lastSyncTime;
   },
   SET_SHOW_HELP_CENTER_DIALOG: (state, showHelpCenterDialog) => {
     state.showHelpCenterDialog = showHelpCenterDialog;
@@ -207,9 +210,9 @@ const actions = {
   },
   async querySystemTime({ commit }) {
     const { data } = await queryNtpClient();
-    const { dateTime, activeNtpServer } = data;
+    const { dateTime, activeNtpServer, lastSyncTime } = data;
 
-    commit("SET_SYSTEM_TIME", { dateTime, activeNtpServer });
+    commit("SET_SYSTEM_TIME", { dateTime, activeNtpServer, lastSyncTime });
   },
   openHelpCenterDialog({ commit }) {
     commit('SET_SHOW_HELP_CENTER_DIALOG', true);

@@ -115,6 +115,7 @@
                     :multiple="true"
                     :modes="['subnet', 'range']"
                     default-mode="subnet"
+                    :disabled="true"
                   ></hite-ip-range>
                 </hite-form-item>
                 <hite-form-item label="权限" prop="account">

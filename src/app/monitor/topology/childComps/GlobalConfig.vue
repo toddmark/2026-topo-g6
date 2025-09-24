@@ -312,7 +312,7 @@ export default {
       this.graph.getEdges().forEach((item) => {
         let isSelect = item.hasState("selected");
         let model = item.getModel();
-        if (model.config?.disableLineDash && model.config?.isVirtualEdge) {
+        if (model.config?.disableLineDash && model.config?.notSave) {
           // 数据库中间件连线不处理 createHostToSoftwareLink
           return;
         }
@@ -386,6 +386,8 @@ export default {
       this.form = {
         ...initForm,
       };
+      this.form.labelColor = getDefaultColor();
+      this.form.lineTextColor = getDefaultColor();
     },
 
     getLineShapeImg(value) {

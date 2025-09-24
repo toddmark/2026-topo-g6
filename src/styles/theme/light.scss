@@ -182,26 +182,27 @@ body.light {
   --user-message-content-bg: rgba(216, 216, 216, 0.15);
 
    // *中间主体区
-   --right-main-section-border-left: #D9D9D9;
-   --breadcrumb-nav-bg: #F9FAFB;
-   --breadcrumb-nav-bg-border-color: #D9D9D9;
+  --right-main-section-border-left: #D9D9D9;
+  --breadcrumb-nav-bg: #F9FAFB;
+  --breadcrumb-nav-bg-border-color: #D9D9D9;
 
-   --tags-view-bg: #F9FAFB;
-   --tags-view-item-bg: #FFFFFF;
-   --tags-view-item-active-bg: #FFFFFF;
-   --tags-view-border-color: #D9D9D9;
-   --tags-view-item-active-color: #46A0FC;
-   --tags-view-switch-icon-color: #262626;
-   --tags-view-switch-icon-inactive-color: rgba(38, 38, 38, 0.4);
-   --tags-view-custom-menu-bg: #FFFFFF;
-   --tags-view-custom-menu-box-shadow: 0px 0px 6px 0px rgba(0,0,0,0.2);
-   --tags-view-custom-menu-ul-bg: #F3F6F9;
-   --tags-view-custom-menu-ul-li-color: #39ADFF;
-   --tags-view-tab-item-btn-icon-item-active-bg: rgb(57, 173, 255, 0.1);
+  --tags-view-bg: #F9FAFB;
+  --tags-view-btn-bg: #F9FAFB;
+  --tags-view-item-bg: #FFFFFF;
+  --tags-view-item-active-bg: #FFFFFF;
+  --tags-view-border-color: #D9D9D9;
+  --tags-view-item-active-color: #46A0FC;
+  --tags-view-switch-icon-color: #262626;
+  --tags-view-switch-icon-inactive-color: rgba(38, 38, 38, 0.4);
+  --tags-view-custom-menu-bg: #FFFFFF;
+  --tags-view-custom-menu-box-shadow: 0px 0px 6px 0px rgba(0,0,0,0.2);
+  --tags-view-custom-menu-ul-bg: #F3F6F9;
+  --tags-view-custom-menu-ul-li-color: #39ADFF;
+  --tags-view-tab-item-btn-icon-item-active-bg: rgb(57, 173, 255, 0.1);
 
    // * page-layout
-   --leftside-body-bg: #FAFAFA;
-   --leftside-body-border-color: #D9D9D9;
+  --leftside-body-bg: #FAFAFA;
+  --leftside-body-border-color: #D9D9D9;
 
    //* loading
    --el-loading-mask-bg: #FFFFFF;

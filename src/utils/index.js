@@ -713,6 +713,7 @@ export function removeElement(element) {
 }
 
 export function toLoginPage (args = {}) {
+  console.log('1')
   const { query = {} } = args;
   const { href } = router.resolve({ path: '/login', query });
   store.dispatch("app/setLoginPageShowing", false);

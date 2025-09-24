@@ -7,7 +7,7 @@ export const getTableConfig = (args = {}) => {
       {
         name: "model",
         label: "型号",
-        width: 235,
+        width: 230,
         type: "router",
         router: {
           name: "sfpDetail",
@@ -23,25 +23,25 @@ export const getTableConfig = (args = {}) => {
       {
         name: "rxPowerHighAlarm",
         label: "接收功率过高告警阈值(dBm)",
-        width: 225,
+        width: 223,
         widthFixed: true,
       },
       {
         name: "txPowerHighAlarm",
         label: "发送功率过高告警阈值(dBm)",
-        width: 225,
+        width: 223,
         widthFixed: true,
       },
       {
         name: "rxPowerLowAlarm",
         label: "接收功率过低告警阈值(dBm)",
-        width: 225,
+        width: 223,
         widthFixed: true,
       },
       {
         name: "txPowerLowAlarm",
         label: "发送功率过低告警阈值(dBm)",
-        width: 225,
+        width: 223,
         widthFixed: true,
       },
       {
@@ -49,14 +49,14 @@ export const getTableConfig = (args = {}) => {
         label: "标记",
         type: "enum",
         enum: "system_flag",
-        width: 80,
+        width: 68,
         widthFixed: true,
       },
       {
         name: "updatedTime",
         label: "更新时间",
         type: Date,
-        width: 180,
+        width: 168,
         widthFixed: true,
       },
     ],

@@ -1,7 +1,8 @@
 
 const getCanvasMenu = (mainTopo) => {
   let result = [];
-  if (!mainTopo.isEdit && mainTopo.getLeftTree().currentNode.name !== 'subnet') {
+  const permission = mainTopo.$store.getters.permissions;
+  if (permission.includes("monitor:topology:discover") && !mainTopo.isEdit && mainTopo.getLeftTree().currentNode.name !== 'subnet') {
     result.push({
       label: "拓扑发现",
       name: "topo-discover",

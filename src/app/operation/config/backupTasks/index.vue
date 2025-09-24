@@ -12,7 +12,7 @@
             <hite-button key="add" permission="configBackup:rule:add" @click="add"
               >新增</hite-button
             >
-            <hite-button key="delete" permission="configBackup:rule:del" @click="batchDel"
+            <hite-button key="del" permission="configBackup:rule:del" @click="batchDel"
               >删除</hite-button
             >
           </template>

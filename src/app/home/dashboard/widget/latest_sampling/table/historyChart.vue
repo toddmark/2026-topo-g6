@@ -256,8 +256,12 @@ export default {
                 let str = ''
                 params.forEach(param => {
                   if(param.value[1] != null) {
-                    const fixed = getDecimalPlaces({num: param.value[1]})
-                    str += param.marker + this.__indicatoItemFormatUnit({value: param.value[1], unit: param.value[2], fixed, indicatorName: this.chartData.indicatorName, itemName: this.chartData.indicatorItemName}) + "<br />";
+                    if(targetUnit) {
+                      str += param.marker + this.__tFormatTargetUnit({value: param.value[1], unit: param.value[2], targetUnit, indicatorName: this.chartData.indicatorName, itemName: this.chartData.indicatorItemName}) + "<br />";
+                    } else {
+                      const fixed = getDecimalPlaces({num: param.value[1]})
+                      str += param.marker + this.__indicatoItemFormatUnit({value: param.value[1], unit: param.value[2], fixed, indicatorName: this.chartData.indicatorName, itemName: this.chartData.indicatorItemName}) + "<br />";
+                    }
                   }
                 })
                 if(str) {
@@ -579,7 +583,7 @@ export default {
     height: 32px;
     margin-top: 8px;
     margin-bottom: 8px;
-    padding-left: 50px;
+    padding-left: 10px;
 
     .date-picker {
       width: fit-content;

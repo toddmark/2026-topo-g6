@@ -58,7 +58,7 @@
             <div class="whitelist-content common-label">
               <div class="label">准入名单：</div>
               <div class="value">
-                <hite-placeholder :value="getWhitelistedContent({ data })" />
+                <hite-cell-tooltip :value="getWhitelistedContent({ data })" />
               </div>
             </div>
           </hite-col>
@@ -66,7 +66,7 @@
             <div class="current-data common-label">
               <div class="label">当前数据：</div>
               <div class="value">
-                <hite-placeholder :value="getCurrentDataContent({ data })" />
+                <hite-cell-tooltip :value="getIpAlarmCurrentValue({ data })" />
               </div>
             </div>
           </hite-col>

@@ -41,18 +41,18 @@
                           <template v-if="scope.column.name == 'preValue'">
                             <hite-tooltip effect="dark" placement="top"
                               :content="__formatDiff(scope.row.preValue * 10)+''"
-                              v-if="
-                                [
-                                  'system',
-                                  'host_info',
-                                  'middleware_system',
-                                  'database_system',
-                                ].includes(scope.row.indicatorName) &&
-                                scope.row.itemName == 'upTime'
-                              "
+                              v-if="isTargetUptime({ row: scope.row })"
                             >
                             <span class="key-col-data">
                               {{ __formatDiff(scope.row.preValue * 10) }}
+                            </span>
+                          </hite-tooltip>
+                          <hite-tooltip effect="dark" placement="top"
+                            :content="__formatDiffMs(scope.row.preValue)+''"
+                            v-else-if="isTimeUnit({ row: scope.row })"
+                          >
+                            <span class="key-col-data">
+                              {{ __formatDiffMs(scope.row.preValue) }}
                             </span>
                           </hite-tooltip>
                           <hite-tooltip effect="dark" placement="top"
@@ -69,18 +69,18 @@
                           <template v-if="scope.column.name == 'lastValue'">
                             <hite-tooltip effect="dark" placement="top"
                               :content="__formatDiff(scope.row.lastValue * 10)+''"
-                              v-if="
-                                [
-                                  'system',
-                                  'host_info',
-                                  'middleware_system',
-                                  'database_system',
-                                ].includes(scope.row.indicatorName) &&
-                                scope.row.itemName == 'upTime'
-                              "
+                              v-if="isTargetUptime({ row: scope.row })"
                             >
                               <span class="key-col-data">
                                 {{ __formatDiff(scope.row.lastValue * 10) }}
+                              </span>
+                            </hite-tooltip>
+                            <hite-tooltip effect="dark" placement="top"
+                              :content="__formatDiffMs(scope.row.lastValue)+''"
+                              v-else-if="isTimeUnit({ row: scope.row })"
+                            >
+                              <span class="key-col-data">
+                                {{ __formatDiffMs(scope.row.lastValue) }}
                               </span>
                             </hite-tooltip>
                             <hite-tooltip effect="dark" placement="top"
@@ -105,7 +105,7 @@
                               v-if="scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.indicatorName != 'ip_status' && scope.row.indicatorName != 'dev_status' && settingData.resourceClass != 'Link' && settingData.resourceClass != 'PhysicalLink' && (scope.row.indicatorName != 'host_info' || (scope.row.indicatorName == 'host_info' && scope.row.itemName != 'uptime'))  && (scope.row.indicatorName != 'system' || (scope.row.indicatorName == 'system' && scope.row.itemName != 'upTime'))">&#xe632;</i> -->
                             <i class="iconfont" title="图表数据"
                               style="width: 16px; height: 16px; font-size: 16px; color: #39ADFF; cursor: pointer;"
-                              @click="showChartTable({ row: scope.row, column: scope.column, parent: expand.row   })"
+                              @click="handleChartCellClick({ row: scope.row, column: scope.column, parent: expand.row   })"
                               v-if="showChartTableBtn(scope.row)">&#xe632;</i>
                           </template>
                         </template>
@@ -117,7 +117,7 @@
                           <template v-if="scope.column.name !== 'keyValue'">
                             <hite-tooltip effect="dark" placement="top"
                               :content="__formatDiff(scope.row[scope.column.name] * 10)+''"
-                              v-if="(scope.column.indicatorName == 'system' && scope.column.itemName == 'upTime') || (scope.column.indicatorName == 'host_info' && scope.column.itemName == 'uptime')">
+                              v-if="isTargetUptime({ row: scope.row })">
                               <span class="key-col-data">
                                 {{ __formatDiff(scope.row[scope.column.name] * 10) }}
                               </span>
@@ -203,7 +203,8 @@ import HistoryChart from "./historyChart.vue";
 import RealTimeChart from "./realTimeChart.vue";
 import errNotice from "@/app/home/components/err-notice/index.vue"
 import metricsService from "@/api/monitor/metricsService.js"
-import { getString } from "@/utils/index";
+import { isTargetUptime } from "@/app/home/dashboard/utils/index";
+import { isTimeUnit } from "./utils/index";
 
 const maxChildTableHeight = 300;
 
@@ -300,6 +301,7 @@ export default {
     this.init()
   },
   methods: {
+    isTimeUnit,
     init() {
       this.repaintTable().then(() => {
         this.isBeeper = true
@@ -394,7 +396,8 @@ export default {
             }
           }
         }
-        return {
+
+        const newItem = {
           resourceClass: this.settingData.resourceClass,
           resourceId: this.settingData.resourceId,
           indicatorId: row.id,
@@ -409,7 +412,16 @@ export default {
           preValue: preValue,
           lastValue: lastValue,
           isKey: i.isKey
+        };
+
+        const targetOriginalValue = row.value.find((item) => item.componentId === row.componentId);
+
+        if (targetOriginalValue) {
+          newItem.keyValue = targetOriginalValue.componentId;
+          newItem.keyLabel = targetOriginalValue.componentLabel;
         }
+
+        return newItem;
       }))
     },
     showHistoryChart({ row, parent }) {
@@ -469,6 +481,21 @@ export default {
       if (!this.showChartTableBtn(newRow)) {
         return false;
       }
+
+      if (parent.keyOptions && parent.keyOptions.length > 0) {
+        const option = parent.keyOptions.find(v => v.value === row.keyValue);
+        if (option) {
+          newRow.keyValue = option.value;
+          newRow.keyLabel = option.label;
+        }
+      } else if (parent.value && parent.value.length > 0) {
+        const option = parent.value.find(v => v.componentId === row.keyValue);
+        if (option) {
+          newRow.keyValue = option.componentId;
+          newRow.keyLabel = option.componentLabel;
+        }
+      }
+
       return newRow;
     },
     showChartTableClick({row, column, parent}) {
@@ -480,15 +507,11 @@ export default {
     showChartTable({ row, parent }) {
       row = cloneDeep(row);
 
-      const option = parent.value.find(v => v.componentId === parent.componentId);
-      if (option) {
-        row.keyValue = option.componentId;
-        row.keyLabel = option.componentLabel;
-      }
-
       this.showChartTableVisible = true;
       this.chartTableRow = row;
       this.chartTableParentRow = parent;
+
+      this.chartTableParentRow.persistence = true
 
       // 如果是持久化指标，显示历史数据，否则显示实时数据
       if (this.chartTableParentRow.persistence) {
@@ -498,6 +521,25 @@ export default {
         this.showChartType = "real";
         this.showRealTimeChart({ row, parent });
       }
+    },
+    handleChartCellClick({ row, parent }) {
+      const newRow = { ...row };
+
+      if (parent.keyOptions && parent.keyOptions.length > 0) {
+        const option = parent.keyOptions.find(v => v.value === newRow.keyValue);
+        if (option) {
+          newRow.keyValue = option.value;
+          newRow.keyLabel = option.label;
+        }
+      } else if (parent.value && parent.value.length > 0) {
+        const option = parent.value.find(v => v.componentId === newRow.keyValue);
+        if (option) {
+          newRow.keyValue = option.componentId;
+          newRow.keyLabel = option.componentLabel;
+        }
+      }
+
+      this.showChartTable({ row: newRow, parent });
     },
     closeChartTable() {
       this.showChartTableVisible = false;
@@ -521,40 +563,48 @@ export default {
       return this.showHistoryChartBtn(row) || this.showRealTimeChartBtn(row);
     },
     isTargetUptime({ row }) {
-      const indicatorName = getString(row.indicatorName);
-      const isTargetIndic = ["host_info", "system", "snmp_system"].includes(
-        indicatorName
-      );
-      const itemName = getString(row.itemName);
-      const isUptime = itemName.toLowerCase() === "uptime";
-
-      return isTargetIndic && isUptime;
+      return isTargetUptime({
+        indicatorName: row.indicatorName,
+        itemName: row.itemName,
+      });
     },
     showHistoryChartBtn(row) {
+      const isNotStringDataType = row.dataType != "string";
+      const isNotEnumDataType = row.dataType != "enum";
+      const isNotKey = !row.isKey;
+      const isNotTimetickDataType = row.dataType != "timetick";
       const isNotTargetUptime = !this.isTargetUptime({ row });
-      // 历史条件，历史原因未知，不敢动，从template抄来的条件
-      return row.dataType != 'string'
-        && row.dataType != 'enum'
-        && !row.isKey
-        && row.dataType != 'timetick'
-        && (row.indicatorName != 'host_info' || (row.indicatorName == 'host_info' && row.itemName != 'uptime'))
-        && (row.indicatorName != 'system' || (row.indicatorName == 'system' && row.itemName != 'upTime'))
-        && isNotTargetUptime;
+
+      return (
+        isNotStringDataType &&
+        isNotEnumDataType &&
+        isNotTimetickDataType &&
+        isNotKey &&
+        isNotTargetUptime
+      );
     },
     showRealTimeChartBtn(row) {
+      const isNotStringDataType = row.dataType != "string";
+      const isNotEnumDataType = row.dataType != "enum";
+      const isNotTimetickDataType = row.dataType != "timetick";
+      const isNotKey = !row.isKey;
+      const isNotIpStatusIndic = row.indicatorName != "ip_status";
+      const isNotDevStatusIndic = row.indicatorName != "dev_status";
+      const isNotLinkMeta = this.settingData.resourceClass != "Link";
+      const isNotPhysicalLinkMeta = this.settingData.resourceClass != "PhysicalLink";
       const isNotTargetUptime = !this.isTargetUptime({ row });
-      // 历史条件，历史原因未知，不敢动，从template抄来的条件
-      return row.dataType != 'string'
-      && row.dataType != 'enum'
-      && !row.isKey
-      && row.dataType != 'timetick'
-      && row.indicatorName != 'ip_status'
-      && row.indicatorName != 'dev_status'
-      && this.settingData.resourceClass != 'Link'
-      && this.settingData.resourceClass != 'PhysicalLink'
-      && (row.indicatorName != 'host_info' || (row.indicatorName == 'host_info' && row.itemName != 'uptime'))
-      && (row.indicatorName != 'system' || (row.indicatorName == 'system' && row.itemName != 'upTime'))
-      && isNotTargetUptime;
+
+      return (
+        isNotStringDataType &&
+        isNotEnumDataType &&
+        isNotTimetickDataType &&
+        isNotKey &&
+        isNotIpStatusIndic &&
+        isNotDevStatusIndic &&
+        isNotLinkMeta &&
+        isNotPhysicalLinkMeta &&
+        isNotTargetUptime
+      );
     },
     loadExpandData(row) { //加载row行的展开数据
       this.$emit('isBusy', true)
@@ -795,7 +845,8 @@ export default {
               }
             }
           }
-          return {
+
+          const newItem = {
             resourceClass: this.settingData.resourceClass,
             resourceId: this.settingData.resourceId,
             indicatorId: row.id,
@@ -808,8 +859,17 @@ export default {
             dataType: i.dataType,
             preValue: preValue,
             lastValue: lastValue,
-            isKey: i.isKey
+            isKey: i.isKey,
+          };
+
+          const targetOriginalValue = row.value.find((item) => item.componentId === row.componentId);
+
+          if (targetOriginalValue) {
+            newItem.keyValue = targetOriginalValue.componentId;
+            newItem.keyLabel = targetOriginalValue.componentLabel;
           }
+
+          return newItem;
         }))
       } else {
         this.$set(row, 'itemPage', [])
@@ -846,10 +906,18 @@ export default {
         })
       })
       row.indicatorItemsKeysPage = []
+
+      if (!row.value || row.value.length === 0) {
+        return
+      }
+
       row.value.forEach(v => {
         const vData = row.valueType == 'preValue'? v.preData: v.data
         const obj = { keyValue: v.componentId, keyLabel: v.componentLabel }
         row.items.forEach(i => {
+          if (!vData) {
+            return
+          }
           let val = vData[i.name]
           if (i.dataType === 'enum' && i.dict != null && i.dict !== '') {
             if(val != null && val !== '') {
@@ -966,8 +1034,9 @@ export default {
 
 .now-and-past-panel {
   position: absolute;
-  left: 350px;
+  right: 10px;
   top: 53px;
+  z-index: 99;
 }
 </style>
 <style lang="scss">

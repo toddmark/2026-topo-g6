@@ -58,6 +58,7 @@ export default {
             this.methods.push("beforeLoad");
             this.methods.push("onLoad");
             this.methods.push("validate");
+            this.methods.push("beforeSubmit");
           } else {
             let config = warehouse.getConfig(val);
             let ks = config.scripts;

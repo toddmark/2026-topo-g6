@@ -2,7 +2,11 @@
   <div class="container ntp-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button :loading="saving" :disabled="!unsave" @click="save"
+        <hite-button
+          v-permission="['system:ntpSetting:update']"
+          :loading="saving"
+          :disabled="!unsave"
+          @click="save"
           >保存</hite-button
         >
       </div>
@@ -46,9 +50,9 @@
                         <hite-ip-address
                           v-model="form.ntpServerAddr"
                         ></hite-ip-address>
-                        <hite-tooltip
+                        <el-tooltip
                           effect="dark"
-                          placement="top-start"
+                          placement="top"
                           content="同步时间"
                         >
                           <div
@@ -58,7 +62,7 @@
                           >
                             <i class="iconfont">&#xe680;</i>
                           </div>
-                        </hite-tooltip>
+                        </el-tooltip>
                       </div>
                     </hite-form-item>
                   </hite-col>
@@ -86,7 +90,7 @@
                     <hite-form-item label="上次同步时间">
                       <hite-input
                         :value="
-                          __formatTime(form.lastSyncTime, 'YYYY-MM-DD HH:mm:ss')
+                          __formatTime(lastSyncTime, 'YYYY-MM-DD HH:mm:ss')
                         "
                         placeholder=""
                         readonly

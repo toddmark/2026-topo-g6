@@ -92,6 +92,7 @@ import registryTopoNodeCard from "../g6Assets/topoNodeCard";
 import registryTopoCombo from "../g6Assets/topoCombo";
 import registryTopoEdge from "../g6Assets/topoEdge";
 import EdgeTool from "../g6Class/edge.c.js";
+import GraphTool from "../g6Class/graph.c";
 
 export default {
   name: "AlarmReplay",
@@ -383,7 +384,10 @@ export default {
 
               this.graph.fitView(20);
               this.resetTopo();
-
+              const graphTool = new GraphTool(this.graph);
+              if (graphTool.needAutoLayout) {
+                graphTool.autoLayout({self: this});
+              }
             });
         } else {
           this.$errorTip(message);

@@ -19,7 +19,6 @@ export default {
       form: {
         ntpServerAddr: void 0,
         ntpSyncInterval: void 0,
-        lastSyncTime: void 0,
         openSync: false,
       },
       rules: {
@@ -39,6 +38,7 @@ export default {
   computed: {
     ...mapState({
       systemTime: (state) => state.app.systemTime,
+      lastSyncTime: (state) => state.app.lastSyncTime,
     }),
   },
   created() {
@@ -83,13 +83,13 @@ export default {
     },
     async query() {
       const { data } = await queryNtpClient();
-      const { dateTime, activeNtpServer, ...form } = data;
+      const { dateTime, activeNtpServer, lastSyncTime, ...form } = data;
       this.form = form;
       if (!this.form.ntpSyncInterval || this.form.ntpSyncInterval < 1) {
         this.form.ntpSyncInterval = 3600;
       }
 
-      this.SET_SYSTEM_TIME({ dateTime, activeNtpServer });
+      this.SET_SYSTEM_TIME({ dateTime, activeNtpServer, lastSyncTime });
     },
     // 查询NTP服务器列表
     async queryNtpServers() {

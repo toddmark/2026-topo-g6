@@ -45,7 +45,8 @@ const getDiscoveryPlan = () => {
       terminalLink: 1,
       depthLimit: 3,
       topologyList: [],
-      credentialList: []
+      credentialList: [],
+      snmpRead:""
     }
   });
 };
@@ -304,6 +305,7 @@ export default {
 
     updateForm(type, value) {
       if (type === 'credential') {
+        this.discovery.plan.snmpRead = value;
         if (this.credential.parameters.communityRead !== value) {
           this.snmpChanged = value;
         } else {

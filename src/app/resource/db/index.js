@@ -101,9 +101,10 @@ export default {
     },
   },
   created() {
-    // 3000ms内，只执行最后一次，避免socket频繁推送时，导致页面频繁刷新
-    this.debounceUtil.add(this.refreshTree, 3000);
-    this.debounceUtil.add(this.refreshPage, 3000);
+    // 500ms内，只执行最后一次，避免socket频繁推送时，导致页面频繁刷新
+    this.debounceUtil.add(this.refreshAll, 500);
+    this.debounceUtil.add(this.refreshTree, 500);
+    this.debounceUtil.add(this.refreshPage, 500);
   },
   mounted() {
     this.cacheHosts().then(() => {
@@ -218,6 +219,12 @@ export default {
                 this.$refs.tree.setCurrentKey(this.current.name);
                 this.$nextTick(() => {
                   this.currentNode = this.$refs.tree.getNode(this.current.name)
+
+                  // 如果当前节点不存在，说明当前节点被删除了，需要重新设置当前节点
+                  if (!this.currentNode) {
+                    this.current = this.metaTree[0];
+                    this.currentNode = this.$refs.tree.getNode(this.current.name)
+                  }
                 })
               }
             });
@@ -232,6 +239,10 @@ export default {
       this.cacheHosts().then(() => {
         this.$refs.table.reloadData()
       })
+    },
+    refreshAll() {
+      this.refreshTree();
+      this.repaintTable();
     },
     metaTreeChanges() {
       this.cacheHosts().then(() => {
@@ -344,6 +355,13 @@ export default {
       this.current = data;
       this.currentNode = node
     },
+    // 重新渲染表格，否则会存在表格数据更新，但是UI没有更新的问题
+    repaintTable() {
+      this.tableLoaded = false;
+      this.$nextTick(() => {
+        this.tableLoaded = true;
+      })
+    },
     loadPage(model) {
       this.currentSearchModel = JSON.parse(JSON.stringify(model));
 
@@ -351,6 +369,20 @@ export default {
         formDataService.page(this.formName, model, this.current.name).then(res => {
           if (res.status == 200) {
             this.page = getArray(res.data?.rows);
+
+            // 物理链路需要特殊处理，有别名时，使用别名显示
+            if (this.__isMeta(this.current.name, "PhysicalLink")) {
+              this.page.forEach(row => {
+                // 存在别名
+                if (row.aliasLabel) {
+                  // 那么使用别名
+                  row.label = row.aliasLabel;
+                }
+                // 存储label，用于beforeSubmit判断是否变化
+                row._originalLabel = row.label;
+              })
+            }
+
             this.tableConfig.total = res.data.total;
             this.page.forEach(p => {
               if (Object.hasOwn(p, 'hostId') && p.hostId != null && p.hostId !== '') {
@@ -414,6 +446,7 @@ export default {
         formDataService.deletes(this.formName, selection).then(res => {
           if (res.status == 200) {
             this.$deleteInfo(res.data);
+            this.refreshAll();
           } else {
             this.$error("删除失败", res);
           }
@@ -508,6 +541,7 @@ export default {
       formDataService.deletes(this.formName, row.id).then(res => {
         if (res.status == 200) {
           this.$success("删除成功");
+          this.refreshAll();
         } else {
           // this.$message.error("删除失败:" + res.message);
           this.$errorTip("删除失败:" + res.message);

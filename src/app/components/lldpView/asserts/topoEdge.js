@@ -1,5 +1,10 @@
 import G6 from "@antv/g6";
-import { formatEdgeColor, getPosIndex } from "./utils";
+import {
+  formatEdgeColor,
+  formatTextColor,
+} from "@/app/monitor/topology/g6Assets/utils.js";
+import { getPosIndex } from "./utils";
+
 
 /**
  * ! 线路的 label 逻辑与 topoNode 不同:
@@ -97,47 +102,58 @@ const TopoEdge = (options, unregister) => {
     // const length = shape.getTotalLength();
     const mode = ref.graph?.getCurrentMode() || 'default';
 
-    let { config, labelCfg, showLabel, stpStatus, workingState,
-      alarmCount, maxLevel, style, id, deviceOff } = cfg;
-
-    // alarmCount = 10;
-    // maxLevel = 4;
+    let {
+      config,
+      labelCfg,
+      showLabel,
+      stpStatus,
+      workingState,
+      alarmCount,
+      maxLevel,
+      style,
+      id,
+      isComboEdge,
+      attrs,
+      deviceOff,
+    } = cfg;
 
     // 告警动画处理
     // const alarmCircle = shape.getPoint(0.5);
 
     // if (alarmCount > 0 && mode === 'default') {
-
+    // // if (alarmCount > 0) {
     //   // alarmLevel = 0 气泡
     //   if (maxLevel && maxLevel >= alarmLevel) {
     //     renderBreathShape(cfg, group);
     //   }
 
     //   if (maxLevel >= alarmLevel && alarmCount !== null) {
-    //     group.addShape('marker', {
+    //     group.addShape("marker", {
     //       attrs: {
     //         x: alarmCircle.x,
     //         y: alarmCircle.y,
     //         r: 10,
     //         fill: AlarmLevel[maxLevel]?.color || "#f00",
-    //         symbol: 'circle',
+    //         symbol: "circle",
+    //         cursor: "pointer",
     //       },
     //       // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
-    //       name: 'edge-alarm-marker-shape',
+    //       name: "edge-alarm-marker-shape",
     //     });
 
-    //     group.addShape('text', {
+    //     group.addShape("text", {
     //       attrs: {
     //         x: alarmCircle.x,
-    //         y: alarmCircle.y + 2,
-    //         textAlign: 'center',
-    //         textBaseline: 'middle',
+    //         y: alarmCircle.y + 1,
+    //         textAlign: "center",
+    //         textBaseline: "middle",
     //         text: Number(alarmCount) > 99 ? 99 : alarmCount,
-    //         fill: 'white',
+    //         fill: "white",
     //         fontSize: 12,
+    //         cursor: "pointer",
     //       },
     //       // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
-    //       name: 'edge-alarm-text-shape',
+    //       name: "edge-alarm-text-shape",
     //     });
     //   }
     // }
@@ -218,17 +234,26 @@ const TopoEdge = (options, unregister) => {
         showBlock = true;
       }
 
-      if (showBlock) {
-        group.addShape('image', {
+      let isHubLink = false;
+      if (ref && ref.graph) {
+        const source = ref.graph.findById(cfg.source);
+        const target = ref.graph.findById(cfg.target);
+        if (source || target) {
+          isHubLink = source?.getModel().resourceClass === 'hubDevice' || target?.getModel().resourceClass === 'hubDevice';
+        }
+      }
+
+      if (showBlock && !isHubLink) {
+        group.addShape("image", {
           attrs: {
             x: blockPoint.x - 10,
             y: blockPoint.y - 10,
             width: 20,
             height: 20,
-            img: require('@static/images/topo/blockPort.svg'),
+            img: require("@static/images/topo/blockPort.svg"),
           },
-          name: "block-port-shape"
-        })
+          name: "block-port-shape",
+        });
       }
     }
 
@@ -271,6 +296,7 @@ const TopoEdge = (options, unregister) => {
                 y: cfg.controlPoints[i].y,
                 cursor: "pointer",
                 posIndex: cfg.controlPoints[i].posIndex,
+                opacity: 1,
               },
               name: `${i}-pointer-anchor`
             });
@@ -310,7 +336,11 @@ const TopoEdge = (options, unregister) => {
             textAlign: 'center',
             textBaseline: 'middle',
             text: fromPortAbbr || fromPortName,
-            fill: style?.text?.color || labelColor,
+            fill: formatTextColor({
+              fill: style?.text?.color || labelColor,
+              ref,
+            }),
+            fontFamily: "monospace", //  解决残影
             fontSize: config?.fontSize || 12,
           },
           // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
@@ -325,8 +355,9 @@ const TopoEdge = (options, unregister) => {
             height: fromPortTextSize.height + 8,
             x: fromPoint.x - fromPortTextSize.width / 2,
             y: fromPoint.y - fromPortTextSize.height / 2 - 5,
-            fill: '#F8F8F8',
-            stroke: result.stroke || '#75BA5E',
+            fill: "#ffffff",
+            stroke: result.stroke || '#66bc57',
+            opacity: 0.4,
           },
           name: "fromPortName-text-rect"
         })
@@ -343,7 +374,11 @@ const TopoEdge = (options, unregister) => {
             textAlign: 'center',
             textBaseline: 'middle',
             text: toPortAbbr || toPortName,
-            fill: style?.text?.color || labelColor,
+            fill: formatTextColor({
+              fill: style?.text?.color || labelColor,
+              ref,
+            }),
+            fontFamily: "monospace", //  解决残影
             fontSize: config?.fontSize || 12,
           },
           // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
@@ -358,8 +393,9 @@ const TopoEdge = (options, unregister) => {
             height: toPointTextSize.height + 8,
             x: toPoint.x - toPointTextSize.width / 2,
             y: toPoint.y - toPointTextSize.height / 2 - 5,
-            fill: '#F8F8F8',
-            stroke: result.stroke || '#75BA5E',
+            fill: "#ffffff",
+            stroke: result.stroke || '#66bc57',
+            opacity: 0.4,
           },
           name: "toPortName-text-rect"
         })
@@ -454,11 +490,11 @@ const TopoEdge = (options, unregister) => {
           pointValue = 0.05;
         }
       }
+      const result = formatEdgeColor(cfg, { AlarmLevel, alarmFilter: alarmLevel });
 
       const fromPoint = shape.getPoint(pointValue);
 
       if (fromPortName) {
-
         const fromPortText = group.addShape('text', {
           zIndex: 99,
           attrs: {
@@ -467,7 +503,11 @@ const TopoEdge = (options, unregister) => {
             textAlign: 'center',
             textBaseline: 'middle',
             text: fromPortName,
-            fill: style?.text?.color || labelColor,
+            fill: formatTextColor({
+              fill: style?.text?.color || labelColor,
+              ref,
+            }),
+            fontFamily: "monospace", //  解决残影
             fontSize: config?.fontSize || 12,
           },
           // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
@@ -482,8 +522,9 @@ const TopoEdge = (options, unregister) => {
             height: fromPortTextSize.height + 8,
             x: fromPoint.x - fromPortTextSize.width / 2,
             y: fromPoint.y - fromPortTextSize.height / 2 - 5,
-            fill: '#F8F8F8',
-            stroke: '#9A9A9A',
+            fill: "#ffffff",
+            stroke: result.stroke || '#66bc57',
+            opacity: 0.4,
           },
           name: "fromPortName-text-rect"
         })
@@ -501,7 +542,11 @@ const TopoEdge = (options, unregister) => {
             textAlign: 'center',
             textBaseline: 'middle',
             text: toPortName,
-            fill: style?.text?.color || labelColor,
+            fill: formatTextColor({
+              fill: style?.text?.color || labelColor,
+              ref,
+            }),
+            fontFamily: "monospace", //  解决残影
             fontSize: config?.fontSize || 12,
           },
           // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
@@ -516,8 +561,9 @@ const TopoEdge = (options, unregister) => {
             height: toPointTextSize.height + 8,
             x: toPoint.x - toPointTextSize.width / 2,
             y: toPoint.y - toPointTextSize.height / 2 - 5,
-            fill: '#F8F8F8',
-            stroke: '#9A9A9A',
+            fill: "#ffffff",
+            stroke: result.stroke || '#66bc57',
+            opacity: 0.4,
           },
           name: "toPortName-text-rect"
         })
@@ -568,7 +614,11 @@ const TopoEdge = (options, unregister) => {
             textAlign: 'center',
             textBaseline: 'middle',
             text: fromPortName,
-            fill: style?.text?.color || labelColor,
+            fill: formatTextColor({
+              fill: style?.text?.color || labelColor,
+              ref,
+            }),
+            fontFamily: "monospace", //  解决残影
             fontSize: config?.fontSize || 12,
           },
           // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
@@ -582,8 +632,9 @@ const TopoEdge = (options, unregister) => {
             height: fromPortTextSize.height + 8,
             x: fromPoint.x - fromPortTextSize.width / 2,
             y: fromPoint.y - fromPortTextSize.height / 2 - 5,
-            fill: '#F8F8F8',
-            stroke: '#9A9A9A',
+            fill: "#ffffff",
+            stroke: result.stroke || '#66bc57',
+            opacity: 0.4,
           },
           name: "fromPortName-text-rect"
         })
@@ -601,7 +652,11 @@ const TopoEdge = (options, unregister) => {
             textAlign: 'center',
             textBaseline: 'middle',
             text: toPortName,
-            fill: style?.text?.color || labelColor,
+            fill: formatTextColor({
+              fill: style?.text?.color || labelColor,
+              ref,
+            }),
+            fontFamily: "monospace", //  解决残影
             fontSize: config?.fontSize || 12,
           },
           // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
@@ -616,8 +671,9 @@ const TopoEdge = (options, unregister) => {
             height: toPointTextSize.height + 8,
             x: toPoint.x - toPointTextSize.width / 2,
             y: toPoint.y - toPointTextSize.height / 2 - 5,
-            fill: '#F8F8F8',
-            stroke: '#9A9A9A',
+            fill: "#ffffff",
+            stroke: result.stroke || '#66bc57',
+            opacity: 0.4,
           },
           name: "toPortName-text-rect"
         })

@@ -86,6 +86,7 @@
     <LldpViewVue v-if="lldpViewVisible" ref="lldpView" :topologyId="currentTopoId" :topoRef="this"
       :topoConfig="config" @close="lldpViewClose" @refreshTopo="refreshTopo" />
     <IpLocation v-if="!loadTopo" ref="ipLocation" :topoRef="this" @searchNode="searchNode" />
+    <can-be-use ref="canBeUse" />
 
     <!-- ↓ 右键菜单组件 ↓ -->
     <PingVue v-if="pingConfig && pingConfig.visible" :config="pingConfig" />
@@ -98,8 +99,6 @@
     <JdbcVue v-if="jdbcConfig && jdbcConfig.visible" :config="jdbcConfig" />
     <HiviewVue v-if="hiviewConfig && hiviewConfig.visible" :config="hiviewConfig" />
     <SqlVue v-if="sqlConfig && sqlConfig.visible" :config="sqlConfig" />
-    <!--end: ↓ 右键菜单组件 ↓ -->
-
     <DownLinkDialog v-if="downLinkConfig.visible" :id="downLinkConfig.id" :model="downLinkConfig.model"
       :topoConfig="config" @refreshTopo="refreshTopo" @close="handleDownLinkDialogClose"></DownLinkDialog>
     <DeviceControlVue ref="deviceControl" />
@@ -120,7 +119,6 @@
     />
 
     <!-- ↑ 右键菜单组件 ↑ -->
-
     <hite-beeper id="topology_alarm" type="websocket" topics="topology_alarm" @beep="listenWebsocket"></hite-beeper>
     <hite-beeper type="websocket" topics="topology_indicator" @beep="listenWebsocket"></hite-beeper>
     <hite-beeper type="websocket" topics="topology_line_stp_status_change" @beep="listenLineDashStyle"></hite-beeper>
@@ -213,7 +211,6 @@ import {
   getDefaultColor,
   updateArrowColor,
   globalConfigApplyElement,
-  allNodesIsSyncNode,
   floatImageTool,
 } from "../g6Assets/utils";
 
@@ -224,6 +221,7 @@ import contextmenu from "./mixins/contextmenu/index.js";
 import initG6 from "./mixins/initG6";
 import socketEvent from "./mixins/socketEvent.js";
 import globalConfig from "./mixins/globalConfig";
+import canBeUse from "./mixins/canBeUse.js";
 
 import {
   getTopology,
@@ -266,11 +264,12 @@ export default {
     contextmenu, // 右键菜单事件
     initG6, // 初始化g6
     globalConfig, // 全局配置事件
+    canBeUse, //拓扑全局遮罩层
   ],
   props: {
     mode: {
       type: String,
-      default: "",
+      default: "default",
     },
     topologyId: {
       type: Number,
@@ -388,7 +387,6 @@ export default {
       observerUtil: new ResizeObserverUtil(),
       lldpViewVisible: false,
       needToFitview: false,
-      needAutoLayout: false,
     };
   },
 
@@ -673,7 +671,18 @@ export default {
               });
             })
             .finally(() => {
-              this.needAutoLayout = allNodesIsSyncNode(structuredClone(data.elements));
+              if (this.$store.getters.userInfo.ipRange.length > 0 && data.elements.length > 0) {
+                const subnet = this.$store.getters.userInfo.ipRange;
+                const resultIp = this.$refs.canBeUse.checkIp(data.elements.filter(item => item.ip), subnet);
+                if (!resultIp) {
+                  this.changeLoading(false)
+                  return;
+                } else {
+                  this.$refs.canBeUse.visible = false;
+                }
+              } else {
+                this.$refs.canBeUse.visible = false;
+              }
               this.topoData.edges = edgesToG6(
                 data.lines,
                 this.config,
@@ -705,6 +714,7 @@ export default {
 
               this.topoData.nodes = nodesToG6(data.elements, {
                 theme: this.$$theme,
+                config: this.config,
               });
 
               if (this.$refs["topoTool"]) {
@@ -850,6 +860,10 @@ export default {
     },
 
     refreshTopo(options) {
+      const currentMode = this.graph.getCurrentMode();
+      if (currentMode !== "default") {
+        return;
+      }
       const params = {};
 
       if (this.config.zoom) {
@@ -915,7 +929,9 @@ export default {
         this.$refs["topoTool"].statisVisible = false;
         this.$refs["topoTool"].showSaveTip = false;
       }
-      this.$refs["rightAttrBox"].drawer = false;
+      if (this.$refs["rightAttrBox"]) {
+        this.$refs["rightAttrBox"].drawer = false;
+      }
       this.deletedNodes = [];
       if (id) {
         this.getTopologyData(id, () => { }).then(() => {
@@ -1339,13 +1355,15 @@ export default {
       if (resourceRes.status === 200) {
         if (resourceRes.data[0].count === 0) {
           window.localStorage.setItem("noResource", true);
-          this.$hiteConfirm("检测到没有资源，是否开始自动发现？", "提示", {
-            confirmButtonText: "确定",
-            cancelButtonText: "取消",
-            type: "warning",
-          }).then(() => {
-            this.$refs.RightMenuDiscoverEntry.visible = true;
-          });
+          if(this.$store.getters.userInfo.permissions.includes("resource:discoveryPlan:add")) {
+            this.$hiteConfirm("检测到没有资源，是否开始自动发现？", "提示", {
+              confirmButtonText: "确定",
+              cancelButtonText: "取消",
+              type: "warning",
+            }).then(() => {
+              this.$refs.RightMenuDiscoverEntry.visible = true;
+            });
+          }
         }
       }
     },
@@ -1389,6 +1407,9 @@ export default {
     },
 
     showGotoDefaultTopo() {
+      if (this.mode !== 'default') {
+        return;
+      }
       let count = 2;
       const timer = setInterval(() => {
         if (count <= 0) {

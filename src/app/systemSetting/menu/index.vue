@@ -344,6 +344,7 @@
                                 v-model="scope.row.value"
                                 :options="carouselOptions"
                                 :disabled="isReadonly"
+                                @visible-change="carouselOptionsVisibleChange"
                               ></el-cascader>
                               <el-cascader
                                 v-show="scope.row.type === 'topo'"

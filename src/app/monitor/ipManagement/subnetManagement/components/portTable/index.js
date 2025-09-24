@@ -81,14 +81,6 @@ export default {
       });
     },
     async singleDel(row) {
-      if (this.tableData.length === 1) {
-        this.$message({
-          message: "至少保留一条端口数据",
-          type: "warning",
-        });
-        return;
-      }
-
       this.del([row._id]);
     },
     add() {

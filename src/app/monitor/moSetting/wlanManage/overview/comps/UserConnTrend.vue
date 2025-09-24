@@ -185,7 +185,7 @@ export default {
             {
               name: '用户连接数',
               data: XDataValue,
-              type: 'bar',
+              type: 'line',
               itemStyle: {
                 color: '#2F8FFF'
               },

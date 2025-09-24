@@ -438,7 +438,7 @@
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeCopyDialog">取消</hite-button>
-        <hite-button @click="confirmCopy">确定</hite-button>
+        <hite-button :loading="copyLoading" @click="confirmCopy">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="参考指标" :visible.sync="dialogSnapshotIndicatorVisible" width="1275px" height="80%" @close="dialogSnapshotIndicatorVisible = false">

@@ -134,6 +134,7 @@ export default {
         },
       },
       propertiesValues: {},
+      loading: false,
       isPropEdit: false,
       propDetailVisible: false,
       propDetailData: {},
@@ -227,30 +228,34 @@ export default {
         })
       })
     },
-    metaChange(data, node) {
+    async metaChange(data, node) {
+      // 避免重复点击
+      if (this.loading) return;
+
       if(this.unsave) {
-        this.$hiteConfirm('有数据未保存，要继续吗?', '提示', {
-          confirmButtonText: '继续',
-          cancelButtonText: '取消',
-          type: 'warning'
-        }).then(() => {
-          this.getNodeInfo(data.name)
-        }).catch(() => {
-          this.$message({
-            type: 'info',
-            message: '已取消操作'
-          })
+        const { action } = await this.$commonHiteConfirm({
+          text: "有数据未保存，要继续吗?",
+        });
+
+        if (action !== "confirm") {
           this.$nextTick(() => {
             this.$refs.tree.setCurrentKey(this.meta.name);
           })
-        })
+          return;
+        };
+
+        this.loading = true;
+        await this.getNodeInfo(data.name).catch(() => {});
       } else if(data.name !== this.meta.name) {
-        this.getNodeInfo(data.name)
+        this.loading = true;
+        await this.getNodeInfo(data.name).catch(() => {});
       }
+
+      this.loading = false;
     },
     getNodeInfo(name) {
       this.toAdd = false
-      this.getMeta(name).then(() => {
+      return this.getMeta(name).then(() => {
         this.tabName = 'overview'
         this.$nextTick(() => {
           this.unsave = false
@@ -408,7 +413,7 @@ export default {
           metaService.create("resource", this.tempForm.parent, this.tempForm).then(res => {
             if (res.status === 200) {
               this.$message({
-                message: '成功',
+                message: '保存成功',
                 type: 'success'
               })
               this.meta.name = this.tempForm.name
@@ -544,7 +549,7 @@ export default {
             metaService.create("resource", this.meta.parent, this.meta).then(res => {
               if (res.status === 200) {
                 this.$message({
-                  message: '成功',
+                  message: '保存成功',
                   type: 'success'
                 })
                 this.tabName = 'overview'
@@ -559,7 +564,7 @@ export default {
             metaService.update("resource", this.meta.name, this.meta).then(res => {
               if (res.status === 200) {
                 this.$message({
-                  message: '成功',
+                  message: '保存成功',
                   type: 'success'
                 })
                 this.tabName = 'overview'

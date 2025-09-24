@@ -6,16 +6,17 @@ import { formatUptime, formatTextColor } from "./utils";
 
 
 const TopoNode = (options, unregister) => {
+  const { nodeName = "topo-node" } = options;
 
   if (unregister) {
-    G6.registerNode('topo-node', {}, 'image');
+    G6.registerNode(nodeName, {}, 'image');
     return;
   }
 
   const { labelColor, alarmLevel, ref, ALARMLEVEL: AlarmLevel, noCursor } = options;
 
   G6.registerNode(
-    'topo-node',
+    nodeName,
     {
       // options: {
       //   style: {
@@ -218,9 +219,11 @@ const TopoNode = (options, unregister) => {
                   textBaseline: 'middle',
                   // text: label.length > 10 ? (label.substr(0, ruleStrLen)) : label,
                   text: label,
-                  fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
+                  fontSize:  config.fontSize || 12 || Math.round(width * 12 / 50),
                   fill,
-                  fontFamily: "SimHei", //  解决残影
+                  stroke: fill,
+                  lineWidth: 0,
+                  fontFamily: "Microsoft YaHei", //  解决残影
                 },
                 draggable: true,
                 zIndex: 999,

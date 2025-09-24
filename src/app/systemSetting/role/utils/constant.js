@@ -24,11 +24,12 @@ const defaultCheckedKeys = [
   "healthReports",
   "tool",
   "mib",
-  "knowledge",
-  "kbManagement",
+  // "knowledge",
+  // "kbManagement",
   "reportItems",
   "about",
 ];
+export const checkedKeysSet = new Set(defaultCheckedKeys);
 
 export const defaultIpRangeRoleCheckedKeys = [
   // "monitor",
@@ -77,4 +78,4 @@ export const defaultIpRangeRoleCheckedKeys = [
   "about",
 ];
 
-export const checkedKeysSet = new Set(defaultCheckedKeys);
+export const onlyReadMenu = ["account", "accountGroup", "role", "person", "organization", "dictionary", "menu", "about"]

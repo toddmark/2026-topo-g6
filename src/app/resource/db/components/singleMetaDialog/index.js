@@ -139,12 +139,12 @@ export default {
 
         if (link.fromId == this.form.id) {
           link.fromId = id;
-          link.fromClass = cResult.metaClass;
+          link.fromClass = cResult.data.metaClass;
         }
 
         if (link.toId == this.form.id) {
           link.toId = id;
-          link.toClass = cResult.metaClass;
+          link.toClass = cResult.data.metaClass;
         }
 
         const cLinkResult = await createResource({ resource: link });

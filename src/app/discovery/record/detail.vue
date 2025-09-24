@@ -3,7 +3,12 @@
     <div class="main-collapse-wrapper">
       <div class="btns-wrapper" v-if="mode !== 'component'">
         <hite-button @click="goBack">返回</hite-button>
-        <hite-button @click="stop" v-if="record.status == 'processing' || record.status == 'wait'">终止发现</hite-button>
+        <hite-button
+          v-permission="['resource:discoveryRecord:stop']"
+          @click="stop"
+          v-if="record.status == 'processing' || record.status == 'wait'"
+          >终止发现</hite-button
+        >
       </div>
       <div class="main-content">
         <hite-collapse v-model="collapseValue" class="record-collapse">

@@ -52,7 +52,8 @@ export const privTypeOpts = Object.freeze([
   },
 ]);
 
-export const getFormRules = () => {
+export const getFormRules = (args = {}) => {
+  const { isConditionsRequired } = args;
   const rules = {
     name: [
       {
@@ -64,6 +65,14 @@ export const getFormRules = () => {
       },
     ],
     protocol: [{ required: true, message: "不能为空", trigger: "blur" }],
+    conditions: [
+      {
+        required: isConditionsRequired,
+        type: "array",
+        message: "不能为空",
+        trigger: "change",
+      },
+    ],
     "parameters.snmpVersion": [
       { required: true, message: "不能为空", trigger: "change" },
     ],

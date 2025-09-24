@@ -141,10 +141,13 @@ export default {
       filters: {},
       noticeMethodOption: [],
       showParams: true,
-      paramRelations: []
+      paramRelations: [],
     }
   },
   computed: {
+    ipRangeRole() {
+      return this.$store.getters.userInfo.ipRange.length > 0;
+    }
   },
   created() {
     this.getNoticeMethods()

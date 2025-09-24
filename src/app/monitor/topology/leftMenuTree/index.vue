@@ -342,6 +342,9 @@ export default {
       });
     },
     allowDrop(draggingNode, dropNode, type) {
+      if (this.$isIpRangeRole()) {
+        return false;
+      }
       if (type === "inner" && draggingNode.isLeaf === false) {
         return false;
       }
@@ -363,6 +366,9 @@ export default {
     // },
 
     getCategoryTree(fn) {
+      if (this.filterText) {
+        return;
+      }
       getCategoryTree().then((res) => {
         if (res.data.length > 0) {
           const resortTree = (branch, parentId, level) => {
@@ -432,6 +438,33 @@ export default {
             return item;
           });
           // !特殊处理子网 end
+          // 网段权限空文件夹不展示
+          if (this.$isIpRangeRole()) {
+            // 过滤掉空的文件夹节点（没有子节点的非叶子节点）
+            const filterEmptyFolders = (nodes) => {
+              return nodes.filter(item => {
+                // 如果是拓扑图（叶子节点），保留
+                if (item.isLeaf) {
+                  return true;
+                }
+                // 如果是文件夹但没有子节点，过滤掉
+                else if (!item.isLeaf && (!item.children || item.children.length === 0)) {
+                  return false;
+                }
+                // 如果是文件夹且有子节点，递归处理子节点并保留
+                else if (!item.isLeaf && item.children && item.children.length > 0) {
+                  item.children = filterEmptyFolders(item.children);
+                  // 如果处理后子节点为空，则过滤掉该文件夹
+                  return item.children.length > 0;
+                }
+                // 其他情况保留
+                return true;
+              });
+            };
+
+            res.data = filterEmptyFolders(res.data);
+          }
+          // 网段权限空文件夹不展示
 
           this.treeData = res.data;
 
@@ -494,6 +527,8 @@ export default {
           editCategory(paramsTreeNode).then((res) => {
             if (res.status !== 200) {
               this.$errorTip(res.message);
+            } else {
+              this.$success(res.message);
             }
             this.getCategoryTree();
           });
@@ -501,6 +536,8 @@ export default {
           editTopology(paramsTreeNode).then((res) => {
             if (res.status !== 200) {
               this.$errorTip(res.message);
+            }else {
+              this.$success(res.message);
             }
             this.getCategoryTree();
           });
@@ -546,6 +583,8 @@ export default {
                 },
               });
               return;
+            } else {
+              this.$success(res.message);
             }
             this.getCategoryTree();
           });
@@ -565,6 +604,8 @@ export default {
                 },
               });
               return;
+            } else {
+              this.$success(res.message);
             }
 
             //新增拓扑图，新增完后定位到新增节点
@@ -978,6 +1019,9 @@ export default {
   .menu-tree {
     ::v-deep .el-tree-node__content {
       width: 100%;
+    }
+    ::v-deep .el-tree-node {
+      padding-bottom: 2px;
     }
     .custom-tree-node {
       font-size: 14px;

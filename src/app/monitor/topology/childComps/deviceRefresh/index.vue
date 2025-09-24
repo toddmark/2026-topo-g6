@@ -993,6 +993,14 @@ export default {
       this.form.manageIP = ip;
       this.form.MACaddress = mac;
       this.form.metaClass = metaClass;
+
+      const isPlc = this.__isMeta(metaClass, "plc");
+
+      // plc资源刷新时，开启profinet扫描
+      if (isPlc) {
+        this.form.profinetScan = 1;
+      }
+
       if (this.form.metaClass === "bmc") {
         this.checkList = ["snmp", "ssh", "telnet", "ipmi"];
       } else if (this.__isMeta(this.form.metaClass, "webcam")) {

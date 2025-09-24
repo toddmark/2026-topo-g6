@@ -176,6 +176,10 @@ export default {
         config.params.scriptContent = row.script;
         config.visible = true;
         this.act = config;
+      } else if (name === "opcua") {
+        config.params.scriptContent = row.script;
+        config.visible = true;
+        this.act = config;
       }
     },
   },

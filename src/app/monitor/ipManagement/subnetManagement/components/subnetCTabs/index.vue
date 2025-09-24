@@ -1,13 +1,8 @@
 <template>
   <div
     class="subnet-c-tabs-container"
-    v-hite-mini-loading-progress="loading"
-    :element-progress-loading-text="localNode.loadingText"
-    :element-progress-loading-attrs="
-      JSON.stringify({ percentage: localNode.scanProgress || 0 })
-    "
-    :element-progress-loading-text-dot="localNode.loadingTextDot"
-    element-progress-loading-border="true"
+    v-loading="loading"
+    element-loading-text="扫描中..."
   >
     <el-tabs
       v-if="ifShowTabs"

@@ -674,10 +674,20 @@ export default {
     },
 
     handlePermission() {
+      const permissions = this.$store.getters && this.$store.getters.permissions;
       const isTrueRole =
         this.$store.getters.roles.includes("subnetTopology") ||
         this.$store.getters.roles.includes("administrator");
-      return isTrueRole || [`topology:id:${this.currentTopoId}:edit`];
+      if (isTrueRole) {
+        return true;
+      }
+      const currentPermission = [`topology:id:${this.currentTopoId}:edit`];
+      let hasPermission = false;
+      hasPermission = permissions.some((perm) => {
+        return currentPermission.includes(perm);
+      });
+      return hasPermission;
+
       // if (this.toolConfig.name === "default_topology") {
       //   return true;
       // } else {
@@ -1090,7 +1100,7 @@ export default {
         attrs: {
           text: linkIp,
           x: boxWidth / 2,
-          y: Math.round(boxHeight + indexHeight - 8),
+          y: Math.round(boxHeight + indexHeight),
 
           fontSize: textFontSize,
           textAlign: "center",

@@ -29,10 +29,10 @@
             <td>{{ form.ip }}</td>
           </hite-tooltip>
           <th>厂商</th>
-          <hite-tooltip effect="dark" :content="__translateByEnum('network_manufacturer', form.manufacturer)" :disabled="form.manufacturer == null || form.manufacturer == ''"
+          <hite-tooltip effect="dark" :content="__translateByEnum('meta_2_manufacturer', form.metaClass)" :disabled="form.metaClass == null || form.metaClass == ''"
                         placement="top-start">
               <td>
-                <hite-enum v-model="form.manufacturer" enum="network_manufacturer"></hite-enum>
+                <hite-enum v-model="form.metaClass" enum="meta_2_manufacturer"></hite-enum>
               </td>
             </hite-tooltip>
           </tr>

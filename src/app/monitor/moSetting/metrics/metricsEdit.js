@@ -304,6 +304,18 @@ export default {
             if(val.label == null || val.label == '') {
               val.label = val.name
             }
+
+            if (val.dataType === 'percent') {
+              val.rawType = 'float';
+            } else if (val.dataType === 'enum') {
+              if(this.$store.getters.dictionaryInfo[val.dict].dataType === 'number'){
+                val.rawType = 'integer';
+              }else{
+                val.rawType = 'string';
+              }
+            } else {
+              val.rawType = val.dataType;
+            }
           }
 
           let new_optionName = Array.from(new Set(optionName))
