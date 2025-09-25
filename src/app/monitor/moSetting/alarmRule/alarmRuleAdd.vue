@@ -89,7 +89,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="指标名称" prop="indicator">
-                      <hite-reference :items="form.indicator" paramKey="id" paramLabel="label" @closeItem="closeIndicator" placeholder="请选择">
+                      <hite-reference :items="form.indicator" paramKey="id" paramLabel="label" @clickItem="clickIndicator" @closeItem="closeIndicator" placeholder="请选择">
                         <div class="append-icon" @click="openIndicatorDialog">
                           <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
                         </div>
@@ -118,7 +118,7 @@
                 <hite-row v-if="form.indicator !=null && form.indicator != '' && form.resourceClass != 'Link' && form.resourceClass != 'PhysicalLink'">
                   <hite-col :span="12">
                     <hite-form-item label="快照指标" prop="snapshotIndicator">
-                      <hite-reference :items="form.snapshotIndicator" paramKey="id" paramLabel="label" @closeItem="closeSnapshotIndicator" placeholder="请选择">
+                      <hite-reference :items="form.snapshotIndicator" paramKey="id" paramLabel="label" @clickItem="clickIndicator" @closeItem="closeSnapshotIndicator" placeholder="请选择">
                         <div class="append-icon" @click="openSnapshotIndicatorDialog">
                           <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
                         </div>
