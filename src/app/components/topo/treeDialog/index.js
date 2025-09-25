@@ -43,6 +43,32 @@ export default {
         };
         resortTree(treeData, 0);
         this.treeData = treeData;
+
+        if (this.$isIpRangeRole()) {
+          // 过滤掉空的文件夹节点（没有子节点的非叶子节点）
+          const filterEmptyFolders = (nodes) => {
+            return nodes.filter(item => {
+              // 如果是拓扑图（叶子节点），保留
+              if (item.isLeaf) {
+                return true;
+              }
+              // 如果是文件夹但没有子节点，过滤掉
+              else if (!item.isLeaf && (!item.children || item.children.length === 0)) {
+                return false;
+              }
+              // 如果是文件夹且有子节点，递归处理子节点并保留
+              else if (!item.isLeaf && item.children && item.children.length > 0) {
+                item.children = filterEmptyFolders(item.children);
+                // 如果处理后子节点为空，则过滤掉该文件夹
+                return item.children.length > 0;
+              }
+              // 其他情况保留
+              return true;
+            });
+          };
+
+          this.treeData = filterEmptyFolders(this.treeData);
+        }
       } else {
         this.treeData = [];
         this.$errorTip(message);
