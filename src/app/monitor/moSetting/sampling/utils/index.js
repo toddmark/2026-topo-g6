@@ -75,7 +75,14 @@ export const getManageRange = (args = {}) => {
       manageRange = [resourceClassStr, ipRangeStr]
         .filter((item) => Boolean(item))
         .join(", ");
+      // 非默认采集器，指标采集的管理范围为空，管理范围显示无效
+      if (samplingRow.flag !== '0') {
+        if (!manageRange) {
+          manageRange = '无效';
+        }
+      }
     }
+
   } else if (serviceRow.type === "trap") {
     // 日志采集
     const trapInfo = getObject(serviceRow._trapInfo);
@@ -95,6 +102,9 @@ export const getManageRange = (args = {}) => {
       }
 
       manageRange = manageRangeList.join(", ");
+    }
+    if (!manageRange) {
+      manageRange = "全部";
     }
   }
 
