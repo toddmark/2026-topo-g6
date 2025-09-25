@@ -9,8 +9,8 @@
           @load="loadPage"
         >
           <template #headers>
-            <hite-button permission="sso:role:add" @click="roleAdd">新增</hite-button>
-            <hite-button permission="sso:role:del" @click="roleDelAll">删除</hite-button>
+            <hite-button key="add" permission="sso:role:add" @click="roleAdd">新增</hite-button>
+            <hite-button key="del" permission="sso:role:del" @click="roleDelAll">删除</hite-button>
             <!-- <upload-excel
               v-permission="['sso:role:add']"
               key="import"

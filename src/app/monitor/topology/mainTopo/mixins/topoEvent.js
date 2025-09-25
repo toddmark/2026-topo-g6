@@ -668,7 +668,6 @@ export default {
                 collapsedEdges: true,
               };
             }
-            console.log('!!!',evt);
           } else {
             this.sortLayerOrder();
           }
