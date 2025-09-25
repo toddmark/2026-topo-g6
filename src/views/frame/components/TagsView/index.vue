@@ -103,7 +103,7 @@
                     <i class="icon-item iconfont" title="刷新">&#xe61d;</i>
                   </span>
                   <span v-if="!isActive(view.path)" class="tab-group-more-item-btn" @click.stop="
-                    refresh(view, { groupType: path, path: view.path, index, action: 'delete' })
+                    refresh(view, { groupType: path, path: view.path, index, action: 'delete', item })
                     ">
                     <i style="position: relative; top: -3px;" class="icon-item iconfont" title="关闭">&#xe62f;</i>
                   </span>
@@ -593,6 +593,14 @@ export default {
     },
     refresh(view, options) {
       this.$refreshPage(view, options);
+      if (options) {
+        const item = options.item;
+        if (options.action === 'delete' && item.length === 2) {
+          // 这种情况需要关闭 .tag-group-dropmenu-more 这个节点
+          const tagGroupDropmenuMore = document.querySelector('.tag-group-dropmenu-more');
+          tagGroupDropmenuMore.remove();
+        }
+      }
     },
     fullScreen() {
       //   this.$emit("fullScreen");
