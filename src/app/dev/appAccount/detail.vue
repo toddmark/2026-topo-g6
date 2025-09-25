@@ -4,7 +4,7 @@
       <div class="btns-wrapper">
         <hite-button key="back" @click="goback">返回</hite-button>
         <hite-button
-          v-if="ifDetailMode"
+          v-if="ifDetailMode && form.status && form.status !== '2'"
           key="edit"
           permission="sso:account:edit"
           @click="toEditPage"

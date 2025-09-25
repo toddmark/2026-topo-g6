@@ -109,7 +109,7 @@ export const getDefaultForm = () => {
     _name: "",
     _type: "",
     _authType: "",
-    status: "1",
+    status: "",
     description: "",
     tableRoleSelected: [],
   };
