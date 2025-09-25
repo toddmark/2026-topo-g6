@@ -3,6 +3,7 @@ export const getReqData = (args = {}) => {
   const reqData = {
     ...vm.form,
     type: "2",
+    tokenSeconds: 0,
     roleIdList: [],
   };
 
