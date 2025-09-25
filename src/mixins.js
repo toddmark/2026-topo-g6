@@ -1,12 +1,19 @@
 import Vue from "vue";
+import { mapState } from "vuex";
 import {
   getOpenPageParams,
   bindFromRouteToNextPageVnode,
   getBackPageParams,
 } from "@/utils/fromRoute";
-import { getNumber } from "@/utils/index";
+import {
+  getNumber,
+  getArray,
+  getToRouteName,
+  getToRouteParamsAndQuery,
+} from "@/utils/index";
 import { preorderTraversal } from "@/utils/tree";
 import store from "@/store/index.js";
+import menuChildren from "@/api/data/menuChildren.json";
 import utils from "@/utils/utils";
 
 const { uuid } = utils;
@@ -51,6 +58,9 @@ Vue.mixin({
     };
   },
   computed: {
+    ...mapState({
+      $$bubble: state => state.app.bubble,
+    }),
     $$theme() {
       return this.$store.getters.theme;
     },
@@ -97,22 +107,64 @@ Vue.mixin({
       return height > 850;
     },
     $$organizationTree() {
-      return store.getters.organizationTree;
+      return store.getters.organizationTree
     },
+    $$isInIframe() {
+      return store.getters.isInIframe;
+    }
   },
   methods: {
 
     $uuid: uuid,
     $backPage(params = {}) {
       const toPageParams = getBackPageParams({ vm: this, ...params });
-      this.__toPage(toPageParams);
+
+      if (toPageParams) {
+        this.__toPage(toPageParams);
+      }
     },
-    $toPage(to, close) {
-      console.log(to);
+    openPageWidthParams(args = {}) {
       this.$nextTick(() => {
-        const openParams = getOpenPageParams({ vm: this, to, close });
+        const { vm, to, close } = args;
+        const openParams = getOpenPageParams({ vm, to, close });
         this.__toPage(openParams);
       });
+    },
+    $toPage(to, close) {
+      const { name: fromRouteName } = this.$route;
+      const toRouteName = getToRouteName({ to });
+      // 判断是否 to 的路由是否是 from 的子路由
+      const children = getArray(menuChildren[fromRouteName]);
+      const isChildren = children.find(
+        (child) => child.name === toRouteName
+      );
+
+      // 如果是子路由，直接打开
+      if (isChildren) {
+        this.openPageWidthParams({ vm: this, to, close });
+      } else if (this.$$isInIframe && this.$$bubble) {
+        const { params, query } = getToRouteParamsAndQuery({ to });
+        const target = this.$router.resolve({ name: toRouteName, params, query });
+        const { href, route } = target;
+        const { meta } = route;
+        const { pRouteNames } = meta;
+        const data = {
+          type: "hite-outer-pagechange",
+          href,
+          parentPath: `/${pRouteNames.join('/')}`,
+          to: {
+            name: route.name,
+            params: route.params,
+            query: route.query,
+            fullPath: route.fullPath,
+          },
+          close,
+        };
+        console.log(data);
+        window.top.postMessage(data, "*");
+      } else {
+        this.openPageWidthParams({ vm: this, to, close });
+      }
     },
     __toPage(params = {}) {
       let { to, close } = params;

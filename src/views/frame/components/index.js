@@ -7,3 +7,4 @@ export { default as TagsView } from './TagsView/index.vue';
 export { default as NetStorm } from './NetStorm.vue';
 export { default as ResourceFulled } from './ResourceFulled/index.vue';
 export { default as DiscoverLicenseLimit } from './DiscoverLicenseLimit/index.vue';
+export { default as IframeApp } from './IframeApp/index.vue';

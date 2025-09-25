@@ -1,4 +1,6 @@
 //生产环境屏蔽控制台输出
+import CryptoJS from "crypto-js";
+
 if (process.env.NODE_ENV === 'production') {
   console.log = () => {
   }
