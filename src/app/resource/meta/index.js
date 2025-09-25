@@ -535,9 +535,12 @@ export default {
     },
     validateLabelFormatChange() {
       return new Promise(async (resolve, reject) => {
-        // 如果名称格式由未定义变更为定义，需要提示
-        const isOriginalEmpty = !this.originalMeta.settings.labelFormat;
-        const isChange = isOriginalEmpty && this.meta.settings.labelFormat;
+        // ■从无到有或者修改格式，格式化修改所有该类型资源的label(此处前端需用户手动确认)
+        // ■从有到无，不修改
+        const isChange =
+          this.meta.settings.labelFormat &&
+          this.originalMeta.settings.labelFormat !==
+            this.meta.settings.labelFormat;
 
         if (isChange) {
           const { action } = await this.$commonHiteConfirm({
