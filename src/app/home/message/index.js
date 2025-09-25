@@ -264,6 +264,7 @@ export default {
       const { success, message } = await clearAllMessage(reqData);
 
       if (success) {
+        this.$success("正在清空中，稍后完成");
         this.$refs.table.reloadData();
       } else {
         this.$errorTip("清空失败：" + message);

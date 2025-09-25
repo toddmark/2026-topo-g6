@@ -69,6 +69,7 @@
                 v-model="plan.method"
                 :enum="'discovery_method'"
                 :disabled="disableMap.method || disabled"
+                :ignore="methodProps.ignore"
                 @change="handleMethodChange"
               />
             </hite-form-item>

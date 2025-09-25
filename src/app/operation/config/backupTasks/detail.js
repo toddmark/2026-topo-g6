@@ -12,6 +12,7 @@ import {
   daysOfWeekOptions,
   daysOfMonthOptions,
 } from "./utils/config";
+import { validateParams } from "./utils/index";
 
 export default {
   name: "BackupTaskDetail",
@@ -31,10 +32,9 @@ export default {
         validity: [{ required: true, message: "不能为空", trigger: "change" }],
         params: [
           {
-            required: true,
             type: "array",
-            message: "不能为空",
-            trigger: "change",
+            trigger: ["change"],
+            validator: validateParams,
           },
         ],
         // receiver: [{ required: true, message: "不能为空", trigger: "change" }],
@@ -171,64 +171,68 @@ export default {
         true
       );
     },
+    validate() {
+      return new Promise((resolve) =>
+        this.$refs.form.validate((valid) => {
+          resolve(valid);
+        })
+      );
+    },
     // 保存
-    save() {
-      this.$refs.form.validate(async (valid) => {
-        if (valid) {
-          const { ifAddMode } = this;
-          // 新增、编辑使用不同方法
-          const request = ifAddMode
-            ? configBackupRuleService.addRule
-            : configBackupRuleService.editRule;
-          const form = { ...this.form };
+    async save() {
+      const valid = await this.validate();
+      if (!valid) return;
 
-          form.params = form.params.map((param) => {
-            const { ip, resourceId, snmp, ssh, telnet, tftp } = param;
-            return { ip, resourceId, snmp, ssh, telnet, tftp };
-          });
+      const { ifAddMode } = this;
+      // 新增、编辑使用不同方法
+      const request = ifAddMode
+        ? configBackupRuleService.addRule
+        : configBackupRuleService.editRule;
+      const form = { ...this.form };
 
-          form.receiver = form.receiver.join(",");
-
-          this.saving = true;
-
-          request(form)
-            .then((res) => {
-              if (res.status === 200) {
-                this.$message({
-                  message: "保存成功",
-                  type: "success",
-                });
-
-                // 新增成功后，跳转至编辑页
-                if (ifAddMode) {
-                  this.$toPage(
-                    {
-                      name: "configBackupTasksEdit",
-                      params: {
-                        id: res.data,
-                      },
-                    },
-                    true
-                  );
-                } else {
-                  // 编辑成功后重新请求当前页数据
-                  this.queryDetail().then(() => {
-                    this.$nextTick(() => {
-                      this.unsave = false;
-                    });
-                  });
-                }
-              } else {
-                this.$errorTip(res.message);
-              }
-            })
-            .finally(() => {
-              this.saving = false;
-            });
-        } else {
-          return false;
-        }
+      form.params = form.params.map((param) => {
+        const { ip, resourceId, snmp, ssh, telnet, tftp } = param;
+        return { ip, resourceId, snmp, ssh, telnet, tftp };
       });
+
+      form.receiver = form.receiver.join(",");
+
+      this.saving = true;
+
+      request(form)
+        .then((res) => {
+          if (res.status === 200) {
+            this.$message({
+              message: "保存成功",
+              type: "success",
+            });
+
+            // 新增成功后，跳转至编辑页
+            if (ifAddMode) {
+              this.$toPage(
+                {
+                  name: "configBackupTasksEdit",
+                  params: {
+                    id: res.data,
+                  },
+                },
+                true
+              );
+            } else {
+              // 编辑成功后重新请求当前页数据
+              this.queryDetail().then(() => {
+                this.$nextTick(() => {
+                  this.unsave = false;
+                });
+              });
+            }
+          } else {
+            this.$errorTip(res.message);
+          }
+        })
+        .finally(() => {
+          this.saving = false;
+        });
     },
     // 跳转到添加页
     goAdd() {
