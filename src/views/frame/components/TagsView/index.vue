@@ -81,7 +81,7 @@
           <li v-if="item && item.length >1" class="li-group" :data-path="path" @mouseenter="handleMouseOver" @mouseleave="handleMouseOut" >
             <div >
               <div class="tag-group-btn-more">
-                <span :class="$route.path.includes(path) && 'active'" class="tab-title" :title="item[0]">
+                <span :class="$route.path.includes(path) && 'active'" class="tab-title" :title="item[0].title">
                   <i style="margin-right: 1px;" class="tag-front-icon el-icon-folder"></i>
                   {{ item[0].title }}{{ `(${item.length})` }}
                 </span>
@@ -598,7 +598,9 @@ export default {
         if (options.action === 'delete' && item.length === 2) {
           // 这种情况需要关闭 .tag-group-dropmenu-more 这个节点
           const tagGroupDropmenuMore = document.querySelector('.tag-group-dropmenu-more');
-          tagGroupDropmenuMore.remove();
+          if (tagGroupDropmenuMore) {
+            tagGroupDropmenuMore.remove();
+          }
         }
       }
     },
