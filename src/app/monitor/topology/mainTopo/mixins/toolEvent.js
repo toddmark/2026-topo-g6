@@ -120,7 +120,6 @@ export default {
           this.renderBackgroundImg();
           this.sortLayerOrder();
           this.updateCurrentHull();
-          makeItemCapture(floatNodes, true);
           floatImageTool(this.graph).enableInteract();
 
           if (this.config.edgeCollapse) {
