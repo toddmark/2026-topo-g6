@@ -1192,9 +1192,13 @@ export default {
       text-overflow: ellipsis;
       overflow: hidden;
       white-space: nowrap;
+      color: var(--basic-font-color);
     }
     .tab-group-more-item-btn {
       float: right;
+    }
+    .icon-item {
+      color: var(--basic-font-color);
     }
   }
 }
