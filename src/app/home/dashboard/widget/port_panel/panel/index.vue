@@ -1212,7 +1212,9 @@ export default {
             img = 'wd-port-panel-electric-notWorking'
             isUnknownState = true
           }
-          this.htmlData.push({...portItem, img: img, isUnknownState: isUnknownState, key: portItem.id + this.randomName(6), typeKey: 1})
+
+          const bwUsage = this.__toFixed({ value: portItem.bwUsage, isSigFigValue: true })
+          this.htmlData.push({...portItem, img: img, bwUsage, isUnknownState: isUnknownState, key: portItem.id + this.randomName(6), typeKey: 1})
         } else if(portItem.portType === 2) {
           let img = 'wd-port-panel-optical-working'
           let isUnknownState = false
@@ -1231,7 +1233,8 @@ export default {
             img = 'wd-port-panel-optical-notWorking'
             isUnknownState = true
           }
-          this.htmlData.push({...portItem, img: img, isUnknownState: isUnknownState, key: portItem.id + this.randomName(6), typeKey: 2})
+          const bwUsage = this.__toFixed({ value: portItem.bwUsage, isSigFigValue: true })
+          this.htmlData.push({...portItem, img: img, bwUsage, isUnknownState: isUnknownState, key: portItem.id + this.randomName(6), typeKey: 2})
         }
       }
 
