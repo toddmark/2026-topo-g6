@@ -267,6 +267,14 @@ async function tokenPassed(queryObj) {
   // location.replace(location.origin + location.pathname + '#' + path)
   const targetPath = decodeURIComponent(path);
   const baseUri = `${window.location.origin}${window.location.pathname}`;
-  history.replaceState({}, document.title, baseUri + `#${targetPath}`);
-  router.push(targetPath);
+  const redirectName = decodeURIComponent(queryObj.redirect);
+  if(queryObj.redirect && !redirectName.includes('/')){
+    history.replaceState({}, document.title, baseUri);
+    Vue.nextTick(() => {
+      router.push({name:redirectName});
+    });
+  }else{
+    history.replaceState({}, document.title, baseUri + `#${targetPath}`);
+    router.push(targetPath);
+  }
 }
