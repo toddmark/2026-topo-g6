@@ -63,12 +63,11 @@ export default {
       this.del(selection.map((item) => item.id));
     },
     async changeStatus(row) {
-      const { ...data } = row;
-      data.status = data.status == "1" ? "2" : "1";
+      const status = row.status == "1" ? "2" : "1";
 
       this.loading = true;
 
-      const { success, message } = await changeStatus({ data });
+      const { success, message } = await changeStatus({ status, id: row.id });
 
       this.loading = false;
 

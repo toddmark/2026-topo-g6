@@ -59,7 +59,7 @@ export const delAppAccount = async (args = {}) => {
 };
 
 export const changeStatus = async (args = {}) => {
-  const { data } = args;
+  const { id, status } = args;
   const result = {
     success: false,
     res: null,
@@ -67,7 +67,7 @@ export const changeStatus = async (args = {}) => {
   };
 
   try {
-    const res = await accountService.editAccount(data);
+    const res = await accountService.accountStatus(id, status);
 
     if (res.status == 200) {
       result.success = true;
