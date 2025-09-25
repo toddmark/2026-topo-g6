@@ -155,7 +155,7 @@ export default {
       }
 
       this.form = accountData;
-      this.form.tableRoleSelected = rolesList;
+      this.$set(this.form, "tableRoleSelected", rolesList);
       this.totalCountSelected = this.form.tableRoleSelected.length;
       this.originalTableRoleSelected = JSON.parse(
         JSON.stringify(this.form.tableRoleSelected)
