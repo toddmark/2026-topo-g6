@@ -154,13 +154,18 @@ export default {
 
       if (!dictDataType) return this.allEnum;
 
-      return this.allEnum.filter((enumName) => this.dictionaryCache[enumName].dataType === dictDataType);
+      return this.allEnum.filter((item) => this.dictionaryCache[item.name].dataType === dictDataType);
     },
   },
   created() {
     this.dictionaryCache = this.$store.getters.dictionaryInfo
     for (let k of Object.keys(this.dictionaryCache)) {
-      this.allEnum.push(k)
+      const v = this.dictionaryCache[k];
+      const enumItem = {
+        ...v,
+        label: `${v.label}(${v.name})`,
+      };
+      this.allEnum.push(enumItem);
     }
     if (this.element.parameters.enum != "" && this.element.parameters.enum != undefined) {
       this.enumOptions = []
@@ -269,7 +274,7 @@ export default {
         }
       } else {
         // 如果当前选中的枚举不在枚举选项中，清空枚举
-        const isCurrentEnumInFilteredEnum = this.filteredEnum.some((enumName) => enumName === this.element.parameters.enum);
+        const isCurrentEnumInFilteredEnum = this.filteredEnum.some((item) => item.name === this.element.parameters.enum);
 
         // 如果当前选中的枚举不在枚举选项中，清空枚举
         if (!isCurrentEnumInFilteredEnum) {
