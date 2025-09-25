@@ -16,7 +16,6 @@ export default {
       if (event.item) {
         const type = event.item.getType();
         const model = event.item.getModel();
-        console.log(1)
         if (this.mode === "widget") {
           return false;
         }
