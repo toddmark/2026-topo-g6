@@ -136,6 +136,7 @@ export default {
         });
       } else {
         if (this.ifAddMode) {
+          this.form.status = "1";
           this.$watchPropsChange(["form"]);
         }
       }

@@ -25,6 +25,7 @@ export default {
       }
 
       this.page = res.list;
+      this.tableConfig.total = res.total;
     },
     toAddPage() {
       return this.$toPage({

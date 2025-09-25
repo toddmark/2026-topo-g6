@@ -1,5 +1,5 @@
 import accountService from "@/api/systemSetting/account/accountService";
-import { getObject, getArray, getString } from "@/utils/index";
+import { getObject, getArray, getString, getNumber } from "@/utils/index";
 
 export const queryPage = async (config, args = {}) => {
   const { vm } = args;
@@ -7,6 +7,7 @@ export const queryPage = async (config, args = {}) => {
     success: false,
     res: null,
     list: [],
+    total: 0,
     message: "",
   };
 
@@ -21,6 +22,7 @@ export const queryPage = async (config, args = {}) => {
 
       result.success = true;
       result.list = getArray(resData.rows);
+      result.total = getNumber(resData.total);
     }
 
     result.res = res;

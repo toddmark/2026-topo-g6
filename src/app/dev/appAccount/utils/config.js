@@ -93,6 +93,7 @@ export const getTableConfig = (args = {}) => {
       ],
     },
     sort: { column: "updatedTime", order: "desc" },
+    total: 0,
   };
 };
 
