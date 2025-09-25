@@ -106,16 +106,16 @@
   position: absolute;
   width: 1920px;
   height: 1080px;
-  background: url("/static/images/custom/zjm/background.png") no-repeat;
+  background: url("~static/images/custom/zjm/background.png") no-repeat;
   background-size: 100% auto;
   transform-origin: 0 0;
 
   &.real-industrial-screen-container-gt {
-    background: url("/static/images/industrialScreen/bg-gt.png") no-repeat;
+    background: url("~static/images/industrialScreen/bg-gt.png") no-repeat;
   }
 
   &.real-industrial-screen-container-fengJiaTa {
-    background: url("/static/images/industrialScreen/fengJiaTa/bg.png") no-repeat;
+    background: url("~static/images/industrialScreen/fengJiaTa/bg.png") no-repeat;
   }
 
   .industrial-screen-title {
@@ -162,7 +162,7 @@
     position: absolute;
     width: 1920px;
     height: 120px;
-    background-image: url("/static/images/industrialScreen/title_bg.png");
+    background-image: url("~static/images/industrialScreen/title_bg.png");
   }
 
   .industrial-screen-top-image2 {
@@ -170,7 +170,7 @@
     width: 600px;
     height: 140px;
     left: 660px;
-    background-image: url("/static/images/industrialScreen/title_bg2.png");
+    background-image: url("~static/images/industrialScreen/title_bg2.png");
   }
 
   .industrial-screen-bottom-image {
@@ -178,7 +178,7 @@
     width: 1920px;
     height: 500px;
     bottom: 0;
-    background-image: url("/static/images/industrialScreen/bottom_bg.png");
+    background-image: url("~static/images/industrialScreen/bottom_bg.png");
   }
 
   .industrial-screen-mid-top-image {

@@ -5,7 +5,7 @@
     :style="`transition-duration: ${duration}ms;`"
   >
     <div class="lighting-image" @click="handleImageClick">
-      <img src="/static/images/topo/lighting.svg" />
+      <img src="@static/images/topo/lighting.svg" />
     </div>
     <div class="main">
       <div class="title">经分析网络风暴疑似来源:</div>

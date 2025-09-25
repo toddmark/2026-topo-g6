@@ -1,5 +1,5 @@
 <template>
-  <div :class="['panelChart-container', {'html-container': form.panel == null}]"  v-loading="loading">
+  <div v-hite-keep-size :class="['panelChart-container', {'html-container': form.panel == null}]" v-loading="loading">
     <div class="panel-wrapper">
       <section class="designer-content" ref="designerContent" v-if="form.panel != null">
         <div class="canvas"
@@ -54,7 +54,7 @@
                   <div class="text-ellipsis-wrapper">
                     <div class="text-ellipsis-row">
                       <div class="count-item">
-                        <img src="/static/images/widget/wd-port-electric-connect.svg" style="width: 16px; height: 16px;">
+                        <img src="@static/images/widget/wd-port-electric-connect.svg" style="width: 16px; height: 16px;">
                         <span class="text-state-info">
                           <span style="color: #52BC47; margin-left: 4px; margin-right: 4px;">连接</span>
                           <hite-tooltip effect="dark" :content="connectedCount" placement="top">
@@ -63,7 +63,7 @@
                         </span>
                       </div>
                       <div class="count-item">
-                        <img src="/static/images/widget/wd-port-electric-off.svg" style="width: 16px; height: 16px;">
+                        <img src="@static/images/widget/wd-port-electric-off.svg" style="width: 16px; height: 16px;">
                         <span class="text-state-info">
                           <span style="color: #9B9B9B; margin-left: 4px; margin-right: 4px;">断开</span>
                           <hite-tooltip effect="dark" :content="disconnectedCount" placement="top">
@@ -74,7 +74,7 @@
                     </div>
                     <div class="text-ellipsis-row">
                       <div class="count-item">
-                        <img src="/static/images/widget/wd-port-electric-disabled.svg" style="width: 16px; height: 16px;">
+                        <img src="@static/images/widget/wd-port-electric-disabled.svg" style="width: 16px; height: 16px;">
                         <span class="text-state-info">
                           <span style="color: #F84040; margin-left: 4px; margin-right: 4px;">禁用</span>
                           <hite-tooltip effect="dark" :content="disabledCount" placement="top">
@@ -83,7 +83,7 @@
                         </span>
                       </div>
                       <div class="count-item" v-if="unknownCount > 0">
-                        <img src="/static/images/widget/wd-port-electric-unknown.svg" style="width: 16px; height: 16px;">
+                        <img src="@static/images/widget/wd-port-electric-unknown.svg" style="width: 16px; height: 16px;">
                         <span class="text-state-info">
                           <span style="color: #9B9B9B; margin-left: 4px; margin-right: 4px;">未知</span>
                           <hite-tooltip effect="dark" :content="unknownCount" placement="top">
@@ -152,7 +152,7 @@
                     <div class="text-ellipsis-wrapper">
                       <div class="text-ellipsis-row">
                         <div class="count-item">
-                          <img src="/static/images/widget/wd-port-electric-connect.svg" style="width: 16px; height: 16px;">
+                          <img src="@static/images/widget/wd-port-electric-connect.svg" style="width: 16px; height: 16px;">
                           <span class="text-state-info">
                             <span style="color: #52BC47; margin-left: 4px; margin-right: 4px;">连接</span>
                             <hite-tooltip effect="dark" :content="connectedCount" placement="top">
@@ -161,7 +161,7 @@
                           </span>
                         </div>
                         <div class="count-item">
-                          <img src="/static/images/widget/wd-port-electric-off.svg" style="width: 16px; height: 16px;">
+                          <img src="@static/images/widget/wd-port-electric-off.svg" style="width: 16px; height: 16px;">
                           <span class="text-state-info">
                             <span style="color: #9B9B9B; margin-left: 4px; margin-right: 4px;">断开</span>
                             <hite-tooltip effect="dark" :content="disconnectedCount" placement="top">
@@ -172,7 +172,7 @@
                       </div>
                       <div class="text-ellipsis-row">
                         <div class="count-item">
-                          <img src="/static/images/widget/wd-port-electric-disabled.svg" style="width: 16px; height: 16px;">
+                          <img src="@static/images/widget/wd-port-electric-disabled.svg" style="width: 16px; height: 16px;">
                           <span class="text-state-info">
                             <span style="color: #F84040; margin-left: 4px; margin-right: 4px;">禁用</span>
                             <hite-tooltip effect="dark" :content="disabledCount" placement="top">
@@ -181,7 +181,7 @@
                           </span>
                         </div>
                         <div class="count-item" v-if="unknownCount > 0">
-                          <img src="/static/images/widget/wd-port-electric-unknown.svg" style="width: 16px; height: 16px;">
+                          <img src="@static/images/widget/wd-port-electric-unknown.svg" style="width: 16px; height: 16px;">
                           <span class="text-state-info">
                             <span style="color: #9B9B9B; margin-left: 4px; margin-right: 4px;">未知</span>
                             <hite-tooltip effect="dark" :content="unknownCount" placement="top">
@@ -201,7 +201,7 @@
           </template>
           <div class="canvas-segment panel-canvas"
             :style="'width: ' + panelWidth + 'px; height:' + panelHeight + 'px;'">
-            <img class="panel-background" :src="'ops/api/v1/icon/download/' + backgroundImg" v-if="backgroundImg" :style="'transform: translate(-50%, -50%) scale(' + zoom * 100 + '%)'">
+            <img class="panel-background" :src="$getUrlByCode(backgroundImg)" v-if="backgroundImg" :style="'transform: translate(-50%, -50%) scale(' + zoom * 100 + '%)'">
             <div :id="mountNodeId" key="3" style="display: flex; justify-content: center; align-items: center; width: 100%; height: 100%; overflow: hidden; position: absolute; left: 0px; top: 0px;"></div>
           </div>
           <template v-if="form.panel.shardType == 1 || form.panel.shardType == 4">
@@ -256,7 +256,7 @@
                     <div class="text-ellipsis-wrapper">
                       <div class="text-ellipsis-row">
                         <div class="count-item">
-                          <img src="/static/images/widget/wd-port-electric-connect.svg" style="width: 16px; height: 16px;">
+                          <img src="@static/images/widget/wd-port-electric-connect.svg" style="width: 16px; height: 16px;">
                           <span class="text-state-info">
                             <span style="color: #52BC47; margin-left: 4px; margin-right: 4px;">连接</span>
                             <hite-tooltip effect="dark" :content="connectedCount" placement="top">
@@ -265,7 +265,7 @@
                           </span>
                         </div>
                         <div class="count-item">
-                          <img src="/static/images/widget/wd-port-electric-off.svg" style="width: 16px; height: 16px;">
+                          <img src="@static/images/widget/wd-port-electric-off.svg" style="width: 16px; height: 16px;">
                           <span class="text-state-info">
                             <span style="color: #9B9B9B; margin-left: 4px; margin-right: 4px;">断开</span>
                             <hite-tooltip effect="dark" :content="disconnectedCount" placement="top">
@@ -276,7 +276,7 @@
                       </div>
                       <div class="text-ellipsis-row">
                         <div class="count-item">
-                          <img src="/static/images/widget/wd-port-electric-disabled.svg" style="width: 16px; height: 16px;">
+                          <img src="@static/images/widget/wd-port-electric-disabled.svg" style="width: 16px; height: 16px;">
                           <span class="text-state-info">
                             <span style="color: #F84040; margin-left: 4px; margin-right: 4px;">禁用</span>
                             <hite-tooltip effect="dark" :content="disabledCount" placement="top">
@@ -285,7 +285,7 @@
                           </span>
                         </div>
                         <div class="count-item" v-if="unknownCount > 0">
-                          <img src="/static/images/widget/wd-port-electric-unknown.svg" style="width: 16px; height: 16px;">
+                          <img src="@static/images/widget/wd-port-electric-unknown.svg" style="width: 16px; height: 16px;">
                           <span class="text-state-info">
                             <span style="color: #9B9B9B; margin-left: 4px; margin-right: 4px;">未知</span>
                             <hite-tooltip effect="dark" :content="unknownCount" placement="top">
@@ -349,7 +349,7 @@
                   <div class="text-ellipsis-wrapper">
                     <div class="text-ellipsis-row">
                       <div class="count-item">
-                        <img src="/static/images/widget/wd-port-electric-connect.svg" style="width: 16px; height: 16px;">
+                        <img src="@static/images/widget/wd-port-electric-connect.svg" style="width: 16px; height: 16px;">
                         <span class="text-state-info">
                           <span style="color: #52BC47; margin-left: 4px; margin-right: 4px;">连接</span>
                           <hite-tooltip effect="dark" :content="connectedCount" placement="top">
@@ -358,7 +358,7 @@
                         </span>
                       </div>
                       <div class="count-item">
-                        <img src="/static/images/widget/wd-port-electric-off.svg" style="width: 16px; height: 16px;">
+                        <img src="@static/images/widget/wd-port-electric-off.svg" style="width: 16px; height: 16px;">
                         <span class="text-state-info">
                           <span style="color: #9B9B9B; margin-left: 4px; margin-right: 4px;">断开</span>
                           <hite-tooltip effect="dark" :content="disconnectedCount" placement="top">
@@ -369,7 +369,7 @@
                     </div>
                     <div class="text-ellipsis-row">
                       <div class="count-item">
-                        <img src="/static/images/widget/wd-port-electric-disabled.svg" style="width: 16px; height: 16px;">
+                        <img src="@static/images/widget/wd-port-electric-disabled.svg" style="width: 16px; height: 16px;">
                         <span class="text-state-info">
                           <span style="color: #F84040; margin-left: 4px; margin-right: 4px;">禁用</span>
                           <hite-tooltip effect="dark" :content="disabledCount" placement="top">
@@ -378,7 +378,7 @@
                         </span>
                       </div>
                       <div class="count-item" v-if="unknownCount > 0">
-                        <img src="/static/images/widget/wd-port-electric-unknown.svg" style="width: 16px; height: 16px;">
+                        <img src="@static/images/widget/wd-port-electric-unknown.svg" style="width: 16px; height: 16px;">
                         <span class="text-state-info">
                           <span style="color: #9B9B9B; margin-left: 4px; margin-right: 4px;">未知</span>
                           <hite-tooltip effect="dark" :content="unknownCount" placement="top">
@@ -482,7 +482,7 @@
                 <div class="text-ellipsis-wrapper">
                   <div class="text-ellipsis-row">
                     <div class="count-item">
-                      <img src="/static/images/widget/wd-port-electric-connect.svg" style="width: 16px; height: 16px;">
+                      <img src="@static/images/widget/wd-port-electric-connect.svg" style="width: 16px; height: 16px;">
                       <span class="text-state-info">
                         <span style="color: #52BC47; margin-left: 4px; margin-right: 4px;">连接</span>
                         <hite-tooltip effect="dark" :content="connectedCount" placement="top">
@@ -491,7 +491,7 @@
                       </span>
                     </div>
                     <div class="count-item">
-                      <img src="/static/images/widget/wd-port-electric-off.svg" style="width: 16px; height: 16px;">
+                      <img src="@static/images/widget/wd-port-electric-off.svg" style="width: 16px; height: 16px;">
                       <span class="text-state-info">
                         <span style="color: #9B9B9B; margin-left: 4px; margin-right: 4px;">断开</span>
                         <hite-tooltip effect="dark" :content="disconnectedCount" placement="top">
@@ -502,7 +502,7 @@
                   </div>
                   <div class="text-ellipsis-row">
                     <div class="count-item">
-                      <img src="/static/images/widget/wd-port-electric-disabled.svg" style="width: 16px; height: 16px;">
+                      <img src="@static/images/widget/wd-port-electric-disabled.svg" style="width: 16px; height: 16px;">
                       <span class="text-state-info">
                         <span style="color: #F84040; margin-left: 4px; margin-right: 4px;">禁用</span>
                         <hite-tooltip effect="dark" :content="disabledCount" placement="top">
@@ -511,7 +511,7 @@
                       </span>
                     </div>
                     <div class="count-item" v-if="unknownCount > 0">
-                      <img src="/static/images/widget/wd-port-electric-unknown.svg" style="width: 16px; height: 16px;">
+                      <img src="@static/images/widget/wd-port-electric-unknown.svg" style="width: 16px; height: 16px;">
                       <span class="text-state-info">
                         <span style="color: #9B9B9B; margin-left: 4px; margin-right: 4px;">未知</span>
                         <hite-tooltip effect="dark" :content="unknownCount" placement="top">
@@ -589,6 +589,7 @@
       :visible="selCredDialogCfg.visible"
       :options="selCredDialogCfg.options"
       :portData="selCredDialogCfg.portData"
+      :type="selCredDialogCfg.type"
       @confirm="confirmSelCredDialog"
       @close="closeSelCredDialog"
     />
@@ -634,7 +635,9 @@ import {
   getSelCredDialogCfg,
   getSecurityConfigParams,
   getContextMenuProps,
+  getParamsByOtherCredential,
 } from "./utils/config";
+import { EDIT_VLAN, EDIT_PORT_STATUS } from "./utils/constant";
 
 export default {
   name: 'panelChart',
@@ -891,33 +894,56 @@ export default {
     confirmEditVlan() {
       this.$refs.editVlanForm.validate(valid => {
         if (valid) {
-          this.vlanCfmBtnLoading = true;
-          resourceService.updatePort(this.editPortForm).then(res => {
-            if (res.status === 200) {
-              this.closeEditVlanDialog()
-              this.$message({
-                message: '修改Vlan成功',
-                type: 'success'
-              });
-              this.getPortPanelData().then(() => {
-                if (this.form.panel != null) {
-                  this.processPanelData()
-                  this.repaintG6WidthData()
-                } else {
-                  this.processHtmlData()
-                }
-              })
-            } else {
-              this.$errorTip('修改Vlan失败:' + res.message);
-            }
-          })
-          .finally(() => {
-            this.vlanCfmBtnLoading = false;
-          });
+          this.handleEditVlan({ editPortForm: this.editPortForm });
         } else {
           return false
         }
       })
+    },
+    async handleEditVlan(args = {}) {
+      const { editPortForm } = args;
+      const { resourceId } = this.settingData;
+
+      // 查询资源凭据
+      const credentialRes = await fetchCredentials({ resourceId });
+
+      if (!credentialRes.success) {
+        return this.$errorTip(credentialRes.message);
+      } else if (credentialRes.credentialsCount === 0) {
+        return this.$errorTip("请先配置资源访问凭据");
+      }
+
+      // 如果只有snmp协议，直接调用接口去开关端口
+      if (credentialRes.onlySnmp) {
+        // 直接调用接口去开关端口
+        this.updateVlanBySnmp({ editPortForm });
+      } else {
+        // 弹出选择凭据对话框，选择凭据后调用接口去开关端口
+        this.openSelCredDialog({
+          options: credentialRes.credentialOptions,
+          portData: editPortForm.currItem,
+          type: EDIT_VLAN,
+        });
+      }
+    },
+    updateVlanBySnmp(args = {}) {
+      const { editPortForm } = args;
+      this.vlanCfmBtnLoading = true;
+      resourceService.updatePort(editPortForm).then(res => {
+        if (res.status === 200) {
+          this.closeEditVlanDialog()
+          this.$message({
+            message: '修改Vlan成功',
+            type: 'success'
+          });
+          this.repaintChart();
+        } else {
+          this.$errorTip('修改Vlan失败:' + res.message);
+        }
+      })
+      .finally(() => {
+        this.vlanCfmBtnLoading = false;
+      });
     },
     closeEditDescDialog() {
       this.editPortForm.type = ''
@@ -938,14 +964,7 @@ export default {
                 message: '修改端口描述成功',
                 type: 'success'
               });
-              this.getPortPanelData().then(() => {
-                if (this.form.panel != null) {
-                  this.processPanelData()
-                  this.repaintG6WidthData()
-                } else {
-                  this.processHtmlData()
-                }
-              })
+              this.repaintChart();
             } else {
               this.$errorTip('修改端口描述失败:' + res.message);
             }
@@ -1528,28 +1547,40 @@ export default {
         this.openSelCredDialog({
           options: credentialRes.credentialOptions,
           portData: item,
+          type: EDIT_PORT_STATUS,
         });
       }
     },
     openSelCredDialog(args = {}) {
-      const { options, portData } = args;
+      const { options, portData, type } = args;
       this.selCredDialogCfg.visible = true;
       this.selCredDialogCfg.options = options;
       this.selCredDialogCfg.portData = portData;
+      this.selCredDialogCfg.type = type;
     },
     closeSelCredDialog() {
       this.selCredDialogCfg = getSelCredDialogCfg();
     },
     confirmSelCredDialog(args = {}) {
-      const { credentialObj, portData } = args;
+      const { credentialObj, portData, type } = args;
       const { protocol } = credentialObj;
 
-      if (protocol === "snmp") {
-        // 直接调用接口去开关端口
-        this.opPortStatus(portData);
-      } else {
-        // 其他协议，调用securityConfig接口去开关端口
-        this.securityConfig({ portData, credentialObj });
+      if (type === EDIT_PORT_STATUS) {
+        if (protocol === "snmp") {
+          // 直接调用接口去开关端口
+          this.opPortStatus(portData);
+        } else {
+          // 其他协议，调用securityConfig接口去开关端口
+          this.securityConfig({ portData, credentialObj });
+        }
+      } else if (type === EDIT_VLAN) {
+        if (protocol === "snmp") {
+          // 直接调用接口去开关端口
+          this.updateVlanBySnmp({ editPortForm: this.editPortForm });
+        } else {
+          // 其他协议，调用securityConfig接口去开关端口
+          this.updateVlanByOtherCredential({ portData, credentialObj });
+        }
       }
 
       this.closeSelCredDialog();
@@ -1593,6 +1624,31 @@ export default {
         this.editPortForm.value = ifAdminStatus == 1 ? 2 : 1;
         this.editPortForm.currItem = portData;
         this.refreshPortStatus({ data: portData });
+      }
+    },
+    async updateVlanByOtherCredential(args = {}) {
+      const { portData, credentialObj } = args;
+      const { resourceId } = this.settingData;
+
+      this.loading = true;
+      this.vlanCfmBtnLoading = true;
+      const params = await getParamsByOtherCredential({
+        editPortForm: this.editPortForm,
+        portData,
+        resourceId,
+        credentialObj,
+      });
+      const securityConfigRes = await securityConfig(params);
+      this.loading = false;
+      this.vlanCfmBtnLoading = false;
+
+      if (!securityConfigRes.success || !securityConfigRes.data) {
+        return this.$errorTip(securityConfigRes.message);
+      } else if (securityConfigRes.data) {
+        // 提示成功
+        this.$success(securityConfigRes.message);
+        this.closeEditVlanDialog();
+        this.repaintChart();
       }
     },
     opPortStatus(data) {

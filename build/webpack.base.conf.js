@@ -6,6 +6,7 @@ const { VueLoaderPlugin } = require('vue-loader')
 const MonacoWebpackEsmPlugin = require('monaco-editor-esm-webpack-plugin') //使用require,esm版本
 const vueLoaderConfig = require('./vue-loader.conf')
 const HappyPack = require('happypack')
+const { version } = require("../package.json")
 // require('babel-polyfill')
 
 function resolve(dir) {
@@ -21,7 +22,8 @@ module.exports = {
   },
   output: {
     path: config.build.assetsRoot,
-    filename: '[name].js',
+    filename: '[name].js?v=' + version,
+    chunkFilename: '[name].js?v=' + version,
     publicPath: process.env.NODE_ENV === 'production' ?
       config.build.assetsPublicPath :
       config.dev.assetsPublicPath
@@ -32,6 +34,7 @@ module.exports = {
       'vue$': 'vue/dist/vue.common.js',
       '@': resolve('src'),
       'static': resolve('static'),
+      '@static': resolve('static'),
     }
   },
   module: {
@@ -72,20 +75,20 @@ module.exports = {
         }
       },
       {
-        test: /\.(jpe?g|gif|svg)(\?.*)?$/,
+        test: /\.(jpe?g|gif|webp|svg)(\?.*)?$/,
         loader: 'url-loader',
-        exclude: [resolve('static/images'),resolve('src/icons')],
+        exclude: [resolve('src/icons')],
         options: {
-          limit: 10000000,
-          name: utils.assetsPath('img/[name].[hash:7].[ext]')
+          limit: 4096,
+          name: utils.assetsPath('img/[name].[hash:7].[ext]?v=' + version)
         }
       },
       {
         test: /\.png$/,
         loader: 'url-loader',
         options: {
-          limit: 10000000,
-          name: utils.assetsPath('img/[name].[hash:7].[ext]')
+          limit: 4096,
+          name: utils.assetsPath('img/[name].[hash:7].[ext]?v=' + version)
         }
       },
       {
@@ -93,14 +96,14 @@ module.exports = {
         loader: 'url-loader',
         options: {
           limit: 10000,
-          name: utils.assetsPath('media/[name].[hash:7].[ext]')
+          name: utils.assetsPath('media/[name].[hash:7].[ext]?v=' + version)
         }
       },
       {
         test: /\.(woff2?|eot|ttf|otf)(\?.*)?$/,
         loader: 'url-loader',
         options: {
-          name: utils.assetsPath('fonts/[name].[hash:7].[ext]')
+          name: utils.assetsPath('fonts/[name].[hash:7].[ext]?v=' + version)
         }
       },
       {

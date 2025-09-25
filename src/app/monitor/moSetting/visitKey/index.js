@@ -347,11 +347,7 @@ export default {
         config.visible = true;
         this.act = config;
       } else if (name === "jdbc") {
-        const {username: username, password, port, resource} = row.parameters;
-        config.params.username = username;
-        config.params.password = password;
-        config.params.port = port;
-        config.params.resource = resource;
+        config.params = { ...config.params, ...row.parameters }
 
         config.visible = true;
         this.act = config;

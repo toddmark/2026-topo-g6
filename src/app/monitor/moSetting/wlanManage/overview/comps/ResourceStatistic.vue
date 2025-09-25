@@ -9,7 +9,7 @@
         <div class="line">
           <div class="item-container">
             <div class="img">
-              <img src="/static/images/wlan/ac.svg" alt="">
+              <img src="@static/images/wlan/ac.svg" alt="">
             </div>
             <div class="item">
               <div class="label">AC</div>
@@ -24,7 +24,7 @@
           <!-- ap -->
           <div class="item-container">
             <div class="img">
-              <img src="/static/images/wlan/ap.svg" alt="">
+              <img src="@static/images/wlan/ap.svg" alt="">
             </div>
             <div class="item">
               <div class="label">AP</div>
@@ -41,7 +41,7 @@
           <!-- liuliang -->
           <div class="item-container">
             <div class="img">
-              <img src="/static/images/wlan/liuliang.svg" alt="">
+              <img src="@static/images/wlan/liuliang.svg" alt="">
             </div>
             <div class="item">
               <div class="label">流量</div>
@@ -54,7 +54,7 @@
           <!-- currUser -->
           <div class="item-container">
             <div class="img">
-              <img src="/static/images/wlan/currUser.svg" alt="">
+              <img src="@static/images/wlan/currUser.svg" alt="">
             </div>
             <div class="item">
               <div class="label">当前用户</div>

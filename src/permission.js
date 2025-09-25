@@ -64,7 +64,7 @@ router.beforeEach(async(to, from, next) => {
     } else {
       // other pages that do not have permission to access are redirected to the login page.
       // login入口
-      toLoginPage({ query: { redirect: to.path } });
+      toLoginPage();
       NProgress.done()
     }
   }

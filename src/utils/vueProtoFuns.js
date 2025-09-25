@@ -1,3 +1,4 @@
+import { Decimal } from "decimal.js";
 import utils from '@/utils/utils';
 import {
   path2Value,
@@ -6,6 +7,8 @@ import {
   getDecimalPlaces,
   getString,
   toLoginPage,
+  getUrlByCode,
+  addVersionOnUrl,
 } from "@/utils/index";
 import filterUtils from "@/utils/filterUtils";
 import formUtils from "@/app/form/service/formUtils";
@@ -25,6 +28,8 @@ import mibOidService from '@/api/monitor/mibOidService.js';
 export default {
   path2Value,
   __getDecimalPlaces: getDecimalPlaces,
+  $getUrlByCode: getUrlByCode,
+  $addVersionOnUrl: addVersionOnUrl,
   $hiteConfirm(message, title, options) {
     return MessageBox.confirm(message, title, options)
   },
@@ -46,7 +51,7 @@ export default {
           if (msg.includes("请重新登录")) {
             await this.$store.dispatch('user/clearOnLogout');
             // login入口
-            toLoginPage({ query: { redirect: this.$route.fullPath } });
+            toLoginPage();
           }
 
           if (options?.confirmFn) {
@@ -456,6 +461,9 @@ export default {
     });
     return hasAdminRole;
   },
+  $isIpRangeRole() {
+    return store.getters.userInfo.ipRange.length > 0
+  },
   __newFilter({ column, comparison, params, condition, type }) {
     return filterUtils.newFilter({ column, comparison, params, condition, type })
   },
@@ -703,11 +711,6 @@ export default {
       return dt
     }
   },
-  __getImgSrc(code) {
-    if (code != null && code != '') {
-      return `ops/api/v1/icon/download/${code}`;
-    }
-  },
   //时间戳格式化，diff单位：毫秒
   __formatDiff(diff) {
     if (diff == null || diff === '') {
@@ -798,6 +801,63 @@ export default {
       result += s + "秒"
     }
     return result
+  },
+
+  //时间戳格式化，diff单位：毫秒
+  __formatDiffMs(diff) {
+    if (diff == null || diff === '') {
+      return ''
+    }
+    const originalDiff = diff;
+    diff = Decimal(diff).div(1000);
+
+    let d = 0;
+    let h = -1;
+    let m = -1;
+    let s = -1;
+    // 小于1秒，直接返回毫秒
+    if (diff < 1) {
+      return originalDiff + "ms"
+    } else if (diff < 60) {
+      s = diff
+    } else if (3600 > diff && diff >= 60) {
+      m = Math.floor(diff / 60)
+      s = (diff * 1000 - m * 60 * 1000) / 1000
+    } else if (86400 > diff && diff >= 3600) {
+      h = Math.floor(diff / 3600)
+      m = Math.floor((diff - h * 3600) / 60)
+      s = (diff * 1000 - h * 3600 * 1000 - m * 60 * 1000) / 1000
+    } else if (diff >= (86400)) {
+      d = Math.floor(diff / 86400)
+      h = Math.floor((diff - d * 86400) / 3600)
+      m = Math.floor((diff - d * 86400 - h * 3600) / 60)
+      s = (diff * 1000 - d * 86400 * 1000 - h * 3600 * 1000 - m * 60 * 1000) / 1000
+    }
+    let result = ''
+    if (d > 0) {
+      result += d + "天"
+    }
+    if (h > 0) {
+      result += h + "时"
+    }
+    if (m > 0) {
+      result += m + "分"
+    }
+    if (s > 0) {
+      result += s + "秒"
+    }
+    return result
+    // if(d > 0) {
+    //   return d + "天" + h + "时" + m + "分" + s + "秒"
+    // } else if(h > 0) {
+    //   return h + "时" + m + "分" + s + "秒"
+    // } else if(m > 0) {
+    //   return m + "分" + s + "秒"
+    // } else  if(s > 0) {
+    //   return s + "秒"
+    // } else {
+    //   return ''
+    // }
   },
   __formatDuration(time1, time2) {
     if (time1 == null || time1 === '') {

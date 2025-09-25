@@ -116,6 +116,7 @@ const actions = {
 
   clearOnLogout({ commit, dispatch }) {
     return new Promise((resolve) => {
+      window.localStorage.removeItem("currentTopoNode");
       commit('SET_TOKEN', '')
       commit('SET_USERINFO', '')
       removeToken()

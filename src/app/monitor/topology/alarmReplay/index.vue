@@ -62,7 +62,7 @@
       </div>
     </div>
     <div class="alarm-container">
-      <div ref="topoContainer" class="graph-container" id="mountNode"></div>
+      <div v-hite-keep-size ref="topoContainer" class="graph-container" id="mountNode"></div>
       <div class="right-table-container">
         <alarm-timeline :list="pageCopy" />
       </div>
@@ -92,6 +92,7 @@ import registryTopoNodeCard from "../g6Assets/topoNodeCard";
 import registryTopoCombo from "../g6Assets/topoCombo";
 import registryTopoEdge from "../g6Assets/topoEdge";
 import EdgeTool from "../g6Class/edgeClass/edge.c.js";
+import GraphTool from "../g6Class/graph.c";
 
 export default {
   name: "AlarmReplay",
@@ -366,7 +367,7 @@ export default {
                   },
                   collapsedSubstituteIcon: {
                     show: true,
-                    img: "ops/api/v1/icon/download/topology_group_default",
+                    img: $getUrlByCode("topology_group_default"),
                     width: 72,
                     height: 72,
                   },
@@ -383,7 +384,10 @@ export default {
 
               this.graph.fitView(20);
               this.resetTopo();
-
+              const graphTool = new GraphTool(this.graph);
+              if (graphTool.needAutoLayout) {
+                graphTool.autoLayout({self: this});
+              }
             });
         } else {
           this.$errorTip(message);

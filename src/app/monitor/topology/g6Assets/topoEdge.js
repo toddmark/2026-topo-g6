@@ -293,13 +293,8 @@ const TopoEdge = (options, unregister) => {
       } else if (totalLength <= 500 && totalLength > 400) {
         pointValue = 0.3;
       } else if (totalLength > 500 && totalLength <= 1200) {
-        const ratio = Math.round((totalLength - 200) / 100);
-        pointValue = 0.2 - ratio * 0.01;
-      } else {
-        const ratio = Math.round((totalLength - 1200) / 500);
-        pointValue = 0.1 - ratio * 0.005;
-        if (pointValue < 0.05) {
-          pointValue = 0.05;
+        if (pointValue < 0.2) {
+          pointValue = 0.2;
         }
       }
 
@@ -328,7 +323,7 @@ const TopoEdge = (options, unregister) => {
             y: blockPoint.y - 10,
             width: 20,
             height: 20,
-            img: "/static/images/topo/blockPort.svg",
+            img: require("@static/images/topo/blockPort.svg"),
           },
           name: "block-port-shape",
         });

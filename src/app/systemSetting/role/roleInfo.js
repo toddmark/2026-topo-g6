@@ -9,7 +9,7 @@ import { postOrderTraversal, flatTree } from "@/utils/tree";
 import { getArray } from "@/utils/index";
 import { getCategoryTree } from "@/api/topology";
 import TopoTable from "./components/topoTable";
-import { topo, _viewId, _updateId, _deleteId, type2Key, checkedKeysSet } from "./utils/constant";
+import { topo, _viewId, _updateId, _deleteId, type2Key, checkedKeysSet, defaultIpRangeRoleCheckedKeys } from "./utils/constant";
 import { ignoreMenu } from "@/views/frame/constant";
 
 export default {
@@ -228,39 +228,75 @@ export default {
 
           this.addPermissionId(res.data, 'menu', 1)
 
+          const normalRule = ({ node, level, parent }) => {
+            const children = getArray(node.children);
+            const ifDefaultChecked = checkedKeysSet.has(node.name);
+            const isGroup = node.type === "group";
+
+            // 如果是group类型，并且没有子节点，则不显示
+            if (isGroup && children.length === 0) {
+              parent.children.splice(parent.children.indexOf(node), 1);
+              return false;
+            }
+
+            if (ifDefaultChecked) {
+              node.disabled = true;
+              checkedKeys.push(node.id);
+
+              // 将默认选中的节点放入数据中，保存时生效
+              if (!this.permissionIdList.includes(node.viewId)) {
+                this.permissionIdList.push(node.viewId);
+              }
+            } else if (this.permissionIdList.includes(node.viewId)) {
+              checkedKeys.push(node.id);
+            }
+
+            if (children.length > 0) {
+              node.disabled = children.every((child) => child.disabled);
+            }
+
+            if (node.name === "dev") {
+              devMenu = node;
+            }
+          };
+
+          const ipRangeRule = ({ node, level, parent }) => {
+            const children = getArray(node.children);
+
+            let ifDefaultChecked = false;
+            ifDefaultChecked = defaultIpRangeRoleCheckedKeys.includes(
+              node.name
+            );
+            const isGroup = node.type === "group";
+
+            // 如果是group类型，并且没有子节点，则不显示
+            if (isGroup && children.length === 0) {
+              parent?.children.splice(parent.children.indexOf(node), 1);
+              return false;
+            }
+
+            if (this.permissionIdList.includes(node.viewId)) {
+              checkedKeys.push(node.id);
+            } else if (!ifDefaultChecked) {
+              node.disabled = true;
+            }
+
+            if (children.length > 0) {
+              node.disabled = children.every((child) => child.disabled);
+            }
+
+            if (node.name === "dev") {
+              devMenu = node;
+            }
+          };
+
           this.menuTreeData = postOrderTraversal({
             root: res.data,
             cb: ({ node, level, parent }) => {
-              const children = getArray(node.children);
-              const ifDefaultChecked = checkedKeysSet.has(node.name);
-              const isGroup = node.type === "group";
-
-
-              // '工业大屏模板'
-              if (ignoreMenu.includes(node.name) ) {
-                parent.children.splice(parent.children.indexOf(node), 1);
-                return false;
-              }
-
-              // 如果是group类型，并且没有子节点，则不显示
-              if (isGroup && children.length === 0) {
-                parent.children.splice(parent.children.indexOf(node), 1);
-                return false;
-              }
-
-              if (ifDefaultChecked) {
-                node.disabled = true;
-                checkedKeys.push(node.id);
-              } else if (this.permissionIdList.includes(node.viewId)) {
-                checkedKeys.push(node.id);
-              }
-
-              if (children.length > 0) {
-                node.disabled = children.every((child) => child.disabled);
-              }
-
-              if (node.name === "dev") {
-                devMenu = node;
+              if (this.form.type === "ipRange") {
+                ipRangeRule({ node, level, parent });
+              } else {
+                normalRule({ node, level, parent });
               }
             },
           });
@@ -285,6 +321,8 @@ export default {
     getTopoCategoryTree(data) {
       const tableData = [];
       let resourceIdMap = {};
+
+      data = data.filter(item => item.label !== "全网拓扑");
 
       data.forEach((node) => {
         const { resourceId } = node;
@@ -530,6 +568,10 @@ export default {
       roleService.queryRoleById(this.$route.params.id).then(res => {
         if (res.status === 200) {
           this.form = res.data ? res.data : {}
+          console.log(`☢️ ~ this.form.ipRange:`, this.form.ipRange)
+          if (this.form.ipRange) {
+            this.form.ipRange = this.form.ipRange.split(',');
+          }
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
@@ -629,6 +671,18 @@ export default {
           this.$error("读取失败", res.message);
         }
       })
+    },
+    roleTemplateChange(val) {
+      // 资源限定权限
+      if (val === 'custom') {
+        this.topoPermission.tableData = this.copyData.topo;
+        this.getMenuTree();
+      }
+      // 自定义权限
+      if (val === 'ipRange') {
+        this.copyTopoTableData();
+        this.copyMenuTableData();
+      }
     },
   },
 };

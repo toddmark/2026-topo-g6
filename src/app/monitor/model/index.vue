@@ -71,8 +71,8 @@
               >
                 <el-image
                   class="preview-image"
-                  :src="__getImgSrc(scope.row.icon)"
-                  :preview-src-list="[__getImgSrc(scope.row.icon)]"
+                  :src="$getUrlByCode(scope.row.icon)"
+                  :preview-src-list="[$getUrlByCode(scope.row.icon)]"
                 >
                   <div slot="placeholder"></div>
                 </el-image>
@@ -86,8 +86,8 @@
               >
                 <el-image
                   class="preview-image"
-                  :src="__getImgSrc(scope.row.backplaneIcon)"
-                  :preview-src-list="[__getImgSrc(scope.row.backplaneIcon)]"
+                  :src="$getUrlByCode(scope.row.backplaneIcon)"
+                  :preview-src-list="[$getUrlByCode(scope.row.backplaneIcon)]"
                 >
                   <div slot="placeholder"></div>
                 </el-image>

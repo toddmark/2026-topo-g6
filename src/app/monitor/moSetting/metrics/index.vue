@@ -1,6 +1,6 @@
 <template>
   <div class="container metrics-container">
-    <left-right-template :leftWidth="260" height="100%">
+    <left-right-template :leftWidth="235" height="100%">
       <div class="leftsideBody" slot="leftside">
         <resource-tree
           ref="resourceTree"

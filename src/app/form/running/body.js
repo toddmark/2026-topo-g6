@@ -110,22 +110,10 @@ export default {
         }
       });
     },
-    beforeSubmit(action) {
-      return new Promise((resolve, reject) => {
-        let mode = this.getMode(action);
-        let user = this.$store.state.user;
-        scriptUtils.beforeValidate(this.formInstance, this.value, mode);
-        this.$validate(action).then(valid => {
-          if (valid) {
-            scriptUtils.beforeSubmit(this.formInstance, this.value, mode);
-            resolve(true);
-          } else {
-            reject(valid);
-          }
-        }).catch((err) => {
-          reject(err);
-        });
-      });
+    $beforeSubmit(action) {
+      let mode = this.getMode(action);
+      let user = this.$store.state.user;
+      scriptUtils.beforeSubmit(this.formInstance, this.value, mode);
     },
     $afterSave(id, options) {
       console.log("🚀form body ~ $afterSave ~ options:", options)

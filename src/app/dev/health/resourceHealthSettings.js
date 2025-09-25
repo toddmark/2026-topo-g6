@@ -1,6 +1,7 @@
 import metaService from "@/api/cmdb/metaService";
 import resourceHealthSettingService from "@/api/monitor/resourceHealthSettingService";
 import healthDevSettingService from "@/api/operation/healthDevSettingService";
+import { filterTree, findNodeByLevelOrder } from "@/utils/tree";
 // import './mock.js';
 
 export default {
@@ -33,6 +34,18 @@ export default {
     isTopType() {
       return ["network", "host","Link", "middleware", "database"].includes(this.currentTypeName);
     },
+    customEffectOptions() {
+      const options = [];
+
+      // snmpDevice暂时不支持继承父级定义
+      if (this.currentTypeName !== "snmpDevice") {
+        options.push({value:false, label:'继承父级定义'});
+      }
+
+      options.push({value:true, label:'自定义'});
+
+      return options;
+    },
   },
   watch: {
     filterText(val) {
@@ -42,16 +55,28 @@ export default {
   created() {
     metaService.getResourceTree().then(res => {
       if (res.status === 200) {
-        const includeMetaClasses = [
-          "network",
-          "host",
-          "Link",
-          "database",
-          "middleware",
+        const excludeMetaClasses = [
+          "terminal",
+          "Subnet",
+          "device",
         ];
-        this.treeData = res.data.children.filter((node) =>
-          includeMetaClasses.includes(node.name)
-        );
+
+        this.treeData = filterTree({
+          root: res.data.children,
+          condition: ({ node }) => {
+            return node.name && !excludeMetaClasses.includes(node.name);
+          },
+        });
+
+        const snmpDeviceNode = findNodeByLevelOrder({
+          root: res.data.children,
+          condition: ({ node }) => node.name === "snmpDevice",
+        });
+        // 将snmpDeviceNode添加到treeData中
+        if (snmpDeviceNode) {
+          this.treeData.push(snmpDeviceNode);
+        }
+
         this.loadSettings(this.treeData[0].name).then(() => {
           this.$nextTick(() => {
             this.$watchPropsChange(['settings'])
@@ -140,7 +165,11 @@ export default {
             return;
           }
         }
-        resourceHealthSettingService.saveSettings(this.currentTypeName, this.settings).then(res => {
+        const paramsSettings = JSON.parse(JSON.stringify(this.settings));
+        if (!this.settings.customEffect) {
+          paramsSettings.config = null;
+        }
+        resourceHealthSettingService.saveSettings(this.currentTypeName, paramsSettings).then(res => {
           if (res.status === 200) {
             this.$message({
               message: '保存成功',

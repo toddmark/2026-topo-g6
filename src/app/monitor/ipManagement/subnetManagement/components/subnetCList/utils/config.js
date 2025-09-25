@@ -44,7 +44,7 @@ export const getTableConfig = (params = {}) => {
       },
       {
         name: "macManufacturer",
-        label: "MAC地址厂商",
+        label: "MAC厂商",
         width: 156,
         widthFixed: true,
       },
@@ -87,6 +87,21 @@ export const getTableConfig = (params = {}) => {
         type: "list",
       },
       {
+        name: "bizLabel",
+        label: "设备名称",
+        width: 130,
+      },
+      {
+        name: "bizType",
+        label: "设备类型",
+        width: 130,
+      },
+      {
+        name: "bizLocation",
+        label: "设备地理位置",
+        width: 130,
+      },
+      {
         name: "bizBusiness",
         label: "业务分类",
         width: 130,
@@ -104,8 +119,13 @@ export const getTableConfig = (params = {}) => {
         width: 100,
       },
       {
+        name: "bizComment",
+        label: "备注",
+        width: 100,
+      },
+      {
         name: "updatedTime",
-        label: "更新时间",
+        label: "最新采集时间",
         type: Date,
         width: 180,
         widthFixed: true,

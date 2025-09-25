@@ -9,19 +9,14 @@
       >
         <div class="el-dialog__header"></div>
         <div class="header-icon">
-          <img src="/static/images/netStorm/icon.svg" alt="" />
+          <img src="@static/images/netStorm/icon.svg" alt="" />
         </div>
         <p class="title">监测当前存在网络广播风暴风险</p>
         <p class="date">告警时间：{{ formatTime(item.alarmTime) }}</p>
         <div class="storm-icon">
-          <img
-            :src="`/static/images/netStorm/${
-              AlarmLevel[item.alarmLevel || 5].name
-            }.svg`"
-            alt=""
-          />
+          <img :src="getAlarmLevelImg(item.alarmLevel)" alt="" />
         </div>
-        <div class="button" @click="gotoDetail(item, index)">
+        <div v-if="!$isIpRangeRole()"  class="button" @click="gotoDetail(item, index)">
           <span class="text">告警详情</span>
         </div>
         <div class="close" @click="closeNotice(item, index)">
@@ -78,6 +73,10 @@ export default {
       if (this.$$dialogOpen) {
         // this.$warn("请先关闭当前弹窗!");
       }
+    },
+
+    getAlarmLevelImg(alarmLevel) {
+      return require(`@static/images/netStorm/${this.AlarmLevel[alarmLevel || 5].name}.svg`);
     },
   },
 };

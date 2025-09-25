@@ -29,6 +29,20 @@
  ### static 目录存放静态文件，第三方不打包资源等
     static>images 目录存放静态图片
 
+ ### 图片引用说明
+ 1. css background引用图片
+  ```css
+  background-image: url("~static/images/login.svg");
+  ```
+ 2. html img引用图片
+  ```html
+  <img src="@static/images/login.svg" />
+  ```
+ 3. js引用图片
+  ```js
+  require('@static/images/topo/lineHelp.svg')
+  ```
+    
 ## 开发
 ### 环境构建
 ```bash

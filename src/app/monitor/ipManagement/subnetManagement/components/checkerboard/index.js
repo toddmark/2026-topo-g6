@@ -249,6 +249,10 @@ export default {
         bizBusiness: "",
         bizDepartment: "",
         bizUser: "",
+        bizLabel: "",
+        bizType: "",
+        bizLocation: "",
+        bizComment: "",
         ip,
       };
       this.loading = true;

@@ -120,12 +120,13 @@ function beforeSubmit(form, data, mode) {
   }
 }
 
-function elementScript(element, form,  method, value, params,  formScripts, data, mode) {
+function elementScript(element, form,  method, value, params,  formScripts, data, mode, otherParams = {}) {
   try {
+    const { vm } = otherParams;
     let scriptText = getScriptText(method, element.scripts, formScripts);
     if (scriptText != null) {
-      new Function("element", "form", "value", "params", "data", "mode", "sysServices","utils",
-        scriptText)(element, form, value, params, data, mode, buildSysServices(null), getUtils()
+      new Function("element", "form", "value", "params", "data", "mode", "sysServices","utils", "vm",
+        scriptText)(element, form, value, params, data, mode, buildSysServices(null), getUtils(), vm
         );
     }
   } catch (err) {

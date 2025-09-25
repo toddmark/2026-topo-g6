@@ -130,7 +130,6 @@ const tagsView = {
       state.cachedViews = []
     },
     UPDATE_VISITED_VIEW: (state, view) => {
-      console.log(`☢️ ~ state, view:`, state, view)
       // 更新分组折叠里的tagView
       const entriesViews = Object.entries(state.groupMap);
 

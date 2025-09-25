@@ -26,7 +26,7 @@ export default {
     code: {
       async handler(newCode) {
         if (newCode) {
-          const url = `ops/api/v1/icon/download/${newCode}`;
+          const url = $getUrlByCode(newCode);
           this.imgSrc = url;
 
           if (this.svg2Base64) {

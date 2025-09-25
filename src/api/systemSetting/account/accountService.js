@@ -155,6 +155,20 @@ const importAccounts = (data) => {
   })
 }
 
+const setTokenSeconds = (id,seconds) => {
+  return ssoRequest({
+    url: 'api/v1/sso/account/setTokenSeconds/'+id+'/'+seconds,
+    method: 'put'
+  })
+}
+
+const generateToken = (id) => {
+  return ssoRequest({
+    url: 'api/v1/sso/account/generateToken/'+id,
+    method: 'post'
+  })
+}
+
 export default {
   queryAccount,
   deleteAccount,
@@ -170,4 +184,6 @@ export default {
   resetPassword,
   exportAccounts,
   importAccounts,
+  setTokenSeconds,
+  generateToken,
 }

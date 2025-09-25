@@ -6,6 +6,7 @@ export const getSelCredDialogCfg = () => {
     visible: false, // 对话框是否可见
     options: [], // 选项列表
     portData: null, // 端口数据
+    type: null, // 操作类型，如编辑VLAN、编辑端口状态等
   };
 };
 
@@ -65,6 +66,40 @@ export const getSecurityConfigParams = async (args = {}) => {
   }
 
   params.params = [{ portName: formatPortName(portData.name) }];
+
+  return params;
+};
+
+export const getParamsByOtherCredential = async (args = {}) => {
+  const { portData, editPortForm, resourceId, credentialObj } = args;
+  const { credential: credentialName, protocol } = credentialObj;
+  const params = {
+    resourceId, // 资源ID
+    shellType: protocol, // 凭据名称，用于指定操作的凭据类型
+    operate: "updateVlan", // 操作类型
+    params: [{ portName: formatPortName(portData.name), vlan: editPortForm.value }],
+  };
+
+  const credentialRes = await getCredential({ name: credentialName });
+
+  if (credentialRes.data) {
+    const { parameters } = credentialRes.data;
+
+    if (parameters) {
+      const { username, password, port, enablePassword } =
+        getObject(parameters);
+
+      params.username = username; // 用户名
+      params.password = password; // 密码
+      params.port = port; // 端口
+
+      if (enablePassword) {
+        params.privilegePassword = enablePassword;
+      }
+    }
+  } else {
+    console.error("Failed to get credential data");
+  }
 
   return params;
 };

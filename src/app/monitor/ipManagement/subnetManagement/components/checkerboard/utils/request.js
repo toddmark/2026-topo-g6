@@ -48,7 +48,11 @@ export const querySubnetIp = async ({ data, vm }) => {
           item._used =
             !isEmptyStrOrNull(item.bizDepartment) ||
             !isEmptyStrOrNull(item.bizUser) ||
-            !isEmptyStrOrNull(item.bizBusiness);
+            !isEmptyStrOrNull(item.bizBusiness) ||
+            !isEmptyStrOrNull(item.bizLabel) ||
+            !isEmptyStrOrNull(item.bizType) ||
+            !isEmptyStrOrNull(item.bizLocation) ||
+            !isEmptyStrOrNull(item.bizComment);
 
           if (item.ipStatus === ONLINE_STATUS) {
             if (item._used) {

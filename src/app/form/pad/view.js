@@ -92,7 +92,7 @@ export default {
     },
     onChange(val, content) {
       let mode = this.getMode() // mode中有revalidateBodyForm这个选项，且为真，则change触发后，会重新校验表单
-      scriptUtils.elementScript(this.element, this.form, "change", val, content, this.form.scripts, this.currentValue, mode);
+      scriptUtils.elementScript(this.element, this.form, "change", val, content, this.form.scripts, this.currentValue, mode, { vm: this });
       if(mode && mode.revalidateBodyForm) {
         this.revalidateBodyForm()
       }

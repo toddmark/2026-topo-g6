@@ -88,6 +88,7 @@ export default {
     save() {
       this.$refs.form.$validate().then(valid => {
         if (valid) {
+          this.$refs.form.$beforeSubmit();
           formDataService.save(this.formName, this.object).then(res => {
             if (res.status == 200) {
               this.$success("保存成功");

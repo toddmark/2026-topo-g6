@@ -80,10 +80,9 @@ export default {
     async loadPage(config) {
       config = JSON.parse(JSON.stringify(config));
       config.subnet = this.subnet;
+      // 节点网段
+      this.currentSearchModel = JSON.parse(JSON.stringify(config));
       if (this.subnet) {
-        // 节点网段
-        this.currentSearchModel = JSON.parse(JSON.stringify(config));
-
         const { list, total } = await queryList(config);
 
         this.page = list;
@@ -110,6 +109,13 @@ export default {
       }
 
       return cls;
+    },
+    isResourceLabelLink(args = {}) {
+      const { data } = args;
+      const { metaClass } = data.row;
+      const excludeMetas = ['ipDevice', 'unknownSwitch'];
+
+      return Boolean(metaClass && !excludeMetas.includes(metaClass));
     },
     async handleResourceLabelClick(data) {
       const meta = "Resource";

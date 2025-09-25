@@ -211,7 +211,7 @@ export default {
           { name: "executor", label: "执行人", width: 100, widthFixed: true },
         ],
         operation: {
-          width: 150,
+          width: 155,
           actions: [
             {
               name: "gen",

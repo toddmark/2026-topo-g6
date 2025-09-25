@@ -19,7 +19,7 @@ export default {
           // {name: "enterprise", label: "企业OID"},
           // {name: "specificTrap", label: "企业特殊码"},
           // {name: "version", label: "版本"},
-          {name: "flag", label: "标记", type: "enum", enum: "system_flag", sortable: false, search: false}
+          {name: "flag", label: "标记", type: "enum", enum: "system_flag", sortable: false, }
         ],
         operation: {
           width: 80,

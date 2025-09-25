@@ -6,16 +6,17 @@ import { formatUptime, formatTextColor } from "./utils";
 
 
 const TopoNode = (options, unregister) => {
+  const { nodeName = "topo-node" } = options;
 
   if (unregister) {
-    G6.registerNode('topo-node', {}, 'image');
+    G6.registerNode(nodeName, {}, 'image');
     return;
   }
 
   const { labelColor, alarmLevel, ref, ALARMLEVEL: AlarmLevel, noCursor } = options;
 
   G6.registerNode(
-    'topo-node',
+    nodeName,
     {
       // options: {
       //   style: {
@@ -47,8 +48,8 @@ const TopoNode = (options, unregister) => {
         this.renderHaloCircie(cfg, group);
 
         const zoomImg = [
-          '/static/images/topo/node_default.png',
-          `${img.includes('/static') ? img : `ops/api/v1/icon/download/${img}`} `
+          require("@static/images/topo/node_default.png"),
+          $addVersionOnUrl(`${img.includes('/static') ? img : `ops/api/v1/icon/download/${img}`}`)
         ];
         let whichImg = zoomImg[1];
         let zoom = null;
@@ -218,9 +219,11 @@ const TopoNode = (options, unregister) => {
                   textBaseline: 'middle',
                   // text: label.length > 10 ? (label.substr(0, ruleStrLen)) : label,
                   text: label,
-                  fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
+                  fontSize:  config.fontSize || 12 || Math.round(width * 12 / 50),
                   fill,
-                  fontFamily: "SimHei", //  解决残影
+                  stroke: fill,
+                  lineWidth: 0,
+                  fontFamily: "Microsoft YaHei", //  解决残影
                 },
                 draggable: true,
                 zIndex: 999,
@@ -288,7 +291,7 @@ const TopoNode = (options, unregister) => {
               y: (height - width / 50 * 25) / 2,
               width: width / 50 * 25,
               height: width / 50 * 25,
-              img: '/static/images/topo/hasDelete.svg',
+              img: require("@static/images/topo/hasDelete.svg"),
             },
             name: 'delete-node-image-shape',
             draggable: true,
@@ -315,7 +318,7 @@ const TopoNode = (options, unregister) => {
               y: (height - width / 50 * 25) / 2,
               width: width / 50 * 25,
               height: width / 50 * 25,
-              img: '/static/images/topo/offline.svg',
+              img: require("@static/images/topo/offline.svg"),
             },
             name: 'offline-node-image-shape',
             draggable: true,
@@ -346,7 +349,7 @@ const TopoNode = (options, unregister) => {
               y: 0,
               width: realWidth,
               height: realHeight,
-              img: '/static/images/topo/RM.svg',
+              img: require("@static/images/topo/RM.svg"),
             },
             name: 'rm-device-node-image-shape',
             draggable: true,
@@ -366,7 +369,7 @@ const TopoNode = (options, unregister) => {
               y,
               width: realWidth,
               height: realHeight,
-              img: '/static/images/topo/SRM.svg',
+              img: require("@static/images/topo/SRM.svg"),
             },
             name: 'rm-device-node-srm-image-shape',
             draggable: true,
@@ -639,7 +642,7 @@ const TopoNode = (options, unregister) => {
               y: iconY,
               width: iconSize,
               height: iconSize,
-              img: '/static/images/topo/lighting.svg',
+              img: require("@static/images/topo/lighting.svg"),
             },
             name: 'node-storm-alarm-connector-rect',
             draggable: true,

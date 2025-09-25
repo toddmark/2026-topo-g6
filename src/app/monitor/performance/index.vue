@@ -35,12 +35,20 @@
           <div class="form-wrapper">
             <hite-main-table ref="table" v-if="tableLoaded" v-model="tableConfig" :page="page" @load="loadPage" :meta="current" :ignore="ignore">
               <template #headers>
-                <hite-button key="ipTable" @click="openIpTableDialog">IP定位</hite-button>
                 <template v-if="$hasPermission('monitor:performance:enable')">
                   <hite-button key="batchEnable" @click="batch(true);">启用</hite-button>
                   <hite-button key="batchDisable" @click="batch(false);">停用</hite-button>
                   <hite-button v-if="hasDiscovery(current,true)" key="batchRefresh" @click="openBatchResourceDiscovery(current)">刷新</hite-button>
                 </template>
+              </template>
+              <template #headers-right>
+                <el-button
+                  class="right-icon icon-button"
+                  key="locate"
+                  title="IP定位"
+                  @click="openIpTableDialog"
+                  ><i class="iconfont">&#xe6f6;</i></el-button
+                >
               </template>
               <template v-slot:row="data">
                 <hite-enum
@@ -82,11 +90,11 @@
       <div class="dialog-wrapper">
         <div class="dialog-table" :style="{'padding-bottom': (!ipPage || ipPage.length == 0)? '10px': '0px'}">
           <div class="search-wrapper" style="display: flex; align-items: center; justify-content: flex-start;">
-            <hite-input placeholder="关键字查询" v-model="ipFilter" class="search-input" style="width: 350px" @keyup.enter.native="getIpPage">
-              <div class="search-suffix" slot="suffix">
-                <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
-              </div>
-            </hite-input>
+            <hite-ip-address
+              v-model="ipFilter"
+              style="width: 350px"
+              @enter="getIpPage"
+            />
             <hite-button @click="getIpPage" style="height: 32px; margin-left: 8px;">搜索</hite-button>
           </div>
           <hite-static-table

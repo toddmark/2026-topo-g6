@@ -14,8 +14,8 @@
                 @click="itemChange(item.value)">
                 {{ item.name }}
               </span>
-              <img v-if="showTable" src="static/images/widget/wd-performance-line.svg" alt="折线" @click="changeToChart">
-              <img v-else src="static/images/widget/wd-performance-table.svg" alt="折线" @click="changeToChart">
+              <img v-if="showTable" src="@static/images/widget/wd-performance-line.svg" alt="折线" @click="changeToChart">
+              <img v-else src="@static/images/widget/wd-performance-table.svg" alt="折线" @click="changeToChart">
             </div>
           </div>
           <div :class="{ 'show-me': !showTable, 'hide': showTable }" ref="chart" style="width: 100%; height: 240px;">
@@ -134,6 +134,10 @@ export default {
           },
           tooltip: {
             className: 'port-detail-tooltip',
+            trigger: "axis",
+            formatter: function (params) {
+              return `${utils.timestampToString(params[0]?.name, 'MM-dd HH:mm')}:   ${Math.round(params[0]?.data)}`
+            }
           },
           legend: {
             data: ['速率']
@@ -182,7 +186,7 @@ export default {
             {
               name: '速率',
               data: XDataValue,
-              type: 'bar',
+              type: 'line',
               itemStyle: {
                 color: '#2F8FFF'
               },

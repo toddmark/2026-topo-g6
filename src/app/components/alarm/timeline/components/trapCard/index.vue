@@ -58,7 +58,7 @@
             <div class="trap-content common-label">
               <div class="label">主题：</div>
               <div class="value">
-                <hite-placeholder
+                <hite-cell-tooltip
                   :value="
                     data.alarmValue ? JSON.parse(data.alarmValue).label : ''
                   "

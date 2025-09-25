@@ -3,9 +3,47 @@ import menuService from "./systemSetting/menu/menuService.js";
 import store from "@/store";
 import { Message } from "element-ui";
 import menuChildren from "@/api/data/menuChildren.json";
-import { markNodeLevel } from "@/utils/tree";
+import { markNodeLevel, preorderTraversal } from "@/utils/tree";
 
 let homePage = "";
+// 根据权限控制一级菜单逻辑
+function filterMenuByPermission(menu) {
+  preorderTraversal({
+    root: menu,
+    cb: ({ node, level, parent, }) => {
+      if (parent && node.type === 'group' && node.children?.length ===0) {
+        parent.children.splice(parent.children.indexOf(node), 1);
+      }
+    },
+  });
+
+  let result = menu.filter((item) => {
+    if (item.name === "dev") {
+      return true;
+    }
+    // 递归处理 item 和 item.children，当 item.permission 为空时，返回false 否则返回true
+
+    function checkPermissionRecursive(menuItem) {
+      // 如果当前项有权限定义，则返回true
+      if (menuItem.permission) {
+        return true;
+      }
+
+      // 如果没有子项，且没有权限定义，返回false
+      if (!menuItem.children || menuItem.children.length === 0) {
+        return false;
+      }
+
+      // 递归检查子项
+      return menuItem.children.some(child => checkPermissionRecursive(child));
+    }
+
+    return checkPermissionRecursive(item);
+  });
+
+  return result;
+}
+
 export default {
   async init() {
     let res = await menuService.queryMenu();
@@ -21,6 +59,7 @@ export default {
       // let permissionObj = {}
       // searchPermissionData(menu, permissionObj)
       // store.dispatch('permission/addPermissions', permissionObj)
+      menu = filterMenuByPermission(menu);
       localStorage.setItem("menu", JSON.stringify(menu));
       this.setRouterData(menu);
     } else {

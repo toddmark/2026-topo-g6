@@ -93,7 +93,7 @@ export default class G6Util {
       containerStyle = `background-color: ${color}`;
       minimapContainerStyle = `background-color: ${color}`;
     } else if (bgImg) {
-      const imgUrl = `background-image: url(ops/api/v1/icon/download/${bgImg});`;
+      const imgUrl = `background-image: url(${$getUrlByCode(bgImg)});`;
       containerStyle = imgUrl;
       if (bgStyle) {
         containerStyle += bgStyle;

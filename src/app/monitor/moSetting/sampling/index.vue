@@ -11,7 +11,7 @@
               <hite-cell-tooltip
                 v-if="data.column.name === 'ip'"
                 :value="data.row.ip"
-                :is-link="data.row.installMode === 1"
+                is-link
                 @click="toSamplingManagementPage(data.row)"
               />
               <span

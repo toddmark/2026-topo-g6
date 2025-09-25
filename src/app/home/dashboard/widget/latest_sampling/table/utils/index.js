@@ -28,3 +28,12 @@ export const getYAxisInterval = (args = {}) => {
 
   return interval;
 };
+
+export const isTimeUnit = (args = {}) => {
+  const timeUnit = ["ms"];
+  const { row } = args;
+  const { unit } = row;
+  const ifTimeUnit = timeUnit.includes(unit);
+
+  return ifTimeUnit;
+};

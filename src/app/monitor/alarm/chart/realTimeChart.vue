@@ -1,6 +1,6 @@
 <template>
   <div class="realTimeChart-container">
-    <div ref="chart" style="width: 100%; height: 100%;"></div>
+    <div ref="chart" style="width: 100%; height: calc(100% - 48px);"></div>
     <div class="loading" v-show="loading">
       <div class="loading-container">
         <div class="loading-icon">
@@ -90,11 +90,21 @@ export default {
       this.$emit("close");
     },
     disconnected(e) {
+      // 当采集器关闭时，e数据
+      // const e = {
+      //   "type": "close",
+      //   "bubbles": false,
+      //   "cancelable": false,
+      //   "timeStamp": 1757935501883,
+      //   "wasClean": true,
+      //   "code": 1011,
+      //   "reason": ""
+      // }
       e = getObject(e);
 
       // code 3000 为自动关闭（实时数据只采3分钟数据，向前端推送完数据后断开websocket连接）
       // 所以不等于3000的都认为是错误
-      if (!e.code === 3000) {
+      if (e.type === "close" && e.code !== 3000) {
         this.$errorTip("连接错误！");
       }
       this.loading = false;

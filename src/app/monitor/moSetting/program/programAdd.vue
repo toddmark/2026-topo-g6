@@ -96,6 +96,13 @@
                   ref="sql"
                   @childFn="receive"
                 ></sql>
+                <opcua
+                  v-if="form.type == 'opcua'"
+                  :params="form.parameters.params"
+                  :script="form.script"
+                  ref="opcua"
+                  @childFn="receive"
+                ></opcua>
               </main>
             </hite-collapse-item>
             <hite-collapse-item title="指标信息" name="3">
@@ -176,7 +183,7 @@
             </hite-form-item>
           </hite-row>
           <hite-row v-if="newMetricsForm.resourceClass != null && newMetricsForm.resourceClass != ''">
-            <hite-form-item label="指标" prop="indicator">  
+            <hite-form-item label="指标" prop="indicator">
               <indicator-select v-model="newMetricsForm.indicator" :meta="newMetricsForm.resourceClass" @load="onIndicatorLoad"></indicator-select>
             </hite-form-item>
           </hite-row>

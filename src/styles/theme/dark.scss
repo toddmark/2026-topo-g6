@@ -185,6 +185,7 @@ body.dark {
   --breadcrumb-nav-bg-border-color: #343A45;
 
   --tags-view-bg: #1E2128;
+  --tags-view-btn-bg: #1E2128;
   --tags-view-item-bg: #21242C;
   --tags-view-item-active-bg: #464D5A;
   --tags-view-border-color: #3D4355;
@@ -263,26 +264,26 @@ body.dark {
   --ip-address-status-bg-color: #20242F;
   --ip-address-status-item-bg-color: #636775;
 
-  --ip-online-used-example-url: url(/static/images/ip/example-online-used-dark.svg);
-  --ip-online-unused-example-url: url(/static/images/ip/example-online-dark.svg);
-  --ip-offline-used-example-url: url(/static/images/ip/example-offline-used-dark.svg);
-  --ip-offline-unused-example-url: url(/static/images/ip/example-offline-dark.svg);
-  --ip-unknown-used-example-url: url(/static/images/ip/example-unknown-used-dark.svg);
-  --ip-unknown-unused-example-url: url(/static/images/ip/example-unknown-dark.svg);
+  --ip-online-used-example-url: url(~static/images/ip/example-online-used-dark.svg);
+  --ip-online-unused-example-url: url(~static/images/ip/example-online-dark.svg);
+  --ip-offline-used-example-url: url(~static/images/ip/example-offline-used-dark.svg);
+  --ip-offline-unused-example-url: url(~static/images/ip/example-offline-dark.svg);
+  --ip-unknown-used-example-url: url(~static/images/ip/example-unknown-used-dark.svg);
+  --ip-unknown-unused-example-url: url(~static/images/ip/example-unknown-dark.svg);
 
-  --ip-start-end-url: url(/static/images/ip/start-end-dark.svg);
-  --ip-unknown-url: url(/static/images/ip/unknown-dark.svg);
-  --ip-online-url: url(/static/images/ip/online-dark.svg);
-  --ip-offline-url: url(/static/images/ip/offline-dark.svg);
+  --ip-start-end-url: url(~static/images/ip/start-end-dark.svg);
+  --ip-unknown-url: url(~static/images/ip/unknown-dark.svg);
+  --ip-online-url: url(~static/images/ip/online-dark.svg);
+  --ip-offline-url: url(~static/images/ip/offline-dark.svg);
 
-  --ip-used: url(/static/images/ip/used-dark.svg);
-  --ip-whitelisted: url(/static/images/ip/whitelisted-dark.svg);
+  --ip-used: url(~static/images/ip/used-dark.svg);
+  --ip-whitelisted: url(~static/images/ip/whitelisted-dark.svg);
 
-  --ip-online-footer-url: url(/static/images/ip/footer-online-dark.svg);
-  --ip-offline-footer-url: url(/static/images/ip/footer-offline-dark.svg);
-  --ip-unknown-footer-url: url(/static/images/ip/footer-unknown-dark.svg);
-  --ip-used-footer-url: url(/static/images/ip/footer-used-dark.svg);
-  --ip-whitelisted-footer-url: url(/static/images/ip/footer-whitelisted-dark.svg);
+  --ip-online-footer-url: url(~static/images/ip/footer-online-dark.svg);
+  --ip-offline-footer-url: url(~static/images/ip/footer-offline-dark.svg);
+  --ip-unknown-footer-url: url(~static/images/ip/footer-unknown-dark.svg);
+  --ip-used-footer-url: url(~static/images/ip/footer-used-dark.svg);
+  --ip-whitelisted-footer-url: url(~static/images/ip/footer-whitelisted-dark.svg);
 
   // ip在线字体颜色
   --ip-online-font-color: #4AB83E;
@@ -308,4 +309,6 @@ body.dark {
   // 告警详情
   --alarm-detail-message-tooltip-bg: #363A43;
 
+  // ntp clock
+  --ntp-current-clock-bg: rgba(61, 65, 78, 0.6);
 }

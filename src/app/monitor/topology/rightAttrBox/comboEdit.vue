@@ -242,9 +242,9 @@ export default {
     },
 
     updateNodeInfo() {
-      this.form.collapsedSubstituteIcon.img =
-        "ops/api/v1/icon/download/" +
-        (this.form.collapsedImgUrl || "topology_group_default");
+      this.form.collapsedSubstituteIcon.img = $getUrlByCode(
+        this.form.collapsedImgUrl || "topology_group_default"
+      );
 
       // 由于 updateForm 没有过滤需要的 schema 且编辑面板不控制分组的折叠状态，所以不应该回填到节点状态中
       if (this.form.collapsed !== undefined) {

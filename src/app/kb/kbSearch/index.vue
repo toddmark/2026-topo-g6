@@ -14,7 +14,7 @@
 <style lang="scss" scoped>
 .kb-search {
   height: 100%;
-  background: url(/static/images/knowledge-bg.png) no-repeat;
+  background: url("~static/images/knowledge-bg.png") no-repeat;
   background-size: cover;
   overflow: hidden;
 

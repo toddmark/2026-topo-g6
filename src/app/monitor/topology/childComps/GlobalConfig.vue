@@ -103,17 +103,13 @@
                       :value="item.value"
                     >
                       <span>
-                        <img
-                          :src="`/static/images/topo/arrow/${item.value}.svg`"
-                        />
+                        <img :src="getLineShapeImg(item.value)" />
                         {{ item.label }}
                       </span>
                     </el-option>
                   </hite-select>
                   <div class="line-shape-selected">
-                    <img
-                      :src="`/static/images/topo/arrow/${form.lineShape}.svg`"
-                    />
+                    <img :src="getLineShapeImg(form.lineShape)" />
                   </div>
                 </hite-form-item>
               </hite-col>
@@ -135,19 +131,13 @@
                       :value="item.value"
                     >
                       <span>
-                        <img
-                          :src="`/static/images/topo/arrow/${item.img}.svg`"
-                        />
+                        <img :src="getLineShapeImg(item.img)" />
                         {{ item.label }}
                       </span>
                     </el-option>
                   </hite-select>
                   <div class="line-shape-selected">
-                    <img
-                      :src="`/static/images/topo/arrow/${
-                        form.lineDash === 1 ? 'topo-line' : 'dash'
-                      }.svg`"
-                    />
+                    <img :src="getLineShapeImg(form.lineDash === 1 ? 'topo-line' : 'dash')" />
                   </div>
                 </hite-form-item>
               </hite-col>
@@ -170,17 +160,13 @@
                       :value="item.value"
                     >
                       <span>
-                        <img
-                          :src="`/static/images/topo/arrow/${item.img}.svg`"
-                        />
+                        <img :src="getLineShapeImg(item.img)" />
                         {{ item.label }}
                       </span>
                     </el-option>
                   </hite-select>
                   <div class="line-shape-selected">
-                    <img
-                      :src="`/static/images/topo/arrow/${form.lineArrow}.svg`"
-                    />
+                    <img :src="getLineShapeImg(form.lineArrow)" />
                   </div>
                 </hite-form-item>
               </hite-col>
@@ -452,7 +438,7 @@ export default {
       this.graph.getEdges().forEach((item) => {
         let isSelect = item.hasState("selected");
         let model = item.getModel();
-        if (model.config?.disableLineDash && model.config?.isVirtualEdge) {
+        if (model.config?.disableLineDash && model.config?.notSave) {
           // 数据库中间件连线不处理 createHostToSoftwareLink
           return;
         }
@@ -530,6 +516,12 @@ export default {
       this.form = {
         ...initForm,
       };
+      this.form.labelColor = getDefaultColor();
+      this.form.lineTextColor = getDefaultColor();
+    },
+
+    getLineShapeImg(value) {
+      return require(`@static/images/topo/arrow/${value}.svg`);
     },
   },
 };

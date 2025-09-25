@@ -1,8 +1,13 @@
 <template>
   <div class="container moTemplate-container">
-    <left-right-template :leftWidth="260" height="100%">
+    <left-right-template :leftWidth="230" height="100%">
       <div class="leftsideBody" slot="leftside">
-        <resource-tree :nodeClick="moNodeClick" ref="resourceTree" @getFirstAbstractionNode="getFirstAbstractionNode" />
+        <resource-tree
+          :nodeClick="moNodeClick"
+          ref="resourceTree"
+          @getFirstAbstractionNode="getFirstAbstractionNode"
+          :ignore="['Subnet', 'macDevice', 'hubDevice']"
+        />
       </div>
       <div class="rightsideCollapseBody" slot="rightside" v-loading="loading">
         <div class="main-mask" v-if="isShowNoTemp">
@@ -433,7 +438,7 @@
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeCopyDialog">取消</hite-button>
-        <hite-button @click="confirmCopy">确定</hite-button>
+        <hite-button :loading="copyLoading" @click="confirmCopy">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="参考指标" :visible.sync="dialogSnapshotIndicatorVisible" width="1275px" height="80%" @close="dialogSnapshotIndicatorVisible = false">

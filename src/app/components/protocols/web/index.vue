@@ -23,6 +23,7 @@
                   v-model="config.params.resourceId"
                   @change="handleResourceChange"
                   :meta="config.props.metaClass"
+                  ignore="database,middleware,Link,Subnet,hubDevice,macDevice,unknownSwitch"
                 />
               </hite-form-item>
             </hite-col>

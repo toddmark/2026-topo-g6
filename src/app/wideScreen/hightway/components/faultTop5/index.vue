@@ -58,7 +58,7 @@
     font-size: 14px;
     height: 29px;
     margin-top: 10px;
-    background-image: url("/static/images/industrialScreen/highway/fault_top5_bg.svg");
+    background-image: url("~static/images/industrialScreen/highway/fault_top5_bg.svg");
     background-size: 100% 100%;
     display: flex;
     align-items: center;

@@ -14,7 +14,6 @@ export const getTableConfig = ({ vm, resourceClass }) => {
       }
     },
     columns: [
-      { name: "label", label: "资源名称", width: 100 },
       { name: "ip", label: "管理IP", type: "IP", width: 150, widthFixed: true },
       {
         name: "servicePort",
@@ -35,6 +34,10 @@ export const getTableConfig = ({ vm, resourceClass }) => {
         type: "enum",
         enum: BUSSINESS_TYPE,
       },
+      { name: "bizType", label: "设备类型", width: 80 },
+      { name: "bizLabel", label: "设备别名", width: 80 },
+      { name: "bizLocation", label: "设备地理位置", width: 120 },
+      { name: "bizComment", label: "备注", width: 150 },
     ],
   };
 };
@@ -90,5 +93,17 @@ export const label2Key = {
       vueIns = null;
       return value;
     },
+  },
+  ["设备类型"]: {
+    key: "bizType",
+  },
+  ["设备别名"]: {
+    key: "bizLabel",
+  },
+  ["设备地理位置"]: {
+    key: "bizLocation",
+  },
+  ["备注"]: {
+    key: "bizComment",
   },
 };

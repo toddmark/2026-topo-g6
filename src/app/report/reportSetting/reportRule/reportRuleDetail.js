@@ -140,6 +140,9 @@ export default {
     },
   },
   computed: {
+    ipRangeRole() {
+      return this.$store.getters.userInfo.ipRange.length > 0;
+    }
   },
   created() {
     this.id = this.$route.params.id

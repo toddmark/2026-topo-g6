@@ -48,7 +48,7 @@ export default {
             {name: 'edit', label: "编辑", icon: "edit", permission: "monitor:logRule:edit", act: this.trapSettingEdit, validate:(row, index)=>{
               return row.enable == false;
             }},
-            { name: "editLevel", label: "修改告警等级", icon: "&#xe6f2;", act: this.showEditLevelDialog, },
+            { name: "editLevel", label: "修改告警等级", icon: "&#xe6f2;", permission: "monitor:logRule:edit", act: this.showEditLevelDialog, },
             {label: "删除", icon: "delete", permission: "monitor:logRule:del", act: this.delReportRule, validate:(row, index)=>{
               return row.flag == "1" && row.enable == false;
             }}

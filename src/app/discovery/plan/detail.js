@@ -64,7 +64,9 @@ export default {
   },
   created() {
     this.plan = getDefaultPlan({ vm: this });
-    this.fetchIpLicense();
+    if (this.ifAddMode) {
+      this.fetchIpLicense();
+    }
     if (this.ifViewMode || this.ifEditMode) {
       this.get().then(() => {
         this.$nextTick(() => {

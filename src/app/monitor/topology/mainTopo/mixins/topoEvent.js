@@ -1,6 +1,6 @@
 import G6 from "@antv/g6";
 import service from "@/api/display/indicator.js";
-import { lightCable, floatBg } from "../../constant";
+import { lightCable, floatBg, noTipValue } from "../../constant";
 import {
   edgesToServer,
   formatBytes,
@@ -8,7 +8,7 @@ import {
   isVirtualNode,
   renderHull,
 } from "../../g6Assets/utils";
-import { debounce, get, throttle } from "lodash";
+import { debounce, get, set, throttle } from "lodash";
 import { getTopology } from "@/api/topology";
 import alarmService from "@/api/monitor/alarmService";
 import g6Event from "./g6Event";
@@ -35,7 +35,7 @@ export default {
       dom.style.opacity = 0;
     },
 
-    amendTooltipPos(model) {
+    amendTooltipPos(model, options) {
       const canvasDom = document.getElementsByClassName(
         "main-topo-container"
       )[0];
@@ -56,40 +56,59 @@ export default {
       }
 
       if (model?.resourceId) {
-        alarmService.getAlarmByResourceId(model.resourceId).then((res) => {
-          if (res.data.length > 0) {
-            // res.data = [{count: 999, level: 1},{count: 123, level: 2}, {count: 321, level: 3}, {count: 7899, level: 4}]
-            const li = document.createElement("li");
-            li.className = "tip-item";
-            let valueStr = "";
-            const order = Object.keys(this.__getTopoAlarmLevel())
-              .map((item) => parseInt(item))
-              .reverse();
-            order.forEach((item) => {
-              const span = document.createElement("span");
-              span.className = "alarm-item";
-              const findItem = res.data.filter(
-                (resItem) => resItem.level === item
-              )[0] || { level: item, count: 0 };
-              const color = this.__getAlarmLevelColorValue(
-                findItem.level.toString()
-              );
-              if (findItem.count) {
-                span.innerHTML = `<i style="background: ${color}"> </i>${
-                  findItem.count || 0
-                }`;
-                valueStr += span.outerHTML;
-              }
-            });
-            li.innerHTML = `<span class="label">当前告警：</span><span class="value">${valueStr}</span>`;
-            const alarmHTML = `
-              <li class="tip-item" >
-              </li>
-                `;
-            tooltipDom.children[0]?.appendChild(li);
-          }
-        });
+        this.handleCurrentAlarm(model, options);
       }
+    },
+
+    handleCurrentAlarm(model, options) {
+      let ifHasCurrentAlarm = false;
+      if (options?.menu) {
+        ifHasCurrentAlarm = options.menu.some((item) => item.name === "currentAlarm" && item.checked);
+      }
+      if (!ifHasCurrentAlarm) {
+        return;
+      }
+      const containerTipDom = document.getElementsByClassName("g6-component-tooltip")[0];
+      const currentAlarmTipDom = Array.from(containerTipDom.firstElementChild.children)
+      .find(item => item.getAttribute("data-attr") === "currentAlarm");
+
+      alarmService.getAlarmByResourceId(model.resourceId).then((res) => {
+        if (res.data.length > 0) {
+          // res.data = [{count: 999, level: 1},{count: 123, level: 2}, {count: 321, level: 3}, {count: 7899, level: 4}]
+          // const li = document.createElement("li");
+          // li.className = "tip-item";
+          let valueStr = "";
+          const order = Object.keys(this.__getTopoAlarmLevel())
+            .map((item) => parseInt(item))
+            .reverse();
+          order.forEach((item) => {
+            const span = document.createElement("span");
+            span.className = "alarm-item";
+            const findItem = res.data.filter(
+              (resItem) => resItem.level === item
+            )[0] || { level: item, count: 0 };
+            const color = this.__getAlarmLevelColorValue(
+              findItem.level.toString()
+            );
+            if (findItem.count) {
+              span.innerHTML = `<i style="background: ${color}"> </i>${
+                findItem.count || 0
+              }`;
+              valueStr += span.outerHTML;
+            }
+          });
+          if (currentAlarmTipDom) {
+            const valueDom = currentAlarmTipDom.querySelector(".value");
+            valueDom.innerHTML = valueStr;
+          }
+          // li.innerHTML = `<span class="label">当前告警：</span><span class="value">${valueStr}</span>`;
+          // options.tooltipDom.children[0]?.appendChild(li);
+        } else {
+          // 移除单条tip item dom
+          const valueDom = currentAlarmTipDom.querySelector(".value");
+          valueDom.innerHTML = '--';
+        }
+      });
     },
 
     getTipInfo(evt) {
@@ -116,7 +135,7 @@ export default {
             return item.name;
           });
 
-          getTipValue(this);
+          getTipValue(this, {menu: config.tipInfo});
         } else {
           // 铜缆 0 光缆 1
           const cableType = model?.config?.resourceInfo?.cableType || "0";
@@ -164,13 +183,13 @@ export default {
                   "g6-component-tooltip"
                 )[0];
                 tooltipDom.innerHTML = `<ul>${liHtml}</ul>`;
-                getTipValue(this);
+                getTipValue(this, {menu: serverData});
               }
             }
           });
         }
 
-        function getTipValue(outerSelf) {
+        function getTipValue(outerSelf, options) {
           /**
            * g6 tooltip的生命周期：先有src\app\monitor\topology\g6Assets\tooltip.js
            * 生成html字符，等待mouseover触发后，根据字段返回处理html节点更新
@@ -181,13 +200,18 @@ export default {
           )[0];
           tooltipDom.style.opacity = 1;
 
-          outerSelf.amendTooltipPos(model);
+          outerSelf.amendTooltipPos(model, options);
 
           service.getData(resourceId, params).then((res) => {
-            const liItems = tooltipDom.children[0]?.children;
+            if (!tooltipDom.firstElementChild) {
+              return;
+            }
+            const liItems = Array.from(tooltipDom.firstElementChild?.children).filter(
+              (item) => !noTipValue.includes(item.getAttribute("data-attr"))
+            );
             if (res.data) {
               liItems &&
-                Array.from(liItems).forEach((item) => {
+                liItems.forEach((item) => {
                   const name = item.getAttribute("data-attr");
                   const valueDom = item.getElementsByClassName("value")[0];
                   if (tipObj[name]) {
@@ -642,6 +666,9 @@ export default {
                 collapsedEdges: true,
               };
             }
+            console.log('!!!',evt);
+          } else {
+            this.sortLayerOrder();
           }
         }
 
@@ -769,6 +796,16 @@ export default {
         const combosCount = this.graph.getCombos()?.length;
         if (!this.isDraging && combosCount > 0) {
           this.graph.updateCombos();
+          // 所谓：功能越多，代码越多; 代码越多，bug越多; bug越多，功能越少。故：功能越多，功能越少
+          // 下面这就是如此。就这样吧，增熵解万物
+          // NMS2-9965 组中有两个设备，这两个设备与组外同一个设备有链路时，点收起组，点击保存，链路会画偏
+          this.graph.getCombos()?.forEach(item => {
+            const model = item.getModel();
+            if (model.collapsed) {
+              this.graph.expandCombo(item);
+              this.graph.collapseCombo(item);
+            }
+          })
         }
         if (fn) {
           fn();

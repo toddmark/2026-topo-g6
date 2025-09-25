@@ -1,6 +1,7 @@
 import accountService from "@/api/systemSetting/account/accountService";
-import { validatePassword, validatePwdExpired } from "@/utils/validate";
-import { getArray } from "@/utils/index";
+import {validatePassword, validatePwdExpired} from "@/utils/validate";
+import {getArray} from "@/utils/index";
+import handleClipboard from "@/utils/clipboard";
 import UploadExcel from '@/components/element-admin/UploadExcel/index.vue'
 import ImportDialog from "./components/importDialog/index.vue";
 import {
@@ -10,21 +11,22 @@ import {
   filterLabel2Key,
   filterColumns,
 } from "./utils/config";
-import { formatImportList } from "./utils/format";
-import { getAccountsMap, exportAccounts } from "./utils/request";
+import {formatImportList} from "./utils/format";
+import {getAccountsMap, exportAccounts} from "./utils/request";
+import HiteInputNumber from "@/components/hite/input-number/main.vue";
 
 export default {
   name: 'account',
-  components: { UploadExcel, ImportDialog },
+  components: {HiteInputNumber, UploadExcel, ImportDialog},
   data() {
     return {
       rules: {
         password: [
-          { required: true, message: "密码不能为空", trigger: ["blur", "change"] },
-          { validator: validatePassword, trigger: ["blur", "change"] }
+          {required: true, message: "密码不能为空", trigger: ["blur", "change"]},
+          {validator: validatePassword, trigger: ["blur", "change"]}
         ],
         pwdExpired: [
-          { validator: validatePwdExpired, trigger: ["blur", "change"] }
+          {validator: validatePwdExpired, trigger: ["blur", "change"]}
         ],
       },
       dialogVisible: false,
@@ -38,6 +40,23 @@ export default {
         pwdExpired: null,
         lastPwdExpired: null,
       },
+
+      tokenSettingDialogVisible: false,
+      tokenSettingForm: {
+        id: -1,
+        tokenSeconds: -1
+      },
+      tokenSettingRules: {
+        tokenSeconds: [
+          {required: true, message: "TOKEN有效期不能为空", trigger: ["blur", "change"]}
+        ]
+      },
+
+      generateTokenDialogVisible: false,
+      generateTokenForm: {
+        token: ""
+      },
+
       timePickerOptions,
       multipleSelection: [],
       tableConfig: {
@@ -46,61 +65,139 @@ export default {
           topics: "account_change"
         },
         cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
-          if(column.property == 'status') {
+          if (column.property == 'status') {
             if (row.status == "1") {
-              return { color: "#59E443" }
+              return {color: "#59E443"}
             } else {
-              return { color: "#E46043" }
+              return {color: "#E46043"}
             }
           }
         },
-        columns: [{ name: "name", label: "账户", width: 100, type: "router", router: { name: "accountInfo", params: "id" } },
-        { name: "status", label: "状态", width: 60, type: 'template', enum: "sso_account_status" },
-        { name: "mobile", label: "手机号", width: 110 },
-        { name: "userName", label: "人员", search: false, sortable: false, width: 100, type: "router", router: { name: "personDetail", params: { paramKey: "id", key: "userId" } } },
-        { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
-        { name: "pwdExpired", label: "密码过期时间", type: "template", width: 180 },
-        { name: "updatedTime", label: "更新时间", type: Date, width: 180 }],
+        columns: [
+          {
+            name: "name",
+            label: "账户",
+            width: 100,
+            type: "router",
+            router: {name: "accountInfo", params: "id"}
+          },
+          {name: "status", label: "状态", width: 60, type: 'template', enum: "sso_account_status"},
+          {name: "mobile", label: "手机号", width: 110},
+          {
+            name: "userName",
+            label: "人员",
+            search: false,
+            sortable: false,
+            width: 100,
+            type: "router",
+            router: {name: "personDetail", params: {paramKey: "id", key: "userId"}}
+          },
+          {name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true},
+          {name: "pwdExpired", label: "密码过期时间", type: "template", width: 180},
+          {name: "updatedTime", label: "更新时间", type: Date, width: 180}
+        ],
         operation: {
-          actions: [{ name: "edit", label: "编辑", icon: "edit", permission: "sso:account:edit", act: this.accountEdit, validate: (row, index) => {
-            return row.status == "1" && row.flag == "1";
-          } },
-          {
-            name: "lock", label: "锁定", icon: "account-lock", permission: "sso:account:edit", act: this.lockUnlockStatus, validate: (row, index, action) => {
-              // 如果当前已锁定，那么不需要展示锁定按钮，而应该展示解锁按钮
-              if (["2"].includes(row.status)) {
-                action.hide = true;
+          actions: [
+            {
+              name: "edit",
+              label: "编辑",
+              icon: "edit",
+              permission: "sso:account:edit",
+              act: this.accountEdit,
+              validate: (row, index) => {
+                return row.status == "1" && row.flag == "1";
               }
+            },
+            {
+              name: "lock",
+              label: "锁定",
+              icon: "account-lock",
+              permission: "sso:account:edit",
+              act: this.lockUnlockStatus,
+              validate: (row, index, action) => {
+                // 如果当前已锁定，那么不需要展示锁定按钮，而应该展示解锁按钮
+                if (["2"].includes(row.status)) {
+                  action.hide = true;
+                }
 
-              const ifSelf = row.id === this.$store.getters.userInfo.id;
-              const ifAccountNormal = row.status == "1";
-              const ifAdminAccount = row.type === "1";
+                const ifSelf = row.id === this.$store.getters.userInfo.id;
+                const ifAccountNormal = row.status == "1";
+                const ifAdminAccount = row.type === "1";
 
-              if (ifAdminAccount) {
-                return false;
-              } else {
-                return ifAccountNormal && !ifSelf;
+                if (ifAdminAccount) {
+                  return false;
+                } else {
+                  return ifAccountNormal && !ifSelf;
+                }
+              }
+            },
+            {
+              name: "unLock",
+              label: "解锁",
+              icon: "account-unlock",
+              permission: "sso:account:edit",
+              act: this.lockUnlockStatus,
+              validate: (row, index, action) => {
+                // 如果当前没有锁定或者过期，那么不需要展示解锁按钮，而应该展示锁定按钮
+                if (["1"].includes(row.status)) {
+                  action.hide = true;
+                }
+                return row.status == "2" && row.id !== this.$store.getters.userInfo.id;
+              }
+            },
+            {
+              name: "reset",
+              label: "重置密码",
+              icon: "account-resetpasswd",
+              permission: "sso:account:edit",
+              act: this.openResetDialog
+            },
+            // {
+            //   name: "setTokenSeconds",
+            //   label: "TOKEN设置",
+            //   icon: "&#xe68c;",
+            //   permission: "sso:account:edit",
+            //   act: this.openTokenSettingDialog,
+            //   validate: (row, index, action) => {
+            //     if (this.$$hiteConfig.loginMode === 'outer') { //单点登录模式与token登录互斥
+            //       action.hide = true;
+            //     }
+            //     if (row.flag === '0') {  //预置账户不允许开启token访问
+            //       action.hide = true;
+            //     }
+            //     return !action.hide;
+            //   }
+            // },
+            // {
+            //   name: "generateToken",
+            //   label: "生成TOKEN",
+            //   icon: "&#xe67e;",
+            //   permission: "sso:account:edit",
+            //   act: this.generateToken,
+            //   validate: (row, index, action) => {
+            //     if (this.$$hiteConfig.loginMode === 'outer') { //单点登录模式与token登录互斥
+            //       action.hide = true;
+            //     }
+            //     if (row.flag === '0') {  //预置账户不允许开启token访问
+            //       action.hide = true;
+            //     }
+            //     return !action.hide && row.tokenSeconds >= 0;
+            //   }
+            // },
+            {
+              name: "del",
+              label: "删除",
+              icon: "delete",
+              permission: "sso:account:del",
+              act: this.accountDel,
+              validate: (row, index) => {
+                return row.flag == "1" && row.id !== this.$store.getters.userInfo.id;
               }
             }
-          },
-          {
-            name: "unLock", label: "解锁", icon: "account-unlock", permission: "sso:account:edit", act: this.lockUnlockStatus, validate: (row, index, action) => {
-              // 如果当前没有锁定或者过期，那么不需要展示解锁按钮，而应该展示锁定按钮
-              if (["1"].includes(row.status)) {
-                action.hide = true;
-              }
-              return row.status == "2" && row.id !== this.$store.getters.userInfo.id;
-            }
-          },
-          { name: "reset", label: "重置密码", icon: "account-resetpasswd", permission: "sso:account:edit", act: this.openResetDialog }
-            , {
-            name: "del", label: "删除", icon: "delete", permission: "sso:account:del", act: this.accountDel, validate: (row, index) => {
-              return row.flag == "1" && row.id !== this.$store.getters.userInfo.id;
-            }
-          }],
-          width: 130
+          ],
+          width: this.$$hiteConfig.loginMode !== 'outer' ? 175 : 130
         },
-        sort: { column: 'updatedTime', order: 'desc' },
+        sort: {column: 'updatedTime', order: 'desc'},
       },
       page: [],
       currentSearchModel: {},
@@ -111,6 +208,9 @@ export default {
     }
   },
   created() {
+    // if (this.$$hiteConfig.loginMode !== 'outer') {
+    //   this.tableConfig.columns.splice(6, 0, {name: "tokenSeconds", label: "TOKEN有效期", type: "template", width: 80})
+    // }
   },
   methods: {
     loadPage(config) {
@@ -120,7 +220,7 @@ export default {
         if (res.status == 200) {
           const rows = getArray(res.data.rows);
           this.page = rows.map((item) => {
-            item = { ...item };
+            item = {...item};
 
             if (item.pwdExpired) {
               item.pwdExpired = Number(item.pwdExpired);
@@ -270,7 +370,7 @@ export default {
       if (status == "1") return "green-column";
       else return "red-column";
     },
-    pwdExpiredCls({ pwdExpStatus }) {
+    pwdExpiredCls({pwdExpStatus}) {
       let cls = [];
 
       if (pwdExpStatus == "1") {
@@ -320,7 +420,7 @@ export default {
         label2Key: label2KeyForImport,
       })
       const results = getArray(data.results);
-      const { success: accountSuccess, accountsMap, accountMessage } = await getAccountsMap();
+      const {success: accountSuccess, accountsMap, accountMessage} = await getAccountsMap();
 
       if (!accountSuccess) {
         this.$errorTip(`获取账户信息失败：${accountMessage}`);
@@ -328,7 +428,7 @@ export default {
         return;
       }
 
-      const { formatedList } = formatImportList({
+      const {formatedList} = formatImportList({
         list: results,
         label2Key,
         accountsMap,
@@ -350,7 +450,7 @@ export default {
     async exportResource() {
       this.exportResourceLoading = true;
 
-      const { success, message } = await exportAccounts({
+      const {success, message} = await exportAccounts({
         config: this.currentSearchModel,
       });
 
@@ -365,8 +465,8 @@ export default {
     confirmPassword() {
       this.$refs.form.validate(async (valid) => {
         if (valid) {
-          const { id, password, pwdExpired } = this.form;
-          const data = { accountId: id, password, pwdExpired };
+          const {id, password, pwdExpired} = this.form;
+          const data = {accountId: id, password, pwdExpired};
 
           this.cfmLoading = true;
 
@@ -390,6 +490,68 @@ export default {
           this.cfmLoading = false;
         }
       });
+    },
+    openTokenSettingDialog(row, index) {
+      this.tokenSettingDialogVisible = true;
+      this.tokenSettingForm.id = row.id;
+      this.tokenSettingForm.tokenSeconds = row.tokenSeconds;
+    },
+    closeTokenSettingDialog() {
+      this.tokenSettingDialogVisible = false;
+      this.tokenSettingForm = {
+        id: -1,
+        tokenSeconds: -1
+      };
+    },
+    saveTokenSeconds() {
+      this.$refs.tokenSettingForm.validate(async (valid) => {
+        if (valid) {
+          const {id, tokenSeconds} = this.tokenSettingForm;
+          this.cfmLoading = true;
+          try {
+            const res = await accountService.setTokenSeconds(id, tokenSeconds);
+            if (res.status === 200) {
+              this.$message({
+                message: "TOKEN设置成功",
+                type: "success",
+              });
+              this.closeTokenSettingDialog();
+              this.$refs.table.reloadData();
+            } else {
+              this.$errorTip(res.message);
+            }
+          } catch (err) {
+            this.$errorTip(err);
+          }
+          this.cfmLoading = false;
+        }
+      });
+    },
+    generateToken(row, index) {
+      (async () => {
+        try {
+          this.cfmLoading = true;
+          const res = await accountService.generateToken(row.id);
+          if (res.status === 200) {
+            this.generateTokenForm.token = res.data
+            this.generateTokenDialogVisible = true;
+          } else {
+            this.$errorTip(res.message);
+          }
+        } catch (err) {
+          this.$errorTip(err);
+        }
+        this.cfmLoading = false;
+      })();
+    },
+    closeGenerateTokenDialog() {
+      this.generateTokenDialogVisible = false;
+      this.generateTokenForm = {
+        token: ""
+      };
+    },
+    copyToken(event) {
+      handleClipboard(this.generateTokenForm.token, event);
     },
   },
 };

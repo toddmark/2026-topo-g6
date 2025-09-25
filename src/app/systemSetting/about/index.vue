@@ -5,7 +5,7 @@
         <div class="content content-header">
           <div class="content-title"><h2>软件信息</h2></div>
           <div class="content-row-wrapper">
-            <hite-row v-if="!isSegmentIpRole" class="content-row" :gutter="32">
+            <hite-row class="content-row" :gutter="32">
               <hite-col :span="12">
                 <div class="content-text">
                   <div class="label">授权版本：</div>

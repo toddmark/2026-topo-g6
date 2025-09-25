@@ -47,11 +47,41 @@
                   <el-input v-model="form.MACaddress" readonly />
                 </hite-form-item>
               </hite-col>
-              <hite-col :span="12" :gutter="20">
+              <hite-col :span="8" :gutter="20">
                 <hite-form-item label="链路识别" key="discoverLink">
                   <hite-checkbox
                     class="link-switch"
                     v-model="form.discoverLink"
+                    :trueLabel="1"
+                    :falseLabel="0"
+                    @change="handleDiscoverLinkChange"
+                  />
+                </hite-form-item>
+              </hite-col>
+              <hite-col :span="8" :gutter="20">
+                <hite-form-item
+                  label="终端链路"
+                  prop="terminalLink"
+                  key="terminalLink"
+                >
+                  <hite-checkbox
+                    class="link-switch"
+                    v-model="form.terminalLink"
+                    :trueLabel="1"
+                    :falseLabel="0"
+                    :disabled="terminalLinkDisabled"
+                  />
+                </hite-form-item>
+              </hite-col>
+              <hite-col :span="8" :gutter="20">
+                <hite-form-item
+                  label="profinet扫描"
+                  prop="profinetScan"
+                  key="profinetScan"
+                >
+                  <hite-checkbox
+                    class="link-switch"
+                    v-model="form.profinetScan"
                     :trueLabel="1"
                     :falseLabel="0"
                   />
@@ -782,6 +812,8 @@ export default {
         manageIP: "",
         MACaddress: "",
         discoverLink: 1,
+        terminalLink: 1,
+        profinetScan: 0,
       },
       visible: false,
       set: set,
@@ -793,6 +825,13 @@ export default {
       checkList: ["snmp", "ssh", "telnet"],
       collapseValue: ["1"],
     };
+  },
+
+  computed: {
+    terminalLinkDisabled() {
+      const isDiscoverLinkClosed = this.form.discoverLink == 0;
+      return isDiscoverLinkClosed;
+    },
   },
 
   created() {},
@@ -893,6 +932,8 @@ export default {
         importMode: "auto",
         samplingAppId: this.form.collectorId,
         discoverLink: this.form.discoverLink,
+        terminalLink: this.form.terminalLink,
+        profinetScan: this.form.profinetScan,
         credentialList: this.getReqCredentialList(),
       };
 
@@ -952,6 +993,14 @@ export default {
       this.form.manageIP = ip;
       this.form.MACaddress = mac;
       this.form.metaClass = metaClass;
+
+      const isPlc = this.__isMeta(metaClass, "plc");
+
+      // plc资源刷新时，开启profinet扫描
+      if (isPlc) {
+        this.form.profinetScan = 1;
+      }
+
       if (this.form.metaClass === "bmc") {
         this.checkList = ["snmp", "ssh", "telnet", "ipmi"];
       } else if (this.__isMeta(this.form.metaClass, "webcam")) {
@@ -1038,6 +1087,12 @@ export default {
         }
       }
       return "info";
+    },
+
+    handleDiscoverLinkChange() {
+      if (this.form.discoverLink == 0) {
+        this.form.terminalLink = 0;
+      }
     },
 
     reconnect(...args) {

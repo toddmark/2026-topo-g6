@@ -18,10 +18,11 @@ const tree = (root, ignore, query) => {
   })
 }
 
-const page = (config) => {
+const page = (config, params = {}) => {
   return cmdbRequest({
     url: '/api/v1/resource/object/page',
     method: 'post',
+    params,
     data: config
   })
 }

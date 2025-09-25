@@ -2,7 +2,7 @@
   <div class="base-container flex-col" v-loading="isLoading" element-loading-spinner="el-icon-loading" element-loading-background="rgba(0, 0, 0, 0.5)">
     <div class="base-header flex-row">
       <div class="base-header-left flex-row">
-        <img class="base-header-bg" src="/static/images/industrialScreen/panel_header_icon.png" alt="bg"/>
+        <img class="base-header-bg" src="@static/images/industrialScreen/panel_header_icon.png" alt="bg"/>
         <span class="base-header-title">{{ title }}</span>
       </div>
       <div class="base-header-right flex-row" v-if="tabs.length && showTab">
@@ -10,7 +10,7 @@
           <div class="base-header-tab-activated flex-col" v-show="tab===tabs[currentTabIndex]">
             <div class="base-header-tab-top flex-col">
               <span class="base-header-tab-title">{{ tab }}</span>
-              <img class="base-header-tab-bg" src="/static/images/industrialScreen/panel_header_tab_bg.png"
+              <img class="base-header-tab-bg" src="@static/images/industrialScreen/panel_header_tab_bg.png"
                    alt="tab_bg"/>
             </div>
             <div class="base-header-tab-bottom"></div>
@@ -60,7 +60,7 @@
     .base-header-left {
       width: 177px;
       height: 39px;
-      background: url('/static/images/industrialScreen/panel_header_bg.png') 100% no-repeat;
+      background: url('~static/images/industrialScreen/panel_header_bg.png') 100% no-repeat;
       background-size: 100% 100%;
       margin-top: 1px;
 

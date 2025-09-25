@@ -6,7 +6,7 @@
         :topologyId="topologyId" :alarmLevel="alarmLevel" :isSubnet="isSubnet" @exportLLDPView="exportLLDPView"
         @refreshTopo="refreshTopo" :lldpTopoData="lldpTopoData" :graph="graph" :lldpNodesTotalNum="lldpNodesTotalNum"
         v-if="graph" />
-      <div class="topo-graph" style="position: relative; width: 100%; height: calc(100% - 40px); overflow: hidden;">
+      <div v-hite-keep-size class="topo-graph" style="position: relative; width: 100%; height: calc(100% - 40px); overflow: hidden;">
         <div class="llpd-topo-tooltip" ref="llpdTopoTooltip"></div>
         <div ref="mountNode" class="mount-node" :id="mountNodeId"></div>
         <div id="llpdTopoToolsMinimap" class="llpd-topo-tools-minimap" ref="llpdTopoToolsMinimap"></div>
@@ -49,7 +49,7 @@ import lldpToolEvent from "@/app/components/lldpView/mixins/lldpToolEvent.js";
 import lldpTopoEvent from "@/app/components/lldpView/mixins/lldpTopoEvent.js";
 import lldpContextmenu from "@/app/components/lldpView/mixins/contextmenu/index.js";
 import registryLldpNode from "@/app/components/lldpView/asserts/lldpNode";
-import registryTopoNode from "@/app/components/lldpView/asserts/topoNode";
+import registryTopoNode from "@/app/monitor/topology/g6Assets/topoNode.js"
 import registryTopoNodeCard from "@/app/components/lldpView/asserts/topoNodeCard";
 import registryTopoCombo from "@/app/components/lldpView/asserts/topoCombo";
 import registryTopoEdge from "@/app/components/lldpView/asserts/topoEdge";
@@ -423,6 +423,7 @@ export default {
         alarmLevel: this.config.alarmLevel,
         ALARMLEVEL: this.__getTopoAlarmLevel(),
         ref: this,
+        nodeName: "lldp-topo-node",
       });
       registryTopoNodeCard({
         labelColor: this.config.labelColor,
@@ -604,7 +605,7 @@ export default {
           },
           collapsedSubstituteIcon: {
             show: true,
-            img: "ops/api/v1/icon/download/topology_group_default",
+            img: this.$getUrlByCode("topology_group_default"),
             width: 72,
             height: 72,
           },
@@ -876,7 +877,7 @@ export default {
           miniMapDom.style.backgroundColor = backgroundSet.color;
         }
       } else if (backgroundSet.bgImg) {
-        const imgUrl = `background-image: url(ops/api/v1/icon/download/${backgroundSet.bgImg});`;
+        const imgUrl = `background-image: url(${this.$getUrlByCode(backgroundSet.bgImg)});`;
         const { bgStyle, bgImg } = backgroundSet;
         if (bgStyle || bgImg) {
           this.$refs.mountNode.style = imgUrl + bgStyle;

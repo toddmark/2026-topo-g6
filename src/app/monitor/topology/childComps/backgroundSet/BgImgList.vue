@@ -8,7 +8,7 @@
     </el-radio>
     <el-radio v-for="item in imgList" :key="item.code" v-model="stateValue" :label="item.code" @input="change(item)"
       :class="addMode ? 'hideCheck' : ''">
-      <div class="img-item" :style="`background-image: url(ops/api/v1/icon/download/${item.code});`">
+      <div class="img-item" :style="`background-image: url(${$getUrlByCode(item.code)});`">
         <i class="el-icon-circle-close img-close" @click="deleteImg(item.code)" />
         <i v-if="addMode && !hasChoose[item.code]" class="el-icon-circle-plus img-add-btn"
           @click="addModeClick(item)"></i>

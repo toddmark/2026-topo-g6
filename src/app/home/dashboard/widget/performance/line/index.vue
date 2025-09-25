@@ -17,7 +17,7 @@
               <span :class="{active: timeSelected == '7d'}" @click="tableTimeChange(7)">7d</span>
               <span :class="{active: timeSelected == '30d'}" @click="tableTimeChange(30)">30d</span>
             </div>
-            <img src="static/images/widget/wd-performance-line.svg" style="width: 32px; height: 32px; cursor: pointer;"
+            <img src="@static/images/widget/wd-performance-line.svg" style="width: 32px; height: 32px; cursor: pointer;"
                  alt="折线" @click="changeToChart">
           </div>
         </div>
@@ -298,7 +298,8 @@ export default {
                   return value
                 }
                 if(targetUnit) {
-                  return this.__tFormatTargetUnit({value: value, unit: this.form[leftYAxisIndexs[0]].unit, targetUnit: targetUnit, indicatorName: this.form[leftYAxisIndexs[0]].indicatorName, itemName: this.form[leftYAxisIndexs[0]].indicatorItemName })
+                  const fixed = this.__getDecimalPlaces({num: value})
+                  return this.__tFormatTargetUnit({value: value, unit: this.form[leftYAxisIndexs[0]].unit, targetUnit: targetUnit, fixed, indicatorName: this.form[leftYAxisIndexs[0]].indicatorName, itemName: this.form[leftYAxisIndexs[0]].indicatorItemName })
                 } else {
                   return this.__indicatoItemFormatUnit({value: value, unit: this.form[leftYAxisIndexs[0]].unit, indicatorName: this.form[leftYAxisIndexs[0]].indicatorName, itemName: this.form[leftYAxisIndexs[0]].indicatorItemName})
                 }
@@ -526,7 +527,8 @@ export default {
                           }
                           const targetUnit = unitMaxObj[item.unit].targetUnit
                           if(targetUnit) {
-                            return this.__tFormatTargetUnit({value: value, unit: item.unit, targetUnit: targetUnit, indicatorName: unitMaxObj[item.unit].indicatorName, itemName: unitMaxObj[item.unit].indicatorItemName})
+                            const fixed = this.__getDecimalPlaces({num: value})
+                            return this.__tFormatTargetUnit({value: value, unit: item.unit, targetUnit: targetUnit, fixed, indicatorName: unitMaxObj[item.unit].indicatorName, itemName: unitMaxObj[item.unit].indicatorItemName})
                           } else {
                             return this.__indicatoItemFormatUnit({value: value, unit: item.unit, indicatorName: unitMaxObj[item.unit].indicatorName, itemName: unitMaxObj[item.unit].indicatorItemName})
                           }
@@ -684,7 +686,8 @@ export default {
                 let str = ''
                 params.forEach(param => {
                   if(param.value[1] != null) {
-                    str += param.marker + this.__tFormatTargetUnit({value: param.value[1], unit: param.value[2], indicatorName: param.value[3], itemName: param.value[4]}) + "<br />";
+                    const fixed = this.__getDecimalPlaces({num: param.value[1]})
+                    str += param.marker + this.__tFormatTargetUnit({value: param.value[1], unit: param.value[2], fixed, indicatorName: param.value[3], itemName: param.value[4]}) + "<br />";
                   }
                 })
                 if(str) {
@@ -919,7 +922,8 @@ export default {
                   return value
                 }
                 if(targetUnit) {
-                  return this.__tFormatTargetUnit({value: value, unit: this.form[leftYAxisIndexs[0]].unit, targetUnit: targetUnit, indicatorName: this.form[leftYAxisIndexs[0]].indicatorName, itemName: this.form[leftYAxisIndexs[0]].indicatorItemName})
+                  const fixed = this.__getDecimalPlaces({num: value})
+                  return this.__tFormatTargetUnit({value: value, unit: this.form[leftYAxisIndexs[0]].unit, targetUnit: targetUnit, fixed, indicatorName: this.form[leftYAxisIndexs[0]].indicatorName, itemName: this.form[leftYAxisIndexs[0]].indicatorItemName})
                 } else {
                   return this.__indicatoItemFormatUnit({value: value, unit: this.form[leftYAxisIndexs[0]].unit, indicatorName: this.form[leftYAxisIndexs[0]].indicatorName, itemName: this.form[leftYAxisIndexs[0]].indicatorItemName})
                 }
@@ -1145,7 +1149,8 @@ export default {
                           }
                           const targetUnit = unitMaxObj[item.unit].targetUnit
                           if(targetUnit) {
-                            return this.__tFormatTargetUnit({value: value, unit: item.unit, targetUnit: targetUnit, indicatorName: unitMaxObj[item.unit].indicatorName, itemName: unitMaxObj[item.unit].indicatorItemName})
+                            const fixed = this.__getDecimalPlaces({num: value})
+                            return this.__tFormatTargetUnit({value: value, unit: item.unit, targetUnit: targetUnit, fixed, indicatorName: unitMaxObj[item.unit].indicatorName, itemName: unitMaxObj[item.unit].indicatorItemName})
                           } else {
                             return this.__indicatoItemFormatUnit({value: value, unit: item.unit, indicatorName: unitMaxObj[item.unit].indicatorName, itemName: unitMaxObj[item.unit].indicatorItemName})
                           }

@@ -96,6 +96,13 @@
                   ref="sql"
                   :readonly="true"
                 ></sql>
+                <opcua
+                  v-if="form.type == 'opcua'"
+                  :params="form.parameters.params"
+                  :script="form.script"
+                  ref="opcua"
+                  :readonly="true"
+                  ></opcua>
               </main>
             </hite-collapse-item>
 

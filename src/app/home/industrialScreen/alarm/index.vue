@@ -4,7 +4,7 @@
       <div class="alarm-count-container">
         <div class="alarm-count-level-container" v-for="level in alarmLevels" :key="level.value">
           <div class="alarm-count-level-count"
-               :style="{'background-image': 'url(/static/images/industrialScreen/alarm'+level.value+'bg.svg)'}">
+               :style="{'background-image': `url(${levelCountBgUrl(level.value)})`}">
             {{ alarmData["" + level.value] }}
           </div>
           <div class="alarm-count-level-label">{{ level.label }}</div>

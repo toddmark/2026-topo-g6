@@ -44,33 +44,31 @@ export const getPerfIndicatorItemTableConfig = (args = {}) => {
   };
 
   // 如果不在弹框中使用，显示操作列
-  if (!vm.isUseInDialog) {
-    tableConfig.operation = {
-      width: 80,
-      actions: [
-        {
-          label: "图表数据",
-          icon: "&#xe632;",
-          act: vm.openPerfAlarmChartDialog,
-          hide: true,
-          validate: (row, index) => {
-            return (
-              row.dataType != "string" &&
-              row.dataType != "enum" &&
-              !row.isKey &&
-              row.dataType != "timetick" &&
-              (row.indicatorName != "host_info" ||
-                (row.indicatorName == "host_info" &&
-                  row.itemName != "uptime")) &&
-              (row.indicatorName != "system" ||
-                (row.indicatorName == "system" && row.itemName != "upTime")) &&
-              !vm.resourceDeleted
-            );
-          },
+  tableConfig.operation = {
+    width: 80,
+    actions: [
+      {
+        label: "图表数据",
+        icon: "&#xe632;",
+        act: vm.openPerfAlarmChartDialog,
+        hide: true,
+        validate: (row, index) => {
+          return (
+            row.dataType != "string" &&
+            row.dataType != "enum" &&
+            !row.isKey &&
+            row.dataType != "timetick" &&
+            (row.indicatorName != "host_info" ||
+              (row.indicatorName == "host_info" &&
+                row.itemName != "uptime")) &&
+            (row.indicatorName != "system" ||
+              (row.indicatorName == "system" && row.itemName != "upTime")) &&
+            !vm.resourceDeleted
+          );
         },
-      ],
-    };
-  }
+      },
+    ],
+  };
 
   return tableConfig;
 };
@@ -114,34 +112,31 @@ export const getPerfSamplingIndicatorItemTableConfig = (args = {}) => {
     pageSize: 15,
   };
 
-  // 如果不在弹框中使用，显示操作列
-  if (!vm.isUseInDialog) {
-    tableConfig.operation = {
-      width: 80,
-      actions: [
-        {
-          label: "图表数据",
-          icon: "&#xe632;",
-          act: vm.openPerfAlarmChartDialog,
-          hide: true,
-          validate: (row, index) => {
-            return (
-              row.dataType != "string" &&
-              row.dataType != "enum" &&
-              !row.isKey &&
-              row.dataType != "timetick" &&
-              (row.indicatorName != "host_info" ||
-                (row.indicatorName == "host_info" &&
-                  row.itemName != "uptime")) &&
-              (row.indicatorName != "system" ||
-                (row.indicatorName == "system" && row.itemName != "upTime")) &&
-              !vm.resourceDeleted
-            );
-          },
+  tableConfig.operation = {
+    width: 80,
+    actions: [
+      {
+        label: "图表数据",
+        icon: "&#xe632;",
+        act: vm.openPerfAlarmChartDialog,
+        hide: true,
+        validate: (row, index) => {
+          return (
+            row.dataType != "string" &&
+            row.dataType != "enum" &&
+            !row.isKey &&
+            row.dataType != "timetick" &&
+            (row.indicatorName != "host_info" ||
+              (row.indicatorName == "host_info" &&
+                row.itemName != "uptime")) &&
+            (row.indicatorName != "system" ||
+              (row.indicatorName == "system" && row.itemName != "upTime")) &&
+            !vm.resourceDeleted
+          );
         },
-      ],
-    };
-  }
+      },
+    ],
+  };
 
   return tableConfig;
 };

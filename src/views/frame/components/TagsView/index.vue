@@ -1,14 +1,14 @@
 <template>
   <div id="tags-view-container" class="tags-view-container" ref="tagsViewContainer">
     <div v-if="tagViewLoading" class="loading"></div>
-    <div class="switch-btn pre-btn" :class="{ inactive: rightDisabled }" v-show="showSwitch" @click="moveRight">
+    <!-- <div class="switch-btn pre-btn" :class="{ inactive: rightDisabled }" v-show="showSwitch" @click="moveRight">
       <i class="switch-icon el-icon-arrow-left"></i>
-    </div>
+    </div> -->
     <vuedraggable ref="tagWrapper" class="drag-wrapper" :style="{
-      padding: showSwitch ? '2px 28px 2px 24px' : '2px 4px 2px 0px',
+      padding: showSwitch ? '2px 4px 2px 0px' : '2px 4px 2px 0px',
       right: showSwitch ? 'unset' : '0',
     }" chosen-class="chosen" force-fallback="true" group="people" animation="1000" :options="{ delay: 50 }"
-      draggable=".tab-item-container">
+      draggable=".tab-item-container" @end="handleDrag">
       <!-- tab-item-container 不要设置其他样式，有其他样式在.tab-item中设置 -->
       <div class="tab-item-container" :class="['tab-item-index' + index]" v-for="(tag, index) in visitedViews"
         :key="tag.fullPath" :data-path="tag.fullPath">
@@ -62,24 +62,60 @@
         </el-dropdown>
       </div>
     </vuedraggable>
-    <div class="switch-btn next-btn" :class="{ inactive: leftDisabled }" v-show="showSwitch" @click="moveLeft">
+    <!-- <div class="switch-btn next-btn" :class="{ inactive: leftDisabled }" v-show="showSwitch" @click="moveLeft">
       <i class="switch-icon el-icon-arrow-right"></i>
-    </div>
+    </div> -->
 
     <!-- 右侧更多按钮 -->
-    <el-popover v-model="showMoreList" v-if="showSwitch" placement="top-start" width="240" trigger="hover" :visible-arrow="false">
-      <ul class="tag-view-more-btn-list">
+    <el-popover v-model="showMoreList" v-if="showSwitch" placement="top-start" width="240"  trigger="manual" :visible-arrow="false">
+      <ul class="tag-view-more-btn-list" ref="moreBtnListRef">
         <li v-for="(tag, index) in visitedViews" :class="[tag.path === $route.path ? 'active' : '']" >
-          <span class="tab-title"@click="changeTopNav(tag)">
+          <span :title="getTabText(tag)" class="tab-title"@click="changeTopNav(tag)">
             <i class="iconfont tag-front-icon">&#xe6fd;</i>{{ getTabText(tag) }}
           </span>
           <span style="position: relative; top: -6px;" class="tab-item-btn" @click="handleClose(tag, index)">
             <i class="icon-item iconfont" title="关闭">&#xe62f;</i>
           </span>
         </li>
+        <template v-for="[path, item] in visitedViewsGroup">
+          <li v-if="item && item.length >1" class="li-group" :data-path="path" @mouseenter="handleMouseOver" @mouseleave="handleMouseOut" >
+            <div >
+              <div class="tag-group-btn-more">
+                <span :class="$route.path.includes(path) && 'active'" class="tab-title" :title="item[0].title">
+                  <i style="margin-right: 1px;" class="tag-front-icon el-icon-folder"></i>
+                  {{ item[0].title }}{{ `(${item.length})` }}
+                </span>
+                <i style="position: relative; top: -9px;" class="title-arrow iconfont" title="关闭" @click="handleCloseGroup(path)">&#xe62f;</i>
+              </div>
+              <div class="tag-group-dropmenu-more" @mouseenter="dropMenuMouseEnter" @mouseleave="dropMenuMouseLeave">
+                <div class="tag-group-dropmenu-more-item" :key="view.path" v-for="(view, index) in item"
+                  :class="isActive(view.path) && 'active'"
+                >
+                  <span @click="handleCommand(view)"
+                    class="tab-title"
+                    :title="view.title + view.subTitle ? `-${view.subTitle}` : ''"
+                  >
+                    {{ view.title }}{{ view.subTitle ? `-${view.subTitle}` : '' }}
+                  </span>
+                  <span class="tab-group-more-item-btn" v-if="isActive(view.path)" @click.stop="
+                    refresh(view, { groupType: path, path: view.path, index, action: 'refresh' })
+                    ">
+                    <i class="icon-item iconfont" title="刷新">&#xe61d;</i>
+                  </span>
+                  <span v-if="!isActive(view.path)" class="tab-group-more-item-btn" @click.stop="
+                    refresh(view, { groupType: path, path: view.path, index, action: 'delete', item })
+                    ">
+                    <i style="position: relative; top: -3px;" class="icon-item iconfont" title="关闭">&#xe62f;</i>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </li>
+        </template>
       </ul>
-      <div class="switch-btn more-btn" v-show="showSwitch" @click="moveLeft" slot="reference">
-        <i class="iconfont switch-icon">&#xe622;</i>
+      <div class="switch-btn more-btn" v-show="showSwitch" @click.stop="showMoreList = !showMoreList" slot="reference">
+        <!-- <i class="iconfont switch-icon">&#xe622;</i> -->
+        更多<i class="el-icon-arrow-down el-icon--right"></i>
       </div>
     </el-popover>
 
@@ -99,6 +135,9 @@ import { mapGetters } from "vuex";
 import { requestFullScreen } from "@/utils";
 import { getString } from "@/utils/index";
 import { getTabDomInfo } from "./utils";
+import { groupViews } from "@/store/utils/constant";
+
+const hoverTime = 0;
 
 export default {
   components: {
@@ -121,6 +160,11 @@ export default {
       customMenuId: this.randomName(12),
       tranlateX: 0, // useless
       showMoreList: false,
+      morebtnTags: {
+        last: null,
+        current: null,
+        showDrop: false,
+      },
     };
   },
   computed: {
@@ -150,7 +194,8 @@ export default {
 
     tagViewLoading() {
       return this.$store.state.tagsView.tagViewLoading;
-    }
+    },
+
   },
   watch: {
     $route(val) {
@@ -185,80 +230,83 @@ export default {
         document.getElementById("app").classList.add("transitionTabs");
       }
       this.$nextTick(() => {
-        setTimeout(() => {
-          const info = getTabDomInfo();
-          const dragWrapper = info.dragWrapper;
-          const containerWidth = info.containerWidth;
-          const ifScroll = info.ifScroll;
-          if (ifScroll) {
-            for (let i = 0; i < this.visitedViews.length; i++) {
-              const ifExistInVisitedViews =
-                this.visitedViews[i].path === val.path;
-              if (ifExistInVisitedViews) {
-                const posEle = document.querySelector(".tab-item-index" + i);
-                let transform = dragWrapper.style.transform;
-                transform = transform.substring(11, transform.length - 3);
-                if (transform.startsWith("-")) {
-                  transform = transform.substring(1);
-                }
-                transform = parseInt(transform);
-                if (
-                  posEle.offsetLeft + posEle.offsetWidth - transform >
-                  containerWidth - 28
-                ) {
-                  // 激活的tab标签在可见区域右侧被遮挡
-                  this.rightDisabled = false;
-                  this.tranlateX = posEle.offsetLeft + posEle.offsetWidth - (containerWidth - 28);
-                  dragWrapper.style.transform = "translateX(-" + (this.tranlateX) + "px)";
-                  if (i >= this.visitedViews.length - 1) {
-                    this.leftDisabled = true;
-                  }
-                } else if (transform > posEle.offsetLeft - 28) {
-                  // 激活的tab标签在可见区域左侧被遮挡
-                  this.leftDisabled = false;
-                  const tranlateX = Math.max(0, posEle.offsetLeft - 28);
-                  dragWrapper.style.transform =
-                    "translateX(-" + tranlateX + "px)";
-                  if (i <= 0) {
-                    this.rightDisabled = true;
-                  }
-                  this.tranlateX = tranlateX;
-                }
-                break;
-              }
-            }
-
-            // 首先找到标签页中的分组标签
-            const groupTags = dragWrapper.getElementsByClassName("tag-group");
-            if (groupTags.length > 0) {
-              const findActiveTag = Array.from(groupTags).filter((item) => {
-                return val.fullPath.includes(item.getAttribute("data-path"));
-              });
-              // 当前打开的标签在分组中
-              if (findActiveTag.length > 0) {
-                const currentTagDom = findActiveTag[0];
-                const rect = currentTagDom.getBoundingClientRect();
-
-                // 如果当前激活的标签左端点在坐标大于容器右端，说明标签在容器之外，则需要平移
-                const {
-                  width: containerWidth,
-                  left: containerLeft,
-                  right: containerRight,
-                } = info.tagsViewContainer.getBoundingClientRect();
-                const tabItemsTotalWidth = info.tabItemsTotalWidth;
-                if (rect.left > containerRight || rect.left < containerLeft) {
-                  const dragWrapperWidth =
-                    dragWrapper.getBoundingClientRect().width;
-                  let tranlateX = - currentTagDom.offsetLeft + containerWidth - rect.width - 30;
-
-                  dragWrapper.style.transform =
-                    "translateX(" + tranlateX + "px)";
-                }
-              }
-            }
-          }
-        }, 0);
+        this.currentRouteToLeftFirst(val);
       });
+      // this.$nextTick(() => {
+      //   setTimeout(() => {
+      //     const info = getTabDomInfo();
+      //     const dragWrapper = info.dragWrapper;
+      //     const containerWidth = info.containerWidth;
+      //     const ifScroll = info.ifScroll;
+      //     if (false && ifScroll) {
+      //       for (let i = 0; i < this.visitedViews.length; i++) {
+      //         const ifExistInVisitedViews =
+      //           this.visitedViews[i].path === val.path;
+      //         if (ifExistInVisitedViews) {
+      //           const posEle = document.querySelector(".tab-item-index" + i);
+      //           let transform = dragWrapper.style.transform;
+      //           transform = transform.substring(11, transform.length - 3);
+      //           if (transform.startsWith("-")) {
+      //             transform = transform.substring(1);
+      //           }
+      //           transform = parseInt(transform);
+      //           if (
+      //             posEle.offsetLeft + posEle.offsetWidth - transform >
+      //             containerWidth - 28
+      //           ) {
+      //             // 激活的tab标签在可见区域右侧被遮挡
+      //             this.rightDisabled = false;
+      //             this.tranlateX = posEle.offsetLeft + posEle.offsetWidth - (containerWidth - 28);
+      //             dragWrapper.style.transform = "translateX(-" + (this.tranlateX) + "px)";
+      //             if (i >= this.visitedViews.length - 1) {
+      //               this.leftDisabled = true;
+      //             }
+      //           } else if (transform > posEle.offsetLeft - 28) {
+      //             // 激活的tab标签在可见区域左侧被遮挡
+      //             this.leftDisabled = false;
+      //             const tranlateX = Math.max(0, posEle.offsetLeft - 28);
+      //             dragWrapper.style.transform =
+      //               "translateX(-" + tranlateX + "px)";
+      //             if (i <= 0) {
+      //               this.rightDisabled = true;
+      //             }
+      //             this.tranlateX = tranlateX;
+      //           }
+      //           break;
+      //         }
+      //       }
+
+      //       // 首先找到标签页中的分组标签
+      //       const groupTags = dragWrapper.getElementsByClassName("tag-group");
+      //       if (groupTags.length > 0) {
+      //         const findActiveTag = Array.from(groupTags).filter((item) => {
+      //           return val.fullPath.includes(item.getAttribute("data-path"));
+      //         });
+      //         // 当前打开的标签在分组中
+      //         if (findActiveTag.length > 0) {
+      //           const currentTagDom = findActiveTag[0];
+      //           const rect = currentTagDom.getBoundingClientRect();
+
+      //           // 如果当前激活的标签左端点在坐标大于容器右端，说明标签在容器之外，则需要平移
+      //           const {
+      //             width: containerWidth,
+      //             left: containerLeft,
+      //             right: containerRight,
+      //           } = info.tagsViewContainer.getBoundingClientRect();
+      //           const tabItemsTotalWidth = info.tabItemsTotalWidth;
+      //           if (rect.left > containerRight || rect.left < containerLeft) {
+      //             const dragWrapperWidth =
+      //               dragWrapper.getBoundingClientRect().width;
+      //             let tranlateX = - currentTagDom.offsetLeft + containerWidth - rect.width - 30;
+
+      //             dragWrapper.style.transform =
+      //               "translateX(" + tranlateX + "px)";
+      //           }
+      //         }
+      //       }
+      //     }
+      //   }, 0);
+      // });
     },
     visible(value) {
       if (value) {
@@ -274,6 +322,11 @@ export default {
         });
       },
     },
+    showMoreList(value) {
+      if (value === false) {
+        this.hideSecondMenu();
+      }
+    }
   },
   mounted() {
     this.addViewTags();
@@ -290,6 +343,7 @@ export default {
   },
   beforeDestroy() {
     window.removeEventListener("click", this.hideCustomMenu);
+    document.removeEventListener("click", this.hideMoreMenu);
     const container = this.$refs.tagsViewContainer;
     container.removeEventListener("mousewheel", this.tabsRoll);
     container.onmousewheel = null;
@@ -318,6 +372,7 @@ export default {
       this.observer = null;
     },
     scrollToLastTag() {
+      return;
       const containerWidth = document.querySelector(
         ".tags-view-container"
       ).offsetWidth;
@@ -364,7 +419,7 @@ export default {
       transform = parseInt(transform);
       if (direct === "L") {
         const distance =
-          dragWrapper.offsetWidth - transform - 24 - (containerWidth - 24);
+          dragWrapper.offsetWidth - transform + 45 - (containerWidth - 24);
         if (distance <= 0) {
           // 导航滚动条右侧剩余的宽度小于等于导航占据的宽度空间，则左移按钮失活
           return;
@@ -480,6 +535,7 @@ export default {
     initContextMenu() {
       // 鼠标点击其他位置时隐藏菜单
       window.addEventListener("click", this.hideCustomMenu);
+      window.addEventListener("click", this.hideMoreMenu);
     },
     hideCustomMenu() {
       let _menu = document.querySelector("#cm" + this.customMenuId);
@@ -487,6 +543,9 @@ export default {
         return;
       }
       _menu.style.display = "none";
+    },
+    hideMoreMenu (){
+      this.showMoreList = false;
     },
     isActive(path) {
       return path === this.$route.path;
@@ -534,6 +593,16 @@ export default {
     },
     refresh(view, options) {
       this.$refreshPage(view, options);
+      if (options) {
+        const item = options.item;
+        if (options.action === 'delete' && item.length === 2) {
+          // 这种情况需要关闭 .tag-group-dropmenu-more 这个节点
+          const tagGroupDropmenuMore = document.querySelector('.tag-group-dropmenu-more');
+          if (tagGroupDropmenuMore) {
+            tagGroupDropmenuMore.remove();
+          }
+        }
+      }
     },
     fullScreen() {
       //   this.$emit("fullScreen");
@@ -674,7 +743,133 @@ export default {
     },
     handleCommand(command) {
       this.changeTopNav(command);
+      this.hideSecondMenu();
     },
+    isElementInViewport (el) {
+      var rect = el.getBoundingClientRect();
+      return (
+          rect.top >= 0 &&
+          rect.left >= 0 &&
+          rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) && /* or $(window).height() */
+          rect.right <= (window.innerWidth || document.documentElement.clientWidth) /* or $(window).width() */
+      );
+    },
+    currentRouteToLeftFirst(val) {
+      const tagsDom = document.getElementById("tags-view-container");
+      const tagsWrapper = tagsDom.getElementsByClassName("drag-wrapper")[0];
+      if (tagsWrapper) {
+        const tagsList = Array.from(tagsWrapper.children);
+        let isInGroupTag = groupViews.some(item => val.path.includes(item));
+        const needToMove = tagsList.find(item => {
+          // 是否是分组tag
+          if (isInGroupTag) {
+            //优先找分组tag，找不到再找单页
+            if (val.path.includes(item.getAttribute("data-path")) && item.classList.contains("tag-group")) {
+              return true;
+            }
+          }
+
+          if (val.path === item.getAttribute("data-path")) {
+            return true;
+          }
+
+        })
+
+        // 把needToMove的dom节点 移动到最前面当前层级的最前面
+        if (needToMove) {
+          let readyToGo = !this.isElementInViewport(needToMove);
+          if (readyToGo) {
+            // tagsWrapper.insertBefore(needToMove, tagsWrapper.firstChild);
+            const moveBox = needToMove.getBoundingClientRect();
+            //获得了moveBox 的x位置，发现它超出window.innerWidth，那么需要向左移动到小于window.innerWidth的值，就停止
+            const container = document.querySelector('.tags-view-container');
+            const dragWrapper = document.querySelector('.drag-wrapper');
+            if (container && dragWrapper) {
+              const containerRect = container.getBoundingClientRect();
+              let transform = dragWrapper.style.transform;
+
+              // 解析当前的transform值
+              let translateX = 0;
+              if (transform) {
+                const match = transform.match(/translateX\(([^)]+)\)/);
+                if (match) {
+                  translateX = parseInt(match[1]) || 0;
+                }
+              }
+
+              // 如果元素在可视区域右侧被遮挡
+              if (moveBox.right > containerRect.right) {
+                const distance = moveBox.right - containerRect.right;
+                translateX -= distance + 80; // 留10px边距
+              }
+              // 如果元素在可视区域左侧被遮挡
+              else if (moveBox.left < containerRect.left) {
+                const distance = containerRect.left - moveBox.left;
+                translateX += distance + 10; // 留10px边距
+              }
+
+              // 应用新的transform值
+              dragWrapper.style.transform = `translateX(${translateX}px)`;
+            }
+          }
+        }
+      }
+    },
+    handleMouseOver(e) {
+      setTimeout(() => {
+        const target = e.target;
+        this.morebtnTags.last = target;
+        this.morebtnTags.currnet = e.target.querySelector('.tag-group-dropmenu-more');
+        this.morebtnTags.currnet.style.left = target.getBoundingClientRect().left - 228 + 'px';
+        this.morebtnTags.currnet.style.top = target.getBoundingClientRect().top + 'px';
+        const body = document.body;
+        body.appendChild(this.morebtnTags.currnet);
+      }, hoverTime);
+    },
+    handleMouseOut(e){
+      const target = e.target;
+      setTimeout(() => {
+        if (!this.morebtnTags.showDrop) {
+          this.hideSecondMenu();
+        }
+        this.morebtnTags.showDrop = false;
+      }, hoverTime);
+    },
+    dropMenuMouseEnter(e) {
+      this.morebtnTags.showDrop = true;
+    },
+    dropMenuMouseLeave(e) {
+      this.morebtnTags.showDrop = false;
+      this.hideSecondMenu();
+      // this.showMoreList = false;
+    },
+    hideSecondMenu() {
+      this.morebtnTags.last?.appendChild(this.morebtnTags.currnet);
+    },
+    handleDrag(event) {
+      const {oldIndex, newIndex} = event;
+      if (this.showSwitch) {
+        const moreBtnList = this.$refs.moreBtnListRef.children;
+        // moreBtnList 是一个HTMLCollection 的数据合集，根据 oldIndex 和 newIndex 获取对应的DOM元素,并且交换位置
+        if (oldIndex !== newIndex && moreBtnList.length > Math.max(oldIndex, newIndex)) {
+          // 将HTMLCollection转换为数组以便操作
+          const listArray = Array.from(moreBtnList);
+          const movedItem = listArray[oldIndex];
+          const parent = movedItem.parentNode;
+
+          if (newIndex > oldIndex) {
+            // 向后移动：将元素插入到目标位置之后
+            const targetItem = listArray[newIndex];
+            parent.insertBefore(movedItem, targetItem.nextSibling);
+          } else {
+            // 向前移动：将元素插入到目标位置之前
+            const targetItem = listArray[newIndex];
+            parent.insertBefore(movedItem, targetItem);
+          }
+        }
+      }
+    }
+
   },
 };
 </script>
@@ -741,12 +936,19 @@ export default {
 
     &.next-btn {
       border-left: 1px solid var(--tags-view-border-color);
-      right: 24px;
+      right: 64px;
     }
 
     &.more-btn {
-      border-left: 1px solid var(--tags-view-border-color);
+      width: 64px;
+      height: 36px;
+      top: 2px;
+      color: var(--basic-font-color);
+      border: 1px solid var(--tags-view-border-color);
       right: 0;
+      border-radius: 4px;
+      line-height: 36px;
+      font-size: 14px;
     }
 
   }
@@ -778,7 +980,7 @@ export default {
       align-items: center;
       justify-content: space-between;
       border-radius: 4px;
-      width:240px;
+      width:229px;
 
       .tab-title {
         flex: 1;
@@ -891,7 +1093,7 @@ export default {
     }
 
     .tag-group {
-      margin-left: 4px;
+      margin-left: 2px;
 
       &.tab-item-container {
         flex: none;
@@ -923,7 +1125,7 @@ export default {
       }
 
       &-title {
-        width: 210px;
+        width: 219px;
         height: 20px;
         line-height: 20px;
         display: block;
@@ -953,13 +1155,50 @@ export default {
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     &.active {
       color: #39ADFF;
     }
 
     .tab-group-item-btn {
       margin-left: 5px;
+    }
+  }
+}
+.tag-group-dropmenu-more {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 240px;
+  background: var(--tags-view-item-bg);
+  border: 1px solid var(--tags-view-border-color);
+  box-shadow: var(--tags-view-custom-menu-box-shadow);
+  border-radius: 4px 4px 4px 4px;
+  padding: 10px;
+  z-index: 9999;
+  .tag-group-dropmenu-more-item {
+    padding-left: 5px;
+    width: 220px;
+    height: 30px;
+    overflow: hidden;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 32px;
+    &:hover {
+      background: var(--tags-view-custom-menu-ul-bg);
+    }
+    .tab-title {
+      display: inline-block;
+      width: 80%;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      white-space: nowrap;
+      color: var(--basic-font-color);
+    }
+    .tab-group-more-item-btn {
+      float: right;
+    }
+    .icon-item {
+      color: var(--basic-font-color);
     }
   }
 }
@@ -1003,7 +1242,7 @@ export default {
 .tag-view-more-btn-list {
   padding: 0;
   margin: 0;
-  max-height: 400px;
+  max-height: 300px;
   overflow: auto;
   li {
     padding-left: 14px;
@@ -1013,12 +1252,24 @@ export default {
     white-space: nowrap;
     text-overflow: ellipsis;
     cursor: pointer;
+    position: relative;
     &:hover {
       background: var(--tags-view-custom-menu-ul-bg);
+      // .tag-group-dropmenu-more {
+      //   display: none;
+      // }
+    }
+    &.li-group {
+      height: 30px;
+      line-height: 30px;
+      overflow: initial;
+      text-overflow: initial;
     }
     .tab-title {
       display: inline-block;
       width: 90%;
+      text-overflow: ellipsis;
+      overflow: hidden;
     }
     .tag-front-icon {
       position: relative;
@@ -1026,6 +1277,9 @@ export default {
       font-size: 20px;
       margin-right: 4px;
     }
+  }
+  .tag-group-dropmenu-more {
+    display: none;
   }
 }
 

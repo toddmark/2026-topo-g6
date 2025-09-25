@@ -3,7 +3,12 @@ import { name2Config } from "@/app/components/protocols/utils/config.js";
 
 import credentialService from "@/api/monitor/credentialService.js";
 import { getObject } from "@/utils/index";
-import { alignOptions, layoutOptions, layoutWithoutSub } from "../../../constant";
+import {
+  alignOptions,
+  ipRangeNoMenu,
+  layoutOptions,
+  layoutWithoutSub,
+} from "../../../constant";
 import { deleteEventHandle } from "./nodesEvent";
 import resourceService from "@/api/cmdb/resourceService";
 import { filterByPermission } from "./permissionRule";
@@ -424,57 +429,87 @@ const getNodes = (mainTopo, event) => {
   // 运行态
   if (mode === "default") {
     // 运行态选中多个物理图元
-    if (
-      physicsNodes.length >= 2 &&
-      physicsNodes.filter((item) =>
-        mainTopo.__isMeta(item.getModel().resourceClass, "switch")
-      ).length >= 1 &&
-      mode === "default"
-    ) {
-      //创建网络风暴规则
-      if (mainTopo.$$hiteConfig.topo.config.node.createStorm) {
+    if (physicsNodes.length >= 2 && mode === "default") {
+      if (
+        physicsNodes.filter((item) =>
+          mainTopo.__isMeta(item.getModel().resourceClass, "network")
+          || mainTopo.__isMeta(item.getModel().resourceClass, "host")
+          || mainTopo.__isMeta(item.getModel().resourceClass, "terminal")
+        ).length >= 1
+      ) {
+        //创建网络风暴规则
+        if (mainTopo.$$hiteConfig.topo.config.node.createStorm) {
+          result.push({
+            label: "创建网络风暴规则",
+            name: "createStormRule",
+            onClick: () => {
+              mainTopo.$toPage({
+                name: "stormSettingAdd",
+                params: {
+                  resourceId: physicsNodes.map(
+                    (item) => item.getModel().resourceId
+                  ),
+                },
+              });
+            },
+          });
+        }
+
+        if (!mainTopo.$isIpRangeRole()) {
+          // 有链路的设备，才能有链路……是的，很抽象
+          result.push({
+            label: "链路识别",
+            onClick: () => {
+              // get topo selected
+              const selectedNodes = mainTopo.graph.findAllByState(
+                "node",
+                "selected"
+              );
+              const resourceIds = selectedNodes.map(
+                (item) => item.getModel().resourceId
+              );
+              mainTopo.$refs.linkRefresh.showDialog(resourceIds);
+            },
+          });
+        }
+      }
+
+      const notRefresh = ["macDevice", "hubDevice"];
+      if (physicsNodes.some(item => !notRefresh.includes(item.getModel().resourceClass))) {
+
+        // NMS2-9627 拓扑图框选多个设备后，右键，描述应该为设备刷新
         result.push({
-          label: "创建网络风暴规则",
-          name: "createStormRule",
+          label: "设备刷新",
+          name: "resource-discover",
           onClick: () => {
-            mainTopo.$toPage({
-              name: "stormSettingAdd",
-              params: {
-                resourceId: physicsNodes.map(
-                  (item) => item.getModel().resourceId
-                ),
-              },
-            });
+            const selectedNodes = mainTopo.graph.findAllByState(
+              "node",
+              "selected"
+            );
+            const ips = selectedNodes
+              .map((item) => item.getModel().ip)
+              .filter((item) => item);
+
+            const hideMap = {
+              label: true,
+              importMode: true,
+              method: true,
+              depthLimit: true,
+              excludeIpRanges: true,
+              meta: true,
+              excludeMetaClasses: true,
+              topologyList: true,
+            };
+            mainTopo.$refs.topoTool.discovery.hideMap = hideMap;
+            mainTopo.$refs.topoTool.discovery.plan.ipRanges = ips;
+            mainTopo.$refs.topoTool.discovery.visible = true;
+            // mainTopo.$refs.RightMenuDiscoverEntry.visible = true;
+            // mainTopo.$refs.RightMenuDiscoverEntry.updateForm("plan", {
+            //   ipRanges: ips,
+            // });
           },
         });
       }
-      result.push({
-        label: "链路识别",
-        onClick: () => {
-          // get topo selected
-          const selectedNodes = mainTopo.graph.findAllByState(
-            "node",
-            "selected"
-          );
-          const resourceIds = selectedNodes.map(
-            (item) => item.getModel().resourceId
-          );
-          mainTopo.$refs.linkRefresh.showDialog(resourceIds);
-        },
-      });
-
-      result.push({
-        label: "拓扑发现",
-        name: "topo-discover",
-        onClick: () => {
-          const selectedNodes = mainTopo.graph.findAllByState("node", "selected");
-          const ips = selectedNodes.map((item) => item.getModel().ip);
-          mainTopo.$refs.RightMenuDiscoverEntry.visible = true;
-          mainTopo.$refs.RightMenuDiscoverEntry.updateForm("plan", {
-            ipRanges: ips,
-          });
-        }
-      });
 
       showContextMenu();
     } else {
@@ -499,9 +534,11 @@ const getNodes = (mainTopo, event) => {
             // </div>
             originData = res.data.reduce((list, item) => {
               // 数据库、中间件先去掉“性能详情”按钮，外加未知设备
-              const ifTargetMeta = ["database", "middleware", "device"].some(
-                (resourceClass) =>
-                  mainTopo.__isMeta(model.resourceClass, resourceClass)
+              const ifTargetMeta = [
+                // "database", "middleware",
+                "device",
+              ].some((resourceClass) =>
+                mainTopo.__isMeta(model.resourceClass, resourceClass)
               );
               // 是否是性能详情
               const ifIndicatorDetail = item.columnValue === "indicator_detail";
@@ -533,6 +570,10 @@ const getNodes = (mainTopo, event) => {
 
               return list;
             }, []);
+
+            if (mainTopo.$isIpRangeRole()) {
+              originData = originData.filter(item => !ipRangeNoMenu.includes(item.name));
+            }
 
             const overContextMenu =
               mainTopo.$$hiteConfig.topo.config.node.overContextMenu;
@@ -616,7 +657,7 @@ const getNodes = (mainTopo, event) => {
     result.push(...layoutBtns);
   }
 
-  if (allSelectedNodes.length > 1) {
+  if (mode === "default" && allSelectedNodes.length > 1) {
     result.push(
       deleteEventHandle(allSelectedNodes, allSelectedEdges, mainTopo)
     );

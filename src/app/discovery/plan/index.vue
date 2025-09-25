@@ -6,7 +6,7 @@
           <template #headers>
             <hite-button @click="goAdd" permission="resource:discoveryPlan:add">新增</hite-button>
             <hite-button @click="batchDel" permission="resource:discoveryPlan:del">删除</hite-button>
-            <hite-button @click="discoveryNewDevice" permission="resource:discoveryPlan:add">新设备发现</hite-button>
+            <hite-button @click="discoveryNewDevice" permission="resource:discoveryPlan:add" v-if="$ifLikeAdministrator()">新设备发现</hite-button>
           </template>
         </hite-main-table>
       </div>

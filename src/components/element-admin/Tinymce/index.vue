@@ -202,7 +202,7 @@ export default {
           const { status, data, message } = await upload({ file, category: this.category });
 
           if (status === "fulfilled") {
-            succFun(`ops/api/v1/icon/download/${data}`);
+            succFun($getUrlByCode(data));
           } else {
             failFun(message);
           }

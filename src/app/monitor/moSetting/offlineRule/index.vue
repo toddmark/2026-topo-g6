@@ -1,6 +1,6 @@
 <template>
   <div class="container offlineRule-container">
-    <left-right-template :leftWidth="260" height="100%">
+    <left-right-template :leftWidth="230" height="100%">
       <div class="leftsideBody" slot="leftside">
         <resource-tree :nodeClick="moNodeClick" ref="resourceTree" @getFirstAbstractionNode="getFirstAbstractionNode" />
       </div>

@@ -64,7 +64,8 @@ export default {
         resolve: null,
         reject: null,
       },
-      systemLogoWidth: 38
+      systemLogoWidth: 38,
+      menuChange: false
     }
   },
   mixins: [ResizeMixin],
@@ -149,7 +150,6 @@ export default {
     this.initLeftMenuSwitch()
   },
   mounted() {
-
     this.updateWidth()
     this.registerTheme()
 
@@ -191,6 +191,10 @@ export default {
             break
           }
         }
+      }
+      if (this.categories.length === 0) {
+        this.$errorTip("没有菜单，联系管理员请重新登录");
+        this.$router.replace({path: "/blank"})
       }
     },
     initLeftMenuSwitch() {
@@ -335,7 +339,7 @@ export default {
         window.location.replace(loginUrl)
       } else {
         // login入口
-        toLoginPage({ query: { redirect: this.$route.fullPath } });
+        toLoginPage();
       }
     },
     async toLogout() {
@@ -349,7 +353,7 @@ export default {
         window.location.replace(loginUrl)
       } else {
         // login入口
-        toLoginPage({ query: { redirect: this.$route.fullPath } });
+        toLoginPage();
       }
     },
     registerTheme() {
@@ -566,7 +570,7 @@ export default {
         const h = image.height
         this.systemLogoWidth = w / h * 39
       };
-      image.src = 'ops/api/v1/icon/download/' + systemLogo;
+      image.src = $getUrlByCode(systemLogo);
     },
     scrollHandler(event) {
       const container = this.$refs.headerMenu;
@@ -607,6 +611,31 @@ export default {
       const [browser, version] = sayswho.split(' ');
       if (browser === 'Chrome' && Number(version) < 100) {
         this.$warn("浏览器版本过低会导致部分功能无法实现！请重新安装");
+      }
+    },
+    refreshMenu(val) {
+      if (val.menu && val.menu.length > 0 && !this.menuChange) {
+        this.menuChange = true;
+        this.$message({
+          message: `检测到菜单变化, 请刷新浏览器页面查看`,
+          type: 'warning',
+          duration: 3000,
+          onClose: () => {
+            this.menuChange = false;
+          }
+        });
+        // this.$hiteConfirm('检测到菜单变化，是否刷新？', "提示", {
+        //   cancelButtonClass: "el-button--mini",
+        //   confirmButtonClass: "el-button--mini",
+        //   cancelButtonText: "取消",
+        //   confirmButtonText: "确定",
+        //   type: "warning",
+        // }).then(() => {
+        //   this.menuChange = false;
+        //   window.location.reload()
+        // }).catch((err) => {
+        //   this.menuChange = false;
+        // });
       }
     }
   },

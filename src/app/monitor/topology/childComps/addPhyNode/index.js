@@ -176,6 +176,7 @@ export default {
         const col = (index % rectSize) + 1; // 当前列号（从1开始）
 
         // 生成节点坐标：每列间距125px，每行间距100px
+        const crv = (this.topoConfig.nodeSize || 50) / 50
         const addModel = {
           mac: item.mac,
           resourceClass: item.metaClass,
@@ -185,8 +186,8 @@ export default {
           img: this.__getResourceIcon(item),
           type: this.topoConfig.nodeStyle === "normal" ? "topo-node" : "topo-node-card",
           config: { ...topoNodeData.config, resourceInfo: null },
-          x: startPoint.x + 125 * col, // X坐标 = 起始X + 列号*125
-          y: startPoint.y + 100 * row, // Y坐标 = 起始Y + 行号*100
+          x: startPoint.x + 125 * crv * col, // X坐标 = 起始X + 列号*125
+          y: startPoint.y + 100 * crv * row, // Y坐标 = 起始Y + 行号*100
         };
 
         // 分类存储主机和软件资源
@@ -256,6 +257,12 @@ export default {
             //   this.$emit("save");
             // },
           });
+
+          if (options) {
+            if (typeof options.cb === "function") {
+              options.cb();
+            }
+          }
         });
 
         // 创建主机与软件间的虚拟连接
@@ -280,11 +287,6 @@ export default {
           });
         }
 
-        if (options) {
-          if (typeof options.cb === "function") {
-            options.cb();
-          }
-        }
       });
     },
 
@@ -471,6 +473,16 @@ export default {
             )[0];
 
             if (sourceNode && targetNode) {
+              let needToHide = false;
+              const sourceModel = sourceNode.getModel();
+              const targetModel = targetNode.getModel();
+              if (sourceModel.parentId && targetModel.parentId) {
+                const sourceCombo = this.graph.findById(sourceModel.parentId);
+                const targetCombo = this.graph.findById(targetModel.parentId);
+                if (sourceCombo.getModel().collapsed && targetCombo.getModel().collapsed) {
+                  needToHide = true;
+                }
+              }
               const edge = createHostToSoftwareEdge({
                 sourceNode,
                 targetNode,
@@ -481,12 +493,16 @@ export default {
                 (item) => item.source === edge.source && item.target === edge.target,
               );
               if (!ifExist) {
-                this.graph.addItem("edge", edge);
+                const newEdge = this.graph.addItem("edge", edge);
+                if (needToHide) {
+                  this.graph.hideItem(newEdge)
+                }
               }
             }
           });
         }
 
+        // 下面的代码针对先添加中间件，再添加主机时，才会走。这是个多对一的关系。
         if (this.addNewHost.length > 0) {
           this.addNewHost.forEach((hostItem) => {
             const currentHostId = hostItem.resourceId;
@@ -548,7 +564,6 @@ export default {
                   x: Math.max(...nodes.map((item) => item.x)),
                   y: Math.min(...nodes.map((item) => item.y)),
                 };
-                console.log(`☢️ getHubLink startPoint`, startPoint);
                 drawHubPath({
                   needToDraw,
                   linkList,

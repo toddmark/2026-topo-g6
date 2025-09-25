@@ -35,15 +35,13 @@
             {{ data.row.whitelisted ? "是" : "否" }}
           </div>
         </template>
-        <div
-          class="progress-container"
-          v-else-if="data.column.name == 'onlineRate'"
-        >
-          <hite-progress
-            v-if="data.row.scanning"
-            :stroke-width="14"
-            :percentage="getPercentage(data.row[data.column.name])"
-          ></hite-progress>
+        <div v-else-if="data.column.name == 'onlineRate'">
+          <div v-if="data.row.scanning" class="progress-container">
+            <hite-progress
+              :stroke-width="14"
+              :percentage="getPercentage(data.row[data.column.name])"
+            ></hite-progress>
+          </div>
           <hite-cell-tooltip v-else value="" />
         </div>
         <div

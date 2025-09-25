@@ -372,6 +372,7 @@ export default {
           path,
           subTitle: alarmLabel,
         });
+
       });
     },
 
@@ -753,7 +754,7 @@ export default {
 
       // const allResourceId = [];
 
-      let img = "/static/images/topo/collector.svg";
+      let img = require("@static/images/topo/collector.svg");
       const maxX = Math.max(...this.topoData.nodes.map((item) => item.x));
       const maxY = Math.max(...this.topoData.nodes.map((item) => item.y));
 
@@ -897,6 +898,9 @@ export default {
       this.loading = false;
 
       this.initEcharts(serverData);
+
+      // 该方法仅为解决http://192.168.7.24:8585/browse/NMS2-8734
+      this.renderFirstLValue();
     },
 
     refreshTopo() {
@@ -1248,6 +1252,61 @@ export default {
         // });
       });
     },
+    renderFirstLValue() {
+      const topoList = this.getCurrentTopoAlarmStorm(this.playlist[0]);
+      const cacheConnector = {};
+      this.tableList = this.playlist[0].stormDataList.filter((item) => {
+        let isExcept = false;
+        if (!item.connector) {
+          isExcept = true;
+        }
+        if (
+          item.cpuException ||
+          item.inDiscardException ||
+          item.inPktException ||
+          item.outDiscardException ||
+          item.outPktException
+        ) {
+          isExcept = true;
+        }
+
+        // 缓存第一个命中的端口号，其他的断开端口后续通过缓存判断过滤掉
+        if (item.connector === false) {
+          if (!cacheConnector[item.ip]) {
+            cacheConnector[item.ip] = item.portName;
+          }
+        }
+        return isExcept;
+      });
+
+      this.tableList = this.tableList.filter(item => {
+        return cacheConnector[item.ip] === item.portName || !cacheConnector[item.ip];
+      })
+
+      this.tableList = this.tableList.map(item => ({
+        ...item,
+        portName: item.connector === false ? '--' : item.portName,
+      }))
+
+      topoList.forEach((item, index) => {
+        const node = this.graph.findById(item.id);
+        let update = true;
+
+        const model = node.getModel();
+        if(model.stormAlarmCount === item.alarmCount) {
+          update = false;
+        }
+
+        if (node && update) {
+          node.update({
+            stormAlarmCount: item.alarmCount,
+            detectorSum: this.detectorSum,
+            stormConnector: item.connector,
+            stormAlarmInfo: item,
+          });
+        }
+      });
+    }
   },
 };
 </script>

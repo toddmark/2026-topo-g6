@@ -65,7 +65,7 @@
               <main class="content">
                 <hite-form-item label="账户" prop="account">
                   <div class="main-table-container">
-                    <div class="a-wrapper">
+                    <div v-if="!ifIpRole" class="a-wrapper">
                       <a
                         @click="dialogTableVisible = true"
                         style="margin-left: 12px; color: #39adff"
@@ -125,12 +125,12 @@
             <hite-collapse-item title="权限信息" name="3">
               <main class="content">
                 <hite-form-item label="权限模板">
-                  <hite-radio-group v-model="form.isResTemplate" @change="roleTemplateChange">
-                    <el-radio :label="false">自定义</el-radio>
-                    <el-radio :label="true">网段限定</el-radio>
+                  <hite-radio-group :disabled="true" v-model="form.type" @change="roleTemplateChange">
+                    <el-radio label="custom">自定义</el-radio>
+                    <el-radio label="ipRange">网段限定</el-radio>
                   </hite-radio-group>
                 </hite-form-item>
-                <hite-form-item v-if="form.isResTemplate" label="IP网段">
+                <hite-form-item v-if="form.type ==='ipRange'" label="IP网段" prop="ipRange">
                   <hite-ip-range
                     v-model="form.ipRange"
                     :multiple="true"
@@ -191,6 +191,7 @@
                         :checkAll="topoPermission.checkAll"
                         :disableAll="topoPermission.disableAll"
                         :indeterminate="topoPermission.indeterminate"
+                        :roleType="form.type"
                         @check-all-change="handleTopoCheckAllChange"
                         @check-change="handleTopoCheckChange"
                       >
@@ -287,6 +288,7 @@
       border: 1px solid var(--static-table-wrapper-border-color);
       border-right: none;
       // margin-right: 32px;
+      cursor: pointer;
       ul {
         width: 88px;
         padding: 0;

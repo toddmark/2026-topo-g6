@@ -61,6 +61,9 @@ export default {
     }
   },
   methods: {
+    getHealthCategory(categoryName) {
+      return require(`@static/images/health/health_${categoryName}.svg`)
+    },
     handleResize: function () {
       let nowWidth = this.$refs.healthViewReportMainContent.offsetWidth;
       if (nowWidth > 1302 + 20) {

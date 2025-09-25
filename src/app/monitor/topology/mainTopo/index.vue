@@ -86,6 +86,7 @@
     <LldpViewVue v-if="lldpViewVisible" ref="lldpView" :topologyId="currentTopoId" :topoRef="this"
       :topoConfig="config" @close="lldpViewClose" @refreshTopo="refreshTopo" />
     <IpLocation v-if="!loadTopo" ref="ipLocation" :topoRef="this" @searchNode="searchNode" />
+    <can-be-use ref="canBeUse" />
 
     <!-- ↓ 右键菜单组件 ↓ -->
     <PingVue v-if="pingConfig && pingConfig.visible" :config="pingConfig" />
@@ -98,8 +99,6 @@
     <JdbcVue v-if="jdbcConfig && jdbcConfig.visible" :config="jdbcConfig" />
     <HiviewVue v-if="hiviewConfig && hiviewConfig.visible" :config="hiviewConfig" />
     <SqlVue v-if="sqlConfig && sqlConfig.visible" :config="sqlConfig" />
-    <!--end: ↓ 右键菜单组件 ↓ -->
-
     <DownLinkDialog v-if="downLinkConfig.visible" :id="downLinkConfig.id" :model="downLinkConfig.model"
       :topoConfig="config" @refreshTopo="refreshTopo" @close="handleDownLinkDialogClose"></DownLinkDialog>
     <DeviceControlVue ref="deviceControl" />
@@ -121,7 +120,6 @@
     />
 
     <!-- ↑ 右键菜单组件 ↑ -->
-
     <hite-beeper id="topology_alarm" type="websocket" topics="topology_alarm" @beep="listenWebsocket"></hite-beeper>
     <hite-beeper type="websocket" topics="topology_indicator" @beep="listenWebsocket"></hite-beeper>
     <hite-beeper type="websocket" topics="topology_line_stp_status_change" @beep="listenLineDashStyle"></hite-beeper>
@@ -146,7 +144,7 @@ import VueRulerTool from "vue-ruler-tool";
 
 import AddPhyNode from "../childComps/addPhyNode/index.vue";
 import AddPhyLink from "../childComps/AddPhyLink.vue";
-import TopoTool from "../childComps/TopoTool.vue";
+import TopoTool from "../childComps/TopoTool/index.vue";
 import RightAttrBox from "../rightAttrBox/index.vue";
 import TopoAlarm from "../childComps/TopoAlarm.vue";
 import TopoAlarmConfigVue from "../childComps/TopoAlarmConfig.vue";
@@ -216,7 +214,7 @@ import {
   getDefaultColor,
   updateArrowColor,
   globalConfigApplyElement,
-  allNodesIsSyncNode,
+  floatImageTool,
 } from "../g6Assets/utils";
 
 // mixins
@@ -226,6 +224,7 @@ import contextmenu from "./mixins/contextmenu/index.js";
 import initG6 from "./mixins/initG6";
 import socketEvent from "./mixins/socketEvent.js";
 import globalConfig from "./mixins/globalConfig";
+import canBeUse from "./mixins/canBeUse.js";
 
 import {
   getTopology,
@@ -268,11 +267,12 @@ export default {
     contextmenu, // 右键菜单事件
     initG6, // 初始化g6
     globalConfig, // 全局配置事件
+    canBeUse, //拓扑全局遮罩层
   ],
   props: {
     mode: {
       type: String,
-      default: "",
+      default: "default",
     },
     topologyId: {
       type: Number,
@@ -391,7 +391,6 @@ export default {
       observerUtil: new ResizeObserverUtil(),
       lldpViewVisible: false,
       needToFitview: false,
-      needAutoLayout: false,
     };
   },
 
@@ -403,18 +402,20 @@ export default {
     });
     this.initTopo();
 
-    const isFixed = this.$$hiteConfig.topo.config.topoAlarm.fixed;
-    if (!isFixed) {
-      this.resizeObserver = new ResizeObserver((entries) => {
-        for (const entry of entries) {
-          const width = entry.target.getBoundingClientRect().width;
-          if (this.$refs.topoAlarm) {
-            this.$refs.topoAlarm.$el.style.width = width + "px";
-          }
-        }
-      });
-      this.resizeObserver.observe(this.$refs.topoTool.$el);
-    }
+    // 2025.12 月以后可以删除下面的13行的注释代码
+    // const isFixed = this.$$hiteConfig.topo.config.topoAlarm.fixed;
+    // console.log(`☢️ ~ mounted ~ isFixed:`, isFixed)
+    // if (!isFixed) {
+    //   this.resizeObserver = new ResizeObserver((entries) => {
+    //     for (const entry of entries) {
+    //       const width = entry.target.getBoundingClientRect().width;
+    //       if (this.$refs.topoAlarm) {
+    //         this.$refs.topoAlarm.$el.style.width = width + "px";
+    //       }
+    //     }
+    //   });
+    //   this.resizeObserver.observe(this.$refs.topoTool.$el);
+    // }
 
     try {
       document.addEventListener(
@@ -674,7 +675,18 @@ export default {
               });
             })
             .finally(() => {
-              this.needAutoLayout = allNodesIsSyncNode(structuredClone(data.elements));
+              if (this.$store.getters.userInfo.ipRange.length > 0 && data.elements.length > 0) {
+                const subnet = this.$store.getters.userInfo.ipRange;
+                const resultIp = this.$refs.canBeUse.checkIp(data.elements.filter(item => item.ip), subnet);
+                if (!resultIp) {
+                  this.changeLoading(false)
+                  return;
+                } else {
+                  this.$refs.canBeUse.visible = false;
+                }
+              } else {
+                this.$refs.canBeUse.visible = false;
+              }
               this.topoData.edges = edgesToG6(
                 data.lines,
                 this.config,
@@ -706,6 +718,7 @@ export default {
 
               this.topoData.nodes = nodesToG6(data.elements, {
                 theme: this.$$theme,
+                config: this.config,
               });
 
               if (this.$refs["topoTool"]) {
@@ -851,6 +864,10 @@ export default {
     },
 
     refreshTopo(options) {
+      const currentMode = this.graph.getCurrentMode();
+      if (currentMode !== "default") {
+        return;
+      }
       const params = {};
 
       if (this.config.zoom) {
@@ -916,7 +933,7 @@ export default {
         this.$refs["topoTool"].statisVisible = false;
         this.$refs["topoTool"].showSaveTip = false;
       }
-      if(this.$refs["rightAttrBox"]) {
+      if (this.$refs["rightAttrBox"]) {
         this.$refs["rightAttrBox"].drawer = false;
       }
       this.deletedNodes = [];
@@ -1085,7 +1102,7 @@ export default {
         });
 
         const imgDom = document.createElement("img");
-        const src = "ops/api/v1/icon/download/" + img;
+        const src = $getUrlByCode(img);
         imgDom.src = src;
         imgDom.onload = () => {
           const model = {
@@ -1104,15 +1121,17 @@ export default {
           };
 
           let node = this.graph.addItem("node", model);
-          node.hide();
-          if (!this.isEdit) {
-            node.enableCapture(false);
-          }
+          if (node) {
+            node.hide();
+            if (!this.isEdit) {
+              floatImageTool(this.graph).disableInteract();
+            }
 
-          if (isLock) {
-            node.lock();
-          } else {
-            node.unlock();
+            if (isLock) {
+              node.lock();
+            } else {
+              node.unlock();
+            }
           }
           this.sortLayerOrder();
         };
@@ -1151,7 +1170,7 @@ export default {
             miniMapDom.style.backgroundColor = backgroundSet.color;
           }
         } else if (backgroundSet.bgImg) {
-          const imgUrl = `background-image: url(ops/api/v1/icon/download/${backgroundSet.bgImg});`;
+          const imgUrl = `background-image: url(${getUrlByCode(backgroundSet.bgImg)});`;
           const { bgStyle, bgImg } = backgroundSet;
           if (bgStyle || bgImg) {
             this.$refs.mountNode.style = imgUrl + bgStyle;
@@ -1182,13 +1201,13 @@ export default {
           } else if (backgroundSet.bgImg) {
             console.log('???!',);
             correctDOM.style.backgroundColor = "var(--basic-bg-color)";
-            correctDOM.style.backgroundImage = `url(ops/api/v1/icon/download/${backgroundSet.bgImg})`;
+            correctDOM.style.backgroundImage = `url(${getUrlByCode(backgroundSet.bgImg)})`;
             const styleString = correctDOM.getAttribute("style");
 
             correctDOM.style = styleString + backgroundSet.bgStyle;
             miniMapDom.style.backgroundColor = "";
 
-            // miniMapDom.style.backgroundImage = `url(ops/api/v1/icon/download/${backgroundSet.bgImg})`;
+            // miniMapDom.style.backgroundImage = `url(${getUrlByCode(backgroundSet.bgImg)})`;
             // const minimapStyle = miniMapDom.getAttribute("style");
             // miniMapDom.style = minimapStyle + backgroundSet.bgStyle;
           } else if (backgroundSet.bgImg === "") {
@@ -1340,13 +1359,15 @@ export default {
       if (resourceRes.status === 200) {
         if (resourceRes.data[0].count === 0) {
           window.localStorage.setItem("noResource", true);
-          this.$hiteConfirm("检测到没有资源，是否开始自动发现？", "提示", {
-            confirmButtonText: "确定",
-            cancelButtonText: "取消",
-            type: "warning",
-          }).then(() => {
-            this.$refs.RightMenuDiscoverEntry.visible = true;
-          });
+          if(this.$store.getters.userInfo.permissions.includes("resource:discoveryPlan:add")) {
+            this.$hiteConfirm("检测到没有资源，是否开始自动发现？", "提示", {
+              confirmButtonText: "确定",
+              cancelButtonText: "取消",
+              type: "warning",
+            }).then(() => {
+              this.$refs.RightMenuDiscoverEntry.visible = true;
+            });
+          }
         }
       }
     },
@@ -1390,6 +1411,9 @@ export default {
     },
 
     showGotoDefaultTopo() {
+      if (this.mode !== 'default') {
+        return;
+      }
       let count = 2;
       const timer = setInterval(() => {
         if (count <= 0) {

@@ -151,6 +151,7 @@ export default {
               name: "editLevel",
               label: "修改告警等级",
               icon: "&#xe6f2;",
+              permission: "monitor:netStorm:edit",
               act: this.showEditLevelDialog,
             },
             {

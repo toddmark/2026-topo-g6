@@ -8,20 +8,6 @@
     >
       <template #headers>
         <hite-button
-          key="exportResource"
-          :loading="exportResourceLoading"
-          @click="exportResource"
-        >导出
-        </hite-button
-        >
-        <hite-button
-          :loading="importResInfoLoading"
-          key="importResInfo"
-          @click="openImportResInfoDialog"
-        >更新资产信息
-        </hite-button
-        >
-        <hite-button
           class="ip-allocation"
           key="ipAllocation"
           @click="batchAllocate"
@@ -39,6 +25,28 @@
           @start="start"
         ></scan-btn>
         </span>
+      </template>
+      <template #headers-right>
+        <el-button
+          class="right-icon icon-button"
+          key="importResInfo"
+          title="更新资产信息"
+          :loading="importResInfoLoading"
+          @click="openImportResInfoDialog"
+          ><i v-if="!importResInfoLoading" class="iconfont"
+            >&#xe704;</i
+          ></el-button
+        >
+        <el-button
+          class="right-icon icon-button"
+          key="exportResource"
+          title="导出"
+          :loading="exportResourceLoading"
+          @click="exportResource"
+          ><i v-if="!exportResourceLoading" class="iconfont"
+            >&#xe6fb;</i
+          ></el-button
+        >
       </template>
       <template v-slot:row="data">
         <template v-if="data.column.name == 'ipStatus'">
@@ -64,10 +72,7 @@
         <template v-if="data.column.name == 'resourceLabel'">
           <hite-cell-tooltip
             :value="data.row.resourceLabel"
-            :is-link="
-              data.row.metaClass &&
-              !['ipDevice', 'unknownSwitch'].includes(data.row.metaClass)
-            "
+            :is-link="isResourceLabelLink({ data })"
             @click="() => handleResourceLabelClick(data)"
           />
         </template>

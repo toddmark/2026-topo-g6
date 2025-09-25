@@ -151,7 +151,7 @@
                             MACH104-20TX-FR
                           </span>
                         </div>
-                          
+
                         <div class="sum-item">
                           <label>
                             MAC地址：
@@ -215,7 +215,7 @@
                             <span class="text-ellipsis">
                               MACH104-20TX-FR
                             </span>
-                          </div> 
+                          </div>
                         </div>
                         <div class="sum-wrapper-flex">
                           <div class="sum-item">
@@ -259,7 +259,7 @@
                                 </span>
                               </div>
                             </div>
-                          </div>                       
+                          </div>
                         </div>
                       </div>
                       <div class="sum-remark">
@@ -267,8 +267,8 @@
                       </div>
                     </div>
                   </template>
-                  <div class="canvas-segment panel-canvas" :style="'width: ' + panelWidth + 'px; height:' + panelHeight + 'px; padding: 1px 2px;'">
-                    <img class="panel-background" :src="'ops/api/v1/icon/download/' + form.background" v-if="form.background" :style="'transform: translate(-50%, -50%)'">
+                  <div v-hite-keep-size class="canvas-segment panel-canvas" :style="'width: ' + panelWidth + 'px; height:' + panelHeight + 'px; padding: 1px 2px;'">
+                    <img class="panel-background" :src="$getUrlByCode(form.background)" v-if="form.background" :style="'transform: translate(-50%, -50%)'">
                     <div :id="mountNodeId" key="3" style="display: flex; justify-content: center; align-items: center; width: 100%; height: 100%; overflow: hidden; position: absolute; left: 0px; top: 0px;"></div>
                   </div>
                   <template v-if="form.shardType == 1 || form.shardType == 4">
@@ -290,7 +290,7 @@
                             <span class="text-ellipsis">
                               MACH104-20TX-FR
                             </span>
-                          </div> 
+                          </div>
                         </div>
                         <div class="sum-wrapper-flex">
                           <div class="sum-item">
@@ -334,7 +334,7 @@
                                 </span>
                               </div>
                             </div>
-                          </div>                       
+                          </div>
                         </div>
                       </div>
                       <div class="sum-remark">
@@ -359,7 +359,7 @@
                             MACH104-20TX-FR
                           </span>
                         </div>
-                          
+
                         <div class="sum-item">
                           <label>
                             MAC地址：
@@ -415,7 +415,7 @@
     </section>
   </div>
 </template>
-  
+
 <script src="./devicePanelDetail.js">
 </script>
 
@@ -465,7 +465,7 @@
           height: 16px;
           background: var(--leftside-body-border-color);
         }
-        
+
       }
       .pcb-element {
         width: 24px;
@@ -565,7 +565,7 @@
                   min-width: 65px;
                 }
               }
-  
+
             }
           }
 

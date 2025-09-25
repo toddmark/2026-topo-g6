@@ -17,7 +17,7 @@
             class="item"
             @click="changeTab('dark')"
           >
-            <img src="/static/user-prefer/dark.svg" />
+            <img src="@static/user-prefer/dark.svg" />
             <div class="text">极客黑</div>
           </div>
           <div
@@ -25,7 +25,7 @@
             class="item"
             @click="changeTab('light')"
           >
-            <img src="/static/user-prefer/light.svg" />
+            <img src="@static/user-prefer/light.svg" />
             <div class="text">拂晓蓝</div>
           </div>
         </div>

@@ -10,7 +10,7 @@
         >
           <template #headers>
             <hite-button key="add" @click="addRule" permission="video:rule:add">新增</hite-button>
-            <hite-button key="delete" @click="batchDel" permission="video:rule:del">删除</hite-button>
+            <hite-button key="del" @click="batchDel" permission="video:rule:del">删除</hite-button>
           </template>
           <template slot-scope="scope" slot="row">
             <span :class="changeStatusColor(scope.row.status)">

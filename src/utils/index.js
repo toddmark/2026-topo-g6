@@ -201,6 +201,24 @@ export function isSystemUpTime({ indicatorName, itemName }) {
   return SYSTEM_UP_TIME === `${indicatorName}.${itemName}`;
 };
 
+export function getUrlByCode(code) {
+  if (code != null && code != "") {
+    return $addVersionOnUrl(`ops/api/v1/icon/download/${code}`);
+  }
+}
+window.$getUrlByCode = getUrlByCode;
+
+export function addVersionOnUrl(url) {
+  url = getString(url).trim();
+
+  let sign = url.indexOf("?") > -1 ? "&" : "?";
+
+  url += `${sign}v=${PRO_VERSION}`;
+
+  return url;
+}
+window.$addVersionOnUrl = addVersionOnUrl;
+
 export function tryParse(jsonString, defaultValue = {}, ifShowErr = true) {
   try {
     return JSON.parse(jsonString);
@@ -627,6 +645,17 @@ export function deepClone(source) {
   return targetObj
 }
 
+// 判断当前分辨率是不是低至1024X768
+export function isLowResolution() {
+  const width = window.screen.width;
+  const height = window.screen.height;
+
+  // 检查分辨率是否低于或等于1024x768
+  const lowResolution = width <= 1024 && height <= 768;
+
+  return lowResolution;
+}
+
 /**
  * @param {Array} arr
  * @returns {Array}
@@ -684,6 +713,7 @@ export function removeElement(element) {
 }
 
 export function toLoginPage (args = {}) {
+  console.log('1')
   const { query = {} } = args;
   const { href } = router.resolve({ path: '/login', query });
   store.dispatch("app/setLoginPageShowing", false);

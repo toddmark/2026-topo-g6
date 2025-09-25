@@ -87,7 +87,7 @@
                       @dragend="dragEndElement"
                       draggable="true"
                     >
-                      <img src="/static/images/devicePanel/device-panel-electric-rotate.svg"  style="width: 24px; height: 24px; vertical-align: middle;">
+                      <img src="@static/images/devicePanel/device-panel-electric-rotate.svg"  style="width: 24px; height: 24px; vertical-align: middle;">
                     </span>
                   </el-tooltip>
                 </div>
@@ -98,7 +98,7 @@
                       @dragend="dragEndElement"
                       draggable="true"
                     >
-                      <img src="/static/images/devicePanel/device-panel-optical-rotate.svg"  style="width: 24px; height: 24px; vertical-align: middle;">
+                      <img src="@static/images/devicePanel/device-panel-optical-rotate.svg"  style="width: 24px; height: 24px; vertical-align: middle;">
                     </span>
                   </el-tooltip>
                 </div>
@@ -109,7 +109,7 @@
                       @dragend="dragEndElement"
                       draggable="true"
                     >
-                      <img src="/static/images/devicePanel/device-panel-hybrid-rotate.svg"  style="width: 48px; height: 24px; vertical-align: middle;">
+                      <img src="@static/images/devicePanel/device-panel-hybrid-rotate.svg"  style="width: 48px; height: 24px; vertical-align: middle;">
                     </span>
                   </el-tooltip>
                 </div>
@@ -120,7 +120,7 @@
                     @dragend="dragEndElement"
                     draggable="true"
                     >
-                      <img src="/static/images/devicePanel/device-panel-pcb.svg"  style="width: 24px; height: 24px; vertical-align: middle;">
+                      <img src="@static/images/devicePanel/device-panel-pcb.svg"  style="width: 24px; height: 24px; vertical-align: middle;">
                     </span>
                   </el-tooltip>
                 </div>
@@ -335,8 +335,8 @@
                       </div>
                     </div>
                   </template>
-                  <div class="canvas-segment panel-canvas" :style="'width: ' + panelWidth + 'px; height:' + panelHeight + 'px;'">
-                    <img class="panel-background" :src="'ops/api/v1/icon/download/' + form.background" v-if="form.background" :style="'transform: translate(-50%, -50%)'">
+                  <div v-hite-keep-size class="canvas-segment panel-canvas" :style="'width: ' + panelWidth + 'px; height:' + panelHeight + 'px;'">
+                    <img class="panel-background" :src="$getUrlByCode(form.background)" v-if="form.background" :style="'transform: translate(-50%, -50%)'">
                     <div :id="mountNodeId" key="3" style="display: flex; justify-content: center; align-items: center; width: 100%; height: 100%; overflow: hidden; position: absolute; left: 0px; top: 0px;"></div>
                   </div>
                   <template v-if="form.shardType == 1 || form.shardType == 4">

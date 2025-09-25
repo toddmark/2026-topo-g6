@@ -27,7 +27,7 @@ export const fetchCredentials = async ({ resourceId }) => {
 
       const resData = getObject(res.data);
       // 只要查询ssh、snmp协议的凭据
-      const targetProtocols = ["ssh", "snmp"];
+      const targetProtocols = ["ssh", "telnet", "snmp"];
 
       targetProtocols.forEach((protocol) => {
         if (resData[protocol]) {

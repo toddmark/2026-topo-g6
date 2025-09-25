@@ -2,9 +2,9 @@ import alarmService from '@/api/monitor/alarmService.js'
 import fileService from "@/api/file/fileService.js";
 import { getString, tryParse, getObject } from "@/utils/index";
 import { getTreeDataWithCount, getTreeData, getAllKeys } from "./utils/tree";
+import { HISTORY } from "./utils/constant";
 import AlarmLabel from '@/app/components/alarm/label';
 import DebounceUtil from "@/utils/lodash/debounceUtil";
-import { HISTORY } from "./utils/constant";
 import { deleteAlarm, deleteAllAlarms } from "./utils/request";
 import RecoverDialog from "./components/recoverDialog/index.vue";
 import { getRecoverDialogCfg } from "./utils/config";
@@ -452,13 +452,6 @@ export default {
       config = { ...this.config, ...config }
       config.alarmType = getAlarmTypeArray({ currType: config.alarmType });
 
-      // 历史告警，恢复时间倒序查询
-      if (this.isSelectHistoryNode) {
-        config.sort = { column: "recoverTime", order: "desc" };
-      } else {
-        config.sort = { column: "alarmTime", order: "desc" };
-      }
-
       if(!this.isExport) {
         alarmService.queryAlarmList(config).then(res => {
           if (res.status == 200) {
@@ -541,6 +534,16 @@ export default {
       } else if (this.currTreeType == 'storm') {
         this.tableConfigNetstorm.pageNum = 1
       }
+
+      // 点击历史告警
+      if (data.tag === HISTORY) {
+        // 历史告警，恢复时间倒序查询
+        this.whichTable[this.currTreeType].sort = { column: "recoverTime", order: "desc" }
+      } else {
+        // 当前告警，告警时间倒序查询
+        this.whichTable[this.currTreeType].sort = { column: "alarmTime", order: "desc" }
+      }
+
       this.config.alarmType = this.currTreeType
       this.config.alarmStatus = this.currTreeId < 0 ? null : this.currTreeId%2 === 1 ? 'ALARM' : 'RECOVER'
       this.isBeeper = false
@@ -740,7 +743,7 @@ export default {
       });
 
       if (resourceStatus === "exist") {
-        this.$toPage({name: 'resourceView', params:{meta: rowData.row.resourceClass, template: 'resource', id: rowData.row.resourceId}});
+        this.$toPage({name: 'performanceDetail', params:{meta: rowData.row.resourceClass, template: 'resource', id: rowData.row.resourceId}});
       } else if (resourceStatus === "deleted") {
         this.$message.warning("该资源已删除");
       } else if (resourceStatus === "requestFailed") {
@@ -958,7 +961,7 @@ export default {
 
       if (success) {
         this.$deleteInfo(data);
-        this.reloadTable();
+        this.refreshAll();
       } else {
         this.$errorTip(`删除失败:${message}`);
       }

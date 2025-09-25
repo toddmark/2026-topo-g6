@@ -72,7 +72,7 @@ export default {
   position: absolute;
   right: -100px;
   top: 40px;
-  z-index: 1000;
+  z-index: 9999;
   width: 150px;
   background-color: var(--basic-bg-color);
   border-radius: 4px;

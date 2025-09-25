@@ -4,12 +4,14 @@
       v-bind="$attrs"
       v-model="calValue"
       v-on="$listeners"
+      ref="cascader"
       :options="organizationTree"
       :props="compProps"
       :placeholder="placeholder"
       :clearable="clearable"
       :filterable="filterable"
       :size="size"
+      @change="handleChange"
     ></el-cascader>
   </div>
 </template>
@@ -65,10 +67,21 @@ export default {
         label: "name",
         value: "id",
         emitPath: false,
+        expandTrigger: "hover",
         ...this.props,
       };
     },
   },
-  methods: {},
+  methods: {
+    handleChange(...args) {
+      const cascader = this.$refs.cascader;
+
+      if (cascader) {
+        cascader.toggleDropDownVisible(false);
+      }
+
+      this.$emit("change", ...args);
+    },
+  },
 };
 </script>

@@ -1,5 +1,7 @@
 import orgService from '@/api/systemSetting/org/orgService'
+import { isLowResolution } from "@/utils/index";
 import Cookies from 'js-cookie';
+import { queryNtpClient } from "../utils/app/request";
 
 const state = {
   sidebar: {
@@ -18,6 +20,10 @@ const state = {
   // 是否在初始时自动搜索
   searchOnFirstTime: false,
   dialog: 0,
+  // 是否低分辨率
+  lowResolution: isLowResolution(),
+  // 低分辨率时的缩放比例
+  zoom: 0.75,
   // 系统名称
   systemName: "",
   // 系统logo
@@ -28,6 +34,12 @@ const state = {
   systemFavicon: "",
   // 版权名称
   systemAuthorization: "",
+  // 系统时间
+  systemTime: void 0,
+  // 当前所用ntp服务地址
+  activeNtpServer: null,
+  // 上次同步时间
+  lastSyncTime: void 0,
   // 是否支持音频自动播放
   supportAutoplayAudio: false,
   // 是否点击过已确认告警
@@ -97,11 +109,17 @@ const mutations = {
     const faviconDom = document.querySelector("link[rel='shortcut icon']");
 
     if (systemFavicon) {
-      faviconDom.href = `ops/api/v1/icon/download/${systemFavicon}`;
+      faviconDom.href = $getUrlByCode(systemFavicon);
     } else {
       // add ts to refresh favicon to empty
       faviconDom.href = `/favicon_empty.ico?ts=${Date.now()}`;
     }
+  },
+  SET_SYSTEM_TIME: (state, data) => {
+    const { dateTime, activeNtpServer, lastSyncTime } = data;
+    state.systemTime = dateTime;
+    state.activeNtpServer = activeNtpServer;
+    state.lastSyncTime = lastSyncTime;
   },
   SET_SHOW_HELP_CENTER_DIALOG: (state, showHelpCenterDialog) => {
     state.showHelpCenterDialog = showHelpCenterDialog;
@@ -186,6 +204,15 @@ const actions = {
         reject(error)
       })
     })
+  },
+  setSystemTime({ commit }, data) {
+    commit("SET_SYSTEM_TIME", data);
+  },
+  async querySystemTime({ commit }) {
+    const { data } = await queryNtpClient();
+    const { dateTime, activeNtpServer, lastSyncTime } = data;
+
+    commit("SET_SYSTEM_TIME", { dateTime, activeNtpServer, lastSyncTime });
   },
   openHelpCenterDialog({ commit }) {
     commit('SET_SHOW_HELP_CENTER_DIALOG', true);

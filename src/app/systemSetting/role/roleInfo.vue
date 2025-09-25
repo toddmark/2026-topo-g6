@@ -103,6 +103,21 @@
             </hite-collapse-item>
             <hite-collapse-item  v-show="form.flag === '1'" title="权限信息" name="3">
               <main class="content">
+                <hite-form-item label="权限模板">
+                  <hite-radio-group :disabled="true" v-model="form.type" @change="roleTemplateChange">
+                    <el-radio label="custom">自定义</el-radio>
+                    <el-radio label="ipRange">网段限定</el-radio>
+                  </hite-radio-group>
+                </hite-form-item>
+                <hite-form-item v-if="form.type ==='ipRange'" label="IP网段">
+                  <hite-ip-range
+                    v-model="form.ipRange"
+                    :multiple="true"
+                    :modes="['subnet', 'range']"
+                    default-mode="subnet"
+                    :disabled="true"
+                  ></hite-ip-range>
+                </hite-form-item>
                 <hite-form-item label="权限" prop="account">
                   <div class="tree-wrapper">
                     <div class="left-tab">

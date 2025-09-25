@@ -508,7 +508,7 @@ export default {
           formService.get(this.formName).then(res => {
             if (res.status == 200) {
               let operation = {
-                width: 96,
+                width: 100,
                 actions: [
                   { name: "config", label: "资源详情", icon: "setting", act: this.rowAction },
                   {

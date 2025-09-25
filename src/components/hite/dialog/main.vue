@@ -3,6 +3,7 @@
     v-if="show"
     class="common-dialog"
     :class="cmpCls"
+    ref="elDialog"
     v-el-drag-dialog
     :title="title"
     :modal="modal"
@@ -20,6 +21,7 @@
     :center="center"
     :destroyOnClose="destroyOnClose"
     :visible="show"
+    :style="dialogStyle"
     @update:visible="updateVisible"
     @close="close"
     @closed="closed"
@@ -39,6 +41,8 @@
 </template>
 
 <script>
+  import { mapState } from "vuex";
+
   export default {
     name: 'HiteDialog',
     // 不想继承所有父组件的内容,同时也不在组件根元素dom上显示属性
@@ -106,7 +110,9 @@
     },
     data(){
       return {
-        show: this.visible
+        show: this.visible,
+        hidden: false,
+        dialogStyle: {},
       }
     },
     methods: {
@@ -134,12 +140,35 @@
       },
       updateVisible(v) {
         this.$emit('update:visible', v);
-      }
+      },
+      setDialogStyle() {
+        // 低分辨率
+        if (this.lowResolution) {
+          const { zoom } = this;
+          // 缩放
+          this.dialogStyle.transform = `scale(${zoom})`;
+          this.dialogStyle.transformOrigin = "left top";
+          this.dialogStyle.transitionDelay = "0s";
+          this.dialogStyle.width = `${1 / zoom * 100}vw`;
+          this.dialogStyle.height = `${1 / zoom * 100}vh`;
+
+          // 由于el-dialog应用transform时存在位置闪烁，所以需要延迟0.4s，0.4s是根据效果测试得出的
+          this.hidden = true;
+          setTimeout(() => {
+            this.hidden = false;
+          }, 400);
+        }
+      },
     },
     computed: {
+      ...mapState({
+        lowResolution: (state) => state.app.lowResolution,
+        zoom: (state) => state.app.zoom,
+      }),
       cmpCls() {
         return {
           "bdr-btm-rds": this.hasBdrBtmRds,
+          "visibility-hidden": this.hidden,
         };
       },
     },
@@ -152,6 +181,16 @@
             this.$store.dispatch('app/setDialog', false);
           }
           this.show = val;
+        },
+        immediate: true,
+      },
+      show: {
+        handler(val) {
+          // 显示
+          if (val) {
+            // 设置低分辨率样式
+            this.setDialogStyle();
+          }
         },
         immediate: true,
       },

@@ -3,12 +3,17 @@
     <div class="main-collapse-wrapper">
       <div class="btns-wrapper" v-if="mode !== 'component'">
         <hite-button @click="goBack">返回</hite-button>
-        <hite-button @click="stop" v-if="record.status == 'processing' || record.status == 'wait'">终止发现</hite-button>
+        <hite-button
+          v-permission="['resource:discoveryRecord:stop']"
+          @click="stop"
+          v-if="record.status == 'processing' || record.status == 'wait'"
+          >终止发现</hite-button
+        >
       </div>
       <div class="main-content">
-        <hite-collapse v-model="collapseValue">
-          <hite-form ref="form" label-width="120px">
-            <div ref="infos">
+        <hite-collapse v-model="collapseValue" class="record-collapse">
+          <hite-form ref="form" label-width="120px" class="record-form">
+            <div ref="infos" class="record-infos">
               <hite-collapse-item title="基本信息" :name="BASIC_NAME" v-if="record.id != null">
                 <main class="content">
                   <hite-row>
@@ -283,7 +288,8 @@
 .container {
   ::v-deep {
     .discover-collapse {
-      height: calc(100vh - 366px);
+      overflow: hidden;
+      flex: 1;
       display: flex;
       flex-direction: column;
       .el-collapse-item__wrap {
@@ -347,6 +353,18 @@
           }
         }
       }
+    }
+  }
+}
+
+.record-collapse {
+  height: 100%;
+  .record-form {
+    height: 100%;
+    .record-infos {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
     }
   }
 }

@@ -10,7 +10,7 @@ import { levelOrderTraversal, postOrderTraversal, preorderTraversal, flatTree } 
 import { getArray } from "@/utils/index";
 import { getCategoryTree } from "@/api/topology";
 import TopoTable from "./components/topoTable";
-import { topo, _viewId, _updateId, _deleteId, type2Key, checkedKeysSet } from "./utils/constant";
+import { topo, _viewId, _updateId, _deleteId, type2Key, checkedKeysSet, defaultIpRangeRoleCheckedKeys, onlyReadMenu } from "./utils/constant";
 
 export default {
   name: 'roleEdit',
@@ -27,7 +27,7 @@ export default {
         name: "",
         updatedBy: "",
         updatedTime: "",
-        isResTemplate: false,
+        type: "custom",
         ipRange: "",
       },
       tableAccountSelected: [],
@@ -48,7 +48,10 @@ export default {
       pageSizeSelected: 15,
 
       dialogTableVisible: false,
-      rules: { name: [{ required: true, message: '不能为空', trigger: 'blur' }] },
+      rules: {
+        name: [{ required: true, message: '不能为空', trigger: 'blur' }],
+        ipRange: [{ required: true, message: '不能为空', trigger: 'blur' }]
+      },
 
       multipleSelectionSelected: [],
       tableConfigSelected: {
@@ -153,6 +156,9 @@ export default {
         return selectedAccountMap;
       }, {});
     },
+    ifIpRole() {
+      return this.form.type === "ipRange";
+    }
   },
   watch: {
     "form.label": {
@@ -299,38 +305,75 @@ export default {
             let devMenu = null;
 
             this.addPermissionId(res.data, 'menu', 1)
+            const normalRule = ({ node, level, parent }) => {
+              const children = getArray(node.children);
+              const ifDefaultChecked = checkedKeysSet.has(node.name);
+              const isGroup = node.type === "group";
+
+              // 如果是group类型，并且没有子节点，则不显示
+              if (isGroup && children.length === 0) {
+                parent?.children.splice(parent.children.indexOf(node), 1);
+                return false;
+              }
+
+              if (ifDefaultChecked) {
+                node.disabled = true;
+                checkedKeys.push(node.id);
+
+                // 将默认选中的节点放入数据中，保存时生效
+                if (!this.tableDataBackToRole.permissionIdList.includes(node.viewId)) {
+                  this.tableDataBackToRole.permissionIdList.push(node.viewId);
+                }
+              } else if (this.tableDataBackToRole.permissionIdList.includes(node.viewId)) {
+                checkedKeys.push(node.id);
+              }
+
+              if (children.length > 0) {
+                node.disabled = children.every((child) => child.disabled);
+              }
+
+              if (node.name === "dev") {
+                devMenu = node;
+              }
+            };
+
+            const ipRangeRule = ({ node, level, parent }) => {
+              const children = getArray(node.children);
+
+              let ifDefaultChecked = false;
+              ifDefaultChecked = defaultIpRangeRoleCheckedKeys.includes(
+                node.name
+              );
+              const isGroup = node.type === "group";
+
+              // 如果是group类型，并且没有子节点，则不显示
+              if (isGroup && children.length === 0) {
+                parent.children.splice(parent.children.indexOf(node), 1);
+                return false;
+              }
+
+              if (this.tableDataBackToRole.permissionIdList.includes(node.viewId)) {
+                checkedKeys.push(node.id);
+              } else if (!ifDefaultChecked) {
+                node.disabled = true;
+              }
+
+              if (children.length > 0) {
+                node.disabled = children.every((child) => child.disabled);
+              }
+
+              if (node.name === "dev") {
+                devMenu = node;
+              }
+            };
 
             this.menuTreeData = postOrderTraversal({
               root: res.data,
               cb: ({ node, level, parent }) => {
-                const children = getArray(node.children);
-                const ifDefaultChecked = checkedKeysSet.has(node.name);
-                const isGroup = node.type === "group";
-
-                // 如果是group类型，并且没有子节点，则不显示
-                if (isGroup && children.length === 0) {
-                  parent.children.splice(parent.children.indexOf(node), 1);
-                  return false;
-                }
-
-                if (ifDefaultChecked) {
-                  node.disabled = true;
-                  checkedKeys.push(node.id);
-
-                  // 将默认选中的节点放入数据中，保存时生效
-                  if (!this.tableDataBackToRole.permissionIdList.includes(node.viewId)) {
-                    this.tableDataBackToRole.permissionIdList.push(node.viewId);
-                  }
-                } else if (this.tableDataBackToRole.permissionIdList.includes(node.viewId)) {
-                  checkedKeys.push(node.id);
-                }
-
-                if (children.length > 0) {
-                  node.disabled = children.every((child) => child.disabled);
-                }
-
-                if (node.name === "dev") {
-                  devMenu = node;
+                if (this.form.type === "ipRange") {
+                  ipRangeRule({ node, level, parent });
+                } else {
+                  normalRule({ node, level, parent });
                 }
               },
             });
@@ -357,6 +400,10 @@ export default {
     getTopoCategoryTree(data) {
       const tableData = [];
       let resourceIdMap = {};
+
+      if (this.form.type === 'ipRange') {
+        data = data.filter(item => item.label !== "全网拓扑");
+      }
 
       data.forEach((node) => {
         const { resourceId } = node;
@@ -396,6 +443,10 @@ export default {
           // 若取消check查看则编辑和删除禁用；
           node._disabled.update = !node._check.view;
           node._disabled.delete = !node._check.view;
+          // 网段权限角色禁止删除
+          if (this.form.type === 'ipRange') {
+            node._disabled.delete = true;
+          }
 
           tableData.push(node);
         }
@@ -528,6 +579,16 @@ export default {
             create = action
           } else if(['编辑', '修改'].includes(action.label)) {
             update = action
+          }
+          if (this.form.type === 'ipRange') {
+            // 网段限定角色系统管理二级菜单不可用
+            if (onlyReadMenu.includes(data.name)) {
+              action.id = null;
+            }
+            // 网段限定角色无新增拓扑权限
+            if (data.name === 'topology' && action.name === 'add') {
+              action.id = null;
+            }
           }
         }
       }
@@ -741,6 +802,22 @@ export default {
         });
       }
 
+      if (this.form.type === "ipRange") {
+        if (data.type === 'group' && data.children.length > 0) {
+          const signalNode = data.children.find(item => item.viewId && !item.disabled);
+          if (signalNode) {
+            if (checkedKeys.includes(signalNode.id)) {
+              selectedDataList.forEach((nodeData) => {
+                if(nodeData.viewId && !this.tableDataBackToRole.permissionIdList.includes(nodeData.viewId))
+                  this.tableDataBackToRole.permissionIdList.push(nodeData.viewId)
+              });
+            } else {
+              // 反选不用处理，走 checks = false 的逻辑
+            }
+          }
+        }
+      }
+
       this.unsave = true;
     },
     getData() {
@@ -748,6 +825,11 @@ export default {
         const p1 = roleService.queryRoleById(this.$route.params.id).then(res => {
           if (res.status === 200) {
             this.form = res.data ? res.data : {}
+            if (this.form.ipRange) {
+              this.form.ipRange = this.form.ipRange.split(',');
+              this.tableConfigSelected.selectMode = false;
+              this.tableConfigSelected.operation = null;
+            }
           } else {
             // this.$message.error(res.message);
             this.$errorTip(res.message)
@@ -862,9 +944,9 @@ export default {
       this.tableDataBackToRole["description"] = this.form.description;
       this.tableDataBackToRole["flag"] = this.form.flag;
       this.tableDataBackToRole["accountIdList"] = []
-      this.tableDataBackToRole["isResTemplate"] = this.form.isResTemplate;
-      if (this.form.isResTemplate) {
-        this.tableDataBackToRole["ipRange"] = this.form.ipRange.join(",");
+      this.tableDataBackToRole["type"] = this.form.type;
+      if (this.form.type === 'ipRange') {
+        this.tableDataBackToRole["ipRange"] = this.form.ipRange?.join(",");
       }
       for (let i = 0; i < this.tableAccountSelected.length; i++) {
         this.tableDataBackToRole["accountIdList"].push(this.tableAccountSelected[i].id)
@@ -978,13 +1060,13 @@ export default {
     },
     roleTemplateChange(val) {
       // 资源限定权限
-      if (val === true) {
-        this.copyTopoTableData();
-        this.copyMenuTableData();
+      if (val === 'custom') {
+        this.topoPermission.tableData = this.copyData.topo;
+        this.getMenuTree();
       }
       // 自定义权限
-      if (val === false) {
-        this.topoPermission.tableData = this.copyData.topo;
+      if (val === 'ipRange') {
+        this.copyTopoTableData();
         this.getMenuTree();
       }
     },
@@ -1015,62 +1097,6 @@ export default {
         return true;
       });
       return filteredData;
-    },
-    copyMenuTableData() {
-      this.filterMenuTreeData().then(res => {
-        this.menuTreeData = res;
-      });
-    },
-
-    filterMenuTreeData(data) {
-      return menuService.queryMenu().then(res => {
-        const checkedKeys = [];
-        let devMenu = null;
-        this.addPermissionId(res.data, 'menu', 1)
-        const menuTreeData = postOrderTraversal({
-          root: res.data,
-          cb({ node, level, parent }) {
-            const children = getArray(node.children);
-            const ifDefaultChecked = defaultIpRangeRoleCheckedKeys.includes(
-              node.name
-            );
-            const isGroup = node.type === "group";
-
-            // 如果是group类型，并且没有子节点，则不显示
-            if (isGroup && children.length === 0) {
-              parent.children.splice(parent.children.indexOf(node), 1);
-              return false;
-            }
-
-            if (ifDefaultChecked) {
-              node.disabled = true;
-              checkedKeys.push(node.id);
-            }
-
-            if (children.length > 0) {
-              node.disabled = children.every((child) => child.disabled);
-            }
-
-            if (node.name === "dev") {
-              devMenu = node;
-            }
-          },
-        });
-
-        this.$nextTick(() => {
-          document.querySelectorAll('.menu-tree .el-tree-node__content').forEach(item => {
-            item.style.marginLeft = item.style.paddingLeft
-            item.style.paddingLeft = '0px'
-          })
-
-          this.$refs.menutree.setCheckedKeys(checkedKeys);
-          this.$nextTick(() => {
-            this.$refs.menutree.remove(devMenu);
-          });
-        })
-
-        return menuTreeData;
-      });
     },
   },
 };

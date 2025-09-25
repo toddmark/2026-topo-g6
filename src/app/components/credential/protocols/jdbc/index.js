@@ -9,6 +9,13 @@ export default {
       type: Object,
       default: () => ({}),
     },
+    // 创建访问凭据时账户的角色
+    credRoles: {
+      type: Array,
+      default () {
+        return this.$store.getters.roles;
+      },
+    },
     resourceMetaRoot: {
       type: String,
       default: "Resource",
@@ -28,7 +35,8 @@ export default {
   },
   data() {
     return {
-      rules: this.ifDetailMode ? {} : getFormRules(),
+      rules: null,
+      requiredVals: ["oracle"],
     };
   },
   computed: {
@@ -38,9 +46,27 @@ export default {
     selectPlaceholder() {
       return this.ifDetailMode ? "" : "请选择";
     },
+    ifLikeAdministrator() {
+      const hasAdminRole = this.credRoles.some((role) => {
+        return ["administrator", "cmdbAdmin"].includes(role);
+      });
+      return hasAdminRole;
+    },
+    isConditionsRequired() {
+      return !this.ifLikeAdministrator;
+    },
+    isDatabaseRequired() {
+      return this.requiredVals.includes(this.form.parameters.resource);
+    },
+  },
+  watch: {
+    credRoles() {
+      this.rules = this.getRules();
+    },
   },
   created() {
     this.handleResourceChange(this.form.parameters.resource);
+    this.rules = this.getRules();
   },
   methods: {
     validate(cb) {
@@ -49,30 +75,18 @@ export default {
     protocolChange(val) {
       this.$emit("protocol-change", val);
     },
-    handleResourceChange(val) {
-      const requiredVals = ["oracle"];
+    getRules() {
+      const { isConditionsRequired, isDatabaseRequired } = this;
 
-      // 如果是oracle，必填
-      if (requiredVals.includes(val)) {
-        this.rules["parameters.database"] = [
-          {
-            required: true,
-            message: "不能为空",
-            trigger: "change",
-          },
-        ];
-      } else {
-        // 如果不是oracle，非必填
-        this.rules["parameters.database"] = [
-          {
-            required: false,
-            message: "不能为空",
-            trigger: "change",
-          },
-        ];
-        // 如果不是oracle数据库，清除数据库必填校验
-        this.$refs.form.clearValidate("parameters.database");
-      }
+      return this.ifDetailMode
+        ? {}
+        : getFormRules({ isConditionsRequired, isDatabaseRequired });
+    },
+    handleResourceChange() {
+      this.rules = this.getRules();
+      this.$nextTick(() => {
+        this.$refs.form.clearValidate();
+      });
     },
   },
 };

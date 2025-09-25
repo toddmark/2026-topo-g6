@@ -13,8 +13,8 @@
                 @click="itemChange(item.value)">
                 {{ item.name }}
               </span>
-              <img v-if="showTable" src="static/images/widget/wd-performance-line.svg" alt="折线" @click="changeToChart">
-              <img v-else src="static/images/widget/wd-performance-table.svg" alt="折线" @click="changeToChart">
+              <img v-if="showTable" src="@static/images/widget/wd-performance-line.svg" alt="折线" @click="changeToChart">
+              <img v-else src="@static/images/widget/wd-performance-table.svg" alt="折线" @click="changeToChart">
             </div>
           </div>
           <div :class="{ 'show-me': !showTable, 'hide': showTable }" ref="chart" style="width: 100%; height: 240px;">
@@ -185,7 +185,7 @@ export default {
             {
               name: '用户连接数',
               data: XDataValue,
-              type: 'bar',
+              type: 'line',
               itemStyle: {
                 color: '#2F8FFF'
               },

@@ -102,7 +102,7 @@
                     </div>
                   </div>
                 </hite-form-item>
-                <hite-form-item label="角色" style="margin-top: 20px">
+                <hite-form-item label="角色" style="margin-top: 22px">
                   <div class="main-table-container">
                     <hite-static-table
                       ref="tableRoleSelected"

@@ -5,6 +5,7 @@ const webpack = require('webpack')
 const config = require('../config')
 const merge = require('webpack-merge')
 const baseWebpackConfig = require('./webpack.base.conf')
+const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 const HtmlWebpackPlugin = require('html-webpack-plugin')
 const FriendlyErrorsPlugin = require('friendly-errors-webpack-plugin')
 const portfinder = require('portfinder')
@@ -89,6 +90,11 @@ const devWebpackConfig = merge(baseWebpackConfig, {
       PRO_VERSION: JSON.stringify(version),
       PRO_RELEASE_TIME: JSON.stringify(releaseTime)
     }),
+    // extract css into its own file
+    new MiniCssExtractPlugin({
+      filename: utils.assetsPath('css/[name].css?v=' + version),
+      chunkFilename: utils.assetsPath('css/[name].css?v=' + version)
+    }),
     // new webpack.HotModuleReplacementPlugin(),
     // new webpack.optimize.AggressiveSplittingPlugin({
     //   minSize: 800000,
@@ -105,7 +111,43 @@ const devWebpackConfig = merge(baseWebpackConfig, {
         BASE_URL: config.dev.assetsPublicPath + config.dev.assetsSubDirectory,
       },
     }),
-  ]
+  ],
+  optimization: {
+    splitChunks: {
+      chunks: 'all',
+      minSize: 204800, // 超过20KB才拆分
+      maxSize: 2048000, // 尝试限制单个块的最大体积（按需调整）
+      cacheGroups: {
+        libs: {
+          name: 'chunk-libs',
+          test: /[\\/]node_modules[\\/]/,
+          priority: 10,
+          chunks: 'initial' // 只打包初始时依赖的第三方
+        },
+        // 专门给异步 chunk 提取公共第三方包
+        asyncVendors: {
+          name: 'chunk-vendors',
+          test: module => {
+            // 只要是 node_modules 下，就纳入这里
+            return /[\\/]node_modules[\\/]/.test(module.resource);
+          },
+          chunks: 'async',
+          minChunks: 2,           // 至少被两个异步 chunk 引用
+          priority: 15,
+          reuseExistingChunk: true
+        },
+        // 再把异步 chunk 里的公共业务代码提取出来
+        asyncCommon: {
+          name: 'chunk-common',
+          test: module => module.resource && module.resource.startsWith(path.resolve(__dirname, '../src')),
+          chunks: 'async',
+          minChunks: 2,           // 至少被两个异步 chunk 引用
+          priority: 10,
+          reuseExistingChunk: true
+        }
+      }
+    },
+  }
 })
 
 module.exports = new Promise((resolve, reject) => {

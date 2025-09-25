@@ -167,7 +167,7 @@ export const originConfigInit = {
       title: "Trap告警",
       alarmLevel: [],
       alarmStatus: "",
-      alarmType: [""],
+      alarmType: ["trap"],
     },
   ],
 };
@@ -180,3 +180,11 @@ export const arrowOptions = [
 
 // 不能使用子图布局的图
 export const layoutWithoutSub = ["dagre", "force"];
+
+// 不在 getTipValue 中统一查值的
+export const noTipValue = [
+  "currentAlarm",
+];
+
+// ipRange不展示的右键菜单
+export const ipRangeNoMenu = ["deviceLink", "downLinkNode"];

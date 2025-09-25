@@ -90,7 +90,11 @@ export default {
       });
     },
     disconnected(e) {
-
+      this.$errorTip("连接错误", {
+        confirmFn: () => {
+          this.$emit("close");
+        },
+      });
     },
     onMsg(msg) {
       this.chartData = msg
@@ -252,8 +256,12 @@ export default {
             let str = ''
             params.forEach(param => {
               if(param.value[1] != null) {
-                const fixed = getDecimalPlaces({num: param.value[1]})
-                str += param.marker + this.__indicatoItemFormatUnit({value: param.value[1], unit: param.value[2], fixed, indicatorName: this.chartData.indicatorName, itemName: this.chartData.indicatorItemName || this.chartData.config.itemName}) + "<br />";
+                if(targetUnit) {
+                  str += param.marker + this.__tFormatTargetUnit({value: param.value[1], unit: param.value[2], targetUnit, indicatorName: this.chartData.indicatorName, itemName: this.chartData.indicatorItemName || this.chartData.config.itemName}) + "<br />";
+                } else {
+                  const fixed = getDecimalPlaces({num: param.value[1]})
+                  str += param.marker + this.__indicatoItemFormatUnit({value: param.value[1], unit: param.value[2], fixed, indicatorName: this.chartData.indicatorName, itemName: this.chartData.indicatorItemName || this.chartData.config.itemName}) + "<br />";
+                }
               }
             })
             if(str) {

@@ -29,7 +29,7 @@
 .map-path {
   width: 100%;
   height: 100%;
-  background-image: url("/static/images/industrialScreen/highway/datongSouthOamCenter/map.png");
+  background-image: url("~static/images/industrialScreen/highway/datongSouthOamCenter/map.png");
   background-size: 100% 100%;
   position: relative;
 }
@@ -37,7 +37,7 @@
 .position {
   width: 100px;
   height: 100px;
-  background-image: url("/static/images/industrialScreen/highway/datongSouthOamCenter/position.png");
+  background-image: url("~static/images/industrialScreen/highway/datongSouthOamCenter/position.png");
   background-size: 100% 100%;
   position: absolute;
   .position-title {
@@ -59,7 +59,7 @@
   .position-title-left {
     left: -83px;
     top: 27px;
-    background-image: url("/static/images/industrialScreen/highway/position_title_left.svg");
+    background-image: url("~static/images/industrialScreen/highway/position_title_left.svg");
     .text {
       right: 16px;
     }
@@ -67,7 +67,7 @@
   .position-title-right {
     right: -83px;
     top: 27px;
-    background-image: url("/static/images/industrialScreen/highway/position_title_right.svg");
+    background-image: url("~static/images/industrialScreen/highway/position_title_right.svg");
     .text {
       left: 16px;
     }

@@ -350,7 +350,7 @@ export default {
             }
           );
         }
-      } else if (mode === "editNode") {
+      } else if (mode === "editNode" || mode === "editEdge") {
         // 编辑态todo
         if (config?.hasDeleted) {
           this.$hiteConfirm("当前资源已删除，是否选择删除图元?", "提示", {
@@ -394,7 +394,7 @@ export default {
         this.openCurrAlarmDialog(model.resourceId);
       }
     },
-    edgeDblclick(evt) {
+    async edgeDblclick(evt) {
       if (!shouldInteraction({ self: this })) {
         return;
       }
@@ -406,17 +406,16 @@ export default {
       // get anchor
       const mode = this.graph.getCurrentMode();
       const targetName = evt.target.get("name");
-
       // 编辑态
       if (mode === "editNode") {
-        // 双击链路的特殊逻辑
+        // 双击链路的一般逻辑
         if (model.type.includes("polyline")) {
           // 根据实际节点位置更新posindex
           const group = item.getContainer();
           const shape = group
             .get("children")
             .filter((item) => item.get("name") === "edge-shape")[0];
-          const lineDash = model.style.lineDash === 1 ? 1 : [4];
+          // const lineDash = model.style.lineDash === 1 ? 1 : [4];
 
           controlPoints = controlPoints.map((item) => {
             const posIndex = getPosIndex(item, shape);
@@ -448,13 +447,13 @@ export default {
             item.update({
               style: {
                 ...model.style,
-                lineDash,
+                // lineDash,
               },
               controlPoints,
             });
           }
         }
-        // 双击链路的一般逻辑
+        // 双击链路的特殊逻辑
         if (model.isComboEdge) {
           this.$message.warning("分组连线不可编辑");
           return;
@@ -462,6 +461,11 @@ export default {
         const result = edgesToServer([item], false)[0];
         this.$refs["rightAttrBox"].toggleVisible(result, this.config);
         this.editId = model.id;
+      } else if (mode === "editEdge") {
+        const result = edgesToServer([item], false)[0];
+        this.$refs["rightAttrBox"].toggleVisible(result, this.config);
+        this.editId = model.id;
+        return;
       } else {
         // 运行态
         if (model.resourceId && model.resourceClass) {
@@ -475,6 +479,25 @@ export default {
               label: resourceInfo.label,
             }
           );
+          const formName = this.__getMetaForm(
+            model.resourceClass,
+            "RESOURCE",
+            "performance"
+          );
+          const { resourceStatus, res } = await this.$isResourceDeleted({
+            form: formName,
+            id: model.resourceId,
+          });
+
+          if (resourceStatus === 'exist') {
+            this.openResourcePerformanceDialog(
+              model.resourceClass,
+              model.resourceId,
+              "performance"
+            );
+          } else {
+            this.$errorTip("资源已删除");
+          }
         }
       }
       setTimeout(() => {

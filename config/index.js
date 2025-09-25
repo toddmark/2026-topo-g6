@@ -27,6 +27,13 @@ module.exports = {
           '^/monitor/ws/tool': ''
         }
       },
+      '/monitor/ws/widget/data': {
+        target: `${proxyOrigin}/ws/widget/data`,
+        ws: true,
+        pathRewrite: {
+          '^/monitor/ws/widget/data': ''
+        }
+      },
       '/ops': {
         target: `${proxyOrigin}/`,
         changeOrigin: true,

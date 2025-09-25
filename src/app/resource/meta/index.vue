@@ -1,6 +1,6 @@
 <template>
-  <div class="container moType-container">
-    <left-right-template :leftWidth="260" height="100%">
+  <div class="container moType-container" v-loading="loading">
+    <left-right-template :leftWidth="230" height="100%">
       <div class="leftsideBody" slot="leftside">
         <div class="search-wrapper">
           <hite-input placeholder="关键字查询" v-model="filterText" class="search-input">
@@ -21,7 +21,7 @@
           <hite-button @click="saveMoType" :disabled="!unsave">保存</hite-button>
         </div>
         <section class="right-flexible-wrapper">
-          <div class="tab-content">
+          <div v-if="!loading" class="tab-content">
             <div class="form-wrapper">
               <hite-form :model="meta" :rules="rules" label-position="right" label-width="120px" ref="meta"
                 class="mo-form">
@@ -42,26 +42,22 @@
                                     <hite-input v-model="meta.label" placeholder="请输入"></hite-input>
                                   </hite-form-item>
                                 </hite-col>
-                                <hite-col :span="12" class="avater-col">
-                                  <hite-row>
-                                    <hite-form-item label="图标">
-                                      <div class="avater">
-                                        <img-setting v-if="meta.name != null && meta.name != ''" v-model="meta.icon"
-                                          :category="'meta.' + meta.name" :auto-commit="true">
-                                          <template #blank>
-                                            <svg-icon :icon-class="noImageIconClass"
-                                              style="transform: rotate(45deg); width: 40px; height: 40px;"></svg-icon>
-                                          </template>
-                                        </img-setting>
-                                        <div class="avater-word" v-if="!meta.icon">
-                                          <span>(请上传图片,尺寸24*24像素)</span>
-                                        </div>
+                                <hite-col v-if="isShowAvatar" :span="12" class="avater-col">
+                                  <hite-form-item label="图标">
+                                    <div class="avater">
+                                      <img-setting v-if="meta.name != null && meta.name != ''" v-model="meta.icon"
+                                        :category="'meta.' + meta.name" :auto-commit="true">
+                                        <template #blank>
+                                          <svg-icon :icon-class="noImageIconClass"
+                                            style="transform: rotate(45deg); width: 40px; height: 40px;"></svg-icon>
+                                        </template>
+                                      </img-setting>
+                                      <div class="avater-word" v-if="!meta.icon">
+                                        <span>(请上传图片,尺寸24*24像素)</span>
                                       </div>
-                                    </hite-form-item>
-                                  </hite-row>
+                                    </div>
+                                  </hite-form-item>
                                 </hite-col>
-                              </hite-row>
-                              <hite-row>
                                 <hite-col :span="12">
                                   <hite-form-item label="父类型" prop="parent">
                                     <hite-input :value="meta.parent ? resourceList[meta.parent].label : ''"
@@ -73,8 +69,6 @@
                                     <el-checkbox v-model="meta.settings.hidden"></el-checkbox>
                                   </hite-form-item>
                                 </hite-col>
-                              </hite-row>
-                              <hite-row>
                                 <hite-col :span="12">
                                   <hite-form-item label="配置表单" prop="form">
                                     <form-select v-model="meta.settings.form.config" :category="'resource'"
@@ -87,11 +81,11 @@
                                       :meta="meta.name"></form-select>
                                   </hite-form-item>
                                 </hite-col>
-                              </hite-row>
-                              <hite-row>
-                                <hite-form-item label="禁用" prop="disabled">
-                                  <el-checkbox v-model="meta.disabled" @change="checkHasResources"></el-checkbox>
-                                </hite-form-item>
+                                <hite-col :span="12">
+                                  <hite-form-item label="禁用" prop="disabled">
+                                    <el-checkbox v-model="meta.disabled" @change="checkHasResources"></el-checkbox>
+                                  </hite-form-item>
+                                </hite-col>
                               </hite-row>
                               <hite-row>
                                 <hite-form-item label="描述" prop="description">

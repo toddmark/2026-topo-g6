@@ -120,12 +120,12 @@
             <hite-collapse-item title="权限信息" name="3">
               <main class="content">
                 <hite-form-item label="权限模板">
-                  <hite-radio-group v-model="form.isResTemplate" @change="roleTemplateChange">
-                    <el-radio :label="false">自定义</el-radio>
-                    <el-radio :label="true">网段限定</el-radio>
+                  <hite-radio-group v-model="form.type" @change="roleTemplateChange">
+                    <el-radio label="custom">自定义</el-radio>
+                    <el-radio label="ipRange">网段限定</el-radio>
                   </hite-radio-group>
                 </hite-form-item>
-                <hite-form-item v-if="form.isResTemplate" label="IP网段">
+                <hite-form-item v-if="form.type ==='ipRange'" label="IP网段" prop="ipRange">
                   <hite-ip-range
                     v-model="form.ipRange"
                     :multiple="true"
@@ -142,12 +142,13 @@
                         <li data-type="topo">拓扑图</li>
                       </ul>
                     </div>
-                    <div class="tree-main" v-show="treeType=='menu'">
+                    <div class="tree-main" v-show="treeType=='menu'" v-loading="!refreshMenuTree">
                       <div class="header-title">
                         <div class="col column-name" :style="'width:' + (153 + (menuLevel - 1) * 24) + 'px;'">目录</div>
                         <div class="col param-key" style="flex: 1; overflow: hidden; text-overflow: ellipsis;">权限</div>
                       </div>
                       <hite-tree
+                        v-if="refreshMenuTree"
                         key="menu"
                         class="filter-tree menu-tree"
                         :indent="24"
@@ -194,6 +195,7 @@
                         :checkAll="topoPermission.checkAll"
                         :disableAll="topoPermission.disableAll"
                         :indeterminate="topoPermission.indeterminate"
+                        :roleType="form.type"
                         @check-change="handleTopoCheckChange"
                       >
                       </topo-table>
@@ -289,6 +291,7 @@
       border: 1px solid var(--static-table-wrapper-border-color);
       border-right: none;
       // margin-right: 32px;
+      cursor: pointer;
       ul {
         width: 88px;
         padding: 0;

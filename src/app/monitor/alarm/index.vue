@@ -1,6 +1,6 @@
 <template>
   <div class="container alarm-container">
-    <left-right-template :leftWidth="250" height="100%" mode="switch">
+    <left-right-template :leftWidth="190" height="100%" mode="switch">
       <div slot="leftside" class="leftsideBody">
         <div class="tree-wrapper">
           <hite-tree
@@ -45,12 +45,7 @@
               </template>
               <template v-if="data.column.name === 'indicatorLabel'">
                 <hite-cell-tooltip
-                  :value="
-                    (data.row.indicatorKey != null &&
-                    data.row.indicatorKey !== ''
-                      ? data.row.indicatorKey.split(':').slice(1).join(':')
-                      : '') + data.row.indicatorLabel
-                  "
+                  :value="data.row.indicatorLabel"
                 />
               </template>
               <template v-if="data.column.name == 'resourceLabel'">
@@ -310,6 +305,7 @@
       overflow: hidden;
       margin-left: 20px;
       .file-list {
+        color: var(--basic-font-color);
         max-width: 100%;
         display: inline-flex;
         float: right;
@@ -334,7 +330,7 @@
         }
         .file-remove {
           display: none;
-          color: #606266;
+          color: var(--basic-font-color);
           cursor: pointer;
         }
         &:hover {

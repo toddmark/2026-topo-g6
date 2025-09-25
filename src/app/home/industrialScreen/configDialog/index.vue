@@ -1,5 +1,5 @@
 <template>
-  <hite-dialog title="拓扑图设置" :visible.sync="visible" :append-to-body="false" width="60%" top="10vh"
+  <hite-dialog title="工业大屏设置" :visible.sync="visible" :append-to-body="false" width="60%" top="10vh"
     @close="closeDialog">
     <hite-form :model="form" label-position="right" label-width="200px" ref="form" class="widescreen-form"
       v-loading="loading">

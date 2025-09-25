@@ -1,14 +1,5 @@
 import G6 from "@antv/g6";
-import {
-  getAlignType,
-  executeAnimation,
-  isFloatImgById,
-  Grid,
-  formatEdgeLabel,
-  makeItemCapture,
-  getSpecialNodes,
-  shouldLayoutNodes,
-} from "../../g6Assets/utils";
+import { getAlignType, executeAnimation, isFloatImgById, Grid, formatEdgeLabel, floatImageTool, TopoAlarmTool, getSpecialNodes, shouldLayoutNodes } from "../../g6Assets/utils";
 import { mode } from "crypto-js";
 import { nodeLabelOptions, linkLabelOptions, floatBg, layoutWithoutSub } from "../../constant";
 import { exportPosition, getTopology, importPosition } from "@/api/topology";
@@ -20,6 +11,7 @@ export default {
       lastSearchItem: null,
       layoutCount: 0,
       collapseEdges: null,
+      searchLoading: false,
     };
   },
 
@@ -45,6 +37,7 @@ export default {
      * @returns
      */
     emitToolsClick(topoToolVue, type, value) {
+      // 事件代理在 src\app\monitor\topology\childComps\TopoTool\index.js
       const renderData = this.graph?.save() || {};
       const floatNodes = this.graph
         .getNodes()
@@ -106,8 +99,8 @@ export default {
             });
             fullCall();
           }
-          this.updateCurrentHull();
-          makeItemCapture(floatNodes, false);
+          this.updateCurrentHull()
+          floatImageTool(this.graph).disableInteract();
           break;
 
         case "edit":
@@ -128,6 +121,7 @@ export default {
           this.sortLayerOrder();
           this.updateCurrentHull();
           makeItemCapture(floatNodes, true);
+          floatImageTool(this.graph).enableInteract();
 
           if (this.config.edgeCollapse) {
             this.collapseEdges.unCollapseMultiEdge({ graph: this.graph });
@@ -140,6 +134,11 @@ export default {
           break;
 
         case "find":
+          // 兼容拓扑图多选的不同展示
+          if (topoToolVue.discovery.hideMap) {
+            delete topoToolVue.discovery.hideMap
+          }
+          // end 兼容拓扑图多选的不同展示
           topoToolVue.discovery.visible = true;
           break;
 
@@ -242,6 +241,9 @@ export default {
                 this.$refs.topoAlarm.$el.style.width = width + "px";
               });
             }
+            TopoAlarmTool.show({ self: this });
+          } else {
+            TopoAlarmTool.hide({ self: this });
           }
           break;
 
@@ -250,6 +252,15 @@ export default {
           break;
 
         case "snapshot":
+          const canvas = this.graph.get('canvas');
+          const canvasBox = canvas.getCanvasBBox();
+          const currentZoom = this.graph.getZoom();
+
+          if (canvasBox.width/currentZoom > 15000 || canvasBox.height/currentZoom > 15000) {
+            this.$message.error("图片过大无法导出,请缩减图元距离和大小");
+            return;
+          }
+
           const appDom = document.getElementsByClassName("app-main")[0];
           const bgColor = window.getComputedStyle(appDom).backgroundColor;
           let finalBgcolor = bgColor;
@@ -259,19 +270,16 @@ export default {
           } else {
             finalBgcolor = bgColor;
           }
-          const currentZoom = this.graph.getZoom();
           this.changeLoading(true, "拓扑图导出中...");
           this.graph.zoomTo(1);
 
+
           setTimeout(() => {
-            let title =
-              this.graphTitle.split("__")[0] +
-              "__" +
-              new Date().toLocaleString();
-            this.graph.downloadFullImage(title, "image/png", {
-              backgroundColor: finalBgcolor,
-              padding: [15, 15, 15, 15],
-            });
+            let title = this.graphTitle.split("__")[0] + "__" + new Date().toLocaleString();
+              this.graph.downloadFullImage(title, "image/png", {
+                backgroundColor: finalBgcolor,
+                padding: [15, 15, 15, 15],
+              });
             this.graph.zoomTo(currentZoom);
             this.changeLoading(false);
           }, 1000);
@@ -418,9 +426,12 @@ export default {
           const specialNodes = getSpecialNodes(this.graph);
           specialNodes.LockedNodesTool.remove();
           specialNodes.FloatBgNodesTool.remove();
+          const renderDataAfterRemove = this.graph.save();
 
           if (layoutWithoutSub.includes(topoToolVue.layoutType)) {
+
             // !布局树形特殊处理 http://192.168.7.24:8585/browse/NMS2-2017
+
             if (!layoutConfig[topoToolVue.layoutType]) {
               layoutConfig = { type: topoToolVue.layoutType };
               this.graph.updateLayout(layoutConfig);
@@ -438,13 +449,13 @@ export default {
             ](layoutConfig[topoToolVue.layoutType]);
 
             const renderDataNodes = shouldLayoutNodes({
-              nodes: renderData.nodes,
-              combos: renderData.combos,
+              nodes: renderDataAfterRemove.nodes,
+              combos: renderDataAfterRemove.combos,
             });
 
             subgraphLayout.init({
               nodes: renderDataNodes,
-              combos: renderData.combos.filter((item) => !item.config.isLock),
+              combos: renderDataAfterRemove.combos.filter((item) => !item.config.isLock),
               // edges: renderData.edges,
             });
 
@@ -454,6 +465,7 @@ export default {
             // 图实例根据数据更新节点位置
             this.graph.positionsAnimate();
           }
+          specialNodes.LockedNodesTool.add();
 
           // 这里应该优化为布局结束后回调 additem, 应该有afterlayout 之类的方法
           setTimeout(() => {
@@ -608,6 +620,14 @@ export default {
           break;
 
         case "search":
+          if (this.searchLoading) {
+            return;
+          }
+          this.searchLoading = true;
+          setTimeout(() => {
+            this.searchLoading = false;
+          }, 1500);
+
           // !onselect 在这里 src\app\monitor\topology\childComps\TopoTool.vue changeSearchLabel
           // !这里是 onchange
           if (
@@ -779,17 +799,23 @@ export default {
           break;
 
         case "exportPosition":
-          if (
-            this.$refs.topoTool.handlePermission() &&
-            this.$refs.topoTool.showSaveTip
-          ) {
-            this.$hiteConfirm("导出前有未保存的位置变化，是否保存?", "提示", {
-              confirmButtonText: "保存",
-              cancelButtonText: "不保存",
-              type: "info",
-            }).then(() => {
-              this.save(() => {
-                exportPosition(this.currentTopoId);
+            const resourceNode = this.graph.getNodes();
+            if (resourceNode.length === 0) {
+              this.$error("无节点，导出失败");
+              return;
+            }
+            if (
+              this.$refs.topoTool.handlePermission() &&
+              this.$refs.topoTool.showSaveTip
+            ) {
+              this.$hiteConfirm("导出前有未保存的位置变化，是否保存?", "提示", {
+                confirmButtonText: "保存",
+                cancelButtonText: "不保存",
+                type: "info",
+              }).then(() => {
+                this.save(() => {
+                  exportPosition(this.currentTopoId);
+                });
               });
             });
           } else {

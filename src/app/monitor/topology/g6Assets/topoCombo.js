@@ -1,4 +1,5 @@
 import G6 from "@antv/g6";
+import { formatTextColor } from "./utils";
 
 const TopoCombo = (options, unregister) => {
   if (unregister) {

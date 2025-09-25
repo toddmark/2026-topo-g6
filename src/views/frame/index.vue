@@ -4,7 +4,7 @@
       <div class="header-main">
         <div class="header_logo">
           <div class="log-div">
-            <img v-if="systemLogo" :style="'width: '+ systemLogoWidth +'px; height: 39px; vertical-align: middle;'" :src="'ops/api/v1/icon/download/' + systemLogo" />
+            <img v-if="systemLogo" :style="'width: '+ systemLogoWidth +'px; height: 39px; vertical-align: middle;'" :src="$getUrlByCode(systemLogo)" />
           </div>
           <div class="system-name">{{ systemName }}</div>
         </div>
@@ -158,6 +158,7 @@
       :topics="`login_out_${token}`"
       @beep="tokenExpired"
     ></hite-beeper>
+    <hite-beeper type="websocket" topics="menu" @beep="refreshMenu"></hite-beeper>
   </el-container>
 </template>
 
@@ -168,6 +169,7 @@
 // @import "@/styles/index.scss";
 
 .app {
+  height: 100%;
   display: flex;
   flex-direction: column;
   .app_header {
@@ -183,7 +185,7 @@
   .left_menu_container {
     position: relative;
     width: 220px;
-    height: calc(100vh - 48px);
+    height: 100%;
     background: var(--left-menu-bg);
     overflow: hidden;
     .hidden-right {

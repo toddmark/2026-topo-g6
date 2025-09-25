@@ -274,7 +274,7 @@ export default {
       width: 98px;
       height: 98px;
       position: absolute;
-      background: url("/static/images/custom/zjm/bg-bubble.svg");
+      background: url("~static/images/custom/zjm/bg-bubble.svg");
       background-size: contain;
       text-align: center;
 

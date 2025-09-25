@@ -1,5 +1,6 @@
 import G6 from "@antv/g6";
 import {ext} from '@antv/matrix-util';
+import { getObject } from "@/utils/index";
 import devicePanelService from "@/api/dev/devicePanelService.js";
 let portNodeRegisted = false // 端口面板的Node是否注册过，用来防止重复注册
 
@@ -37,7 +38,7 @@ export default {
               nodeHeight = pcbSlotHeight || 50
               img = pcbSlotImg
             } else {
-              if(pcb) { // pcb不为空，说明是板卡中的端口
+              if(pcb && Object.keys(getObject(pcb.portIcon)).length > 0) { // pcb不为空，说明是板卡中的端口
                 nodeWidth = portType == 1 ? pcb.portIcon['electric'].width : portType == 2 ? pcb.portIcon['optical'].width : pcb.portIcon['hybrid'].width
                 nodeHeight = portType == 1 ? pcb.portIcon['electric'].height : portType == 2 ? pcb.portIcon['optical'].height : pcb.portIcon['hybrid'].height
                 if (blankNode) { // 空白
@@ -141,7 +142,7 @@ export default {
                   ])
                   imgShape.setMatrix(newImgShapeMatrix)
                 };
-                image.src = 'ops/api/v1/icon/download/' + img;
+                image.src = $getUrlByCode(img);
               } else {
                 imgShape = group.addShape('image', {
                   attrs: {
@@ -149,7 +150,7 @@ export default {
                     y: -nodeHeight / 2,
                     width: nodeWidth,
                     height: nodeHeight,
-                    img: 'ops/api/v1/icon/download/' + img,
+                    img: $getUrlByCode(img),
                   },
                   name: 'port-image-shape',
                   draggable: false,

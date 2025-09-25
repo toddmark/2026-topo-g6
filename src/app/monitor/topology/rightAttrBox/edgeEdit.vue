@@ -122,13 +122,13 @@
               :disabled="item.disabled"
             >
               <span>
-                <img :src="`/static/images/topo/arrow/${item.value}.svg`" />
+                <img :src="getTopoArrowImg(item.value)" />
                 {{item.label}}
               </span>
             </el-option>
           </hite-select>
           <div class="line-shape-selected">
-            <img :src="`/static/images/topo/arrow/${form.shape}.svg`" />
+            <img :src="getTopoArrowImg(form.shape)" />
           </div>
         </hite-form-item>
         <hite-form-item
@@ -158,16 +158,16 @@
               :value="item.value"
             >
               <span>
-                <img :src="`/static/images/topo/arrow/${item.img}.svg`" />
+                <img :src="getTopoArrowImg(item.img)" />
                 {{ item.label }}
               </span>
             </el-option>
           </hite-select>
           <div class="line-shape-selected">
             <img
-              :src="`/static/images/topo/arrow/${
+              :src="getTopoArrowImg(
                 form.style.lineDash === 1 ? 'topo-line' : 'dash'
-              }.svg`"
+              )"
             />
           </div>
         </hite-form-item>
@@ -188,13 +188,13 @@
               :value="item.value"
             >
               <span>
-                <img :src="`/static/images/topo/arrow/${item.img}.svg`" />
+                <img :src="getTopoArrowImg(item.img)" />
                 {{ item.label }}
               </span>
             </el-option>
           </hite-select>
           <div class="line-shape-selected">
-            <img :src="`/static/images/topo/arrow/${form.config.arrow}.svg`" />
+            <img :src="getTopoArrowImg(form.config.arrow)" />
           </div>
         </el-form-item>
 
@@ -499,12 +499,21 @@ export default {
       }
     },
 
+    getTopoArrowImg(val) {
+      return require(`@static/images/topo/arrow/${val}.svg`);
+    },
+
     handleChange(val) {},
     lineShapeChange(value) {
       if(value === 'topo-quadratic' || value === 'topo-arc' || value === 'topo-cubic') {
+
         if(Array.isArray(this.form.config.curveOffset)) {
           this.form.config.curveOffset = 0
         }
+      }
+      // NMS2-9802 链路编辑页面，选择折线后，设置一个折点，然后切换为弧线，弧线的弧度会被折点影响
+      if (value === 'topo-quadratic') {
+        this.form.curvePosition = 0.5;
       }
       this.updateNodeInfo()
     },

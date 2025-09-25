@@ -1,6 +1,6 @@
 <template>
   <div>
-    <el-form label-position="left" ref="form" :model="form" label-width="80px">
+    <hite-form label-position="left" ref="form" :model="form" label-width="80px">
       <hite-collapse class="collapse">
         <hite-collapse-item title="基本信息" name="1">
           <el-form-item label="素材名称">
@@ -15,15 +15,16 @@
               v-model="form.width"
               @change="updateNodeInfo"
               :min="500"
-              :max="60000"
+              :max="50000"
             ></el-slider>
           </el-form-item>
           <el-form-item label="">
             <hite-input-number
               controls-position="right"
               v-model="form.width"
+              @change="updateNodeInfo"
               :min="500"
-              :max="6000"
+              :max="50000"
             ></hite-input-number>
           </el-form-item>
           <el-form-item label="节点坐标">
@@ -59,7 +60,7 @@
           </el-form-item>
         </hite-collapse-item>
       </hite-collapse>
-    </el-form>
+    </hite-form>
   </div>
 </template>
 
@@ -92,9 +93,13 @@ export default {
       }
     },
     updateNodeInfo() {
+      if(!this.form.width) {
+        this.form.width = 500;
+      }
       if (this.form.width) {
         this.form.height = this.form.width / this.scale;
       }
+      console.log('ff',this.form.width);
       this.$emit("updateFloatImg", this.form);
     },
   },
