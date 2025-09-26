@@ -11,7 +11,7 @@
       draggable=".tab-item-container" @end="handleDrag">
       <!-- tab-item-container 不要设置其他样式，有其他样式在.tab-item中设置 -->
       <div class="tab-item-container" :class="['tab-item-index' + index]" v-for="(tag, index) in visitedViews"
-        :key="tag.fullPath" :data-path="tag.fullPath">
+        :key="tag.path" :data-path="tag.path">
         <div class="tab-item" :class="[tag.path === $route.path ? 'active' : '']"
           @contextmenu.prevent="openMenu(tag, $event)">
           <hite-tooltip effect="dark" :content="getTabText(tag)" placement="top">
@@ -115,7 +115,12 @@
       </ul>
       <div class="switch-btn more-btn" v-show="showSwitch" @click.stop="showMoreList = !showMoreList" slot="reference">
         <!-- <i class="iconfont switch-icon">&#xe622;</i> -->
-        更多<i class="el-icon-arrow-down el-icon--right"></i>
+        更多
+        <i
+          class="el-icon--right"
+          :class="showMoreList ? 'el-icon-arrow-up' : 'el-icon-arrow-down'"
+        >
+        </i>
       </div>
     </el-popover>
 
@@ -745,6 +750,7 @@ export default {
       );
     },
     currentRouteToLeftFirst(val) {
+      console.log(`☢️ ~ currentRouteToLeftFirst ~ val:`, val)
       const tagsDom = document.getElementById("tags-view-container");
       const tagsWrapper = tagsDom.getElementsByClassName("drag-wrapper")[0];
       if (tagsWrapper) {
@@ -786,14 +792,14 @@ export default {
                   translateX = parseInt(match[1]) || 0;
                 }
               }
+              console.log('move',moveBox.left, containerRect.left);
 
               // 如果元素在可视区域右侧被遮挡
               if (moveBox.right > containerRect.right) {
                 const distance = moveBox.right - containerRect.right;
                 translateX -= distance + 80; // 留10px边距
-              }
-              // 如果元素在可视区域左侧被遮挡
-              else if (moveBox.left < containerRect.left) {
+              } else if (moveBox.left < containerRect.left) {
+                // 如果元素在可视区域左侧被遮挡
                 const distance = containerRect.left - moveBox.left;
                 translateX += distance + 10; // 留10px边距
               }
