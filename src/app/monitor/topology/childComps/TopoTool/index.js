@@ -2,7 +2,7 @@ import DiscoveryDialog from "@/app/discovery/quick/dialog.vue";
 import TopoListLocation from "@/app/monitor/topology/childComps/TopoListLocation.vue";
 import metaResource from "@/app/components/meta/resource/index.vue";
 import ResultDialog from "@/app/components/discover/resultDialog/index.vue";
-import ResourceStatistic from "./component/ResourceStatistic.vue";
+import ResourceStatistic from "./component/resourceStatistic/index.vue";
 
 import utils from "@/utils/utils.js";
 

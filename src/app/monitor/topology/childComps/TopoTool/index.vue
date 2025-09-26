@@ -594,7 +594,7 @@
           <span slot="reference" @click="clickToolItem('statistic')" class="tools-item">
             <hite-svg-theme icon="#icon-ziyuantongji" />
           </span>
-          <resource-statistic ref="resourceStatistic"/>
+          <resource-statistic ref="resourceStatistic" :topologyId="currentTopoId"/>
         </el-popover>
       </el-tooltip>
 
