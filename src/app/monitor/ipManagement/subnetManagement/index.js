@@ -98,7 +98,7 @@ export default {
       const isGreaterThan0 = onlineCount > 0;
       const isShowLabel = this.isDisplayName && data.label;
       const displayLabel = `${data.subnet}${
-        isShowLabel ? `（${data.label}）` : ""
+        isShowLabel ? ` (${data.label})` : ""
       }`;
 
       return (
