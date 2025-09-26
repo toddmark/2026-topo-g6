@@ -35,7 +35,7 @@
                   <div :ref="'expand-right-table-wrapper' + expand.row.name"
                     :class="['expand-right-table-wrapper', {'expand-right-table-wrapper-adaptive': expand.row.zoom}]">
                     <template v-if="refreshTable">
-                      <hite-static-table ref="indicatorItemsTable" :config="indicatorItemsTableConfig"
+                      <hite-static-table :ref="'indicatorItemsTable' + expand.row.name" :config="indicatorItemsTableConfig"
                         v-model="expand.row.itemPage" no-hover v-if="!expand.row.showType">
                         <template v-slot:row="scope">
                           <template v-if="scope.column.name == 'preValue'">
@@ -818,6 +818,12 @@ export default {
         this.refreshExpandedRow({ row });
         this.loadExpandData(row)
       }
+
+      setTimeout(() => {
+        this.indicatorPage.forEach(item => {
+          this.$refs['indicatorItemsTable' + item.name]?.$refs.table.doLayout()
+        })
+      }, 60);
     },
     toggleRowExpansion(row) {
       this.$refs.indicatorTable.toggleRowExpansion(row)
