@@ -400,7 +400,7 @@ const getNodes = (mainTopo, event) => {
           mainTopo.__isMeta(item.getModel().resourceClass, "network")
           || mainTopo.__isMeta(item.getModel().resourceClass, "host")
           || mainTopo.__isMeta(item.getModel().resourceClass, "terminal")
-          || ['ipDevice', 'unknownSwitch', 'macDevice'].includes(item.getModel().resourceClass)
+          || ['ipDevice', 'unknownSwitch', 'macDevice', 'snmpDevice'].includes(item.getModel().resourceClass)
         ).length >= 1
       ) {
         //创建网络风暴规则
