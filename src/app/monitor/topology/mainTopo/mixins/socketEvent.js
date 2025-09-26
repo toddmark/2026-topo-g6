@@ -259,7 +259,7 @@ export default {
         graphTool.clearEagleEye();
 
       } catch (error) {
-        console.trace("error", error);
+        console.error("error", error);
       }
     },
 
