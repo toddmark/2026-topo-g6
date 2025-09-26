@@ -25,6 +25,7 @@
           <div class="hidden-switch-container">
             <HiddenSwitch
               v-model="hiddenSwitchVal"
+              :isDisplayName.sync="isDisplayName"
               @change="handleHiddenChange"
             />
           </div>
