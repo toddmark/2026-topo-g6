@@ -1,11 +1,12 @@
 <template>
-  <div class="xterm-tool">
+  <div class="xterm-tool" ref="refXterm">
     <p>
       <hite-button plain @click="closeSSHInfo">清除</hite-button>
       <hite-button plain @click="exportSSHInfo">导出</hite-button>
       <hite-button plain :loading="reconnecting" @click="reconnect()"
         >重连</hite-button
       >
+      <hite-button plain style="float: right;" @click="fullScreen">全屏</hite-button>
     </p>
     <div class="window" id="windowCmd">
       <div class="xterm-cmd">
@@ -166,6 +167,9 @@ export default {
       this.reconnecting = false;
       this.openTerminal();
     },
+    fullScreen(){
+      this.$refs.refXterm.requestFullscreen();
+    }
   },
 };
 </script>

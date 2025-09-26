@@ -131,7 +131,7 @@
       :title="`${config.params.ipAddress} SSH命令下发`"
       :visible.sync="xtermVisiable"
       key="visitKey-dialog"
-      width="800px"
+      width="1200px"
       :showClose="true"
       @close="handleVxtermClose"
     >
