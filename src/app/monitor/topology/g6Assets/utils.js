@@ -61,6 +61,9 @@ const nodesToServer = (g6NodesData) => {
     } else if (tempItem.comboId === undefined || tempItem.comboId === null) {
       tempItem.parentId = 0;
     }
+    if (tempItem.syncNode) {
+      delete tempItem.syncNode;
+    }
 
     result.push(tempItem);
   });
@@ -141,6 +144,9 @@ const nodesToG6 = (serverNodesData, options) => {
 
     if (node.parentId) {
       node.comboId = node.parentId.toString();
+    }
+    if (!x) {
+      node.syncNode = true;
     }
 
     // !http://192.168.7.24:8585/browse/NMS2-4412
@@ -1565,7 +1571,7 @@ const allNodesIsSyncNode = (data) => {
     return false;
   } else {
     return data.every(
-      (item) => item.x === null || item.x === 0 || item.x === Infinity
+      (item) => item.syncNode
     );
   }
 };
