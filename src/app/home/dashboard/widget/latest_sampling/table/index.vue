@@ -177,12 +177,12 @@
       @close="closeChartTable">
       <div class="dialog-wrapper">
         <el-radio-group class="now-and-past-panel" v-model="showChartType" @change="changeChartType">
-          <el-radio v-if="chartTableParentRow && chartTableParentRow.persistence" label="history">历史数据</el-radio>
-          <el-radio label="real">实时数据</el-radio>
+          <el-radio v-if="isShowHistoryChart" label="history">历史数据</el-radio>
+          <el-radio v-if="isShowRealTimeChart" label="real">实时数据</el-radio>
         </el-radio-group>
-        <history-chart v-if="showHistoryChartVisible && showChartType === 'history' && chartTableParentRow && chartTableParentRow.persistence" :data="indicatorItemsChartForm"
+        <history-chart v-if="showHistoryChartVisible && showChartType === 'history' && isShowHistoryChart" :data="indicatorItemsChartForm"
           :frequency="this.settingData.frequency" @isBusy="isBusy" />
-        <real-time-chart v-if="showRealTimeChartVisible && showChartType === 'real'" :data="indicatorItemsChartForm"
+        <real-time-chart v-if="showRealTimeChartVisible && showChartType === 'real' && isShowRealTimeChart" :data="indicatorItemsChartForm"
           @isBusy="isBusy" @close="closeChartTable" />
       </div>
       <div slot="footer" class="dialog-footer">
@@ -198,6 +198,7 @@
 
 <script>
 import { cloneDeep } from "lodash";
+import { getObject } from "@/utils/index";
 import widgetService from '@/api/home/widget/widgetService.js';
 import HistoryChart from "./historyChart.vue";
 import RealTimeChart from "./realTimeChart.vue";
@@ -293,6 +294,21 @@ export default {
     }
   },
   computed: {
+    // 是否展示历史图表
+    isShowHistoryChart() {
+      const chartTableParentRow = getObject(this.chartTableParentRow);
+      return chartTableParentRow.persistence;
+    },
+    // 是否展示实时图表
+    isShowRealTimeChart() {
+      // 端口流量表
+      const excludeIndicatorNames = ["ifstream"];
+      const chartTableParentRow = getObject(this.chartTableParentRow);
+      return (
+        chartTableParentRow.name &&
+        !excludeIndicatorNames.includes(chartTableParentRow.name)
+      );
+    },
   },
   created() {
     this.isUseInDialog = this.checkDialogContext();
@@ -516,13 +532,15 @@ export default {
 
       this.chartTableParentRow.persistence = true
 
-      // 如果是持久化指标，显示历史数据，否则显示实时数据
-      if (this.chartTableParentRow.persistence) {
+      // 如果是持久化指标，默认显示历史数据，否则显示实时数据
+      if (this.isShowHistoryChart) {
         this.showChartType = "history";
         this.showHistoryChart({ row, parent });
-      } else {
+      } else if (this.isShowRealTimeChart) {
         this.showChartType = "real";
         this.showRealTimeChart({ row, parent });
+      } else {
+        this.$warn("请在性能监控规则的高级设置中开启历史记录!");
       }
     },
     handleChartCellClick({ row, parent }) {
