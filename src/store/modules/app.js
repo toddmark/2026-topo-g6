@@ -19,6 +19,8 @@ const state = {
   // 是否在初始时自动搜索
   searchOnFirstTime: false,
   dialog: 0,
+  // 登录页面标题
+  loginName: "",
   // 系统名称
   systemName: "",
   // 系统logo
@@ -92,7 +94,8 @@ const mutations = {
     state.supportAutoplayAudio = supportAutoplayAudio;
   },
   SET_SYSTEM_INFO: (state, systemInfo) => {
-    const { systemName, systemLogo, systemTitle, systemFavicon, systemAuthorization } = systemInfo;
+    const {loginName, systemName, systemLogo, systemTitle, systemFavicon, systemAuthorization } = systemInfo;
+    state.loginName = loginName;
     state.systemName = systemName;
     state.systemLogo = systemLogo;
     state.systemTitle = systemTitle;

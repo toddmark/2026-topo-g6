@@ -137,6 +137,13 @@
                   </el-row>
                   <el-row>
                     <el-col :span="12">
+                      <hite-form-item label="浏览器名称"  prop="systemTitle">
+                        <hite-input v-model="form.loginName" :placeholder="edite ? '请输入': ''" :readonly="!edite"></hite-input>
+                      </hite-form-item>
+                    </el-col>
+                  </el-row>
+                  <el-row>
+                    <el-col :span="12">
                       <hite-form-item class="form-item-logo" label="系统LOGO" prop="systemLogo">
                         <div class="avater">
                           <img-setting ref="systemLogoImgSetting" v-model="form.systemLogo" category="product.logo" auto-commit :imgSize="24" :disabled="!edite">

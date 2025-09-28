@@ -405,6 +405,7 @@ export default {
                 nodeData.systemLogo = this.form.systemLogo
                 nodeData.systemFavicon = this.form.systemFavicon
                 nodeData.systemAuthorization = this.form.systemAuthorization
+                nodeData.loginName = this.form.loginName
               }
             }
             const newTreeData = JSON.parse(JSON.stringify(this.treeData))
