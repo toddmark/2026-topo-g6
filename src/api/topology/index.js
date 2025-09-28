@@ -345,12 +345,15 @@ export const exportResourceStatisticExcel = ({id, metaClassList}) => {
         a.click()
         window.URL.revokeObjectURL(url)
         resolve()
+        console.log(`☢️ ~ exportResourceStatisticExcel ~ e:`, e, this)
       } else {
         reject(this.message)
       }
     }
     xhr.onloadend = function (e) {
-      reject(this.message)
+      if (e.target.status !== 200) {
+        reject(this.message)
+      }
     }
     //发送请求
     xhr.send()

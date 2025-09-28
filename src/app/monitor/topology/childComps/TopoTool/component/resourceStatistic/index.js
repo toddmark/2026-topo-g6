@@ -131,11 +131,7 @@ export default {
         id: this.topologyId,
         metaClassList: selection.map((item) => item.name),
       }).then((res) => {
-        if (res.code === 200) {
-          this.$message.success("导出成功");
-        } else {
-          this.$error("导出失败");
-        }
+        this.$message.success("导出成功");
         this.closeDialog();
       }).catch((err) => {
         this.$error("导出失败");
