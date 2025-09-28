@@ -11,6 +11,7 @@ import {
 
 import ResizeMixin from "./mixin/ResizeHandler";
 import Breadcrumb from "@/components/element-admin/Breadcrumb";
+import ScreenLock from "@/app/components/screenLock/index.vue";
 import store from '@/store'
 import * as echarts from 'echarts';
 import { setAudioDetectFlag, getAudioDetectFlag } from "@/utils/checkAutoplaySupport";
@@ -37,6 +38,7 @@ export default {
     TagsView,
     Breadcrumb,
     NetStorm,
+    ScreenLock,
     ResourceFulled,
     DiscoverLicenseLimit,
   },

@@ -1,3 +1,5 @@
+import { getObject, getString } from "@/utils/index";
+
 const getters = {
   sidebar: state => state.app.sidebar,
   size: state => state.app.size,
@@ -7,7 +9,12 @@ const getters = {
   visitedViews: state => state.tagsView.visitedViews,
   cachedViews: state => state.tagsView.cachedViews,
   token: state => state.user.token,
-  avatar: state => state.user.avatar,
+  avatar: (state, getters) => {
+    const { accountsCache, name } = getters;
+    const accountInCache = getObject(accountsCache[name]);
+    const avatar = getString(accountInCache.avatar);
+    return avatar;
+  },
   name: state => state.user.name,
   userInfo: state => state.user.userInfo,
   accountsCache: state => state.user.accountsCache,
