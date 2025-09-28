@@ -29,7 +29,7 @@
         style="width: 44px; height: 45px; vertical-align: middle"
         class-name="logo"
       />
-      <span class="logo-name">{{ systemName }}</span>
+      <span class="logo-name">{{ loginName }}</span>
     </div>
     <div class="login-block">
       <template v-if="licenseStatusLoaded">
@@ -281,6 +281,7 @@ export default {
   },
   computed: {
     ...mapState({
+      loginName: (state) => state.app.loginName,
       systemName: (state) => state.app.systemName,
       systemLogo(state) {
         const systemLogo = state.app.systemLogo;
