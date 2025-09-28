@@ -82,16 +82,34 @@ Vue.mixin({
       return this.randomName();
     },
     $$pageSizes() {
-      let height = window.innerHeight;
+      // 大屏和小屏的分页配置
       if (this.$$bigScreen) {
-        return [15, 30, 50, 100];
+        return this.$$bigScreenPageSizes;
       } else {
-        return [10, 20, 50, 100];
+        return this.$$smallScreenPageSizes;
       }
     },
     $$bigScreen() {
+      const { lowResolution, zoom } = this.$store.state.app;
       let height = window.innerHeight;
-      return height > 850;
+      let minHeight = 850;
+
+      // 低分辨率下，根据缩放比例调整最小高度
+      if (lowResolution) {
+        minHeight *= zoom;
+      }
+
+      return height > minHeight;
+    },
+    // 大屏页面分页配置
+    $$bigScreenPageSizes() {
+      const { lowResolution } = this.$store.state.app;
+      return lowResolution ? [20, 30, 50, 100] : [15, 30, 50, 100];
+    },
+    // 小屏页面分页配置
+    $$smallScreenPageSizes() {
+      const { lowResolution } = this.$store.state.app;
+      return lowResolution ? [15, 20, 50, 100] : [10, 20, 50, 100];
     },
     $$organizationTree() {
       return store.getters.organizationTree;

@@ -4,7 +4,6 @@
     :visible="visible"
     width="1000px"
     height="80%"
-    :append-to-body="false"
     @close="handleClose"
   >
     <div class="dialog-wrapper" v-loading="loading">

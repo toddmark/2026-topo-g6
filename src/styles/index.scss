@@ -1393,6 +1393,14 @@ div.common-tooltip {
 
 div.tox-tinymce {
   border-radius: 4px;
+  &.tox-fullscreen {
+    width: auto !important;
+    height: auto !important;
+    left: 0 !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+  }
 }
 
 //* level-radio

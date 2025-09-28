@@ -347,6 +347,12 @@ export default {
     cursor: pointer;
   }
 }
+
+.ip-range {
+  ::v-deep .input-box-not-readonly .el-input__inner {
+    min-height: 32px !important;
+  }
+}
 </style>
 <style lang="scss">
 .ip-range-dropdown-menu {

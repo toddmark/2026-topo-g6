@@ -10,7 +10,7 @@
       >
         <template #headers>
           <hite-button @click="batchSet" :loading="loading">
-            <hite-svg-theme icon="#icon-qiehuan" /> 替换
+            替换
           </hite-button>
         </template>
         <template v-slot:row="scope">

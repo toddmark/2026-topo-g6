@@ -86,8 +86,8 @@
                   </div>
                 </div>
               </main>
-              <section class="designer-content">
-                <div v-hite-keep-size class="canvas" :style="{width: form.width + 'px', height: form.height + 'px'}">
+              <section v-hite-keep-size class="designer-content">
+                <div class="canvas" :style="{width: form.width + 'px', height: form.height + 'px'}">
                   <div :id="mountNodeId" key="3" style="display: flex; justify-content: center; align-items: center;" :style="form.background? `background: url(${$getUrlByCode(form.background)})` + ' 50% 50% no-repeat; height: 100%;': ''"></div>
                 </div>
               </section>
