@@ -36,13 +36,13 @@
                     <hite-form-item label="Enterprise/OID" prop="oid">
                       <hite-input v-model="form.oid" readonly></hite-input>
                     </hite-form-item>
-                  </hite-col>           
+                  </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="资源名称" prop="resourceId">
                       <resource-picker v-model="form.resourceId" :meta="'Resource'" :readonly="true" :composeData="getDefaultResource" recheck></resource-picker>
                     </hite-form-item>
                   </hite-col>
-                  <hite-col :span="12" v-if="form.version == 'V1'">
+                  <hite-col :span="12" v-if="isV1">
                     <hite-form-item label="企业特征码" prop="specificTrap">
                       <hite-input
                         :value="form.specificTrap"
@@ -73,7 +73,7 @@
                     <hite-form-item label="共同体名" prop="community">
                       <hite-input-password v-model="form.community" readonly></hite-input-password>
                     </hite-form-item>
-                  </hite-col>               
+                  </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="发送地址" prop="ip">
                       <hite-input v-model="form.ip" readonly></hite-input>
@@ -83,7 +83,12 @@
                     <hite-form-item label="接收时间" prop="collectTime">
                       <hite-input :value="formatterTime(form.collectTime)" readonly="readonly"></hite-input>
                     </hite-form-item>
-                  </hite-col> 
+                  </hite-col>
+                  <hite-col v-if="isV1" :span="12">
+                    <hite-form-item label="代理地址" prop="agentIp">
+                      <hite-input v-model="form.agentIp" readonly></hite-input>
+                    </hite-form-item>
+                  </hite-col>
                 </hite-row>
               </main>
             </hite-collapse-item>

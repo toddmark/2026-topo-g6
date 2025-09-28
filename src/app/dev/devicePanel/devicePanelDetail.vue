@@ -2,9 +2,9 @@
   <div class="container devicePanelDetail-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button @click="goback">返回</hite-button>
-        <hite-button @click="goAdd">新增</hite-button>
-        <hite-button @click="goEdit">编辑</hite-button>
+        <hite-button key="back" @click="goback">返回</hite-button>
+        <hite-button key="edit" @click="goEdit">编辑</hite-button>
+        <hite-button key="add" @click="goAdd">新增</hite-button>
       </div>
       <section class="main-content">
         <hite-form :model="form" :rules="rules" label-position="right" label-width="120px" ref="form" class="content-form">
@@ -151,7 +151,7 @@
                             MACH104-20TX-FR
                           </span>
                         </div>
-                          
+
                         <div class="sum-item">
                           <label>
                             MAC地址：
@@ -215,7 +215,7 @@
                             <span class="text-ellipsis">
                               MACH104-20TX-FR
                             </span>
-                          </div> 
+                          </div>
                         </div>
                         <div class="sum-wrapper-flex">
                           <div class="sum-item">
@@ -259,7 +259,7 @@
                                 </span>
                               </div>
                             </div>
-                          </div>                       
+                          </div>
                         </div>
                       </div>
                       <div class="sum-remark">
@@ -290,7 +290,7 @@
                             <span class="text-ellipsis">
                               MACH104-20TX-FR
                             </span>
-                          </div> 
+                          </div>
                         </div>
                         <div class="sum-wrapper-flex">
                           <div class="sum-item">
@@ -334,7 +334,7 @@
                                 </span>
                               </div>
                             </div>
-                          </div>                       
+                          </div>
                         </div>
                       </div>
                       <div class="sum-remark">
@@ -359,7 +359,7 @@
                             MACH104-20TX-FR
                           </span>
                         </div>
-                          
+
                         <div class="sum-item">
                           <label>
                             MAC地址：
@@ -415,7 +415,7 @@
     </section>
   </div>
 </template>
-  
+
 <script src="./devicePanelDetail.js">
 </script>
 
@@ -465,7 +465,7 @@
           height: 16px;
           background: var(--leftside-body-border-color);
         }
-        
+
       }
       .pcb-element {
         width: 24px;
@@ -565,7 +565,7 @@
                   min-width: 65px;
                 }
               }
-  
+
             }
           }
 

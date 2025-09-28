@@ -18,7 +18,7 @@ export default {
            * 关于 keyShape 可参考文档 核心概念-节点/边/Combo-图形 Shape 与 keyShape
            */
           draw(cfg, group) {
-            let { label, portType, direction, width, height, portIcon, showType, fontColor} = cfg;
+            let { label, portAlias,portType, direction, width, height, portIcon, showType, fontColor} = cfg;
             let nodeWidth = 0
             let nodeHeight = 0
             let img = ''
@@ -30,7 +30,7 @@ export default {
               nodeHeight = portType == 1? portIcon['electric'].height: portType == 2? portIcon['optical'].height: portIcon['hybrid'].height
               img = portType == 1? 'device-panel-electric-rotate.svg': portType == 2? 'device-panel-optical-rotate.svg': 'device-panel-hybrid-rotate.svg'
             }
-  
+
             let keyShape = null
             if(portType === 4) {
               keyShape = group.addShape('rect', {
@@ -45,7 +45,7 @@ export default {
                 },
                 name: 'port-pcb-design-shape',
                 draggable: true,
-              });        
+              });
             } else {
               keyShape = group.addShape('rect', {
                 attrs: {
@@ -66,7 +66,7 @@ export default {
               ['r', Math.PI / 2 * (direction - 1) ]
             ])
             keyShape.setMatrix(newKeyShapeMatrix)
-  
+
             if(img) {
               const imgShape = group.addShape('image', {
                 attrs: {
@@ -86,26 +86,32 @@ export default {
               ])
               imgShape.setMatrix(newImgShapeMatrix)
             }
-  
+
             if(showType != 3) {
-              const textShape = group.addShape('text', {
+              const cfg = {
                 attrs: {
                   x: 0,
                   y: 0,
                   textAlign: (direction == 1 || direction == 3)? 'center': direction == 2? 'left': 'right',
                   textBaseline: 'middle',
-                  text: label,
+                  text: label, // 存在端口别名时，优先显示端口别名
                   fontSize: 14,
                   fill: fontColor? fontColor: '#FFFFFF'
                 },
                 name: 'port-text-design-shape',
-              });
+              };
+
+              if (showType == 4) {
+                cfg.attrs.text = portAlias;
+              }
+
+              const textShape = group.addShape('text', cfg);
               let textShapeMatrix = textShape.getMatrix();
               if (!textShapeMatrix) textShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
-    
+
               const offsetX = (direction == 1 || direction == 3)? 0: direction == 2? (nodeHeight / 2): (-nodeHeight / 2)
               const offsetY = (direction == 2 || direction == 4)? 0: direction == 1? (-nodeHeight / 2 - 6): (nodeHeight / 2 + 9)
-    
+
               const newTextShapeMatrix = transform(textShapeMatrix, [
                 ['t', offsetX, offsetY]
               ])
@@ -155,7 +161,7 @@ export default {
         'image',
       );
     }
-  
+
   },
   methods: {
     initPortEvent() {
@@ -185,14 +191,14 @@ export default {
           maxY = this.panelHeight - height / 2
           let x = evt.x
           let y = evt.y
-          if (x < minX) { 
+          if (x < minX) {
             x = minX
           } else if (x > maxX) {
             x = maxX
           }
-          if (y < minY) { 
+          if (y < minY) {
             y = minY
-          } else if (y > maxY) {  
+          } else if (y > maxY) {
             y = maxY
           }
           const config = {
@@ -237,7 +243,7 @@ export default {
       graph.on('node:dragstart', evt => {
         this.graph.get('canvas').set('localRefresh', false)
       })
-      graph.on('node:drag', evt => { 
+      graph.on('node:drag', evt => {
         const { item } = evt;
         const model = item.getModel()
         const direction = model.direction
@@ -266,31 +272,31 @@ export default {
         maxX = this.panelWidth - horizontalWidth / 2
         maxY = this.panelHeight - verticalHeight / 2
         let flag = false
-        if (x < minX) { 
+        if (x < minX) {
           flag = true
         } else if (x > maxX) {
           flag = true
         }
-        if (y < minY) { 
+        if (y < minY) {
           flag = true
-        } else if (y > maxY) {  
+        } else if (y > maxY) {
           flag = true
         }
         if(flag) {
-          evt.stopPropagation();  
+          evt.stopPropagation();
           evt.preventDefault();
           evt.bubbles = false
           evt.propagationStopped = true
         }
       });
-      
+
       graph.on("node:dragend", (evt) => {
         if(!this.selectedItems || this.selectedItems.length == 0 || this.selectedItems.length == 1) {
-          const { item } = evt;  
+          const { item } = evt;
           const model = item.getModel()
           const direction = model.direction
           let x = model.x
-          let y = model.y 
+          let y = model.y
           let minX = 0
           let minY = 0
           let maxX = 0
@@ -313,17 +319,17 @@ export default {
           maxX = this.panelWidth - horizontalWidth / 2
           maxY = this.panelHeight - verticalHeight / 2
           let flag = false
-          if (x < minX) { 
+          if (x < minX) {
             x = minX
             flag = true
           } else if (x > maxX) {
             x = maxX
             flag = true
           }
-          if (y < minY) { 
+          if (y < minY) {
             y = minY
             flag = true
-          } else if (y > maxY) {  
+          } else if (y > maxY) {
             y = maxY
             flag = true
           }
@@ -483,7 +489,7 @@ export default {
           });
         }
       }
-    
+
       let nodes = nodeItems.map(item => item.getModel());
       const allX = nodes.map(item => item.x);
       const allY = nodes.map(item => item.y);
@@ -496,7 +502,7 @@ export default {
         case "centerHorizontal":
           const targetX = (maxX + minX) / 2;
           const avgY = (maxY - minY) / (nodes.length - 1);
-  
+
           sortableY.forEach((item, index) => {
             const offY = sortableY[0].getModel().y + index * avgY;
             result.push({ node: item, model: { ...item.getModel(), x: targetX, y: offY } })
@@ -505,13 +511,13 @@ export default {
         case "verticalCenter":
           const targetY = (maxY + minY) / 2;
           const avgX = (maxX - minX) / (nodes.length - 1);
-          
+
           sortableX.forEach((item, index) => {
             const offX = sortableX[0].getModel().x + index * avgX;
             result.push({ node: item, model: { ...item.getModel(), x: offX, y: targetY } })
           })
         break;
-    
+
         default:
           break;
       }

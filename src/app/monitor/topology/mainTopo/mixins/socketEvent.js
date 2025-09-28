@@ -165,6 +165,8 @@ export default {
               this.getLeftTree()?.getCategoryTree();
             });
           }
+
+          this.sortLayerOrder();
         }
 
         if (val.topology_indicator) {
@@ -257,7 +259,7 @@ export default {
         graphTool.clearEagleEye();
 
       } catch (error) {
-        console.trace("error", error);
+        console.error("error", error);
       }
     },
 
@@ -287,6 +289,8 @@ export default {
 
         const graphTool = new GraphTool(this.graph);
         graphTool.clearEagleEye();
+
+        this.sortLayerOrder();
       }
     },
 
@@ -357,6 +361,8 @@ export default {
             });
           }
         });
+
+        this.sortLayerOrder();
       }
     },
 
@@ -585,6 +591,8 @@ export default {
 
         const graphTool = new GraphTool(this.graph);
         graphTool.clearEagleEye();
+
+        this.sortLayerOrder();
       }
     },
   },

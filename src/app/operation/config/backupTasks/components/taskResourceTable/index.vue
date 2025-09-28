@@ -94,15 +94,19 @@
     >
       <div class="dialog-wrapper" v-loading="resourceDialog.loading">
         <div class="dialog-table">
-          <hite-main-table
-            v-if="resourceDialog.show"
-            :immediate="false"
-            ref="resourceTableInDialog"
-            v-model="resourceDialog.config"
-            :page="resourceDialog.page"
-            @load="loadPage"
-          >
-          </hite-main-table>
+          <el-form class="empty-form">
+            <el-form-item>
+              <hite-main-table
+                v-if="resourceDialog.show"
+                :immediate="false"
+                ref="resourceTableInDialog"
+                v-model="resourceDialog.config"
+                :page="resourceDialog.page"
+                @load="loadPage"
+              >
+              </hite-main-table>
+            </el-form-item>
+          </el-form>
         </div>
       </div>
       <span

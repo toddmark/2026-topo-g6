@@ -179,6 +179,12 @@ export default {
       }];
       if (["perf", "storm", "trap", "syslog", "ip"].includes(alarmType)) {
         query.filters = JSON.stringify(filters);
+
+        // 性能告警不统计离线告警
+        if (alarmType === "perf") {
+          query.isJoinOffline = false;
+        }
+
         this.$toPage({
           name: 'alarmHistoryPage',
           query: query

@@ -1,3 +1,4 @@
+import { getObject } from "@/utils/index";
 import metaResource from "@/app/components/meta/resource/index.vue";
 import topoSelect from "@/app/components/topo/select/index.vue";
 import credentialTable from "@/app/components/credential/table/index.vue";
@@ -38,6 +39,10 @@ export default {
       // 引用组件时，如果传入mode属性，且值是component，则是当作组件用，呈现的方式是父子组件引用；不传或者其它值时，则是页面，通过路由跳转过来
       type: String,
       default: "router",
+    },
+    props: {
+      type: Object,
+      default: () => ({}),
     },
   },
   data() {
@@ -88,6 +93,9 @@ export default {
     isShowCredential() {
       const keys = ["credentialList"];
       return keys.some((key) => !this.hideMap[key]);
+    },
+    methodProps() {
+      return getObject(this.props.method);
     },
   },
   watch: {

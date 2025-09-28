@@ -233,10 +233,7 @@
                     v-model="testForm.version"
                     @change="versionChange"
                     :options="[{
-                      label: 'V1',
-                      value: 1
-                    }, {
-                      label: 'V2C',
+                      label: 'V1/V2C',
                       value: 2
                     }, {
                       label: 'V3',
@@ -359,7 +356,7 @@
             </hite-col>
           </hite-row>
           <hite-row>
-            <el-col :span="12" v-if="[1, 2].some(v => v == testForm.version) && testForm.handlerType != 4">
+            <el-col :span="12" v-if="testForm.version == 2 && testForm.handlerType != 4">
               <hite-form-item label="共同体名" prop="readCommunity">
                 <hite-input-password
                   v-model="testForm.readCommunity"
@@ -371,7 +368,7 @@
                 ></hite-input-password>
               </hite-form-item>
             </el-col>
-            <el-col :span="12" v-else-if="[1, 2].some(v => v == testForm.version)">
+            <el-col :span="12" v-else-if="testForm.version == 2">
               <hite-form-item label="共同体名" prop="writeCommunity">
                 <hite-input-password
                   v-model="testForm.writeCommunity"

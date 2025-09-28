@@ -71,7 +71,7 @@ export default {
       graphData: { nodes: [] },
       dragElementType: "",
       portSettingVisible: false,
-      showTypeOptions: [{label: '序号', value: 1}, {label: '不显示', value: 3}],
+      showTypeOptions: [{label: '序号', value: 1}, {label: '端口别名', value: 4}, {label: '不显示', value: 3}],
       fontColorOptions: [{label: '白色', value: '#FFFFFF'}, {label: '黑色', value: '#000000'}],
       mountNodeId: this.randomName(12),
       resourceClassOptions: [],
@@ -118,7 +118,8 @@ export default {
             portType: dm.type,
             portIcon: this.form.portIcon,
             showType: this.form.showType,
-            fontColor: this.form.fontColor
+            fontColor: this.form.fontColor,
+            portAlias: dm.portAlias,
           }))
         } else {
           // this.$message.error(res.message);

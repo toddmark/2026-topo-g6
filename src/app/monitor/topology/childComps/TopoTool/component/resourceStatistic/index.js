@@ -1,41 +1,34 @@
-<template>
-  <div>
-    <!-- -->
-    <el-table
-      class="statistic-table"
-      header-row-class-name="table-header"
-      :data="tableData"
-      border
-      height="300"
-      :summary-method="getSummaries"
-      show-summary
-    >
-      <el-table-column prop="metaClass" label="资源类型" width="150">
-      </el-table-column>
-      <el-table-column prop="count" sortable label="数量"> </el-table-column>
-      <el-table-column prop="onLine" sortable label="在线"> </el-table-column>
-      <el-table-column prop="offLine" sortable label="离线"> </el-table-column>
-      <el-table-column prop="unknown" sortable label="未知"> </el-table-column>
-    </el-table>
-  </div>
-</template>
-
-<script>
+import { exportResourceStatisticExcel } from "@/api/topology";
 import { groupBy } from "lodash";
 export default {
   name: "ResourceStatistic",
-
+  props: {
+    topologyId: {
+      type: Number,
+      default: -1,
+    },
+  },
   data() {
     return {
       tableData: [],
+      visible: false,
+      resourceTypePage: [], // 资源类型列表数据
+      resourceTypeTableConfig: {
+        height: 500,
+        columns: [
+          {
+            label: "资源类型",
+            name: "metaClass",
+          },
+        ],
+      },
     };
   },
 
   mounted() {},
 
   methods: {
-    showStatistic({graph}) {
-      console.log('gg',graph);
+    showStatistic({ graph }) {
       this.tableData = [];
       try {
         // ! this code may carsh because of config is null or undefined, so using trycatch in case of this situation.
@@ -58,6 +51,7 @@ export default {
             onLine: 0,
             offLine: 0,
             unknown: 0,
+            name: item[0],
           };
 
           item[1].forEach((device) => {
@@ -82,6 +76,18 @@ export default {
       } catch (error) {
         console.error(error);
       }
+    },
+
+    // 加载资源类型列表
+    loadResourceTypeList() {
+      // 构造分页数据
+      const pageData = this.tableData.map((type, index) => ({
+        metaClass: type.metaClass,
+        name: type.name,
+        id: index,
+      }));
+
+      this.resourceTypePage = pageData;
     },
 
     getSummaries(param) {
@@ -110,6 +116,27 @@ export default {
 
       return sums;
     },
+
+    // 关闭对话框
+    closeDialog() {
+      this.visible = false;
+    },
+    openExport() {
+      this.visible = true;
+    },
+
+    confirm() {
+      const selection = this.$refs.resourceTypeTable.getSelection();
+      exportResourceStatisticExcel({
+        id: this.topologyId,
+        metaClassList: selection.map((item) => item.name),
+      }).then((res) => {
+        this.$message.success("导出成功");
+        this.closeDialog();
+      }).catch((err) => {
+        this.$error("导出失败");
+        this.closeDialog();
+      });
+    },
   },
 };
-</script>

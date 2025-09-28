@@ -502,9 +502,9 @@ export default {
           this.viewTimer = setTimeout(() => {
             // const nowData = this.graph.save();
             // this.graph.changeData(nowData);
-            this.graph.getNodes().forEach(node => {
-              node.update({});
-            })
+            // this.graph.getNodes().forEach(node => {
+              // node.update({});
+            // })
             this.graph.getEdges().forEach(edge => {
               edge.update({});
             })

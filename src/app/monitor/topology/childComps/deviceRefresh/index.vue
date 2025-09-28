@@ -946,8 +946,16 @@ export default {
         }
         return acc;
       }, []);
+      let checkData = false;
 
       if (groupedData.length === 0) {
+        checkData = true;
+        if (this.form.metaClass === "siemensplc" && this.form.profinetScan === 1) {
+          checkData = false;
+        }
+      }
+
+      if (checkData) {
         this.$errorTip("请至少选择一种协议");
         return;
       }

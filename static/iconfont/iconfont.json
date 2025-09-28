@@ -6,6 +6,13 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "45615889",
+      "name": "端口列表",
+      "font_class": "duankouliebiao",
+      "unicode": "e705",
+      "unicode_decimal": 59141
+    },
+    {
       "icon_id": "45424826",
       "name": "更新资产信息",
       "font_class": "gengxinzichanxinxi",

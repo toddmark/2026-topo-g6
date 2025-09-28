@@ -77,6 +77,7 @@ export default {
           if (this.mode === 'quick' && this.$refs.quickMode?.fetchIpLicense) {
             this.$refs.quickMode.fetchIpLicense();
             this.$refs.quickMode.allCredentials = false;
+            this.$refs.quickMode.$refs['discoverForm'].clearValidate();
           } else if (this.mode === 'advance' && this.$refs.advanceMode?.fetchIpLicense) {
             this.$refs.advanceMode.fetchIpLicense();
           }

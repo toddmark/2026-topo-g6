@@ -4,7 +4,6 @@ import {
   querySubnet,
   querySubnetResources,
   changeNodeVisible,
-  getQueryPage,
 } from "./utils/request";
 import SubnetTable from "./components/subnetTable/index.vue";
 import SubnetCTabs from "./components/subnetCTabs/index.vue";
@@ -12,6 +11,7 @@ import HiddenSwitch from "./components/hiddenSwitch/index.vue";
 import AllSubnetPage from "./components/allSubnetPage/index.vue";
 
 import { ALL, HIDDEN } from "./components/hiddenSwitch/utils/constant";
+import { getIsSubnetDisplayName, setSubnetIsDisplayName } from "./utils/index";
 
 export default {
   name: "SubnetManagement",
@@ -19,6 +19,7 @@ export default {
   data() {
     return {
       hiddenSwitchVal: HIDDEN,
+      isDisplayName: getIsSubnetDisplayName(),
       filterText: "", // text to filter tree
       tree: [],
       // 选中的节点
@@ -42,17 +43,12 @@ export default {
     filterText(val) {
       this.filterTree(val);
     },
+    isDisplayName(val) {
+      setSubnetIsDisplayName(val);
+    },
   },
   created() {
-    const promList = [];
-
-    promList.push(this.querySubnet());
-    promList.push(this.querySubnetResources());
-
-    Promise.all(promList).then(() => {
-      const firstNode = this.tree[0];
-      this.setCurrentNode(firstNode);
-    });
+    this.refresh();
   },
   activated() {
     this.refresh();
@@ -76,6 +72,21 @@ export default {
         this.subnetResourceMap.set(id, item);
       });
     },
+    // 在子网节点上添加label
+    hangLabelOnTree() {
+      levelOrderTraversal({
+        root: this.tree,
+        cb: ({ node }) => {
+          const { resourceId } = node;
+          const resource = this.subnetResourceMap.get(resourceId);
+
+          if (!resource) return;
+          node.label = resource.label;
+        },
+      });
+
+      this.tree = [...this.tree];
+    },
     // 树节点的内容区的渲染
     renderContent(h, { data }) {
       // 是否是 “IP汇总”
@@ -85,11 +96,15 @@ export default {
       const onlineCount = getNumber(data.onlineCount);
       // 是否大于0
       const isGreaterThan0 = onlineCount > 0;
+      const isShowLabel = this.isDisplayName && data.label;
+      const displayLabel = `${data.subnet}${
+        isShowLabel ? ` (${data.label})` : ""
+      }`;
 
       return (
         <div class="custom-tree-node">
-          <div class="label-icon" title={data.subnet}>
-            {data.subnet}
+          <div class="label-icon" title={displayLabel}>
+            {displayLabel}
           </div>
 
           {!ifTotal && isGreaterThan0 ? (
@@ -185,22 +200,27 @@ export default {
       promList.push(this.querySubnetResources());
 
       Promise.all(promList).then(() => {
+        // 挂载label
+        this.hangLabelOnTree();
+
         // 当前选中节点，在新树中是否存在
         let nodeOnTheTree = null;
 
-        levelOrderTraversal({
-          root: this.tree,
-          cb: ({ node }) => {
-            const { id } = node;
-            const ifFinded = id === this.selectedData.id;
+        if (this.selectedData) {
+          levelOrderTraversal({
+            root: this.tree,
+            cb: ({ node }) => {
+              const { id } = node;
+              const ifFinded = id === this.selectedData.id;
 
-            if (ifFinded) {
-              nodeOnTheTree = node;
-            }
+              if (ifFinded) {
+                nodeOnTheTree = node;
+              }
 
-            return ifFinded;
-          },
-        });
+              return ifFinded;
+            },
+          });
+        }
 
         // 刷新时判断当前节点是否还在树上
         if (nodeOnTheTree) {

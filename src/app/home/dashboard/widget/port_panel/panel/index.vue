@@ -1027,7 +1027,8 @@ export default {
             y: dm.y,
             portType: dm.type,
             portData: portData,
-            panel: this.form.panel
+            panel: this.form.panel,
+            portAlias: dm.portAlias,
           })
           portItemIndex++
         } else if (dm.type == 4) {
@@ -1051,7 +1052,8 @@ export default {
             pcbSlotImg: img,
             pcbSlotWidth: dm.width,
             pcbSlotHeight: dm.height,
-            panel: this.form.panel
+            panel: this.form.panel,
+            portAlias: dm.portAlias,
           })
           if(slot && pcb) {
             // let pcbElectricIndex = -1
@@ -1102,7 +1104,8 @@ export default {
                     portType: portInfo.type,
                     portData: portData,
                     pcb: pcb,
-                    panel: this.form.panel
+                    panel: this.form.panel,
+                    portAlias: portInfo.portAlias,
                   })
                 }
               }
@@ -1209,7 +1212,9 @@ export default {
             img = 'wd-port-panel-electric-notWorking'
             isUnknownState = true
           }
-          this.htmlData.push({...portItem, img: img, isUnknownState: isUnknownState, key: portItem.id + this.randomName(6), typeKey: 1})
+
+          const bwUsage = this.__toFixed({ value: portItem.bwUsage, isSigFigValue: true })
+          this.htmlData.push({...portItem, img: img, bwUsage, isUnknownState: isUnknownState, key: portItem.id + this.randomName(6), typeKey: 1})
         } else if(portItem.portType === 2) {
           let img = 'wd-port-panel-optical-working'
           let isUnknownState = false
@@ -1228,7 +1233,8 @@ export default {
             img = 'wd-port-panel-optical-notWorking'
             isUnknownState = true
           }
-          this.htmlData.push({...portItem, img: img, isUnknownState: isUnknownState, key: portItem.id + this.randomName(6), typeKey: 2})
+          const bwUsage = this.__toFixed({ value: portItem.bwUsage, isSigFigValue: true })
+          this.htmlData.push({...portItem, img: img, bwUsage, isUnknownState: isUnknownState, key: portItem.id + this.randomName(6), typeKey: 2})
         }
       }
 
@@ -1667,6 +1673,8 @@ export default {
         this.loading = true
         resourceService.updatePort(params).then(res => {
           if (res.status === 200) {
+            // 提示成功
+            this.$success(res.message);
             this.refreshPortStatus({ data });
           } else {
             this.loading = false

@@ -46,41 +46,102 @@
           </hite-button>
         </div>
         <div class="dropdown-menu-main-body">
-          <hite-ip-address
-            ref="begin"
-            v-model="_begin"
-            :isDispatchChange="false"
-            :isDispatchBlur="false"
-            @ip-cursor-at-end="beginIpCursorAtEnd"
-          ></hite-ip-address>
-          <span class="ip-split" v-if="_mode == 'subnet'" key="ipSplit">/</span>
-          <hite-form class="subnet-form" inline>
-            <hite-form-item class="subnet-form-item">
-              <hite-radio-group
-                v-if="_mode == 'subnet'"
-                v-model="_end"
-                key="subnetRadioGroup"
-                class="ip-radio-group"
-                type="button"
-                :options="subnetOptions"
-              ></hite-radio-group>
-            </hite-form-item>
-            <hite-form-item class="subnet-form-item">
-              <div v-if="_mode == 'subnet'" class="select-subnet-wrapper">
-                <subnet-select v-model="networkAddress"></subnet-select>
-              </div>
-            </hite-form-item>
-          </hite-form>
-          <span class="ip-split" v-if="_mode == 'range'" key="ipSplit2">-</span>
-          <hite-ip-address
-            v-if="_mode == 'range'"
-            key="subnetEnd"
-            ref="end"
-            v-model="_end"
-            :isDispatchChange="false"
-            :isDispatchBlur="false"
-            @ip-cursor-at-start="endIpCursorAtStart"
-          ></hite-ip-address>
+          <template v-if="_mode == 'ip'">
+            <hite-ip-address
+              v-if="ipMode === SINGLE"
+              ref="begin"
+              v-model="_begin"
+              :isDispatchChange="false"
+              :isDispatchBlur="false"
+              @ip-cursor-at-end="beginIpCursorAtEnd"
+            ></hite-ip-address>
+            <div v-else class="ip-textarea">
+              <hite-form class="empty-form" inline>
+                <hite-form-item>
+                  <hite-input
+                    v-model="ipString"
+                    ref="ipStringInput"
+                    placeholder="请输入"
+                    type="textarea"
+                    maxlength="255"
+                    :autosize="{ minRows: 2, maxRows: 6 }"
+                    @blur="handleIpStringBlur"
+                    @focus="handleIpStringFocus"
+                    @keydown.enter.native="handleIpTextAreaKeyDown"
+                  ></hite-input>
+                </hite-form-item>
+              </hite-form>
+            </div>
+
+            <div class="ip-form-container">
+              <hite-tooltip v-if="ipMode === BATCH" placement="top">
+                <div slot="content">
+                  <div>1.批量添加IP时，注意每行一个IP地址</div>
+                  <div>2.选中输入框，通过空格换行增加更多IP</div>
+                </div>
+                <div class="icon-wrapper">
+                  <i class="iconfont">&#xe6f0;</i>
+                </div>
+              </hite-tooltip>
+              <hite-form class="ip-form" inline>
+                <hite-form-item class="ip-form-item">
+                  <hite-radio-group
+                    v-model="ipMode"
+                    key="ipRadioGroup"
+                    class="ip-radio-group"
+                    type="button"
+                    :options="ipOptions"
+                  ></hite-radio-group>
+                </hite-form-item>
+              </hite-form>
+            </div>
+          </template>
+
+          <template v-else-if="_mode == 'subnet'">
+            <hite-ip-address
+              ref="begin"
+              v-model="_begin"
+              :isDispatchChange="false"
+              :isDispatchBlur="false"
+              @ip-cursor-at-end="beginIpCursorAtEnd"
+            ></hite-ip-address>
+            <span class="ip-split" key="ipSplit">/</span>
+            <hite-form class="subnet-form" inline>
+              <hite-form-item class="subnet-form-item">
+                <hite-radio-group
+                  v-model="_end"
+                  key="subnetRadioGroup"
+                  class="ip-radio-group"
+                  type="button"
+                  :options="subnetOptions"
+                ></hite-radio-group>
+              </hite-form-item>
+              <hite-form-item class="subnet-form-item">
+                <div class="select-subnet-wrapper">
+                  <subnet-select v-model="networkAddress"></subnet-select>
+                </div>
+              </hite-form-item>
+            </hite-form>
+          </template>
+
+          <template v-else-if="_mode == 'range'">
+            <hite-ip-address
+              ref="begin"
+              v-model="_begin"
+              :isDispatchChange="false"
+              :isDispatchBlur="false"
+              @ip-cursor-at-end="beginIpCursorAtEnd"
+            ></hite-ip-address>
+            <span class="ip-split" key="ipSplit2">-</span>
+            <hite-ip-address
+              key="subnetEnd"
+              ref="end"
+              v-model="_end"
+              :isDispatchChange="false"
+              :isDispatchBlur="false"
+              @ip-cursor-at-start="endIpCursorAtStart"
+            ></hite-ip-address>
+          </template>
         </div>
       </div>
     </el-dropdown-menu>
@@ -192,6 +253,7 @@
       background-color: var(--basic-bg-color);
       border-color: var(--basic-border-color);
       min-width: 36px;
+      border-radius: 0;
     }
 
     .el-radio-button__orig-radio:checked + .el-radio-button__inner {
@@ -205,14 +267,52 @@
   }
 }
 
-.subnet-form {
+.subnet-form,
+.ip-form {
   font-size: 0;
 }
 
-.subnet-form-item {
+.ip-textarea {
+  width: 168px;
+  ::v-deep {
+    .el-textarea .el-textarea__inner {
+      padding: 5px;
+    }
+  }
+}
+
+.ip-form-container {
+  padding-left: 43px;
+  position: relative;
+  .icon-wrapper {
+    position: absolute;
+    left: 3px;
+    top: 0;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    .iconfont {
+      font-size: 16px;
+      color: #39adff;
+      cursor: default;
+    }
+  }
+}
+
+.subnet-form-item,
+.ip-form-item {
   padding-right: 0 !important;
   margin-right: 0 !important;
   margin-bottom: 0 !important;
+}
+
+.empty-form {
+  ::v-deep {
+    .el-form-item {
+      padding-right: 0 !important;
+      margin-right: 0 !important;
+    }
+  }
 }
 </style>
 <style lang="scss">

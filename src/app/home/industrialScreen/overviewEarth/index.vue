@@ -25,7 +25,7 @@
               </video>
             </div>
             <div
-              class="ball perf clickable"
+              class="ball perf "
               :style="
                 'right:' +
                 (294 * ratio + 49 * (ratio - 1)) +
@@ -39,7 +39,7 @@
               <span class="ball-label"> 性能告警 </span>
             </div>
             <div
-              class="ball offline clickable"
+              class="ball offline "
               :style="
                 'right:' +
                 (100 * ratio + 49 * (ratio - 1)) +
@@ -53,7 +53,7 @@
               <span class="ball-label"> 离线告警 </span>
             </div>
             <div
-              class="ball ip clickable"
+              class="ball ip "
               :style="
                 'right:' +
                 (206 * ratio + 49 * (ratio - 1)) +
@@ -67,7 +67,7 @@
               <span class="ball-label"> IP告警 </span>
             </div>
             <div
-              class="ball storm clickable"
+              class="ball storm "
               :style="
                 'left:' +
                 (94 * ratio + 49 * (ratio - 1)) +
@@ -81,7 +81,7 @@
               <span class="ball-label"> 网络风暴告警 </span>
             </div>
             <div
-              class="ball ringChange clickable"
+              class="ball ringChange "
               :style="
                 'left:' +
                 (264 * ratio + 49 * (ratio - 1)) +
@@ -95,7 +95,7 @@
               <span class="ball-label"> 环网切换 </span>
             </div>
             <div
-              class="ball trap clickable"
+              class="ball trap "
               :style="
                 'left:' +
                 (-25 * ratio + 49 * (ratio - 1)) +
@@ -109,7 +109,7 @@
               <span class="ball-label"> Trap告警 </span>
             </div>
             <div
-              class="ball syslog clickable"
+              class="ball syslog "
               :style="
                 'left:' +
                 (215 * ratio + 49 * (ratio - 1)) +

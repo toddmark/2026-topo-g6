@@ -2,7 +2,7 @@ import DiscoveryDialog from "@/app/discovery/quick/dialog.vue";
 import TopoListLocation from "@/app/monitor/topology/childComps/TopoListLocation.vue";
 import metaResource from "@/app/components/meta/resource/index.vue";
 import ResultDialog from "@/app/components/discover/resultDialog/index.vue";
-import ResourceStatistic from "./component/ResourceStatistic.vue";
+import ResourceStatistic from "./component/resourceStatistic/index.vue";
 
 import utils from "@/utils/utils.js";
 
@@ -1081,6 +1081,9 @@ export default {
         linkConfig.fontSize || 12 || Math.round((boxWidth * 12) / 50);
       let indexHeight = (16 * textFontSize) / 16;
       if (linkConfig.nodeLabelType && linkConfig.nodeLabelType.length > 0) {
+        if (typeof linkConfig.nodeLabelType === "string") {
+          linkConfig.nodeLabelType = [linkConfig.nodeLabelType];
+        }
         const labelShapes = linkConfig.nodeLabelType.map(
           (label) => `node-text-shape-${label}`
         );

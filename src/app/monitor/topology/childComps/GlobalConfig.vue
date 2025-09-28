@@ -1,7 +1,7 @@
 <template>
   <div>
     <!-- -->
-    <hite-dialog title="全局设置" :visible.sync="visible" width="60%" top="10vh" @close="closeDialog">
+    <hite-dialog title="全局配置" :visible.sync="visible" width="60%" top="10vh" @close="closeDialog">
       <hite-collapse>
         <hite-form :model="form" label-position="right" label-width="140px" ref="form" class="content-form">
           <hite-collapse-item title="图元" name="1">

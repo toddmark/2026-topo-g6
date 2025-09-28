@@ -4,9 +4,9 @@
       <div class="main-content">
         <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="loadPage">
           <template #headers>
-            <hite-button @click="goAdd" permission="resource:discoveryPlan:add">新增</hite-button>
-            <hite-button @click="batchDel" permission="resource:discoveryPlan:del">删除</hite-button>
-            <hite-button @click="discoveryNewDevice" permission="resource:discoveryPlan:add" v-if="$ifLikeAdministrator()">新设备发现</hite-button>
+            <hite-button key="add" @click="goAdd" permission="resource:discoveryPlan:add">新增</hite-button>
+            <hite-button key="del" @click="batchDel" permission="resource:discoveryPlan:del">删除</hite-button>
+            <hite-button key="newDevice" @click="discoveryNewDevice" permission="resource:discoveryPlan:add" v-if="$ifLikeAdministrator()">新设备发现</hite-button>
           </template>
         </hite-main-table>
       </div>

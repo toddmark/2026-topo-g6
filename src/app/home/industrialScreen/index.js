@@ -63,7 +63,7 @@ export default {
       refreshKey: 0,
       resizeObserver: null,
       centerData: null,
-      title: "海得工业智能网管软件",
+      title: "海得工业网管",
       headerBgLottieOptions: {
         jsonData: headerBgJSON,
       },

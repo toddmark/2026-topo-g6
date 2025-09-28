@@ -1015,8 +1015,21 @@ export default {
       return '--' + unit;
     }
   },
+  /**
+   * 根据指标项是否在factor_1024.json配置文件中，判断 divisor，最多保留2位小数
+   * @param {Object} params - 参数对象
+   * @param {number} params.value - 需要格式化的值
+   * @param {boolean} [params.isSigFigValue=false] - 是否是有效数字
+   * @param {boolean} [params.remove0FromEnd=true] - 是否删除末尾的0
+   * @returns {string} - 格式化后的值
+   */
   __toFixed(params = {}) {
-    const { value, fixed, remove0FromEnd = true } = params;
+    const { value, isSigFigValue = false, remove0FromEnd = true } = params;
+    let { fixed = 2 } = params;
+
+    if (isSigFigValue) {
+      fixed = this.__getDecimalPlaces({ num: value, defaultFractionDigits: fixed })
+    }
 
     let result = value.toFixed(fixed);
 

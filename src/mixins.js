@@ -260,7 +260,15 @@ Vue.mixin({
       let to = this.$route;
       let root = this.$root;
       let appMain = this.findAppMain(root.$children);
-      this.$deleteCache(view.path, appMain);
+
+      if (options) {
+        this.$store.state.tagsView.refreshPath = options;
+        if (options.action !== 'refresh') {
+          this.$deleteCache(view.path, appMain);
+        }
+      } else {
+        this.$deleteCache(view.path, appMain);
+      }
       let { fullPath } = to;
       // 如果操作是删除其他标签页，那么不刷新当前 //http://192.168.7.24:8585/browse/NMS2-9329
       if (options === null || options?.action === 'refresh') {
@@ -270,9 +278,6 @@ Vue.mixin({
       } else {
         // 但是要防止其他分组中的不刷新 // http://192.168.7.24:8585/browse/NMS2-9727
         this.$forceUpdate();
-      }
-      if (options) {
-        this.$store.state.tagsView.refreshPath = options;
       }
     },
     $deleteStore(rt) {

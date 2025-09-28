@@ -115,7 +115,7 @@
                 </hite-form-item>
               </hite-col>
             </template>
-            <hite-col v-if="ifV2 || ifV1" :span="12" key="parameters.communityRead">
+            <hite-col v-if="ifV2" :span="12" key="parameters.communityRead">
               <hite-form-item
                 label="读共同体名"
                 prop="parameters.communityRead"
@@ -141,7 +141,7 @@
                 />
               </hite-form-item>
             </hite-col>
-            <hite-col v-if="ifV2 || ifV1" :span="12" key="parameters.communityWrite">
+            <hite-col v-if="ifV2" :span="12" key="parameters.communityWrite">
               <hite-form-item
                 label="写共同体名"
                 prop="parameters.communityWrite"

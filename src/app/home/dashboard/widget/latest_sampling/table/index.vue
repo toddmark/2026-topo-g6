@@ -35,7 +35,7 @@
                   <div :ref="'expand-right-table-wrapper' + expand.row.name"
                     :class="['expand-right-table-wrapper', {'expand-right-table-wrapper-adaptive': expand.row.zoom}]">
                     <template v-if="refreshTable">
-                      <hite-static-table ref="indicatorItemsTable" :config="indicatorItemsTableConfig"
+                      <hite-static-table :ref="'indicatorItemsTable' + expand.row.name" :config="indicatorItemsTableConfig"
                         v-model="expand.row.itemPage" no-hover v-if="!expand.row.showType">
                         <template v-slot:row="scope">
                           <template v-if="scope.column.name == 'preValue'">
@@ -177,12 +177,12 @@
       @close="closeChartTable">
       <div class="dialog-wrapper">
         <el-radio-group class="now-and-past-panel" v-model="showChartType" @change="changeChartType">
-          <el-radio v-if="chartTableParentRow && chartTableParentRow.persistence" label="history">历史数据</el-radio>
-          <el-radio label="real">实时数据</el-radio>
+          <el-radio v-if="isShowHistoryChart({ parent: chartTableParentRow })" label="history">历史数据</el-radio>
+          <el-radio v-if="isShowRealTimeChart({ parent: chartTableParentRow })" label="real">实时数据</el-radio>
         </el-radio-group>
-        <history-chart v-if="showHistoryChartVisible && showChartType === 'history' && chartTableParentRow && chartTableParentRow.persistence" :data="indicatorItemsChartForm"
+        <history-chart v-if="showHistoryChartVisible && showChartType === 'history' && isShowHistoryChart({ parent: chartTableParentRow })" :data="indicatorItemsChartForm"
           :frequency="this.settingData.frequency" @isBusy="isBusy" />
-        <real-time-chart v-if="showRealTimeChartVisible && showChartType === 'real'" :data="indicatorItemsChartForm"
+        <real-time-chart v-if="showRealTimeChartVisible && showChartType === 'real' && isShowRealTimeChart({ parent: chartTableParentRow })" :data="indicatorItemsChartForm"
           @isBusy="isBusy" @close="closeChartTable" />
       </div>
       <div slot="footer" class="dialog-footer">
@@ -198,6 +198,7 @@
 
 <script>
 import { cloneDeep } from "lodash";
+import { getObject } from "@/utils/index";
 import widgetService from '@/api/home/widget/widgetService.js';
 import HistoryChart from "./historyChart.vue";
 import RealTimeChart from "./realTimeChart.vue";
@@ -291,8 +292,6 @@ export default {
       refreshTable: true,
       notShowName: ["cs_tcp_connect"]
     }
-  },
-  computed: {
   },
   created() {
     this.isUseInDialog = this.checkDialogContext();
@@ -507,22 +506,39 @@ export default {
         this.showChartTable({ row: newRow, parent });
       }
     },
+    // 是否展示历史图表
+    isShowHistoryChart(args = {}) {
+      const parent = getObject(args.parent);
+      return parent.persistence;
+    },
+    // 是否展示实时图表
+    isShowRealTimeChart(args = {}) {
+      const parent = getObject(args.parent);
+      // 端口流量表
+      const excludeIndicatorNames = ["ifstream"];
+      return (
+        parent.name &&
+        !excludeIndicatorNames.includes(parent.name)
+      );
+    },
     showChartTable({ row, parent }) {
       row = cloneDeep(row);
 
-      this.showChartTableVisible = true;
-      this.chartTableRow = row;
-      this.chartTableParentRow = parent;
-
-      this.chartTableParentRow.persistence = true
-
-      // 如果是持久化指标，显示历史数据，否则显示实时数据
-      if (this.chartTableParentRow.persistence) {
+      // 如果是持久化指标，默认显示历史数据，否则显示实时数据
+      if (this.isShowHistoryChart({ parent })) {
+        this.showChartTableVisible = true;
+        this.chartTableRow = row;
+        this.chartTableParentRow = parent;
         this.showChartType = "history";
         this.showHistoryChart({ row, parent });
-      } else {
+      } else if (this.isShowRealTimeChart({ parent })) {
+        this.showChartTableVisible = true;
+        this.chartTableRow = row;
+        this.chartTableParentRow = parent;
         this.showChartType = "real";
         this.showRealTimeChart({ row, parent });
+      } else {
+        this.$warn("请在性能监控规则的高级设置中开启历史记录!");
       }
     },
     handleChartCellClick({ row, parent }) {
@@ -802,6 +818,12 @@ export default {
         this.refreshExpandedRow({ row });
         this.loadExpandData(row)
       }
+
+      setTimeout(() => {
+        this.indicatorPage.forEach(item => {
+          this.$refs['indicatorItemsTable' + item.name]?.$refs.table.doLayout()
+        })
+      }, 60);
     },
     toggleRowExpansion(row) {
       this.$refs.indicatorTable.toggleRowExpansion(row)

@@ -11,7 +11,7 @@
       draggable=".tab-item-container" @end="handleDrag">
       <!-- tab-item-container 不要设置其他样式，有其他样式在.tab-item中设置 -->
       <div class="tab-item-container" :class="['tab-item-index' + index]" v-for="(tag, index) in visitedViews"
-        :key="tag.fullPath" :data-path="tag.fullPath">
+        :key="tag.path" :data-path="tag.path">
         <div class="tab-item" :class="[tag.path === $route.path ? 'active' : '']"
           @contextmenu.prevent="openMenu(tag, $event)">
           <hite-tooltip effect="dark" :content="getTabText(tag)" placement="top">
@@ -115,7 +115,12 @@
       </ul>
       <div class="switch-btn more-btn" v-show="showSwitch" @click.stop="showMoreList = !showMoreList" slot="reference">
         <!-- <i class="iconfont switch-icon">&#xe622;</i> -->
-        更多<i class="el-icon-arrow-down el-icon--right"></i>
+        更多
+        <i
+          class="el-icon--right"
+          :class="showMoreList ? 'el-icon-arrow-up' : 'el-icon-arrow-down'"
+        >
+        </i>
       </div>
     </el-popover>
 
@@ -156,7 +161,7 @@ export default {
       rightDisabled: true,
       posIndex: 0,
       scrollStep: 100,
-      moveStep: 244,
+      moveStep: 240,
       customMenuId: this.randomName(12),
       tranlateX: 0, // useless
       showMoreList: false,
@@ -230,7 +235,7 @@ export default {
         document.getElementById("app").classList.add("transitionTabs");
       }
       this.$nextTick(() => {
-        this.currentRouteToLeftFirst(val);
+        this.moveToCorrentPosition(val);
       });
       // this.$nextTick(() => {
       //   setTimeout(() => {
@@ -358,6 +363,7 @@ export default {
         this.showSwitch = false;
         info.dragWrapper.style.transform = "translateX(0px)";
       }
+      this.moveTagsWhenClick();
     },
     hanldeTagsViewContainerResize: debounce(function () {
       this.handleVisitedViewChange();
@@ -371,17 +377,16 @@ export default {
       this.observer?.disconnect();
       this.observer = null;
     },
-    scrollToLastTag() {
-      return;
-      const containerWidth = document.querySelector(
-        ".tags-view-container"
-      ).offsetWidth;
-      const dragWrapper = document.querySelector(".drag-wrapper");
-      const dragWrapperWidth = dragWrapper.offsetWidth;
-      const transform = dragWrapperWidth - containerWidth;
+    // scrollToLastTag() {
+    //   const containerWidth = document.querySelector(
+    //     ".tags-view-container"
+    //   ).offsetWidth;
+    //   const dragWrapper = document.querySelector(".drag-wrapper");
+    //   const dragWrapperWidth = dragWrapper.offsetWidth;
+    //   const transform = dragWrapperWidth - containerWidth;
 
-      dragWrapper.style.transform = "translateX(-" + transform + "px)";
-    },
+    //   dragWrapper.style.transform = "translateX(-" + transform + "px)";
+    // },
     tabsRoll(e) {
       if (!this.showSwitch) {
         return;
@@ -635,9 +640,9 @@ export default {
           }
 
           // move to last tag in next event loop
-          setTimeout(() => {
-            this.scrollToLastTag();
-          }, 0);
+          // setTimeout(() => {
+          //   this.scrollToLastTag();
+          // }, 0);
         } else {
           this.$toPage({ name: this.homeMenuName });
           setTimeout(() => {
@@ -676,9 +681,9 @@ export default {
         }
 
         // move to last tag in next event loop
-        setTimeout(() => {
-          this.scrollToLastTag();
-        }, 0);
+        // setTimeout(() => {
+        //   this.scrollToLastTag();
+        // }, 0);
       } else {
         this.$toPage({ name: this.homeMenuName });
         setTimeout(() => {
@@ -744,7 +749,7 @@ export default {
           rect.right <= (window.innerWidth || document.documentElement.clientWidth) /* or $(window).width() */
       );
     },
-    currentRouteToLeftFirst(val) {
+    moveToCorrentPosition(val) {
       const tagsDom = document.getElementById("tags-view-container");
       const tagsWrapper = tagsDom.getElementsByClassName("drag-wrapper")[0];
       if (tagsWrapper) {
@@ -765,15 +770,15 @@ export default {
 
         })
 
-        // 把needToMove的dom节点 移动到最前面当前层级的最前面
+        // 找到需要移动的节点
         if (needToMove) {
           let readyToGo = !this.isElementInViewport(needToMove);
+          const container = document.querySelector('.tags-view-container');
+          const dragWrapper = document.querySelector('.drag-wrapper');
           if (readyToGo) {
             // tagsWrapper.insertBefore(needToMove, tagsWrapper.firstChild);
             const moveBox = needToMove.getBoundingClientRect();
             //获得了moveBox 的x位置，发现它超出window.innerWidth，那么需要向左移动到小于window.innerWidth的值，就停止
-            const container = document.querySelector('.tags-view-container');
-            const dragWrapper = document.querySelector('.drag-wrapper');
             if (container && dragWrapper) {
               const containerRect = container.getBoundingClientRect();
               let transform = dragWrapper.style.transform;
@@ -791,18 +796,19 @@ export default {
               if (moveBox.right > containerRect.right) {
                 const distance = moveBox.right - containerRect.right;
                 translateX -= distance + 80; // 留10px边距
-              }
-              // 如果元素在可视区域左侧被遮挡
-              else if (moveBox.left < containerRect.left) {
+              } else if (moveBox.left < containerRect.left) {
+                // 如果元素在可视区域左侧被遮挡
                 const distance = containerRect.left - moveBox.left;
                 translateX += distance + 10; // 留10px边距
               }
 
               // 应用新的transform值
               dragWrapper.style.transform = `translateX(${translateX}px)`;
+
             }
           }
         }
+        this.moveTagsWhenClick();
       }
     },
     handleMouseOver(e) {
@@ -856,6 +862,51 @@ export default {
             const targetItem = listArray[newIndex];
             parent.insertBefore(movedItem, targetItem);
           }
+        }
+      }
+    },
+    moveTagsWhenClick(){
+      const container = document.querySelector('.tags-view-container');
+      const containerRect = container.getBoundingClientRect();
+      const dragWrapper = document.querySelector('.drag-wrapper');
+      let transform = dragWrapper.style.transform;
+
+      // 解析当前的transform值
+      let translateX = 0;
+      if (transform) {
+        const match = transform.match(/translateX\(([^)]+)\)/);
+        if (match) {
+          translateX = parseInt(match[1]) || 0;
+        }
+      }
+      if (!this.showSwitch) {
+        dragWrapper.style.transform = `translateX(${0}px)`;
+        return;
+      }
+      // 每次出发去找到当前active 的 元素，然后判断该元素的边距是否在视窗内，如果有遮挡，则移动标签栏
+      const activeTab = document.querySelector(`.tags-view-wrapper .tab-item.active`);
+      if (activeTab.parentElement) {
+        const tabItem = activeTab.parentElement;
+        const tabItemBox = tabItem.getBoundingClientRect();
+        if (tabItemBox.left < containerRect.left) {
+          translateX += containerRect.left - tabItemBox.left; // 留50px边距
+          dragWrapper.style.transform = `translateX(${translateX}px)`;
+          return;
+        }
+      }
+
+      // 每次移动完都检查 moveBox 的父元素的最后一个子元素如果该子元素在屏幕中，且右边离最右边还有50像素以上距离，那么移动父元素，让最后一个子元素贴到右边
+      const lastChild = dragWrapper.lastElementChild;
+      if (lastChild) {
+        const lastChildRect = lastChild.getBoundingClientRect();
+
+        // 如果最后一个元素在可视区域内，且距离右边还有超过50像素的空间
+        if (lastChildRect.right <= containerRect.right &&
+            containerRect.right - lastChildRect.right > 50) {
+          // 计算需要移动的距离，让最后一个元素贴到右边
+          const distanceToRight = containerRect.right - lastChildRect.right;
+          translateX += distanceToRight - 70; // 留50px边距
+          dragWrapper.style.transform = `translateX(${translateX}px)`;
         }
       }
     }
@@ -970,7 +1021,7 @@ export default {
       align-items: center;
       justify-content: space-between;
       border-radius: 4px;
-      width:229px;
+      width:236px;
 
       .tab-title {
         flex: 1;
@@ -1083,7 +1134,7 @@ export default {
     }
 
     .tag-group {
-      margin-left: 2px;
+      margin-left: 4px;
 
       &.tab-item-container {
         flex: none;
@@ -1115,7 +1166,7 @@ export default {
       }
 
       &-title {
-        width: 219px;
+        width: 230px;
         height: 20px;
         line-height: 20px;
         display: block;
