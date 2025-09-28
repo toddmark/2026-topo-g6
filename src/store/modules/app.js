@@ -171,7 +171,7 @@ const actions = {
   getSystemInfo({ commit, state, dispatch }) {
     const defaultSystemInfo = {
       // 系统名称
-      systemName: "海得工业智能网管软件",
+      systemName: "海得工业网管",
       // 系统logo
       systemLogo: "",
       // 浏览器标题

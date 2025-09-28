@@ -5,7 +5,8 @@
 const path = require('path')
 
 // const proxyOrigin = 'http://10.1.36.242:8082'
-const proxyOrigin = 'http://192.168.7.28:8082'
+// const proxyOrigin = 'http://192.168.7.28:8082'
+const proxyOrigin = 'http://10.1.20.231:8082'
 
 module.exports = {
   dev: {
