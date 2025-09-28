@@ -543,15 +543,33 @@ export default {
             this.meta.settings.labelFormat;
 
         if (isChange) {
-          const { action } = await this.$commonHiteConfirm({
-            text: "修改名称格式后，会格式化修改所有该类型资源的名称，确定要修改吗?",
+          const { action } = await this.$customHiteConfirm({
+            text: "是否需要修改原有名称?",
+            buttons: [
+              {
+                text: "保存修改",
+                props: {
+                  type: "primary",
+                },
+                key: "updateCurrentLabel",
+                action: "updateCurrentLabel",
+              },
+              {
+                text: "保存不修改",
+                props: {
+                  type: "primary",
+                },
+                key: "keepCurrentLabel",
+                action: "keepCurrentLabel",
+              },
+            ],
           });
 
-          const isConfirm = action === "confirm";
+          const labelFormatUpdate = action === "updateCurrentLabel";
 
-          resolve(isConfirm);
+          resolve(labelFormatUpdate);
         } else {
-          resolve(true);
+          resolve(false);
         }
       });
     },
@@ -567,11 +585,8 @@ export default {
         // if (valid && dataPermissionValid) {
         if (valid) {
           // 校验名称格式是否发生变化
-          const result = await this.validateLabelFormatChange();
-
-          if (!result) {
-            return;
-          }
+          const labelFormatUpdate = await this.validateLabelFormatChange();
+          this.meta.settings.labelFormatUpdate = labelFormatUpdate;
 
           if (this.meta.label == '')
             this.meta.label = this.meta.name
