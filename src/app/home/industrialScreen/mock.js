@@ -9,7 +9,7 @@ function success(data) {
 }
 
 let config = {
-  "title": "海得工业智能网管软件",
+  "title": "海得工业网管",
   "currentAlarmConfig": {
     "dataRefreshSeconds": 15,
     "dataChangeSeconds": 3,
@@ -315,4 +315,3 @@ Mock.mock('/monitor/api/v1/monitor/industrial_screen/config', 'get', function (o
 Mock.setup({
   timeout: '200-600', // 设置响应时间的范围
 });
-

@@ -79,6 +79,20 @@
       "title": "人员详情"
     }
   ],
+  "planDowntime": [
+    {
+      "name": "planDowntimeAdd",
+      "path": "planDowntimeAdd",
+      "url": "systemSetting/planDowntime/detail.vue",
+      "title": "新增计划停机"
+    },
+    {
+      "name": "planDowntimeEdit",
+      "path": "planDowntimeEdit/:id",
+      "url": "systemSetting/planDowntime/detail.vue",
+      "title": "编辑计划停机"
+    }
+  ],
   "dictionary": [
     {
       "name": "dictionaryAdd",
