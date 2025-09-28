@@ -56,7 +56,7 @@
               @ip-cursor-at-end="beginIpCursorAtEnd"
             ></hite-ip-address>
             <div v-else class="ip-textarea">
-              <hite-form inline>
+              <hite-form class="empty-form" inline>
                 <hite-form-item>
                   <hite-input
                     v-model="ipString"
@@ -286,7 +286,7 @@
   position: relative;
   .icon-wrapper {
     position: absolute;
-    left: 4px;
+    left: 3px;
     top: 0;
     height: 32px;
     display: flex;
@@ -304,6 +304,15 @@
   padding-right: 0 !important;
   margin-right: 0 !important;
   margin-bottom: 0 !important;
+}
+
+.empty-form {
+  ::v-deep {
+    .el-form-item {
+      padding-right: 0 !important;
+      margin-right: 0 !important;
+    }
+  }
 }
 </style>
 <style lang="scss">
