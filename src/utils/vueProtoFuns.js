@@ -462,7 +462,8 @@ export default {
     return hasAdminRole;
   },
   $isIpRangeRole() {
-    return store.getters.userInfo.ipRange.length > 0
+    const ipRange = getArray(store.getters.userInfo.ipRange);
+    return ipRange.length > 0
   },
   __newFilter({ column, comparison, params, condition, type }) {
     return filterUtils.newFilter({ column, comparison, params, condition, type })
