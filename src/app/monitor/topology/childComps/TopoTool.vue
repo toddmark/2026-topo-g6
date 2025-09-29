@@ -524,8 +524,8 @@
                       {{ item.text }}
                     </span>
                   </div>
-                  <div class="offset-left item">
-                    <img class="special-num" src="/static/images/topo/help/alarmLevel5.svg" alt="" />
+                  <div class="item">
+                    <span class="dot" :style="`background: #dc2222;`">3</span>
                     数字：资源实时告警数量 颜色：资源实时告警的最高异常等级颜色
                   </div>
                 </div>

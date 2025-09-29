@@ -825,6 +825,7 @@ export default {
         overflow: hidden;
         white-space: nowrap;
         text-overflow: ellipsis;
+        color: var(--basic-font-color);
       }
       .file-success,
       .file-remove {
