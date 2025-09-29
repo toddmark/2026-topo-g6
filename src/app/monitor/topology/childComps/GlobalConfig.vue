@@ -2,7 +2,7 @@
   <div>
     <!-- -->
     <hite-dialog
-      title="全局设置"
+      title="全局配置"
       :visible.sync="visible"
       width="60%"
       top="10vh"
