@@ -648,6 +648,12 @@
     justify-content: space-between;
     font-size: 14px;
 
+    .tree-node-label {
+      display: inline-block;
+      max-width: 160px;
+      text-overflow: ellipsis;
+    }
+
     .node-btns {
       display: flex;
       align-items: center;

@@ -613,7 +613,7 @@ export default {
       //   return false
       return (
         <span class="custom-tree-node">
-          <span>{node.label}</span>
+          <span class="tree-node-label" title={node.label}>{node.label}</span>
           <span class="node-btns">
             {(this.toAdd || this.edite) && node.level < 3 && data.type === 'group' && this.$hasPermission('sso:menu:edit') && <svg-icon icon-class="add" title="新建" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.newMenu(e, data, node)} />}
             {(this.toAdd || this.edite) && data.flag !== '0' && this.$hasPermission('sso:menu:edit') && <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.delMenu(e, data.name, node, data)} />}
