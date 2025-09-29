@@ -185,6 +185,7 @@ export default {
       mqttService.setConfig(this.form).then((res) => {
         if (res.status === 200) {
           this.$success("操作成功");
+          this.unsave = false;
         } else {
           this.$errorTip(res.message);
         }
