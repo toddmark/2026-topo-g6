@@ -19,12 +19,6 @@
         </hite-main-table>
       </div>
     </div>
-
-    <!-- 日志查看弹窗 -->
-    <plan-downtime-log-dialog
-      :visible.sync="logDialogVisible"
-      :plan-downtime-id="currentPlanDowntimeId"
-    />
   </div>
 </template>
 

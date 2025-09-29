@@ -33,6 +33,7 @@ export default {
     alarmList: {
       type: Array,
     },
+    container: HTMLDivElement,
   },
   data() {
     return {
@@ -80,6 +81,7 @@ export default {
     currentTime(newVal) {
       const offset = (newVal - new Date(this.timeRange[0]).getTime()) / 1000;
       this.rangeEnd = offset;
+      this.renderContainerScroll();
     },
     timeRange(newVal) {
       this.renderTimeSlider();
@@ -291,8 +293,8 @@ export default {
         // 添加刻度线元素，固定宽度为5px
         ticks += `
           <div class="time-tick" data-index="${time}" style="left: ${
-            time * 10
-          }px; width: 3px;"></div>
+          time * 10
+        }px; width: 3px;"></div>
         `;
       }
 
@@ -308,15 +310,19 @@ export default {
         const domTickIndex = i + 1;
         const currentTickData = data[i];
         let currentTickDom = allTicks[domTickIndex];
-        if (currentTickData.alarmCreateCount > 0)  {
-          console.log('create', i, currentTickDom);
-          currentTickDom.innerHTML += '<div class="time-tick-create"><span class="create-icon icon el-icon-caret-bottom"></span></div>';
+        if (currentTickData.alarmCreateCount > 0) {
+          currentTickDom.innerHTML +=
+            '<div class="time-tick-create"><span class="create-icon icon el-icon-caret-bottom"></span></div>';
         }
         if (currentTickData.alarmRecoverCount > 0) {
-          console.log('recover', i);
+          currentTickDom.innerHTML +=
+            '<div class="time-tick-recover"><span class="recover-icon icon el-icon-caret-top"></span></div>';
         }
         if (currentTickData.maxAlarmLevel > 0) {
-          console.log('maxAlarmLevel',currentTickData.maxAlarmLevel);
+          const color = this.__getAlarmLevelColorValue(
+            currentTickData.maxAlarmLevel
+          );
+          currentTickDom.style.backgroundColor = color;
         }
       }
     },
@@ -332,6 +338,32 @@ export default {
         alarmList: this.alarmList,
       });
       this.renderTimeSliderData(statisticsResult);
+    },
+
+    renderContainerScroll() {
+      const scrollContainer = this.container;
+      // 完善这个函数，每次调用的时候，获取 .range-mask 的宽度，每当 range-mask 右端靠近屏幕右边200px以内，修改 scrollContainer 的 scrollLeft 属性，来确保 range-mask 在视图中
+
+      this.$nextTick(() => {
+        const rangeMask = this.$refs.timeline.querySelector(".range-mask");
+        if (rangeMask) {
+          const maskRect = rangeMask.getBoundingClientRect();
+          const containerRect = scrollContainer.getBoundingClientRect();
+
+          // 计算range-mask右端点相对于容器的位置
+          const maskRight = maskRect.right - containerRect.left;
+
+          // 当range-mask右端靠近屏幕右边200px以内时，调整scrollLeft
+          if (maskRight > containerRect.width - 200) {
+            const scrollAmount = maskRight - (containerRect.width - 200);
+            scrollContainer.scrollLeft += scrollAmount;
+          }
+          if (maskRight < containerRect.left + 200) {
+            const scrollAmount = maskRight - (containerRect.left + 50);
+            scrollContainer.scrollLeft += scrollAmount;
+          }
+        }
+      });
     },
   },
 

@@ -149,6 +149,7 @@
           :alarmList="alarmList"
           :interval="interval"
           :currentTime="currentTime"
+          :container="$refs.timeScan"
           @range-change="rangeChange"
         />
       </div>

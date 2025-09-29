@@ -97,11 +97,23 @@
           font-size: 12px;
         }
         .time-tick-create {
+          position: relative;
           font-size: 20px;
           .create-icon {
-            position: relative;
+            position: absolute;
             top: -18px;
             left: 1px;
+            color: #F84040;
+          }
+        }
+        .time-tick-recover {
+          position: relative;
+          font-size: 20px;
+          .recover-icon {
+            position: absolute;
+            bottom: -38px;
+            left: 1px;
+            color: #4caf39;
           }
         }
       }
