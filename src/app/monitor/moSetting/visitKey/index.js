@@ -31,7 +31,7 @@ export default {
         { name: "resourceClass", label: "资源类型", type: "meta", containRoot: true, width: 150, widthFixed: true },
         { name: "conditions", label: "IP范围", type: "template", width: 250, sortable: false },
         { name: "description", label: "描述", width: 250, sortable: false },
-        { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true, hideQuickFilter: true },
+        { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
         { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true },],
         operation: {
           width: 146,
