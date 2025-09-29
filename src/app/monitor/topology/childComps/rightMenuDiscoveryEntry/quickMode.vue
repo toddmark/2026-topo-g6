@@ -17,7 +17,7 @@
                 </hite-form-item>
 
                 <hite-form-item label="SNMP读共同体名" prop="snmpValue" key="snmpValue">
-                  <hite-input v-model="snmpRead" maxlength="50" placeholder="请输入" @change="snmpReadChange" />
+                  <hite-input v-model="snmpRead" maxlength="20" placeholder="请输入" @change="snmpReadChange" />
                 </hite-form-item>
 
                 <hite-form-item label="拓扑图" prop="topologyList" key="topologyList">
