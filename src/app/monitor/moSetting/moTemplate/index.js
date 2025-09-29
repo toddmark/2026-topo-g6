@@ -129,7 +129,7 @@ export default {
         columns:[
           { name: "label", label: "告警规则", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
           { name: "level", label: "告警等级", type: 'template', width:115, widthFixed: true},
-          { name: "alarmType", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80},
+          { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80},
           { name: "catInterval", label: "复检频率", type: 'enum', options: [{
               label: '--',
               value: 0
