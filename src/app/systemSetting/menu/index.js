@@ -223,7 +223,6 @@ export default {
 
       function recombineTree(data) {
         for (let i = 0; i < data.length; i++) {
-          console.log('data', data[i], data[i].title)
           data[i] = {
             children: data[i].children,
             value: data[i].name + '~~' + data[i].url,
@@ -440,7 +439,7 @@ export default {
               }
               // 查找leafId 是否在 this.carouselTopoTree 中
               const found = this.findInTree(this.carouselTopoTree, leafId);
-              if (!found) {
+              if (!found && type === 'topo') {
                 // 如果未找到，可能需要处理无效的leafId
                 delete item.value;
               }

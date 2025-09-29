@@ -652,6 +652,7 @@
       display: inline-block;
       max-width: 160px;
       text-overflow: ellipsis;
+      overflow: hidden;
     }
 
     .node-btns {
