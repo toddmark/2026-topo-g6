@@ -221,6 +221,7 @@
                   need-fetch-credential
                   auto-fetch-credential
                   :protocols="['snmp']"
+                  :readonlys="ipPickerDisabled"
                   @resource-change="ipPickerResourceChange"
                 />
               </hite-form-item>
@@ -420,7 +421,7 @@
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeTestDialog">取消</hite-button>
-        <hite-button :disabled="started" @click="test">执行</hite-button>
+        <hite-button :loading="started" @click="test">执行</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="访问凭据" class="common-dialog" top="8vh" :visible.sync="dialogVisitKeyVisible" width="90%" height="80%" @close="dialogVisitKeyVisible = false">

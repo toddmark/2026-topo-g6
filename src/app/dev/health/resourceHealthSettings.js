@@ -1,6 +1,7 @@
 import metaService from "@/api/cmdb/metaService";
 import resourceHealthSettingService from "@/api/monitor/resourceHealthSettingService";
 import healthDevSettingService from "@/api/operation/healthDevSettingService";
+import { filterTree, findNodeByLevelOrder } from "@/utils/tree";
 // import './mock.js';
 
 export default {
@@ -32,7 +33,19 @@ export default {
   computed: {
     isTopType() {
       return this.currentTypeName === "network" || this.currentTypeName === "host" || this.currentTypeName === "Link";
-    }
+    },
+    customEffectOptions() {
+      const options = [];
+
+      // snmpDevice暂时不支持继承父级定义
+      if (this.currentTypeName !== "snmpDevice") {
+        options.push({value:false, label:'继承父级定义'});
+      }
+
+      options.push({value:true, label:'自定义'});
+
+      return options;
+    },
   },
   watch: {
     filterText(val) {
@@ -42,7 +55,27 @@ export default {
   created() {
     metaService.getResourceTree().then(res => {
       if (res.status === 200) {
-        this.treeData = res.data.children.filter(node => node.name === "network" || node.name === "host" || node.name === "Link");
+        const excludeMetaClasses = [
+          "terminal",
+          "Subnet",
+          "device",
+        ];
+        this.treeData = filterTree({
+          root: res.data.children,
+          condition: ({ node }) => {
+            return node.name && !excludeMetaClasses.includes(node.name);
+          },
+        });
+
+        const snmpDeviceNode = findNodeByLevelOrder({
+          root: res.data.children,
+          condition: ({ node }) => node.name === "snmpDevice",
+        });
+        // 将snmpDeviceNode添加到treeData中
+        if (snmpDeviceNode) {
+          this.treeData.push(snmpDeviceNode);
+        }
+
         this.loadSettings(this.treeData[0].name).then(() => {
           this.$nextTick(() => {
             this.$watchPropsChange(['settings'])

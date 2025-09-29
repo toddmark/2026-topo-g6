@@ -220,6 +220,10 @@ export default {
     closeIndicator() {
       this.form.indicator = null
     },
+    clickIndicator(indicator) {
+      const { resourceClass: selectClass, id } = indicator;
+      this.$toPage({ name: "metricsDetail", params: { selectClass, id } });
+    },
     closeSnapshotIndicator() {
       this.form.snapshotIndicator = null
     },

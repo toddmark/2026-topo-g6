@@ -148,7 +148,10 @@ export default {
           })
         }
         return html
-      }
+      },
+      ipPickerDisabled() {
+        return [this.started, this.started, this.started, this.started];
+      },
     },
     created() {
       this.init();
@@ -363,23 +366,25 @@ export default {
               onMessage: this.onMsg,
               onError: this.onError,
             });
+            this.started = true;
           } else {
             return false;
           }
         });
       },
       connected(){
-        this.started = true;
+        this.receiveResult("开始执行!")
         this.toolExecutor.send(this.testForm);
       },
       disconnected(e){
+        this.receiveResult("执行完成!");
         this.started = false;
       },
       onMsg(msg){
         this.receiveResult(msg);
       },
       onError(data) {
-        this.$errorTip(data.content)
+        this.receiveResult("错误: "+data.content);
       },
       closeTestDialog() {
         this.toolExecutor.disconnect()
