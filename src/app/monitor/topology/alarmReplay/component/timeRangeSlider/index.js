@@ -1,29 +1,5 @@
-<template>
-  <div class="time-range-slider">
-    <div class="timeline" ref="timeline" @click="handleTimelineClick">
-      <!-- 时间轴背景 -->
-      <div class="timeline-bg" @click="handleTimelineBgClick" v-html="renderTimeSlider()">
-      </div>
+import { getAlarmTimeResult } from "./utils.js";
 
-      <!-- 范围选择遮罩层 -->
-      <div class="range-mask" :style="rangeMaskStyle" @mousedown="startDrag">
-        <!-- 左侧拖拽手柄 -->
-        <!-- <div
-          class="handle left-handle"
-          @mousedown="startResize('left', $event)"
-        ></div> -->
-
-        <!-- 右侧拖拽手柄 -->
-        <div
-          class="handle right-handle"
-          @mousedown="startResize('right', $event)"
-        ></div>
-      </div>
-    </div>
-  </div>
-</template>
-
-<script>
 export default {
   name: "TimeRangeSlider",
   props: {
@@ -48,13 +24,15 @@ export default {
     },
     interval: {
       type: Number,
-      default: 60
+      default: 60,
     },
     currentTime: {
       type: Number,
-      default: 0
-    }
-
+      default: 0,
+    },
+    alarmList: {
+      type: Array,
+    },
   },
   data() {
     return {
@@ -94,24 +72,28 @@ export default {
     },
 
     // 计算刻度间隔
-    oneTick() {
+    TotalTick() {
       return this.totalTime / this.interval;
-    }
+    },
   },
   watch: {
-    currentTime(newVal){
-      const offset = (newVal - new Date(this.timeRange[0]).getTime())/1000;
+    currentTime(newVal) {
+      const offset = (newVal - new Date(this.timeRange[0]).getTime()) / 1000;
       this.rangeEnd = offset;
     },
     timeRange(newVal) {
-      this.getTimeScanData();
+      this.renderTimeSlider();
     },
     rangeEnd(newVal) {
-      this.rangeEnd = Math.floor(newVal/this.interval) * this.interval;
-    }
+      this.rangeEnd = Math.floor(newVal / this.interval) * this.interval;
+    },
+    alarmList(newVal) {
+      this.getTimeScanData();
+    },
   },
   mounted() {
-    this.getTimeScanData();
+    // this.getTimeScanData();
+    this.renderTimeSlider();
   },
   methods: {
     // 格式化时间显示 (秒转为 MM:SS)
@@ -268,7 +250,8 @@ export default {
           start: this.rangeStart,
           end: this.rangeEnd,
           duration: this.duration,
-          currentTime: new Date(this.timeRange[0]).getTime() + this.rangeEnd * 1000
+          currentTime:
+            new Date(this.timeRange[0]).getTime() + this.rangeEnd * 1000,
         });
       }, 100); // 100ms的防抖延迟
     },
@@ -288,35 +271,68 @@ export default {
       1. 根据 interval 和 timeRange 计算出时间轴的刻度值和刻度线。
       2. 刻度线绘制成竖状条形，间距 5px 绘制在  class.timeline-bg
       */
+      const container = this.$refs.ticksContainer;
 
       // 生成刻度线
-      let ticks = '';
+      let ticks = "";
       let count = 0;
 
-      const totalLength = this.oneTick;
-
-      for (let time = 0; time <= totalLength; time ++) {
-        // 每隔10个刻度线添加一个时间标签
+      for (let time = 0; time <= this.TotalTick; time++) {
+        // 每隔20个刻度线添加一个时间标签
         if (count % 20 === 0) {
-          const timeLabelStamp = new Date(this.timeRange[0]).getTime() + this.interval * time * 1000;
+          const timeLabelStamp =
+            new Date(this.timeRange[0]).getTime() + this.interval * time * 1000;
           const timeLabel = this.__formatTime(timeLabelStamp);
-          ticks += `<div class="time-label" style="left: ${time * 10}px;">${timeLabel}</div>`;
+          ticks += `<div class="time-label" style="left: ${
+            time * 10
+          }px;">${timeLabel}</div>`;
         }
         count++;
         // 添加刻度线元素，固定宽度为5px
         ticks += `
-          <div class="time-tick" style="left: ${time * 10}px; width: 3px;"></div>
+          <div class="time-tick" data-index="${time}" style="left: ${
+            time * 10
+          }px; width: 3px;"></div>
         `;
       }
 
-
       // 添加刻度线容器
-      return `<div class="time-ticks">${ticks}</div>`;
+      container.innerHTML = `<div class="time-ticks">${ticks}</div>`;
+    },
+
+    renderTimeSliderData(data) {
+      const ticksContainer = this.$refs.ticksContainer;
+      const allTicks = ticksContainer.querySelectorAll(".time-tick");
+      for (let i = 0; i < data.length; i++) {
+        // 因为第一个起始点还没有数据
+        const domTickIndex = i + 1;
+        const currentTickData = data[i];
+        let currentTickDom = allTicks[domTickIndex];
+        if (currentTickData.alarmCreateCount > 0)  {
+          console.log('create', i, currentTickDom);
+          currentTickDom.innerHTML += '<div class="time-tick-create"><span class="create-icon icon el-icon-caret-bottom"></span></div>';
+        }
+        if (currentTickData.alarmRecoverCount > 0) {
+          console.log('recover', i);
+        }
+        if (currentTickData.maxAlarmLevel > 0) {
+          console.log('maxAlarmLevel',currentTickData.maxAlarmLevel);
+        }
+      }
     },
 
     getTimeScanData() {
-      console.log(`☢️ ~ getTimeScanData ~ getTimeScanData:`)
-    }
+      /* props 是一个数组包含以下数据:{"alarmTime": "2025-09-26 10:32:28", "recoverTime": "2025-09-26 10:44:09", "alarmLevel": 3}
+        timeRange 包含了起止时间。现在要求，以每10秒为一个时间间隔，计算出timeRange的时间范围内。每10秒的告警的数量和告警等级和恢复数量
+      */
+
+      // 运行统计并获取结果
+
+      const statisticsResult = getAlarmTimeResult({
+        alarmList: this.alarmList,
+      });
+      this.renderTimeSliderData(statisticsResult);
+    },
   },
 
   // 组件销毁前清理事件监听器
@@ -331,82 +347,3 @@ export default {
     }
   },
 };
-</script>
-
-<style lang="scss" scoped>
-.time-range-slider {
-  .timeline {
-    position: relative;
-    margin-left: 65px;
-    width: 100%;
-    height: 50px;
-    border-radius: 4px;
-    cursor: pointer;
-    user-select: none;
-
-    .timeline-bg {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 40px;
-      border-radius: 3px;
-      z-index: 4;
-    }
-
-    .range-mask {
-      position: absolute;
-      top: 0;
-      height: 100%;
-      background-color: rgba(64, 158, 255, 0.3);
-      cursor: default;
-      min-width: 10px;
-
-      .handle {
-        position: absolute;
-        width: 3px;
-        height: 50px;
-        background-color: #004F87;
-        cursor: col-resize;
-
-        &.left-handle {
-          left: -4px;
-        }
-
-        &.right-handle {
-          right: -3px;
-          z-index: 9;
-        }
-      }
-    }
-
-    ::v-deep {
-      .time-ticks {
-        position: absolute;
-        top: 5px;
-        left: 0;
-        right: 0;
-        height: 86px;
-        transform: translateY(-50%);
-        z-index: 4;
-        pointer-events: none;
-
-        .time-tick {
-          position: absolute;
-          top: 50%;
-          width: 3px;
-          height: 22px;
-          background-color: #909399;
-        }
-        .time-label {
-          position: absolute;
-          margin-left: -65px;
-          bottom: 0;
-          width: 130px;
-          font-size: 12px;
-        }
-      }
-    }
-  }
-}
-</style>

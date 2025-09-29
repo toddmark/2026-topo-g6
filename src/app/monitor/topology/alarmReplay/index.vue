@@ -18,7 +18,7 @@
             </el-date-picker>
           </div>
         </div>
-        <div class="play-control-item">
+        <!-- <div class="play-control-item">
           <label>播放频率</label>
           <div class="item-content play-interval">
             <hite-select
@@ -28,7 +28,7 @@
             >
             </hite-select>
           </div>
-        </div>
+        </div> -->
         <div class="play-control-item">
           <label>告警类型</label>
           <div class="item-content">
@@ -146,6 +146,7 @@
           :initialEnd="60"
           :totalTime="timeLineTotalTime"
           :timeRange="form.timeRange"
+          :alarmList="alarmList"
           :interval="interval"
           :currentTime="currentTime"
           @range-change="rangeChange"

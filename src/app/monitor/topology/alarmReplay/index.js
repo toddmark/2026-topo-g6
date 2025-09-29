@@ -20,7 +20,7 @@ import registryTopoCombo from "../g6Assets/topoCombo";
 import registryTopoEdge from "../g6Assets/topoEdge";
 import EdgeTool from "../g6Class/edge.c.js";
 import GraphTool from "../g6Class/graph.c";
-import TimeRangeSlider from "./component/timeRangeSlider.vue";
+import TimeRangeSlider from "./component/timeRangeSlider/index.vue";
 
 export default {
   name: "AlarmReplay",
@@ -49,7 +49,8 @@ export default {
       topoData: { edges: [], combos: [], nodes: [] },
       graph: null,
       currentTime: Date.now(),
-      interval: 60,
+      // 每10秒一个分段
+      interval: 10,
       playTimer: null,
       topologyId: "",
       play: false,
@@ -61,6 +62,7 @@ export default {
       form: {
         timeRange: [],
       },
+      alarmList: [],
       rules: {
         timeRange: [
           {
@@ -107,6 +109,7 @@ export default {
           timeScanContainer.addEventListener("wheel", this.handleTimeScanWheel);
         }
       });
+      this.getAlarmList();
     }
   },
 
@@ -644,6 +647,63 @@ export default {
     },
     rangeChange(val) {
       this.currentTime = val.currentTime;
+    },
+    getAlarmList() {
+      const alarmList = [
+  {"alarmTime": "2025-09-26 00:02:15", "recoverTime": "2025-09-26 00:05:33", "alarmLevel": 3},
+  {"alarmTime": "2025-09-26 10:05:47", "recoverTime": "2025-09-26 10:18:22", "alarmLevel": 5},
+  {"alarmTime": "2025-09-26 10:28:09", "recoverTime": "2025-09-26 10:40:19", "alarmLevel": 2},
+  {"alarmTime": "2025-09-26 10:50:36", "recoverTime": "2025-09-26 10:59:44", "alarmLevel": 1},
+  {"alarmTime": "2025-09-26 10:12:18", "recoverTime": "2025-09-26 10:25:50", "alarmLevel": 4},
+  {"alarmTime": "2025-09-26 10:35:22", "recoverTime": "2025-09-26 10:48:17", "alarmLevel": 3},
+  {"alarmTime": "2025-09-26 10:02:33", "recoverTime": "2025-09-26 10:15:08", "alarmLevel": 5},
+  {"alarmTime": "2025-09-26 10:46:55", "recoverTime": "2025-09-26 10:58:29", "alarmLevel": 2},
+  {"alarmTime": "2025-09-26 10:18:40", "recoverTime": "2025-09-26 10:30:15", "alarmLevel": 1},
+  {"alarmTime": "2025-09-26 10:32:03", "recoverTime": "2025-09-26 10:44:37", "alarmLevel": 4},
+  {"alarmTime": "2025-09-26 10:08:19", "recoverTime": "2025-09-26 10:20:52", "alarmLevel": 3},
+  {"alarmTime": "2025-09-26 10:52:10", "recoverTime": "2025-09-26 10:59:18", "alarmLevel": 5},
+  {"alarmTime": "2025-09-26 10:22:27", "recoverTime": "2025-09-26 10:34:45", "alarmLevel": 2},
+  {"alarmTime": "2025-09-26 10:40:57", "recoverTime": "2025-09-26 10:52:33", "alarmLevel": 1},
+  {"alarmTime": "2025-09-26 10:15:26", "recoverTime": "2025-09-26 10:27:09", "alarmLevel": 4},
+  {"alarmTime": "2025-09-26 10:38:12", "recoverTime": "2025-09-26 10:50:47", "alarmLevel": 3},
+  {"alarmTime": "2025-09-26 10:06:59", "recoverTime": "2025-09-26 10:18:35", "alarmLevel": 5},
+  {"alarmTime": "2025-09-26 10:25:40", "recoverTime": "2025-09-26 10:37:22", "alarmLevel": 2},
+  {"alarmTime": "2025-09-26 10:44:05", "recoverTime": "2025-09-26 10:56:19", "alarmLevel": 1},
+  {"alarmTime": "2025-09-26 10:10:33", "recoverTime": "2025-09-26 10:22:18", "alarmLevel": 4},
+  {"alarmTime": "2025-09-26 10:30:18", "recoverTime": "2025-09-26 10:42:53", "alarmLevel": 3},
+  {"alarmTime": "2025-09-26 10:54:22", "recoverTime": "2025-09-26 10:59:55", "alarmLevel": 5},
+  {"alarmTime": "2025-09-26 10:16:55", "recoverTime": "2025-09-26 10:28:33", "alarmLevel": 2},
+  {"alarmTime": "2025-09-26 10:48:36", "recoverTime": "2025-09-26 10:59:21", "alarmLevel": 1},
+  {"alarmTime": "2025-09-26 10:04:11", "recoverTime": "2025-09-26 10:16:47", "alarmLevel": 4},
+  {"alarmTime": "2025-09-26 10:34:28", "recoverTime": "2025-09-26 10:46:09", "alarmLevel": 3},
+  {"alarmTime": "2025-09-26 10:12:50", "recoverTime": "2025-09-26 10:24:37", "alarmLevel": 5},
+  {"alarmTime": "2025-09-26 10:20:42", "recoverTime": "2025-09-26 10:32:15", "alarmLevel": 2},
+  {"alarmTime": "2025-09-26 10:41:08", "recoverTime": "2025-09-26 10:53:29", "alarmLevel": 1},
+  {"alarmTime": "2025-09-26 10:09:33", "recoverTime": "2025-09-26 10:21:12", "alarmLevel": 4},
+  {"alarmTime": "2025-09-26 10:36:18", "recoverTime": "2025-09-26 10:48:53", "alarmLevel": 3},
+  {"alarmTime": "2025-09-26 10:51:22", "recoverTime": "2025-09-26 10:58:47", "alarmLevel": 5},
+  {"alarmTime": "2025-09-26 10:14:55", "recoverTime": "2025-09-26 10:26:33", "alarmLevel": 2},
+  {"alarmTime": "2025-09-26 10:45:36", "recoverTime": "2025-09-26 10:57:21", "alarmLevel": 1},
+  {"alarmTime": "2025-09-26 10:07:11", "recoverTime": "2025-09-26 10:19:47", "alarmLevel": 4},
+  {"alarmTime": "2025-09-26 10:32:28", "recoverTime": "2025-09-26 10:44:09", "alarmLevel": 3},
+  {"alarmTime": "2025-09-26 10:11:50", "recoverTime": "2025-09-26 10:23:37", "alarmLevel": 5},
+  {"alarmTime": "2025-09-26 10:24:42", "recoverTime": "2025-09-26 10:36:15", "alarmLevel": 2},
+  {"alarmTime": "2025-09-26 10:43:08", "recoverTime": "2025-09-26 10:55:29", "alarmLevel": 1},
+  {"alarmTime": "2025-09-26 10:05:33", "recoverTime": "2025-09-26 10:17:12", "alarmLevel": 4},
+  {"alarmTime": "2025-09-26 10:37:18", "recoverTime": "2025-09-26 10:49:53", "alarmLevel": 3},
+  {"alarmTime": "2025-09-26 10:53:22", "recoverTime": "2025-09-26 10:59:47", "alarmLevel": 5},
+  {"alarmTime": "2025-09-26 10:13:55", "recoverTime": "2025-09-26 10:25:33", "alarmLevel": 2},
+  {"alarmTime": "2025-09-26 10:47:36", "recoverTime": "2025-09-26 10:59:21", "alarmLevel": 1},
+  {"alarmTime": "2025-09-26 10:03:11", "recoverTime": "2025-09-26 10:15:47", "alarmLevel": 4},
+  {"alarmTime": "2025-09-26 10:33:28", "recoverTime": "2025-09-26 10:45:09", "alarmLevel": 3},
+  {"alarmTime": "2025-09-26 10:10:50", "recoverTime": "2025-09-26 10:22:37", "alarmLevel": 5},
+  {"alarmTime": "2025-09-26 10:21:42", "recoverTime": "2025-09-26 10:33:15", "alarmLevel": 2},
+  {"alarmTime": "2025-09-26 10:40:08", "recoverTime": "2025-09-26 10:52:29", "alarmLevel": 1},
+  {"alarmTime": "2025-09-26 10:08:33", "recoverTime": "2025-09-26 10:20:12", "alarmLevel": 4}
+]
+      setTimeout(() => {
+        this.alarmList = alarmList;
+      }, 1000)
     }
   },
 };
