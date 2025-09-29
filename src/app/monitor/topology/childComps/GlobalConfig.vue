@@ -261,7 +261,7 @@
 
 <script>
 import { nodeLabelOptions, linkLabelOptions } from "../constant";
-import { edgesToG6, getDefaultColor } from "../g6Assets/utils";
+import { edgesToG6, getDefaultColor, isFloatImgById } from "../g6Assets/utils";
 
 const initForm = {
   nodeSize: 50,
@@ -389,6 +389,9 @@ export default {
 
       allNodes.forEach((item) => {
         const model = item.getModel();
+        if (isFloatImgById(model.id)) {
+          return;
+        }
         model.type =
           this.form.nodeStyle === "normal" ? "topo-node" : "topo-node-card";
         this.graph.updateItem(item, model);
@@ -396,6 +399,9 @@ export default {
 
       allNodes.forEach((item) => {
         let model = item.getModel();
+        if (isFloatImgById(model.id)) {
+          return;
+        }
         let isSelect = item.hasState("selected");
         const modelNew = {
           width: nodeSize,
