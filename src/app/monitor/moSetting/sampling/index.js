@@ -208,7 +208,7 @@ export default {
           status: "1",
           ip: "",
           installMode: 0,
-          description: "",
+          description: "负责管理范围的指标采集和日志采集",
         },
         rules: {
           ip: [
