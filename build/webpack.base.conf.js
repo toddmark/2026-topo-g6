@@ -9,6 +9,8 @@ const HappyPack = require('happypack')
 const { version } = require("../package.json")
 // require('babel-polyfill')
 
+const { cacheLoader } = utils;
+
 function resolve(dir) {
   return path.join(__dirname, '..', dir)
 }
@@ -41,13 +43,18 @@ module.exports = {
       // ...(config.dev.useEslint ? [createLintingRule()] : []),
       {
         test: /\.vue$/,
-        loader: 'vue-loader',
-        options: vueLoaderConfig,
+        use: [
+          cacheLoader,
+          {
+            loader: 'vue-loader',
+            options: vueLoaderConfig,
+          },
+        ],
       },
       {
         test: /\.js$/,
         // 把对 .js 文件的处理转交给 id 为 babel 的 HappyPack 实例
-        use: ['happypack/loader?id=babel'],
+        use: [cacheLoader, 'happypack/loader?id=babel'],
         // 排除 node_modules 目录下的文件，node_modules 目录下的文件都是采用的 ES5 语法，没必要再通过 Babel 去转换
         include: [
           resolve('src'),
@@ -63,7 +70,7 @@ module.exports = {
         test: /\.js/,
         enforce: 'pre',
         include: /node_modules[\\\/]monaco-editor[\\\/]esm/,
-        use: MonacoWebpackEsmPlugin.loader,
+        use: [cacheLoader, MonacoWebpackEsmPlugin.loader],
       },
       {
         test: /\.svg$/,
@@ -78,7 +85,7 @@ module.exports = {
         loader: 'url-loader',
         exclude: [resolve('static/images'),resolve('src/icons')],
         options: {
-          limit: 10000000,
+          limit: 8192, // 8KB = 8 * 1024 = 8192字节
           name: utils.assetsPath('img/[name].[hash:7].[ext]?v=' + version)
         }
       },
@@ -108,6 +115,9 @@ module.exports = {
       {
         test: /\.js$/,
         loader: 'babel-loader',
+        options: {
+          cacheDirectory: true, // 开启缓存
+        },
         include: [
           resolve('src'),
           resolve('static'),
@@ -130,7 +140,7 @@ module.exports = {
       threads: 2
     }),
 
-    new VueLoaderPlugin()
+    new VueLoaderPlugin(),
   ],
   node: {
     // prevent webpack from injecting useless setImmediate polyfill because Vue
