@@ -1057,12 +1057,12 @@ export default {
         label: linkPort,
         style: {
           text: {
-            color: this.topoConfig.lineTextColor,
+            color: this.$$theme === 'dark' ? '#fff' : '#000',
           },
         },
         labelCfg: {
           style: {
-            fill: this.topoConfig.labelColor,
+            fill: this.$$theme === 'dark' ? '#fff' : '#000',
           },
         },
       };
