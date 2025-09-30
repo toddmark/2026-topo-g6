@@ -378,7 +378,8 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
         edge.config.controlPoints = [];
       }
     }
-    if (edge.config?.curveOffset != null) {
+    if (edge.config?.curveOffset) {
+      // config 用来存储的， 另一个用来绘制的，总感觉怪怪的
       edge.curveOffset = edge.config?.curveOffset;
     }
 
