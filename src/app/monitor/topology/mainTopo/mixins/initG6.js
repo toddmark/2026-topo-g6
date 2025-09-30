@@ -11,6 +11,7 @@ import {
   Grid,
   renderHull,
   TopoAlarm,
+  formatEdgeLabel,
 } from "../../g6Assets/utils";
 
 import alarmService from "@/api/monitor/alarmService";
@@ -613,13 +614,15 @@ export default {
           model.deviceOff = true;
 
           // style.[arrow].d > 1 代表箭头存在
+          const edgeModel = item.getModel();
+          const result = formatEdgeColor(edgeModel, { AlarmLevel: this.__getTopoAlarmLevel() });
           if (model.style?.startArrow?.d > 1) {
-            model.style.startArrow.fill = "#ec3f3f";
-            model.style.startArrow.stroke = "#ec3f3f";
+            model.style.startArrow.fill = resutl.stroke;
+            model.style.startArrow.stroke = resutl.stroke;
           }
           if (model.style?.endArrow?.d > 1) {
-            model.style.endArrow.fill = "#ec3f3f";
-            model.style.endArrow.stroke = "#ec3f3f";
+            model.style.endArrow.fill = resutl.stroke;
+            model.style.endArrow.stroke = resutl.stroke;
           }
 
           item.update(model);
@@ -637,6 +640,7 @@ export default {
           });
         }
       });
+      //!end这种逻辑破坏了从服务端状态渲染图元的规则，为了应对设备掉线而链路在线的场景
 
       //! this is a stupid code, but can't find a better solution.
       // *todo 这段逻辑等合入dev以后可以优化到 sortLayerOrder 函数中
