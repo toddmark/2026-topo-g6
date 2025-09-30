@@ -237,6 +237,17 @@ function showContextMenu(menuList, model, mainTopo, event) {
 
   // !前端特殊处理的菜单逻辑
   if (menuList) {
+    // 删除菜单自定义控制
+    if (!menuList.find(item => item.name === "resourceDelete")) {
+      menuList.push({
+        id: "resourceDelete",
+        label: "删除资源",
+        name: "resourceDelete",
+        checked: true,
+      })
+    }
+
+    // 设备管控自定义控制
     if (mainTopo.$$hiteConfig.topo.config.node.deviceControl) {
       // 赫斯曼、海斯科、Moxa、东土、三旺、思科
       const includeCls = [
@@ -329,7 +340,7 @@ function showContextMenu(menuList, model, mainTopo, event) {
     // result.push(deleteEventHandle(allSelectedNodes, allSelectedEdges, mainTopo, event))
   }
 
-  // 权限校验逻辑
+  // 统一入口 权限校验逻辑
   if (model) {
     result = filterByPermission({ menuItems: result, self: mainTopo });
   }
@@ -485,7 +496,7 @@ const getNodes = (mainTopo, event) => {
       //   return false;
       // }
       if (allSelectedNodes.length < 2) {
-        // 需要去查询预置数据
+        //没有配置或编辑过右键菜单 需要去查询预置数据
         if (
           !config.contextMenuInfo ||
           (config.contextMenuInfo?.length === 0 &&
@@ -530,7 +541,6 @@ const getNodes = (mainTopo, event) => {
                   },
                 });
               }
-
               return list;
             }, []);
 
@@ -561,7 +571,7 @@ const getNodes = (mainTopo, event) => {
 
         // 配置了右键菜单
         if (config.contextMenuInfo?.length > 0 && !config?.hasDeleted) {
-          result = showContextMenu(config.contextMenuInfo, model, mainTopo);
+          result = showContextMenu(config.contextMenuInfo, model, mainTopo, event);
         }
       }
     }

@@ -268,6 +268,7 @@
                           v-model="form.path"
                           :placeholder="isReadonly ? '' : '请输入'"
                           :readonly="isReadonly"
+                          :maxlength="2000"
                         >
                           <div
                             class="append-icon"

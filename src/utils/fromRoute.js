@@ -1,8 +1,8 @@
-import { isObject } from "@/utils/index";
+import { isObject, getObject } from "@/utils/index";
 
 // 打开页面时，添加fromRoute参数
 export const getOpenPageParams = (params = {}) => {
-  const { vm: currentVm, to, close } = params;
+  const { vm: currentVm, to, close, isAddFromRoute = true } = params;
   const toIsObject = isObject(to);
 
   if (toIsObject) {
@@ -11,7 +11,7 @@ export const getOpenPageParams = (params = {}) => {
     }
 
     // 如果close为true是替换当前页面，那么不记录来源页面
-    if (!close) {
+    if (!close && isAddFromRoute) {
       to.params.__fromRoute = currentVm.$route;
     }
   }
@@ -32,14 +32,14 @@ export const bindFromRouteToNextPageVnode = (params = {}) => {
 };
 // 返回上个页面时，判断是否存在__fromRoute，有则使用该参数跳转
 export const getBackPageParams = (params = {}) => {
-  const { vm: currentVm, to, close, backup, backToFrom = true } = params;
-  const toIsObject = isObject(to);
+  let { vm: currentVm, to, close, backup, backToFrom = true } = params;
   const { __fromRoute } = currentVm;
 
-  if (toIsObject && __fromRoute && backToFrom) {
+  if (__fromRoute && backToFrom) {
     const { name, params, query } = __fromRoute;
+    to = getObject(to);
     return { to: { ...to, name, params, query }, close };
-  } else {
+  } else if (to) {
     let targetRoute = { to, close };
 
     // 使用 router.resolve 获取目标路由信息
@@ -52,5 +52,7 @@ export const getBackPageParams = (params = {}) => {
     }
 
     return targetRoute;
+  } else {
+    return null;
   }
 };

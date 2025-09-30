@@ -19,6 +19,26 @@
       "title": "账户详情"
     }
   ],
+  "appAccount": [
+    {
+      "name": "appAccountAdd",
+      "path": "add",
+      "url": "dev/appAccount/detail.vue",
+      "title": "新增APP账户"
+    },
+    {
+      "name": "appAccountEdit",
+      "path": "edit/:id",
+      "url": "dev/appAccount/detail.vue",
+      "title": "编辑APP账户"
+    },
+    {
+      "name": "appAccountDetail",
+      "path": "detail/:id",
+      "url": "dev/appAccount/detail.vue",
+      "title": "APP账户详情"
+    }
+  ],
   "role": [
     {
       "name": "roleAdd",

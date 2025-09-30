@@ -16,6 +16,7 @@ const defaults = {
   top: "35vh",
   confirmButtonText: "确定",
   cancelButtonText: "取消",
+  buttons: [],
   //....
 };
 let currentMsg, instance;
@@ -45,6 +46,8 @@ const defaultCallback = (action) => {
         (action === "cancel" || action === "close")
       ) {
         currentMsg.reject(action);
+      } else {
+        currentMsg.resolve(action);
       }
     }
   }
@@ -165,6 +168,7 @@ MessageBox.confirm = (message, title, options) => {
         message: message,
         $type: "confirm",
         showCancelButton: true,
+        buttons: [],
       },
       options
     )

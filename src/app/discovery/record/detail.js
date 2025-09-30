@@ -127,6 +127,10 @@ export default {
             this._startBroswerTime = Date.now();
           }
 
+          if (res.data.samplingAppId) {
+            res.data.param.samplingAppId = res.data.samplingAppId;
+          }
+
           this.record = res.data;
           this.$emit('recordStatus', this.record.status)
           if (this.record.status != "processing" && this.record.status != "wait") {

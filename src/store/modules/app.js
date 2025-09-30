@@ -45,6 +45,10 @@ const state = {
   lockDuration: 0,
   // 是否点击过已确认告警
   alarmConfirmed: false,
+  // 是否在iframe中
+  isInIframe: window.self !== window.top,
+  // 当系统被嵌入iframe时，是否将跳转链接发送给父窗口，默认发送
+  bubble: true,
   // 是否显示登录页
   loginPageShowing: true,
   // 是否关闭告警提示
@@ -93,6 +97,9 @@ const mutations = {
   },
   RESET_DIALOG: (state) => {
     state.dialog = 0;
+  },
+  SET_BUBBLE: (state, bubble) => {
+    state.bubble = bubble;
   },
   SET_SUPPORT_AUTOPLAY_AUDIO: (state, supportAutoplayAudio) => {
     state.supportAutoplayAudio = supportAutoplayAudio;
@@ -177,6 +184,10 @@ const actions = {
   },
   resetDialog({ commit }) {
     commit('RESET_DIALOG')
+  },
+  setBubble({ commit }, bubble) {
+    bubble = bubble !== "false"
+    commit('SET_BUBBLE', bubble);
   },
   setSupportAutoplayAudio({ commit }, supportAutoplayAudio) {
     commit('SET_SUPPORT_AUTOPLAY_AUDIO', supportAutoplayAudio);

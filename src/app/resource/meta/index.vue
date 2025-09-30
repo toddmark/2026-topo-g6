@@ -64,7 +64,12 @@
                                       :readonly="true"></hite-input>
                                   </hite-form-item>
                                 </hite-col>
-                                <hite-col :span="12" v-if="meta.abstraction === '1'">
+                                <hite-col v-if="isNotAbstraction" :span="12">
+                                  <hite-form-item label="名称格式" prop="labelFormat">
+                                    <hite-input v-model="meta.settings.labelFormat"></hite-input>
+                                  </hite-form-item>
+                                </hite-col>
+                                <hite-col :span="12" v-if="isAbstraction">
                                   <hite-form-item label="隐藏子类型" prop="hidden">
                                     <el-checkbox v-model="meta.settings.hidden"></el-checkbox>
                                   </hite-form-item>
