@@ -329,6 +329,10 @@ export default {
     },
 
     clickImport() {
+      if (this.backupForm.importCheckOptions.length === 0) {
+        this.$message.error("请选择导入内容");
+        return;
+      }
       if (!this.file) {
         this.$message.error("请选择文件");
         return;
