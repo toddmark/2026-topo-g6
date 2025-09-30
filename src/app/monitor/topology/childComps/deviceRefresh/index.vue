@@ -679,7 +679,7 @@
       </hite-form>
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeDialog">取消</hite-button>
-        <hite-button @click="confirmDialog">执行</hite-button>
+        <hite-button :disabled="saveLoading" @click="confirmDialog">执行</hite-button>
       </div>
       <credential-select
         hidden
@@ -824,6 +824,7 @@ export default {
       mode: { id: 16 },
       checkList: ["snmp", "ssh", "telnet"],
       collapseValue: ["1"],
+      saveLoading: false,
     };
   },
 
@@ -960,9 +961,11 @@ export default {
         return;
       }
 
+      this.saveLoading = true;
       discoveryService
         .start(params)
         .then((res) => {
+          this.saveLoading = false;
           if (res.status == 200) {
             if (res.data != null) {
               this.visible = false;
@@ -977,6 +980,7 @@ export default {
           }
         })
         .catch((err) => {
+          this.saveLoading = false;
           Util.MessageBox(this, "fail", err);
         });
     },
