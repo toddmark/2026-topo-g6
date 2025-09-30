@@ -5,7 +5,7 @@ import menuService from '@/api/systemSetting/menu/menuService.js';
 import permissionService from '@/api/permission/permissionService.js';
 import formService from "@/api/form/formService";
 import formDataService from "@/api/form/formDataService.js";
-import { getCategoryTree } from "@/api/topology";
+import { getCategoryTree, getByIdList } from "@/api/topology";
 import rowPermission from "@/api/data/rowPermission.json";
 import { postOrderTraversal, preorderTraversal, flatTree } from "@/utils/tree";
 import { getArray, requestFullScreen } from "@/utils/index";
@@ -240,6 +240,8 @@ export default {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
         }
+        // 根据拓扑图顺序处理数据排序
+        this.sortTopoTable();
       })
 
       // getCategoryTree().then((res) => {
@@ -994,6 +996,20 @@ export default {
       });
       return filteredData;
     },
+    sortTopoTable(){
+      const idList = this.topoPermission.tableData.map(item => item.resourceId);
+      getByIdList(idList).then(res => {
+        // 按照返回顺序排序
+        if (res.status == 200) {
+          const sortArr = [];
+          res.data.forEach(item => {
+            const findItem = this.topoPermission.tableData.find(i => i.resourceId == item.id);
+            sortArr.push(findItem);
+          })
+          this.topoPermission.tableData = sortArr;
+        }
+      })
+    }
 
   },
 };
