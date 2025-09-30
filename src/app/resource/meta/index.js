@@ -52,6 +52,7 @@ export default {
         //   resourceMetaId: null,
         // },
       },
+      originalMeta: {},
       tempForm: {
         name: "",
         label: "",
@@ -283,6 +284,7 @@ export default {
           // this.meta = { ...res.data, permission };
 
           this.meta = res.data;
+          this.originalMeta = JSON.parse(JSON.stringify(res.data));
           if(!Reflect.has(this.meta.settings, 'hidden')) {
             this.$set(this.meta.settings, 'hidden', false)
           }
@@ -531,6 +533,46 @@ export default {
         this.unsave = false
       })
     },
+    validateLabelFormatChange() {
+      return new Promise(async (resolve, reject) => {
+        // ■从无到有或者修改格式，格式化修改所有该类型资源的label(此处前端需用户手动确认)
+        // ■从有到无，不修改
+        const isChange =
+          this.meta.settings.labelFormat &&
+          this.originalMeta.settings.labelFormat !==
+            this.meta.settings.labelFormat;
+
+        if (isChange) {
+          const { action } = await this.$customHiteConfirm({
+            text: "是否需要修改原有名称?",
+            buttons: [
+              {
+                text: "保存修改",
+                props: {
+                  type: "primary",
+                },
+                key: "updateCurrentLabel",
+                action: "updateCurrentLabel",
+              },
+              {
+                text: "保存不修改",
+                props: {
+                  type: "primary",
+                },
+                key: "keepCurrentLabel",
+                action: "keepCurrentLabel",
+              },
+            ],
+          });
+
+          const labelFormatUpdate = action === "updateCurrentLabel";
+
+          resolve(labelFormatUpdate);
+        } else {
+          resolve(false);
+        }
+      });
+    },
     saveMoType() {
       this.$refs.meta.validate(async (valid) => {
         // const dataPermissionValid = await this.$refs.dataPermission.validate();
@@ -542,6 +584,10 @@ export default {
 
         // if (valid && dataPermissionValid) {
         if (valid) {
+          // 校验名称格式是否发生变化
+          const labelFormatUpdate = await this.validateLabelFormatChange();
+          this.meta.settings.labelFormatUpdate = labelFormatUpdate;
+
           if (this.meta.label == '')
             this.meta.label = this.meta.name
 
@@ -691,6 +737,12 @@ export default {
       return !excludeMetas.some((excludeMeta) =>
         this.__isMeta(this.meta.name, excludeMeta)
       );
+    },
+    isNotAbstraction() {
+      return this.meta.abstraction === "0";
+    },
+    isAbstraction() {
+      return this.meta.abstraction === "1";
     },
   }
 };

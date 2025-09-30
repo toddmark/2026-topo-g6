@@ -1,7 +1,7 @@
 <template>
   <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
     <hite-form-item :label="label" prop="currentValue">
-      <hite-select v-if="element.parameters.dataType == 'ENUM'" v-model="shell.currentValue" :disabled="localReadonly"
+      <hite-select v-if="isShowEnumSelect && element.parameters.enum" v-model="shell.currentValue" :disabled="localReadonly"
         @focus="onFocus" @blur="onBlur" :enum="element.parameters.enum" :style="localStyle">
       </hite-select>
       <hite-select v-else v-model="shell.currentValue" :disabled="localReadonly" @focus="onFocus" @blur="onBlur"
@@ -14,8 +14,10 @@
 import viewMixins from "@/app/form/material/viewMixins.js";
 import mixins from "@/app/form/material/mixins.js";
 import scriptUtils from "@/app/form/service/scriptUtils";
+import { getObject } from "@/utils/index";
 
 export default {
+  name: "MaterialViewSelect",
   mixins: [mixins, viewMixins],
   components: {},
   model: {
@@ -138,6 +140,18 @@ export default {
         })
       }
       return rules;
+    },
+    // 当前关联字段的数据类型
+    dataType() {
+      // 是否为字符串、整数、枚举类型
+      const parameters = getObject(this.element?.parameters);
+      const { dataType } = parameters;
+      return dataType;
+    },
+    // 是否显示枚举标识
+    isShowEnumSelect() {
+      const includesDataTypes = ["STRING", "INTEGER", "ENUM"];
+      return includesDataTypes.includes(this.dataType);
     },
   },
 };

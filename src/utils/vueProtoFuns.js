@@ -189,6 +189,34 @@ export default {
         return { action: "cancel" };
       });
   },
+  $customHiteConfirm(params = {}) {
+    const {
+      text = "确认吗",
+      title = "提示",
+      confirmButtonText = "确定",
+      cancelButtonText = "取消",
+      showCancelButton = true,
+      buttons = [],
+    } = params;
+
+    return this.$hiteConfirm(text, title, {
+      confirmButtonText,
+      cancelButtonText,
+      type: "warning",
+      showCancelButton,
+      buttons,
+    })
+      .then((action) => {
+        return { action };
+      })
+      .catch(() => {
+        this.$message({
+          type: "info",
+          message: "已取消操作",
+        });
+        return { action: "cancel" };
+      });
+  },
   async $getResourceInfo(args = {}) {
     const { form = this.__getMetaForm("Resource", "RESOURCE", "config"), id } =
       args;
