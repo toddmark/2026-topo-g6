@@ -765,7 +765,16 @@ export default {
                 validate: this.validateDiscovery
               })
 
-              const linkRefresh = ['network', 'host', 'terminal', 'ipDevice', 'macDevice', 'unknownSwitch'];
+              const linkRefresh = [
+                "network",
+                "host",
+                "terminal",
+                "snmpDevice",
+                "ipDevice",
+                "macDevice",
+                "unknownSwitch",
+              ];
+
               if (linkRefresh.some(item => this.__isMeta(this.current.name, item))) {
                 actions.push({
                   name: "linkRefresh",
