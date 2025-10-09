@@ -144,6 +144,8 @@
       :hideMap="discovery.hideMap"
       @close="closeResultDialog"
     ></result-dialog>
+
+    <device-refresh ref="deviceRefresh" />
   </div>
 </template>
 

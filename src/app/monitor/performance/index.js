@@ -235,7 +235,7 @@ export default {
     },
     rowAction(row, index, action) {
       if (action === "discovery") {
-        this.openResourceDiscovery(row);
+        this.openDeviceRefresh(row);
       } else if (action === "config") {
         this.goConfig(row);
       } else if (action === "start") {
