@@ -1,5 +1,5 @@
 <template>
-  <el-form label-width="60px">
+  <el-form label-width="60px" v-loading="loading">
     <el-form-item label="标识">
       <el-input v-model="element.name"></el-input>
     </el-form-item>
@@ -20,39 +20,41 @@
       <property-select v-model="element.property" :meta-class="metaClass" :meta-template="metaTemplate"
         :type="propertyType" @change="onPropertyChange"></property-select>
     </el-form-item>
-    <div v-if="this.element.parameters.dataType == 'STRING' || this.element.parameters.dataType == 'NUMBER'">
-      <div class="a-wrapper">
-        <a @click="createOption" style="margin-left: 12px; color: #39adff">
-          <svg-icon icon-class="add" style="width: 16px; height: 16px" class-name="add" /><span
-            style="margin-left: 4px">新增</span></a>
+    <template v-if="isShowEnumSelect">
+      <el-form-item label="枚举标识">
+        <hite-select v-model="element.parameters.enum" :disabled="element.parameters.dataType === 'ENUM'" clearable :options="filteredEnum" @change="changeHandle"></hite-select>
+      </el-form-item>
+      <div v-if="this.element.parameters.enum != ''"
+        style="border: 1px solid var(--static-table-wrapper-border-color)">
+        <hite-static-table ref="table" :value="enumOptions" :config="tableConfigEnum" readonly>
+          <template slot-scope="scope" slot="row">
+            <div>
+              <hite-button v-if="scope.row.isSelected == true" size="mini" type="text" :icon="'el-icon-star-on'"
+                :label="'默认值选中'" @click="selectFirst(scope.row)"></hite-button>
+              <hite-button v-else size="mini" type="text" :icon="'el-icon-star-off'" :label="'默认值未选中'"
+                @click="selectFirst(scope.row)"></hite-button>
+            </div>
+          </template>
+        </hite-static-table>
       </div>
-      <hite-static-table ref="table" :value="this.element.parameters.options" :config="tableConfig">
-        <template slot-scope="scope" slot="row">
-          <div>
-            <hite-button v-if="scope.row.isSelected == true" size="mini" type="text" :icon="'el-icon-star-on'"
-              :label="'默认值选中'" @click="optionFirst(scope.row)"></hite-button>
-            <hite-button v-else size="mini" type="text" :icon="'el-icon-star-off'" :label="'默认值未选中'"
-              @click="optionFirst(scope.row)"></hite-button>
-          </div>
-        </template>
-      </hite-static-table>
-    </div>
-    <el-form-item v-if="this.element.parameters.dataType == 'ENUM'" label="枚举标识">
-      <hite-select v-model="element.parameters.enum" :options="allEnum" @change="changeHandle"></hite-select>
-    </el-form-item>
-    <div v-if="this.element.parameters.dataType == 'ENUM' && this.element.parameters.enum != ''"
-      style="border: 1px solid var(--static-table-wrapper-border-color)">
-      <hite-static-table ref="table" :value="enumOptions" :config="tableConfigEnum" readonly>
-        <template slot-scope="scope" slot="row">
-          <div>
-            <hite-button v-if="scope.row.isSelected == true" size="mini" type="text" :icon="'el-icon-star-on'"
-              :label="'默认值选中'" @click="selectFirst(scope.row)"></hite-button>
-            <hite-button v-else size="mini" type="text" :icon="'el-icon-star-off'" :label="'默认值未选中'"
-              @click="selectFirst(scope.row)"></hite-button>
-          </div>
-        </template>
-      </hite-static-table>
-    </div>
+      <div v-else>
+        <div class="a-wrapper">
+          <a @click="createOption" style="margin-left: 12px; color: #39adff">
+            <svg-icon icon-class="add" style="width: 14px; height: 14px" class-name="add" /><span
+              style="margin-left: 4px; font-size: 14px;">新增</span></a>
+        </div>
+        <hite-static-table ref="table" :value="element.parameters.options" :config="tableConfig" isUuidAsKey @change="onOptionsChange">
+          <template slot-scope="scope" slot="row">
+            <div>
+              <hite-button v-if="scope.row.isSelected == true" size="mini" type="text" :icon="'el-icon-star-on'"
+                :label="'默认值选中'" @click="optionFirst(scope.row)"></hite-button>
+              <hite-button v-else size="mini" type="text" :icon="'el-icon-star-off'" :label="'默认值未选中'"
+                @click="optionFirst(scope.row)"></hite-button>
+            </div>
+          </template>
+        </hite-static-table>
+      </div>
+    </template>
     <el-form-item label="校验">
       <el-select v-model="element.parameters.validator" placeholder="请选择">
         <el-option v-for="item in validatorOptions" :key="item.value" :label="item.label" :value="item.value">
@@ -70,10 +72,13 @@
 </template>
 
 <script>
+import { getObject } from "@/utils/index";
 import labelSetting from "../../item/labelSetting.vue";
 import propertySelect from "../../item/propertySelect.vue";
 import mixins from "../settingMixins.js";
+import { getMeta } from "./utils/request";
 export default {
+  name: "MaterialSettingSelect",
   mixins: [mixins],
   components: { propertySelect, labelSetting },
   props: {
@@ -93,39 +98,17 @@ export default {
 
       //options: [],
       tableConfig: {
+        dragRow: true,
         selectMode: false,
         columns: [
-          { name: "default", label: "默认值", type: 'template', width: 20 },
+          { name: "default", label: "默认值", type: 'template', width: 82, widthFixed: true },
           { name: "label", label: "选项名称", width: 40, type: 'input', sortable: false },
           { name: "value", label: "选项值", width: 40, type: 'input', sortable: false }],
         operation: {
-          width: 140,
+          width: 55,
           actions: [
             { name: "delete", label: "删除", icon: "delete", act: this.delOption },
-            {
-              name: "moveUp", label: "上移", icon: "dictionary-top", act: this.moveUp, validate: (row, index) => {
-                if (index == 0) return false
-                else return true
-              }
-            },
-            {
-              name: "toTop", label: "置顶", icon: "dictionary-upload", act: this.toTop, validate: (row, index) => {
-                if (index == 0) return false
-                else return true
-              }
-            },
-            {
-              name: "moveDown", label: "下移", icon: "dictionary-bottom", act: this.moveDown, validate: (row, index) => {
-                if (index == this.element.parameters.options.length - 1) return false
-                else return true
-              }
-            },
-            {
-              name: "toBottom", label: "置底", icon: "dictionary-download", act: this.toBottom, validate: (row, index) => {
-                if (index == this.element.parameters.options.length - 1) return false
-                else return true
-              }
-            }]
+          ]
         },
         sort: {},
       },
@@ -143,14 +126,46 @@ export default {
           sort: {},
         }
       },
+      loading: false,
     };
   },
   computed: {
+    // 当前关联字段的数据类型
+    dataType() {
+      // 是否为字符串、整数、枚举类型
+      const parameters = getObject(this.element?.parameters);
+      const { dataType } = parameters;
+      return dataType;
+    },
+    // 是否显示枚举标识
+    isShowEnumSelect() {
+      const includesDataTypes = ["STRING", "INTEGER", "ENUM"];
+      return includesDataTypes.includes(this.dataType);
+    },
+    // 枚举标识 选项
+    filteredEnum() {
+      // 根据数据类型过滤枚举
+      const enumDataType2DictDataType = {
+        "STRING": "string",
+        "INTEGER": "number",
+      }
+
+      const dictDataType = enumDataType2DictDataType[this.dataType];
+
+      if (!dictDataType) return this.allEnum;
+
+      return this.allEnum.filter((item) => this.dictionaryCache[item.name].dataType === dictDataType);
+    },
   },
   created() {
     this.dictionaryCache = this.$store.getters.dictionaryInfo
     for (let k of Object.keys(this.dictionaryCache)) {
-      this.allEnum.push(k)
+      const v = this.dictionaryCache[k];
+      const enumItem = {
+        ...v,
+        label: `${v.label}(${v.name})`,
+      };
+      this.allEnum.push(enumItem);
     }
     if (this.element.parameters.enum != "" && this.element.parameters.enum != undefined) {
       this.enumOptions = []
@@ -187,8 +202,16 @@ export default {
     },
   },
   methods: {
+    onOptionsChange(val) {
+      this.element.parameters.options = val;
+    },
     changeHandle(val) {
       this.enumOptions = []
+
+      if (!this.dictionaryCache[val]) {
+        return;
+      }
+
       for (let k of this.dictionaryCache[val].options) {
         this.enumOptions.push({ label: k.label, value: k.value, isSelected: false })
       }
@@ -227,39 +250,37 @@ export default {
         this.element.parameters.options.push({ label: "label" + this.default, value: "value" + this.default, isSelected: false })
       }
     },
-    toTop(row, index) {
-      if (index == 0) {
-        return
-      }
-      this.element.parameters.options.splice(index, 1)
-      this.element.parameters.options.splice(0, 0, row)
-    },
-    moveUp(row, index) {
-      if (index == 0) {
-        return
-      }
-      this.element.parameters.options.splice(index, 1)
-      this.element.parameters.options.splice(index - 1, 0, row)
-    },
-    moveDown(row, index) {
-      if (index == this.element.parameters.options.length - 1) {
-        return
-      }
-      this.element.parameters.options.splice(index, 1)
-      this.element.parameters.options.splice(index + 1, 0, row)
-    },
-    toBottom(row, index) {
-      if (index == this.element.parameters.options.length - 1) {
-        return
-      }
-      this.element.parameters.options.splice(index, 1)
-      this.element.parameters.options.splice(this.element.parameters.options.length, 0, row)
-    },
-    onPropertyChange(val, property) {
+    async onPropertyChange(val, property) {
       if (this.element.id == null) {
         this.element.label = property.label
       }
       this.element.parameters.dataType = property.dataType
+
+      if (property.dataType === "ENUM") {
+        this.loading = true
+        const { success, data, message } = await getMeta({ name: this.metaClass });
+        this.loading = false
+
+        if (!success) {
+          this.$errorTip(message)
+          return
+        }
+
+        const reqProperty = getObject(data.properties[property.name])
+        const settings = getObject(reqProperty.settings)
+
+        if (settings.enum) {
+          this.element.parameters.enum = settings.enum
+        }
+      } else {
+        // 如果当前选中的枚举不在枚举选项中，清空枚举
+        const isCurrentEnumInFilteredEnum = this.filteredEnum.some((item) => item.name === this.element.parameters.enum);
+
+        // 如果当前选中的枚举不在枚举选项中，清空枚举
+        if (!isCurrentEnumInFilteredEnum) {
+          this.element.parameters.enum = ""
+        }
+      }
     }
   },
 };

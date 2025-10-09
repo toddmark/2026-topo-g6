@@ -40,23 +40,6 @@ export default {
         pwdExpired: null,
         lastPwdExpired: null,
       },
-
-      tokenSettingDialogVisible: false,
-      tokenSettingForm: {
-        id: -1,
-        tokenSeconds: -1
-      },
-      tokenSettingRules: {
-        tokenSeconds: [
-          {required: true, message: "TOKEN有效期不能为空", trigger: ["blur", "change"]}
-        ]
-      },
-
-      generateTokenDialogVisible: false,
-      generateTokenForm: {
-        token: ""
-      },
-
       timePickerOptions,
       multipleSelection: [],
       tableConfig: {
@@ -152,38 +135,6 @@ export default {
               permission: "sso:account:edit",
               act: this.openResetDialog
             },
-            // {
-            //   name: "setTokenSeconds",
-            //   label: "TOKEN设置",
-            //   icon: "&#xe68c;",
-            //   permission: "sso:account:edit",
-            //   act: this.openTokenSettingDialog,
-            //   validate: (row, index, action) => {
-            //     if (this.$$hiteConfig.loginMode === 'outer') { //单点登录模式与token登录互斥
-            //       action.hide = true;
-            //     }
-            //     if (row.flag === '0') {  //预置账户不允许开启token访问
-            //       action.hide = true;
-            //     }
-            //     return !action.hide;
-            //   }
-            // },
-            // {
-            //   name: "generateToken",
-            //   label: "生成TOKEN",
-            //   icon: "&#xe67e;",
-            //   permission: "sso:account:edit",
-            //   act: this.generateToken,
-            //   validate: (row, index, action) => {
-            //     if (this.$$hiteConfig.loginMode === 'outer') { //单点登录模式与token登录互斥
-            //       action.hide = true;
-            //     }
-            //     if (row.flag === '0') {  //预置账户不允许开启token访问
-            //       action.hide = true;
-            //     }
-            //     return !action.hide && row.tokenSeconds >= 0;
-            //   }
-            // },
             {
               name: "del",
               label: "删除",
@@ -195,7 +146,7 @@ export default {
               }
             }
           ],
-          width: this.$$hiteConfig.loginMode !== 'outer' ? 175 : 130
+          width: 130
         },
         sort: {column: 'updatedTime', order: 'desc'},
       },
@@ -208,9 +159,6 @@ export default {
     }
   },
   created() {
-    // if (this.$$hiteConfig.loginMode !== 'outer') {
-    //   this.tableConfig.columns.splice(6, 0, {name: "tokenSeconds", label: "TOKEN有效期", type: "template", width: 80})
-    // }
   },
   methods: {
     loadPage(config) {
@@ -490,68 +438,6 @@ export default {
           this.cfmLoading = false;
         }
       });
-    },
-    openTokenSettingDialog(row, index) {
-      this.tokenSettingDialogVisible = true;
-      this.tokenSettingForm.id = row.id;
-      this.tokenSettingForm.tokenSeconds = row.tokenSeconds;
-    },
-    closeTokenSettingDialog() {
-      this.tokenSettingDialogVisible = false;
-      this.tokenSettingForm = {
-        id: -1,
-        tokenSeconds: -1
-      };
-    },
-    saveTokenSeconds() {
-      this.$refs.tokenSettingForm.validate(async (valid) => {
-        if (valid) {
-          const {id, tokenSeconds} = this.tokenSettingForm;
-          this.cfmLoading = true;
-          try {
-            const res = await accountService.setTokenSeconds(id, tokenSeconds);
-            if (res.status === 200) {
-              this.$message({
-                message: "TOKEN设置成功",
-                type: "success",
-              });
-              this.closeTokenSettingDialog();
-              this.$refs.table.reloadData();
-            } else {
-              this.$errorTip(res.message);
-            }
-          } catch (err) {
-            this.$errorTip(err);
-          }
-          this.cfmLoading = false;
-        }
-      });
-    },
-    generateToken(row, index) {
-      (async () => {
-        try {
-          this.cfmLoading = true;
-          const res = await accountService.generateToken(row.id);
-          if (res.status === 200) {
-            this.generateTokenForm.token = res.data
-            this.generateTokenDialogVisible = true;
-          } else {
-            this.$errorTip(res.message);
-          }
-        } catch (err) {
-          this.$errorTip(err);
-        }
-        this.cfmLoading = false;
-      })();
-    },
-    closeGenerateTokenDialog() {
-      this.generateTokenDialogVisible = false;
-      this.generateTokenForm = {
-        token: ""
-      };
-    },
-    copyToken(event) {
-      handleClipboard(this.generateTokenForm.token, event);
     },
   },
 };

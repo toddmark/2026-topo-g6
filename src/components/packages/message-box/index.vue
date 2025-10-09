@@ -36,13 +36,24 @@
       </div>
     </div>
     <span slot="footer" class="dialog-footer">
-      <hite-button
-        v-if="showCancelButton"
-        type="default"
-        @click="handleAction('cancel')"
-        >{{ cancelButtonText }}</hite-button
-      >
-      <hite-button @click="handleAction('confirm')">{{ confirmButtonText }}</hite-button>
+      <template v-if="buttons.length > 0">
+        <hite-button
+          v-for="button in buttons"
+          v-bind="button.props"
+          :key="button.key"
+          @click="handleCustomAction(button)"
+          >{{ button.text }}</hite-button
+        >
+      </template>
+      <template v-else>
+        <hite-button
+          v-if="showCancelButton"
+          type="default"
+          @click="handleAction('cancel')"
+          >{{ cancelButtonText }}</hite-button
+        >
+        <hite-button @click="handleAction('confirm')">{{ confirmButtonText }}</hite-button>
+      </template>
     </span>
   </hite-dialog>
 </template>
@@ -92,6 +103,7 @@ export default {
       confirmButtonClass: "",
       confirmButtonDisabled: false,
       cancelButtonClass: "",
+      buttons: [],
       editorErrorMessage: null,
       callback: null,
       dangerouslyUseHTMLString: false,
@@ -153,6 +165,20 @@ export default {
       }
 
       this.action = action;
+      if (typeof this.beforeClose === "function") {
+        this.close = this.getSafeClose();
+        this.beforeClose(action, this, this.close);
+      } else {
+        this.doClose();
+      }
+    },
+    handleCustomAction(button) {
+      if (this.$type === "prompt" && action === "confirm" && !this.validate()) {
+        return;
+      }
+
+      this.action = button.action;
+
       if (typeof this.beforeClose === "function") {
         this.close = this.getSafeClose();
         this.beforeClose(action, this, this.close);

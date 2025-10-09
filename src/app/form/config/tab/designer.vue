@@ -122,7 +122,7 @@
 <style lang="scss">
   .form-designer {
     display: grid;
-    grid-template-columns: 240px auto 350px;
+    grid-template-columns: 240px auto 550px;
     .left-side {
       border-right: 1px solid #3D4355;
       .hite-collapse {

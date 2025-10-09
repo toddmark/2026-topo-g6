@@ -83,6 +83,10 @@ export default {
       type: Boolean,
       default: false,
     },
+    isUuidAsKey: {
+      type: Boolean,
+      default: false,
+    },
   },
   data() {
     return {
@@ -788,6 +792,14 @@ export default {
         }
 
         this.tableData = v;
+
+        if (this.isUuidAsKey) {
+          this.tableData = v.map((row) => {
+            const rowKey = this.rowKey || "id";
+            row[rowKey] = row[rowKey] || this.$uuid();
+            return row;
+          });
+        }
 
         if (this.config.selectMode == "multi") {
           const ifFunction = typeof this.config.isSelect === "function";
