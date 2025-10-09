@@ -110,10 +110,12 @@ export default {
 .widget-item-body {
   padding: 25px;
   padding-bottom: 0;
+  overflow: auto !important;
 }
 
 .line {
   display: flex;
+  width: fit-content;
 
   &:first-child {
     border-bottom: 1px solid #D9D9D9;
