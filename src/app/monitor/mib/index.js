@@ -652,10 +652,16 @@ export default {
       setVisitKey(selectedVisitKey) {
         if (selectedVisitKey) {
           this.visitKeyItems = selectedVisitKey
+          const ifV1 = this.visitKeyItems?.parameters?.snmpVersion === "1";
           const ifV1OrV2 = this.visitKeyItems?.parameters?.snmpVersion === "2c";
           const ifV3 = this.visitKeyItems?.parameters?.snmpVersion === "3";
 
-          if(ifV1OrV2) {
+          if(ifV1) {
+            this.testForm.version = 1
+            this.testForm.port = this.visitKeyItems.parameters.port
+            this.testForm.readCommunity = this.visitKeyItems.parameters.communityRead
+            this.testForm.writeCommunity = this.visitKeyItems.parameters.communityWrite
+          } else if(ifV1OrV2) {
             this.testForm.version = 2
             this.testForm.port = this.visitKeyItems.parameters.port
             this.testForm.readCommunity = this.visitKeyItems.parameters.communityRead

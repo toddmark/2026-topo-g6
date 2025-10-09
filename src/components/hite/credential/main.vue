@@ -1267,7 +1267,7 @@ export default {
       const { data } = this;
 
       return (
-        this.isSnmp({ value }) && data[value].parameters.snmpVersion === "2c"
+        this.isSnmp({ value }) && ["1", "2c"].includes(data[value].parameters.snmpVersion)
       );
     },
 

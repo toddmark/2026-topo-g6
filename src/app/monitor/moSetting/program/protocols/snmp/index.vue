@@ -318,10 +318,15 @@ export default {
       const ifSnmp = this.config.props.visitKeyItems.protocol == "snmp";
 
       if (ifSnmp) {
+        const ifV1 = this.config.props.visitKeyItems?.parameters?.snmpVersion === "1";
         const ifV1OrV2 = this.config.props.visitKeyItems?.parameters?.snmpVersion === "2c";
         const ifV3 = this.config.props.visitKeyItems?.parameters?.snmpVersion === "3";
 
-        if (ifV1OrV2) {
+        if (ifV1) {
+          this.config.params.parameters.snmpVersion = "1";
+          this.config.params.parameters.port = this.config.props.visitKeyItems.parameters.port;
+          this.config.params.parameters.communityRead = this.config.props.visitKeyItems.parameters.communityRead;
+        } else if (ifV1OrV2) {
           this.config.params.parameters.snmpVersion = "2c";
           this.config.params.parameters.port = this.config.props.visitKeyItems.parameters.port;
           this.config.params.parameters.communityRead = this.config.props.visitKeyItems.parameters.communityRead;
