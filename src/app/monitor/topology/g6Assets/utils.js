@@ -649,10 +649,10 @@ const getAlignType = (type, nodeItems) => {
   const { allMinX, allMaxX, allMinY, allMaxY } = nodeItems.reduce(
     (acc, cur) => {
       const itemBox = cur.getBBox();
-      acc.allMinX.push(itemBox.minX);
-      acc.allMaxX.push(itemBox.maxX);
-      acc.allMinY.push(itemBox.minY);
-      acc.allMaxY.push(itemBox.maxY);
+      acc.allMinX.push(cur.getModel().x);
+      acc.allMaxX.push(cur.getModel().x);
+      acc.allMinY.push(cur.getModel().y);
+      acc.allMaxY.push(cur.getModel().y);
       return acc;
     },
     { allMinX: [], allMaxX: [], allMinY: [], allMaxY: [] }
@@ -671,7 +671,7 @@ const getAlignType = (type, nodeItems) => {
       nodeItems.forEach((item) => {
         result.push({
           node: item,
-          model: { ...item.getModel(), x: Math.round(minX) },
+          model: { ...item.getModel(), x: minX },
         });
       });
       break;
@@ -680,7 +680,7 @@ const getAlignType = (type, nodeItems) => {
         const itemBox = item.getBBox();
         result.push({
           node: item,
-          model: { ...item.getModel(), x: Math.round(maxX - itemBox.width) },
+          model: { ...item.getModel(), x: maxX },
         });
       });
       break;
@@ -706,7 +706,7 @@ const getAlignType = (type, nodeItems) => {
       nodeItems.forEach((item) => {
         result.push({
           node: item,
-          model: { ...item.getModel(), y: Math.round(minY) },
+          model: { ...item.getModel(), y: minY },
         });
       });
       break;
@@ -715,7 +715,7 @@ const getAlignType = (type, nodeItems) => {
         const itemBox = item.getBBox();
         result.push({
           node: item,
-          model: { ...item.getModel(), y: Math.round(maxY - itemBox.height) },
+          model: { ...item.getModel(), y: maxY },
         });
       });
       break;
