@@ -68,20 +68,10 @@ export default {
       return ifIncludeResourceClass;
     },
     showExport() {
-      if (['network', 'switch', 'ipDevice'].includes(this.current.name)) {
-        return true
-      } else if (this.currentNode.level == 2 && ['server', 'webcam', 'plc', 'PhysicalLink'].includes(this.current.name)) {
-        return true
-      } else if (this.currentNode.level == 3 && this.currentNode.parent && ['switch', 'server', 'webcam', 'plc', 'PhysicalLink'].includes(this.currentNode.parent.data.name)) {
-        return true
-      } else if (
-        ["database", "middleware"].some((resourceClass) =>
-          this.__isMeta(this.current.name, resourceClass)
-        )
-      ) {
-        return true
-      }
-      return false
+      return this.$isShowExportButton({
+        currentNode: this.currentNode,
+        currentName: this.current.name,
+      });
     },
     isShowUpdateIconBtn() {
       const targetMeta = ["ipDevice"].includes(this.current.name);

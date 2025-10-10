@@ -43,6 +43,17 @@
               </template>
               <template #headers-right>
                 <el-button
+                  v-if="showExport"
+                  class="right-icon icon-button"
+                  key="export"
+                  title="导出"
+                  :loading="exportResourceLoading"
+                  @click="exportResource"
+                  ><i v-if="!exportResourceLoading" class="iconfont"
+                    >&#xe6fb;</i
+                  ></el-button
+                >
+                <el-button
                   class="right-icon icon-button"
                   key="locate"
                   title="IP定位"
