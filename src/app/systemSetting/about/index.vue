@@ -41,7 +41,7 @@
                 </div>
               </hite-col>
             </hite-row>
-            <hite-row class="content-row" :gutter="32">
+            <hite-row v-if="!isSegmentIpRole" class="content-row" :gutter="32">
               <hite-col :span="24">
                 <hite-static-table
                     ref="usedTable"
