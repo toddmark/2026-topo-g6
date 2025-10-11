@@ -630,7 +630,7 @@ import PositionTooltip from "@/app/components/positionTooltip/index.vue"
 import { getArray } from "@/utils/index";
 
 import SelectCredetialDialog from './components/selectCredetialDialog/index.vue';
-import { fetchCredentials, securityConfig } from "./utils/request";
+import { fetchCredentials, securityConfig, refreshAll } from "./utils/request";
 import {
   getSelCredDialogCfg,
   getSecurityConfigParams,
@@ -815,6 +815,7 @@ export default {
 
       options.push({ label: "修改Vlan", value: "editVlan", data });
       options.push({ label: "修改端口描述", value: "editDesc", data });
+      options.push({ label: "刷新全部端口", value: "refreshAll", data });
 
       this.contextMenuProps.visible = true;
       this.contextMenuProps.x = x;
@@ -824,7 +825,7 @@ export default {
     closeContextMenu() {
       this.contextMenuProps = getContextMenuProps();
     },
-    handleContextMenuClick({ item }) {
+    async handleContextMenuClick({ item }) {
       const { value, data } = item;
 
       if (["ifAdminStatusStop", "ifAdminStatusStart"].includes(value)) {
@@ -841,6 +842,17 @@ export default {
         this.editPortForm.value = data.description;
         this.editPortForm.currItem = data;
         this.dialogEditDescVisible = true;
+      } else if (value === "refreshAll") {
+        const resourceId = this.settingData.resourceId;
+        // 刷新全部端口
+        const { success, message } = await refreshAll({ resourceId });
+
+        if (success) {
+          this.$message.success("刷新成功");
+          this.repaintChart();
+        } else {
+          this.$message.error(message);
+        }
       }
     },
     repaintChart() {

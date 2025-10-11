@@ -1,4 +1,5 @@
 import credentialService from "@/api/monitor/credentialService.js";
+import widgetService from "@/api/home/widget/widgetService.js";
 import resourceService from "@/api/cmdb/resourceService.js";
 import { getObject } from "@/utils/index.js";
 
@@ -101,6 +102,33 @@ export const getCredential = async ({ name }) => {
     result.message = res.message;
   } catch (err) {
     console.error(err);
+  }
+
+  return result;
+};
+
+export const refreshAll = async (args = {}) => {
+  const { resourceId } = args;
+  const result = {
+    success: false,
+    data: null,
+    res: null,
+    message: "",
+  };
+
+  try {
+    const res = await widgetService.refreshAll(resourceId);
+
+    if (res.status === 200) {
+      result.success = true;
+      result.data = res.data;
+    }
+
+    result.res = res;
+    result.message = res.message;
+  } catch (err) {
+    console.error(err);
+    result.message = err;
   }
 
   return result;
