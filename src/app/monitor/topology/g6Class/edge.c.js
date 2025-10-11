@@ -1,18 +1,20 @@
 import G6 from "@antv/g6";
 
 class EdgeTool {
-  constructor(edges) {
+  constructor(edges, options) {
     this.edges = edges || [];
     this.edgesCollect = {};
     this.edgesCollectKeys = [];
+    this.options = options || {};
+    this.multiEdges = {};
   }
 
   static isBlockLink(edge) {
     return edge.stpStatus !== "0";
   }
 
+  // 收集以端点id组成key，包含链路的对象
   getParrallelEdge() {
-    // 收集以端点id组成key，包含链路的对象
     this.edges.forEach((edge, i) => {
       const model = edge;
       const currentKey = `${model.source}-${model.target}`;
@@ -29,6 +31,11 @@ class EdgeTool {
       }
     });
     this.edgesCollectKeys = Object.keys(this.edgesCollect);
+    this.edgesCollectKeys.forEach((item) => {
+      if (this.edgesCollect[item].length > 1) {
+        this.multiEdges[item] = this.edgesCollect[item];
+      }
+    });
     return this.edgesCollect;
   }
 

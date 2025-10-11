@@ -23,6 +23,16 @@
         <el-divider class="tools-divider" direction="vertical"></el-divider>
       </div>
 
+      <!-- 多链路折叠 -->
+      <el-tooltip v-if="!isEdit" key="edgeCollapse" content="多链路折叠" placement="bottom">
+        <span v-if="toolConfig.edgeCollapse" @click="clickToolItem('edgeCollapse')" class="tools-item">
+          <hite-svg-theme icon="#icon-yingyan-guan" />
+        </span>
+        <span v-else @click="clickToolItem('edgeCollapse')" class="tools-item">
+          <hite-svg-theme icon="#icon-yingyan-kai" />
+        </span>
+      </el-tooltip>
+
       <!-- 整图放大 -->
       <el-tooltip key="zoomOut" content="放大" placement="bottom">
         <span @click="clickToolItem('zoomOut')" class="tools-item">

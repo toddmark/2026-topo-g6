@@ -3,6 +3,7 @@ import { getAlignType, executeAnimation, isFloatImgById, Grid, formatEdgeLabel, 
 import { mode } from "crypto-js";
 import { nodeLabelOptions, linkLabelOptions, floatBg, layoutWithoutSub } from "../../constant";
 import { exportPosition, getTopology, importPosition } from "@/api/topology";
+import CollapseEdge from "../../g6Class/edgeClass/collapseEdge.c.js";
 
 export default {
   data() {
@@ -14,6 +15,17 @@ export default {
   },
 
   mounted() {},
+
+  watch: {
+    graph(val) {
+      const graph = this.graph;
+      let edges = this.graph.save().edges;
+      this.collapseEdges = new CollapseEdge(edges);
+      if (this.config.edgeCollapse) {
+        this.collapseEdges.collapseMultiEdge({ graph });
+      }
+    },
+  },
 
   methods: {
     /**
@@ -801,6 +813,16 @@ export default {
         case "gotoLastSaveData":
           this.refreshTopo();
           this.$refs.topoTool.showSaveTip = false;
+          break;
+
+        case "edgeCollapse":
+          topoToolVue.toolConfig.edgeCollapse =
+            !topoToolVue.toolConfig.edgeCollapse;
+          if (topoToolVue.toolConfig.edgeCollapse) {
+            this.collapseEdges.collapseMultiEdge({ graph: this.graph });
+          } else {
+            this.collapseEdges.unCollapseMultiEdge({ graph: this.graph });
+          }
           break;
 
         default:
