@@ -2,10 +2,10 @@
   <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
     <hite-form-item :label="label" prop="currentValue">
       <hite-select v-if="isShowEnumSelect && element.parameters.enum" v-model="shell.currentValue" :disabled="localReadonly"
-        @focus="onFocus" @blur="onBlur" :enum="element.parameters.enum" :style="localStyle">
+        @focus="onFocus" @blur="onBlur" :enum="element.parameters.enum" :style="localStyle" filterable>
       </hite-select>
       <hite-select v-else v-model="shell.currentValue" :disabled="localReadonly" @focus="onFocus" @blur="onBlur"
-        :options="element.parameters.options" :style="localStyle"></hite-select>
+        :options="element.parameters.options" :style="localStyle" filterable></hite-select>
     </hite-form-item>
   </hite-form>
 </template>
