@@ -3,14 +3,23 @@ import formService from '@/api/form/formService.js';
 import formDataService from "@/api/form/formDataService.js";
 import discoveryMixin from "@/app/resource/db/discoveryMixin.js"
 import { getArray } from "@/utils/index";
+import ResourcePerformanceView from "@/app/monitor/topology/childComps/ResourcePerformanceView.vue";
+import { downloadResource } from "./utils/request";
 
 export default {
   props: {
   },
   mixins: [discoveryMixin],
   components: {
+    ResourcePerformanceView,
   },
   computed: {
+    showExport() {
+      return this.$isShowExportButton({
+        currentNode: this.currentNode,
+        currentName: this.current,
+      });
+    },
   },
   created() {
   },
@@ -26,6 +35,9 @@ export default {
       metaTree: null,
       tableLoaded: false,
       current: "",
+      currentNode: null,
+      exportResourceLoading: false,
+      searchedModel: null, // 当前搜索的model
       formName: "",
       page: [],
       tableConfig: {},
@@ -93,7 +105,18 @@ export default {
               this.current = this.metaTree[0].name;
             }
             this.$nextTick(() => {
-              this.$refs.tree.setCurrentKey(this.current);
+              if (this.current) {
+                this.$refs.tree.setCurrentKey(this.current);
+                this.$nextTick(() => {
+                  this.currentNode = this.$refs.tree.getNode(this.current)
+
+                  // 如果当前节点不存在，说明当前节点被删除了，需要重新设置当前节点
+                  if (!this.currentNode) {
+                    this.current = this.metaTree[0].name;
+                    this.currentNode = this.$refs.tree.getNode(this.current)
+                  }
+                })
+              }
             });
           }
         } else {
@@ -203,13 +226,17 @@ export default {
         this.alterTreeDataProp(oldChild.children, newTreeChildren[index].children)
       })
     },
-    metaChange(data) {
+    metaChange(data, node) {
       this.current = data.name;
+      this.currentNode = node;
     },
     loadPage(model) {
       const newModel = JSON.parse(JSON.stringify(model));
       const filter = [this.__newFilter({ column: "metaClass", comparison: "N_I", params: this.ignore })]
       newModel.filters = this.__andFilters(model.filters, filter)
+
+      this.searchedModel = JSON.parse(JSON.stringify(newModel));
+
       formDataService.page(this.formName, newModel, this.current).then(res => {
         if (res.status == 200) {
           this.page = res.data.rows;
@@ -233,7 +260,7 @@ export default {
     },
     rowAction(row, index, action) {
       if (action === "discovery") {
-        this.openResourceDiscovery(row);
+        this.openDeviceRefresh(row);
       } else if (action === "config") {
         this.goConfig(row);
       } else if (action === "start") {
@@ -242,8 +269,16 @@ export default {
         this.stop(row);
       }
     },
+    exportResource() {
+      const config = { metaClass: this.current, ...this.searchedModel }
+
+      this.exportResourceLoading = true;
+      downloadResource(config).finally(() => {
+        this.exportResourceLoading = false;
+      });
+    },
     goConfig(row) {
-      this.$toPage({ name: "resourceView", params: { id: row.id, meta: row.metaClass } });
+      this.$refs.resourcePerformanceView.openDialog(row.metaClass, row.id, "resource");
     },
     batch(val) {
       let selection = this.$refs.table.getSelection();
@@ -354,6 +389,32 @@ export default {
       }).catch(() => {
         this.hosts = {}
       })
+    },
+    async openResourceViewDialog(row) {
+      const formName = this.__getMetaForm(
+        row.metaClass,
+        "RESOURCE",
+        "performance"
+      );
+      const { resourceStatus, res } = await this.$isResourceDeleted({
+        form: formName,
+        id: row.id,
+      });
+
+      if (resourceStatus === "exist") {
+        this.closeIpTableDialog();
+        this.$nextTick(() => {
+          this.$refs.resourcePerformanceView.openDialog(
+            row.metaClass,
+            row.id,
+            "resource"
+          );
+        });
+      } else if (resourceStatus === "deleted") {
+        this.$message.warning("该资源已删除");
+      } else if (resourceStatus === "requestFailed") {
+        this.$error("读取资源失败", res);
+      }
     },
     async toResourceView(row) {
       const formName = this.__getMetaForm(row.metaClass, "RESOURCE", "performance");

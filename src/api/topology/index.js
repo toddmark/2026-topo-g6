@@ -368,3 +368,10 @@ export const exportResourceStatisticExcel = ({id, metaClassList}) => {
     xhr.send()
   })
 }
+// 通过Id批量获取拓扑图"
+export const getByIdList = (params) => {
+  return monitorRequest({
+    url: `/api/v1/monitor/topology/getByIdList?idList=${params}`,
+    method: 'POST',
+  })
+}

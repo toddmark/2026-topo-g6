@@ -169,6 +169,14 @@ const generateToken = (id) => {
   })
 }
 
+const checkPassword = (data) => {
+  return ssoRequest({
+    url: 'api/v1/sso/account/checkPassword',
+    method: 'post',
+    data,
+  })
+}
+
 export default {
   queryAccount,
   deleteAccount,
@@ -186,4 +194,5 @@ export default {
   importAccounts,
   setTokenSeconds,
   generateToken,
+  checkPassword,
 }

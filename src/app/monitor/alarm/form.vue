@@ -241,6 +241,7 @@
                       :options="addKbData.categoryOptions"
                       :props="addKbData.categoryProps"
                       :show-all-levels="false"
+                      fold-on-change
                     >
                     </hite-cascader>
                   </hite-form-item>

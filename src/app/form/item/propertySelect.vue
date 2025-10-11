@@ -5,6 +5,7 @@
 <script>
 
 export default {
+  name: "PropertySelect",
   model: {
     prop: ["value"],
     event: ["change"],
@@ -66,7 +67,7 @@ export default {
               option = o;
               break
             }
-          }         
+          }
         }
         if(option != undefined && option.property != undefined)
           this.$emit("change", val, option.property);

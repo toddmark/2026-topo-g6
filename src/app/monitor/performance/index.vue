@@ -43,6 +43,17 @@
               </template>
               <template #headers-right>
                 <el-button
+                  v-if="showExport"
+                  class="right-icon icon-button"
+                  key="export"
+                  title="导出"
+                  :loading="exportResourceLoading"
+                  @click="exportResource"
+                  ><i v-if="!exportResourceLoading" class="iconfont"
+                    >&#xe6fb;</i
+                  ></el-button
+                >
+                <el-button
                   class="right-icon icon-button"
                   key="locate"
                   title="IP定位"
@@ -83,6 +94,7 @@
       :disableItems="discovery.disableItems"
       :hideMap="discovery.hideMap"
     ></discovery-dialog>
+    <ResourcePerformanceView ref="resourcePerformanceView" />
     <hite-beeper type="websocket" :topics="['meta_object_resource_create','meta_object_resource_delete']" @beep="refreshTree"></hite-beeper>
     <hite-beeper type="websocket" topics="meta_object_resource_change" @beep="refreshPage"></hite-beeper>
     <hite-beeper type="websocket" topics="meta_class" @beep="metaTreeChanges"></hite-beeper>
@@ -143,6 +155,8 @@
       :hideMap="discovery.hideMap"
       @close="closeResultDialog"
     ></result-dialog>
+
+    <device-refresh ref="deviceRefresh" />
   </div>
 </template>
 

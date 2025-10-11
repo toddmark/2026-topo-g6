@@ -1,96 +1,113 @@
 <template>
   <el-container style="padding: 0" class="app">
-    <el-header class="app_header" style="padding: 0; height: 48px">
-      <div class="header-main">
-        <div class="header_logo">
-          <div class="log-div">
-            <img v-if="systemLogo" :style="'width: '+ systemLogoWidth +'px; height: 39px; vertical-align: middle;'" :src="'ops/api/v1/icon/download/' + systemLogo" />
+    <template v-if="!isInIframe">
+      <el-header class="app_header" style="padding: 0; height: 48px">
+        <div class="header-main">
+          <div class="header_logo">
+            <div class="log-div">
+              <img v-if="systemLogo" :style="'width: '+ systemLogoWidth +'px; height: 39px; vertical-align: middle;'" :src="'ops/api/v1/icon/download/' + systemLogo" />
+            </div>
+            <div class="system-name">{{ systemName }}</div>
           </div>
-          <div class="system-name">{{ systemName }}</div>
-        </div>
-        <div class="header_menu" ref="headerMenu">
-          <div class="top-nav-wrapper">
-            <div
-              :class="[{ isActive: item.name === currentTopNav }, 'top-nav']"
-              v-for="(item, index) in categories"
-              @click="setLeftMenu(item, index)"
-              :key="index"
-            >
-              <span>{{ item.title }}</span>
+          <div class="header_menu" ref="headerMenu">
+            <div class="top-nav-wrapper">
+              <div
+                :class="[{ isActive: item.name === currentTopNav }, 'top-nav']"
+                v-for="(item, index) in categories"
+                @click="setLeftMenu(item, index)"
+                :key="index"
+              >
+                <span>{{ item.title }}</span>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-      <userbar />
-    </el-header>
-    <el-container
-      style="position: relative; padding: 0; height: calc(100vh - 48px)"
-    >
-      <el-aside
-        v-show="leftMenuSwitch"
-        style="padding: 0"
-        :width="lwidth + 'px'"
-        class="left_menu_container"
+        <userbar />
+      </el-header>
+      <el-container
+        style="position: relative; padding: 0; height: calc(100vh - 48px)"
       >
-        <left-menu
-          ref="leftmenu"
-          v-if="currentItems != null && currentItems.length > 0"
-          :items="currentItems"
-        />
-        <div class="hidden-right">
-          <div class="hidden-right-inner"></div>
-        </div>
-      </el-aside>
-      <el-main class="right_main_section">
-        <el-container style="padding: 0; height: 100%">
-          <el-header style="padding: 0px 0px; height: auto">
-            <div class="breadcrumb-nav">
-              <div v-show="leftMenuSwitch" class="menu-switch" @click="closeLeft">
-                <svg-icon
-                  :icon-class="
-                    showLeft ? 'menu-drawer-pinch' : 'menu-drawer-unfold'
-                  "
-                  :key="showLeft ? 'menu-drawer-pinch' : 'menu-drawer-unfold'"
-                  style="width: 16px; height: 16px"
-                  v-if="$$theme === 'dark'"
-                />
-                <svg-icon
-                  :icon-class="
-                    showLeft
-                      ? 'menu-drawer-pinch-dark'
-                      : 'menu-drawer-unfold-dark'
-                  "
-                  :key="
-                    showLeft
-                      ? 'menu-drawer-pinch-dark'
-                      : 'menu-drawer-unfold-dark'
-                  "
-                  style="width: 16px; height: 16px"
-                  v-else
-                />
+        <el-aside
+          v-show="leftMenuSwitch"
+          style="padding: 0"
+          :width="lwidth + 'px'"
+          class="left_menu_container"
+        >
+          <left-menu
+            ref="leftmenu"
+            v-if="currentItems != null && currentItems.length > 0"
+            :items="currentItems"
+          />
+          <div class="hidden-right">
+            <div class="hidden-right-inner"></div>
+          </div>
+        </el-aside>
+        <el-main class="right_main_section">
+          <el-container style="padding: 0; height: 100%">
+            <el-header style="padding: 0px 0px; height: auto">
+              <div class="breadcrumb-nav">
+                <div v-show="leftMenuSwitch" class="menu-switch" @click="closeLeft">
+                  <svg-icon
+                    :icon-class="
+                      showLeft ? 'menu-drawer-pinch' : 'menu-drawer-unfold'
+                    "
+                    :key="showLeft ? 'menu-drawer-pinch' : 'menu-drawer-unfold'"
+                    style="width: 16px; height: 16px"
+                    v-if="$$theme === 'dark'"
+                  />
+                  <svg-icon
+                    :icon-class="
+                      showLeft
+                        ? 'menu-drawer-pinch-dark'
+                        : 'menu-drawer-unfold-dark'
+                    "
+                    :key="
+                      showLeft
+                        ? 'menu-drawer-pinch-dark'
+                        : 'menu-drawer-unfold-dark'
+                    "
+                    style="width: 16px; height: 16px"
+                    v-else
+                  />
+                </div>
+                <div class="breadcrumb-container">
+                  <breadcrumb class="item" />
+                </div>
               </div>
-              <div class="breadcrumb-container">
-                <breadcrumb class="item" />
+              <div class="tags-view-wrapper">
+                <tags-view @changeTopNav="initLeftMenu" />
               </div>
-            </div>
-            <div class="tags-view-wrapper">
-              <tags-view @changeTopNav="initLeftMenu" />
-            </div>
-          </el-header>
-          <el-main
-            style="
-              padding: 0;
-              border-top: 1px solid var(--breadcrumb-nav-bg-border-color);
-              overflow: hidden;
-            "
-          >
-            <div class="app_main_container">
-              <app-main />
-            </div>
-          </el-main>
-        </el-container>
-      </el-main>
-    </el-container>
+            </el-header>
+            <el-main
+              style="
+                padding: 0;
+                border-top: 1px solid var(--breadcrumb-nav-bg-border-color);
+                overflow: hidden;
+              "
+            >
+              <div class="app_main_container">
+                <app-main />
+              </div>
+            </el-main>
+          </el-container>
+        </el-main>
+      </el-container>
+    </template>
+    <template v-else>
+      <el-container style="height: 100%;">
+        <el-main
+          style="
+            padding: 0;
+            border-top: 1px solid var(--breadcrumb-nav-bg-border-color);
+            overflow: hidden;
+          "
+        >
+          <div class="app_main_container">
+            <IframeApp class="iframe-app"/>
+          </div>
+        </el-main>
+      </el-container>
+    </template>
     <hite-beeper ref="meta-beeper" :id="'meta-beeper'" :topics="topics" @beep="reloadCache"></hite-beeper>
     <hite-beeper type="websocket" topics="license_invalid" @beep="handleLicenseInvalid"></hite-beeper>
     <hite-beeper type="websocket" topics="department_change" @beep="refreshOrgTree"></hite-beeper>
@@ -148,6 +165,9 @@
     <ResourceFulled />
 
     <DiscoverLicenseLimit />
+    <BackButton v-if="!$$bubble" />
+
+    <screen-lock />
 
     <hite-beeper
       topics="storm_alarm_notice"
@@ -344,6 +364,9 @@
       }
     }
   }
+}
+.iframe-app {
+  height: 100vh;
 }
 </style>
 <style lang="scss">

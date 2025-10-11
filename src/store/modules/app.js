@@ -1,6 +1,6 @@
 import orgService from '@/api/systemSetting/org/orgService'
 import Cookies from 'js-cookie';
-import { queryNtpClient } from "../utils/app/request";
+import { queryNtpClient, getLockDuration } from "../utils/app/request";
 
 const state = {
   sidebar: {
@@ -39,8 +39,16 @@ const state = {
   lastSyncTime: void 0,
   // 是否支持音频自动播放
   supportAutoplayAudio: false,
+  // 是否锁屏
+  showLock: localStorage.getItem('isLocked') === '1', // '1'锁定，'0'不锁定
+  // 锁屏间隔时间，0表示不锁屏
+  lockDuration: 0,
   // 是否点击过已确认告警
   alarmConfirmed: false,
+  // 是否在iframe中
+  isInIframe: window.self !== window.top,
+  // 当系统被嵌入iframe时，是否将跳转链接发送给父窗口，默认发送
+  bubble: true,
   // 是否显示登录页
   loginPageShowing: true,
   // 是否关闭告警提示
@@ -90,6 +98,9 @@ const mutations = {
   RESET_DIALOG: (state) => {
     state.dialog = 0;
   },
+  SET_BUBBLE: (state, bubble) => {
+    state.bubble = bubble;
+  },
   SET_SUPPORT_AUTOPLAY_AUDIO: (state, supportAutoplayAudio) => {
     state.supportAutoplayAudio = supportAutoplayAudio;
   },
@@ -124,6 +135,13 @@ const mutations = {
   },
   SET_KEYWORD_IN_USERBAR: (state, keywordInUserbar) => {
     state.keywordInUserbar = keywordInUserbar;
+  },
+  SET_SHOW_LOCK: (state, showLock) => {
+    state.showLock = showLock;
+    localStorage.setItem('isLocked', showLock ? "1" : "0");
+  },
+  SET_LOCK_DURANTION: (state, lockDuration) => {
+    state.lockDuration = lockDuration;
   },
   SET_SEARCH_ON_FIRST_TIME: (state, bool) => {
     state.searchOnFirstTime = bool;
@@ -166,6 +184,10 @@ const actions = {
   },
   resetDialog({ commit }) {
     commit('RESET_DIALOG')
+  },
+  setBubble({ commit }, bubble) {
+    bubble = bubble !== "false"
+    commit('SET_BUBBLE', bubble);
   },
   setSupportAutoplayAudio({ commit }, supportAutoplayAudio) {
     commit('SET_SUPPORT_AUTOPLAY_AUDIO', supportAutoplayAudio);
@@ -217,6 +239,12 @@ const actions = {
   },
   closeHelpCenterDialog({ commit }) {
     commit('SET_SHOW_HELP_CENTER_DIALOG', false);
+  },
+  async requestLockDuration({ commit }) {
+    const {
+      data: { lockDuration },
+    } = await getLockDuration();
+    commit("SET_LOCK_DURANTION", lockDuration);
   },
   setKeywordInUserbar({ commit }, keywordInUserbar) {
     commit('SET_KEYWORD_IN_USERBAR', keywordInUserbar);

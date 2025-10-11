@@ -54,6 +54,7 @@ const webpackConfig = merge(baseWebpackConfig, {
     }),
     // extract css into its own file
     new MiniCssExtractPlugin({
+      ignoreOrder: true,
       filename: utils.assetsPath('css/[name].[contenthash:8].css?v=' + version),
       chunkFilename: utils.assetsPath('css/[name].[contenthash:8].css?v=' + version)
     }),

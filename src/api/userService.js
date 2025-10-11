@@ -118,6 +118,7 @@ const setSkin = (skin) => {
 }
 
 const auth = (token) => {
+
   return ssoRequest({
     url: `/api/v1/sso/auth?token=${encodeURIComponent(token.replace(/#\/?$/, ''))}`,
     method: 'post'

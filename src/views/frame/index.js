@@ -7,10 +7,13 @@ import {
   NetStorm,
   ResourceFulled,
   DiscoverLicenseLimit,
+  IframeApp,
 } from "./components";
 
 import ResizeMixin from "./mixin/ResizeHandler";
 import Breadcrumb from "@/components/element-admin/Breadcrumb";
+import ScreenLock from "@/app/components/screenLock/index.vue";
+import BackButton from "./components/BackButton/index.vue";
 import store from '@/store'
 import * as echarts from 'echarts';
 import { setAudioDetectFlag, getAudioDetectFlag } from "@/utils/checkAutoplaySupport";
@@ -37,8 +40,11 @@ export default {
     TagsView,
     Breadcrumb,
     NetStorm,
+    ScreenLock,
     ResourceFulled,
     DiscoverLicenseLimit,
+    IframeApp,
+    BackButton,
   },
   data() {
     return {
@@ -124,6 +130,9 @@ export default {
       }
       return showLeft
     },
+    isInIframe() {
+      return this.$store.getters.isInIframe;
+    }
   },
   watch: {
     "$route": {
@@ -148,6 +157,7 @@ export default {
     this.topics.push(this.sessionDeleteTopic)
     this.initLeftMenu()
     this.initLeftMenuSwitch()
+    this.initBubble();
   },
   mounted() {
     this.updateWidth()
@@ -174,6 +184,10 @@ export default {
     this.checkIfAudioOpen();
     this.addScrollListener();
     this.checkBrowser();
+    // window.addEventListener("message", (e) => {
+    //   const origin = 'http://192.168.7.25:8000'
+    //   window.top.location.replace(origin + '/#/home/iframealarm');
+    // })
   },
   methods: {
     initLeftMenu() {
@@ -200,6 +214,11 @@ export default {
     initLeftMenuSwitch() {
       const { isHideLeftMenu } = getObject(this.$route.meta);
       store.commit("menu/SET_LEFT_MENU_SWITCH", !isHideLeftMenu);
+    },
+    initBubble() {
+      // 认为不等于false就是true，即默认为true
+      const { bubble } = getObject(this.$route.query);
+      this.$store.dispatch("app/setBubble", bubble);
     },
     // 检查是否需要打开声音提示弹窗
     async checkIfAudioOpen() {
@@ -242,6 +261,9 @@ export default {
       // switchDiv.onmouseleave = function(e) {
       //   _this.switchIcon = _this.isUnfold? 'to-left': 'to-right'
       // }
+      if (!hiddenRight) {
+        return;
+      }
       hiddenRight.onmousedown = function (e) {
         let startX = e.clientX;
         document.onmousemove = function (e) {

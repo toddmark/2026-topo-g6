@@ -268,6 +268,7 @@
                           v-model="form.path"
                           :placeholder="isReadonly ? '' : '请输入'"
                           :readonly="isReadonly"
+                          :maxlength="2000"
                         >
                           <div
                             class="append-icon"
@@ -647,6 +648,13 @@
     align-items: center;
     justify-content: space-between;
     font-size: 14px;
+
+    .tree-node-label {
+      display: inline-block;
+      max-width: 160px;
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
 
     .node-btns {
       display: flex;

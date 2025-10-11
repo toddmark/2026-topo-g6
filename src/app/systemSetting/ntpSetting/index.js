@@ -95,7 +95,7 @@ export default {
       const { dateTime, activeNtpServer, lastSyncTime, ...form } = data;
       this.form = form;
       if (!this.form.ntpSyncInterval || this.form.ntpSyncInterval < 1) {
-        this.form.ntpSyncInterval = 3600;
+        this.form.ntpSyncInterval = 360;
       }
 
       this.SET_SYSTEM_TIME({ dateTime, activeNtpServer, lastSyncTime });

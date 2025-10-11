@@ -1,7 +1,7 @@
 <template>
   <div class="app-main-wrapper">
     <section id="app-main" class="app-main">
-      <keep-alive>
+      <keep-alive :include="include">
         <router-view :key="key" />
       </keep-alive>
     </section>
@@ -18,6 +18,11 @@ export default {
     };
   },
   computed: {
+    include() {
+      // 如果在iframe中，不缓存，否则缓存
+      // abcd 是一个随机字符串，用于不缓存
+      return this.$store.getters.isInIframe ? "abcd" : void 0;
+    },
     cachedViews() {
       return this.$store.state.tagsView.cachedViews;
     },

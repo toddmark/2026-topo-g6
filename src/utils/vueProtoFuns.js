@@ -7,6 +7,8 @@ import {
   getDecimalPlaces,
   getString,
   toLoginPage,
+  getArray,
+  getObject,
 } from "@/utils/index";
 import filterUtils from "@/utils/filterUtils";
 import formUtils from "@/app/form/service/formUtils";
@@ -14,7 +16,6 @@ import axios from 'axios';
 import meta from "@/utils/meta.js";
 import store from "@/store/index.js";
 import server from '@/api/server.js';
-import { getArray, getObject } from "@/utils/index";
 import moment from 'moment';
 import formDataService from "@/api/form/formDataService.js";
 import alarmService from "@/api/monitor/alarmService.js";
@@ -189,6 +190,34 @@ export default {
         return { action: "cancel" };
       });
   },
+  $customHiteConfirm(params = {}) {
+    const {
+      text = "确认吗",
+      title = "提示",
+      confirmButtonText = "确定",
+      cancelButtonText = "取消",
+      showCancelButton = true,
+      buttons = [],
+    } = params;
+
+    return this.$hiteConfirm(text, title, {
+      confirmButtonText,
+      cancelButtonText,
+      type: "warning",
+      showCancelButton,
+      buttons,
+    })
+      .then((action) => {
+        return { action };
+      })
+      .catch(() => {
+        this.$message({
+          type: "info",
+          message: "已取消操作",
+        });
+        return { action: "cancel" };
+      });
+  },
   async $getResourceInfo(args = {}) {
     const { form = this.__getMetaForm("Resource", "RESOURCE", "config"), id } =
       args;
@@ -335,6 +364,26 @@ export default {
   },
   $updateVisitedView(view) {
     store.dispatch("tagsView/updateVisitedView", view);
+  },
+  // 判断是否显示导出按钮（性能管理列表、资源管理列表都在用）
+  $isShowExportButton(args = {}) {
+    const currentNode = getObject(args.currentNode);
+    const { currentName } = args;
+
+    if (['network', 'switch', 'ipDevice'].includes(currentName)) {
+      return true
+    } else if (currentNode.level == 2 && ['server', 'webcam', 'plc', 'PhysicalLink'].includes(currentName)) {
+      return true
+    } else if (currentNode.level == 3 && currentNode.parent && ['switch', 'server', 'webcam', 'plc', 'PhysicalLink'].includes(currentNode.parent.data.name)) {
+      return true
+    } else if (
+      ["database", "middleware"].some((resourceClass) =>
+        this.__isMeta(currentName, resourceClass)
+      )
+    ) {
+      return true
+    }
+    return false
   },
   _findRouterComponentInstance(path, appMain) { // 获取路由对应的vue实例
     if (appMain == null) {

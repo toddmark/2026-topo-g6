@@ -51,6 +51,7 @@ export const getTableConfig = (args = {}) => {
         label: "在线时长",
         width: 200,
         search: false,
+        sortable: false,
       },
     ],
   };

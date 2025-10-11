@@ -705,7 +705,7 @@ export default {
           alarmCount: 0,
           style: {
             text: {
-              color: "#000",
+              color: this.$$theme === 'dark' ? "#fff" : "#000",
             },
           },
         });
@@ -1278,7 +1278,7 @@ export default {
   padding: 4px 4px 0;
 
   .mount-node {
-    background: #f2f3f5;
+    background: var(--basic-bg-color);
     text-align: center;
   }
 }

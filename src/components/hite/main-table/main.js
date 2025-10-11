@@ -717,5 +717,13 @@ export default {
       immediate: true,
       deep: true,
     },
+    "page": {
+      handler(val) {
+        if (val.length ===0 && this.config.pageNum > 0) {
+          this.config.pageNum = this.config.pageNum - 1;
+          this.loadPage();
+        }
+      },
+    }
   },
 }

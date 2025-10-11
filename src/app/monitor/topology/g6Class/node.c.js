@@ -1,3 +1,4 @@
+import { globalConfigApplyElement } from "../g6Assets/utils.js";
 import { calculateNodePositions } from "./utils/node.c.util.js";
 
 class NodeTool {
@@ -8,6 +9,7 @@ class NodeTool {
   }
 
   getNullXNode() {
+    // 这类数据一般是后端直接同步的数据
     this.hasPosNode = this.nodes.filter((item) => item.x !== null);
     this.nullPosNode = this.nodes.filter((item) => item.x === null);
     return this.nullPosNode;
@@ -33,6 +35,20 @@ class NodeTool {
           x: node.x,
           y: node.y,
         });
+      }
+    });
+  }
+
+  applyGlobalConfig({graph, config}) {
+    if (this.nullPosNode.length === 0) {
+      return;
+    }
+    this.nullPosNode.forEach((item) => {
+      const existNode = graph.findById(item.id);
+      if (existNode) {
+        const model = existNode.getModel();
+        const newModel = globalConfigApplyElement(model, config)
+        existNode.update(newModel);
       }
     });
   }
