@@ -122,7 +122,7 @@ export default {
       }
     },
     isSegmentIpRole() {
-      return this.$store.getters.userInfo.ipRange.length !== 0 ;
+      return this.$store.getters.userInfo.ipRange?.length !== 0 ;
     }
 
   },
