@@ -1,7 +1,7 @@
 import G6 from "@antv/g6";
 import moment from "moment";
 
-import { getTopology, alarmPlayback } from "@/api/topology";
+import { getTopology, alarmPlayback, alarmProcessBar } from "@/api/topology";
 import resourceService from "@/api/cmdb/resourceService";
 
 import AlarmLabel from "@/app/components/alarm/label";
@@ -52,11 +52,12 @@ export default {
       // 每10秒一个分段
       interval: 10,
       playTimer: null,
+      alarmPlayNextTimer: null,
       topologyId: "",
       play: false,
       slider: 0,
       alarmType: ["perf"],
-      alarmLevel: [""],
+      alarmLevel: [1,2,3,4,5],
       operate: "",
       playNextTime: "",
       form: {
@@ -110,7 +111,7 @@ export default {
         }
       });
       this.getAlarmList();
-    }
+    },
   },
 
   mounted() {
@@ -161,7 +162,7 @@ export default {
       const total = this.timeLineTotalTime;
       const span = this.interval;
       return {
-        width: total / span * 10 + "px",
+        width: (total / span) * 10 + "px",
       };
     },
   },
@@ -375,47 +376,55 @@ export default {
       });
     },
 
-    alarmPlay() {
-      this.play = !this.play;
+    // alarmPlay() {
+    //   this.play = !this.play;
 
-      if (this.play) {
-        let isLock = false;
-        this.playTimer = setInterval(() => {
-          this.playNextTime = this.currentTime + this.interval * 1000;
-          this.slider = this.currentTime;
-          if (this.currentTime > +new Date(this.form.timeRange[1])) {
-            clearInterval(this.playTimer);
-            this.play = false;
-            this.playTimer = null;
-            return;
-          }
-          if (isLock) {
-            return;
-          }
-          isLock = true;
-          alarmPlayback({
-            currentTime: this.currentTime,
-            playNextTime: this.playNextTime,
-            rangStartTime: this.form.timeRange[0],
-            rangEndTime: this.form.timeRange[1],
-            topologyId: Number(this.topologyId),
-            operate: null,
-            alarmType: this.alarmType.join(","),
-          }).then((res) => {
-            if (res.status == 200) {
-              this.page = res.data.alarmDataList ? res.data.alarmDataList : [];
-              this.pageCopy = JSON.parse(JSON.stringify(this.page));
-              isLock = false;
-            } else {
-              this.$errorTip(res.message);
-              this.clearPlayTimer();
-            }
-          });
-          this.currentTime = this.playNextTime;
-        }, 1000);
-      } else {
-        this.clearPlayTimer({ resetSlider: false });
-      }
+    //   if (this.play) {
+    //     let isLock = false;
+    //     this.playTimer = setInterval(() => {
+    //       this.playNextTime = this.currentTime + this.interval * 1000;
+    //       this.slider = this.currentTime;
+    //       if (this.currentTime > +new Date(this.form.timeRange[1])) {
+    //         clearInterval(this.playTimer);
+    //         this.play = false;
+    //         this.playTimer = null;
+    //         return;
+    //       }
+    //       if (isLock) {
+    //         return;
+    //       }
+    //       isLock = true;
+    //       alarmPlayback({
+    //         currentTime: this.currentTime,
+    //         playNextTime: this.playNextTime,
+    //         rangStartTime: this.form.timeRange[0],
+    //         rangEndTime: this.form.timeRange[1],
+    //         topologyId: Number(this.topologyId),
+    //         operate: null,
+    //         alarmType: this.alarmType.join(","),
+    //       }).then((res) => {
+    //         if (res.status == 200) {
+    //           this.page = res.data.alarmDataList ? res.data.alarmDataList : [];
+    //           this.pageCopy = JSON.parse(JSON.stringify(this.page));
+    //           isLock = false;
+    //         } else {
+    //           this.$errorTip(res.message);
+    //           this.clearPlayTimer();
+    //         }
+    //       });
+    //       this.currentTime = this.playNextTime;
+    //     }, 1000);
+    //   } else {
+    //     this.clearPlayTimer({ resetSlider: false });
+    //   }
+    // },
+
+    alarmPlayNext() {
+      this.changeOperate('next');
+      this.play = true;
+      this.alarmPlayNextTimer = setInterval(() => {
+        this.changeOperate('next');
+      }, 5000);
     },
 
     changeOperate(type) {
@@ -431,6 +440,10 @@ export default {
       ) {
         this.$errorTip("没有更多数据了");
         this.currentTime = +new Date(this.form.timeRange[0]);
+        if (this.alarmPlayNextTimer) {
+          this.play = false;
+          clearInterval(this.alarmPlayNextTimer);
+        }
         return;
       }
 
@@ -448,9 +461,14 @@ export default {
           const { playNextTime, alarmDataList } = res.data;
           if (playNextTime) {
             this.slider = playNextTime;
-            this.currentTime = playNextTime;
+            // 不知道为什么改版之后的时间段会错位2秒，可能是绘制起点终点不一致，所以这里加 2 s
+            this.currentTime = playNextTime + 20000;
           } else {
             this.$errorTip("没有更多数据了");
+            if (this.alarmPlayNextTimer) {
+              this.play = false;
+              clearInterval(this.alarmPlayNextTimer);
+            }
           }
           if (alarmDataList?.length > 0) {
             this.page = alarmDataList;
@@ -647,63 +665,46 @@ export default {
     },
     rangeChange(val) {
       this.currentTime = val.currentTime;
+      alarmPlayback({
+        currentTime: this.currentTime,
+        playNextTime: this.currentTime || this.playNextTime,
+        rangStartTime: this.form.timeRange[0],
+        rangEndTime: this.form.timeRange[1],
+        topologyId: Number(this.topologyId),
+        operate: null,
+        alarmType: this.alarmType.join(","),
+      }).then((res) => {
+        if (res.status == 200) {
+          this.page = res.data.alarmDataList ? res.data.alarmDataList : [];
+          this.pageCopy = JSON.parse(JSON.stringify(this.page));
+        } else {
+          this.$errorTip(res.message);
+        }
+      });
     },
     getAlarmList() {
-      const alarmList = [
-  {"alarmTime": "2025-09-26 00:02:15", "recoverTime": "2025-09-26 00:05:33", "alarmLevel": 3},
-  {"alarmTime": "2025-09-26 10:05:47", "recoverTime": "2025-09-26 10:18:22", "alarmLevel": 5},
-  {"alarmTime": "2025-09-26 10:28:09", "recoverTime": "2025-09-26 10:40:19", "alarmLevel": 2},
-  {"alarmTime": "2025-09-26 10:50:36", "recoverTime": "2025-09-26 10:59:44", "alarmLevel": 1},
-  {"alarmTime": "2025-09-26 10:12:18", "recoverTime": "2025-09-26 10:25:50", "alarmLevel": 4},
-  {"alarmTime": "2025-09-26 10:35:22", "recoverTime": "2025-09-26 10:48:17", "alarmLevel": 3},
-  {"alarmTime": "2025-09-26 10:02:33", "recoverTime": "2025-09-26 10:15:08", "alarmLevel": 5},
-  {"alarmTime": "2025-09-26 10:46:55", "recoverTime": "2025-09-26 10:58:29", "alarmLevel": 2},
-  {"alarmTime": "2025-09-26 10:18:40", "recoverTime": "2025-09-26 10:30:15", "alarmLevel": 1},
-  {"alarmTime": "2025-09-26 10:32:03", "recoverTime": "2025-09-26 10:44:37", "alarmLevel": 4},
-  {"alarmTime": "2025-09-26 10:08:19", "recoverTime": "2025-09-26 10:20:52", "alarmLevel": 3},
-  {"alarmTime": "2025-09-26 10:52:10", "recoverTime": "2025-09-26 10:59:18", "alarmLevel": 5},
-  {"alarmTime": "2025-09-26 10:22:27", "recoverTime": "2025-09-26 10:34:45", "alarmLevel": 2},
-  {"alarmTime": "2025-09-26 10:40:57", "recoverTime": "2025-09-26 10:52:33", "alarmLevel": 1},
-  {"alarmTime": "2025-09-26 10:15:26", "recoverTime": "2025-09-26 10:27:09", "alarmLevel": 4},
-  {"alarmTime": "2025-09-26 10:38:12", "recoverTime": "2025-09-26 10:50:47", "alarmLevel": 3},
-  {"alarmTime": "2025-09-26 10:06:59", "recoverTime": "2025-09-26 10:18:35", "alarmLevel": 5},
-  {"alarmTime": "2025-09-26 10:25:40", "recoverTime": "2025-09-26 10:37:22", "alarmLevel": 2},
-  {"alarmTime": "2025-09-26 10:44:05", "recoverTime": "2025-09-26 10:56:19", "alarmLevel": 1},
-  {"alarmTime": "2025-09-26 10:10:33", "recoverTime": "2025-09-26 10:22:18", "alarmLevel": 4},
-  {"alarmTime": "2025-09-26 10:30:18", "recoverTime": "2025-09-26 10:42:53", "alarmLevel": 3},
-  {"alarmTime": "2025-09-26 10:54:22", "recoverTime": "2025-09-26 10:59:55", "alarmLevel": 5},
-  {"alarmTime": "2025-09-26 10:16:55", "recoverTime": "2025-09-26 10:28:33", "alarmLevel": 2},
-  {"alarmTime": "2025-09-26 10:48:36", "recoverTime": "2025-09-26 10:59:21", "alarmLevel": 1},
-  {"alarmTime": "2025-09-26 10:04:11", "recoverTime": "2025-09-26 10:16:47", "alarmLevel": 4},
-  {"alarmTime": "2025-09-26 10:34:28", "recoverTime": "2025-09-26 10:46:09", "alarmLevel": 3},
-  {"alarmTime": "2025-09-26 10:12:50", "recoverTime": "2025-09-26 10:24:37", "alarmLevel": 5},
-  {"alarmTime": "2025-09-26 10:20:42", "recoverTime": "2025-09-26 10:32:15", "alarmLevel": 2},
-  {"alarmTime": "2025-09-26 10:41:08", "recoverTime": "2025-09-26 10:53:29", "alarmLevel": 1},
-  {"alarmTime": "2025-09-26 10:09:33", "recoverTime": "2025-09-26 10:21:12", "alarmLevel": 4},
-  {"alarmTime": "2025-09-26 10:36:18", "recoverTime": "2025-09-26 10:48:53", "alarmLevel": 3},
-  {"alarmTime": "2025-09-26 10:51:22", "recoverTime": "2025-09-26 10:58:47", "alarmLevel": 5},
-  {"alarmTime": "2025-09-26 10:14:55", "recoverTime": "2025-09-26 10:26:33", "alarmLevel": 2},
-  {"alarmTime": "2025-09-26 10:45:36", "recoverTime": "2025-09-26 10:57:21", "alarmLevel": 1},
-  {"alarmTime": "2025-09-26 10:07:11", "recoverTime": "2025-09-26 10:19:47", "alarmLevel": 4},
-  {"alarmTime": "2025-09-26 10:32:28", "recoverTime": "2025-09-26 10:44:09", "alarmLevel": 3},
-  {"alarmTime": "2025-09-26 10:11:50", "recoverTime": "2025-09-26 10:23:37", "alarmLevel": 5},
-  {"alarmTime": "2025-09-26 10:24:42", "recoverTime": "2025-09-26 10:36:15", "alarmLevel": 2},
-  {"alarmTime": "2025-09-26 10:43:08", "recoverTime": "2025-09-26 10:55:29", "alarmLevel": 1},
-  {"alarmTime": "2025-09-26 10:05:33", "recoverTime": "2025-09-26 10:17:12", "alarmLevel": 4},
-  {"alarmTime": "2025-09-26 10:37:18", "recoverTime": "2025-09-26 10:49:53", "alarmLevel": 3},
-  {"alarmTime": "2025-09-26 10:53:22", "recoverTime": "2025-09-26 10:59:47", "alarmLevel": 5},
-  {"alarmTime": "2025-09-26 10:13:55", "recoverTime": "2025-09-26 10:25:33", "alarmLevel": 2},
-  {"alarmTime": "2025-09-26 10:47:36", "recoverTime": "2025-09-26 10:59:21", "alarmLevel": 1},
-  {"alarmTime": "2025-09-26 10:03:11", "recoverTime": "2025-09-26 10:15:47", "alarmLevel": 4},
-  {"alarmTime": "2025-09-26 10:33:28", "recoverTime": "2025-09-26 10:45:09", "alarmLevel": 3},
-  {"alarmTime": "2025-09-26 10:10:50", "recoverTime": "2025-09-26 10:22:37", "alarmLevel": 5},
-  {"alarmTime": "2025-09-26 10:21:42", "recoverTime": "2025-09-26 10:33:15", "alarmLevel": 2},
-  {"alarmTime": "2025-09-26 10:40:08", "recoverTime": "2025-09-26 10:52:29", "alarmLevel": 1},
-  {"alarmTime": "2025-09-26 10:08:33", "recoverTime": "2025-09-26 10:20:12", "alarmLevel": 4}
-]
-      setTimeout(() => {
-        this.alarmList = alarmList;
-      }, 1000)
-    }
+      if (!this.form.timeRange) {
+        return;
+      }
+      alarmProcessBar({
+        rangStartTime: this.form.timeRange[0],
+        rangEndTime: this.form.timeRange[1],
+        topologyId: this.topologyId,
+        alarmType: this.alarmType.join(","),
+        alarmLevel: this.alarmLevel.map(item => Number(item)),
+      }).then((res) => {
+        const alarmList = res.data;
+        this.alarmList = alarmList.map((item) => {
+          if (item.recoverTime === null) {
+            item.recoverTime = new Date(this.form.timeRange[1]) + 1000;
+          }
+          return {
+            ...item,
+            alarmTime: moment(item.alarmTime).format("YYYY-MM-DD HH:mm:ss"),
+            recoverTime: moment(item.recoverTime).format("YYYY-MM-DD HH:mm:ss"),
+          };
+        });
+      });
+    },
   },
 };

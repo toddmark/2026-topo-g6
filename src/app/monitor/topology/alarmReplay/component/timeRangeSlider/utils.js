@@ -8,9 +8,12 @@ function convertToDateObjects(data) {
 }
 
 // 生成所有10秒时间段
-function generateTimeIntervals() {
-  const start = new Date(2025, 8, 26, 0, 0, 0); // 2025-09-26 00:00:00
-  const end = new Date(2025, 8, 27, 0, 0, 0); // 2025-09-27 00:00:00
+function generateTimeIntervals(timeRange) {
+  if (!timeRange) {
+    return;
+  }
+  const start = new Date(timeRange[0]);
+  const end = new Date(timeRange[1]);
   const intervals = [];
   const intervalMs = 10000; // 10秒
 
@@ -87,20 +90,20 @@ function calculateAlarmStats(alarmData, intervals) {
   });
 }
 
-const getAlarmTimeResult = ({alarmList}) => {
+const getAlarmTimeResult = ({alarmList, timeRange}) => {
   // 转换时间字符串为Date对象
   const formattedData = convertToDateObjects(alarmList);
 
   // 生成时间间隔（26号0点到27号0点，每10秒一个）
-  const intervals = generateTimeIntervals();
-  console.log(`总时间段数量: ${intervals.length}`);
+  const intervals = generateTimeIntervals(timeRange);
 
   // 计算统计结果
   const stats = calculateAlarmStats(formattedData, intervals);
+  // runStatistics(alarmList);
   return stats;
 }
 // 执行统计并输出结果(调试用)
-function runStatistics() {
+function runStatistics(alarmList) {
   // 转换时间字符串为Date对象
   const formattedData = convertToDateObjects(alarmList);
 
@@ -132,7 +135,6 @@ function runStatistics() {
       .padStart(2)}  ${stat.activeAlarmCount
       .toString()
       .padStart(4)}      ${stat.maxAlarmLevel.toString().padStart(2)}`;
-    console.log(line);
   });
 
   return stats;

@@ -50,7 +50,7 @@
                 v-for="(item, index) in Object.keys(
                   alarmLevelOptions
                 ).reverse()"
-                :label="alarmLevelOptions[item].level"
+                :label="Number(alarmLevelOptions[item].level)"
                 :key="alarmLevelOptions[item].label"
               >
                 {{ alarmLevelOptions[item].label }}
@@ -107,7 +107,7 @@
                 :disabled="
                   !form.timeRange|| form.timeRange[0] === form.timeRange[1]
                 "
-                @click="alarmPlay"
+                @click="alarmPlayNext"
               >
               </hite-button>
             </el-tooltip>

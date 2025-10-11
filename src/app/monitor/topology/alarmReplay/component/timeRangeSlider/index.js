@@ -94,7 +94,6 @@ export default {
     },
   },
   mounted() {
-    // this.getTimeScanData();
     this.renderTimeSlider();
   },
   methods: {
@@ -336,6 +335,7 @@ export default {
 
       const statisticsResult = getAlarmTimeResult({
         alarmList: this.alarmList,
+        timeRange: this.timeRange,
       });
       this.renderTimeSliderData(statisticsResult);
     },
