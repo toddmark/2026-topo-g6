@@ -64,7 +64,9 @@
                   <hite-col :span="24">
                     <div class="content-text">
                       <div class="label">服务期限：</div>
-                      <div class="value">{{ form.serviceDate }}</div>
+                      <div class="value">
+                        <hite-cell-tooltip :value="form.serviceDate" />
+                      </div>
                     </div>
                   </hite-col>
                 </hite-row>
@@ -73,7 +75,9 @@
                 <hite-col :span="24">
                   <div class="content-text">
                     <div class="label">服务单位：</div>
-                    <div class="value">{{ aboutConfig.providerCompany }}</div>
+                    <div class="value">
+                      <hite-cell-tooltip :value="form.providerCompany" />
+                    </div>
                   </div>
                 </hite-col>
               </hite-row>
@@ -81,7 +85,9 @@
                 <hite-col :span="24">
                   <div class="content-text">
                     <div class="label">公司电话：</div>
-                    <div class="value">{{ aboutConfig.companyPhone }}</div>
+                    <div class="value">
+                      <hite-cell-tooltip :value="form.companyPhone" />
+                    </div>
                   </div>
                 </hite-col>
               </hite-row>
@@ -89,14 +95,16 @@
                 <hite-col :span="24">
                   <div class="content-text">
                     <div class="label">公司网址：</div>
-                    <div class="value">{{ aboutConfig.companyWebsite }}</div>
+                    <div class="value">
+                      <hite-cell-tooltip :value="form.companyWebsite" />
+                    </div>
                   </div>
                 </hite-col>
               </hite-row>
             </div>
           </div>
-          <div v-if="aboutConfig.qrcode" class="content-right">
-            <img class="qr-code" :src="aboutConfig.qrcode" style="height: 140px; width: 140px;" />
+          <div v-if="form.qrcode" class="content-right">
+            <img class="qr-code" :src="form.qrcode" style="height: 140px; width: 140px;" />
           </div>
         </div>
       </div>

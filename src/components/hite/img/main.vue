@@ -3,6 +3,7 @@
 </template>
 
 <script>
+import { getString } from "@/utils/index";
 import { loadImage } from "./utils";
 
 export default {
@@ -25,7 +26,11 @@ export default {
   watch: {
     code: {
       async handler(newCode) {
-        if (newCode) {
+        newCode = getString(newCode);
+
+        if (newCode.startsWith("/static")) {
+          this.imgSrc = newCode;
+        } else if (newCode) {
           const url = `ops/api/v1/icon/download/${newCode}`;
           this.imgSrc = url;
 
