@@ -1,16 +1,10 @@
 import planDowntimeService from "@/api/systemSetting/planDowntime/planDowntimeService.js";
-import PlanDowntimeLogDialog from "./logDialog.vue";
 
 export default {
   name: 'PlanDowntime',
-  components: {
-    PlanDowntimeLogDialog
-  },
   data() {
     return {
       page: [],
-      logDialogVisible: false,
-      currentPlanDowntimeId: null,
       tableConfig: {
         selectMode: "multi",
         refresh: {
@@ -199,8 +193,17 @@ export default {
      * @param {Object} row - 要查看日志的行数据
      */
     viewLog(row) {
-      this.currentPlanDowntimeId = row.id;
-      this.logDialogVisible = true;
+      this.$message({
+        message: '查看日志功能待实现，计划停机时间ID: ' + row.id,
+        type: 'info'
+      });
+      // TODO: 实现日志查看功能
+      // this.$toPage({
+      //   name: "planDowntimeLog",
+      //   params: {
+      //     id: row.id
+      //   }
+      // });
     },
 
     /**

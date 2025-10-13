@@ -35,6 +35,9 @@
           @click="(e) => onSelect(item, e)"
         >
           <hite-img :code="item" :key="item" />
+          <div class="pic-frame-delete" @click.stop="deletePic(item)">
+            <svg-icon class="icon-item white-close" icon-class="white-close" />
+          </div>
         </div>
       </div>
     </div>
@@ -261,6 +264,46 @@ export default {
       this.icon = "";
       this.$refs.fileform.reset();
     },
+    deletePic(code) {
+      this.$confirm('确认删除该图标吗？', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        // 调用服务端接口删除图标
+        iconService.deleteIcon(code).then(res => {
+          if (res.status === 200) {
+            // 从codeList中删除指定的图标
+            const index = this.codeList.indexOf(code);
+            if (index > -1) {
+              this.codeList.splice(index, 1);
+            }
+
+            // 如果删除的是当前选中的图标，则清除选中状态
+            if (this.icon === code) {
+              this.icon = "";
+            }
+
+            this.$message({
+              message: '图标删除成功',
+              type: 'success'
+            });
+          } else {
+            this.$message({
+              message: '图标删除失败: ' + (res.message || ''),
+              type: 'error'
+            });
+          }
+        }).catch(error => {
+          this.$message({
+            message: '图标删除失败',
+            type: 'error'
+          });
+        });
+      }).catch(() => {
+        // 用户取消删除
+      });
+    },
     deleteCache(key) {
       if (key != null && key != "") {
         Reflect.deleteProperty(this.cache, key);
@@ -401,6 +444,7 @@ export default {
       .pic-frame {
         margin: 4px;
         cursor: pointer;
+        position: relative;
 
         &.active {
           border: 1px solid #39adff;
@@ -418,6 +462,33 @@ export default {
               var(--basic-font-color) 100000px 0px
             );
             transform: translateX(-100000px);
+          }
+        }
+
+        .pic-frame-delete {
+          position: absolute;
+          top: -8px;
+          right: -8px;
+          width: 18px;
+          height: 18px;
+          display: none;
+          align-items: center;
+          justify-content: center;
+          background: #495778;
+          border-radius: 50%;
+          cursor: pointer;
+          text-align: center;
+
+          .icon-item {
+            width: 9px;
+            height: 9px;
+            vertical-align: 0.105em;
+          }
+        }
+
+        &:hover {
+          .pic-frame-delete {
+            display: flex;
           }
         }
       }

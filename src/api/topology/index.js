@@ -203,6 +203,15 @@ export const alarmPlayback = (params) => {
   })
 }
 
+// 拓扑图告警回放-进度条
+export const alarmProcessBar = (params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/topology/alarm/processBar',
+    method: 'POST',
+    data: params
+  })
+}
+
 // 导出LLDP未知设备
 export const exportLLDPView = (id) => {
   return new Promise((resovle, reject) => {

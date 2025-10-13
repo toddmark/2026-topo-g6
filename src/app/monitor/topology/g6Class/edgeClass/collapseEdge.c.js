@@ -1,0 +1,70 @@
+import EdgeTool from "../edge.c";
+
+class CollapseEdge extends EdgeTool {
+  constructor(edges, options) {
+    super(edges, options);
+    this.collapseEdges = [];
+    this.unCollapseEdge = [];
+    this.getParrallelEdge();
+  }
+  // 工具栏操作-折叠多链路
+  collapseMultiEdge({ graph }) {
+    this.collapseEdges = [];
+    this.unCollapseEdge = [];
+    Object.keys(this.multiEdges).forEach((key) => {
+      // key 包含了 id-to-id 其实是两个端点，后面有用
+      const edges = this.multiEdges[key];
+      edges.forEach((edge) => {
+        const edgeItem = graph.findById(edge.id);
+        if (edgeItem) {
+          graph.hideItem(edgeItem);
+          this.unCollapseEdge.push(edgeItem);
+        }
+      });
+
+      // 分离key，基于key的分离结果创建新的链路，该链路的数据，取决于edges里面的alarmCount 和 maxLevel 的最大值
+      const [source, target] = key.split("-");
+      let maxAlarmCount = 0;
+      let maxLevel = 0;
+
+      // 遍历所有边，找出alarmCount和maxLevel的最大值
+      edges.forEach((edge) => {
+        if (edge.alarmCount > maxAlarmCount) {
+          maxAlarmCount = edge.alarmCount;
+        }
+        if (edge.maxLevel > maxLevel) {
+          maxLevel = edge.maxLevel;
+        }
+      });
+
+      // 创建新的聚合链路
+      this.collapseEdges.push(
+        graph.addItem("edge", {
+          id: `aggregate-${key}`,
+          config: {
+            notSave: true,
+          },
+          source: source,
+          target: target,
+          alarmCount: maxAlarmCount,
+          maxLevel: maxLevel,
+          isAggregate: true, // 标记为聚合链路
+        })
+      );
+    });
+  }
+
+  // 工具栏操作-展开多链路
+  unCollapseMultiEdge({graph}) {
+    this.collapseEdges.forEach(item => {
+      graph.removeItem(item);
+    });
+    this.unCollapseEdge.forEach(item => {
+      graph.showItem(item);
+    })
+
+    this.collapseEdges = [];
+  }
+}
+
+export default CollapseEdge;
