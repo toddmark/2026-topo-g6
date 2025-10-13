@@ -244,8 +244,8 @@
             <hite-col :span="24">
               <hite-form-item
                 label=""
-                prop="params"
-                key="params"
+                prop="credentialList"
+                key="credentialList"
                 labelWidth="78px"
               >
                 <credential-table
