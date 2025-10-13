@@ -16,6 +16,23 @@
               删除
             </hite-button>
           </template>
+
+            <template v-slot:row="data">
+              <div v-if="data.column.name === 'planPeriod'">
+                {{ formatTime(data.row.planStartTime) }}-{{ formatTime(data.row.planEndTime) }}
+              </div>
+              <hite-enum
+                v-if="data.column.name === 'status'"
+                :class="getStatusColor(data.row.status)"
+                :value="data.row.status"
+                :options='[
+                  { value: 0, label: "未开始" },
+                  { value: 1, label: "运行中" },
+                  { value: 2, label: "已完成" },
+                ]'
+              ></hite-enum>
+            </template>
+
         </hite-main-table>
       </div>
     </div>

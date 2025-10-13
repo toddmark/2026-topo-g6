@@ -1466,5 +1466,17 @@ export default {
     }
 
     return cls;
-  }
+  },
+  // 是否是新增模式
+  $ifAddMode(routeName) {
+    return routeName?.toLowerCase().includes("add");
+  },
+  // 是否是编辑模式
+  $ifEditMode(routeName) {
+    return routeName?.toLowerCase().includes("edit");
+  },
+  // 是否是详情只读模式
+  $ifDetailMode(routeName) {
+    return routeName?.toLowerCase().includes("detail");
+  },
 }

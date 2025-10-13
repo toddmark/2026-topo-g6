@@ -1,63 +1,100 @@
 import planDowntimeService from "@/api/systemSetting/planDowntime/planDowntimeService.js";
 
 export default {
-  name: 'PlanDowntime',
+  name: "PlanDowntime",
   data() {
     return {
       page: [],
       tableConfig: {
         selectMode: "multi",
         refresh: {
-          topics: "plan_downtime_change"
+          topics: "shutdown_plan",
         },
         columns: [
           { name: "name", label: "名称", width: 150 },
-          { name: "planPeriod", label: "计划时段", width: 200 },
-          { name: "startTime", label: "开始时间", type: Date, width: 180 },
-          { name: "endTime", label: "结束时间", type: Date, width: 180 },
+          {
+            name: "planPeriod",
+            label: "计划时段",
+            type: "template",
+            width: 300,
+          },
+          { name: "startExecTime", label: "开始时间", type: Date, width: 180 },
+          { name: "endExecTime", label: "结束时间", type: Date, width: 180 },
           { name: "reason", label: "停机原因", width: 200 },
           {
             name: "status",
             label: "状态",
-            // type: "enum",
-            // enum: "plan_downtime_status",
-            width: 100
-          }
+            type: "template",
+            width: 100,
+          },
         ],
         operation: {
           width: 200,
           actions: [
             {
+              name: "start",
+              label: "启动",
+              icon: "&#xe6d3;",
+              act: this.start,
+              hide: true,
+              validate: (row, index) => {
+                return row.status === 0;
+              },
+            },
+            {
+              name: "stop",
+              label: "停止",
+              icon: "&#xe6a5;",
+              act: this.stop,
+              hide: true,
+              validate: (row, index) => {
+                return row.status === 1;
+              },
+            },
+            {
               name: "edit",
               label: "编辑",
               icon: "edit",
               // permission: "system:planDowntime:edit",
-              act: this.editPlanDowntime
+              act: this.editPlanDowntime,
+              hide: true,
+              validate: (row) => {
+                //0：未开始，1：运行中，2：已完成
+                return row.status !== 2;
+              },
             },
             {
               name: "del",
               label: "删除",
               icon: "delete",
               // permission: "system:planDowntime:del",
-              act: this.deleteSinglePlanDowntime
+              act: this.deleteSinglePlanDowntime,
+              hide: true,
+              validate: (row) => {
+                //0：未开始，1：运行中，2：已完成
+                return row.status !== 2;
+              },
             },
             {
               name: "log",
               label: "日志",
-              icon: "view",
+              icon: "&#xe6cf",
               // permission: "system:planDowntime:log",
-              act: this.viewLog
-            }
-          ]
+              act: this.viewLog,
+              hide: true,
+              validate: (row) => {
+                //0：未开始，1：运行中，2：已完成
+                return row.status === 2;
+              },
+            },
+          ],
         },
-        sort: { column: 'startTime', order: 'desc' },
-      }
+        sort: { column: "startTime", order: "desc" },
+      },
     };
   },
 
-  mounted() {
-    this.loadPage();
-  },
+  mounted() {},
 
   methods: {
     /**
@@ -65,55 +102,7 @@ export default {
      * @param {Object} config - 查询配置参数
      */
     loadPage(config) {
-      // 参考 column 的配置，在这里生成几条mock数据
-      // 模拟API调用的延迟
-      setTimeout(() => {
-        // 生成mock数据
-        const mockData = [
-          {
-            id: 1,
-            name: "系统维护",
-            planPeriod: "2023-10-01 00:00 ~ 2023-10-01 02:00",
-            startTime: "2023-10-01 00:00:00",
-            endTime: "2023-10-01 02:00:00",
-            reason: "系统升级维护",
-            status: "1" // 假设1表示"已计划"
-          },
-          {
-            id: 2,
-            name: "数据库备份",
-            planPeriod: "2023-10-05 01:00 ~ 2023-10-05 03:00",
-            startTime: "2023-10-05 01:00:00",
-            endTime: "2023-10-05 03:00:00",
-            reason: "定期数据库备份",
-            status: "1"
-          },
-          {
-            id: 3,
-            name: "网络设备升级",
-            planPeriod: "2023-10-10 22:00 ~ 2023-10-11 06:00",
-            startTime: "2023-10-10 22:00:00",
-            endTime: "2023-10-11 06:00:00",
-            reason: "核心网络设备固件升级",
-            status: "2" // 假设2表示"进行中"
-          },
-          {
-            id: 4,
-            name: "电力维护",
-            planPeriod: "2023-10-15 00:00 ~ 2023-10-15 08:00",
-            startTime: "2023-10-15 00:00:00",
-            endTime: "2023-10-15 08:00:00",
-            reason: "UPS系统维护",
-            status: "3" // 假设3表示"已完成"
-          }
-        ];
-
-        this.page = mockData;
-        this.tableConfig.total = mockData.length;
-      }, 500);
-
-      /*
-      planDowntimeService.queryPlanDowntime(config).then(res => {
+      planDowntimeService.queryShutdownPlanPage(config).then((res) => {
         if (res.status == 200) {
           this.page = res.data.rows;
           this.tableConfig.total = res.data.total;
@@ -121,7 +110,6 @@ export default {
           this.$errorTip(res.message);
         }
       });
-      */
     },
 
     /**
@@ -129,7 +117,7 @@ export default {
      */
     addPlanDowntime() {
       this.$toPage({
-        name: "planDowntimeAdd"
+        name: "planDowntimeAdd",
       });
     },
 
@@ -141,8 +129,8 @@ export default {
       this.$toPage({
         name: "planDowntimeEdit",
         params: {
-          id: row.id
-        }
+          id: row.id,
+        },
       });
     },
 
@@ -151,23 +139,24 @@ export default {
      * @param {Object} row - 要删除的行数据
      */
     deleteSinglePlanDowntime(row) {
-      this.$hiteConfirm('确认删除该计划停机时间吗?', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        type: 'warning'
-      }).then(() => {
-        // 模拟删除操作
-        const index = this.page.findIndex(item => item.id === row.id);
-        if (index > -1) {
-          this.page.splice(index, 1);
-          this.tableConfig.total = this.page.length;
-          this.$message({
-            message: '删除成功',
-            type: 'success'
-          });
-        }
+      this.$hiteConfirm("确认删除该计划停机时间吗?", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          // 模拟删除操作
+          const index = this.page.findIndex((item) => item.id === row.id);
+          if (index > -1) {
+            this.page.splice(index, 1);
+            this.tableConfig.total = this.page.length;
+            this.$message({
+              message: "删除成功",
+              type: "success",
+            });
+          }
 
-        /*
+          /*
         planDowntimeService.deletePlanDowntime([row.id]).then(res => {
           if (res.status === 200) {
             this.$message({
@@ -180,12 +169,13 @@ export default {
           }
         });
         */
-      }).catch(() => {
-        this.$message({
-          type: 'info',
-          message: '已取消删除'
+        })
+        .catch(() => {
+          this.$message({
+            type: "info",
+            message: "已取消删除",
+          });
         });
-      });
     },
 
     /**
@@ -194,8 +184,8 @@ export default {
      */
     viewLog(row) {
       this.$message({
-        message: '查看日志功能待实现，计划停机时间ID: ' + row.id,
-        type: 'info'
+        message: "查看日志功能待实现，计划停机时间ID: " + row.id,
+        type: "info",
       });
       // TODO: 实现日志查看功能
       // this.$toPage({
@@ -213,27 +203,28 @@ export default {
       const selection = this.$refs.table.getSelection();
       if (selection.length === 0) {
         this.$message({
-          message: '请至少选择一条记录',
-          type: 'warning'
+          message: "请至少选择一条记录",
+          type: "warning",
         });
         return;
       }
 
-      this.$hiteConfirm('确认删除选中的计划停机时间吗?', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        type: 'warning'
-      }).then(() => {
-        const ids = selection.map(item => item.id);
-        // 模拟批量删除操作
-        this.page = this.page.filter(item => !ids.includes(item.id));
-        this.tableConfig.total = this.page.length;
-        this.$message({
-          message: '删除成功',
-          type: 'success'
-        });
+      this.$hiteConfirm("确认删除选中的计划停机时间吗?", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          const ids = selection.map((item) => item.id);
+          // 模拟批量删除操作
+          this.page = this.page.filter((item) => !ids.includes(item.id));
+          this.tableConfig.total = this.page.length;
+          this.$message({
+            message: "删除成功",
+            type: "success",
+          });
 
-        /*
+          /*
         planDowntimeService.deletePlanDowntime(ids).then(res => {
           if (res.status === 200) {
             this.$batchInfo({ data: res.data, type: "删除" });
@@ -243,12 +234,51 @@ export default {
           }
         });
         */
-      }).catch(() => {
-        this.$message({
-          type: 'info',
-          message: '已取消删除'
+        })
+        .catch(() => {
+          this.$message({
+            type: "info",
+            message: "已取消删除",
+          });
         });
+    },
+    getStatusColor(status) {
+      //0：未开始，1：运行中，2：已完成
+      switch (status) {
+        case 0:
+          return "gray-column";
+        case 1:
+          return "yellow-column";
+        case 2:
+          return "green-column";
+        default:
+          return "gray-column";
+      }
+    },
+    formatTime(time) {
+      return this.__formatTime(time);
+    },
+    start(row) {
+      planDowntimeService.startShutdownPlan(row.id).then((res) => {
+        if (res.status === 200) {
+          this.$message({
+            message: "启动成功",
+            type: "success",
+          });
+        }
       });
-    }
-  }
+    },
+    stop(row) {
+      planDowntimeService.stopShutdownPlan(row.id).then((res) => {
+        if (res.status === 200) {
+          this.$message({
+            message: "停止成功",
+            type: "success",
+          });
+        } else {
+          this.$errorTip("停止失败:" + res.message);
+        }
+      });
+    },
+  },
 };

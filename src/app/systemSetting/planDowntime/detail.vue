@@ -17,9 +17,9 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="开始时间" prop="startTime">
+                    <hite-form-item label="计划时段" prop="time">
                       <hite-date-picker
-                        v-model="formData.startTime"
+                        v-model="formData.time"
                         type="datetimerange"
                         placeholder="请选择开始时间"
                         format="yyyy-MM-dd HH:mm:ss"
