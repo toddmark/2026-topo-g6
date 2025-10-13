@@ -114,17 +114,25 @@ export const querySamplingPage = async (args = {}) => {
   return result;
 };
 
-export const updateSampling = ({ data }) => {
+export const updateSampling = async ({ data }) => {
   const { id, label, status, ip, installMode, description } = data;
   const reqData = { id, label, status, ip, installMode, description };
+  const result = { success: false, res: null, message: "" };
 
-  return appAccoutService.update(reqData).then((res) => {
-    if (res.status == 200) {
-      return res;
-    } else {
-      throw new Error(res.message);
+  try {
+    const res = await appAccoutService.update(reqData);
+
+    if (res.status === 200) {
+      result.success = true;
     }
-  });
+
+    result.res = res;
+    result.message = res.message;
+  } catch (error) {
+    result.message = error.message;
+  }
+
+  return result;
 };
 
 export const restartMember = async (args = {}) => {
