@@ -1,29 +1,34 @@
-import {debounce} from "lodash";
+import { debounce } from "lodash";
 import planDowntimeService from "@/api/systemSetting/planDowntime/planDowntimeService";
 
 export default {
   name: "PlanDowntimeAdd",
+
+  mounted() {
+    if (this.$route.params.id) {
+      this.getDetail();
+    }
+  },
   data() {
     return {
       formData: {
         name: "",
-        startTime: "",
-        endTime: "",
+        time: "",
         reason: "",
-        status: "1",
       },
       rules: {
         name: [
           { required: true, message: "请输入计划停机名称", trigger: "blur" },
         ],
-        startTime: [
+        time: [
           { required: true, message: "请选择开始时间", trigger: "change" },
         ],
-        endTime: [
-          { required: true, message: "请选择结束时间", trigger: "change" },
-        ],
         reason: [
-          { required: true, message: "请输入停机原因", trigger: "blur" },
+          {
+            required: true,
+            message: "请输入停机原因",
+            trigger: "blur",
+          },
         ],
         status: [{ required: true, message: "请选择状态", trigger: "change" }],
       },
@@ -32,52 +37,143 @@ export default {
   watch: {
     "formData.name": {
       handler: debounce(function (val) {
-        const {path} = this.$route;
-        this.$updateVisitedView({
-          path,
-          subTitle: val,
-        });
+        const { path } = this.$route;
+        if (!this.$ifAddMode(this.$route.name)) {
+          this.$updateVisitedView({
+            path,
+            subTitle: val,
+          });
+        }
       }, 300),
       immediate: true,
     },
   },
   methods: {
+    ifAddMode() {
+      return this.$ifAddMode(this.$route.name);
+    },
+    ifDetailMode() {
+      return this.$ifDetailMode(this.$route.name);
+    },
+    ifEditMode() {
+      return this.$ifEditMode(this.$route.name);
+    },
     /**
      * 提交表单
      */
     submitForm() {
+      console.log('!!',);
       this.$refs.form.validate((valid) => {
         if (valid) {
-          // 构造计划时段字段
-          this.formData.planPeriod = `${this.formData.startTime} ~ ${this.formData.endTime}`;
+          if (this.formData.reason.length < 20) {
+            this.$message({
+              message: "停机原因字符数量不能小于20",
+              type: "warning",
+            });
+            return;
+          }
+          const params = {
+            name: this.formData.name,
+            planStartTime: this.formData.time[0],
+            planEndTime: this.formData.time[1],
+            reason: this.formData.reason,
+          };
 
           // 调用保存接口
-          planDowntimeService
-            .savePlanDowntime(this.formData)
-            .then((res) => {
-              if (res.status === 200) {
-                this.$message({
-                  message: "保存成功",
-                  type: "success",
-                });
-                // 返回列表页面
-                this.$backPage({ to: { name: "planDowntime" }, close: true });
-              } else {
-                this.$errorTip("保存失败:" + res.message);
-              }
-            })
-            .catch((err) => {
-              this.$errorTip("保存失败:" + err);
-            });
+          if (this.ifAddMode()) {
+            this.saveAdd(params);
+          }
+          if (this.ifEditMode()) {
+            this.saveEdit(params);
+          }
         }
       });
+    },
+
+    saveAdd(params) {
+      planDowntimeService
+        .addShutdownPlan(params)
+        .then((res) => {
+          if (res.status === 200) {
+            this.$message({
+              message: "保存成功",
+              type: "success",
+            });
+            this.$toPage(
+              {
+                name: "planDowntime",
+                params: {
+                  id: res.data.id,
+                },
+              },
+              true
+            );
+          } else {
+            this.$errorTip("保存失败:" + res.message);
+          }
+        })
+        .catch((err) => {
+          this.$errorTip("保存失败:" + err);
+        });
+    },
+    saveEdit(params) {
+      planDowntimeService
+        .updateShutdownPlan(this.$route.params.id, params)
+        .then((res) => {
+          if (res.status === 200) {
+            this.$message({
+              message: "保存成功",
+              type: "success",
+            });
+            this.$toPage(
+              {
+                name: "planDowntimeDetail",
+                params: {
+                  id: this.$route.params.id,
+                },
+              },
+              true
+            );
+          } else {
+            this.$errorTip("保存失败:" + res.message);
+          }
+        })
+        .catch((err) => {
+          this.$errorTip("保存失败:" + err);
+        });
     },
 
     /**
      * 取消操作
      */
     cancel() {
-      this.$backPage({ to: { name: "planDowntime" }, close: true });
+      this.$toPage({ name: "planDowntime"}, true);
+    },
+    getDetail() {
+      planDowntimeService
+        .getShutdownPlanDetail(this.$route.params.id)
+        .then((res) => {
+          if (res.status === 200) {
+            const { name, planStartTime, planEndTime, reason } = res.data;
+            this.formData.name = name;
+            this.formData.time = [
+              this.__formatTime(planStartTime),
+              this.__formatTime(planEndTime),
+            ];
+            this.formData.reason = reason;
+          }
+        });
+    },
+    goToEdit() {
+      this.$toPage(
+        {
+          name: "planDowntimeEdit",
+          params: {
+            id: this.$route.params.id,
+          },
+        },
+        true
+      );
     },
   },
 };

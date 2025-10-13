@@ -111,6 +111,12 @@
       "path": "planDowntimeEdit/:id",
       "url": "systemSetting/planDowntime/detail.vue",
       "title": "编辑计划停机"
+    },
+    {
+      "name": "planDowntimeDetail",
+      "path": "planDowntimeDetail/:id",
+      "url": "systemSetting/planDowntime/detail.vue",
+      "title": "计划停机详情"
     }
   ],
   "dictionary": [

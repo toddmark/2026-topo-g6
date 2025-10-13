@@ -2,28 +2,54 @@
   <div class="container plan-downtime-detail-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button @click="cancel">返回</hite-button>
-        <hite-button type="primary" @click="submitForm">保存</hite-button>
+        <hite-button key="cancel" @click="cancel">返回</hite-button>
+        <hite-button
+          key="edie"
+          type="primary"
+          v-if="ifDetailMode()"
+          @click="goToEdit"
+          >编辑</hite-button
+        >
+        <hite-button
+          key="save"
+          type="primary"
+          v-if="ifEditMode() || ifAddMode()"
+          @click="submitForm"
+          >保存</hite-button
+        >
       </div>
       <section class="main-content">
-        <hite-form ref="form" :model="formData" :rules="rules" label-position="right" label-width="120px" class="content-form">
+        <hite-form
+          ref="form"
+          :model="formData"
+          :rules="rules"
+          label-position="right"
+          label-width="120px"
+          class="content-form"
+        >
           <hite-collapse>
             <hite-collapse-item title="基本信息" name="1">
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="名称" prop="name">
-                      <hite-input v-model="formData.name" placeholder="请输入计划停机名称"></hite-input>
+                      <hite-input
+                        :disabled="ifDetailMode()"
+                        v-model="formData.name"
+                        placeholder="请输入计划停机名称"
+                      ></hite-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="开始时间" prop="startTime">
+                    <hite-form-item label="计划时段" prop="time">
                       <hite-date-picker
-                        v-model="formData.startTime"
+                        :disabled="ifDetailMode()"
+                        v-model="formData.time"
                         type="datetimerange"
                         placeholder="请选择开始时间"
                         format="yyyy-MM-dd HH:mm:ss"
-                        value-format="yyyy-MM-dd HH:mm:ss">
+                        value-format="yyyy-MM-dd HH:mm:ss"
+                      >
                       </hite-date-picker>
                     </hite-form-item>
                   </hite-col>
@@ -32,10 +58,12 @@
                   <hite-col :span="24">
                     <hite-form-item label="停机原因" prop="reason">
                       <hite-input
+                        :disabled="ifDetailMode()"
                         v-model="formData.reason"
                         type="textarea"
                         placeholder="请输入停机原因"
-                        :rows="3">
+                        :rows="3"
+                      >
                       </hite-input>
                     </hite-form-item>
                   </hite-col>
@@ -49,8 +77,7 @@
   </div>
 </template>
 
-<script src="./detail.js">
-</script>
+<script src="./detail.js"></script>
 
 <style lang="scss" scoped>
 .plan-downtime-detail-container {
