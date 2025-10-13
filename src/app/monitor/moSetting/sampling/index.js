@@ -76,21 +76,13 @@ export default {
             width: 100,
             widthFixed: true,
           },
-          { name: "description", label: "描述", width: 330, widthFixed: true },
+          { name: "description", label: "描述", width: 330 },
           {
             name: "flag",
             label: "标记",
             type: "enum",
             enum: "system_flag",
             width: 70,
-            widthFixed: true,
-          },
-          // todo
-          {
-            name: "lastTime",
-            label: "上次连接时间",
-            type: Date,
-            width: 180,
             widthFixed: true,
           },
         ],
@@ -162,6 +154,13 @@ export default {
             width: 250,
           },
           { name: "description", label: "描述", width: 350, widthFixed: true },
+          {
+            name: "lastTime",
+            label: "上次连接时间",
+            type: Date,
+            width: 180,
+            widthFixed: true,
+          },
         ],
         operation: {
           width: 100,

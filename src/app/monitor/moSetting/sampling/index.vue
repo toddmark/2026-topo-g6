@@ -391,6 +391,11 @@
       </div>
     </hite-dialog>
     <hite-beeper
+      type="websocket"
+      topics="app_account_member"
+      @beep="refreshPage"
+    ></hite-beeper>
+    <hite-beeper
       v-if="isOpenBeeper"
       type="timer"
       :timeout="3"
