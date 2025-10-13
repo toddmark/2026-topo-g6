@@ -49,7 +49,7 @@ function padZero(num) {
 }
 
 // 统计每个时间段的告警情况（包含最大告警等级）
-function calculateAlarmStats(alarmData, intervals) {
+function calculateAlarmStats({ alarmData, intervals, timeRange }) {
   return intervals.map((interval) => {
     // 统计告警产生数：alarmTime在当前时间段内
     const createCount = alarmData.filter(
@@ -64,10 +64,15 @@ function calculateAlarmStats(alarmData, intervals) {
     ).length;
 
     // 获取当前活跃告警
-    const activeAlarms = alarmData.filter(
-      (item) =>
-        item.alarmTime <= interval.start && item.recoverTime > interval.start
-    );
+    const activeAlarms = alarmData.filter((item) => {
+      if (item.recoverTime === null) {
+        console.log(timeRange[1]);
+        item.recoverTime = new Date(timeRange[1]).getTime() + 1000;
+      }
+      return (
+        item.alarmTime <= interval.start && item.recoverTime >= interval.end - 1
+      );
+    });
 
     // 统计当前活跃告警数
     const activeCount = activeAlarms.length;
@@ -90,7 +95,7 @@ function calculateAlarmStats(alarmData, intervals) {
   });
 }
 
-const getAlarmTimeResult = ({alarmList, timeRange}) => {
+const getAlarmTimeResult = ({ alarmList, timeRange }) => {
   // 转换时间字符串为Date对象
   const formattedData = convertToDateObjects(alarmList);
 
@@ -98,21 +103,29 @@ const getAlarmTimeResult = ({alarmList, timeRange}) => {
   const intervals = generateTimeIntervals(timeRange);
 
   // 计算统计结果
-  const stats = calculateAlarmStats(formattedData, intervals);
-  // runStatistics(alarmList);
+  const stats = calculateAlarmStats({
+    alarmData: formattedData,
+    intervals,
+    timeRange,
+  });
+  // runStatistics(alarmList, timeRange);
   return stats;
-}
+};
 // 执行统计并输出结果(调试用)
-function runStatistics(alarmList) {
+function runStatistics(alarmList, timeRange) {
   // 转换时间字符串为Date对象
   const formattedData = convertToDateObjects(alarmList);
 
   // 生成时间间隔（26号0点到27号0点，每10秒一个）
-  const intervals = generateTimeIntervals();
+  const intervals = generateTimeIntervals(timeRange);
   console.log(`总时间段数量: ${intervals.length}`);
 
   // 计算统计结果
-  const stats = calculateAlarmStats(formattedData, intervals);
+  const stats = calculateAlarmStats({
+    alarmData: formattedData,
+    intervals,
+    timeRange,
+  });
 
   // 输出有数据的时间段
   console.log("\n有告警活动的时间段统计结果:");
@@ -122,6 +135,7 @@ function runStatistics(alarmList) {
       stat.alarmRecoverCount > 0 ||
       stat.activeAlarmCount > 0
   );
+  console.log(`☢️ ~ runStatistics ~ nonZeroStats:`, nonZeroStats);
 
   // 格式化输出，添加表头
   console.log("时间段".padEnd(32) + " 产生  恢复  当前活跃  最大等级");
@@ -135,6 +149,7 @@ function runStatistics(alarmList) {
       .padStart(2)}  ${stat.activeAlarmCount
       .toString()
       .padStart(4)}      ${stat.maxAlarmLevel.toString().padStart(2)}`;
+      console.log(line);
   });
 
   return stats;

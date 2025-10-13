@@ -19,7 +19,7 @@
         <template #default="{ item }">
           <div class="card-container" :key="item.id">
             <perf-card
-              v-if="item.alarmType === 'perf'"
+              v-if="['perf', 'offline'].includes(item.alarmType)"
               :data="item"
             ></perf-card>
             <trap-card

@@ -21,10 +21,13 @@ class EdgeTool {
       const reverseKey = `${model.target}-${model.source}`;
 
       if (this.edgesCollect[currentKey] || this.edgesCollect[reverseKey]) {
-        if (this.edgesCollect[currentKey]) {
-          this.edgesCollect[currentKey].push(edge);
-        } else {
-          this.edgesCollect[reverseKey].push(edge);
+        // 非自动绘制的聚合链路
+        if (!edge.isAggregate) {
+          if (this.edgesCollect[currentKey]) {
+            this.edgesCollect[currentKey].push(edge);
+          } else {
+            this.edgesCollect[reverseKey].push(edge);
+          }
         }
       } else {
         this.edgesCollect[currentKey] = [edge];

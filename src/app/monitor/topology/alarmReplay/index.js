@@ -48,7 +48,8 @@ export default {
       alarmLevelOptions: this.__getTopoAlarmLevel(),
       topoData: { edges: [], combos: [], nodes: [] },
       graph: null,
-      currentTime: Date.now(),
+      currentTime: null,
+      playCurrentTime: null,
       // 每10秒一个分段
       interval: 10,
       playTimer: null,
@@ -61,7 +62,7 @@ export default {
       operate: "",
       playNextTime: "",
       form: {
-        timeRange: [],
+        timeRange: null,
       },
       alarmList: [],
       rules: {
@@ -427,11 +428,15 @@ export default {
       }, 5000);
     },
 
-    changeOperate(type) {
+    changeOperate(type, options) {
       this.operate = type;
       this.play = false;
       if (this.playTimer) {
         this.clearPlayTimer({ resetSlider: false });
+      }
+
+      if (this.currentTime === null) {
+        this.currentTime = +new Date(this.form.timeRange[0]);
       }
 
       if (
@@ -447,24 +452,32 @@ export default {
         return;
       }
 
+
       alarmPlayback({
-        currentTime: this.currentTime,
+        currentTime: this.playCurrentTime || this.currentTime,
         playNextTime: null,
         rangStartTime: this.form.timeRange[0],
         rangEndTime: this.form.timeRange[1],
         topologyId: Number(this.topologyId),
         operate: this.operate,
         alarmType: this.alarmType.join(","),
+        alarmLevel: this.alarmLevel.map(item => Number(item)),
       }).then((res) => {
         if (res.status == 200) {
           this.resetTopo();
           const { playNextTime, alarmDataList } = res.data;
           if (playNextTime) {
-            this.slider = playNextTime;
-            // 不知道为什么改版之后的时间段会错位2秒，可能是绘制起点终点不一致，所以这里加 2 s
-            this.currentTime = playNextTime + 20000;
+            // this.slider = playNextTime;
+            // 取整下一个间隔的起点
+            const startTime = new Date(this.form.timeRange[0]).getTime()
+            const nextTimeIndex = Math.ceil((playNextTime - startTime) / 1000 / this.interval) + 1;
+            const nextTime = startTime + nextTimeIndex * this.interval * 1000;
+            this.playCurrentTime = nextTime;
+            this.currentTime = playNextTime;
           } else {
-            this.$errorTip("没有更多数据了");
+            if (!options?.init) {
+              this.$errorTip("没有更多数据了");
+            }
             if (this.alarmPlayNextTimer) {
               this.play = false;
               clearInterval(this.alarmPlayNextTimer);
@@ -503,53 +516,53 @@ export default {
       this.page = [];
       this.pageCopy = [];
     },
-    sliderChange(val) {
-      let beforeDragPlay = this.play;
-      if (this.playTimer) {
-        clearInterval(this.playTimer);
-        this.playTimer = null;
-        this.play = false;
-      }
-      this.currentTime = val;
-      this.slider = this.currentTime;
-      if (beforeDragPlay) {
-        let isLock = false;
-        this.play = true;
-        this.playTimer = setInterval(() => {
-          this.playNextTime = this.currentTime + this.interval * 1000;
-          this.slider = this.currentTime;
-          if (this.currentTime > +new Date(this.form.timeRange[1])) {
-            clearInterval(this.playTimer);
-            this.play = false;
-            this.playTimer = null;
-            return;
-          }
-          if (isLock) {
-            return;
-          }
-          isLock = true;
-          alarmPlayback({
-            currentTime: this.currentTime,
-            playNextTime: this.playNextTime,
-            rangStartTime: this.form.timeRange[0],
-            rangEndTime: this.form.timeRange[1],
-            topologyId: Number(this.topologyId),
-            operate: null,
-            alarmType: this.alarmType.join(","),
-          }).then((res) => {
-            if (res.status == 200) {
-              this.page = res.data.alarmDataList ? res.data.alarmDataList : [];
-              this.pageCopy = JSON.parse(JSON.stringify(this.page));
-              isLock = false;
-            } else {
-              this.$errorTip(res.message);
-              this.clearPlayTimer();
-            }
-          });
-          this.currentTime = this.playNextTime;
-        }, 1000);
-      }
-    },
+    // sliderChange(val) {
+    //   let beforeDragPlay = this.play;
+    //   if (this.playTimer) {
+    //     clearInterval(this.playTimer);
+    //     this.playTimer = null;
+    //     this.play = false;
+    //   }
+    //   this.currentTime = val;
+    //   this.slider = this.currentTime;
+    //   if (beforeDragPlay) {
+    //     let isLock = false;
+    //     this.play = true;
+    //     this.playTimer = setInterval(() => {
+    //       this.playNextTime = this.currentTime + this.interval * 1000;
+    //       this.slider = this.currentTime;
+    //       if (this.currentTime > +new Date(this.form.timeRange[1])) {
+    //         clearInterval(this.playTimer);
+    //         this.play = false;
+    //         this.playTimer = null;
+    //         return;
+    //       }
+    //       if (isLock) {
+    //         return;
+    //       }
+    //       isLock = true;
+    //       alarmPlayback({
+    //         currentTime: this.currentTime,
+    //         playNextTime: this.playNextTime,
+    //         rangStartTime: this.form.timeRange[0],
+    //         rangEndTime: this.form.timeRange[1],
+    //         topologyId: Number(this.topologyId),
+    //         operate: null,
+    //         alarmType: this.alarmType.join(","),
+    //       }).then((res) => {
+    //         if (res.status == 200) {
+    //           this.page = res.data.alarmDataList ? res.data.alarmDataList : [];
+    //           this.pageCopy = JSON.parse(JSON.stringify(this.page));
+    //           isLock = false;
+    //         } else {
+    //           this.$errorTip(res.message);
+    //           this.clearPlayTimer();
+    //         }
+    //       });
+    //       this.currentTime = this.playNextTime;
+    //     }, 1000);
+    //   }
+    // },
     clearPlayTimer(params = {}) {
       const { resetSlider = true } = params;
 
@@ -673,6 +686,7 @@ export default {
         topologyId: Number(this.topologyId),
         operate: null,
         alarmType: this.alarmType.join(","),
+        alarmLevel: this.alarmLevel.map(item => Number(item)),
       }).then((res) => {
         if (res.status == 200) {
           this.page = res.data.alarmDataList ? res.data.alarmDataList : [];
@@ -705,6 +719,8 @@ export default {
           };
         });
       });
+
+      this.changeOperate(null, {init: true});
     },
   },
 };
