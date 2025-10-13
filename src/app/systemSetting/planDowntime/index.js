@@ -1,17 +1,32 @@
 import planDowntimeService from "@/api/systemSetting/planDowntime/planDowntimeService.js";
+import PlanDowntimeLogDialog from "./logDialog.vue";
 
 export default {
   name: "PlanDowntime",
+  components: {
+    PlanDowntimeLogDialog,
+  },
   data() {
     return {
       page: [],
+      logDialogVisible: false,
+      currentPlan: null,
       tableConfig: {
         selectMode: "multi",
         refresh: {
           topics: "shutdown_plan",
         },
         columns: [
-          { name: "name", label: "名称", width: 150 },
+          {
+            name: "name",
+            label: "名称",
+            type: "router",
+            router: {
+              name: "planDowntimeDetail",
+              params: "id",
+            },
+            width: 150,
+          },
           {
             name: "planPeriod",
             label: "计划时段",
@@ -145,30 +160,16 @@ export default {
         type: "warning",
       })
         .then(() => {
-          // 模拟删除操作
-          const index = this.page.findIndex((item) => item.id === row.id);
-          if (index > -1) {
-            this.page.splice(index, 1);
-            this.tableConfig.total = this.page.length;
-            this.$message({
-              message: "删除成功",
-              type: "success",
-            });
-          }
-
-          /*
-        planDowntimeService.deletePlanDowntime([row.id]).then(res => {
-          if (res.status === 200) {
-            this.$message({
-              message: '删除成功',
-              type: 'success'
-            });
-            this.loadPage();
-          } else {
-            this.$errorTip("删除失败:" + res.message);
-          }
-        });
-        */
+          planDowntimeService.deleteShutdownPlan([row.id]).then((res) => {
+            if (res.status === 200) {
+              this.$message({
+                message: "删除成功",
+                type: "success",
+              });
+            } else {
+              this.$errorTip("删除失败:" + res.message);
+            }
+          });
         })
         .catch(() => {
           this.$message({
@@ -183,17 +184,8 @@ export default {
      * @param {Object} row - 要查看日志的行数据
      */
     viewLog(row) {
-      this.$message({
-        message: "查看日志功能待实现，计划停机时间ID: " + row.id,
-        type: "info",
-      });
-      // TODO: 实现日志查看功能
-      // this.$toPage({
-      //   name: "planDowntimeLog",
-      //   params: {
-      //     id: row.id
-      //   }
-      // });
+      this.currentPlan = row;
+      this.logDialogVisible = true;
     },
 
     /**
@@ -217,23 +209,17 @@ export default {
         .then(() => {
           const ids = selection.map((item) => item.id);
           // 模拟批量删除操作
-          this.page = this.page.filter((item) => !ids.includes(item.id));
-          this.tableConfig.total = this.page.length;
-          this.$message({
-            message: "删除成功",
-            type: "success",
-          });
 
-          /*
-        planDowntimeService.deletePlanDowntime(ids).then(res => {
-          if (res.status === 200) {
-            this.$batchInfo({ data: res.data, type: "删除" });
-            this.loadPage();
-          } else {
-            this.$errorTip("删除失败:" + res.message);
-          }
-        });
-        */
+          planDowntimeService.deleteShutdownPlan(ids).then((res) => {
+            if (res.status === 200) {
+              this.$message({
+                message: "删除成功",
+                type: "success",
+              });
+            } else {
+              this.$errorTip("删除失败:" + res.message);
+            }
+          });
         })
         .catch(() => {
           this.$message({
