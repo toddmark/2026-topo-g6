@@ -423,6 +423,9 @@ export default {
     alarmPlayNext() {
       this.changeOperate('next');
       this.play = true;
+      if (this.alarmPlayNextTimer) {
+        clearInterval(this.alarmPlayNextTimer);
+      }
       this.alarmPlayNextTimer = setInterval(() => {
         this.changeOperate('next');
       }, 5000);
@@ -507,6 +510,7 @@ export default {
         } else {
           this.slider = +new Date(val[0]);
           this.currentTime = this.slider;
+          this.playCurrentTime = null;
         }
       } else {
         this.slider = 0;
