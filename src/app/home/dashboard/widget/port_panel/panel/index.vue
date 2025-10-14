@@ -222,7 +222,7 @@
                       型号：
                     </label>
                     <span class="text-ellipsis">
-                      {{ form.baseInfo.model }}
+                      <hite-cell-tooltip :value="form.baseInfo.model"/>
                     </span>
                   </div>
                 </div>
@@ -318,7 +318,7 @@
                     型号：
                   </label>
                   <span class="text-ellipsis">
-                    {{ form.baseInfo.model }}
+                    <hite-cell-tooltip :value="form.baseInfo.model"/>
                   </span>
                 </div>
 
