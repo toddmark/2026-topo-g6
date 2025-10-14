@@ -236,11 +236,9 @@ const TopoEdge = (options, unregister) => {
         });
 
         let fillColor = 'white';
-        if (ref.$$theme === 'dark') {
-          if (maxLevel === 2) {
-            // 黄色特殊定义 http://192.168.7.24:8585/browse/NMS2-10187?filter=10306
-            fillColor = '#5E4A0A';
-          }
+        if (maxLevel === 2) {
+          // 黄色特殊定义 http://192.168.7.24:8585/browse/NMS2-10187?filter=10306
+          fillColor = '#5E4A0A';
         }
 
         group.addShape("text", {
