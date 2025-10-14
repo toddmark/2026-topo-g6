@@ -110,7 +110,7 @@ const getAlarmTimeResult = ({ alarmList, timeRange }) => {
     intervals,
     timeRange,
   });
-  runStatistics(alarmList, timeRange);
+  // runStatistics(alarmList, timeRange);
   return stats;
 };
 // 执行统计并输出结果(调试用)
