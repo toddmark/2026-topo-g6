@@ -2,6 +2,7 @@ export const getDefaultForm = () => {
   return {
     systemName: "",
     systemTitle: "",
+    loginName: "",
     systemLogo: "",
     systemFavicon: "",
     systemAuthorization: "",

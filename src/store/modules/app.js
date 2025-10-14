@@ -24,6 +24,8 @@ const state = {
   lowResolution: isLowResolution(),
   // 低分辨率时的缩放比例
   zoom: 0.75,
+  // 登录页面标题
+  loginName: "",
   // 系统名称
   systemName: "",
   // 系统logo
@@ -104,7 +106,8 @@ const mutations = {
     state.supportAutoplayAudio = supportAutoplayAudio;
   },
   SET_SYSTEM_INFO: (state, systemInfo) => {
-    const { systemName, systemLogo, systemTitle, systemFavicon, systemAuthorization } = systemInfo;
+    const {loginName, systemName, systemLogo, systemTitle, systemFavicon, systemAuthorization } = systemInfo;
+    state.loginName = loginName;
     state.systemName = systemName;
     state.systemLogo = systemLogo;
     state.systemTitle = systemTitle;
