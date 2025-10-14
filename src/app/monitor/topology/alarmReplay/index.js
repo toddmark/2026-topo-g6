@@ -133,6 +133,9 @@ export default {
     // registryTopoCombo({}, true);
     // registryTopoEdge({}, true);
   },
+  deactivated() {
+    this.clearPlayTimer();
+  },
   computed: {
     marks() {
       if (this.form.timeRange) {
@@ -422,10 +425,8 @@ export default {
 
     alarmPlayNext() {
       this.changeOperate('next');
-      this.play = true;
-      if (this.alarmPlayNextTimer) {
-        clearInterval(this.alarmPlayNextTimer);
-      }
+      this.play = !this.play;
+      this.clearAlarmPlayNextTimer()
       this.alarmPlayNextTimer = setInterval(() => {
         this.changeOperate('next');
       }, 5000);
@@ -448,10 +449,7 @@ export default {
       ) {
         this.$errorTip("没有更多数据了");
         this.currentTime = +new Date(this.form.timeRange[0]);
-        if (this.alarmPlayNextTimer) {
-          this.play = false;
-          clearInterval(this.alarmPlayNextTimer);
-        }
+        this.clearAlarmPlayNextTimer();
         return;
       }
 
@@ -481,10 +479,7 @@ export default {
             if (!options?.init) {
               this.$errorTip("没有更多数据了");
             }
-            if (this.alarmPlayNextTimer) {
-              this.play = false;
-              clearInterval(this.alarmPlayNextTimer);
-            }
+            this.clearAlarmPlayNextTimer();
           }
           if (alarmDataList?.length > 0) {
             this.page = alarmDataList;
@@ -578,6 +573,12 @@ export default {
         clearInterval(this.playTimer);
         this.playTimer = null;
         this.play = false;
+      }
+    },
+    clearAlarmPlayNextTimer(){
+      if (this.alarmPlayNextTimer) {
+        this.play = false;
+        clearInterval(this.alarmPlayNextTimer);
       }
     },
 
