@@ -678,9 +678,11 @@ export default {
     },
 
     clickCopy(data) {
+      const copyData = structuredClone(data);
+      copyData.label = data.label + "_复制";
       this.openNameDialog(
         "拓扑图",
-        data,
+        copyData,
         true,
         (label) => {
           const params = {
