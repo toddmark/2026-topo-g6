@@ -121,7 +121,7 @@ export default {
   },
 
   beforeDestroy() {
-    this.clearPlayTimer();
+    // this.clearPlayTimer();
     // 移除鼠标滚轮事件监听器
     const timeScanContainer = this.$refs.timeScan;
     if (timeScanContainer) {
@@ -134,7 +134,7 @@ export default {
     // registryTopoEdge({}, true);
   },
   deactivated() {
-    this.clearPlayTimer();
+    this.clearAlarmPlayNextTimer();
   },
   computed: {
     marks() {
@@ -435,9 +435,9 @@ export default {
     changeOperate(type, options) {
       this.operate = type;
       this.play = false;
-      if (this.playTimer) {
-        this.clearPlayTimer({ resetSlider: false });
-      }
+      // if (this.playTimer) {
+      //   this.clearPlayTimer({ resetSlider: false });
+      // }
 
       if (this.currentTime === null) {
         this.currentTime = +new Date(this.form.timeRange[0]);
@@ -471,9 +471,21 @@ export default {
             // this.slider = playNextTime;
             // 取整下一个间隔的起点
             const startTime = new Date(this.form.timeRange[0]).getTime()
-            const nextTimeIndex = Math.ceil((playNextTime - startTime) / 1000 / this.interval) + 1;
-            const nextTime = startTime + nextTimeIndex * this.interval * 1000;
+            // next
+
+            const currentTimeIndex = Math.floor((playNextTime - startTime) / 1000 / this.interval) ;
+            let nextTime = 0;
+            if (type === 'next') {
+             nextTime = startTime + currentTimeIndex * this.interval * 1000 + (this.interval - 1) * 1000;
+            }
+            // pre
+            if (type === 'pre') {
+              nextTime = startTime + currentTimeIndex * this.interval * 1000;
+            }
+
+            // 这个值是给服务端交互用的
             this.playCurrentTime = nextTime;
+            // 这个值是用来给前端显示定位播放轴用的
             this.currentTime = playNextTime;
           } else {
             if (!options?.init) {
@@ -490,7 +502,7 @@ export default {
           }
         } else {
           this.$errorTip(res.message);
-          this.clearPlayTimer();
+          // this.clearPlayTimer();
         }
       });
     },
@@ -511,7 +523,7 @@ export default {
         this.slider = 0;
         this.currentTime = null;
       }
-      this.clearPlayTimer();
+      // this.clearPlayTimer();
       this.page = [];
       this.pageCopy = [];
     },
@@ -562,19 +574,19 @@ export default {
     //     }, 1000);
     //   }
     // },
-    clearPlayTimer(params = {}) {
-      const { resetSlider = true } = params;
+    // clearPlayTimer(params = {}) {
+    //   const { resetSlider = true } = params;
 
-      if (resetSlider) {
-        this.slider = 0;
-      }
+    //   if (resetSlider) {
+    //     this.slider = 0;
+    //   }
 
-      if (this.playTimer) {
-        clearInterval(this.playTimer);
-        this.playTimer = null;
-        this.play = false;
-      }
-    },
+    //   if (this.playTimer) {
+    //     clearInterval(this.playTimer);
+    //     this.playTimer = null;
+    //     this.play = false;
+    //   }
+    // },
     clearAlarmPlayNextTimer(){
       if (this.alarmPlayNextTimer) {
         this.play = false;
@@ -683,9 +695,11 @@ export default {
     },
     rangeChange(val) {
       this.currentTime = val.currentTime;
+      // rangeChange 是有用户触发的，意味着下一次的playCurrentTime 失效了，所以要清空
+      this.playCurrentTime = null;
       alarmPlayback({
-        currentTime: this.currentTime,
-        playNextTime: this.currentTime || this.playNextTime,
+        currentTime: this.currentTime + (this.interval - 1) * 1000,
+        playNextTime: this.currentTime + (this.interval - 1) * 1000,
         rangStartTime: this.form.timeRange[0],
         rangEndTime: this.form.timeRange[1],
         topologyId: Number(this.topologyId),

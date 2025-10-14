@@ -66,11 +66,13 @@ function calculateAlarmStats({ alarmData, intervals, timeRange }) {
     // 获取当前活跃告警
     const activeAlarms = alarmData.filter((item) => {
       if (item.recoverTime === null) {
-        console.log(timeRange[1]);
         item.recoverTime = new Date(timeRange[1]).getTime() + 1000;
       }
       return (
-        item.alarmTime <= interval.start && item.recoverTime >= interval.end - 1
+        // 告警时间在间隔开始时间之前 && 告警恢复时间在间隔结束时间之后
+        item.alarmTime <= interval.start && item.recoverTime >= interval.end - 1 ||
+        // 告警时间在间隔开始时间之后 && 告警恢复时间在间隔结束时间之前
+        item.alarmTime >= interval.start && item.alarmTime < interval.end - 1 && item.recoverTime >= interval.end
       );
     });
 
