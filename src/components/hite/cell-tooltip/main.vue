@@ -74,6 +74,10 @@ export default {
 <style lang="scss" scoped>
 .link-tooltip-container {
   color: var(--basic-font-color);
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 .link-tooltip {
   display: block;
