@@ -106,7 +106,7 @@
                             <i class="iconfont" title="图表数据"
                               style="width: 16px; height: 16px; font-size: 16px; color: #39ADFF; cursor: pointer;"
                               @click="handleChartCellClick({ row: scope.row, column: scope.column, parent: expand.row   })"
-                              v-if="showChartTableBtn(scope.row)">&#xe632;</i>
+                              v-if="showChartTableBtn(scope.row, expand.row)">&#xe632;</i>
                           </template>
                         </template>
                       </hite-static-table>
@@ -177,12 +177,12 @@
       @close="closeChartTable">
       <div class="dialog-wrapper">
         <el-radio-group class="now-and-past-panel" v-model="showChartType" @change="changeChartType">
-          <el-radio v-if="chartTableParentRow && chartTableParentRow.persistence" label="history">历史数据</el-radio>
-          <el-radio label="real">实时数据</el-radio>
+          <el-radio v-if="albeToShowHistory({ parentRow: chartTableParentRow })" label="history">历史数据</el-radio>
+          <el-radio v-if="albeToShowRealTime({ parentRow: chartTableParentRow })" label="real">实时数据</el-radio>
         </el-radio-group>
-        <history-chart v-if="showHistoryChartVisible && showChartType === 'history' && chartTableParentRow && chartTableParentRow.persistence" :data="indicatorItemsChartForm"
+        <history-chart v-if="showHistoryChartVisible && showChartType === 'history' && albeToShowHistory({ parentRow: chartTableParentRow })" :data="indicatorItemsChartForm"
           :frequency="this.settingData.frequency" @isBusy="isBusy" />
-        <real-time-chart v-if="showRealTimeChartVisible && showChartType === 'real'" :data="indicatorItemsChartForm"
+        <real-time-chart v-if="showRealTimeChartVisible && showChartType === 'real' && albeToShowRealTime({ parentRow: chartTableParentRow })" :data="indicatorItemsChartForm"
           @isBusy="isBusy" @close="closeChartTable" />
       </div>
       <div slot="footer" class="dialog-footer">
@@ -291,8 +291,6 @@ export default {
       refreshTable: true,
       notShowName: ["cs_tcp_connect"]
     }
-  },
-  computed: {
   },
   created() {
     this.isUseInDialog = this.checkDialogContext();
@@ -478,7 +476,7 @@ export default {
         dataType: column.dataType,
         isKey: column.isKey,
       }
-      if (!this.showChartTableBtn(newRow)) {
+      if (!this.showChartTableBtn(newRow, parent)) {
         return false;
       }
 
@@ -498,6 +496,16 @@ export default {
 
       return newRow;
     },
+    // 如果是持久化指标，显示历史数据，否则显示实时数据
+    albeToShowHistory(args = {}) {
+      const { parentRow } = args;
+      return parentRow && parentRow.persistence;
+    },
+    albeToShowRealTime(args = {}) {
+      // 单实例指标，才显示实时数据
+      const { parentRow } = args;
+      return parentRow && parentRow.type === "struct";
+    },
     showChartTableClick({row, column, parent}) {
       const newRow = this.beforeShowChartTable({row, column, parent});
       if(newRow) {
@@ -511,13 +519,11 @@ export default {
       this.chartTableRow = row;
       this.chartTableParentRow = parent;
 
-      this.chartTableParentRow.persistence = true
-
       // 如果是持久化指标，显示历史数据，否则显示实时数据
-      if (this.chartTableParentRow.persistence) {
+      if (this.albeToShowHistory({ parentRow: parent })) {
         this.showChartType = "history";
         this.showHistoryChart({ row, parent });
-      } else {
+      } else if (this.albeToShowRealTime({ parentRow: parent })) {
         this.showChartType = "real";
         this.showRealTimeChart({ row, parent });
       }
@@ -556,11 +562,11 @@ export default {
           break;
       }
     },
-    showChartTableBtn(row) {
+    showChartTableBtn(row, parent) {
       if (this.notShowName.includes(row.indicatorName)) {
         return false;
       }
-      return this.showHistoryChartBtn(row) || this.showRealTimeChartBtn(row);
+      return this.showHistoryChartBtn(row, parent) || this.showRealTimeChartBtn(row, parent);
     },
     isTargetUptime({ row }) {
       return isTargetUptime({
@@ -568,7 +574,7 @@ export default {
         itemName: row.itemName,
       });
     },
-    showHistoryChartBtn(row) {
+    showHistoryChartBtn(row, parent) {
       const isNotStringDataType = row.dataType != "string";
       const isNotEnumDataType = row.dataType != "enum";
       const isNotKey = !row.isKey;
@@ -580,10 +586,11 @@ export default {
         isNotEnumDataType &&
         isNotTimetickDataType &&
         isNotKey &&
-        isNotTargetUptime
+        isNotTargetUptime &&
+        this.albeToShowHistory({ parentRow: parent })
       );
     },
-    showRealTimeChartBtn(row) {
+    showRealTimeChartBtn(row, parent) {
       const isNotStringDataType = row.dataType != "string";
       const isNotEnumDataType = row.dataType != "enum";
       const isNotTimetickDataType = row.dataType != "timetick";
@@ -603,7 +610,8 @@ export default {
         isNotDevStatusIndic &&
         isNotLinkMeta &&
         isNotPhysicalLinkMeta &&
-        isNotTargetUptime
+        isNotTargetUptime &&
+        this.albeToShowRealTime({ parentRow: parent })
       );
     },
     loadExpandData(row) { //加载row行的展开数据
