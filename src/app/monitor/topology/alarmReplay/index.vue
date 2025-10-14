@@ -32,7 +32,7 @@
         <div class="play-control-item">
           <label>告警类型</label>
           <div class="item-content">
-            <hite-checkbox-group class="check-list" v-model="alarmType">
+            <hite-checkbox-group class="check-list" v-model="alarmType" :disabled="!!form.timeRange">
               <el-checkbox
                 v-for="(item, index) in alarmTypeOptions"
                 :label="item.value"
@@ -45,7 +45,7 @@
         <div class="play-control-item">
           <label>告警等级</label>
           <div class="item-content">
-            <hite-checkbox-group class="check-list" v-model="alarmLevel">
+            <hite-checkbox-group class="check-list" v-model="alarmLevel" :disabled="!!form.timeRange">
               <el-checkbox
                 v-for="(item, index) in Object.keys(
                   alarmLevelOptions
@@ -89,7 +89,7 @@
                 icon="&#xe6d4;"
                 circle
                 class="replay-btn"
-                @click="alarmPlay"
+                @click="alarmPlayNext"
               >
               </hite-button>
             </el-tooltip>
@@ -142,8 +142,9 @@
     <div v-if="form.timeRange && form.timeRange[0]" class="time-scan-container" ref="timeScan">
       <div :style="timeScanStyle" class="time-scan">
         <TimeRangeSlider
+          ref="timeRangeSlider"
           :initialStart="0"
-          :initialEnd="60"
+          :initialEnd="0"
           :totalTime="timeLineTotalTime"
           :timeRange="form.timeRange"
           :alarmList="alarmList"

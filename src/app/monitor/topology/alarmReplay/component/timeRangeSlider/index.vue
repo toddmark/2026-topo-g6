@@ -53,7 +53,6 @@
       height: 100%;
       background-color: rgba(64, 158, 255, 0.3);
       cursor: default;
-      min-width: 10px;
 
       .handle {
         position: absolute;
@@ -102,7 +101,7 @@
           .create-icon {
             position: absolute;
             top: -18px;
-            left: 1px;
+            left: -9px;
             color: #F84040;
           }
         }
@@ -112,7 +111,7 @@
           .recover-icon {
             position: absolute;
             bottom: -38px;
-            left: 1px;
+            left: -9px;
             color: #4caf39;
           }
         }

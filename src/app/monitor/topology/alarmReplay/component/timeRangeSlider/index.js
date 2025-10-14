@@ -132,10 +132,6 @@ export default {
       // 设置rangeEnd为点击位置对应的时间
       this.rangeEnd = clickRatio * this.totalTime;
 
-      // 确保rangeEnd不超过totalTime且不小于rangeStart+最小范围(10秒)
-      this.rangeEnd = Math.min(this.totalTime, this.rangeEnd);
-      this.rangeEnd = Math.max(this.rangeStart + 10, this.rangeEnd);
-
       // 触发范围变更事件
       this.emitRangeChange();
     },
@@ -280,10 +276,10 @@ export default {
 
       for (let time = 0; time <= this.TotalTick; time++) {
         // 每隔20个刻度线添加一个时间标签
+        const timeLabelStamp =
+          new Date(this.timeRange[0]).getTime() + this.interval * time * 1000;
+        const timeLabel = this.__formatTime(timeLabelStamp);
         if (count % 20 === 0) {
-          const timeLabelStamp =
-            new Date(this.timeRange[0]).getTime() + this.interval * time * 1000;
-          const timeLabel = this.__formatTime(timeLabelStamp);
           ticks += `<div class="time-label" style="left: ${
             time * 10
           }px;">${timeLabel}</div>`;
@@ -291,7 +287,7 @@ export default {
         count++;
         // 添加刻度线元素，固定宽度为5px
         ticks += `
-          <div class="time-tick" data-index="${time}" style="left: ${
+          <div class="time-tick" data-index="${time}" data-timeStamp=${timeLabelStamp} style="left: ${
           time * 10
         }px; width: 3px;"></div>
         `;
@@ -305,8 +301,7 @@ export default {
       const ticksContainer = this.$refs.ticksContainer;
       const allTicks = ticksContainer.querySelectorAll(".time-tick");
       for (let i = 0; i < data.length; i++) {
-        // 因为第一个起始点还没有数据
-        const domTickIndex = i + 1;
+        const domTickIndex = i;
         const currentTickData = data[i];
         let currentTickDom = allTicks[domTickIndex];
         if (currentTickData.alarmCreateCount > 0) {

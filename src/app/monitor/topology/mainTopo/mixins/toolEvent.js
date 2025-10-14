@@ -100,6 +100,9 @@ export default {
           }
           this.updateCurrentHull()
           floatImageTool(this.graph).disableInteract();
+          if (this.config.edgeCollapse) {
+            this.collapseEdges.collapseMultiEdge({ graph: this.graph });
+          }
           break;
 
         case "edit":
@@ -120,6 +123,9 @@ export default {
           this.sortLayerOrder();
           this.updateCurrentHull()
           floatImageTool(this.graph).enableInteract();
+
+          this.collapseEdges.unCollapseMultiEdge({ graph: this.graph });
+          topoToolVue.toolConfig.edgeCollapse = false;
           break;
 
         case "save":
