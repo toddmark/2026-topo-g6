@@ -362,6 +362,9 @@ export default {
         this.graph.setItemState(item, "selected", !item.hasState("selected")); // 切换选中
       }
 
+      if (model.isAggregate) {
+        return;
+      }
       if (evt.target.get("name").includes("edge-alarm-")) {
         const model = item.getModel();
         this.openCurrAlarmDialog(model.resourceId);

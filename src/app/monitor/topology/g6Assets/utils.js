@@ -625,6 +625,8 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
         }
       }
     }
+    // edge.alarmCount = 1;
+    // edge.maxLevel = 3;
     result.push(edge);
   });
   return result;

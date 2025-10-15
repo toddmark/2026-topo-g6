@@ -229,7 +229,7 @@ const TopoEdge = (options, unregister) => {
             r: 10,
             fill: AlarmLevel[maxLevel]?.color || "#f00",
             symbol: "circle",
-            cursor: "pointer",
+            cursor: cfg.isAggregate ? "default" : "pointer",
           },
           // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
           name: "edge-alarm-marker-shape",
@@ -250,7 +250,7 @@ const TopoEdge = (options, unregister) => {
             text: Number(alarmCount) > 99 ? 99 : alarmCount,
             fill: fillColor,
             fontSize: 12,
-            cursor: "pointer",
+            cursor: cfg.isAggregate ? "default" : "pointer",
           },
           // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
           name: "edge-alarm-text-shape",
