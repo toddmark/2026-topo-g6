@@ -120,6 +120,11 @@ export default {
     async syncNtp() {
       const ntpServerAddr = getString(this.form.ntpServerAddr).trim();
 
+      if (!ntpServerAddr) {
+        this.$warn("请输入完整的NTP服务地址");
+        return;
+      }
+
       this.synchronizing = true;
       const { res, err } = await syncNtp({ ntpServerAddr });
       this.synchronizing = false;
