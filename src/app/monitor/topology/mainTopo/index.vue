@@ -146,7 +146,7 @@ import AddPhyNode from "../childComps/addPhyNode/index.vue";
 import AddPhyLink from "../childComps/AddPhyLink.vue";
 import TopoTool from "../childComps/TopoTool/index.vue";
 import RightAttrBox from "../rightAttrBox/index.vue";
-import TopoAlarm from "../childComps/TopoAlarm.vue";
+import TopoAlarm from "../childComps/topoAlarm/index.vue";
 import TopoAlarmConfigVue from "../childComps/TopoAlarmConfig.vue";
 import AddResource from "../childComps/AddResource.vue";
 
