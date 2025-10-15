@@ -15,6 +15,7 @@
           :plan="params"
           :hideMap="hideMap"
           :disableMap="disableItems"
+          :props="formProps"
           @method-change="onMethodChange"
         ></discover-form>
       </main>

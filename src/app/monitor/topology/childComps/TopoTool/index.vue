@@ -610,6 +610,11 @@
       </el-tooltip>
 
       <DiscoveryDialog :plan="discovery.plan" :mode="discovery.mode" :hideMap="discovery.hideMap" v-if="discovery.visible"
+        :formProps="{
+          method: {
+            ignore: ['refresh'],
+          },
+        }"
         @done="closeDiscovery"
         @close="closeDiscovery"
       >
