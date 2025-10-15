@@ -42,10 +42,10 @@ class GraphTool {
       self.$message.success("自动布局完成");
     }, 1000);
     setTimeout(() => {
+      this.graph.fitView(40);
       self.save(() => {
-        this.graph.fitView(20);
       });
-    }, 1200);
+    }, 1000);
   }
 }
 

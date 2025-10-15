@@ -77,7 +77,7 @@
               <hite-tooltip v-if="ipMode === BATCH" placement="top">
                 <div slot="content">
                   <div>1.批量添加IP时，注意每行一个IP地址</div>
-                  <div>2.选中输入框，通过空格换行增加更多IP</div>
+                  <div>2.选中输入框，通过回车换行增加更多IP</div>
                 </div>
                 <div class="icon-wrapper">
                   <i class="iconfont">&#xe6f0;</i>
