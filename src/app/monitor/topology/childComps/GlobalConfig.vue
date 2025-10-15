@@ -313,7 +313,7 @@ export default {
       this.graph.getEdges().forEach((item) => {
         let isSelect = item.hasState("selected");
         let model = item.getModel();
-        if (model.config?.disableLineDash && model.config?.notSave) {
+        if (model.config?.disableLineDash || model.config?.notSave) {
           // 数据库中间件连线不处理 createHostToSoftwareLink
           return;
         }

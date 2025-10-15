@@ -12,7 +12,7 @@ import {
   nodeLabelOptions,
   linkLabelOptions,
 } from "../../constant.js";
-import { executeAnimation, isWholeNetTopo } from "../../g6Assets/utils.js";
+import { executeAnimation, getDefaultColor, isWholeNetTopo } from "../../g6Assets/utils.js";
 import { getByIpOrMac } from "@/api/topology";
 
 const SPECIAL = "~special~";
@@ -1004,13 +1004,11 @@ export default {
         x: newNodeX,
         y: newNodeY,
       };
-      if (this.topoConfig.labelColor) {
-        addModel.style = {
-          text: {
-            color: this.topoConfig.labelColor,
-          },
-        };
-      }
+      addModel.style = {
+        text: {
+          color: getDefaultColor(),
+        },
+      };
       this.graph.addItem("node", addModel);
       let newNode = null;
       this.$nextTick(() => {
