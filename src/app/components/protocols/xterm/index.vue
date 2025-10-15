@@ -67,7 +67,6 @@ export default {
         setTimeout(() => {
           if (this.fitAddon) {
             this.fitAddon.fit();
-            console.log('ggg',this.fitAddon);
           }
         }, 200);
       };
