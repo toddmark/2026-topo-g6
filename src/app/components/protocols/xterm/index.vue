@@ -16,7 +16,8 @@
   </div>
 </template>
 <script>
-import { Terminal } from "xterm";
+import { Terminal } from "@xterm/xterm";
+import { FitAddon } from "@xterm/addon-fit";
 import "xterm/css/xterm.css";
 import ToolExecutor from "@/api/operation/toolExecutor.js";
 import { timeoutPromise } from "@/utils/index";
@@ -29,6 +30,7 @@ export default {
       client: null,
       sshText: null,
       reconnecting: false,
+      fitAddon: null,
     };
   },
   props: {
@@ -38,18 +40,58 @@ export default {
   },
   mounted() {
     this.openTerminal();
+    this.addFullscreenChangeListener();
   },
   beforeDestroy() {
     this.closeAll();
+    this.removeFullscreenChangeListener();
   },
   methods: {
+    // 添加全屏变化监听
+    addFullscreenChangeListener() {
+      const handleFullscreenChange = () => {
+        const eleDiv = document.getElementById("terminal");
+        if (document.fullscreenElement) {
+          // 进入全屏
+          if (eleDiv) {
+            eleDiv.style.height = "100vh";
+          }
+        } else {
+          // 退出全屏
+          if (eleDiv) {
+            eleDiv.style.height = "500px";
+          }
+        }
+
+        // 调用fit方法适配大小
+        setTimeout(() => {
+          if (this.fitAddon) {
+            this.fitAddon.fit();
+            console.log('ggg',this.fitAddon);
+          }
+        }, 200);
+      };
+
+      this.handleFullscreenChange = handleFullscreenChange;
+      document.addEventListener("fullscreenchange", handleFullscreenChange);
+    },
+
+    // 移除全屏变化监听
+    removeFullscreenChangeListener() {
+      if (this.handleFullscreenChange) {
+        document.removeEventListener("fullscreenchange", this.handleFullscreenChange);
+      }
+    },
+
     // 初始化
     openTerminal() {
       this.clientClose();
       this.client = new ToolExecutor();
+
+      // 创建fit插件实例
+      this.fitAddon = new FitAddon();
+
       this.term = new Terminal({
-        cols: 80,
-        rows: 31,
         cursorBlink: true, // 光标闪烁
         cursorStyle: "underline", // 光标样式  null | 'block' | 'underline' | 'bar'
         scrollback: 5000, //回滚
@@ -62,6 +104,10 @@ export default {
           background: "#060101", //背景色
         },
       });
+
+      // 加载fit插件
+      this.term.loadAddon(this.fitAddon);
+
       this.term.onData((command) => {
         //键盘输入时的回调函数
         this.client.send({
@@ -74,9 +120,11 @@ export default {
       this.term.focus();
       const eleDiv = document.getElementById("terminal");
       eleDiv.scrollTo(0, 99999999);
-      //在页面上显示连接中...
+
+      // 在页面上显示连接中...
       this.term.write("Connecting...");
-      //执行连接操作
+
+      // 执行连接操作
       const { samplingId } = this.config.params;
       const { type } = this.config.tool;
       this.client.connect({
@@ -86,6 +134,13 @@ export default {
         onClose: this.disconnected,
         onError: this.onError,
         onMessage: this.onMsg,
+      });
+
+      // 初始适应容器大小
+      this.$nextTick(() => {
+        if (this.fitAddon) {
+          this.fitAddon.fit();
+        }
       });
     },
     connected() {
