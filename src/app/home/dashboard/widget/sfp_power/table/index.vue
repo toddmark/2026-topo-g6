@@ -33,7 +33,7 @@
       <div :class="['cover-modal-main', {'cover-modal-main-wrapper': coverModalMainWrapper}]" ref="coverModalMain">
         <div class="cover-modal-main-inner">
           <span class="body-wrapper">
-            <i class="iconfont body-text-icon">&#xe681;</i><span class="body-text">监控规则未配置[{{this.settingData.indicatorLabel}}]采集，是否要触发一次采集?</span>
+            <i class="iconfont body-text-icon">&#xe681;</i><span class="body-text">监控规则未配置[光口性能]采集，是否要触发一次采集?</span>
           </span>
           <span class="footer-wrapper">
             <hite-button type="default" @click="closeModal">取消</hite-button>
