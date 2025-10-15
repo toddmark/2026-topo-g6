@@ -593,6 +593,7 @@ const TopoNode = (options, unregister) => {
         const mode = ref.graph?.getCurrentMode();
 
         // alarmCount = 100;
+        // alarmLevel = 2;
         if (
           alarmCount > 0 &&
           !config.hasDeleted &&
@@ -625,6 +626,12 @@ const TopoNode = (options, unregister) => {
               name: 'alarm-marker-shape',
             });
 
+            let fillColor = 'white';
+            if (maxLevel === 2) {
+              // 黄色特殊定义 http://192.168.7.24:8585/browse/NMS2-10187?filter=10306
+              fillColor = '#5E4A0A';
+            }
+
             group.addShape('text', {
               attrs: {
                 x: width,
@@ -632,7 +639,7 @@ const TopoNode = (options, unregister) => {
                 textAlign: 'center',
                 textBaseline: 'middle',
                 text: Number(alarmCount) > 99 ? '99+' : alarmCount,
-                fill: 'white',
+                fill: fillColor,
                 fontSize: Math.round(width * 12 / 50),
                 cursor,
               },
