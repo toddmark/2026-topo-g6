@@ -1073,7 +1073,12 @@ export default {
    * @returns {string} - 格式化后的值
    */
   __toFixed(params = {}) {
-    const { value, isSigFigValue = false, remove0FromEnd = true } = params;
+    const { value, isSigFigValue = false, remove0FromEnd = true, defaultValue = 0 } = params;
+
+    if (this.__isEmptyStrOrNull(value)) {
+      return defaultValue;
+    }
+
     let { fixed = 2 } = params;
 
     if (isSigFigValue) {
