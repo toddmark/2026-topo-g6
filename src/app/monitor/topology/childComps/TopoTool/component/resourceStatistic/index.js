@@ -123,6 +123,7 @@ export default {
     },
     openExport() {
       this.visible = true;
+      this.$refs.resourceTypeTable.checkAll();
     },
 
     confirm() {

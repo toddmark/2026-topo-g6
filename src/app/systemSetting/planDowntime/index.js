@@ -48,7 +48,7 @@ export default {
           actions: [
             {
               name: "start",
-              label: "启动",
+              label: "立即开始",
               icon: "&#xe6d3;",
               act: this.start,
               hide: true,
@@ -58,7 +58,7 @@ export default {
             },
             {
               name: "stop",
-              label: "停止",
+              label: "立即结束",
               icon: "&#xe6a5;",
               act: this.stop,
               hide: true,
@@ -75,7 +75,7 @@ export default {
               hide: true,
               validate: (row) => {
                 //0：未开始，1：运行中，2：已完成
-                return row.status !== 2;
+                return row.status === 0;
               },
             },
             {
@@ -87,7 +87,7 @@ export default {
               hide: true,
               validate: (row) => {
                 //0：未开始，1：运行中，2：已完成
-                return row.status !== 2;
+                return row.status === 0;
               },
             },
             {
@@ -99,7 +99,7 @@ export default {
               hide: true,
               validate: (row) => {
                 //0：未开始，1：运行中，2：已完成
-                return row.status === 2;
+                return row.status !== 0;
               },
             },
           ],
