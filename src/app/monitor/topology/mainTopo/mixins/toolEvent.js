@@ -92,7 +92,7 @@ export default {
             this.unSaveChange = false;
           } else {
             this.config = this.lastSaveConfig;
-            // this.graph.changeData(saveData);
+            this.graph.changeData(saveData);
             this.graph.getNodes().forEach((node) => {
               node.update({});
             });
