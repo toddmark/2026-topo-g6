@@ -6,7 +6,7 @@
       <hite-button plain :loading="reconnecting" @click="reconnect()"
         >重连</hite-button
       >
-      <hite-button plain style="float: right;" @click="fullScreen">全屏</hite-button>
+      <hite-button v-if="!isFullScreen" plain style="float: right;" @click="fullScreen">全屏</hite-button>
     </p>
     <div class="window" id="windowCmd">
       <div class="xterm-cmd">
@@ -31,6 +31,7 @@ export default {
       sshText: null,
       reconnecting: false,
       fitAddon: null,
+      isFullScreen: false,
     };
   },
   props: {
@@ -53,11 +54,13 @@ export default {
         const eleDiv = document.getElementById("terminal");
         if (document.fullscreenElement) {
           // 进入全屏
+          this.isFullScreen = true;
           if (eleDiv) {
             eleDiv.style.height = "100vh";
           }
         } else {
           // 退出全屏
+          this.isFullScreen = false;
           if (eleDiv) {
             eleDiv.style.height = "500px";
           }
