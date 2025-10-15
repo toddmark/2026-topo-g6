@@ -472,6 +472,7 @@ export default {
 
     closeDiscovery(id) {
       this.discovery.visible = false;
+      this.discovery.plan.ipRanges = [];
       if (id != null) {
         this.openResultDialog({ id });
       }
