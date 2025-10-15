@@ -19,6 +19,7 @@ export default {
           {
             label: "资源类型",
             name: "metaClass",
+            sortable: false,
           },
         ],
       },
