@@ -63,6 +63,7 @@ module.exports = {
           resolve('/node_modules/_element-ui@2.13.2@element-ui/src'),
           resolve('/node_modules/_element-ui@2.13.2@element-ui/packages'),
           resolve('/node_modules/_vue-image-crop-upload@2.5.0@vue-image-crop-upload'),
+          resolve('/node_modules/@xterm/xterm/lib/xterm.js'),
         ],
         exclude: path.resolve(__dirname, 'node_modules'),
       },
