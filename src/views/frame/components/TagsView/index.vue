@@ -885,7 +885,7 @@ export default {
       }
       // 每次出发去找到当前active 的 元素，然后判断该元素的边距是否在视窗内，如果有遮挡，则移动标签栏
       const activeTab = document.querySelector(`.tags-view-wrapper .tab-item.active`);
-      if (activeTab.parentElement) {
+      if (activeTab?.parentElement) {
         const tabItem = activeTab.parentElement;
         const tabItemBox = tabItem.getBoundingClientRect();
         if (tabItemBox.left < containerRect.left) {

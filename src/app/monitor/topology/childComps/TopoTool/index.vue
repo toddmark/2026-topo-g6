@@ -594,7 +594,7 @@
       <div  v-if="showSaveTip && !isEdit && handlePermission()" class="save-tip">
         <p class="text">
           <i class="el-icon-info icon" />
-          提示：当前拓扑图图元位置已修改，是否保存？
+          提示：当前拓扑图已修改，是否保存？
         </p>
         <hite-button class="btn" @click="clickToolItem('save')">确认</hite-button>
         <hite-button class="btn" type="default" @click="clickToolItem('gotoLastSaveData')">还原</hite-button>

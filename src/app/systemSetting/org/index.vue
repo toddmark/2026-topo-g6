@@ -125,7 +125,7 @@
                 <main class="content">
                   <el-row>
                     <el-col :span="12">
-                      <hite-form-item label="系统名称"  prop="systemName">
+                      <hite-form-item label="主界面系统名称"  prop="systemName">
                         <hite-input v-model="form.systemName" :placeholder="edite ? '请输入': ''" :readonly="!edite"></hite-input>
                       </hite-form-item>
                     </el-col>

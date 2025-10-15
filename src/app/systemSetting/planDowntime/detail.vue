@@ -15,13 +15,14 @@
           type="primary"
           v-if="ifEditMode() || ifAddMode()"
           @click="submitForm"
+          :disabled="!unsave"
           >保存</hite-button
         >
       </div>
       <section class="main-content">
         <hite-form
           ref="form"
-          :model="formData"
+          :model="form"
           :rules="rules"
           label-position="right"
           label-width="120px"
@@ -35,7 +36,7 @@
                     <hite-form-item label="名称" prop="name">
                       <hite-input
                         :disabled="ifDetailMode()"
-                        v-model="formData.name"
+                        v-model="form.name"
                         placeholder="请输入计划停机名称"
                       ></hite-input>
                     </hite-form-item>
@@ -44,7 +45,7 @@
                     <hite-form-item label="计划时段" prop="time">
                       <hite-date-picker
                         :disabled="ifDetailMode()"
-                        v-model="formData.time"
+                        v-model="form.time"
                         type="datetimerange"
                         placeholder="请选择开始时间"
                         format="yyyy-MM-dd HH:mm:ss"
@@ -59,7 +60,7 @@
                     <hite-form-item label="停机原因" prop="reason">
                       <hite-input
                         :disabled="ifDetailMode()"
-                        v-model="formData.reason"
+                        v-model="form.reason"
                         type="textarea"
                         placeholder="请输入停机原因"
                         :rows="3"

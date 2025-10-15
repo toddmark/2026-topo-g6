@@ -824,6 +824,7 @@ export default {
         case "edgeCollapse":
           topoToolVue.toolConfig.edgeCollapse =
             !topoToolVue.toolConfig.edgeCollapse;
+          this.$refs.topoTool.showSaveTip = true;
           if (topoToolVue.toolConfig.edgeCollapse) {
             this.collapseEdges.collapseMultiEdge({ graph: this.graph });
           } else {

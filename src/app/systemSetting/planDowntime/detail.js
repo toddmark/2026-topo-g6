@@ -11,7 +11,7 @@ export default {
   },
   data() {
     return {
-      formData: {
+      form: {
         name: "",
         time: "",
         reason: "",
@@ -35,7 +35,7 @@ export default {
     };
   },
   watch: {
-    "formData.name": {
+    "form.name": {
       handler: debounce(function (val) {
         const { path } = this.$route;
         if (!this.$ifAddMode(this.$route.name)) {
@@ -65,7 +65,7 @@ export default {
       console.log('!!',);
       this.$refs.form.validate((valid) => {
         if (valid) {
-          if (this.formData.reason.length < 20) {
+          if (this.form.reason.length < 20) {
             this.$message({
               message: "停机原因字符数量不能小于20",
               type: "warning",
@@ -73,10 +73,10 @@ export default {
             return;
           }
           const params = {
-            name: this.formData.name,
-            planStartTime: this.formData.time[0],
-            planEndTime: this.formData.time[1],
-            reason: this.formData.reason,
+            name: this.form.name,
+            planStartTime: this.form.time[0],
+            planEndTime: this.form.time[1],
+            reason: this.form.reason,
           };
 
           // 调用保存接口
@@ -121,19 +121,20 @@ export default {
         .updateShutdownPlan(this.$route.params.id, params)
         .then((res) => {
           if (res.status === 200) {
+            this.unsave = false;
             this.$message({
               message: "保存成功",
               type: "success",
             });
-            this.$toPage(
-              {
-                name: "planDowntimeDetail",
-                params: {
-                  id: this.$route.params.id,
-                },
-              },
-              true
-            );
+            // this.$toPage(
+            //   {
+            //     name: "planDowntimeDetail",
+            //     params: {
+            //       id: this.$route.params.id,
+            //     },
+            //   },
+            //   true
+            // );
           } else {
             this.$errorTip("保存失败:" + res.message);
           }
@@ -154,13 +155,15 @@ export default {
         .getShutdownPlanDetail(this.$route.params.id)
         .then((res) => {
           if (res.status === 200) {
+            this.unsave = false;
             const { name, planStartTime, planEndTime, reason } = res.data;
-            this.formData.name = name;
-            this.formData.time = [
+            this.form.name = name;
+            this.form.time = [
               this.__formatTime(planStartTime),
               this.__formatTime(planEndTime),
             ];
-            this.formData.reason = reason;
+            this.form.reason = reason;
+            this.$watchPropsChange(['form'] )
           }
         });
     },
