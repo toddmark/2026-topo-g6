@@ -124,7 +124,10 @@ export default {
     },
     openExport() {
       this.visible = true;
-      this.$refs.resourceTypeTable.checkAll();
+      this.$nextTick(() => {
+        console.log('selectionthis',this.$refs.resourceTypeTable)
+        this.$refs.resourceTypeTable.$refs.table.$refs.table.toggleAllSelection();
+      });
     },
 
     confirm() {
