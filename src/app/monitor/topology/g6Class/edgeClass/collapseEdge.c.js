@@ -29,13 +29,16 @@ class CollapseEdge extends EdgeTool {
 
       // 遍历所有边，找出alarmCount和maxLevel的最大值
       edges.forEach((edge) => {
-        if (edge.alarmCount > maxAlarmCount) {
-          maxAlarmCount = edge.alarmCount;
-        }
         if (edge.maxLevel > maxLevel) {
           maxLevel = edge.maxLevel;
         }
       });
+
+      edges.forEach((edge) => {
+        if (edge.maxLevel === maxLevel) {
+          maxAlarmCount += edge.alarmCount;
+        }
+      })
 
       // 创建新的聚合链路
       this.collapseEdges.push(
