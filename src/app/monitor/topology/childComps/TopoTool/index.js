@@ -1069,6 +1069,7 @@ export default {
       this.graph.addItem("edge", edge);
     },
     addLinkIp(linkNode, linkIp, linkResourceId) {
+      return;
       if (!linkNode) {
         return;
       }
