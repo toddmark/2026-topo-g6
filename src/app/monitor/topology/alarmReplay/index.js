@@ -424,17 +424,22 @@ export default {
     // },
 
     alarmPlayNext() {
-      this.changeOperate('next');
+      if (this.play === false) {
+        this.changeOperate('next');
+      }
       this.play = !this.play;
       this.clearAlarmPlayNextTimer()
       this.alarmPlayNextTimer = setInterval(() => {
-        this.changeOperate('next');
+        this.changeOperate('next', {playMode: 'auto'});
       }, 5000);
     },
 
     changeOperate(type, options) {
       this.operate = type;
-      this.play = false;
+      // 说明是手动，那么需要关闭自动播放
+      if (options?.playMode !== 'auto') {
+        this.clearAlarmPlayNextTimer();
+      }
       // if (this.playTimer) {
       //   this.clearPlayTimer({ resetSlider: false });
       // }
@@ -591,6 +596,7 @@ export default {
       if (this.alarmPlayNextTimer) {
         this.play = false;
         clearInterval(this.alarmPlayNextTimer);
+        this.alarmPlayNextTimer = null;
       }
     },
 
