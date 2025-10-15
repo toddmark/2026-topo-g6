@@ -3,6 +3,7 @@ import resourceMeta from '@/app/components/meta/resource/index.vue';
 import discoveryService from "@/api/discovery/discover.js";
 import { filterTree, findNodeByLevelOrder } from "@/utils/tree";
 import { getArray, getObject, getNumber } from "@/utils";
+import SetTimeoutUtil from "@/utils/setTimeoutUtil.js";
 import MonacoEditorDialog from "@/app/components/monaco/monacoEditorDialog/index.vue";
 import { getDiscParamsDlCfg } from "@/app/components/discover/paramsDialog/utils/config";
 import { debounce } from "lodash";
@@ -56,7 +57,21 @@ export default {
   created() {
     this.id = this.mode === 'component'? this.discoveryDetailId: this.$route.params.id
     this.topic = "monitor_discovery_result_" + this.id
-    this.load();
+    // 初始化定时器
+    this.initTimeout();
+    this.refresh();
+  },
+  beforeDestroy() {
+    // 销毁定时器
+    this.destroyTimeout();
+  },
+  activated() {
+    // 激活时，重新开启定时器
+    this.startRefreshTimer();
+  },
+  deactivated() {
+    // 失活时，停止定时器
+    this.stopRefreshTimer();
   },
   data() {
     return {
@@ -94,6 +109,7 @@ export default {
       discoverInfoZoom: false,
       BASIC_NAME,
       DISCOVER_NAME,
+      timeoutUtil: null,
       collapseValue: getDefaultNames(),
       monacoEditorConfig: getMonacoEditorConfig(),
       discParamsDlCfg: getDiscParamsDlCfg(),
@@ -105,11 +121,22 @@ export default {
     };
   },
   methods: {
-    async load() {
-      this.getMessages()
-      await this.getRecord();
-      this.getTree();
-      this.getImportProgress();
+    load() {
+      const promiseList = [];
+
+      const getMessagesPromise = this.getMessages();
+      const getRecordPromise = this.getRecord().then(() => {
+        const promList = [];
+        promList.push(this.getTree());
+        promList.push(this.getImportProgress());
+
+        return Promise.all(promList);
+      });
+
+      promiseList.push(getMessagesPromise);
+      promiseList.push(getRecordPromise);
+
+      return Promise.all(promiseList);
     },
     getRecord() {
       return recordService.get(this.id).then(res => {
@@ -144,7 +171,7 @@ export default {
       })
     },
     getTree() {
-      recordService.tree(this.id).then(res => {
+      return recordService.tree(this.id).then(res => {
         if (res.status == 200) {
           const excludeMetaClasses = getArray(this.record?.param?.excludeMetaClasses);
           let tree = [res.data];
@@ -180,7 +207,7 @@ export default {
       })
     },
     getMessages() {
-      recordService.getMessages(this.id).then(res => {
+      return recordService.getMessages(this.id).then(res => {
         if (res.status == 200) {
           this.messages = res.data;
         } else {
@@ -188,6 +215,18 @@ export default {
         }
       }).catch(err => {
       })
+    },
+    // 初始化定义计时器
+    initTimeout() {
+      this.timeoutUtil = new SetTimeoutUtil({
+        delay: 10000, // 设置定时器的延迟时间为10秒
+        callbacks: [() => this.refresh()],
+      });
+    },
+    // 销毁定时器
+    destroyTimeout() {
+      this.timeoutUtil.destroy();
+      this.timeoutUtil = null;
     },
     goBack() {
       this.$backPage({ to: { name: "discoveryRecord" }, close: true });
@@ -250,14 +289,29 @@ export default {
         importedLogRef.checkFirstOrder();
       }
     },
-    refresh() {
-      this.load();
+    async refresh() {
+      // 在执行前，先清除定时器
+      this.stopRefreshTimer();
+
+      await this.load();
       if (this.record.status == "processing") {
         this.cost = this.__formatDuration(
           this.record.startTime,
           this.record.serverTime
         );
       }
+
+      this.startRefreshTimer();
+    },
+    startRefreshTimer() {
+      // 在执行后判断当状态是 进行中 或 等待 时开启定时器，否则销毁定时器
+      if (['processing', 'wait'].includes(this.record.status)) {
+        // 启动定时器
+        this.timeoutUtil.startTimer();
+      }
+    },
+    stopRefreshTimer() {
+      this.timeoutUtil.clearTimer();
     },
     refreshCost() {
       if (this.record.status == "processing") {
@@ -311,7 +365,7 @@ export default {
       });
     },
     getImportProgress() {
-      recordService.importProgress()
+      return recordService.importProgress()
         .then(res => {
 
           const data = getObject(res.data);
@@ -342,6 +396,8 @@ export default {
             this.importProgressData.showProgress = false;
             this.$errorTip(res.message || "导入失败");
           }
+        })
+        .catch(err => {
         });
     },
     importResult(row, index){
