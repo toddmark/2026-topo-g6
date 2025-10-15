@@ -3,3 +3,11 @@ export const getPortAliasDialogCfg = () => {
     visible: false,
   };
 };
+
+export const getSingleAliasDialogCfg = () => {
+  return {
+    visible: false,
+    data: null,
+    title: "端口别名"
+  };
+};

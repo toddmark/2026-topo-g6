@@ -768,6 +768,15 @@
       @close="closePortAliasDialog"
       @confirm="confirmPortAliasDialog"
     />
+
+    <single-alias-dialog
+      v-if="singleAliasDialogCfg.visible"
+      :visible="singleAliasDialogCfg.visible"
+      :data="singleAliasDialogCfg.data"
+      :title="singleAliasDialogCfg.title"
+      @close="closeSingleAliasDialog"
+      @confirm="confirmSingleAliasDialog"
+    />
   </div>
 </template>
 
