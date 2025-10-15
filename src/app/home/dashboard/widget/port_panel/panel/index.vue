@@ -1213,7 +1213,7 @@ export default {
             isUnknownState = true
           }
 
-          const bwUsage = this.__toFixed({ value: portItem.bwUsage, isSigFigValue: true })
+          const bwUsage = this.__toFixed({ value: portItem.bwUsage, isSigFigValue: true, defaultValue: "" })
           this.htmlData.push({...portItem, img: img, bwUsage, isUnknownState: isUnknownState, key: portItem.id + this.randomName(6), typeKey: 1})
         } else if(portItem.portType === 2) {
           let img = 'wd-port-panel-optical-working'
@@ -1233,7 +1233,7 @@ export default {
             img = 'wd-port-panel-optical-notWorking'
             isUnknownState = true
           }
-          const bwUsage = this.__toFixed({ value: portItem.bwUsage, isSigFigValue: true })
+          const bwUsage = this.__toFixed({ value: portItem.bwUsage, isSigFigValue: true, defaultValue: "" })
           this.htmlData.push({...portItem, img: img, bwUsage, isUnknownState: isUnknownState, key: portItem.id + this.randomName(6), typeKey: 2})
         }
       }
