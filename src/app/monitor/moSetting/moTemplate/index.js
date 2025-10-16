@@ -107,6 +107,10 @@ export default {
               permission: "monitor:moTemplate:edit",
               act: this.indicatorSetting,
               validate: (row) => {
+                if (!this.$refs.indicatorTable) {
+                  return true;
+                }
+
                 const selection = this.$refs.indicatorTable.getSelection();
                 const target = selection.find(
                   (item) => item.indicatorId === row.indicatorId
@@ -521,6 +525,39 @@ export default {
         }
       })
     },
+    async refetchAllData(args = {}) {
+      const { data } = args;
+      this.nodeName = data.name
+      this.form.resourceClass = data.name
+
+      this.loading = true;
+      const promiseList = [];
+
+      promiseList.push(
+        this.getDefaultForm(true)
+          .then(() => {
+            this.$nextTick(() => {
+              this.unsave = false
+            })
+          })
+          .catch((err) => console.error(err))
+      );
+
+      promiseList.push(
+        this.getNodeTemplateList().catch((err) => console.error(err))
+      );
+      promiseList.push(
+        this.getOfflineRuleList().catch((err) => console.error(err))
+      );
+
+      await Promise.all(promiseList).catch((err) => console.error(err));
+
+      this.loading = false;
+
+      this.$nextTick(() => {
+        this.$refs.resourceTree && this.$refs.resourceTree.setCurrentKey(data.name)
+      })
+    },
     moNodeClick(data) {
       if(data.name == this.nodeName) {
         return
@@ -536,20 +573,9 @@ export default {
           type: 'warning'
         }).then(() => {
           this.$refs.form.clearValidate()
-          this.nodeName = data.name
           this.mode = 'review'
           this.showIndicatorTable = false
-          this.form.resourceClass = data.name
-          this.getDefaultForm(true).then(() => {
-            this.$nextTick(() => {
-              this.unsave = false
-            })
-          })
-          this.getNodeTemplateList()
-          this.getOfflineRuleList()
-          this.$nextTick(() => {
-            this.$refs.resourceTree.setCurrentKey(data.name);
-          })
+          this.refetchAllData({ data });
         }).catch(() => {
           this.$message({
             type: 'info',
@@ -561,20 +587,9 @@ export default {
         })
       } else {
         this.$refs.form.clearValidate()
-        this.nodeName = data.name
         this.mode = 'review'
         this.showIndicatorTable = false
-        this.form.resourceClass = data.name
-        this.getDefaultForm(true).then(() => {
-          this.$nextTick(() => {
-            this.unsave = false
-          })
-        })
-        this.getNodeTemplateList()
-        this.getOfflineRuleList()
-        this.$nextTick(() => {
-          this.$refs.resourceTree.setCurrentKey(data.name);
-        })
+        this.refetchAllData({ data });
       }
     },
     templateChange(id) {
