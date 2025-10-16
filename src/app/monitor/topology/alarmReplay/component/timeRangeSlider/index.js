@@ -96,6 +96,10 @@ export default {
   mounted() {
     this.renderTimeSlider();
   },
+  activated() {
+    // 每次激活组件时，重新计算rangeMaskStyle
+    this.renderContainerScroll();
+  },
   methods: {
     // 格式化时间显示 (秒转为 MM:SS)
     formatTime(seconds) {
