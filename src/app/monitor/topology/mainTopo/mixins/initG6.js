@@ -559,7 +559,6 @@ export default {
 
       // floatimg
       if (this.config.backgroundSet.floatImg) {
-        console.log('renderFloatImg',);
         this.renderFloatImg(this.config.backgroundSet.floatImg);
       }
 

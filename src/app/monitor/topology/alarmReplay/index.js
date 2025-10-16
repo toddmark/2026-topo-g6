@@ -58,7 +58,7 @@ export default {
       play: false,
       slider: 0,
       alarmType: ["perf"],
-      alarmLevel: [1,2,3,4,5],
+      alarmLevel: [1, 2, 3, 4, 5],
       operate: "",
       playNextTime: "",
       form: {
@@ -357,6 +357,35 @@ export default {
                     height: 72,
                   },
                 },
+                nodeStateStyles: {
+                  selected: {
+                    "node-rect-shape": {
+                      fill: "rgba(0,179,254,0.6)",
+                      lineWidth: 2,
+                      radius: 3,
+                      stroke: "#00B5FF",
+                    },
+                    "card-node-rect-key-shape": {
+                      fill: "rgba(0,179,254,0.6)",
+                      lineWidth: 2,
+                      radius: 3,
+                      stroke: "#00B5FF",
+                    },
+                    "node-terminal-rect-shape": {
+                      fill: "rgba(0,179,254,0.6)",
+                      lineWidth: 2,
+                      radius: 3,
+                      stroke: "#00B5FF",
+                    },
+                  },
+                },
+                edgeStateStyles: {
+                  selected: {
+                    lineWidth: 4,
+                    // stroke: "#00B5FF",
+                    stroke: "#66bc57",
+                  },
+                },
               });
 
               const handleParrallelEdge = new EdgeTool(this.topoData.edges);
@@ -425,19 +454,19 @@ export default {
 
     alarmPlayNext() {
       if (this.play === false) {
-        this.changeOperate('next');
+        this.changeOperate("next");
       }
       this.play = !this.play;
-      this.clearAlarmPlayNextTimer()
+      this.clearAlarmPlayNextTimer();
       this.alarmPlayNextTimer = setInterval(() => {
-        this.changeOperate('next', {playMode: 'auto'});
+        this.changeOperate("next", { playMode: "auto" });
       }, 5000);
     },
 
     changeOperate(type, options) {
       this.operate = type;
       // 说明是手动，那么需要关闭自动播放
-      if (options?.playMode !== 'auto') {
+      if (options?.playMode !== "auto") {
         this.clearAlarmPlayNextTimer();
       }
       // if (this.playTimer) {
@@ -458,7 +487,6 @@ export default {
         return;
       }
 
-
       alarmPlayback({
         currentTime: this.playCurrentTime || this.currentTime,
         playNextTime: null,
@@ -467,7 +495,7 @@ export default {
         topologyId: Number(this.topologyId),
         operate: this.operate,
         alarmType: this.alarmType.join(","),
-        alarmLevel: this.alarmLevel.map(item => Number(item)),
+        alarmLevel: this.alarmLevel.map((item) => Number(item)),
       }).then((res) => {
         if (res.status == 200) {
           this.resetTopo();
@@ -475,16 +503,21 @@ export default {
           if (playNextTime) {
             // this.slider = playNextTime;
             // 取整下一个间隔的起点
-            const startTime = new Date(this.form.timeRange[0]).getTime()
+            const startTime = new Date(this.form.timeRange[0]).getTime();
             // next
 
-            const currentTimeIndex = Math.floor((playNextTime - startTime) / 1000 / this.interval) ;
+            const currentTimeIndex = Math.floor(
+              (playNextTime - startTime) / 1000 / this.interval
+            );
             let nextTime = 0;
-            if (type === 'next') {
-             nextTime = startTime + currentTimeIndex * this.interval * 1000 + (this.interval - 1) * 1000;
+            if (type === "next") {
+              nextTime =
+                startTime +
+                currentTimeIndex * this.interval * 1000 +
+                (this.interval - 1) * 1000;
             }
             // pre
-            if (type === 'pre') {
+            if (type === "pre") {
               nextTime = startTime + currentTimeIndex * this.interval * 1000;
             }
 
@@ -592,7 +625,7 @@ export default {
     //     this.play = false;
     //   }
     // },
-    clearAlarmPlayNextTimer(){
+    clearAlarmPlayNextTimer() {
       if (this.alarmPlayNextTimer) {
         this.play = false;
         clearInterval(this.alarmPlayNextTimer);
@@ -711,7 +744,7 @@ export default {
         topologyId: Number(this.topologyId),
         operate: null,
         alarmType: this.alarmType.join(","),
-        alarmLevel: this.alarmLevel.map(item => Number(item)),
+        alarmLevel: this.alarmLevel.map((item) => Number(item)),
       }).then((res) => {
         if (res.status == 200) {
           this.page = res.data.alarmDataList ? res.data.alarmDataList : [];
@@ -730,7 +763,7 @@ export default {
         rangEndTime: this.form.timeRange[1],
         topologyId: this.topologyId,
         alarmType: this.alarmType.join(","),
-        alarmLevel: this.alarmLevel.map(item => Number(item)),
+        alarmLevel: this.alarmLevel.map((item) => Number(item)),
       }).then((res) => {
         const alarmList = res.data;
         this.alarmList = alarmList.map((item) => {
@@ -745,7 +778,33 @@ export default {
         });
       });
 
-      this.changeOperate(null, {init: true});
+      this.changeOperate(null, { init: true });
+    },
+    alarmClick(alarmItem) {
+      this.graph.getNodes().forEach((item) => {
+        let model = item.getModel();
+        if (model.resourceId === alarmItem.resourceId) {
+          item.setState("selected", true);
+          this.graph.focusItem(item, true, {
+            easing: "easeCubic",
+            duration: 200,
+          });
+        } else {
+          item.setState("selected", true);
+        }
+      });
+      this.graph.getEdges().forEach((item) => {
+        let model = item.getModel();
+        if (model.resourceId === alarmItem.resourceId) {
+          item.setState("selected", true);
+          this.graph.focusItem(item, true, {
+            easing: "easeCubic",
+            duration: 200,
+          });
+        } else {
+          item.setState("selected", true);
+        }
+      });
     },
   },
 };
