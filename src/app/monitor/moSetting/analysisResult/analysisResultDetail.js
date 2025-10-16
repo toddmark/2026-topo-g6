@@ -133,7 +133,7 @@ export default {
       });
     },
     goAlarmDetail() {
-      this.$toPage({name: 'alarmDetail', params: {id: this.form.sourceId}})
+      this.$toAlarmDetail({ id: this.form.sourceId })
     },
     formatterTime(time) {
       if (!time) {
