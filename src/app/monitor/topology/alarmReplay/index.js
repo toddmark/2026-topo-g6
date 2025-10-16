@@ -21,6 +21,7 @@ import registryTopoEdge from "../g6Assets/topoEdge";
 import EdgeTool from "../g6Class/edge.c.js";
 import GraphTool from "../g6Class/graph.c";
 import TimeRangeSlider from "./component/timeRangeSlider/index.vue";
+import NodeTool from "../g6Class/node.c";
 
 export default {
   name: "AlarmReplay",
@@ -94,9 +95,9 @@ export default {
         // this.graph.destroy();
         // this.graph = null;
         // }
-        if (to.name === "topologyAlarmReplay") {
-          this.getTopology(params.id);
-        }
+        // if (to.name === "topologyAlarmReplay") {
+        //   this.getTopology(params.id);
+        // }
       }
     },
 
@@ -395,6 +396,9 @@ export default {
               this.graph.data(this.topoData);
               // 画布渲染
               this.graph.render();
+              const nodeTool = new NodeTool(this.topoData);
+              nodeTool.layoutNullPosNode(this.graph);
+              nodeTool.applyGlobalConfig({ graph: this.graph, config: config });
 
               this.graph.fitView(20);
               this.resetTopo();
@@ -634,6 +638,7 @@ export default {
     },
 
     updateGraphByAlarmList(alarmList) {
+      console.log(`☢️ ~ updateGraphByAlarmList ~ alarmList:`, alarmList)
       const resourceObj = alarmList.reduce((acc, curr) => {
         if (!acc[curr.resourceId]) {
           acc[curr.resourceId] = {
@@ -781,6 +786,7 @@ export default {
       this.changeOperate(null, { init: true });
     },
     alarmClick(alarmItem) {
+      console.log(`☢️ ~ alarmClick ~ alarmItem:`, alarmItem)
       this.graph.getNodes().forEach((item) => {
         let model = item.getModel();
         if (model.resourceId === alarmItem.resourceId) {
@@ -790,7 +796,7 @@ export default {
             duration: 200,
           });
         } else {
-          item.setState("selected", true);
+          item.setState("selected", false);
         }
       });
       this.graph.getEdges().forEach((item) => {
@@ -802,7 +808,7 @@ export default {
             duration: 200,
           });
         } else {
-          item.setState("selected", true);
+          item.setState("selected", false);
         }
       });
     },
