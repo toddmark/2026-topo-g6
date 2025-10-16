@@ -82,11 +82,23 @@ export default {
     // 加载资源类型列表
     loadResourceTypeList() {
       // 构造分页数据
-      const pageData = this.tableData.map((type, index) => ({
-        metaClass: type.metaClass,
-        name: type.name,
-        id: index,
-      }));
+      const pageData = [];
+      this.tableData.forEach((type, index) => {
+        const parent = this.__getMetaBloods(type.name);
+        let rootName = "";
+        if (parent && parent.length > 1) {
+          rootName = parent.at(-2);
+        }
+        const rootClass = this.__getMetaLabel(rootName);
+        const pageDataMetas = pageData.map((item) => item.name);
+        if (!pageDataMetas.includes(rootName)) {
+          pageData.push({
+            metaClass: rootClass,
+            name: rootName,
+            id: index,
+          });
+        }
+      });
 
       this.resourceTypePage = pageData;
     },
@@ -125,7 +137,6 @@ export default {
     openExport() {
       this.visible = true;
       this.$nextTick(() => {
-        console.log('selectionthis',this.$refs.resourceTypeTable)
         this.$refs.resourceTypeTable.$refs.table.$refs.table.toggleAllSelection();
       });
     },
@@ -135,13 +146,15 @@ export default {
       exportResourceStatisticExcel({
         id: this.topologyId,
         metaClassList: selection.map((item) => item.name),
-      }).then((res) => {
-        this.$message.success("导出成功");
-        this.closeDialog();
-      }).catch((err) => {
-        this.$error("导出失败");
-        this.closeDialog();
-      });
+      })
+        .then((res) => {
+          this.$message.success("导出成功");
+          this.closeDialog();
+        })
+        .catch((err) => {
+          this.$error("导出失败");
+          this.closeDialog();
+        });
     },
   },
 };
