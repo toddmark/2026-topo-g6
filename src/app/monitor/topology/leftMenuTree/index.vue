@@ -1032,7 +1032,7 @@ export default {
     right: -44px;
     padding: 2px;
     border: 1px solid var(--basic-border-color);
-    margin-right: 8px;
+    margin-right: 4px;
     width: 32px;
     height: 32px;
     text-align: center;

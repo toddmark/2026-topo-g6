@@ -147,7 +147,7 @@ import AddPhyLink from "../childComps/AddPhyLink.vue";
 import TopoTool from "../childComps/TopoTool/index.vue";
 import RightAttrBox from "../rightAttrBox/index.vue";
 import TopoAlarm from "../childComps/topoAlarm/index.vue";
-import TopoAlarmConfigVue from "../childComps/TopoAlarmConfig.vue";
+import TopoAlarmConfigVue from "../childComps/topoAlarmConfig/index.vue";
 import AddResource from "../childComps/AddResource.vue";
 
 // !abandon
@@ -187,7 +187,7 @@ import SqlVue from "@/app/components/protocols/sql/index.vue";
 
 // 工具
 import ResizeObserverUtil from "@/utils/resizeObserverUtil.js";
-import { getObject } from "@/utils/index";
+import { getObject, getUrlByCode } from "@/utils/index";
 import utils from "@/utils/utils.js";
 import registryTopoNode from "../g6Assets/topoNode";
 import registryTopoNodeCard from "../g6Assets/topoNodeCard";

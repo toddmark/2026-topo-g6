@@ -1,0 +1,138 @@
+import { getTopologyAlarmConf, setTopologyAlarmConf } from "@/api/topology";
+import AlarmLevelSlider from "./components/AlarmLevelSlider.vue";
+export default {
+  name: "TopoAlarmConfig",
+  components: { AlarmLevelSlider },
+  props: {
+    topologyId: {
+      type: Number,
+    },
+    parent: {
+      type: Object,
+    },
+    alarmConf: {
+      type: Array,
+    },
+    updateTopoConfig: {
+      type: Function,
+    },
+    alarmLevel: {},
+  },
+
+  data() {
+    const alarmConf = this.alarmConf.map((item) => ({
+      ...item,
+      alarmType: item.alarmType[0],
+    }));
+
+    return {
+      dialogVisible: false,
+      forms: { dataArray: JSON.parse(JSON.stringify(alarmConf)) },
+      alarmLevelOptions: [],
+      rules: {
+        title: [{ required: true, message: "不能为空", trigger: "blur" }],
+      },
+    };
+  },
+
+  watch: {
+    topologyId(newVal) {
+      if (newVal) {
+        // this.getConfig();
+      }
+    },
+    alarmLevel(newVal) {
+      const options = [];
+      for (let item in this.alarmLevel) {
+        options.push({
+          label: this.alarmLevel[item].label,
+          value: Number(item),
+        });
+      }
+      this.alarmLevelOptions = options;
+    },
+
+    dialogVisible(newVal, oldVal) {
+      if (newVal) {
+        this.getConfig();
+      }
+    },
+
+    alarmConf(newVal) {
+      if (newVal) {
+        const alarmConf = this.alarmConf.map((item) => ({
+          ...item,
+          alarmType: item.alarmType[0],
+        }));
+        this.forms = { dataArray: JSON.parse(JSON.stringify(alarmConf)) };
+      }
+    },
+  },
+
+  mounted() {
+    this.forms = { dataArray: JSON.parse(JSON.stringify(this.alarmConf)) };
+  },
+
+  methods: {
+    confirm() {
+      this.$refs.form.validate(async (valid) => {
+        if (valid) {
+          const params = structuredClone(this.forms.dataArray);
+          params.map((item) => {
+            item.alarmType =
+              item.alarmType instanceof Array
+                ? item.alarmType
+                : [item.alarmType];
+            item.topologyId = this.topologyId;
+          });
+
+          this.$emit("updateTopoConfig", params);
+          this.dialogVisible = false;
+          // 需要调用topo save，因为 topo.config.alarmConf 后端依赖该参数做查询
+          this.parent.save(() => {
+            //nothing only for hide message
+          });
+        } else {
+          return false;
+        }
+      });
+    },
+
+    getConfig() {
+      getTopologyAlarmConf(this.topologyId).then((res) => {
+        if (res.status === 200) {
+          if (res.data.length === 0) {
+          } else {
+            const forms = [];
+            res.data.map((item) => {
+              item.alarmType = item.alarmType || [];
+              forms.push(item);
+            });
+            this.forms.dataArray = forms;
+          }
+        }
+      });
+    },
+
+    clickRow(type, index) {
+      if (type === "+") {
+        this.forms.dataArray.push({
+          index: this.forms.dataArray.length.toString(),
+          title: "",
+          alarmLevel: [],
+          alarmType: ["offline", "perf"],
+          alarmStatus: "",
+        });
+      }
+
+      if (type === "-") {
+        this.forms.dataArray.splice(index, 1);
+        // regen index
+        this.forms.dataArray = this.forms.dataArray.map((item, index) => ({
+          ...item,
+          index: index.toString(),
+        }));
+      }
+    },
+  },
+};
