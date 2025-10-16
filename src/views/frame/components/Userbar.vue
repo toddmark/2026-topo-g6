@@ -121,7 +121,7 @@
                   v-model="accountForm.lockDuration"
                   :precision="0"
                   :min="1"
-                  :max="15"
+                  :max="9999"
                   controls-position="right"
                 />
               </hite-form-item>
