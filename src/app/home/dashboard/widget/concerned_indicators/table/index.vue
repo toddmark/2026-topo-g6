@@ -208,7 +208,7 @@
       },
       handleResData(data, ifEmptyConfirm, ifFromTrigger) {
         const columnInfos = data.propertyObject
-        if(data.needPrompt && ifEmptyConfirm && !data.indicatorMonitorTemplate) {
+        if((data.objectList == null || data.objectList.length === 0) && ifEmptyConfirm && !data.indicatorMonitorTemplate) {
           this.popTriggerIndicatorCollectModal = true
           this.$nextTick(() => {
             if(this.$refs['coverModalMain']) {
