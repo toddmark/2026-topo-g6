@@ -638,7 +638,6 @@ export default {
     },
 
     updateGraphByAlarmList(alarmList) {
-      console.log(`☢️ ~ updateGraphByAlarmList ~ alarmList:`, alarmList)
       const resourceObj = alarmList.reduce((acc, curr) => {
         if (!acc[curr.resourceId]) {
           acc[curr.resourceId] = {
@@ -786,7 +785,6 @@ export default {
       this.changeOperate(null, { init: true });
     },
     alarmClick(alarmItem) {
-      console.log(`☢️ ~ alarmClick ~ alarmItem:`, alarmItem)
       this.graph.getNodes().forEach((item) => {
         let model = item.getModel();
         if (model.resourceId === alarmItem.resourceId) {
