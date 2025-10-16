@@ -354,7 +354,6 @@ export const exportResourceStatisticExcel = ({id, metaClassList}) => {
         a.click()
         window.URL.revokeObjectURL(url)
         resolve()
-        console.log(`☢️ ~ exportResourceStatisticExcel ~ e:`, e, this)
       } else {
         reject(this.message)
       }
