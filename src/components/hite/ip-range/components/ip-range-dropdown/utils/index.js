@@ -5,7 +5,10 @@ import { extractIPv4Addresses } from "@/components/hite/ip-address/utils/index";
 export const validateIpString = (args = {}) => {
   const ipString = getString(args.ipString);
   // 提取IP地址
-  const ipv4Addresses = extractIPv4Addresses(ipString);
+  let ipv4Addresses = extractIPv4Addresses(ipString);
+
+  // 去重
+  ipv4Addresses = Array.from(new Set(ipv4Addresses));
   const valid = ipv4Addresses.length > 0;
 
   return { valid, ipv4Addresses };
