@@ -928,10 +928,11 @@ export default {
     },
     updateVlanBySnmp(args = {}) {
       const { editPortForm } = args;
+      this.closeEditVlanDialog();
+
       this.vlanCfmBtnLoading = true;
       resourceService.updatePort(editPortForm).then(res => {
         if (res.status === 200) {
-          this.closeEditVlanDialog()
           this.$message({
             message: '修改Vlan成功',
             type: 'success'
@@ -1633,13 +1634,16 @@ export default {
       }
     },
     async updateVlanByOtherCredential(args = {}) {
+      const editPortForm = this.editPortForm;
       const { portData, credentialObj } = args;
       const { resourceId } = this.settingData;
+
+      this.closeEditVlanDialog();
 
       this.loading = true;
       this.vlanCfmBtnLoading = true;
       const params = await getParamsByOtherCredential({
-        editPortForm: this.editPortForm,
+        editPortForm,
         portData,
         resourceId,
         credentialObj,
