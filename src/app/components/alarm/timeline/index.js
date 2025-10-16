@@ -76,5 +76,8 @@ export default {
       this.pageList = list;
       this.pageConfig.total = total;
     },
+    alarmClick(item) {
+      this.$emit("alarmClick", item);
+    },
   },
 };

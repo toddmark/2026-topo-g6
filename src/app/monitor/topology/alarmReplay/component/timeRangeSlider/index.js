@@ -300,23 +300,53 @@ export default {
     renderTimeSliderData(data) {
       const ticksContainer = this.$refs.ticksContainer;
       const allTicks = ticksContainer.querySelectorAll(".time-tick");
+
+      // 使用文档片段减少重排重绘
+      const fragmentCache = new Map();
+
       for (let i = 0; i < data.length; i++) {
         const domTickIndex = i;
         const currentTickData = data[i];
         let currentTickDom = allTicks[domTickIndex];
+
+        if (!currentTickDom) continue;
+
+        // 先清除之前的标记
+        currentTickDom.innerHTML = '';
+
+        // 创建文档片段
+        let fragment = document.createDocumentFragment();
+
         if (currentTickData.alarmCreateCount > 0) {
-          currentTickDom.innerHTML +=
-            '<div class="time-tick-create"><span class="create-icon icon el-icon-caret-bottom"></span></div>';
+          const createDiv = document.createElement('div');
+          createDiv.className = 'time-tick-create';
+          const createSpan = document.createElement('span');
+          createSpan.className = 'create-icon icon el-icon-caret-bottom';
+          createDiv.appendChild(createSpan);
+          fragment.appendChild(createDiv);
         }
+
         if (currentTickData.alarmRecoverCount > 0) {
-          currentTickDom.innerHTML +=
-            '<div class="time-tick-recover"><span class="recover-icon icon el-icon-caret-top"></span></div>';
+          const recoverDiv = document.createElement('div');
+          recoverDiv.className = 'time-tick-recover';
+          const recoverSpan = document.createElement('span');
+          recoverSpan.className = 'recover-icon icon el-icon-caret-top';
+          recoverDiv.appendChild(recoverSpan);
+          fragment.appendChild(recoverDiv);
         }
+
+        // 将文档片段添加到DOM中
+        currentTickDom.appendChild(fragment);
+
+        // 设置背景颜色
         if (currentTickData.maxAlarmLevel > 0) {
           const color = this.__getAlarmLevelColorValue(
             currentTickData.maxAlarmLevel
           );
           currentTickDom.style.backgroundColor = color;
+        } else {
+          // 重置背景颜色
+          currentTickDom.style.backgroundColor = '';
         }
       }
     },

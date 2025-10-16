@@ -414,6 +414,7 @@ export default {
                   ...item,
                 };
                 this.$emit("changeCurrentTopo", { id: item.id });
+                console.log('!',);
               }
             });
           };

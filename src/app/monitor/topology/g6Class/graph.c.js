@@ -13,7 +13,8 @@ class GraphTool {
 
   clearEagleEye() {
     if (this.graph) {
-      this.graph.emit("afterrender");
+      // this.graph.emit("afterrender");
+      // todo: 后续优化为minimap 的updateCanvas
     }
   }
 
