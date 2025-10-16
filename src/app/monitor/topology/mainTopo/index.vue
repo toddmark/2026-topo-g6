@@ -1189,7 +1189,6 @@ export default {
             correctDOM.style.removeProperty("background-image");
             miniMapDom.style.backgroundColor = backgroundSet.color;
           } else if (backgroundSet.bgImg) {
-            console.log('???!',);
             correctDOM.style.backgroundColor = "var(--basic-bg-color)";
             correctDOM.style.backgroundImage = `url(ops/api/v1/icon/download/${backgroundSet.bgImg})`;
             const styleString = correctDOM.getAttribute("style");
