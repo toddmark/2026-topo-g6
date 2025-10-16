@@ -117,6 +117,7 @@ export default {
         fromDetectorIds: [this.form.id],
         toClass: this.form.resourceClass,
         toTemplateIds: this.form.templates,
+        label: `${this.label}_复制`,
       };
 
       this.loading = true;
