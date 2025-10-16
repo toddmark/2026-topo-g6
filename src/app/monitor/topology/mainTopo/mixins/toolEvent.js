@@ -817,7 +817,7 @@ export default {
           this.$refs.importPosition.openDialog();
           break;
         case "gotoLastSaveData":
-          this.refreshTopo();
+          this.refreshTopo({notMove: true});
           this.$refs.topoTool.showSaveTip = false;
           break;
 

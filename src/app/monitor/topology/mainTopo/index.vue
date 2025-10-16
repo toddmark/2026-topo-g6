@@ -858,7 +858,7 @@ export default {
       if (currentMode !== "default") {
         return;
       }
-      const params = {};
+      const params = {...options};
 
       if (this.config.zoom) {
         params.zoom = this.config.zoom;
@@ -891,10 +891,13 @@ export default {
 
       if (ratio) {
         this.graph.zoom(ratio);
+        this.tempCanvasPos.zoom = ratio;
       }
 
       if (distance) {
         this.graph.translate(distance[0], distance[1]);
+        this.tempCanvasPos.canvasX = distance[0];
+        this.tempCanvasPos.canvasY = distance[1];
       }
     },
 

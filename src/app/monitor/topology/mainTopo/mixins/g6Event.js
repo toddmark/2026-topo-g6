@@ -496,9 +496,9 @@ export default {
         this.config.canvasX = matrix[6];
         this.config.canvasY = matrix[7];
       }
-      this.tempCanvasPos.zoom = matrix[0];
-      this.tempCanvasPos.canvasX = matrix[6];
-      this.tempCanvasPos.canvasY = matrix[7];
+      // this.tempCanvasPos.zoom = matrix[0];
+      // this.tempCanvasPos.canvasX = matrix[6];
+      // this.tempCanvasPos.canvasY = matrix[7];
 
       if (evt.action === "zoom") {
         if (!this.viewTimer) {
