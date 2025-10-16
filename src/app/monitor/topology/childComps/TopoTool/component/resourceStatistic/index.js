@@ -93,13 +93,16 @@ export default {
         if (rootName === "host") {
           // 服务器取资源关系中的第二个父节点
           rootName = parent.at(-3);
-        } else if (rootName === "device"){
+        } else if (rootName === "device") {
           // 位置设备取它自己的类型
           rootName = type.name;
         }
         rootClass = this.__getMetaLabel(rootName);
         const pageDataMetas = pageData.map((item) => item.name);
-        if (!pageDataMetas.includes(rootName)) {
+        if (
+          !pageDataMetas.includes(rootName) &&
+          !["hubDevice"].includes(type.name)
+        ) {
           pageData.push({
             metaClass: rootClass,
             name: rootName,
