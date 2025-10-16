@@ -3,6 +3,7 @@ import { calculateNodePositions } from "./utils/node.c.util.js";
 
 class NodeTool {
   constructor(save) {
+    // 注意这里的数据一定要 server 端的数据而不是 graph 的数据，因为graph 会自动将 bolean = false 的值处理为 0
     this.nodes = save.nodes;
     this.hasPosNode = [];
     this.nullPosNode = [];

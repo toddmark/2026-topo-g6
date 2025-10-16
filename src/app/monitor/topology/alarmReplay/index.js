@@ -396,9 +396,15 @@ export default {
               this.graph.data(this.topoData);
               // 画布渲染
               this.graph.render();
-              const nodeTool = new NodeTool(this.topoData);
+
+              const nodeTool = new NodeTool({nodes: data.elements});
+              const nullXNode = nodeTool.getNullXNode();
+              // nullXNode.forEach(item => {
+              //   const node = graph.findById(item.id);
+              //   node.hide();
+              // })
               nodeTool.layoutNullPosNode(this.graph);
-              nodeTool.applyGlobalConfig({ graph: this.graph, config: config });
+              nodeTool.applyGlobalConfig({ graph: this.graph, config: this.config });
 
               this.graph.fitView(20);
               this.resetTopo();
