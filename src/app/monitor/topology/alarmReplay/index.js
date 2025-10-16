@@ -21,6 +21,7 @@ import registryTopoEdge from "../g6Assets/topoEdge";
 import EdgeTool from "../g6Class/edge.c.js";
 import GraphTool from "../g6Class/graph.c";
 import TimeRangeSlider from "./component/timeRangeSlider/index.vue";
+import NodeTool from "../g6Class/node.c";
 
 export default {
   name: "AlarmReplay",
@@ -395,6 +396,9 @@ export default {
               this.graph.data(this.topoData);
               // 画布渲染
               this.graph.render();
+              const nodeTool = new NodeTool(this.topoData);
+              nodeTool.layoutNullPosNode(this.graph);
+              nodeTool.applyGlobalConfig({ graph: this.graph, config: config });
 
               this.graph.fitView(20);
               this.resetTopo();
