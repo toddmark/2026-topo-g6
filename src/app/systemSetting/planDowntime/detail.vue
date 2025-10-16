@@ -15,7 +15,7 @@
           type="primary"
           v-if="ifEditMode() || ifAddMode()"
           @click="submitForm"
-          :disabled="!unsave"
+          :disabled="ifEditMode() && !unsave"
           >保存</hite-button
         >
       </div>
