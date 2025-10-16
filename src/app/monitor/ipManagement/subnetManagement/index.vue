@@ -60,19 +60,33 @@
         </div>
       </div>
       <div v-if="selectedData" slot="rightside" style="height: 100%">
-        <SubnetCTabs v-if="ifSubnetC" ref="subnetCTabs" :node="selectedData" />
-        <SubnetTable
-          v-if="!ifSubnetC && showSubnetSum"
-          ref="subnetTable"
+        <!-- C类子网叶子结点 展示棋盘格和IP列表-->
+        <SubnetCTabs v-if="ifSubnetCLeaf" ref="subnetCTabs" :node="selectedData" />
+        <!-- C类子网非叶子结点 展示IP列表-->
+        <subnet-c-list
+          v-else-if="ifSubnetC"
           :node="selectedData"
-          :subnetResourceMap="subnetResourceMap"
-          @clickSubnetTitle="clickSubnetTitle"
-          @refresh="refresh"
+          :ifOpenAutoScan="false"
+          ref="subnetCList"
         />
-        <AllSubnetPage
-          ref="allSubnetPage"
-          v-if="!ifSubnetC && !showSubnetSum"
-        />
+        <!-- 其他情况 -->
+        <template v-else>
+          <!-- 网段下IP汇总 -->
+          <SubnetTable
+            v-if="showSubnetSum"
+            ref="subnetTable"
+            :node="selectedData"
+            :subnetResourceMap="subnetResourceMap"
+            @clickSubnetTitle="clickSubnetTitle"
+            @refresh="refresh"
+          />
+          <!-- 网段下所有子网汇总 -->
+          <AllSubnetPage
+            v-else
+            :node="selectedData"
+            ref="allSubnetPage"
+          />
+        </template>
       </div>
     </left-right-template>
     <hite-beeper

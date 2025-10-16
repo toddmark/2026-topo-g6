@@ -7,6 +7,7 @@ import {
 } from "./utils/request";
 import SubnetTable from "./components/subnetTable/index.vue";
 import SubnetCTabs from "./components/subnetCTabs/index.vue";
+import SubnetCList from "./components/subnetCList/index.vue";
 import HiddenSwitch from "./components/hiddenSwitch/index.vue";
 import AllSubnetPage from "./components/allSubnetPage/index.vue";
 
@@ -15,7 +16,7 @@ import { getIsSubnetDisplayName, setSubnetIsDisplayName } from "./utils/index";
 
 export default {
   name: "SubnetManagement",
-  components: { SubnetTable, SubnetCTabs, HiddenSwitch, AllSubnetPage },
+  components: { SubnetTable, SubnetCTabs, SubnetCList, HiddenSwitch, AllSubnetPage },
   data() {
     return {
       hiddenSwitchVal: HIDDEN,
@@ -31,11 +32,23 @@ export default {
     };
   },
   computed: {
+    // 是否是子网C 叶子节点
+    ifSubnetCLeaf() {
+      const data = getObject(this.selectedData);
+      const children = getArray(data.children);
+      const ifSubnetCLeaf =
+        this.selectedData && children.length === 0 && data.id !== -1;
+      return ifSubnetCLeaf;
+    },
+    // 是否是子网C 非叶子节点
     ifSubnetC() {
       const data = getObject(this.selectedData);
       const children = getArray(data.children);
       const ifSubnetC =
-        this.selectedData && children.length === 0 && data.id !== -1;
+        this.selectedData &&
+        children.length > 0 &&
+        data.id !== -1 &&
+        data.id != null;
       return ifSubnetC;
     },
   },
@@ -228,8 +241,10 @@ export default {
           this.$refs.tree.setCurrentKey(nodeOnTheTree.id);
 
           // 刷新子组件
-          if (this.ifSubnetC) {
+          if (this.ifSubnetCLeaf) {
             this.$refs.subnetCTabs.reload();
+          } else if (this.ifSubnetC) {
+            this.$refs.subnetCList.reload();
           } else {
             if (this.showSubnetSum) {
               this.$refs.subnetTable.reload();
