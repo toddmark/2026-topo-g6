@@ -51,6 +51,7 @@ export default {
       topoData: { edges: [], combos: [], nodes: [] },
       graph: null,
       currentTime: null,
+      currentTimeIndex: 0,
       playCurrentTime: null,
       // 每10秒一个分段
       interval: 10,
@@ -444,7 +445,6 @@ export default {
     // 播放
     play() {
       const valid = this.validateBeforePlayNext();
-      console.log(`☢️ ~ play ~ valid:`, valid)
       if (!valid) {
         return;
       }
@@ -472,10 +472,18 @@ export default {
     async playNext() {
       // 操作前，关闭自动播放
       this.clearAlarmPlayNextTimer();
+      if (this.currentTime > +new Date(this.form.timeRange[1])) {
+        this.$errorTip("没有更多数据了");
+        this.currentTime = +new Date(this.form.timeRange[0]);
+        this.clearAlarmPlayNextTimer();
+        return;
+      }
+
+      const resTime = this.getIntervalTimeRange();
 
       // 请求下一次数据
       const params= {
-        currentTime: this.playCurrentTime || this.currentTime,
+        currentTime: resTime.right,
         playNextTime: null,
         rangStartTime: this.form.timeRange[0],
         rangEndTime: this.form.timeRange[1],
@@ -504,8 +512,20 @@ export default {
       // 操作前，关闭自动播放
       this.clearAlarmPlayNextTimer();
 
+      const resTime = this.getIntervalTimeRange();
+
       // 请求上一次数据
-      const res = await alarmPlaybackReq();
+      const params= {
+        currentTime: resTime.left,
+        playNextTime: null,
+        rangStartTime: this.form.timeRange[0],
+        rangEndTime: this.form.timeRange[1],
+        topologyId: Number(this.topologyId),
+        operate: 'pre',
+        alarmType: this.alarmType.join(","),
+        alarmLevel: this.alarmLevel.map((item) => Number(item)),
+      }
+      const res = await alarmPlaybackReq(params);
       // ... do something
       this.handleAlarmPlaybackData(res, {type: 'pre'})
 
@@ -513,6 +533,24 @@ export default {
       if (this.playing) {
         this.startAlarmPlayNextTimer();
       }
+    },
+
+    // timerange变化时第一次请求告警列表
+    async getFirstAlarmWhenTimeRangeChange() {
+      this.currentTime = +new Date(this.form.timeRange[0]);
+      const params= {
+        currentTime: this.playCurrentTime || this.currentTime,
+        playNextTime: this.playCurrentTime || this.currentTime,
+        rangStartTime: this.form.timeRange[0],
+        rangEndTime: this.form.timeRange[1],
+        topologyId: Number(this.topologyId),
+        operate: null,
+        alarmType: this.alarmType.join(","),
+        alarmLevel: this.alarmLevel.map((item) => Number(item)),
+      }
+      const res = await alarmPlaybackReq(params);
+      // ... do something
+      this.handleAlarmPlaybackData(res, { init: true })
     },
 
     alarmPlayNext() {
@@ -618,19 +656,19 @@ export default {
           const startTime = new Date(this.form.timeRange[0]).getTime();
           // next
 
-          const currentTimeIndex = Math.floor(
+          this.currentTimeIndex = Math.floor(
             (playNextTime - startTime) / 1000 / this.interval
           );
           let nextTime = null;
           if (options.type === "next") {
             nextTime =
               startTime +
-              currentTimeIndex * this.interval * 1000 +
+              this.currentTimeIndex * this.interval * 1000 +
               (this.interval - 1) * 1000;
           }
           // pre
           if (options.type === "pre") {
-            nextTime = startTime + currentTimeIndex * this.interval * 1000;
+            nextTime = startTime + this.currentTimeIndex * this.interval * 1000;
           }
 
           // 这个值是给服务端交互用的
@@ -656,6 +694,17 @@ export default {
       }
     },
 
+    getIntervalTimeRange() {
+      // 取整下一个间隔的起点
+      const startTime = new Date(this.form.timeRange[0]).getTime();
+      // next
+      let nextTime = null;
+      return {
+        left: startTime + (this.currentTimeIndex - 1) * this.interval * 1000,
+        right: startTime + this.currentTimeIndex * this.interval * 1000 + (this.interval - 1) * 1000,
+      }
+    },
+
     timeRangeChange(val) {
       if (val) {
         if (val[0] == val[1]) {
@@ -663,6 +712,7 @@ export default {
           this.form.timeRange = "";
           this.slider = 0;
           this.currentTime = null;
+          this.currentTimeIndex = 0;
         } else {
           this.slider = +new Date(val[0]);
           this.currentTime = this.slider;
@@ -675,6 +725,7 @@ export default {
         this.clearSelectedState();
         this.slider = 0;
         this.currentTime = null;
+        this.currentTimeIndex = 0;
       }
       // this.clearPlayTimer();
       this.page = [];
@@ -899,7 +950,8 @@ export default {
         });
       });
 
-      this.changeOperate(null, { init: true });
+      // this.changeOperate(null, { init: true });
+      this.getFirstAlarmWhenTimeRangeChange();
     },
     // 清空选中状态
     clearSelectedState() {
