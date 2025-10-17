@@ -79,7 +79,7 @@
               </hite-button>
             </el-tooltip>
             <el-tooltip
-              v-if="play"
+              v-if="playing"
               class="item"
               effect="dark"
               content="暂停"
@@ -89,7 +89,7 @@
                 icon="&#xe6d4;"
                 circle
                 class="replay-btn"
-                @click="clearAlarmPlayNextTimer"
+                @click="pause"
               >
               </hite-button>
             </el-tooltip>
@@ -107,7 +107,7 @@
                 :disabled="
                   !form.timeRange|| form.timeRange[0] === form.timeRange[1]
                 "
-                @click="alarmPlayNext"
+                @click="play"
               >
               </hite-button>
             </el-tooltip>
@@ -124,7 +124,7 @@
                 :disabled="
                   !form.timeRange || form.timeRange[0] === form.timeRange[1]
                 "
-                @click="changeOperate('next')"
+                @click="playNext"
               >
               </hite-button>
             </el-tooltip>

@@ -10,6 +10,7 @@ export const alarmPlaybackReq = async (params) => {
     }
 
     result.data = res.data;
+    result.status = res.status;
     result.message = res.message;
   } catch (error) {
     result.message = error.message;

@@ -430,6 +430,7 @@ export default {
     // 播放
     play() {
       const valid = this.validateBeforePlayNext();
+      console.log(`☢️ ~ play ~ valid:`, valid)
       if (!valid) {
         return;
       }
@@ -445,6 +446,38 @@ export default {
 
     validateBeforePlayPrevious() {
       // 校验后，返回true，false
+      return true;
+    },
+
+    validateBeforePlayNext() {
+      // 校验后，返回true，false
+      return true;
+    },
+
+    // 播放下一次
+    async playNext() {
+      // 操作前，关闭自动播放
+      this.clearAlarmPlayNextTimer();
+
+      // 请求下一次数据
+      const params= {
+        currentTime: this.playCurrentTime || this.currentTime,
+        playNextTime: null,
+        rangStartTime: this.form.timeRange[0],
+        rangEndTime: this.form.timeRange[1],
+        topologyId: Number(this.topologyId),
+        operate: 'next',
+        alarmType: this.alarmType.join(","),
+        alarmLevel: this.alarmLevel.map((item) => Number(item)),
+      }
+      const res = await alarmPlaybackReq(params);
+      // ... do something
+      this.handleAlarmPlaybackData(res, {type: 'next'})
+
+      // 如果正在播放，那么需要重新开启自动播放
+      if (this.playing) {
+        this.startAlarmPlayNextTimer();
+      }
     },
 
     // 播放上一次
@@ -458,28 +491,9 @@ export default {
       this.clearAlarmPlayNextTimer();
 
       // 请求上一次数据
-      await alarmPlaybackReq();
+      const res = await alarmPlaybackReq();
       // ... do something
-
-      // 如果正在播放，那么需要重新开启自动播放
-      if (this.playing) {
-        this.startAlarmPlayNextTimer();
-      }
-    },
-
-    validateBeforePlayNext() {
-      // 校验后，返回true，false
-    },
-
-    // 播放下一次
-    async playNext() {
-
-      // 操作前，关闭自动播放
-      this.clearAlarmPlayNextTimer();
-
-      // 请求下一次数据
-      await alarmPlaybackReq();
-      // ... do something
+      this.handleAlarmPlaybackData(res, {type: 'pre'})
 
       // 如果正在播放，那么需要重新开启自动播放
       if (this.playing) {
@@ -578,6 +592,54 @@ export default {
           // this.clearPlayTimer();
         }
       });
+    },
+
+    handleAlarmPlaybackData(res, options) {
+      if (res.status == 200) {
+        this.resetTopo();
+        const { playNextTime, alarmDataList } = res.data;
+        if (playNextTime) {
+          // this.slider = playNextTime;
+          // 取整下一个间隔的起点
+          const startTime = new Date(this.form.timeRange[0]).getTime();
+          // next
+
+          const currentTimeIndex = Math.floor(
+            (playNextTime - startTime) / 1000 / this.interval
+          );
+          let nextTime = null;
+          if (options.type === "next") {
+            nextTime =
+              startTime +
+              currentTimeIndex * this.interval * 1000 +
+              (this.interval - 1) * 1000;
+          }
+          // pre
+          if (options.type === "pre") {
+            nextTime = startTime + currentTimeIndex * this.interval * 1000;
+          }
+
+          // 这个值是给服务端交互用的
+          this.playCurrentTime = nextTime;
+          // 这个值是用来给前端显示定位播放轴用的
+          this.currentTime = playNextTime;
+        } else {
+          if (!options?.init) {
+            this.$errorTip("没有更多数据了");
+          }
+          this.clearAlarmPlayNextTimer();
+        }
+        if (alarmDataList?.length > 0) {
+          this.page = alarmDataList;
+          this.pageCopy = JSON.parse(JSON.stringify(this.page));
+        } else {
+          this.page = [];
+          this.pageCopy = [];
+        }
+      } else {
+        this.$errorTip(res.message);
+        // this.clearPlayTimer();
+      }
     },
 
     timeRangeChange(val) {
