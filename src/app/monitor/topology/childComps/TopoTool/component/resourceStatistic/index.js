@@ -90,7 +90,7 @@ export default {
         if (parent && parent.length > 1) {
           rootName = parent.at(-2);
         }
-        if (rootName === "host") {
+        if (["host","terminal"].includes(rootName)) {
           // 服务器取资源关系中的第二个父节点
           rootName = parent.at(-3);
         } else if (rootName === "device") {
@@ -107,7 +107,15 @@ export default {
             metaClass: rootClass,
             name: rootName,
             id: index,
+            seflType: [type.name]
           });
+        }
+        const ifExistItem = pageData.find((item) => item.name === rootName);
+        if (ifExistItem) {
+          const ifExistItemSelfType = ifExistItem.seflType;
+          if (!ifExistItemSelfType.includes(type.name)) {
+            ifExistItem.seflType.push(type.name);
+          }
         }
       });
 
@@ -156,7 +164,7 @@ export default {
       const selection = this.$refs.resourceTypeTable.getSelection();
       exportResourceStatisticExcel({
         id: this.topologyId,
-        metaClassList: selection.map((item) => item.name),
+        metaClassList: selection.map((item) => item.seflType),
       })
         .then((res) => {
           this.$message.success("导出成功");

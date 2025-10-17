@@ -429,6 +429,10 @@ export default {
 
     // 播放
     play() {
+      const valid = this.validateBeforePlayNext();
+      if (!valid) {
+        return;
+      }
       this.playing = true;
       this.playNext();
     },
@@ -451,7 +455,7 @@ export default {
       }
 
       // 操作前，关闭自动播放
-      this.stopAlarmPlayNextTimer();
+      this.clearAlarmPlayNextTimer();
 
       // 请求上一次数据
       await alarmPlaybackReq();
@@ -469,13 +473,9 @@ export default {
 
     // 播放下一次
     async playNext() {
-      const valid = this.validateBeforePlayNext();
-      if (!valid) {
-        return;
-      }
 
       // 操作前，关闭自动播放
-      this.stopAlarmPlayNextTimer();
+      this.clearAlarmPlayNextTimer();
 
       // 请求下一次数据
       await alarmPlaybackReq();
