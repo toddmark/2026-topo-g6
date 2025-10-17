@@ -655,6 +655,8 @@ export default {
           this.playCurrentTime = null;
         }
       } else {
+        // 播放结束
+        this.pause();
         this.slider = 0;
         this.currentTime = null;
       }
