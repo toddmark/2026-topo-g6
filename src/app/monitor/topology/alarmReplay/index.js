@@ -52,10 +52,8 @@ export default {
       graph: null,
       currentTime: null,
       currentTimeIndex: 0,
-      playCurrentTime: null,
       // 每10秒一个分段
       interval: 10,
-      playTimer: null,
       alarmPlayNextTimer: null,
       topologyId: "",
       playing: false,
@@ -539,8 +537,8 @@ export default {
     async getFirstAlarmWhenTimeRangeChange() {
       this.currentTime = +new Date(this.form.timeRange[0]);
       const params= {
-        currentTime: this.playCurrentTime || this.currentTime,
-        playNextTime: this.playCurrentTime || this.currentTime,
+        currentTime: this.currentTime,
+        playNextTime: this.currentTime,
         rangStartTime: this.form.timeRange[0],
         rangEndTime: this.form.timeRange[1],
         topologyId: Number(this.topologyId),
@@ -562,88 +560,6 @@ export default {
       this.alarmPlayNextTimer = setInterval(() => {
         this.changeOperate("next", { playMode: "auto" });
       }, 5000);
-    },
-
-    changeOperate(type, options) {
-      this.operate = type;
-      // 说明是手动，那么需要关闭自动播放
-      if (options?.playMode !== "auto") {
-        this.clearAlarmPlayNextTimer();
-      }
-      // if (this.playTimer) {
-      //   this.clearPlayTimer({ resetSlider: false });
-      // }
-
-      if (this.currentTime === null) {
-        this.currentTime = +new Date(this.form.timeRange[0]);
-      }
-
-      if (
-        type === "next" &&
-        this.currentTime > +new Date(this.form.timeRange[1])
-      ) {
-        this.$errorTip("没有更多数据了");
-        this.currentTime = +new Date(this.form.timeRange[0]);
-        this.clearAlarmPlayNextTimer();
-        return;
-      }
-
-      alarmPlayback({
-        currentTime: this.playCurrentTime || this.currentTime,
-        playNextTime: null,
-        rangStartTime: this.form.timeRange[0],
-        rangEndTime: this.form.timeRange[1],
-        topologyId: Number(this.topologyId),
-        operate: this.operate,
-        alarmType: this.alarmType.join(","),
-        alarmLevel: this.alarmLevel.map((item) => Number(item)),
-      }).then((res) => {
-        if (res.status == 200) {
-          this.resetTopo();
-          const { playNextTime, alarmDataList } = res.data;
-          if (playNextTime) {
-            // this.slider = playNextTime;
-            // 取整下一个间隔的起点
-            const startTime = new Date(this.form.timeRange[0]).getTime();
-            // next
-
-            const currentTimeIndex = Math.floor(
-              (playNextTime - startTime) / 1000 / this.interval
-            );
-            let nextTime = 0;
-            if (type === "next") {
-              nextTime =
-                startTime +
-                currentTimeIndex * this.interval * 1000 +
-                (this.interval - 1) * 1000;
-            }
-            // pre
-            if (type === "pre") {
-              nextTime = startTime + currentTimeIndex * this.interval * 1000;
-            }
-
-            // 这个值是给服务端交互用的
-            this.playCurrentTime = nextTime;
-            // 这个值是用来给前端显示定位播放轴用的
-            this.currentTime = playNextTime;
-          } else {
-            if (!options?.init) {
-              this.$errorTip("没有更多数据了");
-            }
-            this.clearAlarmPlayNextTimer();
-          }
-          if (alarmDataList?.length > 0) {
-            this.page = alarmDataList;
-            this.pageCopy = JSON.parse(JSON.stringify(this.page));
-          } else {
-            this.page = [];
-            this.pageCopy = [];
-          }
-        } else {
-          this.$errorTip(res.message);
-          // this.clearPlayTimer();
-        }
-      });
     },
 
     handleAlarmPlaybackData(res, options) {
@@ -672,8 +588,6 @@ export default {
             nextTime = startTime + this.currentTimeIndex * this.interval * 1000;
           }
 
-          // 这个值是给服务端交互用的
-          this.playCurrentTime = nextTime;
           // 这个值是用来给前端显示定位播放轴用的
           this.currentTime = playNextTime;
         } else {
@@ -717,7 +631,6 @@ export default {
         } else {
           this.slider = +new Date(val[0]);
           this.currentTime = this.slider;
-          this.playCurrentTime = null;
         }
       } else {
         // 播放结束
@@ -732,66 +645,6 @@ export default {
       this.page = [];
       this.pageCopy = [];
     },
-    // sliderChange(val) {
-    //   let beforeDragPlay = this.playing;
-    //   if (this.playTimer) {
-    //     clearInterval(this.playTimer);
-    //     this.playTimer = null;
-    //     this.playing = false;
-    //   }
-    //   this.currentTime = val;
-    //   this.slider = this.currentTime;
-    //   if (beforeDragPlay) {
-    //     let isLock = false;
-    //     this.playing = true;
-    //     this.playTimer = setInterval(() => {
-    //       this.playNextTime = this.currentTime + this.interval * 1000;
-    //       this.slider = this.currentTime;
-    //       if (this.currentTime > +new Date(this.form.timeRange[1])) {
-    //         clearInterval(this.playTimer);
-    //         this.playing = false;
-    //         this.playTimer = null;
-    //         return;
-    //       }
-    //       if (isLock) {
-    //         return;
-    //       }
-    //       isLock = true;
-    //       alarmPlayback({
-    //         currentTime: this.currentTime,
-    //         playNextTime: this.playNextTime,
-    //         rangStartTime: this.form.timeRange[0],
-    //         rangEndTime: this.form.timeRange[1],
-    //         topologyId: Number(this.topologyId),
-    //         operate: null,
-    //         alarmType: this.alarmType.join(","),
-    //       }).then((res) => {
-    //         if (res.status == 200) {
-    //           this.page = res.data.alarmDataList ? res.data.alarmDataList : [];
-    //           this.pageCopy = JSON.parse(JSON.stringify(this.page));
-    //           isLock = false;
-    //         } else {
-    //           this.$errorTip(res.message);
-    //           this.clearPlayTimer();
-    //         }
-    //       });
-    //       this.currentTime = this.playNextTime;
-    //     }, 1000);
-    //   }
-    // },
-    // clearPlayTimer(params = {}) {
-    //   const { resetSlider = true } = params;
-
-    //   if (resetSlider) {
-    //     this.slider = 0;
-    //   }
-
-    //   if (this.playTimer) {
-    //     clearInterval(this.playTimer);
-    //     this.playTimer = null;
-    //     this.playing = false;
-    //   }
-    // },
 
     startAlarmPlayNextTimer() {
       this.alarmPlayNextTimer = setTimeout(() => {
@@ -907,8 +760,6 @@ export default {
     },
     rangeChange(val) {
       this.currentTime = val.currentTime;
-      // rangeChange 是有用户触发的，意味着下一次的playCurrentTime 失效了，所以要清空
-      this.playCurrentTime = null;
       alarmPlayback({
         currentTime: this.currentTime + (this.interval - 1) * 1000,
         playNextTime: this.currentTime + (this.interval - 1) * 1000,
