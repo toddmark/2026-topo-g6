@@ -627,7 +627,7 @@ import devicePanelService from "@/api/dev/devicePanelService.js";
 import onThemeChanged from "@/app/home/mixins/onThemeChanged.js"
 import resourceService from "@/api/cmdb/resourceService.js";
 import PositionTooltip from "@/app/components/positionTooltip/index.vue"
-import { getArray } from "@/utils/index";
+import { getArray, copyObject } from "@/utils/index";
 
 import SelectCredetialDialog from './components/selectCredetialDialog/index.vue';
 import { fetchCredentials, securityConfig } from "./utils/request";
@@ -1583,7 +1583,7 @@ export default {
       } else if (type === EDIT_VLAN) {
         if (protocol === "snmp") {
           // 直接调用接口去开关端口
-          this.updateVlanBySnmp({ editPortForm: this.editPortForm });
+          this.updateVlanBySnmp({ editPortForm: copyObject(this.editPortForm) });
         } else {
           // 其他协议，调用securityConfig接口去开关端口
           this.updateVlanByOtherCredential({ portData, credentialObj });
@@ -1634,7 +1634,7 @@ export default {
       }
     },
     async updateVlanByOtherCredential(args = {}) {
-      const editPortForm = this.editPortForm;
+      const editPortForm = copyObject(this.editPortForm);
       const { portData, credentialObj } = args;
       const { resourceId } = this.settingData;
 
