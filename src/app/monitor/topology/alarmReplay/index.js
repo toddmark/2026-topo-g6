@@ -22,6 +22,7 @@ import EdgeTool from "../g6Class/edge.c.js";
 import GraphTool from "../g6Class/graph.c";
 import TimeRangeSlider from "./component/timeRangeSlider/index.vue";
 import NodeTool from "../g6Class/node.c";
+import { alarmPlaybackReq } from "./utils/request";
 
 export default {
   name: "AlarmReplay",
@@ -56,7 +57,7 @@ export default {
       playTimer: null,
       alarmPlayNextTimer: null,
       topologyId: "",
-      play: false,
+      playing: false,
       slider: 0,
       alarmType: ["perf"],
       alarmLevel: [1, 2, 3, 4, 5],
@@ -134,7 +135,7 @@ export default {
     if (timeScanContainer) {
       timeScanContainer.removeEventListener("wheel", this.handleTimeScanWheel);
     }
-    this.clearAlarmPlayNextTimer();
+    this.pause();
     // !注销带来其他问题
     // registryTopoNode({}, true);
     // registryT】opoNodeCard({}, true);
@@ -142,7 +143,7 @@ export default {
     // registryTopoEdge({}, true);
   },
   deactivated() {
-    this.clearAlarmPlayNextTimer();
+    this.pause();
   },
   computed: {
     marks() {
@@ -426,54 +427,71 @@ export default {
       });
     },
 
-    // alarmPlay() {
-    //   this.play = !this.play;
+    // 播放
+    play() {
+      this.playing = true;
+      this.playNext();
+    },
 
-    //   if (this.play) {
-    //     let isLock = false;
-    //     this.playTimer = setInterval(() => {
-    //       this.playNextTime = this.currentTime + this.interval * 1000;
-    //       this.slider = this.currentTime;
-    //       if (this.currentTime > +new Date(this.form.timeRange[1])) {
-    //         clearInterval(this.playTimer);
-    //         this.play = false;
-    //         this.playTimer = null;
-    //         return;
-    //       }
-    //       if (isLock) {
-    //         return;
-    //       }
-    //       isLock = true;
-    //       alarmPlayback({
-    //         currentTime: this.currentTime,
-    //         playNextTime: this.playNextTime,
-    //         rangStartTime: this.form.timeRange[0],
-    //         rangEndTime: this.form.timeRange[1],
-    //         topologyId: Number(this.topologyId),
-    //         operate: null,
-    //         alarmType: this.alarmType.join(","),
-    //       }).then((res) => {
-    //         if (res.status == 200) {
-    //           this.page = res.data.alarmDataList ? res.data.alarmDataList : [];
-    //           this.pageCopy = JSON.parse(JSON.stringify(this.page));
-    //           isLock = false;
-    //         } else {
-    //           this.$errorTip(res.message);
-    //           this.clearPlayTimer();
-    //         }
-    //       });
-    //       this.currentTime = this.playNextTime;
-    //     }, 1000);
-    //   } else {
-    //     this.clearPlayTimer({ resetSlider: false });
-    //   }
-    // },
+    // 暂停
+    pause() {
+      this.playing = false;
+      this.clearAlarmPlayNextTimer();
+    },
+
+    validateBeforePlayPrevious() {
+      // 校验后，返回true，false
+    },
+
+    // 播放上一次
+    async playPrevious() {
+      const valid = this.validateBeforePlayPrevious();
+      if (!valid) {
+        return;
+      }
+
+      // 操作前，关闭自动播放
+      this.stopAlarmPlayNextTimer();
+
+      // 请求上一次数据
+      await alarmPlaybackReq();
+      // ... do something
+
+      // 如果正在播放，那么需要重新开启自动播放
+      if (this.playing) {
+        this.startAlarmPlayNextTimer();
+      }
+    },
+
+    validateBeforePlayNext() {
+      // 校验后，返回true，false
+    },
+
+    // 播放下一次
+    async playNext() {
+      const valid = this.validateBeforePlayNext();
+      if (!valid) {
+        return;
+      }
+
+      // 操作前，关闭自动播放
+      this.stopAlarmPlayNextTimer();
+
+      // 请求下一次数据
+      await alarmPlaybackReq();
+      // ... do something
+
+      // 如果正在播放，那么需要重新开启自动播放
+      if (this.playing) {
+        this.startAlarmPlayNextTimer();
+      }
+    },
 
     alarmPlayNext() {
-      if (this.play === false) {
+      if (this.playing === false) {
         this.changeOperate("next");
       }
-      this.play = !this.play;
+      this.playing = !this.playing;
       this.clearAlarmPlayNextTimer();
       this.alarmPlayNextTimer = setInterval(() => {
         this.changeOperate("next", { playMode: "auto" });
@@ -583,23 +601,23 @@ export default {
       this.pageCopy = [];
     },
     // sliderChange(val) {
-    //   let beforeDragPlay = this.play;
+    //   let beforeDragPlay = this.playing;
     //   if (this.playTimer) {
     //     clearInterval(this.playTimer);
     //     this.playTimer = null;
-    //     this.play = false;
+    //     this.playing = false;
     //   }
     //   this.currentTime = val;
     //   this.slider = this.currentTime;
     //   if (beforeDragPlay) {
     //     let isLock = false;
-    //     this.play = true;
+    //     this.playing = true;
     //     this.playTimer = setInterval(() => {
     //       this.playNextTime = this.currentTime + this.interval * 1000;
     //       this.slider = this.currentTime;
     //       if (this.currentTime > +new Date(this.form.timeRange[1])) {
     //         clearInterval(this.playTimer);
-    //         this.play = false;
+    //         this.playing = false;
     //         this.playTimer = null;
     //         return;
     //       }
@@ -639,12 +657,18 @@ export default {
     //   if (this.playTimer) {
     //     clearInterval(this.playTimer);
     //     this.playTimer = null;
-    //     this.play = false;
+    //     this.playing = false;
     //   }
     // },
+
+    startAlarmPlayNextTimer() {
+      this.alarmPlayNextTimer = setTimeout(() => {
+        this.playNext();
+      }, 5000);
+    },
+
     clearAlarmPlayNextTimer() {
       if (this.alarmPlayNextTimer) {
-        this.play = false;
         clearInterval(this.alarmPlayNextTimer);
         this.alarmPlayNextTimer = null;
       }
