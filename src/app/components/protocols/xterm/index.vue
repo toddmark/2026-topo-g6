@@ -6,7 +6,7 @@
       <hite-button plain :loading="reconnecting" @click="reconnect()"
         >重连</hite-button
       >
-      <hite-button v-if="!isFullScreen" plain style="float: right;" @click="fullScreen">全屏</hite-button>
+      <hite-button v-if="!isFullScreen" plain style="float: right;" @click.stop="fullScreen">全屏</hite-button>
     </p>
     <div class="window" id="windowCmd">
       <div class="xterm-cmd">
@@ -58,11 +58,14 @@ export default {
           if (eleDiv) {
             eleDiv.style.height = "95vh";
           }
+          setTimeout(() => {
+            this.term.focus();
+          }, 1000);
         } else {
           // 退出全屏
           this.isFullScreen = false;
           if (eleDiv) {
-            eleDiv.style.height = "520px";
+            eleDiv.style.height = "500px";
           }
         }
 
@@ -268,7 +271,7 @@ export default {
   width: 100%;
   height: 100%;
   padding: 20px 10px;
-  overflow: hidden;
+  overflow: auto;
   /* background: #002833; */
 }
 </style>

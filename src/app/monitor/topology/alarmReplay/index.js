@@ -80,9 +80,9 @@ export default {
 
       pickerOptions: {
         disabledDate(time) {
-          // const todayEnd = new Date();
-          // todayEnd.setHours(23, 59, 59, 999); // 设置为当天最后一刻
-          return time.getTime() > Date.now();
+          const todayEnd = new Date();
+          todayEnd.setHours(23, 59, 59, 999); // 设置为当天最后一刻
+          return time.getTime() > todayEnd.getTime();
         },
       },
     };
@@ -105,6 +105,12 @@ export default {
       this.updateGraphByAlarmList(newVal);
     },
     "form.timeRange"(newVal) {
+      if (newVal && newVal[1]) {
+        const endTime = +new Date(newVal[1]);
+        if (endTime > Date.now()) {
+          this.form.timeRange[1] = this.timestampToDate(Date.now());
+        }
+      }
       // 添加鼠标滚轮事件监听器
       this.$nextTick(() => {
         const timeScanContainer = this.$refs.timeScan;
