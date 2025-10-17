@@ -514,6 +514,7 @@ export default {
           ssh: item.ssh,
           telnet: item.telnet,
           tftp: item.tftp,
+          metaClass: item.metaClass,
         };
         const requestPromiseFactory = () => {
           return configBackupRuleService

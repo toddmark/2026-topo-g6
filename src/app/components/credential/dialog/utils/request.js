@@ -73,8 +73,8 @@ export const setResourceCredential = async ({ resourceId, credentials }) => {
 };
 
 export const getSelectedProtocol = async (args = {}) => {
-  const { resourceId, ip, credentialOptions } = args;
-  const data = { resourceId, ip };
+  const { resourceId, ip, metaClass, credentialOptions } = args;
+  const data = { resourceId, ip, metaClass };
   const result = { success: false, res: null, data: "", message: "" };
 
   try {

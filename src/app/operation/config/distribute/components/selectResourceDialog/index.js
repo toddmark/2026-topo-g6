@@ -127,8 +127,9 @@ export default {
 
         selection.forEach((item, index) => {
           const requestPromiseFactory = async () => {
+            const { metaClass, id, ip } = item;
             const { success, selectedCredential, message } =
-              await querySelectedCredential({ resourceId: item.id, ip: item.ip });
+              await querySelectedCredential({ resourceId: id, ip, metaClass });
 
             if (success) {
               item.selectedCredential = selectedCredential;

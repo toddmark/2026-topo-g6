@@ -17,6 +17,9 @@ export default {
     ip: {
       type: String,
     },
+    metaClass: {
+      type: String,
+    },
     credentialsSwitch: {
       type: Array,
       default: () => [],
@@ -97,10 +100,11 @@ export default {
       this.credentialOptions = credentialOptions;
     },
     async getSelectedProtocol() {
-      const { resourceId, ip, credentialOptions } = this;
+      const { resourceId, ip, metaClass, credentialOptions } = this;
       const { success, data, message } = await getSelectedProtocol({
         resourceId,
         ip,
+        metaClass,
         credentialOptions,
       });
 
@@ -143,6 +147,7 @@ export default {
       const { success, message } = await saveSelectedProtocol({
         protocol: checkedProtocol,
         resourceId,
+        metaClass: this.metaClass,
       });
 
       if (!success) {
