@@ -126,6 +126,7 @@ export default {
   mounted() {
     const { params } = this.$route;
     this.getTopology(params.id);
+    this.addVisiblityListener();
   },
 
   beforeDestroy() {
@@ -135,6 +136,7 @@ export default {
     if (timeScanContainer) {
       timeScanContainer.removeEventListener("wheel", this.handleTimeScanWheel);
     }
+    this.removeVisiblityListener();
     this.pause();
     // !注销带来其他问题
     // registryTopoNode({}, true);
@@ -180,6 +182,18 @@ export default {
     },
   },
   methods: {
+    addVisiblityListener() {
+      document.addEventListener("visibilitychange", this.handleVisibilityChange);
+    },
+    removeVisiblityListener() {
+      document.removeEventListener("visibilitychange", this.handleVisibilityChange);
+    },
+    // 页面不可见时暂停播放
+    handleVisibilityChange() {
+      if (document.visibilityState === "hidden") {
+        this.pause();
+      }
+    },
     // 添加处理时间扫描区域滚轮事件的方法
     handleTimeScanWheel(event) {
       // 阻止默认滚动行为
@@ -197,7 +211,6 @@ export default {
       // 更新滚动位置
       container.scrollLeft -= scrollAmount;
     },
-
     timestampToDate(str) {
       return moment(str).format("YYYY-MM-DD HH:mm:ss");
     },
@@ -658,6 +671,8 @@ export default {
       } else {
         // 播放结束
         this.pause();
+        // 清空选中状态
+        this.clearSelectedState();
         this.slider = 0;
         this.currentTime = null;
       }
@@ -885,6 +900,15 @@ export default {
       });
 
       this.changeOperate(null, { init: true });
+    },
+    // 清空选中状态
+    clearSelectedState() {
+      this.graph.getNodes().forEach((item) => {
+        item.setState("selected", false);
+      });
+      this.graph.getEdges().forEach((item) => {
+        item.setState("selected", false);
+      });
     },
     alarmClick(alarmItem) {
       this.graph.getNodes().forEach((item) => {
