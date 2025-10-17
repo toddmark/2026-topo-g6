@@ -94,6 +94,7 @@
           bottom: -10px;
           width: 130px;
           font-size: 12px;
+          color: var(--basic-font-color);
         }
         .time-tick-create {
           position: relative;
