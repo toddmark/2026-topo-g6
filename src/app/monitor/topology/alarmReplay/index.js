@@ -562,6 +562,7 @@ export default {
       }, 5000);
     },
 
+    // 处理服务端当前告警列表数据
     handleAlarmPlaybackData(res, options) {
       if (res.status == 200) {
         this.resetTopo();
@@ -575,7 +576,7 @@ export default {
           this.currentTimeIndex = Math.floor(
             (playNextTime - startTime) / 1000 / this.interval
           );
-          console.log(`☢️ ~ handleAlarmPlaybackData ~ this.currentTimeIndex:`, this.currentTimeIndex)
+
           let nextTime = null;
           if (options.type === "next") {
             nextTime =
@@ -760,6 +761,8 @@ export default {
     },
     rangeChange(val) {
       this.currentTime = val.currentTime;
+      this.currentTimeIndex = this.getRightCurrentTimeIndex(val.currentTime);
+
       alarmPlayback({
         currentTime: this.currentTime + (this.interval - 1) * 1000,
         playNextTime: this.currentTime + (this.interval - 1) * 1000,
@@ -840,5 +843,9 @@ export default {
         }
       });
     },
+    getRightCurrentTimeIndex(val) {
+      const startTime = new Date(this.form.timeRange[0]).getTime();
+      return Math.floor((val - startTime) / 1000 / this.interval);
+    }
   },
 };
