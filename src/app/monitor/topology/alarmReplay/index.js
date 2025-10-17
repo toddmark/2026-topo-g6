@@ -659,6 +659,7 @@ export default {
           this.currentTimeIndex = Math.floor(
             (playNextTime - startTime) / 1000 / this.interval
           );
+          console.log(`☢️ ~ handleAlarmPlaybackData ~ this.currentTimeIndex:`, this.currentTimeIndex)
           let nextTime = null;
           if (options.type === "next") {
             nextTime =
@@ -700,7 +701,7 @@ export default {
       // next
       let nextTime = null;
       return {
-        left: startTime + (this.currentTimeIndex - 1) * this.interval * 1000,
+        left: startTime + this.currentTimeIndex * this.interval * 1000,
         right: startTime + this.currentTimeIndex * this.interval * 1000 + (this.interval - 1) * 1000,
       }
     },

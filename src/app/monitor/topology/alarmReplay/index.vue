@@ -74,7 +74,7 @@
                 :disabled="
                   !form.timeRange || form.timeRange[0] === form.timeRange[1]
                 "
-                @click.stop="changeOperate('pre')"
+                @click.stop="playPrevious"
               >
               </hite-button>
             </el-tooltip>
