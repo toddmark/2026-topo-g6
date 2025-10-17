@@ -14,19 +14,18 @@
               enum="fa_report_state"
             ></hite-enum>
             <template v-if="data.column.name == 'label'">
-              <!-- <hite-cell-tooltip
+              <hite-cell-tooltip
                 :value="data.row.label"
-                :is-link="data.row.state == 'SUCCESS'"
+                is-link
                 @click="$toPage({name: 'analysisResultDetail', params:{id: data.row.id}})"
-              /> -->
-              <a @click="$toPage({name: 'analysisResultDetail', params:{id: data.row.id}})" style="color:#18AFFF">{{ data.row.label }}</a>
+              />
             </template>
             <template v-if="data.column.name == 'sourceLabel'">
-              <!-- <hite-cell-tooltip
+              <hite-cell-tooltip
                 :value="data.row.sourceLabel"
-                @click="$toPage({name: 'alarmDetail', params:{id: data.row.sourceId}})"
-              /> -->
-              <a @click="$toAlarmDetail({ id: data.row.sourceId })" style="color:#18AFFF">{{ data.row.sourceLabel }}</a>
+                is-link
+                @click="$toAlarmDetail({ id: data.row.sourceId })"
+              />
             </template>
             <span v-if="data.column.name == 'costTime'">{{ data.row.costTime != null && data.row.costTime !== ''? __formatDiff(data.row.costTime): '' }}</span>
           </template>
