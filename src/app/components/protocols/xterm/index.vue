@@ -56,7 +56,7 @@ export default {
           // 进入全屏
           this.isFullScreen = true;
           if (eleDiv) {
-            eleDiv.style.height = "100vh";
+            eleDiv.style.height = "95vh";
           }
         } else {
           // 退出全屏
