@@ -62,7 +62,7 @@ export default {
           // 退出全屏
           this.isFullScreen = false;
           if (eleDiv) {
-            eleDiv.style.height = "500px";
+            eleDiv.style.height = "520px";
           }
         }
 
@@ -268,7 +268,7 @@ export default {
   width: 100%;
   height: 100%;
   padding: 20px 10px;
-  overflow: auto;
+  overflow: hidden;
   /* background: #002833; */
 }
 </style>
