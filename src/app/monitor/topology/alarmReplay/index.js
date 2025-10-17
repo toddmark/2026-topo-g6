@@ -134,6 +134,7 @@ export default {
     if (timeScanContainer) {
       timeScanContainer.removeEventListener("wheel", this.handleTimeScanWheel);
     }
+    this.clearAlarmPlayNextTimer();
     // !注销带来其他问题
     // registryTopoNode({}, true);
     // registryT】opoNodeCard({}, true);

@@ -89,7 +89,7 @@
                 icon="&#xe6d4;"
                 circle
                 class="replay-btn"
-                @click="alarmPlayNext"
+                @click="clearAlarmPlayNextTimer"
               >
               </hite-button>
             </el-tooltip>
