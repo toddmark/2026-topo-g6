@@ -916,7 +916,7 @@ export default {
       // 如果只有snmp协议，直接调用接口去开关端口
       if (credentialRes.onlySnmp) {
         // 直接调用接口去开关端口
-        this.updateVlanBySnmp({ editPortForm });
+        this.updateVlanBySnmp({ editPortForm: copyObject(editPortForm) });
       } else {
         // 弹出选择凭据对话框，选择凭据后调用接口去开关端口
         this.openSelCredDialog({
