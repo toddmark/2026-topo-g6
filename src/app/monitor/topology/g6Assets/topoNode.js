@@ -612,7 +612,12 @@ const TopoNode = (options, unregister) => {
               width = 50;
             }
 
-            const cursor = ref.mode === 'widget' ? 'default' : 'pointer'
+            let cursor =  ref.mode === 'widget' ? 'default' : 'pointer'
+
+            if (options.alarmNumCursor) {
+              cursor = options.alarmNumCursor
+            }
+
             group.addShape('marker', {
               attrs: {
                 x: width,

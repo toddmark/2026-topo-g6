@@ -308,6 +308,7 @@ export default {
                 alarmLevel: config?.alarmLevel,
                 ALARMLEVEL: this.__getTopoAlarmLevel(),
                 ref: this,
+                alarmNumCursor: "default",
               });
               registryTopoNodeCard({
                 labelColor: config.labelColor,
