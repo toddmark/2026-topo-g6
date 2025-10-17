@@ -54,6 +54,7 @@ import registryTopoNodeCard from "@/app/components/lldpView/asserts/topoNodeCard
 import registryTopoCombo from "@/app/components/lldpView/asserts/topoCombo";
 import registryTopoEdge from "@/app/components/lldpView/asserts/topoEdge";
 import { updateArrowColor } from "@/app/monitor/topology/g6Assets/utils.js";
+import CollapseEdge from "@/app/monitor/topology/g6Class/edgeClass/collapseEdge.c.js";
 import { debounce } from "lodash";
 
 const originConfigInit = {
@@ -132,6 +133,22 @@ export default {
       lldpNodesTotalNum: 0,
       isRefreshTopo: false
     };
+  },
+  watch: {
+    graph(val) {
+      if (!this.graph) return;
+
+      const graph = this.graph;
+
+      if (!this.collapseEdges) {
+        const edges = this.graph.save().edges;
+        this.collapseEdges = new CollapseEdge(edges);
+      }
+
+      if (this.config.edgeCollapse) {
+        this.collapseEdges.collapseMultiEdge({ graph });
+      }
+    },
   },
   created() {
     this.topoToolLoading = true;
