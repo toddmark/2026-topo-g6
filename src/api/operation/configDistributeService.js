@@ -55,6 +55,7 @@ const saveConfig = (data = {}) => {
     url: `/api/v1/monitor/config/distribute/saveConfig`,
     method: "post",
     data,
+    timeout: 0,
   });
 };
 
