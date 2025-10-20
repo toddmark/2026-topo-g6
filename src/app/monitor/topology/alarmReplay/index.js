@@ -482,17 +482,11 @@ export default {
         return;
       }
 
-      // 使用“下一段”的左边界作为请求时间，避免越过位于边界的告警
-      const startTime = new Date(this.form.timeRange[0]).getTime();
-      const endTime = new Date(this.form.timeRange[1]).getTime();
-      const totalSeconds = Math.max(0, Math.floor((endTime - startTime) / 1000));
-      const maxIdx = Math.max(0, Math.floor(totalSeconds / this.interval));
-      const nextIdx = Math.min(this.currentTimeIndex + 1, maxIdx);
-      const nextLeft = startTime + nextIdx * this.interval * 1000;
+      const resTime = this.getIntervalTimeRange();
 
       // 请求下一次数据
       const params= {
-        currentTime: nextLeft,
+        currentTime: resTime.right,
         playNextTime: null,
         rangStartTime: this.form.timeRange[0],
         rangEndTime: this.form.timeRange[1],
@@ -577,7 +571,7 @@ export default {
     handleAlarmPlaybackData(res, options) {
       if (res.status == 200) {
         this.resetTopo();
-        const { playNextTime, alarmDataList } = res.data;
+        let { playNextTime, alarmDataList } = res.data;
         if (playNextTime) {
           // this.slider = playNextTime;
           // 取整下一个间隔的起点
@@ -603,22 +597,61 @@ export default {
           // 这个值是用来给前端显示定位播放轴用的
           this.currentTime = playNextTime;
         } else {
-          if (!options?.init) {
-            this.$errorTip("没有更多数据了");
-          }
           this.clearAlarmPlayNextTimer();
         }
+
         if (alarmDataList?.length > 0) {
+          if (this.currentTime) {
+            // 取整下一个间隔的终点
+            const endTime = this.getSegmentEndTime({ val: this.currentTime });
+
+            // 隐藏当前时间点之前恢复的告警
+            alarmDataList = alarmDataList.filter(item => {
+              return item.recoverTime == null || item.recoverTime > endTime;
+            })
+          }
+
           this.page = alarmDataList;
           this.pageCopy = JSON.parse(JSON.stringify(this.page));
         } else {
           this.page = [];
           this.pageCopy = [];
         }
+
+        // 没有数据了
+        if (!playNextTime && alarmDataList?.length === 0) {
+          // 点击的是上一次
+          if (options.type === "next") {
+            // 查询当前查询时间段起点的数据
+            this.rangeChange({ currentTime: new Date(this.form.timeRange[1]).getTime() });
+          } else if (options.type === "pre") {
+            // 查询当前查询时间段终点的数据
+            this.rangeChange({ currentTime: new Date(this.form.timeRange[0]).getTime() });
+          }
+        }
       } else {
         this.$errorTip(res.message);
         // this.clearPlayTimer();
       }
+    },
+
+    // 获取当前时间点的index
+    getIndex(args = {}) {
+      const { val } = args;
+      const startTime = new Date(this.form.timeRange[0]).getTime();
+
+      // next
+      return Math.floor(
+        (val - startTime) / 1000 / this.interval
+      );
+    },
+
+    // 获取当前时间点所在分段的终点时间戳
+    getSegmentEndTime(args = {}) {
+      const index = this.getIndex(args);
+      const startTime = new Date(this.form.timeRange[0]).getTime();
+
+      return startTime + index * this.interval * 1000 + (this.interval - 1) * 1000;
     },
 
     getIntervalTimeRange() {
@@ -778,8 +811,8 @@ export default {
       const maxIdx = Math.max(0, Math.floor(totalSeconds / this.interval));
       const clickedIdx = this.getRightCurrentTimeIndex(val.currentTime);
       this.currentTimeIndex = Math.min(clickedIdx, maxIdx);
-      // 归一化 currentTime 到当前区间左边界，防止以区间右端请求造成越过
-      this.currentTime = startTime + this.currentTimeIndex * this.interval * 1000;
+      // 归一化 currentTime 到前区间右边界，防止以区间右端请求造成越过
+      this.currentTime = startTime + (this.currentTimeIndex + 1) * this.interval * 1000 - 1000;
 
       alarmPlayback({
         currentTime: this.currentTime,
