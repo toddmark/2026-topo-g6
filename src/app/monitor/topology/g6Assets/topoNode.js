@@ -1,4 +1,5 @@
 import G6 from "@antv/g6";
+import { getObject } from "@/utils/index";
 import { nodeLabelOptions } from "../constant";
 import { formatUptime, formatTextColor } from "./utils";
 
@@ -13,7 +14,8 @@ const TopoNode = (options, unregister) => {
     return;
   }
 
-  const { labelColor, alarmLevel, ref, ALARMLEVEL: AlarmLevel } = options;
+  const { labelColor, alarmLevel, ref } = options;
+  const AlarmLevel = getObject(options.ALARMLEVEL);
 
   G6.registerNode(
     nodeName,
