@@ -21,7 +21,7 @@
           />
           <div class="health-view-report-content">
             <div class="report-header">
-              <div class="report-score-chart" ref="reportScoreChart"></div>
+              <div v-if="reportComputed.issueCount > 0" class="report-score-chart" ref="reportScoreChart"></div>
               <div class="report-title-container">
                 <div class="report-title-up">
                   <div class="report-title">
