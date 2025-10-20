@@ -1,5 +1,5 @@
 <template>
-  <div class="container resource-container">
+  <div class="container resource-container" v-loading="currentLoading">
     <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
         <div class="search-wrapper">

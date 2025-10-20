@@ -184,6 +184,7 @@ export default {
       ipPageCopy: [],
       hideZeroLeafNode: true,
       treeDataCopy: [],
+      currentLoading: false,
       debounceUtil: new DebounceUtil(),
     }
   },
@@ -380,6 +381,8 @@ export default {
         }).catch(err => {
           // this.$message.error("数据读取失败:" + err);
           this.$errorTip("数据读取失败:" + err);
+        }).finally(() => {
+          this.currentLoading = false;
         });
       } else {
         this.isExport = false
@@ -742,6 +745,7 @@ export default {
         if (node != null) {
           this.formName = this.__getMetaForm(node.data.name, "RESOURCE", "config");
           this.tableLoaded = false;
+          this.currentLoading = true;
           formService.get(this.formName).then(res => {
             if (res.status == 200) {
               const actions = [];
