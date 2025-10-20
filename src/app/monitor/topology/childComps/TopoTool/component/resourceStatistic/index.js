@@ -26,6 +26,12 @@ export default {
     };
   },
 
+  computed: {
+    disabledConfirm() {
+      return this.resourceTypePage.length === 0 || this.$refs.resourceTypeTable.getSelection().length === 0;
+    }
+  },
+
   mounted() {},
 
   methods: {
