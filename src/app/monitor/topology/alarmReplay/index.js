@@ -23,6 +23,7 @@ import GraphTool from "../g6Class/graph.c";
 import TimeRangeSlider from "./component/timeRangeSlider/index.vue";
 import NodeTool from "../g6Class/node.c";
 import { alarmPlaybackReq } from "./utils/request";
+import { getDefaultConfig } from "./utils/config";
 
 export default {
   name: "AlarmReplay",
@@ -55,6 +56,7 @@ export default {
       // 每10秒一个分段
       interval: 10,
       alarmPlayNextTimer: null,
+      config: getDefaultConfig(),
       topologyId: "",
       playing: false,
       slider: 0,
@@ -233,6 +235,9 @@ export default {
                   : "#000000",
             };
           }
+
+          this.config = config;
+
           const nodesResourceIds =
             data.elements.filter((item) => item.resourceId) || [];
           const linksResourceIds =
