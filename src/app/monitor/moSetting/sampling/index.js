@@ -3,6 +3,7 @@ import { validateIp } from "@/components/hite/ip/rule";
 import { splitString, getArray } from "@/utils/index";
 import conditionTableVue from "@/app/monitor/moSetting/syslogSetting/conditionTable";
 import metaResource from "@/app/components/meta/resource/index.vue";
+import DebounceUtil from "@/utils/lodash/debounceUtil";
 import { syslogLevel, syslogType } from "./constant";
 import {
   getDefaultSamplingForm,
@@ -30,12 +31,16 @@ export default {
   },
   created() {
     this.loadPage();
+    this.initDebounce();
   },
   mounted() {
     const resourceRoot = this.__getMetaClass("Resource");
     if (resourceRoot) {
       this.resourceInfo([resourceRoot]);
     }
+  },
+  beforeDestroy() {
+    this.destroyDebounce();
   },
   data() {
     return {
@@ -306,6 +311,7 @@ export default {
       // 执行后服务需要一段时间才能完成启动/停止，状态是通过时间来计算的，后端没法依据事件消息主动通知前端，前端可以按照一定频率刷新该页面
       isOpenBeeper: false, // 是否开启轮询页面列表的定时器
       changingStatusItemsMap: new Map(), // 正在启动/停止的服务列表，key: 服务id, value: 对象数据
+      debounceUtil: new DebounceUtil(),
     };
   },
   methods: {
@@ -337,6 +343,13 @@ export default {
     },
     refreshPage() {
       this.loadPage();
+    },
+    initDebounce() {
+      this.debounceUtil.add(this.refreshPage, 2000);
+    },
+    destroyDebounce() {
+      this.debounceUtil.removeAll();
+      this.debounceUtil = null;
     },
     handleInstallModeChange({ data, value }) {
       // 非分布式部署时
