@@ -390,11 +390,11 @@
         <hite-button @click="confirmTrapReceive">保存</hite-button>
       </div>
     </hite-dialog>
-    <hite-beeper
+    <!-- <hite-beeper
       type="websocket"
       topics="app_account_member"
-      @beep="refreshPage"
-    ></hite-beeper>
+      @beep="debounceUtil.call(refreshPage)"
+    ></hite-beeper> -->
     <hite-beeper
       v-if="isOpenBeeper"
       type="timer"
