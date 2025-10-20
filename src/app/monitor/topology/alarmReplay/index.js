@@ -482,11 +482,17 @@ export default {
         return;
       }
 
-      const resTime = this.getIntervalTimeRange();
+      // 使用“下一段”的左边界作为请求时间，避免越过位于边界的告警
+      const startTime = new Date(this.form.timeRange[0]).getTime();
+      const endTime = new Date(this.form.timeRange[1]).getTime();
+      const totalSeconds = Math.max(0, Math.floor((endTime - startTime) / 1000));
+      const maxIdx = Math.max(0, Math.floor(totalSeconds / this.interval));
+      const nextIdx = Math.min(this.currentTimeIndex + 1, maxIdx);
+      const nextLeft = startTime + nextIdx * this.interval * 1000;
 
       // 请求下一次数据
       const params= {
-        currentTime: resTime.right,
+        currentTime: nextLeft,
         playNextTime: null,
         rangStartTime: this.form.timeRange[0],
         rangEndTime: this.form.timeRange[1],
@@ -765,12 +771,19 @@ export default {
       });
     },
     rangeChange(val) {
-      this.currentTime = val.currentTime;
-      this.currentTimeIndex = this.getRightCurrentTimeIndex(val.currentTime);
+      // 以点击区间为基准，不提前 +1，避免下一次跳过紧邻的红色三角区间
+      const startTime = new Date(this.form.timeRange[0]).getTime();
+      const endTime = new Date(this.form.timeRange[1]).getTime();
+      const totalSeconds = Math.max(0, Math.floor((endTime - startTime) / 1000));
+      const maxIdx = Math.max(0, Math.floor(totalSeconds / this.interval));
+      const clickedIdx = this.getRightCurrentTimeIndex(val.currentTime);
+      this.currentTimeIndex = Math.min(clickedIdx, maxIdx);
+      // 归一化 currentTime 到当前区间左边界，防止以区间右端请求造成越过
+      this.currentTime = startTime + this.currentTimeIndex * this.interval * 1000;
 
       alarmPlayback({
-        currentTime: this.currentTime + (this.interval - 1) * 1000,
-        playNextTime: this.currentTime + (this.interval - 1) * 1000,
+        currentTime: this.currentTime,
+        playNextTime: this.currentTime,
         rangStartTime: this.form.timeRange[0],
         rangEndTime: this.form.timeRange[1],
         topologyId: Number(this.topologyId),
