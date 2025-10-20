@@ -93,7 +93,7 @@
           <span v-else class="exception-text">断开</span>
         </template>
         <template v-if="data.column.name === 'cpu'">
-          <span :class="data.row.cpuException && 'exception-text'">{{
+          <span :class="(data.row.cpuException || __isEmptyStrOrNull(data.row.cpu)) && 'exception-text'">{{
             data.row.cpu || "未响应"
           }}</span>
         </template>
