@@ -28,8 +28,11 @@ export default {
 
   computed: {
     disabledConfirm() {
-      return this.resourceTypePage.length === 0 || this.$refs.resourceTypeTable.getSelection().length === 0;
-    }
+      return (
+        this.resourceTypePage.length === 0 ||
+        this.$refs.resourceTypeTable.getSelection().length === 0
+      );
+    },
   },
 
   mounted() {},
@@ -59,6 +62,7 @@ export default {
             offLine: 0,
             unknown: 0,
             name: item[0],
+            rootClass: this.__getMetaBloods(item[0]),
           };
 
           item[1].forEach((device) => {
@@ -77,9 +81,7 @@ export default {
           this.tableData.push(row);
         });
 
-        this.tableData.sort((a, b) => {
-          return b.count - a.count;
-        });
+        this.sortTableData();
       } catch (error) {
         console.error(error);
       }
@@ -96,7 +98,7 @@ export default {
         if (parent && parent.length > 1) {
           rootName = parent.at(-2);
         }
-        if (["host","terminal"].includes(rootName)) {
+        if (["host", "terminal"].includes(rootName)) {
           // 服务器取资源关系中的第二个父节点
           rootName = parent.at(-3);
         } else if (rootName === "device") {
@@ -113,7 +115,7 @@ export default {
             metaClass: rootClass,
             name: rootName,
             id: index,
-            seflType: [type.name]
+            seflType: [type.name],
           });
         }
         const ifExistItem = pageData.find((item) => item.name === rootName);
@@ -181,5 +183,22 @@ export default {
           this.closeDialog();
         });
     },
-  },
-};
+    sortTableData() {
+      this.tableData.sort((a, b) => {
+        const aRoot = a.rootClass || [];
+        const bRoot = b.rootClass || [];
+
+        const aParent = aRoot.length >= 2 ? aRoot[aRoot.length - 2] : '';
+        const bParent = bRoot.length >= 2 ? bRoot[bRoot.length - 2] : '';
+
+        if (aParent === bParent) {
+          const aLast = aRoot.length >= 1 ? aRoot[aRoot.length - 1] : '';
+          const bLast = bRoot.length >= 1 ? bRoot[bRoot.length - 1] : '';
+          return aLast.localeCompare(bLast);
+        }
+
+        return aParent.localeCompare(bParent);
+      });
+    },
+  }
+}
