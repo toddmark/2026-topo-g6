@@ -142,7 +142,9 @@ export const getLayoutMap = (params = {}) => {
       type: "radial",
       nodeSize: 600,
       preventOverlap: true, // 可选，必须配合 nodeSize
-      strictRadial: false, // 可选
+      strictRadial: true, // 可选
+      unitRadius: 200,
+      maxPreventOverlapIteration: 1200,
       workerEnabled: true,
       workerScriptURL: `${location.origin}/static/js/antv.layout.min.js`,
     },
