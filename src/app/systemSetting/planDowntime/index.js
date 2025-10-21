@@ -40,6 +40,11 @@ export default {
             name: "status",
             label: "状态",
             type: "template",
+            options: [
+              { value: 0, label: "未开始" },
+              { value: 1, label: "运行中" },
+              { value: 2, label: "已完成" },
+            ],
             width: 100,
           },
         ],
