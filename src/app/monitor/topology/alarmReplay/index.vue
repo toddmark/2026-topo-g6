@@ -14,6 +14,7 @@
               end-placeholder="结束日期"
               value-format="yyyy-MM-dd HH:mm:ss"
               :picker-options="pickerOptions"
+              :disabled="playing"
             >
             </el-date-picker>
           </div>
@@ -32,7 +33,7 @@
         <div class="play-control-item">
           <label>告警类型</label>
           <div class="item-content">
-            <hite-checkbox-group class="check-list" v-model="alarmType" :disabled="!!form.timeRange">
+            <hite-checkbox-group class="check-list" v-model="alarmType" :disabled="playing" @change="formChange = true">
               <el-checkbox
                 v-for="(item, index) in alarmTypeOptions"
                 :label="item.value"
@@ -45,7 +46,7 @@
         <div class="play-control-item">
           <label>告警等级</label>
           <div class="item-content">
-            <hite-checkbox-group class="check-list" v-model="alarmLevel" :disabled="!!form.timeRange">
+            <hite-checkbox-group class="check-list" v-model="alarmLevel" :disabled="playing" @change="formChange = true">
               <el-checkbox
                 v-for="(item, index) in Object.keys(
                   alarmLevelOptions
@@ -143,7 +144,7 @@
                 产生告警恢复
               </div>
             </div>
-            <el-popover placement="bottom-start" v-model="helpVisible">
+            <el-popover placement="bottom-start">
               <div class="alarm-replay-tip-main">
                 <ul>
                   <li>开启播放后，会依次播放关键时间节点(产生新告警、产生告警恢复)的拓扑图变化，自动跳过没有变化的时间段。也可以手动拖动进度条到任意时间点查看拓扑图情况</li>
@@ -169,7 +170,7 @@
         </div>
       </div> -->
     </div>
-    <div v-if="form.timeRange && form.timeRange[0]" class="time-scan-container" ref="timeScan">
+    <div v-if="repaintTimeline" class="time-scan-container" ref="timeScan">
       <div :style="timeScanStyle" class="time-scan">
         <TimeRangeSlider
           ref="timeRangeSlider"
@@ -214,6 +215,7 @@
     border-bottom: 1px solid var(--basic-border-color);
 
     .replay-btn {
+      margin-left: 1px;
       line-height: 22px;
 
       ::v-deep i {

@@ -79,7 +79,6 @@ export default {
       },
       page: [],
       pageCopy: [],
-      helpVisible: false,
 
       pickerOptions: {
         disabledDate(time) {
@@ -88,6 +87,7 @@ export default {
           return time.getTime() > todayEnd.getTime();
         },
       },
+      formChange: false,
     };
   },
   watch: {
@@ -181,6 +181,10 @@ export default {
       return {
         width: (total / span) * 8 + "px",
       };
+    },
+
+    repaintTimeline() {
+      return this.form.timeRange && this.form.timeRange[0];
     },
   },
   methods: {
@@ -448,12 +452,16 @@ export default {
 
     // 播放
     play() {
+      if (this.checkFormChange()) {
+        return;
+      }
       const valid = this.validateBeforePlayNext();
       if (!valid) {
         return;
       }
       this.playing = true;
       this.playNext();
+      this.checkTimelineRepaint();
     },
 
     // 暂停
@@ -474,6 +482,9 @@ export default {
 
     // 播放下一次
     async playNext() {
+      if (this.checkFormChange()) {
+        return;
+      }
       // 操作前，关闭自动播放
       this.clearAlarmPlayNextTimer();
       const resTime = this.getIntervalTimeRange();
@@ -501,6 +512,9 @@ export default {
 
     // 播放上一次
     async playPrevious() {
+      if (this.checkFormChange()) {
+        return;
+      }
       const valid = this.validateBeforePlayPrevious();
       if (!valid) {
         return;
@@ -529,6 +543,20 @@ export default {
       // 如果正在播放，那么需要重新开启自动播放
       if (this.playing) {
         this.startAlarmPlayNextTimer();
+      }
+    },
+
+    checkFormChange() {
+      if (this.formChange) {
+        this.$message.error("发现参数被修改，已重新绘制告警面板");
+        this.formChange = false;
+        const lastTimeRange = this.form.timeRange;
+        this.form.timeRange = null;
+        this.$nextTick(() => {
+          this.form.timeRange = lastTimeRange;
+          this.resetToStart();
+        });
+        return true;
       }
     },
 
@@ -928,6 +956,6 @@ export default {
     getRightCurrentTimeIndex(val) {
       const startTime = new Date(this.form.timeRange[0]).getTime();
       return Math.floor((val - startTime) / 1000 / this.interval);
-    }
+    },
   },
 };

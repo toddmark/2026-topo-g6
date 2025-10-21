@@ -89,7 +89,6 @@ export default {
       this.renderTimeSlider();
     },
     rangeEnd(newVal) {
-      console.log('newVal',newVal);
       this.rangeEnd = Math.floor(newVal / this.spaceWidth) * this.spaceWidth;
     },
     alarmList(newVal) {
