@@ -104,7 +104,7 @@ export default {
             },
           ],
         },
-        sort: { column: "startTime", order: "desc" },
+        sort: { column: "planStartTime", order: "desc" },
       },
     };
   },
@@ -117,6 +117,10 @@ export default {
      * @param {Object} config - 查询配置参数
      */
     loadPage(config) {
+      if (config.sort.column === "planPeriod") {
+        config.sort.column = 'planStartTime';
+      }
+
       planDowntimeService.queryShutdownPlanPage(config).then((res) => {
         if (res.status == 200) {
           this.page = res.data.rows;

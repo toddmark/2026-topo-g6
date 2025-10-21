@@ -509,9 +509,11 @@ export default {
                 originalCondition.condition = "OR";
                 newCondition.condition = "OR";
                 newCondition.comparison = "EQ";
-
+                console.log('ft',ft);
                 newFilters.push(this.__newFilter(originalCondition));
-                newFilters.push(this.__newFilter(newCondition));
+                if (!this.IfTypeIsDate(ft.type)) {
+                  newFilters.push(this.__newFilter(newCondition));
+                }
                 console.log(newFilters)
                 config.filters.push(this.__andFilters(config.filters, { filters: newFilters, condition: "AND" }));
               } else {
