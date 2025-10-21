@@ -1011,6 +1011,8 @@ export default {
       // plc资源刷新时，开启profinet扫描
       if (isPlc) {
         this.form.profinetScan = 1;
+      } else {
+        this.form.profinetScan = 0;
       }
 
       if (this.form.metaClass === "bmc") {
