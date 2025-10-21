@@ -325,7 +325,7 @@ export default {
           const createDiv = document.createElement('div');
           createDiv.className = 'time-tick-create';
           const createSpan = document.createElement('span');
-          createSpan.className = 'create-icon icon el-icon-caret-bottom';
+          createSpan.className = 'create-icon';
           createDiv.appendChild(createSpan);
           fragment.appendChild(createDiv);
         }
@@ -334,7 +334,7 @@ export default {
           const recoverDiv = document.createElement('div');
           recoverDiv.className = 'time-tick-recover';
           const recoverSpan = document.createElement('span');
-          recoverSpan.className = 'recover-icon icon el-icon-caret-top';
+          recoverSpan.className = 'recover-icon';
           recoverDiv.appendChild(recoverSpan);
           fragment.appendChild(recoverDiv);
         }
