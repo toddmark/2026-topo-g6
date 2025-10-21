@@ -130,6 +130,36 @@
             </el-tooltip>
           </div>
         </div>
+        <div class="play-control-item">
+          <div class="tips">
+            <div class="title">提示</div>
+            <div class="content">
+              <div class="new-alarm">
+                <div class="create-example-icon"></div>
+                产生新告警
+              </div>
+              <div class="recover-alarm">
+                <div class="recover-example-icon"></div>
+                产生告警恢复
+              </div>
+            </div>
+            <el-popover placement="bottom-start" v-model="helpVisible">
+              <div class="alarm-replay-tip-main">
+                <ul>
+                  <li>开启播放后，会依次播放关键时间节点(产生新告警、产生告警恢复)的拓扑图变化，自动跳过没有变化的时间段。也可以手动拖动进度条到任意时间点查看拓扑图情况</li>
+                  <li>时间轴上的刻度颜色代表当前时间点的最高异常等级的颜色</li>
+                </ul>
+                <div class="pic">
+                  <img v-if="$$theme === 'dark'" src="/static/images/topo/alarm_repaly_tip_dark.png" />
+                  <img v-else src="/static/images/topo/alarm_repaly_tip_light.png" />
+                </div>
+              </div>
+              <div slot="reference" class="icon-container">
+                <hite-svg-theme icon="#icon-a-ziyuan1" />
+              </div>
+            </el-popover>
+          </div>
+        </div>
       </div>
       <!-- <div class="play-control-footer">
         <div class="play-control-item">
@@ -267,7 +297,7 @@
         }
 
         &:nth-child(n + 2) {
-          margin-left: 30px;
+          margin-left: 20px;
         }
       }
     }
@@ -283,6 +313,52 @@
           margin-right: 6px;
         }
       }
+    }
+  }
+
+  .tips {
+    display: flex;
+    white-space: nowrap;
+    align-items: center;
+    color: var(--basic-font-color);
+    .icon-container {
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .content {
+      display: flex;
+      margin-left: 4px;
+      align-items: center;
+    }
+    .new-alarm {
+      display: flex;
+      align-items: center;
+    }
+    .recover-alarm {
+      display: flex;
+      align-items: center;
+      margin-left: 8px;
+    }
+    .create-example-icon {
+      width: 0;
+      height: 0;
+      /* Downward equilateral triangle, side = 10px, height ~= 8.66px */
+      border-width: 10px 5px 0 5px;
+      border-style: solid;
+      border-color: #F84040 transparent  transparent transparent;
+      margin-right: 2px;
+    }
+    .recover-example-icon {
+      width: 0;
+      height: 0;
+      /* Upward equilateral triangle, side = 10px, height ~= 8.66px */
+      border-width: 0 5px 10px 5px;
+      border-style: solid;
+      border-color: transparent transparent #4caf39 transparent;
+      margin-right: 2px;
     }
   }
 
@@ -336,6 +412,27 @@
   }
   .time-scan {
     // min-width: 100%;
+  }
+}
+</style>
+
+<style lang="scss">
+.alarm-replay-tip-main {
+  padding: 12px;
+  width: 348px;
+  ul {
+    margin: 0;
+    padding: 0;
+    margin-left: 20px;
+    margin-top: -6px;
+    li {
+      list-style: disc;
+      margin-top: 6px;
+    }
+  }
+
+  .pic {
+    margin-top: 6px;
   }
 }
 </style>

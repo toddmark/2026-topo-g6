@@ -79,6 +79,7 @@ export default {
       },
       page: [],
       pageCopy: [],
+      helpVisible: false,
 
       pickerOptions: {
         disabledDate(time) {
