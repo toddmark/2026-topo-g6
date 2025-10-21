@@ -177,7 +177,10 @@ export default {
         if (!ele.config) {
           ele.config = {}
         }
-        ele.config.nodeLabelType = this.topoConfig.nodeLabelType
+
+        if (!ele.config.nodeLabelType || typeof ele.config.nodeLabelType === "string") {
+          ele.config.nodeLabelType = this.topoConfig.nodeLabelType
+        }
       })
 
       // 对每条线应用全局的linkLabelType
