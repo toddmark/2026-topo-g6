@@ -420,10 +420,10 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
       edge.style.lineDash = edge.style.lineDash[0];
     }
 
-    if (EdgeTool.isBlockLink(edge)) {
-      edge.config.disableLineDash = true;
-    } else {
-    }
+    // if (EdgeTool.isBlockLink(edge)) {
+    //   edge.config.disableLineDash = true;
+    // } else {
+    // }
 
     // label 为空就不会渲染，需要所有的label 必须渲染的处理
     // if (!label) {
