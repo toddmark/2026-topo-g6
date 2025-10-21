@@ -244,7 +244,7 @@ export default {
         item.update({});
       });
 
-      this.sortLayerOrder();
+      // this.sortLayerOrder();
       this.graph.getEdges().map((item) => {
         item.enableCapture(true);
       });

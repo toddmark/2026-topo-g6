@@ -542,7 +542,6 @@ export default {
         this.tempCanvasPos.zoom &&
         this.tempCanvasPos.canvasX
       ) {
-        console.log('this.tempCanvasPos.canvasX, this.tempCanvasPos.canvasY',this.tempCanvasPos.canvasX, this.tempCanvasPos.canvasY);
         graph.zoom(this.tempCanvasPos.zoom);
         graph.translate(this.tempCanvasPos.canvasX, this.tempCanvasPos.canvasY);
       } else {

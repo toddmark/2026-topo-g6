@@ -7,6 +7,7 @@
         >重连</hite-button
       >
       <hite-button v-if="!isFullScreen" plain style="float: right;" @click.stop="fullScreen">全屏</hite-button>
+      <h3 v-if="isFullScreen" class="ip-tip-title">当前登录的地址是 {{ config.params.ipAddress }}</h3>
     </p>
     <div class="window" id="windowCmd">
       <div class="xterm-cmd">
@@ -273,5 +274,9 @@ export default {
   padding: 20px 10px;
   overflow: auto;
   /* background: #002833; */
+}
+.ip-tip-title {
+  text-align: center;
+  color: var(--basic-bg-color);
 }
 </style>

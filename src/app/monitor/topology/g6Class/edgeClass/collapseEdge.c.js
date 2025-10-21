@@ -34,6 +34,7 @@ class CollapseEdge extends EdgeTool {
         }
       });
 
+      // 合并链路求总共的告警数量
       edges.forEach((edge) => {
         if (edge.maxLevel === maxLevel) {
           maxAlarmCount += edge.alarmCount;
@@ -41,19 +42,25 @@ class CollapseEdge extends EdgeTool {
       })
 
       // 创建新的聚合链路
-      this.collapseEdges.push(
-        graph.addItem("edge", {
-          id: `aggregate-${key}`,
-          config: {
-            notSave: true,
-          },
-          source: source,
-          target: target,
-          alarmCount: maxAlarmCount,
-          maxLevel: maxLevel,
-          isAggregate: true, // 标记为聚合链路
+      const aggregateEdge = graph.addItem("edge", {
+        id: `aggregate-${key}`,
+        config: {
+          notSave: true,
+        },
+        source: source,
+        target: target,
+        alarmCount: maxAlarmCount,
+        maxLevel: maxLevel,
+        isAggregate: true, // 标记为聚合链路
+      });
+      this.collapseEdges.push(aggregateEdge);
+
+      setTimeout(() => {
+        this.edges.forEach((edge) => {
+          const item = graph.findById(edge.id);
+          item?.toBack();
         })
-      );
+      }, 200);
     });
   }
 
@@ -67,6 +74,10 @@ class CollapseEdge extends EdgeTool {
     })
 
     this.collapseEdges = [];
+    this.edges.forEach((edge) => {
+      const item = graph.findById(edge.id);
+      item?.toBack();
+    })
   }
 }
 
