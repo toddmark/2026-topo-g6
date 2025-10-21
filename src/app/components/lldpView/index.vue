@@ -51,7 +51,7 @@ import lldpContextmenu from "@/app/components/lldpView/mixins/contextmenu/index.
 import registryLldpNode from "@/app/components/lldpView/asserts/lldpNode";
 import registryTopoNode from "@/app/monitor/topology/g6Assets/topoNode.js"
 import registryTopoNodeCard from "@/app/components/lldpView/asserts/topoNodeCard";
-import registryTopoCombo from "@/app/components/lldpView/asserts/topoCombo";
+import registryTopoCombo from "@/app/monitor/topology/g6Assets/topoCombo";
 import registryTopoEdge from "@/app/components/lldpView/asserts/topoEdge";
 import { updateArrowColor } from "@/app/monitor/topology/g6Assets/utils.js";
 import CollapseEdge from "@/app/monitor/topology/g6Class/edgeClass/collapseEdge.c.js";
@@ -451,6 +451,7 @@ export default {
       });
       registryTopoCombo({
         labelColor: this.config.labelColor,
+        ref: this,
       });
       registryTopoEdge({
         labelColor: this.config.lineTextColor,
@@ -604,7 +605,7 @@ export default {
           },
         },
         defaultCombo: {
-          type: "lldp-topo-combo",
+          type: "topo-combo",
           size: [200, 100], // The minimum size of the Combo
           padding: [30, 20, 20, 20],
           style: {
