@@ -1,6 +1,10 @@
 export default {
   name: "HiteMainList",
   props: {
+    config: {
+      type: Object,
+      default: () => {},
+    },
     layout: {
       type: String,
       default: "total, sizes, prev, pager, next",
@@ -66,17 +70,19 @@ export default {
   },
   methods: {
     onSizeChange(pageSize) {
-      this.loadPage();
+      this.config.pageSize = pageSize;
       this.$emit("update:pageSize", pageSize);
+      this.loadPage();
     },
     onPageNumChange(pageNum) {
-      this.loadPage();
+      this.config.pageNum = pageNum;
       this.$emit("update:currentPage", pageNum);
+      this.loadPage();
     },
     loadPage() {
       this.$emit("load", {
-        pageNum: this.currentPage,
-        pageSize: this.pageSize,
+        pageNum: this.config.pageNum,
+        pageSize: this.config.pageSize,
       });
     },
   },
