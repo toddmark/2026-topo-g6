@@ -138,7 +138,7 @@ const lldpEdgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
         },
       },
     }
-    
+
     if (edge.config?.isVirtualEdge) {
       if (edge.showLabel) {
         edge.config.linkLabelType = [linkLabelOptions[0].value];
@@ -506,7 +506,7 @@ const combosToServer = (g6CombosData) => {
       tempItem = { ...tempItem, id };
     }
 
-    if (type === "lldp-topo-combo") {
+    if (type === "topo-combo") {
       tempItem.type = "group";
     }
 
@@ -564,7 +564,7 @@ const combosToG6 = (serverCombosData, topoConfig) => {
     }
 
     if (combo.type === "group") {
-      combo.type = "lldp-topo-combo";
+      combo.type = "topo-combo";
     }
     if (combo.style.collapsedSubstituteIcon) {
       combo.collapsedSubstituteIcon = combo.style.collapsedSubstituteIcon;
