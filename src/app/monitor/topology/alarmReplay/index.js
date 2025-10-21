@@ -475,13 +475,6 @@ export default {
     async playNext() {
       // 操作前，关闭自动播放
       this.clearAlarmPlayNextTimer();
-      if (this.currentTime > +new Date(this.form.timeRange[1])) {
-        this.$errorTip("没有更多数据了");
-        this.currentTime = +new Date(this.form.timeRange[0]);
-        this.clearAlarmPlayNextTimer();
-        return;
-      }
-
       const resTime = this.getIntervalTimeRange();
 
       // 请求下一次数据
@@ -620,13 +613,27 @@ export default {
 
         // 没有数据了
         if (!playNextTime && alarmDataList?.length === 0) {
-          // 点击的是上一次
+          const lastTimeIndex = this.getLastIndex();
+
+          // 点击的是下一次
           if (options.type === "next") {
-            // 查询当前查询时间段起点的数据
-            this.rangeChange({ currentTime: new Date(this.form.timeRange[1]).getTime() });
+            // 当前是最后一个节点，点击下一次，查询当前查询时间段起点的数据
+            if (this.currentTimeIndex === lastTimeIndex) {
+              this.resetToStart();
+            } else {
+              this.$warn("没有更多数据了!");
+              // 当前不是最后一个节点，点击下一次，查询当前查询时间段终点的数据
+              this.resetToEnd();
+            }
           } else if (options.type === "pre") {
-            // 查询当前查询时间段终点的数据
-            this.rangeChange({ currentTime: new Date(this.form.timeRange[0]).getTime() });
+            // 当前是第一个节点，点击上一次，查询当前查询时间段终点的数据
+            if (this.currentTimeIndex === 0) {
+              this.resetToEnd();
+            } else {
+              // 当前不是第一个节点，点击上一次，查询当前查询时间段起点的数据
+              this.$warn("没有更多数据了!");
+              this.resetToStart();
+            }
           }
         }
       } else {
@@ -635,15 +642,36 @@ export default {
       }
     },
 
+    resetToStart() {
+      this.currentTimeIndex = 0;
+      this.currentTime = +new Date(this.form.timeRange[0]);
+      // 查询当前查询时间段起点的数据
+      this.rangeChange({ currentTime: this.currentTime });
+    },
+
+    resetToEnd() {
+      const lastTimeIndex = this.getLastIndex();
+      // 当前不是最后一个节点，点击下一次，查询当前查询时间段终点的数据
+      this.currentTimeIndex = lastTimeIndex;
+      this.currentTime = +new Date(this.form.timeRange[1]);
+      // 查询当前查询时间段起点的数据
+      this.rangeChange({ currentTime: this.currentTime });
+    },
+
+    getLastIndex() {
+      const lastTimeIndex = this.getIndex({
+        val: new Date(this.form.timeRange[1]).getTime(),
+      });
+      return lastTimeIndex;
+    },
+
     // 获取当前时间点的index
     getIndex(args = {}) {
       const { val } = args;
       const startTime = new Date(this.form.timeRange[0]).getTime();
 
       // next
-      return Math.floor(
-        (val - startTime) / 1000 / this.interval
-      );
+      return Math.floor((val - startTime) / 1000 / this.interval);
     },
 
     // 获取当前时间点所在分段的终点时间戳
@@ -651,7 +679,9 @@ export default {
       const index = this.getIndex(args);
       const startTime = new Date(this.form.timeRange[0]).getTime();
 
-      return startTime + index * this.interval * 1000 + (this.interval - 1) * 1000;
+      return (
+        startTime + index * this.interval * 1000 + (this.interval - 1) * 1000
+      );
     },
 
     getIntervalTimeRange() {
