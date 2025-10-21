@@ -178,7 +178,7 @@ export default {
       const total = this.timeLineTotalTime;
       const span = this.interval;
       return {
-        width: (total / span) * 10 + "px",
+        width: (total / span) * 8 + "px",
       };
     },
   },

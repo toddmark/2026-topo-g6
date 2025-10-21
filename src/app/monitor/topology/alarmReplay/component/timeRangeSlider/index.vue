@@ -32,13 +32,13 @@
     position: relative;
     margin-left: 65px;
     width: 100%;
-    height: 70px;
+    height: 65px;
     border-radius: 4px;
     cursor: pointer;
     user-select: none;
 
     .ticks-container {
-      height: 70%;
+      height: 50%;
       position: absolute;
       top: 15px;
       left: 0;
@@ -57,7 +57,7 @@
       .handle {
         position: absolute;
         width: 3px;
-        height: 70px;
+        height: 100%;
         background-color: #004f87;
         cursor: col-resize;
 
@@ -85,13 +85,13 @@
         .time-tick {
           position: absolute;
           width: 3px;
-          height: 22px;
+          height: 16px;
           background-color: #4caf39;
         }
         .time-label {
           position: absolute;
           margin-left: -65px;
-          bottom: -10px;
+          bottom: -25px;
           width: 130px;
           font-size: 12px;
           color: var(--basic-font-color);

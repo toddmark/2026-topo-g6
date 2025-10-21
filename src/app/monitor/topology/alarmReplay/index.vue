@@ -180,7 +180,7 @@
   }
 
   .play-control {
-    padding: 10px 118px 20px 30px;
+    padding: 10px;
     border-bottom: 1px solid var(--basic-border-color);
 
     .replay-btn {

@@ -51,6 +51,8 @@ export default {
       dragStartRangeEnd: 0,
       // 防抖定时器
       rangeChangeTimer: null,
+      // 间隔宽度
+      spaceWidth: 8,
     };
   },
   computed: {
@@ -60,11 +62,11 @@ export default {
         ? this.$refs.timeline.offsetWidth
         : 1000;
       const left = (this.rangeStart / this.totalTime) * 100;
-      const width = ((this.rangeEnd - this.rangeStart) / this.totalTime) * 100;
+      const width = (this.rangeEnd - this.rangeStart);
 
       return {
         left: `${left}%`,
-        width: `${width}%`,
+        width: `${width}px`,
       };
     },
     // 计算时长
@@ -87,7 +89,8 @@ export default {
       this.renderTimeSlider();
     },
     rangeEnd(newVal) {
-      this.rangeEnd = Math.floor(newVal / this.interval) * this.interval;
+      console.log('newVal',newVal);
+      this.rangeEnd = Math.floor(newVal / this.spaceWidth) * this.spaceWidth;
     },
     alarmList(newVal) {
       this.getTimeScanData();
@@ -133,8 +136,9 @@ export default {
       const timelineWidth = timelineRect.width;
       const clickRatio = clickX / timelineWidth;
 
+      console.log('event',clickX);
       // 设置rangeEnd为点击位置对应的时间
-      this.rangeEnd = clickRatio * this.totalTime;
+      this.rangeEnd = clickX;
 
       // 触发范围变更事件
       this.emitRangeChange();
@@ -283,16 +287,16 @@ export default {
         const timeLabelStamp =
           new Date(this.timeRange[0]).getTime() + this.interval * time * 1000;
         const timeLabel = this.__formatTime(timeLabelStamp);
-        if (count % 20 === 0) {
+        if (count % 30 === 0) {
           ticks += `<div class="time-label" style="left: ${
-            time * 10
+            time * this.spaceWidth
           }px;">${timeLabel}</div>`;
         }
         count++;
         // 添加刻度线元素，固定宽度为5px
         ticks += `
           <div class="time-tick" data-index="${time}" data-timeStamp="${new Date(timeLabelStamp).toLocaleString()}" style="left: ${
-          time * 10
+          time * this.spaceWidth
         }px; width: 3px;"></div>
         `;
       }
