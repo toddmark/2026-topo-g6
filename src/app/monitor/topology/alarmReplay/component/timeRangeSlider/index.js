@@ -278,7 +278,7 @@ export default {
       let ticks = "";
       let count = 0;
 
-      for (let time = 0; time <= this.TotalTick; time++) {
+      for (let time = 0; time < this.TotalTick; time++) {
         // 每隔20个刻度线添加一个时间标签
         const timeLabelStamp =
           new Date(this.timeRange[0]).getTime() + this.interval * time * 1000;
@@ -291,7 +291,7 @@ export default {
         count++;
         // 添加刻度线元素，固定宽度为5px
         ticks += `
-          <div class="time-tick" data-index="${time}" data-timeStamp=${timeLabelStamp} style="left: ${
+          <div class="time-tick" data-index="${time}" data-timeStamp="${new Date(timeLabelStamp).toLocaleString()}" style="left: ${
           time * 10
         }px; width: 3px;"></div>
         `;
