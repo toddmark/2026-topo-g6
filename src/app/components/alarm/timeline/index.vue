@@ -10,10 +10,9 @@
     <div class="main-list-container">
       <hite-main-list
         ref="mainList"
-        :config="pageConfig"
         :list="pageList"
         :currentPage.sync="pageConfig.pageNum"
-        :pageSize="pageConfig.pageSize"
+        :pageSize.sync="pageConfig.pageSize"
         :total="pageConfig.total"
         @load="loadTimelinePage"
       >
