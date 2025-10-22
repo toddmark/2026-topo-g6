@@ -252,6 +252,7 @@ export default {
       }
       this.rangeChangeTimer = setTimeout(() => {
         this.$emit("range-change", {
+          spaceWidth: this.spaceWidth,
           start: this.rangeStart,
           end: this.rangeEnd,
           duration: this.duration,

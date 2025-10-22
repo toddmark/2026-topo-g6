@@ -862,15 +862,10 @@ export default {
       });
     },
     rangeChange(val) {
-      // 以点击区间为基准，不提前 +1，避免下一次跳过紧邻的红色三角区间
+      const currentIdx = val.duration / val.spaceWidth;
       const startTime = new Date(this.form.timeRange[0]).getTime();
-      const endTime = new Date(this.form.timeRange[1]).getTime();
-      const totalSeconds = Math.max(0, Math.floor((endTime - startTime) / 1000));
-      const maxIdx = Math.max(0, Math.floor(totalSeconds / this.interval));
-      const clickedIdx = this.getRightCurrentTimeIndex(val.currentTime);
-      this.currentTimeIndex = Math.min(clickedIdx, maxIdx);
-      // 归一化 currentTime 到前区间右边界，防止以区间右端请求造成越过
-      this.currentTime = startTime + (this.currentTimeIndex + 1) * this.interval * 1000 - 1000;
+      this.currentTimeIndex = currentIdx;
+      this.currentTime = startTime + currentIdx * this.interval * 1000 + 9000;
 
       alarmPlayback({
         currentTime: this.currentTime,
