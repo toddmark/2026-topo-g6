@@ -38,16 +38,32 @@ export default {
             name: "planStartTime",
             label: "计划开始时间",
             type: Date,
+            width: 180,
+            widthFixed: true,
             // hidden: true,
           },
           {
             name: "planEndTime",
             label: "计划结束时间",
             type: Date,
+            width: 180,
+            widthFixed: true,
             // hidden: true,
           },
-          { name: "startExecTime", label: "开始时间", type: Date, width: 180 },
-          { name: "endExecTime", label: "结束时间", type: Date, width: 180 },
+          {
+            name: "startExecTime",
+            label: "开始时间",
+            type: Date,
+            width: 180,
+            widthFixed: true,
+          },
+          {
+            name: "endExecTime",
+            label: "结束时间",
+            type: Date,
+            width: 180,
+            widthFixed: true,
+          },
           { name: "reason", label: "停机原因", width: 200 },
           {
             name: "status",
@@ -55,10 +71,11 @@ export default {
             type: "template",
             options: [
               { value: 0, label: "未开始" },
-              { value: 1, label: "运行中" },
+              { value: 1, label: "进行中" },
               { value: 2, label: "已完成" },
             ],
             width: 100,
+            widthFixed: true,
           },
         ],
         operation: {
@@ -136,7 +153,7 @@ export default {
      */
     loadPage(config) {
       if (config.sort.column === "planPeriod") {
-        config.sort.column = 'planStartTime';
+        config.sort.column = "planStartTime";
       }
 
       planDowntimeService.queryShutdownPlanPage(config).then((res) => {
