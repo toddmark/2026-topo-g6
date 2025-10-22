@@ -11,6 +11,13 @@ export default {
   },
   data() {
     return {
+      pickerOptions: {
+        disabledDate(time) {
+          const todayEnd = new Date();
+          todayEnd.setHours(0, 0, 0, 0); // 设置为当天最后一刻
+          return time.getTime() < todayEnd.getTime();
+        },
+      },
       form: {
         name: "",
         time: "",

@@ -50,6 +50,7 @@
                         placeholder="请选择开始时间"
                         format="yyyy-MM-dd HH:mm:ss"
                         value-format="yyyy-MM-dd HH:mm:ss"
+                        :picker-options="pickerOptions"
                       >
                       </hite-date-picker>
                     </hite-form-item>
