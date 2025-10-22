@@ -39,6 +39,7 @@ export default {
             label: "资源类型",
             width: 80,
             type: "meta",
+            searchOnKeyword: false,
           },
           {
             name: "monitorState",
