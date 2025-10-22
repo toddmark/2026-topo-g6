@@ -214,6 +214,7 @@ export default {
               value: value,
               type: column.type,
               label: column.label,
+              searchOnKeyword: column.searchOnKeyword,
               isBoolean: column.isBoolean ? true : false,
               enumName: column.enum,
               options: column.options,
@@ -331,6 +332,13 @@ export default {
         if (this.search.mode == "keywords") {
           if (!this.__isNullOrBlank(this.search.keywords)) {
             for (let col of this.search.columns) {
+              const { searchOnKeyword = true } = col;
+
+              // 如果不支持关键词搜索，则跳过
+              if (!searchOnKeyword) {
+                continue;
+              }
+
               if (col.enumName != null && col.enumName != '') {
                 const dictionaryCache = this.$store.getters.dictionaryInfo;
                 const dictInfo = dictionaryCache[col.enumName];
