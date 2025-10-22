@@ -2,6 +2,7 @@ import G6 from "@antv/g6";
 import {
   formatEdgeColor,
   formatTextColor,
+  formatComboCollapsedEdgeColor,
 } from "@/app/monitor/topology/g6Assets/utils.js";
 import { getPosIndex } from "./utils";
 
@@ -95,6 +96,59 @@ const TopoEdge = (options, unregister) => {
 
   }
 
+  function renderComboEdge(cfg, group) {
+    const shape = group.get("children")[0];
+    const mode = ref.graph?.getCurrentMode() || "default";
+    const alarmCircle = shape.getPoint(0.5);
+    const alarmCount = cfg.attrs.alarmCount;
+    const maxLevel = cfg.attrs.maxLevel;
+    if (alarmCount > 0 && mode === "default") {
+      if (maxLevel >= alarmLevel) {
+        group.addShape("marker", {
+          attrs: {
+            x: alarmCircle.x,
+            y: alarmCircle.y,
+            r: 10,
+            fill: AlarmLevel[maxLevel]?.color || "#f00",
+            symbol: "circle",
+          },
+          // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+          name: "combo-edge-alarm-marker-shape",
+        });
+      }
+
+      group.addShape("text", {
+        attrs: {
+          x: alarmCircle.x,
+          y: alarmCircle.y + 2,
+          textAlign: "center",
+          textBaseline: "middle",
+          text: Number(alarmCount) > 99 ? 99 : alarmCount,
+          fill: "white",
+          fontSize: 12,
+        },
+        // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+        name: "combo-edge-alarm-text-shape",
+      });
+    }
+
+    const result = formatComboCollapsedEdgeColor(cfg, {
+      AlarmLevel,
+      alarmFilter: alarmLevel,
+    });
+    shape.attrs.stroke = result.stroke;
+
+    if (cfg.attrs.deviceOff && (alarmCount === 0 || alarmCount === null)) {
+      const path = group.getChildren()[0];
+      path.attrs.lineDash = [10, 2, 2, 4];
+    }
+    // 在编辑折线时某些情况会出现 虚线变实线，在最后输出的地方拦截处理
+    if (result.lineDash === 4) {
+      shape.attrs.lineDash = [4];
+    }
+    group.toBack();
+  }
+
   function afterDraw(cfg, group) {
     const path = group.getChildren()[0];
     const text = group.getChildren()[1];
@@ -116,6 +170,11 @@ const TopoEdge = (options, unregister) => {
       attrs,
       deviceOff,
     } = cfg;
+
+    if (isComboEdge && attrs && attrs.collapsedEdges) {
+      renderComboEdge(cfg, group);
+      return;
+    }
 
     // 告警动画处理
     // const alarmCircle = shape.getPoint(0.5);
