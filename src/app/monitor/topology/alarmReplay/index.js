@@ -546,8 +546,13 @@ export default {
     },
 
     checkFormChange() {
+      // 在起点不需要校验
+      if (this.currentTimeIndex === 0) {
+        this.formChange = false;
+        return false;
+      }
       if (this.formChange) {
-        this.$message.error("发现参数被修改，已重新绘制告警面板");
+        // this.$message.error("发现参数被修改，已重新绘制告警面板");
         this.formChange = false;
         const lastTimeRange = this.form.timeRange;
         this.form.timeRange = null;
@@ -652,6 +657,7 @@ export default {
               this.$warn("没有更多数据了!");
               // 当前不是最后一个节点，点击下一次，查询当前查询时间段终点的数据
               this.resetToEnd();
+              this.pause();
             }
           } else if (options.type === "pre") {
             // 当前是第一个节点，点击上一次，查询当前查询时间段终点的数据
@@ -662,6 +668,10 @@ export default {
               this.$warn("没有更多数据了!");
               this.resetToStart();
             }
+          }
+        } else {
+          if (this.currentTimeIndex === this.getLastIndex()) {
+            this.pause();
           }
         }
       } else {
@@ -687,8 +697,9 @@ export default {
     },
 
     getLastIndex() {
+      const lastTime = new Date(this.form.timeRange[1]).getTime() - this.interval * 1000;
       const lastTimeIndex = this.getIndex({
-        val: new Date(this.form.timeRange[1]).getTime(),
+        val: lastTime,
       });
       return lastTimeIndex;
     },
