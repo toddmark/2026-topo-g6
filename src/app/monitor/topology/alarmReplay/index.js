@@ -862,10 +862,17 @@ export default {
       });
     },
     rangeChange(val) {
-      const currentIdx = val.duration / val.spaceWidth;
-      const startTime = new Date(this.form.timeRange[0]).getTime();
-      this.currentTimeIndex = currentIdx;
-      this.currentTime = startTime + currentIdx * this.interval * 1000 + 9000;
+      if (val.duration) {
+        // 点击告警播放轴
+        const startTime = new Date(this.form.timeRange[0]).getTime();
+        const currentIdx = val.duration / val.spaceWidth;
+        this.currentTimeIndex = currentIdx;
+        this.currentTime = startTime + currentIdx * this.interval * 1000 + 9000;
+      } else {
+        // 点击按钮
+        this.currentTimeIndex = this.getIndex({val: val.currentTime});
+        this.currentTime = val.currentTime;
+      }
 
       alarmPlayback({
         currentTime: this.currentTime,
