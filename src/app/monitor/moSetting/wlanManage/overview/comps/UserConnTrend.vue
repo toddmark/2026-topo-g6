@@ -139,7 +139,10 @@ export default {
             }
           },
           legend: {
-            data: ['用户连接数']
+            data: ['用户连接数'],
+            textStyle: {
+              color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626"
+            },
           },
           xAxis: {
             type: 'category',
