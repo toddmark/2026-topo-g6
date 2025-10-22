@@ -461,7 +461,6 @@ export default {
       }
       this.playing = true;
       this.playNext();
-      this.checkTimelineRepaint();
     },
 
     // 暂停

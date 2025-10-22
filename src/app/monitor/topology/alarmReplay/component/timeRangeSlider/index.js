@@ -81,7 +81,8 @@ export default {
   },
   watch: {
     currentTime(newVal) {
-      const offset = (newVal - new Date(this.timeRange[0]).getTime()) / 1000;
+      const startTime = new Date(this.timeRange[0]).getTime();
+      const offset =  Math.floor((newVal - startTime) / 1000 / this.interval) * this.spaceWidth;
       this.rangeEnd = offset;
       this.renderContainerScroll();
     },
