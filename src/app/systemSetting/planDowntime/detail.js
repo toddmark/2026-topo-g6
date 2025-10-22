@@ -22,6 +22,7 @@ export default {
         name: "",
         time: "",
         reason: "",
+        status: "",
       },
       rules: {
         name: [
@@ -62,6 +63,9 @@ export default {
     ifDetailMode() {
       return this.$ifDetailMode(this.$route.name);
     },
+    canBeEdit() {
+      return this.form.status === 0;
+    },
     ifEditMode() {
       return this.$ifEditMode(this.$route.name);
     },
@@ -69,7 +73,6 @@ export default {
      * 提交表单
      */
     submitForm() {
-      console.log('!!',);
       this.$refs.form.validate((valid) => {
         if (valid) {
           if (this.form.reason.length < 20) {
@@ -163,13 +166,14 @@ export default {
         .then((res) => {
           if (res.status === 200) {
             this.unsave = false;
-            const { name, planStartTime, planEndTime, reason } = res.data;
+            const { name, planStartTime, planEndTime, reason, status } = res.data;
             this.form.name = name;
             this.form.time = [
               this.__formatTime(planStartTime),
               this.__formatTime(planEndTime),
             ];
             this.form.reason = reason;
+            this.form.status = status;
             this.$watchPropsChange(['form'] )
           }
         });

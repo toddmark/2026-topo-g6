@@ -6,7 +6,7 @@
         <hite-button
           key="edie"
           type="primary"
-          v-if="ifDetailMode()"
+          v-if="ifDetailMode() && canBeEdit()"
           @click="goToEdit"
           >编辑</hite-button
         >
