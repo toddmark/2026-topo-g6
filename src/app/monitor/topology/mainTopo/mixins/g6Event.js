@@ -11,7 +11,7 @@ import {
   shouldInteraction,
   floatImageTool,
 } from "../../g6Assets/utils";
-import { node } from "clipboard";
+import { isNodeDiseditable } from "../utils";
 
 export default {
   data() {
@@ -282,8 +282,10 @@ export default {
       if (!shouldInteraction({ self: this })) {
         return;
       }
+
       const { item } = evt;
-      const { id, config, resourceId, resourceClass } = item.getModel();
+      const model = item.getModel();
+      const { id, config, resourceId, resourceClass } = model;
 
       const mode = this.graph.getCurrentMode();
       if (mode === "default") {
@@ -345,6 +347,8 @@ export default {
                 message: "已取消删除",
               });
             });
+          return false;
+        } else if (isNodeDiseditable({ model })) {
           return false;
         }
 

@@ -51,3 +51,11 @@ export const nodesToG6 = (nodes) => {
     return node;
   });
 };
+
+export const isNodeDiseditable = (args = {}) => {
+  const { model } = args;
+  // 是否是终端定位节点
+  const isTerminalNode = model.type === "topo-node-terminal";
+
+  return isTerminalNode;
+};
