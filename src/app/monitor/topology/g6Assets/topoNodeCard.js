@@ -323,8 +323,8 @@ const TopoNode = (options, unregister) => {
             attrs: {
               x: 1, // if want to center use (- width / 5)
               y: 1,
-              width: width / 50 * 20,
-              height: height / 50 * 20,
+              width: width / 50 * 28,
+              height: height / 50 * 16,
               img: '/static/images/topo/RM.svg',
             },
             name: 'rm-device-node-image-shape',

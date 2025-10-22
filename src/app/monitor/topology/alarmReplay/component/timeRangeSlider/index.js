@@ -136,7 +136,6 @@ export default {
       const timelineWidth = timelineRect.width;
       const clickRatio = clickX / timelineWidth;
 
-      console.log('event',clickX);
       // 设置rangeEnd为点击位置对应的时间
       this.rangeEnd = clickX;
 
