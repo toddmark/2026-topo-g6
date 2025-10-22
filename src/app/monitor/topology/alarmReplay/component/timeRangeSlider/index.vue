@@ -107,7 +107,7 @@
             width: 0;
             height: 0;
             /* Downward equilateral triangle, side = 10px, height ~= 8.66px */
-            border-width: 10px 5px 0 5px;
+            border-width: 10px 6px 0 6px;
             border-style: solid;
             border-color: #F84040 transparent  transparent transparent;
           }
@@ -117,13 +117,13 @@
           font-size: 20px;
           .recover-icon {
             position: absolute;
-            bottom: -34px;
+            bottom: -28px;
             left: 50%;
             transform: translateX(-50%);
             width: 0;
             height: 0;
             /* Upward equilateral triangle, side = 10px, height ~= 8.66px */
-            border-width: 0 5px 10px 5px;
+            border-width: 0 6px 10px 6px;
             border-style: solid;
             border-color: transparent transparent #4caf39 transparent;
           }
