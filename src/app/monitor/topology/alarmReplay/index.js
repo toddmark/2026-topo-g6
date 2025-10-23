@@ -18,7 +18,7 @@ import registryTopoNode from "../g6Assets/topoNode";
 import registryTopoNodeCard from "../g6Assets/topoNodeCard";
 import registryTopoCombo from "../g6Assets/topoCombo";
 import registryTopoEdge from "../g6Assets/topoEdge";
-import EdgeTool from "../g6Class/edge.c.js";
+import EdgeTool from "../g6Class/edgeClass/edge.c.js";
 import GraphTool from "../g6Class/graph.c";
 import TimeRangeSlider from "./component/timeRangeSlider/index.vue";
 import NodeTool from "../g6Class/node.c";
