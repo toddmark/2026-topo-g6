@@ -27,10 +27,16 @@ const queryWidgetById = (id) => {
   })
 }
 
-
+const refreshAll = (id) => {
+  return opsRequest({
+    url: `/api/v1/resource/object/updateResourcePortStatus/${id}`,
+    method: 'put',
+  })
+}
 
 export default {
   queryWidgetList,
   queryWidgetByName,
   queryWidgetById,
+  refreshAll,
 }

@@ -137,7 +137,6 @@ const deleteEventHandle = (
           deleteItems.push(event.item);
         }
       }
-
       if (deleteGroup.length === 0) {
         // 删除图元
         mainTopo.$refs.contextMenuDeleteDialog.virtualNodeDelete();

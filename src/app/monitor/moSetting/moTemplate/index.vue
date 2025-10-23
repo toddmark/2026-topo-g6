@@ -2,7 +2,7 @@
   <div class="container moTemplate-container">
     <left-right-template :leftWidth="230" height="100%">
       <div class="leftsideBody" slot="leftside">
-        <resource-tree
+        <resource-count-tree
           :nodeClick="moNodeClick"
           ref="resourceTree"
           @getFirstAbstractionNode="getFirstAbstractionNode"

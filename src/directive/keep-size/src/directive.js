@@ -6,8 +6,11 @@ function keepSizeOnLowResolution(el, binding, vnode) {
   // 如果不是低分辨率，就返回
   if (!lowResolution) return;
 
-  el.style.transform = `scale(${1 / zoom})`;
-  el.style.transformOrigin = "left top";
+  // 等待渲染完成
+  setTimeout(() => {
+    el.style.transform = `scale(${1 / zoom})`;
+    el.style.transformOrigin = "left top";
+  }, 0)
 }
 
 export default {

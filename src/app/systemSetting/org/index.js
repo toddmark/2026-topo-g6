@@ -51,11 +51,6 @@ export default {
           userName: '',
           id: '',
           parentId: '',
-          systemName: '',
-          systemTitle: '',
-          systemLogo: '',
-          systemFavicon: '',
-          systemAuthorization: '',
         },
         copyForm: null,
         seq: 1,
@@ -369,23 +364,6 @@ export default {
         if(!this.unsave && !this.hasNewOrg && !this.hasDelOrg) return;
         this.$refs.form.validate(async (valid) => {
           if (valid) {
-            // 根节点校验平台信息
-            if (this.form.parentId == null) {
-              this.form.systemName = this.form.systemName.trim();
-              const { systemName, systemTitle, systemLogo, systemFavicon } = this.form;
-              const ifHasSystemInfo = systemName.length || systemLogo;
-
-              if (!ifHasSystemInfo) {
-                return this.$message.error("请填写系统名称或配置系统LOGO");
-              }
-
-              const ifHasBrowserInfo = systemTitle.trim().length || systemFavicon;
-
-              if (!ifHasBrowserInfo) {
-                return this.$message.error("请填写浏览器名称或配置浏览器LOGO");
-              }
-            }
-
             if(this.treeData.length === 0 && this.form) {
               this.toAdd = true
               this.treeData.push(this.form)
@@ -398,14 +376,6 @@ export default {
               nodeData.userName = this.form.userName
               nodeData.id = this.form.id
               nodeData.parentId = this.form.parentId
-              // 根节点添加平台信息
-              if (this.form.parentId == null) {
-                nodeData.systemName = this.form.systemName
-                nodeData.systemTitle = this.form.systemTitle
-                nodeData.systemLogo = this.form.systemLogo
-                nodeData.systemFavicon = this.form.systemFavicon
-                nodeData.systemAuthorization = this.form.systemAuthorization
-              }
             }
             const newTreeData = JSON.parse(JSON.stringify(this.treeData))
             this.delFlagIds(newTreeData)
@@ -417,7 +387,6 @@ export default {
                 });
                 this.toAdd = false
                 this.edite = false
-                this.$store.dispatch('app/getSystemInfo');
               } else {
                 // this.$message.error(res.message);
                 this.$errorTip(res.message)

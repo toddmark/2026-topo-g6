@@ -32,6 +32,14 @@ const getEdgeClickItems = (mainTopo, item) => {
   }
 
   if (config) {
+    // 如果没有删除按钮，需要默认补齐
+    if (!config.contextMenuInfo.find(item => item.id === 4)) {
+      config.contextMenuInfo.push({
+        checked : true,
+        id : 4,
+        label : "删除资源",
+      })
+    }
     config.contextMenuInfo.forEach((item) => {
       if (item.checked) {
         const resourceInfo = getObject(model.config?.resourceInfo);

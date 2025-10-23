@@ -198,7 +198,7 @@
         </section>
       </div>
     </left-right-template>
-    <hite-dialog title="测试" class="common-dialog" :visible.sync="dialogTestVisible" width="1000px" height="336px" :close-on-click-modal="false" @close="closeTestDialog" :close-on-press-escape="false" :append-to-body="false">
+    <hite-dialog title="测试" class="common-dialog" :visible.sync="dialogTestVisible" width="1000px" height="336px" :close-on-click-modal="false" @close="closeTestDialog" :close-on-press-escape="false">
       <div class="dialog-wrapper">
         <hite-form :model="testForm" :rules="testRules" label-position="right" label-width="80px" ref="testForm" :disabled="started" class="dialog-form">
           <hite-row>
@@ -499,24 +499,22 @@
 </script>
 
 <style lang="scss">
-  .mib-container {
-    .visitKey-btn {
-      background: transparent;
-      border: 1px solid var(--basic-border-color);
-      text-align: center;
-      margin-left: 2px;
-      border-radius: 4px 4px 4px 4px;
+  .visitKey-btn {
+    background: transparent;
+    border: 1px solid var(--basic-border-color);
+    text-align: center;
+    margin-left: 2px;
+    border-radius: 4px 4px 4px 4px;
 
-      .append-icon {
-        padding-left: 12px;
-        padding-right: 12px;
-        height: 30px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        color: #39ADFF;
-      }
+    .append-icon {
+      padding-left: 12px;
+      padding-right: 12px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #39ADFF;
     }
   }
   .el-tabs {

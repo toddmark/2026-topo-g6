@@ -83,6 +83,7 @@
       :disableItems="discovery.disableItems"
       :hideMap="discovery.hideMap"
     ></discovery-dialog>
+    <ResourcePerformanceView ref="resourcePerformanceView" />
     <hite-beeper type="websocket" :topics="['meta_object_resource_create','meta_object_resource_delete']" @beep="refreshTree"></hite-beeper>
     <hite-beeper type="websocket" topics="meta_object_resource_change" @beep="refreshPage"></hite-beeper>
     <hite-beeper type="websocket" topics="meta_class" @beep="metaTreeChanges"></hite-beeper>

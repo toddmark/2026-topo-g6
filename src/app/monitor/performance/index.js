@@ -3,6 +3,7 @@ import formService from '@/api/form/formService.js';
 import formDataService from "@/api/form/formDataService.js";
 import discoveryMixin from "@/app/resource/db/discoveryMixin.js"
 import { getArray } from "@/utils/index";
+import ResourcePerformanceView from "@/app/monitor/topology/childComps/ResourcePerformanceView.vue";
 import { filterTree } from "@/utils/tree";
 
 export default {
@@ -10,6 +11,7 @@ export default {
   },
   mixins: [discoveryMixin],
   components: {
+    ResourcePerformanceView,
   },
   computed: {
   },
@@ -255,7 +257,7 @@ export default {
       }
     },
     goConfig(row) {
-      this.$toPage({ name: "resourceView", params: { id: row.id, meta: row.metaClass } });
+      this.$refs.resourcePerformanceView.openDialog(row.metaClass, row.id, "resource");
     },
     batch(val) {
       let selection = this.$refs.table.getSelection();
@@ -366,6 +368,32 @@ export default {
       }).catch(() => {
         this.hosts = {}
       })
+    },
+    async openResourceViewDialog(row) {
+      const formName = this.__getMetaForm(
+        row.metaClass,
+        "RESOURCE",
+        "performance"
+      );
+      const { resourceStatus, res } = await this.$isResourceDeleted({
+        form: formName,
+        id: row.id,
+      });
+
+      if (resourceStatus === "exist") {
+        this.closeIpTableDialog();
+        this.$nextTick(() => {
+          this.$refs.resourcePerformanceView.openDialog(
+            row.metaClass,
+            row.id,
+            "resource"
+          );
+        });
+      } else if (resourceStatus === "deleted") {
+        this.$message.warning("该资源已删除");
+      } else if (resourceStatus === "requestFailed") {
+        this.$error("读取资源失败", res);
+      }
     },
     async toResourceView(row) {
       const formName = this.__getMetaForm(row.metaClass, "RESOURCE", "performance");

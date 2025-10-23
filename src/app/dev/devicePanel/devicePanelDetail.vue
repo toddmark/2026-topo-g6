@@ -131,7 +131,7 @@
                 </div>
               </main>
               <section class="designer-content">
-                <div class="canvas" :style="{width: form.width + 'px', height: form.height + 'px', display: (form.shardType == 2 || form.shardType == 4)? 'flex': 'block'}">
+                <div v-hite-keep-size class="canvas" :style="{width: form.width + 'px', height: form.height + 'px', display: (form.shardType == 2 || form.shardType == 4)? 'flex': 'block'}">
                   <template v-if="form.shardType == 2 || form.shardType == 3">
                     <div class="canvas-segment sum-canvas" key="1" v-if="form.shardType == 2" :style="'height: 100%; width:' + (form.width * (100 - form.shardPercent) / 100) + 'px; border-right: 1px dashed var(--basic-border-color);'">
                       <div class="sum-wrapper">
@@ -267,7 +267,7 @@
                       </div>
                     </div>
                   </template>
-                  <div v-hite-keep-size class="canvas-segment panel-canvas" :style="'width: ' + panelWidth + 'px; height:' + panelHeight + 'px; padding: 1px 2px;'">
+                  <div class="canvas-segment panel-canvas" :style="'width: ' + panelWidth + 'px; height:' + panelHeight + 'px; padding: 1px 2px;'">
                     <img class="panel-background" :src="$getUrlByCode(form.background)" v-if="form.background" :style="'transform: translate(-50%, -50%)'">
                     <div :id="mountNodeId" key="3" style="display: flex; justify-content: center; align-items: center; width: 100%; height: 100%; overflow: hidden; position: absolute; left: 0px; top: 0px;"></div>
                   </div>

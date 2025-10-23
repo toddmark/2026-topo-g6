@@ -2,7 +2,7 @@
   <div class="container alarmRule-container">
     <left-right-template :leftWidth="230" height="100%">
       <div class="leftsideBody" slot="leftside">
-        <resource-tree
+        <resource-count-tree
           :nodeClick="getResourceMetrics"
           ref="resourceTree"
           v-if="!firstCreated"

@@ -6,7 +6,6 @@
     width="1300px"
     height="70%"
     top="9vh"
-    :append-to-body="false"
     showClose
     @close="closeSetting"
   >
