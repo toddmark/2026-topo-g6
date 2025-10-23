@@ -8,7 +8,7 @@ import formDataService from "@/api/form/formDataService.js";
 import rowPermission from "@/api/data/rowPermission.json";
 import { levelOrderTraversal, postOrderTraversal, preorderTraversal, flatTree } from "@/utils/tree";
 import { getArray } from "@/utils/index";
-import { getCategoryTree } from "@/api/topology";
+import { getCategoryTree, getByIdList } from "@/api/topology";
 import TopoTable from "./components/topoTable";
 import { topo, _viewId, _updateId, _deleteId, type2Key, checkedKeysSet, defaultIpRangeRoleCheckedKeys, onlyReadMenu } from "./utils/constant";
 
@@ -476,6 +476,8 @@ export default {
       this.topoPermission.disableAll.delete = !this.topoPermission.checkAll.view;
 
       this.topoPermission.tableData = tableData;
+      // 根据拓扑图顺序处理数据排序
+      this.sortTopoTable();
     },
     initCheckMenu(datas, type) {
       for(let i = 0; i < datas.length; i++) {
@@ -1098,5 +1100,19 @@ export default {
       });
       return filteredData;
     },
+    sortTopoTable(){
+      const idList = this.topoPermission.tableData.map(item => item.resourceId);
+      getByIdList(idList).then(res => {
+        // 按照返回顺序排序
+        if (res.status == 200) {
+          const sortArr = [];
+          res.data.forEach(item => {
+            const findItem = this.topoPermission.tableData.find(i => i.resourceId == item.id);
+            sortArr.push(findItem);
+          })
+          this.topoPermission.tableData = sortArr;
+        }
+      })
+    }
   },
 };

@@ -77,11 +77,11 @@ export const fetchCredentials = async ({ resourceId }) => {
 
 // 获取配置下发中，配置的凭据信息
 export const getChannel = async (args = {}) => {
-  const { resourceId, ip } = args;
+  const { resourceId, ip, metaClass } = args;
   const result = { success: false, res: null, name: "", message: "" };
 
   try {
-    const res = await credentialService.getChannel({ resourceId, ip });
+    const res = await credentialService.getChannel({ resourceId, ip, metaClass });
     const resData = getObject(res.data);
     const name = Object.keys(resData).find((name) => Boolean(resData[name]));
 
@@ -101,7 +101,7 @@ export const getChannel = async (args = {}) => {
 
 export const querySelectedCredential = async (params = {}) => {
   const result = { success: false, selectedCredential: null, message: "" };
-  const { resourceId, ip } = params;
+  const { resourceId, ip, metaClass } = params;
 
   try {
     // 获取凭据信息
@@ -109,7 +109,7 @@ export const querySelectedCredential = async (params = {}) => {
 
     if (credsResult.success) {
       // 获取配置下发中配置的凭据信息
-      const channelResult = await getChannel({ resourceId, ip });
+      const channelResult = await getChannel({ resourceId, ip, metaClass });
 
       if (channelResult.success) {
         result.success = true;

@@ -1,13 +1,7 @@
 <template>
   <div>
     <!-- -->
-    <hite-dialog
-      title="全局设置"
-      :visible.sync="visible"
-      width="60%"
-      top="10vh"
-      @close="closeDialog"
-    >
+    <hite-dialog title="全局配置" :visible.sync="visible" width="60%" top="10vh" @close="closeDialog">
       <hite-collapse>
         <hite-form
           :model="form"
@@ -438,7 +432,7 @@ export default {
       this.graph.getEdges().forEach((item) => {
         let isSelect = item.hasState("selected");
         let model = item.getModel();
-        if (model.config?.disableLineDash && model.config?.notSave) {
+        if (model.config?.disableLineDash || model.config?.notSave) {
           // 数据库中间件连线不处理 createHostToSoftwareLink
           return;
         }

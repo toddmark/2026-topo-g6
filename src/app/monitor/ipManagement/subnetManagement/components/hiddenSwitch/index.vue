@@ -1,22 +1,27 @@
 <template>
-  <div class="hidden-switch">
-    <div
-      v-if="val === ALL"
-      class="btn-wrapper"
-      title="全部"
-      @click="() => clickItem({ val: ALL })"
-    >
-      <i class="iconfont" style="font-size: 16px; color: #39adff">&#xe6e6;</i>
+  <el-dropdown
+    placement="bottom-start"
+    :hide-timeout="hideTimeout"
+    @command="handleDisplayNameClick"
+  >
+    <div class="hidden-switch">
+      <div v-if="value === ALL" class="btn-wrapper" title="全部" key="all">
+        <i class="iconfont" style="font-size: 16px; color: #39adff">&#xe6e6;</i>
+      </div>
+      <div v-else class="btn-wrapper" title="部分" key="hidden">
+        <i class="iconfont" style="font-size: 16px; color: #39adff">&#xe6e7;</i>
+      </div>
     </div>
-    <div
-      v-else
-      class="btn-wrapper"
-      title="部分"
-      @click="() => clickItem({ val: HIDDEN })"
-    >
-      <i class="iconfont" style="font-size: 16px; color: #39adff">&#xe6e7;</i>
-    </div>
-  </div>
+    <el-dropdown-menu slot="dropdown">
+      <el-dropdown-item
+        v-for="item in displayNameOpts"
+        :key="item._id"
+        :command="item"
+      >
+        {{ item.label }}
+      </el-dropdown-item>
+    </el-dropdown-menu>
+  </el-dropdown>
 </template>
 
 <script src="./index.js"></script>

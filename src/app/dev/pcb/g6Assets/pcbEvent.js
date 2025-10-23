@@ -18,7 +18,7 @@ export default {
            * 关于 keyShape 可参考文档 核心概念-节点/边/Combo-图形 Shape 与 keyShape
            */
           draw(cfg, group) {
-            let { label, portType, direction, portIcon, showType, fontColor } = cfg;
+            let { label, portAlias, portType, direction, portIcon, showType, fontColor } = cfg;
             const width = portType == 1? portIcon['electric'].width: portType == 2? portIcon['optical'].width: portIcon['hybrid'].width
             const height = portType == 1? portIcon['electric'].height: portType == 2? portIcon['optical'].height: portIcon['hybrid'].height
             const img = portType == 1? 'device-panel-electric-rotate.svg': portType == 2? 'device-panel-optical-rotate.svg': 'device-panel-hybrid-rotate.svg'
@@ -61,7 +61,7 @@ export default {
             imgShape.setMatrix(newImgShapeMatrix)
 
             if(showType != 3) {
-              const textShape = group.addShape('text', {
+              const cfg = {
                 attrs: {
                   x: 0,
                   y: 0,
@@ -72,7 +72,13 @@ export default {
                   fill: fontColor? fontColor: '#FFFFFF'
                 },
                 name: 'pcb-text-design-shape',
-              });
+              };
+
+              if (showType == 4) {
+                cfg.attrs.text = portAlias;
+              }
+
+              const textShape = group.addShape('text', cfg);
               let textShapeMatrix = textShape.getMatrix();
               if (!textShapeMatrix) textShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
 

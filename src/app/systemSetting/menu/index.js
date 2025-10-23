@@ -223,7 +223,6 @@ export default {
 
       function recombineTree(data) {
         for (let i = 0; i < data.length; i++) {
-          console.log('data', data[i], data[i].title)
           data[i] = {
             children: data[i].children,
             value: data[i].name + '~~' + data[i].url,
@@ -440,7 +439,8 @@ export default {
               }
               // 查找leafId 是否在 this.carouselTopoTree 中
               const found = this.findInTree(this.carouselTopoTree, leafId);
-              if (!found) {
+              // 仅处理 topo 的逻辑
+              if (!found && type === 'topo') {
                 // 如果未找到，可能需要处理无效的leafId
                 delete item.value;
               }
@@ -613,7 +613,7 @@ export default {
       //   return false
       return (
         <span class="custom-tree-node">
-          <span>{node.label}</span>
+          <span class="tree-node-label" title={node.label}>{node.label}</span>
           <span class="node-btns">
             {(this.toAdd || this.edite) && node.level < 3 && data.type === 'group' && this.$hasPermission('sso:menu:edit') && <svg-icon icon-class="add" title="新建" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.newMenu(e, data, node)} />}
             {(this.toAdd || this.edite) && data.flag !== '0' && this.$hasPermission('sso:menu:edit') && <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.delMenu(e, data.name, node, data)} />}

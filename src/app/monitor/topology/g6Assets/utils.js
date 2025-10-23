@@ -61,6 +61,9 @@ const nodesToServer = (g6NodesData) => {
     } else if (tempItem.comboId === undefined || tempItem.comboId === null) {
       tempItem.parentId = 0;
     }
+    if (tempItem.syncNode) {
+      delete tempItem.syncNode;
+    }
 
     result.push(tempItem);
   });
@@ -141,6 +144,9 @@ const nodesToG6 = (serverNodesData, options) => {
 
     if (node.parentId) {
       node.comboId = node.parentId.toString();
+    }
+    if (!x) {
+      node.syncNode = true;
     }
 
     // !http://192.168.7.24:8585/browse/NMS2-4412
@@ -414,10 +420,10 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
       edge.style.lineDash = edge.style.lineDash[0];
     }
 
-    if (EdgeTool.isBlockLink(edge)) {
-      edge.config.disableLineDash = true;
-    } else {
-    }
+    // if (EdgeTool.isBlockLink(edge)) {
+    //   edge.config.disableLineDash = true;
+    // } else {
+    // }
 
     // label 为空就不会渲染，需要所有的label 必须渲染的处理
     // if (!label) {
@@ -654,11 +660,10 @@ const getAlignType = (type, nodeItems) => {
   const allX = nodes.map((item) => item.x).filter((item) => item !== null);
   const { allMinX, allMaxX, allMinY, allMaxY } = nodeItems.reduce(
     (acc, cur) => {
-      const itemBox = cur.getBBox();
-      acc.allMinX.push(itemBox.minX);
-      acc.allMaxX.push(itemBox.maxX);
-      acc.allMinY.push(itemBox.minY);
-      acc.allMaxY.push(itemBox.maxY);
+      acc.allMinX.push(cur.getModel().x);
+      acc.allMaxX.push(cur.getModel().x);
+      acc.allMinY.push(cur.getModel().y);
+      acc.allMaxY.push(cur.getModel().y);
       return acc;
     },
     { allMinX: [], allMaxX: [], allMinY: [], allMaxY: [] }
@@ -669,15 +674,15 @@ const getAlignType = (type, nodeItems) => {
   const maxX = Math.max(...allMaxX);
   const minY = Math.min(...allMinY);
   const maxY = Math.max(...allMaxY);
-  const centerItem = nodeItems[0].getBBox();
-  const { centerX, centerY } = centerItem;
+  const centerModel = nodeItems[0].getModel();
+  const { x: centerX, y: centerY } = centerModel;
   const result = [];
   switch (type) {
     case "left":
       nodeItems.forEach((item) => {
         result.push({
           node: item,
-          model: { ...item.getModel(), x: Math.round(minX) },
+          model: { ...item.getModel(), x: minX },
         });
       });
       break;
@@ -686,25 +691,23 @@ const getAlignType = (type, nodeItems) => {
         const itemBox = item.getBBox();
         result.push({
           node: item,
-          model: { ...item.getModel(), x: Math.round(maxX - itemBox.width) },
+          model: { ...item.getModel(), x: maxX },
         });
       });
       break;
     case "centerHorizontal":
       nodeItems.forEach((item) => {
-        const itemBox = item.getBBox();
         result.push({
           node: item,
-          model: { ...item.getModel(), x: centerX - itemBox.width / 2 },
+          model: { ...item.getModel(), x: centerX },
         });
       });
       break;
     case "verticalCenter":
       nodeItems.forEach((item) => {
-        const itemBox = item.getBBox();
         result.push({
           node: item,
-          model: { ...item.getModel(), y: centerY - itemBox.height / 2 },
+          model: { ...item.getModel(), y: centerY },
         });
       });
       break;
@@ -712,7 +715,7 @@ const getAlignType = (type, nodeItems) => {
       nodeItems.forEach((item) => {
         result.push({
           node: item,
-          model: { ...item.getModel(), y: Math.round(minY) },
+          model: { ...item.getModel(), y: minY },
         });
       });
       break;
@@ -721,21 +724,21 @@ const getAlignType = (type, nodeItems) => {
         const itemBox = item.getBBox();
         result.push({
           node: item,
-          model: { ...item.getModel(), y: Math.round(maxY - itemBox.height) },
+          model: { ...item.getModel(), y: maxY },
         });
       });
       break;
     case "horizontalAvg":
-      const startX = sortableX[0].getBBox().x;
-      const avgX = (sortableX.at(-1).getBBox().x - startX) / (nodes.length - 1);
+      const startX = sortableX[0].getModel().x;
+      const avgX = (sortableX.at(-1).getModel().x - startX) / (nodes.length - 1);
       sortableX.forEach((item, index) => {
         const offX = startX + index * avgX;
         result.push({ node: item, model: { ...item.getModel(), x: offX } });
       });
       break;
     case "verticalAvg":
-      const startY = sortableY[0].getBBox().y;
-      const avgY = (sortableY.at(-1).getBBox().y - startY) / (nodes.length - 1);
+      const startY = sortableY[0].getModel().y;
+      const avgY = (sortableY.at(-1).getModel().y - startY) / (nodes.length - 1);
       sortableY.forEach((item, index) => {
         const offY = startY + index * avgY;
         result.push({ node: item, model: { ...item.getModel(), y: offY } });
@@ -1619,7 +1622,7 @@ const allNodesIsSyncNode = (data) => {
     return false;
   } else {
     return data.every(
-      (item) => item.x === null || item.x === 0 || item.x === Infinity
+      (item) => item.syncNode
     );
   }
 };

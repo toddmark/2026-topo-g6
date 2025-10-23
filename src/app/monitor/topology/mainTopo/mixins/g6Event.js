@@ -12,7 +12,7 @@ import {
   shouldInteraction,
   floatImageTool,
 } from "../../g6Assets/utils";
-import { node } from "clipboard";
+import { isNodeDiseditable } from "../utils";
 
 export default {
   data() {
@@ -247,7 +247,7 @@ export default {
         item.update({});
       });
 
-      this.sortLayerOrder();
+      // this.sortLayerOrder();
       this.graph.getEdges().map((item) => {
         item.enableCapture(true);
       });
@@ -302,6 +302,7 @@ export default {
       if (!shouldInteraction({ self: this })) {
         return;
       }
+
       const { item } = evt;
       const model = item.getModel();
       const { id, config, resourceId, resourceClass } = model;
@@ -373,6 +374,8 @@ export default {
               });
             });
           return false;
+        } else if (isNodeDiseditable({ model })) {
+          return false;
         }
 
         this.$refs["rightAttrBox"].toggleVisible(item.getModel());
@@ -389,6 +392,9 @@ export default {
         this.graph.setItemState(item, "selected", !item.hasState("selected")); // 切换选中
       }
 
+      if (model.isAggregate) {
+        return;
+      }
       if (evt.target.get("name").includes("edge-alarm-")) {
         const model = item.getModel();
         this.openCurrAlarmDialog(model.resourceId);
@@ -531,18 +537,18 @@ export default {
         this.config.canvasX = matrix[6];
         this.config.canvasY = matrix[7];
       }
-      this.tempCanvasPos.zoom = matrix[0];
-      this.tempCanvasPos.canvasX = matrix[6];
-      this.tempCanvasPos.canvasY = matrix[7];
+      // this.tempCanvasPos.zoom = matrix[0];
+      // this.tempCanvasPos.canvasX = matrix[6];
+      // this.tempCanvasPos.canvasY = matrix[7];
 
       if (evt.action === "zoom") {
         if (!this.viewTimer) {
           this.viewTimer = setTimeout(() => {
             // const nowData = this.graph.save();
             // this.graph.changeData(nowData);
-            this.graph.getNodes().forEach(node => {
-              node.update({});
-            })
+            // this.graph.getNodes().forEach(node => {
+              // node.update({});
+            // })
             this.graph.getEdges().forEach(edge => {
               edge.update({});
             })

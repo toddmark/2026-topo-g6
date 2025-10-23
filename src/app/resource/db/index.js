@@ -69,20 +69,10 @@ export default {
       return ifIncludeResourceClass;
     },
     showExport() {
-      if (['network', 'switch', 'ipDevice'].includes(this.current.name)) {
-        return true
-      } else if (this.currentNode.level == 2 && ['server', 'webcam', 'plc', 'PhysicalLink'].includes(this.current.name)) {
-        return true
-      } else if (this.currentNode.level == 3 && this.currentNode.parent && ['switch', 'server', 'webcam', 'plc', 'PhysicalLink'].includes(this.currentNode.parent.data.name)) {
-        return true
-      } else if (
-        ["database", "middleware"].some((resourceClass) =>
-          this.__isMeta(this.current.name, resourceClass)
-        )
-      ) {
-        return true
-      }
-      return false
+      return this.$isShowExportButton({
+        currentNode: this.currentNode,
+        currentName: this.current.name,
+      });
     },
     isShowUpdateIconBtn() {
       const targetMeta = ["ipDevice"].includes(this.current.name);
@@ -195,6 +185,7 @@ export default {
       ipPageCopy: [],
       hideZeroLeafNode: true,
       treeDataCopy: [],
+      currentLoading: false,
       debounceUtil: new DebounceUtil(),
     }
   },
@@ -399,6 +390,8 @@ export default {
         }).catch(err => {
           // this.$message.error("数据读取失败:" + err);
           this.$errorTip("数据读取失败:" + err);
+        }).finally(() => {
+          this.currentLoading = false;
         });
       } else {
         this.isExport = false
@@ -761,6 +754,7 @@ export default {
         if (node != null) {
           this.formName = this.__getMetaForm(node.data.name, "RESOURCE", "config");
           this.tableLoaded = false;
+          this.currentLoading = true;
           formService.get(this.formName).then(res => {
             if (res.status == 200) {
               const actions = [];
@@ -774,7 +768,16 @@ export default {
                 validate: this.validateDiscovery
               })
 
-              const linkRefresh = ['network', 'host', 'terminal', 'ipDevice', 'macDevice', 'unknownSwitch'];
+              const linkRefresh = [
+                "network",
+                "host",
+                "terminal",
+                "snmpDevice",
+                "ipDevice",
+                "macDevice",
+                "unknownSwitch",
+              ];
+
               if (linkRefresh.some(item => this.__isMeta(this.current.name, item))) {
                 actions.push({
                   name: "linkRefresh",

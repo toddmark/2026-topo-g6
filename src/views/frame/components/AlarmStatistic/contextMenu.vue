@@ -6,7 +6,7 @@
       <li class="li" v-for="item in list" :key="item.value" :data-value="item.value"
         @click="setAlarmCountConfig(item.value)" :class="item.value == alarmLevelRingConfig ? 'active' : ''">
         <span class="circle"></span>
-        <span class="text" :style="`background: ${item.color}`">{{ item.label }}</span>
+        <span class="text" :style="`background: ${item.color}; color: ${renderTextColor(item.color, item.value)};`">{{ item.label }}</span>
       </li>
     </ul>
   </div>
@@ -64,6 +64,12 @@ export default {
         });
       }
     },
+    renderTextColor(color, value) {
+      if (value == 2) {
+        return "#5E4A0A";
+      }
+      return '#fff';
+    }
   },
 };
 </script>

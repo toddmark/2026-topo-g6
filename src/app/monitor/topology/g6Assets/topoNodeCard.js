@@ -323,11 +323,31 @@ const TopoNode = (options, unregister) => {
             attrs: {
               x: 1, // if want to center use (- width / 5)
               y: 1,
-              width: width / 50 * 20,
-              height: height / 50 * 20,
+              width: width / 50 * 28,
+              height: height / 50 * 16,
               img: require("@static/images/topo/RM.svg"),
             },
             name: 'rm-device-node-image-shape',
+            draggable: true,
+          });
+        }
+
+        if (config?.resourceInfo?.isSRM) {
+          const realWidth = width / 50 * 28;
+          const realHeight = height / 50 * 16;
+          let y = 0;
+          if (config.resourceInfo.isRM) {
+            y += height / 50 * 16;
+          }
+          group.addShape('image', {
+            attrs: {
+              x: 1,
+              y: 1,
+              width: realWidth,
+              height: realHeight,
+              img: '/static/images/topo/SRM.svg',
+            },
+            name: 'rm-device-node-srm-image-shape',
             draggable: true,
           });
         }

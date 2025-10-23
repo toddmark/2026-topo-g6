@@ -179,7 +179,7 @@ export const arrowOptions = [
 ];
 
 // 不能使用子图布局的图
-export const layoutWithoutSub = ["dagre", "force"];
+export const layoutWithoutSub = ["dagre"];
 
 // 不在 getTipValue 中统一查值的
 export const noTipValue = [

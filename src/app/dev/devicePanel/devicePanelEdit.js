@@ -1,3 +1,4 @@
+import { copySampleArray, copyObject } from "@/utils/index";
 import devicePanelService from "@/api/dev/devicePanelService.js";
 import iconService from "@/api/icon/iconService.js";
 import modelService from "@/api/monitor/modelService.js";
@@ -10,10 +11,23 @@ import portEvent from "@/app/dev/devicePanel/g6Assets/portEvent";
 import ResourceModel from "@/app/components/resource-model/index.vue";
 import {debounce} from "lodash";
 
+import PortAliasDialog from "./components/portAliasDialog/index.vue";
+import SingleAliasDialog from "./components/singleAliasDialog/index.vue";
+import { getPortAliasDialogCfg, getSingleAliasDialogCfg } from "./utils/config";
+import { isTargetPortType } from "./utils/index";
+
 export default {
   name: "devicePanelEdit",
   mixins: [portEvent],
-  components: {metaResource, metaSelect, resourcePicker, ImgSetting, ResourceModel},
+  components: {
+    metaResource,
+    metaSelect,
+    resourcePicker,
+    ImgSetting,
+    ResourceModel,
+    PortAliasDialog,
+    SingleAliasDialog,
+  },
   data() {
     return {
       formName: null,
@@ -89,7 +103,7 @@ export default {
         value: 4
       }],
       // showTypeOptions: [{label: '序号', value: 1}, {label: '端口索引', value: 2}, {label: '不显示', value: 3}],
-      showTypeOptions: [{label: '序号', value: 1}, {label: '不显示', value: 3}],
+      showTypeOptions: [{label: '序号', value: 1}, {label: '端口别名', value: 4}, {label: '不显示', value: 3}],
       fontColorOptions: [{label: '白色', value: '#FFFFFF'}, {label: '黑色', value: '#000000'}],
       alignOptions: [
         {
@@ -120,7 +134,9 @@ export default {
       },
       pcbNode: null,
       maxOrdinaryIndex: -1,
-      maxPcbIndex: -1
+      maxPcbIndex: -1,
+      portAliasDialogCfg: getPortAliasDialogCfg(),
+      singleAliasDialogCfg: getSingleAliasDialogCfg(),
     }
   },
   created() {
@@ -247,7 +263,8 @@ export default {
               height: dm.height,
               portIcon: this.form.portIcon,
               showType: this.form.showType,
-              fontColor: this.form.fontColor
+              fontColor: this.form.fontColor,
+              portAlias: dm.portAlias || dm.num, // 如果端口别名为空，则使用端口号
             }
           })
         } else {
@@ -372,6 +389,12 @@ export default {
           this.pcbSettingForm.num = e.item.getModel().label
           this.pcbSettingVisible = true
         })
+
+        this.graph.on("node:dblclick", (e) => {
+          this.openSingleAliasDialog({
+            data: e.item.getModel()
+          })
+        })
         this.graph.render()
         this.initPortEvent();
       })
@@ -488,7 +511,8 @@ export default {
             y: node.y,
             width: node.width,
             height: node.height,
-            num: node.label
+            num: node.label,
+            portAlias: node.portAlias || node.label,
           }))
           devicePanelService.updatePanel(this.form).then(res => {
             if (res.status === 200) {
@@ -599,6 +623,49 @@ export default {
           this.uploadCategory = 'board.' + this.resourceMetaArr[0]
         }
       }
+    },
+    openPortAliasDialog() {
+      this.portAliasDialogCfg.visible = true;
+      this.portAliasDialogCfg.list = copySampleArray(
+        this.graphData.nodes
+      ).filter((item) => isTargetPortType(item.portType));
+    },
+    closePortAliasDialog() {
+      this.portAliasDialogCfg = getPortAliasDialogCfg();
+    },
+    confirmPortAliasDialog(args = {}) {
+      const { list } = args;
+      this.closePortAliasDialog();
+
+      this.graphData.nodes = list;
+      this.repaintG6();
+    },
+    openSingleAliasDialog(args = {}) {
+      const { data } = args;
+
+      if (!isTargetPortType(data.portType)) {
+        return
+      }
+
+      this.singleAliasDialogCfg.visible = true;
+      this.singleAliasDialogCfg.title = `序号${data.label}-端口别名`;
+      this.singleAliasDialogCfg.data = copyObject(data);
+    },
+    closeSingleAliasDialog() {
+      this.singleAliasDialogCfg = getSingleAliasDialogCfg();
+    },
+    confirmSingleAliasDialog(args = {}) {
+      const { data } = args;
+      this.closeSingleAliasDialog();
+
+      this.graphData.nodes = this.graphData.nodes.map(item => {
+        if (item.id === data.id) {
+          return data
+        }
+        return item
+      })
+
+      this.repaintG6();
     },
   },
 };

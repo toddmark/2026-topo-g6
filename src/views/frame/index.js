@@ -12,6 +12,7 @@ import {
 
 import ResizeMixin from "./mixin/ResizeHandler";
 import Breadcrumb from "@/components/element-admin/Breadcrumb";
+import ScreenLock from "@/app/components/screenLock/index.vue";
 import BackButton from "./components/BackButton/index.vue";
 import store from '@/store'
 import * as echarts from 'echarts';
@@ -39,6 +40,7 @@ export default {
     TagsView,
     Breadcrumb,
     NetStorm,
+    ScreenLock,
     ResourceFulled,
     DiscoverLicenseLimit,
     IframeApp,

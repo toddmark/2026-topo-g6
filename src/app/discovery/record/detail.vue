@@ -377,7 +377,7 @@
     font-weight: 400;
     user-select: none;
     .zoom {
-      color: #D9D9D9;
+      color: #C0C4CC;
       font-size: 12px;
       &:hover {
         color: #39adff;

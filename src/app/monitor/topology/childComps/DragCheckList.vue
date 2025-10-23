@@ -18,6 +18,7 @@
         <span class="custom-tree-node-icon left">
           <svg-icon icon-class="three-dot" style="width: 16px; height: 16px" />
         </span>
+        <span v-if="data.type ==='tool'">常用工具/</span>
         <span>{{ node.label }}</span>
         <span class="custom-tree-node-icon right">
           <svg-icon icon-class="three-dot" style="width: 16px; height: 16px" />
@@ -55,6 +56,9 @@ export default {
   methods: {
     allowDrop(draggingNode, dropNode, type) {
       if (type === "inner") {
+        return false;
+      }
+      if (draggingNode.data.type === "tool" && dropNode.data.type !== "tool") {
         return false;
       }
       return true;

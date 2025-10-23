@@ -140,7 +140,10 @@ export default {
             }
           },
           legend: {
-            data: ['速率']
+            data: ['速率'],
+            textStyle: {
+              color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626"
+            },
           },
           xAxis: {
             type: 'category',

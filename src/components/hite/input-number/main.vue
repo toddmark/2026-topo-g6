@@ -257,13 +257,29 @@ export default {
       this.currentValue = newVal;
     },
     handleInput(value) {
+      // 允许更多中间态输入，便于小数/负数逐步录入：
+      // '-', '.', '-.', '1.', '-1.' 等都视为“中间态”，不触发数值化与修正
+      const endsWithDot = /^-?\d*\.$/.test(value); // '1.' 或 '-1.'、'.'、'-.'
+      const justSignOrDot = value === "-" || value === "." || value === "-.";
+      if (justSignOrDot || endsWithDot) {
+        // 负号相关，仅在允许负数时接受
+        if (value.indexOf("-") !== -1 && this.min >= 0) {
+          this.userInput = null;
+        } else {
+          this.userInput = value;
+        }
+        return;
+      }
+
       const newVal = value === '' ? undefined : Number(value);
       if (value === '') {
         this.setCurrentValue(newVal);
       } else if (isNaN(newVal)) {
+        // 非法输入，恢复显示为当前值
         this.userInput = null;
       } else if (newVal <= this.min) {
-        this.userInput = newVal
+        // 超过下边界时，先仅更新显示原始字符串，避免立即修正导致小数点丢失
+        this.userInput = value;
       } else {
         this.setCurrentValue(newVal);
       }

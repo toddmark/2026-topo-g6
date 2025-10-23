@@ -1,7 +1,7 @@
 <template>
   <div>
     <!-- -->
-    <discover-form ref="discoverForm" :plan="plan" :hideMap="hideMap" :disableMap="disableMap"
+    <discover-form ref="discoverForm" :plan="plan" :hideMap="hideMap" :disableMap="disableMap" :props="formProps"
       @method-change="onMethodChange">
       <div slot="formItem">
         <hite-form-item label="发现模式" key="label">
@@ -32,6 +32,11 @@ export default {
         samplingAppId: false,
       },
       hasIpLicense:false,
+      formProps: {
+        method: {
+          ignore: ["refresh"],
+        },
+      },
     };
   },
   created() {

@@ -1,5 +1,7 @@
 import utils from "@/utils/utils";
 import SubnetSelect from "../subnet-select/index.vue";
+import { validateIpString } from "./utils/index";
+import { getIpOptions, SINGLE, BATCH } from "./utils/config";
 const { isEndIPGreaterThanStartIP } = utils;
 
 export default {
@@ -37,6 +39,8 @@ export default {
     },
   },
   data() {
+    const ipOptions = getIpOptions();
+
     return {
       // tabs是否展示过
       ifHasBeenShown: false,
@@ -46,6 +50,15 @@ export default {
         { value: "8", label: "A类" },
       ],
       tabOptions: [],
+      ipOptions,
+      SINGLE,
+      BATCH,
+      // ip模式下，当前是单个IP还是批量IP
+      ipMode: ipOptions[0].value,
+      // 批量IP输入框的值
+      ipString: "",
+      // 批量IP输入框是否获得焦点
+      ipStringIptFocus: false,
     };
   },
   computed: {
@@ -142,10 +155,38 @@ export default {
 
       // keycode of enter key
       if (key === 13) {
-        this.confirmAdd();
+        this.keyDownConfirm();
       }
     },
-    confirmAdd() {
+    // 批量IP输入框失去焦点
+    handleIpStringBlur() {
+      this.ipStringIptFocus = false;
+    },
+    // 批量IP输入框获得焦点
+    handleIpStringFocus() {
+      this.ipStringIptFocus = true;
+    },
+    // 批量IP输入框按下enter键
+    handleIpTextAreaKeyDown(e) {
+      // 强制让当前输入框重新获取焦点
+      this.$nextTick(() => {
+        e.target.focus();
+      });
+    },
+    // 确认批量添加
+    confirmBatchAdd() {
+      const { ipString } = this;
+      const { valid, ipv4Addresses } = validateIpString({ ipString });
+
+      if (!valid) {
+        this.$error("请填写正确的IP地址");
+        return;
+      }
+
+      this.$emit("confirm", ipv4Addresses);
+      this.closeAdd();
+    },
+    confirmCommonAdd() {
       if (!this.$refs.begin) {
         return;
       }
@@ -190,11 +231,31 @@ export default {
       this.$emit("confirm", r);
       this.closeAdd();
     },
+    // 按下enter键确认
+    keyDownConfirm() {
+      // 按下enter键时，如果当前是批量添加模式，且批量IP输入框获得焦点，不执行确认操作
+      // 因为此时是单纯的想回车
+      if (this.ipMode === BATCH && this.ipStringIptFocus) {
+        return;
+      }
+
+      this.confirmAdd();
+    },
+    // 确认添加
+    confirmAdd() {
+      if (this.ipMode === BATCH) {
+        this.confirmBatchAdd();
+      } else {
+        this.confirmCommonAdd();
+      }
+    },
     closeAdd() {
       this.$refs.drop.hide();
       this._mode = this.defaultMode;
       this._begin = "";
       this._end = "";
+      this.ipMode = this.ipOptions[0].value;
+      this.ipString = "";
     },
     beginIpCursorAtEnd() {
       if (this._mode === "range") {

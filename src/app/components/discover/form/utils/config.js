@@ -23,6 +23,22 @@ export const getRules = ({ vm }) => {
           trigger: "change",
         },
       ],
+      credentialList: [
+        {
+          type: "array",
+          trigger: "change",
+          validator: (rule, value, callback) => {
+            const isIpRangeRole = vm.$isIpRangeRole();
+
+            // 网段限定角色，凭据不能为空
+            if (isIpRangeRole && value.length === 0) {
+              callback(new Error("不能为空"));
+            } else {
+              callback();
+            }
+          },
+        },
+      ],
     };
   }
 

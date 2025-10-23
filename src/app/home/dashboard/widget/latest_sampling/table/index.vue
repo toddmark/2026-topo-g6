@@ -35,7 +35,7 @@
                   <div :ref="'expand-right-table-wrapper' + expand.row.name"
                     :class="['expand-right-table-wrapper', {'expand-right-table-wrapper-adaptive': expand.row.zoom}]">
                     <template v-if="refreshTable">
-                      <hite-static-table ref="indicatorItemsTable" :config="indicatorItemsTableConfig"
+                      <hite-static-table :ref="'indicatorItemsTable' + expand.row.name" :config="indicatorItemsTableConfig"
                         v-model="expand.row.itemPage" no-hover v-if="!expand.row.showType">
                         <template v-slot:row="scope">
                           <template v-if="scope.column.name == 'preValue'">
@@ -198,6 +198,7 @@
 
 <script>
 import { cloneDeep } from "lodash";
+import { getObject } from "@/utils/index";
 import widgetService from '@/api/home/widget/widgetService.js';
 import HistoryChart from "./historyChart.vue";
 import RealTimeChart from "./realTimeChart.vue";
@@ -501,6 +502,7 @@ export default {
       const { parentRow } = args;
       return parentRow && parentRow.persistence;
     },
+    // 是否展示实时图表
     albeToShowRealTime(args = {}) {
       // 单实例指标，才显示实时数据
       const { parentRow } = args;
@@ -526,6 +528,8 @@ export default {
       } else if (this.albeToShowRealTime({ parentRow: parent })) {
         this.showChartType = "real";
         this.showRealTimeChart({ row, parent });
+      } else {
+        this.$warn("请在性能监控规则的高级设置中开启历史记录!");
       }
     },
     handleChartCellClick({ row, parent }) {
@@ -807,6 +811,12 @@ export default {
         this.refreshExpandedRow({ row });
         this.loadExpandData(row)
       }
+
+      setTimeout(() => {
+        this.indicatorPage.forEach(item => {
+          this.$refs['indicatorItemsTable' + item.name]?.$refs.table.doLayout()
+        })
+      }, 60);
     },
     toggleRowExpansion(row) {
       this.$refs.indicatorTable.toggleRowExpansion(row)

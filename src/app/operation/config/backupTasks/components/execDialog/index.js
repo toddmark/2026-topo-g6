@@ -27,11 +27,7 @@ export default {
     },
     ifShowProgress() {
       const resourceList = getArray(this.dialog.resourceList);
-      return (
-        this.dialog.showBtn &&
-        !this.ifIdle &&
-        resourceList.length > 0
-      );
+      return this.dialog.showBtn && !this.ifIdle && resourceList.length > 0;
     },
   },
   watch: {
@@ -80,8 +76,8 @@ export default {
 
       const { id } = this.dialog.row;
       const data = this.selection.map((item) => {
-        const { ip, resourceId, ssh, snmp, telnet, tftp } = item;
-        return { ip, resourceId, ssh, snmp, telnet, tftp };
+        const { ip, resourceId, ssh, snmp, telnet, tftp, metaClass } = item;
+        return { ip, resourceId, ssh, snmp, telnet, tftp, metaClass };
       });
       this.btnLoading = true;
 

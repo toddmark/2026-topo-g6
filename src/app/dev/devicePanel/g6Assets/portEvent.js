@@ -18,7 +18,7 @@ export default {
            * 关于 keyShape 可参考文档 核心概念-节点/边/Combo-图形 Shape 与 keyShape
            */
           draw(cfg, group) {
-            let { label, portType, direction, width, height, portIcon, showType, fontColor} = cfg;
+            let { label, portAlias,portType, direction, width, height, portIcon, showType, fontColor} = cfg;
             let nodeWidth = 0
             let nodeHeight = 0
             let img = ''
@@ -88,18 +88,24 @@ export default {
             }
 
             if(showType != 3) {
-              const textShape = group.addShape('text', {
+              const cfg = {
                 attrs: {
                   x: 0,
                   y: 0,
                   textAlign: (direction == 1 || direction == 3)? 'center': direction == 2? 'left': 'right',
                   textBaseline: 'middle',
-                  text: label,
+                  text: label, // 存在端口别名时，优先显示端口别名
                   fontSize: 14,
                   fill: fontColor? fontColor: '#FFFFFF'
                 },
                 name: 'port-text-design-shape',
-              });
+              };
+
+              if (showType == 4) {
+                cfg.attrs.text = portAlias;
+              }
+
+              const textShape = group.addShape('text', cfg);
               let textShapeMatrix = textShape.getMatrix();
               if (!textShapeMatrix) textShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
 

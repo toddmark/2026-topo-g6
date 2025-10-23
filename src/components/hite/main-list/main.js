@@ -66,12 +66,12 @@ export default {
   },
   methods: {
     onSizeChange(pageSize) {
-      this.loadPage();
       this.$emit("update:pageSize", pageSize);
+      this.loadPage();
     },
     onPageNumChange(pageNum) {
-      this.loadPage();
       this.$emit("update:currentPage", pageNum);
+      this.loadPage();
     },
     loadPage() {
       this.$emit("load", {

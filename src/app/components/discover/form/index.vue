@@ -69,6 +69,7 @@
                 v-model="plan.method"
                 :enum="'discovery_method'"
                 :disabled="disableMap.method || disabled"
+                :ignore="methodProps.ignore"
                 @change="handleMethodChange"
               />
             </hite-form-item>
@@ -243,8 +244,8 @@
             <hite-col :span="24">
               <hite-form-item
                 label=""
-                prop="params"
-                key="params"
+                prop="credentialList"
+                key="credentialList"
                 labelWidth="78px"
               >
                 <credential-table

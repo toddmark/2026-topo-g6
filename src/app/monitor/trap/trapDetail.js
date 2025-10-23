@@ -26,7 +26,8 @@ export default {
         time: null,
         type: "",
         variable: {},
-        version: ""
+        version: "",
+        agentIp: "",
       },
       variableList: [],
       tableConfig: {
@@ -54,6 +55,11 @@ export default {
       oids: [],
       oidOptions: [],
     }
+  },
+  computed: {
+    isV1() {
+      return this.form.version == "V1";
+    },
   },
   watch: {
     "form.label": {

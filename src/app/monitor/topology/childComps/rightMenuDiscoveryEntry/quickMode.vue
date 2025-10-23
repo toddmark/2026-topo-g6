@@ -156,10 +156,11 @@ export default {
   computed: {
     disabledSnmp() {
       const isSegmentIpRole = this.$store.getters.userInfo.ipRange;
-      return (
-        (isSegmentIpRole.length !== 0 && this.plan.ipRanges.length === 0) ||
-        this.allCredentials
-      );
+      return false;
+      // return (
+      //   (isSegmentIpRole.length !== 0 && this.plan.ipRanges.length === 0) ||
+      //   this.allCredentials
+      // );
     },
   },
 

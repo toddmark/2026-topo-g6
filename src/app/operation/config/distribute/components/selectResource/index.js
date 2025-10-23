@@ -99,6 +99,7 @@ export default {
     openCredentialDialog(row) {
       this.credentialDialog.visible = true;
       this.credentialDialog.resourceId = row.id;
+      this.credentialDialog.metaClass = row.metaClass;
       this.credentialDialog.ip = row.ip;
       this.credentialDialog.resource = row;
     },
@@ -198,6 +199,7 @@ export default {
         const data = {
           resourceId: item.id,
           ip: item.ip,
+          metaClass: item.metaClass,
         };
         const requestPromiseFactory = () => {
           return configDistributeService

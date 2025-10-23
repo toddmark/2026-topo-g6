@@ -195,21 +195,8 @@ export default {
         return;
       }
 
-      this.$hiteConfirm("确认删除吗?", "提示", {
-        confirmButtonText: "确定",
-        cancelButtonText: "取消",
-        type: "warning",
-      })
-        .then(() => {
-          this.multipleSelection = selection.map((item) => item.id);
-          this.deleteItem(this.multipleSelection);
-        })
-        .catch(() => {
-          this.$message({
-            type: "info",
-            message: "已取消操作",
-          });
-        });
+      this.multipleSelection = selection.map((item) => item.id);
+      this.deleteItem(this.multipleSelection);
     },
 
     deleteItem(ids) {

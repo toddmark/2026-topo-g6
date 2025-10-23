@@ -25,7 +25,7 @@ export default {
            */
           draw(cfg, group) {
             let {
-              label, portType, blankNode, direction,
+              label, portAlias, portType, blankNode, direction,
               portData, pcbSlotWidth, pcbSlotHeight, pcbSlotImg,
               pcb, slotData, panel
             } = cfg;
@@ -187,7 +187,7 @@ export default {
 
             if (panel.showType != 3 && portType !== 4) {
               if(pcb) {
-                const textShape = group.addShape('text', {
+                const cfg = {
                   attrs: {
                     x: 0,
                     y: 0,
@@ -198,7 +198,17 @@ export default {
                     fill: pcb.fontColor ? pcb.fontColor : '#FFFFFF'
                   },
                   name: 'port-text-shape',
-                });
+                };
+
+                console.log(label, portAlias)
+
+                // console.log(pcb)
+
+                if (pcb.showType == 4) {
+                  cfg.attrs.text = portAlias;
+                }
+
+                const textShape = group.addShape('text', cfg);
                 let textShapeMatrix = textShape.getMatrix();
                 if (!textShapeMatrix) textShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
                 const offsetX = ((slotData.direction + direction) % 4 == 2 || (slotData.direction + direction) % 4 == 0) ? 0 : (slotData.direction + direction) % 4 == 3 ? (nodeHeight / 2) : (-nodeHeight / 2)
@@ -209,7 +219,7 @@ export default {
                 ])
                 textShape.setMatrix(newTextShapeMatrix)
               } else {
-                const textShape = group.addShape('text', {
+                const cfg = {
                   attrs: {
                     x: 0,
                     y: 0,
@@ -220,7 +230,13 @@ export default {
                     fill: panel.fontColor ? panel.fontColor : '#FFFFFF'
                   },
                   name: 'port-text-shape',
-                });
+                };
+
+                if (panel.showType == 4) {
+                  cfg.attrs.text = portAlias;
+                }
+
+                const textShape = group.addShape('text', cfg);
                 let textShapeMatrix = textShape.getMatrix();
                 if (!textShapeMatrix) textShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
 

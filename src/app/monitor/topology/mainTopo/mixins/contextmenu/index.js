@@ -22,6 +22,9 @@ export default {
         if (model.type === "topo-node-terminal") {
           return false;
         }
+        if (model.isAggregate) {
+          return false;
+        }
 
         // if (isFloatImgById(model.id)) {
         //   return false;

@@ -9,6 +9,8 @@ import {
   toLoginPage,
   getUrlByCode,
   addVersionOnUrl,
+  getArray,
+  getObject,
 } from "@/utils/index";
 import filterUtils from "@/utils/filterUtils";
 import formUtils from "@/app/form/service/formUtils";
@@ -16,7 +18,6 @@ import axios from 'axios';
 import meta from "@/utils/meta.js";
 import store from "@/store/index.js";
 import server from '@/api/server.js';
-import { getArray, getObject } from "@/utils/index";
 import moment from 'moment';
 import formDataService from "@/api/form/formDataService.js";
 import alarmService from "@/api/monitor/alarmService.js";
@@ -368,6 +369,26 @@ export default {
   $updateVisitedView(view) {
     store.dispatch("tagsView/updateVisitedView", view);
   },
+  // 判断是否显示导出按钮（性能管理列表、资源管理列表都在用）
+  $isShowExportButton(args = {}) {
+    const currentNode = getObject(args.currentNode);
+    const { currentName } = args;
+
+    if (['network', 'switch', 'ipDevice'].includes(currentName)) {
+      return true
+    } else if (currentNode.level == 2 && ['server', 'webcam', 'plc', 'PhysicalLink'].includes(currentName)) {
+      return true
+    } else if (currentNode.level == 3 && currentNode.parent && ['switch', 'server', 'webcam', 'plc', 'PhysicalLink'].includes(currentNode.parent.data.name)) {
+      return true
+    } else if (
+      ["database", "middleware"].some((resourceClass) =>
+        this.__isMeta(currentName, resourceClass)
+      )
+    ) {
+      return true
+    }
+    return false
+  },
   _findRouterComponentInstance(path, appMain) { // 获取路由对应的vue实例
     if (appMain == null) {
       console.log("no find appMain");
@@ -666,7 +687,8 @@ export default {
         ...alarmLevelObj[Number(item.value)],
         // name: this.$$hiteConfig.alarm.config.alarmLevelColor[item.value],
         label: item.label,
-        color: this.$$hiteConfig.alarm.config.alarmLevelColorValue[item.value]
+        color: this.$$hiteConfig.alarm.config.alarmLevelColorValue[item.value],
+        level: item.value
       };
     })
 
@@ -1042,8 +1064,26 @@ export default {
       return '--' + unit;
     }
   },
+  /**
+   * 根据指标项是否在factor_1024.json配置文件中，判断 divisor，最多保留2位小数
+   * @param {Object} params - 参数对象
+   * @param {number} params.value - 需要格式化的值
+   * @param {boolean} [params.isSigFigValue=false] - 是否是有效数字
+   * @param {boolean} [params.remove0FromEnd=true] - 是否删除末尾的0
+   * @returns {string} - 格式化后的值
+   */
   __toFixed(params = {}) {
-    const { value, fixed, remove0FromEnd = true } = params;
+    const { value, isSigFigValue = false, remove0FromEnd = true, defaultValue = 0 } = params;
+
+    if (this.__isEmptyStrOrNull(value)) {
+      return defaultValue;
+    }
+
+    let { fixed = 2 } = params;
+
+    if (isSigFigValue) {
+      fixed = this.__getDecimalPlaces({ num: value, defaultFractionDigits: fixed })
+    }
 
     let result = value.toFixed(fixed);
 
@@ -1431,5 +1471,17 @@ export default {
     }
 
     return cls;
-  }
+  },
+  // 是否是新增模式
+  $ifAddMode(routeName) {
+    return routeName?.toLowerCase().includes("add");
+  },
+  // 是否是编辑模式
+  $ifEditMode(routeName) {
+    return routeName?.toLowerCase().includes("edit");
+  },
+  // 是否是详情只读模式
+  $ifDetailMode(routeName) {
+    return routeName?.toLowerCase().includes("detail");
+  },
 }

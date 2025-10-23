@@ -47,12 +47,12 @@
                   <hite-col :span="12">
                     <hite-form-item label="资源类型" prop="resourceClass">
                       <!-- <hite-select v-model="form.manufacturer" enum="network_manufacturer" placeholder="请选择" clearable @change="manufacturerChange"></hite-select> -->
-                      <hite-select v-model="form.resourceClass" :options="resourceClassOptions" disabled></hite-select>
+                      <hite-select v-model="form.resourceClass" :options="resourceClassOptions"></hite-select>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="型号" prop="model">
-                      <resource-model v-model="form.model" :multiple="true" :manufacturer="form.resourceClass" disabled></resource-model>
+                      <resource-model v-model="form.model" :multiple="true" :manufacturer="form.resourceClass"></resource-model>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -159,8 +159,10 @@
                     />
                   </el-popover>
                 </div>
-                <div class="bar-item">
-                  <div class="split-line"></div>
+                <div class="bar-item" v-if="form.showType == 4">
+                  <div class="alias-icon-wrapper">
+                    <i class="iconfont alias-icon" title="端口别名列表" @click="openPortAliasDialog">&#xe705;</i>
+                  </div>
                 </div>
                 <div class="bar-item">
                   <img-setting v-model="form.background" :category="category" :uploadCategory="uploadCategory" v-if="showBackground">
@@ -758,6 +760,23 @@
         <hite-button @click="confirmPcbSetting">确定</hite-button>
       </div>
     </hite-dialog>
+
+    <port-alias-dialog
+      v-if="portAliasDialogCfg.visible"
+      :visible="portAliasDialogCfg.visible"
+      :list="portAliasDialogCfg.list"
+      @close="closePortAliasDialog"
+      @confirm="confirmPortAliasDialog"
+    />
+
+    <single-alias-dialog
+      v-if="singleAliasDialogCfg.visible"
+      :visible="singleAliasDialogCfg.visible"
+      :data="singleAliasDialogCfg.data"
+      :title="singleAliasDialogCfg.title"
+      @close="closeSingleAliasDialog"
+      @confirm="confirmSingleAliasDialog"
+    />
   </div>
 </template>
 
@@ -810,7 +829,13 @@
           height: 16px;
           background: var(--leftside-body-border-color);
         }
-
+        .alias-icon-wrapper {
+          .alias-icon {
+            color: #39ADFF;
+            font-size: 20px;
+            cursor: pointer;
+          }
+        }
       }
       .pcb-element {
         width: 24px;

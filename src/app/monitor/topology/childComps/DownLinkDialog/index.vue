@@ -68,6 +68,7 @@ import {
   getLinkTableConfig,
   getDefaultCreateLinkDialog,
 } from "../../mainTopo/utils/config";
+import { getDefaultColor } from "../../g6Assets/utils";
 
 export default {
   name: "DownLinkDialog",
@@ -139,6 +140,9 @@ export default {
         fitViewPadding: 20,
       };
       this.config.labelColor = this.model?.style?.text?.color;
+      if (['#000000', '#ffffff'].includes(this.config.labelColor)) {
+        this.config.labelColor = getDefaultColor();
+      }
       this.config.backgroundSet = this.topoConfig.backgroundSet;
       this.config.loading = false;
     },

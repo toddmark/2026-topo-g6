@@ -99,10 +99,7 @@ const topoPeek = async (params = {}) => {
     .then((res) => {
       let originResourceList = [];
       if (res.status === 200) {
-        originResourceList = getArray(res.data).map((item) => {
-          const { id, label, ip, manufacturer, model } = item;
-          return { id, label, ip, manufacturer, model };
-        });
+        originResourceList = getArray(res.data);
       } else {
         console.error(res.message);
       }

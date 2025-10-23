@@ -854,10 +854,6 @@ export default {
       this.contextMenuTreeData = JSON.parse(
         JSON.stringify(this.origin.contextMenuTreeData)
       );
-      console.log(
-        "🚀 ~ contextMenuReset ~ contextMenuTreeData:",
-        this.contextMenuTreeData
-      );
       this.$refs.contextMenuList?.setCheckedKeys(
         this.origin.contextMenuTreeData
       );
@@ -902,7 +898,14 @@ export default {
           this.contextMenuTreeData = originData;
         }
         this.$refs.contextMenuList?.setCheckedKeys(this.contextMenuTreeData);
+
+        this.rebuildContxtDate();
       });
+    },
+    rebuildContxtDate() {
+      const getToolItem = this.contextMenuTreeData.filter(item => item.type === 'tool');
+      const getOtherItem = this.contextMenuTreeData.filter(item => item.type !== 'tool');
+      this.contextMenuTreeData = [ ...getOtherItem, ...getToolItem];
     },
     changeMultiLabel(type) {
       if (this.form.config.nodeLabelType.includes(type)) {

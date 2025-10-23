@@ -203,6 +203,15 @@ export const alarmPlayback = (params) => {
   })
 }
 
+// 拓扑图告警回放-进度条
+export const alarmProcessBar = (params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/topology/alarm/processBar',
+    method: 'POST',
+    data: params
+  })
+}
+
 // 导出LLDP未知设备
 export const exportLLDPView = (id) => {
   return new Promise((resovle, reject) => {
@@ -316,5 +325,52 @@ export const importPosition = (id, params) => {
     url: `/api/v1/monitor/topology/import/${id}`,
     method: 'POST',
     data: params
+  })
+}
+
+export const exportResourceStatisticExcel = ({id, metaClassList}) => {
+  return new Promise((resolve, reject) => {
+    const href = server.getServer().monitor + `/api/v1/monitor/topology/exportExcel/${id}?metaClassList=${metaClassList}`
+    let xhr = new XMLHttpRequest()
+    xhr.open('POST', href, true)
+    xhr.setRequestHeader("token", getToken())
+    xhr.responseType ='blob'
+    xhr.timeout = 30000
+    xhr.onload = function (e){
+      if(this.status == 200){
+        let fileName = null
+        let contentDisposition = xhr.getResponseHeader('Content-disposition')
+        if(contentDisposition) {
+          fileName = window.decodeURI(contentDisposition.split('=')[1], 'UTF-8')
+          if(fileName.indexOf(';')>=0)
+            fileName = fileName.substring(0, fileName.indexOf(';'))
+        }
+        let blob = this.response
+        let a = document.createElement('a')
+        let url = URL.createObjectURL(blob)
+        a.href = url
+        a.target = "_blank"
+        fileName && (a.download = fileName)
+        a.click()
+        window.URL.revokeObjectURL(url)
+        resolve()
+      } else {
+        reject(this.message)
+      }
+    }
+    xhr.onloadend = function (e) {
+      if (e.target.status !== 200) {
+        reject(this.message)
+      }
+    }
+    //发送请求
+    xhr.send()
+  })
+}
+// 通过Id批量获取拓扑图"
+export const getByIdList = (params) => {
+  return monitorRequest({
+    url: `/api/v1/monitor/topology/getByIdList?idList=${params}`,
+    method: 'POST',
   })
 }

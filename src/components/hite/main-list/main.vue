@@ -6,7 +6,7 @@
           <slot :item="item" :index="index"></slot>
         </template>
       </div>
-      <div class="pagination" v-show="total > pageSize">
+      <div class="pagination" v-show="total > 0">
         <el-pagination
           ref="pagination"
           :key="$$random"

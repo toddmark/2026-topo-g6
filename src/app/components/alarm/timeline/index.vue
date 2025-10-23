@@ -12,14 +12,14 @@
         ref="mainList"
         :list="pageList"
         :currentPage.sync="pageConfig.pageNum"
-        :pageSize="pageConfig.pageSize"
+        :pageSize.sync="pageConfig.pageSize"
         :total="pageConfig.total"
         @load="loadTimelinePage"
       >
         <template #default="{ item }">
-          <div class="card-container" :key="item.id">
+          <div class="card-container" :key="item.id" @click="alarmClick(item)">
             <perf-card
-              v-if="item.alarmType === 'perf'"
+              v-if="['perf', 'offline'].includes(item.alarmType)"
               :data="item"
             ></perf-card>
             <trap-card
@@ -38,7 +38,10 @@
   </div>
 </template>
 
-<script src="./index.js"></script>
+<script src="./index.js">
+import alarm from '@/app/home/industrialScreen/alarm/index.js';
+
+</script>
 
 <style lang="scss" scoped>
 .alarm-timeline {
@@ -54,6 +57,7 @@
   }
 }
 .card-container {
+  cursor: pointer;
   &:first-child {
     ::v-deep {
       .card {

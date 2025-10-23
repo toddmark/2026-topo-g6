@@ -123,8 +123,10 @@
                     />
                   </el-popover>
                 </div>
-                <div class="bar-item">
-                  <div class="split-line"></div>
+                <div class="bar-item" v-if="form.showType == 4">
+                  <div class="alias-icon-wrapper">
+                    <i class="iconfont alias-icon" title="端口别名列表" @click="openPortAliasDialog">&#xe705;</i>
+                  </div>
                 </div>
                 <div class="bar-item">
                   <img-setting v-model="form.background" :category="category" :uploadCategory="uploadCategory" v-if="showBackground">
@@ -388,6 +390,14 @@
         <hite-button @click="confirmPortSetting">确定</hite-button>
       </div>
     </hite-dialog>
+
+    <port-alias-dialog
+      v-if="portAliasDialogCfg.visible"
+      :visible="portAliasDialogCfg.visible"
+      :list="portAliasDialogCfg.list"
+      @close="closePortAliasDialog"
+      @confirm="confirmPortAliasDialog"
+    />
   </div>
 </template>
 
@@ -440,7 +450,13 @@
           height: 16px;
           background: var(--leftside-body-border-color);
         }
-
+        .alias-icon-wrapper {
+          .alias-icon {
+            color: #39ADFF;
+            font-size: 20px;
+            cursor: pointer;
+          }
+        }
       }
     }
     .designer-content {

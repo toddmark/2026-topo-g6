@@ -33,12 +33,13 @@
           <el-dropdown-item @click.native="dialogUserPreferVisible=true">个人偏好</el-dropdown-item>
           <el-dropdown-item @click.native="dialogLicenseVisible=true">许可证</el-dropdown-item>
           <!-- <el-dropdown-item @click.native="showThemeChange = true">主题切换</el-dropdown-item> -->
+          <el-dropdown-item @click.native="lock">锁屏</el-dropdown-item>
           <el-dropdown-item @click.native="popLogout">注销</el-dropdown-item>
         </el-dropdown-menu>
       </el-dropdown>
     </div>
     <hite-dialog title="个人信息" class="common-dialog userbar-userInfo-dialog" :visible.sync="dialogUserInfoVisible"
-                 width="600px" height="336px"
+                 width="620px" height="336px"
                  @close="dialogUserInfoVisible = false">
       <div class="dialog-wrapper" v-loading="dialogUserInfoLoading">
         <div class="tip-avatar">
@@ -52,7 +53,7 @@
             <svg-icon icon-class="male-logo" style="width: 100%; height: 100%;" v-else/>
           </div>
         </div>
-        <hite-form :model="accountForm" :rules="accountFormRules" label-position="right" label-width="65px" ref="accountForm"
+        <hite-form :model="accountForm" :rules="accountFormRules" label-position="right" label-width="110px" ref="accountForm"
                    class="user-content-form">
           <hite-row>
             <hite-col :span="12">
@@ -104,6 +105,24 @@
               <hite-form-item class="person-form-item" label="邮箱" prop="email">
                 <hite-input
                   v-model="accountForm.email"
+                />
+              </hite-form-item>
+            </hite-col>
+          </hite-row>
+          <hite-row>
+            <hite-col :span="12">
+              <hite-form-item class="person-form-item" label="是否锁屏" prop="ifLock">
+                <hite-radio-group v-model="accountForm.ifLock" :options="lockOptions" />
+              </hite-form-item>
+            </hite-col>
+            <hite-col v-if="accountForm.ifLock" :span="12">
+              <hite-form-item class="person-form-item" label="锁屏时间(分钟)" prop="lockDuration">
+                <hite-input-number
+                  v-model="accountForm.lockDuration"
+                  :precision="0"
+                  :min="1"
+                  :max="9999"
+                  controls-position="right"
                 />
               </hite-form-item>
             </hite-col>
@@ -189,12 +208,13 @@
 </template>
 
 <script>
-import {mapGetters, mapState, mapActions} from 'vuex'
+import { mapGetters, mapState, mapActions, mapMutations } from 'vuex'
 import Breadcrumb from '@/components/element-admin/Breadcrumb';
 import Hamburger from '@/components/element-admin/Hamburger';
 import UpdatePwdDialog from "@/app/components/updatePwdDialog/index.vue";
 import { getDefaultForm } from "@/app/components/updatePwdDialog/utils/config";
 import { toLoginPage } from "@/utils/index";
+import { getNumber, getObject } from "@/utils/index";
 // import ThemeChange from './ThemeChange';
 import UserPrefer from './UserPrefer.vue';
 import UserMessage from './UserMessage.vue';
@@ -239,6 +259,8 @@ export default {
       accountForm: {
         email: null,
         mobile: null,
+        ifLock: false,
+        lockDuration: 0,
       },
       roles: [],
       accountFormRules: {
@@ -251,6 +273,12 @@ export default {
         ],
         email: [
           { type: 'email', message: '请输入正确的邮箱地址', trigger: ['blur', 'change'] },
+        ],
+        ifLock: [
+          { required: true, message: '不能为空', trigger: 'change' },
+        ],
+        lockDuration: [
+          { required: true, message: '不能为空', trigger: 'change' },
         ],
       },
       dialogResetPasswordVisible: false,
@@ -268,6 +296,16 @@ export default {
         fileName: ""
       },
       formData: null,
+      lockOptions: [
+        {
+          value: true,
+          label: "是",
+        },
+        {
+          value: false,
+          label: "否",
+        },
+      ],
     }
   },
   computed: {
@@ -297,6 +335,10 @@ export default {
       closeHelpCenterDialog: 'app/closeHelpCenterDialog',
       clearKeywordInUserbar: 'app/clearKeywordInUserbar',
       setSearchOnFirstTime: 'app/setSearchOnFirstTime',
+      requestLockDuration: 'app/requestLockDuration',
+    }),
+    ...mapMutations({
+      SET_SHOW_LOCK: "app/SET_SHOW_LOCK",
     }),
     searchKb() {
       this.openHelpCenterDialog();
@@ -313,6 +355,8 @@ export default {
       this.accountForm = {
         email: null,
         mobile: null,
+        ifLock: false,
+        lockDuration: 0,
       };
     },
     getPersonInfo() {
@@ -333,7 +377,14 @@ export default {
 
       const getAccountInfoPromise = accountService.getAccountInfo().then(res => {
         if (res.status === 200) {
-          this.accountForm = res.data ? res.data : {}
+          const data = getObject(res.data);
+          const lockDuration = getNumber(data.lockDuration);
+          const ifLock = lockDuration >= 1;
+
+          data.ifLock = ifLock;
+          data.lockDuration = lockDuration;
+
+          this.accountForm = data;
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
@@ -375,6 +426,9 @@ export default {
         // login入口
         toLoginPage();
       }
+    },
+    lock() {
+      this.SET_SHOW_LOCK(true);
     },
     popLogout() {
       this.$hiteConfirm('确认注销吗?', '提示', {
@@ -514,9 +568,13 @@ export default {
 
         this.dialogUserInfoCfmLoading = true;
 
-        const { id, email, mobile } = this.accountForm;
+        let { id, email, mobile, ifLock, lockDuration } = this.accountForm;
 
-        accountService.updateAccountInfo({ id, email, mobile }).then(res => {
+        if (!ifLock) {
+          lockDuration = 0;
+        }
+
+        accountService.updateAccountInfo({ id, email, mobile, lockDuration }).then(res => {
           if (res.status === 200) {
             this.$message({
               message: '保存成功',
@@ -524,6 +582,8 @@ export default {
             });
 
             this.closeUserInfoDialog();
+            // 编辑成功，重新请求lock间隔
+            this.requestLockDuration();
           } else {
             this.$errorTip(res.message)
           }
@@ -678,7 +738,7 @@ export default {
 
 .user-content-form {
   margin-top: 16px;
-  padding-left: 24px;
+  padding-left: 0;
   padding-right: 24px;
   .person-form-item {
     padding-right: 0 !important;

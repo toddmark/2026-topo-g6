@@ -23,15 +23,6 @@
         <el-divider class="tools-divider" direction="vertical"></el-divider>
       </div>
 
-      <!-- 多链路折叠 -->
-      <el-tooltip v-if="!isEdit" key="edgeCollapse" content="多链路折叠" placement="bottom">
-        <span v-if="toolConfig.edgeCollapse" @click="clickToolItem('edgeCollapse')" class="tools-item">
-          <hite-svg-theme icon="#icon-yingyan-guan" />
-        </span>
-        <span v-else @click="clickToolItem('edgeCollapse')" class="tools-item">
-          <hite-svg-theme icon="#icon-yingyan-kai" />
-        </span>
-      </el-tooltip>
 
       <!-- 整图放大 -->
       <el-tooltip key="zoomOut" content="放大" placement="bottom">
@@ -112,6 +103,16 @@
               </p>
             </div>
           </el-popover>
+        </span>
+      </el-tooltip>
+
+      <!-- 多链路折叠 -->
+      <el-tooltip v-if="!isEdit" key="edgeCollapse" content="多链路折叠" placement="bottom">
+        <span v-if="toolConfig.edgeCollapse" @click="clickToolItem('edgeCollapse')" class="tools-item">
+          <hite-svg-theme icon="#icon-lianlujuhe" />
+        </span>
+        <span v-else @click="clickToolItem('edgeCollapse')" class="tools-item">
+          <hite-svg-theme icon="#icon-lianluzhankai" />
         </span>
       </el-tooltip>
 
@@ -593,7 +594,7 @@
       <div  v-if="showSaveTip && !isEdit && handlePermission()" class="save-tip">
         <p class="text">
           <i class="el-icon-info icon" />
-          提示：当前拓扑图图元位置已修改，是否保存？
+          提示：当前拓扑图已修改，是否保存？
         </p>
         <hite-button class="btn" @click="clickToolItem('save')">确认</hite-button>
         <hite-button class="btn" type="default" @click="clickToolItem('gotoLastSaveData')">还原</hite-button>
@@ -604,11 +605,16 @@
           <span slot="reference" @click="clickToolItem('statistic')" class="tools-item">
             <hite-svg-theme icon="#icon-ziyuantongji" />
           </span>
-          <resource-statistic ref="resourceStatistic"/>
+          <resource-statistic ref="resourceStatistic" :topologyId="currentTopoId"/>
         </el-popover>
       </el-tooltip>
 
       <DiscoveryDialog :plan="discovery.plan" :mode="discovery.mode" :hideMap="discovery.hideMap" v-if="discovery.visible"
+        :formProps="{
+          method: {
+            ignore: ['refresh'],
+          },
+        }"
         @done="closeDiscovery"
         @close="closeDiscovery"
       >

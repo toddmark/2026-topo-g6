@@ -29,6 +29,19 @@
     <hite-beeper v-if="isBeeper && settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="repaintTable"></hite-beeper>
     <hite-beeper type="websocket" :topics="'indicator_cache_compensate_'+ settingData.uuid" @beep="updateTable"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
+    <div v-if="popTriggerIndicatorCollectModal" class="cover-modal">
+      <div :class="['cover-modal-main', {'cover-modal-main-wrapper': coverModalMainWrapper}]" ref="coverModalMain">
+        <div class="cover-modal-main-inner">
+          <span class="body-wrapper">
+            <i class="iconfont body-text-icon">&#xe681;</i><span class="body-text">监控规则未配置[光口性能]采集，是否要触发一次采集?</span>
+          </span>
+          <span class="footer-wrapper">
+            <hite-button type="default" @click="closeModal">取消</hite-button>
+            <hite-button @click="confirmTrigger">确定</hite-button>
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 <script>
@@ -71,7 +84,9 @@
         orderColName: null,
         orderRank: null,
         showLoading: false,
-        receiveNotify: false
+        receiveNotify: false,
+        popTriggerIndicatorCollectModal: false,
+        coverModalMainWrapper: false,
       }
     },
     mounted() {
@@ -89,7 +104,9 @@
           })
         })
       },
-      repaintTable() {
+      repaintTable(flag = true) {
+        this.showLoading = true
+        this.showTable = false
         return widgetService.queryWidgetByName.call(this, 'sfp_power', {
           resourceClass: this.settingData.resourceClass,
           resourceId: this.settingData.resourceId,
@@ -100,56 +117,7 @@
           orderType: this.settingData.orderType,
         }).then(res => {
           if(res.status == 200) {
-            const columnInfos = res.data[0].propertyObject
-            this.tableConfig.columns = this.settingData.metricsItemsPage.filter(m => this.settingData.indicatorItem.includes(m.name)).map(metricsItem => {
-              let colInfo = columnInfos.find(ci => ci.name == metricsItem.name)
-              if(colInfo == null) {
-                colInfo = metricsItem
-              }
-              let label = ''
-              if(metricsItem.alias != null && metricsItem.alias != '') { // 起了别名，就不带单位
-                label = metricsItem.alias
-                // if(metricsItem && metricsItem.unit) {
-                //   label += '('+ metricsItem.unit +')'
-                // }
-              } else {
-                label = metricsItem.label
-                if(metricsItem && metricsItem.unit && !metricsItem.unitConverter) { // 如果要进行单位转换，则单位不加在表头，而是拼在数值后面
-                  label += '('+ metricsItem.unit +')'              
-                }
-              }
-              let divisor
-              if(factorJson[this.settingData.indicator] && factorJson[this.settingData.indicator].includes(metricsItem.name)) {
-                divisor = 1024
-              }
-              return {
-                name: metricsItem.name,
-                // label: metricsItem && metricsItem.unit? metricsItem.label + '('+ metricsItem.unit +')': metricsItem.label,
-                label: label,
-                width: 100,
-                sortable: metricsItem.sortable,
-                unit: metricsItem.unitConverter? metricsItem.unit: null,
-                type: colInfo && colInfo.dataType === 'enum'? 'enum': 'String',
-                enum: colInfo && colInfo.dict? colInfo.dict: '',
-                divisor: divisor
-              }
-
-            })
-            if(res.data[0].objectList != null && res.data[0].objectList.length > 0) {
-              this.showLoading = false
-              this.page = res.data[0].objectList
-              this.pageCopy = JSON.parse(JSON.stringify(this.page))
-              this.tableConfig.total = this.page.length
-            } else {
-              if(res.data[0].needPrompt) {
-                this.showLoading = true
-                this.waitNotify()
-              }
-              this.page = []
-              this.pageCopy = []
-              this.tableConfig.total = 0
-              this.tableConfig.sort = {}
-            }
+            this.handleResData(res.data[0], flag)
           } else {
             this.$refs.errNotice.open(res.message)
           }
@@ -161,11 +129,88 @@
             const tableHeight = this.$refs['wd-table-content'].clientHeight
             this.tableConfig.tableHeight = tableHeight
           }
+          if(this.$refs['coverModalMain']) {
+            const clientWidth = this.$refs['wd-table-content'].clientWidth
+            if(clientWidth < 548) {
+              this.coverModalMainWrapper = true
+            } else {
+              this.coverModalMainWrapper = false
+            }
+          }
         })
       },
       updateTable() {
         this.receiveNotify = true
         this.repaintTable()
+      },
+      handleResData(data, ifEmptyConfirm, ifFromTrigger) {
+        const columnInfos = data.propertyObject
+        if((data.objectList == null || data.objectList.length === 0) && ifEmptyConfirm && !data.indicatorMonitorTemplate) {
+          this.popTriggerIndicatorCollectModal = true
+          this.$nextTick(() => {
+            if(this.$refs['coverModalMain']) {
+              const clientWidth = this.$refs['wd-table-content'].clientWidth
+              if(clientWidth < 548) {
+                this.coverModalMainWrapper = true
+              } else {
+                this.coverModalMainWrapper = false
+              }
+            }
+          })
+        } else if(!ifFromTrigger) { // 不需要触发采集的且不是调用触发采集接口回调进来的，直接关闭loading
+          this.showLoading = false
+        }
+        this.tableConfig.columns = this.settingData.metricsItemsPage.filter(m => this.settingData.indicatorItem.includes(m.name)).map(metricsItem => {
+          let colInfo = columnInfos.find(ci => ci.name == metricsItem.name)
+          if(colInfo == null) {
+            colInfo = metricsItem
+          }
+          let label = ''
+          if(metricsItem.alias != null && metricsItem.alias != '') { // 起了别名，就不带单位
+            label = metricsItem.alias
+            // if(metricsItem && metricsItem.unit) {
+            //   label += '('+ metricsItem.unit +')'
+            // }
+          } else {
+            label = metricsItem.label
+            if(metricsItem && metricsItem.unit && !metricsItem.unitConverter) { // 如果要进行单位转换，则单位不加在表头，而是拼在数值后面
+              label += '('+ metricsItem.unit +')'
+            }
+          }
+          let divisor
+          if(factorJson[this.settingData.indicator] && factorJson[this.settingData.indicator].includes(metricsItem.name)) {
+            divisor = 1024
+          }
+          return {
+            name: metricsItem.name,
+            // label: metricsItem && metricsItem.unit? metricsItem.label + '('+ metricsItem.unit +')': metricsItem.label,
+            label: label,
+            width: 100,
+            sortable: metricsItem.sortable,
+            unit: metricsItem.unitConverter? metricsItem.unit: null,
+            type: colInfo && colInfo.dataType === 'enum'? 'enum': 'String',
+            enum: colInfo && colInfo.dict? colInfo.dict: '',
+            divisor: divisor
+          }
+
+        })
+        if(data.objectList != null && data.objectList.length > 0) {
+          this.showLoading = false
+          this.page = data.objectList
+          this.pageCopy = JSON.parse(JSON.stringify(this.page))
+          this.tableConfig.total = this.page.length
+        } else {
+          if(data.needPrompt) {
+            this.showLoading = true
+            this.waitNotify()
+          }
+          this.page = []
+          this.pageCopy = []
+          this.tableConfig.total = 0
+          this.tableConfig.sort = {}
+        }
+
+        this.showTable = true
       },
       waitNotify() {
         this.receiveNotify = false
@@ -209,6 +254,34 @@
       },
       multiHandleCurrentChange(val) {
         this.tableConfig.pageNum = val
+      },
+      triggerIndicatorCollect() {
+        return widgetService.queryWidgetByName.call(this, 'sfp_power', {
+          resourceClass: this.settingData.resourceClass,
+          resourceId: this.settingData.resourceId,
+          config: this.settingData,
+          indicator: this.settingData.indicator,
+          indicatorItem: this.settingData.indicatorItem.join(','),
+          orderItem: this.settingData.orderItem? this.settingData.orderItem: this.settingData.indicatorItem[0],
+          orderType: this.settingData.orderType,
+          triggerCollector: true
+        }).then(res => {
+          if(res.status == 200) {
+            this.handleResData(res.data[0], false, true)
+          } else {
+            this.$refs.errNotice.open(res.message)
+          }
+        })
+      },
+      closeModal() {
+        this.popTriggerIndicatorCollectModal = false
+        this.showLoading = false
+      },
+      confirmTrigger() {
+        this.popTriggerIndicatorCollectModal = false
+        this.triggerIndicatorCollect().then(() => {
+          this.waitNotify()
+        })
       },
     },
   }
@@ -340,6 +413,68 @@
     .concerned_indicators_no_data {
       position: absolute;
       background: var(--dashboard-chart-bg);
+    }
+    .cover-modal {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      user-select: none;
+      .cover-modal-main {
+        background: var(--el-dialog__body-bg);
+        border-radius: 8px;
+        color: var(--basic-font-color);
+        padding: 2px 16px;
+        font-size: 14px;
+        text-align: center;
+        white-space: normal;
+        &.cover-modal-main-wrapper {
+          .cover-modal-main-inner {
+            max-width: 342px;
+          }
+        }
+        .cover-modal-main-inner {
+          font-size: 0;
+          text-align: center;
+          white-space: normal;
+        }
+        .body-wrapper {
+          text-align: left;
+          font-size: 14px;
+          white-space: nowrap;
+          display: inline-block;
+        }
+        .body-text {
+          display: inline-block;
+          line-height: 30px;
+          margin: 0;
+          white-space: pre-wrap;
+          padding-left: 8px;
+          padding-right: 8px;
+          text-align: left;
+        }
+        .body-text-icon {
+          color: #39ADFF;
+          font-size: 14px;
+          display: inline-block;
+          width: 14px;
+          height: 14px;
+          line-height: 30px;
+          vertical-align: top;
+        }
+      }
+      .footer-wrapper {
+        font-size: 14px;
+        white-space: nowrap;
+        height: 36px;
+        line-height: 36px;
+      }
     }
   }
 </style>

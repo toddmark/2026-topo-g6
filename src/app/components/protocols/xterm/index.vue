@@ -1,11 +1,13 @@
 <template>
-  <div class="xterm-tool">
+  <div class="xterm-tool" ref="refXterm">
     <p>
       <hite-button plain @click="closeSSHInfo">清除</hite-button>
       <hite-button plain @click="exportSSHInfo">导出</hite-button>
       <hite-button plain :loading="reconnecting" @click="reconnect()"
         >重连</hite-button
       >
+      <hite-button v-if="!isFullScreen" plain style="float: right;" @click.stop="fullScreen">全屏</hite-button>
+      <h2 v-if="isFullScreen" class="ip-tip-title">当前登录的地址是 {{ config.params.ipAddress }}</h2>
     </p>
     <div class="window" id="windowCmd">
       <div class="xterm-cmd">
@@ -15,7 +17,8 @@
   </div>
 </template>
 <script>
-import { Terminal } from "xterm";
+import { Terminal } from "@xterm/xterm";
+import { FitAddon } from "@xterm/addon-fit";
 import "xterm/css/xterm.css";
 import ToolExecutor from "@/api/operation/toolExecutor.js";
 import { timeoutPromise } from "@/utils/index";
@@ -28,6 +31,8 @@ export default {
       client: null,
       sshText: null,
       reconnecting: false,
+      fitAddon: null,
+      isFullScreen: false,
     };
   },
   props: {
@@ -37,18 +42,62 @@ export default {
   },
   mounted() {
     this.openTerminal();
+    this.addFullscreenChangeListener();
   },
   beforeDestroy() {
     this.closeAll();
+    this.removeFullscreenChangeListener();
   },
   methods: {
+    // 添加全屏变化监听
+    addFullscreenChangeListener() {
+      const handleFullscreenChange = () => {
+        const eleDiv = document.getElementById("terminal");
+        if (document.fullscreenElement) {
+          // 进入全屏
+          this.isFullScreen = true;
+          if (eleDiv) {
+            eleDiv.style.height = "95vh";
+          }
+          setTimeout(() => {
+            this.term.focus();
+          }, 1000);
+        } else {
+          // 退出全屏
+          this.isFullScreen = false;
+          if (eleDiv) {
+            eleDiv.style.height = "500px";
+          }
+        }
+
+        // 调用fit方法适配大小
+        setTimeout(() => {
+          if (this.fitAddon) {
+            this.fitAddon.fit();
+          }
+        }, 200);
+      };
+
+      this.handleFullscreenChange = handleFullscreenChange;
+      document.addEventListener("fullscreenchange", handleFullscreenChange);
+    },
+
+    // 移除全屏变化监听
+    removeFullscreenChangeListener() {
+      if (this.handleFullscreenChange) {
+        document.removeEventListener("fullscreenchange", this.handleFullscreenChange);
+      }
+    },
+
     // 初始化
     openTerminal() {
       this.clientClose();
       this.client = new ToolExecutor();
+
+      // 创建fit插件实例
+      this.fitAddon = new FitAddon();
+
       this.term = new Terminal({
-        cols: 80,
-        rows: 31,
         cursorBlink: true, // 光标闪烁
         cursorStyle: "underline", // 光标样式  null | 'block' | 'underline' | 'bar'
         scrollback: 5000, //回滚
@@ -61,6 +110,10 @@ export default {
           background: "#060101", //背景色
         },
       });
+
+      // 加载fit插件
+      this.term.loadAddon(this.fitAddon);
+
       this.term.onData((command) => {
         //键盘输入时的回调函数
         this.client.send({
@@ -73,9 +126,11 @@ export default {
       this.term.focus();
       const eleDiv = document.getElementById("terminal");
       eleDiv.scrollTo(0, 99999999);
-      //在页面上显示连接中...
+
+      // 在页面上显示连接中...
       this.term.write("Connecting...");
-      //执行连接操作
+
+      // 执行连接操作
       const { samplingId } = this.config.params;
       const { type } = this.config.tool;
       this.client.connect({
@@ -85,6 +140,13 @@ export default {
         onClose: this.disconnected,
         onError: this.onError,
         onMessage: this.onMsg,
+      });
+
+      // 初始适应容器大小
+      this.$nextTick(() => {
+        if (this.fitAddon) {
+          this.fitAddon.fit();
+        }
       });
     },
     connected() {
@@ -166,6 +228,9 @@ export default {
       this.reconnecting = false;
       this.openTerminal();
     },
+    fullScreen(){
+      this.$refs.refXterm.requestFullscreen();
+    }
   },
 };
 </script>
@@ -209,5 +274,12 @@ export default {
   padding: 20px 10px;
   overflow: auto;
   /* background: #002833; */
+}
+.ip-tip-title {
+  text-align: center;
+  color: var(--basic-bg-color);
+  position: absolute;
+  right: 50px;
+  top: -7px;
 }
 </style>

@@ -65,7 +65,9 @@ export const getSecurityConfigParams = async (args = {}) => {
     console.error("Failed to get credential data");
   }
 
-  params.params = [{ portName: formatPortName(portData.name) }];
+  params.params = [
+    { portName: formatPortName(portData.name), portIndex: portData.index },
+  ];
 
   return params;
 };
@@ -77,7 +79,13 @@ export const getParamsByOtherCredential = async (args = {}) => {
     resourceId, // 资源ID
     shellType: protocol, // 凭据名称，用于指定操作的凭据类型
     operate: "updateVlan", // 操作类型
-    params: [{ portName: formatPortName(portData.name), vlan: editPortForm.value }],
+    params: [
+      {
+        portName: formatPortName(portData.name),
+        vlan: editPortForm.value,
+        portIndex: portData.index,
+      },
+    ],
   };
 
   const credentialRes = await getCredential({ name: credentialName });

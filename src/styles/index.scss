@@ -237,8 +237,8 @@ aside {
 }
 
 .alarm-level-general-color {
-  background-color: #F2EB40;
-  color: #AB8500;
+  background-color: #f1e45d;
+  color: #5E4A0A;
 }
 
 .alarm-level-hint-color {
@@ -467,7 +467,7 @@ aside {
   }
 }
 
-.static-table-container {
+.static-table-container, {
   >.table-wrapper >.static-table-wrapper {
     height: 100%;
     background: transparent;
@@ -661,6 +661,7 @@ aside {
       padding: 0;
       height: 37px;
       line-height: 36px;
+      transition: none;
 
       .cell {
         padding-left: 12px;
@@ -973,6 +974,7 @@ aside {
       padding: 0;
       height: 37px;
       line-height: 36px;
+      transition: none;
 
       .cell {
         padding-left: 12px;
@@ -1471,6 +1473,12 @@ div.tox-tinymce-aux {
 .hite-organization {
   .el-icon-circle-close {
     font-size: 14px;
+  }
+}
+
+.empty-form {
+  .el-form-item--mini.el-form-item {
+    margin-bottom: 0;
   }
 }
 

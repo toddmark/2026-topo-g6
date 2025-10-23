@@ -42,6 +42,15 @@ export default {
     planDataLoaded() {
       return this.queryPlanFinished && this.initQuerySamplingFinished;
     },
+    formProps() {
+      const { ifAddMode, ifEditMode } = this;
+
+      return {
+        method: {
+          ignore: ifAddMode || ifEditMode ? ["refresh"] : [],
+        },
+      };
+    },
   },
   watch: {
     "plan.label": {

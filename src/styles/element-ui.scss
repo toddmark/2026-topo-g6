@@ -323,7 +323,7 @@ button.el-picker-panel__icon-btn {
     }
 
     .el-collapse-item__arrow {
-      color: #D9D9D9;
+      color: #C0C4CC;
     }
   }
 
@@ -702,6 +702,10 @@ button.el-picker-panel__icon-btn {
     color: #39ADFF;
     user-select: none;
   }
+}
+
+.el-popper {
+  box-shadow: 0px 0px 13px 0px rgba(0,0,0,0.5);
 }
 
 .el-button {

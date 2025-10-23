@@ -222,7 +222,7 @@
                       型号：
                     </label>
                     <span class="text-ellipsis">
-                      {{ form.baseInfo.model }}
+                      <hite-cell-tooltip :value="form.baseInfo.model"/>
                     </span>
                   </div>
                 </div>
@@ -318,7 +318,7 @@
                     型号：
                   </label>
                   <span class="text-ellipsis">
-                    {{ form.baseInfo.model }}
+                    <hite-cell-tooltip :value="form.baseInfo.model"/>
                   </span>
                 </div>
 
@@ -627,7 +627,7 @@ import devicePanelService from "@/api/dev/devicePanelService.js";
 import onThemeChanged from "@/app/home/mixins/onThemeChanged.js"
 import resourceService from "@/api/cmdb/resourceService.js";
 import PositionTooltip from "@/app/components/positionTooltip/index.vue"
-import { getArray } from "@/utils/index";
+import { getArray, copyObject } from "@/utils/index";
 
 import SelectCredetialDialog from './components/selectCredetialDialog/index.vue';
 import { fetchCredentials, securityConfig, refreshAll } from "./utils/request";
@@ -928,7 +928,7 @@ export default {
       // 如果只有snmp协议，直接调用接口去开关端口
       if (credentialRes.onlySnmp) {
         // 直接调用接口去开关端口
-        this.updateVlanBySnmp({ editPortForm });
+        this.updateVlanBySnmp({ editPortForm: copyObject(editPortForm) });
       } else {
         // 弹出选择凭据对话框，选择凭据后调用接口去开关端口
         this.openSelCredDialog({
@@ -940,10 +940,11 @@ export default {
     },
     updateVlanBySnmp(args = {}) {
       const { editPortForm } = args;
+      this.closeEditVlanDialog();
+
       this.vlanCfmBtnLoading = true;
       resourceService.updatePort(editPortForm).then(res => {
         if (res.status === 200) {
-          this.closeEditVlanDialog()
           this.$message({
             message: '修改Vlan成功',
             type: 'success'
@@ -1039,7 +1040,8 @@ export default {
             y: dm.y,
             portType: dm.type,
             portData: portData,
-            panel: this.form.panel
+            panel: this.form.panel,
+            portAlias: dm.portAlias,
           })
           portItemIndex++
         } else if (dm.type == 4) {
@@ -1063,7 +1065,8 @@ export default {
             pcbSlotImg: img,
             pcbSlotWidth: dm.width,
             pcbSlotHeight: dm.height,
-            panel: this.form.panel
+            panel: this.form.panel,
+            portAlias: dm.portAlias,
           })
           if(slot && pcb) {
             // let pcbElectricIndex = -1
@@ -1114,7 +1117,8 @@ export default {
                     portType: portInfo.type,
                     portData: portData,
                     pcb: pcb,
-                    panel: this.form.panel
+                    panel: this.form.panel,
+                    portAlias: portInfo.portAlias,
                   })
                 }
               }
@@ -1221,7 +1225,9 @@ export default {
             img = 'wd-port-panel-electric-notWorking'
             isUnknownState = true
           }
-          this.htmlData.push({...portItem, img: img, isUnknownState: isUnknownState, key: portItem.id + this.randomName(6), typeKey: 1})
+
+          const bwUsage = this.__toFixed({ value: portItem.bwUsage, isSigFigValue: true, defaultValue: "" })
+          this.htmlData.push({...portItem, img: img, bwUsage, isUnknownState: isUnknownState, key: portItem.id + this.randomName(6), typeKey: 1})
         } else if(portItem.portType === 2) {
           let img = 'wd-port-panel-optical-working'
           let isUnknownState = false
@@ -1240,7 +1246,8 @@ export default {
             img = 'wd-port-panel-optical-notWorking'
             isUnknownState = true
           }
-          this.htmlData.push({...portItem, img: img, isUnknownState: isUnknownState, key: portItem.id + this.randomName(6), typeKey: 2})
+          const bwUsage = this.__toFixed({ value: portItem.bwUsage, isSigFigValue: true, defaultValue: "" })
+          this.htmlData.push({...portItem, img: img, bwUsage, isUnknownState: isUnknownState, key: portItem.id + this.randomName(6), typeKey: 2})
         }
       }
 
@@ -1588,7 +1595,7 @@ export default {
       } else if (type === EDIT_VLAN) {
         if (protocol === "snmp") {
           // 直接调用接口去开关端口
-          this.updateVlanBySnmp({ editPortForm: this.editPortForm });
+          this.updateVlanBySnmp({ editPortForm: copyObject(this.editPortForm) });
         } else {
           // 其他协议，调用securityConfig接口去开关端口
           this.updateVlanByOtherCredential({ portData, credentialObj });
@@ -1639,13 +1646,16 @@ export default {
       }
     },
     async updateVlanByOtherCredential(args = {}) {
+      const editPortForm = copyObject(this.editPortForm);
       const { portData, credentialObj } = args;
       const { resourceId } = this.settingData;
+
+      this.closeEditVlanDialog();
 
       this.loading = true;
       this.vlanCfmBtnLoading = true;
       const params = await getParamsByOtherCredential({
-        editPortForm: this.editPortForm,
+        editPortForm,
         portData,
         resourceId,
         credentialObj,
@@ -1679,6 +1689,8 @@ export default {
         this.loading = true
         resourceService.updatePort(params).then(res => {
           if (res.status === 200) {
+            // 提示成功
+            this.$success(res.message);
             this.refreshPortStatus({ data });
           } else {
             this.loading = false

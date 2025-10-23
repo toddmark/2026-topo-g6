@@ -8,6 +8,17 @@ export default {
   components: {
     AlarmInput
   },
+  props: {
+    // 是否作为组件使用，page: 页面，component: 组件
+    mode: {
+      type: String,
+      default: 'page',
+    },
+    ruleId: {
+      type: [String, Number],
+      default: '',
+    },
+  },
   data() {
     var validateAlarmConfig = (rule, value, callback) => {
       if(this.form.alarmConfig && this.form.alarmConfig.filters && this.form.alarmConfig.filters.length > 0) {
@@ -73,6 +84,14 @@ export default {
       noticeMethodOptions: []
     }
   },
+  computed: {
+    isPage() {
+      return this.mode === "page";
+    },
+    id() {
+      return this.isPage ? this.$route.params.id : this.ruleId;
+    },
+  },
   watch: {
     "form.label": {
       handler: debounce(function (val) {
@@ -86,7 +105,7 @@ export default {
     },
   },
   created() {
-    this.form.id = this.$route.params.id
+    this.form.id = this.id
     this.init()
     this.queryNoticeMethodOptions()
   },

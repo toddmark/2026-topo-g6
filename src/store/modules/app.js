@@ -1,7 +1,7 @@
 import orgService from '@/api/systemSetting/org/orgService'
 import { isLowResolution } from "@/utils/index";
 import Cookies from 'js-cookie';
-import { queryNtpClient } from "../utils/app/request";
+import { queryNtpClient, getLockDuration } from "../utils/app/request";
 
 const state = {
   sidebar: {
@@ -44,6 +44,10 @@ const state = {
   lastSyncTime: void 0,
   // 是否支持音频自动播放
   supportAutoplayAudio: false,
+  // 是否锁屏
+  showLock: localStorage.getItem('isLocked') === '1', // '1'锁定，'0'不锁定
+  // 锁屏间隔时间，0表示不锁屏
+  lockDuration: 0,
   // 是否点击过已确认告警
   alarmConfirmed: false,
   // 是否在iframe中
@@ -137,6 +141,13 @@ const mutations = {
   SET_KEYWORD_IN_USERBAR: (state, keywordInUserbar) => {
     state.keywordInUserbar = keywordInUserbar;
   },
+  SET_SHOW_LOCK: (state, showLock) => {
+    state.showLock = showLock;
+    localStorage.setItem('isLocked', showLock ? "1" : "0");
+  },
+  SET_LOCK_DURANTION: (state, lockDuration) => {
+    state.lockDuration = lockDuration;
+  },
   SET_SEARCH_ON_FIRST_TIME: (state, bool) => {
     state.searchOnFirstTime = bool;
   },
@@ -190,7 +201,7 @@ const actions = {
   getSystemInfo({ commit, state, dispatch }) {
     const defaultSystemInfo = {
       // 系统名称
-      systemName: "海得工业智能网管软件",
+      systemName: "海得工业网管",
       // 系统logo
       systemLogo: "",
       // 浏览器标题
@@ -233,6 +244,12 @@ const actions = {
   },
   closeHelpCenterDialog({ commit }) {
     commit('SET_SHOW_HELP_CENTER_DIALOG', false);
+  },
+  async requestLockDuration({ commit }) {
+    const {
+      data: { lockDuration },
+    } = await getLockDuration();
+    commit("SET_LOCK_DURANTION", lockDuration);
   },
   setKeywordInUserbar({ commit }, keywordInUserbar) {
     commit('SET_KEYWORD_IN_USERBAR', keywordInUserbar);

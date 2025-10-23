@@ -320,7 +320,6 @@ export default {
           },
         });
       }
-      // return;
       const graph = this.graph;
       let edges = this.graph.save().edges;
       if (edges.length === 0) {
@@ -334,6 +333,9 @@ export default {
       Object.keys(edgesCollect).forEach((item) => {
         if (edgesCollect[item].length > 1) {
           edgesCollect[item] = edgesCollect[item].map((edge) => {
+            // if (edge.isAggregate) {
+            //   return edge;
+            // }
             edge.type = "topo-quadratic";
             edge.shape = "topo-quadratic";
             edge.config = {
@@ -666,7 +668,6 @@ export default {
                 collapsedEdges: true,
               };
             }
-            console.log('!!!',evt);
           } else {
             this.sortLayerOrder();
           }

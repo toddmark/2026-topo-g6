@@ -6,6 +6,48 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "45758138",
+      "name": "链路展开",
+      "font_class": "lianluzhankai",
+      "unicode": "e709",
+      "unicode_decimal": 59145
+    },
+    {
+      "icon_id": "45758137",
+      "name": "链路聚合",
+      "font_class": "lianlujuhe",
+      "unicode": "e70a",
+      "unicode_decimal": 59146
+    },
+    {
+      "icon_id": "45717448",
+      "name": "失败",
+      "font_class": "shibai",
+      "unicode": "e706",
+      "unicode_decimal": 59142
+    },
+    {
+      "icon_id": "45717447",
+      "name": "成功",
+      "font_class": "chenggong",
+      "unicode": "e707",
+      "unicode_decimal": 59143
+    },
+    {
+      "icon_id": "45717446",
+      "name": "网管安装盘",
+      "font_class": "wangguananzhuangpan",
+      "unicode": "e708",
+      "unicode_decimal": 59144
+    },
+    {
+      "icon_id": "45615889",
+      "name": "端口列表",
+      "font_class": "duankouliebiao",
+      "unicode": "e705",
+      "unicode_decimal": 59141
+    },
+    {
       "icon_id": "45424826",
       "name": "更新资产信息",
       "font_class": "gengxinzichanxinxi",

@@ -2,7 +2,7 @@ import DiscoveryDialog from "@/app/discovery/quick/dialog.vue";
 import TopoListLocation from "@/app/monitor/topology/childComps/TopoListLocation.vue";
 import metaResource from "@/app/components/meta/resource/index.vue";
 import ResultDialog from "@/app/components/discover/resultDialog/index.vue";
-import ResourceStatistic from "./component/ResourceStatistic.vue";
+import ResourceStatistic from "./component/resourceStatistic/index.vue";
 
 import utils from "@/utils/utils.js";
 
@@ -12,7 +12,7 @@ import {
   nodeLabelOptions,
   linkLabelOptions,
 } from "../../constant.js";
-import { executeAnimation, isWholeNetTopo } from "../../g6Assets/utils.js";
+import { executeAnimation, getDefaultColor, isWholeNetTopo } from "../../g6Assets/utils.js";
 import { getByIpOrMac } from "@/api/topology";
 
 const SPECIAL = "~special~";
@@ -475,6 +475,7 @@ export default {
 
     closeDiscovery(id) {
       this.discovery.visible = false;
+      this.discovery.plan.ipRanges = [];
       if (id != null) {
         this.openResultDialog({ id });
       }
@@ -1007,13 +1008,11 @@ export default {
         x: newNodeX,
         y: newNodeY,
       };
-      if (this.topoConfig.labelColor) {
-        addModel.style = {
-          text: {
-            color: this.topoConfig.labelColor,
-          },
-        };
-      }
+      addModel.style = {
+        text: {
+          color: getDefaultColor(),
+        },
+      };
       this.graph.addItem("node", addModel);
       let newNode = null;
       this.$nextTick(() => {
@@ -1060,18 +1059,19 @@ export default {
         label: linkPort,
         style: {
           text: {
-            color: this.topoConfig.lineTextColor,
+            color: this.$$theme === 'dark' ? '#fff' : '#000',
           },
         },
         labelCfg: {
           style: {
-            fill: this.topoConfig.labelColor,
+            fill: this.$$theme === 'dark' ? '#fff' : '#000',
           },
         },
       };
       this.graph.addItem("edge", edge);
     },
     addLinkIp(linkNode, linkIp, linkResourceId) {
+      return;
       if (!linkNode) {
         return;
       }
@@ -1084,6 +1084,9 @@ export default {
         linkConfig.fontSize || 12 || Math.round((boxWidth * 12) / 50);
       let indexHeight = (16 * textFontSize) / 16;
       if (linkConfig.nodeLabelType && linkConfig.nodeLabelType.length > 0) {
+        if (typeof linkConfig.nodeLabelType === "string") {
+          linkConfig.nodeLabelType = [linkConfig.nodeLabelType];
+        }
         const labelShapes = linkConfig.nodeLabelType.map(
           (label) => `node-text-shape-${label}`
         );

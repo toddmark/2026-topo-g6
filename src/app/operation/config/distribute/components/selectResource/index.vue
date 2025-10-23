@@ -69,6 +69,7 @@
       v-if="credentialDialog.visible"
       :visible.sync="credentialDialog.visible"
       :resourceId="credentialDialog.resourceId"
+      :metaClass="credentialDialog.metaClass"
       :ip="credentialDialog.ip"
       :credentialsSwitch="credentialsSwitch"
       checkbox-visible

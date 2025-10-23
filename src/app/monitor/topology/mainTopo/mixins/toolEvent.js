@@ -3,7 +3,7 @@ import { getAlignType, executeAnimation, isFloatImgById, Grid, formatEdgeLabel, 
 import { mode } from "crypto-js";
 import { nodeLabelOptions, linkLabelOptions, floatBg, layoutWithoutSub } from "../../constant";
 import { exportPosition, getTopology, importPosition } from "@/api/topology";
-import CollapseEdge from "../../g6Class/edgeClass/collapseEdge.c";
+import CollapseEdge from "../../g6Class/edgeClass/collapseEdge.c.js";
 
 export default {
   data() {
@@ -93,7 +93,7 @@ export default {
             this.unSaveChange = false;
           } else {
             this.config = this.lastSaveConfig;
-            // this.graph.changeData(saveData);
+            this.graph.changeData(saveData);
             this.graph.getNodes().forEach((node) => {
               node.update({});
             });
@@ -101,6 +101,9 @@ export default {
           }
           this.updateCurrentHull()
           floatImageTool(this.graph).disableInteract();
+          if (this.config.edgeCollapse) {
+            this.collapseEdges.collapseMultiEdge({ graph: this.graph });
+          }
           break;
 
         case "edit":
@@ -826,13 +829,14 @@ export default {
           break;
 
         case "gotoLastSaveData":
-          this.refreshTopo();
+          this.refreshTopo({notMove: true});
           this.$refs.topoTool.showSaveTip = false;
           break;
 
         case "edgeCollapse":
           topoToolVue.toolConfig.edgeCollapse =
             !topoToolVue.toolConfig.edgeCollapse;
+          this.$refs.topoTool.showSaveTip = true;
           if (topoToolVue.toolConfig.edgeCollapse) {
             this.collapseEdges.collapseMultiEdge({ graph: this.graph });
           } else {

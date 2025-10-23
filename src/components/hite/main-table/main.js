@@ -214,6 +214,7 @@ export default {
               value: value,
               type: column.type,
               label: column.label,
+              searchOnKeyword: column.searchOnKeyword,
               isBoolean: column.isBoolean ? true : false,
               enumName: column.enum,
               options: column.options,
@@ -331,6 +332,13 @@ export default {
         if (this.search.mode == "keywords") {
           if (!this.__isNullOrBlank(this.search.keywords)) {
             for (let col of this.search.columns) {
+              const { searchOnKeyword = true } = col;
+
+              // 如果不支持关键词搜索，则跳过
+              if (!searchOnKeyword) {
+                continue;
+              }
+
               if (col.enumName != null && col.enumName != '') {
                 const dictionaryCache = this.$store.getters.dictionaryInfo;
                 const dictInfo = dictionaryCache[col.enumName];
@@ -509,9 +517,11 @@ export default {
                 originalCondition.condition = "OR";
                 newCondition.condition = "OR";
                 newCondition.comparison = "EQ";
-
+                console.log('ft',ft);
                 newFilters.push(this.__newFilter(originalCondition));
-                newFilters.push(this.__newFilter(newCondition));
+                if (!this.IfTypeIsDate(ft.type)) {
+                  newFilters.push(this.__newFilter(newCondition));
+                }
                 console.log(newFilters)
                 config.filters.push(this.__andFilters(config.filters, { filters: newFilters, condition: "AND" }));
               } else {
@@ -717,5 +727,13 @@ export default {
       immediate: true,
       deep: true,
     },
+    "page": {
+      handler(val) {
+        if (val.length ===0 && this.config.pageNum > 0) {
+          this.config.pageNum = this.config.pageNum - 1;
+          this.loadPage();
+        }
+      },
+    }
   },
 }

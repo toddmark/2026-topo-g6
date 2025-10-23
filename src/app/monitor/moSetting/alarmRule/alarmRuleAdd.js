@@ -199,6 +199,9 @@ export default {
               value: item.id
             })
           })
+
+          // 默认选中所有模板
+          this.form.templates = templateList.map(item => item.id);
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)

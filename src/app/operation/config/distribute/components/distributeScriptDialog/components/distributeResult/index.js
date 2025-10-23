@@ -74,8 +74,8 @@ export default {
       if (action === "cancel") return;
 
       const list = [row].map((item) => {
-        const { ip, id: resourceId } = item;
-        return { ip, resourceId };
+        item.resourceId = item.id;
+        return item;
       });
       this.save(list);
     },
@@ -89,8 +89,8 @@ export default {
 
       await this.save(
         this.data.resourceList.map((item) => {
-          const { ip, id: resourceId } = item;
-          return { ip, resourceId };
+          item.resourceId = item.id;
+          return item;
         })
       );
 

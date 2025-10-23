@@ -3,672 +3,199 @@
     <div class="play-control">
       <div class="play-control-header">
         <div class="play-control-item">
-          <label>播放控制</label>
-          <div class="item-content item-content-btns">
-            <el-tooltip class="item" effect="dark" content="上一次" placement="top">
-              <hite-button icon="&#xe6d1;" circle class="replay-btn" :disabled="!form.timeRange || form.timeRange[0] === form.timeRange[1]
-                " @click.stop="changeOperate('pre')">
-              </hite-button>
-            </el-tooltip>
-            <el-tooltip v-if="play" class="item" effect="dark" content="暂停" placement="top">
-              <hite-button icon="&#xe6d4;" circle class="replay-btn" @click="stopPlay">
-              </hite-button>
-            </el-tooltip>
-            <el-tooltip v-else class="item" effect="dark" content="播放" placement="top">
-              <hite-button icon="&#xe6d3;" circle class="replay-btn" :disabled="!form.timeRange || form.timeRange[0] === form.timeRange[1]
-                " @click="alarmPlay">
-              </hite-button>
-            </el-tooltip>
-            <el-tooltip class="item" effect="dark" content="下一次" placement="top">
-              <hite-button icon="&#xe6d2;" circle class="replay-btn" :disabled="!form.timeRange || form.timeRange[0] === form.timeRange[1]
-                " @click="changeOperate('next')">
-              </hite-button>
-            </el-tooltip>
-          </div>
-        </div>
-        <div class="play-control-item">
           <label>时间范围</label>
-          <div class="item-content">
-            <el-date-picker v-model="form.timeRange" @change="timeRangeChange" type="datetimerange" range-separator="至"
-              start-placeholder="开始日期" end-placeholder="结束日期" value-format="yyyy-MM-dd HH:mm:ss"
-              :picker-options="pickerOptions">
+          <div class="item-content time-range">
+            <el-date-picker
+              v-model="form.timeRange"
+              @change="timeRangeChange"
+              type="datetimerange"
+              range-separator="至"
+              start-placeholder="开始日期"
+              end-placeholder="结束日期"
+              value-format="yyyy-MM-dd HH:mm:ss"
+              :picker-options="pickerOptions"
+              :disabled="playing"
+            >
             </el-date-picker>
           </div>
         </div>
-        <div class="play-control-item">
+        <!-- <div class="play-control-item">
           <label>播放频率</label>
-          <div class="item-content">
-            <hite-select v-model="interval" placeholder="请选择" :options="options">
+          <div class="item-content play-interval">
+            <hite-select
+              v-model="interval"
+              placeholder="请选择"
+              :options="options"
+            >
             </hite-select>
           </div>
-        </div>
+        </div> -->
         <div class="play-control-item">
           <label>告警类型</label>
           <div class="item-content">
-            <hite-checkbox-group class="check-list" v-model="alarmType">
-              <el-checkbox v-for="(item, index) in alarmOptions" :label="item.value" :key="item.value">{{ item.label
-              }}</el-checkbox>
+            <hite-checkbox-group class="check-list" v-model="alarmType" :disabled="playing" @change="formChange = true">
+              <el-checkbox
+                v-for="(item, index) in alarmTypeOptions"
+                :label="item.value"
+                :key="item.value"
+                >{{ item.label }}</el-checkbox
+              >
             </hite-checkbox-group>
           </div>
         </div>
+        <div class="play-control-item">
+          <label>告警等级</label>
+          <div class="item-content">
+            <hite-checkbox-group class="check-list" v-model="alarmLevel" :disabled="playing" @change="formChange = true">
+              <el-checkbox
+                v-for="(item, index) in Object.keys(
+                  alarmLevelOptions
+                ).reverse()"
+                :label="Number(alarmLevelOptions[item].level)"
+                :key="alarmLevelOptions[item].label"
+              >
+                {{ alarmLevelOptions[item].label }}
+              </el-checkbox>
+            </hite-checkbox-group>
+          </div>
+        </div>
+        <div class="play-control-item">
+          <label>播放控制</label>
+          <div class="item-content item-content-btns">
+            <el-tooltip
+              class="item"
+              effect="dark"
+              content="上一次"
+              placement="top"
+            >
+              <hite-button
+                icon="&#xe6d1;"
+                circle
+                class="replay-btn"
+                :disabled="
+                  !form.timeRange || form.timeRange[0] === form.timeRange[1]
+                "
+                @click.stop="playPrevious"
+              >
+              </hite-button>
+            </el-tooltip>
+            <el-tooltip
+              v-if="playing"
+              class="item"
+              effect="dark"
+              content="暂停"
+              placement="top"
+            >
+              <hite-button
+                icon="&#xe6d4;"
+                circle
+                class="replay-btn"
+                @click="pause"
+              >
+              </hite-button>
+            </el-tooltip>
+            <el-tooltip
+              v-else
+              class="item"
+              effect="dark"
+              content="播放"
+              placement="top"
+            >
+              <hite-button
+                icon="&#xe6d3;"
+                circle
+                class="replay-btn"
+                :disabled="
+                  !form.timeRange|| form.timeRange[0] === form.timeRange[1]
+                "
+                @click="play"
+              >
+              </hite-button>
+            </el-tooltip>
+            <el-tooltip
+              class="item"
+              effect="dark"
+              content="下一次"
+              placement="top"
+            >
+              <hite-button
+                icon="&#xe6d2;"
+                circle
+                class="replay-btn"
+                :disabled="
+                  !form.timeRange || form.timeRange[0] === form.timeRange[1]
+                "
+                @click="playNext"
+              >
+              </hite-button>
+            </el-tooltip>
+          </div>
+        </div>
+        <div class="play-control-item">
+          <div class="tips">
+            <div class="title">提示</div>
+            <div class="content">
+              <div class="new-alarm">
+                <div class="create-example-icon"></div>
+                产生新告警
+              </div>
+              <div class="recover-alarm">
+                <div class="recover-example-icon"></div>
+                产生告警恢复
+              </div>
+            </div>
+            <el-popover placement="bottom-start">
+              <div class="alarm-replay-tip-main">
+                <ul>
+                  <li>开启播放后，会依次播放关键时间节点(产生新告警、产生告警恢复)的拓扑图变化，自动跳过没有变化的时间段。也可以手动拖动进度条到任意时间点查看拓扑图情况</li>
+                  <li>时间轴上的刻度颜色代表当前时间点的最高异常等级的颜色</li>
+                </ul>
+                <div class="pic">
+                  <img v-if="$$theme === 'dark'" src="/static/images/topo/alarm_repaly_tip_dark.png" />
+                  <img v-else src="/static/images/topo/alarm_repaly_tip_light.png" />
+                </div>
+              </div>
+              <div slot="reference" class="icon-container">
+                <hite-svg-theme icon="#icon-a-ziyuan1" />
+              </div>
+            </el-popover>
+          </div>
+        </div>
       </div>
-      <div class="play-control-footer">
-        <div class="play-control-item" @mousedown="mousedown" @mouseup="mouseup">
+      <!-- <div class="play-control-footer">
+        <div class="play-control-item">
           <el-slider class="slider" v-model="slider" :disabled="!form.timeRange" :show-tooltip="false"
             :min="form.timeRange ? +new Date(form.timeRange[0]) : 0"
-            :max="form.timeRange ? +new Date(form.timeRange[1]) : 1" :marks="marks" @change="sliderChange"
-             ></el-slider>
+            :max="form.timeRange ? +new Date(form.timeRange[1]) : 1" :marks="marks" @change="sliderChange"></el-slider>
         </div>
+      </div> -->
+    </div>
+    <div v-if="repaintTimeline" class="time-scan-container" ref="timeScan">
+      <div :style="timeScanStyle" class="time-scan">
+        <TimeRangeSlider
+          ref="timeRangeSlider"
+          :initialStart="0"
+          :initialEnd="0"
+          :totalTime="timeLineTotalTime"
+          :timeRange="form.timeRange"
+          :alarmList="alarmList"
+          :interval="interval"
+          :currentTime="currentTime"
+          :container="$refs.timeScan"
+          @range-change="rangeChange"
+        />
       </div>
     </div>
     <div class="alarm-container">
-      <div v-hite-keep-size ref="topoContainer" class="graph-container" id="mountNode"></div>
+      <div ref="topoContainer" class="graph-container" id="mountNode"></div>
       <div class="right-table-container">
-        <alarm-timeline :list="pageCopy" />
+        <alarm-timeline :list="pageCopy" @alarmClick="alarmClick"/>
       </div>
     </div>
   </div>
 </template>
 
-<script>
-import G6 from "@antv/g6";
-import moment from "moment";
-
-import { getTopology, alarmPlayback } from "@/api/topology";
-import resourceService from "@/api/cmdb/resourceService";
-
-import AlarmLabel from "@/app/components/alarm/label";
-import AlarmTimeline from "@/app/components/alarm/timeline/index.vue";
-
-import {
-  nodesToG6,
-  edgesToG6,
-  combosToG6,
-  isVirtualNode,
-  updateArrowColor,
-} from "../g6Assets/utils";
-import registryTopoNode from "../g6Assets/topoNode";
-import registryTopoNodeCard from "../g6Assets/topoNodeCard";
-import registryTopoCombo from "../g6Assets/topoCombo";
-import registryTopoEdge from "../g6Assets/topoEdge";
-import EdgeTool from "../g6Class/edgeClass/edge.c.js";
-import GraphTool from "../g6Class/graph.c";
-
-export default {
-  name: "AlarmReplay",
-  components: {
-    AlarmLabel,
-    AlarmTimeline,
-  },
-
-  data() {
-    return {
-      options: [
-        { value: 2, label: "2秒" },
-        { value: 4, label: "4秒" },
-        { value: 6, label: "6秒" },
-        { value: 8, label: "8秒" },
-        { value: 10, label: "10秒" },
-      ],
-      alarmOptions: [
-        { value: "perf", label: "性能告警" },
-        { value: "trap", label: "Trap告警" },
-        { value: "syslog", label: "Syslog告警" },
-        { value: "ip", label: "IP告警" },
-      ],
-      topoData: { edges: [], combos: [], nodes: [] },
-      graph: null,
-      currentTime: Date.now(),
-      interval: 2,
-      playTimer: null,
-      topologyId: "",
-      play: false,
-      slider: 0,
-      alarmType: ["perf"],
-      operate: "",
-      playNextTime: "",
-      form: {
-        timeRange: "",
-      },
-      rules: {
-        timeRange: [
-          {
-            required: true,
-            message: "请选择时间",
-            trigger: "change",
-          },
-        ],
-      },
-      page: [],
-      pageCopy: [],
-
-      pickerOptions: {
-        disabledDate(time) {
-          const todayEnd = new Date();
-          todayEnd.setHours(23, 59, 59, 999); // 设置为当天最后一刻
-          return time.getTime() > todayEnd.getTime();
-        },
-      },
-    };
-  },
-  watch: {
-    $route(to, from) {
-      const { params } = to;
-      if (params.id) {
-        // if (this.graph) {
-        // this.graph.destroy();
-        // this.graph = null;
-        // }
-        if (to.name === "topologyAlarmReplay") {
-          this.getTopology(params.id);
-        }
-      }
-    },
-
-    page(newVal) {
-      this.updateGraphByAlarmList(newVal);
-    },
-  },
-
-  mounted() {
-    const { params } = this.$route;
-    this.getTopology(params.id);
-  },
-
-  beforeDestroy() {
-    this.clearPlayTimer();
-    // !注销带来其他问题
-    // registryTopoNode({}, true);
-    // registryT】opoNodeCard({}, true);
-    // registryTopoCombo({}, true);
-    // registryTopoEdge({}, true);
-  },
-  computed: {
-    marks() {
-      if (this.form.timeRange) {
-        let key0 = +new Date(this.form.timeRange[0]);
-        let key1 = this.slider;
-        let key2 = +new Date(this.form.timeRange[1]);
-        if (key0 === key1) {
-          key1 += 1; //防止key重复，key0被覆盖
-        }
-        return {
-          [key0]: this.timestampToDate(key0),
-          [key1]: this.timestampToDate(key1),
-          [key2]: this.timestampToDate(key2),
-        };
-      } else {
-        return {};
-      }
-    },
-  },
-  methods: {
-    timestampToDate(str) {
-      return moment(str).format("YYYY-MM-DD HH:mm:ss");
-    },
-    loadPage(config) { },
-    getTopology(id) {
-      this.topologyId = id;
-      getTopology(id).then((res) => {
-        const { data, status, message } = res;
-        if (status === 200) {
-          const { path, params } = this.$route;
-          this.$updateVisitedView({
-            path,
-            subTitle: `${data.label}`,
-          });
-          let config = data.config;
-          if (!config) {
-            config = {
-              labelColor:
-                window.localStorage.getItem("theme") === "dark"
-                  ? "#ffffff"
-                  : "#000000",
-            };
-          }
-          const nodesResourceIds =
-            data.elements.filter((item) => item.resourceId) || [];
-          const linksResourceIds =
-            data.lines.filter((item) => item.resourceId) || [];
-          resourceService
-            .topoPeek([...nodesResourceIds, ...linksResourceIds])
-            .then((res) => {
-              function rewriteObjectForLabelType(object, item) {
-                const currentObj = object.find(
-                  (obj) => obj.resourceId === item.id
-                );
-                if (!currentObj) {
-                  return;
-                }
-
-                if (!currentObj.config) {
-                  currentObj.config = {};
-                }
-
-                // !要复写原 currentObj.config,不要产生新的
-                currentObj.config.resourceInfo = {
-                  ...item,
-                };
-
-                if (item.workingState) {
-                  currentObj.workingState = item.workingState;
-                }
-
-                if (item.stpStatus) {
-                  currentObj.stpStatus = item.stpStatus;
-                }
-
-                // 如果是默认图片(非用户自定义)，则需要查询上级的图片资源是否更新
-                if (!currentObj.config.hasImged) {
-                  if (item.icon) {
-                    currentObj.img = item.icon;
-                  }
-                }
-              }
-
-              let list = res.data;
-              list = this.__washResourceIcon(list);
-
-              const existedResourceIds = [];
-
-              list.forEach((item) => {
-                if (item.metaClass === "PhysicalLink") {
-                  rewriteObjectForLabelType(data.lines, item);
-                } else {
-                  rewriteObjectForLabelType(data.elements, item);
-                  existedResourceIds.push(item.id);
-                }
-              });
-
-              // handele delete resource
-              data.elements.forEach((element) => {
-                let deleted = false;
-                if (!isVirtualNode(element)) {
-                  if (!existedResourceIds.includes(element.resourceId)) {
-                    // 资源被删除
-                    if (!element.config) {
-                      element.config = {
-                        hasDeleted: true,
-                      };
-                    } else {
-                      element.config.hasDeleted = true;
-                    }
-                  }
-                }
-              });
-            })
-            .finally(() => {
-              this.topoData.edges = edgesToG6(data.lines, config, this.graph, {
-                AlarmLevel: this.__getTopoAlarmLevel(),
-              });
-              this.topoData.combos = combosToG6(data.elements, config);
-              this.topoData.nodes = nodesToG6(data.elements, {
-                theme: this.$$theme,
-              }).map((item) => {
-                item.alarmCount = 0;
-                return item;
-              });
-              registryTopoNode({
-                labelColor: config?.labelColor,
-                alarmLevel: config?.alarmLevel,
-                ALARMLEVEL: this.__getTopoAlarmLevel(),
-                noCursor: true,
-                ref: this,
-              });
-              registryTopoNodeCard({
-                labelColor: config.labelColor,
-                alarmLevel: config.alarmLevel,
-                ALARMLEVEL: this.__getTopoAlarmLevel(),
-                theme: this.$$theme,
-                ref: this,
-              });
-              registryTopoCombo({
-                labelColor: config.labelColor,
-                theme: this.$$theme,
-                ref: this,
-              });
-              registryTopoEdge({
-                labelColor: config.lineTextColor,
-                alarmLevel: config.alarmLevel,
-                ALARMLEVEL: this.__getTopoAlarmLevel(),
-                ref: this,
-              });
-              this.graph = new G6.Graph({
-                linkCenter: true,
-                container: "mountNode", // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
-                width: this.$refs.topoContainer?.clientWidth, // Number，必须，图的宽度
-                height: this.$refs.topoContainer?.clientHeight, // Number，必须，图的高度
-
-                modes: {
-                  default: ["zoom-canvas", "drag-canvas"],
-                },
-                defaultNode: {
-                  type: "topo-node",
-                },
-                defaultEdge: {
-                  type: "topo-line",
-                },
-                defaultCombo: {
-                  type: "topo-combo",
-                  size: [200, 100], // The minimum size of the Combo
-                  padding: [30, 20, 20, 20],
-                  style: {
-                    stroke: "#548fed",
-                    fill: "#548fed",
-                    fillOpacity: 0.3,
-                  },
-                  labelCfg: {
-                    refY: 10,
-                    refX: 10,
-                    style: {
-                      fill: "#eee",
-                    },
-                    position: "bottom",
-                  },
-                  collapsedSubstituteIcon: {
-                    show: true,
-                    img: $getUrlByCode("topology_group_default"),
-                    width: 72,
-                    height: 72,
-                  },
-                },
-              });
-
-              const handleParrallelEdge = new EdgeTool(this.topoData.edges);
-              handleParrallelEdge.getParrallelEdge()
-              handleParrallelEdge.setEdgeToParalle();
-              // 数据初始化
-              this.graph.data(this.topoData);
-              // 画布渲染
-              this.graph.render();
-
-              this.graph.fitView(20);
-              this.resetTopo();
-              const graphTool = new GraphTool(this.graph);
-              if (graphTool.needAutoLayout) {
-                graphTool.autoLayout({self: this});
-              }
-            });
-        } else {
-          this.$errorTip(message);
-        }
-      });
-    },
-
-    stopPlay() {
-      this.play = false;
-      this.clearPlayTimer({ resetSlider: false });
-    },
-    alarmPlay(options) {
-      this.play = true;
-      let isLock = false;
-      this.playTimer = setInterval(() => {
-        this.playNextTime = this.currentTime + this.interval * 1000;
-        this.slider = this.currentTime;
-        if (this.currentTime > +new Date(this.form.timeRange[1])) {
-          clearInterval(this.playTimer);
-          this.play = false;
-          this.playTimer = null;
-          return;
-        }
-        if (isLock) {
-          return;
-        }
-        isLock = true;
-        alarmPlayback({
-          currentTime: this.currentTime,
-          playNextTime: this.playNextTime,
-          rangStartTime: this.form.timeRange[0],
-          rangEndTime: this.form.timeRange[1],
-          topologyId: Number(this.topologyId),
-          operate: null,
-          alarmType: this.alarmType.join(","),
-        }).then((res) => {
-          if (res.status == 200) {
-            this.page = res.data.alarmDataList ? res.data.alarmDataList : [];
-            this.pageCopy = JSON.parse(JSON.stringify(this.page));
-            isLock = false;
-          } else {
-            this.$errorTip(res.message);
-            this.clearPlayTimer();
-          }
-        });
-        this.currentTime = this.playNextTime;
-      }, 1000);
-    },
-
-    changeOperate(type) {
-      this.operate = type;
-      this.play = false;
-      if (this.playTimer) {
-        this.clearPlayTimer({ resetSlider: false });
-      }
-
-      if (
-        type === "next" &&
-        this.currentTime > +new Date(this.form.timeRange[1])
-      ) {
-        this.$errorTip("没有更多数据了");
-        this.currentTime = +new Date(this.form.timeRange[0]);
-        return;
-      }
-
-      alarmPlayback({
-        currentTime: this.currentTime,
-        playNextTime: null,
-        rangStartTime: this.form.timeRange[0],
-        rangEndTime: this.form.timeRange[1],
-        topologyId: Number(this.topologyId),
-        operate: this.operate,
-        alarmType: this.alarmType.join(","),
-      }).then((res) => {
-        if (res.status == 200) {
-          this.resetTopo();
-          const { playNextTime, alarmDataList } = res.data;
-          if (playNextTime) {
-            this.slider = playNextTime;
-            this.currentTime = playNextTime;
-          } else {
-            this.$errorTip("没有更多数据了");
-          }
-          if (alarmDataList?.length > 0) {
-            this.page = alarmDataList;
-            this.pageCopy = JSON.parse(JSON.stringify(this.page));
-          } else {
-            this.page = [];
-            this.pageCopy = [];
-          }
-        } else {
-          this.$errorTip(res.message);
-          this.clearPlayTimer();
-        }
-      });
-    },
-
-    timeRangeChange(val) {
-      if (val) {
-        if (val[0] == val[1]) {
-          this.$errorTip("时间范围不能选择同一时间点");
-          this.form.timeRange = "";
-          this.slider = 0;
-          this.currentTime = null;
-        } else {
-          this.slider = +new Date(val[0]);
-          this.currentTime = this.slider;
-        }
-      } else {
-        this.slider = 0;
-        this.currentTime = null;
-      }
-      this.clearPlayTimer();
-      this.page = [];
-      this.pageCopy = [];
-    },
-    sliderChange(val) {
-      let beforeDragPlay = this.play;
-      if (this.playTimer) {
-        clearInterval(this.playTimer);
-        this.playTimer = null;
-        this.play = false;
-      }
-      this.currentTime = val;
-      this.slider = this.currentTime;
-      if (beforeDragPlay) {
-        let isLock = false;
-        this.play = true;
-        this.playTimer = setInterval(() => {
-          this.playNextTime = this.currentTime + this.interval * 1000;
-          this.slider = this.currentTime;
-          if (this.currentTime > +new Date(this.form.timeRange[1])) {
-            clearInterval(this.playTimer);
-            this.play = false;
-            this.playTimer = null;
-            return;
-          }
-          if (isLock) {
-            return;
-          }
-          isLock = true;
-          alarmPlayback({
-            currentTime: this.currentTime,
-            playNextTime: this.playNextTime,
-            rangStartTime: this.form.timeRange[0],
-            rangEndTime: this.form.timeRange[1],
-            topologyId: Number(this.topologyId),
-            operate: null,
-            alarmType: this.alarmType.join(","),
-          }).then((res) => {
-            if (res.status == 200) {
-              this.page = res.data.alarmDataList ? res.data.alarmDataList : [];
-              this.pageCopy = JSON.parse(JSON.stringify(this.page));
-              isLock = false;
-            } else {
-              this.$errorTip(res.message);
-              this.clearPlayTimer();
-            }
-          });
-          this.currentTime = this.playNextTime;
-        }, 1000);
-      }
-    },
-    mousedown(){
-      this.stopPlay();
-    },
-    mouseup() {
-      this.alarmPlay();
-    },
-    clearPlayTimer(params = {}) {
-      const { resetSlider = true } = params;
-
-      if (resetSlider) {
-        this.slider = 0;
-      }
-
-      if (this.playTimer) {
-        clearInterval(this.playTimer);
-        this.playTimer = null;
-        this.play = false;
-      }
-    },
-
-    updateGraphByAlarmList(alarmList) {
-      const resourceObj = alarmList.reduce((acc, curr) => {
-        if (!acc[curr.resourceId]) {
-          acc[curr.resourceId] = {
-            alarmLevel: [curr.alarmLevel],
-          };
-        } else {
-          acc[curr.resourceId].alarmLevel.push(curr.alarmLevel);
-        }
-        return acc;
-      }, {});
-
-      const effectResourceId = Object.keys(resourceObj);
-      this.graph.getNodes().forEach((item) => {
-        const model = item.getModel();
-        if (effectResourceId.includes(model.resourceId?.toString())) {
-          const maxLevel = Math.max(...resourceObj[model.resourceId].alarmLevel);
-          item.update({
-            alarmCount: resourceObj[model.resourceId].alarmLevel.length,
-            maxLevel,
-          });
-        } else {
-          item.update({
-            alarmCount: 0,
-            maxLevel: 0,
-          });
-        }
-      });
-      this.graph.getEdges().forEach((item) => {
-        let model = item.getModel();
-        if (effectResourceId.includes(model.resourceId?.toString())) {
-          let model = item.getModel();
-          const alarmCount = resourceObj[model.resourceId].alarmLevel.length;
-          const maxLevel = Math.max(...resourceObj[model.resourceId].alarmLevel);
-          model = updateArrowColor(model, {
-            AlarmLevel: this.__getTopoAlarmLevel(),
-            updateModel: {
-              alarmCount,
-              maxLevel,
-            },
-          });
-          item.update({
-            alarmCount,
-            maxLevel,
-            style: model.style
-          });
-        } else {
-          model = updateArrowColor(model, {
-            AlarmLevel: this.__getTopoAlarmLevel(),
-            updateModel: {
-              alarmCount: 0,
-              maxLevel: 0,
-            },
-          });
-          item.update({
-            alarmCount: 0,
-            maxLevel: 0,
-            style: model.style
-          });
-        }
-      });
-    },
-
-    resetTopo() {
-      this.graph.getNodes().forEach((item) => {
-        const model = item.getModel();
-        const { config } = model;
-        if (config.resourceInfo) {
-          config.resourceInfo.workingState = "online";
-        }
-        item.update({
-          maxLevel: null,
-          alarmCount: 0,
-          config,
-        });
-      });
-      this.graph.getEdges().forEach((item) => {
-        let model = item.getModel();
-        model = updateArrowColor(model, {
-          AlarmLevel: this.__getTopoAlarmLevel(),
-          updateModel: {
-            alarmCount: 0,
-            maxLevel: null,
-            workingState: "online",
-            deviceOff: false,
-          },
-        });
-        item.update({
-          alarmCount: 0,
-          maxLevel: null,
-          workingState: "online",
-          style: model.style,
-        });
-      });
-    },
-  },
-};
-</script>
+<script src="./index.js"></script>
 
 <style lang="scss" scoped>
 .alarm-replay {
@@ -684,10 +211,11 @@ export default {
   }
 
   .play-control {
-    padding: 10px 118px 20px 30px;
+    padding: 10px;
     border-bottom: 1px solid var(--basic-border-color);
 
     .replay-btn {
+      margin-left: 1px;
       line-height: 22px;
 
       ::v-deep i {
@@ -748,7 +276,7 @@ export default {
         height: 32px;
         line-height: 32px;
 
-        >label {
+        > label {
           font-weight: 400;
           color: var(--basic-font-color);
           margin-right: 8px;
@@ -763,18 +291,77 @@ export default {
             width: 102px;
           }
         }
+        .time-range {
+          width: 390px;
+        }
+        .play-interval {
+          width: 100px;
+        }
 
         &:nth-child(n + 2) {
-          margin-left: 30px;
+          margin-left: 20px;
         }
       }
     }
 
-    .play-control-footer {}
+    .play-control-footer {
+    }
 
     .check-list {
       position: relative;
       top: 2px;
+      ::v-deep {
+        .el-checkbox {
+          margin-right: 6px;
+        }
+      }
+    }
+  }
+
+  .tips {
+    display: flex;
+    white-space: nowrap;
+    align-items: center;
+    color: var(--basic-font-color);
+    .icon-container {
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .content {
+      display: flex;
+      margin-left: 4px;
+      align-items: center;
+    }
+    .new-alarm {
+      display: flex;
+      align-items: center;
+    }
+    .recover-alarm {
+      display: flex;
+      align-items: center;
+      margin-left: 8px;
+    }
+    .create-example-icon {
+      width: 0;
+      height: 0;
+      /* Downward equilateral triangle, side = 10px, height ~= 8.66px */
+      border-width: 10px 6px 0 6px;
+      border-style: solid;
+      border-color: #F84040 transparent  transparent transparent;
+      margin-right: 2px;
+    }
+    .recover-example-icon {
+      width: 0;
+      height: 0;
+      /* Upward equilateral triangle, side = 10px, height ~= 8.66px */
+      border-width: 0 6px 10px 6px;
+      border-style: solid;
+      border-color: transparent transparent #4caf39 transparent;
+      margin-right: 2px;
     }
   }
 
@@ -821,6 +408,34 @@ export default {
     -webkit-box-pack: end;
     -ms-flex-pack: end;
     justify-content: flex-end;
+  }
+  .time-scan-container {
+    width: 100%;
+    overflow: auto;
+  }
+  .time-scan {
+    // min-width: 100%;
+  }
+}
+</style>
+
+<style lang="scss">
+.alarm-replay-tip-main {
+  padding: 12px;
+  width: 348px;
+  ul {
+    margin: 0;
+    padding: 0;
+    margin-left: 20px;
+    margin-top: -6px;
+    li {
+      list-style: disc;
+      margin-top: 6px;
+    }
+  }
+
+  .pic {
+    margin-top: 6px;
   }
 }
 </style>

@@ -4,21 +4,23 @@ import {
   querySubnet,
   querySubnetResources,
   changeNodeVisible,
-  getQueryPage,
 } from "./utils/request";
 import SubnetTable from "./components/subnetTable/index.vue";
 import SubnetCTabs from "./components/subnetCTabs/index.vue";
+import SubnetCList from "./components/subnetCList/index.vue";
 import HiddenSwitch from "./components/hiddenSwitch/index.vue";
 import AllSubnetPage from "./components/allSubnetPage/index.vue";
 
 import { ALL, HIDDEN } from "./components/hiddenSwitch/utils/constant";
+import { getIsSubnetDisplayName, setSubnetIsDisplayName } from "./utils/index";
 
 export default {
   name: "SubnetManagement",
-  components: { SubnetTable, SubnetCTabs, HiddenSwitch, AllSubnetPage },
+  components: { SubnetTable, SubnetCTabs, SubnetCList, HiddenSwitch, AllSubnetPage },
   data() {
     return {
       hiddenSwitchVal: HIDDEN,
+      isDisplayName: getIsSubnetDisplayName(),
       filterText: "", // text to filter tree
       tree: [],
       // 选中的节点
@@ -30,11 +32,23 @@ export default {
     };
   },
   computed: {
+    // 是否是子网C 叶子节点
+    ifSubnetCLeaf() {
+      const data = getObject(this.selectedData);
+      const children = getArray(data.children);
+      const ifSubnetCLeaf =
+        this.selectedData && children.length === 0 && data.id !== -1;
+      return ifSubnetCLeaf;
+    },
+    // 是否是子网C 非叶子节点
     ifSubnetC() {
       const data = getObject(this.selectedData);
       const children = getArray(data.children);
       const ifSubnetC =
-        this.selectedData && children.length === 0 && data.id !== -1;
+        this.selectedData &&
+        children.length > 0 &&
+        data.id !== -1 &&
+        data.id != null;
       return ifSubnetC;
     },
   },
@@ -42,17 +56,12 @@ export default {
     filterText(val) {
       this.filterTree(val);
     },
+    isDisplayName(val) {
+      setSubnetIsDisplayName(val);
+    },
   },
   created() {
-    const promList = [];
-
-    promList.push(this.querySubnet());
-    promList.push(this.querySubnetResources());
-
-    Promise.all(promList).then(() => {
-      const firstNode = this.tree[0];
-      this.setCurrentNode(firstNode);
-    });
+    this.refresh();
   },
   activated() {
     this.refresh();
@@ -76,6 +85,21 @@ export default {
         this.subnetResourceMap.set(id, item);
       });
     },
+    // 在子网节点上添加label
+    hangLabelOnTree() {
+      levelOrderTraversal({
+        root: this.tree,
+        cb: ({ node }) => {
+          const { resourceId } = node;
+          const resource = this.subnetResourceMap.get(resourceId);
+
+          if (!resource) return;
+          node.label = resource.label;
+        },
+      });
+
+      this.tree = [...this.tree];
+    },
     // 树节点的内容区的渲染
     renderContent(h, { data }) {
       // 是否是 “IP汇总”
@@ -85,11 +109,15 @@ export default {
       const onlineCount = getNumber(data.onlineCount);
       // 是否大于0
       const isGreaterThan0 = onlineCount > 0;
+      const isShowLabel = this.isDisplayName && data.label;
+      const displayLabel = `${data.subnet}${
+        isShowLabel ? ` (${data.label})` : ""
+      }`;
 
       return (
         <div class="custom-tree-node">
-          <div class="label-icon" title={data.subnet}>
-            {data.subnet}
+          <div class="label-icon" title={displayLabel}>
+            {displayLabel}
           </div>
 
           {!ifTotal && isGreaterThan0 ? (
@@ -185,22 +213,27 @@ export default {
       promList.push(this.querySubnetResources());
 
       Promise.all(promList).then(() => {
+        // 挂载label
+        this.hangLabelOnTree();
+
         // 当前选中节点，在新树中是否存在
         let nodeOnTheTree = null;
 
-        levelOrderTraversal({
-          root: this.tree,
-          cb: ({ node }) => {
-            const { id } = node;
-            const ifFinded = id === this.selectedData.id;
+        if (this.selectedData) {
+          levelOrderTraversal({
+            root: this.tree,
+            cb: ({ node }) => {
+              const { id } = node;
+              const ifFinded = id === this.selectedData.id;
 
-            if (ifFinded) {
-              nodeOnTheTree = node;
-            }
+              if (ifFinded) {
+                nodeOnTheTree = node;
+              }
 
-            return ifFinded;
-          },
-        });
+              return ifFinded;
+            },
+          });
+        }
 
         // 刷新时判断当前节点是否还在树上
         if (nodeOnTheTree) {
@@ -208,8 +241,10 @@ export default {
           this.$refs.tree.setCurrentKey(nodeOnTheTree.id);
 
           // 刷新子组件
-          if (this.ifSubnetC) {
+          if (this.ifSubnetCLeaf) {
             this.$refs.subnetCTabs.reload();
+          } else if (this.ifSubnetC) {
+            this.$refs.subnetCList.reload();
           } else {
             if (this.showSubnetSum) {
               this.$refs.subnetTable.reload();

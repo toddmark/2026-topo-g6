@@ -65,10 +65,13 @@
                   ></hite-input>
                   <div class="show-button">
                     <hite-button-group>
-                      <el-tooltip content="测试" placement="bottom">
+                      <el-tooltip
+                        v-if="data[item.value].id"
+                        content="测试"
+                        placement="bottom"
+                      >
                         <el-button
                           class="test-btn"
-                          v-if="data[item.value].id"
                           :loading="testLoadingMap[item.value]"
                           type="text"
                           @click="
@@ -78,9 +81,12 @@
                               type: item.value,
                             })
                           "
-                        ><i v-if="!testLoadingMap[item.value]" class="iconfont"
-                          >&#xe690;</i
-                        ></el-button>
+                          ><i
+                            v-if="!testLoadingMap[item.value]"
+                            class="iconfont"
+                            >&#xe690;</i
+                          ></el-button
+                        >
                       </el-tooltip>
                       <el-tooltip content="替换" placement="bottom">
                         <hite-button
@@ -1267,7 +1273,7 @@ export default {
       const { data } = this;
 
       return (
-        this.isSnmp({ value }) && data[value].parameters.snmpVersion === "2c"
+        this.isSnmp({ value }) && ["1", "2c"].includes(data[value].parameters.snmpVersion)
       );
     },
 

@@ -46,15 +46,21 @@ export default class Pagination {
     const { pageNum = this.pageNum, pageSize = this.pageSize } = config;
     const { list } = this;
     const total = list.length;
-    const startIndex = (pageNum - 1) * pageSize;
-    const endIndex = pageNum * pageSize;
+    const totalPage = Math.ceil(total / pageSize);
+    const currentPage = Math.min(pageNum, totalPage);
+    const startIndex = (currentPage - 1) * pageSize;
+    const endIndex = currentPage * pageSize;
     const slicedList = list.slice(startIndex, endIndex);
+
+    this.pageNum = currentPage;
+    this.pageSize = pageSize;
 
     return {
       total,
-      pageNum,
-      pageSize,
+      pageNum: this.pageNum,
+      pageSize: this.pageSize,
       total,
+      totalPage,
       list: slicedList,
     };
   }

@@ -75,7 +75,9 @@ const createTopoGraph = (self) => {
                 line.tempToId = line.target;
                 delete line.fromId;
                 delete line.toId;
-                lines.push(line);
+                if (!line.config?.notSave) {
+                  lines.push(line)
+                }
               }
             });
 

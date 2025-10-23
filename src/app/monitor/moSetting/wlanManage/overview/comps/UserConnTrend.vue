@@ -133,13 +133,16 @@ export default {
           },
           tooltip: {
             className: 'port-detail-tooltip',
+            trigger: "axis",
             formatter: function (params, ticket, callback) {
-              const { name, value } = params;
-              return utils.timestampToString(name, 'MM-dd HH:mm') + ': ' + value;
+              return `${utils.timestampToString(params[0]?.name, 'MM-dd HH:mm')}:   ${Math.round(params[0]?.data)}`
             }
           },
           legend: {
-            data: ['用户连接数']
+            data: ['用户连接数'],
+            textStyle: {
+              color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626"
+            },
           },
           xAxis: {
             type: 'category',

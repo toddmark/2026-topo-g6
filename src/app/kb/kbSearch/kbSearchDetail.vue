@@ -19,7 +19,6 @@
 </template>
 
 <script src="./kbSearchDetail.js">
-
 </script>
 
 <style lang="scss" scoped>
@@ -29,7 +28,7 @@
     .main-content {
       flex: 1;
       overflow: auto;
-      padding: 17px 100px;
+      padding: 17px 10px;
 
       .title {
         line-height: 22px;
@@ -41,6 +40,7 @@
 
       .content {
         margin-top: 20px;
+        padding: 10px;
         font-size: 14px;
         font-weight: 400;
         color: var(--knowledge-content-color);
@@ -49,6 +49,11 @@
         ::v-deep {
           li {
             list-style: auto;
+          }
+        }
+        ::v-deep {
+          img {
+            max-width: 100%;
           }
         }
       }

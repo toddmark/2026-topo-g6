@@ -9,9 +9,9 @@
           @load="loadPage"
           >
           <template #headers>
-            <hite-button v-permission="['db:backup:setting']" @click="showCycleDate">设置</hite-button>
-            <hite-button v-permission="['db:backup:add']" @click="manualBackup" :loading="manualBackupLoading">手动备份</hite-button>
-            <hite-button v-permission="['db:backup:del']" @click="batchDelBackup">删除</hite-button>
+            <hite-button key="set" v-permission="['db:backup:setting']" @click="showCycleDate">设置</hite-button>
+            <hite-button key="backup" v-permission="['db:backup:add']" @click="manualBackup" :loading="manualBackupLoading">手动备份</hite-button>
+            <hite-button key="del" v-permission="['db:backup:del']" @click="batchDelBackup">删除</hite-button>
           </template>
           <template v-slot:row="data">
             <template v-if="data.column.name === 'size'">

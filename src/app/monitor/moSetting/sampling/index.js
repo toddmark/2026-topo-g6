@@ -3,6 +3,7 @@ import { validateIp } from "@/components/hite/ip/rule";
 import { splitString, getArray } from "@/utils/index";
 import conditionTableVue from "@/app/monitor/moSetting/syslogSetting/conditionTable";
 import metaResource from "@/app/components/meta/resource/index.vue";
+import DebounceUtil from "@/utils/lodash/debounceUtil";
 import { syslogLevel, syslogType } from "./constant";
 import {
   getDefaultSamplingForm,
@@ -30,6 +31,7 @@ export default {
   },
   created() {
     this.loadPage();
+    this.initDebounce();
   },
   mounted() {
     const resourceRoot = this.__getMetaClass("Resource");
@@ -37,9 +39,15 @@ export default {
       this.resourceInfo([resourceRoot]);
     }
   },
+  beforeDestroy() {
+    this.destroyDebounce();
+  },
   data() {
     return {
       tableConfig: {
+        refresh: {
+          topics: "app_account_change"
+        },
         selectMode: "",
         columns: [
           {
@@ -49,7 +57,7 @@ export default {
             sortable: false,
             width: 50,
           },
-          { name: "appId", label: "采集器标识", width: 400, widthFixed: true },
+          { name: "appId", label: "采集器标识", width: 350, widthFixed: true },
           { name: "label", label: "采集器名称", width: 200, widthFixed: true },
           {
             name: "ip",
@@ -66,17 +74,23 @@ export default {
               { label: "否", value: 0 },
               { label: "是", value: 1 },
             ],
-            width: 150,
+            width: 110,
             widthFixed: true,
           },
-          { name: "status", label: "管理状态", type: "template", width: 120 },
-          { name: "description", label: "描述", width: 350 },
+          {
+            name: "status",
+            label: "管理状态",
+            type: "template",
+            width: 100,
+            widthFixed: true,
+          },
+          { name: "description", label: "描述", width: 330 },
           {
             name: "flag",
             label: "标记",
             type: "enum",
             enum: "system_flag",
-            width: 80,
+            width: 70,
             widthFixed: true,
           },
         ],
@@ -148,6 +162,13 @@ export default {
             width: 250,
           },
           { name: "description", label: "描述", width: 350, widthFixed: true },
+          {
+            name: "lastTime",
+            label: "上次连接时间",
+            type: Date,
+            width: 180,
+            widthFixed: true,
+          },
         ],
         operation: {
           width: 100,
@@ -208,7 +229,7 @@ export default {
           status: "1",
           ip: "",
           installMode: 0,
-          description: "",
+          description: "负责管理范围的指标采集和日志采集",
         },
         rules: {
           ip: [
@@ -293,6 +314,7 @@ export default {
       // 执行后服务需要一段时间才能完成启动/停止，状态是通过时间来计算的，后端没法依据事件消息主动通知前端，前端可以按照一定频率刷新该页面
       isOpenBeeper: false, // 是否开启轮询页面列表的定时器
       changingStatusItemsMap: new Map(), // 正在启动/停止的服务列表，key: 服务id, value: 对象数据
+      debounceUtil: new DebounceUtil(),
     };
   },
   methods: {
@@ -324,6 +346,13 @@ export default {
     },
     refreshPage() {
       this.loadPage();
+    },
+    initDebounce() {
+      this.debounceUtil.add(this.refreshPage, 2000);
+    },
+    destroyDebounce() {
+      this.debounceUtil.removeAll();
+      this.debounceUtil = null;
     },
     handleInstallModeChange({ data, value }) {
       // 非分布式部署时
@@ -383,17 +412,17 @@ export default {
         });
     },
     confirmEdit() {
-      this.$refs.edit.validate((valid, params) => {
+      this.$refs.edit.validate(async(valid, params) => {
         if (valid) {
-          updateSampling({ data: this.edit.data })
-            .then(() => {
-              this.$success("更新成功");
-              this.closeEdit({ needValidate: false });
-              this.loadPage();
-            })
-            .catch((err) => {
-              this.$error("更新失败", err);
-            });
+          const { success, message } = await updateSampling({ data: this.edit.data });
+
+          if (success) {
+            this.$success("更新成功");
+            this.closeEdit({ needValidate: false });
+            this.loadPage();
+          } else {
+            this.$errorTip(message);
+          }
         }
       });
     },
@@ -777,31 +806,30 @@ export default {
       }
       callback();
     },
-    changeStatus(row) {
+    async changeStatus(row) {
       const data = {
         ...row,
         status: row.status === "1" ? "0" : "1",
       };
       const typeCN = data.status === "1" ? "启用" : "停用";
+      const { success, message } = await updateSampling({ data });
 
-      updateSampling({ data })
-        .then(() => {
-          this.$success(`${typeCN}成功`);
-          this.loadPage();
+      if (success) {
+        this.$success(`${typeCN}成功`);
+        this.loadPage();
 
-          const memberList = getArray(row.memberList);
+        const memberList = getArray(row.memberList);
 
-          memberList.forEach((member) => {
-            // 正在启动/停止的服务列表，添加该服务
-            addToChangingMap({
-              row: { ...member, runningStatus: data.status },
-              changingStatusItemsMap: this.changingStatusItemsMap,
-            });
+        memberList.forEach((member) => {
+          // 正在启动/停止的服务列表，添加该服务
+          addToChangingMap({
+            row: { ...member, runningStatus: data.status },
+            changingStatusItemsMap: this.changingStatusItemsMap,
           });
-        })
-        .catch((err) => {
-          this.$error(`${typeCN}失败`, err);
         });
+      } else {
+        this.$errorTip(message);
+      }
     },
     // 跳转到采集器管理页面
     toSamplingManagementPage(row = {}) {

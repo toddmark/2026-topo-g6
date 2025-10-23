@@ -601,30 +601,131 @@ export default {
       graph.on("combo:click", (evt) => {
         const { item } = evt;
         const name = evt.target.get("name");
-        const { id, config } = item.getModel();
+        const { id: comboId, config } = item.getModel();
+        // 获取combo的子节点
+        const comboChildren = item.getNodes();
+        // 获取combo的子节点id
+        const comboChildrenIds = comboChildren.map((c) => c.getModel().id);
+
+        // 点击折叠展开的图标
         if (name === "combo-marker-shape") {
+          // 展开或收缩 Combo
           this.graph.collapseExpandCombo(item);
+          // 获取 Combo 的容器
           const group = item.getContainer();
-          const selectedRect = group.findAll((ele) => ele.get('name') === 'combo-selected-rect');
+          // 获取 Combo 的选中矩形
+          const selectedRect = group.findAll(
+            (ele) => ele.get("name") === "combo-selected-rect"
+          );
           if (selectedRect.length > 0) {
-            selectedRect.map(item => {
+            selectedRect.map((item) => {
               group.removeChild(item);
-            })
+            });
             this.graph.focusItem(config.selectedItem);
-            config.selectedItem.setState("selected", true)
+            config.selectedItem.setState("selected", true);
           }
+          const collapsed = !config.collapsed;
+
+          setTimeout(() => {
+            //NMS2-1885 组收缩后鹰眼效果不同步
+            this.graph.emit("canvas:click", evt);
+          }, 100);
 
           item.update({
             config: {
               ...config,
               collapsed: !config.collapsed,
               selectedItem: null,
-            }
+            },
           });
           // 点击编辑不要选中
           // setTimeout(() => {
           //   item.setState("selected", false);
           // }, 0)
+
+          if (collapsed) {
+            // 收起
+            const virtualEdges = item.getEdges();
+            const allEdges = graph.getEdges();
+            const virtualEdgeObjs = {};
+            virtualEdges.forEach((ve) => {
+              const model = ve.getModel();
+              let edges = null;
+              if (model.source == comboId || model.target == comboId) {
+                // 逻辑链路和combo相连
+                if (model.source == comboId) {
+                  edges = allEdges.filter((edge) => {
+                    return (
+                      edge.getModel().toId == model.target &&
+                      comboChildrenIds.includes(edge.getModel().fromId + "")
+                    );
+                  });
+                } else {
+                  edges = allEdges.filter((edge) => {
+                    return (
+                      edge.getModel().fromId == model.source &&
+                      comboChildrenIds.includes(edge.getModel().toId + "")
+                    );
+                  });
+                }
+              } else {
+                edges = allEdges.filter((edge) => {
+                  return (
+                    edge.getModel().fromId == model.source &&
+                    edge.getModel().toId == model.target
+                  );
+                });
+              }
+              if (!virtualEdgeObjs[model.source + "#" + model.target]) {
+                virtualEdgeObjs[model.source + "#" + model.target] = {
+                  model,
+                  edges,
+                };
+              }
+            });
+
+            for (const key of Object.keys(virtualEdgeObjs)) {
+              const edges1 = virtualEdgeObjs[key].edges;
+              const model = virtualEdgeObjs[key].model;
+              const reverseKey = key.split("#")[1] + "#" + key.split("#")[0];
+              const edges2 = virtualEdgeObjs[reverseKey]?.edges || [];
+              const finallEdges = [...edges1, ...edges2];
+              let maxLevel = 0;
+              let alarmCount = 0;
+              finallEdges.forEach((edge) => {
+                const eModel = edge.getModel();
+                if (eModel.maxLevel > maxLevel) {
+                  maxLevel = eModel.maxLevel;
+                }
+                alarmCount += eModel.alarmCount;
+              });
+              const sourceNodeModel = this.graph
+                .findById(model.source)
+                .getModel();
+              const targetNodeModel = this.graph
+                .findById(model.target)
+                .getModel();
+
+              let isSoftwareLink = this.__isMeta(sourceNodeModel.resourceClass, 'database');
+              let deviceOff = false;
+              if (
+                !isSoftwareLink &&
+                (sourceNodeModel.workingState?.toUpperCase() === "OFFLINE" ||
+                  targetNodeModel.workingState?.toUpperCase() === "OFFLINE") &&
+                alarmCount === 0
+              ) {
+                deviceOff = true;
+              }
+              model.attrs = {
+                deviceOff,
+                maxLevel,
+                alarmCount,
+                collapsedEdges: true,
+              };
+            }
+          } else {
+            this.sortLayerOrder();
+          }
         }
 
         item.toBack();

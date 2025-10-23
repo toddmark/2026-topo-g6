@@ -58,7 +58,16 @@ export default {
     ...mapMutations({
       SET_SYSTEM_TIME: "app/SET_SYSTEM_TIME",
     }),
+    validate() {
+      return new Promise((resolve) =>
+        this.$refs.form.validate((valid) => resolve(valid))
+      );
+    },
     async save() {
+      const valid = await this.validate();
+
+      if (!valid) return;
+
       this.saving = true;
 
       const { lastSyncTime, ...form } = this.form;
@@ -110,6 +119,11 @@ export default {
     },
     async syncNtp() {
       const ntpServerAddr = getString(this.form.ntpServerAddr).trim();
+
+      if (!ntpServerAddr) {
+        this.$warn("请输入完整的NTP服务地址");
+        return;
+      }
 
       this.synchronizing = true;
       const { res, err } = await syncNtp({ ntpServerAddr });

@@ -93,7 +93,7 @@
           <span v-else class="exception-text">断开</span>
         </template>
         <template v-if="data.column.name === 'cpu'">
-          <span :class="data.row.cpuException && 'exception-text'">{{
+          <span :class="(data.row.cpuException || __isEmptyStrOrNull(data.row.cpu)) && 'exception-text'">{{
             data.row.cpu || "未响应"
           }}</span>
         </template>
@@ -729,7 +729,7 @@ export default {
           alarmCount: 0,
           style: {
             text: {
-              color: "#000",
+              color: this.$$theme === 'dark' ? "#fff" : "#000",
             },
           },
         });
@@ -1316,7 +1316,7 @@ export default {
   padding: 4px 4px 0;
 
   .mount-node {
-    background: #f2f3f5;
+    background: var(--basic-bg-color);
     text-align: center;
   }
 }

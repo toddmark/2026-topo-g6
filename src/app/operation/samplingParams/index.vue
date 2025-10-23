@@ -22,21 +22,33 @@
         </section>
       </div>
     </left-right-template>
-    <hite-dialog title="采集器参数" :visible.sync="add.visible" width="30%" @close="closeAdd">
+    <hite-dialog title="采集器参数" :visible.sync="add.visible" width="1000px" @close="closeAdd">
       <hite-form v-if="add.visible" :model="add.data" :rules="rules" label-position="right" label-width="120px" ref="add"
         class="dialog-form">
-        <hite-form-item label="参数" prop="name">
-          <hite-input v-model="add.data.name" placeholder="请输入" :readonly="add.data.id != null"></hite-input>
-        </hite-form-item>
-        <hite-form-item label="参数名称" prop="label">
-          <hite-input v-model="add.data.label" placeholder="请输入"></hite-input>
-        </hite-form-item>
-        <hite-form-item label="缺省值" prop="config">
-          <hite-input v-model="add.data.config" type="textarea" placeholder="请输入" :autosize="{ minRows: 2}" resize="vertical" maxlength=""></hite-input>
-        </hite-form-item>
-        <hite-form-item label="说明" prop="desc">
-          <hite-input v-model="add.data.desc" type="textarea" placeholder="请输入" :autosize="{ minRows: 2}" resize="vertical"></hite-input>
-        </hite-form-item>
+        <hite-row>
+          <hite-col :span="12">
+            <hite-form-item label="参数" prop="name">
+              <hite-input v-model="add.data.name" placeholder="请输入" :readonly="add.data.id != null"></hite-input>
+            </hite-form-item>
+          </hite-col>
+          <hite-col :span="12">
+            <hite-form-item label="参数名称" prop="label">
+              <hite-input v-model="add.data.label" placeholder="请输入"></hite-input>
+            </hite-form-item>
+          </hite-col>
+        </hite-row>
+        <hite-row>
+          <hite-col :span="24">
+            <hite-form-item label="缺省值" prop="config">
+              <hite-input v-model="add.data.config" type="textarea" placeholder="请输入" :autosize="{ minRows: 10, maxRows: 15}" resize="vertical" maxlength=""></hite-input>
+            </hite-form-item>
+          </hite-col>
+          <hite-col :span="24">
+            <hite-form-item label="说明" prop="desc">
+              <hite-input v-model="add.data.desc" type="textarea" placeholder="请输入" :autosize="{ minRows: 3, maxRows: 5}" resize="vertical"></hite-input>
+            </hite-form-item>
+          </hite-col>
+        </hite-row>
       </hite-form>
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeAdd">取消</hite-button>

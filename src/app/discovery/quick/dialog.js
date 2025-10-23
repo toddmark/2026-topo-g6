@@ -32,6 +32,10 @@ export default {
         samplingAppId: false,
       }),
     },
+    formProps: {
+      type: Object,
+      default: {}
+    }
   },
   data() {
     let params = JSON.parse(JSON.stringify(this.plan));

@@ -13,7 +13,8 @@ class GraphTool {
 
   clearEagleEye() {
     if (this.graph) {
-      this.graph.emit("afterrender");
+      // this.graph.emit("afterrender");
+      // todo: 后续优化为minimap 的updateCanvas
     }
   }
 
@@ -42,10 +43,10 @@ class GraphTool {
       self.$message.success("自动布局完成");
     }, 1000);
     setTimeout(() => {
+      this.graph.fitView(40);
       self.save(() => {
-        this.graph.fitView(20);
       });
-    }, 1200);
+    }, 1000);
   }
 }
 

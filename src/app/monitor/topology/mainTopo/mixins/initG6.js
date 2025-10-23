@@ -21,8 +21,6 @@ import { cloneDeep } from "lodash";
 import GraphTool from "../../g6Class/graph.c.js";
 import NodeTool from "../../g6Class/node.c.js";
 
-
-
 export default {
   data() {
     return {
@@ -196,7 +194,6 @@ export default {
         return false;
       };
 
-
       const adjustSize = {
         width: this.config.width
           ? this.config.width
@@ -278,8 +275,12 @@ export default {
             // "drag-combo",
             {
               type: "drag-combo",
-              shouldUpdate: (e, targetItem) => {return dragComboShouldUpdate(e, targetItem, this)},
-              shouldEnd: (e, targetItem) => {return dragComboShouldEnd(e, targetItem, this)},
+              shouldUpdate: (e, targetItem) => {
+                return dragComboShouldUpdate(e, targetItem, this);
+              },
+              shouldEnd: (e, targetItem) => {
+                return dragComboShouldEnd(e, targetItem, this);
+              },
             },
             // "collapse-expand-combo",
           ],
@@ -310,8 +311,12 @@ export default {
             // "drag-combo",
             {
               type: "drag-combo",
-              shouldUpdate: (e, targetItem) => {return dragComboShouldUpdate(e, targetItem, this)},
-              shouldEnd: (e, targetItem) => {return dragComboShouldEnd(e, targetItem, this)},
+              shouldUpdate: (e, targetItem) => {
+                return dragComboShouldUpdate(e, targetItem, this);
+              },
+              shouldEnd: (e, targetItem) => {
+                return dragComboShouldEnd(e, targetItem, this);
+              },
             },
             // "collapse-expand-combo",
           ],
@@ -420,7 +425,7 @@ export default {
         },
         defaultCombo: {
           type: "topo-combo",
-          size: [400 , 200], // The minimum size of the Combo
+          size: [400, 300], // The minimum size of the Combo
           padding: [100,100,200,100],
           style: {
             stroke: "#548fed",
@@ -529,7 +534,6 @@ export default {
       // 画布渲染
       graph.render();
 
-
       const nodeTool = new NodeTool(this.topoData);
       const nullXNode = nodeTool.getNullXNode();
       // nullXNode.forEach(item => {
@@ -537,6 +541,7 @@ export default {
       //   node.hide();
       // })
       nodeTool.layoutNullPosNode(this.graph);
+      nodeTool.applyGlobalConfig({ graph: this.graph, config: this.config });
 
       if (
         options?.notMove &&
@@ -587,7 +592,6 @@ export default {
 
       this.sortAndUpdateVirtualNode();
 
-
       // render minimap
       if (this.config.backgroundSet) {
         const miniMapDom =
@@ -630,7 +634,7 @@ export default {
             }
             return model.id;
           });
-        if(nodesIds.length > 0) {
+        if (nodesIds.length > 0) {
           this.currentHull = renderHull(
             this.graph,
             nodesIds,
@@ -693,7 +697,7 @@ export default {
 
       const graphTool = new GraphTool(this.graph);
       if (graphTool.needAutoLayout) {
-        graphTool.autoLayout({self: this});
+        graphTool.autoLayout({ self: this });
       }
 
       // 选中所有没有x y 坐标的图元
@@ -711,12 +715,11 @@ export default {
 
       // 打开告警的图，需要处理高度
       if (this.config.topoAlarm) {
-        TopoAlarmTool.show({ self: this })
+        TopoAlarmTool.show({ self: this });
       } else {
-        TopoAlarmTool.hide({ self: this })
+        TopoAlarmTool.hide({ self: this });
       }
       //end 打开告警的图，需要处理高度
-
     },
     sortAndUpdateVirtualNode() {
       const readyToSort = [];

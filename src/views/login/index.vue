@@ -226,7 +226,7 @@
 </template>
 
 <script>
-import { mapState } from "vuex";
+import { mapState, mapMutations } from "vuex";
 import SocialSign from "./components/SocialSignin";
 import category from "@/api/category.js";
 import Cookies from "js-cookie";
@@ -362,6 +362,9 @@ export default {
     // window.removeEventListener('storage', this.afterQRScan)
   },
   methods: {
+    ...mapMutations({
+      SET_SHOW_LOCK: "app/SET_SHOW_LOCK",
+    }),
     checkLicenseStatus() {
       return aboutService.queryLicenseStatus().then((res) => {
         if (res.status == 200) {
@@ -401,6 +404,8 @@ export default {
           this.$store
             .dispatch("user/userLogin", this.loginForm)
             .then(async (data) => {
+              // 登录成功重置lock为隐藏
+              this.SET_SHOW_LOCK(false);
               removeAudioDetectFlag();
               this.loginMsg = null;
               const initMenu = category.init();

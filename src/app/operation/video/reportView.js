@@ -207,6 +207,9 @@ export default {
         series,
       };
       this.scoreChart.setOption(this.scoreChartOption, true);
+      if (this.reportComputed.issueCount === 0) {
+        this.$refs.reportScoreChart.style.display = 'none';
+      }
     },
     updateChart() {
       this.initReportComputed();

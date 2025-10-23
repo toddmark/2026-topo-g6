@@ -46,14 +46,13 @@
                 </el-row>
               </main>
             </hite-collapse-item>
-            <hite-collapse-item title="知识信息" name="2" v-loading="tinymceLoading" element-loading-text="加载中">
+            <hite-collapse-item title="知识信息" name="2" v-loading="!ifDetailMode && tinymceLoading" element-loading-text="加载中">
               <main class="content">
                 <el-row>
                   <el-col :span="24">
-                    <hite-form-item label="知识" prop="originalContent">
-                      <tinymce :height="533" v-model="form.originalContent" @load-finish="tinymceLoading = false"
-                        :isReadOnly="ifDetailMode" />
-                    </hite-form-item>
+                    <div class="html-content" v-if="ifDetailMode" v-html="form.originalContent"></div>
+                    <tinymce v-else :height="533" v-model="form.originalContent" @load-finish="tinymceLoading = false"
+                      :isReadOnly="ifDetailMode" />
                   </el-col>
                 </el-row>
               </main>
@@ -73,6 +72,17 @@
 .knowledgeAdd-container {
   .main-collapse-wrapper {
     .main-content {
+      .html-content {
+        padding: 10px;
+        ::v-deep {
+          img {
+            max-width: 100%;
+          }
+        }
+      }
+      .el-form-item__content {
+        margin-left: 10px;
+      }
       .avater-col {
         // position: relative;
       }
