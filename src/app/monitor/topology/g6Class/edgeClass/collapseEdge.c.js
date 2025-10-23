@@ -58,12 +58,19 @@ class CollapseEdge extends EdgeTool {
       });
       this.collapseEdges.push(aggregateEdge);
 
+      // 上面通过 graph.addItem 创建的聚合链路
+      // 由于 graph.addItem内部会判断存在combo时，会调用内部 sortCombos 重新排序
+      // sortCombos使用debounce 去抖 500ms的延迟，所以这里需要延迟500ms
       setTimeout(() => {
         this.edges.forEach((edge) => {
           const item = graph.findById(edge.id);
           item?.toBack();
         })
-      }, 200);
+
+        graph?.getNodes()?.forEach((item) => {
+          item.toFront();
+        });
+      }, 500);
     });
   }
 
