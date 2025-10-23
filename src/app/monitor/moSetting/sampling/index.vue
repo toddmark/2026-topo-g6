@@ -396,6 +396,11 @@
       @beep="debounceUtil.call(refreshPage)"
     ></hite-beeper> -->
     <hite-beeper
+      type="websocket"
+      topics="app_account_change"
+      @beep="debounceUtil.call(refreshPage)"
+    ></hite-beeper>
+    <hite-beeper
       v-if="isOpenBeeper"
       type="timer"
       :timeout="3"

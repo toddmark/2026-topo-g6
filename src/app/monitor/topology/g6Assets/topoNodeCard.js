@@ -332,6 +332,26 @@ const TopoNode = (options, unregister) => {
           });
         }
 
+        if (config?.resourceInfo?.isSRM) {
+          const realWidth = width / 50 * 28;
+          const realHeight = height / 50 * 16;
+          let y = 0;
+          if (config.resourceInfo.isRM) {
+            y += height / 50 * 16;
+          }
+          group.addShape('image', {
+            attrs: {
+              x: 1,
+              y: 1,
+              width: realWidth,
+              height: realHeight,
+              img: '/static/images/topo/SRM.svg',
+            },
+            name: 'rm-device-node-srm-image-shape',
+            draggable: true,
+          });
+        }
+
 
         group.sort();
         return keyShape;

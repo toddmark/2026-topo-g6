@@ -45,6 +45,9 @@ export default {
   data() {
     return {
       tableConfig: {
+        refresh: {
+          topics: "app_account_change"
+        },
         selectMode: "",
         columns: [
           {
@@ -136,9 +139,6 @@ export default {
         cacheExpandedRowsKey: "id",
       },
       childTableConfig: {
-        refresh: {
-          topics: "app_account_change"
-        },
         selectMode: "",
         columns: [
           { name: "name", label: "服务名称", width: 250, widthFixed: true },
