@@ -22,9 +22,9 @@ export default {
         columns: [
           { name: "name", label: "结果名称", width: 200, type: "router", router: { name: "discoveryRecordDetail", params: "id" } },
           { name: "planName", label: "发现规则", width: 100, type: "template" },
-          { name: "status", label: "执行状态", width: 120, type: "template", enum: "discovery_status", widthFixed: true },
-          { name: "startTime", label: "开始时间", type: Date, width: 180, widthFixed: true },
-          { name: "endTime", label: "结束时间", type: Date, width: 180, widthFixed: true },
+          { name: "status", label: "执行状态", width: 100, type: "template", enum: "discovery_status", widthFixed: true },
+          { name: "startTime", label: "开始时间", type: Date, width: 170, widthFixed: true },
+          { name: "endTime", label: "结束时间", type: Date, width: 170, widthFixed: true },
           { name: "interval", label: "耗时", type: "template", width: 80, sortable: false, search: false },
           { name: "operator", label: "执行人", width: 100, widthFixed: true }],
         operation: {

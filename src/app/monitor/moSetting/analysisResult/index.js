@@ -31,11 +31,12 @@ export default {
           { name: "sourceLabel", label: "告警名称", width:100, type:"template"},
           { name: "type", label: "来源", width:100, type: "enum", enum: "fa_pkg_type", widthFixed: true},
           { name: "state", label: "执行状态", type:"template", enum: "fa_report_state", width:100, widthFixed: true},
-          { name: "beginTime", label: "触发时间", type: Date, width: 180, widthFixed: true},
-          { name: "endTime", label: "完成时间", type: Date, width: 180, widthFixed: true},
-          { name: "costTime", label: "耗时", type:"template", width:180, widthFixed: true},
+          { name: "beginTime", label: "触发时间", type: Date, width: 170, widthFixed: true},
+          { name: "endTime", label: "完成时间", type: Date, width: 170, widthFixed: true},
+          { name: "costTime", label: "耗时", type:"template", width:130, widthFixed: true},
         ],
         operation:{
+          width: 60,
           actions: [
             {name: "del", label: "删除", icon: "delete", permission: "monitor:faReport:del", act: this.delAnalysisResult},
           ]

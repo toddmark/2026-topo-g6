@@ -3,7 +3,7 @@
     class="common-dialog resource-dialog"
     :visible="value"
     title="导入管理信息"
-    width="1300px"
+    width="1100px"
     top="9vh"
     @close="close"
   >

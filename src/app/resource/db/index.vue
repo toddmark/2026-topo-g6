@@ -184,7 +184,7 @@
       @close="closeImportDialog"
     ></import-dialog>
     <LinkRefresh mode="list" ref="linkRefresh" />
-    <hite-dialog title="IP定位" :visible.sync="ipTableVisible" width="1200px" @close="closeIpTableDialog">
+    <hite-dialog title="IP定位" :visible.sync="ipTableVisible" width="1000px" @close="closeIpTableDialog">
       <div class="dialog-wrapper">
         <div class="dialog-table" :style="{'padding-bottom': (!ipPage || ipPage.length == 0)? '10px': '0px'}">
           <div class="search-wrapper" style="display: flex; align-items: center; justify-content: flex-start;">

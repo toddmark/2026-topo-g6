@@ -12,6 +12,7 @@
         <hite-input v-model="keywords" clearable placeholder="搜索子网" />
       </div>
       <el-option
+        class="ip-range-subnet-select-option"
         v-for="item in finalOptions"
         :key="item.id"
         :label="item.label"
@@ -59,5 +60,11 @@
   margin-left: 2px;
   margin-right: 0;
   width: 12px;
+}
+
+::v-deep {
+  .ip-range-subnet-select-option {
+    width: 180px;
+  }
 }
 </style>
