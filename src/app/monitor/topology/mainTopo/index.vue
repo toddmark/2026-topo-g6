@@ -1354,7 +1354,22 @@ export default {
       this.$refs.resourcePerformanceView.openDialog(...args);
     },
     openCurrAlarmDialog(resourceId) {
-      this.$refs.currAlarmDialog.openDialog(resourceId);
+      console.log('asdf');
+      this.$refs.currAlarmDialog.openDialog(resourceId, {
+        alarmLevel: this.alarmLevelToArray(this.config.alarmLevel),
+        alarmType: this.config.alarmType
+      });
+    },
+
+    alarmLevelToArray(alarmLevel) {
+      const alarmLevelMap = {
+        1: ["1", "2", "3", "4", "5"],
+        2: ["2", "3", "4", "5"],
+        3: ["3", "4", "5"],
+        4: ["4", "5"],
+        5: ["5"],
+      };
+      return alarmLevelMap[alarmLevel]
     },
 
     async detectDiscoverySituation() {

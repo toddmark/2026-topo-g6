@@ -2,12 +2,11 @@
   <el-slider
     ref="alarmLevelSlider"
     class="alarmLevelStyle"
-    :format-tooltip="formatTooltip"
     v-model="alarmLevelSlider"
     :step="1"
     :min="1"
     :max="alarmLevelMax"
-    @input="alarmLevelChange"
+    @input="alarmLevelInput"
     :show-tooltip="showAlarmSliderTip"
   >
   </el-slider>
@@ -17,7 +16,7 @@
 export default {
   name: "AlarmLevelSlider",
   props: {
-    value: {
+    alarmLevel: {
       type: [Number, String],
       default: 0,
     },
@@ -28,49 +27,16 @@ export default {
   },
   data() {
     return {
-      alarmLevelRadio: 0,
-      alarmLevelSlider: 1,
+      alarmLevelSlider: this.alarmLevel,
       showAlarmSliderTip: true,
     };
-  },
-  watch: {
-    value: {
-      handler(newVal) {
-        if (Number(newVal) === 0) {
-          this.alarmLevelRadio = 0;
-          this.alarmLevelSlider = 1;
-        } else {
-          this.alarmLevelRadio = 1;
-          this.alarmLevelSlider = newVal;
-        }
-      },
-      immediate: true,
-    },
   },
   mounted() {
     this.rePaintSlider();
   },
   methods: {
-    formatTooltip(val) {
-      // 这里需要父组件传递告警级别描述信息
-      this.$emit("format-tooltip", val);
-      // 默认返回级别数字
-      return val;
-    },
 
-    alarmLevelChange(val) {
-      if (this.alarmLevelRadio === 0) {
-        this.$emit("input", 0);
-        this.$emit("change", 0);
-      } else {
-        this.$emit("input", val);
-        this.$emit("change", val);
-      }
-
-      if (val === 1) {
-        this.alarmLevelSlider = 1;
-      }
-
+    alarmLevelInput(val) {
       if (val === this.alarmLevelMax + 1) {
         this.alarmLevelSlider = this.alarmLevelMax;
         this.showAlarmSliderTip = false;

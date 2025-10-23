@@ -78,6 +78,9 @@ export default {
 
   methods: {
     confirm() {
+      this.$emit("updateTopoConfig", "alarmType", this.stateTopoConfig.alarmType);
+      console.log(`☢️ ~ confirm ~ stateTopoConfig.alarmType:`, this.stateTopoConfig.alarmType)
+
       this.$refs.form.validate(async (valid) => {
         if (valid) {
           const params = structuredClone(this.forms.dataArray);
@@ -141,8 +144,27 @@ export default {
       this.$emit("updateTopoConfig", 'alarmEffect', val);
     },
     alarmLevelChange(val) {
-      console.log('val',val);
+      this.stateTopoConfig.alarmLevel = val;
       this.$emit("updateTopoConfig", 'alarmLevel', val);
-    }
+    },
+    dataArrayLevelChange(form, val) {
+      form.alarmLevel = this.alarmLevelToArray(val);
+    },
+    alarmArrayToNumber(alarmLevel) {
+      if (Array.isArray(alarmLevel)) {
+        return Number(alarmLevel[0]) || 1
+      }
+    },
+
+    alarmLevelToArray(alarmLevel) {
+      const alarmLevelMap = {
+        1: ["1", "2", "3", "4", "5"],
+        2: ["2", "3", "4", "5"],
+        3: ["3", "4", "5"],
+        4: ["4", "5"],
+        5: ["5"],
+      };
+      return alarmLevelMap[alarmLevel]
+    },
   },
 };

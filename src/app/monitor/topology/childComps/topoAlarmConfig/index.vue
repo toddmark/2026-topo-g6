@@ -46,7 +46,10 @@
             <hite-row>
               <hite-col :span="10">
                 <span>显示等级： </span>
-                <AlarmLevelSlider style="margin-left: 7px;" class="system-alarm-level-slider" @change="alarmLevelChange"/>
+                <AlarmLevelSlider style="margin-left: 7px;" class="system-alarm-level-slider"
+                  @change="alarmLevelChange"
+                  :alarmLevel="stateTopoConfig.alarmLevel"
+                />
               </hite-col>
               <hite-col style="position: relative; left: 12px;" :span="14">
                 <span>告警类型： </span>
@@ -70,6 +73,7 @@
           v-for="(form, index) in forms.dataArray"
           :key="index"
         >
+          <p class="alarm-title">自定义标签</p>
           <hite-col :span="10">
             <hite-form-item
               label="标题名称"
@@ -81,7 +85,10 @@
             <div class="alarm-level-row">
               <span>显示等级</span>
               <span class="alarm-slider">
-                <AlarmLevelSlider class="system-alarm-level-slider" />
+                <AlarmLevelSlider class="system-alarm-level-slider"
+                  @change="(val) => dataArrayLevelChange(form, val)"
+                  :alarmLevel="alarmArrayToNumber(form.alarmLevel)"
+                />
               </span>
             </div>
           </hite-col>
@@ -205,11 +212,16 @@
   .alarmConf-config {
     color: var(--basic-font-color);
     margin-top: 10px;
-    padding-top: 28px;
+    padding-top: 12px;
     padding-left: 16px;
     height: 128px;
     background: #f7f8f8;
     border-radius: 4px 4px 4px 4px;
+    .alarm-title {
+      font-weight: bold;
+      margin-bottom: 10px;
+      margin-left: 16px;
+    }
     .alarm-level-row {
       margin-top: 20px;
       margin-left: 14px;

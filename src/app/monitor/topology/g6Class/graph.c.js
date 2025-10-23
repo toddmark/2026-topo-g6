@@ -1,5 +1,6 @@
 import G6 from "@antv/g6";
 import { allNodesIsSyncNode } from "../g6Assets/utils";
+import { updateArrowColor } from "../g6Assets/utils.js";
 
 class GraphTool {
   constructor(graph) {
@@ -53,10 +54,63 @@ class GraphTool {
   updateElementAlarmByResourceId(resourcesList) {
     // 查找当前拓扑图的图元和链路，更新告警数量和最大告警等级
     // resourcesList:[
-    //   "alarmCount":1'maxLevel": 5,"resourceId":87
-    //   "alarmcount":1"maxLevel":5."resourceId":95
-    //   "alarmcount":1"'maxLevel.: 5."resourceId":93
+    //   {"alarmCount":1,"maxLevel": 5,"resourceId":87},
+    //   {"alarmCount":1,"maxLevel":5,"resourceId":95},
+    //   {"alarmCount":1,"maxLevel": 5,"resourceId":93}
     // ]
+    if (!this.graph || !resourcesList || !Array.isArray(resourcesList) || resourcesList.length === 0) {
+      return;
+    }
+
+    // 创建资源映射以便快速查找
+    const resourceMap = new Map();
+    resourcesList.forEach(resource => {
+      resourceMap.set(resource.resourceId, {
+        alarmCount: resource.alarmCount,
+        maxLevel: resource.maxLevel
+      });
+    });
+
+    // 获取所有节点和边
+    const nodes = this.graph.getNodes();
+    const edges = this.graph.getEdges();
+
+    // 遍历节点，更新匹配resourceId的节点告警信息
+    nodes.forEach(node => {
+      const model = node.getModel();
+      if (model && model.resourceId && resourceMap.has(model.resourceId)) {
+        const resource = resourceMap.get(model.resourceId);
+        node.update({
+          alarmCount: resource.alarmCount,
+          maxLevel: resource.maxLevel
+        });
+      }
+    });
+
+    // 遍历边，更新匹配resourceId的边告警信息
+    edges.forEach(edge => {
+      const model = edge.getModel();
+      if (model && model.resourceId && resourceMap.has(model.resourceId)) {
+        const resource = resourceMap.get(model.resourceId);
+        // 从上下文获取告警级别配置，如果不存在则使用空数组
+        const alarmLevelConfig = Array.isArray(this.alarmLevelConfig) ?
+          this.alarmLevelConfig : [];
+
+        const updatedModel = updateArrowColor(model, {
+          AlarmLevel: alarmLevelConfig,
+          updateModel: {
+            alarmCount: resource.alarmCount,
+            maxLevel: resource.maxLevel
+          }
+        });
+
+        edge.update({
+          alarmCount: resource.alarmCount,
+          maxLevel: resource.maxLevel,
+          style: updatedModel.style
+        });
+      }
+    });
   }
 }
 
