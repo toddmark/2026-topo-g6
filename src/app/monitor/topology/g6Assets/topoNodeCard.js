@@ -8,7 +8,7 @@ const TopoNode = (options, unregister) => {
     return;
   }
 
-  const { labelColor, alarmLevel, theme, ref, ALARMLEVEL: AlarmLevel } = options;
+  const { labelColor, alarmLevel, alarmEffect, theme, ref, ALARMLEVEL: AlarmLevel } = options;
   G6.registerNode(
     'topo-node-card',
     {
@@ -201,10 +201,8 @@ const TopoNode = (options, unregister) => {
           config.resourceInfo?.workingState?.toUpperCase() !== 'OFFLINE'
         ) {
 
-          if (alarmLevel) {
-            if (maxLevel && maxLevel >= alarmLevel) {
-              this.renderBreathShape(cfg, group);
-            }
+          if (alarmEffect === 'breathe') {
+            this.renderBreathShape(cfg, group);
           } else {
             group.addShape('marker', {
               attrs: {

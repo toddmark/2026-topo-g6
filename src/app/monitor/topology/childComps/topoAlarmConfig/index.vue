@@ -4,40 +4,98 @@
     <hite-dialog
       title="拓扑图告警设置"
       :visible.sync="dialogVisible"
-      width="1000px"
+      width="1100px"
       @close="dialogVisible = false"
     >
-      <!-- <AlarmLevelSlider />
-      <div style="height: 30px;"></div> -->
       <hite-form
         class="topo-alarm-set"
         label-position="right"
-        label-width="140px"
+        label-width="80px"
         ref="form"
         :model="forms"
       >
+        <header class="tip">
+          <i style="color: #39adff" class="el-icon-info"></i>
+          系统设置的告警类型与显示等级配置会影响当前拓扑图展示：
+          1.设备图元与链路的告警 2.拓扑图默认告警列表数据
+          3.拓扑图左侧导航栏中的告警统计
+          添加自定义标签可以新增一个拓扑图告警列表页，展示配置的内容
+        </header>
+
+        <section class="system-config alarm-config">
+          <header class="title">
+            <span class="text">系统设置</span>
+            <span v-if="forms.dataArray.length < 4" class="button border"
+              @click="clickRow('+', forms.dataArray.length)"
+            >
+              <i class="el-icon-plus"></i>
+              自定义标签
+            </span>
+          </header>
+          <section class="alarm-effect">
+            <span>告警效果： </span>
+            <hite-radio-group
+              v-model="stateTopoConfig.alarmEffect"
+              @change="alarmEffectChange"
+            >
+              <hite-radio label="bubble">气泡</hite-radio>
+              <hite-radio label="breathe">动画闪烁</hite-radio>
+            </hite-radio-group>
+          </section>
+          <section class="alarm-level">
+            <hite-row>
+              <hite-col :span="10">
+                <span>显示等级： </span>
+                <AlarmLevelSlider style="margin-left: 7px;" class="system-alarm-level-slider" @change="alarmLevelChange"/>
+              </hite-col>
+              <hite-col style="position: relative; left: 12px;" :span="14">
+                <span>告警类型： </span>
+                <hite-checkbox-group v-model="stateTopoConfig.alarmType" class="alarm-type">
+                  <hite-checkbox
+                    v-for="item in stateTopoConfig.alarmTypeOptions"
+                    :key="item.name"
+                    :label="item.name"
+                    :disabled="item.disabled"
+                  >
+                    {{ item.label }}
+                  </hite-checkbox>
+                </hite-checkbox-group>
+              </hite-col>
+            </hite-row>
+          </section>
+        </section>
+
         <hite-row
-          class="topo-alarm-set-row"
+          class="topo-alarm-set-row alarmConf-config"
           v-for="(form, index) in forms.dataArray"
           :key="index"
         >
           <hite-col :span="10">
             <hite-form-item
-              :label="`${index + 1}. 标       题`"
+              label="标题名称"
               :prop="`dataArray.${index}.title`"
               :rules="rules.title"
             >
               <hite-input v-model="form.title" :maxlength="8" />
             </hite-form-item>
-            <hite-form-item label="告警等级">
-              <hite-select
-                v-model="form.alarmLevel"
-                :options="alarmLevelOptions"
-                multiple
-              />
-            </hite-form-item>
+            <div class="alarm-level-row">
+              <span>显示等级</span>
+              <span class="alarm-slider">
+                <AlarmLevelSlider class="system-alarm-level-slider" />
+              </span>
+            </div>
           </hite-col>
           <hite-col :span="14">
+            <hite-form-item label="告警状态">
+              <hite-radio-group
+                v-model="form.alarmStatus"
+                :options="[
+                  { label: '全部', value: '' },
+                  { label: '当前告警', value: 'ALARM' },
+                  { label: '历史告警', value: 'RECOVER' },
+                ]"
+              />
+            </hite-form-item>
             <hite-form-item class="form-item-alarm-type" label="告警类型">
               <hite-checkbox-group v-model="form.alarmType">
                 <hite-checkbox key="offline" label="offline"
@@ -48,31 +106,14 @@
                   >Syslog告警</hite-checkbox
                 >
                 <hite-checkbox key="trap" label="trap">Trap告警</hite-checkbox>
+                <hite-checkbox key="ip" label="ip">IP告警</hite-checkbox>
               </hite-checkbox-group>
-            </hite-form-item>
-            <hite-form-item label="告警状态">
-              <hite-radio-group
-                v-model="form.alarmStatus"
-                :options="[
-                  { label: '不限', value: '' },
-                  { label: '当前告警', value: 'ALARM' },
-                  { label: '历史告警', value: 'RECOVER' },
-                ]"
-              />
             </hite-form-item>
           </hite-col>
           <div class="operate-btn">
             <i
-              v-if="
-                index === forms.dataArray.length - 1 &&
-                forms.dataArray.length < 4
-              "
-              class="add-row el-icon-plus"
-              @click="clickRow('+', index)"
-            ></i>
-            <i
               v-if="forms.dataArray.length !== 1"
-              class="add-row el-icon-minus"
+              class="add-row el-icon-delete"
               @click="clickRow('-', index)"
             ></i>
           </div>
@@ -104,8 +145,8 @@
   }
   .operate-btn {
     position: absolute;
-    right: 20px;
-    bottom: 10px;
+    top: 10px;
+    right: 16px;
     .add-row {
       height: 32px;
       width: 32px;
@@ -117,6 +158,64 @@
       border-radius: 4px 4px 4px 4px;
       border: 1px solid var(--basic-border-color);
       cursor: pointer;
+      color: #39adff
+    }
+  }
+  .tip {
+    padding: 4px;
+    padding-left: 16px;
+    padding-right: 16px;
+    background-color: rgba(20, 137, 244, 0.1);
+    color: var(--basic-font-color);
+    border-radius: 4px;
+  }
+  .alarm-config {
+    margin-top: 10px;
+    padding: 16px;
+    height: 128px;
+    padding-left: 30px;
+    background: #f7f8f8;
+    border-radius: 4px 4px 4px 4px;
+    .title {
+      display: flex;
+      justify-content: space-between;
+      .text {
+        color: var(--basic-font-color);
+        font-weight: bold;
+      }
+      .button {
+        &.border {
+          border-radius: 4px;
+          border: 1px solid #d9d9d9;
+        }
+        padding: 4px 8px;
+        cursor: pointer;
+        i {
+          color: #39adff;
+        }
+      }
+    }
+    .alarm-level {
+      margin-top: 10px;
+    }
+    .alarm-type {
+      display: inline-block;
+    }
+  }
+  .alarmConf-config {
+    color: var(--basic-font-color);
+    margin-top: 10px;
+    padding-top: 28px;
+    padding-left: 16px;
+    height: 128px;
+    background: #f7f8f8;
+    border-radius: 4px 4px 4px 4px;
+    .alarm-level-row {
+      margin-top: 20px;
+      margin-left: 14px;
+    }
+    .alarm-slider {
+      margin-left: 24px;
     }
   }
 }
@@ -131,5 +230,8 @@
       }
     }
   }
+}
+
+.system-alarm-level-slider {
 }
 </style>

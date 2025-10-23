@@ -1,9 +1,11 @@
 import { getTopologyAlarmConf, setTopologyAlarmConf } from "@/api/topology";
 import AlarmLevelSlider from "./components/AlarmLevelSlider.vue";
+
 export default {
   name: "TopoAlarmConfig",
   components: { AlarmLevelSlider },
   props: {
+    topoConfig: {},
     topologyId: {
       type: Number,
     },
@@ -32,6 +34,7 @@ export default {
       rules: {
         title: [{ required: true, message: "不能为空", trigger: "blur" }],
       },
+      stateTopoConfig: this.topoConfig,
     };
   },
 
@@ -86,7 +89,7 @@ export default {
             item.topologyId = this.topologyId;
           });
 
-          this.$emit("updateTopoConfig", params);
+          this.$emit("updateTopoConfig", "alarmConf", params);
           this.dialogVisible = false;
           // 需要调用topo save，因为 topo.config.alarmConf 后端依赖该参数做查询
           this.parent.save(() => {
@@ -134,5 +137,12 @@ export default {
         }));
       }
     },
+    alarmEffectChange(val) {
+      this.$emit("updateTopoConfig", 'alarmEffect', val);
+    },
+    alarmLevelChange(val) {
+      console.log('val',val);
+      this.$emit("updateTopoConfig", 'alarmLevel', val);
+    }
   },
 };

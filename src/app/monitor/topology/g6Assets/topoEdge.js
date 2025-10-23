@@ -30,7 +30,7 @@ const TopoEdge = (options, unregister) => {
     return;
   }
 
-  const { labelColor, alarmLevel, ref, ALARMLEVEL: AlarmLevel } = options;
+  const { labelColor, alarmLevel, alarmEffect, ref, ALARMLEVEL: AlarmLevel } = options;
 
   // 公共方法
 
@@ -224,7 +224,7 @@ const TopoEdge = (options, unregister) => {
     if (alarmCount > 0 && mode === 'default') {
     // if (alarmCount > 0) {
       // alarmLevel = 0 气泡
-      if (maxLevel && maxLevel >= alarmLevel) {
+      if (alarmEffect === 'breathe') {
         renderBreathShape(cfg, group);
       }
 

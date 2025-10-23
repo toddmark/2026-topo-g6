@@ -146,7 +146,16 @@ export const originConfigInit = {
   edgeCollapse: false,
   name: "",
   nodeStyle: "normal" || "card",
-  alarmLevel: 0,
+  alarmEffect: "bubble", // 告警效果 bubble || breathe
+  alarmType: ["offline", "perf", "syslog", "trap", "ip"],
+  alarmLevel: 1,
+  alarmTypeOptions: [
+    { name: "offline", label: "离线告警", disabled: true },
+    { name: "perf", label: "性能告警",  disabled: true },
+    { name: "syslog", label: "Syslog告警", disabled: false },
+    { name: "trap", label: "Trap告警", disabled: false },
+    { name: "ip", label: "IP告警", disabled: false },
+  ],
   alarmConf: [
     {
       index: "0",
@@ -182,9 +191,7 @@ export const arrowOptions = [
 export const layoutWithoutSub = ["dagre"];
 
 // 不在 getTipValue 中统一查值的
-export const noTipValue = [
-  "currentAlarm",
-];
+export const noTipValue = ["currentAlarm"];
 
 // ipRange不展示的右键菜单
 export const ipRangeNoMenu = ["deviceLink", "downLinkNode"];

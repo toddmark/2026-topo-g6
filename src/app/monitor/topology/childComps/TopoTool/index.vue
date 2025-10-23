@@ -195,8 +195,9 @@
         </span>
       </el-tooltip>
 
-      <template v-if="isEdit">
-        <!-- 告警设置 -->
+      <!-- 2025.12.01 后删除 -->
+      <!-- 告警设置 -->
+      <!-- <template v-if="isEdit">
         <el-tooltip key="alarmLevel" content="告警设置" placement="bottom">
           <span class="tools-item">
             <el-popover placement="bottom-start" trigger="click" @show="rePaintSlider">
@@ -217,9 +218,9 @@
             </el-popover>
           </span>
         </el-tooltip>
+      </template> -->
 
-        <el-divider v-if="isEdit" class="tools-divider" direction="vertical"></el-divider>
-      </template>
+      <el-divider v-if="isEdit" class="tools-divider" direction="vertical"></el-divider>
 
       <!-- 排列方式 -->
       <el-tooltip v-if="false" key="layoutType" content="排列方式" placement="bottom">
@@ -1036,84 +1037,6 @@
   }
 }
 
-.alarmLevelStyle {
-  margin-top: -4px;
-  margin-left: 10px;
-  padding-right: 40px;
-  float: right;
-  width: 200px;
-
-  .el-slider__bar {
-    background-color: transparent;
-  }
-
-  .custom-range {
-    position: absolute;
-    width: 100%;
-    height: 6px;
-    top: -8px;
-
-    span:last-child {
-      width: 50px;
-      height: 50px;
-      display: block;
-    }
-
-    span {
-      position: relative;
-      display: inline-block;
-      width: 25%;
-      height: 8px;
-
-      &.last {
-        position: absolute;
-        top: 7px;
-      }
-
-      &:after {
-        content: "";
-        display: block;
-        width: 8px;
-        height: 8px;
-        background-color: #eee;
-        position: absolute;
-        top: 0px;
-        right: -3px;
-        border-radius: 50%;
-        z-index: 1;
-      }
-    }
-
-    .hint {
-      border-top-left-radius: 50%;
-      border-bottom-left-radius: 50%;
-      // background-color: #44b2ff;
-    }
-
-    // .general {
-    //   background-color: #f2eb40;
-    // }
-    // .lurgency {
-    //   background-color: #f88240;
-    // }
-    // .senior {
-    //   background-color: #ac2de9;
-    // }
-    // .urgency {
-    //   background-color: #f84040;
-    // }
-
-    .custom-slider-masker {
-      position: absolute;
-      left: 0;
-      top: 6px;
-      width: 25%;
-      background: #e5e7ec;
-      height: 10px;
-      border-radius: 4px;
-    }
-  }
-}
 
 .topo-color-picker {
   margin-left: 4px;

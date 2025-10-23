@@ -48,6 +48,16 @@ class GraphTool {
       });
     }, 1000);
   }
+
+  // 根据资源id更新graph 元素
+  updateElementAlarmByResourceId(resourcesList) {
+    // 查找当前拓扑图的图元和链路，更新告警数量和最大告警等级
+    // resourcesList:[
+    //   "alarmCount":1'maxLevel": 5,"resourceId":87
+    //   "alarmcount":1"maxLevel":5."resourceId":95
+    //   "alarmcount":1"'maxLevel.: 5."resourceId":93
+    // ]
+  }
 }
 
 export default GraphTool;

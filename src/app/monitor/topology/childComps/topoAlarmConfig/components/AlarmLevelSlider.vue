@@ -1,18 +1,16 @@
 <template>
-  <div>
-    <el-slider
-      ref="alarmLevelSlider"
-      class="alarmLevelStyle"
-      :format-tooltip="formatTooltip"
-      v-model="alarmLevelSlider"
-      :step="1"
-      :min="1"
-      :max="alarmLevelMax"
-      @input="alarmLevelChange"
-      :show-tooltip="showAlarmSliderTip"
-    >
-    </el-slider>
-  </div>
+  <el-slider
+    ref="alarmLevelSlider"
+    class="alarmLevelStyle"
+    :format-tooltip="formatTooltip"
+    v-model="alarmLevelSlider"
+    :step="1"
+    :min="1"
+    :max="alarmLevelMax"
+    @input="alarmLevelChange"
+    :show-tooltip="showAlarmSliderTip"
+  >
+  </el-slider>
 </template>
 
 <script>
@@ -81,6 +79,7 @@ export default {
       }
 
       this.updateSliderMasker(val);
+      this.$emit('change', val);
     },
 
     updateSliderMasker(val) {
@@ -151,67 +150,81 @@ export default {
 };
 </script>
 
-<style lang="scss" scoped>
-.topo-tools-align-type-style {
-  margin: 2px;
+<style lang="scss">
+.alarmLevelStyle {
+  display: inline-block;
+  width: 240px;
+  .el-slider__runway {
+    margin: 0;
+  }
+  .el-slider__bar {
+    background-color: transparent;
+  }
 
-  .alarmLevelStyle {
-    margin-top: -4px;
-    margin-left: 10px;
-    padding-right: 40px;
-    float: right;
-    width: 200px;
+  .custom-range {
+    position: absolute;
+    width: 100%;
+    height: 6px;
+    top: -8px;
 
-    .el-slider__bar {
-      background-color: transparent;
+    span:last-child {
+      width: 50px;
+      height: 50px;
+      display: block;
     }
 
-    .custom-range {
-      position: absolute;
-      width: 100%;
-      height: 6px;
-      top: -8px;
+    span {
+      position: relative;
+      display: inline-block;
+      width: 25%;
+      height: 8px;
 
-      span:last-child {
-        width: 50px;
-        height: 50px;
-        display: block;
-      }
-
-      span {
-        position: relative;
-        display: inline-block;
-        width: 25%;
-        height: 8px;
-
-        &.last {
-          position: absolute;
-          top: 7px;
-        }
-
-        &:after {
-          content: "";
-          display: block;
-          width: 8px;
-          height: 8px;
-          background-color: #eee;
-          position: absolute;
-          top: 0px;
-          right: -3px;
-          border-radius: 50%;
-          z-index: 1;
-        }
-      }
-
-      .custom-slider-masker {
+      &.last {
         position: absolute;
-        left: 0;
-        top: 6px;
-        width: 25%;
-        background: #e5e7ec;
-        height: 10px;
-        border-radius: 4px;
+        top: 5px;
       }
+
+      &:after {
+        content: "";
+        display: block;
+        width: 8px;
+        height: 8px;
+        background-color: #eee;
+        position: absolute;
+        top: 0px;
+        right: -3px;
+        border-radius: 50%;
+        z-index: 1;
+      }
+    }
+
+    .hint {
+      border-top-left-radius: 50%;
+      border-bottom-left-radius: 50%;
+      // background-color: #44b2ff;
+    }
+
+    // .general {
+    //   background-color: #f2eb40;
+    // }
+    // .lurgency {
+    //   background-color: #f88240;
+    // }
+    // .senior {
+    //   background-color: #ac2de9;
+    // }
+    // .urgency {
+    //   background-color: #f84040;
+    // }
+
+    .custom-slider-masker {
+      position: absolute;
+      left: 0;
+      top: 4px;
+      width: 25%;
+      background: #e5e7ec;
+      height: 10px;
+      border-radius: 4px;
     }
   }
 }

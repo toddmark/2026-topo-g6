@@ -374,3 +374,12 @@ export const getByIdList = (params) => {
     method: 'POST',
   })
 }
+
+// 根据资源查告警
+export const getAlarmList = (params) => {
+  return monitorRequest({
+    url: `/api/v1/monitor/topology/getAlarmList`,
+    method: 'POST',
+    data: params
+  })
+}

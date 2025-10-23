@@ -19,6 +19,7 @@ export default {
     alarmConf: {
       type: Array,
     },
+    // 告警面板开关
     topoAlarm: {
       type: Boolean,
     },

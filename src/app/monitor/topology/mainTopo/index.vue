@@ -67,7 +67,9 @@
     <AddPhyLink ref="addPhyLink" @createLink="createLink" />
 
     <TopoAlarmConfigVue ref="topoAlarmConfig" :topologyId="currentTopoId" :parent="this" :alarmConf="config.alarmConf"
-      :alarmLevel="__getTopoAlarmLevel()" @updateTopoConfig="(params) => updateTopoConfig('alarmConf', params)" />
+      :alarmLevel="__getTopoAlarmLevel()" @updateTopoConfig="updateTopoConfig"
+      :topoConfig="config"
+    />
 
     <AddResource ref="addResource" :resource="addResource" :parent="this" @addResourceNode="addResourceNode"
       @closeAddResource="closeAddResource" />
