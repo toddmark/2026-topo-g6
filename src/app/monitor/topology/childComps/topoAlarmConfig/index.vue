@@ -7,8 +7,8 @@
       width="1000px"
       @close="dialogVisible = false"
     >
-      <AlarmLevelSlider />
-      <div style="height: 30px;"></div>
+      <!-- <AlarmLevelSlider />
+      <div style="height: 30px;"></div> -->
       <hite-form
         class="topo-alarm-set"
         label-position="right"
