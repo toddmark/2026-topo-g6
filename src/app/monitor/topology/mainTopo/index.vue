@@ -170,7 +170,7 @@ import DeviceControlVue from "@/app/components/DeviceControl/index.vue";
 import DeviceRefresh from "../childComps/deviceRefresh/index.vue";
 import LinkRefresh from "../childComps/linkRefresh/index.vue";
 
-import CurrAlarmDialog from "../childComps/CurrAlarmDialog.vue";
+import CurrAlarmDialog from "../childComps/CurrAlarmDialog/index.vue";
 import RightMenuDiscoverEntry from "../childComps/rightMenuDiscoveryEntry/index.vue";
 import ImportPosition from "../childComps/importPosition.vue";
 import ContextMenuDeleteDialog from "../childComps/ContextMenuDeleteDialog.vue";
