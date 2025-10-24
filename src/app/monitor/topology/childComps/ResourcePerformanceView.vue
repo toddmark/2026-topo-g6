@@ -107,7 +107,7 @@ export default {
 
   methods: {
     getWidth() {
-      if (true || isLowResolution()) {
+      if (isLowResolution()) {
         return '800px';
       }
       return this.type === 'performance' ? '1400px' : '1200px'
