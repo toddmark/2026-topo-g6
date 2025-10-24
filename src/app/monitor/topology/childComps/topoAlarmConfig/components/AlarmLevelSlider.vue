@@ -36,7 +36,6 @@ export default {
   },
   methods: {
     alarmLevelInput(val) {
-      console.log(`☢️ ~ alarmLevelInput ~ val:`, val)
       this.alarmLevelSlider = val;
       this.updateSliderMasker(val);
       this.$emit('change', val);

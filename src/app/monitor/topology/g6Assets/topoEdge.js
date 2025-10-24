@@ -323,16 +323,19 @@ const TopoEdge = (options, unregister) => {
       }
 
       if (showBlock && !isHubLink) {
-        group.addShape("image", {
-          attrs: {
-            x: blockPoint.x - 10,
-            y: blockPoint.y - 10,
-            width: 20,
-            height: 20,
-            img: require("@static/images/topo/blockPort.svg"),
-          },
-          name: "block-port-shape",
-        });
+        showBlock = true;
+      //   group.addShape("image", {
+      //     attrs: {
+      //       x: blockPoint.x - 10,
+      //       y: blockPoint.y - 10,
+      //       width: 20,
+      //       height: 20,
+      //       img: require("@static/images/topo/blockPort.svg"),
+      //     },
+      //     name: "block-port-shape",
+      //   });
+      } else {
+        showBlock = false;
       }
     }
 
@@ -407,6 +410,38 @@ const TopoEdge = (options, unregister) => {
 
       // from 端链路下标
       if ((fromPortAbbr || fromPortName) && showPort && !needHideText) {
+        let offsetBlock = 0;
+        if (stpStatus === "F" && showBlock) {
+          offsetBlock = 20;
+          group.addShape("text",{
+            zIndex: 99,
+            attrs: {
+              x: fromPoint.x - 20,
+              y: fromPoint.y,
+              textAlign: "center",
+              textBaseline: "middle",
+              text: 'B',
+              fill: formatTextColor({
+                fill: style?.text?.color || labelColor,
+                ref,
+              }),
+              fontFamily: "monospace", //  解决残影
+              fontSize: config?.fontSize || 12,
+            },
+            name: "fromPortName-text-shape-block-b",
+          })
+          group.addShape("rect",{
+            zIndex: 98,
+            attrs: {
+              width: 12,
+              height: 12,
+              x: fromPoint.x - 20 - 6,
+              y: fromPoint.y - 6,
+              fill: '#ffd130',
+            },
+            name: "fromPortName-text-shape-block-b",
+          })
+        }
         const fromPortText = group.addShape("text", {
           zIndex: 99,
           attrs: {
@@ -430,9 +465,9 @@ const TopoEdge = (options, unregister) => {
         const textColor = fromPortText.attr("fill");
         group.addShape("rect", {
           attrs: {
-            width: fromPortTextSize.width + 4,
+            width: fromPortTextSize.width + 4 + offsetBlock,
             height: fromPortTextSize.height + 4,
-            x: fromPoint.x - fromPortTextSize.width / 2,
+            x: fromPoint.x - fromPortTextSize.width / 2 - offsetBlock,
             y: fromPoint.y - fromPortTextSize.height / 2 - 3,
             fill: EdgeTool.getSubTitleColor(cfg),
             stroke: result.stroke || "#66bc57",
@@ -444,6 +479,38 @@ const TopoEdge = (options, unregister) => {
       // from 端链路下标
       if ((toPortAbbr || toPortName) && showPort && !needHideText) {
         const toPoint = shape.getPoint(1 - pointValue);
+        let offsetBlock = 0;
+        if (stpStatus === "T" && showBlock) {
+          offsetBlock = 20;
+          group.addShape("text",{
+            zIndex: 99,
+            attrs: {
+              x: toPoint.x - 20,
+              y: toPoint.y,
+              textAlign: "center",
+              textBaseline: "middle",
+              text: 'B',
+              fill: formatTextColor({
+                fill: style?.text?.color || labelColor,
+                ref,
+              }),
+              fontFamily: "monospace", //  解决残影
+              fontSize: config?.fontSize || 12,
+            },
+            name: "toPortName-text-shape-block-b",
+          })
+          group.addShape("rect",{
+            zIndex: 98,
+            attrs: {
+              width: 12,
+              height: 12,
+              x: toPoint.x - 20 - 6,
+              y: toPoint.y - 6,
+              fill: '#ffd130',
+            },
+            name: "toPortName-text-shape-block-b",
+          })
+        }
 
         const toPointText = group.addShape("text", {
           zIndex: 99,
@@ -468,9 +535,9 @@ const TopoEdge = (options, unregister) => {
         const textColor = toPointText.attr("fill");
         group.addShape("rect", {
           attrs: {
-            width: toPointTextSize.width + 4,
+            width: toPointTextSize.width + 4 + offsetBlock,
             height: toPointTextSize.height + 4,
-            x: toPoint.x - toPointTextSize.width / 2,
+            x: toPoint.x - toPointTextSize.width / 2 - offsetBlock,
             y: toPoint.y - toPointTextSize.height / 2 - 3,
             fill: EdgeTool.getSubTitleColor(cfg),
             stroke: result.stroke || "#66bc57",
