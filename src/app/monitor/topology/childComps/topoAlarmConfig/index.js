@@ -1,9 +1,11 @@
 import { getTopologyAlarmConf, setTopologyAlarmConf } from "@/api/topology";
 import AlarmLevelSlider from "./components/AlarmLevelSlider.vue";
+
 export default {
   name: "TopoAlarmConfig",
   components: { AlarmLevelSlider },
   props: {
+    topoConfig: {},
     topologyId: {
       type: Number,
     },
@@ -32,6 +34,7 @@ export default {
       rules: {
         title: [{ required: true, message: "不能为空", trigger: "blur" }],
       },
+      stateTopoConfig: this.topoConfig,
     };
   },
 
@@ -75,6 +78,9 @@ export default {
 
   methods: {
     confirm() {
+      this.$emit("updateTopoConfig", "alarmType", this.stateTopoConfig.alarmType);
+      console.log(`☢️ ~ confirm ~ stateTopoConfig.alarmType:`, this.stateTopoConfig.alarmType)
+
       this.$refs.form.validate(async (valid) => {
         if (valid) {
           const params = structuredClone(this.forms.dataArray);
@@ -86,7 +92,7 @@ export default {
             item.topologyId = this.topologyId;
           });
 
-          this.$emit("updateTopoConfig", params);
+          this.$emit("updateTopoConfig", "alarmConf", params);
           this.dialogVisible = false;
           // 需要调用topo save，因为 topo.config.alarmConf 后端依赖该参数做查询
           this.parent.save(() => {
@@ -133,6 +139,32 @@ export default {
           index: index.toString(),
         }));
       }
+    },
+    alarmEffectChange(val) {
+      this.$emit("updateTopoConfig", 'alarmEffect', val);
+    },
+    alarmLevelChange(val) {
+      this.stateTopoConfig.alarmLevel = val;
+      this.$emit("updateTopoConfig", 'alarmLevel', val);
+    },
+    dataArrayLevelChange(form, val) {
+      form.alarmLevel = this.alarmLevelToArray(val);
+    },
+    alarmArrayToNumber(alarmLevel) {
+      if (Array.isArray(alarmLevel)) {
+        return Number(alarmLevel[0]) || 1
+      }
+    },
+
+    alarmLevelToArray(alarmLevel) {
+      const alarmLevelMap = {
+        1: ["1", "2", "3", "4", "5"],
+        2: ["2", "3", "4", "5"],
+        3: ["3", "4", "5"],
+        4: ["4", "5"],
+        5: ["5"],
+      };
+      return alarmLevelMap[alarmLevel]
     },
   },
 };

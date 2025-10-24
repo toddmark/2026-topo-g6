@@ -14,7 +14,6 @@
     <!-- -->
     <el-tabs
       v-model="activeName"
-      tab-position="left"
       style="height: 300px; overflow: auto"
       @tab-click="handleClick"
     >

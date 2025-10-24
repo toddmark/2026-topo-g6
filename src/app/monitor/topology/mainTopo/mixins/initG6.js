@@ -16,7 +16,7 @@ import {
 } from "../../g6Assets/utils";
 
 import alarmService from "@/api/monitor/alarmService";
-import { alarmStatistic } from "@/api/topology";
+import { alarmStatistic, getAlarmList } from "@/api/topology";
 import { cloneDeep } from "lodash";
 import GraphTool from "../../g6Class/graph.c.js";
 import NodeTool from "../../g6Class/node.c.js";
@@ -36,12 +36,14 @@ export default {
       registryTopoNode({
         labelColor: this.config.labelColor,
         alarmLevel: this.config.alarmLevel,
+        alarmEffect: this.config.alarmEffect,
         ALARMLEVEL: this.__getTopoAlarmLevel(),
         ref: this,
       });
       registryTopoNodeCard({
         labelColor: this.config.labelColor,
         alarmLevel: this.config.alarmLevel,
+        alarmEffect: this.config.alarmEffect,
         ALARMLEVEL: this.__getTopoAlarmLevel(),
         theme: this.$$theme,
         ref: this,
@@ -57,6 +59,7 @@ export default {
       registryTopoEdge({
         labelColor: this.config.lineTextColor,
         alarmLevel: this.config.alarmLevel,
+        alarmEffect: this.config.alarmEffect,
         ALARMLEVEL: this.__getTopoAlarmLevel(),
         ref: this,
       });
@@ -616,6 +619,7 @@ export default {
       this.$emit("isBusy", false);
       this.lastSaveData = this.graph.save();
 
+      // 网络风暴服务
       alarmService.getTopologyAlarm().then((res) => {
         const combosId = [];
         const resourceIds = res.data;
@@ -643,6 +647,16 @@ export default {
           );
         }
       });
+
+      // 实时告警服务
+      getAlarmList({
+        topologyId: this.currentTopoId,
+        alarmLevel: this.config.alarmLevel,
+        alarmType: this.config.alarmType
+      }).then(res => {
+        const graphTool = new GraphTool(this.graph);
+        graphTool.updateElementAlarmByResourceId(res.data);
+      })
 
       // render one part offline node to set line color
       // !这种逻辑破坏了从服务端状态渲染图元的规则，为了应对设备掉线而链路在线的场景

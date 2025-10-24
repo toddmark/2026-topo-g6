@@ -67,7 +67,9 @@
     <AddPhyLink ref="addPhyLink" @createLink="createLink" />
 
     <TopoAlarmConfigVue ref="topoAlarmConfig" :topologyId="currentTopoId" :parent="this" :alarmConf="config.alarmConf"
-      :alarmLevel="__getTopoAlarmLevel()" @updateTopoConfig="(params) => updateTopoConfig('alarmConf', params)" />
+      :alarmLevel="__getTopoAlarmLevel()" @updateTopoConfig="updateTopoConfig"
+      :topoConfig="config"
+    />
 
     <AddResource ref="addResource" :resource="addResource" :parent="this" @addResourceNode="addResourceNode"
       @closeAddResource="closeAddResource" />
@@ -168,7 +170,7 @@ import DeviceControlVue from "@/app/components/DeviceControl/index.vue";
 import DeviceRefresh from "../childComps/deviceRefresh/index.vue";
 import LinkRefresh from "../childComps/linkRefresh/index.vue";
 
-import CurrAlarmDialog from "../childComps/CurrAlarmDialog.vue";
+import CurrAlarmDialog from "../childComps/CurrAlarmDialog/index.vue";
 import RightMenuDiscoverEntry from "../childComps/rightMenuDiscoveryEntry/index.vue";
 import ImportPosition from "../childComps/importPosition.vue";
 import ContextMenuDeleteDialog from "../childComps/ContextMenuDeleteDialog.vue";
@@ -1352,7 +1354,22 @@ export default {
       this.$refs.resourcePerformanceView.openDialog(...args);
     },
     openCurrAlarmDialog(resourceId) {
-      this.$refs.currAlarmDialog.openDialog(resourceId);
+      console.log('asdf');
+      this.$refs.currAlarmDialog.openDialog(resourceId, {
+        alarmLevel: this.alarmLevelToArray(this.config.alarmLevel),
+        alarmType: this.config.alarmType
+      });
+    },
+
+    alarmLevelToArray(alarmLevel) {
+      const alarmLevelMap = {
+        1: ["1", "2", "3", "4", "5"],
+        2: ["2", "3", "4", "5"],
+        3: ["3", "4", "5"],
+        4: ["4", "5"],
+        5: ["5"],
+      };
+      return alarmLevelMap[alarmLevel]
     },
 
     async detectDiscoverySituation() {

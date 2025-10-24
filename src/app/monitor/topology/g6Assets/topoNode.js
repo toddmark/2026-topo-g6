@@ -14,7 +14,7 @@ const TopoNode = (options, unregister) => {
     return;
   }
 
-  const { labelColor, alarmLevel, ref, noCursor } = options;
+  const { labelColor, alarmLevel, ref, noCursor, alarmEffect } = options;
   const AlarmLevel = getObject(options.ALARMLEVEL);
 
   G6.registerNode(
@@ -675,11 +675,9 @@ const TopoNode = (options, unregister) => {
           mode === 'default' &&
           config.resourceInfo?.workingState?.toUpperCase() !== 'OFFLINE'
         ) {
-          if (alarmLevel) {
+          if (alarmEffect === 'breathe') {
             // alarmLevel > 0 动画闪烁
-            if (maxLevel && maxLevel >= alarmLevel) {
-              this.renderBreathShape(cfg, group);
-            }
+            this.renderBreathShape(cfg, group);
           } else {
             // alarmLevel = 0 气泡
 
