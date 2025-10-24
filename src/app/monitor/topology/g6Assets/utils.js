@@ -1367,10 +1367,16 @@ const formatUptime = (timeStamp) => {
   return str;
 };
 
-const getDefaultColor = () => {
-  return window.localStorage.getItem("theme") === "dark"
-    ? "#ffffff"
-    : "#000000";
+const getDefaultColor = (options) => {
+  const activeColor = window.localStorage.getItem("theme") === "dark" ? "#ffffff" : "#000000";
+  if (options?.color) {
+    if (['#ffffff', '#000000'].includes(options.color)) {
+      return activeColor;
+    }
+    return options.color;
+  }
+
+  return activeColor;
 };
 
 const getLinkSubTitleColor = () => {
@@ -1542,27 +1548,29 @@ const makeItemCapture = (items, update = false) => {
 };
 
 const formatTextColor = ({ fill, ref }) => {
+  // 工业大屏模式下的文本颜色处理
   if (ref.mode === "widget") {
     // 是否匹配主题色，默认true
     if (ref.matchingThemeColor) {
-      fill = ref.$$theme === "dark" ? "#ffffff" : "#000000";
+      return ref.$$theme === "dark" ? "#ffffff" : "#000000";
     }
+
     // 工业大屏用
-    if (ref.theme === "dark") {
-      fill = ref.theme === "dark" ? "#ffffff" : "#000000";
-    }
-  } else if (
-    ref.config?.backgroundSet.bgImg === "" &&
-    !ref.config?.backgroundSet.usePureColor
-  ) {
+    return ref.theme === "dark" ? "#ffffff" : "#000000";
+  }
+
+  // 普通模式下，防止文本颜色与背景色冲突
+  if (ref.config?.backgroundSet.bgImg === "" &&
+      !ref.config?.backgroundSet.usePureColor) {
     // 阻止底色与主题色相同导致文本看不清
     if (fill === "#000000" && ref.$$theme === "dark") {
-      fill = "#ffffff";
+      return "#ffffff";
     }
     if (fill === "#ffffff" && ref.$$theme === "light") {
-      fill = "#000000";
+      return "#000000";
     }
   }
+
   return fill;
 };
 

@@ -434,6 +434,7 @@ import DragCheckListVue from "../childComps/DragCheckList.vue";
 import { ipRangeNoMenu, nodeLabelOptions } from "../constant";
 import toolService from "@/api/operation/toolService";
 import { isShallow } from "vue";
+import { getDefaultColor } from "../g6Assets/utils";
 
 const FormInit = {
   config: {
@@ -545,6 +546,10 @@ export default {
           ...JSON.parse(JSON.stringify(FormInit.style)),
           ...item.style,
         };
+
+        if (tempStyle.text?.color) {
+          tempStyle.text.color = getDefaultColor({color: tempStyle.text.color});
+        }
 
         this.form = {
           ...this.form,
@@ -920,7 +925,9 @@ export default {
     },
 
     isShowHalo() {
-      return this.$$hiteConfig.topo.config.node.showHalo && this.form.resourceId && !['macDevice'].includes(this.form.resourceClass)
+      return this.$$hiteConfig.topo.config.node.showHalo
+      && this.form.resourceId
+      && !['macDevice', 'hubDevice'].includes(this.form.resourceClass)
     }
   },
 };

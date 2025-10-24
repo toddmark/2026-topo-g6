@@ -100,7 +100,6 @@ export default {
     confirm() {
       // this.$emit("updateTopoConfig", "alarmType", this.stateTopoConfig.alarmType);
       // this.$emit("updateTopoConfig", "alarmLevel", this.stateTopoConfig.alarmLevel);
-      console.log(`☢️ ~ confirm ~ this.stateTopoConfig:`, this.stateTopoConfig)
       this.$emit("updateTopoConfig", this.stateTopoConfig);
 
 
@@ -168,7 +167,6 @@ export default {
       this.stateTopoConfig.alarmEffect = val;
     },
     alarmLevelChange(val) {
-      console.log(`☢️ ~ alarmLevelChange ~ val:`, val)
       this.stateTopoConfig.alarmLevel = val;
       // this.$emit("updateTopoConfig", 'alarmLevel', val);
     },
