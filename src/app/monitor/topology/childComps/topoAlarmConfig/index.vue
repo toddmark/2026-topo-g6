@@ -47,6 +47,7 @@
               <hite-col :span="10">
                 <span>显示等级： </span>
                 <AlarmLevelSlider style="margin-left: 7px;" class="system-alarm-level-slider"
+                  key="alarm-config-slider"
                   @change="alarmLevelChange"
                   :alarmLevel="stateTopoConfig.alarmLevel"
                 />
