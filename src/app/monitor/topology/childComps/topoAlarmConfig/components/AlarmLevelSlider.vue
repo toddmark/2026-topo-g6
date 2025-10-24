@@ -2,7 +2,7 @@
   <el-slider
     ref="alarmLevelSlider"
     class="alarmLevelStyle"
-    v-model="alarmLevelSlider"
+    :value="alarmLevelSlider"
     :step="1"
     :min="1"
     :max="alarmLevelMax"
@@ -17,7 +17,7 @@ export default {
   name: "AlarmLevelSlider",
   props: {
     alarmLevel: {
-      type: [Number, String],
+      type: Number,
       default: 0,
     },
     alarmLevelMax: {
@@ -37,12 +37,13 @@ export default {
   methods: {
 
     alarmLevelInput(val) {
-      if (val === this.alarmLevelMax + 1) {
-        this.alarmLevelSlider = this.alarmLevelMax;
-        this.showAlarmSliderTip = false;
-      } else {
-        this.showAlarmSliderTip = true;
-      }
+      console.trace(val)
+      // if (val === this.alarmLevelMax + 1) {
+      //   this.alarmLevelSlider = this.alarmLevelMax;
+      //   this.showAlarmSliderTip = false;
+      // } else {
+      //   this.showAlarmSliderTip = true;
+      // }
 
       this.updateSliderMasker(val);
       this.$emit('change', val);

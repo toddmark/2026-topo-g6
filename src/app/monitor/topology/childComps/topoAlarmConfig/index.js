@@ -1,5 +1,7 @@
 import { getTopologyAlarmConf, setTopologyAlarmConf } from "@/api/topology";
 import AlarmLevelSlider from "./components/AlarmLevelSlider.vue";
+import { copyObject } from "@/utils";
+
 
 export default {
   name: "TopoAlarmConfig",
@@ -34,11 +36,30 @@ export default {
       rules: {
         title: [{ required: true, message: "不能为空", trigger: "blur" }],
       },
-      stateTopoConfig: this.topoConfig,
+      stateTopoConfig: {},
     };
   },
 
   watch: {
+    topoConfig: {
+      handler (val) {
+        if (this.stateTopoConfig === val) {
+          return;
+        }
+        console.log(`☢️ ~ handler ~ val:`, val)
+        this.stateTopoConfig = copyObject(val);
+      },
+      immediate: true,
+      deep:true,
+    },
+    // stateTopoConfig: {
+    //   handler (val) {
+    //     console.log(val)
+    //     debugger;
+    //   },
+    //   immediate: true,
+    //   deep:true,
+    // },
     topologyId(newVal) {
       if (newVal) {
         // this.getConfig();
@@ -78,7 +99,10 @@ export default {
 
   methods: {
     confirm() {
-      this.$emit("updateTopoConfig", "alarmType", this.stateTopoConfig.alarmType);
+      // this.$emit("updateTopoConfig", "alarmType", this.stateTopoConfig.alarmType);
+      // this.$emit("updateTopoConfig", "alarmLevel", this.stateTopoConfig.alarmLevel);
+      this.$emit("updateTopoConfig", this.stateTopoConfig);
+
       console.log(`☢️ ~ confirm ~ stateTopoConfig.alarmType:`, this.stateTopoConfig.alarmType)
 
       this.$refs.form.validate(async (valid) => {
@@ -153,6 +177,8 @@ export default {
     alarmArrayToNumber(alarmLevel) {
       if (Array.isArray(alarmLevel)) {
         return Number(alarmLevel[0]) || 1
+      } else {
+        return alarmLevel;
       }
     },
 
