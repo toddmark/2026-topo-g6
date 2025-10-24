@@ -1,7 +1,7 @@
 <template>
   <div>
     <hite-dialog v-if="ipTableVisible" :title="title" :visible.sync="ipTableVisible"
-      :width="type === 'performance' ? '1400px' : '1200px'" :before-close="beforeCloseDialog">
+      :width="getWidth()" :before-close="beforeCloseDialog">
       <div class="dialog-wrapper">
         <performance-detail v-if="type === 'performance'" :meta="meta" :id="id" />
         <template v-else-if="type === 'resource'">
@@ -38,6 +38,7 @@ import resourceEdit from '@/app/resource/db/edit.vue';
 import {
   executeAnimation
 } from "@/app/monitor/topology/g6Assets/utils";
+import { isLowResolution } from '@/utils';
 export default {
   name: "ResourcePerformanceView",
   components: {
@@ -100,14 +101,18 @@ export default {
   },
 
   watch: {
-    unsave(newval) {
-      console.trace(`☢️ ~ unsave ~ newval:`, newval)
-    }
   },
 
   mounted() {},
 
   methods: {
+    getWidth() {
+      if (true || isLowResolution()) {
+        return '800px';
+      }
+      return this.type === 'performance' ? '1400px' : '1200px'
+    },
+
     openDialog(resourceClass, resourceId, type, data = {}) {
       const { label = "", ip = "" } = data;
       this.meta = resourceClass
