@@ -31,7 +31,7 @@ export default {
 
     return {
       dialogVisible: false,
-      forms: { dataArray: JSON.parse(JSON.stringify(alarmConf)) },
+      forms: { dataArray: copyObject(alarmConf) },
       alarmLevelOptions: [],
       rules: {
         title: [{ required: true, message: "不能为空", trigger: "blur" }],

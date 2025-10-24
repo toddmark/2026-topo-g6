@@ -41,35 +41,35 @@
           <div class="hidden-right">
             <div class="hidden-right-inner"></div>
           </div>
+          <div v-show="leftMenuSwitch" class="menu-switch" @click="closeLeft">
+            <svg-icon
+              :icon-class="
+                showLeft ? 'menu-drawer-pinch' : 'menu-drawer-unfold'
+              "
+              :key="showLeft ? 'menu-drawer-pinch' : 'menu-drawer-unfold'"
+              style="width: 16px; height: 16px"
+              v-if="$$theme === 'dark'"
+            />
+            <svg-icon
+              :icon-class="
+                showLeft
+                  ? 'menu-drawer-pinch-dark'
+                  : 'menu-drawer-unfold-dark'
+              "
+              :key="
+                showLeft
+                  ? 'menu-drawer-pinch-dark'
+                  : 'menu-drawer-unfold-dark'
+              "
+              style="width: 16px; height: 16px"
+              v-else
+            />
+          </div>
         </el-aside>
         <el-main class="right_main_section">
           <el-container style="padding: 0; height: 100%">
             <el-header style="padding: 0px 0px; height: auto">
               <div class="breadcrumb-nav">
-                <div v-show="leftMenuSwitch" class="menu-switch" @click="closeLeft">
-                  <svg-icon
-                    :icon-class="
-                      showLeft ? 'menu-drawer-pinch' : 'menu-drawer-unfold'
-                    "
-                    :key="showLeft ? 'menu-drawer-pinch' : 'menu-drawer-unfold'"
-                    style="width: 16px; height: 16px"
-                    v-if="$$theme === 'dark'"
-                  />
-                  <svg-icon
-                    :icon-class="
-                      showLeft
-                        ? 'menu-drawer-pinch-dark'
-                        : 'menu-drawer-unfold-dark'
-                    "
-                    :key="
-                      showLeft
-                        ? 'menu-drawer-pinch-dark'
-                        : 'menu-drawer-unfold-dark'
-                    "
-                    style="width: 16px; height: 16px"
-                    v-else
-                  />
-                </div>
                 <!-- <div class="breadcrumb-container">
                   <breadcrumb class="item" />
                 </div> -->

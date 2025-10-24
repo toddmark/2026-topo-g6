@@ -27,27 +27,15 @@ export default {
   },
   data() {
     return {
-      // alarmLevelSlider: this.alarmLevel,
+      alarmLevelSlider: this.alarmLevel,
       showAlarmSliderTip: true,
     };
-  },
-  computed: {
-    alarmLevelSlider: {
-      get() {
-        return this.alarmLevel;
-      },
-      set(val) {
-        this.$emit("update:alarmLevel", val)
-      },
-    }
   },
   mounted() {
     this.rePaintSlider();
   },
   methods: {
-
     alarmLevelInput(val) {
-      this.alarmLevelSlider = val;
       this.updateSliderMasker(val);
       this.$emit('change', val);
     },

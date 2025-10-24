@@ -5,7 +5,6 @@ export default {
     },
     updateTopoConfig(name, newVal) {
       // todo: 几个修改点 watch topoConfig emit 修改 topoConfig
-      console.log(`☢️ ~ updateTopoConfig ~ name, newVal:`, name, newVal)
       if (newVal?.nodeStyle === "card") {
         this.graph.removeHulls();
       }
