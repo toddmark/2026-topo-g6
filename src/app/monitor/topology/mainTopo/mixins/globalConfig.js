@@ -4,7 +4,9 @@ export default {
       this.$refs["globalConfigDialog"].visible = true;
     },
     updateTopoConfig(name, newVal) {
-      if (newVal.nodeStyle === "card") {
+      // todo: 几个修改点 watch topoConfig emit 修改 topoConfig
+      console.log(`☢️ ~ updateTopoConfig ~ name, newVal:`, name, newVal)
+      if (newVal?.nodeStyle === "card") {
         this.graph.removeHulls();
       }
       if (!name) {
@@ -29,6 +31,9 @@ export default {
         name.forEach((key) => {
           this.config[key] = newVal[key];
         });
+      }
+      if (typeof name === "object") {
+        this.config = { ...this.config, ...name };
       }
     },
   },
