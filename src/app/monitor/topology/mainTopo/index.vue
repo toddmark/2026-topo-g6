@@ -1433,9 +1433,14 @@ export default {
               }
             })
           }
+
+          this.getCurrentTopoAlarmForRightRing();
         })
+
+
       }
     },
+
 
     showGotoDefaultTopo() {
       if (this.mode !== 'default') {

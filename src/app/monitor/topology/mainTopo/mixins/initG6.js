@@ -648,15 +648,7 @@ export default {
         }
       });
 
-      // 实时告警服务
-      getAlarmList({
-        topologyId: this.currentTopoId,
-        alarmLevel: this.config.alarmLevel,
-        alarmType: this.config.alarmType
-      }).then(res => {
-        const graphTool = new GraphTool(this.graph);
-        graphTool.updateElementAlarmByResourceId(res.data, {self: this});
-      })
+      this.getCurrentTopoAlarmForRightRing();
 
       // render one part offline node to set line color
       // !这种逻辑破坏了从服务端状态渲染图元的规则，为了应对设备掉线而链路在线的场景
@@ -734,6 +726,18 @@ export default {
         TopoAlarmTool.hide({ self: this });
       }
       //end 打开告警的图，需要处理高度
+    },
+    getCurrentTopoAlarmForRightRing() {
+      // 实时告警服务
+      getAlarmList({
+        topologyId: this.currentTopoId,
+        alarmLevel: this.config.alarmLevel,
+        alarmType: this.config.alarmType
+      }).then(res => {
+        const graphTool = new GraphTool(this.graph);
+        graphTool.updateElementAlarmByResourceId(res.data, {self: this});
+      })
+
     },
     sortAndUpdateVirtualNode() {
       const readyToSort = [];
