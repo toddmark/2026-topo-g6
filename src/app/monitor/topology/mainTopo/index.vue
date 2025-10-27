@@ -106,6 +106,7 @@
     <DeviceControlVue ref="deviceControl" />
     <DeviceRefresh ref="deviceRefresh" @refreshTopo="refreshTopo" />
     <LinkRefresh ref="linkRefresh" @refreshTopo="refreshTopo" :graph="graph" />
+    <NeighborDiscovery v-if="neighborDiscoveryVisible" :visible="neighborDiscoveryVisible" />
     <ResourcePerformanceView ref="resourcePerformanceView" @refreshTopo="refreshTopo" />
     <CurrAlarmDialog ref="currAlarmDialog" />
     <ImportPosition
@@ -169,6 +170,8 @@ import errNotice from "@/app/home/components/err-notice/index.vue";
 import DeviceControlVue from "@/app/components/DeviceControl/index.vue";
 import DeviceRefresh from "../childComps/deviceRefresh/index.vue";
 import LinkRefresh from "../childComps/linkRefresh/index.vue";
+import NeighborDiscovery from "../childComps/lldp/neighborDiscovery/index.vue";
+
 
 import CurrAlarmDialog from "../childComps/CurrAlarmDialog/index.vue";
 import RightMenuDiscoverEntry from "../childComps/rightMenuDiscoveryEntry/index.vue";
@@ -323,6 +326,7 @@ export default {
     DeviceControlVue,
     DeviceRefresh,
     LinkRefresh,
+    NeighborDiscovery,
     SyncDialog,
     GlobalConfigVue,
     LldpViewVue,
@@ -333,6 +337,7 @@ export default {
     RightMenuDiscoverEntry,
     ImportPosition,
     ContextMenuDeleteDialog,
+
   },
   computed: {
     isEdit() {
@@ -393,6 +398,7 @@ export default {
       observerUtil: new ResizeObserverUtil(),
       lldpViewVisible: false,
       needToFitview: false,
+      neighborDiscoveryVisible: false,
     };
   },
 
