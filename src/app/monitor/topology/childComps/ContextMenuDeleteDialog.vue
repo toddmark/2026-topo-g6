@@ -81,7 +81,12 @@ export default {
         sourceType: 'component',
         callback: () => {
           this.topoRef.save(() => { });
-          this.topoRef.$refs.topoTool.activeType = '';
+          if (this.topoRef.$refs.topoTool) {
+            this.topoRef.$refs.topoTool.activeType = '';
+          }
+          if (this.topoRef.$refs.rightAttrBox) {
+            this.topoRef.$refs.rightAttrBox.drawer = false;
+          }
         }
       });
     },
