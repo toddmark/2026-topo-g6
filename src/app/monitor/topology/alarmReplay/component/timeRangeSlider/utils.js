@@ -110,8 +110,9 @@ function calculateAlarmStats({ alarmData, intervals, timeRange }) {
     }
 
     let startIdx = Math.max(0, toIdxFloor(alarmTs));
-    let endExclusive = Math.min(k, toIdxCeil(recoverTs));
+    let endExclusive = Math.min(k, toIdxFloor(recoverTs));
     // 仅当与时间轴有交集时才更新差分与事件
+    console.log('startIdx, endExclusive', startIdx, endExclusive);
     if (startIdx < k && endExclusive > 0) {
       if (startIdx < 0) startIdx = 0;
       if (endExclusive > k) endExclusive = k;
