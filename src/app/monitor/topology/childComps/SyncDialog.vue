@@ -104,7 +104,7 @@ export default {
 }
 
 .sync-setting-resource {
-  ::v-deep .el-cascader-menu__wrap {
+  .el-cascader-menu__wrap {
     height: 304px;
   }
 }
