@@ -44,6 +44,11 @@
                   <hite-input-number v-model="config.outboundRecordKeepDays" :min=1 :max="99999999" :step=1 :controls="false"/>
                 </hite-form-item>
               </hite-col>
+              <hite-col :span="12">
+                <hite-form-item label="IP扫描记录保存天数" prop="ipScanRecordKeepDays">
+                  <hite-input-number v-model="config.ipScanRecordKeepDays" :min=1 :max="99999999" :step=1 :controls="false"/>
+                </hite-form-item>
+              </hite-col>
             </hite-row>
           </main>
         </hite-collapse-item>

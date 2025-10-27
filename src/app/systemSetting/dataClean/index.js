@@ -17,6 +17,7 @@ export default {
         alarmKeepDays: null,
         messageKeepDays: null,
         outboundRecordKeepDays: null,
+        ipScanRecordKeepDays: null
       },
       saveLoading: false,
       cleanLoading: false,
@@ -36,6 +37,9 @@ export default {
         outboundRecordKeepDays: [
           {required: true, message: '不能为空', trigger: 'blur'}
         ],
+        ipScanRecordKeepDays: [
+          {required: true, message: '不能为空', trigger: 'blur'}
+        ],
       },
     };
   },
@@ -46,6 +50,7 @@ export default {
       this.config.alarmKeepDays = this.getDays(await settingService.get("alarm_validity"), 3);
       this.config.messageKeepDays = this.getDays(await settingService.get("message_validity"), 7);
       this.config.outboundRecordKeepDays = this.getDays(await settingService.get("outbound_record_validity"), 7);
+      this.config.ipScanRecordKeepDays = this.getDays(await settingService.get("ip_scan_validity"), 90);
     },
     getDays(res, defaultDays) {
       if (res.status === 200) {
@@ -68,6 +73,7 @@ export default {
           p.push(settingService.set("alarm_validity", this.config.alarmKeepDays));
           p.push(settingService.set("message_validity", this.config.messageKeepDays));
           p.push(settingService.set("outbound_record_validity", this.config.outboundRecordKeepDays));
+          p.push(settingService.set("ip_scan_validity", this.config.ipScanRecordKeepDays));
           Promise.all(p).then(res => {
             this.unsave = false;
             this.$message({
