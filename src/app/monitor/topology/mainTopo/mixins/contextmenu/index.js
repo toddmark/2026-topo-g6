@@ -49,12 +49,13 @@ export default {
             return false;
           }
 
-          if (config?.contextMenuInfo?.length > 0) {
-            const checkedLength = config.contextMenuInfo.filter((item) => item.checked).length;
-            if (checkedLength === 0) {
-              return false;
-            }
-          }
+          // 因为无论如何都有个删除按钮，所以没意义的判断，但是之前有用的判断，所以保留
+          // if (config?.contextMenuInfo?.length > 0) {
+          //   const checkedLength = config.contextMenuInfo.filter((item) => item.checked).length;
+          //   if (checkedLength === 0) {
+              // return false;
+          //   }
+          // }
         }
 
         if (type === "node") {
