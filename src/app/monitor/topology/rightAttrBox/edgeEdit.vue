@@ -717,7 +717,7 @@ export default {
 
 .edge-edit-picker {
   ::v-deep .font-color-outer-wrapper {
-    width: 180px;
+    width: 200px;
     height: 32px;
   }
   ::v-deep .color-eye {
