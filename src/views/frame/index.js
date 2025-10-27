@@ -8,6 +8,8 @@ import {
   ResourceFulled,
   DiscoverLicenseLimit,
   IframeApp,
+  AccountChangeDialog,
+  TokenExpiredDialog
 } from "./components";
 
 import ResizeMixin from "./mixin/ResizeHandler";
@@ -45,6 +47,8 @@ export default {
     DiscoverLicenseLimit,
     IframeApp,
     BackButton,
+    AccountChangeDialog,
+    TokenExpiredDialog
   },
   data() {
     return {

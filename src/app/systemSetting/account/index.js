@@ -4,6 +4,8 @@ import {getArray} from "@/utils/index";
 import handleClipboard from "@/utils/clipboard";
 import UploadExcel from '@/components/element-admin/UploadExcel/index.vue'
 import ImportDialog from "./components/importDialog/index.vue";
+import AccountChangeDialog from "@/views/frame/components/AccountChangeDialog.vue";
+
 import {
   timePickerOptions,
   getImportDialogConfig,
@@ -17,9 +19,10 @@ import HiteInputNumber from "@/components/hite/input-number/main.vue";
 
 export default {
   name: 'account',
-  components: {HiteInputNumber, UploadExcel, ImportDialog},
+  components: {HiteInputNumber, UploadExcel, ImportDialog, AccountChangeDialog},
   data() {
     return {
+      accountChangeVisible: false,
       rules: {
         password: [
           {required: true, message: "密码不能为空", trigger: ["blur", "change"]},
@@ -428,6 +431,8 @@ export default {
               });
               this.closeResetDialog();
               this.$refs.table.reloadData();
+              // 当密码重置成功时，需要调用 AccountChangeDialog 组件来做提示
+              this.accountChangeVisible = true;
             } else {
               this.$errorTip(res.message);
             }
@@ -439,10 +444,22 @@ export default {
         }
       });
     },
+    toLogout() {
+      // 参考frame/index.js中的toLogout方法实现
+      this.accountChangeVisible = false;
+      this.$store.dispatch('user/userLogout').then(() => {
+        const loginMode = this.$$hiteConfig.global.config.loginMode
+        const loginUrl = this.$$hiteConfig.global.config.loginUrl
+        const loginSwitch = sessionStorage.getItem('loginSwitch')
+        if (loginMode === 'outer' && (!loginSwitch || loginSwitch != 'inner')) {
+          // login入口
+          window.location.replace(loginUrl)
+        } else {
+          // login入口
+          this.$toLoginPage();
+        }
+      });
+    },
   },
+
 };
-
-
-
-
-

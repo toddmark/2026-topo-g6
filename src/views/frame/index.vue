@@ -111,35 +111,10 @@
     <hite-beeper ref="meta-beeper" :id="'meta-beeper'" :topics="topics" @beep="reloadCache"></hite-beeper>
     <hite-beeper type="websocket" topics="license_invalid" @beep="handleLicenseInvalid"></hite-beeper>
     <hite-beeper type="websocket" topics="department_change" @beep="refreshOrgTree"></hite-beeper>
-    <hite-dialog title="提示" :visible.sync="accountChangeVisible" width="400px" custom-class="account-change-dialog" @close="accountChangeVisible = false">
-      <p class="text">
-        <svg-icon
-          icon-class="blue-warn2"
-          style="width: 24; height: 24; vertical-align: middle"
-          class-name="blue-warn"
-        />
-        <span class="desc">当前账户信息变动需要登出系统，是否立即执行？</span>
-      </p>
-      <div slot="footer" class="dialog-footer">
-        <hite-button type="default" @click="accountChangeVisible = false"
-          >稍后执行</hite-button
-        >
-        <hite-button @click="toLogout">立即登出</hite-button>
-      </div>
-    </hite-dialog>
-    <hite-dialog title="提示" :visible.sync="tokenExpiredVisible" width="400px" custom-class="account-change-dialog" @close="tokenExpiredVisible = false">
-      <p class="text">
-        <svg-icon
-          icon-class="blue-warn2"
-          style="width: 24; height: 24; vertical-align: middle"
-          class-name="blue-warn"
-        />
-        <span class="desc">您的账号已于其它地点登录，请重新连接。</span>
-      </p>
-      <div slot="footer" class="dialog-footer">
-        <hite-button @click="logoutOnTokenExpired">确认</hite-button>
-      </div>
-    </hite-dialog>
+
+    <account-change-dialog v-model="accountChangeVisible" @logout="toLogout" />
+    <token-expired-dialog v-model="tokenExpiredVisible" @confirm="logoutOnTokenExpired" />
+
     <hite-dialog
       title="提醒"
       class="common-dialog detect-audio-dialog"
