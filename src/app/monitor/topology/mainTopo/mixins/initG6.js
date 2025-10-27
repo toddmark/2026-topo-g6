@@ -655,7 +655,7 @@ export default {
         alarmType: this.config.alarmType
       }).then(res => {
         const graphTool = new GraphTool(this.graph);
-        graphTool.updateElementAlarmByResourceId(res.data);
+        graphTool.updateElementAlarmByResourceId(res.data, {self: this});
       })
 
       // render one part offline node to set line color
