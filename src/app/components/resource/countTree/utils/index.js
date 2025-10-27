@@ -19,7 +19,7 @@ export const getFilterTreeData = (args = {}) => {
   const filteredTree = filterTree({
     root,
     ifDeleteEmptyChildren: false,
-    condition: ({ node, level }) => {
+    condition: ({ node, level, parent }) => {
       // 如果该节点被设置为隐藏
       const isIgnore = ignore.some((item) => {
         return item.toUpperCase() === node.name.toUpperCase();
@@ -29,8 +29,8 @@ export const getFilterTreeData = (args = {}) => {
         return false;
       }
 
-      // 如果该节点被设置为隐藏
-      if (node.settings.hidden) {
+      // 如果该节点的父节点被设置为隐藏子节点
+      if (parent?.settings?.hidden) {
         return false;
       } else if (
         temp["cmdb:resource:" + node.name + ":view"] ||
