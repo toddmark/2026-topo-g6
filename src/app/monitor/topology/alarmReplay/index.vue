@@ -30,6 +30,8 @@
             </hite-select>
           </div>
         </div> -->
+        <el-divider direction="vertical"></el-divider>
+
         <div class="play-control-item">
           <label>告警类型</label>
           <div class="item-content">
@@ -43,6 +45,9 @@
             </hite-checkbox-group>
           </div>
         </div>
+
+        <el-divider direction="vertical"></el-divider>
+
         <div class="play-control-item">
           <label>告警等级</label>
           <div class="item-content">
