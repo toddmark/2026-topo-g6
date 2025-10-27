@@ -50,7 +50,7 @@
                   <el-row>
                     <el-col :span="12">
                       <hite-form-item label="登录页系统名称"  prop="loginName">
-                        <hite-input v-model="form.loginName" :placeholder="edite ? '请输入': ''" :readonly="!edite"></hite-input>
+                        <hite-input v-model="form.loginName"></hite-input>
                       </hite-form-item>
                     </el-col>
                   </el-row>

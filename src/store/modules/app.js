@@ -1,5 +1,6 @@
+import platformService from "@/api/systemSetting/platform/platformService";
 import orgService from '@/api/systemSetting/org/orgService'
-import { isLowResolution } from "@/utils/index";
+import { isLowResolution, tryParse } from "@/utils/index";
 import Cookies from 'js-cookie';
 import { queryNtpClient, getLockDuration } from "../utils/app/request";
 
@@ -212,7 +213,7 @@ const actions = {
       systemAuthorization: "Copyright © 2023-2033 上海海得控制系统股份有限公司 All Rights Reserved.",
     };
     return new Promise((resolve, reject) => {
-      orgService.getSystemInfo().then(response => {
+      platformService.getPlatformInfo().then(response => {
         const { data } = response
 
         if (!data) {
@@ -220,7 +221,7 @@ const actions = {
           reject('Get system info failed, please Login again.')
         }
 
-        commit('SET_SYSTEM_INFO', data);
+        commit('SET_SYSTEM_INFO', tryParse(data, defaultSystemInfo));
 
         resolve(data)
       }).catch(error => {
