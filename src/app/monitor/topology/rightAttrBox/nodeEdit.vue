@@ -239,7 +239,7 @@
         </hite-form-item>
       </el-collapse-item>
       <template v-if="!form.config.isVirtualNode">
-        <el-collapse-item v-show="true" v-if="form.resourceId" title="" name="2">
+        <el-collapse-item v-show="false" v-if="form.resourceId" title="" name="2">
           <template slot="title">
             资源信息
             <span
