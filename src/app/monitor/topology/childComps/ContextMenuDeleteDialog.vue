@@ -59,16 +59,28 @@ export default {
       this.deleteGroup = [];
       this.singleModel = null;
     },
-    virtualNodeDelete() {
+    virtualNodeDelete(event) {
       this.visible = true;
       this.type = 'virtual-node';
       this.isResource = false;
     },
     resourceDelete({ deleteGroup, deleteItems }) {
+      console.log(`☢️ ~ resourceDelete ~ deleteGroup, deleteItems:`, deleteGroup, deleteItems)
       this.visible = true;
       this.type = 'resource-node-delete';
       this.deleteItems = deleteItems;
       this.deleteGroup = deleteGroup;
+
+      // 单个链路删除，且是资源的，直接默认删除资源
+      if (deleteItems.length === 1) {
+        const edge = deleteItems[0];
+        if (edge.getType() === 'edge') {
+          if (edge.getModel().resourceId) {
+            this.checkDeleteResource = true;
+            this.isResource = false;
+          }
+        }
+      }
     },
     singleNodeDelete(model) {
       this.visible = true;
