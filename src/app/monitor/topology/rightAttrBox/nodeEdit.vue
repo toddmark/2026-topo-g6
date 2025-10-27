@@ -59,13 +59,17 @@
           </hite-form-item>
 
           <hite-form-item :label="nodeLabelOptions[1].label" iStyle=".">
-            <hite-input
-              :maxlength="50"
-              @blur="updateNodeInfo"
-              :value="form.config.resourceInfo.label"
-              :class="form.resourceId && 'multi-label-input'"
-              readonly
-            ></hite-input>
+            <span
+              @click="toResourcePickerClick"
+            >
+              <hite-input
+                :maxlength="50"
+                @blur="updateNodeInfo"
+                :value="form.config.resourceInfo.label"
+                :class="form.resourceId && 'multi-label-input blue-link'"
+                readonly
+              ></hite-input>
+            </span>
             <hite-checkbox
               :key="form.id"
               class="multi-label-checkbox"
@@ -161,6 +165,26 @@
             :max="200"
           />
         </hite-form-item>
+
+        <hite-form-item label="文本颜色" iStyle=".">
+          <hite-color-picker
+            v-model="form.style.text.color"
+            @change="updateNodeInfo"
+            class="node-edit-picker"
+          ></hite-color-picker>
+        </hite-form-item>
+
+        <hite-form-item label="文本大小" iStyle=".">
+          <el-input-number
+            controls-position="right"
+            @change="updateNodeInfo('fontSize')"
+            v-model="form.config.fontSize"
+            :min="12"
+            :max="50"
+            class="node-edit-form-text-size"
+          />
+        </hite-form-item>
+
         <hite-form-item label="锁定位置">
           <hite-switch
             v-model="form.config.isLock"
@@ -200,25 +224,6 @@
           </div>
         </hite-form-item>
 
-        <hite-form-item label="文本颜色" iStyle=".">
-          <hite-color-picker
-            v-model="form.style.text.color"
-            @change="updateNodeInfo"
-            class="node-edit-picker"
-          ></hite-color-picker>
-        </hite-form-item>
-
-        <hite-form-item label="文本大小" iStyle=".">
-          <el-input-number
-            controls-position="right"
-            @change="updateNodeInfo('fontSize')"
-            v-model="form.config.fontSize"
-            :min="12"
-            :max="50"
-            class="node-edit-form-text-size"
-          />
-        </hite-form-item>
-
         <hite-form-item
           v-if="form.config.isVirtualNode"
           label="图元层级"
@@ -234,7 +239,7 @@
         </hite-form-item>
       </el-collapse-item>
       <template v-if="!form.config.isVirtualNode">
-        <el-collapse-item v-if="form.resourceId" title="" name="2">
+        <el-collapse-item v-show="true" v-if="form.resourceId" title="" name="2">
           <template slot="title">
             资源信息
             <span
@@ -253,6 +258,7 @@
           </template>
           <hite-form-item label="资源名称" iStyle=".">
             <resource-picker
+              ref="resourcePicker"
               v-model="form.resourceId"
               @change="resourceChange"
               meta="Resource"
@@ -928,7 +934,13 @@ export default {
       return this.$$hiteConfig.topo.config.node.showHalo
       && this.form.resourceId
       && !['macDevice', 'hubDevice'].includes(this.form.resourceClass)
-    }
+    },
+    toResourcePickerClick() {
+      const fnToDetail = this.$refs.resourcePicker.toDetail;
+      if (typeof fnToDetail === 'function') {
+        fnToDetail(this.form.config.resourceInfo);
+      }
+    },
   },
 };
 </script>
@@ -966,7 +978,7 @@ export default {
 }
 .node-edit-picker {
   ::v-deep .font-color-outer-wrapper {
-    width: 180px;
+    width: 200px;
     height: 32px;
   }
   ::v-deep .color-eye {

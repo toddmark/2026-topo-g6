@@ -283,6 +283,7 @@ const TopoEdge = (options, unregister) => {
 
     let blockPoint = shape.getPoint(0.2);
     let showBlock = false;
+    let showBothBlock = false;
 
     const totalLength = shape.getTotalLength();
     // if (mode === 'default' && !ref.isDraging) {
@@ -311,6 +312,8 @@ const TopoEdge = (options, unregister) => {
       } else if (stpStatus === "T") {
         blockPoint = shape.getPoint(1 - pointValue);
         showBlock = true;
+      } else if (stpStatus === "B") {
+        showBothBlock = true;
       }
 
       let isHubLink = false;
@@ -322,21 +325,38 @@ const TopoEdge = (options, unregister) => {
         }
       }
 
+      //hub 设备不显示阻塞
       if (showBlock && !isHubLink) {
         showBlock = true;
-      //   group.addShape("image", {
-      //     attrs: {
-      //       x: blockPoint.x - 10,
-      //       y: blockPoint.y - 10,
-      //       width: 20,
-      //       height: 20,
-      //       img: require("@static/images/topo/blockPort.svg"),
-      //     },
-      //     name: "block-port-shape",
-      //   });
       } else {
         showBlock = false;
       }
+    }
+
+    if (showBothBlock) {
+      const startPoint = shape.getPoint(pointValue);
+      const endPoint = shape.getPoint(1 - pointValue);
+      group.addShape("image", {
+        attrs: {
+          x: startPoint.x - 10,
+          y: startPoint.y - 10,
+          width: 20,
+          height: 20,
+          img: "/static/images/topo/blockPort.svg",
+        },
+        name: "block-port-shape",
+      });
+
+      group.addShape("image", {
+        attrs: {
+          x: endPoint.x - 10,
+          y: endPoint.y - 10,
+          width: 20,
+          height: 20,
+          img: "/static/images/topo/blockPort.svg",
+        },
+        name: "end-block-port-shape",
+      });
     }
 
     // 折线锚点逻辑
