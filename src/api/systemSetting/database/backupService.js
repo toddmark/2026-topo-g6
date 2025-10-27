@@ -39,10 +39,11 @@ const restoreBackup = (id) => {
   })
 }
 
-const manualBackup = () => {
+const manualBackup = (params) => {
   return ssoRequest({
     url: '/api/v1/database/backup/action/backup',
-    method: 'post'
+    method: 'post',
+    data: params
   })
 }
 
