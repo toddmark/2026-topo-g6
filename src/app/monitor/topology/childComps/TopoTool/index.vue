@@ -66,7 +66,7 @@
       </el-tooltip>
 
       <!-- 快照 -->
-      <el-tooltip key="snapshot" content="快照" placement="bottom">
+      <el-tooltip key="snapshot" content="截图" placement="bottom">
         <span @click="clickToolItem('snapshot')" class="tools-item">
           <hite-svg-theme :icon="'#icon-kuaizhao'" />
         </span>
@@ -573,7 +573,7 @@
       <el-autocomplete key="search-auto-topo" ref="searchInput" class="tools-search" :popper-class="'topo-search-suggestion ' +
         (searchOnlyIpOrMacBtn ? 'only-ip-mac' : '')
         " value-key="label" v-model="searchLabel" :fetch-suggestions="querySearch" placeholder="请输入内容"
-        @select="autocompleteSelect" @keydown.native="onEnterInput" @input="checkIfIpOrMac" @focus="searchFocus">
+        @select="autocompleteSelect" @keydown.native="onEnterInput" @input="checkIfIpOrMac" @focus="searchFocus" width="200px">
         <template slot-scope="{ item }">
           <span v-if="item.catogory === 'hidden'" style="display: none"></span>
           <span :title="`${item.label}`" :class="getOptionClass(item.value)" v-else>{{ item.label }}</span>
