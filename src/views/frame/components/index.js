@@ -8,3 +8,5 @@ export { default as NetStorm } from './NetStorm.vue';
 export { default as ResourceFulled } from './ResourceFulled/index.vue';
 export { default as DiscoverLicenseLimit } from './DiscoverLicenseLimit/index.vue';
 export { default as IframeApp } from './IframeApp/index.vue';
+export { default as AccountChangeDialog } from './AccountChangeDialog.vue';
+export { default as TokenExpiredDialog } from './TokenExpiredDialog.vue';

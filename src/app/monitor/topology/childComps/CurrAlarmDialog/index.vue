@@ -351,4 +351,11 @@ export default {
     overflow: auto;
   }
 }
+.imported-log-wrapper {
+  ::v-deep {
+    .timelineChart-container .chart-wrapper .chart-head {
+      display: none;
+    }
+  }
+}
 </style>

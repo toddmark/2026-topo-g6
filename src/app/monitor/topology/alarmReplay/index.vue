@@ -30,6 +30,10 @@
             </hite-select>
           </div>
         </div> -->
+        <div class="panel-divider">
+          <el-divider direction="vertical"></el-divider>
+        </div>
+
         <div class="play-control-item">
           <label>告警类型</label>
           <div class="item-content">
@@ -43,6 +47,11 @@
             </hite-checkbox-group>
           </div>
         </div>
+
+        <div class="panel-divider">
+          <el-divider direction="vertical"></el-divider>
+        </div>
+
         <div class="play-control-item">
           <label>告警等级</label>
           <div class="item-content">
@@ -59,6 +68,11 @@
             </hite-checkbox-group>
           </div>
         </div>
+
+        <div class="panel-divider">
+          <el-divider direction="vertical"></el-divider>
+        </div>
+
         <div class="play-control-item">
           <label>播放控制</label>
           <div class="item-content item-content-btns">
@@ -416,6 +430,12 @@
   .time-scan {
     // min-width: 100%;
   }
+  .panel-divider {
+    position: relative;
+    top: 5px;
+    left: 10px;
+  }
+
 }
 </style>
 

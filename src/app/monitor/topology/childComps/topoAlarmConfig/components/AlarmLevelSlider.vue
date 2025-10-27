@@ -2,7 +2,7 @@
   <el-slider
     ref="alarmLevelSlider"
     class="alarmLevelStyle"
-    :value="alarmLevelSlider"
+    :value="alarmLevel"
     :step="1"
     :min="1"
     :max="alarmLevelMax"
@@ -27,7 +27,6 @@ export default {
   },
   data() {
     return {
-      // alarmLevelSlider: this.alarmLevel,
       showAlarmSliderTip: true,
     };
   },
@@ -45,9 +44,7 @@ export default {
     this.rePaintSlider();
   },
   methods: {
-
     alarmLevelInput(val) {
-      this.alarmLevelSlider = val;
       this.updateSliderMasker(val);
       this.$emit('change', val);
     },
@@ -107,7 +104,7 @@ export default {
 
           const rangeMasker = document.createElement("div");
           rangeMasker.className = "custom-slider-masker";
-          const temp = (this.alarmLevelSlider - 1) * singleSpanWidth + "%";
+          const temp = (this.alarmLevel - 1) * singleSpanWidth + "%";
           rangeMasker.style.width = temp;
           fragment.appendChild(rangeMasker);
 

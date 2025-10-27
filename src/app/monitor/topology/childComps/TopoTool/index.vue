@@ -241,7 +241,7 @@
 
       <!-- 添加资源 -->
       <template v-if="isEdit">
-        <el-tooltip v-if="$$hiteConfig.topo.config.toolbar.showAddResource && !isSubnet" key="addResource"
+        <!-- <el-tooltip v-if="$$hiteConfig.topo.config.toolbar.showAddResource && !isSubnet" key="addResource"
           content="添加资源" placement="bottom">
           <span class="tools-item">
             <el-popover placement="bottom-start" trigger="click" :visible-arrow="false">
@@ -252,7 +252,7 @@
               <hite-svg-theme icon="#icon-xinzengshebei" slot="reference" />
             </el-popover>
           </span>
-        </el-tooltip>
+        </el-tooltip> -->
 
         <el-tooltip v-if="!isSubnet" key="addPhyNode" content="点击添加物理图元" placement="bottom">
           <span @click="clickToolItem('addPhyNode')" class="tools-item">
@@ -280,11 +280,11 @@
         </el-tooltip>
 
         <!-- 删除 -->
-        <el-tooltip key="delete" content="删除" placement="bottom">
+        <!-- <el-tooltip key="delete" content="删除" placement="bottom">
           <span @click="clickToolItem('delete')" class="tools-item">
             <hite-svg-theme :icon="'#icon-shanchu'" />
           </span>
-        </el-tooltip>
+        </el-tooltip> -->
 
         <!-- 清空已删除 -->
         <el-tooltip v-if="hasDeletedNodes" key="cleanDelete" content="清空已删除" placement="bottom">
@@ -434,7 +434,7 @@
       </el-tooltip>
 
       <!-- 自动发现 -->
-      <el-tooltip key="find" v-if="graph" content="自动发现" placement="bottom"
+      <el-tooltip key="find" v-if="graph && !isEdit" content="自动发现" placement="bottom"
         v-permission="['monitor:topology:discover']">
         <span @click="clickToolItem('find')" class="tools-item">
           <hite-svg-theme icon="#icon-faxian-tuoputu" />

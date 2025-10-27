@@ -212,11 +212,7 @@ export default {
           // this.graph.fitView(0);
           // 自适应
           // NMS2-6940 点击全屏后再点击自适应，会有部分图元放到了默认画布之外
-          this.graph.changeSize(
-            this.currentGraphSize.width,
-            this.currentGraphSize.height
-          );
-          this.graph.fitView([20, 20, 20, 20]);
+          this.adjust();
           break;
         case "eagleEye":
           const domEagleEye =
@@ -466,6 +462,8 @@ export default {
 
             // 图实例根据数据更新节点位置
             this.graph.positionsAnimate();
+
+            this.adjust();
           }
           specialNodes.LockedNodesTool.add();
 
@@ -847,6 +845,14 @@ export default {
         default:
           break;
       }
+    },
+
+    adjust() {
+      this.graph.changeSize(
+        this.currentGraphSize.width,
+        this.currentGraphSize.height
+      );
+      this.graph.fitView([20, 20, 20, 20]);
     },
 
     rePaint() {

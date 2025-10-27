@@ -123,6 +123,9 @@ export default {
       });
       this.getAlarmList();
     },
+    formChange(newVal) {
+      this.getAlarmList();
+    },
   },
 
   mounted() {
@@ -132,7 +135,6 @@ export default {
   },
 
   beforeDestroy() {
-    // this.clearPlayTimer();
     // 移除鼠标滚轮事件监听器
     const timeScanContainer = this.$refs.timeScan;
     if (timeScanContainer) {
@@ -184,7 +186,7 @@ export default {
     },
 
     repaintTimeline() {
-      return this.form.timeRange && this.form.timeRange[0];
+      return this.form.timeRange && this.form.timeRange[0] && !this.formChange;
     },
   },
   methods: {
@@ -675,8 +677,14 @@ export default {
           }
         }
       } else {
-        this.$errorTip(res.message);
-        // this.clearPlayTimer();
+        this.alarmList = [];
+        this.pause();
+        // 当初始化且表单没有变化的时候，不需要提示错误信息，因为初始化会自动调用 next 事件，错误信息已经被触发一次了
+        if (options.init && this.formChange === false) {
+          return;
+        } else {
+          this.$errorTip(res.message);
+        }
       }
     },
 
@@ -755,7 +763,6 @@ export default {
         this.currentTime = null;
         this.currentTimeIndex = 0;
       }
-      // this.clearPlayTimer();
       this.page = [];
       this.pageCopy = [];
     },
@@ -903,7 +910,7 @@ export default {
         }
       });
     },
-    getAlarmList() {
+    getAlarmList(options) {
       if (!this.form.timeRange) {
         return;
       }
@@ -915,6 +922,9 @@ export default {
         alarmLevel: this.alarmLevel.map((item) => Number(item)),
       }).then((res) => {
         const alarmList = res.data;
+        if (!alarmList) {
+          return;
+        }
         this.alarmList = alarmList.map((item) => {
           if (item.recoverTime === null) {
             item.recoverTime = new Date(this.form.timeRange[1]) + 1000;

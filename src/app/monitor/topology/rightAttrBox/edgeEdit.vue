@@ -145,7 +145,7 @@
             :max="120"
           />
         </hite-form-item>
-        <hite-form-item v-if="!form.config.disableLineDash" label="实\虚线" iStyle="." class="edge-edit-line-shape">
+        <!-- <hite-form-item v-if="!form.config.disableLineDash" label="实\虚线" iStyle="." class="edge-edit-line-shape">
           <hite-select
             v-model="form.style.lineDash"
             @change="updateNodeInfo"
@@ -170,7 +170,7 @@
               )"
             />
           </div>
-        </hite-form-item>
+        </hite-form-item> -->
         <el-form-item
           v-if="form.shape !== 'topo-polyline'"
           label="箭头"

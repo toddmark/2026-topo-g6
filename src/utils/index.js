@@ -416,6 +416,9 @@ export function copySampleArray(data) {
 }
 
 export function copyObject(data) {
+  if (window.structuredClone) {
+    return structuredClone(data);
+  }
   return JSON.parse(JSON.stringify(data));
 }
 
