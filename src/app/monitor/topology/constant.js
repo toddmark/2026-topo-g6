@@ -157,27 +157,27 @@ export const originConfigInit = {
     { name: "ip", label: "IP告警", disabled: false },
   ],
   alarmConf: [
-    {
-      index: "0",
-      title: "当前告警",
-      alarmLevel: [],
-      alarmStatus: "ALARM",
-      alarmType: ["offline", "perf"],
-    },
-    {
-      index: "1",
-      title: "历史告警",
-      alarmLevel: [],
-      alarmStatus: "RECOVER",
-      alarmType: ["offline", "perf"],
-    },
-    {
-      index: "2",
-      title: "Trap告警",
-      alarmLevel: [],
-      alarmStatus: "",
-      alarmType: ["trap"],
-    },
+    // {
+    //   index: "0",
+    //   title: "当前告警",
+    //   alarmLevel: [],
+    //   alarmStatus: "ALARM",
+    //   alarmType: ["offline", "perf"],
+    // },
+    // {
+    //   index: "1",
+    //   title: "历史告警",
+    //   alarmLevel: [],
+    //   alarmStatus: "RECOVER",
+    //   alarmType: ["offline", "perf"],
+    // },
+    // {
+    //   index: "2",
+    //   title: "Trap告警",
+    //   alarmLevel: [],
+    //   alarmStatus: "",
+    //   alarmType: ["trap"],
+    // },
   ],
 };
 export const arrowOptions = [
