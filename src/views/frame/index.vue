@@ -298,8 +298,8 @@
     // div是for循环位置
     .top-nav {
       height: 100%;
-      padding-left: 30px;
-      padding-right: 30px;
+      padding-left: 24px;
+      padding-right: 24px;
       cursor: pointer;
       box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.1);
       // span是字体位置
