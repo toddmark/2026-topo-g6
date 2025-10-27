@@ -112,8 +112,9 @@
               v-for="item in data.alarmCount"
               class="ring"
               :style="`
-              background-color: ${__getAlarmLevelColorValue(item.level)};
+              background-color: ${item.level === 3 ? '#f1e45d' : __getAlarmLevelColorValue(item.level)};
               margin-right: 2px;
+              color: ${item.level === 3 ? '#5E4A0A' : '#fff'};
               `"
             >
               {{ item.count > 99 ? 99 : item.count }}
