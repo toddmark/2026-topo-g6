@@ -293,7 +293,7 @@ export default {
             }
           });
         } else {
-          this.openCurrAlarmDialog(model.resourceId);
+          this.openCurrAlarmDialog(model.resourceId, {model});
         }
       }
     },
@@ -397,7 +397,7 @@ export default {
       }
       if (evt.target.get("name").includes("edge-alarm-")) {
         const model = item.getModel();
-        this.openCurrAlarmDialog(model.resourceId);
+        this.openCurrAlarmDialog(model.resourceId, {model});
       }
     },
     async edgeDblclick(evt) {

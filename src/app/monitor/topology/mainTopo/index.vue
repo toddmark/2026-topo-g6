@@ -1353,11 +1353,19 @@ export default {
     openResourcePerformanceDialog(...args) {
       this.$refs.resourcePerformanceView.openDialog(...args);
     },
-    openCurrAlarmDialog(resourceId) {
-      console.log('asdf');
+    openCurrAlarmDialog(resourceId, options) {
+      let title = '告警信息';
+      if (options?.model) {
+        if (options.model.resourceClass === "PhysicalLink") {
+          title = '链路告警';
+        } else {
+          title = '设备告警';
+        }
+      }
       this.$refs.currAlarmDialog.openDialog(resourceId, {
         alarmLevel: this.alarmLevelToArray(this.config.alarmLevel),
-        alarmType: this.config.alarmType
+        alarmType: this.config.alarmType,
+        title,
       });
     },
 

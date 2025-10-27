@@ -58,7 +58,7 @@ async function contextEvent({ mainTopo, type, model, event }) {
       //   },
       //   query: { excludeAlarmType: 'storm', source: 'topo' },
       // });
-      mainTopo.openCurrAlarmDialog(model.resourceId);
+      mainTopo.openCurrAlarmDialog(model.resourceId, {model});
       break;
     case "indicator_detail":
       //性能详情

@@ -1,7 +1,7 @@
 <template>
   <div>
     <hite-dialog
-      title="当前告警"
+      :title="title"
       :visible.sync="ipTableVisible"
       width="1200px"
       top="10vh"
@@ -143,10 +143,9 @@ export default {
     AlarmLabel,
   },
 
-  props: {},
-
   data() {
     return {
+      title: "",
       resourceId: null,
       alarmType: null,
       alarmLevel: null,
@@ -178,6 +177,7 @@ export default {
   methods: {
     openDialog(resourceId, params = {}) {
       this.resourceId = resourceId;
+      this.title = params.title || "告警信息";
 
       // 设置告警级别
       let alarmLevel = getArray(params.alarmLevel);

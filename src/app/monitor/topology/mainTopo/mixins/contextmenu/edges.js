@@ -52,7 +52,7 @@ const getEdgeClickItems = (mainTopo, item) => {
               label: item.label,
               name: item.name,
               onClick: () => {
-                mainTopo.openCurrAlarmDialog(model.resourceId);
+                mainTopo.openCurrAlarmDialog(model.resourceId, {model});
               },
             });
             break;
