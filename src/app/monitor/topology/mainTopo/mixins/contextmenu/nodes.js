@@ -666,13 +666,13 @@ const getNodes = (mainTopo, event) => {
     ];
 
     result.push(...layoutBtns);
-  }
 
-  if (mode === "default" && allSelectedNodes.length > 1) {
+    // 多选添加删除事件
     result.push(
       deleteEventHandle(allSelectedNodes, allSelectedEdges, mainTopo)
     );
   }
+
   // 权限校验逻辑
   result = filterByPermission({ menuItems: result, self: mainTopo });
   // 权限校验逻辑 end
