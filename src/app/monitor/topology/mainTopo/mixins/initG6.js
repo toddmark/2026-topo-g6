@@ -428,9 +428,8 @@ export default {
         },
         defaultCombo: {
           type: "topo-combo",
-          size: [400, 300], // The minimum size of the Combo
-          // padding: [100,100,200,100],
-          padding: [5],
+          size: [300, 200], // The minimum size of the Combo
+          padding: 50,
           style: {
             stroke: "#548fed",
             fill: "#548fed",
