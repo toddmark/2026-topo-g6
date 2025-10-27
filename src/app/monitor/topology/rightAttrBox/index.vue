@@ -175,18 +175,19 @@ export default {
 .pos-input {
   display: inline-block;
   position: relative;
+  margin-left: 25px;
   .label {
     position: absolute;
     top: 2px;
-    left: 10px;
+    left: -20px;
     color: var(--text-color);
     z-index: 1;
   }
   .el-input-number--mini {
-    width: 85px;
+    width: 70px;
     .el-input--mini {
       input {
-        padding-left: 30px;
+        // padding-left: 30px;
       }
     }
   }
@@ -284,7 +285,7 @@ export default {
       &-container {
         margin: 0 -4px;
         padding: 4px;
-        background: var(--scrollbar-track-bg);
+        // background: var(--scrollbar-track-bg);
         border-radius: 4px;
       }
       &-icon {
@@ -297,10 +298,17 @@ export default {
       &-input {
         margin-right: 8px;
         width: 85%;
+        &.blue-link {
+          .el-input__inner {
+            color: #39adff;
+            cursor: pointer;
+          }
+        }
       }
       &-checkbox {
         transform: scale(1.2);
       }
+
     }
 
     .collapse-title-reset {
