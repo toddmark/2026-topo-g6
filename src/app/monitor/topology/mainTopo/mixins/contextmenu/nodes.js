@@ -257,14 +257,14 @@ function showContextMenu(menuList, model, mainTopo, event) {
   // !前端特殊处理的菜单逻辑
   if (menuList) {
     // 删除菜单自定义控制
-    if (!menuList.find(item => item.name === "resourceDelete")) {
-      menuList.push({
-        id: "resourceDelete",
-        label: "删除资源",
-        name: "resourceDelete",
-        checked: true,
-      })
-    }
+    // if (!menuList.find(item => item.name === "resourceDelete")) {
+      // menuList.push({
+      //   id: "resourceDelete",
+      //   label: "删除资源",
+      //   name: "resourceDelete",
+      //   checked: true,
+      // })
+    // }
 
     // 设备管控自定义控制
     if (mainTopo.$$hiteConfig.topo.config.node.deviceControl) {
