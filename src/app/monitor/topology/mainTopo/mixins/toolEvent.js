@@ -816,6 +816,8 @@ export default {
               this.save(() => {
                 exportPosition(this.currentTopoId);
               });
+            }).catch(() => {
+                exportPosition(this.currentTopoId);
             });
           } else {
             exportPosition(this.currentTopoId);
