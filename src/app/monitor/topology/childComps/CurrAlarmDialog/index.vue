@@ -225,6 +225,7 @@ export default {
       config = JSON.parse(JSON.stringify(config));
       config.alarmStatus = "RECOVER";
       config.alarmType = this.alarmType;
+      config.resourceId = this.resourceId;
 
       if (this.alarmLevel.length > 0) {
         const filters = [
