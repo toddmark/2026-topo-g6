@@ -16,17 +16,8 @@
       v-model="activeName"
       @tab-click="handleClick"
     >
-      <el-tab-pane v-for="tab in tabs" :name="tab.index" :key="tab.title">
-        <span slot="label">
-          <!-- <el-badge
-            :hidden="tab.count < 1"
-            :value="tab.count"
-            class="item"
-            :max="99"
-          >
-          </el-badge> -->
-            {{ tab.title }}
-        </span>
+      <el-tab-pane style="height: 255px;" v-for="tab in tabs" :name="tab.index" :key="tab.title">
+        <span slot="label"> {{ tab.title }} </span>
         <hite-main-table
           v-if="tableLoaded"
           ref="table"
