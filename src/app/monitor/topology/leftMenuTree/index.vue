@@ -409,17 +409,12 @@ export default {
 
               item.treeId = `${item.id}-${item.isLeaf}`;
               item.level = level;
-              // if (item.alarmCount?.length > 0) {
-              //   // !告警等级越小，告警等级越高
-              //   const maxLevel = Math.max(
-              //     ...item.alarmCount.map((item) => item.level)
-              //   );
-              //   const maxCount = item.alarmCount.filter(
-              //     (item) => item.level === maxLevel
-              //   )[0];
-              //   item.maxAlarmLevel = maxLevel;
-              //   item.maxAlarmCount = maxCount.count > 99 ? 99 : maxCount.count;
-              // }
+              if (item.alarmCount?.length > 0) {
+                // !告警等级越小，告警等级越高
+                // [ { "count": 61, "level": 3 }, { "count": 9, "level": 5 }, { "count": 15, "level": 4 }, { "count": 2, "level": 1 } ]
+                // item.alarmCount 的格式如上，要求按照 level 降序排序
+                item.alarmCount.sort((a, b) => b.level - a.level);
+              }
 
               if (
                 !window.localStorage.getItem("currentTopoNode") &&

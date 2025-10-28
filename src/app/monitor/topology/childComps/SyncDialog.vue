@@ -10,7 +10,7 @@
               <el-alert class="top-tip-text" title="提示：通过配置网段和类型范围对自动发现出来的资源进行筛选,符合条件的资源才会同步到当前拓扑图中" type="info"
                 show-icon :closable="false" />
             </div>
-            <hite-form-item label="网段范围">
+            <hite-form-item label="IP范围">
               <hite-ip-range ref="syncIpNetwork" v-model="form.syncIp" :multiple="true" :inputMaxWidth="222"
                 :modes="['subnet', 'range']"></hite-ip-range>
             </hite-form-item>
