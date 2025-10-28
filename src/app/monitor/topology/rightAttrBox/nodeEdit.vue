@@ -920,6 +920,7 @@ export default {
     },
 
     isShowHalo() {
+      return false;
       return this.$$hiteConfig.topo.config.node.showHalo && this.form.resourceId && !['macDevice'].includes(this.form.resourceClass)
     }
   },
