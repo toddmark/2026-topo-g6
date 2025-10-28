@@ -201,23 +201,23 @@
         @close="closeMonacoDialog"
       ></monaco-editor-dialog>
     </div>
-    <hite-beeper :id="'discovery_record_' + id" v-if="['processing', 'wait'].includes(this.record.status)" :topics="topic"
+    <hite-beeper key="discovery_record" :id="'discovery_record_' + id" v-if="['processing', 'wait'].includes(this.record.status)" :topics="topic"
       @beep="refresh"></hite-beeper>
-    <hite-beeper :id="'discovery_timmer_server' + id" v-if="this.record.status === 'processing'" :type="'timer'"
-      :timeout="processingTimeout" @beep="refreshServertime"></hite-beeper>
 
     <hite-beeper
       v-if="isShowRefreshTimer"
+      key="discovery_timmer_refresh"
       :id="'discovery_timmer_refresh' + id"
       :timeout="60"
       type="timer"
       @beep="refresh"
     ></hite-beeper>
 
-      <hite-beeper :id="'discovery_timmer_' + id" v-if="this.record.status === 'processing'" :type="'timer'"
+      <hite-beeper key="discovery_timmer" :id="'discovery_timmer_' + id" v-if="this.record.status === 'processing'" :type="'timer'"
       :timeout="1" @beep="refreshCost"></hite-beeper>
     <hite-beeper
       v-if="importProgressData.loading && record.status !== 'wait'"
+      key="discovery_import_progress"
       type="timer"
       :timeout="5"
       @beep="getImportProgress"
