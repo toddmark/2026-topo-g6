@@ -173,6 +173,7 @@
     padding: 4px;
     padding-left: 16px;
     padding-right: 16px;
+    line-height: 22px;
     background-color: rgba(20, 137, 244, 0.1);
     color: var(--basic-font-color);
     border-radius: 4px;
