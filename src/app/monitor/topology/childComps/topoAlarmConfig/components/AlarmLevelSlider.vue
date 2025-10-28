@@ -181,7 +181,7 @@ export default {
       width: 25%;
       background: #e5e7ec;
       height: 10px;
-      border-radius: 4px;
+      border-radius: 2px;
     }
   }
 }

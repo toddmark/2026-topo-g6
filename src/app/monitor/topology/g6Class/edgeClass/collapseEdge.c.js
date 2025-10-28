@@ -21,9 +21,7 @@ class CollapseEdge extends EdgeTool {
         const target = graph.findById(edge.target);
         const sourceModel = source.getModel();
         const targetModel = target.getModel();
-        console.log(`☢️ ~ CollapseEdge ~ collapseMultiEdge ~ sourceModel.parentId:`, sourceModel.parentId)
-        console.log(`☢️ ~ CollapseEdge ~ collapseMultiEdge ~ targetModel.parentId:`, targetModel.parentId)
-        if (sourceModel.parentId + targetModel.parentId > 0) {
+        if (!!sourceModel.comboId || !!targetModel.comboId) {
           shouldHide = true;
         } else {
           shouldHide = false;

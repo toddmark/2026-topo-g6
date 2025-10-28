@@ -25,7 +25,7 @@
         <section class="system-config alarm-config">
           <header class="title">
             <span class="text">系统设置</span>
-            <span v-if="forms.dataArray.length < 4" class="button border"
+            <span v-if="forms.dataArray.length < 3" class="button border"
               @click="clickRow('+', forms.dataArray.length)"
             >
               <i class="el-icon-plus"></i>
@@ -120,7 +120,6 @@
           </hite-col>
           <div class="operate-btn">
             <i
-              v-if="forms.dataArray.length !== 1"
               class="add-row el-icon-delete"
               @click="clickRow('-', index)"
             ></i>

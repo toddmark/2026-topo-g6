@@ -254,21 +254,6 @@ export default {
 
       this.updateCurrentHull();
 
-      // console.log('evt',evt.item);
-      // const combo = this.graph.findById(evt.item.getModel().parentId);
-      // console.log(`☢️ ~ nodeDragend ~ combo:`, combo.getContainer().getBBox())
-      // const allChildren = evt.item.getContainer().getChildren();
-
-      // // 遍历item并统计item.getBBox()返回的minX minY maxX maxY的值，找出最大和最小的
-      // let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-      // allChildren.forEach(child => {
-      //   const bbox = child.getBBox();
-      //   minX = Math.min(minX, bbox.minX);
-      //   minY = Math.min(minY, bbox.minY);
-      //   maxX = Math.max(maxX, bbox.maxX);
-      //   maxY = Math.max(maxY, bbox.maxY);
-      // });
-      // console.log('Bounding box stats - minX:', minX, 'minY:', minY, 'maxX:', maxX, 'maxY:', maxY);
 
     },
     nodeClick(evt) {

@@ -182,7 +182,7 @@ const TopoCombo = (options, unregister) => {
                 break;
               case "mid-bottom":
                 x = 0;
-                y = style.height / 2;
+                y = style.height / 2 + fontSizeGap;
                 break;
               case "right-top":
                 x = style.width / 2 + textWidth / 2;
