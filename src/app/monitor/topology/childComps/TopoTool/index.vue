@@ -273,7 +273,7 @@
           </span>
         </el-tooltip>
         <!-- 画线 -->
-        <el-tooltip key="addEdge" content="添加链路" placement="bottom">
+        <el-tooltip key="addEdge" content="添加示意线路" placement="bottom">
           <span @click="clickToolItem('addEdge')" class="tools-item" :class="activeType === 'addEdge' && 'active'">
             <hite-svg-theme icon="#icon-huaxian" />
           </span>
