@@ -12,15 +12,30 @@ class CollapseEdge extends EdgeTool {
     this.collapseEdges = [];
     this.unCollapseEdge = [];
     Object.keys(this.multiEdges).forEach((key) => {
+      let shouldHide = false;
       // key 包含了 id-to-id 其实是两个端点，后面有用
       const edges = this.multiEdges[key];
       edges.forEach((edge) => {
         const edgeItem = graph.findById(edge.id);
-        if (edgeItem) {
+        const source = graph.findById(edge.source);
+        const target = graph.findById(edge.target);
+        const sourceModel = source.getModel();
+        const targetModel = target.getModel();
+        console.log(`☢️ ~ CollapseEdge ~ collapseMultiEdge ~ sourceModel.parentId:`, sourceModel.parentId)
+        console.log(`☢️ ~ CollapseEdge ~ collapseMultiEdge ~ targetModel.parentId:`, targetModel.parentId)
+        if (sourceModel.parentId + targetModel.parentId > 0) {
+          shouldHide = true;
+        } else {
+          shouldHide = false;
+        }
+        if (edgeItem && !shouldHide) {
           graph.hideItem(edgeItem);
           this.unCollapseEdge.push(edgeItem);
         }
       });
+      if (shouldHide) {
+        return;
+      }
 
       // 分离key，基于key的分离结果创建新的链路，该链路的数据，取决于edges里面的alarmCount 和 maxLevel 的最大值
       const [source, target] = key.split("-");
