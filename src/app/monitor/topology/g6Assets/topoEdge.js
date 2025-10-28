@@ -412,17 +412,14 @@ const TopoEdge = (options, unregister) => {
       });
 
       let pointValue = 0.3;
-      if (totalLength <= 300) {
-        pointValue = pointValue;
-      } else if (totalLength > 300 && totalLength <= 1200) {
-        const ratio = Math.round((totalLength - 200) / 100);
-        pointValue = pointValue - ratio * 0.01;
+      if (totalLength <= 200) {
+        pointValue = 0.4;
+      } else if (totalLength <= 250 && totalLength > 200) {
+        pointValue = 0.35;
+      } else if (totalLength <= 500 && totalLength > 250) {
+        pointValue = 0.3;
       } else {
-        const ratio = Math.round((totalLength - 1200) / 500);
-        pointValue = 0.15 - ratio * 0.005;
-        if (pointValue < 0.05) {
-          pointValue = 0.05;
-        }
+        pointValue = 0.2;
       }
 
       const fromPoint = shape.getPoint(pointValue);
