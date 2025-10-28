@@ -93,7 +93,7 @@
                 >
                   <span @click="handleCommand(view)"
                     class="tab-title"
-                    :title="view.title + view.subTitle ? `-${view.subTitle}` : ''"
+                    :title="view.subTitle ? `${view.title}-${view.subTitle}` : `${view.title}`"
                   >
                     {{ view.title }}{{ view.subTitle ? `-${view.subTitle}` : '' }}
                   </span>
