@@ -38,7 +38,7 @@
                   </el-popover>
                 </hite-form-item>
               </hite-col> -->
-              <hite-col :span="12" class="mt10">
+              <hite-col :span="12" class="">
                 <hite-form-item label="文本大小" prop="label">
                   <el-input-number
                     controls-position="right"
