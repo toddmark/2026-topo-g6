@@ -1,5 +1,5 @@
 <template>
-  <div class="guess-alert" @click="showScript">
+  <div class="guess-alert">
     <div class="row-title">
       <div class="prefix-icon">
         <img
@@ -22,39 +22,12 @@
       <div class="prefix-flag"></div>
       <div class="text">低预估：{{ low }}</div>
     </div>
-    <hite-dialog
-      title="编辑算法"
-      :visible.sync="showSC"
-      width="1275px"
-      height="80%"
-      @close="close"
-    >
-      <editor
-        v-model="sc"
-        @init="editorInit"
-        :lang="'javascript'"
-        theme="chrome"
-        min-width="500"
-        height="700"
-        :options="{
-          enableBasicAutocompletion: true,
-          enableSnippets: true,
-          enableLiveAutocompletion: true,
-          tabSize: 2,
-        }"
-      >
-      </editor>
-      <div slot="footer" class="dialog-footer">
-        <hite-button type="default" @click="close">取消</hite-button>
-        <hite-button @click="confirm">确定</hite-button>
-      </div>
-    </hite-dialog>
   </div>
 </template>
 
 <script>
 import stormService from "@/api/monitor/netStormSetting.js";
-import settingService from "@/api/monitor/settingService.js";
+import { getObject, getArray, getString } from "@/utils/index";
 import editor from "vue2-ace-editor";
 
 export default {
@@ -75,56 +48,61 @@ export default {
       high: "",
       mid: "",
       low: "",
-      showSC: false,
-      sc: "",
+      ruleData: null,
     };
   },
-  computed: {},
+  computed: {
+    ruleScript() {
+      const ruleData = getObject(this.ruleData);
+      return getString(ruleData.ruleScript);
+    },
+  },
   created() {
     this.calculate();
   },
   methods: {
-    editorInit: function () {
-      require("brace/ext/language_tools");
-      require("brace/theme/chrome");
-      require("brace/mode/javascript");
-      require("brace/snippets/javascript");
-      require("brace/mode/html");
-      require("brace/snippets/html");
-    },
-    calculate() {
+    async calculate() {
       const id = this.id;
-      stormService.playStormAlarmById(id).then((res) => {
-        if (res.status === 200) {
-          this.run(this.alarm, res.data);
-          this.sliderValue = 0;
-        } else {
-          this.$errorTip(res.message);
-        }
-      });
-    },
-    showScript() {
-      if (
-        sessionStorage.getItem("devMode") != null &&
-        sessionStorage.getItem("devMode") == "devManager"
-      ) {
-        this.sc = localStorage.getItem("storm");
-        this.showSC = true;
+      const promiseList = [];
+
+      promiseList.push(this.$getAlarmRule({ id: this.alarm.detectorId }));
+      promiseList.push(stormService.playStormAlarmById(id));
+
+      const [ruleData, stormData] = await Promise.all(promiseList);
+
+      this.ruleData = ruleData.data;
+
+      if (stormData.status === 200) {
+        const storm = getObject(stormData.data);
+        const deviceList = getArray(storm.deviceList);
+        const linkInstanceList = getArray(storm.linkInstanceList);
+        const stormPlayNodeList = getArray(storm.stormPlayNodeList);
+
+        this.run({
+          alarm: this.alarm,
+          storm,
+          deviceList,
+          linkInstanceList,
+          stormPlayNodeList,
+        });
+        this.sliderValue = 0;
+      } else {
+        this.$errorTip(stormData.message);
       }
     },
-    confirm() {
-      localStorage.setItem("storm", this.sc);
-      settingService.set("storm", this.sc);
-      this.showSC = false;
-    },
-    close() {
-      this.showSC = false;
-    },
-    run(alarm, storm) {
+    run(args = {}) {
+      const { alarm, storm, deviceList = [], linkInstanceList = [], stormPlayNodeList = [] } = args;
       let result = null;
       try {
+        // 默认使用全局脚本
         let scriptText = localStorage.getItem("storm");
-        result = new Function("alarm", "storm", scriptText)(alarm, storm);
+
+        // 如果有规则脚本，使用规则脚本
+        if (this.ruleScript) {
+          scriptText = this.ruleScript;
+        }
+
+        result = new Function("alarm", "storm", "deviceList", "linkInstanceList", "stormPlayNodeList", scriptText)(alarm, storm, deviceList, linkInstanceList, stormPlayNodeList);
       } catch (err) {
         console.warn("run error", err);
       }

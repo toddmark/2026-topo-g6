@@ -5,10 +5,11 @@ import { getTreeDataWithCount, getTreeData, getAllKeys } from "./utils/tree";
 import { HISTORY } from "./utils/constant";
 import AlarmLabel from '@/app/components/alarm/label';
 import DebounceUtil from "@/utils/lodash/debounceUtil";
-import { deleteAlarm, deleteAllAlarms } from "./utils/request";
+import { deleteAlarm, deleteAllAlarms, downloadAlarmRow } from "./utils/request";
 import RecoverDialog from "./components/recoverDialog/index.vue";
 import BatchRecoverDialog from "./components/batchRecoverDialog/index.vue";
-import { getRecoverDialogCfg, getBatchRecoverDialogCfg } from "./utils/config";
+import ImportAlarmDialog from "./components/importAlarmDialog/index.vue";
+import { getRecoverDialogCfg, getBatchRecoverDialogCfg, getImportAlarmDialogCfg } from "./utils/config";
 import { getAlarmTypeArray, getAlarmTypeString } from "./utils/index";
 
 export default {
@@ -17,6 +18,7 @@ export default {
     AlarmLabel,
     RecoverDialog,
     BatchRecoverDialog,
+    ImportAlarmDialog,
   },
   data() {
     const { treeData } = getTreeData();
@@ -197,8 +199,9 @@ export default {
           },
         ],
         operation: {
-          width: 70,
+          width: this.$isDevMode() ? 100 : 70,
           actions: [
+            { label: "下载", icon: "&#xe6fb;", act: this.downloadAlarmRow, permission: this.$isDevMode() },
             {
               label: "人工恢复", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index, action) => {
                 action.hide = this.isSelectHistoryNode;
@@ -366,6 +369,7 @@ export default {
       delBtnLoading: false, // 清空按钮loading
       debounceUtil: new DebounceUtil(),
       defaultExpandedKeys: getAllKeys(),
+      importAlarmDialogCfg: getImportAlarmDialogCfg(),
     }
 
   },
@@ -542,6 +546,14 @@ export default {
         return "#339F28"
       }
     },
+    async downloadAlarmRow(row) {
+      const { id } = row;
+
+      downloadAlarmRow({ id })
+        .catch((err) => {
+          this.$error("下载失败", err);
+        });
+    },
     popConfirmAlarm({ id }) {
       this.confirmForm.alarmId = id
       this.confirmForm.confirmInfo = ""
@@ -619,6 +631,12 @@ export default {
     },
     recoverDialogSuccess() {
       this.$store.dispatch("app/setAlarmConfirmed", true);
+    },
+    openImportAlarmDialog() {
+      this.importAlarmDialogCfg.visible = true;
+    },
+    closeImportAlarmDialog() {
+      this.importAlarmDialogCfg = getImportAlarmDialogCfg();
     },
     uploadFile() {
       this.$refs.fileInput.click()

@@ -19,6 +19,7 @@ import server from '@/api/server.js';
 import moment from 'moment';
 import formDataService from "@/api/form/formDataService.js";
 import alarmService from "@/api/monitor/alarmService.js";
+import netStormSetting from "@/api/monitor/netStormSetting.js";
 import MessageBox from '@/components/packages/message-box/index.js';
 import factorJson from "@/app/monitor/moSetting/metrics/factor_1024.json"
 import trapOidJson from "@/app/monitor/trap/trapOidJson.json"
@@ -283,7 +284,24 @@ export default {
       this.$error("读取资源失败", res);
     }
   },
-  async $isAlarmInfoDeleted(args = {}) {
+  async $getAlarmRule(args = {}) {
+    const { id } = args;
+    const result = { success: false, res: null, data: null, message: "" };
+
+    try {
+      const res = await netStormSetting.getInfo(id);
+
+      if (res.status == 200) {
+        result.success = true;
+        result.data = res.data;
+      }
+    } catch (err) {
+      result.message = err.message;
+    }
+
+    return result;
+  },
+  async $getAlarmInfo(args = {}) {
     const { id } = args;
     const result = { success: false, res: null, data: null, message: "" };
 
@@ -302,7 +320,7 @@ export default {
   },
   async $toAlarmDetail(args = {}) {
     const { id } = args;
-    const { success, data, message } = await this.$isAlarmInfoDeleted({ id });
+    const { success, data, message } = await this.$getAlarmInfo({ id });
 
     if (success) {
       if (data) {

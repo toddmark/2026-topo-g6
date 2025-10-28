@@ -88,3 +88,9 @@ export const getBatchRecoverDialogCfg = () => {
     },
   };
 };
+
+export const getImportAlarmDialogCfg = () => {
+  return {
+    visible: false,
+  };
+};

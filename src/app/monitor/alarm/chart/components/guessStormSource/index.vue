@@ -8,7 +8,7 @@
       <img src="/static/images/topo/lighting.svg" />
     </div>
     <div class="main">
-      <div class="title">经分析网络风暴疑似来源:</div>
+      <div class="title">{{ title }}</div>
       <div
         class="content"
         ref="content"

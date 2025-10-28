@@ -77,6 +77,20 @@ export function isString(str) {
   return false;
 }
 
+// 验证json字符串
+export const validJsonString = (value) => {
+  let result = true;
+
+  try {
+    JSON.parse(value);
+    result = true;
+  } catch (error) {
+    result = false;
+  }
+
+  return result;
+}
+
 export const validateIp = (rule, value, callback) => {
   const { required, message } = rule;
 

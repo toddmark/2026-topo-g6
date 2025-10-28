@@ -1,5 +1,5 @@
 import stormService from "@/api/monitor/netStormSetting.js";
-import { timeoutPromise } from "@/utils/index";
+import { timeoutPromise, getObject, getArray, getString } from "@/utils/index";
 
 export default {
   name: "GuessStormSource",
@@ -16,28 +16,59 @@ export default {
       low: "",
       ifShow: false,
       duration: 500,
+      ruleData: null,
     };
+  },
+  computed: {
+    ruleScript() {
+      const ruleData = getObject(this.ruleData);
+      return getString(ruleData.ruleScript);
+    },
   },
   created() {
     this.calculate();
   },
   methods: {
-    calculate() {
+    async calculate() {
       const id = this.$route.params.id;
-      stormService.playStormAlarmById(id).then((res) => {
-        if (res.status === 200) {
-          this.run(this.alarm, res.data);
-          this.sliderValue = 0;
-        } else {
-          this.$errorTip(res.message);
-        }
-      });
+      const promiseList = [];
+
+      promiseList.push(this.$getAlarmRule({ id: this.alarm.detectorId }));
+      promiseList.push(stormService.playStormAlarmById(id));
+
+      const [ruleData, stormData] = await Promise.all(promiseList);
+
+      this.ruleData = ruleData.data;
+
+      if (stormData.status === 200) {
+        const storm = getObject(stormData.data);
+        const deviceList = getArray(storm.deviceList);
+        const linkInstanceList = getArray(storm.linkInstanceList);
+        const stormPlayNodeList = getArray(storm.stormPlayNodeList);
+
+        this.run({
+          alarm: this.alarm,
+          storm,
+          deviceList,
+          linkInstanceList,
+          stormPlayNodeList,
+        });
+        this.sliderValue = 0;
+      } else {
+        this.$errorTip(stormData.message);
+      }
     },
-    run(alarm, storm) {
+    run(args = {}) {
+      const { alarm, storm, deviceList = [], linkInstanceList = [], stormPlayNodeList = [] } = args;
       let result = null;
       try {
         let scriptText = localStorage.getItem("storm");
-        result = new Function("alarm", "storm", scriptText)(alarm, storm);
+
+        if (this.ruleScript) {
+          scriptText = this.ruleScript;
+        }
+
+        result = new Function("alarm", "storm", "deviceList", "linkInstanceList", "stormPlayNodeList", scriptText)(alarm, storm, deviceList, linkInstanceList, stormPlayNodeList);
       } catch (err) {
         console.warn("run error", err);
       }

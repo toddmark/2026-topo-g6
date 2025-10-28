@@ -99,3 +99,22 @@ export const getTestResultTable = () => {
     ],
   };
 };
+
+export const getImportRuleDialogCfg = () => {
+  return {
+    visible: false,
+  };
+};
+
+export const getGlobalAlgorithmDialogCfg = () => {
+  return {
+    visible: false,
+  };
+};
+
+export const getRuleAlgorithmDialogCfg = () => {
+  return {
+    visible: false,
+    ruleId: null,
+  };
+};

@@ -11,11 +11,13 @@ import AlarmInput from "@/app/components/alarm/input";
 import { getObject, list2Map } from "@/utils/index";
 
 import ResourceTabs from "./components/resourceTabs/index.vue";
+import RuleAlgorithmDialog from "./components/ruleAlgorithmDialog/index.vue";
 import {
   getDefaultForm,
   getIndicatorCheckList,
   getTestResultTable,
   resourceIndicatorKeys,
+  getRuleAlgorithmDialogCfg,
 } from "./utils/config";
 import {
   getDevice,
@@ -35,6 +37,7 @@ export default {
     ResourcePicker,
     AlarmInput,
     ResourceTabs,
+    RuleAlgorithmDialog,
   },
   data() {
     return {
@@ -60,6 +63,7 @@ export default {
       testResultTable: getTestResultTable(),
       resourceId: this.$route.params.resourceId,
       id: this.$route.params.id,
+      ruleAlgorithmDialogCfg: getRuleAlgorithmDialogCfg(),
     };
   },
   computed: {
@@ -386,6 +390,26 @@ export default {
     addNewRule() {
       this.$toPage({
         name: "stormSettingAdd",
+      });
+    },
+    openRuleAlgorithmDialog() {
+      this.ruleAlgorithmDialogCfg.visible = true;
+      this.ruleAlgorithmDialogCfg.ruleId = this.form.id;
+    },
+    closeRuleAlgorithmDialog() {
+      this.ruleAlgorithmDialogCfg = getRuleAlgorithmDialogCfg();
+    },
+    // 更新算法脚本
+    updateScript(args = {}) {
+      // 保存当前未保存状态
+      const currentUnsave = this.unsave;
+      const { ruleData } = args;
+      const { ruleScript } = ruleData;
+      this.form.ruleScript = ruleScript;
+
+      this.$nextTick(() => {
+        // 恢复未保存状态，防止对算法脚本的修改影响未保存状态
+        this.unsave = currentUnsave;
       });
     },
     samplingSelectChange(id, item) {

@@ -111,7 +111,7 @@ Vue.mixin({
     },
     $$isInIframe() {
       return store.getters.isInIframe;
-    }
+    },
   },
   methods: {
 
@@ -122,6 +122,9 @@ Vue.mixin({
       if (toPageParams) {
         this.__toPage(toPageParams);
       }
+    },
+    $isDevMode() {
+      return sessionStorage.getItem("devMode") === "devManager";
     },
     openPageWidthParams(args = {}) {
       this.$nextTick(() => {
