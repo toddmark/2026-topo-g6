@@ -279,7 +279,6 @@ const TopoCombo = (options, unregister) => {
         const selectedRect = group.findAll(
           (ele) => ele.get("name") === "combo-selected-rect"
         )[0];
-        console.log(`☢️ ~ reactSelectedStyleWhenCollapsed ~ selectedRect:`, selectedRect)
         if (name === "selected" && cfg.collapsed) {
           if (value && !selectedRect) {
             group.addShape("rect", {

@@ -21,6 +21,7 @@ import { cloneDeep } from "lodash";
 import GraphTool from "../../g6Class/graph.c.js";
 import NodeTool from "../../g6Class/node.c.js";
 import { isLowResolution } from '@/utils';
+import CollapseEdge from "../../g6Class/edgeClass/collapseEdge.c";
 
 export default {
   data() {
@@ -742,8 +743,18 @@ export default {
       }).then(res => {
         const graphTool = new GraphTool(this.graph);
         graphTool.updateElementAlarmByResourceId(res.data, {self: this});
-      })
 
+        this.handleAggregateEdge();
+      })
+    },
+
+    // 处理获取告警后多链路折叠
+    handleAggregateEdge() {
+      let edges = this.graph.save().edges;
+      this.collapseEdges = new CollapseEdge(edges);
+      if (this.config.edgeCollapse) {
+        this.collapseEdges.collapseMultiEdge({ graph: this.graph });
+      }
     },
     sortAndUpdateVirtualNode() {
       const readyToSort = [];

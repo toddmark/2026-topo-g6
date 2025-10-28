@@ -35,7 +35,7 @@ export default {
       changeTab: false,
       tableConfig: {
         selectMode: false,
-        propHeight: 250,
+        propHeight: 210,
         refresh: {
           topics: "alarm_change",
         },

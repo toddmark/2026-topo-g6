@@ -9,6 +9,7 @@ class CollapseEdge extends EdgeTool {
   }
   // 工具栏操作-折叠多链路
   collapseMultiEdge({ graph }) {
+    console.log(`☢️ ~ CollapseEdge ~ collapseMultiEdge ~ graph:`, graph)
     this.collapseEdges = [];
     this.unCollapseEdge = [];
     Object.keys(this.multiEdges).forEach((key) => {
@@ -29,9 +30,6 @@ class CollapseEdge extends EdgeTool {
 
       // 遍历所有边，找出alarmCount和maxLevel的最大值
       edges.forEach((edge) => {
-        if (edge.alarmCount > maxAlarmCount) {
-          maxAlarmCount = edge.alarmCount;
-        }
         if (edge.maxLevel > maxLevel) {
           maxLevel = edge.maxLevel;
         }
@@ -39,7 +37,7 @@ class CollapseEdge extends EdgeTool {
 
       // 合并链路求总共的告警数量
       edges.forEach((edge) => {
-        if (edge.maxLevel === maxLevel) {
+        if (edge.alarmCount) {
           maxAlarmCount += edge.alarmCount;
         }
       })
