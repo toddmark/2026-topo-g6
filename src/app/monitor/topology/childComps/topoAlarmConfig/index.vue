@@ -33,7 +33,7 @@
             </span>
           </header>
           <section class="alarm-effect">
-            <span>告警效果： </span>
+            <span class="alarm-label">告警效果： </span>
             <hite-radio-group
               v-model="stateTopoConfig.alarmEffect"
               @change="alarmEffectChange"
@@ -45,7 +45,7 @@
           <section class="alarm-level">
             <hite-row>
               <hite-col :span="10">
-                <span>显示等级： </span>
+                <span class="alarm-label">显示等级： </span>
                 <AlarmLevelSlider style="margin-left: 7px;" class="system-alarm-level-slider"
                   key="alarm-config-slider"
                   @change="alarmLevelChange"
@@ -53,7 +53,7 @@
                 />
               </hite-col>
               <hite-col style="position: relative; left: 12px;" :span="14">
-                <span>告警类型： </span>
+                <span class="alarm-label">告警类型： </span>
                 <hite-checkbox-group v-model="stateTopoConfig.alarmType" class="alarm-type">
                   <hite-checkbox
                     v-for="item in stateTopoConfig.alarmTypeOptions"
@@ -70,7 +70,7 @@
         </section>
 
         <hite-row
-          class="topo-alarm-set-row alarmConf-config"
+          class="topo-alarm-set-row alarm-custom-config"
           v-for="(form, index) in forms.dataArray"
           :key="index"
         >
@@ -84,7 +84,7 @@
               <hite-input v-model="form.title" :maxlength="8" />
             </hite-form-item>
             <div class="alarm-level-row">
-              <span>显示等级</span>
+              <span class="alarm-label">显示等级</span>
               <span class="alarm-slider">
                 <AlarmLevelSlider class="system-alarm-level-slider"
                   @change="(val) => dataArrayLevelChange(form, val)"
@@ -183,8 +183,11 @@
     padding: 16px;
     height: 128px;
     padding-left: 30px;
-    background: #f7f8f8;
+    background: var(--basic-bg-color);
     border-radius: 4px 4px 4px 4px;
+    .alarm-label {
+      color: var(--basic-font-color);
+    }
     .title {
       display: flex;
       justify-content: space-between;
@@ -196,6 +199,7 @@
         &.border {
           border-radius: 4px;
           border: 1px solid #d9d9d9;
+          color: var(--basic-font-color);
         }
         padding: 4px 8px;
         cursor: pointer;
@@ -209,6 +213,7 @@
     }
     .alarm-type {
       display: inline-block;
+      color: var(--basic-font-color);
       ::v-deep {
         .el-checkbox__label {
           color: var(--basic-font-color);
@@ -216,13 +221,13 @@
       }
     }
   }
-  .alarmConf-config {
+  .alarm-custom-config {
     color: var(--basic-font-color);
     margin-top: 10px;
     padding-top: 12px;
     padding-left: 16px;
     height: 128px;
-    background: #f7f8f8;
+    background: var(--basic-bg-color);
     border-radius: 4px 4px 4px 4px;
     .alarm-title {
       font-weight: bold;

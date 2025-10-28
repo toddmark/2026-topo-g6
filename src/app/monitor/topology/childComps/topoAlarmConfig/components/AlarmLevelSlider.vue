@@ -122,7 +122,7 @@ export default {
     position: absolute;
     width: 100%;
     height: 6px;
-    top: -8px;
+    top: -6px;
 
     span:last-child {
       width: 50px;
