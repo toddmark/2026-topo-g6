@@ -90,7 +90,7 @@ export default {
       });
     },
     disconnected(e) {
-      this.$errorTip("连接错误", {
+      this.$errorTip("采集器连接失败", {
         confirmFn: () => {
           this.$emit("close");
         },
