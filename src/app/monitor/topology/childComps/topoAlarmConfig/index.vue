@@ -208,6 +208,11 @@
     }
     .alarm-type {
       display: inline-block;
+      ::v-deep {
+        .el-checkbox__label {
+          color: var(--basic-font-color);
+        }
+      }
     }
   }
   .alarmConf-config {
