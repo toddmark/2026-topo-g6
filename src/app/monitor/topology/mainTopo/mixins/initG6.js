@@ -20,6 +20,7 @@ import { alarmStatistic, getAlarmList } from "@/api/topology";
 import { cloneDeep } from "lodash";
 import GraphTool from "../../g6Class/graph.c.js";
 import NodeTool from "../../g6Class/node.c.js";
+import { isLowResolution } from '@/utils';
 
 export default {
   data() {
@@ -28,7 +29,9 @@ export default {
     };
   },
 
-  mounted() {},
+  mounted() {
+
+  },
   methods: {
     initG6(options = {}) {
       const { focus, zoom } = options;
@@ -536,6 +539,17 @@ export default {
       }
       // 画布渲染
       graph.render();
+
+      // 低分辨率逻辑处理
+      if (true || isLowResolution()) {
+        const reftopoContainer = this.$refs.topoContainer;
+        this.$nextTick(() => {
+          if (reftopoContainer) {
+            reftopoContainer.style.zoom = 1.34;
+            reftopoContainer.style.height = '100vh';
+          }
+        })
+      }
 
       const nodeTool = new NodeTool(this.topoData);
       const nullXNode = nodeTool.getNullXNode();
