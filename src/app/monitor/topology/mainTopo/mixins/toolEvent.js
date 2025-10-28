@@ -126,8 +126,8 @@ export default {
           floatImageTool(this.graph).enableInteract();
 
           if (this.config.edgeCollapse) {
+            // 只改变collapse状态，不改变其他属性
             this.collapseEdges.unCollapseMultiEdge({ graph: this.graph });
-            topoToolVue.toolConfig.edgeCollapse = false;
           }
           break;
 

@@ -200,7 +200,7 @@ const TopoCombo = (options, unregister) => {
           }
 
           if (labelPos === "inner" && collapsed) {
-            showLabel = false;
+            // showLabel = false;
           }
 
           if (collapsed) {

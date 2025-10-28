@@ -610,7 +610,7 @@
         </el-popover>
       </el-tooltip>
 
-      <DiscoveryDialog :plan="discovery.plan" :mode="discovery.mode" :hideMap="discovery.hideMap" v-if="discovery.visible"
+      <DiscoveryDialog title="自动发现" :plan="discovery.plan" :mode="discovery.mode" :hideMap="discovery.hideMap" v-if="discovery.visible"
         :formProps="{
           method: {
             ignore: ['refresh'],
