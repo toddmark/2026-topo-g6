@@ -281,6 +281,9 @@
 
     .play-control-header {
       display: flex;
+      // for 1024 768
+      overflow-y: hidden;
+      overflow-x: auto;
 
       .play-control-item {
         display: flex;
@@ -313,7 +316,7 @@
         }
 
         &:nth-child(n + 2) {
-          margin-left: 20px;
+          margin-left: 10px;
         }
       }
     }
@@ -433,7 +436,7 @@
   .panel-divider {
     position: relative;
     top: 5px;
-    left: 10px;
+    left: 5px;
   }
 
 }

@@ -541,15 +541,7 @@ export default {
       graph.render();
 
       // 低分辨率逻辑处理
-      if (true || isLowResolution()) {
-        const reftopoContainer = this.$refs.topoContainer;
-        this.$nextTick(() => {
-          if (reftopoContainer) {
-            reftopoContainer.style.zoom = 1.34;
-            reftopoContainer.style.height = '100vh';
-          }
-        })
-      }
+      this.X1024768();
 
       const nodeTool = new NodeTool(this.topoData);
       const nullXNode = nodeTool.getNullXNode();
@@ -817,6 +809,17 @@ export default {
             });
           }
         });
+      }
+    },
+    X1024768() {
+      if (isLowResolution()) {
+        const reftopoContainer = this.$refs.topoContainer;
+        this.$nextTick(() => {
+          if (reftopoContainer) {
+            reftopoContainer.style.zoom = 1.34;
+            reftopoContainer.style.height = '100vh';
+          }
+        })
       }
     },
   },

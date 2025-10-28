@@ -648,6 +648,9 @@
       border-bottom: 1px solid var(--leftside-body-border-color);
       height: 40px;
       transition: all 0.3s;
+      // for 1024 768
+      overflow-y: hidden;
+      overflow-x: auto;
 
       &.active {
         padding-left: 60px;
@@ -737,6 +740,9 @@
               margin: 0;
             }
           }
+        }
+        .el-input--mini {
+          width: 300px;
         }
       }
     }
