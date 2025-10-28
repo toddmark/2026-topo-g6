@@ -9,7 +9,6 @@ class CollapseEdge extends EdgeTool {
   }
   // 工具栏操作-折叠多链路
   collapseMultiEdge({ graph }) {
-    console.log(`☢️ ~ CollapseEdge ~ collapseMultiEdge ~ graph:`, graph)
     this.collapseEdges = [];
     this.unCollapseEdge = [];
     Object.keys(this.multiEdges).forEach((key) => {
