@@ -5,84 +5,82 @@
     :class="$$hiteConfig.topo.config.topoAlarm.allAlarm && 'onlyAllAlarm'"
   >
     <div v-if="$$hiteConfig.topo.config.topoAlarm.fixed" class="fixed-drag">
-      <img
-        @mousedown="mousedown"
-        :src="getDragImg()"
-        draggable="false"
-      />
+      <img @mousedown="mousedown" :src="getDragImg()" draggable="false" />
     </div>
     <!-- -->
-    <el-tabs
-      v-model="activeName"
-      @tab-click="handleClick"
-    >
-      <el-tab-pane style="height: 255px;" v-for="tab in tabs" :name="tab.index" :key="tab.title">
+    <el-tabs class="alarm-tabs" v-model="activeName" @tab-click="handleClick">
+      <el-tab-pane
+        v-for="tab in tabs"
+        :name="tab.index"
+        :key="tab.title"
+      >
         <span slot="label"> {{ tab.title }} </span>
-        <hite-main-table
-          v-if="tableLoaded"
-          ref="table"
-          v-model="tableConfig"
-          :page="page"
-          @load="loadPage"
-          :searchBar="false"
-        >
-          <template v-slot:row="data">
-            <alarm-label
-              v-if="data.column.name === 'alarmLevel'"
-              :value="data.row.alarmLevel"
-            ></alarm-label>
-            <template v-if="data.column.name === 'theme'">
-              {{
-                data.row.alarmValue != null &&
-                data.row.alarmValue != "" &&
-                JSON.parse(data.row.alarmValue).label
-              }}
-            </template>
-            <template v-if="data.column.name === 'indicatorLabel'">
-              {{
-                (data.row.indicatorKey != null && data.row.indicatorKey !== ""
-                  ? data.row.indicatorKey.split(":")[1]
-                  : "") + data.row.indicatorLabel
-              }}
-            </template>
-            <template v-if="data.column.name == 'resourceLabel'">
-              <a
-                v-if="data.row.alarmType === 'trap'"
-                style="color: #18afff"
-                @click="() => handleTrapResourceClick(data)"
-              >
-                {{ data.row.resourceLabel }}
-              </a>
-              <a
-                v-else
-                @click="
-                  data.row.recoverReason != 'RESOURCE_DELETED'
-                    ? $toPage({
-                        name: 'performanceDetail',
-                        params: {
-                          meta: data.row.resourceClass,
-                          template: 'resource',
-                          id: data.row.resourceId,
-                        },
-                      })
-                    : clickTip('资源已删除')
-                "
-                style="color: #18afff"
-              >
-                {{ data.row.resourceLabel }}
-              </a>
-            </template>
-
-            <hite-enum
-              v-if="data.column.name === 'confirmStatus'"
-              :style="'color: ' + getConfirmStatusColor(data.row.confirmStatus)"
-              :value="data.row.confirmStatus"
-              enum="alarm_confirm_status"
-            ></hite-enum>
-          </template>
-        </hite-main-table>
       </el-tab-pane>
     </el-tabs>
+    <hite-main-table
+      class="alarm-table"
+      v-if="tableLoaded"
+      ref="table"
+      v-model="tableConfig"
+      :page="page"
+      @load="loadPage"
+      :searchBar="false"
+    >
+      <template v-slot:row="data">
+        <alarm-label
+          v-if="data.column.name === 'alarmLevel'"
+          :value="data.row.alarmLevel"
+        ></alarm-label>
+        <template v-if="data.column.name === 'theme'">
+          {{
+            data.row.alarmValue != null &&
+            data.row.alarmValue != "" &&
+            JSON.parse(data.row.alarmValue).label
+          }}
+        </template>
+        <template v-if="data.column.name === 'indicatorLabel'">
+          {{
+            (data.row.indicatorKey != null && data.row.indicatorKey !== ""
+              ? data.row.indicatorKey.split(":")[1]
+              : "") + data.row.indicatorLabel
+          }}
+        </template>
+        <template v-if="data.column.name == 'resourceLabel'">
+          <a
+            v-if="data.row.alarmType === 'trap'"
+            style="color: #18afff"
+            @click="() => handleTrapResourceClick(data)"
+          >
+            {{ data.row.resourceLabel }}
+          </a>
+          <a
+            v-else
+            @click="
+              data.row.recoverReason != 'RESOURCE_DELETED'
+                ? $toPage({
+                    name: 'performanceDetail',
+                    params: {
+                      meta: data.row.resourceClass,
+                      template: 'resource',
+                      id: data.row.resourceId,
+                    },
+                  })
+                : clickTip('资源已删除')
+            "
+            style="color: #18afff"
+          >
+            {{ data.row.resourceLabel }}
+          </a>
+        </template>
+
+        <hite-enum
+          v-if="data.column.name === 'confirmStatus'"
+          :style="'color: ' + getConfirmStatusColor(data.row.confirmStatus)"
+          :value="data.row.confirmStatus"
+          enum="alarm_confirm_status"
+        ></hite-enum>
+      </template>
+    </hite-main-table>
 
     <hite-dialog
       title="留言"
@@ -283,6 +281,16 @@
           display: inline-block;
         }
       }
+    }
+  }
+}
+.alarm-table {
+  height: 255px;
+}
+.alarm-tabs {
+  ::v-deep {
+    .el-tabs__nav-wrap {
+      padding: 0 16px;
     }
   }
 }
