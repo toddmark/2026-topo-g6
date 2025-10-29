@@ -199,7 +199,9 @@ export default {
       this.discovery.visible = false;
       this.discovery.plan = {};
       if (id != null) {
-        this.openResultDialog({ id });
+        this.$nextTick(() => {
+          this.openResultDialog({ id });
+        });
       }
     },
     openResultDialog({ id }) {
