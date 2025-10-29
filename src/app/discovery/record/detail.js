@@ -319,6 +319,7 @@ export default {
     },
     refreshCost() {
       if (this.record.status == "processing") {
+        this.refreshServertime();
         this.cost = this.__formatDuration(
           this.record.startTime,
           this.record.serverTime
