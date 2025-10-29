@@ -128,7 +128,7 @@ import alarmService from "@/api/monitor/alarmService.js";
 import CurrAlarm from "@/app/home/dashboard/widget/alarm/chart.vue";
 import AlarmLabel from "@/app/components/alarm/label";
 import AlarmDetailDialog from "@/app/components/alarm/detailDialog/index.vue";
-import { getArray } from "@/utils/index";
+import { getArray, param } from "@/utils/index";
 import { deleteAlarm } from "@/app/monitor/alarm/utils/request.js";
 import { getAlarmDetailDialogCfg } from "@/app/home/dashboard/widget/alarm/timeline/utils/config.js";
 import { getTableConfig } from "./utils/config";
@@ -136,7 +136,7 @@ import { queryHistoryList } from "./utils/request";
 
 import { executeAnimation } from "@/app/monitor/topology/g6Assets/utils";
 export default {
-  name: "ResourcePerformanceView",
+  name: "CurrAlarmDialog",
   components: {
     AlarmDetailDialog,
     CurrAlarm,
@@ -205,6 +205,11 @@ export default {
         alarmLevel,
         showRecentRecoverInterval: false,
       };
+
+      if (params.title.includes("链路")) {
+        // 链路只有性能告警
+        this.params.alarmType = ["perf"];
+      }
       this.ipTableVisible = true;
     },
     closeIpTableDialog() {
