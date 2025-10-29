@@ -8,6 +8,7 @@
     :max="alarmLevelMax"
     @input="alarmLevelInput"
     :show-tooltip="showAlarmSliderTip"
+    :format-tooltip="formatTooltip"
   >
   </el-slider>
 </template>
@@ -34,6 +35,13 @@ export default {
     this.rePaintSlider();
   },
   methods: {
+    // 添加格式化提示信息的方法
+    formatTooltip(value) {
+      const alarmOptions = this.__getTopoAlarmLevel();
+      const levelTextMap = alarmOptions;
+      return levelTextMap[value]?.label || `${value}级告警`;
+    },
+
     alarmLevelInput(val) {
       this.updateSliderMasker(val);
       this.$emit('change', val);
