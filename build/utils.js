@@ -14,10 +14,6 @@ exports.assetsPath = function(_path) {
   return path.posix.join(assetsSubDirectory, _path)
 }
 
-exports.cacheLoader = {
-  loader: 'cache-loader'
-}
-
 exports.cssLoaders = function(options) {
   options = options || {}
 
@@ -37,7 +33,7 @@ exports.cssLoaders = function(options) {
 
   // generate loader string to be used with extract text plugin
   function generateLoaders(loader, loaderOptions) {
-    const loaders = [exports.cacheLoader]
+    const loaders = []
 
     // Extract CSS when that option is specified
     // (which is the case during production build)
