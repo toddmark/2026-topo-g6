@@ -471,7 +471,7 @@ const getNodes = (mainTopo, event) => {
         if (!mainTopo.$isIpRangeRole()) {
           // 有链路的设备，才能有链路……是的，很抽象
           result.push({
-            label: "链路识别",
+            label: "邻居发现",
             onClick: () => {
               // get topo selected
               const selectedNodes = mainTopo.graph.findAllByState(
