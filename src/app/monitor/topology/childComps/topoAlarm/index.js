@@ -309,9 +309,11 @@ export default {
     },
 
     handleClick(item, event) {
+      console.log(`☢️ ~ handleClick ~ item:`, item, this.tabs)
       this.changeTab = true;
       this.activeName = item.index;
       const current = this.tabs.filter((tab) => tab.index == item.index)[0];
+
       this.isBeeper = false;
       this.tableLoaded = false;
       this.current = {

@@ -1,6 +1,7 @@
 import { getTopologyAlarmConf, setTopologyAlarmConf } from "@/api/topology";
 import AlarmLevelSlider from "./components/AlarmLevelSlider.vue";
 import { copyObject } from "@/utils";
+import { originConfigInit } from "../../constant";
 
 
 export default {
@@ -105,7 +106,7 @@ export default {
 
       this.$refs.form.validate(async (valid) => {
         if (valid) {
-          const params = structuredClone(this.forms.dataArray);
+          let params = structuredClone(this.forms.dataArray);
           params.map((item) => {
             item.alarmType =
               item.alarmType instanceof Array
@@ -113,6 +114,15 @@ export default {
                 : [item.alarmType];
             item.topologyId = this.topologyId;
           });
+
+          if (params.length === 0) {
+            // 说明当前自定义标签全部被删除，那么需要填充默认系统标签
+            params = originConfigInit.alarmConf;
+          } else {
+            // 说明当前有自定义，那么需要在最前面填充默认系统标签
+            params.unshift(originConfigInit.alarmConf[0]);
+          }
+            console.log(`☢️ ~ confirm ~ params:`, params)
 
           this.$emit("updateTopoConfig", "alarmConf", params);
           this.dialogVisible = false;
@@ -136,6 +146,8 @@ export default {
               item.alarmType = item.alarmType || [];
               forms.push(item);
             });
+            // 第一个元素是系统默认标签，不在自定义标签里展示，需要过滤
+            forms.shift();
             this.forms.dataArray = forms;
           }
         }
@@ -145,7 +157,7 @@ export default {
     clickRow(type, index) {
       if (type === "+") {
         this.forms.dataArray.push({
-          index: this.forms.dataArray.length.toString(),
+          index: this.forms.dataArray.length + 1, // +1 是因为第一个元素为系统默认，第二个开始是自定义
           title: "",
           alarmLevel: [],
           alarmType: ["offline", "perf"],
