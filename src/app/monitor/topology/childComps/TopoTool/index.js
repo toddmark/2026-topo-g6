@@ -479,7 +479,10 @@ export default {
       this.discovery.visible = false;
       this.discovery.plan.ipRanges = [];
       if (id != null) {
-        this.openResultDialog({ id });
+        // 为了解决Vue在同一个tick中销毁一个组件并创建另一个组件，造成DOM操作冲突。
+        this.$nextTick(() => {
+          this.openResultDialog({ id });
+        });
       }
     },
     openResultDialog({ id }) {
