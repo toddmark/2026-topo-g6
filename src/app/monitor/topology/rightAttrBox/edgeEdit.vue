@@ -531,6 +531,7 @@ export default {
           AlarmLevel: this.__getTopoAlarmLevel(),
         }
       )[0];
+      console.log('this.',this.form, result);
 
       // if (type === "radian") {
       //   // 弧度被调整过了！

@@ -307,6 +307,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
     let {
       shape,
       label,
+      labelCfg,
       config,
       style,
       id,
@@ -406,6 +407,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
       labelCfg: {
         refY: 0,
         style: {
+          ...labelCfg?.style,
           fill: textColorFill,
           fontSize: config?.fontSize || 12,
         },

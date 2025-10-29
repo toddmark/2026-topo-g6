@@ -426,7 +426,7 @@ export default {
           },
           labelCfg: {
             style: {
-              fontFamily: "monospace", //  解决残影
+              fontFamily: "Microsoft YaHei", //  解决残影
             },
           },
         },
