@@ -12,6 +12,7 @@ import {
 import { deleteEventHandle } from "./nodesEvent";
 import resourceService from "@/api/cmdb/resourceService";
 import { filterByPermission } from "./permissionRule";
+import { runningModeDeleteItems } from "./constant";
 
 // this: mainTopo
 
@@ -532,12 +533,8 @@ const getNodes = (mainTopo, event) => {
       // }
       if (allSelectedNodes.length < 2) {
         //没有配置或编辑过右键菜单 需要去查询预置数据
-        if (
-          !config.contextMenuInfo ||
-          (config.contextMenuInfo?.length === 0 &&
-            !config?.hasDeleted &&
-            model.resourceId)
-        ) {
+        if (model.resourceId && (!config.contextMenuInfo ||
+            (config.contextMenuInfo?.length === 0 && !config?.hasDeleted))) {
           // 一定要判断 model.resourceId 因为topology.default 是不合适的类型
           toolService.getContextMenu(model.resourceClass).then((res) => {
             // <div  class="contextmenu_menu_item contextmenu_menu_item_clickable menu_item menu_item__available">
@@ -613,7 +610,7 @@ const getNodes = (mainTopo, event) => {
         }
       }
     }
-    if (config?.isVirtualNode && allSelectedNodes.length === 1) {
+    if (runningModeDeleteItems(model) && allSelectedNodes.length === 1) {
       result.push({
         label: "删除",
         name: "virtualNodeDelete",
