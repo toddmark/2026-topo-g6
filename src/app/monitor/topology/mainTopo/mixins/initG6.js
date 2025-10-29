@@ -102,11 +102,15 @@ export default {
         return true;
       };
 
-      const dragNodeShouldStart = (e, targetItem, self) => {
-        // const model = e.item.getModel();
-        // if (isFloatImgById(model.id)) {
-        //   return false;
-        // }
+      // only default mode
+      const dragNodeShouldBegin = (e, targetItem, self) => {
+        const model = e.item.getModel();
+        if (this.mode === "widget") {
+          return false;
+        }
+        if (isFloatImgById(model.id)) {
+          return false;
+        }
 
         return true;
       };
@@ -258,12 +262,7 @@ export default {
             },
             {
               type: "drag-node",
-              shouldBegin: () => {
-                if (this.mode === "widget") {
-                  return false;
-                }
-                return true;
-              },
+              shouldBegin: dragNodeShouldBegin,
               shouldUpdate: dragNodeUpdate,
               shouldEnd: dragNodeShouldEnd,
             },
