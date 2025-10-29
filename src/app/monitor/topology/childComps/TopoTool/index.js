@@ -3,6 +3,7 @@ import TopoListLocation from "@/app/monitor/topology/childComps/TopoListLocation
 import metaResource from "@/app/components/meta/resource/index.vue";
 import ResultDialog from "@/app/components/discover/resultDialog/index.vue";
 import ResourceStatistic from "./component/resourceStatistic/index.vue";
+import { layoutWithoutSub } from '../../constant.js';
 
 import utils from "@/utils/utils.js";
 
@@ -100,6 +101,7 @@ export default {
         id: null,
       },
       layoutDoing: false,
+      layoutWithoutSub,
     };
   },
 

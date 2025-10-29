@@ -93,7 +93,7 @@
                 'layout-item',
                 {
                   'layout-item-disabled':
-                    item.value === 'dagre' && disabledDagreLayout,
+                    layoutWithoutSub.includes(item.value) && disabledDagreLayout,
                 },
               ]">
                 <span class="icon">
@@ -628,7 +628,7 @@
   </div>
 </template>
 
-<script src="./index.js"></script>
+<script src="./index.js"> </script>
 
 <style lang="scss" scoped>
 .header-tools {

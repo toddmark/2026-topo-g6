@@ -465,7 +465,6 @@ export default {
 
             this.adjust();
           }
-          specialNodes.LockedNodesTool.add();
 
           // 这里应该优化为布局结束后回调 additem, 应该有afterlayout 之类的方法
           setTimeout(() => {

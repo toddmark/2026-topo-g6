@@ -1786,7 +1786,8 @@ const isIpInSubNet = (ip, subnet) => {
 };
 
 const getSpecialNodes = (graph) => {
-  const cacheRemoveNodes = [];
+  const cacheRemoveFloatBgNodes = [];
+  const cacheRemoveLockedNodes = [];
   const cacheRemoveEdges = [];
   const floatBgNodes = graph
     .getNodes()
@@ -1798,20 +1799,21 @@ const getSpecialNodes = (graph) => {
     FloatBgNodesTool: {
       remove() {
         floatBgNodes.forEach((node) => {
-          cacheRemoveNodes.push(node.getModel());
+          cacheRemoveFloatBgNodes.push(node.getModel());
           graph.removeItem(node);
         });
       },
       add() {
-        cacheRemoveNodes.forEach((node) => {
-          graph.addItem("node", node);
+        cacheRemoveFloatBgNodes.forEach((node) => {
+          let addNode = graph.addItem("node", node);
+          addNode.toBack();
         });
       }
     },
     LockedNodesTool: {
       remove() {
         lockedNodes.forEach((node) => {
-          cacheRemoveNodes.push(node.getModel());
+          cacheRemoveLockedNodes.push(node.getModel());
           cacheRemoveEdges.push(
             ...node.getEdges().map((edge) => edge.getModel())
           );
@@ -1821,7 +1823,7 @@ const getSpecialNodes = (graph) => {
       add() {
         // 这里应该优化为布局结束后回调 additem
         setTimeout(() => {
-          cacheRemoveNodes.forEach((node) => {
+          cacheRemoveLockedNodes.forEach((node) => {
             let revertItem = graph.addItem("node", node);
             if (node.config.isLock) {
               revertItem.lock();
