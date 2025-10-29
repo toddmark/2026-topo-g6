@@ -311,13 +311,8 @@ export default {
           ...initForm,
           ...this.config,
         };
-        const DefaultColor = ["#000000", "#ffffff"];
-        if (DefaultColor.includes(this.form.labelColor)) {
-          this.form.labelColor = getDefaultColor();
-        }
-        if (DefaultColor.includes(this.form.lineTextColor)) {
-          this.form.lineTextColor = getDefaultColor();
-        }
+
+        this.checkDefaultColor();
 
         if (this.graph) {
           if (this.graph.getNodes().length > 300) {
@@ -513,10 +508,23 @@ export default {
       };
       this.form.labelColor = getDefaultColor();
       this.form.lineTextColor = getDefaultColor();
+      this.form.linkSubTitleBgColor = getLinkSubTitleColor();
     },
 
     getLineShapeImg(value) {
       return require(`@static/images/topo/arrow/${value}.svg`);
+    },
+    checkDefaultColor() {
+      const DefaultColor = ["#000000", "#ffffff"];
+      if (DefaultColor.includes(this.form.labelColor)) {
+        this.form.labelColor = getDefaultColor();
+      }
+      if (DefaultColor.includes(this.form.lineTextColor)) {
+        this.form.lineTextColor = getDefaultColor();
+      }
+      if (DefaultColor.includes(this.form.linkSubTitleBgColor)) {
+        this.form.linkSubTitleBgColor = getLinkSubTitleColor();
+      }
     },
   },
 };
