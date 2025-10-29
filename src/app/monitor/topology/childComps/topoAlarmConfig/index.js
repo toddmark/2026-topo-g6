@@ -109,7 +109,6 @@ export default {
       this.$refs.form.validate(async (valid) => {
         if (valid) {
           let params = structuredClone(this.forms.dataArray);
-          console.log(`☢️ ~ confirm ~ this.forms.dataArray:`, this.forms.dataArray)
           params.map((item) => {
             item.alarmType =
               item.alarmType instanceof Array
@@ -126,8 +125,9 @@ export default {
             params[0] = this.getDefaultAlarmConfig();
           }
 
+          this.stateTopoConfig.alarmConf = params;
+
           this.$emit("updateTopoConfig", this.stateTopoConfig);
-          this.$emit("updateTopoConfig", "alarmConf", params);
           this.dialogVisible = false;
           // 需要调用topo save，因为 topo.config.alarmConf 后端依赖该参数做查询
           this.parent.save(() => {
@@ -166,7 +166,7 @@ export default {
     clickRow(type, index) {
       if (type === "+") {
         this.forms.dataArray.push({
-          index: this.forms.dataArray.length + 1, // +1 是因为第一个元素为系统默认，第二个开始是自定义
+          index: this.forms.dataArray.length,
           title: "",
           alarmLevel: [],
           alarmType: ["offline", "perf"],

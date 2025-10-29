@@ -69,7 +69,6 @@
           </section>
         </section>
         <hite-row
-          v-if="forms.dataArray.length > 1"
           class="topo-alarm-set-row alarm-custom-config"
           v-for="(form, index) in forms.dataArray"
           :key="index"
@@ -221,6 +220,10 @@
     }
   }
   .alarm-custom-config {
+    &:nth-child(3) {
+      // 这是第一个系统默认的告警配置，不显示
+      display: none;
+    }
     color: var(--basic-font-color);
     margin-top: 10px;
     padding-top: 12px;
