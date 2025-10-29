@@ -307,7 +307,6 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
     let {
       shape,
       label,
-      labelCfg,
       config,
       style,
       id,
@@ -407,7 +406,6 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
       labelCfg: {
         refY: 0,
         style: {
-          ...labelCfg?.style,
           fill: textColorFill,
           fontSize: config?.fontSize || 12,
         },
@@ -473,7 +471,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
       if (edge.config?.linkLabelType.includes("port")) {
         length -= 1;
       }
-      edge.labelCfg.refY = length * 12 || 0;
+      edge.labelCfg.refY = length * 7 || 0;
 
       if (edge.config.isVirtualEdge) {
         // 非常诡异，原因未知的高度偏离，所以特殊处理

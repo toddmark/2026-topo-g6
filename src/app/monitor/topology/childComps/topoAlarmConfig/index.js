@@ -101,12 +101,15 @@ export default {
     confirm() {
       // this.$emit("updateTopoConfig", "alarmType", this.stateTopoConfig.alarmType);
       // this.$emit("updateTopoConfig", "alarmLevel", this.stateTopoConfig.alarmLevel);
-      this.$emit("updateTopoConfig", this.stateTopoConfig);
+      if (this.forms.dataArray.length === 1) {
+        this.$emit("updateTopoConfig", this.stateTopoConfig);
+      }
 
 
       this.$refs.form.validate(async (valid) => {
         if (valid) {
           let params = structuredClone(this.forms.dataArray);
+          console.log(`☢️ ~ confirm ~ this.forms.dataArray:`, this.forms.dataArray)
           params.map((item) => {
             item.alarmType =
               item.alarmType instanceof Array
@@ -117,13 +120,13 @@ export default {
 
           if (params.length === 0) {
             // 说明当前自定义标签全部被删除，那么需要填充默认系统标签
-            params = originConfigInit.alarmConf;
+            params = [this.getDefaultAlarmConfig()];
           } else {
-            // 说明当前有自定义，那么需要在最前面填充默认系统标签
-            params.unshift(originConfigInit.alarmConf[0]);
+            // 说明当前有自定义，那么需要在最前面修改默认系统标签
+            params[0] = this.getDefaultAlarmConfig();
           }
-            console.log(`☢️ ~ confirm ~ params:`, params)
 
+          this.$emit("updateTopoConfig", this.stateTopoConfig);
           this.$emit("updateTopoConfig", "alarmConf", params);
           this.dialogVisible = false;
           // 需要调用topo save，因为 topo.config.alarmConf 后端依赖该参数做查询
@@ -134,6 +137,13 @@ export default {
           return false;
         }
       });
+    },
+
+    getDefaultAlarmConfig() {
+      const defaultAlarmConfig = originConfigInit.alarmConf[0];
+      defaultAlarmConfig.alarmLevel = this.alarmLevelToArray(this.stateTopoConfig.alarmLevel);
+      defaultAlarmConfig.alarmType = this.stateTopoConfig.alarmType;
+      return defaultAlarmConfig;
     },
 
     getConfig() {
@@ -147,7 +157,6 @@ export default {
               forms.push(item);
             });
             // 第一个元素是系统默认标签，不在自定义标签里展示，需要过滤
-            forms.shift();
             this.forms.dataArray = forms;
           }
         }
@@ -193,15 +202,20 @@ export default {
       }
     },
 
+    /**
+     * 将告警级别数字转换为包含该级别及其以上级别的数组
+     * 用于设置告警过滤，数字越大级别越高
+     * @param {number} alarmLevel - 告警级别 (1-5)
+     * @returns {Array<string>} 包含该级别及其以上级别的数组
+     */
     alarmLevelToArray(alarmLevel) {
-      const alarmLevelMap = {
-        1: ["1", "2", "3", "4", "5"],
-        2: ["2", "3", "4", "5"],
-        3: ["3", "4", "5"],
-        4: ["4", "5"],
-        5: ["5"],
-      };
-      return alarmLevelMap[alarmLevel]
+      // 数字越小，告警级别越高，所以高级别应该包含低级别的告警
+      const level = Number(alarmLevel);
+      if (level < 1 || level > 5) {
+        return [];
+      }
+
+      return Array.from({ length: 6 - level }, (_, i) => String(level + i));
     },
   },
 };

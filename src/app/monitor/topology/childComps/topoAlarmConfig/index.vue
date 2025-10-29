@@ -25,7 +25,7 @@
         <section class="system-config alarm-config">
           <header class="title">
             <span class="text">系统设置</span>
-            <span v-if="forms.dataArray.length < 3" class="button border"
+            <span v-if="forms.dataArray.length < 4" class="button border"
               @click="clickRow('+', forms.dataArray.length)"
             >
               <i class="el-icon-plus"></i>
@@ -68,8 +68,8 @@
             </hite-row>
           </section>
         </section>
-
         <hite-row
+          v-if="forms.dataArray.length > 1"
           class="topo-alarm-set-row alarm-custom-config"
           v-for="(form, index) in forms.dataArray"
           :key="index"
@@ -256,5 +256,6 @@
 }
 
 .system-alarm-level-slider {
+
 }
 </style>
