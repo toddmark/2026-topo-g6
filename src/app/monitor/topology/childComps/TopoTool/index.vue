@@ -649,8 +649,10 @@
       height: 40px;
       transition: all 0.3s;
       // for 1024 768
-      overflow-y: hidden;
-      overflow-x: auto;
+      @media screen and (width: 1024px) and (height: 768px) {
+        overflow-y: hidden;
+        overflow-x: auto;
+      }
 
       &.active {
         padding-left: 60px;

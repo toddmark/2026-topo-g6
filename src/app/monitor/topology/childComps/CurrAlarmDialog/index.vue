@@ -176,6 +176,7 @@ export default {
 
   methods: {
     openDialog(resourceId, params = {}) {
+      console.log(`☢️ ~ openDialog ~ params:`, params)
       this.resourceId = resourceId;
       this.title = params.title || "告警信息";
 
@@ -355,13 +356,6 @@ export default {
     min-height: 150px;
     max-height: 450px;
     overflow: auto;
-  }
-}
-.imported-log-wrapper {
-  ::v-deep {
-    .timelineChart-container .chart-wrapper .chart-head {
-      display: none;
-    }
   }
 }
 </style>

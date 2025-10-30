@@ -215,7 +215,7 @@ export default {
         return [];
       }
 
-      return Array.from({ length: 6 - level }, (_, i) => String(level + i));
+      return Array.from({ length: 6 - level }, (_, i) => Number(level + i));
     },
   },
 };

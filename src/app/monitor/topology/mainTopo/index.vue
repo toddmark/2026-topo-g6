@@ -1369,15 +1369,20 @@ export default {
       });
     },
 
+    /**
+     * 将告警级别数字转换为包含该级别及其以上级别的数组
+     * 用于设置告警过滤，数字越大级别越高
+     * @param {number} alarmLevel - 告警级别 (1-5)
+     * @returns {Array<string>} 包含该级别及其以上级别的数组
+     */
     alarmLevelToArray(alarmLevel) {
-      const alarmLevelMap = {
-        1: ["1", "2", "3", "4", "5"],
-        2: ["2", "3", "4", "5"],
-        3: ["3", "4", "5"],
-        4: ["4", "5"],
-        5: ["5"],
-      };
-      return alarmLevelMap[alarmLevel]
+      // 数字越小，告警级别越高，所以高级别应该包含低级别的告警
+      const level = Number(alarmLevel);
+      if (level < 1 || level > 5) {
+        return [];
+      }
+
+      return Array.from({ length: 6 - level }, (_, i) => Number(level + i));
     },
 
     async detectDiscoverySituation() {
