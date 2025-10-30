@@ -58,7 +58,7 @@
                           :readonly="mode == 'review'" maxlength="30"></hite-input>
                       </hite-form-item>
                     </hite-col>
-                    <hite-col v-show="mode == 'review'" :span="12">
+                    <hite-col :span="12">
                       <hite-form-item label="关联资源数" prop="resourceCount" key="resourceCount">
                         <resource-picker
                           v-permission="['monitor:moTemplate:edit']"
