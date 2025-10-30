@@ -63,7 +63,7 @@
                     ref="ipStringInput"
                     placeholder="请输入"
                     type="textarea"
-                    maxlength="99999999"
+                    maxlength="255"
                     :autosize="{ minRows: 2, maxRows: 6 }"
                     @blur="handleIpStringBlur"
                     @focus="handleIpStringFocus"
