@@ -32,6 +32,7 @@
               <hite-button v-if="isSelectHistoryNode" key="batchDelBtn" @click="batchDel">删除</hite-button>
               <hite-button v-if="isSelectHistoryNode" key="delAllBtn" :loading="delBtnLoading" @click="delAll">清空</hite-button>
               <hite-button v-if="$isDevMode()" key="import" @click="openImportAlarmDialog">导入</hite-button>
+              <hite-button v-if="currTreeType == 'ip'" key="addIpAccess" @click="openAddToWhiteListDialog">加入白名单</hite-button>
             </template>
             <template v-slot:row="data">
               <alarm-label v-if="data.column.name === 'alarmLevel'" :value="data.row.alarmLevel"></alarm-label>
@@ -243,6 +244,12 @@
       :visible="importAlarmDialogCfg.visible"
       @import-success="refreshAll"
       @close="closeImportAlarmDialog"
+    />
+    <add-to-white-list-dialog
+      v-if="addToWhiteListDialogCfg.visible"
+      :visible="addToWhiteListDialogCfg.visible"
+      :list="addToWhiteListDialogCfg.list"
+      @close="closeAddToWhiteListDialog"
     />
     <hite-beeper type="websocket" topics="alarm_change" @beep="initAlarmCount"></hite-beeper>
     <hite-beeper type="websocket" topics="alarm_delay_change" @beep="detectDelayAlarm"></hite-beeper>

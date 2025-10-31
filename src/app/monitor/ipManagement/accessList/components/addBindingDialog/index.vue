@@ -44,7 +44,6 @@
         v-model="tableConfig"
         :page="page"
         :searchBar="false"
-        :immediate="false"
         @load="loadPage"
       >
       </hite-main-table>

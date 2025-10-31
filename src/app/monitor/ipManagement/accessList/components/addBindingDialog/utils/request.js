@@ -6,7 +6,7 @@ import { getObject, getArray, getNumber } from "@/utils/index";
 import { queryPage as queryWhiteList } from "../../bindingTable/utils/request";
 
 /**
- * 绑定IP到白名单
+ * 绑定监控
  * @param {Object} params - 请求参数
  * @param {Array} params.data - 要绑定的IP数据列表
  * @returns {Promise<Object>} 返回绑定结果

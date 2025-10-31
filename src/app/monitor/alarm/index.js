@@ -9,7 +9,13 @@ import { deleteAlarm, deleteAllAlarms, downloadAlarmRow } from "./utils/request"
 import RecoverDialog from "./components/recoverDialog/index.vue";
 import BatchRecoverDialog from "./components/batchRecoverDialog/index.vue";
 import ImportAlarmDialog from "./components/importAlarmDialog/index.vue";
-import { getRecoverDialogCfg, getBatchRecoverDialogCfg, getImportAlarmDialogCfg } from "./utils/config";
+import AddToWhiteListDialog from "./components/addToWhiteListDialog/index.vue";
+import {
+  getRecoverDialogCfg,
+  getBatchRecoverDialogCfg,
+  getImportAlarmDialogCfg,
+  getAddToWhiteListDialogCfg,
+} from "./utils/config";
 import { getAlarmTypeArray, getAlarmTypeString } from "./utils/index";
 
 export default {
@@ -19,6 +25,7 @@ export default {
     RecoverDialog,
     BatchRecoverDialog,
     ImportAlarmDialog,
+    AddToWhiteListDialog,
   },
   data() {
     const { treeData } = getTreeData();
@@ -370,6 +377,7 @@ export default {
       debounceUtil: new DebounceUtil(),
       defaultExpandedKeys: getAllKeys(),
       importAlarmDialogCfg: getImportAlarmDialogCfg(),
+      addToWhiteListDialogCfg: getAddToWhiteListDialogCfg(),
     }
 
   },
@@ -637,6 +645,23 @@ export default {
     },
     closeImportAlarmDialog() {
       this.importAlarmDialogCfg = getImportAlarmDialogCfg();
+    },
+    openAddToWhiteListDialog() {
+      const selection = this.$refs.table.getSelection();
+
+      if (selection.length == 0) {
+        this.$message({
+          message: '请至少选择一条记录',
+          type: 'warning'
+        });
+        return
+      }
+
+      this.addToWhiteListDialogCfg.visible = true;
+      this.addToWhiteListDialogCfg.list = JSON.parse(JSON.stringify(selection));
+    },
+    closeAddToWhiteListDialog() {
+      this.addToWhiteListDialogCfg = getAddToWhiteListDialogCfg();
     },
     uploadFile() {
       this.$refs.fileInput.click()

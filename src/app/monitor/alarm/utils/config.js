@@ -89,6 +89,13 @@ export const getBatchRecoverDialogCfg = () => {
   };
 };
 
+export const getAddToWhiteListDialogCfg = () => {
+  return {
+    visible: false,
+    list: [],
+  };
+};
+
 export const getImportAlarmDialogCfg = () => {
   return {
     visible: false,
