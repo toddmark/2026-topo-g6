@@ -269,7 +269,7 @@ const initForm = {
   lineTextColor: getDefaultColor(),
   // 链路下标
   linkLabelType: [],
-  // 卡片风格
+  // 下标背景
   linkSubTitleBgColor: getLinkSubTitleColor(),
   nodeStyle: "normal",
 };

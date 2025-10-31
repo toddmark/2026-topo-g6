@@ -13,7 +13,6 @@ class GraphTool {
   }
 
   clearEagleEye(minimap) {
-    console.log(`☢️ ~ GraphTool ~ clearEagleEye ~ minimap:`, minimap)
     if (this.graph) {
       if (typeof minimap?.updateCanvas === 'function') {
         minimap.updateCanvas();

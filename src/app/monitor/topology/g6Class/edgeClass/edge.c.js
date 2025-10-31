@@ -19,6 +19,9 @@ class EdgeTool {
     ) {
       return getLinkSubTitleColor();
     }
+    if (!edgeModel.config.linkSubTitleBgColor) {
+      return getLinkSubTitleColor();
+    }
     return edgeModel.config?.linkSubTitleBgColor || "#fff";
   }
 

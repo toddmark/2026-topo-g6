@@ -1455,6 +1455,7 @@ const globalConfigApplyElement = (model, config, options = {}) => {
     lineFontSize = 12,
     lineTextColor,
     linkLabelType,
+    linkSubTitleBgColor,
   } = config;
 
   if (model.type.includes("node")) {
