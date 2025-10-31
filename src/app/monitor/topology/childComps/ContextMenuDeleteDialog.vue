@@ -65,7 +65,6 @@ export default {
       this.isResource = false;
     },
     resourceDelete({ deleteGroup, deleteItems }) {
-      console.log(`☢️ ~ resourceDelete ~ deleteGroup, deleteItems:`, deleteGroup, deleteItems)
       this.visible = true;
       this.type = 'resource-node-delete';
       this.deleteItems = deleteItems;
@@ -145,6 +144,7 @@ export default {
       }
 
       this.visible = false;
+      this.init();
     },
     cancel() {
       this.visible = false;
