@@ -109,9 +109,6 @@ export default {
         if (this.mode === "widget") {
           return false;
         }
-        if (isFloatImgById(model.id)) {
-          return false;
-        }
 
         return true;
       };
