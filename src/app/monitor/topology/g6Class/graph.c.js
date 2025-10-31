@@ -12,10 +12,12 @@ class GraphTool {
     }
   }
 
-  clearEagleEye() {
+  clearEagleEye(minimap) {
+    console.log(`☢️ ~ GraphTool ~ clearEagleEye ~ minimap:`, minimap)
     if (this.graph) {
-      // this.graph.emit("afterrender");
-      // todo: 后续优化为minimap 的updateCanvas
+      if (typeof minimap?.updateCanvas === 'function') {
+        minimap.updateCanvas();
+      }
     }
   }
 

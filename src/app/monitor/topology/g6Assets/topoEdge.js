@@ -500,23 +500,16 @@ const TopoEdge = (options, unregister) => {
    * @param {object} cfg - 边的配置项
    * @param {object} options - 配置选项
    * @param {object} options.group - 图形组，用于添加新图形元素
-   * @param {object} options.shape - 边形状对象
    * @param {object} options.config - 配置对象
    * @param {object} options.style - 样式对象
    * @param {object} options.result - 处理结果对象，包含颜色等信息
-   * @param {number} options.totalLength - 边的总长度
-   * @param {boolean} options.needHideText - 是否需要隐藏文本
-   * @param {string} options.stpStatus - STP状态(F:转发,T:阻塞,B:双向阻塞)
-   * @param {boolean} options.showBlock - 是否显示阻塞标记
-   * @param {object} options.pointValue - 点位置对象
+   * @param {object} options.point - 点位置对象
    * @param {string} options.text - 要显示的文本
    * @param {string} options.name - 名称前缀
    */
   function portLabelTextRenderInAfterDraw(cfg, {
-    group, shape, config, style,
-    result, totalLength, needHideText,
-    stpStatus, showBlock,
-    point, text, name
+    group, config, style,
+    result, point, text, name
   }) {
     const portText = group.addShape("text", {
       zIndex: 99,
@@ -593,8 +586,7 @@ const TopoEdge = (options, unregister) => {
       // from 端链路下标
       if ((fromPortAbbr || fromPortName) && showPort && !needHideText) {
         const {portRect: fromPortRect} = portLabelTextRenderInAfterDraw(cfg, {
-          group, shape, config, style, result,
-          totalLength, needHideText, stpStatus, showBlock ,
+          group, config, style, result,
           point: fromPoint, text: fromPortAbbr || fromPortName, name: 'fromPortName'
         });
         const fromPortTextRectSize = fromPortRect.getBBox();
@@ -612,8 +604,7 @@ const TopoEdge = (options, unregister) => {
       if ((toPortAbbr || toPortName) && showPort && !needHideText) {
         const toPoint = shape.getPoint(1 - pointValue);
         const {portRect: toPortRect} = portLabelTextRenderInAfterDraw(cfg, {
-          group, shape, config, style, result,
-          totalLength, needHideText, stpStatus, showBlock ,
+          group, config, style, result,
           point: toPoint, text: toPortAbbr || toPortName, name: 'toPortName'
         });
 

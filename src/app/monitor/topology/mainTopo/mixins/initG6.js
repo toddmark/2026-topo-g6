@@ -27,6 +27,7 @@ export default {
   data() {
     return {
       currentGraphSize: { width: null, height: null },
+      minimap: null,
     };
   },
 
@@ -73,7 +74,7 @@ export default {
       const grid = new G6.Grid({
         img: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIwIDBIMVYxSDIwVjBaIiBmaWxsPSIjREZERkRGIiBmaWxsLW9wYWNpdHk9IjAuNSIvPgo8cGF0aCBkPSJNMSAyMEwxIDBMMi4wMjY1NmUtMDYgMEwyLjAyNjU2ZS0wNiAyMEgxWiIgZmlsbD0iI0RGREZERiIgZmlsbC1vcGFjaXR5PSIwLjUiLz4KPC9zdmc+Cg==",
       });
-      const minimap = new G6.Minimap({
+      this.minimap = new G6.Minimap({
         size: [200, 150],
         className: "topo-tools-minimap",
       });
@@ -223,7 +224,7 @@ export default {
       if (this.mode === "widget") {
         // plugins = [];
       } else {
-        plugins = plugins.concat(minimap);
+        plugins = plugins.concat(this.minimap);
       }
 
       this.graph = new G6.Graph({
