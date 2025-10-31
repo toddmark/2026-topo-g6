@@ -29,10 +29,7 @@ export const getFilterTreeData = (args = {}) => {
         return false;
       }
 
-      // 如果该节点的父节点被设置为隐藏子节点
-      if (parent?.settings?.hidden) {
-        return false;
-      } else if (
+      if (
         temp["cmdb:resource:" + node.name + ":view"] ||
         vm.$ifLikeAdministrator()
       ) {
