@@ -687,7 +687,9 @@ export default {
                   this.$refs.canBeUse.visible = false;
                 }
               } else {
-                this.$refs.canBeUse.visible = false;
+                if (this.$refs.canBeUse) {
+                  this.$refs.canBeUse.visible = false;
+                }
               }
               this.topoData.edges = edgesToG6(
                 data.lines,

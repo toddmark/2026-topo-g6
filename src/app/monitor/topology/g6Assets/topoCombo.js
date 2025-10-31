@@ -1,5 +1,5 @@
 import G6 from "@antv/g6";
-import { formatTextColor } from "./utils";
+import { formatTextColor, getDefaultColor } from "./utils";
 
 const TopoCombo = (options, unregister) => {
   if (unregister) {
@@ -8,6 +8,7 @@ const TopoCombo = (options, unregister) => {
   }
 
   const { labelColor, ref } = options;
+  console.log(`☢️ ~ TopoCombo ~ labelColor:`, labelColor)
   let lastImgSrc = "";
 
   const collapseIcon = (x, y, r) => {
@@ -211,7 +212,7 @@ const TopoCombo = (options, unregister) => {
 
           labelText.attr({
             opacity: showLabel ? 1 : 0,
-            fill: ref.$$theme === "dark" ? "#fff" : "#000",
+            fill: getDefaultColor({color: cfg.labelCfg?.style?.fill}),
             x: Math.round(x),
             y: Math.round(y),
             fontSize: Math.round(fontSize),
