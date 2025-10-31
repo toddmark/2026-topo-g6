@@ -174,7 +174,14 @@ const TopoEdge = (options, unregister) => {
     group.toBack();
   }
 
-  function inAfterDrawHandleTextVisibility(cfg, { group, text }) {
+  /**
+   * 处理文本可见性
+   * @param {object} cfg - 边的配置项
+   * @param {object} options - 配置选项
+   * @param {object} options.group - 图形组
+   * @param {object} options.text - 文本对象
+   */
+  function handleTextVisibilityInAfterDraw(cfg, { group, text }) {
     const mode = ref.graph?.getCurrentMode() || "default";
     let needHideText = false;
 
@@ -196,7 +203,17 @@ const TopoEdge = (options, unregister) => {
     return needHideText;
   }
 
-  function inAfterDrawRenderAlarm(cfg, { group, shape, alarmCount, maxLevel, mode }) {
+  /**
+   * 告警渲染处理
+   * @param {object} cfg - 边的配置项
+   * @param {object} options - 配置选项
+   * @param {object} options.group - 图形组，用于添加新图形元素
+   * @param {object} options.shape - 边形状对象
+   * @param {number} options.alarmCount - 告警数量
+   * @param {number} options.maxLevel - 最大告警级别
+   * @param {string} options.mode - 当前模式
+   */
+  function alarmRenderInAfterDraw(cfg, { group, shape, alarmCount, maxLevel, mode }) {
     // 告警动画处理
     const alarmCircle = shape.getPoint(0.5);
 
@@ -244,7 +261,14 @@ const TopoEdge = (options, unregister) => {
     }
   }
 
-  function inAfterDrawHandleEdgeColor(cfg, { group, path }) {
+  /**
+   * 处理边颜色
+   * @param {object} cfg - 边的配置项
+   * @param {object} options - 配置选项
+   * @param {object} options.group - 图形组
+   * @param {object} options.path - 路径对象
+   */
+  function handleEdgeColorInAfterDraw(cfg, { group, path }) {
     /* 链路颜色逻辑处理
       1 workingState 链路通断
       2 stpStatus 阻塞状态
@@ -264,7 +288,15 @@ const TopoEdge = (options, unregister) => {
     return result;
   }
 
-  function inAfterDrawCalculateBlockPoint(cfg, { shape, stpStatus, totalLength }) {
+  /**
+   * 计算阻塞点
+   * @param {object} cfg - 边的配置项
+   * @param {object} options - 配置选项
+   * @param {object} options.shape - 边形状对象
+   * @param {string} options.stpStatus - STP状态
+   * @param {number} options.totalLength - 总长度
+   */
+  function calculateBlockPointInAfterDraw(cfg, { shape, stpStatus, totalLength }) {
     let blockPoint = shape.getPoint(0.2);
     let showBlock = false;
     let showBothBlock = false;
@@ -317,7 +349,15 @@ const TopoEdge = (options, unregister) => {
     return { blockPoint, showBlock, showBothBlock, pointValue };
   }
 
-  function inAfterDrawRenderBlockPorts({ group, shape, showBothBlock, pointValue }) {
+  /**
+   * 渲染阻塞端口
+   * @param {object} options - 配置选项
+   * @param {object} options.group - 图形组，用于添加新图形元素
+   * @param {object} options.shape - 边形状对象
+   * @param {boolean} options.showBothBlock - 是否显示双向阻塞
+   * @param {number} options.pointValue - 点位置值
+   */
+  function blockPortsRenderInAfterDraw({ group, shape, showBothBlock, pointValue }) {
     if (showBothBlock) {
       const startPoint = shape.getPoint(pointValue);
       const endPoint = shape.getPoint(1 - pointValue);
@@ -345,7 +385,16 @@ const TopoEdge = (options, unregister) => {
     }
   }
 
-  function inAfterDrawHandlePolylineAnchors(cfg, { group, shape, style, result }) {
+  /**
+   * 处理折线锚点
+   * @param {object} cfg - 边的配置项
+   * @param {object} options - 配置选项
+   * @param {object} options.group - 图形组
+   * @param {object} options.shape - 边形状对象
+   * @param {object} options.style - 样式对象
+   * @param {object} options.result - 处理结果对象
+   */
+  function handlePolylineAnchorsInAfterDraw(cfg, { group, shape, style, result }) {
     // 折线锚点逻辑
     if (cfg.type.includes("polyline")) {
       if (cfg.anchorPos) {
@@ -390,148 +439,12 @@ const TopoEdge = (options, unregister) => {
     }
   }
 
-  function inAfterDrawRenderPortLabels(cfg, { group, shape, config, style, result, totalLength, needHideText, stpStatus, showBlock }) {
-    if (cfg?.config?.resourceInfo) {
-      const { fromPortName, toPortName, fromPortAbbr, toPortAbbr } =
-        config.resourceInfo;
-
-      let pointValue = 0.3;
-      if (totalLength <= 200) {
-        pointValue = 0.4;
-      } else if (totalLength <= 250 && totalLength > 200) {
-        pointValue = 0.35;
-      } else if (totalLength <= 500 && totalLength > 250) {
-        pointValue = 0.3;
-      } else {
-        pointValue = 0.2;
-      }
-
-      const fromPoint = shape.getPoint(pointValue);
-      let showPort = config.linkLabelType?.includes("port") || false;
-
-      // from 端链路下标
-      if ((fromPortAbbr || fromPortName) && showPort && !needHideText) {
-        const fromPortText = group.addShape("text", {
-          zIndex: 99,
-          attrs: {
-            x: fromPoint.x + 2,
-            y: fromPoint.y,
-            textAlign: "center",
-            textBaseline: "middle",
-            text: fromPortAbbr || fromPortName,
-            fill: formatTextColor({
-              fill: style?.text?.color || labelColor,
-              ref,
-            }),
-            fontFamily: "Microsoft YaHei", //  解决残影
-            fontSize: config?.fontSize || 12,
-          },
-          // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
-          name: "fromPortName-text-shape",
-        });
-
-        const fromPortTextSize = fromPortText.getBBox();
-        const fromPortRect = group.addShape("rect", {
-          attrs: {
-            width: fromPortTextSize.width + 4,
-            height: fromPortTextSize.height + 4,
-            x: fromPoint.x - fromPortTextSize.width / 2,
-            y: fromPoint.y - fromPortTextSize.height / 2 - 3,
-            fill: EdgeTool.getSubTitleColor(cfg),
-            stroke: result.stroke || "#66bc57",
-          },
-          name: "fromPortName-text-rect",
-        });
-        const fromPortTextRectSize = fromPortRect.getBBox();
-
-        if (stpStatus === "F" && showBlock) {
-          inAfterDrawRenderBlockIndicator({
-            group, shape, showBlock,
-            portTextRectSize: fromPortTextRectSize, config, style,
-            labelColor, ref, portRect: fromPortRect
-          })
-        }
-      }
-
-      // to 端链路下标
-      if ((toPortAbbr || toPortName) && showPort && !needHideText) {
-        const toPoint = shape.getPoint(1 - pointValue);
-        let offsetBlock = 0;
-        if (stpStatus === "T" && showBlock) {
-          offsetBlock = 20;
-          group.addShape("text", {
-            zIndex: 99,
-            attrs: {
-              x: toPoint.x - 20,
-              y: toPoint.y,
-              textAlign: "center",
-              textBaseline: "middle",
-              text: 'B',
-              fill: formatTextColor({
-                fill: style?.text?.color || labelColor,
-                ref,
-              }),
-              fontFamily: "Microsoft YaHei", //  解决残影
-              fontSize: config?.fontSize || 12,
-            },
-            name: "toPortName-text-shape-block-b",
-          })
-          group.addShape("rect", {
-            zIndex: 98,
-            attrs: {
-              width: 12,
-              height: 12,
-              x: toPoint.x - 20 - 6,
-              y: toPoint.y - 6,
-              fill: '#ffd130',
-            },
-            name: "toPortName-text-shape-block-b",
-          })
-        }
-
-        const toPointText = group.addShape("text", {
-          zIndex: 99,
-          attrs: {
-            x: toPoint.x + 2,
-            y: toPoint.y,
-            textAlign: "center",
-            textBaseline: "middle",
-            text: toPortAbbr || toPortName,
-            fill: formatTextColor({
-              fill: style?.text?.color || labelColor,
-              ref,
-            }),
-            fontFamily: "Microsoft YaHei", //  解决残影
-            fontSize: config?.fontSize || 12,
-          },
-          // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
-          name: "toPortName-text-shape",
-        });
-
-        const toPointTextSize = toPointText.getBBox();
-        group.addShape("rect", {
-          attrs: {
-            width: toPointTextSize.width + 4 + offsetBlock,
-            height: toPointTextSize.height + 4,
-            x: toPoint.x - toPointTextSize.width / 2 - offsetBlock,
-            y: toPoint.y - toPointTextSize.height / 2 - 3,
-            fill: EdgeTool.getSubTitleColor(cfg),
-            stroke: result.stroke || "#66bc57",
-          },
-          name: "toPortName-text-rect",
-        });
-      }
-    }
-  }
-
   /**
    * 在绘制后渲染阻塞指示器（Block Indicator）
    * 当STP状态为"F"且需要显示阻塞标志时，在端口上显示"B"标识和黄色背景
    * @param {object} options - 配置选项
    * @param {object} options.group - 图形组，用于添加新图形元素
    * @param {object} options.shape - 边缘形状对象
-   * @param {string} options.stpStatus - STP状态，只有当值为"F"时才显示阻塞标识
-   * @param {boolean} options.showBlock - 是否显示阻塞标识的开关
    * @param {object} options.portTextRectSize - 端口文本矩形尺寸和位置信息
    * @param {object} options.config - 配置对象，包含字体大小等设置
    * @param {object} options.style - 样式对象，包含文本颜色等样式设置
@@ -539,7 +452,7 @@ const TopoEdge = (options, unregister) => {
    * @param {object} options.ref - 引用对象，用于格式化文本颜色
    * @param {object} options.portRect - 端口矩形对象，用于调整宽度和位置
    */
-  function inAfterDrawRenderBlockIndicator({
+  function BlockIndicatorRenderInAfterDraw({
     group, shape, portTextRectSize, config, style,
     labelColor, ref, portRect
   }) {
@@ -581,7 +494,152 @@ const TopoEdge = (options, unregister) => {
     })
   }
 
-  function inAfterDrawHandleDeviceOff(cfg, { group, path, deviceOff, alarmCount }) {
+  /**
+   * 渲染链路端口标签文本
+   * 在链路上显示起始端口和目标端口的名称或缩写
+   * @param {object} cfg - 边的配置项
+   * @param {object} options - 配置选项
+   * @param {object} options.group - 图形组，用于添加新图形元素
+   * @param {object} options.shape - 边形状对象
+   * @param {object} options.config - 配置对象
+   * @param {object} options.style - 样式对象
+   * @param {object} options.result - 处理结果对象，包含颜色等信息
+   * @param {number} options.totalLength - 边的总长度
+   * @param {boolean} options.needHideText - 是否需要隐藏文本
+   * @param {string} options.stpStatus - STP状态(F:转发,T:阻塞,B:双向阻塞)
+   * @param {boolean} options.showBlock - 是否显示阻塞标记
+   * @param {object} options.pointValue - 点位置对象
+   * @param {string} options.text - 要显示的文本
+   * @param {string} options.name - 名称前缀
+   */
+  function portLabelTextRenderInAfterDraw(cfg, {
+    group, shape, config, style,
+    result, totalLength, needHideText,
+    stpStatus, showBlock,
+    point, text, name
+  }) {
+    const portText = group.addShape("text", {
+      zIndex: 99,
+      attrs: {
+        x: point.x + 2,
+        y: point.y,
+        textAlign: "center",
+        textBaseline: "middle",
+        text,
+        fill: formatTextColor({
+          fill: style?.text?.color || labelColor,
+          ref,
+        }),
+        fontFamily: "Microsoft YaHei", //  解决残影
+        fontSize: config?.fontSize || 12,
+      },
+      // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+      name: name + "-text-shape",
+    });
+
+    const portTextSize = portText.getBBox();
+    const portRect = group.addShape("rect", {
+      attrs: {
+        width: portTextSize.width + 4,
+        height: portTextSize.height + 4,
+        x: point.x - portTextSize.width / 2,
+        y: point.y - portTextSize.height / 2 - 3,
+        fill: EdgeTool.getSubTitleColor(cfg),
+        stroke: result.stroke || "#66bc57",
+      },
+      name: name + "-text-rect",
+    });
+
+    return { portRect };
+  }
+
+  /**
+   * 渲染链路端口标签
+   * 在链路上显示起始端口和目标端口的名称或缩写
+   * @param {object} cfg - 边的配置项
+   * @param {object} options - 配置选项
+   * @param {object} options.group - 图形组，用于添加新图形元素
+   * @param {object} options.shape - 边形状对象
+   * @param {object} options.config - 配置对象
+   * @param {object} options.style - 样式对象
+   * @param {object} options.result - 处理结果对象，包含颜色等信息
+   * @param {number} options.totalLength - 边的总长度
+   * @param {boolean} options.needHideText - 是否需要隐藏文本
+   * @param {string} options.stpStatus - STP状态(F:转发,T:阻塞,B:双向阻塞)
+   * @param {boolean} options.showBlock - 是否显示阻塞标记
+   */
+  function portLabelsRenderInAfterDraw(cfg, {
+    group, shape, config, style, result,
+    totalLength, needHideText, stpStatus, showBlock
+  }) {
+    if (cfg?.config?.resourceInfo) {
+      const { fromPortName, toPortName, fromPortAbbr, toPortAbbr } =
+        config.resourceInfo;
+
+      let pointValue = 0.3;
+      if (totalLength <= 200) {
+        pointValue = 0.4;
+      } else if (totalLength <= 250 && totalLength > 200) {
+        pointValue = 0.35;
+      } else if (totalLength <= 500 && totalLength > 250) {
+        pointValue = 0.3;
+      } else {
+        pointValue = 0.2;
+      }
+
+      const fromPoint = shape.getPoint(pointValue);
+      let showPort = config.linkLabelType?.includes("port") || false;
+
+      // from 端链路下标
+      if ((fromPortAbbr || fromPortName) && showPort && !needHideText) {
+        const {portRect: fromPortRect} = portLabelTextRenderInAfterDraw(cfg, {
+          group, shape, config, style, result,
+          totalLength, needHideText, stpStatus, showBlock ,
+          point: fromPoint, text: fromPortAbbr || fromPortName, name: 'fromPortName'
+        });
+        const fromPortTextRectSize = fromPortRect.getBBox();
+
+        if (stpStatus === "F" && showBlock) {
+          BlockIndicatorRenderInAfterDraw({
+            group, shape, showBlock,
+            portTextRectSize: fromPortTextRectSize, config, style,
+            labelColor, ref, portRect: fromPortRect
+          })
+        }
+      }
+
+      // to 端链路下标
+      if ((toPortAbbr || toPortName) && showPort && !needHideText) {
+        const toPoint = shape.getPoint(1 - pointValue);
+        const {portRect: toPortRect} = portLabelTextRenderInAfterDraw(cfg, {
+          group, shape, config, style, result,
+          totalLength, needHideText, stpStatus, showBlock ,
+          point: toPoint, text: toPortAbbr || toPortName, name: 'toPortName'
+        });
+
+        const toPortTextRectSize = toPortRect.getBBox();
+
+        if (stpStatus === "T" && showBlock) {
+          BlockIndicatorRenderInAfterDraw({
+            group, shape, showBlock,
+            portTextRectSize: toPortTextRectSize, config, style,
+            labelColor, ref, portRect: toPortRect
+          })
+        }
+      }
+    }
+  }
+
+  /**
+   * 处理设备离线状态
+   * @param {object} cfg - 边的配置项
+   * @param {object} options - 配置选项
+   * @param {object} options.group - 图形组
+   * @param {object} options.path - 路径对象
+   * @param {boolean} options.deviceOff - 设备是否离线
+   * @param {number} options.alarmCount - 告警数量
+   */
+  function handleDeviceOffInAfterDraw(cfg, { group, path, deviceOff, alarmCount }) {
     if (deviceOff && (alarmCount === 0 || alarmCount === null || alarmCount === undefined)) {
       path.attrs.lineDash = [10, 2, 2, 4];
       // let deviceOffImg = shape.getPoint(0.5);
@@ -598,7 +656,13 @@ const TopoEdge = (options, unregister) => {
     }
   }
 
-  function inAfterDrawHandleStormActive(cfg, { group }) {
+  /**
+   * 处理风暴激活状态
+   * @param {object} cfg - 边的配置项
+   * @param {object} options - 配置选项
+   * @param {object} options.group - 图形组
+   */
+  function handleStormActiveInAfterDraw(cfg, { group }) {
     if (cfg.config?.stormActive) {
       const shape = group.get("children")[0];
       if (shape && shape.getPoint) {
@@ -649,13 +713,13 @@ const TopoEdge = (options, unregister) => {
     const mode = ref.graph?.getCurrentMode() || "default";
 
     // 处理文本可见性
-    const needHideText = inAfterDrawHandleTextVisibility(cfg, { group, text });
+    const needHideText = handleTextVisibilityInAfterDraw(cfg, { group, text });
 
     // 渲染告警
-    inAfterDrawRenderAlarm(cfg, { group, shape, alarmCount, maxLevel, mode });
+    alarmRenderInAfterDraw(cfg, { group, shape, alarmCount, maxLevel, mode });
 
     // 处理边颜色
-    const result = inAfterDrawHandleEdgeColor(cfg, { group, path });
+    const result = handleEdgeColorInAfterDraw(cfg, { group, path });
 
     // 计算阻塞点位置
     const totalLength = shape.getTotalLength();
@@ -664,25 +728,25 @@ const TopoEdge = (options, unregister) => {
       showBlock,
       showBothBlock,
       pointValue
-    } = inAfterDrawCalculateBlockPoint(cfg, { shape, stpStatus, totalLength });
+    } = calculateBlockPointInAfterDraw(cfg, { shape, stpStatus, totalLength });
 
     // 渲染阻塞端口
-    inAfterDrawRenderBlockPorts({ group, shape, showBothBlock, pointValue });
+    blockPortsRenderInAfterDraw({ group, shape, showBothBlock, pointValue });
 
     // 处理折线锚点
-    inAfterDrawHandlePolylineAnchors(cfg, { group, shape, style, result });
+    handlePolylineAnchorsInAfterDraw(cfg, { group, shape, style, result });
 
     // 渲染端口标签
-    inAfterDrawRenderPortLabels(cfg, {
+    portLabelsRenderInAfterDraw(cfg, {
       group, shape, config, style, result,
       totalLength, needHideText, stpStatus, showBlock
     });
 
     // 处理设备离线状态
-    inAfterDrawHandleDeviceOff(cfg, { group, path, deviceOff, alarmCount });
+    handleDeviceOffInAfterDraw(cfg, { group, path, deviceOff, alarmCount });
 
     // 处理风暴激活状态
-    inAfterDrawHandleStormActive(cfg, { group });
+    handleStormActiveInAfterDraw(cfg, { group });
 
     // toBack 非常重要 @antv/g6-pc/es/behavior/create-edge.js 130 行，
     // 因为groupByTypes = false,创建边的时候，需要将边放在最底部
