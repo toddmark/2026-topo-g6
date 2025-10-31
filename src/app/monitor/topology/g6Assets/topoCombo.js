@@ -8,7 +8,6 @@ const TopoCombo = (options, unregister) => {
   }
 
   const { labelColor, ref } = options;
-  console.log(`☢️ ~ TopoCombo ~ labelColor:`, labelColor)
   let lastImgSrc = "";
 
   const collapseIcon = (x, y, r) => {

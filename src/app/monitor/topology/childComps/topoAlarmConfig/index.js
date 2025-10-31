@@ -106,6 +106,11 @@ export default {
       }
 
 
+      const result = this.preCheckDataArray();
+      if (!result) {
+        return;
+      }
+
       this.$refs.form.validate(async (valid) => {
         if (valid) {
           let params = structuredClone(this.forms.dataArray);
@@ -137,6 +142,20 @@ export default {
           return false;
         }
       });
+    },
+    preCheckDataArray() {
+      // 完善这个函数，在函数里面检查forms.dataArray的alamType 是否为空，如果空，返回 false，否则返回true，false的时候，提示告警类型不能为空
+      for (let i = 0; i < this.forms.dataArray.length; i++) {
+        const item = this.forms.dataArray[i];
+        // 检查alarmType是否存在且不为空
+        if (!item.alarmType ||
+            (Array.isArray(item.alarmType) && item.alarmType.length === 0) ||
+            (typeof item.alarmType === 'string' && item.alarmType.trim() === '')) {
+          this.$message.error("告警类型不能为空");
+          return false;
+        }
+      }
+      return true;
     },
 
     getDefaultAlarmConfig() {
