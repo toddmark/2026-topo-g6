@@ -42,6 +42,10 @@ export default {
       this.$emit("clickDefaultAppend");
     },
     handleIptClick() {
+      if (this.readonly) {
+        return;
+      }
+
       // 如果不可编辑，点击时触发默认值
       if (!this.editable) {
         this.handleDefaultAppendClick();

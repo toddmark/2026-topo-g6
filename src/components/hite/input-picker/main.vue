@@ -29,7 +29,7 @@
     </div>
 
     <div
-      v-if="useDefaultAppend"
+      v-if="useDefaultAppend && !readonly"
       class="append"
       @click="handleDefaultAppendClick"
       :title="title"
@@ -87,7 +87,7 @@
     }
   }
 
-  &:hover {
+  &:not(.readonly):hover {
     .picker-ipt-container {
       ::v-deep {
         .el-input__inner {
@@ -111,6 +111,9 @@
       ::v-deep {
         input.el-input__inner[readonly] {
           background: var(--input__inner-disabled-bg);
+          border-top-right-radius: 4px;
+          border-bottom-right-radius: 4px;
+          cursor: default;
         }
       }
     }
