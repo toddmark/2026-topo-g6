@@ -37,6 +37,10 @@ export default {
         return true;
       }
     },
+    isShowSearchMode: {
+      type: Boolean,
+      default: true,
+    },
     immediate: {
       type: Boolean,
       default() {

@@ -315,6 +315,65 @@ const changeSubnetVisible = (args = {}) => {
   });
 };
 
+const queryIpAccessPage = (data) => {
+  return cmdbRequest({
+    url: "api/v1/ip/manager/ipAccess/page",
+    method: "post",
+    data,
+  });
+};
+
+const addIpAccess = (data) => {
+  return cmdbRequest({
+    url: "api/v1/ip/manager/ipAccess",
+    method: "post",
+    data,
+  });
+};
+
+const deleteIpAccess = (ids) => {
+  return cmdbRequest({
+    url: `api/v1/ip/manager/ipAccess/${ids}`,
+    method: "delete",
+  });
+};
+
+const updateWhiteList = (args = {}) => {
+  const { id, whiteList } = args;
+  return cmdbRequest({
+    url: `api/v1/ip/manager/ipAccess/${id}`,
+    method: "post",
+    data: whiteList,
+  });
+};
+
+// 分页查询所有IP范围的白名单
+const pageIpAccessList = (data) => {
+  return cmdbRequest({
+    url: "api/v1/ip/manager/pageIpAccessList",
+    method: "post",
+    data,
+  });
+};
+
+// 全局添加IP准入白名单
+const addIpAccessToAll = (data) => {
+  return cmdbRequest({
+    url: "api/v1/ip/manager/addIpAccess",
+    method: "post",
+    data,
+  });
+};
+
+// 全局删除IP准入白名单
+const deleteIpAccessToAll = (data) => {
+  return cmdbRequest({
+    url: `api/v1/ip/manager/deleteIpAccess`,
+    method: "delete",
+    data,
+  });
+};
+
 export default {
   querySubnet,
   queryPage,
@@ -345,5 +404,12 @@ export default {
   getConfigStatus,
   updateConfigStatus,
   changeSubnetVisible,
+  queryIpAccessPage,
+  addIpAccess,
+  deleteIpAccess,
+  updateWhiteList,
+  pageIpAccessList,
+  addIpAccessToAll,
+  deleteIpAccessToAll,
   // 子网管理 end
 };
