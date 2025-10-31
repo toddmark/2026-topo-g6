@@ -97,13 +97,11 @@
                 </hite-switch>
               </hite-form-item>
             </hite-col>
-            <hite-row>
-              <hite-col :span="24">
-                <hite-form-item label="备份模式" prop="overall">
-                  <hite-radio-group v-model="settingForm.overall" :options="overallOptions" />
-                </hite-form-item>
-              </hite-col>
-            </hite-row>
+            <hite-col :span="24">
+              <hite-form-item label="备份模式" prop="overall">
+                <hite-radio-group v-model="settingForm.overall" :options="overallOptions" />
+              </hite-form-item>
+            </hite-col>
           </hite-row>
         </hite-form>
       </div>
