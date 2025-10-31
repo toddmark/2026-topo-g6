@@ -7,8 +7,12 @@ class CollapseEdge extends EdgeTool {
     this.unCollapseEdge = [];
     this.getParrallelEdge();
   }
-  // 工具栏操作-折叠多链路
+  // 工具栏操作-多链路折叠
   collapseMultiEdge({ graph }) {
+    const mode = graph.getCurrentMode();
+    if (mode !== "default") {
+      return;
+    }
     this.collapseEdges = [];
     this.unCollapseEdge = [];
     Object.keys(this.multiEdges).forEach((key) => {
