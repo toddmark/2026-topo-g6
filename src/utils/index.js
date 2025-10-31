@@ -201,6 +201,16 @@ export function isSystemUpTime({ indicatorName, itemName }) {
   return SYSTEM_UP_TIME === `${indicatorName}.${itemName}`;
 };
 
+export function getPicUrl(code) {
+  code = getString(code).trim();
+
+  if (code != null && code != "") {
+    return code.includes("static") ? code : getUrlByCode(code);
+  }
+}
+
+window.$getPicUrl = getPicUrl;
+
 export function getUrlByCode(code) {
   if (code != null && code != "") {
     return $addVersionOnUrl(`ops/api/v1/icon/download/${code}`);

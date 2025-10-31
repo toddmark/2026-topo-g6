@@ -8,6 +8,7 @@ import {
   getString,
   toLoginPage,
   getUrlByCode,
+  getPicUrl,
   addVersionOnUrl,
   getArray,
   getObject,
@@ -30,6 +31,7 @@ export default {
   path2Value,
   __getDecimalPlaces: getDecimalPlaces,
   $getUrlByCode: getUrlByCode,
+  $getPicUrl: getPicUrl,
   $addVersionOnUrl: addVersionOnUrl,
   $hiteConfirm(message, title, options) {
     return MessageBox.confirm(message, title, options)
