@@ -129,6 +129,15 @@
             >
           </div>
         </hite-dialog>
+
+        <import-dialog
+          v-if="importDialogConfig.visible"
+          :visible="importDialogConfig.visible"
+          :tableConfig="importDialogConfig.tableConfig"
+          :list="importDialogConfig.list"
+          @close="closeImportDialog"
+        ></import-dialog>
+
         <account-change-dialog v-model="accountChangeVisible" @logout="toLogout" />
       </div>
     </div>
