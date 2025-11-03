@@ -86,6 +86,10 @@ export default {
       type: Boolean,
       default: false,
     },
+    fileName: {
+      type: String,
+      default: "",
+    },
   },
   data() {
     return {
@@ -764,7 +768,7 @@ export default {
           minute: '2-digit',
           second: '2-digit'
         }).replace(/[\/:\s]/g, '');
-        const filename = `数据导出_${timestamp}`;
+        const filename = this.fileName || `数据导出_${timestamp}`;
 
         // 导出Excel
         export_json_to_excel({

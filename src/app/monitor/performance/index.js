@@ -20,6 +20,9 @@ export default {
         currentName: this.current,
       });
     },
+    fileName() {
+      return this.__getMetaLabel(this.current);
+    },
   },
   created() {
   },
