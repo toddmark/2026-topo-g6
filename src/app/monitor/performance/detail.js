@@ -41,7 +41,7 @@ export default {
           }
           console.log("update", this.formName);
           const { path } = this.$route;
-          this.$updateVisitedView({
+          this.$setVisitedView({
             path,
             subTitle: val,
             resourceInfo: this.object,

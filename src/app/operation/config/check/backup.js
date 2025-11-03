@@ -38,7 +38,7 @@ export default {
 
     if (resourceLabel) {
       const { path } = this.$route;
-      this.$updateVisitedView({
+      this.$setVisitedView({
         path,
         subTitle: `${resourceLabel}`,
       });

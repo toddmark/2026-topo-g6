@@ -1,4 +1,5 @@
 import { Decimal } from "decimal.js";
+import { debounce } from "lodash";
 import utils from '@/utils/utils';
 import {
   path2Value,
@@ -368,9 +369,12 @@ export default {
       return result;
     });
   },
-  $updateVisitedView(view) {
+  $setVisitedView(view) {
     store.dispatch("tagsView/updateVisitedView", view);
   },
+  $updateVisitedView: debounce(function (view) {
+    store.dispatch("tagsView/updateVisitedView", view);
+  }, 300),
   // 判断是否显示导出按钮（性能管理列表、资源管理列表都在用）
   $isShowExportButton(args = {}) {
     const currentNode = getObject(args.currentNode);

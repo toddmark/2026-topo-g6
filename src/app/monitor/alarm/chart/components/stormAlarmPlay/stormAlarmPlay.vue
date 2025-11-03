@@ -368,7 +368,7 @@ export default {
         const { detectorExpression, alarmLabel } = res.data;
         this.alarmData = res.data;
         this.detectorExpression = detectorExpression;
-        this.$updateVisitedView({
+        this.$setVisitedView({
           path,
           subTitle: alarmLabel,
         });

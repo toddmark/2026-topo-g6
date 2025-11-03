@@ -44,7 +44,7 @@ export default {
   },
   watch: {
     "form.name": {
-      handler: debounce(function (val) {
+      handler: function (val) {
         const { path } = this.$route;
         if (!this.$ifAddMode(this.$route.name)) {
           this.$updateVisitedView({
@@ -52,7 +52,7 @@ export default {
             subTitle: val,
           });
         }
-      }, 300),
+      },
       immediate: true,
     },
   },

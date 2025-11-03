@@ -229,7 +229,7 @@ export default {
         const { data, status, message } = res;
         if (status === 200) {
           const { path, params } = this.$route;
-          this.$updateVisitedView({
+          this.$setVisitedView({
             path,
             subTitle: `${data.label}`,
           });
