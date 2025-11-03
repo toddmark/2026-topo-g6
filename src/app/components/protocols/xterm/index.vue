@@ -62,9 +62,7 @@ export default {
           setTimeout(() => {
             this.term.focus();
             if (this.term.element) {
-              // this.term.element.parentElement.scrollTop += 100;
               this.term.scrollToBottom();
-              console.log('term.scrollToBottom()',this.term);
             }
           }, 1000);
         } else {

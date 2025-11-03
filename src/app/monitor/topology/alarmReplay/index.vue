@@ -430,6 +430,11 @@
     width: 100%;
     overflow: auto;
   }
+  @media screen and (max-width: 1024px) {
+    .time-scan-container {
+      zoom: 1.33;
+    }
+  }
   .time-scan {
     // min-width: 100%;
   }
