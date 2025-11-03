@@ -134,7 +134,11 @@ export default {
         }
         if(searchable) {
           if (item.enum) {
-            const enumsOptions = this.__getOptions(item.enum)
+            const ignoreEnumValue = getArray(item.ignoreEnumValue);
+            const enumsOptions = this.__getOptions(item.enum).filter(
+              (item) => !ignoreEnumValue.includes(item.value)
+            );
+
             columnGroup.push([item, enumsOptions]);
           } else if(item.options) {
             columnGroup.push([item, item.options])

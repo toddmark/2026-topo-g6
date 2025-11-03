@@ -20,7 +20,7 @@ export default {
         columns: [
           { name: "label", label: "发现名称", width: 300, type: "router", router: { name: "discoveryPlanView", params: "id" } },
           { name: "importMode", label: "入库方式", width: 150, widthFixed: true, type: "enum", enum: "discovery_import_mode" },
-          { name: "method", label: "发现方式", type: "enum", enum: "discovery_method", width: 150, widthFixed: true },
+          { name: "method", label: "发现方式", type: "enum", enum: "discovery_method", ignoreEnumValue: ["refresh"], width: 150, widthFixed: true },
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
           { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
         operation: {
