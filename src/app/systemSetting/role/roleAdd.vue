@@ -129,7 +129,7 @@
                   <hite-ip-range
                     v-model="form.ipRange"
                     :multiple="true"
-                    :modes="['subnet', 'range']"
+                    :modes="['ip', 'subnet', 'range']"
                     default-mode="subnet"
                   ></hite-ip-range>
                 </hite-form-item>
