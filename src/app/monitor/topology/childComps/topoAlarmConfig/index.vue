@@ -181,7 +181,7 @@
     padding: 16px;
     height: 128px;
     padding-left: 30px;
-    background: var(--basic-bg-color);
+    background: var(--basic-bg-grey-color);
     border-radius: 4px 4px 4px 4px;
     .alarm-label {
       color: var(--basic-font-color);
@@ -229,8 +229,9 @@
     padding-top: 12px;
     padding-left: 16px;
     height: 128px;
-    background: var(--basic-bg-color);
+    background: var(--basic-bg-grey-color);
     border-radius: 4px 4px 4px 4px;
+    border-bottom: none;
     .alarm-title {
       font-weight: bold;
       margin-bottom: 10px;
