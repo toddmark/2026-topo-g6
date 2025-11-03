@@ -1,6 +1,6 @@
 <template>
-  <div v-hite-keep-size :class="['panelChart-container', {'html-container': form.panel == null}]" v-loading="loading">
-    <div class="panel-wrapper">
+  <div :class="['panelChart-container', {'html-container': form.panel == null}]" v-loading="loading">
+    <div v-hite-keep-size class="panel-wrapper">
       <section class="designer-content" ref="designerContent" v-if="form.panel != null">
         <div class="canvas"
              :style="{width: form.panel.width + 'px', height: form.panel.height + 'px', display: (form.panel.shardType == 2 || form.panel.shardType == 4)? 'flex': 'block'}">
@@ -1790,16 +1790,16 @@ export default {
   margin: 0 auto;
   background: var(--dashboard-chart-bg);
   position: relative;
+  overflow: auto;
 
   &.html-container {
-    min-width: 800px;
+    min-width: 500px;
   }
 
   .panel-wrapper {
     width: 100%;
     height: 100%;
     padding: 10px 10px 10px 10px;
-    overflow: auto;
 
     .designer-content {
       .canvas {
