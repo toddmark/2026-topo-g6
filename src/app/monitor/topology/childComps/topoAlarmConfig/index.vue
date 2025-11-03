@@ -244,6 +244,11 @@
     .alarm-slider {
       margin-left: 24px;
     }
+    ::v-deep {
+      .el-checkbox__label {
+        color: var(--basic-font-color);
+      }
+    }
   }
 }
 
