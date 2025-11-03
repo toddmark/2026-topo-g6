@@ -232,13 +232,14 @@ export default {
         case "topoAlarm":
           topoToolVue.toolConfig.topoAlarm = !topoToolVue.toolConfig.topoAlarm;
           if (topoToolVue.toolConfig.topoAlarm) {
-            const isFixed = this.$$hiteConfig.topo.config.topoAlarm.fixed;
-            if (!isFixed) {
-              const width = topoToolVue.$el.getBoundingClientRect().width;
-              this.$nextTick(() => {
-                this.$refs.topoAlarm.$el.style.width = width + "px";
-              });
-            }
+            // 2025.12.3 后删
+            // const isFixed = this.$$hiteConfig.topo.config.topoAlarm.fixed;
+            // if (!isFixed) {
+            //   const width = topoToolVue.$el.getBoundingClientRect().width;
+            //   this.$nextTick(() => {
+            //     this.$refs.topoAlarm.$el.style.width = width + "px";
+            //   });
+            // }
             TopoAlarmTool.show({ self: this });
           } else {
             TopoAlarmTool.hide({ self: this });
