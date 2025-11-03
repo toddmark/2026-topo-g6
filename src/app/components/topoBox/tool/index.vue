@@ -48,8 +48,8 @@
         <hite-svg-theme icon="#icon-yingyan-kai" />
       </span>
     </el-tooltip>
-    <!-- 快照 -->
-    <el-tooltip key="snapshot" content="快照" placement="bottom">
+    <!-- 截图 -->
+    <el-tooltip key="snapshot" content="截图" placement="bottom">
       <span @click="clickToolItem({ type: 'snapshot' })" class="tools-item">
         <hite-svg-theme :icon="'#icon-kuaizhao'" />
       </span>
