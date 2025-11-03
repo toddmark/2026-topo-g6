@@ -68,7 +68,7 @@ export default {
   },
   watch: {
     "form.label": {
-      handler: debounce(function (val) {
+      handler: function (val) {
         if (!this.form.id) {
           return
         }
@@ -77,7 +77,7 @@ export default {
           path,
           subTitle: val,
         });
-      }, 300),
+      },
       immediate: true,
     },
   },

@@ -28,13 +28,13 @@ export default {
   },
   watch: {
     "form.label": {
-      handler: debounce(function (val) {
+      handler: function (val) {
         const { path } = this.$route;
         this.$updateVisitedView({
           path,
           subTitle: val,
         });
-      }, 300),
+      },
       immediate: true,
     },
   },
@@ -124,7 +124,7 @@ export default {
             if (res.status === 200) {
               this.$message({
                 message: "保存成功",
-                type: 'success'     
+                type: 'success'
               });
               this.getData().then(() => {
                 this.$nextTick(() => {

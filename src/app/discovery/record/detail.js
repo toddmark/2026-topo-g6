@@ -567,7 +567,7 @@ export default {
       }
     },
     "record.name": {
-      handler: debounce(function (val) {
+      handler: function (val) {
         if (this.mode === 'router') {
           const { path } = this.$route;
           this.$updateVisitedView({
@@ -575,7 +575,7 @@ export default {
             subTitle: val,
           });
         }
-      }, 300),
+      },
       immediate: true,
     },
   },

@@ -66,7 +66,7 @@ export default {
                 if(this.$attrs.id == null) {
                   const val = (this.object.ip != null && this.object.ip != '' && this.object.ip.trim()) || (this.object.label != null && this.object.label != '' && this.object.label.trim())
                   const { path } = this.$route;
-                  this.$updateVisitedView({
+                  this.$setVisitedView({
                     path,
                     subTitle: val,
                   });

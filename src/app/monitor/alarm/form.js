@@ -344,7 +344,7 @@ export default {
   },
   watch: {
     "form.alarmLabel": {
-      handler: debounce(function (val) {
+      handler: function (val) {
         console.log("🚀 ~ val:", val);
         const path = this.routePath;
 
@@ -354,7 +354,7 @@ export default {
             subTitle: val,
           });
         }
-      }, 300),
+      },
       immediate: true,
     },
   },

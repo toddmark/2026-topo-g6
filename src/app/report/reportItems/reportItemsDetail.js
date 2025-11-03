@@ -70,13 +70,13 @@ export default {
   },
   watch: {
     "reportName": {
-      handler: debounce(function (val) {
+      handler: function (val) {
         const {path} = this.$route;
         this.$updateVisitedView({
           path,
           subTitle: val,
         });
-      }, 300),
+      },
       immediate: true,
     },
   },
@@ -199,7 +199,7 @@ export default {
                       sortable: false
                     })
                   })
-                  
+
                   let tableConfig = {
                     selectMode: 'null',
                     columns: propLabel,

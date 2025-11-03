@@ -265,13 +265,13 @@ export default {
   },
   watch: {
     "form.label": {
-      handler: debounce(function (val) {
+      handler: function (val) {
         const { path } = this.$route;
         this.$updateVisitedView({
           path,
           subTitle: val,
         });
-      }, 300),
+      },
       immediate: true,
     },
   },
