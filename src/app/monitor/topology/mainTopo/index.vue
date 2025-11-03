@@ -665,14 +665,16 @@ export default {
               });
             })
             .finally(() => {
-              if (this.$store.getters.userInfo.ipRange.length > 0 && data.elements.length > 0) {
-                const subnet = this.$store.getters.userInfo.ipRange;
-                const resultIp = this.$refs.canBeUse.checkIp(data.elements.filter(item => item.ip), subnet);
-                if (!resultIp) {
+              // 是否包含判断权限
+              if (data.authorized) {
+                if (data.authorized.authorized) {
+                  // 隐藏权限控制框
+                  this.$refs.canBeUse.visible = false;
+                } else {
+                  // 显示权限控制框
+                  this.$refs.canBeUse.visible = true;
                   this.changeLoading(false)
                   return;
-                } else {
-                  this.$refs.canBeUse.visible = false;
                 }
               } else {
                 this.$refs.canBeUse.visible = false;
