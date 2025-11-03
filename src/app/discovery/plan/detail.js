@@ -47,7 +47,7 @@ export default {
 
       return {
         method: {
-          ignore: ifAddMode || ifEditMode ? ["refresh"] : [],
+          ignore: ["refresh"],
         },
       };
     },
