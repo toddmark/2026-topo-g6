@@ -55,7 +55,7 @@ const nodesToG6 = (serverNodesData, options) => {
       label: label || "",
     };
 
-    if (['node', 'virtualNode'].includes(item.type)) {
+    if (['node', 'virtualNode', 'topo-node'].includes(item.type)) {
       if (config && config.nodeType) {
         node.type = "lldp-" + config.nodeType;
       } else {
