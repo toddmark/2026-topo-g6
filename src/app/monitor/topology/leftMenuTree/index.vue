@@ -1014,6 +1014,10 @@ export default {
   // border-right: 1px solid var(--leftside-body-border-color);
   height: calc(100vh - 130px);
   background-color: var(--left-menu-bg);
+
+  @media screen and (max-width: 1024px) {
+    height: calc((100vh - 130px) * 1.45);
+  }
   .search-panel {
     position: relative;
     width: calc(100% - 36px);
