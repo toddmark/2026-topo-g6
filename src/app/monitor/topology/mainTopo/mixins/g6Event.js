@@ -199,7 +199,8 @@ export default {
       //   item.toBack();
       // }
       item.toFront();
-      this.sortLayerOrder();
+      //!禁止在拖拽前操作层级逻辑。会导致拖拽的判断不灵敏甚至失效
+      // this.sortLayerOrder();
       this.graph.getEdges().map((item) => {
         // 是否拾取及触发该元素的交互事件。
         item.enableCapture(false);
