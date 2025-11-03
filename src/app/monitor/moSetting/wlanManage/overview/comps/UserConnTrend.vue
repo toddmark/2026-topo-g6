@@ -86,6 +86,7 @@ export default {
       let res = null
       let xData = [];
       let XDataValue = [];
+      this.page = [];
       res = await wlanService.wlanAcLinkTrend({
         "beginTime": this.form.beginTime,
         "endTime": this.form.endTime

@@ -87,6 +87,7 @@ export default {
       let res = null
       let xData = [];
       let XDataValue = [];
+      this.page = [];
       res = await wlanService.wlanAcIfstream({
         "beginTime": this.form.beginTime,
         "endTime": this.form.endTime
