@@ -547,5 +547,11 @@ export default {
     getDragImg() {
       return require(`@static/images/topo/toolbarBtn/drag-${this.$$theme}.svg`);
     },
+    getStyle() {
+      const tabsLength = this.tabs.length;
+      return {
+        height: tabsLength > 1 ?  '255px' : '290px',
+      };
+    }
   },
 };

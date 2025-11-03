@@ -8,7 +8,7 @@
       <img @mousedown="mousedown" :src="getDragImg()" draggable="false" />
     </div>
     <!-- -->
-    <el-tabs class="alarm-tabs" v-model="activeName" @tab-click="handleClick">
+    <el-tabs v-if="tabs.length > 1" class="alarm-tabs" v-model="activeName" @tab-click="handleClick">
       <el-tab-pane
         v-for="tab in tabs"
         :name="tab.index"
@@ -19,6 +19,7 @@
     </el-tabs>
     <hite-main-table
       class="alarm-table"
+      :style="getStyle()"
       v-if="tableLoaded"
       ref="table"
       v-model="tableConfig"
@@ -197,14 +198,16 @@
   </div>
 </template>
 
-<script src="./index.js"></script>
+<script src="./index.js">
+import { getStyle } from 'element-ui/src/utils/dom.js';
+
+</script>
 
 <style lang="scss" scoped>
 .topo-alarm-container {
   position: relative;
   background: var(--basic-bg-color);
   z-index: 1;
-  border-top: 1px solid var(--leftside-body-border-color);
   width: 100%;
 
   ::v-deep {
@@ -284,10 +287,10 @@
     }
   }
 }
-.alarm-table {
-  height: 255px;
-}
+// .alarm-table {
+// }
 .alarm-tabs {
+  border-top: 1px solid var(--leftside-body-border-color);
   ::v-deep {
     .el-tabs__nav-wrap {
       padding: 0 16px;
