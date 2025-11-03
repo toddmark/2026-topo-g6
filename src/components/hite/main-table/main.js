@@ -1,8 +1,8 @@
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 import { getArray } from "@/utils/index";
-import { IfTypeIsDate, getAdvancedSearchable } from "./utils/index";
+import { exportToExcel } from "@/utils/exceljsUtil";
+import { IfTypeIsDate, getAdvancedSearchable, exportExcel } from "./utils/index";
 import { getDatePickerOptions } from "./utils/config";
-import { export_json_to_excel } from "@/utils/Export2Excel";
 
 export default {
   name: "HiteMainTable",
@@ -523,7 +523,7 @@ export default {
                 originalCondition.condition = "OR";
                 newCondition.condition = "OR";
                 newCondition.comparison = "EQ";
-                console.log('ft',ft);
+
                 newFilters.push(this.__newFilter(originalCondition));
                 if (!this.IfTypeIsDate(ft.type)) {
                   newFilters.push(this.__newFilter(newCondition));
@@ -694,94 +694,15 @@ export default {
     quickFilterChange(val) {
       this.onKeywordSearch();
     },
-    snapshot() {
-      if (!this.page || this.page.length === 0) {
-        this.$message.warning('当前无数据可导出');
-        return;
-      }
-
+    async snapshot() {
       this.snapshotLoading = true;
-
       try {
-        // 获取可见的列配置（排除操作列等）
-        const visibleColumns = this.config.columns.filter(column => {
-          // 排除隐藏列
-          if (typeof column.hidden === 'function' && column.hidden()) {
-            return false;
-          }
-          if (column.hidden === true) {
-            return false;
-          }
-          // 排除操作列
-          if (column.type === 'operation' || column.type === 'expand') {
-            return false;
-          }
-          return true;
+        await exportExcel({
+          page: this.page,
+          columns: this.config.columns,
+          fileName: this.fileName,
+          vm: this
         });
-
-        // 构建表头
-        const header = visibleColumns.map(column => column.label || column.name);
-
-        // 构建数据
-        const data = this.page.map(row => {
-          return visibleColumns.map(column => {
-            const { name: columnName,  } = column;
-            let value = row[columnName];
-
-            // 处理枚举值
-            if (column.enum && value != null) {
-              const enumOptions = this.__getOptions(column.enum);
-              const matchedOption = enumOptions?.find(opt => opt.value === value);
-              if (matchedOption) {
-                value = matchedOption.label;
-              }
-            }
-            // 处理自定义选项
-            else if (column.options && value != null) {
-              const matchedOption = column.options.find(opt => opt.value === value);
-              if (matchedOption) {
-                value = matchedOption.label;
-              }
-            }
-            // 处理布尔值
-            else if (typeof value === 'boolean') {
-              value = value ? '是' : '否';
-            } else if (column.type === "perf") {
-              value = this.$refs.table.getPerfCellValue(row, column)
-            }
-            // 处理null/undefined
-            else if (value == null) {
-              value = '';
-            }
-
-            return value;
-          });
-        });
-
-        // 生成文件名（使用当前时间戳）
-        const now = new Date();
-        const timestamp = now.toLocaleString('zh-CN', {
-          year: 'numeric',
-          month: '2-digit',
-          day: '2-digit',
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit'
-        }).replace(/[\/:\s]/g, '');
-        const filename = this.fileName || `数据导出_${timestamp}`;
-
-        // 导出Excel
-        export_json_to_excel({
-          header,
-          data,
-          filename,
-          autoWidth: true,
-          bookType: 'xlsx'
-        });
-
-        this.$message.success('导出成功');
-      } catch (error) {
-        console.error('导出失败:', error);
       } finally {
         this.snapshotLoading = false;
       }
