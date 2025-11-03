@@ -83,7 +83,7 @@ const TopoNode = (options, unregister) => {
             // img: '/static/images/login.svg',
             // img: '/static/images/health_100.svg',
             // img: '/static/images/clod1.png',
-
+            blend: 'luminosity', // 这种混合模式可以创建灰度效果
           },
           name: 'node-image-shape',
           draggable: true,

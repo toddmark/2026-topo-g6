@@ -109,7 +109,7 @@
 </template>
 
 <script>
-import timeTaskService from "@/api/systemSetting/timetTask/timeTaskService";
+import timeTaskService from "@/api/systemSetting/timeTask/timeTaskService";
 import TimeTaskRecord from "../timeTaskRecord/index.vue";
 
 export default {

@@ -694,7 +694,9 @@ export default {
       });
 
       graph.on("combo:dragend", (evt) => {
-        this.$refs.topoTool.showSaveTip = true;
+        if (this.$refs.topoTool.showSaveTip) {
+          this.$refs.topoTool.showSaveTip = true;
+        }
         this.unSaveChange = true;
         // this.graph.get('canvas').set('localRefresh', true)
         const { item } = evt;
