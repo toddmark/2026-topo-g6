@@ -6,6 +6,27 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "45958179",
+      "name": "快照",
+      "font_class": "kuaizhao1",
+      "unicode": "e70d",
+      "unicode_decimal": 59149
+    },
+    {
+      "icon_id": "45882549",
+      "name": "端口-不显示",
+      "font_class": "duankou-buxianshi1",
+      "unicode": "e70b",
+      "unicode_decimal": 59147
+    },
+    {
+      "icon_id": "45882548",
+      "name": "端口-显示",
+      "font_class": "duankou-xianshi1",
+      "unicode": "e70c",
+      "unicode_decimal": 59148
+    },
+    {
       "icon_id": "45758138",
       "name": "链路展开",
       "font_class": "lianluzhankai",

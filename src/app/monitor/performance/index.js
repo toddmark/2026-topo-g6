@@ -36,7 +36,6 @@ export default {
       tableLoaded: false,
       current: "",
       currentNode: null,
-      exportResourceLoading: false,
       searchedModel: null, // 当前搜索的model
       formName: "",
       page: [],
@@ -268,14 +267,6 @@ export default {
       } else if (action === "stop") {
         this.stop(row);
       }
-    },
-    exportResource() {
-      const config = { metaClass: this.current, ...this.searchedModel }
-
-      this.exportResourceLoading = true;
-      downloadResource(config).finally(() => {
-        this.exportResourceLoading = false;
-      });
     },
     goConfig(row) {
       this.$refs.resourcePerformanceView.openDialog(row.metaClass, row.id, "resource");

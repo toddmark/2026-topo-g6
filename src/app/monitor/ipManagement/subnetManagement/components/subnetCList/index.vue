@@ -28,23 +28,23 @@
       </template>
       <template #headers-right>
         <el-button
-          class="right-icon icon-button"
-          key="importResInfo"
-          title="更新资产信息"
-          :loading="importResInfoLoading"
-          @click="openImportResInfoDialog"
-          ><i v-if="!importResInfoLoading" class="iconfont"
-            >&#xe704;</i
-          ></el-button
-        >
-        <el-button
-          class="right-icon icon-button"
+          class="icon-button"
           key="exportResource"
           title="导出"
           :loading="exportResourceLoading"
           @click="exportResource"
           ><i v-if="!exportResourceLoading" class="iconfont"
             >&#xe6fb;</i
+          ></el-button
+        >
+        <el-button
+          class="icon-button"
+          key="importResInfo"
+          title="更新资产信息"
+          :loading="importResInfoLoading"
+          @click="openImportResInfoDialog"
+          ><i v-if="!importResInfoLoading" class="iconfont"
+            >&#xe704;</i
           ></el-button
         >
       </template>

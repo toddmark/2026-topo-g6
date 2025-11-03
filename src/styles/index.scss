@@ -1103,15 +1103,6 @@ aside {
       float: left;
       margin-top: 8px;
     }
-    & > .right-icon {
-      float: right;
-      width: 32px;
-      height: 32px;
-      .iconfont {
-        font-size: 16px;
-        color: #39ADFF;
-      }
-    }
     .input-with-select {
       width: 400px;
     }
@@ -1153,11 +1144,45 @@ aside {
       border-top: 8px solid var(--basic-bg-color);
       border-bottom: 8px solid var(--basic-bg-color);
     }
+    .float-right-pop {
+      .divider {
+        margin-top: 10px;
+        margin-bottom: 10px;
+      }
+    }
+    .header-right-filters {
+      margin-left: 4px;
+    }
+    .headers-right {
+      float: right;
+      margin-left: -4px;
+      & .icon-button {
+        width: 32px;
+        height: 32px;
+        margin-right: 0;
+        margin-left: 4px;
+        & + .icon-button {
+          margin-left: 0;
+        }
+        .iconfont {
+          font-size: 16px;
+          color: #39ADFF;
+        }
+      }
+    }
     .el-button {
       margin-right: 4px;
     }
     .el-button + .el-button {
       margin-left: 0;
+    }
+
+    .float-right {
+      float: right;
+
+      .el-button {
+        margin-right: 1px;
+      }
     }
   }
 
