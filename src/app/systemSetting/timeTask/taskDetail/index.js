@@ -331,7 +331,7 @@ export default {
       this.form.actionList.splice(index, 1);
     },
     checkCron() {
-      const cronReg = /^\s*($|#|\w+\s*=|(\?|\*|(?:[0-5]?\d)(?:(?:-|\/|\,)(?:[0-5]?\d))?(?:,(?:[0-5]?\d)(?:(?:-|\/|\,)(?:[0-5]?\d))?)*)\s+(\?|\*|(?:[0-5]?\d)(?:(?:-|\/|\,)(?:[0-5]?\d))?(?:,(?:[0-5]?\d)(?:(?:-|\/|\,)(?:[0-5]?\d))?)*)\s+(\?|\*|(?:[01]?\d|2[0-3])(?:(?:-|\/|\,)(?:[01]?\d|2[0-3]))?(?:,(?:[01]?\d|2[0-3])(?:(?:-|\/|\,)(?:[01]?\d|2[0-3]))?)*)\s+(\?|\*|(?:0?[1-9]|[12]\d|3[01])(?:(?:-|\/|\,)(?:0?[1-9]|[12]\d|3[01]))?(?:,(?:0?[1-9]|[12]\d|3[01])(?:(?:-|\/|\,)(?:0?[1-9]|[12]\d|3[01]))?)*)\s+(\?|\*|(?:[1-9]|1[012])(?:(?:-|\/|\,)(?:[1-9]|1[012]))?(?:L|W)?(?:,(?:[1-9]|1[012])(?:(?:-|\/|\,)(?:[1-9]|1[012]))?(?:L|W)?)*|\?|\*|(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)(?:(?:-)(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC))?(?:,(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)(?:(?:-)(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC))?)*)\s+(\?|\*|(?:[0-6])(?:(?:-|\/|\,|#)(?:[0-6]))?(?:L)?(?:,(?:[0-6])(?:(?:-|\/|\,|#)(?:[0-6]))?(?:L)?)*|\?|\*|(?:MON|TUE|WED|THU|FRI|SAT|SUN)(?:(?:-)(?:MON|TUE|WED|THU|FRI|SAT|SUN))?(?:,(?:MON|TUE|WED|THU|FRI|SAT|SUN)(?:(?:-)(?:MON|TUE|WED|THU|FRI|SAT|SUN))?)*)(|\s)+(\?|\*|(?:|\d{4})(?:(?:-|\/|\,)(?:|\d{4}))?(?:,(?:|\d{4})(?:(?:-|\/|\,)(?:|\d{4}))?)*))$/;
+      const cronReg = /^\s*($|#|\w+\s*=|(\?|\*|(?:[0-5]?\d)(?:(?:-|\/|\,)(?:[0-5]?\d))?(?:,(?:[0-5]?\d)(?:(?:-|\/|\,)(?:[0-5]?\d))?)*)\s+(\?|\*|(?:[01]?\d|2[0-3])(?:(?:-|\/|\,)(?:[01]?\d|2[0-3]))?(?:,(?:[01]?\d|2[0-3])(?:(?:-|\/|\,)(?:[01]?\d|2[0-3]))?)*)\s+(\?|\*|(?:0?[1-9]|[12]\d|3[01])(?:(?:-|\/|\,)(?:0?[1-9]|[12]\d|3[01]))?(?:,(?:0?[1-9]|[12]\d|3[01])(?:(?:-|\/|\,)(?:0?[1-9]|[12]\d|3[01]))?)*)\s+(\?|\*|(?:[1-9]|1[012])(?:(?:-|\/|\,)(?:[1-9]|1[012]))?(?:L|W)?(?:,(?:[1-9]|1[012])(?:(?:-|\/|\,)(?:[1-9]|1[012]))?(?:L|W)?)*|\?|\*|(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)(?:(?:-)(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC))?(?:,(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)(?:(?:-)(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC))?)*)\s+(\?|\*|(?:[0-6])(?:(?:-|\/|\,|#)(?:[0-6]))?(?:L)?(?:,(?:[0-6])(?:(?:-|\/|\,|#)(?:[0-6]))?(?:L)?)*|\?|\*|(?:MON|TUE|WED|THU|FRI|SAT|SUN)(?:(?:-)(?:MON|TUE|WED|THU|FRI|SAT|SUN))?(?:,(?:MON|TUE|WED|THU|FRI|SAT|SUN)(?:(?:-)(?:MON|TUE|WED|THU|FRI|SAT|SUN))?)*)(|\s)+(\?|\*|(?:|\d{4})(?:(?:-|\/|\,)(?:|\d{4}))?(?:,(?:|\d{4})(?:(?:-|\/|\,)(?:|\d{4}))?)*))$/;
       if (cronReg.test(this.form.cron)) {
         this.form.cron = this.form.cron;
         this.lastCron = this.form.cron;
@@ -340,7 +340,62 @@ export default {
       }
     },
     handleIpAddressChange(data) {
-      console.log('data',data);
+      // 如果data包含资源信息，则查询该资源的访问凭据
+      if (data && data.id) {
+        this.fetchResourceCredential(data.id);
+      }
+    },
+
+    // 查询资源访问凭据的方法
+    fetchResourceCredential(resourceId) {
+      // 引入凭据服务
+      import('@/api/monitor/credentialService').then(credentialServiceModule => {
+        const credentialService = credentialServiceModule.default;
+
+        credentialService.getResourceCredential(resourceId).then(res => {
+          if (res.status === 200) {
+            console.log('Resource credentials:', res.data);
+            // 检查返回的数据中是否有jdbc协议的凭证
+            if (res.data) {
+              for (let key in res.data) {
+                if (res.data[key].protocol === 'jdbc') {
+                  // 使用credentialService.get查询访问凭据详情
+                  this.fetchJdbcCredentialDetail(credentialService, res.data[key]);
+                  break;
+                }
+              }
+            }
+            // 这里可以处理凭据数据，例如保存到组件数据中或用于其他业务逻辑
+            // this.resourceCredentials = res.data;
+          } else {
+            console.error('Failed to fetch resource credentials:', res.message);
+          }
+        }).catch(err => {
+          console.error('Error fetching resource credentials:', err);
+        });
+      });
+    },
+
+    // 查询JDBC凭证详情的方法
+    fetchJdbcCredentialDetail(credentialService, jdbcCredential) {
+      credentialService.get(jdbcCredential.credential).then(res => {
+        if (res.status === 200) {
+          console.log('JDBC Credential detail:', res.data);
+          // 将返回的数据res.data.parameters填充到dialogForm.param中
+          if (res.data && res.data.parameters) {
+            this.dialogForm.param.port = res.data.parameters.port;
+            this.dialogForm.param.username = res.data.parameters.username;
+            this.dialogForm.param.password = res.data.parameters.password;
+            this.dialogForm.param.resource = res.data.parameters.resource;
+          }
+          // 这里可以处理JDBC凭证详细信息
+          // this.jdbcCredentialDetail = res.data;
+        } else {
+          console.error('Failed to fetch JDBC credential detail:', res.message);
+        }
+      }).catch(err => {
+        console.error('Error fetching JDBC credential detail:', err);
+      });
     },
   },
 };
