@@ -1,42 +1,25 @@
 <template>
   <div class="container trap-container">
-    <left-right-template :leftWidth="260" height="100%">
-      <div class="leftsideBody" slot="leftside">
-        <div class="search-wrapper">
-          <hite-input placeholder="关键字查询" v-model="filterText" class="search-input">
-            <div class="search-suffix" slot="suffix">
-              <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
-            </div>
-          </hite-input>
-        </div>
-        <div class="tree-wrapper">
-          <hite-tree class="filter-tree" :data="treeData" :props="defaultProps" :highlight-current="true"
-            :expand-on-click-node="false" node-key="name" default-expand-all :filter-node-method="(value, data, node) => this.$filterNode(value, data, node, defaultProps.label)"
-            @current-change="nodeClick" ref="tree">
-          </hite-tree>
-        </div>
-      </div>
-      <div class="rightsideBody" slot="rightside">
-        <div class="right-flexible-wrapper">
-          <hite-main-table ref="table" v-model="tableTab" v-if="showTable" :page="page" @load="queryTrapList">
-            <template #headers>
-              <!-- <hite-button @click="settingTrap">设置</hite-button> -->
-              <hite-button key="del" @click="batchDelTrap" permission="monitor:trap:del">删除</hite-button>
-              <hite-button key="download" @click="openSltTbDlg">归档下载</hite-button>
+    <div class="main-wrapper">
+      <div class="main-content">
+        <hite-main-table ref="table" v-model="tableTab" v-if="showTable" :page="page" @load="queryTrapList">
+          <template #headers>
+            <!-- <hite-button @click="settingTrap">设置</hite-button> -->
+            <hite-button key="del" @click="batchDelTrap" permission="monitor:trap:del">删除</hite-button>
+            <hite-button key="download" @click="openSltTbDlg">归档下载</hite-button>
+          </template>
+          <template v-slot:row="data">
+            <template v-if="data.column.name =='manageIp'">
+              <a
+                @click="toResourceView(data.row)"
+                style="color:#18AFFF">
+                {{ data.row.manageIp}}
+              </a>
             </template>
-            <template v-slot:row="data">
-              <template v-if="data.column.name =='manageIp'">
-                <a
-                  @click="toResourceView(data.row)"
-                  style="color:#18AFFF">
-                  {{ data.row.manageIp}}
-                </a>
-              </template>
-            </template>
-          </hite-main-table>
-        </div>
+          </template>
+        </hite-main-table>
       </div>
-    </left-right-template>
+    </div>
     <hite-dialog title="设置" :visible.sync="dialogSettingTrapVisible" width="400px" @close="closeSettingTrapDialog">
       <div class="dialog-wrapper" v-loading="settingTrapFormLoading">
         <hite-form :model="settingTrapForm" :rules="settingTrapRules" label-position="left" label-width="80px"
@@ -68,6 +51,8 @@
       @close="closeSltTbDlg"
     />
     <!-- <hite-beeper type="websocket" topics="monitor_trap_change" @beep="refreshData"></hite-beeper> -->
+      </div>
+    </div>
   </div>
 </template>
 

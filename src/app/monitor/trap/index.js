@@ -17,14 +17,7 @@ export default {
   },
   data() {
     return {
-      filterText: '',
       treeData: [],
-      defaultProps: {
-        children: 'child',
-        label: function (data, node) {
-          return data.label + "(" + data.count + ")"
-        }
-      },
       showTable: false,
       config: {
         resourceClass: null,
@@ -86,11 +79,6 @@ export default {
       sltTbDlgCfg: getSltTbDlgCfg(),
     }
   },
-  watch: {
-    filterText(val) {
-      this.$refs.tree.filter(val);
-    },
-  },
   created() {
     this.refreshTree().then(res => {
       if (this.treeData && this.treeData.length > 0) {
@@ -104,9 +92,6 @@ export default {
           this.config.filters = [filterUtils.newFilter({column: "resourceClass", comparison: "IS_N"})]
         }
         this.showTable = true
-        this.$nextTick(() => {
-          this.$refs.tree.setCurrentKey(firstName);
-        })
       } else {
         this.showTable = true
       }
@@ -257,18 +242,6 @@ export default {
           })
         })
       })
-    },
-    nodeClick(data, node) {
-      if (data.name != null && data.name != '' && data.name != "-1") {
-        this.config.resourceClass = []
-        this.config.filters = []
-        this.addMetaClass(data.name, this.config.resourceClass)
-        this.$refs.table.reloadData();
-      } else if (data.name == "-1") {
-        this.config.resourceClass = null
-        this.config.filters = [filterUtils.newFilter({column: "resourceClass", comparison: "IS_N"})]
-        this.$refs.table.reloadData();
-      }
     },
     addMetaClass(name, arr) {
       arr.push(name)
