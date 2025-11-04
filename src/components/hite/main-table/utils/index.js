@@ -21,9 +21,11 @@ export const getAdvancedSearchable = (args = {}) => {
  * @param {Array} options.columns 列配置
  * @param {String} [options.fileName] 导出的文件名
  * @param {Object} options.vm Vue实例
+ * @param {Function} [options.getCellStyle] 获取单元格样式的回调函数
+ * @param {Function} [options.getColumnWidth] 获取列宽的回调函数
  * @returns {Promise<void>}
  */
-export async function exportExcel({ page, columns, fileName, vm }) {
+export async function exportExcel({ page, columns, fileName, vm, getCellStyle, getColumnWidth }) {
   if (!page || page.length === 0) {
     vm.$message.warning('当前无数据可导出');
     return;
@@ -109,29 +111,12 @@ export async function exportExcel({ page, columns, fileName, vm }) {
       // 确保 rowData.style 对象存在
       if (!rowData.style) rowData.style = {};
 
-      // 添加条件样式
-      if ((columnName === 'monitorState' || column.name === 'monitorState')) {
-        // 管理状态列：启用(绿色#339f28)，停用(红色#F84040)
-        const fontColor = value === '启用' ? 'FF339F28' : 'FFF84040';
-        const colKey = columnName || column.name;
-        rowData.style[colKey] = {
-          font: {
-            color: { argb: fontColor },
-            bold: false
-          }
-        };
-      }
-      else if ((columnName === 'workingState' || column.name === 'workingState')) {
-        // 运行状态列：在线(绿色#339f28)，离线(红色#F84040)，未知(灰色#979797)
-        const fontColor = value === '在线' ? 'FF339F28' :
-                        value === '离线' ? 'FFF84040' : 'FF979797';
-        const colKey = columnName || column.name;
-        rowData.style[colKey] = {
-          font: {
-            color: { argb: fontColor },
-            bold: false
-          }
-        };
+      // 使用回调函数处理单元格样式
+      if (getCellStyle && typeof getCellStyle === 'function') {
+        const cellStyle = getCellStyle({ columnName, column, value, row });
+        if (cellStyle) {
+          rowData.style[columnName] = cellStyle;
+        }
       }
     });
     return rowData;
@@ -155,11 +140,13 @@ export async function exportExcel({ page, columns, fileName, vm }) {
 
     // 设置列宽配置
     const columnWidths = {};
-    
-    // 为连续运行时长列设置固定宽度
-    const runtimeColumn = headers.find(h => h.header === '连续运行时长' || h.key === 'runtime');
-    if (runtimeColumn) {
-      columnWidths[runtimeColumn.key] = 20; // 设置固定宽度为20个字符
+
+    // 使用回调函数处理列宽
+    if (getColumnWidth && typeof getColumnWidth === 'function') {
+      const customColumnWidths = getColumnWidth({ headers, columns: visibleColumns });
+      if (customColumnWidths && typeof customColumnWidths === 'object') {
+        Object.assign(columnWidths, customColumnWidths);
+      }
     }
 
     // 导出Excel

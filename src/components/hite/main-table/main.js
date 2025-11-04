@@ -28,6 +28,16 @@ export default {
         return false;
       }
     },
+    // Excel导出时的单元格样式回调函数
+    exportExcelGetCellStyle: {
+      type: Function,
+      default: null
+    },
+    // Excel导出时的列宽计算回调函数
+    exportExcelGetColumnWidth: {
+      type: Function,
+      default: null
+    },
     sortable: {
       type: [Boolean, String],
       default: "custom",
@@ -701,7 +711,9 @@ export default {
           page: this.page,
           columns: this.config.columns,
           fileName: this.fileName,
-          vm: this
+          vm: this,
+          getCellStyle: this.exportExcelGetCellStyle,
+          getColumnWidth: this.exportExcelGetColumnWidth
         });
       } finally {
         this.snapshotLoading = false;
