@@ -169,30 +169,15 @@ export default {
             }
           },
           {
-            name: "recoverReason", label: "恢复原因", type: 'enum', options: [{
-              label: '自动恢复',
-              value: 'AUTO_RECOVER'
-            }, {
-              label: '人工恢复',
-              value: 'ARTIFICIAL_RECOVER'
-            }, {
-              label: '规则更新',
-              value: 'DETECTOR_UPDATE'
-            }, {
-              label: '规则移除',
-              value: 'DETECTOR_REMOVE'
-            }, {
-              label: '规则停用',
-              value: 'DETECTOR_STOP'
-            }, {
-              label: '资源停用',
-              value: 'RESOURCE_STOP'
-            }, {
-              label: '资源删除',
-              value: 'RESOURCE_DELETED'
-            }], width: 100, widthFixed: true, hidden: () => {
-              return this.config.alarmStatus == 'ALARM'
-            }
+            name: "recoverReason",
+            label: "恢复原因",
+            type: "enum",
+            enum: "alarm_recover_reason",
+            width: 100,
+            widthFixed: true,
+            hidden: () => {
+              return this.config.alarmStatus == "ALARM";
+            },
           },
         ],
         operation: {
