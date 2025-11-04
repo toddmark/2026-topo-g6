@@ -92,9 +92,6 @@ export default {
           this.config.filters = [filterUtils.newFilter({column: "resourceClass", comparison: "IS_N"})]
         }
         this.showTable = true
-        this.$nextTick(() => {
-          this.$refs.tree.setCurrentKey(firstName);
-        })
       } else {
         this.showTable = true
       }
