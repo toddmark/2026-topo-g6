@@ -167,6 +167,7 @@ export default {
         params: this.resourceId,
         condition: 'and'
       }))
+      config.resourceId = this.resourceId;
 
       alarmService
         .queryAlarmList(config)
