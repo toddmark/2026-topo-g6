@@ -123,7 +123,7 @@
 
               <div class="help-item">
                 <div class="help-item-img">
-                  <svg-icon icon-class="lldp-loop-block-port" style="width: 60px; height: 20px;" />
+                  <img src="@static/images/topo/help/rBlockPort.svg" alt="" />
                 </div>
                 <div class="help-item-text">
                   阻塞链路与端口
