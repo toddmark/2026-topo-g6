@@ -265,62 +265,7 @@ const TopoNode = (options, unregister) => {
         //   });
         // }
 
-        if (!config.isVirtualNode && config.hasDeleted) {
-          // delete icon
-          group.addShape('rect', {
-            attrs: {
-              x: 0,
-              y: 0,
-              width,
-              height,
-              radius: 4, // 左上、右上、右下、左下
-              fill: "#8AB2FF",
-              fillOpacity: 0.2,
-            },
-            name: 'delete-node-rect-shape',
-            draggable: true,
-          });
-
-          group.addShape('image', {
-            attrs: {
-              x: (width - width / 50 * 25) / 2,
-              y: (height - width / 50 * 25) / 2,
-              width: width / 50 * 25,
-              height: width / 50 * 25,
-              img: '/static/images/topo/hasDelete.svg',
-            },
-            name: 'delete-node-image-shape',
-            draggable: true,
-          });
-        } else if (config.resourceInfo?.workingState?.toUpperCase() === 'OFFLINE') {
-          // offline icon
-          group.addShape('rect', {
-            attrs: {
-              x: 0,
-              y: 0,
-              width,
-              height,
-              radius: 4, // 左上、右上、右下、左下
-              fill: "#e6363e",
-              fillOpacity: 0.2,
-            },
-            name: 'offline-node-rect-shape',
-            draggable: true,
-          });
-
-          group.addShape('image', {
-            attrs: {
-              x: (width - width / 50 * 25) / 2,
-              y: (height - width / 50 * 25) / 2,
-              width: width / 50 * 25,
-              height: width / 50 * 25,
-              img: '/static/images/topo/offline.svg',
-            },
-            name: 'offline-node-image-shape',
-            draggable: true,
-          });
-
-        }
+        this.renderImgMaskOnKeyShape(cfg, {group, config, width, height});
 
         if (config?.resourceInfo?.isRM) {
           const realWidth = width / 50 * 28;
@@ -359,6 +304,144 @@ const TopoNode = (options, unregister) => {
         }
 
         return keyShape;
+      },
+
+      renderMonitorStateImg(cfg, {group, config, width, height}) {
+        // monitor state icon
+        group.addShape('rect', {
+          attrs: {
+            x: 0,
+            y: 0,
+            width,
+            height,
+            radius: 4, // 左上、右上、右下、左下
+            fill: "#3F3F3F",
+            fillOpacity: 0.2,
+          },
+          name: 'monitor-node-rect-shape',
+          draggable: true,
+        });
+
+        group.addShape('image', {
+          attrs: {
+            x: (width - width / 50 * 25) / 2,
+            y: (height - width / 50 * 25) / 2,
+            width: width / 50 * 25,
+            height: width / 50 * 25,
+            img: '/static/images/topo/monitorState.svg',
+          },
+          name: 'monitor-node-image-shape',
+          draggable: true,
+        });
+      },
+
+      renderDeleteImg(cfg, {group, config, width, height}) {
+        // delete icon
+        group.addShape('rect', {
+          attrs: {
+            x: 0,
+            y: 0,
+            width,
+            height,
+            radius: 4, // 左上、右上、右下、左下
+            fill: "#8AB2FF",
+            fillOpacity: 0.2,
+          },
+          name: 'delete-node-rect-shape',
+          draggable: true,
+        });
+
+        group.addShape('image', {
+          attrs: {
+            x: (width - width / 50 * 25) / 2,
+            y: (height - width / 50 * 25) / 2,
+            width: width / 50 * 25,
+            height: width / 50 * 25,
+            img: '/static/images/topo/hasDelete.svg',
+          },
+          name: 'delete-node-image-shape',
+          draggable: true,
+        });
+      },
+      renderOfflineImg(cfg, {group, config, width, height}) {
+        // offline icon
+        group.addShape('rect', {
+          attrs: {
+            x: 0,
+            y: 0,
+            width,
+            height,
+            radius: 4, // 左上、右上、右下、左下
+            fill: "#e6363e",
+            fillOpacity: 0.2,
+          },
+          name: 'offline-node-rect-shape',
+          draggable: true,
+        });
+
+        group.addShape('image', {
+          attrs: {
+            x: (width - width / 50 * 25) / 2,
+            y: (height - width / 50 * 25) / 2,
+            width: width / 50 * 25,
+            height: width / 50 * 25,
+            img: '/static/images/topo/offline.svg',
+          },
+          name: 'offline-node-image-shape',
+          draggable: true,
+        });
+      },
+      render_AP_unLinkImg(cfg, {group, config, width, height}) {
+        // AP un link icon
+        group.addShape('rect', {
+          attrs: {
+            x: 0,
+            y: 0,
+            width,
+            height,
+            radius: 4, // 左上、右上、右下、左下
+            fill: "#FFAA20",
+            fillOpacity: 0.2,
+          },
+          name: 'ap-unlink-node-rect-shape',
+          draggable: true,
+        });
+
+        group.addShape('image', {
+          attrs: {
+            x: (width - width / 50 * 25) / 2,
+            y: (height - width / 50 * 25) / 2,
+            width: width / 50 * 25,
+            height: width / 50 * 25,
+            img: '/static/images/topo/apUnLink.svg',
+          },
+          name: 'ap-unlink-node-image-shape',
+          draggable: true,
+        });
+
+      },
+      renderImgMaskOnKeyShape(cfg, {group, config, width, height}) {
+        //优先级 管理状态停用>离线>ap未关联>已删除
+        // 已删除
+        if (!config.isVirtualNode && config.hasDeleted) {
+          this.renderDeleteImg(cfg, {group, config, width, height});
+          return;
+        }
+        // 管理状态停用
+        if (cfg.config?.resourceInfo?.monitorState?.toString() === "0") {
+          this.renderMonitorStateImg(cfg, {group, config, width, height});
+          return;
+        }
+        // 离线
+        if (config.resourceInfo?.workingState?.toUpperCase() === 'OFFLINE') {
+          this.renderOfflineImg(cfg, {group, config, width, height});
+          return;
+        }
+        // ap未关联
+        if (cfg.needtodoap) {
+          this.render_AP_unLinkImg(cfg, {group, config, width, height});
+          return;
+        }
       },
 
       renderBreathShape(cfg, group) {

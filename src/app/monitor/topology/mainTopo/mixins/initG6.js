@@ -637,7 +637,6 @@ export default {
         // 停用不处理线路
         if (model.config?.resourceInfo?.monitorState?.toString() === "0") {
           model.deviceOff = false;
-
           model = updateArrowColor(model, {
             AlarmLevel: this.__getTopoAlarmLevel(),
             updateModel: {

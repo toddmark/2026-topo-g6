@@ -1500,8 +1500,18 @@ const getSpecialNodes = (graph) => {
 const getLinkSubTitleColor = () => {
   return window.localStorage.getItem("theme") === "dark" ? "#000000" : "#ffffff";
 }
+const allNodesIsSyncNode = (data) => {
+  if (data.length === 0) {
+    return false;
+  } else {
+    return data.every(
+      (item) => item.syncNode
+    );
+  }
+};
 
 export {
+  allNodesIsSyncNode,
   combosToG6,
   combosToServer,
   edgesToG6,
