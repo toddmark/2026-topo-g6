@@ -7,22 +7,8 @@ import { getSltTbDlgCfg } from "./utils/config";
 export default {
   name: 'trap',
   components: {},
-  computed: {
-    tableTab() {
-      if(this.config.resourceClass == null || this.config.resourceClass == '') {
-        return this.otherTableConfig
-      }
-      return this.tableConfig
-    }
-  },
   data() {
     return {
-      treeData: [],
-      showTable: false,
-      config: {
-        resourceClass: null,
-        filters: []
-      },
       tableConfig: {
         selectMode: "multi",
         columns: [
@@ -35,27 +21,7 @@ export default {
             dataType:"IP",
             widthFixed: true,
           },
-          {name: "resourceClass", label: "资源类型", type: "meta", width: 120, widthFixed: true},
-          {name: "collectTime", label: "接收时间", type: Date, width: 180, widthFixed: true},
-        ],
-        operation: {
-          width: 60,
-          actions: [
-            {name: "del", label: "删除", icon: "delete", permission: "monitor:trap:del", act: this.delTrap}
-          ]
-        },
-        sort: {column: 'id', order: 'desc'},
-      },
-      otherTableConfig: {
-        selectMode: "multi",
-        columns: [
-          {name: "label", label: "主题", type: "router", width: 220, router: {name: "trapDetail", params: "id"}},
-          {
-            name: "ip",
-            label: "IP",
-            width: 150,
-            widthFixed: true,
-          },
+          {name: "resourceLabel", label: "资源名称", type: "meta", width: 120, widthFixed: true},
           {name: "collectTime", label: "接收时间", type: Date, width: 180, widthFixed: true},
         ],
         operation: {
@@ -79,75 +45,11 @@ export default {
       sltTbDlgCfg: getSltTbDlgCfg(),
     }
   },
-  created() {
-    this.refreshTree().then(res => {
-      if (this.treeData && this.treeData.length > 0) {
-        const firstName = this.treeData[0].name
-        if (firstName != null && firstName != '' && firstName != "-1") {
-          this.config.resourceClass = []
-          this.config.filters = []
-          this.addMetaClass(firstName, this.config.resourceClass)
-        } else if (firstName == "-1") {
-          this.config.resourceClass = null
-          this.config.filters = [filterUtils.newFilter({column: "resourceClass", comparison: "IS_N"})]
-        }
-        this.showTable = true
-      } else {
-        this.showTable = true
-      }
-    })
-  },
   methods: {
-    refreshTree() {
-      return trapSettingService.getTrapTree().then(res => {
-        if (res.status === 200) {
-          const data = res.data.child
-          this.treeData = []
-          if (data && data.length > 0) {
-            let otherItem = null
-            for (let i = 0; i < data.length; i++) {
-              const item = data[i]
-              if (item.name == 'Resource') {
-                this.treeData = this.sortTreeData(item.child);
-              } else if (item.name == '-1') {
-                otherItem = item
-              }
-            }
-            if (otherItem != null && otherItem.count > 0) {
-              this.treeData.push({
-                name: "-1",
-                label: "其它",
-                count: otherItem.count
-              })
-            }
-          }
-        } else {
-          this.$errorTip(res.message);
-        }
-      })
-    },
-    sortTreeData(data) {
-      data = getArray(data);
-
-      data.sort(function (a, b) {
-        return a.sortIndex - b.sortIndex
-      });
-
-      return data.reduce((list, item) => {
-        if (item.count > 0) {
-          item.child = this.sortTreeData(item.child);
-          list.push(item);
-        }
-
-        return list;
-      }, []);
-    },
     queryTrapList(config) {
       if (!config) {
         config = {filters: []}
       }
-      config.filters = filterUtils.andFilters(config.filters, this.config.filters);
-      config = {resourceClass: this.config.resourceClass, ...config}
       trapSettingService.queryTrapList(config).then(res => {
         if (res.status == 200) {
           this.page = res.data.rows
@@ -242,15 +144,6 @@ export default {
           })
         })
       })
-    },
-    addMetaClass(name, arr) {
-      arr.push(name)
-      let meta = this.__getMetaClass(name)
-      if (meta && meta.children && meta.children.length > 0) {
-        for (let item of meta.children) {
-          this.addMetaClass(item.name, arr)
-        }
-      }
     },
     refreshData() {
       this.refreshTree()

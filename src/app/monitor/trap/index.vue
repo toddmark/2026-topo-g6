@@ -2,7 +2,7 @@
   <div class="container trap-container">
     <div class="main-wrapper">
       <div class="main-content">
-        <hite-main-table ref="table" v-model="tableTab" v-if="showTable" :page="page" @load="queryTrapList">
+        <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="queryTrapList">
           <template #headers>
             <!-- <hite-button @click="settingTrap">设置</hite-button> -->
             <hite-button key="del" @click="batchDelTrap" permission="monitor:trap:del">删除</hite-button>
