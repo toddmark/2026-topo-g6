@@ -1302,6 +1302,9 @@ export default {
   .iconfont {
     font-size: 16px;
   }
+  &.is-loading:before {
+    background: none;
+  }
 }
 
 .top-form {
