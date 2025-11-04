@@ -639,6 +639,11 @@ export default {
             deviceOff: false,
           });
         }
+
+        model.style.startArrow.d = 0;
+        model.style.endArrow.d = 0;
+        item.update(model);
+
       });
       //!end这种逻辑破坏了从服务端状态渲染图元的规则，为了应对设备掉线而链路在线的场景
 

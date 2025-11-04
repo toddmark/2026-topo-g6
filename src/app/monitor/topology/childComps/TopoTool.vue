@@ -1430,10 +1430,11 @@ export default {
 
           item[1].forEach((device) => {
             if (
-              device.workingState.toUpperCase() === "ONLINE"
+              device.workingState.toUpperCase() === "ONLINE" &&
+              device.metaClass !== "hubDevice"
             ) {
               row.onLine++;
-            } else if(device.workingState.toUpperCase() === 'UNKNOWN') {
+            } else if(device.workingState.toUpperCase() === 'UNKNOWN' || device.metaClass === "hubDevice") {
               row.unknown++;
             } else {
               row.offLine++;

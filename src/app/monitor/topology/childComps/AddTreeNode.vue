@@ -63,6 +63,7 @@ export default {
       currentNodeData: null,
       confirmFn: [],
       ope: null,
+      autoCloseAfterConfirm: true, // 确认后是否自动关闭弹层
     };
   },
 
@@ -110,9 +111,10 @@ export default {
       this.toggleVisible();
     },
     // !这里把弹层的控制与数据处理混在一起，需要注意只处理 dialogVisible 的情况
-    toggleVisible(type, data, isEdit = false, confirmFn, ope = null) {
+    toggleVisible(type, data, isEdit = false, confirmFn, ope = null, autoCloseAfterConfirm = true) {
       this.dialogVisible = !this.dialogVisible;
       this.confirmFn = confirmFn;
+      this.autoCloseAfterConfirm = autoCloseAfterConfirm;
       if (this.dialogVisible === false) {
         this.$refs["form"].$refs.elForm.resetFields;
         this.form = {
@@ -148,7 +150,12 @@ export default {
               this.isEdit
             );
           }
-          this.toggleVisible();
+          // 确认后是否自动关闭弹层，默认是
+          // if (this.autoCloseAfterConfirm) {
+          //   if (this.dialogVisible === true) {
+          //     this.toggleVisible();
+          //   }
+          // }
         }
       });
     },
