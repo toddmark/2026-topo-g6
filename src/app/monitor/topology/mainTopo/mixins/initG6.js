@@ -12,6 +12,8 @@ import {
   renderHull,
   TopoAlarm,
   formatEdgeLabel,
+  formatEdgeColor,
+  updateArrowColor,
 } from "../../g6Assets/utils";
 
 import alarmService from "@/api/monitor/alarmService";
@@ -603,7 +605,7 @@ export default {
       allEdges.forEach((item) => {
         const sourceModel = item.getSource().getModel();
         const targetModel = item.getTarget().getModel();
-        const model = item.getModel();
+        let model = item.getModel();
         if (
           (sourceModel.config?.resourceInfo?.workingState?.toUpperCase() ===
             "OFFLINE" ||
@@ -617,12 +619,12 @@ export default {
           const edgeModel = item.getModel();
           const result = formatEdgeColor(edgeModel, { AlarmLevel: this.__getTopoAlarmLevel() });
           if (model.style?.startArrow?.d > 1) {
-            model.style.startArrow.fill = resutl.stroke;
-            model.style.startArrow.stroke = resutl.stroke;
+            model.style.startArrow.fill = result.stroke;
+            model.style.startArrow.stroke = result.stroke;
           }
           if (model.style?.endArrow?.d > 1) {
-            model.style.endArrow.fill = resutl.stroke;
-            model.style.endArrow.stroke = resutl.stroke;
+            model.style.endArrow.fill = result.stroke;
+            model.style.endArrow.stroke = result.stroke;
           }
 
           item.update(model);
@@ -635,14 +637,18 @@ export default {
         // 停用不处理线路
         if (model.config?.resourceInfo?.monitorState?.toString() === "0") {
           model.deviceOff = false;
+
+          model = updateArrowColor(model, {
+            AlarmLevel: this.__getTopoAlarmLevel(),
+            updateModel: {
+              deviceOff: false,
+            },
+          });
           item.update({
             deviceOff: false,
+            style: model.style,
           });
         }
-
-        model.style.startArrow.d = 0;
-        model.style.endArrow.d = 0;
-        item.update(model);
 
       });
       //!end这种逻辑破坏了从服务端状态渲染图元的规则，为了应对设备掉线而链路在线的场景

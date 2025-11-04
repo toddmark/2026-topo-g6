@@ -1,5 +1,6 @@
 import { linkLabelOptions, topoNodeData, floatBg, arrowOptions } from "../constant";
 import G6 from "@antv/g6";
+import EdgeTool from "../g6Class/edgeClass/edge.c.js";
 
 // 节点对象到表结构
 const nodesToServer = (g6NodesData) => {
@@ -732,21 +733,6 @@ const combosToG6 = (serverCombosData, topoConfig) => {
       combo.config.labelDir = "mid-bottom";
     }
 
-    // 非常重要的偏移修复，不要乱动！
-    // !需求变更
-
-    // http://192.168.7.24:8585/browse/NMS2-720
-    // if (combo.parentId === 0) {
-    //   const parentIds = serverCombosData.filter(item => item.type === 'group')
-    //     .map(item => item.parentId);
-    //   // 有子元素的分组，才需要修正偏移
-    //   if (parentIds.includes(Number(combo.id))) {
-    //     console.log('!!!', combo.id, serverCombosData.map(item => item.parentId));
-    //     combo.x += 15;
-    //     combo.y -= 60;
-    //   }
-    // }
-
     result.push(combo);
   });
 
@@ -1062,44 +1048,62 @@ const formatEdgeColor = (edgeModel, options) => {
     edgeModel;
   let { AlarmLevel, alarmFilter } = options;
 
-  let result = {
-    stroke: "#5dbc50",
-    lineDash: style.lineDash,
-  };
-
-  //!颜色优先级： 一端离线 = 离线状态 < 告警等级
+  //!颜色优先级： 环网链路阻塞 < 离线状态 = 一端离线 < 告警等级
 
   if (!alarmFilter) {
     alarmFilter = 1;
   }
 
-  // 离线状态
-  if (stpStatus && stpStatus !== "0") {
-    // 环网链路阻塞，灰色
-    result.stroke = "#a8a8a8";
-    result.lineDash = 1;
-  } else if (workingState?.toUpperCase() === "OFFLINE") {
-    result.stroke = "#EC3F3F"; //red
-    result.lineDash = 1;
-  } else {
-    // result.stroke = "#5dbc50"; // green
-  }
-
-  // 一端离线
-  if (deviceOff) {
-    result.stroke = "#ec3f3f";
-  }
-
-  // 告警等级
+  // 告警等级（最高优先级）
   if (
     AlarmLevel[maxLevel]?.color &&
     maxLevel >= alarmFilter &&
     monitorState !== "0"
   ) {
-    result.stroke = AlarmLevel[maxLevel]?.color;
+    return {
+      stroke: AlarmLevel[maxLevel]?.color,
+      lineDash: style.lineDash,
+    };
   }
 
-  return result;
+  // 一端离线（中等优先级）
+  if (deviceOff) {
+    return {
+      stroke: "#ec3f3f",
+      lineDash: style.lineDash,
+    };
+  }
+
+  // 离线状态（中等优先级）
+  if (workingState?.toUpperCase() === "OFFLINE") {
+    return {
+      stroke: "#EC3F3F", //red
+      lineDash: 1,
+    };
+  }
+
+  // 环网链路阻塞（最低优先级）
+  if (stpStatus && EdgeTool.isBlockLink(edgeModel)) {
+    // 环网链路阻塞，绿色
+    return {
+      stroke: "#5dbc50",
+      lineDash: 4,
+    };
+  }
+
+  if (monitorState === "0") {
+    // 默认返回绿色
+    return {
+      stroke: "#5dbc50",
+      lineDash: style.lineDash,
+    };
+  }
+
+  // 默认返回绿色
+  return {
+    stroke: "#5dbc50",
+    lineDash: style.lineDash,
+  };
 };
 
 // combo收起时，逻辑链路颜色
@@ -1493,6 +1497,9 @@ const getSpecialNodes = (graph) => {
     floatBgNodes,
   }
 }
+const getLinkSubTitleColor = () => {
+  return window.localStorage.getItem("theme") === "dark" ? "#000000" : "#ffffff";
+}
 
 export {
   combosToG6,
@@ -1513,6 +1520,7 @@ export {
   getPosIndex,
   getSpecialNodes,
   globalConfigApplyElement,
+  getLinkSubTitleColor,
   Grid,
   isFloatImgById,
   isVirtualNode,
