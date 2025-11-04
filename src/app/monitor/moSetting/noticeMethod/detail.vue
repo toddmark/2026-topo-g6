@@ -187,6 +187,9 @@
                                     active-text="打开"
                                     inactive-text="关闭"
                                   ></hite-switch>
+                                  <span class="autoCloseTip">
+                                  提示：开启后通知提示弹出框显示一段时间后会自动关闭
+                                  </span>
                                 </hite-form-item>
                                 <hite-form-item
                                   label="声音"
@@ -401,5 +404,10 @@
       padding: 5px 12px;
     }
   }
+}
+.autoCloseTip {
+  color: grey;
+  font-size: 12px;
+  vertical-align: middle;
 }
 </style>
