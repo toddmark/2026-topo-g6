@@ -9,6 +9,14 @@ import {
   getIndicatorLabelItem,
 } from "./config";
 
+const getDuration = (data) => {
+  if (data.autoClose) {
+    return 0;
+  }
+
+  return 5000;
+};
+
 const openTrapNotify = ({ vm, data }) => {
   // 下次循环执行
   setTimeout(() => {
@@ -46,7 +54,7 @@ const openTrapNotify = ({ vm, data }) => {
         ]
       ),
       position: "bottom-right",
-      duration: 5000,
+      duration: getDuration(data),
     });
   }, 0);
 };
@@ -88,7 +96,7 @@ const openSyslogNotify = ({ vm, data }) => {
         ]
       ),
       position: "bottom-right",
-      duration: 5000,
+      duration: getDuration(data),
     });
   }, 0);
 };
@@ -127,7 +135,7 @@ const openIpNotify = ({ vm, data }) => {
         ]
       ),
       position: "bottom-right",
-      duration: 5000,
+      duration: getDuration(data),
     });
   }, 0);
 };
@@ -169,7 +177,7 @@ const openCommonNotify = ({ vm, data }) => {
         ]
       ),
       position: "bottom-right",
-      duration: 5000,
+      duration: getDuration(data),
     });
   }, 0);
 };

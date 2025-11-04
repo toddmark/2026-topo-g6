@@ -175,6 +175,20 @@
                               </el-col>
                               <el-col :span="24" v-if="optValue === 'desk'">
                                 <hite-form-item
+                                  label="自动关闭"
+                                  class="notice-method-form-item"
+                                  label-width="80px"
+                                  key="autoClose"
+                                >
+                                  <hite-switch
+                                    v-model="form.body[optValue].autoClose"
+                                    :active-value="true"
+                                    :inactive-value="false"
+                                    active-text="打开"
+                                    inactive-text="关闭"
+                                  ></hite-switch>
+                                </hite-form-item>
+                                <hite-form-item
                                   label="声音"
                                   class="notice-method-form-item"
                                   label-width="80px"
