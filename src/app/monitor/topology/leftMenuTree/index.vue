@@ -939,7 +939,8 @@ export default {
       // 假设你想根据 treeId 查找节点
       const targetNode = this.findNodeByTreeId(this.treeData, treeId);
       if (this.lastClickNode) {
-        this.lastClickNode.children = null;
+        this.lastClickNode.children = [];
+        this.toggleTreeNodeLeafIcon().hide();
       }
       if (targetNode?.isLeaf) {
         targetNode.children = nodes.map((item) => {
@@ -954,17 +955,34 @@ export default {
             };
           }
         }).filter(item => item);
-        const treeDom = Array.from(this.$refs.tree.$el.querySelectorAll('[data-treeid]'));
-        const modifyDom = treeDom.find(item => {
-          return item.getAttribute('data-treeid') === targetNode.treeId;
-        });
-        if (nodes.length > 0) {
-          modifyDom.previousElementSibling.classList.remove('is-leaf')
-        }
+
+        this.toggleTreeNodeLeafIcon(targetNode, nodes).show();
 
         this.lastClickNode = targetNode;
       }
     },
+    toggleTreeNodeLeafIcon(targetNode, nodes) {
+      return {
+        show: () => {
+          const treeDom = Array.from(this.$refs.tree.$el.querySelectorAll('[data-treeid]'));
+          const modifyDom = treeDom.find(item => {
+            return item.getAttribute('data-treeid') === targetNode.treeId;
+          });
+          if (nodes.length > 0) {
+            // 添加左侧目录小三角
+            modifyDom.previousElementSibling.classList.remove('is-leaf')
+          }
+        },
+        hide: () => {
+          const treeDom = Array.from(this.$refs.tree.$el.querySelectorAll('[data-treeid]'));
+          const modifyDom = treeDom.find(item => {
+            return item.getAttribute('data-treeid') === this.lastClickNode.treeId;
+          });
+          // 移除左侧目录小三角
+          modifyDom.previousElementSibling.classList.add('is-leaf')
+        }
+      }
+    }
   },
 };
 </script>
