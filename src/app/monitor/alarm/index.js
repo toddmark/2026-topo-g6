@@ -81,7 +81,7 @@ export default {
             }, hideQuickFilter: true
           }],
         operation: {
-          width: 70,
+          width: 75,
           actions: [
             {
               label: "人工恢复", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", hide: true, validate: (row, index, action) => {
@@ -151,7 +151,7 @@ export default {
           },
         ],
         operation: {
-          width: 70,
+          width: 75,
           actions: [
             {
               label: "人工恢复", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index, action) => {
@@ -206,7 +206,7 @@ export default {
           },
         ],
         operation: {
-          width: this.$isDevMode() ? 100 : 70,
+          width: this.$isDevMode() ? 100 : 75,
           actions: [
             { label: "下载", icon: "&#xe6fb;", act: this.downloadAlarmRow, permission: this.$isDevMode() },
             {
@@ -254,7 +254,7 @@ export default {
           }, hideQuickFilter: true,},
         ],
         operation:{
-          width: 70,
+          width: 75,
           actions: [
             {
               label: "人工恢复", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index, action) => {

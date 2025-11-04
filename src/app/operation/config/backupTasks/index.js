@@ -101,7 +101,7 @@ export default {
           },
         ],
         operation: {
-          width: 150,
+          width: 160,
           actions: [
             {
               name: "start",

@@ -815,7 +815,7 @@ export default {
               const paddingWidth = 12 * 2;
 
               let operation = {
-                width: totalGap + totalWidth + paddingWidth,
+                width: totalGap + totalWidth + paddingWidth + 2,
                 actions: actions
               };
               let tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);
