@@ -72,7 +72,12 @@ export default {
         { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
         { name: "updatedTime", label: "更新时间",  type: Date, width: 180, widthFixed: true }],
         operation: {
-          actions: [{ name: "delete", label: "删除", icon: "delete", act: this.accountDel }],
+          actions: [{
+            name: "delete", label: "删除", icon: "delete", act: this.accountDel,
+            validate: (row) => {
+              return !row.notDelete;
+            }
+          }],
           width: 60
         },
         sort: { column: 'updatedTime', order: 'desc' },
@@ -830,7 +835,6 @@ export default {
             if (this.form.ipRange) {
               this.form.ipRange = this.form.ipRange.split(',');
               this.tableConfigSelected.selectMode = false;
-              this.tableConfigSelected.operation = null;
             }
           } else {
             // this.$message.error(res.message);
@@ -849,8 +853,10 @@ export default {
           if (res.data == null)
             return false
           this.tableAccountSelected = []
-          for (let i = 0; i < res.data.length; i++)
+          for (let i = 0; i < res.data.length; i++) {
+            res.data[i].notDelete = true;
             this.tableAccountSelected.push(res.data[i])
+          }
           this.totalCountSelected = this.tableAccountSelected.length
 
         } else {
@@ -926,7 +932,29 @@ export default {
       this.currentPageSelected = currentPage < 1 ? 1 : currentPage
     },
 
-    saveRole() {
+    checkIpRole() {
+      return new Promise((resolve, reject) => {
+        this.$confirm('此操作会删除以下账户的原有的角色绑定，是否继续?', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.$message({
+            type: 'success',
+            message: '删除成功!'
+          });
+          resolve(true);
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消删除'
+          });
+          reject(false);
+        });
+      })
+    },
+
+    async saveRole() {
       const ifSelectMenu = this.$refs.menutree.getCheckedKeys(true).length > 0;
       // 如果没有选中菜单
       if (!ifSelectMenu) {
@@ -935,6 +963,14 @@ export default {
           type: 'warning',
         })
         return false
+      }
+      let result = true;
+      if (this.ifIpRole) {
+        result = await this.checkIpRole()
+        console.log(`☢️ ~ result:`, result)
+      }
+      if (!result) {
+        return false;
       }
 
       if (this.form.label == "") {
