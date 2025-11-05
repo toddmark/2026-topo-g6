@@ -841,9 +841,19 @@ export default {
           type: "topo-node",
         },
         defaultEdge: {
-          type: "line",
+          type: "topo-line",
+          labelCfg: { refY: 0 },
           style: {
+            lineAppendWidth: 16,
             stroke: "#66bc57",
+            lineWidth: 2,
+            //   endArrow: { path: G6.Arrow.triangle(10, 20, 25), d: 0 },
+            //   startArrow: { path: G6.Arrow.triangle(10, 20, 25), d: 0 },
+          },
+          labelCfg: {
+            style: {
+              fontFamily: "Microsoft YaHei", //  解决残影
+            },
           },
         },
         modes: {
@@ -1195,6 +1205,7 @@ export default {
                     fill: this.topoConfig.labelColor,
                   },
                 },
+                type: "topo-line",
                 fromResourceId: item.fromId,
                 toResourceId: item.toId,
               };
