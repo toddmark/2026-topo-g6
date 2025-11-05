@@ -65,6 +65,32 @@ class EdgeTool {
       }
     });
   }
+
+  showControlPoints(graph) {
+    graph.getEdges().forEach((edge) => {
+      const { style } = edge.getModel();
+      edge.update({
+        style: {
+          ...style,
+          lineAppendWidth: 16,
+        },
+        hideControlPoints: false,
+      });
+    });
+  }
+
+  hideControlPoints(graph) {
+    graph.getEdges().forEach((edge) => {
+      const { style } = edge.getModel();
+      edge.update({
+        style: {
+          ...style,
+          lineAppendWidth: 0,
+        },
+        hideControlPoints: true,
+      });
+    });
+  }
 }
 
 export default EdgeTool;

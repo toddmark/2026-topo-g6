@@ -416,7 +416,7 @@ const TopoEdge = (options, unregister) => {
         });
       }
 
-      if (cfg.controlPoints) {
+      if (cfg.controlPoints && !cfg.hideControlPoints) {
         const mode = ref.graph?.getCurrentMode() || "default";
         // 编辑态高亮
         if (mode === "editNode") {

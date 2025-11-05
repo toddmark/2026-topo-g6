@@ -13,6 +13,7 @@ import {
   floatImageTool,
 } from "../../g6Assets/utils";
 import { isNodeDiseditable } from "../utils";
+import EdgeTool from "../../g6Class/edgeClass/edge.c";
 
 export default {
   data() {
@@ -20,6 +21,7 @@ export default {
       edgeAnchor: null,
       hoverTimer: null,
       viewTimer: null,
+      edgeTool: null,
     };
   },
   methods: {
@@ -120,9 +122,11 @@ export default {
           });
         }
       }
+      this.edgeTool = new EdgeTool()
     },
 
     mouseup(evt) {
+      this.isDraging = false;
       if (this.edgeAnchor) {
         const edge = this.edgeAnchor.item;
         const { style } = edge.getModel();
@@ -132,24 +136,27 @@ export default {
             lineAppendWidth: 16,
           },
         });
+
         this.edgeAnchor = null;
         floatImageTool(this.graph).enableInteract();
         floatImageTool(this.graph).toBack();
 
+        this.edgeTool.showControlPoints(this.graph);
+        this.edgeTool = null;
+        this.graph.getNodes().forEach((node) => {
+          const model = node.getModel();
+          if (isFloatImgById(model.id) ){
+            node.toBack();
+          }
+        });
       }
     },
 
     canvasMousemove(evt) {
+      this.isDraging = true;
       const { x, y } = evt;
       if (this.edgeAnchor) {
         const edge = this.edgeAnchor.item;
-        const { style } = edge.getModel();
-        edge.update({
-          style: {
-            ...style,
-            lineAppendWidth: 0,
-          },
-        });
         const { controlPoints } = edge.getModel();
         controlPoints[this.edgeAnchor.index] = {
           ...controlPoints[this.edgeAnchor.index],
@@ -160,11 +167,14 @@ export default {
           controlPoints,
         });
 
+        this.edgeTool.hideControlPoints(this.graph);
+
+
         this.graph.getNodes().forEach((node) => {
-            const model = node.getModel();
-            if(isFloatImgById(model.id) ){
-              node.toBack();
-            }
+          const model = node.getModel();
+          if (isFloatImgById(model.id) ){
+            node.toBack();
+          }
         });
       }
     },
