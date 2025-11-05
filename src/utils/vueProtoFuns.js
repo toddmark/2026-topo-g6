@@ -499,6 +499,34 @@ export default {
     }
     return nodeLabel != null && nodeLabel != '' && nodeLabel.toUpperCase().trim().indexOf(value.toUpperCase().trim()) !== -1;
   },
+  $filterTreeNode(args = {}) {
+    // 树组件过滤函数
+    const { value, data, node, labelProp } = args;
+
+    if (!value) return true;
+
+    // 将labelProp统一转为数组形式
+    const props = Array.isArray(labelProp) ? labelProp : [labelProp || "label"];
+    const searchValue = (value || "").toString().trim().toUpperCase();
+
+    // 检查是否有任意一个属性值匹配搜索内容
+    return props.some((prop) => {
+      // 获取节点标签值
+      let nodeValue = "";
+      if (typeof prop === "function") {
+        nodeValue = prop(data);
+      } else if (prop && data) {
+        nodeValue = data[prop];
+      }
+
+      // 检查节点值是否匹配搜索值（不区分大小写）
+      return (
+        nodeValue != null &&
+        nodeValue !== "" &&
+        nodeValue.toString().trim().toUpperCase().includes(searchValue)
+      );
+    });
+  },
   $hasPermission(code) {
     const permissions = store.getters.permissions
     if (permissions) {
