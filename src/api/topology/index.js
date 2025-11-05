@@ -275,3 +275,12 @@ export const getHubLink = (topologyId, params) => {
     data: params
   })
 }
+
+// 获取未关联元素列表
+export const getUnAssociationList = (params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/topology/getUnAssociationList',
+    method: 'get',
+    params: params
+  })
+}

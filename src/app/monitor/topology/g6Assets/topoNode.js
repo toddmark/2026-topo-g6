@@ -400,24 +400,24 @@ const TopoNode = (options, unregister) => {
             width,
             height,
             radius: 4, // 左上、右上、右下、左下
-            fill: "#7225D0",
+            fill: "#FFAA20",
             fillOpacity: 0.2,
           },
           name: 'ap-unlink-node-rect-shape',
           draggable: true,
         });
 
-        // group.addShape('image', {
-        //   attrs: {
-        //     x: (width - width / 50 * 25) / 2,
-        //     y: (height - width / 50 * 25) / 2,
-        //     width: width / 50 * 25,
-        //     height: width / 50 * 25,
-        //     img: '/static/images/topo/apUnLink.svg',
-        //   },
-        //   name: 'ap-unlink-node-image-shape',
-        //   draggable: true,
-        // });
+        group.addShape('image', {
+          attrs: {
+            x: (width - width / 50 * 25) / 2,
+            y: (height - width / 50 * 25) / 2,
+            width: width / 50 * 25,
+            height: width / 50 * 25,
+            img: '/static/images/topo/apUnLink.svg',
+          },
+          name: 'ap-unlink-node-image-shape',
+          draggable: true,
+        });
 
       },
       renderImgMaskOnKeyShape(cfg, {group, config, width, height}) {
@@ -437,8 +437,8 @@ const TopoNode = (options, unregister) => {
           this.renderOfflineImg(cfg, {group, config, width, height});
           return;
         }
-        // ap关联
-        if (cfg.isAssociation === true) {
+        // ap未关联
+        if (cfg.association === false && cfg.config.resourceInfo.bizBusiness === 'AP') {
           this.render_AP_unLinkImg(cfg, {group, config, width, height});
           return;
         }

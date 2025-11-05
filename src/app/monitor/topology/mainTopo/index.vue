@@ -2055,14 +2055,14 @@ export default {
         if (val.topology_element_association) {
           if (val.topology_element_association.includes(model.resourceId)) {
             item.update({
-              isAssociation: true,
+              association: true,
             });
           }
         }
         if (val.topology_element_unassociation) {
           if (val.topology_element_unassociation.includes(model.resourceId)) {
             item.update({
-              isAssociation: false,
+              association: false,
             });
           }
         }

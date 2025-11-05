@@ -3,43 +3,61 @@
     placement="bottom-start"
     trigger="click"
     popper-class="ap-stat-popover"
+    @show="fetchData"
   >
     <div class="ap-stat-content">
-      <ul class="stat-list">
-        <li
-          v-for="(item, index) in statItems"
-          :key="index"
-          class="stat-item"
-          @click="handleItemClick(item)"
-        >
-          {{ item.label }}
-          <span class="stat-count">{{ item.count }}</span>
-        </li>G
-      </ul>
+      <hite-static-table
+        :config="tableConfig"
+        :value="tableData"
+        :max-height="300"
+      >
+      </hite-static-table>
     </div>
     <span slot="reference" class="ap-stat-reference">
-      <hite-svg-theme icon="#icon-wifi" />
+      <hite-svg-theme icon="#icon-a-Group119691" />
     </span>
   </el-popover>
 </template>
 
 <script>
+import { getUnAssociationList } from '@/api/topology';
+
 export default {
   name: 'ApStat',
   data() {
     return {
-      statItems: [
-        { label: '在线AP', count: 0 },
-        { label: '离线AP', count: 0 },
-        { label: '未知AP', count: 0 }
-      ]
+      tableData: [],
+      tableConfig: {
+        selectMode: 'null',
+        propHeight: "300px",
+        columns: [
+          {
+            name: 'resourceLabel',
+            label: '资源名称',
+            width: 220,
+            widthFix: true
+          },
+          {
+            name: 'ip',
+            label: '管理IP',
+            width: 150,
+            widthFix: true
+          }
+        ]
+      }
     }
   },
   methods: {
-    handleItemClick(item) {
-      // 处理点击事件
-      console.log('Clicked:', item)
-      this.$emit('item-click', item)
+    fetchData() {
+      // 调用getUnAssociationList接口获取未关联元素列表数据
+      getUnAssociationList().then(response => {
+        if (response.status === 200) {
+          this.tableData = response.data || [];
+        }
+      }).catch(error => {
+        console.error('获取未关联元素列表失败:', error);
+        this.tableData = [];
+      });
     }
   }
 }
@@ -52,35 +70,12 @@ export default {
 
 .ap-stat-content {
   padding: 10px;
-
-  .stat-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-
-    .stat-item {
-      padding: 8px 12px;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-
-      &:hover {
-        background-color: #f5f7fa;
-      }
-
-      .stat-count {
-        background-color: #ebeef5;
-        color: #606266;
-        padding: 2px 8px;
-        border-radius: 10px;
-        font-size: 12px;
-      }
-    }
-  }
+  height: 300px;
 }
 
 .ap-stat-reference {
   display: inline-block;
+  width: 26px;
+  height: 26px;
 }
 </style>

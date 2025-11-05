@@ -671,7 +671,7 @@
       </el-tooltip>
       <!-- 下面是一个tooltip 里面包含一个 ApStat.vue 组件，组件里面的内容是一个 popover 包含一个列表 -->
 
-      <!-- <el-tooltip
+      <el-tooltip
         key="apStat"
         content="AP统计"
         placement="bottom"
@@ -679,7 +679,7 @@
         <span class="tools-item">
           <ApStat @item-click="handleApStatItemClick" />
         </span>
-      </el-tooltip> -->
+      </el-tooltip>
 
       <DiscoveryDialog
         :title="'自动发现'"
