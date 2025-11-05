@@ -10,7 +10,8 @@ import {
 } from "./config";
 
 const getDuration = (data) => {
-  if (data.autoClose) {
+  // 不要自动关闭，设为 0 则不会自动关闭
+  if (!data.autoClose) {
     return 0;
   }
 

@@ -250,6 +250,16 @@
       topics="storm_topology_change"
       @beep="socketGraphChange"
     ></hite-beeper>
+    <hite-beeper
+      type="websocket"
+      :topics="['topology_element_association', 'topology_element_unassociation']"
+      @beep="listenElementAssociation"
+    ></hite-beeper>
+    <hite-beeper
+      type="websocket"
+      :topics="['topology_resource_monitor_state_change']"
+      @beep="monitorStateChange"
+    ></hite-beeper>
   </div>
 </template>
 
@@ -356,6 +366,7 @@ import {
   getTelnetConfig,
 } from "@/app/components/protocols/utils/config";
 import { debounce } from "lodash";
+import monitor from "@/app/operation/config/check/monitor";
 
 const originConfigInit = {
   canvasX: 0,
@@ -1084,7 +1095,9 @@ export default {
     },
 
     refreshTopo(options) {
-      this.getTopologyData(this.currentTopoId, options);
+      if (!this.isEdit) {
+        this.getTopologyData(this.currentTopoId, options);
+      }
     },
 
     addEdge(value) {
@@ -2034,6 +2047,36 @@ export default {
         });
       }
     },
+
+    listenElementAssociation(val) {
+       // topology_element_association: [1,2,3,4]
+      this.graph?.getNodes()?.forEach((item) => {
+        const model = item.getModel();
+        if (val.topology_element_association) {
+          if (val.topology_element_association.includes(model.resourceId)) {
+            item.update({
+              isAssociation: true,
+            });
+          }
+        }
+        if (val.topology_element_unassociation) {
+          if (val.topology_element_unassociation.includes(model.resourceId)) {
+            item.update({
+              isAssociation: false,
+            });
+          }
+        }
+      })
+    },
+
+    monitorStateChange(val) {
+      if (val.topology_resource_monitor_state_change) {
+        if (this.graph) {
+          this.refreshTopo();
+        }
+      }
+    },
+
 
     // *requirement abandon
     autoConnectEdge(resourceId, nodeId) {

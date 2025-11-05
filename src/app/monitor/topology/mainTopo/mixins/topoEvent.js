@@ -314,6 +314,9 @@ export default {
               ...edge.config,
               disableLineShape: true,
             };
+            // METRO-202 【泰雷兹】图元放大且开了双向箭头后，设备间有多根链路时，阻塞链路样式偏移
+            edge.style.startArrow = false;
+            edge.style.endArrow = false;
             return edge;
           });
 
