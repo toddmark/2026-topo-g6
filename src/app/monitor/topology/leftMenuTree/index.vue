@@ -563,6 +563,8 @@ export default {
               // this.$message.error(res.message);
               this.$errorTip(res.message);
               return;
+            } else {
+              this.$message.success("创建成功");
             }
             this.getCategoryTree();
           });
@@ -582,6 +584,8 @@ export default {
                 },
               });
               return;
+            } else {
+              this.$message.success("创建成功");
             }
 
             this.$store

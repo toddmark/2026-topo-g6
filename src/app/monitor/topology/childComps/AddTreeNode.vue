@@ -151,17 +151,16 @@ export default {
             );
           }
           // 确认后是否自动关闭弹层，默认是
-          // if (this.autoCloseAfterConfirm) {
-          //   if (this.dialogVisible === true) {
-          //     this.toggleVisible();
-          //   }
-          // }
+          if (this.autoCloseAfterConfirm) {
+            if (this.dialogVisible === true) {
+              this.dialogVisible = false;
+            }
+          }
         }
       });
     },
 
     treeCheck(val) {
-      console.log("🚀 ~ treeCheck ~ val:", val);
       if (val.length > 0) {
         this.form.treeCheck = val.at(-1).split("-")?.[0];
       }

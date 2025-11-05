@@ -272,7 +272,7 @@ import { groupBy } from "lodash";
 
 import AddPhyNode from "../childComps/addPhyNode/index.vue";
 import AddPhyLink from "../childComps/AddPhyLink.vue";
-import TopoTool from "../childComps/TopoTool.vue";
+import TopoTool from "../childComps/topotool/index.vue";
 import RightAttrBox from "../rightAttrBox/index.vue";
 import TopoAlarm from "../childComps/TopoAlarm.vue";
 import TopoAlarmConfigVue from "../childComps/TopoAlarmConfig.vue";
