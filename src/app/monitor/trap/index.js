@@ -53,11 +53,7 @@ export default {
       trapSettingService.queryTrapList(config).then(res => {
         if (res.status == 200) {
           this.page = res.data.rows
-          if(this.config.resourceClass == null || this.config.resourceClass == '') {
-            this.otherTableConfig.total = res.data.total
-          } else {
-            this.tableConfig.total = res.data.total
-          }
+          this.tableConfig.total = res.data.total
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
@@ -111,22 +107,12 @@ export default {
             const selectionLength = selection.length;
             const pageLength = this.page.length;
             const ifDeleteAllInCurrentPage = selectionLength === pageLength;
-            if(this.config.resourceClass == null || this.config.resourceClass == '') {
-              const ifNotFirstPage = this.otherTableConfig.pageNum > 1;
-              const totalPage = Math.ceil(this.otherTableConfig.total / this.otherTableConfig.pageSize);
-              const ifLastPage = this.otherTableConfig.pageNum === totalPage;
+            const ifNotFirstPage = this.tableConfig.pageNum > 1;
+            const totalPage = Math.ceil(this.tableConfig.total / this.tableConfig.pageSize);
+            const ifLastPage = this.tableConfig.pageNum === totalPage;
 
-              if (ifDeleteAllInCurrentPage && ifLastPage && ifNotFirstPage) {
-                this.otherTableConfig.pageNum--;
-              }
-            } else {
-              const ifNotFirstPage = this.tableConfig.pageNum > 1;
-              const totalPage = Math.ceil(this.tableConfig.total / this.tableConfig.pageSize);
-              const ifLastPage = this.tableConfig.pageNum === totalPage;
-
-              if (ifDeleteAllInCurrentPage && ifLastPage && ifNotFirstPage) {
-                this.tableConfig.pageNum--;
-              }
+            if (ifDeleteAllInCurrentPage && ifLastPage && ifNotFirstPage) {
+              this.tableConfig.pageNum--;
             }
 
             this.$refs.table.reloadData();
