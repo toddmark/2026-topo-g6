@@ -519,6 +519,10 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
       edge = globalConfigApplyElement(edge, topoConfig, options);
       edge.config.syncGlobalConfig = false;
     }
+    if (edge.config.disableLineShape) {
+      edge.style.startArrow = false;
+      edge.style.endArrow = false;
+    }
     result.push(edge);
   });
   return result;

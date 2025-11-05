@@ -171,8 +171,9 @@
             />
           </div>
         </hite-form-item>
+        <!-- 折现或者多链路曲线不能调整箭头 -->
         <el-form-item
-          v-if="form.shape !== 'topo-polyline'"
+          v-if="form.shape !== 'topo-polyline' && !form.config.disableLineShape"
           label="箭头"
           class="edge-edit-line-shape"
         >
