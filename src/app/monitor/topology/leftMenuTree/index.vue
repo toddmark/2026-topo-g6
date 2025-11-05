@@ -725,13 +725,13 @@ export default {
             label: label,
             sort: data.sort,
           };
-          this.$refs["AddTreeNode"].toggleVisible(); // 关闭弹层
           copyTopology(params).then((res) => {
             if (res.status !== 200) {
               this.$errorTip(res.message);
             } else {
               const nodeId = res.data;
               this.$message.success("复制成功");
+              this.$refs["AddTreeNode"].toggleVisible(); // 关闭弹层
               this.$store.dispatch("user/getUserInfo").finally(() => {
                 this.getCategoryTree(() => {
                   if (nodeId) {
