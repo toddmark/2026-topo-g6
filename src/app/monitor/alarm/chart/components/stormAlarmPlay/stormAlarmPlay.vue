@@ -98,25 +98,25 @@
           }}</span>
         </template>
         <template v-if="data.column.name === 'inPkt'">
-          <span v-if="data.row.portName" :class="data.row.inPktException && 'exception-text'">{{
+          <span v-if="data.row.portName" :class="(data.row.inPktException || __isEmptyStrOrNull(data.row.inPktException)) && 'exception-text'">{{
             data.row.inPkt || "未响应"
           }}</span>
           <span v-else>--</span>
         </template>
         <template v-if="data.column.name === 'outPkt'">
-          <span v-if="data.row.portName" :class="data.row.outPktException && 'exception-text'">{{
+          <span v-if="data.row.portName" :class="(data.row.outPktException || __isEmptyStrOrNull(data.row.outPktException)) && 'exception-text'">{{
             data.row.outPkt || "未响应"
           }}</span>
           <span v-else>--</span>
         </template>
         <template v-if="data.column.name === 'outDiscard'">
-          <span v-if="data.row.portName" :class="data.row.outDiscardException && 'exception-text'">{{
+          <span v-if="data.row.portName" :class="(data.row.outDiscardException || __isEmptyStrOrNull(data.row.outDiscardException)) && 'exception-text'">{{
             data.row.outDiscard || "未响应"
           }}</span>
           <span v-else>--</span>
         </template>
         <template v-if="data.column.name === 'inDiscard'">
-          <span v-if="data.row.portName" :class="data.row.inDiscardException && 'exception-text'">{{
+          <span v-if="data.row.portName" :class="(data.row.inDiscardException || __isEmptyStrOrNull(data.row.inDiscardException)) && 'exception-text'">{{
             data.row.inDiscard || "未响应"
           }}</span>
           <span v-else>--</span>

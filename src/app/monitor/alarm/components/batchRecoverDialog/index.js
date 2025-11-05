@@ -133,7 +133,7 @@ export default {
 
       if (success) {
         this.$message({
-          message: "确认成功",
+          message: "恢复成功",
           type: "success",
         });
         this.$store.dispatch("app/setAlarmConfirmed", true);
