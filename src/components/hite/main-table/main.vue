@@ -85,7 +85,8 @@
                     :enum="enumMap[filter.column]" :multiple="true"></hite-select>
                   <hite-select v-else
                     v-model="filter.params"
-                    :enum="enumMap[filter.column]"></hite-select>
+                    :enum="enumMap[filter.column]"
+                    :ignore="filter.ignore"></hite-select>
                 </el-col>
               </div>
               <div v-else-if="filter.column && filter.meta" >

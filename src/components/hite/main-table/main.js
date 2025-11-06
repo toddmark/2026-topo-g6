@@ -163,6 +163,7 @@ export default {
               meta: column.type === 'meta' ? true : false,
               enumMultiple: column.enumMultiple,
               containRoot: column.containRoot,
+              ignore: column.ignore,
             });
           }
         }
@@ -268,7 +269,7 @@ export default {
         if (this.search.mode == "keywords") {
           if (!this.__isNullOrBlank(this.search.keywords)) {
             const keywords = this.search.keywords.trim();
-            
+
             for (let col of this.search.columns) {
               if (col.enumName != null && col.enumName != '') {
                 const dictionaryCache = this.$store.getters.dictionaryInfo;
@@ -472,6 +473,8 @@ export default {
               this.search.filters[index].meta = true
             } else if (col.enumMultiple) {
               this.search.filters[index].enumMultiple = true
+            } else if (col.ignore) {
+              this.search.filters[index].ignore = col.ignore
             }
             filter.type = col.type;
             if(col.enumMultiple) {

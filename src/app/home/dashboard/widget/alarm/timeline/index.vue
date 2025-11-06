@@ -525,7 +525,11 @@ export default {
             params.delayTime = params.delayTime <= 0? null: params.delayTime
           }
           const delayLabel = this.delayTimeOptions.find(item => item.value === this.ensureForm.delayTime).label
-          params.confirmData.confirmInfo += '[告警延迟' + delayLabel + ']'
+          if(delayLabel === '不延迟'){
+            params.confirmData.confirmInfo += '[告警' + delayLabel + ']'
+          } else {
+            params.confirmData.confirmInfo += '[告警延迟' + delayLabel + ']'
+          }
           alarmService.ensureDelayAlarm(params).then(res => {
             if (res.status === 200) {
               this.$message({

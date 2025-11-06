@@ -57,7 +57,7 @@ export default {
             }
           },
           {
-            name: "recoverReason", label: "恢复原因", type: 'enum', enum: "alarm_recover_reason", width: 100, widthFixed: true, hidden: () => {
+            name: "recoverReason", label: "恢复原因", type: 'enum', enum: "alarm_recover_reason", ignore: ['TIMING_RECOVER'], width: 100, widthFixed: true, hidden: () => {
               return this.config.alarmStatus == 'ALARM'
             }
           }],
@@ -110,28 +110,7 @@ export default {
             }
           },
           {
-            name: "recoverReason", label: "恢复原因", type: 'enum', options: [{
-              label: '自动恢复',
-              value: 'AUTO_RECOVER'
-            }, {
-              label: '人工恢复',
-              value: 'ARTIFICIAL_RECOVER'
-            }, {
-              label: '规则更新',
-              value: 'DETECTOR_UPDATE'
-            }, {
-              label: '规则移除',
-              value: 'DETECTOR_REMOVE'
-            }, {
-              label: '规则停用',
-              value: 'DETECTOR_STOP'
-            }, {
-              label: '资源停用',
-              value: 'RESOURCE_STOP'
-            }, {
-              label: '资源删除',
-              value: 'RESOURCE_DELETED'
-            }], width: 100, widthFixed: true, hidden: () => {
+            name: "recoverReason", label: "恢复原因", type: 'enum', enum: "alarm_recover_reason", width: 100, widthFixed: true, hidden: () => {
               return this.config.alarmStatus == 'ALARM'
             }
           }],
@@ -559,7 +538,11 @@ export default {
             params.delayTime = params.delayTime <= 0? null: params.delayTime
           }
           const delayLabel = this.delayTimeOptions.find(item => item.value === this.ensureForm.delayTime).label
-          params.confirmData.confirmInfo += '[告警延迟' + delayLabel + ']'
+          if(delayLabel === '不延迟'){
+            params.confirmData.confirmInfo += '[告警' + delayLabel + ']'
+          } else {
+            params.confirmData.confirmInfo += '[告警延迟' + delayLabel + ']'
+          }
           alarmService.ensureDelayAlarm(params).then(res => {
             if (res.status === 200) {
               this.$message({
