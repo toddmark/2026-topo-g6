@@ -1110,7 +1110,6 @@ export default {
     },
 
     async delete(options) {
-      console.log(`☢️ ~ delete ~ options:`, options)
       // 查询所有选中的元素
       const nodes = this.graph.findAllByState("node", "selected");
       const edges = this.graph.findAllByState("edge", "selected");

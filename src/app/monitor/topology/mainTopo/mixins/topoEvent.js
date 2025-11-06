@@ -336,6 +336,7 @@ export default {
           // edgesCollect[item][0].type = "line";
           // edgesCollect[item][0].shape = "line";
           const model = edgesCollect[item][0];
+          console.log(`☢️ ~ aftercreateedge ~ model:`, model)
 
           // !很神奇，这个 g6 的生命周期，是真的混乱啊
           this.$nextTick(() => {
@@ -1136,6 +1137,18 @@ export default {
       //   }, 700)
       // })
 
+      // NMS2-6802删除链路故障修复添加监听链路的删除事件
+      graph.on("afterremoveitem", (e) => {
+        if (
+          e.item &&
+          e.item.type === "topo-quadratic" &&
+          e.item.shape === "topo-quadratic"
+        ) {
+          this.updateEdgeTypeToLine(e.item);
+        }
+      });
+
+
       window.onresize = () => {
         if (!graph || graph.get("destroyed")) return;
         const container = document.getElementById("mountNode");
@@ -1145,6 +1158,32 @@ export default {
       };
 
       this.sortLayerOrder();
+    },
+
+    // NMS2-6802删除链路故障修复 两个节点之间多条链路删除剩最后一条时候，链路由曲线自动变为直线
+    updateEdgeTypeToLine(deletedEdge) {
+      const sourceId = deletedEdge.source;
+      const targetId = deletedEdge.target;
+      const edges = this.graph
+        .getEdges()
+        .map((item) => item.getModel())
+        .filter((edge) => {
+          return (
+            (edge.source === sourceId && edge.target === targetId) ||
+            (edge.source === targetId && edge.target === sourceId)
+          );
+        });
+      if (edges.length === 1 && edges[0].shape === "topo-quadratic") {
+        const leftEdge = this.graph.findById(edges[0].id);
+        this.graph.updateItem(leftEdge, {
+          shape: "topo-line",
+          type: "topo-line",
+          config: {
+            disableLineShape: false,
+          },
+        });
+        leftEdge.update({});
+      }
     },
 
     sortLayerOrder(fn) {
