@@ -468,6 +468,12 @@ export default {
               this.$refs.tree.setCurrentKey(
                 `${this.currentNode.id}-${this.currentNode.isLeaf}`
               );
+
+              //
+              if (this.currentNode?.parentId) {
+                const node = this.$refs.tree.getNode(`${this.currentNode.parentId}-${false}`);
+                if (node) node.expand();
+              }
             });
           }
           if (fn) {
@@ -998,24 +1004,42 @@ export default {
       }
     },
     toggleTreeNodeLeafIcon(targetNode, nodes) {
+      // 递归遍历DOM树查找元素的函数
+      const findElementInDOMTree = (rootElement, treeId) => {
+        // 检查当前节点
+        if (rootElement.getAttribute && rootElement.getAttribute('data-treeid') === treeId) {
+          return rootElement;
+        }
+
+        // 递归检查子节点
+        if (rootElement.children && rootElement.children.length > 0) {
+          for (let i = 0; i < rootElement.children.length; i++) {
+            const foundElement = findElementInDOMTree(rootElement.children[i], treeId);
+            if (foundElement) {
+              return foundElement;
+            }
+          }
+        }
+
+        return null;
+      };
+
       return {
         show: () => {
-          const treeDom = Array.from(this.$refs.tree.$el.querySelectorAll('[data-treeid]'));
-          const modifyDom = treeDom.find(item => {
-            return item.getAttribute('data-treeid') === targetNode.treeId;
-          });
-          if (nodes.length > 0) {
+          const treeDom = this.$refs.tree.$el;
+          const modifyDom = findElementInDOMTree(treeDom, targetNode.treeId);
+          if (nodes.length > 0 && modifyDom) {
             // 添加左侧目录小三角
             modifyDom.previousElementSibling.classList.remove('is-leaf')
           }
         },
         hide: () => {
-          const treeDom = Array.from(this.$refs.tree.$el.querySelectorAll('[data-treeid]'));
-          const modifyDom = treeDom.find(item => {
-            return item.getAttribute('data-treeid') === this.lastClickNode.treeId;
-          });
+          const treeDom = this.$refs.tree.$el;
+          const modifyDom = findElementInDOMTree(treeDom, this.lastClickNode.treeId);
           // 移除左侧目录小三角
-          modifyDom.previousElementSibling.classList.add('is-leaf')
+          if (modifyDom) {
+            modifyDom.previousElementSibling.classList.add('is-leaf')
+          }
         }
       }
     }

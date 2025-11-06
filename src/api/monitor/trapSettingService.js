@@ -125,6 +125,12 @@ const getArchiveList = () => {
     method: 'get',
   })
 }
+const getEventByResourceId = (resourceId) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/trap/getEventByResourceId/' + resourceId,
+    method: 'get',
+  })
+}
 
 const downloadArchive = (params) => {
   return new Promise((resolve, reject) => {
@@ -178,5 +184,6 @@ export default {
   getSetting,
   updateSetting,
   getArchiveList,
+  getEventByResourceId,
   downloadArchive,
 }

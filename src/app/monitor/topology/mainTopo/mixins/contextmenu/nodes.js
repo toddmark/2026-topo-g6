@@ -7,6 +7,8 @@ import { deleteEventHandle } from "./nodesEvent";
 import resourceService from "@/api/cmdb/resourceService";
 import { deletePermission } from "../../utils/config";
 
+import trapSettingService from "@/api/monitor/trapSettingService.js";
+
 // this: mainTopo
 
 function fetchCredential(id, type, fn) {
@@ -502,6 +504,8 @@ const getNodes = (mainTopo, event) => {
   }
 
   return result;
+
+
 
 }
 

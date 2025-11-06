@@ -572,7 +572,7 @@ export default {
       setTimeout(() => {
         // 赌一把tree 接口这时候已经初始化 treeData 了 在 leftMenuTree
         this.getLeftTree().renderDevice({nodes: this.lastSaveData.nodes, treeId: this.currentTopoId});
-      }, 1000);
+      }, 2000);
 
       alarmService.getTopologyAlarm().then((res) => {
         const combosId = [];
