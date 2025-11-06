@@ -181,6 +181,7 @@
                                   key="autoClose"
                                 >
                                   <hite-switch
+                                    class="auto-close-switch"
                                     v-model="form.body[optValue].autoClose"
                                     :active-value="true"
                                     :inactive-value="false"
@@ -404,6 +405,9 @@
       padding: 5px 12px;
     }
   }
+}
+.auto-close-switch {
+  width: 78px;
 }
 .autoCloseTip {
   color: grey;
