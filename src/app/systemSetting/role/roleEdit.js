@@ -163,7 +163,10 @@ export default {
     },
     ifIpRole() {
       return this.form.type === "ipRange";
-    }
+    },
+    ifResourceRole() {
+      return this.form.type === "resource";
+    },
   },
   watch: {
     "form.label": {

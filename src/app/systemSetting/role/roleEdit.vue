@@ -65,7 +65,12 @@
               <main class="content">
                 <hite-form-item label="账户" prop="account">
                   <div v-if="ifIpRole" class="ip-range-tip">
-                    <i style="color: #46a0fc;" class="el-icon-info"></i> 当前角色的权限模版为 “网段限定”，则关联的账户无法再绑定其他任何角色
+                    <i style="color: #46a0fc;" class="el-icon-info"></i>
+                    当前角色的权限模版为 “网段限定”，则关联的账户无法再绑定其他任何角色
+                  </div>
+                  <div v-if="ifResourceRole" class="ip-range-tip">
+                    <i style="color: #46a0fc;" class="el-icon-info"></i>
+                    资源限定角色绑定的账户，只能绑定一个或者多个资源绑定角色，不可绑定其他类型角色
                   </div>
                   <div class="main-table-container">
                     <div class="a-wrapper">
@@ -131,6 +136,7 @@
                   <hite-radio-group :disabled="true" v-model="form.type" @change="roleTemplateChange">
                     <el-radio label="custom">自定义</el-radio>
                     <el-radio label="ipRange">网段限定</el-radio>
+                    <el-radio label="resource">资源限定</el-radio>
                   </hite-radio-group>
                 </hite-form-item>
                 <hite-form-item v-if="ifIpRole" label="IP网段" prop="ipRange">
