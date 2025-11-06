@@ -433,6 +433,8 @@ export default {
       let keyDown = null;
 
       const timerMouseEnter = (evt) => {
+        // 泰雷兹没有tip
+        return;
         if (hoverTimer) {
           clearInterval(hoverTimer);
         }

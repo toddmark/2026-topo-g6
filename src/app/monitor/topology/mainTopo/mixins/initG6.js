@@ -174,7 +174,9 @@ export default {
           : this.$refs.topoContainer?.clientHeight - 40,
       };
 
-      let plugins = [tooltip({ $$hiteConfig: this.$$hiteConfig }), grid];
+      let plugins = [
+        tooltip({ $$hiteConfig: this.$$hiteConfig }),
+        grid];
       if (this.mode === "widget") {
         // plugins = [];
       } else {
