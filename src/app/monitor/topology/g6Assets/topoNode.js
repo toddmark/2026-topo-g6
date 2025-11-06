@@ -438,7 +438,7 @@ const TopoNode = (options, unregister) => {
           return;
         }
         // ap未关联
-        if (cfg.association === false && cfg.config.resourceInfo.bizBusiness === 'AP') {
+        if (cfg.association === false && cfg.config.resourceInfo?.bizBusiness === 'AP') {
           this.render_AP_unLinkImg(cfg, {group, config, width, height});
           return;
         }

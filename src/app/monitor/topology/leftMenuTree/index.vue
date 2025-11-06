@@ -588,9 +588,40 @@ export default {
               this.$message.success("创建成功");
             }
 
-            this.$store
-              .dispatch("user/getUserInfo")
-              .finally(() => this.getCategoryTree());
+            //新增拓扑图，新增完后定位到新增节点
+            const addTreeNode = {
+              id: res.data,
+              isLeaf: true,
+              parentId: paramsTreeNode.categoryId,
+              sort: paramsTreeNode.sort + 100,
+              label: paramsTreeNode.label,
+              name: "",
+            };
+
+            this.$store.dispatch("user/getUserInfo").finally(() => {
+              this.getCategoryTree(() => {
+                setTimeout(() => {
+                  if (this.$refs.tree) {
+                    const createDomLeaf = Array.from(
+                      this.$refs.tree.$el.getElementsByClassName(
+                        "custom-tree-node"
+                      )
+                    );
+                    const findNewTreeNodeDom = createDomLeaf.filter(
+                      (item) =>
+                        item.getAttribute("data-treeid") === `${res.data}-true`
+                    );
+                    if (findNewTreeNodeDom.length > 0) {
+                      findNewTreeNodeDom[0].scrollIntoView({
+                        block: "end",
+                        inline: "nearest",
+                      });
+                    }
+                  }
+                }, 100);
+              });
+              this.nodeClick(addTreeNode);
+            });
           });
         }
       }

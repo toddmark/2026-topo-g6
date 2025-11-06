@@ -1110,6 +1110,7 @@ export default {
     },
 
     async delete(options) {
+      console.log(`☢️ ~ delete ~ options:`, options)
       // 查询所有选中的元素
       const nodes = this.graph.findAllByState("node", "selected");
       const edges = this.graph.findAllByState("edge", "selected");
@@ -1220,7 +1221,10 @@ export default {
       if (isDelete) {
         if (!options?.callback) {
           this.unSaveChange = true;
-          this.$message.success("删除成功,请点击【保存】!");
+          this.$message.success("删除成功");
+          this.save(() => {
+            // nothing ,【保存】!
+          })
         } else {
           options?.callback();
         }
