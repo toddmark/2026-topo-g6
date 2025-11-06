@@ -1090,8 +1090,8 @@ const formatEdgeColor = (edgeModel, options) => {
   if (stpStatus && EdgeTool.isBlockLink(edgeModel)) {
     // 环网链路阻塞，绿色
     return {
-      stroke: "#5dbc50",
-      lineDash: 4,
+      stroke: "#9a9a9a",
+      lineDash: 1,
     };
   }
 
