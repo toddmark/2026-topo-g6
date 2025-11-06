@@ -6,6 +6,181 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "45993191",
+      "name": "未关联AP",
+      "font_class": "a-Group119691",
+      "unicode": "e70e",
+      "unicode_decimal": 59150
+    },
+    {
+      "icon_id": "45958179",
+      "name": "快照",
+      "font_class": "kuaizhao1",
+      "unicode": "e70d",
+      "unicode_decimal": 59149
+    },
+    {
+      "icon_id": "45882549",
+      "name": "端口-不显示",
+      "font_class": "duankou-buxianshi1",
+      "unicode": "e70b",
+      "unicode_decimal": 59147
+    },
+    {
+      "icon_id": "45882548",
+      "name": "端口-显示",
+      "font_class": "duankou-xianshi1",
+      "unicode": "e70c",
+      "unicode_decimal": 59148
+    },
+    {
+      "icon_id": "45758138",
+      "name": "链路展开",
+      "font_class": "lianluzhankai",
+      "unicode": "e709",
+      "unicode_decimal": 59145
+    },
+    {
+      "icon_id": "45758137",
+      "name": "链路聚合",
+      "font_class": "lianlujuhe",
+      "unicode": "e70a",
+      "unicode_decimal": 59146
+    },
+    {
+      "icon_id": "45717448",
+      "name": "失败",
+      "font_class": "shibai",
+      "unicode": "e706",
+      "unicode_decimal": 59142
+    },
+    {
+      "icon_id": "45717447",
+      "name": "成功",
+      "font_class": "chenggong",
+      "unicode": "e707",
+      "unicode_decimal": 59143
+    },
+    {
+      "icon_id": "45717446",
+      "name": "网管安装盘",
+      "font_class": "wangguananzhuangpan",
+      "unicode": "e708",
+      "unicode_decimal": 59144
+    },
+    {
+      "icon_id": "45615889",
+      "name": "端口列表",
+      "font_class": "duankouliebiao",
+      "unicode": "e705",
+      "unicode_decimal": 59141
+    },
+    {
+      "icon_id": "45424826",
+      "name": "更新资产信息",
+      "font_class": "gengxinzichanxinxi",
+      "unicode": "e704",
+      "unicode_decimal": 59140
+    },
+    {
+      "icon_id": "45112417",
+      "name": "向右",
+      "font_class": "xiangyou",
+      "unicode": "e702",
+      "unicode_decimal": 59138
+    },
+    {
+      "icon_id": "45112418",
+      "name": "向左",
+      "font_class": "xiangzuo",
+      "unicode": "e703",
+      "unicode_decimal": 59139
+    },
+    {
+      "icon_id": "44928493",
+      "name": "力导向",
+      "font_class": "lidaoxiang",
+      "unicode": "e701",
+      "unicode_decimal": 59137
+    },
+    {
+      "icon_id": "44847646",
+      "name": "端口-不显示",
+      "font_class": "duankou-buxianshi",
+      "unicode": "e6ff",
+      "unicode_decimal": 59135
+    },
+    {
+      "icon_id": "44847645",
+      "name": "端口-显示",
+      "font_class": "duankou-xianshi",
+      "unicode": "e700",
+      "unicode_decimal": 59136
+    },
+    {
+      "icon_id": "44576743",
+      "name": "标签页",
+      "font_class": "biaoqianye",
+      "unicode": "e6fd",
+      "unicode_decimal": 59133
+    },
+    {
+      "icon_id": "44576742",
+      "name": "更多",
+      "font_class": "gengduo1",
+      "unicode": "e6fe",
+      "unicode_decimal": 59134
+    },
+    {
+      "icon_id": "44549907",
+      "name": "修改图标",
+      "font_class": "a-tihuantupian2",
+      "unicode": "e6fc",
+      "unicode_decimal": 59132
+    },
+    {
+      "icon_id": "44549393",
+      "name": "IP定位",
+      "font_class": "IPdingwei1",
+      "unicode": "e6f6",
+      "unicode_decimal": 59126
+    },
+    {
+      "icon_id": "44549392",
+      "name": "导入",
+      "font_class": "daoru1",
+      "unicode": "e6f9",
+      "unicode_decimal": 59129
+    },
+    {
+      "icon_id": "44549391",
+      "name": "导入管理信息",
+      "font_class": "daoruguanlixinxi",
+      "unicode": "e6fa",
+      "unicode_decimal": 59130
+    },
+    {
+      "icon_id": "44549390",
+      "name": "导出",
+      "font_class": "daochu",
+      "unicode": "e6fb",
+      "unicode_decimal": 59131
+    },
+    {
+      "icon_id": "43549955",
+      "name": "还原拓扑图",
+      "font_class": "huanyuanweizhi",
+      "unicode": "e6f7",
+      "unicode_decimal": 59127
+    },
+    {
+      "icon_id": "43549954",
+      "name": "备份拓扑图",
+      "font_class": "beifenweizhi",
+      "unicode": "e6f8",
+      "unicode_decimal": 59128
+    },
+    {
       "icon_id": "43160215",
       "name": "资源统计",
       "font_class": "ziyuantongji",
