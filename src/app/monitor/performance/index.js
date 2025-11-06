@@ -132,6 +132,15 @@ export default {
       return columnWidths;
     },
 
+    // Excel导出时的模板回调函数
+    exportExcelTemplate(args = {}) {
+      const { column, row } = args;
+
+      if (column.name === "hostId") {
+        return row.hostLabel;
+      }
+    },
+
     refreshTree(isInit = false) {
       resourceService.tree("Resource", this.ignore).then(res => {
         if (res.status == 200) {
