@@ -336,7 +336,6 @@ export default {
           // edgesCollect[item][0].type = "line";
           // edgesCollect[item][0].shape = "line";
           const model = edgesCollect[item][0];
-          console.log(`☢️ ~ aftercreateedge ~ model:`, model)
 
           // !很神奇，这个 g6 的生命周期，是真的混乱啊
           this.$nextTick(() => {

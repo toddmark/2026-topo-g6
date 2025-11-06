@@ -955,8 +955,9 @@ export default {
     findNodeByTreeId(treeData, treeId) {
       for (let i = 0; i < treeData.length; i++) {
         const node = treeData[i];
+
         // 检查当前节点是否匹配
-        if (node.id === treeId) {
+        if (node.id === treeId && node.isLeaf) {
           return node;
         }
         // 如果有子节点，则递归查找
@@ -972,6 +973,7 @@ export default {
     renderDevice({nodes = [], treeId}) {
       // 假设你想根据 treeId 查找节点
       const targetNode = this.findNodeByTreeId(this.treeData, treeId);
+
       if (this.lastClickNode) {
         this.lastClickNode.children = [];
         this.toggleTreeNodeLeafIcon().hide();
