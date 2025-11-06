@@ -385,23 +385,31 @@ export default {
   },
   // 判断是否显示导出按钮（性能管理列表、资源管理列表都在用）
   $isShowExportButton(args = {}) {
-    const currentNode = getObject(args.currentNode);
     const { currentName } = args;
+    const includesParentMetas = ["network", "server"]; // 父类
+    const includesChildMetas = [
+      "bmc",
+      "Subnet",
+      "hubDevice",
+      "snmpDevice",
+      "ipDevice",
+      "macDevice",
+      "unknownSwitch",
+      "switch",
+      "ipDevice",
+    ]; // 子类
+    // 判断是否为父类
+    const isTargetParentMeta = includesParentMetas.some((resourceClass) =>
+      this.__isMeta(currentName, resourceClass)
+    );
+    // 判断是否为子类
+    const isTargetChildMeta = includesChildMetas.includes(currentName);
 
-    if (['network', 'switch', 'ipDevice'].includes(currentName)) {
-      return true
-    } else if (currentNode.level == 2 && ['server', 'webcam', 'plc', 'PhysicalLink'].includes(currentName)) {
-      return true
-    } else if (currentNode.level == 3 && currentNode.parent && ['switch', 'server', 'webcam', 'plc', 'PhysicalLink'].includes(currentNode.parent.data.name)) {
-      return true
-    } else if (
-      ["database", "middleware"].some((resourceClass) =>
-        this.__isMeta(currentName, resourceClass)
-      )
-    ) {
-      return true
+    // 判断是否为父类或子类
+    if (isTargetParentMeta || isTargetChildMeta) {
+      return true;
     }
-    return false
+    return false;
   },
   _findRouterComponentInstance(path, appMain) { // 获取路由对应的vue实例
     if (appMain == null) {
