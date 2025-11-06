@@ -492,7 +492,7 @@
                   <div class="item">
                     <img src="/static/images/topo/help/rm.svg" alt="" />
                     <span>环网管理设备</span>
-                  >
+                  </div>
 
                   <div class="item">
                     <img src="/static/images/topo/help/deviceOff.svg" alt="" />
@@ -542,7 +542,6 @@
                   </div>
                 </div>
               </div>
-            </div>
             </div>
             <hite-svg-theme slot="reference" icon="#icon-a-ziyuan1" />
           </el-popover>

@@ -648,7 +648,6 @@ export default {
               this.$errorTip(res.message);
             } else {
               this.$message.success("复制成功");
-              this.$refs["AddTreeNode"].toggleVisible(); // 关闭弹层
               this.$store
                 .dispatch("user/getUserInfo")
                 .finally(() => this.getCategoryTree());

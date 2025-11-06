@@ -1,6 +1,7 @@
 <template>
   <div>
-    <el-form label-position="left" ref="form" :model="form" label-width="80px">
+    <hite-form
+    label-position="left" ref="form" :model="form" label-width="80px">
       <hite-collapse class="collapse">
         <hite-collapse-item title="基本信息" name="1">
           <el-form-item label="素材名称">
@@ -14,7 +15,7 @@
             <el-slider
               v-model="form.width"
               @change="updateNodeInfo"
-              :min="500"
+              :min="50"
               :max="6000"
             ></el-slider>
           </el-form-item>
@@ -51,7 +52,7 @@
           </el-form-item>
         </hite-collapse-item>
       </hite-collapse>
-    </el-form>
+    </hite-form>
   </div>
 </template>
 
