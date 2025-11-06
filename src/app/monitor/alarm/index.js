@@ -57,7 +57,7 @@ export default {
             }
           },
           {
-            name: "recoverReason", label: "恢复原因", type: 'enum', enum: "alarm_recover_reason", width: 100, widthFixed: true, hidden: () => {
+            name: "recoverReason", label: "恢复原因", type: 'enum', enum: "alarm_recover_reason", ignore: ['TIMING_RECOVER'], width: 100, widthFixed: true, hidden: () => {
               return this.config.alarmStatus == 'ALARM'
             }
           }],
