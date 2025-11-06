@@ -236,6 +236,7 @@ import crypt from "@/utils/crypt.js";
 import cacheService from "@/api/cacheService.js";
 import aboutService from "@/api/systemSetting/about/aboutService.js";
 import { removeAudioDetectFlag } from "@/utils/checkAutoplaySupport";
+import { getString } from "@/utils/index.js";
 import utils from "@/utils/utils.js";
 const { trim } = utils;
 import { getDefaultErrorMsg } from "./utils/config";
@@ -451,11 +452,8 @@ export default {
                 this.loginMsg = errObj;
                 this.errorMsg.password = errObj.msg;
               } else if (errObj.code === 3002 || errObj.code === 3003) {
-                if (trim(errObj?.msg) === "账号锁定") {
-                  errObj.msg = "";
-                }
-                this.loginMsg = errObj;
-                this.lockAccountVisible = true;
+                const msg = getString(errObj?.msg).trim();
+                this.$showResults({ title: "提示", msgs: ["账户锁定"] });
               } else if (
                 errObj.code === 5000 ||
                 errObj.code === 5001 ||
