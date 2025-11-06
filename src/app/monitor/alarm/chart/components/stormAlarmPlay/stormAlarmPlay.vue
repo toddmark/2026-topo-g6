@@ -125,6 +125,20 @@
     </hite-static-table>
     <GuessStormSource v-if="alarmData" :alarm="alarmData" />
     <ResourcePerformanceView ref="resourcePerformanceView" @refreshTopo="refreshTopo" />
+
+    <position-tooltip
+      key="detail-tooltip"
+      :show="toolTipInfo.show"
+      :x="toolTipInfo.x"
+      :y="toolTipInfo.y"
+      :offsetX="10"
+      :offsetY="10"
+    >
+      <node-content
+        v-if="toolTipInfo.show && toolTipInfo.type === 'node'"
+        :data="toolTipInfo.data"
+      />
+    </position-tooltip>
   </div>
   <!-- </hite-dialog> -->
 </template>
@@ -140,9 +154,12 @@ import alarmService from "@/api/monitor/alarmService";
 import registryTopoNode from "@/app/monitor/topology/g6Assets/topoNode.js";
 import onSizeChanged from "@/app/home/mixins/onSizeChanged.js"
 import ResourcePerformanceView from "@/app/monitor/topology/childComps/ResourcePerformanceView.vue";
+import PositionTooltip from "@/app/components/positionTooltip/index.vue";
 import GuessStormSource from "../guessStormSource/index.vue";
+import NodeContent from "../nodeContent/index.vue";
 
 import { tooltip } from "./utils";
+import { getToolTipInfo } from "./utils/config";
 import event from "./mixins/event";
 import {
   alignOptions,
@@ -159,7 +176,7 @@ import { set } from "lodash";
 
 export default {
   name: "HportalStormAlarmPlay",
-  components: { GuessStormSource, ResourcePerformanceView },
+  components: { PositionTooltip, GuessStormSource, ResourcePerformanceView, NodeContent },
   mixins: [onSizeChanged, event],
   data() {
     return {
@@ -261,6 +278,7 @@ export default {
       },
       playStormData: null,
       alarmData: null,
+      toolTipInfo: getToolTipInfo(),
     };
   },
 
@@ -897,7 +915,44 @@ export default {
       this.graph.zoom(zoom || 1);
       this.graph.translate(translate[0] || 0, translate[1] || 0);
 
-      this.initTopoEvent();
+      const showAfterFirstTime = (evt) => {
+        const { x, y } = this.graph.getClientByPoint(evt.x, evt.y);
+        this.toolTipInfo.x = x;
+        this.toolTipInfo.y = y;
+      };
+
+      const showAtFirstTime = (evt) => {
+        const graph = this.graph;
+
+        if (!graph) {
+          this.toolTipInfo = getToolTipInfo();
+          return;
+        }
+
+        const { item } = evt;
+        const type = item.getType();
+        const { x, y } = this.graph.getClientByPoint(evt.x, evt.y);
+
+        this.toolTipInfo.x = x;
+        this.toolTipInfo.y = y;
+        this.toolTipInfo.type = type; // node or edge
+        this.toolTipInfo.show = true;
+
+        const model = item.getModel();
+        const { resourceId } = model;
+
+        let data = null;
+
+        if (type === "node") {
+          data = this.playlist[this.sliderValue].stormDataList.find(
+            (item) => item.resourceId === resourceId
+          );
+        }
+
+        this.toolTipInfo.data = data;
+      };
+
+      this.initTopoEvent({ showAfterFirstTime, showAtFirstTime });
 
       this.graph.on("afteranimate", (evt) => {
         this.graph.fitView(20, false, true);
