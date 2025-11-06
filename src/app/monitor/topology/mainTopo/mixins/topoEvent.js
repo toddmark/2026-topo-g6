@@ -690,6 +690,28 @@ export default {
         const { id, config, resourceId, resourceClass } = item.getModel();
 
         const mode = this.graph.getCurrentMode();
+        if (config?.hasDeleted) {
+          this.$hiteConfirm("当前资源已删除，是否选择删除图元?", "提示", {
+            confirmButtonText: "确定",
+            cancelButtonText: "取消",
+            type: "warning",
+          })
+            .then(() => {
+              this.deleteElementIds.push(parseInt(id));
+              this.graph.removeItem(item);
+              this.$message({
+                type: "success",
+                message: "删除成功!",
+              });
+            })
+            .catch(() => {
+              this.$message({
+                type: "info",
+                message: "已取消删除",
+              });
+            });
+          return false;
+        }
         if (mode === "default") {
           // 运行态todo
           if (config?.isVirtualNode) {
@@ -734,28 +756,6 @@ export default {
           }
         } else if (mode === "editNode") {
           // 编辑态todo
-          if (config?.hasDeleted) {
-            this.$hiteConfirm("当前资源已删除，是否选择删除图元?", "提示", {
-              confirmButtonText: "确定",
-              cancelButtonText: "取消",
-              type: "warning",
-            })
-              .then(() => {
-                this.deleteElementIds.push(parseInt(id));
-                this.graph.removeItem(item);
-                this.$message({
-                  type: "success",
-                  message: "删除成功!",
-                });
-              })
-              .catch(() => {
-                this.$message({
-                  type: "info",
-                  message: "已取消删除",
-                });
-              });
-            return false;
-          }
 
           this.$refs["rightAttrBox"].toggleVisible(item.getModel());
           this.editId = id;

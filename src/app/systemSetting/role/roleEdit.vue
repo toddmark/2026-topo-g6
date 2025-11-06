@@ -284,6 +284,7 @@
         line-height: 36px;
         font-size: 14px;
         color: var(--basic-font-color);
+        cursor: pointer;
         &.active {
           background: var(--roleinfo-left-tab-active-bg-color);
           border-left: 2px solid var(--el-tree-node__content-active-color);
