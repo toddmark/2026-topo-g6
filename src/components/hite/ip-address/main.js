@@ -1,5 +1,5 @@
 import { extractNumbers } from "@/utils/index";
-import { KEY_CODE, IPTHRESHOLD } from "./utils/config";
+import { CODE2KEY, IPTHRESHOLD } from "./utils/config";
 import {
   isIP4,
   isIP6,
@@ -71,13 +71,13 @@ export default {
     return {
       active: false,
       isSelected: false,
-      filterKeyCodes: [
-        KEY_CODE.AtMark,
-        KEY_CODE.Backspace,
-        KEY_CODE.ArrowLeft,
-        KEY_CODE.ArrowRight,
-        KEY_CODE.Tab,
-        KEY_CODE.Delete,
+      filterCodes: [
+        "At",
+        "Backspace",
+        "ArrowLeft",
+        "ArrowRight",
+        "Tab",
+        "Delete",
       ],
       formDisabled,
       disabledState: this.disabled || formDisabled,
@@ -303,7 +303,7 @@ export default {
     },
     keyup({ item, index, event }) {
       const { type } = this;
-      const { keyCode } = event;
+      const { code } = event;
       const value = item.value.trim();
       const nextIndex = index + 1;
 
@@ -314,12 +314,9 @@ export default {
         }
 
         if (
-          [
-            KEY_CODE.Tab,
-            KEY_CODE.Space,
-            KEY_CODE.NumpadDecimal,
-            KEY_CODE.NumpadComma,
-          ].includes(keyCode) &&
+          ["Tab", "Space", "NumpadDecimal", "NumpadComma", "Period"].includes(
+            code
+          ) &&
           value
         ) {
           this.select({ index: nextIndex });
@@ -330,7 +327,7 @@ export default {
           (value === "0" ||
             value > IPTHRESHOLD.NonNumeric ||
             value.length === 3) &&
-          !isNaN(event.key)
+          (code.startsWith("Digit") || code.startsWith("Numpad"))
         ) {
           this.focusNext({ index: nextIndex });
           this.select({ index: nextIndex });
@@ -340,12 +337,9 @@ export default {
       }
       if (isIP6(type)) {
         if (
-          [
-            KEY_CODE.Tab,
-            KEY_CODE.Space,
-            KEY_CODE.NumpadDecimal,
-            KEY_CODE.NumpadComma,
-          ].includes(keyCode) &&
+          ["Tab", "Space", "NumpadDecimal", "NumpadComma", "Period"].includes(
+            code
+          ) &&
           value
         ) {
           this.select({ index: nextIndex });
@@ -354,8 +348,8 @@ export default {
         }
         if (
           (value.length === 4 || value === "0000") &&
-          (!isNaN(event.key) ||
-            (keyCode >= KEY_CODE.KeyA && keyCode <= KEY_CODE.KeyF))
+          code >= "KeyA" &&
+          code <= "KeyF"
         ) {
           this.focusNext({ index: nextIndex });
           this.select({ index: nextIndex });
@@ -365,33 +359,29 @@ export default {
       }
     },
     keydown({ item, index, event }) {
-      const { target, key, keyCode, ctrlKey } = event;
+      const { target, code, ctrlKey } = event;
+      const key = CODE2KEY[code];
       const value = item.value;
       const selectionStart = target?.selectionStart;
       const selectionEnd = target?.selectionEnd;
       const isSelected = selectionStart !== selectionEnd;
       const cursorPosition = getCursorPosition(target);
-      const isfilterKeyCodes = this.filterKeyCodes.includes(keyCode);
+      const isfilterCodes = this.filterCodes.includes(code);
       const nextIndex = index + 1;
       const lastIndex = index - 1;
       const newValue =
         isSelected &&
-        !isfilterKeyCodes &&
+        !isfilterCodes &&
         value.substr(0, selectionStart) + key + value.substr(selectionEnd);
-      this.isDel =
-        keyCode === KEY_CODE.Backspace || keyCode === KEY_CODE.Delete;
+      this.isDel = code === "Backspace" || code === "Delete";
 
-      if (
-        keyCode === KEY_CODE.Backspace &&
-        cursorPosition === 0 &&
-        !selectionEnd
-      ) {
+      if (code === "Backspace" && cursorPosition === 0 && !selectionEnd) {
         this.focus({ index: lastIndex });
 
         return false;
       }
 
-      if (keyCode === KEY_CODE.ArrowLeft && cursorPosition === 0) {
+      if (code === "ArrowLeft" && cursorPosition === 0) {
         this.focusLast({ index: lastIndex });
         event.preventDefault();
 
@@ -399,14 +389,14 @@ export default {
       }
 
       // NEXT 光标在最后位置时，按右方向键跳到下一个输入框
-      if (keyCode === KEY_CODE.ArrowRight && cursorPosition === value.length) {
+      if (code === "ArrowRight" && cursorPosition === value.length) {
         this.focusNext({ index: nextIndex });
         event.preventDefault();
 
         return false;
       }
 
-      if (keyCode === KEY_CODE.Enter) {
+      if (code === "Enter") {
         this.$emit("enter");
       }
 
@@ -414,9 +404,9 @@ export default {
         key,
         value,
         isSelected,
-        isfilterKeyCodes,
+        isfilterCodes,
         ctrlKey,
-        keyCode,
+        code,
         newValue,
         cursorPosition,
         Min: this.min[index],
