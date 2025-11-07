@@ -44,6 +44,8 @@ const TopoNode = (options, unregister) => {
         height = height || 50;
         img = img || 'topology_node_default';
 
+        // 文本位置, bottom, right
+        const { labelPos = "bottom" } = config;
         const mode = ref.graph?.getCurrentMode();
 
 
@@ -171,35 +173,85 @@ const TopoNode = (options, unregister) => {
             const { label: resourceInfoLabel, customLabel, metaClass, ip, mac } = config?.resourceInfo || {};
             let indexHeight = 0;
             const solidOrderLabel = [];
+            const validLabels = [];
+
+            // 先收集所有有效的标签
             nodeLabelOptions.forEach(item => {
               if (config.nodeLabelType.includes(item.value)) {
                 solidOrderLabel.push(item.value);
-              }
-            })
 
+                // 预计算每个标签的文本
+                let labelText = '';
+                switch (item.value) {
+                  case nodeLabelOptions[0].value:
+                    labelText = cfg.config.customLabel || customLabel || '';
+                    break;
+                  case nodeLabelOptions[1].value:
+                    labelText = config.resourceInfo?.label || '';
+                    break;
+                  case nodeLabelOptions[2].value:
+                    labelText = ip || '';
+                    break;
+                  case nodeLabelOptions[3].value:
+                    labelText = mac || cfg.mac || '';
+                    break;
+                }
+
+                if (labelText) {
+                  validLabels.push({
+                    type: item.value,
+                    text: labelText
+                  });
+                }
+              }
+            });
+
+            // 计算右侧标签的起始y坐标
+            let rightStartY = 0;
+            if (labelPos === 'right' && validLabels.length > 0) {
+              const fontSize = config.fontSize || 12; // 12px
+              const lineHeight = fontSize * 1.2; // 12px * 1.2 = 14.4px
+              const totalHeight = (validLabels.length - 1) * lineHeight + fontSize; // (validLabels.length - 1) * 14.4px + 12px
+              rightStartY = (height - totalHeight) / 2; // (height - totalHeight) / 2
+            }
+
+            // 渲染标签
             for (let i = 0; i < solidOrderLabel.length; i++) {
               const whichLabel = solidOrderLabel[i];
 
+              // 获取标签文本
               switch (whichLabel) {
                 case nodeLabelOptions[0].value:
                   label = cfg.config.customLabel || customLabel || "";
                   break;
                 case nodeLabelOptions[1].value:
-                  // resourceName
                   label = config.resourceInfo?.label || "";
                   break;
                 case nodeLabelOptions[2].value:
-                  // ip
                   label = ip || "";
                   break;
                 case nodeLabelOptions[3].value:
-                  // mac
                   label = mac || cfg.mac || '';
                   break;
               }
 
-              if (label) {
-                indexHeight += 16 * (config.fontSize || 12) / 16;
+              if (!label) continue;
+
+              const fontSize = config.fontSize || 12;
+              const lineHeight = fontSize * 1.2;
+
+              // 计算标签在垂直方向上的位置
+              let yPos;
+              if (labelPos === 'right') {
+                // 计算当前标签在有效标签中的索引
+                const validIndex = validLabels.findIndex(item => item.type === whichLabel);
+                if (validIndex === -1) continue;
+
+                yPos = rightStartY + validIndex * lineHeight + fontSize / 2;
+              } else {
+                // 底部显示时保持原有逻辑
+                indexHeight += lineHeight;
+                yPos = Math.round(height + indexHeight - 4);
               }
 
               // 中文字符
@@ -213,15 +265,12 @@ const TopoNode = (options, unregister) => {
 
               group.addShape('text', {
                 attrs: {
-                  // ...style,
-                  x: width / 2,
-                  y: Math.round(height + indexHeight - 4),
-                  // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
-                  textAlign: 'center',
+                  x: labelPos === 'right' ? width + 8 : width / 2,
+                  y: yPos,
+                  textAlign: labelPos === 'right' ? 'left' : 'center',
                   textBaseline: 'middle',
-                  // text: label.length > 10 ? (label.substr(0, ruleStrLen)) : label,
                   text: label,
-                  fontSize:  config.fontSize || 12 || Math.round(width * 12 / 50),
+                  fontSize: fontSize,
                   fill,
                   stroke: fill,
                   lineWidth: 0,
@@ -229,7 +278,7 @@ const TopoNode = (options, unregister) => {
                 },
                 draggable: true,
                 zIndex: 999,
-                name: `node-text-shape-${config.nodeLabelType[i]}`,
+                name: `node-text-shape-${whichLabel}`,
               });
 
             }

@@ -100,6 +100,11 @@ export default {
       type: String,
       default: "",
     },
+    // Excel导出时的模板回调函数
+    exportExcelTemplate: {
+      type: Function,
+      default: () => (() => {}),
+    },
   },
   data() {
     return {
@@ -713,7 +718,8 @@ export default {
           fileName: this.fileName,
           vm: this,
           getCellStyle: this.exportExcelGetCellStyle,
-          getColumnWidth: this.exportExcelGetColumnWidth
+          getColumnWidth: this.exportExcelGetColumnWidth,
+          exportExcelTemplate: this.exportExcelTemplate,
         });
       } finally {
         this.snapshotLoading = false;

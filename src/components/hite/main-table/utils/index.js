@@ -25,7 +25,9 @@ export const getAdvancedSearchable = (args = {}) => {
  * @param {Function} [options.getColumnWidth] 获取列宽的回调函数
  * @returns {Promise<void>}
  */
-export async function exportExcel({ page, columns, fileName, vm, getCellStyle, getColumnWidth }) {
+export async function exportExcel(args = {}) {
+  const { page, columns, fileName, vm, getCellStyle, getColumnWidth, exportExcelTemplate } = args;
+
   if (!page || page.length === 0) {
     vm.$message.warning('当前无数据可导出');
     return;
@@ -99,6 +101,15 @@ export async function exportExcel({ page, columns, fileName, vm, getCellStyle, g
         value = value ? '是' : '否';
       } else if (column.type === "perf") {
         value = vm.$refs.table?.getPerfCellValue(row, column) || '';
+      } else if (['Date', Date].includes(column.type)) {
+        if (!vm.$refs.table) {
+          return '';
+        }
+        const { showDate, getCellValue } = vm.$refs.table;
+
+        value = showDate(getCellValue(row, column), column) || '';
+      } else if (column.type === "template") {
+        value = exportExcelTemplate({ row, column }) || '';
       }
       // 处理null/undefined
       else if (value == null) {

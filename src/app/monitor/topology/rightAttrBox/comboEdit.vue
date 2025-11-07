@@ -71,6 +71,16 @@
           </hite-select>
         </hite-form-item>
 
+        <hite-form-item label="组内边距" iStyle=".">
+          <el-input-number
+            controls-position="right"
+            @change="updateNodeInfo"
+            v-model="form.config.padding"
+            :min="1"
+            :max="1000"
+          />
+        </hite-form-item>
+
         <hite-form-item label="组背景色" iStyle=".">
           <hite-color-picker
             v-model="form.style.fill"
@@ -155,7 +165,7 @@ export default {
       name: ["1", "2", "3", "4"],
       form: {
         label: "",
-        config: { labelPos: "inner", fontSize: 12 },
+        config: { labelPos: "inner", fontSize: 12, padding: 30 },
         style: {
           fill: "",
           labelColor: "",
@@ -227,6 +237,10 @@ export default {
           ...item,
           x: parseInt(item.x),
           y: parseInt(item.y),
+          config: {
+            ...this.form.config,
+            ...item.config,
+          },
         };
 
         this.form.collapsedImgUrl = this.getFileName(
@@ -263,6 +277,10 @@ export default {
 
       if (this.form.style.labelColor) {
         this.form.labelCfg.style.fill = this.form.style.labelColor;
+      }
+
+      if (this.__isNotEmpty(this.form.config.padding)) {
+        this.form.padding = this.form.config.padding;
       }
 
       this.$emit("updateNodeInfo", this.form);

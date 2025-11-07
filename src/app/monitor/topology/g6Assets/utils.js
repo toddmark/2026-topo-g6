@@ -824,6 +824,7 @@ const combosToG6 = (serverCombosData, topoConfig) => {
     }
     if (config) {
       combo.collapsed = config.collapsed ? true : false;
+      combo.padding = config.padding;
     }
 
     if (combo.parentId) {

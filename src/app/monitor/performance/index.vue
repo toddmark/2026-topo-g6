@@ -45,6 +45,7 @@
               :ignore="ignore"
               :export-excel-get-cell-style="exportExcelGetCellStyle"
               :export-excel-get-column-width="exportExcelGetColumnWidth"
+              :export-excel-template="exportExcelTemplate"
             >
               <template #headers>
                 <template v-if="$hasPermission('monitor:performance:enable')">
