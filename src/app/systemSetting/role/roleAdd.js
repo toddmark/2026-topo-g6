@@ -139,11 +139,26 @@ export default {
       menuRowPermission: null,
       rowPermissionType: 'menu',
       initialData: null,
-      copyData: {
-        topo: null,
-        resource: null,
-      },
       refreshMenuTree: true,
+      // 权限模板： 存储不同角色的预置权限数据
+      roleTypeInitData: {
+        // 自定义
+        custom: {
+          topo: null,
+          resource: null,
+        },
+        // 网段限定
+        ipRange: {
+          topo: null,
+          resource: null,
+        },
+        // 资源限定
+        resource: {
+          topo: null,
+          resource: null,
+        },
+        // more...
+      },
     }
   },
   computed: {
@@ -242,6 +257,9 @@ export default {
           });
 
           this.topoPermission.tableData = tableData;
+
+          // 为不同角色初始化权限数据
+          this.initRolesTypeData({topo: tableData});
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
@@ -270,6 +288,13 @@ export default {
           item.classList.add('active')
         }
       })
+    },
+    initRolesTypeData(options) {
+      if (options.topo) {
+        this.roleTypeInitData.custom.topo = structuredClone(options.topo);
+        this.roleTypeInitData.ipRange.topo = this.filterTopoTableData(structuredClone(options.topo));
+        this.roleTypeInitData.resource.topo = this.filterTopoTableData(structuredClone(options.topo));
+      }
     },
     getResourceTree() {
       const checkedKeys = [];
@@ -930,17 +955,25 @@ export default {
 
     roleTemplateChange(val) {
       this.refreshMenuTree = false;
-      // 资源限定权限
+      // 自定义权限
       if (val === 'custom') {
         // 处理拓扑图树
-        this.topoPermission.tableData = this.copyData.topo;
+        this.topoPermission.tableData = this.roleTypeInitData.custom.topo;
         // 处理菜单树
         this.getMenuTree();
       }
-      // 自定义权限
+      // 网段限定权限
       if (val === 'ipRange') {
         // 处理拓扑图树
-        this.copyTopoTableData();
+        this.topoPermission.tableData = this.roleTypeInitData.ipRange.topo;
+        // 处理菜单树
+        this.getMenuTree();
+      }
+
+      // 资源限定
+      if (val === 'resource') {
+        // 处理拓扑图树
+        this.topoPermission.tableData = this.roleTypeInitData.resource.topo;
         // 处理菜单树
         this.getMenuTree();
       }
@@ -949,7 +982,7 @@ export default {
       this.initTopoPermissionCheck();
     },
     initTopoPermissionCheck(){
-      this.topoPermission.tableData = this.topoPermission.tableData.map(item => {
+      this.topoPermission.tableData = this.topoPermission.tableData?.map(item => {
         item._check =  {
           view: false,
           update: false,
@@ -974,14 +1007,8 @@ export default {
       };
     },
 
-    copyTopoTableData() {
-      this.copyData.topo = structuredClone(this.topoPermission.tableData);
-      // 过滤掉label为"全网拓扑"或符合IP子网格式的数据
-      const filteredData = this.filterTopoTableData();
-      this.topoPermission.tableData = filteredData;
-    },
-    filterTopoTableData() {
-      const filteredData = this.copyData.topo.filter(item => {
+    filterTopoTableData(topoTableData) {
+      const filteredData = topoTableData?.filter(item => {
         // 检查是否为"全网拓扑"
         if (item.label === "全网拓扑") {
           return false;
