@@ -381,7 +381,6 @@ export default {
     const includesParentMetas = ["network", "server"]; // 父类
     const includesChildMetas = [
       "bmc",
-      "Subnet",
       "hubDevice",
       "snmpDevice",
       "ipDevice",
