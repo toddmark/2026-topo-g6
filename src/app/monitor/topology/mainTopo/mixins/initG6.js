@@ -356,7 +356,7 @@ export default {
           },
           collapsedSubstituteIcon: {
             show: true,
-            img: "ops/api/v1/icon/download/topology_group_default",
+            img: "/static/images/topo/topology_group_default.svg",
             width: 72,
             height: 72,
           },
@@ -572,7 +572,7 @@ export default {
       setTimeout(() => {
         // 赌一把tree 接口这时候已经初始化 treeData 了 在 leftMenuTree
         this.getLeftTree().renderDevice({nodes: this.lastSaveData.nodes, treeId: this.currentTopoId});
-      }, 2000);
+      }, 1500);
 
       // alarmService.getTopologyAlarm().then((res) => {
       //   const combosId = [];

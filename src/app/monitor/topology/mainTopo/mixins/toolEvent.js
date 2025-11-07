@@ -379,7 +379,6 @@ export default {
 
             // 执行布局
             subgraphLayout.execute();
-            this.graph.fitView(20);
 
             // 图实例根据数据更新节点位置
             this.graph.positionsAnimate();
