@@ -196,6 +196,10 @@ async function contextEvent(mainTopo, type, model) {
       mainTopo.$refs.linkRefresh.showDialog([model.resourceId]);
       break;
 
+    case "trap_log":
+      mainTopo.$refs.trapLogDialog.openDialog(model.resourceId);
+      break;
+
     default:
       console.log('type', type);
       // mainTopo.$message.info('click ' + type);
@@ -265,6 +269,19 @@ function showContextMenu(menuList, model, mainTopo, event) {
               return;
             }
             contextEvent(mainTopo, 'history_alarm', model);
+          },
+        });
+        menuList.splice(realTimeAlarmIndex + 2, 0, {
+          id: "trap_log",
+          label: "事件查看",
+          name: "trap_log",
+          checked: true,
+          onClick: () => {
+            if (model.config.hasDeleted) {
+              mainTopo.$message.error("资源已删除");
+              return;
+            }
+            contextEvent(mainTopo, 'trap_log', model);
           },
         });
       }

@@ -187,7 +187,8 @@
       @refreshTopo="refreshTopo"
     />
     <CurrAlarmDialog ref="currAlarmDialog" />
-    <HistoryAlarmDialog ref="historyAlarmDialog" />"
+    <HistoryAlarmDialog ref="historyAlarmDialog" />
+    <TrapLog ref="trapLogDialog" />
 
     <RightMenuDiscoverEntry
       ref="RightMenuDiscoverEntry"
@@ -195,8 +196,6 @@
       :graph="graph"
       @refreshTopo="refreshTopo"
     />
-
-    <!-- ↑ 右键菜单组件 ↑ -->
 
     <hite-beeper
       id="topology_alarm"
@@ -298,6 +297,7 @@ import LinkRefresh from "../childComps/linkRefresh/index.vue";
 
 import CurrAlarmDialog from "../childComps/CurrAlarmDialog.vue";
 import HistoryAlarmDialog from "../childComps/HistoryAlarmDialog.vue";
+import TrapLog from "../childComps/TrapLog.vue";
 import RightMenuDiscoverEntry from "../childComps/rightMenuDiscoveryEntry/index.vue";
 
 import PingVue from "@/app/components/protocols/ping/index.vue";
@@ -467,6 +467,7 @@ export default {
     ResourcePerformanceView,
     CurrAlarmDialog,
     HistoryAlarmDialog,
+    TrapLog,
     errNotice,
     RightMenuDiscoverEntry,
   },

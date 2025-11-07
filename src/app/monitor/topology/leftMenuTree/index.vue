@@ -469,7 +469,7 @@ export default {
                 `${this.currentNode.id}-${this.currentNode.isLeaf}`
               );
 
-              //
+              // 这里应该要考虑递归，后面有空让 AI 来处理吧
               if (this.currentNode?.parentId) {
                 const node = this.$refs.tree.getNode(`${this.currentNode.parentId}-${false}`);
                 if (node) node.expand();
