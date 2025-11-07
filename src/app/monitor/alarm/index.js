@@ -232,7 +232,9 @@ export default {
       },
       pickerOptions: {
         disabledDate(time) {
-          return time.getTime() > Date.now();
+          const todayEnd = new Date();
+          todayEnd.setHours(23, 59, 59, 999); // 设置为当天最后一刻
+          return time.getTime() > todayEnd.getTime();
         },
       },
       dialogTrapBackupFileVisible: false,
@@ -334,6 +336,14 @@ export default {
 
         this.debounceUtil.call(this.refreshAll);
       },
+    },
+    "fullExportForm.dateTimeRange"(newVal) {
+      if (newVal && newVal[1]) {
+        const endTime = +new Date(newVal[1]);
+        if (endTime > Date.now()) {
+          this.fullExportForm.dateTimeRange[1] = this.__formatTime(Date.now());
+        }
+      }
     },
   },
   created() {
