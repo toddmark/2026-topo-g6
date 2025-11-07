@@ -76,8 +76,8 @@ export default {
             this.graph.changeData(saveData);
             fullCall();
           }
-          this.updateCurrentHull()
-          makeItemCapture(floatNodes, false)
+          // this.updateCurrentHull()
+          // makeItemCapture(floatNodes, false)
           break;
 
         case "edit":
@@ -90,7 +90,7 @@ export default {
           })
           this.renderBackgroundImg();
           this.sortLayerOrder();
-          this.updateCurrentHull()
+          // this.updateCurrentHull()
           makeItemCapture(floatNodes, true)
           break;
 
@@ -379,6 +379,7 @@ export default {
 
             // 执行布局
             subgraphLayout.execute();
+            this.graph.fitView(20);
 
             // 图实例根据数据更新节点位置
             this.graph.positionsAnimate();
@@ -386,7 +387,7 @@ export default {
 
           // 动画执行完差不多1s左右，就这样吧，累了
           setTimeout(() => {
-            this.updateCurrentHull()
+            // this.updateCurrentHull()
           }, 1000)
 
           break;
@@ -418,7 +419,7 @@ export default {
           //     this.graph.setItemState(item, "selected", true);
           //   })
           // });
-          this.updateCurrentHull();
+          // this.updateCurrentHull();
           break;
 
         case "labelColor":

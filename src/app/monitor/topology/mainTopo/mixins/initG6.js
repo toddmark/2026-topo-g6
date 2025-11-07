@@ -574,32 +574,32 @@ export default {
         this.getLeftTree().renderDevice({nodes: this.lastSaveData.nodes, treeId: this.currentTopoId});
       }, 2000);
 
-      alarmService.getTopologyAlarm().then((res) => {
-        const combosId = [];
-        const resourceIds = res.data;
-        const nodesIds = this.graph
-          .getNodes()
-          .filter((item) => {
-            const model = item.getModel();
-            if (resourceIds.includes(model.resourceId)) {
-              return true;
-            }
-          })
-          .map((item) => {
-            const model = item.getModel();
-            if (model.parentId > 0) {
-              combosId.push(model.parentId);
-            }
-            return model.id;
-          });
+      // alarmService.getTopologyAlarm().then((res) => {
+      //   const combosId = [];
+      //   const resourceIds = res.data;
+      //   const nodesIds = this.graph
+      //     .getNodes()
+      //     .filter((item) => {
+      //       const model = item.getModel();
+      //       if (resourceIds.includes(model.resourceId)) {
+      //         return true;
+      //       }
+      //     })
+      //     .map((item) => {
+      //       const model = item.getModel();
+      //       if (model.parentId > 0) {
+      //         combosId.push(model.parentId);
+      //       }
+      //       return model.id;
+      //     });
 
-        this.currentHull = renderHull(
-          this.graph,
-          nodesIds,
-          combosId,
-          this.config
-        );
-      });
+      //   this.currentHull = renderHull(
+      //     this.graph,
+      //     nodesIds,
+      //     combosId,
+      //     this.config
+      //   );
+      // });
 
       // render one part offline node to set line color
       // !这种逻辑破坏了从服务端状态渲染图元的规则，为了应对设备掉线而链路在线的场景
@@ -688,6 +688,10 @@ export default {
       } else {
         TopoAlarm.hide({self: this});
       }
+
+      setTimeout(() => {
+        this.sortLayerOrder();
+      }, 1000);
     },
   },
 };

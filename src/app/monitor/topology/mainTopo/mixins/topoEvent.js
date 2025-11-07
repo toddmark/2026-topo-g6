@@ -669,7 +669,7 @@ export default {
           item.enableCapture(true);
         });
 
-        this.updateCurrentHull();
+        // this.updateCurrentHull();
       });
 
       graph.on("node:click", (evt) => {
@@ -1021,7 +1021,7 @@ export default {
         }
 
         // !need optimized
-        this.updateCurrentHull();
+        // this.updateCurrentHull();
       });
 
       graph.on("combo:mousemove", (evt) => {});
@@ -1091,7 +1091,7 @@ export default {
                 edge.update({});
               });
               // udpate hull
-              this.updateCurrentHull();
+              // this.updateCurrentHull();
               // end udpate hull
 
               clearTimeout(viewTimer);

@@ -1477,9 +1477,9 @@ export default {
           };
 
           let node = this.graph.addItem("node", model);
-          if (!this.isEdit) {
-            node.enableCapture(false);
-          }
+          // if (!this.isEdit) {
+          //   node.enableCapture(false);
+          // }
           setTimeout(() => {
             node.toBack();
           }, 1000);
