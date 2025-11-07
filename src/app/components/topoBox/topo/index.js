@@ -90,7 +90,7 @@ export default {
       const { topoDom: container, minimapDom: minimapContainer } = this.$refs;
       const width = container.scrollWidth;
       const height = container.scrollHeight || 500;
-      const { labelColor, backgroundSet } = this;
+      let { labelColor, backgroundSet } = this;
       const config = {
         container,
         minimapContainer,
@@ -99,7 +99,15 @@ export default {
         ...this.initParams,
       };
 
+      if (this.$$theme === 'dark' && labelColor === '#000000') {
+        labelColor = '#ffffff';
+      }
+      if (this.$$theme === 'light' && labelColor === '#ffffff') {
+        labelColor = '#000000';
+      }
+
       const registOptions = { labelColor };
+
       this.G6UtilIns.regist(registOptions);
       this.G6UtilIns.init(config);
 

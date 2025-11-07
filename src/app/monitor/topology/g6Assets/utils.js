@@ -1349,7 +1349,7 @@ const formatTextColor = ({ fill, ref }) => {
     if (ref.matchingThemeColor && backgroundSet.bgImg === "" && !backgroundSet.usePureColor) {
       fill = ref.$$theme === "dark" ? "#ffffff" : "#000000";
     }
-  } else if (ref.config?.backgroundSet.bgImg === "") {
+  } else if (ref.config?.backgroundSet.bgImg === "" || !ref.config) {
     // 阻止底色与主题色相同导致文本看不清
     if (fill === "#000000" && ref.$$theme === "dark") {
       fill = "#ffffff";

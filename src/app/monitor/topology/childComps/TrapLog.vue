@@ -127,7 +127,6 @@ export default {
         .then((res) => {
           if (res.status == 200) {
             this.page = res.data;
-            console.log(`☢️ ~ loadPage ~ this.page:`, this.page)
           } else {
             this.$errorTip(res.message);
           }

@@ -1,6 +1,8 @@
 import G6 from "@antv/g6";
 import { nodeLabelOptions, TOPO_NODE } from "../constant";
 import store from "@/store/index";
+import { formatTextColor } from "@/app/monitor/topology/g6Assets/utils";
+
 
 export default function registryNode(options = {}, unregister) {
   if (unregister) {
@@ -129,6 +131,7 @@ export default function registryNode(options = {}, unregister) {
               let ruleStrLen = regStr.test(label) ? 8 : 15;
               ruleStrLen = Math.round((width * ruleStrLen) / 50);
 
+              let fill = formatTextColor({fill:style.text?.color || labelColor || "#263238" , ref: options.G6UtilIns })
               group.addShape("text", {
                 attrs: {
                   // ...style,
@@ -141,7 +144,7 @@ export default function registryNode(options = {}, unregister) {
                   text: label,
                   fontSize:
                     config.fontSize || 12 || Math.round((width * 12) / 50),
-                  fill: style.text?.color || labelColor || "#263238",
+                  fill,
                 },
                 draggable: true,
                 zIndex: 999,
