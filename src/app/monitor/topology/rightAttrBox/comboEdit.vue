@@ -165,7 +165,7 @@ export default {
       name: ["1", "2", "3", "4"],
       form: {
         label: "",
-        config: { labelPos: "inner", fontSize: 12, padding: 60 },
+        config: { labelPos: "inner", fontSize: 12, padding: 30 },
         style: {
           fill: "",
           labelColor: "",
