@@ -1133,6 +1133,11 @@ export default {
         return;
       }
 
+      if (edges.every(item => item.getModel().config?.notSave)) {
+        this.$message.error("选中链路不可删除");
+        return;;
+      }
+
       const result = await this.$hiteConfirm(
         "是否删除所选节点或链路？",
         "提示",
