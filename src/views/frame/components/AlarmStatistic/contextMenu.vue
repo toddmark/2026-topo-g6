@@ -59,9 +59,12 @@ export default {
       if (historyPageVue.length > 0) {
         historyPageVue = historyPageVue[0];
         this.$route.params.alarmLevelRingConfig = val;
-        historyPageVue.instances.default.initQueryCondition().then(() => {
-          historyPageVue.instances.default.$refs.table.reloadData();
-        });
+        const historyVm = historyPageVue.instances.default;
+
+        historyVm.initQueryCondition().then(() => {
+          historyVm.initTreeSelected()
+          historyVm.$refs.table.reloadData()
+        })
       }
     },
     renderTextColor(color, value) {
