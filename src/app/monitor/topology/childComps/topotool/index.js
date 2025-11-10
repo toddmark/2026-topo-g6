@@ -479,6 +479,8 @@ export default {
       this.clickToolItem("edgeLabel");
     },
 
+
+    // 拓扑工具栏搜索索引数据
     getTopoSearchResult() {
       const { nodes, edges, combos } = this.graph.save();
 
@@ -1436,7 +1438,7 @@ export default {
         this.startLocationNode()
       }
     },
-    
+
     /**
      * 处理AP统计项点击事件
      */

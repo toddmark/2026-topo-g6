@@ -521,6 +521,8 @@ export default {
           editCategory(paramsTreeNode).then((res) => {
             if (res.status !== 200) {
               this.$errorTip(res.message);
+            } else {
+              this.$message.success("编辑成功");
             }
             this.getCategoryTree();
           });
@@ -528,6 +530,8 @@ export default {
           editTopology(paramsTreeNode).then((res) => {
             if (res.status !== 200) {
               this.$errorTip(res.message);
+            } else {
+              this.$message.success("编辑成功");
             }
             this.getCategoryTree();
           });

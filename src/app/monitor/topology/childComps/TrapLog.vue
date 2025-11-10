@@ -7,12 +7,13 @@
       @close="closeDialog"
     >
       <div class="dialog-wrapper">
-        <hite-static-table
+        <hite-main-table
           v-if="visible"
           ref="table"
-          :config="tableConfig"
-          :value="page"
+          v-model="tableConfig"
+          :page="page"
           @load="loadPage"
+          :searchBar="false"
         >
           <template v-slot:row="data">
             <template v-if="data.column.name === 'type'">
@@ -20,7 +21,7 @@
               <span v-if="data.row.type === 'Trap'">Trap</span>
             </template>
           </template>
-        </hite-static-table>
+        </hite-main-table>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeDialog">关闭</hite-button>
@@ -48,15 +49,9 @@ export default {
         propHeight: 500,
         columns: [
           {
-            name: "ip",
-            label: "管理IP",
-            width: 100,
-            dataType: "IP"
-          },
-          {
             name: "label",
-            label: "主题",
-            width: 325,
+            label: "事件名称",
+            width: 525,
             widthFixed: true,
           },
           {
@@ -107,6 +102,7 @@ export default {
       this.resourceId = null;
       this.visible = false;
       this.tableConfig.pageNum = 1
+      this.page = [];
     },
     loadPage(config) {
       if (!this.resourceId) {
@@ -127,6 +123,7 @@ export default {
         .then((res) => {
           if (res.status == 200) {
             this.page = res.data;
+            // this.tableConfig.total = res.data.total;
           } else {
             this.$errorTip(res.message);
           }

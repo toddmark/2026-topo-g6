@@ -14,7 +14,7 @@
     <el-radio v-for="item in imgList" :key="item.code" v-model="stateValue" :label="item.code" @input="change(item)"
       :class="addMode ? 'hideCheck' : ''">
       <div class="img-item" :style="`background-image: url(ops/api/v1/icon/download/${item.code});`">
-        <i class="el-icon-circle-close img-close" @click="deleteImg(item.code)" />
+        <i class="el-icon-circle-close img-close" @click.stop.prevent="deleteImg(item.code)" />
         <i v-if="addMode && !hasChoose[item.code]" class="el-icon-circle-plus img-add-btn"
           @click="addModeClick(item)"></i>
         <i v-if="addMode && hasChoose[item.code]" class="el-icon-success img-check-btn"></i>
@@ -36,7 +36,7 @@
 import iconService from "@/api/icon/iconService";
 export default {
   name: "BgImgList",
-  props: ["imgList", "value", "category", 'addMode'],
+  props: ["imgList", "value", "category", 'addMode', 'selectedFloatImgList'],
   data() {
     return {
       stateValue: this.value || "",
@@ -67,6 +67,16 @@ export default {
       this.$emit("change", item);
     },
     deleteImg(code) {
+      if (this.selectedFloatImgList) {
+        const result = this.selectedFloatImgList.filter(
+          (item) => item.img === code
+        );
+        console.log(`☢️ ~ deleteImg ~ result:`, result)
+        if (result.length > 0) {
+          this.$message.error("已选背景不可删除");
+          return false;
+        }
+      }
       this.$hiteConfirm("确认删除吗?", "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",

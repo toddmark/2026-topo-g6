@@ -624,7 +624,6 @@ export default {
             //       break;
             //   }
             // }
-            console.log('labels',labels);
             if (labels.some(item => item.includes(topoToolVue.searchLabel))) {
               result = true;
             }

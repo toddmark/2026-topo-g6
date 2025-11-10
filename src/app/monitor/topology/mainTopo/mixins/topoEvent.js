@@ -22,6 +22,7 @@ export default {
     return {
       updatingHull: false,
     };
+
   },
   methods: {
     mouseLeaveForTip(dom) {
@@ -625,9 +626,10 @@ export default {
         this.unSaveChange = true;
         this.isDraging = false;
         const { item } = evt;
-        const { id, x, y, parentId, config } = item.getModel();
+        const model = item.getModel();
+        const { id, x, y, parentId, config } = model;
 
-        if (!config.isLock) {
+        if (config?.isLock === false || model?.isLock === false) {
           this.$refs.topoTool.showSaveTip = true;
         }
 
@@ -1107,7 +1109,7 @@ export default {
 
       // 全局动画完成后触发
       graph.on("afteranimate", (evt) => {
-        this.graph.fitView(20, false, true);
+        this.graph.fitView(50, false, true);
         this.changeLoading(false);
       });
 

@@ -29,10 +29,15 @@
         </hite-form-item>
       </hite-form>
       <BgImgListVue v-if="bgType === '0'" v-model="backgroundSet.bgImg" :imgList="bgImgList" @change="changeImg"
-        @refresh="getTopologyBg" />
+        @refresh="getTopologyBg"
+        :selectedFloatImgList="selectedFloatImgList"
+      />
       <BgImgListVue v-if="bgType === '2'" :category="uploadCategory" v-model="backgroundSet.floatImg.img"
-        :imgList="floatImgList" @change="changeImg" @refresh="getTopologyBg('topology.floatBg')" />
+        :imgList="floatImgList" @change="changeImg" @refresh="getTopologyBg('topology.floatBg')"
+        :selectedFloatImgList="selectedFloatImgList"
+      />
       <div class="selected-list" v-if="bgType === '2' && selectedFloatImgList.length > 0">
+        {{ selectedFloatImgList }}
         <p>已选背景</p>
         <el-upload class="background-set-upload-list" action="https://jsonplaceholder.typicode.com/posts/" :on-remove="handleRemove"
           :file-list="selectedFloatImgList">

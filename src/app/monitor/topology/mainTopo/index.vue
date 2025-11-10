@@ -1133,9 +1133,9 @@ export default {
         return;
       }
 
-      if (edges.every(item => item.getModel().config?.notSave)) {
+      if (edges.length > 0 && edges.every(item => item.getModel().config?.notSave)) {
         this.$message.error("选中链路不可删除");
-        return;;
+        return;
       }
 
       const result = await this.$hiteConfirm(
