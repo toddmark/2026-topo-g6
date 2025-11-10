@@ -181,7 +181,9 @@
                   </form>
                   <div class="file-list" v-if="confirmForm.fileName">
                     <i class="el-icon-document"></i>
-                    <span>{{ confirmForm.fileName }}</span>
+                    <div class="file-name">
+                      <span class="file-name-text" :title="confirmForm.fileName">{{ confirmForm.fileName }}</span>
+                    </div>
                     <i class="file-success iconfont">&#xe63a;</i>
                   </div>
                 </div>
@@ -761,8 +763,9 @@ export default {
           align-items: stretch;
           .step-item-line {
             position: relative;
-            width: 24px;
             margin-right: 21px;
+            min-height: 24px;
+            min-width: 24px;
             .step-item-line-ball {
               width: 24px;
               height: 24px;
@@ -797,6 +800,7 @@ export default {
             font-weight: 400;
             color: #262626;
             line-height: 24px;
+            width: 100%;
           }
           &:not(:last-child) {
             .step-item-text {
@@ -811,6 +815,8 @@ export default {
             animation: fadeInAnimation ease 0.3s;
             animation-iteration-count: 1;
             animation-fill-mode: forwards;
+            display: flex;
+            align-items: center;
             .file-success,
             .file-remove {
               font-size: 12px;
@@ -818,6 +824,11 @@ export default {
             .file-success {
               display: inline-block;
               color: #52bc47;
+            }
+            .file-name {
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
             }
           }
           @keyframes fadeInAnimation {
