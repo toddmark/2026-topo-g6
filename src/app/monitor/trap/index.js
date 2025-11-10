@@ -205,6 +205,11 @@ export default {
     async confirmSltTbDlg(data = {}) {
       const { selection } = data;
 
+      if (selection.length === 0) {
+        this.$warn("请选择要下载的归档");
+        return;
+      }
+
       selection.forEach((item) => {
         // 去除文件名中的后缀
         let { fileName } = item;
