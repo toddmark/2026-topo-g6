@@ -73,6 +73,9 @@ export default {
           port: [
             { required: true, message: '不能为空', trigger: 'blur' }
           ],
+          version: [
+            { required: true, message: '不能为空', trigger: 'blur' }
+          ],
           ipAddress: [
             { required: true, message: '不能为空', trigger: ['blur', 'change'] }
           ],
