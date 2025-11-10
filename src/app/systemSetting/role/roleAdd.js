@@ -10,7 +10,9 @@ import rowPermission from "@/api/data/rowPermission.json";
 import { postOrderTraversal, preorderTraversal, flatTree } from "@/utils/tree";
 import { getArray, requestFullScreen } from "@/utils/index";
 import TopoTable from "./components/topoTable";
-import { topo, _deleteId, _updateId, _viewId, type2Key, checkedKeysSet, defaultIpRangeRoleCheckedKeys, onlyReadMenu } from "./utils/constant";
+import { topo, _deleteId, _updateId, _viewId, type2Key, checkedKeysSet,
+  defaultIpRangeRoleCheckedKeys, onlyReadMenuIpRange, defaultResourceCheckedKeys,
+  onlyReadMenuResource} from "./utils/constant";
 
 export default {
   name: 'roleAdd',
@@ -348,7 +350,7 @@ export default {
               checkedKeys.push(node.id);
             } else if (this.tableDataBackToRole.permissionIdList.includes(node.viewId)) {
               // 此处跟编辑的逻辑是不同的。该场景仅处理在新建时，从网段限定切换到自定义时，需要同步 permissionIdList 的情况
-              // 因为 menuCheckChange 触发后会把数据剔除掉的场景，会遗漏网段限定勾选而自定义不勾选的情况,
+              // 因为 menuCheckChange 会在切换角色时触发， 触发后会把数据剔除掉的场景，会遗漏网段限定勾选而自定义不勾选的情况,
               const index = this.tableDataBackToRole.permissionIdList.indexOf(node.viewId);
               if (index > -1) {
                 this.tableDataBackToRole.permissionIdList.splice(index, 1);
@@ -364,11 +366,11 @@ export default {
             }
           };
 
-          const ipRangeRule = ({ node, level, parent }) => {
+          const ipRangeRule = ({ node, level, parent, defaultKeys }) => {
             const children = getArray(node.children);
 
             let ifDefaultChecked = false;
-            ifDefaultChecked = defaultIpRangeRoleCheckedKeys.includes(
+            ifDefaultChecked = defaultKeys.includes(
               node.name
             );
             const isGroup = node.type === "group";
@@ -404,10 +406,19 @@ export default {
           this.menuTreeData = postOrderTraversal({
             root: res.data,
             cb: ({ node, level, parent }) => {
-              if (this.form.type === "ipRange") {
-                ipRangeRule({ node, level, parent });
-              } else {
-                normalRule({ node, level, parent });
+              switch(this.form.type) {
+                case "custom":
+                  normalRule({ node, level, parent });
+                  break;
+                case "ipRange":
+                  ipRangeRule({ node, level, parent, defaultKeys: defaultIpRangeRoleCheckedKeys });
+                  break;
+                case "resource":
+                  ipRangeRule({ node, level, parent, defaultKeys: defaultResourceCheckedKeys });
+                  break;
+                default:
+                  this.$message.error("暂不支持此类型");
+                  break;
               }
             },
           });
@@ -493,28 +504,44 @@ export default {
         }
       }
     },
+
+    disabledIpRangeMenuContent({data, action}) {
+      if (this.form.type !== 'ipRange') {
+        return;
+      }
+      // 网段限定角色系统管理二级菜单不可用
+      if (onlyReadMenuIpRange.includes(data.name)) {
+        action.id = null;
+      }
+      // 网段限定角色无新增拓扑权限
+      if (data.name === 'topology' && action.name === 'add') {
+        action.id = null;
+      }
+    },
+    disabledResourceMenuContent({data, action}) {
+      if (this.form.type !== 'resource') {
+        return;
+      }
+      // 资源限定角色系统管理二级菜单不可用
+      if (onlyReadMenuResource.includes(data.name)) {
+        action.id = null;
+      }
+
+    },
+
     renderMenuContent(h, { node, data, store }) {
       let isCheck = node.checked
       let create = null
       let update = null
       if(data.actions && data.actions.length > 0) {
-        for(let action of data.actions) {
+        for (let action of data.actions) {
           if(action.label == '新增') {
             create = action
           } else if(['编辑', '修改'].includes(action.label)) {
             update = action
           }
-          if (this.form.type === 'ipRange') {
-            // 网段限定角色系统管理二级菜单不可用
-            if (onlyReadMenu.includes(data.name)) {
-              action.id = null;
-            }
-
-            // 网段限定角色无新增拓扑权限
-            if (data.name === 'topology' && action.name === 'add') {
-              action.id = null;
-            }
-          }
+          this.disabledIpRangeMenuContent({data, action});
+          this.disabledResourceMenuContent({data, action});
         }
       }
       return (
