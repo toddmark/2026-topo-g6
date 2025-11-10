@@ -655,6 +655,7 @@ const TopoNode = (options, unregister) => {
         const mode = ref.graph?.getCurrentMode();
 
         // alarmCount = 100;
+        // maxLevel = 5;
 
         if (
           alarmCount > 0 &&
@@ -694,7 +695,7 @@ const TopoNode = (options, unregister) => {
                 textAlign: 'center',
                 textBaseline: 'middle',
                 text: Number(alarmCount) > 99 ? '99+' : alarmCount,
-                fill: 'white',
+                fill: maxLevel === 5 ? '#5e4a0a' : 'white',
                 fontSize: Math.round(width * 12 / 50),
                 cursor: 'pointer',
               },

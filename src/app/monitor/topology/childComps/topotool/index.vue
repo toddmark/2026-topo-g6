@@ -163,10 +163,6 @@
             <div class="topo-tools-align-type-style">
               <p class="node-style" :class="toolConfig.nodeStyle === 'card' && 'active'"
                 @click="clickToolItem('nodeStyleCard')">
-                <!-- <hite-svg-theme
-                    class="icon"
-                    :icon="'#icon-tuyuanfengge-kapian'"
-                  /> -->
 
                 <span class="icon">
                   <svg-icon :icon-class="`topo-node-card-${$$theme}`" />
@@ -175,10 +171,6 @@
               </p>
               <p class="node-style" :class="toolConfig.nodeStyle === 'normal' && 'active'"
                 @click="clickToolItem('nodeStyleNormal')">
-                <!-- <hite-svg-theme
-                    class="icon"
-                    :icon="'#icon-tuyuanfengge-jingdian'"
-                  /> -->
 
                 <span class="icon">
                   <svg-icon :icon-class="`topo-node-normal-${$$theme}`" />
@@ -454,10 +446,10 @@
                     <img src="/static/images/topo/help/normal.svg" alt="" />
                     <span>经典风格</span>
                   </div>
-                  <div class="item">
+                  <!-- <div class="item">
                     <img src="/static/images/topo/help/card.svg" alt="" />
                     <span>卡片风格</span>
-                  </div>
+                  </div> -->
                   <div class="item">
                     <img src="/static/images/topo/help/bubble.svg" alt="" />
                     <span>气泡效果</span>
@@ -520,7 +512,7 @@
                 <div class="card-panel">
                   <div class="item">
                     <span v-for="item in alarmLevelOptions">
-                      <span class="dot" :style="`background: ${item.color};`">3</span>
+                      <span class="dot" :style="`background: ${item.color};color: ${item.level === 5 ? '#5e4a0a' : '#fff'}`">3</span>
                       {{ item.text }}
                     </span>
                   </div>

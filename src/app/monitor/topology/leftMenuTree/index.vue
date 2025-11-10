@@ -225,7 +225,7 @@
             <span
               class="level-dot"
               v-for="item in alarmLevelOptions"
-              :style="`background:${item.color};`"
+              :style="`background:${item.color}; color: ${item.level === 5 ? '#5e4a0a' : '#fff'}`"
               ><span class="font">
                 {{ getNumber(data.alarmCount, item.level) }}
               </span>
@@ -1250,7 +1250,6 @@ export default {
         line-height: 17px;
         text-align: center;
         .font {
-          color: #fff;
           font-size: 14px;
           display: block;
         }
