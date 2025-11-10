@@ -515,6 +515,20 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
       edge.monitorState = edge.config?.resourceInfo?.monitorState;
     }
 
+    // 端口交换逻辑
+    if (edge.config.needSwapPort) {
+      const target = edge.target;
+      edge.target = edge.source;
+      edge.source = target;
+      if (edge.config?.arrow) {
+        if (edge.config.arrow === "left") {
+          edge.config.arrow = "right";
+        } else if (edge.config.arrow === "right") {
+          edge.config.arrow = "left";
+        }
+      }
+    }
+
     if (edge.config?.syncGlobalConfig) {
       edge = globalConfigApplyElement(edge, topoConfig, options);
       edge.config.syncGlobalConfig = false;

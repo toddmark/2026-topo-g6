@@ -810,48 +810,61 @@ export default {
             .topoPeek([...nodesResourceIds, ...linksResourceIds])
             .then((res) => {
               function rewriteObjectForLabelType(object, item) {
-                //currentobj 与 node.getModel() 的数据结构相同
-                const currentObj = object.find(
+                //oldModel 与 node.getModel() 的数据结构相同
+                const oldModel = object.find(
                   (obj) => obj.resourceId === item.id
                 );
-                if (!currentObj) {
+                if (!oldModel) {
                   return;
                 }
 
-                if (!currentObj.config) {
+                if (!oldModel.config) {
                   if (item.metaClass === "PhysicalLink") {
-                    currentObj.config = {
-                      linkLabelType: self.config.linkLabelType,
+                    oldModel.config = {
+                      // 可以注释掉，因为下面这行直接去做全局设置同步了
+                      // linkLabelType: self.config.linkLabelType,
                       syncGlobalConfig: true,
                     };
                   } else {
-                    currentObj.config = {
+                    oldModel.config = {
                       nodeLabelType: self.config.nodeLabelType,
                     };
                   }
                 }
 
-                // !要复写原 currentObj.config,不要产生新的
-                currentObj.config.resourceInfo = {
+                // todo: 需要在这里更新 fromId 和 toId 的数据逻辑
+                if (item.metaClass === "PhysicalLink") {
+                  // 如果缓存的图元数据 from-to 恰好与cmdb 的 from-to 相反，说明更换过链路方向，需要修改箭头指向
+                  if (
+                    oldModel.fromResourceId === item.toId &&
+                    oldModel.toResourceId === item.fromId
+                  ) {
+                    // 链路资源详情可以切换起点终点
+                    oldModel.config.needSwapPort = true;
+                  }
+                }
+
+                // !要复写原 oldModel.config,不要产生新的
+                oldModel.config.resourceInfo = {
                   ...item,
                 };
 
                 if (item.hostId) {
-                  currentObj.config.hostId = item.hostId;
+                  oldModel.config.hostId = item.hostId;
                 }
 
                 if (item.workingState) {
-                  currentObj.workingState = item.workingState;
+                  oldModel.workingState = item.workingState;
                 }
 
                 if (item.stpStatus) {
-                  currentObj.stpStatus = item.stpStatus;
+                  oldModel.stpStatus = item.stpStatus;
                 }
 
                 // 如果是默认图片(非用户自定义)，则需要查询上级的图片资源是否更新
-                if (!currentObj.config.hasImged) {
+                if (!oldModel.config.hasImged) {
                   if (item.icon) {
-                    currentObj.img = item.icon;
+                    oldModel.img = item.icon;
                   }
                 }
               }

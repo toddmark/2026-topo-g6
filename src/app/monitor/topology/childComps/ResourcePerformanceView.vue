@@ -9,7 +9,10 @@
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeIpTableDialog">关闭</hite-button>
         <!-- <hite-button @click="edit" v-if="type === 'resource' && mode === 'readonly'" key="readonly">编辑</hite-button> -->
-        <hite-button @click="save" v-if="type === 'resource'" key="edit">保存</hite-button>
+        <hite-button @click="save"
+          v-if="type === 'resource' && resourceEditable"
+          key="edit"
+        >保存</hite-button>
       </div>
     </hite-dialog>
   </div>

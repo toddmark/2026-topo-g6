@@ -17,8 +17,8 @@
         >
           <template v-slot:row="data">
             <template v-if="data.column.name === 'type'">
-              <span v-if="data.row.type === 'Alarm'">告警</span>
-              <span v-if="data.row.type === 'Trap'">Trap</span>
+              <span v-if="data.row.type === 'alarm'">告警</span>
+              <span v-if="data.row.type === 'trap'">Trap</span>
             </template>
           </template>
         </hite-main-table>
@@ -54,11 +54,11 @@ export default {
             width: 525,
             widthFixed: true,
           },
-          {
-            name: "resourceLabel",
-            label: "资源名称",
-            width: 150
-          },
+          // {
+          //   name: "resourceLabel",
+          //   label: "资源名称",
+          //   width: 150
+          // },
           {
             name: "type",
             label: "类型",
