@@ -125,10 +125,11 @@ const getArchiveList = () => {
     method: 'get',
   })
 }
-const getEventByResourceId = (resourceId) => {
+const getEventByResourceId = (params) => {
   return monitorRequest({
-    url: '/api/v1/monitor/trap/getEventByResourceId/' + resourceId,
-    method: 'get',
+    url: '/api/v1/monitor/trap/getEventByResourceId',
+    method: 'post',
+    data: params
   })
 }
 

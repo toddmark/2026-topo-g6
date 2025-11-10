@@ -46,13 +46,12 @@ export default {
     return {
       tableConfig: {
         selectMode: false,
-        propHeight: 500,
+        propHeight: 600,
         columns: [
           {
             name: "label",
             label: "事件名称",
             width: 525,
-            widthFixed: true,
           },
           // {
           //   name: "resourceLabel",
@@ -63,7 +62,8 @@ export default {
             name: "type",
             label: "类型",
             type: "template",
-            width: 50,
+            width: 80,
+            widthFixed: true,
           },
           {
             name: "time",
@@ -73,7 +73,7 @@ export default {
             widthFixed: true,
           },
         ],
-        sort: { column: "collectTime", order: "desc" },
+        sort: { column: "time", order: "desc" },
       },
       page: [],
       visible: false,
@@ -84,9 +84,9 @@ export default {
     visible(val) {
       if (val) {
         // 当对话框打开时，加载第一页数据
-        this.$nextTick(() => {
-          this.loadPage();
-        });
+        // this.$nextTick(() => {
+        //   this.loadPage();
+        // });
       }
     }
   },
@@ -117,13 +117,15 @@ export default {
         params: this.resourceId,
         condition: 'and'
       }));
+      const params = {...config};
+      params.resourceId = this.resourceId;
 
       trapSettingService
-        .getEventByResourceId(this.resourceId)
+        .getEventByResourceId(params)
         .then((res) => {
           if (res.status == 200) {
-            this.page = res.data;
-            // this.tableConfig.total = res.data.total;
+            this.page = res.data.rows;
+            this.tableConfig.total = res.data.total;
           } else {
             this.$errorTip(res.message);
           }
