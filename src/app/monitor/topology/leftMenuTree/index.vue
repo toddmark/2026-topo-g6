@@ -415,22 +415,23 @@ export default {
           // 如果前面没有找到全网，则默认选中第一层的第一张图
           if (this.currentNode.id === null) {
             const item = res.data.filter(item => item.isLeaf)[0];
-            window.localStorage.setItem(
-              "currentTopoNode",
-              JSON.stringify({
-                id: item.id,
-                isLeaf: item.isLeaf,
-                parentId: item.parentId,
-                sort: item.sort,
-                label: item.label,
-                name: item.name,
-              })
-            );
-
-            this.currentNode = {
-              ...item,
-            };
-            this.$emit("changeCurrentTopo", { id: item.id });
+            if (item) {
+              window.localStorage.setItem(
+                "currentTopoNode",
+                JSON.stringify({
+                  id: item.id,
+                  isLeaf: item.isLeaf,
+                  parentId: item.parentId,
+                  sort: item.sort,
+                  label: item.label,
+                  name: item.name,
+                })
+              );
+              this.currentNode = {
+                ...item,
+              };
+              this.$emit("changeCurrentTopo", { id: item.id });
+            }
           }
 
           // !特殊处理子网
@@ -451,6 +452,10 @@ export default {
             return item;
           });
           // !特殊处理子网 end
+
+          // 网段权限空文件夹不展示
+          res.data = this.treeFilterEmpty(res.data);
+          // 网段权限空文件夹不展示
 
           // 如果当前展开了节点，那么节点展开状态保持不变
           if(this.lastClickNode) {
@@ -491,6 +496,41 @@ export default {
           });
         });
       });
+    },
+
+    treeFilterEmpty(resData) {
+      // 过滤掉空的文件夹节点（没有子节点的非叶子节点）
+      const filterEmptyFolders = (nodes) => {
+        return nodes.filter((item) => {
+          // 如果是拓扑图（叶子节点），保留
+          if (item.isLeaf) {
+            return true;
+          }
+          // 如果是文件夹但没有子节点，过滤掉
+          else if (
+            !item.isLeaf &&
+            (!item.children || item.children.length === 0)
+          ) {
+            return false;
+          }
+          // 如果是文件夹且有子节点，递归处理子节点并保留
+          else if (
+            !item.isLeaf &&
+            item.children &&
+            item.children.length > 0
+          ) {
+            item.children = filterEmptyFolders(item.children);
+            // 如果处理后子节点为空，则过滤掉该文件夹
+            return item.children.length > 0;
+          }
+          // 其他情况保留
+          return true;
+        });
+      };
+
+      resData = filterEmptyFolders(resData);
+      return resData;
+      // 网段权限空文件夹不展示
     },
 
     //! 这个方法设计的，有点失败。谁维护，谁宽恕。

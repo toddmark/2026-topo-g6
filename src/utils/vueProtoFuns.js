@@ -1188,5 +1188,5 @@ export default {
     }
 
     return cls;
-  }
+  },
 }
