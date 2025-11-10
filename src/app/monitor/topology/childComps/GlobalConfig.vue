@@ -29,7 +29,7 @@
                   />
                 </hite-form-item>
               </hite-col>
-              <hite-col :span="12">
+              <!-- <hite-col :span="12">
                 <hite-form-item label="图元风格" prop="label">
                   <el-radio-group
                     :disabled="!showNodeStyle"
@@ -56,7 +56,7 @@
                     />
                   </el-popover>
                 </hite-form-item>
-              </hite-col>
+              </hite-col> -->
               <hite-col :span="12" class="mt10">
                 <hite-form-item label="文本大小" prop="label">
                   <el-input-number
@@ -66,15 +66,6 @@
                     :min="12"
                     :max="50"
                   />
-                </hite-form-item>
-              </hite-col>
-              <hite-col :span="12" class="mt10">
-                <hite-form-item label="文本颜色" prop="label">
-                  <hite-color-picker
-                    v-model="form.labelColor"
-                    @change="updateForm('labelColor')"
-                    class="text-edit-picker"
-                  ></hite-color-picker>
                 </hite-form-item>
               </hite-col>
               <hite-col :span="12" class="mt10">
@@ -92,6 +83,15 @@
                       >
                     </span>
                   </hite-checkbox-group>
+                </hite-form-item>
+              </hite-col>
+              <hite-col :span="12" class="mt10">
+                <hite-form-item label="文本颜色" prop="label">
+                  <hite-color-picker
+                    v-model="form.labelColor"
+                    @change="updateForm('labelColor')"
+                    class="text-edit-picker"
+                  ></hite-color-picker>
                 </hite-form-item>
               </hite-col>
             </hite-row>

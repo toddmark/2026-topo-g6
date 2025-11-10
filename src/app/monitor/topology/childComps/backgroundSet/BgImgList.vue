@@ -71,7 +71,6 @@ export default {
         const result = this.selectedFloatImgList.filter(
           (item) => item.img === code
         );
-        console.log(`☢️ ~ deleteImg ~ result:`, result)
         if (result.length > 0) {
           this.$message.error("已选背景不可删除");
           return false;

@@ -687,6 +687,7 @@ export default {
           copyTopology(params).then((res) => {
             if (res.status !== 200) {
               this.$errorTip(res.message);
+              this.toggleVisible();
             } else {
               this.$message.success("复制成功");
               this.$store
