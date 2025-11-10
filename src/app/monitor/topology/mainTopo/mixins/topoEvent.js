@@ -1110,7 +1110,6 @@ export default {
       // 全局动画完成后触发
       graph.on("afteranimate", (evt) => {
         this.graph.fitView([50,50,100,50], false, true);
-        console.log(`☢️ ~ initTopoEvent ~ this.graph.fitView:`, this.graph.fitView)
         this.changeLoading(false);
       });
 

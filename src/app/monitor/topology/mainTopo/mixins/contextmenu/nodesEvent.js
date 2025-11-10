@@ -148,10 +148,20 @@ const deleteEventHandle = (allSelectedNodes, allSelectedEdges, mainTopo, event) 
           resourceService.deletes(deleteGroup.join(',')).then(res => {
             if (res.status == 200) {
               mainTopo.$deleteInfo(res.data);
-              mainTopo.getLeftTree().getCategoryTree();
               deleteItems.forEach(item => {
-                mainTopo.graph.removeItem(item);
+                const model = item.getModel();
+                const deleteItem = mainTopo.graph.findById(model.id);
+                if (deleteItem) {
+                  mainTopo.graph.removeItem(item);
+                }
               })
+              mainTopo.getLeftTree().getCategoryTree(() => {
+                const nodes = mainTopo.graph.getNodes().map(item => item.getModel());
+                mainTopo.getLeftTree().renderDevice({
+                  nodes: nodes,
+                  treeId: mainTopo.currentTopoId
+                });
+              });
             } else {
               mainTopo.$error("删除失败", res);
             }
