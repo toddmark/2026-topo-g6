@@ -571,7 +571,11 @@ export default {
           }).then((res) => {
             if (res.data === null) {
               // this.$message.error(res.message);
-              this.$errorTip(res.message);
+              this.$errorTip(res.message, {
+                confirmFn: () => {
+                  this.openNameDialog("文件夹", paramsTreeNode, false);
+                },
+              });
               return;
             } else {
               this.$message.success("创建成功");
@@ -687,16 +691,17 @@ export default {
           copyTopology(params).then((res) => {
             if (res.status !== 200) {
               this.$errorTip(res.message);
-              this.toggleVisible();
             } else {
               this.$message.success("复制成功");
+              this.$refs["AddTreeNode"].toggleVisible(); // 关闭弹层
               this.$store
                 .dispatch("user/getUserInfo")
                 .finally(() => this.getCategoryTree());
             }
           });
         },
-        "复制"
+        "复制",
+        false
       );
     },
 

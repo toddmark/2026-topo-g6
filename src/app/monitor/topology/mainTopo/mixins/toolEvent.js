@@ -384,11 +384,6 @@ export default {
             this.graph.positionsAnimate();
           }
 
-          // 动画执行完差不多1s左右，就这样吧，累了
-          setTimeout(() => {
-            // this.updateCurrentHull()
-          }, 1000)
-
           break;
 
         case "alignType":
