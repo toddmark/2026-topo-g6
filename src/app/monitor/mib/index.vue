@@ -528,6 +528,7 @@
     height: 32px;
     line-height: 32px;
     margin-right: 5px;
+    color: var(--basic-font-color);
     .file-status {
       float: right;
       .file-success, .file-remove {
