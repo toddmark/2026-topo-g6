@@ -16,6 +16,9 @@ export const getFormRules = () => {
     "parameters.port": [
       { required: true, message: "不能为空", trigger: "change" },
     ],
+    "parameters.password": [
+      { required: true, message: "不能为空", trigger: "change" },
+    ],
   };
 
   return rules;
