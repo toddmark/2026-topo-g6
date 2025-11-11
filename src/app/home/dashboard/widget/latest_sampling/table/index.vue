@@ -143,7 +143,7 @@ import HistoryChart from "./historyChart.vue";
 import RealTimeChart from "./realTimeChart.vue";
 import errNotice from "@/app/home/components/err-notice/index.vue"
 import metricsService from "@/api/monitor/metricsService.js"
-import { getString } from "@/utils/index";
+import { getString, sortTime } from "@/utils/index";
 
 export default {
   name: 'tableChart',
@@ -184,7 +184,16 @@ export default {
             width: 80,
           },
           {name: "type", label: "指标分类", type: 'enum', enum: 'monitor_indicator_type', width: 110, widthFixed: true},
-          {name: "collectorTime", label: "最近采集时间", type: Date, width: 180, widthFixed: true}
+          {
+            name: "collectorTime",
+            label: "最近采集时间",
+            type: Date,
+            width: 180,
+            widthFixed: true,
+            sortMethod: (a, b, type) => {
+              return sortTime({ type, a, b, key: "collectorTime" });
+            },
+          },
         ],
         tableHeight: undefined,
         sort: {column: 'collectorTime', order: 'desc'},
