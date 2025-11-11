@@ -557,6 +557,19 @@ export function removeClass(ele, cls) {
   }
 }
 
+export function sortTime(args = {}) {
+  const { type = "asc", a, b, key = "collectorTime" } = args;
+
+  const aTime = getNumber(a[key]);
+  const bTime = getNumber(b[key]);
+
+  if (type === "asc") {
+    return aTime - bTime;
+  } else {
+    return bTime - aTime;
+  }
+}
+
 export function toLoginPage (args = {}) {
   const { query = {} } = args;
   const { href } = router.resolve({ path: '/login', query });
