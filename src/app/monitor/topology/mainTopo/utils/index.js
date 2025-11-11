@@ -48,33 +48,46 @@ export const nodesToG6 = (nodes) => {
 
 /**
  * 创建一个防抖函数，确保函数在10秒内最多执行一次
+ * 使用方法:
+ *   1. 创建防抖函数实例: const debouncedFunc = debounceTenSeconds(func)
+ *   2. 多次调用 debouncedFunc，函数实际只会每10秒执行一次
  * @param {Function} func 需要防抖的函数
  * @returns {Function} 防抖后的函数
  */
 export const debounceTenSeconds = (func) => {
-  let timeoutId = null;
-  let lastExecTime = 0;
-  const delay = 10000; // 10秒
+  // 为每个函数创建唯一的防抖状态
+  if (!func._debounceState) {
+    func._debounceState = {
+      timeoutId: null,
+      lastExecTime: 0
+    };
+  }
 
-  return function (...args) {
+  const state = func._debounceState;
+  let delay = 10000; // 10秒
+
+  return function (args) {
     const currentTime = Date.now();
+    if (args.delayTime) {
+      delay = args.delayTime;
+    }
 
     // 如果距离上次执行时间超过10秒，则立即执行
-    if (currentTime - lastExecTime >= delay) {
-      lastExecTime = currentTime;
+    if (currentTime - state.lastExecTime >= delay) {
+      state.lastExecTime = currentTime;
       return func.apply(this, args);
     }
 
     // 清除之前的定时器
-    if (timeoutId) {
-      clearTimeout(timeoutId);
+    if (state.timeoutId) {
+      clearTimeout(state.timeoutId);
     }
 
     // 设置新的定时器，在延迟时间后执行
-    timeoutId = setTimeout(() => {
-      lastExecTime = Date.now();
+    state.timeoutId = setTimeout(() => {
+      state.lastExecTime = Date.now();
       func.apply(this, args);
-      timeoutId = null;
-    }, delay - (currentTime - lastExecTime));
+      state.timeoutId = null;
+    }, delay - (currentTime - state.lastExecTime));
   };
 };

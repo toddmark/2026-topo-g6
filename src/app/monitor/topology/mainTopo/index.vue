@@ -38,7 +38,7 @@
       </div>
     </vue-ruler-tool>
     <div
-      v-show="!loadTopo && config.topoAlarm && mode !== 'widget'"
+      v-show="config.topoAlarm && mode !== 'widget'"
       :class="
         $$hiteConfig.topo.config.topoAlarm.fixed
           ? 'topo-alarm-fixed'
@@ -46,7 +46,7 @@
       "
     >
       <TopoAlarm
-        v-if="!loadTopo && config.topoAlarm && mode !== 'widget'"
+        v-if="config.topoAlarm && mode !== 'widget'"
         ref="topoAlarm"
         :topologyId="currentTopoId"
         :alarmConf="config.alarmConf"
@@ -365,8 +365,9 @@ import {
   getSSHConfig,
   getTelnetConfig,
 } from "@/app/components/protocols/utils/config";
-import { debounce } from "lodash";
 import monitor from "@/app/operation/config/check/monitor";
+import { debounceTenSeconds } from "./utils";
+import { defaultNameResolver } from 'webpack/lib/NamedChunksPlugin';
 
 const originConfigInit = {
   canvasX: 0,
@@ -553,7 +554,7 @@ export default {
     //     topology_alarm: [
     //       {
     //         elementId: 357,
-    //         resourceId: 2258,
+    //         resourceId: 8504,
     //         count: Math.round(Math.random() * 100) + 50,
     //         maxLevel: 4,
     //       },
@@ -625,7 +626,7 @@ export default {
     //   // this.socketGraphChange(mock);
     //   // this.listenNodeState(mock);
     //   // this.refreshCurrentTopoByWS(mock);
-    // }, 4000);
+    // }, 1000);
 
     const isFixed = this.$$hiteConfig.topo.config.topoAlarm.fixed;
     if (!isFixed) {
@@ -1685,7 +1686,10 @@ export default {
           if (updateTree) {
             // 更新子图告警数量
             this.$nextTick(() => {
-              this.getLeftTree().getCategoryTree();
+              const getCategoryTree = this.getLeftTree().getCategoryTree;
+              const debounceFn = debounceTenSeconds(getCategoryTree);
+              debounceFn({delayTime: this.$$hiteConfig.alarm.config.delayTime});
+              // this.getLeftTree().getCategoryTree();
             });
           }
         }

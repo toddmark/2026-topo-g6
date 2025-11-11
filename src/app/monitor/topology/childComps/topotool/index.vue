@@ -621,6 +621,8 @@
         >
       </div>
 
+      <span class="margin-left-auto">
+
       <el-tooltip
         key="statistic"
         class="statistic"
@@ -667,11 +669,12 @@
         content="AP统计"
         placement="bottom"
       >
-        <span class="tools-item margin-left-auto">
+        <span class="tools-item">
           <ApStat @item-click="handleApStatItemClick" />
         </span>
       </el-tooltip>
 
+      </span>
       <DiscoveryDialog
         :title="'自动发现'"
         :plan="discovery.plan"
@@ -719,6 +722,9 @@
       &.active {
         padding-left: 60px;
       }
+      .margin-left-auto {
+        margin-left: auto;
+      }
     }
 
     &-item {
@@ -759,9 +765,6 @@
       &.not-allow {
         filter: grayscale(1);
         cursor: wait;
-      }
-      &.margin-left-auto {
-        margin-left: auto;
       }
     }
 
@@ -877,10 +880,6 @@
     .btn {
       font-size: 12px;
     }
-  }
-
-  .statistic {
-    margin-left: auto;
   }
 }
 </style>

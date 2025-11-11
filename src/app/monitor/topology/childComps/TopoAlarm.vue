@@ -1,3 +1,4 @@
+<!-- 这个组件从主版本迁移过来，非常多冗余代码，没时间删，能跑就别动了 (0_-) -->
 <template>
   <div
     class="topo-alarm-container"
@@ -486,41 +487,7 @@ export default {
     },
 
     getConfig() {
-      if (!this.topoAlarm) {
-        // 如果底部告警关闭，那么不继续调用接口查询
-        return;
-      }
-      this.tabs = this.alarmConf.map((item) => ({
-        ...item,
-        index: item.index.toString(),
-      }));
-
-      topologyAlarmCount(this.topologyId).then((res) => {
-        if (res.status === 200) {
-          const newTabs = [];
-          if (res.data.length > 0) {
-            res.data.map((item, index) => {
-              if (this.tabs[index]) {
-                newTabs.push({
-                  ...this.tabs[index],
-                  count: item.count,
-                });
-              }
-            });
-            this.tabs = newTabs;
-            if (!this.activeName) {
-              this.activeName = this.tabs[0]?.index.toString();
-            }
-          }
-          const current = this.tabs[Number(this.activeName)];
-          this.current = {
-            alarmType: current.alarmType,
-            alarmStatus: current.alarmStatus,
-          };
-          this.tableLoaded = true;
-          this.isBeeper = true;
-        }
-      });
+      this.getTable(this.activeName);
     },
 
     handleClick(item, event) {

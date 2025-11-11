@@ -44,5 +44,6 @@
   "fullExportAlarmTypes": ["perf", "trap"],
   "trapBackupExport": true,
   "treeAlarmTypes": ["perf", "trap", "syslog"],
-  "userbarAlarm": true
+  "userbarAlarm": true,
+  "delayTime": 10000
 }
