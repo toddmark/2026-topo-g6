@@ -10,7 +10,12 @@ import { levelOrderTraversal, postOrderTraversal, preorderTraversal, flatTree } 
 import { getArray } from "@/utils/index";
 import { getCategoryTree, getByIdList } from "@/api/topology";
 import TopoTable from "./components/topoTable";
-import { topo, _viewId, _updateId, _deleteId, type2Key, checkedKeysSet, defaultIpRangeRoleCheckedKeys, onlyReadMenu } from "./utils/constant";
+import { topo, _viewId, _updateId, _deleteId, type2Key, checkedKeysSet,
+  defaultIpRangeRoleCheckedKeys,
+  onlyReadMenuIpRange,
+  RoleType
+} from "./utils/constant";
+import { resourceRule } from "./utils/roleType";
 
 export default {
   name: 'roleEdit',
@@ -378,10 +383,25 @@ export default {
             this.menuTreeData = postOrderTraversal({
               root: res.data,
               cb: ({ node, level, parent }) => {
-                if (this.form.type === "ipRange") {
-                  ipRangeRule({ node, level, parent });
-                } else {
-                  normalRule({ node, level, parent });
+                switch(this.form.type) {
+                  case "custom":
+                    normalRule({ node, level, parent });
+                    break;
+                  case "ipRange":
+                    ipRangeRule({ node, level, parent, defaultKeys: defaultIpRangeRoleCheckedKeys });
+                    break;
+                  case "resource":
+                    devMenu = resourceRule({ node, level, parent,
+                      devMenu,
+                      defaultKeys: RoleType.Resource.defaultCheck,
+                      tableDataBackToRole: this.tableDataBackToRole,
+                      checkedKeys,
+                      defaultUnselectedMenus: RoleType.Resource.defaultUnselectedMenus,
+                    });
+                    break;
+                  default:
+                    this.$message.error("暂不支持此类型");
+                    break;
                 }
               },
             });
@@ -568,6 +588,30 @@ export default {
         }
       }
     },
+    disabledIpRangeMenuContent({data, action}) {
+      if (this.form.type !== 'ipRange') {
+        return;
+      }
+      // 网段限定角色系统管理二级菜单不可用
+      if (onlyReadMenuIpRange.includes(data.name)) {
+        action.id = null;
+      }
+      // 网段限定角色无新增拓扑权限
+      if (data.name === 'topology' && action.name === 'add') {
+        action.id = null;
+      }
+    },
+
+    disabledResourceMenuContent({data, action}) {
+      if (this.form.type !== 'resource') {
+        return;
+      }
+      // 资源限定角色系统管理二级菜单不可用
+      if (RoleType.Resource.disabledMenuAction.includes(data.name)) {
+        action.id = null;
+      }
+
+    },
     loadPageAll(config) {
       accountService.queryAccount({flag:"1",...config}).then(res => {
         if (res.status == 200) {
@@ -590,16 +634,8 @@ export default {
           } else if(['编辑', '修改'].includes(action.label)) {
             update = action
           }
-          if (this.form.type === 'ipRange') {
-            // 网段限定角色系统管理二级菜单不可用
-            if (onlyReadMenu.includes(data.name)) {
-              action.id = null;
-            }
-            // 网段限定角色无新增拓扑权限
-            if (data.name === 'topology' && action.name === 'add') {
-              action.id = null;
-            }
-          }
+          this.disabledIpRangeMenuContent({data, action});
+          this.disabledResourceMenuContent({data, action});
         }
       }
       return (

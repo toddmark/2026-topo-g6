@@ -88,14 +88,63 @@ export const onlyReadMenuIpRange = [
   "menu",
   "about"]
 
-export const defaultResourceCheckedKeys = [
-  "topology",
-  "performance",
-  "alarm",
-  "trap",
-  "syslog",
-]
+export const RoleType = {
+  Resource: {
+    // 默认勾选
+    defaultCheck: [
+      "topology",
+      "performance",
+      "alarm",
+      "trap",
+      "syslog",
+      "account",
+      "accountGroup",
+      "role",
+      "person",
+      "organization",
+      "session",
+      "dictionary",
+      "menu",
+      "audit",
+      "communication",
+      "ntpSetting",
+      "platformInfo",
+      "about",
+    ],
+    // 菜单操作列不可用
+    disabledMenuAction: [
+      "topology",
+      "performance",
+      "visitKey",
+      "systemSetting",
+      "account",
+      "accountGroup",
+      "role",
+      "person",
+      "organization",
+      "session",
+      "dictionary",
+      "menu",
+      "audit",
+      "communication",
+      "ntpSetting",
+      "platformInfo",
+      "about",
+    ],
+    // 可用,默认不选中的菜单
+    defaultUnselectedMenus: [
+      "monitorDevice",
+      "visitKey",
+      "tool",
+      "mib",
+      "oidTranslateLib",
+      "trapTranslate",
+      "kb",
+      "knowledge",
+      "kbManagement",
+      "kbType",
+      "kbLabel",
+    ]
+  },
 
-export const onlyReadMenuResource = [
-  "topology",
-];
+};

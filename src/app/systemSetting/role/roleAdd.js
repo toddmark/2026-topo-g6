@@ -11,8 +11,13 @@ import { postOrderTraversal, preorderTraversal, flatTree } from "@/utils/tree";
 import { getArray, requestFullScreen } from "@/utils/index";
 import TopoTable from "./components/topoTable";
 import { topo, _deleteId, _updateId, _viewId, type2Key, checkedKeysSet,
-  defaultIpRangeRoleCheckedKeys, onlyReadMenuIpRange, defaultResourceCheckedKeys,
-  onlyReadMenuResource} from "./utils/constant";
+  defaultIpRangeRoleCheckedKeys,
+  onlyReadMenuIpRange,
+  notUseActionInResource,
+  canUseNotCheckResource,
+  RoleType
+} from "./utils/constant";
+import { resourceRule } from "./utils/roleType";
 
 export default {
   name: 'roleAdd',
@@ -414,7 +419,13 @@ export default {
                   ipRangeRule({ node, level, parent, defaultKeys: defaultIpRangeRoleCheckedKeys });
                   break;
                 case "resource":
-                  ipRangeRule({ node, level, parent, defaultKeys: defaultResourceCheckedKeys });
+                  devMenu = resourceRule({ node, level, parent,
+                    devMenu,
+                    defaultKeys: RoleType.Resource.defaultCheck,
+                    tableDataBackToRole: this.tableDataBackToRole,
+                    checkedKeys,
+                    defaultUnselectedMenus: RoleType.Resource.defaultUnselectedMenus,
+                  });
                   break;
                 default:
                   this.$message.error("暂不支持此类型");
@@ -523,7 +534,7 @@ export default {
         return;
       }
       // 资源限定角色系统管理二级菜单不可用
-      if (onlyReadMenuResource.includes(data.name)) {
+      if (RoleType.Resource.disabledMenuAction.includes(data.name)) {
         action.id = null;
       }
 
@@ -531,6 +542,7 @@ export default {
 
     renderMenuContent(h, { node, data, store }) {
       let isCheck = node.checked
+
       let create = null
       let update = null
       if(data.actions && data.actions.length > 0) {

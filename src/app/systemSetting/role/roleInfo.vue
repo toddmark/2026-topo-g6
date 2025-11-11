@@ -107,6 +107,7 @@
                   <hite-radio-group :disabled="true" v-model="form.type" @change="roleTemplateChange">
                     <el-radio label="custom">自定义</el-radio>
                     <el-radio label="ipRange">网段限定</el-radio>
+                    <el-radio label="resource">资源限定</el-radio>
                   </hite-radio-group>
                 </hite-form-item>
                 <hite-form-item v-if="form.type ==='ipRange'" label="IP网段">

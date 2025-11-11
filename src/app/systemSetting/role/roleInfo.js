@@ -9,8 +9,11 @@ import { postOrderTraversal, flatTree } from "@/utils/tree";
 import { getArray } from "@/utils/index";
 import { getCategoryTree } from "@/api/topology";
 import TopoTable from "./components/topoTable";
-import { topo, _viewId, _updateId, _deleteId, type2Key, checkedKeysSet, defaultIpRangeRoleCheckedKeys } from "./utils/constant";
+import { topo, _viewId, _updateId, _deleteId, type2Key, checkedKeysSet, defaultIpRangeRoleCheckedKeys,
+  RoleType
+} from "./utils/constant";
 import { ignoreMenu } from "@/views/frame/constant";
+import { resourceRule } from "./utils/roleType";
 
 export default {
   name: 'roleInfo',
@@ -293,10 +296,26 @@ export default {
           this.menuTreeData = postOrderTraversal({
             root: res.data,
             cb: ({ node, level, parent }) => {
-              if (this.form.type === "ipRange") {
-                ipRangeRule({ node, level, parent });
-              } else {
-                normalRule({ node, level, parent });
+              switch(this.form.type) {
+                case "custom":
+                  normalRule({ node, level, parent });
+                  break;
+                case "ipRange":
+                  ipRangeRule({ node, level, parent, defaultKeys: defaultIpRangeRoleCheckedKeys });
+                  break;
+                case "resource":
+                  devMenu = resourceRule({ node, level, parent,
+                    devMenu,
+                    defaultKeys: RoleType.Resource.defaultCheck,
+                    tableDataBackToRole: {permissionIdList: this.permissionIdList},
+                    checkedKeys,
+                    defaultUnselectedMenus: RoleType.Resource.defaultUnselectedMenus,
+                  });
+                  node.disabled = true;
+                  break;
+                default:
+                  this.$message.error("暂不支持此类型");
+                  break;
               }
             },
           });
