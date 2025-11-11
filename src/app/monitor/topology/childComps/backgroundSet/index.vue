@@ -256,6 +256,8 @@ export default {
       switch (val) {
         case "0":
           this.uploadCategory = this.imgCategory.bg;
+          this.selectedFloatImgList = [];
+          this.backgroundSet.floatImg = this.selectedFloatImgList;
           break;
         case "2":
           this.uploadCategory = this.imgCategory.float;
