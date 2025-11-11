@@ -156,10 +156,15 @@
         <hite-button @click="confirmAlarm">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog class="common-dialog" title="导出" :visible.sync="dialogFullExportVisible" width="680px" @close="closeFullExportDialog" v-loading="fullExportLoading">
+    <hite-dialog class="common-dialog export-dialog" title="导出" :visible.sync="dialogFullExportVisible" width="680px" @close="closeFullExportDialog" v-loading="fullExportLoading">
       <div class="dialog-wrapper">
         <hite-form :model="fullExportForm" :rules="fullExportRules" label-position="left" label-width="80px" ref="fullExportForm"
           class="dialog-form">
+          <hite-row>
+            <hite-tip class="dialog-tip">
+              <span> 提示：最多导出10000条数据 </span>
+            </hite-tip>
+          </hite-row>
           <hite-row>
             <hite-form-item label="告警类型" prop="alarmTypes">
               <hite-select v-model="fullExportForm.alarmTypes" enum="monitor_detector_type" multiple></hite-select>
@@ -332,5 +337,13 @@
   }
   .trap-backup-file-dialog {
     padding: 10px 26px 10px 26px;
+  }
+  .export-dialog {
+    .dialog-form {
+      padding: 10px 24px;
+    }
+    .dialog-tip {
+      margin-bottom: 10px;
+    }
   }
 </style>
