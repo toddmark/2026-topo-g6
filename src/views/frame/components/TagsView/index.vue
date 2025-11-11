@@ -927,6 +927,7 @@ export default {
         line-height: 20px;
         display: block;
         text-align: left;
+        font-family: Microsoft YaHei;
         .iconfont {
           font-size: 12px;
         }
