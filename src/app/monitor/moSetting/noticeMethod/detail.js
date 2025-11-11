@@ -130,6 +130,7 @@ export default {
             alarmContent: "触发了：${告警名称}告警。",
             recoverTitle: "已恢复告警：${告警名称}",
             recoverContent: "恢复了：${告警名称}告警，恢复原因：${恢复原因}",
+            autoClose: true,
             accountIds: null,
             accountGroupIds: null,
             voiceEnable: false,
