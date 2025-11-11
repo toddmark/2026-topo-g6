@@ -31,14 +31,19 @@ export default {
       const toChangeMetaClass = list[0].metaClass;
       const childFilter = [];
 
-      // 如果是ip设备或未知摄像机，那么可以转成webcam
-      if (["ipDevice", "unknownCam"].includes(toChangeMetaClass)) {
+      // 如果是未知摄像机，那么可以转成webcam
+      if (["unknownCam"].includes(toChangeMetaClass)) {
         childFilter.push("webcam");
       }
 
-      // 如果转换类型是ip设备或未知交换机，那么可以转成plc
-      if (["ipDevice", "unknownSwitch"].includes(toChangeMetaClass)) {
-        childFilter.push("plc");
+      // 如果转换类型是ip设备，那么可以转成plc、webcam
+      if (["ipDevice"].includes(toChangeMetaClass)) {
+        childFilter.push("webcam", "plc");
+      }
+
+      // 如果转换类型是未知交换机，那么可以转成ip设备、plc
+      if (["unknownSwitch"].includes(toChangeMetaClass)) {
+        childFilter.push("ipDevice", "plc");
       }
 
       return childFilter.join(",");

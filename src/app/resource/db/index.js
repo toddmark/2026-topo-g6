@@ -787,7 +787,14 @@ export default {
                 act: this.rowAction
               })
 
-              const ifHasChangeMeta = ['ipDevice', 'device', 'webcam', 'unknownCam'].includes(this.current.name);
+              const ifHasChangeMeta = [
+                "ipDevice",
+                "device",
+                "webcam",
+                "unknownCam",
+                "unknownSwitch",
+              ].includes(this.current.name);
+
               if (ifHasChangeMeta) {
                 actions.push({
                   name: "changeMeta",
