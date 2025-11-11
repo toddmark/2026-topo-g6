@@ -68,7 +68,7 @@ export default {
       }
     },
     renderTextColor(color, value) {
-      if (value == 2) {
+      if (value == 5) {
         return "#5E4A0A";
       }
       return '#fff';

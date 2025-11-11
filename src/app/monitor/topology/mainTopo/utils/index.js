@@ -45,3 +45,36 @@ export const nodesToG6 = (nodes) => {
     return node;
   });
 };
+
+/**
+ * 创建一个防抖函数，确保函数在10秒内最多执行一次
+ * @param {Function} func 需要防抖的函数
+ * @returns {Function} 防抖后的函数
+ */
+export const debounceTenSeconds = (func) => {
+  let timeoutId = null;
+  let lastExecTime = 0;
+  const delay = 10000; // 10秒
+
+  return function (...args) {
+    const currentTime = Date.now();
+
+    // 如果距离上次执行时间超过10秒，则立即执行
+    if (currentTime - lastExecTime >= delay) {
+      lastExecTime = currentTime;
+      return func.apply(this, args);
+    }
+
+    // 清除之前的定时器
+    if (timeoutId) {
+      clearTimeout(timeoutId);
+    }
+
+    // 设置新的定时器，在延迟时间后执行
+    timeoutId = setTimeout(() => {
+      lastExecTime = Date.now();
+      func.apply(this, args);
+      timeoutId = null;
+    }, delay - (currentTime - lastExecTime));
+  };
+};

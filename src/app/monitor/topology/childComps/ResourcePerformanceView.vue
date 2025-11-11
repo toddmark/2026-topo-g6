@@ -46,6 +46,15 @@ export default {
       mode: 'readonly'
     };
   },
+
+  computed: {
+    resourceEditable() {
+      return (
+        this.$ifLikeAdministrator() ||
+        this.$hasPermission(`cmdb:resource:${this.meta}:edit`)
+      );
+    },
+  },
   watch: {
   },
 

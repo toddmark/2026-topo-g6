@@ -66,8 +66,29 @@ export default function registryEdge(options = {}, unregister) {
       });
     }
 
+    const totalLength = shape.getTotalLength();
     if (showPortName) {
-      const pointValue = 0.2;
+      let pointValue = 0.2;
+      if (totalLength <= 200) {
+        pointValue = 0.4
+      } else if (totalLength <= 250 && totalLength > 200) {
+        pointValue = 0.35
+      } else if (totalLength <= 300 && totalLength > 250) {
+        pointValue = 0.3
+      } else if (totalLength <= 400 && totalLength > 300) {
+        pointValue = 0.3
+      } else if (totalLength <= 500 && totalLength > 400) {
+        pointValue = 0.3
+      } else if (totalLength > 500 && totalLength <= 1200) {
+        const ratio = Math.round((totalLength - 200) / 100);
+        pointValue = 0.3;
+      } else {
+        const ratio = Math.round((totalLength - 1200) / 500);
+        pointValue = 0.1 - ratio * 0.005
+        if (pointValue < 0.05) {
+          pointValue = 0.2;
+        }
+      }
       const fromPoint = shape.getPoint(pointValue);
       if (fromPortAbbr) {
         const fromPortText = group.addShape('text', {
@@ -150,7 +171,6 @@ export default function registryEdge(options = {}, unregister) {
     let blockPoint = shape.getPoint(0.2);
     let showBlock = false;
 
-    const totalLength = shape.getTotalLength();
 
 
 

@@ -149,10 +149,12 @@ const deleteEventHandle = (allSelectedNodes, allSelectedEdges, mainTopo, event) 
             if (res.status == 200) {
               mainTopo.$deleteInfo(res.data);
               deleteItems.forEach(item => {
-                const model = item.getModel();
-                const deleteItem = mainTopo.graph.findById(model.id);
-                if (deleteItem) {
-                  mainTopo.graph.removeItem(item);
+                if (!item.destroyed) {
+                  const model = item.getModel();
+                  const deleteItem = mainTopo.graph.findById(model.id);
+                  if (deleteItem) {
+                    mainTopo.graph.removeItem(item);
+                  }
                 }
               })
               mainTopo.getLeftTree().getCategoryTree(() => {

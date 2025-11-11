@@ -37,7 +37,6 @@
         :selectedFloatImgList="selectedFloatImgList"
       />
       <div class="selected-list" v-if="bgType === '2' && selectedFloatImgList.length > 0">
-        {{ selectedFloatImgList }}
         <p>已选背景</p>
         <el-upload class="background-set-upload-list" action="https://jsonplaceholder.typicode.com/posts/" :on-remove="handleRemove"
           :file-list="selectedFloatImgList">

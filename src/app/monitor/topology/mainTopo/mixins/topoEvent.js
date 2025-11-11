@@ -629,7 +629,8 @@ export default {
         const model = item.getModel();
         const { id, x, y, parentId, config } = model;
 
-        if (config?.isLock === false || model?.isLock === false) {
+
+        if (config?.isLock === false || !!model?.isLock === false) {
           this.$refs.topoTool.showSaveTip = true;
         }
 

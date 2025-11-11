@@ -153,7 +153,7 @@ const TopoEdge = (options, unregister) => {
 
 
     // alarmCount = 99;
-    // maxLevel = 4;
+    // maxLevel = 5;
 
     // 告警动画处理
     const alarmCircle = shape.getPoint(0.5);
@@ -187,7 +187,7 @@ const TopoEdge = (options, unregister) => {
             textAlign: 'center',
             textBaseline: 'middle',
             text: Number(alarmCount) > 99 ? 99 : alarmCount,
-            fill: 'white',
+            fill: maxLevel === 5 ? '#5e4a0a' : 'white',
             fontSize: 12,
             fontFamily: "SimHei",
             cursor: 'pointer',
