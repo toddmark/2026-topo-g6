@@ -725,6 +725,19 @@ export function removeElement(element) {
   }
 }
 
+export function sortTime(args = {}) {
+  const { type = "asc", a, b, key = "collectorTime" } = args;
+
+  const aTime = getNumber(a[key]);
+  const bTime = getNumber(b[key]);
+
+  if (type === "asc") {
+    return aTime - bTime;
+  } else {
+    return bTime - aTime;
+  }
+}
+
 export function toLoginPage (args = {}) {
   console.log('1')
   const { query = {} } = args;
