@@ -162,7 +162,7 @@
           class="dialog-form">
           <hite-row>
             <hite-tip class="dialog-tip">
-              <span> 注意：最多导出10000条数据 </span>
+              <span> 提示：最多导出10000条数据 </span>
             </hite-tip>
           </hite-row>
           <hite-row>
