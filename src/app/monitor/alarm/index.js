@@ -646,11 +646,8 @@ export default {
       this.dialogFullExportVisible = false
     },
     confirmFullExport() {
-      this.$refs.fullExportForm.validate(async valid => {
+      this.$refs.fullExportForm.validate(valid => {
         if(valid) {
-          const { action } = await this.$commonHiteConfirm({ text: "最多导出10000条数据，确认导出吗?" });
-          if (action === "cancel") return;
-
           this.fullExportLoading = true
           const model = {
             filters: [
