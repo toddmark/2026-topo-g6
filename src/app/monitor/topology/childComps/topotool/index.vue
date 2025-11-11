@@ -667,7 +667,7 @@
         content="AP统计"
         placement="bottom"
       >
-        <span class="tools-item">
+        <span class="tools-item margin-left-auto">
           <ApStat @item-click="handleApStatItemClick" />
         </span>
       </el-tooltip>
@@ -759,6 +759,9 @@
       &.not-allow {
         filter: grayscale(1);
         cursor: wait;
+      }
+      &.margin-left-auto {
+        margin-left: auto;
       }
     }
 
