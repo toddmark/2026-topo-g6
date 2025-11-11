@@ -630,9 +630,9 @@ export default {
                 if (col.name === 'monitorState' || col.name === 'workingState' || col.name === 'hostId') {
                   col.type = 'template'
                 }
-                if (col.name === "bizBusiness") {
-                  col.hideQuickFilter = true;
-                }
+                // if (col.name === "bizBusiness") {
+                //   col.hideQuickFilter = true;
+                // }
               })
               this.tableConfig = tableConfig;
               this.tableLoaded = true;
