@@ -64,7 +64,7 @@ export const debounceTenSeconds = (func) => {
   }
 
   const state = func._debounceState;
-  let delay = 10000; // 10秒
+  let delay = 5000; // 10秒
 
   return function (args) {
     const currentTime = Date.now();

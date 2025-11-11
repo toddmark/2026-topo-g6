@@ -81,7 +81,7 @@ export default {
   },
   created() {
     this.refresh();
-    this.debounceUtil.add(this.refresh, 1000);
+    this.debounceUtil.add(this.refresh, this.$$hiteConfig.alarm.config.delayTime || 1000);
   },
   beforeDestroy() {
     this.debounceUtil.removeAll();
