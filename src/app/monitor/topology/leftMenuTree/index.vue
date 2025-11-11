@@ -454,7 +454,9 @@ export default {
           // !特殊处理子网 end
 
           // 网段权限空文件夹不展示
-          res.data = this.treeFilterEmpty(res.data);
+          // if (this.$isIpRangeRole()) {
+          //   res.data = this.treeFilterEmpty(res.data);
+          // }
           // 网段权限空文件夹不展示
 
           // 如果当前展开了节点，那么节点展开状态保持不变

@@ -387,6 +387,12 @@ export default {
   .el-upload.el-upload--text {
     display: none;
   }
+  .el-upload-list__item {
+    .el-icon-close-tip {
+      opacity: 0;
+      display: none;
+    }
+  }
 }
 .bg-upload {
   color: var(--basic-font-color);
