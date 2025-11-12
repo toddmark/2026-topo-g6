@@ -14,10 +14,11 @@ import { topo, _viewId, _updateId, _deleteId, type2Key, checkedKeysSet, defaultI
 } from "./utils/constant";
 import { ignoreMenu } from "@/views/frame/constant";
 import { resourceRule } from "./utils/roleType";
+import ResourcePicker from "./components/resourcePicker/index.vue";
 
 export default {
   name: 'roleInfo',
-  components: { TopoTable },
+  components: { TopoTable, ResourcePicker },
   data() {
     return {
       form: {
@@ -214,6 +215,10 @@ export default {
       });
 
       this.$nextTick(() => {
+        // 角色类型为资源时，不显示菜单操作列
+        if (this.form.type === 'resource') {
+          return;
+        }
         // this.initCheckMenu(this.resourceTreeData, 'resource')
         document.querySelectorAll('.resource-tree .el-tree-node__content').forEach(item => {
           item.style.marginLeft = item.style.paddingLeft

@@ -7,19 +7,21 @@ import formService from "@/api/form/formService";
 import formDataService from "@/api/form/formDataService.js";
 import rowPermission from "@/api/data/rowPermission.json";
 import { levelOrderTraversal, postOrderTraversal, preorderTraversal, flatTree } from "@/utils/tree";
-import { getArray } from "@/utils/index";
+import { getArray, param } from "@/utils/index";
 import { getCategoryTree, getByIdList } from "@/api/topology";
 import TopoTable from "./components/topoTable";
+import ResourcePicker from "./components/resourcePicker/index.vue";
 import { topo, _viewId, _updateId, _deleteId, type2Key, checkedKeysSet,
   defaultIpRangeRoleCheckedKeys,
   onlyReadMenuIpRange,
   RoleType
 } from "./utils/constant";
 import { resourceRule } from "./utils/roleType";
+import resourceService from "@/api/cmdb/resourceService";
 
 export default {
   name: 'roleEdit',
-  components: { TopoTable },
+  components: { TopoTable, ResourcePicker },
   data() {
     return {
       form: {
@@ -303,6 +305,10 @@ export default {
         });
 
         this.$nextTick(() => {
+          // 角色类型为资源时，不显示菜单操作列
+          if (this.form.type === 'resource') {
+            return;
+          }
           // this.initCheckMenu(this.resourceTreeData, 'resource')
 
           this.$refs.resourcetree.setCheckedKeys(checkedKeys);
@@ -875,6 +881,9 @@ export default {
               this.form.ipRange = this.form.ipRange.split(',');
               this.tableConfigSelected.selectMode = false;
             }
+            if (this.form.type === "resource") {
+              this.tableDataBackToRole.resourceIds = res.data.resourceIds.split(',');
+            }
           } else {
             // this.$message.error(res.message);
             this.$errorTip(res.message)
@@ -1006,10 +1015,15 @@ export default {
       let result = true;
       if (this.ifIpRole) {
         result = await this.checkIpRole()
-        console.log(`☢️ ~ result:`, result)
       }
       if (!result) {
         return false;
+      }
+
+      if (this.form.type === 'resource') {
+        // 这里有个隐患是，一旦接口保存失败那此时切换权限模板，权限也不正常了，因为被下面方法修改
+        // 后续如果有此类问题，在接口失败后，直接reload 页面得了。估计这个bug很难发现
+        this.writePermissionIdList();
       }
 
       if (this.form.label == "") {
@@ -1030,7 +1044,10 @@ export default {
       }
       //this.tableDataBackToRole["permission"] = [];
 
-      roleService.editRole(this.tableDataBackToRole).then(res => {
+      const params = structuredClone(this.tableDataBackToRole);
+      params.resourceIds = params.resourceIds.join(",");
+
+      roleService.editRole(params).then(res => {
         if (res.status === 200) {
           this.$message({
             message: '保存成功',
@@ -1049,6 +1066,42 @@ export default {
         }
       })
     },
+    async writePermissionIdList() {
+      const res = await this.getResourceMetaClass();
+      if (res.data.length === 0) {
+        return;
+      }
+      // 获取不重复的资源类型
+      const metaClassList = new Set(res.data.map(item => item.metaClass));
+      // 资源限定的角色类型，需要以下处理：
+      // 1. 获取 allResourcePermissions 对象下所有的 id
+      // 2. 清空 tableDataBackToRole.permissionIdList 包含的第一步获取的id
+      // 3. 根据 metaClassList 查找 allResourcePermissions 中的 cmdb:resource:{metaclassItem}:view 的 id，
+      // 放入 tableDataBackToRole.permissionIdList 中
+
+      // 1. 获取 allResourcePermissions 对象下所有的 id
+      const allResourcePermissionIds = Object.values(this.allResourcePermissions)
+        .map(permission => permission.id);
+
+      // 2. 清空 tableDataBackToRole.permissionIdList 包含的第一步获取的id
+      this.tableDataBackToRole.permissionIdList = this.tableDataBackToRole.permissionIdList
+        .filter(id => !allResourcePermissionIds.includes(id));
+
+      // 3. 根据 metaClassList 查找 allResourcePermissions 中的 cmdb:resource:{metaclassItem}:view 的 id，
+      // 放入 tableDataBackToRole.permissionIdList 中
+      for (const metaClassItem of metaClassList) {
+        const permissionName = `cmdb:resource:${metaClassItem}:view`;
+        if (this.allResourcePermissions[permissionName]) {
+          this.tableDataBackToRole.permissionIdList.push(
+            this.allResourcePermissions[permissionName].id
+          );
+        }
+      }
+    },
+    getResourceMetaClass() {
+      return resourceService.getResourcePeekById(this.tableDataBackToRole.resourceIds);
+    },
+
     chooseAccountAll() {
       this.multipleSelectionAll = []
       let selectionAll = this.$refs.tableAll.getSelection()
@@ -1188,6 +1241,18 @@ export default {
           this.topoPermission.tableData = sortArr;
         }
       })
+    },
+    handlePageUpdate(newPageData) {
+      // 当子组件发出 update:page 事件时，这个方法会被调用
+      // 同时，由于使用了 .sync 修饰符，myPageData 会自动更新为新值
+      if (newPageData.length > 0) {
+        const newResourceIds = newPageData.map(item => item.id);
+        console.log(`☢️ ~ newPageData:`, newPageData)
+        this.tableDataBackToRole.resourceIds = newResourceIds;
+
+        //test
+        this.writePermissionIdList();
+      }
     }
   },
 };

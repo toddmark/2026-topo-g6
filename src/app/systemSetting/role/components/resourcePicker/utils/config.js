@@ -1,0 +1,102 @@
+export const tableConfig = (() => ({
+  selectMode: "multi",
+  columns: [
+    {
+      name: "label",
+      label: "资源名称",
+      width: 150,
+    },
+    {
+      name: "ip",
+      label: "管理IP",
+      type: "IP",
+      width: 150,
+    },
+    {
+      name: "metaClass",
+      label: "资源类型",
+      width: 120,
+      type: "meta",
+    },
+    {
+      name: "monitorState",
+      label: "管理状态",
+      type: "template",
+      enum: "monitor_state",
+      width: 100,
+      widthFixed: true,
+    },
+    {
+      name: "workingState",
+      label: "运行状态",
+      type: "template",
+      enum: "monitor_working_state",
+      width: 100,
+      widthFixed: true,
+      search: true,
+    },
+    {
+      name: "description",
+      label: "描述",
+      width: 200,
+    },
+  ],
+  operation: {
+    width: 80,
+    actions: [
+      {
+        name: "del",
+        label: "删除",
+        icon: "delete",
+        act: null, // 将在组件中绑定具体方法
+      },
+    ],
+  },
+  sort: { column: "updatedTime", order: "desc" },
+}))();
+
+export const resourceTableConfig = (() => ({
+  selectMode: "multi",
+  columns: [
+    {
+      name: "label",
+      label: "资源名称",
+      width: 150,
+    },
+    {
+      name: "ip",
+      label: "管理IP",
+      type: "IP",
+      width: 150,
+    },
+    {
+      name: "metaClass",
+      label: "资源类型",
+      width: 120,
+      type: "meta",
+    },
+    {
+      name: "monitorState",
+      label: "管理状态",
+      type: "template",
+      enum: "monitor_state",
+      width: 100,
+      widthFixed: true,
+    },
+    {
+      name: "workingState",
+      label: "运行状态",
+      type: "template",
+      enum: "monitor_working_state",
+      width: 100,
+      widthFixed: true,
+      search: true,
+    },
+    {
+      name: "description",
+      label: "描述",
+      width: 200,
+    },
+  ],
+  sort: { column: "updatedTime", order: "desc" },
+}))();
