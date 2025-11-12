@@ -11,6 +11,7 @@ import {
 import {getArray} from "@/utils";
 import {formatImportList} from "@/app/systemSetting/role/utils/format";
 import {exportRoles, getRolesMap} from "@/app/systemSetting/role/utils/request";
+import resourceService from "@/api/cmdb/resourceService";
 export default {
   name: 'role',
   components: {UploadExcel, ImportDialog, ResourcePicker},
@@ -104,7 +105,9 @@ export default {
       importDialogConfig: getImportDialogConfig(),
       // 添加资源选择对话框的可见性控制属性
       resourceDialogVisible: false,
-      selectedResourcePage: []
+      selectedResourcePage: [],
+      resourceIds: [],
+      currentRow: null,
     };
   },
   created() {
@@ -266,8 +269,22 @@ export default {
 
       this.exportResourceLoading = false;
     },
-    openResourceDialog() {
-      this.resourceDialogVisible = true;
+    openResourceDialog(row) {
+      const roleId = row.id;
+      /**
+       * 完成根据 roleId 查找角色详情，调用 roleService.queryRoleById 服务
+       */
+      this.currentRow = row;
+      roleService.queryRoleById(roleId).then(response => {
+        if (response && response.data) {
+          // 将角色详情保存到组件数据中，以便在资源选择对话框中使用
+          this.resourceIds = response.data.resourceIds.split(',') || [];
+          this.resourceDialogVisible = true;
+        }
+      }).catch(error => {
+        console.error('获取角色详情失败:', error);
+        this.$message.error('获取角色详情失败');
+      });
     },
     // 添加关闭资源选择对话框的方法
     closeResourceDialog() {
@@ -279,7 +296,14 @@ export default {
     },
     // 确认资源选择
     confirmResourceSelection() {
-      this.$message.success(`已选择 ${this.selectedResourcePage.length} 个资源`);
+      const params = {
+        id: this.currentRow.id,
+        resourceIds: this.selectedResourcePage.map(item => item.id).join(','),
+      };
+
+      roleService.updateResourceById(params).then(res => {
+        this.$message.success(`已更新 ${this.selectedResourcePage.length} 个资源`);
+      })
       this.closeResourceDialog();
     }
   },

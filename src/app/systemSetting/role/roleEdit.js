@@ -1247,11 +1247,7 @@ export default {
       // 同时，由于使用了 .sync 修饰符，myPageData 会自动更新为新值
       if (newPageData.length > 0) {
         const newResourceIds = newPageData.map(item => item.id);
-        console.log(`☢️ ~ newPageData:`, newPageData)
         this.tableDataBackToRole.resourceIds = newResourceIds;
-
-        //test
-        this.writePermissionIdList();
       }
     }
   },

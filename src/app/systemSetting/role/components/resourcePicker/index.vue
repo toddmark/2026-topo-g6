@@ -30,7 +30,7 @@
 
     <resource-picker-dialog
       :visible.sync="dialogVisible"
-      :resource-ids="resourceIds"
+      :resource-ids="page.map(item => item.id)"
       @close="dialogVisible = false"
       @cancel="dialogVisible = false"
       @confirm="handleConfirmSelection"
@@ -63,7 +63,7 @@ export default {
     return {
       dialogVisible: false,
       page: [],
-      tableConfig: tableConfig,
+      tableConfig: structuredClone(tableConfig), // 自执行函数在引入时只会执行一次，所以这里copy一份
     };
   },
   mounted() {
@@ -83,19 +83,6 @@ export default {
         Array.isArray(this.resourceIds) &&
         this.resourceIds.length > 0
       ) {
-        // 构造查询配置
-        const config = {
-          pageSize: 9999,
-          currentPage: 1,
-          filters: [
-            {
-              column: "id",
-              comparison: "IN",
-              params: this.resourceIds,
-            },
-          ],
-        };
-
         // 调用 getResourcePeekById 方法获取数据
         resourceService.getResourcePeekById(this.resourceIds)
           .then((res) => {

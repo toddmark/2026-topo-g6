@@ -200,6 +200,7 @@ async function contextEvent({ mainTopo, type, model, event }) {
       mainTopo.sqlConfig = sqlNewConfig;
       break;
 
+    // 连接设备
     case "downLinkNode":
       const { resourceId: id } = model;
       mainTopo.downLinkConfig.id = id;
@@ -215,6 +216,7 @@ async function contextEvent({ mainTopo, type, model, event }) {
       mainTopo.$refs.deviceRefresh.showDialog(model);
       break;
 
+    // 链路识别
     case "deviceLink":
       mainTopo.$refs.linkRefresh.showDialog([model.resourceId]);
       break;
@@ -327,6 +329,7 @@ function showContextMenu(menuList, model, mainTopo, event) {
     if (!commonToolExcludeClass.includes(model.resourceClass)) {
       if (toolChildren.length > 0) {
         result.push({
+          name: "commonTools",
           label: "常用工具",
           children: toolChildren,
         });
@@ -432,7 +435,7 @@ const getNodes = (mainTopo, event) => {
           });
         }
 
-        if (!mainTopo.$isIpRangeRole()) {
+        if (!mainTopo.$isIpRangeRole() && !mainTopo.$isResourceRole()) {
           // 有链路的设备，才能有链路……是的，很抽象
           result.push({
             label: "链路识别",

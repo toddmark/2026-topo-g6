@@ -68,6 +68,7 @@
               ref="resourcePicker"
               :read-only="false"
               @update:page="handleResourcePageUpdate"
+              :resourceIds="resourceIds"
             />
           </div>
           <div slot="footer" class="dialog-footer">

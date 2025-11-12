@@ -12,7 +12,7 @@ import {
   nodeLabelOptions,
   linkLabelOptions,
 } from "../../constant.js";
-import { executeAnimation, getDefaultColor, isWholeNetTopo } from "../../g6Assets/utils.js";
+import { executeAnimation, getDefaultColor, getTopoGraphType, isWholeNetTopo } from "../../g6Assets/utils.js";
 import { getByIpOrMac } from "@/api/topology";
 
 const SPECIAL = "~special~";
@@ -1406,5 +1406,8 @@ export default {
         this.startLocationNode();
       }
     },
+    isRoleTopo() {
+      return getTopoGraphType(this.topoConfig.name) === "roleTopo";
+    }
   },
 };

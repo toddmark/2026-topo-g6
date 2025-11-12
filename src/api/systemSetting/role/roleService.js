@@ -101,6 +101,15 @@ const importRoles = (data) => {
     data,
   })
 }
+
+const updateResourceById = (roleEditModel) => {
+  return ssoRequest({
+    url: 'api/v1/sso/role/updateResourceById',
+    method: 'put',
+    data: roleEditModel
+  })
+}
+
 export default {
   queryRole,
   deleteRole,
@@ -110,5 +119,6 @@ export default {
   getAccountsByRoleId,
   refreshCache,
   exportRoles,
-  importRoles
+  importRoles,
+  updateResourceById
 }

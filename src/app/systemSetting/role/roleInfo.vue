@@ -166,6 +166,7 @@
                       </hite-tree>
                       <ResourcePicker
                         v-if="['resource'].includes(this.form.type)"
+                        :resourceIds="resourceIds"
                         readOnly
                       />
                     </div>

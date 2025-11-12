@@ -1775,6 +1775,13 @@ const getSpecialNodes = (graph) => {
   };
 };
 
+const getTopoGraphType = (name) => {
+  // 角色拓扑图
+  if (name !== 'default_topology' && name !== '') {
+    return 'roleTopo';
+  }
+};
+
 export {
   allNodesIsSyncNode,
   combosToG6,
@@ -1810,4 +1817,5 @@ export {
   updateArrowColor,
   isIpInSubNet,
   getSpecialNodes,
+  getTopoGraphType,
 };

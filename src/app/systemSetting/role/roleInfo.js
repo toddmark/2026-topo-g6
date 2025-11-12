@@ -96,7 +96,8 @@ export default {
       menuLevel: 1,
       resourceLevel: 1,
       menuRowPermission: null,
-      rowPermissionType: 'menu'
+      rowPermissionType: 'menu',
+      resourceIds: [],
     }
   },
   watch: {
@@ -592,9 +593,11 @@ export default {
       roleService.queryRoleById(this.$route.params.id).then(res => {
         if (res.status === 200) {
           this.form = res.data ? res.data : {}
-          console.log(`☢️ ~ this.form.ipRange:`, this.form.ipRange)
           if (this.form.ipRange) {
             this.form.ipRange = this.form.ipRange.split(',');
+          }
+          if (this.form.type === "resource") {
+            this.resourceIds = res.data.resourceIds.split(',');
           }
         } else {
           // this.$message.error(res.message);

@@ -270,7 +270,7 @@ import {
 import AddTreeNodeVue from "../childComps/AddTreeNode.vue";
 import roleService from "@/api/systemSetting/role/roleService";
 import { getNearByLeafNode } from "./utils/index.js";
-import { data } from "vue2-ace-editor";
+import { getTopoGraphType } from "../g6Assets/utils";
 
 export default {
   components: {
@@ -341,7 +341,13 @@ export default {
         }
       });
     },
+    isRoleTopo(name) {
+      return getTopoGraphType(name) === "roleTopo";
+    },
     allowDrop(draggingNode, dropNode, type) {
+      if (this.isRoleTopo(draggingNode.data.name)) {
+        return false;
+      };
       if (this.$isIpRangeRole()) {
         return false;
       }
@@ -414,7 +420,6 @@ export default {
                   ...item,
                 };
                 this.$emit("changeCurrentTopo", { id: item.id });
-                console.log('!',);
               }
             });
           };
