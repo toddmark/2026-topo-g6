@@ -172,7 +172,7 @@ export default {
             return
           }
 
-          const list = this.setStartLineData({ list: this.form });
+          const list = this.setStartData({ list: this.form });
 
           // 等待dom渲染完成
           await timeoutPromise();
@@ -797,7 +797,7 @@ export default {
             return
           }
 
-          const list = this.setStartLineData({ list: this.form });
+          const list = this.setStartData({ list: this.form });
           const isHasDecimal = isListHasDecimal({ list: list });
           const legendWidth = ((this.$refs.chart?.offsetWidth ||  730) - 400) > 50? (this.$refs.chart?.offsetWidth ||  730) - 400: 50
           let xAxisArr = []
@@ -1304,7 +1304,7 @@ export default {
         }
       })
     },
-    setStartLineData(args = {}) {
+    setStartData(args = {}) {
       const list = copyObject(getArray(args.list));
       const polyfillList = list.map(item => {
         const data = getArray(item.data);
