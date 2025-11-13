@@ -341,11 +341,8 @@ export default {
         }
       });
     },
-    isRoleTopo(name) {
-      return getTopoGraphType(name) === "roleTopo";
-    },
     allowDrop(draggingNode, dropNode, type) {
-      if (this.isRoleTopo(draggingNode.data.name)) {
+      if (this.$isResourceRole(draggingNode.data.name)) {
         return false;
       };
       if (this.$isIpRangeRole()) {

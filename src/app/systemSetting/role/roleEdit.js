@@ -190,10 +190,12 @@ export default {
   created() {
     this.menuRowPermission = rowPermission;
     this.getData().then(() => {
+      alert('1');
       this.$nextTick(() => {
         this.$watchPropsChange(['form', 'tableAccountSelected', 'tableDataBackToRole'] )
       })
-    })
+    });
+
   },
   methods: {
     getPermissionByRoleId() {
@@ -274,7 +276,7 @@ export default {
                 item.classList.add('active')
               }
             })
-            Promise.allSettled([p1, p2, p3]).then(resolve, reject)
+            Promise.allSettled([p1,p2, p3]).then(resolve, reject)
           } else {
             reject()
             // this.$message.error(res.message);
@@ -307,6 +309,7 @@ export default {
         this.$nextTick(() => {
           // 角色类型为资源时，不显示菜单操作列
           if (this.form.type === 'resource') {
+            resolve()
             return;
           }
           // this.initCheckMenu(this.resourceTreeData, 'resource')

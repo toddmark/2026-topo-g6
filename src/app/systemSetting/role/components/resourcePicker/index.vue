@@ -124,10 +124,15 @@ export default {
         .then(() => {
           // 执行删除操作
           // 这里根据实际业务需求实现删除逻辑
+          // 获取selections 的row.id，然后提出在this.page 中的数据
+          const selectionIds = selections.map(item => item.id);
+          this.page = this.page.filter(item => !selectionIds.includes(item.id));
+          this.$emit("update:page", this.page);
           this.$message.success("删除成功");
         })
         .catch(() => {
           // 取消删除
+          this.$message.info("已取消删除");
         });
     },
 
@@ -136,11 +141,18 @@ export default {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
-      })
-        .then(() => {
+      }).then(() => {
           // 执行删除单个资源的操作
           // 根据实际业务需求实现
-          this.$message.success("删除成功");
+          // 获取row.id 的值，然后在this.page中找出并删除该行数据
+          const index = this.page.findIndex(item => item.id === row.id);
+          if (index !== -1) {
+            this.page.splice(index, 1);
+            this.$emit("update:page", this.page);
+            this.$message.success("删除成功");
+          } else {
+            this.$message.warning("未找到要删除的资源");
+          }
         })
         .catch(() => {
           // 取消删除
