@@ -29,22 +29,15 @@ export const getTableConfig = (params = {}) => {
         search: true,
       },
       {
-        name: "whitelisted",
-        label: "准入",
+        name: "accessAndBingding",
+        label: "监控状态",
         type: "template",
-        isBoolean: true,
-        width: 70,
-        options: [{ value: true, label: '是' }, { value: false, label: '否' }]
+        width: 150,
       },
       {
         name: "mac",
         label: "MAC地址",
-        width: 156,
-        widthFixed: true,
-      },
-      {
-        name: "macManufacturer",
-        label: "MAC厂商",
+        type: "template",
         width: 156,
         widthFixed: true,
       },
@@ -132,7 +125,7 @@ export const getTableConfig = (params = {}) => {
       },
     ],
     operation: {
-      width: 130,
+      width: 150,
       actions: [
         {
           name: "start",
@@ -147,12 +140,21 @@ export const getTableConfig = (params = {}) => {
           act: vm.handleHistoryIconClick,
         },
         {
-          name: "moveOut",
-          label: "准入授权",
+          name: "moveIn",
+          label: "绑定",
           icon: "&#xe6a1",
           act: vm.handleMoveInClick,
           validate: (row, index) => {
-            return !row.whitelisted && Boolean(row.mac);
+            return !row.ipBinding && Boolean(row.mac);
+          },
+        },
+        {
+          name: "moveOut",
+          label: "解除绑定",
+          icon: "&#xe6a2",
+          act: vm.singleMoveOut,
+          validate: (row, index) => {
+            return row.ipBinding && Boolean(row.mac);
           },
         },
         {
