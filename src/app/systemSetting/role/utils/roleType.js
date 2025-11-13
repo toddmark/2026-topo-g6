@@ -41,9 +41,9 @@ const resourceRule = ({
       tableDataBackToRole.permissionIdList.splice(index, 1);
     }
   } else {
-  // console.log('node', node.name, node.title, node.viewId, node.id);
     node.disabled = true;
   }
+  // console.log('node', node.name, node.title, node.viewId, node.id);
 
   if (children.length > 0) {
     node.disabled = children.every((child) => child.disabled);
@@ -57,16 +57,30 @@ const resourceRule = ({
   return devMenu;
 };
 
-const checkResourceRoleChange = ({accountDetailList, type}) => {
-  if (type !== 'resource') {
+const checkResourceRoleChange = ({accountDetailList, tableAccountSelected, type}) => {
+  // true 不校验，false 触发校验
+  if (accountDetailList.length === 0 || tableAccountSelected.length === 0) {
     return true;
   }
+
+  let checkResult = true;
+  // 需要校验的角色id
+  const needCheckRoleIds = getArray(tableAccountSelected, []).map(item => item.id);
+  needCheckRoleIds.forEach(item => {
+    const findItem = accountDetailList[item];
+    if (!findItem) {
+      throw new Error(`角色 ${item} 不存在`);
+    }
+    if (findItem.length > 0) {
+      checkResult = !findItem.some(role => role.type !== type);
+    }
+  });
   if (type === 'resource'){
     if (accountDetailList.length ===0) {
-      return false;
+      checkResult = false;
     }
   }
-  return false;
+  return checkResult;
 };
 
 export {

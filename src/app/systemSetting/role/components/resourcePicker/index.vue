@@ -88,7 +88,7 @@ export default {
           .then((res) => {
             if (res && res.data) {
               this.page = res.data;
-              this.$emit("update:page", this.page);
+              this.$emit("update:page", this.page, {init: true});
             }
           })
           .catch((err) => {

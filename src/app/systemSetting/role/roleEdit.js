@@ -16,7 +16,7 @@ import { topo, _viewId, _updateId, _deleteId, type2Key, checkedKeysSet,
   onlyReadMenuIpRange,
   RoleType
 } from "./utils/constant";
-import { resourceRule } from "./utils/roleType";
+import { checkResourceRoleChange, resourceRule } from "./utils/roleType";
 import resourceService from "@/api/cmdb/resourceService";
 
 export default {
@@ -983,11 +983,26 @@ export default {
       this.currentPageSelected = currentPage < 1 ? 1 : currentPage
     },
 
-    async checkRoleType() {
-      const res = await this.$hiteConfirm('此操作会删除以下账户的原有的角色绑定，是否继续？', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        type: 'warning'
+    checkRoleType() {
+      return new Promise((resolve, reject) => {
+        const validate = checkResourceRoleChange({
+          accountDetailList:this.accountDetailList,
+          tableAccountSelected: this.tableAccountSelected,
+          type: this.form.type
+        })
+        if (!validate) {
+          this.$hiteConfirm('此操作会删除以下账户的原有的角色绑定，是否继续？', '提示', {
+            confirmButtonText: '确定',
+            cancelButtonText: '取消',
+            type: 'warning'
+          }).then(res => {
+            resolve(true);
+          }).catch(() => {
+            reject(false);
+          });
+        } else {
+          resolve(true);
+        }
       });
     },
 
@@ -1006,9 +1021,7 @@ export default {
         return false;
       }
 
-      // if (this.checkRoleType()) {
-      //   // return false;
-      // }
+      await this.checkRoleType();
 
       if (this.form.type === 'resource') {
         // 这里有个隐患是，一旦接口保存失败那此时切换权限模板，权限也不正常了，因为被下面方法修改
@@ -1035,7 +1048,9 @@ export default {
       //this.tableDataBackToRole["permission"] = [];
 
       const params = structuredClone(this.tableDataBackToRole);
-      params.resourceIds = params.resourceIds.join(",");
+      if (params.type === 'resource') {
+        params.resourceIds = params.resourceIds.join(",");
+      }
 
       roleService.editRole(params).then(res => {
         if (res.status === 200) {
@@ -1243,12 +1258,15 @@ export default {
         }
       })
     },
-    handlePageUpdate(newPageData) {
+    handlePageUpdate(newPageData, options) {
       // 当子组件发出 update:page 事件时，这个方法会被调用
       // 同时，由于使用了 .sync 修饰符，myPageData 会自动更新为新值
       if (newPageData.length > 0) {
         const newResourceIds = newPageData.map(item => item.id);
         this.tableDataBackToRole.resourceIds = newResourceIds;
+        if (!options?.init) {
+          this.unsave = true;
+        }
       }
     }
   },

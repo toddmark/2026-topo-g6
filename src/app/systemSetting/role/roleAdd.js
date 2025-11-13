@@ -896,10 +896,7 @@ export default {
             return false
           }
 
-          // const res = await this.checkRoleType();
-          // if (!res) {
-          //   return false;
-          // }
+          await this.checkRoleType();
 
           if (this.form.type === 'resource') {
             // 这里有个隐患是，一旦接口保存失败那此时切换权限模板，权限也不正常了，因为被下面方法修改
@@ -926,7 +923,14 @@ export default {
           //this.tableDataBackToRole["permission"] = [];
 
           const params = structuredClone(this.tableDataBackToRole);
-          params.resourceIds = params.resourceIds.join(",");
+          if (params.type === 'resource') {
+            console.log('para',params.resourceIds);
+            if (params.resourceIds.length ===0) {
+              this.$message.error("权限信息-权限-资源-不能为空")
+              return false;
+            }
+            params.resourceIds = params.resourceIds.join(",");
+          }
 
           roleService.addRole(params).then(res => {
             if (res.status === 200) {
@@ -1159,6 +1163,7 @@ export default {
       });
       return filteredData;
     },
+
     sortTopoTable(){
       const idList = this.topoPermission.tableData.map(item => item.resourceId);
       getByIdList(idList).then(res => {
@@ -1178,7 +1183,6 @@ export default {
       // 同时，由于使用了 .sync 修饰符，myPageData 会自动更新为新值
       if (newPageData.length > 0) {
         const newResourceIds = newPageData.map(item => item.id);
-        console.log(`☢️ ~ newPageData:`, newPageData)
         this.tableDataBackToRole.resourceIds = newResourceIds;
 
         //test
