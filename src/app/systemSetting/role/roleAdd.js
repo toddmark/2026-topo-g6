@@ -848,6 +848,7 @@ export default {
       return new Promise((resolve, reject) => {
         const validate = checkResourceRoleChange({
           accountDetailList:this.accountDetailList,
+          tableAccountSelected: this.tableAccountSelected,
           type: this.form.type
         })
         if (!validate) {

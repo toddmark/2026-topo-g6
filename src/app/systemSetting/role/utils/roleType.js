@@ -66,15 +66,16 @@ const checkResourceRoleChange = ({accountDetailList, tableAccountSelected, type}
   let checkResult = true;
   // 需要校验的角色id
   const needCheckRoleIds = getArray(tableAccountSelected, []).map(item => item.id);
-  needCheckRoleIds.forEach(item => {
+  for (const item of needCheckRoleIds) {
     const findItem = accountDetailList[item];
     if (!findItem) {
       throw new Error(`角色 ${item} 不存在`);
     }
     if (findItem.length > 0) {
       checkResult = !findItem.some(role => role.type !== type);
+      break; // 这样会完全退出循环
     }
-  });
+  }
   if (type === 'resource'){
     if (accountDetailList.length ===0) {
       checkResult = false;
