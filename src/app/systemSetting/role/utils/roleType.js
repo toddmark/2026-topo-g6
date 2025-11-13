@@ -57,6 +57,19 @@ const resourceRule = ({
   return devMenu;
 };
 
+const checkResourceRoleChange = ({accountDetailList, type}) => {
+  if (type !== 'resource') {
+    return true;
+  }
+  if (type === 'resource'){
+    if (accountDetailList.length ===0) {
+      return false;
+    }
+  }
+  return false;
+};
+
 export {
   resourceRule,
+  checkResourceRoleChange,
 }

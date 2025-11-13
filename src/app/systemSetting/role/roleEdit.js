@@ -155,7 +155,8 @@ export default {
       copyData: {
         topo: null,
         resource: null,
-      }
+      },
+      accountDetailList: [],
     }
   },
   computed: {
@@ -190,7 +191,6 @@ export default {
   created() {
     this.menuRowPermission = rowPermission;
     this.getData().then(() => {
-      alert('1');
       this.$nextTick(() => {
         this.$watchPropsChange(['form', 'tableAccountSelected', 'tableDataBackToRole'] )
       })
@@ -409,7 +409,7 @@ export default {
                     });
                     break;
                   default:
-                    this.$message.error("暂不支持此类型");
+                    console.error('form.type', this.form.type)
                     break;
                 }
               },
@@ -983,26 +983,12 @@ export default {
       this.currentPageSelected = currentPage < 1 ? 1 : currentPage
     },
 
-    checkIpRole() {
-      return new Promise((resolve, reject) => {
-        this.$confirm('此操作会删除以下账户的原有的角色绑定，是否继续?', '提示', {
-          confirmButtonText: '确定',
-          cancelButtonText: '取消',
-          type: 'warning'
-        }).then(() => {
-          this.$message({
-            type: 'success',
-            message: '删除成功!'
-          });
-          resolve(true);
-        }).catch(() => {
-          this.$message({
-            type: 'info',
-            message: '已取消删除'
-          });
-          reject(false);
-        });
-      })
+    async checkRoleType() {
+      const res = await this.$hiteConfirm('此操作会删除以下账户的原有的角色绑定，是否继续？', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      });
     },
 
     async saveRole() {
@@ -1016,17 +1002,18 @@ export default {
         return false
       }
       let result = true;
-      if (this.ifIpRole) {
-        result = await this.checkIpRole()
-      }
       if (!result) {
         return false;
       }
 
+      // if (this.checkRoleType()) {
+      //   // return false;
+      // }
+
       if (this.form.type === 'resource') {
         // 这里有个隐患是，一旦接口保存失败那此时切换权限模板，权限也不正常了，因为被下面方法修改
         // 后续如果有此类问题，在接口失败后，直接reload 页面得了。估计这个bug很难发现
-        this.writePermissionIdList();
+        // this.writePermissionIdList();
       }
 
       if (this.form.label == "") {
@@ -1070,6 +1057,7 @@ export default {
       })
     },
     async writePermissionIdList() {
+      // 好像这个方法用不到了。因为后端根据resouceIds 做了过滤，前端默认给全部查看权限即可
       const res = await this.getResourceMetaClass();
       if (res.data.length === 0) {
         return;
@@ -1120,6 +1108,16 @@ export default {
           this.tableAccountSelected.push(this.multipleSelectionAll[i])
       this.totalCountSelected = this.tableAccountSelected.length;
       this.dialogTableVisible = false
+
+      this.getAccountDetail();
+    },
+    getAccountDetail() {
+      const accountIds = getArray(this.tableAccountSelected, []).map(item => item.id);
+      accountService.getRolesByAccountIds(accountIds).then(res => {
+        if (res.status === 200) {
+          this.accountDetailList = res.data;
+        }
+      })
     },
     handleTopoCheckAllChange(data) {
       this.unsave = true;

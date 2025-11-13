@@ -18,7 +18,7 @@ import { topo, _deleteId, _updateId, _viewId, type2Key, checkedKeysSet,
   canUseNotCheckResource,
   RoleType
 } from "./utils/constant";
-import { resourceRule } from "./utils/roleType";
+import { checkResourceRoleChange, resourceRule } from "./utils/roleType";
 import resourceService from "@/api/cmdb/resourceService";
 
 export default {
@@ -169,6 +169,7 @@ export default {
         },
         // more...
       },
+      accountDetailList: [],
 
     }
   },
@@ -843,8 +844,30 @@ export default {
       this.currentPageSelected = currentPage < 1 ? 1 : currentPage
     },
 
+    checkRoleType() {
+      return new Promise((resolve, reject) => {
+        const validate = checkResourceRoleChange({
+          accountDetailList:this.accountDetailList,
+          type: this.form.type
+        })
+        if (!validate) {
+          this.$hiteConfirm('此操作会删除以下账户的原有的角色绑定，是否继续？', '提示', {
+            confirmButtonText: '确定',
+            cancelButtonText: '取消',
+            type: 'warning'
+          }).then(res => {
+            resolve(true);
+          }).catch(() => {
+            reject(false);
+          });
+        } else {
+          resolve(true);
+        }
+      });
+    },
+
     saveRole() {
-      this.$refs.form.validate((valid) => {
+      this.$refs.form.validate(async (valid) => {
         if (valid) {
           var numReg = /^[a-zA-Z0-9_]+$/
           var numRe = new RegExp(numReg)
@@ -873,10 +896,15 @@ export default {
             return false
           }
 
+          // const res = await this.checkRoleType();
+          // if (!res) {
+          //   return false;
+          // }
+
           if (this.form.type === 'resource') {
             // 这里有个隐患是，一旦接口保存失败那此时切换权限模板，权限也不正常了，因为被下面方法修改
             // 后续如果有此类问题，在接口失败后，直接reload 页面得了。估计这个bug很难发现
-            this.writePermissionIdList();
+            // this.writePermissionIdList();
           }
 
           if (this.form.label == "") {
@@ -925,6 +953,7 @@ export default {
     },
 
     async writePermissionIdList() {
+      // 好像这个方法用不到了。因为后端根据resouceIds 做了过滤，前端默认给全部查看权限即可
       const res = await this.getResourceMetaClass();
       if (res.data.length === 0) {
         return;
@@ -976,6 +1005,16 @@ export default {
           this.tableAccountSelected.push(this.multipleSelectionAll[i])
       this.totalCountSelected = this.tableAccountSelected.length;
       this.dialogTableVisible = false
+
+      this.getAccountDetail();
+    },
+    getAccountDetail() {
+      const accountIds = getArray(this.tableAccountSelected, []).map(item => item.id);
+      accountService.getRolesByAccountIds(accountIds).then(res => {
+        if (res.status === 200) {
+          this.accountDetailList = res.data;
+        }
+      })
     },
     handleTopoCheckChange({ row, property, value }) {
       const key = type2Key[property];
@@ -1143,7 +1182,7 @@ export default {
         this.tableDataBackToRole.resourceIds = newResourceIds;
 
         //test
-        this.writePermissionIdList();
+        // this.writePermissionIdList();
       }
     }
 
