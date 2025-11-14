@@ -654,6 +654,7 @@
         overflow-x: auto;
       }
 
+
       &.active {
         padding-left: 60px;
       }

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <hite-dialog title="同步设置" :visible.sync="visible" width="70%" top="10vh" @close="closeSync">
+    <hite-dialog title="同步筛选" :visible.sync="visible" width="70%" top="10vh" @close="closeSync">
       <hite-form :model="form" :rules="rules" label-position="right" label-width="120px" ref="form"
         class="content-form">
         <main class="sync-dialog-content">
