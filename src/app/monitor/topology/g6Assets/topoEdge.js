@@ -268,7 +268,7 @@ const TopoEdge = (options, unregister) => {
    * @param {object} options.group - 图形组
    * @param {object} options.path - 路径对象
    */
-  function handleEdgeColorInAfterDraw(cfg, { group, path }) {
+  function handleEdgeColorInAfterDraw(cfg, { group, path, mode }) {
     /* 链路颜色逻辑处理
       1 workingState 链路通断
       2 stpStatus 阻塞状态
@@ -278,6 +278,7 @@ const TopoEdge = (options, unregister) => {
     const result = formatEdgeColor(cfg, {
       AlarmLevel,
       alarmFilter: alarmLevel,
+      mode,
     });
     path.attrs.stroke = result.stroke;
     // 在编辑折线时某些情况会出现 虚线变实线，在最后输出的地方拦截处理
@@ -710,7 +711,7 @@ const TopoEdge = (options, unregister) => {
     alarmRenderInAfterDraw(cfg, { group, shape, alarmCount, maxLevel, mode });
 
     // 处理边颜色
-    const result = handleEdgeColorInAfterDraw(cfg, { group, path });
+    const result = handleEdgeColorInAfterDraw(cfg, { group, path, mode });
 
     // 计算阻塞点位置
     const totalLength = shape.getTotalLength();

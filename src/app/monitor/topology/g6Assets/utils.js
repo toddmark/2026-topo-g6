@@ -1185,7 +1185,15 @@ const formatEdgeLabel = (edgeModel) => {
 const formatEdgeColor = (edgeModel, options) => {
   let { deviceOff, style, workingState, stpStatus, maxLevel, monitorState } =
     edgeModel;
-  let { AlarmLevel, alarmFilter } = options;
+  let { AlarmLevel, alarmFilter, mode } = options;
+
+  // 编辑态直接返回绿色
+  if (mode === 'editNode') {
+    return {
+      stroke: "#5dbc50",
+      lineDash: style.lineDash,
+    }
+  }
 
   //!颜色优先级： 环网链路阻塞 < 离线状态 = 一端离线 < 告警等级
 
