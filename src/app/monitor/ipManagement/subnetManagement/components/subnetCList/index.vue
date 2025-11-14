@@ -14,7 +14,12 @@
         >IP分配
         </hite-button
         >
-        <el-dropdown class="dropdown-btn" key="bindingSwitch" @command="handleBindingSwitchCommand">
+        <el-dropdown
+          class="dropdown-btn"
+          key="bindingSwitch"
+          placement="bottom-start"
+          @command="handleBindingSwitchCommand"
+        >
           <el-button type="primary">
             绑定<i class="el-icon-arrow-down el-icon--right"></i>
           </el-button>
@@ -23,13 +28,20 @@
             <el-dropdown-item command="batchUnbind">解除绑定</el-dropdown-item>
           </el-dropdown-menu>
         </el-dropdown>
-        <el-dropdown class="dropdown-btn" key="accessSwitch" @command="handleAccessSwitchCommand">
+        <el-dropdown
+          class="dropdown-btn"
+          key="accessSwitch"
+          placement="bottom-start"
+          @command="handleAccessSwitchCommand"
+        >
           <el-button type="primary">
             准入<i class="el-icon-arrow-down el-icon--right"></i>
           </el-button>
           <el-dropdown-menu slot="dropdown">
             <el-dropdown-item command="batchAccess">新增准入</el-dropdown-item>
-            <el-dropdown-item command="batchNonAccess">解除准入</el-dropdown-item>
+            <el-dropdown-item command="batchNonAccess"
+              >解除准入</el-dropdown-item
+            >
           </el-dropdown-menu>
         </el-dropdown>
         <span class="scan-tip-container">
