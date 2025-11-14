@@ -27,6 +27,7 @@ export default {
   name: "HportalTopoConfig",
   props: {
     title: String,
+    scale: Number,
   },
   watch: {
     visible(newVal) {

@@ -86,8 +86,8 @@
         <hite-beeper type="timer" :timeout="1" @beep="updateDate"></hite-beeper>
         <hite-beeper v-if="config" type="timer" :timeout="config.pageRefreshSeconds"
           @beep="forceRefreshPage"></hite-beeper>
-        <Configdialog ref="config" :title="title"/>
       </div>
+      <Configdialog ref="config" :title="title" :scale="containerScaleX"/>
     </div>
   </div>
 </template>
