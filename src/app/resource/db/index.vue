@@ -324,6 +324,11 @@
       }
     }
   }
+
+  .import-icon-button {
+    border: 1px solid var(--basic-border-color);
+    background: var(--left-menu-bg);
+  }
 }
 ::v-deep {
   .el-table__row-line-through {
