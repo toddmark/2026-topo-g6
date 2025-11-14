@@ -25,7 +25,7 @@
           <h1 class="title">
             {{ title }}
           </h1>
-          <span class="set" @click="openSet"
+          <span title="工业大屏设置" class="set" @click="openSet"
             ><img src="@static/images/custom/zjm/config-btn.svg"
           /></span>
           <div class="header-bg">
