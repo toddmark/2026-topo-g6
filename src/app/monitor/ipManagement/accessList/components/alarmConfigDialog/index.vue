@@ -188,7 +188,7 @@
 }
 
 .block {
-  background: #f7f8f8;
+  background: var(--alarm-chart-head-bg);
   border-radius: 4px;
   padding: 16px 24px 6px 24px;
   margin-top: 8px;
