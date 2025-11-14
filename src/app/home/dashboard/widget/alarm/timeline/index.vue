@@ -54,7 +54,7 @@
                 <div class="alarm-item-body-head">
                   <div class="head-left">
                     {{
-                      (isToday(item.createdTime) === 0 || isToday(item.createdTime) === -1) ? formatterTime(item.createdTime, 'HH:mm:ss') : formatterTime(item.createdTime)
+                      (isToday(item.alarmTime) === 0 || isToday(item.alarmTime) === -1) ? formatterTime(item.alarmTime, 'HH:mm:ss') : formatterTime(item.alarmTime)
                     }}
                   </div>
                   <div class="head-center">
