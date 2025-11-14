@@ -62,7 +62,7 @@ const TopoCombo = (options, unregister) => {
               ...style,
               fill: "#fff",
               opacity: 1,
-              x: style.width / 2 + 10,
+              x: style.width / 20,
               y: 0,
               r: 10,
               symbol: cfg.collapsed ? expandIcon : collapseIcon,
@@ -100,7 +100,7 @@ const TopoCombo = (options, unregister) => {
           (ele) => ele.get("name") === "combo-marker-shape"
         );
         if (rightHandle) {
-          rightHandle.attr({ stroke: style.fill });
+          rightHandle.attr({ stroke: '#39ADFF'});
         }
 
         this.updateLabelText(cfg, group);
@@ -234,7 +234,7 @@ const TopoCombo = (options, unregister) => {
             //如果显示折叠图片，那么需要重新计算 collapsedIcon 位置
             // const { width, height } = collapsedIcon.getBBox();
             collapsedIcon.attr({
-              x: -width / 2,
+              x: -width / 2 + 6,
               y: 35 - height,
             });
           }
