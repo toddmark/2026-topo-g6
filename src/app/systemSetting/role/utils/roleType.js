@@ -31,7 +31,12 @@ const resourceRule = ({
     checkedKeys.push(node.id);
     // node.disabled = true;
   } else if (ifUnselected) {
-    node.disabled = false;
+    const isCheck = tableDataBackToRole.permissionIdList.includes(node.viewId)
+    if (isCheck) {
+      checkedKeys.push(node.id);
+    } else {
+      node.disabled = false;
+    }
   } else if (tableDataBackToRole.permissionIdList.includes(node.viewId)) {
     // 需要剔除 permissionIdList 中没有的，同时禁用该选择
     // node.disabled = true;
@@ -43,7 +48,6 @@ const resourceRule = ({
   } else {
     node.disabled = true;
   }
-  // console.log('node', node.name, node.title, node.viewId, node.id);
 
   if (children.length > 0) {
     node.disabled = children.every((child) => child.disabled);
