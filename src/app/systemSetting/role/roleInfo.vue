@@ -148,6 +148,7 @@
                     </div>
                     <div class="tree-main" v-show="treeType=='resource'">
                       <hite-tree
+                        v-if="['custom','ipRange'].includes(this.form.type)"
                         key="resource"
                         class="filter-tree resource-tree"
                         :indent="24"
@@ -163,6 +164,11 @@
                         ref="resourcetree"
                       >
                       </hite-tree>
+                      <ResourcePicker
+                        v-if="['resource'].includes(this.form.type)"
+                        :resourceIds="resourceIds"
+                        readOnly
+                      />
                     </div>
                     <div class="table-main" v-show="treeType=='topo'">
                       <topo-table

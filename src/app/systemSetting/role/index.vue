@@ -29,6 +29,21 @@
             >导出</hite-button
             > -->
           </template>
+
+          <template v-slot:row="data">
+            <span
+              v-if="data.column.name === 'type'"
+            >
+              <span>
+                {{{
+                    custom: '自定义',
+                    ipRange: '网段限定',
+                    resource: '资源限定'
+                  }[data.row.type]
+                }}
+              </span>
+            </span>
+          </template>
         </hite-main-table>
 
         <import-dialog
@@ -38,6 +53,29 @@
           :list="importDialogConfig.list"
           @close="closeImportDialog"
         ></import-dialog>
+
+        <!-- 添加的资源选择器对话框 -->
+        <hite-dialog
+          title="资源选择"
+          :visible.sync="resourceDialogVisible"
+          width="1000px"
+          top="10vh"
+          @close="closeResourceDialog"
+        >
+          <div style="padding: 10px;">
+            <resource-picker
+              v-if="resourceDialogVisible"
+              ref="resourcePicker"
+              :read-only="false"
+              @update:page="handleResourcePageUpdate"
+              :resourceIds="resourceIds"
+            />
+          </div>
+          <div slot="footer" class="dialog-footer">
+            <hite-button @click="closeResourceDialog">取消</hite-button>
+            <hite-button type="primary" @click="confirmResourceSelection">确定</hite-button>
+          </div>
+        </hite-dialog>
       </div>
     </div>
   </div>

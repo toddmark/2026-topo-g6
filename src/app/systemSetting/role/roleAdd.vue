@@ -176,11 +176,15 @@
                       </hite-tree>
                     </div>
                     <div class="tree-main" v-show="treeType=='resource'">
-                      <div class="header-title">
+                      <div
+                        class="header-title"
+                        v-if="['custom','ipRange'].includes(this.form.type)"
+                      >
                         <div class="col column-name" :style="'width:' + (176 + (menuLevel - 1) * 24) + 'px;'">资源类型</div>
                         <div class="col param-key" style="flex: 1; overflow: hidden; text-overflow: ellipsis;">权限</div>
                       </div>
                       <hite-tree
+                        v-if="['custom','ipRange'].includes(this.form.type)"
                         key="resource"
                         class="filter-tree resource-tree"
                         :indent="24"
@@ -197,6 +201,11 @@
                         @check-change="resourceCheckChange"
                       >
                       </hite-tree>
+                      <ResourcePicker
+                        v-if="['resource'].includes(this.form.type)"
+                        @update:page="handlePageUpdate"
+                        :resourceIds="tableDataBackToRole.resourceIds"
+                      />
                     </div>
                     <div class="table-main" v-show="treeType=='topo'">
                       <topo-table

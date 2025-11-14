@@ -6,6 +6,27 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "46071701",
+      "name": "Mac厂商翻译",
+      "font_class": "Macchangshangfanyi",
+      "unicode": "e710",
+      "unicode_decimal": 59152
+    },
+    {
+      "icon_id": "46054332",
+      "name": "添加资源",
+      "font_class": "a-Group6339",
+      "unicode": "e70f",
+      "unicode_decimal": 59151
+    },
+    {
+      "icon_id": "45993191",
+      "name": "未关联AP",
+      "font_class": "a-Group119691",
+      "unicode": "e70e",
+      "unicode_decimal": 59150
+    },
+    {
       "icon_id": "45958179",
       "name": "快照",
       "font_class": "kuaizhao1",

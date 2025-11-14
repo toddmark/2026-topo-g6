@@ -31,7 +31,12 @@ const resourceRule = ({
     checkedKeys.push(node.id);
     // node.disabled = true;
   } else if (ifUnselected) {
-    node.disabled = false;
+    const isCheck = tableDataBackToRole.permissionIdList.includes(node.viewId)
+    if (isCheck) {
+      checkedKeys.push(node.id);
+    } else {
+      node.disabled = false;
+    }
   } else if (tableDataBackToRole.permissionIdList.includes(node.viewId)) {
     // 需要剔除 permissionIdList 中没有的，同时禁用该选择
     // node.disabled = true;
@@ -41,7 +46,6 @@ const resourceRule = ({
       tableDataBackToRole.permissionIdList.splice(index, 1);
     }
   } else {
-  // console.log('node', node.name, node.title, node.viewId, node.id);
     node.disabled = true;
   }
 
@@ -57,6 +61,34 @@ const resourceRule = ({
   return devMenu;
 };
 
+const checkResourceRoleChange = ({accountDetailList, tableAccountSelected, type}) => {
+  // true 不校验，false 触发校验
+  if (accountDetailList.length === 0 || tableAccountSelected.length === 0) {
+    return true;
+  }
+
+  let checkResult = true;
+  // 需要校验的角色id
+  const needCheckRoleIds = getArray(tableAccountSelected, []).map(item => item.id);
+  for (const item of needCheckRoleIds) {
+    const findItem = accountDetailList[item];
+    if (!findItem) {
+      throw new Error(`角色 ${item} 不存在`);
+    }
+    if (findItem.length > 0) {
+      checkResult = !findItem.some(role => role.type !== type);
+      break; // 这样会完全退出循环
+    }
+  }
+  if (type === 'resource'){
+    if (accountDetailList.length ===0) {
+      checkResult = false;
+    }
+  }
+  return checkResult;
+};
+
 export {
   resourceRule,
+  checkResourceRoleChange,
 }

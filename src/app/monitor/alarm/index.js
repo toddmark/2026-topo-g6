@@ -254,7 +254,7 @@ export default {
           }, hideQuickFilter: true,},
         ],
         operation:{
-          width: 75,
+          width: 100,
           actions: [
             {
               label: "人工恢复", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index, action) => {
@@ -270,6 +270,13 @@ export default {
               hide: true,
               validate: (row, index) => {
                 return this.isSelectHistoryNode;
+              },
+            },
+            {
+              label: "加入白名单",
+              icon: "&#xe6a1;",
+              act: (row) => {
+                this.openAddToWhiteListDialog({ selection: [row] });
               },
             },
           ]
@@ -646,8 +653,8 @@ export default {
     closeImportAlarmDialog() {
       this.importAlarmDialogCfg = getImportAlarmDialogCfg();
     },
-    openAddToWhiteListDialog() {
-      const selection = this.$refs.table.getSelection();
+    openAddToWhiteListDialog(args = {}) {
+      const { selection = this.$refs.table.getSelection() } = args;
 
       if (selection.length == 0) {
         this.$message({

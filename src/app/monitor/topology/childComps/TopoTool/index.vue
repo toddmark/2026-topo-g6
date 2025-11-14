@@ -240,7 +240,7 @@
 
       <!-- 添加资源 -->
       <template v-if="isEdit">
-        <el-tooltip v-if="$$hiteConfig.topo.config.toolbar.showAddResource && !isSubnet" key="addResource"
+        <el-tooltip v-if="!$isResourceRole() && $$hiteConfig.topo.config.toolbar.showAddResource && !isSubnet" key="addResource"
           content="添加资源" placement="bottom">
           <span class="tools-item">
             <el-popover placement="bottom-start" trigger="click" :visible-arrow="false">
@@ -253,7 +253,7 @@
           </span>
         </el-tooltip>
 
-        <el-tooltip v-if="!isSubnet" key="addPhyNode" content="点击添加物理图元" placement="bottom">
+        <el-tooltip v-if="!$isResourceRole() && !isSubnet" key="addPhyNode" content="点击添加物理图元" placement="bottom">
           <span @click="clickToolItem('addPhyNode')" class="tools-item">
             <hite-svg-theme icon="#icon-tianjiajiedian" />
           </span>
@@ -441,7 +441,7 @@
       </el-tooltip>
 
       <!-- LLDP -->
-      <el-tooltip v-if="!$isIpRangeRole() && $$hiteConfig.topo.config.toolbar.lldpView && !isEdit" key="lldpView" content="LLDP视图"
+      <el-tooltip v-if="!$isResourceRole() && !$isIpRangeRole() && $$hiteConfig.topo.config.toolbar.lldpView && !isEdit" key="lldpView" content="LLDP视图"
         placement="bottom">
         <span class="tools-item" @click="clickToolItem('lldpView')">
           <hite-svg-theme :icon="'#icon-LLDPshitu'" />

@@ -1,4 +1,4 @@
-import { mapState } from "vuex";
+import {mapState} from "vuex";
 import backupService from "@/api/systemSetting/database/backupService.js";
 import aboutService from "@/api/systemSetting/about/aboutService.js";
 
@@ -22,19 +22,31 @@ export default {
         refresh: {
           topics: "db_backup_record_change"
         },
-        columns: [{ name: "version", label: "版本号", width: 180, widthFixed: true },
-        { name: "time", label: "数据备份时间",type: Date, width: 180, widthFixed: true },
-        { name: "name", label: "文件存放路径", width: 120, sortable: false },
-        { name: "size", label: "占用空间", type: "template",  width: 200, widthFixed: true },
-        { name: "state", label: "状态", type: "template", options:[{label: '成功', value: 'SUCCEED', color: 'green'},{label: '失败', value: 'FAILED', color: 'red'},{label: '进行中', value: 'RUNNING', color: 'orange'}], width: 150, widthFixed: true }],
-        operation:{
-          width: 90,
+        columns: [{name: "version", label: "版本号", width: 180, widthFixed: true},
+          {name: "time", label: "数据备份时间", type: Date, width: 180, widthFixed: true},
+          {name: "name", label: "文件存放路径", width: 120, sortable: false},
+          {name: "size", label: "占用空间", type: "template", width: 200, widthFixed: true},
+          {
+            name: "state",
+            label: "状态",
+            type: "template",
+            options: [{label: '成功', value: 'SUCCEED', color: 'green'}, {
+              label: '失败',
+              value: 'FAILED',
+              color: 'red'
+            }, {label: '进行中', value: 'RUNNING', color: 'orange'}],
+            width: 150,
+            widthFixed: true
+          }],
+        operation: {
+          width: 100,
           actions: [
+            {label: "下载", icon: "&#xe6fb;", act: this.download, validate: (row) => row.state === "SUCCEED"},
             {label: "还原", icon: "&#xe652;", act: this.restoreBackup, validate: (row) => row.state === "SUCCEED"},
             {label: "删除", icon: "delete", permission: "db:backup:del", act: this.delBackup}
           ]
         },
-        sort: { column: 'time', order: 'desc' },
+        sort: {column: 'time', order: 'desc'},
       },
       page: [],
       dialogSettingBackupVisible: false,
@@ -51,7 +63,7 @@ export default {
       daysOfWeekOptions,
       daysOfMonthOptions,
       settingRules: {
-        time: [{ required: true, message: "不能为空", trigger: "change" }],
+        time: [{required: true, message: "不能为空", trigger: "change"}],
       },
       dialogRestoreVisible: false,
       restoreForm: {},
@@ -76,7 +88,7 @@ export default {
     },
     queryLicense() {
       aboutService.queryLicense().then(res => {
-        if(res.status == 200){
+        if (res.status == 200) {
           this.restoreForm = res.data
         } else {
           this.$errorTip(res.message)
@@ -107,7 +119,7 @@ export default {
     },
     confirmSetting() {
       this.$refs.settingForm.validate(valid => {
-        if(valid) {
+        if (valid) {
           backupService.editBackupSettings(this.settingForm).then(res => {
             if (res.status === 200) {
               this.$message({
@@ -164,7 +176,7 @@ export default {
         type: 'warning'
       }).then(() => {
         backupService.deleteBackup([row.id]).then(res => {
-          if(res.status === 200) {
+          if (res.status === 200) {
             this.$deleteInfo(res.data);
             this.$refs.table.reloadData();
           } else {
@@ -177,6 +189,9 @@ export default {
           message: '已取消操作'
         })
       })
+    },
+    download(row) {
+      backupService.download([row.id])
     },
     restoreBackup() {
       this.dialogRestoreVisible = true

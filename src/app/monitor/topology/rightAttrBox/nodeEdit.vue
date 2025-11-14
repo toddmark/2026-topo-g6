@@ -522,7 +522,7 @@ export default {
     return {
       currentNode:
         JSON.parse(window.localStorage.getItem("currentTopoNode")) || {},
-      name: ["1", "2", "3", "4"],
+      name: ["1", "2",],
       form: {
         label: "",
         img: "",

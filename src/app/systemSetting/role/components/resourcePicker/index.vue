@@ -1,0 +1,193 @@
+<template>
+  <div class="resource-picker">
+    <hite-main-table
+      ref="mainTable"
+      v-model="tableConfig"
+      :page="page"
+      @load="queryList"
+      :isShowSearchMode="false"
+      :class="{ 'read-only': readOnly }"
+    >
+      <template v-if="!readOnly" #headers>
+        <hite-button type="primary" @click="handleAdd">添加</hite-button>
+        <hite-button type="primary" @click="handleDelete">删除</hite-button>
+      </template>
+      <template v-slot:row="data">
+        <hite-cell-tooltip
+          v-if="data.column.name === 'monitorState'"
+          :class="getOnlineStatusClassName(data.row.monitorState)"
+          :value="__translateByEnum('monitor_state', data.row.monitorState)"
+        />
+
+        <hite-enum
+          v-if="data.column.name === 'workingState'"
+          :class="getWorkingStateColor(data.row.workingState)"
+          :value="data.row.workingState"
+          :enum="data.column.enum"
+        ></hite-enum>
+      </template>
+    </hite-main-table>
+
+    <resource-picker-dialog
+      :visible.sync="dialogVisible"
+      :resource-ids="page.map(item => item.id)"
+      @close="dialogVisible = false"
+      @cancel="dialogVisible = false"
+      @confirm="handleConfirmSelection"
+    />
+  </div>
+</template>
+
+<script>
+import { tableConfig } from "./utils/config";
+import ResourcePickerDialog from "./ResourcePickerDialog.vue";
+import { mount } from "sortablejs";
+import resourceService from '@/api/cmdb/resourceService'
+
+export default {
+  name: "ResourcePicker",
+  components: {
+    ResourcePickerDialog,
+  },
+  props: {
+    readOnly: {
+      type: Boolean,
+      default: false,
+    },
+    resourceIds: {
+      type: Array,
+      default: () => [],
+    },
+  },
+  data() {
+    return {
+      dialogVisible: false,
+      page: [],
+      tableConfig: structuredClone(tableConfig), // 自执行函数在引入时只会执行一次，所以这里copy一份
+    };
+  },
+  mounted() {
+    // 绑定删除方法到操作配置中
+    this.tableConfig.operation.actions[0].act = this.deleteResource;
+    this.loadPage();
+  },
+  methods: {
+    loadPage() {
+      /**完善这个方法
+       * 根据props里的 resourceIds 获取数据，数据从 resourceService.pageResource() 获取
+       * 将获取的数据赋值给 page
+       */
+      // 检查 resourceIds 是否存在且不为空
+      if (
+        this.resourceIds &&
+        Array.isArray(this.resourceIds) &&
+        this.resourceIds.length > 0
+      ) {
+        // 调用 getResourcePeekById 方法获取数据
+        resourceService.getResourcePeekById(this.resourceIds)
+          .then((res) => {
+            if (res && res.data) {
+              this.page = res.data;
+              this.$emit("update:page", this.page, {init: true});
+            }
+          })
+          .catch((err) => {
+            console.error("获取资源数据失败:", err);
+            this.page = [];
+          });
+      } else {
+        // 如果 resourceIds 为空，将 page 设置为空数组
+        this.page = [];
+      }
+    },
+    queryList(config) {
+      // 这里应该查询已选择的资源
+      // 暂时留空，根据实际业务需求实现
+    },
+
+    handleAdd() {
+      this.dialogVisible = true;
+    },
+
+    handleDelete() {
+      const selections = this.$refs.mainTable.getSelection();
+      if (selections.length === 0) {
+        this.$message.warning("请先选择要删除的资源");
+        return;
+      }
+
+      this.$confirm(`确定要删除选中的${selections.length}个资源吗？`, "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          // 执行删除操作
+          // 这里根据实际业务需求实现删除逻辑
+          // 获取selections 的row.id，然后提出在this.page 中的数据
+          const selectionIds = selections.map(item => item.id);
+          this.page = this.page.filter(item => !selectionIds.includes(item.id));
+          this.$emit("update:page", this.page);
+          this.$message.success("删除成功");
+        })
+        .catch(() => {
+          // 取消删除
+          this.$message.info("已取消删除");
+        });
+    },
+
+    deleteResource(row) {
+      this.$confirm(`确定要删除资源"${row.label}"吗？`, "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      }).then(() => {
+          // 执行删除单个资源的操作
+          // 根据实际业务需求实现
+          // 获取row.id 的值，然后在this.page中找出并删除该行数据
+          const index = this.page.findIndex(item => item.id === row.id);
+          if (index !== -1) {
+            this.page.splice(index, 1);
+            this.$emit("update:page", this.page);
+            this.$message.success("删除成功");
+          } else {
+            this.$message.warning("未找到要删除的资源");
+          }
+        })
+        .catch(() => {
+          // 取消删除
+        });
+    },
+
+    handleConfirmSelection(selections) {
+      // 处理选中的资源
+      this.dialogVisible = false;
+      this.$message.success(`成功添加${selections.length}个资源`);
+      this.page.push(...selections);
+      this.$emit("update:page", this.page);
+    },
+  },
+};
+</script>
+
+<style lang="scss" scoped>
+.resource-picker {
+  height: 600px;
+  ::v-deep {
+    .btn-group-form__keywords {
+      display: none;
+    }
+    .split-line {
+      display: none;
+    }
+    .read-only {
+      .btn-group {
+        display: none;
+      }
+    }
+  }
+}
+.content {
+  padding: 10px;
+}
+</style>

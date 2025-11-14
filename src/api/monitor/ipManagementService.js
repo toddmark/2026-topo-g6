@@ -108,6 +108,15 @@ const deleteWhiteList = (ids) => {
   });
 };
 
+// 删除准入名单：IP集合，ws topic为ip_manager_white_list
+const deleteWhiteListByIps = (ips) => {
+  return cmdbRequest({
+    url: `api/v1/ip/manager/deleteWhiteList`,
+    method: "delete",
+    data: ips,
+  });
+};
+
 // 分页获取准入名单数据
 const queryWhiteList = (data) => {
   return cmdbRequest({
@@ -387,6 +396,7 @@ export default {
   querySwitchPageAll,
   addWhiteList,
   deleteWhiteList,
+  deleteWhiteListByIps,
   queryWhiteList,
   downloadIpManager,
   upLinkTopology,

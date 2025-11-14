@@ -14,10 +14,11 @@ import { topo, _viewId, _updateId, _deleteId, type2Key, checkedKeysSet, defaultI
 } from "./utils/constant";
 import { ignoreMenu } from "@/views/frame/constant";
 import { resourceRule } from "./utils/roleType";
+import ResourcePicker from "./components/resourcePicker/index.vue";
 
 export default {
   name: 'roleInfo',
-  components: { TopoTable },
+  components: { TopoTable, ResourcePicker },
   data() {
     return {
       form: {
@@ -95,7 +96,8 @@ export default {
       menuLevel: 1,
       resourceLevel: 1,
       menuRowPermission: null,
-      rowPermissionType: 'menu'
+      rowPermissionType: 'menu',
+      resourceIds: [],
     }
   },
   watch: {
@@ -214,6 +216,10 @@ export default {
       });
 
       this.$nextTick(() => {
+        // 角色类型为资源时，不显示菜单操作列
+        if (this.form.type === 'resource') {
+          return;
+        }
         // this.initCheckMenu(this.resourceTreeData, 'resource')
         document.querySelectorAll('.resource-tree .el-tree-node__content').forEach(item => {
           item.style.marginLeft = item.style.paddingLeft
@@ -587,9 +593,11 @@ export default {
       roleService.queryRoleById(this.$route.params.id).then(res => {
         if (res.status === 200) {
           this.form = res.data ? res.data : {}
-          console.log(`☢️ ~ this.form.ipRange:`, this.form.ipRange)
           if (this.form.ipRange) {
             this.form.ipRange = this.form.ipRange.split(',');
+          }
+          if (this.form.type === "resource") {
+            this.resourceIds = res.data.resourceIds.split(',');
           }
         } else {
           // this.$message.error(res.message);

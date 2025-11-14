@@ -8,6 +8,8 @@ import { getMonitorStatusDialogCfg } from "@/app/components/ip/monitor/statusDia
 import ScanBtn from "../scanBtn/index.vue";
 import IpAllocateDialog from "../ipAllocateDialog/index.vue";
 import ImportResInfoDialog from "../importResInfoDialog/index.vue";
+import IpAccessTag from "../ipAccessTag/index.vue";
+import IpBindingTag from "../ipBindingTag/index.vue";
 import {
   ONLINE_STATUS,
   OFFLINE_STATUS,
@@ -41,6 +43,8 @@ export default {
     ImportResInfoDialog,
     TopoBox,
     MonitorStatusDialog,
+    IpAccessTag,
+    IpBindingTag,
   },
   props: {
     node: {
@@ -61,6 +65,7 @@ export default {
       NEVER_ONLINE_STATUS,
       tableConfig: getTableConfig({ vm: this }),
       page: [],
+      isDisplayJoinedMac: true,
       exportResourceLoading: false,
       importResInfoLoading: false,
       importResInfoDialogConfig: getImportResInfoDialogConfig(),
@@ -162,6 +167,19 @@ export default {
       console.log("subnetCList reload");
       this.$refs.table.reloadData();
     },
+    switchMacDisplay() {
+      this.isDisplayJoinedMac = !this.isDisplayJoinedMac;
+    },
+    getDisplayMac(args = {}) {
+      const { row } = args;
+      const { macManufacturer, mac } = row;
+      // mac地址厂商:Mac尾部信息，比如：00:11:22:33:44:55，就改为macManufacturer:33:44:55
+      // 00:11:22:33:44:55:厂商
+      if (this.isDisplayJoinedMac && macManufacturer && mac) {
+        return `${macManufacturer}:${mac.slice(9)}`;
+      }
+      return mac;
+    },
     async exportResource() {
       if (this.tableConfig.total > 10000) {
         const { action } = await this.$commonHiteConfirm({
@@ -213,19 +231,136 @@ export default {
 
       this.openIpAllocateDialog(selection);
     },
-    addSelectionToWhiteList() {
+    handleAccessSwitchCommand(command) {
+      if (command === "batchAccess") {
+        this.batchAccess();
+      } else if (command === "batchNonAccess") {
+        this.batchNonAccess();
+      }
+    },
+    access(data) {
+      const ipList = data.map((item) => item.ip);
+      return ipManagementService.addIpAccessToAll(ipList).then((res) => {
+        if (res.status === 200) {
+          this.$message({
+            message: "新增准入成功",
+            type: "success",
+          });
+
+          this.$refs.table.reloadData();
+        } else {
+          this.$errorTip(res.message);
+        }
+      });
+    },
+    batchAccess() {
       const selection = this.$refs.table.getSelection();
 
       if (selection.length == 0) {
         this.$message({
-          message: "请至少选择一条数据，再准入授权",
+          message: "请至少选择一条数据，再新增准入",
           type: "warning",
         });
 
         return;
       }
 
-      this.$hiteConfirm("确认准入授权吗?", "提示", {
+      this.$hiteConfirm("确认新增准入吗?", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          // const ipList = selection.map((item) => item.ip);
+          this.access(selection);
+        })
+        .catch(() => {
+          this.$message({
+            type: "info",
+            message: "已取消操作",
+          });
+        });
+    },
+    singleAccess(row) {
+      this.$hiteConfirm("确认新增准入吗?", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          // const ipList = selection.map((item) => item.ip);
+          this.access([row]);
+        })
+        .catch(() => {
+          this.$message({
+            type: "info",
+            message: "已取消操作",
+          });
+        });
+    },
+    nonAccess(data) {
+      const ipList = data.map((item) => item.ip);
+      return ipManagementService.deleteIpAccessToAll(ipList).then((res) => {
+        if (res.status === 200) {
+          this.$message({
+            message: "解除准入成功",
+            type: "success",
+          });
+
+          this.$refs.table.reloadData();
+        } else {
+          this.$errorTip(res.message);
+        }
+      });
+    },
+    batchNonAccess() {
+      const selection = this.$refs.table.getSelection();
+
+      if (selection.length == 0) {
+        this.$message({
+          message: "请至少选择一条数据，再解除准入",
+          type: "warning",
+        });
+
+        return;
+      }
+
+      this.$hiteConfirm("确认解除准入吗?", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          // const ipList = selection.map((item) => item.ip);
+          this.nonAccess(selection);
+        })
+        .catch(() => {
+          this.$message({
+            type: "info",
+            message: "已取消操作",
+          });
+        });
+    },
+    handleBindingSwitchCommand(command) {
+      if (command === "batchBind") {
+        this.addSelectionToWhiteList();
+      } else if (command === "batchUnbind") {
+        this.batchMoveOut();
+      }
+    },
+    addSelectionToWhiteList() {
+      const selection = this.$refs.table.getSelection();
+
+      if (selection.length == 0) {
+        this.$message({
+          message: "请至少选择一条数据，再绑定",
+          type: "warning",
+        });
+
+        return;
+      }
+
+      this.$hiteConfirm("确认绑定吗?", "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
@@ -245,7 +380,7 @@ export default {
       return ipManagementService.addWhiteList(data).then((res) => {
         if (res.status === 200) {
           this.$message({
-            message: "准入授权成功",
+            message: "绑定成功",
             type: "success",
           });
 
@@ -256,7 +391,7 @@ export default {
       });
     },
     handleMoveInClick(row) {
-      this.$hiteConfirm("确认准入授权吗?", "提示", {
+      this.$hiteConfirm("确认绑定吗?", "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
@@ -266,6 +401,61 @@ export default {
           this.moveIn([row]);
         })
         .catch(() => {});
+    },
+    batchMoveOut() {
+      const selection = this.$refs.table.getSelection();
+
+      if (selection.length == 0) {
+        this.$message({
+          message: "请至少选择一条数据，再解除绑定",
+          type: "warning",
+        });
+
+        return;
+      }
+
+      this.$hiteConfirm("确认解除绑定吗?", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          // const ipList = selection.map((item) => item.ip);
+          this.moveOut(selection);
+        })
+        .catch(() => {
+          this.$message({
+            type: "info",
+            message: "已取消操作",
+          });
+        });
+    },
+    singleMoveOut(row) {
+      this.$hiteConfirm("确认解除绑定吗?", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          // this.moveIn([row.ip]);
+          this.moveOut([row]);
+        })
+        .catch(() => {});
+    },
+    moveOut(data) {
+      const ips = data.map((item) => item.ip);
+      return ipManagementService.deleteWhiteListByIps(ips).then((res) => {
+        if (res.status === 200) {
+          this.$message({
+            message: "解除绑定成功",
+            type: "success",
+          });
+
+          this.$refs.table.reloadData();
+        } else {
+          this.$errorTip(res.message);
+        }
+      });
     },
     handleHistoryIconClick(row) {
       const { id, ip } = row;

@@ -14,10 +14,24 @@
         >IP分配
         </hite-button
         >
-        <hite-button type="primary" @click="addSelectionToWhiteList"
-        >准入授权
-        </hite-button
-        >
+        <el-dropdown class="dropdown-btn" key="bindingSwitch" @command="handleBindingSwitchCommand">
+          <el-button type="primary">
+            绑定<i class="el-icon-arrow-down el-icon--right"></i>
+          </el-button>
+          <el-dropdown-menu slot="dropdown">
+            <el-dropdown-item command="batchBind">新增绑定</el-dropdown-item>
+            <el-dropdown-item command="batchUnbind">解除绑定</el-dropdown-item>
+          </el-dropdown-menu>
+        </el-dropdown>
+        <el-dropdown class="dropdown-btn" key="accessSwitch" @command="handleAccessSwitchCommand">
+          <el-button type="primary">
+            准入<i class="el-icon-arrow-down el-icon--right"></i>
+          </el-button>
+          <el-dropdown-menu slot="dropdown">
+            <el-dropdown-item command="batchAccess">新增准入</el-dropdown-item>
+            <el-dropdown-item command="batchNonAccess">解除准入</el-dropdown-item>
+          </el-dropdown-menu>
+        </el-dropdown>
         <span class="scan-tip-container">
         <scan-btn
           v-if="node"
@@ -27,6 +41,13 @@
         </span>
       </template>
       <template #headers-right>
+        <el-button
+          class="icon-button"
+          key="switchMacDisplay"
+          title="切换MAC地址"
+          @click="switchMacDisplay"
+          ><i class="iconfont">&#xe710;</i></el-button
+        >
         <el-button
           class="icon-button"
           key="exportResource"
@@ -64,10 +85,14 @@
           </template>
           <template v-else>-</template>
         </template>
-        <template v-else-if="data.column.name == 'whitelisted'">
-          <div :class="data.row.whitelisted ? 'green-column' : 'red-column'">
-            {{ data.row.whitelisted ? "是" : "否" }}
+        <template v-else-if="data.column.name == 'accessAndBingding'">
+          <div class="tags-container">
+            <ip-access-tag v-if="data.row.ipAccess" key="accessTag" :data="data.row" />
+            <ip-binding-tag v-if="data.row.ipBinding" key="bindingTag" :data="data.row" />
           </div>
+        </template>
+        <template v-if="data.column.name == 'mac'">
+          <hite-cell-tooltip :value="getDisplayMac({ row: data.row })"/>
         </template>
         <template v-if="data.column.name == 'resourceLabel'">
           <hite-cell-tooltip
@@ -277,5 +302,11 @@
 .ip-status-cell {
   cursor: pointer;
   text-decoration: underline;
+}
+
+.dropdown-btn {
+  .el-button {
+    min-width: 72px;
+  }
 }
 </style>

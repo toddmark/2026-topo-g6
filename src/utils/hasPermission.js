@@ -53,4 +53,16 @@ PermissionCheck.hasStormAdd = ({ metaName = "network", self }) => {
   }
 };
 
+// 拓扑图元右键，常用工具
+PermissionCheck.hasCommonTools = ({ metaName = "network", self }) => {
+  const permissions = self.$store.getters.permissions;
+  if (permissions) {
+    return permissions.includes("operation:tool:view");
+  }
+};
+
+PermissionCheck.isResourceRole = ({ metaName = "network", self }) => {
+  return self.$isResourceRole();
+};
+
 export default PermissionCheck;
