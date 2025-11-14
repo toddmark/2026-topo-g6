@@ -19,6 +19,7 @@ export const queryTableConfig = async (args = {}) => {
       );
 
       result.tableConfig.height = 600;
+      result.tableConfig.selectMode = "multi";
 
       result.tableConfig.columns.forEach((col) => {
         if (col.name === "monitorState" || col.name === "workingState") {
