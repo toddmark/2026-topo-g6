@@ -18,7 +18,9 @@
           <hite-col :span="24">
             <hite-form-item label="类型范围" prop="resourceClass" key="resourceClass">
               <meta-resource v-model="form.syncResourceClass" :multiple="true" :panelMode="true" checkedChildren
-                class="sync-setting-resource" ignore="Link,Subnet,hubDevice"></meta-resource>
+                class="sync-setting-resource" ignore="Link,Subnet,hubDevice"
+                :hideNumber="true"
+                ></meta-resource>
             </hite-form-item>
           </hite-col>
         </main>

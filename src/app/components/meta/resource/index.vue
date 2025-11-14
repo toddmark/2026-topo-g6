@@ -22,7 +22,7 @@
     >
       <template slot-scope="{ node, data }">
         <span>{{ data.label }}</span>
-        <span>{{ calcCheckedDescendantNumber({ node, data }) }}</span>
+        <span v-if="!hideNumber">{{ calcCheckedDescendantNumber({ node, data }) }}</span>
       </template>
     </el-cascader-panel>
     <el-cascader
@@ -141,6 +141,10 @@ export default {
     cascaderProps: {
       type: Object,
       default: () => ({})
+    },
+    hideNumber: {
+      type: Boolean,
+      default: false,
     },
   },
   data() {
