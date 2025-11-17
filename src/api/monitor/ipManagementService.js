@@ -100,6 +100,15 @@ const addWhiteList = (data) => {
   });
 };
 
+// 从IP告警添加白名单,所有类型IP告警都可
+const addWhiteListFromAlarm = (data) => {
+  return cmdbRequest({
+    url: "api/v1/ip/manager/addWhitelist",
+    method: "post",
+    data,
+  });
+};
+
 // 删除准入名单 ws topic为ip_manager_white_list
 const deleteWhiteList = (ids) => {
   return cmdbRequest({
@@ -395,6 +404,7 @@ export default {
   querySwitchPage,
   querySwitchPageAll,
   addWhiteList,
+  addWhiteListFromAlarm,
   deleteWhiteList,
   deleteWhiteListByIps,
   queryWhiteList,
