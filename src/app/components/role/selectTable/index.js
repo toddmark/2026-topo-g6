@@ -63,7 +63,8 @@ export default {
       handler(page) {
         // 更新选中的roleIds
         const roleIds = page.map((item) => item.id);
-        this.emitChange({ roleIds });
+        const types = page.map((item) => item.type);
+        this.emitChange({ roleIds, types });
       },
       deep: true,
     },
@@ -108,11 +109,11 @@ export default {
       this.$refs.table.reloadData();
     },
     emitChange(args = {}) {
-      const { roleIds } = args;
+      const { roleIds, types } = args;
 
       // 更新选中的roleIds
       this.innerRoleIds = roleIds;
-      this.$emit("change", this.innerRoleIds);
+      this.$emit("change", this.innerRoleIds, { types });
     },
     singleDel(row) {
       this.del({ selection: [row.id] });

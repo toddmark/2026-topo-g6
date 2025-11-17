@@ -162,6 +162,7 @@ export default {
       roleTableLoaded: true,
       lastForm: null,
       currentLeftMenu: null,
+      roleTypes: [],
     }
 
   },
@@ -625,15 +626,17 @@ export default {
       return new Promise((resolve) =>
         this.$refs.form.validate((valid) => {
           if (valid) {
-            const { form, carouselTabs } = this;
-            valid = validateCarouselTabs({
+            const { form, carouselTabs, roleTypes } = this;
+            const {result, message} = validateCarouselTabs({
               form,
               carouselTabs,
+              roleTypes,
             });
 
-            if (!valid) {
-              this.$warn("请填写轮播标签中的页面内容!");
+            if (!result) {
+              this.$warn(message);
             }
+            valid = result;
           }
           resolve(valid);
         })
@@ -906,6 +909,11 @@ export default {
       if (targetItem) {
         // 如果找到了对应的项，可以在这里处理
         targetItem.disabled = visible;
+      }
+    },
+    roleChangeHandle(ids, options) {
+      if (options.types) {
+        this.roleTypes = options.types;
       }
     },
   },
