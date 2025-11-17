@@ -168,8 +168,8 @@
             class="topo-edit-slider"
             v-model="form.width"
             @change="updateNodeInfo('width')"
-            :min="50"
-            :max="200"
+            :min="minNodeWidth"
+            :max="maxNodeWidth"
           />
         </hite-form-item>
         <hite-form-item v-else-if="form.config.aspectRatio === 'custom'" label="图元尺寸" iStyle=".">
@@ -181,8 +181,8 @@
               label="描述文字"
               :controls="false"
               size="mini"
-              :min="2"
-              :max="500"
+              :min="minNodeWidth"
+              :max="maxNodeWidth"
             ></el-input-number>
           </div>
           <div class="pos-input">
@@ -193,8 +193,8 @@
               label="描述文字"
               :controls="false"
               size="mini"
-              :min="2"
-              :max="500"
+              :min="minNodeHeight"
+              :max="maxNodeHeight"
             ></el-input-number>
           </div>
         </hite-form-item>
@@ -550,6 +550,10 @@ export default {
         tipInfo: [],
         contextMenuTreeData: [],
       },
+      minNodeWidth: 2,
+      maxNodeWidth: 500,
+      minNodeHeight: 2,
+      maxNodeHeight: 500,
       virtualNodeTreeData: [],
       virtualNodeDefaultCheckedKeys: [],
       virtualNodeDialog: false,
