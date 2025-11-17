@@ -23,8 +23,7 @@ export const queryPage = async ({ config }) => {
 
       // 处理白名单数据，将数组转换为逗号分隔的字符串
       rows.forEach((row) => {
-        const whiteList = getArray(row.whiteList);
-        row._whiteList = whiteList.map((item) => item).join(",");
+        row.whiteList = getArray(row.whiteList);
       });
 
       result.success = true;

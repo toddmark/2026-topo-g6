@@ -19,8 +19,9 @@ export const getTableConfig = (args = {}) => {
         width: 160,
       },
       {
-        name: "_whiteList",  // 白名单字段
+        name: "whiteList",  // 白名单字段
         label: "白名单",
+        type: "template",
         width: 140,
       },
       {
