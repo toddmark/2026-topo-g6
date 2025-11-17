@@ -29,7 +29,7 @@ const resourceRule = ({
 
   if (ifDefaultChecked) {
     checkedKeys.push(node.id);
-    // node.disabled = true;
+    node.disabled = true;
   } else if (ifUnselected) {
     const isCheck = tableDataBackToRole.permissionIdList.includes(node.viewId)
     if (isCheck) {
