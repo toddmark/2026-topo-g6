@@ -192,7 +192,11 @@ export default {
         }
       } else {
         if (this.multiple) {
-          this.data = val;
+          // 只有当内容真正改变时才更新data，避免无限循环
+          const newVal = Array.from(new Set(val));
+          if (JSON.stringify(this.data) !== JSON.stringify(newVal)) {
+            this.data = newVal;
+          }
         } else {
           if (this.data.length == 0) {
             this.data.push(val);
