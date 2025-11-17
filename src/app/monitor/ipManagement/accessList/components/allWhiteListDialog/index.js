@@ -74,6 +74,16 @@ export default {
      * 批量删除
      */
     async batchDel() {
+      const selection = this.$refs.table.getSelection();
+
+      if (selection.length === 0) {
+        this.$message({
+          message: "请至少选择一条数据，再进行移出操作",
+          type: "warning",
+        });
+        return;
+      }
+
       const { action } = await this.$commonHiteConfirm({
         text: "确认移出吗?",
       });
