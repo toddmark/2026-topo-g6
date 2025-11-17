@@ -990,6 +990,7 @@ export default {
           tableAccountSelected: this.tableAccountSelected,
           type: this.form.type
         })
+        console.log(`☢️ ~ validate:`, validate)
         if (!validate) {
           this.$hiteConfirm('此操作会删除以下账户的原有的角色绑定，是否继续？', '提示', {
             confirmButtonText: '确定',
@@ -1022,6 +1023,7 @@ export default {
       }
 
       await this.checkRoleType();
+      return
 
       if (this.form.type === 'resource') {
         // 这里有个隐患是，一旦接口保存失败那此时切换权限模板，权限也不正常了，因为被下面方法修改

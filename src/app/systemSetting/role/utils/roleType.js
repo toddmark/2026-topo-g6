@@ -77,7 +77,10 @@ const checkResourceRoleChange = ({accountDetailList, tableAccountSelected, type}
     }
     if (findItem.length > 0) {
       checkResult = !findItem.some(role => role.type !== type);
-      break; // 这样会完全退出循环
+      // 已经找到需要校验的角色，并且该角色的权限类型和当前权限类型不一致,那么结束循环并给出弹窗提示
+      if (checkResult === false) {
+        break; // 这样会完全退出循环
+      }
     }
   }
   if (type === 'resource'){

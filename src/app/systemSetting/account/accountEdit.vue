@@ -152,6 +152,13 @@
                       "
                       :config="tableConfigSelected"
                     >
+                      <template v-slot:row="data">
+                        <span v-if="data.column.name === 'type'">
+                          <span v-if="data.row.type === 'custom'">自定义</span>
+                          <span v-if="data.row.type === 'ipRange'">网段限定</span>
+                          <span v-if="data.row.type === 'resource'">资源限定</span>
+                        </span>
+                      </template>
                     </hite-static-table>
                     <div class="pagination" v-show="form.tableRoleSelected.length / pageSizeSelected > 1">
                       <el-pagination
@@ -193,7 +200,9 @@
           >
             <template v-slot:row="data">
               <span v-if="data.column.name === 'type'">
-                {{ data.row.type === 'ipRange' ? '网段限定' :'自定义' }}
+                <span v-if="data.row.type === 'custom'">自定义</span>
+                <span v-if="data.row.type === 'ipRange'">网段限定</span>
+                <span v-if="data.row.type === 'resource'">资源限定</span>
               </span>
             </template>
           </hite-main-table>
