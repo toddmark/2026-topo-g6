@@ -110,6 +110,9 @@ export async function exportExcel(args = {}) {
         value = showDate(getCellValue(row, column), column) || '';
       } else if (column.type === "template") {
         value = exportExcelTemplate({ row, column }) || '';
+      } else if (column.type === "organization") {
+        const id = row[columnName];
+        value = vm.$translateOrganizationName({ id }) || '';
       }
       // 处理null/undefined
       else if (value == null) {
