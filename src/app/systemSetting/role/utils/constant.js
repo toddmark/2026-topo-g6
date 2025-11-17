@@ -141,6 +141,7 @@ export const RoleType = {
       "databackup",
       "data_backup",
       "dataClean",
+      "mqttSet",
       "about",
     ],
     // 可用,默认不选中的菜单

@@ -648,7 +648,7 @@ export default {
               });
 
               // handele delete resource
-              data.elements.forEach((element) => {
+              data.elements.forEach((element, i) => {
                 let deleted = false;
                 if (!isVirtualNode(element)) {
                   if (!existedResourceIds.includes(element.resourceId)) {
@@ -663,6 +663,12 @@ export default {
                   }
                 }
               });
+
+
+              if (this.$isResourceRole()) {
+                // 删除data.elements 的这条数据
+                data.elements = data.elements.filter(item => !item.config.hasDeleted);
+              }
             })
             .finally(() => {
               // 是否包含判断权限
