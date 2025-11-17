@@ -111,7 +111,7 @@ export default {
         return;
       }
 
-      const action = await this.$commonHiteConfirm({
+      const { action } = await this.$commonHiteConfirm({
         text: "确认绑定吗?",
       });
 

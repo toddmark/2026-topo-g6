@@ -32,6 +32,8 @@ export const getTableConfig = (params = {}) => {
         name: "accessAndBingding",
         label: "监控状态",
         type: "template",
+        search: false,
+        sortable: false,
         width: 150,
       },
       {

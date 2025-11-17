@@ -154,10 +154,10 @@ const TopoNode = (options, unregister) => {
             group.addShape('text', {
               attrs: {
                 // ...style,
-                x: width / 2,
-                y: Math.round(height + 16),
+                x: labelPos === 'right' ? width + 8 : width / 2,
+                y: labelPos === 'right' ? height / 2 : Math.round(height + 16),
                 // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
-                textAlign: 'center',
+                textAlign: labelPos === 'right' ? 'left' : 'center',
                 textBaseline: 'middle',
                 text,
                 fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
