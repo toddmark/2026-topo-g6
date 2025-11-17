@@ -88,7 +88,7 @@
             class="combo-edit-picker"
           ></hite-color-picker>
         </hite-form-item>
-        <hite-form-item label="图元大小" iStyle=".">
+        <hite-form-item label="图片大小" iStyle=".">
           <el-slider
             v-model="form.collapsedSubstituteIcon.width"
             class="topo-edit-slider"
