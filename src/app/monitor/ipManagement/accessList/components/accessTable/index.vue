@@ -37,7 +37,11 @@
         ></template
       >
       <template v-slot:row="data">
-        <template v-if="data.column.name === 'whiteList'"> </template>
+        <template v-if="data.column.name === 'whiteList'">
+          <hite-cell-tooltip
+            :value="getWhiteListCellText(data)"
+          ></hite-cell-tooltip>
+        </template>
       </template>
     </hite-main-table>
     <add-access-dialog

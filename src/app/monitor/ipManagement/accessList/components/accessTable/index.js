@@ -151,5 +151,9 @@ export default {
       const ids = selection.map((item) => item.id).join(",");
       this.del(ids);
     },
+    getWhiteListCellText(args = {}) {
+      const { row, column } = args;
+      return row[column.name].join(",");
+    },
   },
 };
