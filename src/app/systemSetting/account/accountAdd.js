@@ -3,6 +3,7 @@ import accountService from "@/api/systemSetting/account/accountService";
 import personService from "@/api/systemSetting/person/personService";
 import { validatePassword, validatePwdExpired } from "@/utils/validate";
 import { timePickerOptions } from "./utils/config";
+import { checkRoleType } from "./utils";
 
 export default {
   name: 'accountAdd',
@@ -347,9 +348,9 @@ export default {
     chooseRoleAll() {
       this.multipleSelectionAll = []
       let selectionAll = this.$refs.tableAll.getSelection()
-      const ipRangeArr = selectionAll.filter(item => item.type === 'ipRange');
-      if (ipRangeArr.length > 0 && selectionAll.length > 1) {
-        this.$message.error("网段限定角色不能与其他角色共同使用");
+      const result = checkRoleType({ selectionAll, tableRoleSelected: this.form.tableRoleSelected })
+      if (!result) {
+        this.$message.error("限定角色不能与其他角色共同使用");
         return;
       }
       this.multipleSelectionAll = selectionAll

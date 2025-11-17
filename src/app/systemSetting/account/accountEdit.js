@@ -2,7 +2,7 @@ import { debounce } from "lodash";
 import roleService from "@/api/systemSetting/role/roleService";
 import accountService from "@/api/systemSetting/account/accountService";
 import personService from "@/api/systemSetting/person/personService";
-import { isSelectedRolesChange } from "./utils/index";
+import { checkRoleType, isSelectedRolesChange } from "./utils/index";
 
 export default {
   name: 'accountEdit',
@@ -438,18 +438,10 @@ export default {
     chooseRoleAll() {
       this.multipleSelectionAll = []
       let selectionAll = this.$refs.tableAll.getSelection()
-      const ipRangeArrSelect = selectionAll.filter(item => item.type === 'ipRange');
-      const ipRangeForm = this.form.tableRoleSelected.filter(item => item.type === 'ipRange');
-      const total = ipRangeArrSelect.length + ipRangeForm.length;
-      if (total > 1 || total > 0 && this.form.tableRoleSelected.length > 0) {
-        if (ipRangeArrSelect.length === 1 && ipRangeForm.length === 1) {
-          if (ipRangeArrSelect[0].id === ipRangeForm[0].id) {
-            // 什么都没做，就关闭，否则要走下面的权限角色判断校验
-            this.dialogRoleVisible = false
-            return;
-          }
-        }
-        this.$message.error("网段限定角色不能与其他角色共同使用");
+      const result = checkRoleType({ selectionAll, tableRoleSelected: this.form.tableRoleSelected })
+      console.log(`☢️ ~ chooseRoleAll ~ result:`, result)
+      if (!result) {
+        this.$message.error("限定角色不能与其他角色共同使用");
         return;
       }
       this.multipleSelectionAll = selectionAll
