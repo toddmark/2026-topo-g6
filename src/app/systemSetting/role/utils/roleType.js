@@ -33,7 +33,10 @@ const resourceRule = ({
   } else if (ifUnselected) {
     const isCheck = tableDataBackToRole.permissionIdList.includes(node.viewId)
     if (isCheck) {
-      checkedKeys.push(node.id);
+      // checkedKeys.push(node.id);
+      // 可选未勾选，所以先把默认权限剔除掉
+      const index = tableDataBackToRole.permissionIdList.indexOf(node.viewId);
+      tableDataBackToRole.permissionIdList.splice(index, 1);
     } else {
       node.disabled = false;
     }
