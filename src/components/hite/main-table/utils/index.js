@@ -74,12 +74,14 @@ export async function exportExcel(args = {}) {
     }
   }));
 
+  const { showDate, getCellValue } = vm.$refs.table;
+
   // 构建数据
   const data = page.map(row => {
     const rowData = {};
     visibleColumns.forEach(column => {
       const { name: columnName } = column;
-      let value = row[columnName];
+      let value = getCellValue(row, column);
 
       // 处理枚举值
       if (column.enum && value != null) {
@@ -102,14 +104,12 @@ export async function exportExcel(args = {}) {
       } else if (column.type === "perf") {
         value = vm.$refs.table?.getPerfCellValue(row, column) || '';
       } else if (['Date', Date].includes(column.type)) {
-        if (!vm.$refs.table) {
-          return '';
-        }
-        const { showDate, getCellValue } = vm.$refs.table;
-
-        value = showDate(getCellValue(row, column), column) || '';
+        value = showDate(value, column) || '';
       } else if (column.type === "template") {
         value = exportExcelTemplate({ row, column }) || '';
+      } else if (column.type === "organization") {
+        const id = row[columnName];
+        value = vm.$translateOrganizationName({ id }) || '';
       }
       // 处理null/undefined
       else if (value == null) {

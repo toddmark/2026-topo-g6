@@ -20,10 +20,10 @@ export default {
   },
   data() {
     return {
-      loading: false,  // 加载状态
-      form: getDefaultForm(),  // 搜索表单数据
-      tableConfig: getTableConfig(),  // 表格配置
-      page: [],  // 表格数据
+      loading: true, // 加载状态
+      form: getDefaultForm(), // 搜索表单数据
+      tableConfig: getTableConfig(), // 表格配置
+      page: [], // 表格数据
     };
   },
   methods: {
@@ -43,7 +43,7 @@ export default {
      * 搜索IP地址
      */
     async search() {
-      this.tableConfig.page = 1;  // 重置到第一页
+      this.tableConfig.page = 1; // 重置到第一页
       this.reloadData();
     },
     /**
@@ -58,13 +58,13 @@ export default {
       if (keywords) {
         const filters = [
           this.__newFilter({
-            column: "ip",  // 按IP地址过滤
+            column: "ip", // 按IP地址过滤
             comparison: "IN",
             params: keywords,
             condition: "OR",
           }),
           this.__newFilter({
-            column: "mac",  // 按MAC地址过滤
+            column: "mac", // 按MAC地址过滤
             comparison: "IN",
             params: keywords,
             condition: "OR",
@@ -74,10 +74,21 @@ export default {
         model.filters = this.__andFilters(model.filters, filters);
       }
 
+      model.filters = this.__andFilters(model.filters, [
+        this.__newFilter({
+          column: "mac", // 按MAC地址过滤
+          comparison: "IS_NN",
+          params: "",
+          condition: "AND",
+        }),
+      ]);
+
       const { success, page, total, message } = await queryPage({
         config: model,
         vm: this,
       });
+
+      this.loading = false;
 
       if (success) {
         this.page = page;
@@ -106,7 +117,7 @@ export default {
 
       if (action === "cancel") return;
 
-      this.bind(selection);  // 执行绑定操作
+      this.bind(selection); // 执行绑定操作
     },
     /**
      * 执行绑定操作

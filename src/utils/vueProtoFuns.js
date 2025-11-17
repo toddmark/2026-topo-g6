@@ -10,6 +10,7 @@ import {
   getArray,
   getObject,
 } from "@/utils/index";
+import { preorderTraversal } from "@/utils/tree";
 import filterUtils from "@/utils/filterUtils";
 import formUtils from "@/app/form/service/formUtils";
 import axios from 'axios';
@@ -402,6 +403,27 @@ export default {
       return true
     }
     return false
+  },
+  $translateOrganizationName(args = {}) {
+    const { id } = args;
+
+    let name = id;
+    const organizationTree = getArray(this.$store.state.organization.organizationTree);
+
+    preorderTraversal({
+      root: organizationTree,
+      cb: ({ node, parentList }) => {
+        const finded = node.id === Number(id);
+
+        if (finded) {
+          name = [...parentList, node].map((item) => item.name).join("/");
+        }
+
+        return finded;
+      },
+    });
+
+    return name;
   },
   _findRouterComponentInstance(path, appMain) { // 获取路由对应的vue实例
     if (appMain == null) {
