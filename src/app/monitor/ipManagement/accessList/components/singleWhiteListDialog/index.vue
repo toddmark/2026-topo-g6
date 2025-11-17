@@ -53,6 +53,7 @@
         :page="page"
         :searchBar="false"
         :immediate="false"
+        :sortable="true"
         @load="loadPage"
       >
       </hite-main-table>

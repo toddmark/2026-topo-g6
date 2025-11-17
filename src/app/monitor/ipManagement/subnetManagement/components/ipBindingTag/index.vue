@@ -1,20 +1,20 @@
 <template>
-  <div class="tag">
-    {{ value2Label[data.ipBinding] }}
-  </div>
+  <div class="tag" v-html="text"></div>
 </template>
 
 <script src="./index.js"></script>
 
 <style lang="scss" scoped>
 .tag {
-  display: inline-block;
+  display: inline-flex;
+  justify-content: space-around;
   padding: 0 6px;
   border-radius: 2px;
-  background: #f0f5ff;
-  border: 1px solid #adc6ff;
-  color: #425de2;
+  background: var(--ip-binding-tag-bg);
+  border: 1px solid var(--ip-binding-tag-border-color);
+  color: var(--ip-binding-tag-color);
   font-size: 14px;
   line-height: 22px;
+  min-width: 54px;
 }
 </style>
