@@ -1,10 +1,13 @@
+import utils from "@/utils/utils";
+const { isEndIPGreaterThanStartIP } = utils;
+
 /**
  * 获取默认表单数据
  * @returns {Object} 表单默认值
  */
 export const getDefaultForm = () => {
   return {
-    keywords: "",  // 搜索关键词
+    keywords: "", // 搜索关键词
   };
 };
 
@@ -18,21 +21,33 @@ export const getTableConfig = (args = {}) => {
   const { vm } = args;
 
   return {
-    height: 500,  // 表格高度
-    rowKey: "ip",  // 行唯一标识
+    height: 500, // 表格高度
+    rowKey: "ip", // 行唯一标识
     columns: [
       {
         label: "IP地址",
-        name: "ip",  // IP地址字段
+        name: "ip", // IP地址字段
+        sortable: true,
+        sortMethod: (a, b, type) => {
+          if (type === "asc") {
+            return isEndIPGreaterThanStartIP({ startIP: a.ip, endIP: b.ip })
+              ? 1
+              : -1;
+          } else {
+            return isEndIPGreaterThanStartIP({ startIP: a.ip, endIP: b.ip })
+              ? -1
+              : 1;
+          }
+        },
       },
     ],
     operation: {
-      width: 80,  // 操作列宽度
+      width: 80, // 操作列宽度
       actions: [
         {
           label: "删除",
           icon: "delete",
-          act: vm.singleDel,  // 删除操作
+          act: vm.singleDel, // 删除操作
         },
       ],
     },
@@ -46,6 +61,6 @@ export const getTableConfig = (args = {}) => {
  */
 export const getAddDialogConfig = (args = {}) => {
   return {
-    visible: false,  // 默认不显示
+    visible: false, // 默认不显示
   };
 };
