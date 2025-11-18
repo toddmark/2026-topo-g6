@@ -1,6 +1,6 @@
 /**
  * 白名单绑定表格组件
- * 显示已绑定的IP白名单列表，支持新增绑定、移出名单等操作
+ * 显示已绑定的IP白名单列表，支持新增绑定、解除绑定等操作
  */
 import ipManagementService from "@/api/monitor/ipManagementService";
 import AddBindingDialog from "../addBindingDialog/index.vue";
@@ -71,14 +71,14 @@ export default {
       this.alarmConfigDialogConfig = getAlarmConfigDialogConfig();
     },
     /**
-     * 批量移出名单
+     * 批量解除绑定
      */
     async batchRemove() {
       const selection = this.$refs.table.getSelection();
 
       if (selection.length == 0) {
         this.$message({
-          message: "请至少选择一条数据，再移出名单",
+          message: "请至少选择一条数据，再解除绑定",
           type: "warning",
         });
 
@@ -86,7 +86,7 @@ export default {
       }
 
       const { action } = await this.$commonHiteConfirm({
-        text: "确认移出名单吗?",
+        text: "确认解除绑定吗?",
       });
 
       if (action !== "confirm") return;
@@ -96,12 +96,12 @@ export default {
       this.remove(ids);  // 执行移出操作
     },
     /**
-     * 单个移出名单
+     * 单个解除绑定
      * @param {Object} row - 当前行数据
      */
     async singleRemove(row) {
       const { action } = await this.$commonHiteConfirm({
-        text: "确认移出名单吗?",
+        text: "确认解除绑定吗?",
       });
 
       if (action !== "confirm") return;
@@ -109,7 +109,7 @@ export default {
       this.remove(row.id);  // 执行移出操作
     },
     /**
-     * 执行移出名单操作
+     * 执行解除绑定操作
      * @param {string|number} data - 要移出的数据标识
      * @returns {Promise}
      */
@@ -117,12 +117,12 @@ export default {
       return ipManagementService.deleteWhiteList(data).then((res) => {
         if (res.status === 200) {
           this.$message({
-            message: "移出名单成功",
+            message: "解除绑定成功",
             type: "success",
           });
           this.refreshTable();
         } else {
-          this.$errorTip("移出名单失败:" + res.message);
+          this.$errorTip("解除绑定失败:" + res.message);
         }
       });
     },
