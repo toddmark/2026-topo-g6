@@ -76,8 +76,8 @@ export const getTableConfig = (args = {}) => {
       actions: [
         {
           name: "moveOut",
-          label: "移出名单",
-          icon: "&#xe6a2",
+          label: "解除绑定",
+          icon: "&#xe712",
           permission: "monitor:accessList:config",  // 权限控制
           act: vm.singleRemove,  // 移出操作
         },

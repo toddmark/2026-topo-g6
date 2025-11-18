@@ -341,6 +341,23 @@ export default {
           });
         });
     },
+    singleNonAccess(row) {
+      this.$hiteConfirm("确认解除准入吗?", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          // const ipList = selection.map((item) => item.ip);
+          this.nonAccess([row]);
+        })
+        .catch(() => {
+          this.$message({
+            type: "info",
+            message: "已取消操作",
+          });
+        });
+    },
     handleBindingSwitchCommand(command) {
       if (command === "batchBind") {
         this.addSelectionToWhiteList();

@@ -2,6 +2,7 @@ import Vue from "vue";
 import { TOPO_NODE } from "@/app/components/topoBox/utils/constant";
 import store from "@/store/index";
 import { preorderTraversal } from "@/utils/tree";
+import { ACCESS } from "../../ipAccessTag/utils/constant";
 
 const BUSSINESS_TYPE = "bussiness_type";
 
@@ -142,21 +143,64 @@ export const getTableConfig = (params = {}) => {
           act: vm.handleHistoryIconClick,
         },
         {
+          name: "access",
+          label: "新增准入",
+          icon: "&#xe711",
+          act: vm.singleAccess,
+          hide: true,
+          validate: (row, index, action) => {
+            if (row.ipAccess !== ACCESS) {
+              return true;
+            }
+
+            return false;
+          },
+        },
+        {
+          name: "nonAccess",
+          label: "解除准入",
+          icon: "&#xe713",
+          act: vm.singleNonAccess,
+          hide: true,
+          validate: (row, index, action) => {
+            if (row.ipAccess === ACCESS) {
+              return true;
+            }
+
+            return false;
+          },
+        },
+        {
           name: "moveIn",
-          label: "绑定",
-          icon: "&#xe6a1",
+          label: "新增绑定",
+          icon: "&#xe714",
           act: vm.handleMoveInClick,
-          validate: (row, index) => {
-            return !row.ipBinding && Boolean(row.mac);
+          hide: true,
+          validate: (row, index, action) => {
+            if (!row.ipBinding) {
+              // 如果MAC地址为空，显示绑定按钮，但禁用
+              if (!Boolean(row.mac)) {
+                action.hide = false;
+                return false;
+              }
+              return true;
+            }
+
+            return false;
           },
         },
         {
           name: "moveOut",
           label: "解除绑定",
-          icon: "&#xe6a2",
+          icon: "&#xe712",
           act: vm.singleMoveOut,
-          validate: (row, index) => {
-            return row.ipBinding && Boolean(row.mac);
+          hide: true,
+          validate: (row, index, action) => {
+            if (row.ipBinding) {
+              return true;
+            }
+
+            return false;
           },
         },
         {
