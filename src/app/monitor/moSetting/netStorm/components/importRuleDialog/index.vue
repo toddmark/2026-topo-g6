@@ -7,7 +7,11 @@
     top="9vh"
     @close="close"
   >
-    <div class="dialog-wrapper">
+    <div
+      class="dialog-wrapper"
+      v-loading="loading"
+      element-loading-text="正在导入..."
+    >
       <MonacoEditor
         :text.sync="script"
         :options="{
@@ -17,7 +21,13 @@
         }"
       />
     </div>
-    <span slot="footer" class="dialog-footer">
+    <span
+      slot="footer"
+      class="dialog-footer"
+      v-loading="loading"
+      element-loading-text=" "
+      element-loading-spinner=" "
+    >
       <div class="upload-btn-container">
         <el-upload
           ref="upload"
@@ -26,7 +36,7 @@
           :limit="1"
           :auto-upload="false"
           list-type="text"
-          accept=".sacf, .json, .txt, .js"
+          accept=".sacf, .json, .txt, .js, .zip"
           :on-change="importFileChanged"
         >
           <hite-button slot="trigger" size="small" type="primary"

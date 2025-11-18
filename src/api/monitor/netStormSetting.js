@@ -151,6 +151,14 @@ const importRule = (params) => {
   })
 }
 
+const importZip = (params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/storm/import/zip',
+    method: 'post',
+    data: params
+  })
+}
+
 export default {
   create,
   edit,
@@ -167,4 +175,5 @@ export default {
   linkData,
   exportRules,
   importRule,
+  importZip,
 }

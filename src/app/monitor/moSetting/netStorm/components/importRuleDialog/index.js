@@ -1,6 +1,6 @@
 import MonacoEditor from "@/app/components/monaco/monacoEditor/index.vue";
 import { validJsonString } from "@/utils/validate";
-import { importRule } from "./utils/request";
+import { importRule, importZip } from "./utils/request";
 
 export default {
   name: "ImportRuleDialog",
@@ -16,13 +16,42 @@ export default {
     },
   },
   data() {
-    return { cfmBtnLoading: false, script: "" };
+    return { loading: false, cfmBtnLoading: false, script: "" };
   },
   methods: {
     close() {
       this.$emit("close");
     },
     importFileChanged(file) {
+      // 判断上传的文件是否为zip文件
+      if (file.raw.type === "application/zip") {
+        this.uploadZip({ file });
+      } else {
+        this.parseOtherFile({ file });
+      }
+    },
+    async uploadZip(args = {}) {
+      const { file } = args;
+
+      // 调用上传接口
+      const formData = new FormData();
+      formData.append("file", file.raw);
+
+      this.loading = true;
+
+      const result = await importZip(formData);
+
+      this.loading = false;
+
+      if (result.success) {
+        this.$success("导入成功");
+        this.close();
+      } else {
+        this.$error("导入失败");
+      }
+    },
+    parseOtherFile(args = {}) {
+      const { file } = args;
       const reader = new FileReader();
       reader.onload = (file) => {
         try {
