@@ -7,26 +7,15 @@
       @load="loadPage"
     >
       <template #headers>
+        <span class="scan-tip-container">
+          <scan-btn v-if="node" :node="node" @start="start"></scan-btn>
+        </span>
         <hite-button
           class="ip-allocation"
           key="ipAllocation"
           @click="batchAllocate"
           >IP分配
         </hite-button>
-        <el-dropdown
-          class="dropdown-btn"
-          key="bindingSwitch"
-          placement="bottom-start"
-          @command="handleBindingSwitchCommand"
-        >
-          <el-button type="primary">
-            绑定<i class="el-icon-arrow-down el-icon--right"></i>
-          </el-button>
-          <el-dropdown-menu slot="dropdown">
-            <el-dropdown-item command="batchBind">新增绑定</el-dropdown-item>
-            <el-dropdown-item command="batchUnbind">解除绑定</el-dropdown-item>
-          </el-dropdown-menu>
-        </el-dropdown>
         <el-dropdown
           class="dropdown-btn"
           key="accessSwitch"
@@ -43,9 +32,20 @@
             >
           </el-dropdown-menu>
         </el-dropdown>
-        <span class="scan-tip-container">
-          <scan-btn v-if="node" :node="node" @start="start"></scan-btn>
-        </span>
+        <el-dropdown
+          class="dropdown-btn"
+          key="bindingSwitch"
+          placement="bottom-start"
+          @command="handleBindingSwitchCommand"
+        >
+          <el-button type="primary">
+            绑定<i class="el-icon-arrow-down el-icon--right"></i>
+          </el-button>
+          <el-dropdown-menu slot="dropdown">
+            <el-dropdown-item command="batchBind">新增绑定</el-dropdown-item>
+            <el-dropdown-item command="batchUnbind">解除绑定</el-dropdown-item>
+          </el-dropdown-menu>
+        </el-dropdown>
       </template>
       <template #headers-right>
         <el-button
@@ -227,10 +227,6 @@
 
 .import-btn {
   float: left;
-  margin-left: 4px;
-}
-
-.ip-allocation {
   margin-left: 4px;
 }
 
