@@ -998,8 +998,15 @@
     border: 1px solid var(--topo-search-suggestion-border);
     background: var(--topo-search-suggestion-bg);
 
+    span {
+      display: inline-block;
+      width: 230px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     li {
       color: var(--basic-font-color);
+      text-overflow: unset;
 
       &.highlighted {
         background-color: var(--topo-search-suggestion-border);
