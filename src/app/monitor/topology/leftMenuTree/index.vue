@@ -441,8 +441,8 @@ export default {
             return item;
           });
           // !特殊处理子网 end
-          // 网段权限空文件夹不展示
-          if (this.$isIpRangeRole()) {
+          // 角色限定空文件夹不展示
+          if (this.$isIpRangeRole() || this.$isResourceRole()) {
             // 过滤掉空的文件夹节点（没有子节点的非叶子节点）
             const filterEmptyFolders = (nodes) => {
               return nodes.filter(item => {
@@ -467,7 +467,7 @@ export default {
 
             res.data = filterEmptyFolders(res.data);
           }
-          // 网段权限空文件夹不展示
+          // 角色限定空文件夹不展示
 
           this.treeData = res.data;
 
