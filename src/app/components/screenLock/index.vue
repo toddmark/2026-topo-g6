@@ -132,6 +132,7 @@
             .el-input__inner {
               height: 40px;
               padding-right: 30px;
+              padding-left: 30px;
               // &::placeholder {
               //   color: var(--basic-font-color);
               // }
