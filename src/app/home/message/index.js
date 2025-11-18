@@ -108,7 +108,7 @@ export default {
       isReadingAll: false, // 是否正在处理全部已读
       // 当前选中节点的数据
       selectedData: treeData[0],
-      showTable: true,
+      showTable: false,
       // 请求锁
       requestId: "",
       // 请求是否正在loading
