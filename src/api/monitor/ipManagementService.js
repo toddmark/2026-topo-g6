@@ -20,6 +20,15 @@ const queryPage = (data) => {
   });
 };
 
+// 获取IP管理全网信息列表, ws topic:ip_scan
+const queryPageExt = (data) => {
+  return cmdbRequest({
+    url: "api/v1/ip/manager/pageExt",
+    method: "post",
+    data,
+  });
+};
+
 // 获取IP管理历史列表, ws topic:ip_scan
 const queryHistoryPage = (data) => {
   return cmdbRequest({
@@ -395,6 +404,7 @@ const deleteIpAccessToAll = (data) => {
 export default {
   querySubnet,
   queryPage,
+  queryPageExt,
   queryHistoryPage,
   querySubnetIp,
   queryConfigAlert,

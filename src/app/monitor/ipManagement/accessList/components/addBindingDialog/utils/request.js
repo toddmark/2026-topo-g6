@@ -68,7 +68,7 @@ export const queryPage = async (args = {}) => {
   }
 
   try {
-    const res = await ipManagementService.queryPage(config);
+    const res = await ipManagementService.queryPageExt(config);
 
     if (res.status === 200) {
       const data = getObject(res.data);

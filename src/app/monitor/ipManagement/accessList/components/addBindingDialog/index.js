@@ -59,13 +59,13 @@ export default {
         const filters = [
           this.__newFilter({
             column: "ip", // 按IP地址过滤
-            comparison: "IN",
+            comparison: "like",
             params: keywords,
             condition: "OR",
           }),
           this.__newFilter({
             column: "mac", // 按MAC地址过滤
-            comparison: "IN",
+            comparison: "like",
             params: keywords,
             condition: "OR",
           }),
