@@ -1782,6 +1782,15 @@ const getTopoGraphType = (name) => {
   }
 };
 
+const getImgScale = (args = {}) => {
+  const { width, height } = args;
+  // imgScale 比例相对于节点宽度初始值50
+  const widthScale = width / 50 || 1;
+  const heightScale = height / 50 || 1;
+
+  return Math.min(widthScale, heightScale);
+};
+
 export {
   allNodesIsSyncNode,
   combosToG6,
@@ -1818,4 +1827,5 @@ export {
   isIpInSubNet,
   getSpecialNodes,
   getTopoGraphType,
+  getImgScale,
 };

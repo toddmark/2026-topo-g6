@@ -1,7 +1,7 @@
 import G6 from "@antv/g6";
 import { getObject } from "@/utils/index";
 import { nodeLabelOptions } from "../constant";
-import { formatUptime, formatTextColor } from "./utils";
+import { formatUptime, formatTextColor, getImgScale } from "./utils";
 
 
 
@@ -43,6 +43,9 @@ const TopoNode = (options, unregister) => {
         width = width || 50;
         height = height || 50;
         img = img || 'topology_node_default';
+
+        // imgScale 比例相对于节点宽度初始值50
+        const imgScale = getImgScale({ width, height });
 
         // 文本位置, bottom, right
         const { labelPos = "bottom" } = config;
@@ -392,10 +395,6 @@ const TopoNode = (options, unregister) => {
           });
         }
 
-        // imgScale 比例相对于节点宽度初始值50
-        const widthScale = width / 50 || 1;
-        const heightScale = height / 50 || 1;
-        const imgScale = Math.min(widthScale, heightScale);
         // RM图元宽高为 28 * 16，根据配置的图片比例缩放
         const realRMWidth = 28 * imgScale;
         const realRMHeight = 16 * imgScale;
@@ -419,6 +418,7 @@ const TopoNode = (options, unregister) => {
           const realWidth = 28 * imgScale;
           const realHeight = 16 * imgScale;
           let y = 0;
+          // 如果存在RM图元，SRM图元需要下移RM图元的高度
           if (config.resourceInfo.isRM) {
             y += realRMHeight;
           }
@@ -649,6 +649,8 @@ const TopoNode = (options, unregister) => {
         } = cfg;
 
         const mode = ref.graph?.getCurrentMode();
+        // imgScale 比例相对于节点宽度初始值50
+        const imgScale = getImgScale({ width, height });
 
         // alarmCount = 100;
         // alarmLevel = 2;
@@ -676,11 +678,19 @@ const TopoNode = (options, unregister) => {
               cursor = options.alarmNumCursor
             }
 
+            // 默认宽度是50，默认半径为1/5是10，然后按照比例缩放
+            let r = 10 * imgScale;
+
+            if (Number(alarmCount) > 99) {
+              // 大于99，半径为1/4，50*1/4=12.5
+              r = 12.5 * imgScale;
+            }
+
             group.addShape('marker', {
               attrs: {
                 x: width,
                 y: 0,
-                r: Number(alarmCount) > 99 ? width / 4 : width / 5,
+                r,
                 fill: AlarmLevel[maxLevel]?.color || "#f00",
                 symbol: 'circle',
                 cursor,
@@ -695,15 +705,19 @@ const TopoNode = (options, unregister) => {
               fillColor = '#5E4A0A';
             }
 
+            const fontSize = Math.round(12 * imgScale);
+            // r - fontSize而不是r - fontSize / 2，是因为marker的y是0为圆心
+            const y = Math.round(r - fontSize);
+
             group.addShape('text', {
               attrs: {
                 x: width,
-                y: Math.round(width * 1 / 50),
+                y,
                 textAlign: 'center',
                 textBaseline: 'middle',
                 text: Number(alarmCount) > 99 ? '99+' : alarmCount,
                 fill: fillColor,
-                fontSize: Math.round(width * 12 / 50),
+                fontSize,
                 cursor,
               },
               // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
