@@ -72,9 +72,7 @@
                 icon="&#xe6d1;"
                 circle
                 class="replay-btn"
-                :disabled="
-                  !form.timeRange || form.timeRange[0] === form.timeRange[1]
-                "
+                :disabled="disabledControl"
                 @click.stop="playPrevious"
               >
               </hite-button>
@@ -105,9 +103,7 @@
                 icon="&#xe6d3;"
                 circle
                 class="replay-btn"
-                :disabled="
-                  !form.timeRange|| form.timeRange[0] === form.timeRange[1]
-                "
+                :disabled="disabledControl"
                 @click="play"
               >
               </hite-button>
@@ -122,9 +118,7 @@
                 icon="&#xe6d2;"
                 circle
                 class="replay-btn"
-                :disabled="
-                  !form.timeRange || form.timeRange[0] === form.timeRange[1]
-                "
+                :disabled="disabledControl"
                 @click="playNext"
               >
               </hite-button>
