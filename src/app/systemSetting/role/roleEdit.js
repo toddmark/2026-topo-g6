@@ -1023,7 +1023,6 @@ export default {
       }
 
       await this.checkRoleType();
-      return
 
       if (this.form.type === 'resource') {
         // 这里有个隐患是，一旦接口保存失败那此时切换权限模板，权限也不正常了，因为被下面方法修改
