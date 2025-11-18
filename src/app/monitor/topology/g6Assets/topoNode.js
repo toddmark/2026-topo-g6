@@ -392,15 +392,21 @@ const TopoNode = (options, unregister) => {
           });
         }
 
-        if (config?.resourceInfo?.isRM) {
-          const realWidth = width / 50 * 28;
-          const realHeight = height / 50 * 16;
+        // imgScale 比例相对于节点宽度初始值50
+        const widthScale = width / 50 || 1;
+        const heightScale = height / 50 || 1;
+        const imgScale = Math.min(widthScale, heightScale);
+        // RM图元宽高为 28 * 16，根据配置的图片比例缩放
+        const realRMWidth = 28 * imgScale;
+        const realRMHeight = 16 * imgScale;
+
+        if (config?.resourceInfo?.isRM || true) {
           group.addShape('image', {
             attrs: {
-              x: -realWidth / 2,
+              x: -realRMWidth / 2,
               y: 0,
-              width: realWidth,
-              height: realHeight,
+              width: realRMWidth,
+              height: realRMHeight,
               img: '/static/images/topo/RM.svg',
             },
             name: 'rm-device-node-image-shape',
@@ -409,11 +415,12 @@ const TopoNode = (options, unregister) => {
         }
 
         if (config?.resourceInfo?.isSRM) {
-          const realWidth = width / 50 * 28;
-          const realHeight = height / 50 * 16;
+          // SRM图片宽高为 28 * 16，根据配置的图片比例缩放
+          const realWidth = 28 * imgScale;
+          const realHeight = 16 * imgScale;
           let y = 0;
           if (config.resourceInfo.isRM) {
-            y += height / 50 * 16;
+            y += realRMHeight;
           }
           group.addShape('image', {
             attrs: {
