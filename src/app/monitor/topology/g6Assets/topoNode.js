@@ -400,7 +400,7 @@ const TopoNode = (options, unregister) => {
         const realRMWidth = 28 * imgScale;
         const realRMHeight = 16 * imgScale;
 
-        if (config?.resourceInfo?.isRM || true) {
+        if (config?.resourceInfo?.isRM) {
           group.addShape('image', {
             attrs: {
               x: -realRMWidth / 2,
