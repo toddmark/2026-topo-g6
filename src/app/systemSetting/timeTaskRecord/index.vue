@@ -52,7 +52,7 @@
 </template>
 
 <script>
-import timeTaskService from "@/api/systemSetting/timetTask/timeTaskService";
+import timeTaskService from "@/api/systemSetting/timeTask/timeTaskService";
 
 export default {
   name: "TaskRecord",

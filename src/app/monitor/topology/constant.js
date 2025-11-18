@@ -164,20 +164,20 @@ export const originConfigInit = {
       alarmStatus: "ALARM",
       alarmType: ["offline", "perf"],
     },
-    {
-      index: "1",
-      title: "历史告警",
-      alarmLevel: [],
-      alarmStatus: "RECOVER",
-      alarmType: ["offline", "perf"],
-    },
-    {
-      index: "2",
-      title: "Trap告警",
-      alarmLevel: [],
-      alarmStatus: "",
-      alarmType: ["trap"],
-    },
+    // {
+    //   index: "1",
+    //   title: "历史告警",
+    //   alarmLevel: [],
+    //   alarmStatus: "RECOVER",
+    //   alarmType: ["offline", "perf"],
+    // },
+    // {
+    //   index: "2",
+    //   title: "Trap告警",
+    //   alarmLevel: [],
+    //   alarmStatus: "",
+    //   alarmType: ["trap"],
+    // },
   ],
 };
 export const arrowOptions = [
@@ -188,7 +188,7 @@ export const arrowOptions = [
 ];
 
 // 不能使用子图布局的图
-export const layoutWithoutSub = ["dagre"];
+export const layoutWithoutSub = ["dagre", "force"];
 
 // 不在 getTipValue 中统一查值的
 export const noTipValue = ["currentAlarm"];

@@ -1,4 +1,4 @@
-import { getObject } from "@/utils/index";
+import { getObject, copyObject } from "@/utils/index";
 import { count } from "./utils/request";
 
 export default {
@@ -21,7 +21,7 @@ export default {
     };
   },
   watch: {
-    "template.id": {
+    "template": {
       handler() {
         this.count();
       },
@@ -33,7 +33,7 @@ export default {
       this.$emit("openSetting");
     },
     async count() {
-      const template = getObject(this.template);
+      const template = copyObject(getObject(this.template));
       const id = template.id;
 
       if (id == null) {

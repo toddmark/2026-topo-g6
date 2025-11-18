@@ -12,6 +12,7 @@ import {
 import { deleteEventHandle } from "./nodesEvent";
 import resourceService from "@/api/cmdb/resourceService";
 import { filterByPermission } from "./permissionRule";
+import { runningModeDeleteItems } from "./constant";
 
 // this: mainTopo
 
@@ -58,7 +59,7 @@ async function contextEvent({ mainTopo, type, model, event }) {
       //   },
       //   query: { excludeAlarmType: 'storm', source: 'topo' },
       // });
-      mainTopo.openCurrAlarmDialog(model.resourceId);
+      mainTopo.openCurrAlarmDialog(model.resourceId, {model});
       break;
     case "indicator_detail":
       //性能详情
@@ -257,14 +258,14 @@ function showContextMenu(menuList, model, mainTopo, event) {
   // !前端特殊处理的菜单逻辑
   if (menuList) {
     // 删除菜单自定义控制
-    if (!menuList.find(item => item.name === "resourceDelete")) {
-      menuList.push({
-        id: "resourceDelete",
-        label: "删除资源",
-        name: "resourceDelete",
-        checked: true,
-      })
-    }
+    // if (!menuList.find(item => item.name === "resourceDelete")) {
+      // menuList.push({
+      //   id: "resourceDelete",
+      //   label: "删除资源",
+      //   name: "resourceDelete",
+      //   checked: true,
+      // })
+    // }
 
     // 设备管控自定义控制
     if (mainTopo.$$hiteConfig.topo.config.node.deviceControl) {
@@ -470,7 +471,7 @@ const getNodes = (mainTopo, event) => {
         if (!mainTopo.$isIpRangeRole()) {
           // 有链路的设备，才能有链路……是的，很抽象
           result.push({
-            label: "链路识别",
+            label: "邻居发现",
             onClick: () => {
               // get topo selected
               const selectedNodes = mainTopo.graph.findAllByState(
@@ -532,12 +533,8 @@ const getNodes = (mainTopo, event) => {
       // }
       if (allSelectedNodes.length < 2) {
         //没有配置或编辑过右键菜单 需要去查询预置数据
-        if (
-          !config.contextMenuInfo ||
-          (config.contextMenuInfo?.length === 0 &&
-            !config?.hasDeleted &&
-            model.resourceId)
-        ) {
+        if (model.resourceId && (!config.contextMenuInfo ||
+            (config.contextMenuInfo?.length === 0 && !config?.hasDeleted))) {
           // 一定要判断 model.resourceId 因为topology.default 是不合适的类型
           toolService.getContextMenu(model.resourceClass).then((res) => {
             // <div  class="contextmenu_menu_item contextmenu_menu_item_clickable menu_item menu_item__available">
@@ -613,7 +610,7 @@ const getNodes = (mainTopo, event) => {
         }
       }
     }
-    if (config?.isVirtualNode && allSelectedNodes.length === 1) {
+    if (runningModeDeleteItems(model) && allSelectedNodes.length === 1) {
       result.push({
         label: "删除",
         name: "virtualNodeDelete",
@@ -666,13 +663,13 @@ const getNodes = (mainTopo, event) => {
     ];
 
     result.push(...layoutBtns);
-  }
 
-  if (mode === "default" && allSelectedNodes.length > 1) {
+    // 多选添加删除事件
     result.push(
       deleteEventHandle(allSelectedNodes, allSelectedEdges, mainTopo)
     );
   }
+
   // 权限校验逻辑
   result = filterByPermission({ menuItems: result, self: mainTopo });
   // 权限校验逻辑 end

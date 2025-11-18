@@ -13,6 +13,7 @@ import {
   floatImageTool,
 } from "../../g6Assets/utils";
 import { isNodeDiseditable } from "../utils";
+import EdgeTool from "../../g6Class/edgeClass/edge.c";
 
 export default {
   data() {
@@ -20,6 +21,7 @@ export default {
       edgeAnchor: null,
       hoverTimer: null,
       viewTimer: null,
+      edgeTool: null,
     };
   },
   methods: {
@@ -120,9 +122,11 @@ export default {
           });
         }
       }
+      this.edgeTool = new EdgeTool()
     },
 
     mouseup(evt) {
+      this.isDraging = false;
       if (this.edgeAnchor) {
         const edge = this.edgeAnchor.item;
         const { style } = edge.getModel();
@@ -132,24 +136,27 @@ export default {
             lineAppendWidth: 16,
           },
         });
+
         this.edgeAnchor = null;
         floatImageTool(this.graph).enableInteract();
         floatImageTool(this.graph).toBack();
 
+        this.edgeTool.showControlPoints(this.graph);
+        this.edgeTool = null;
+        this.graph.getNodes().forEach((node) => {
+          const model = node.getModel();
+          if (isFloatImgById(model.id) ){
+            node.toBack();
+          }
+        });
       }
     },
 
     canvasMousemove(evt) {
+      this.isDraging = true;
       const { x, y } = evt;
       if (this.edgeAnchor) {
         const edge = this.edgeAnchor.item;
-        const { style } = edge.getModel();
-        edge.update({
-          style: {
-            ...style,
-            lineAppendWidth: 0,
-          },
-        });
         const { controlPoints } = edge.getModel();
         controlPoints[this.edgeAnchor.index] = {
           ...controlPoints[this.edgeAnchor.index],
@@ -160,11 +167,14 @@ export default {
           controlPoints,
         });
 
+        this.edgeTool.hideControlPoints(this.graph);
+
+
         this.graph.getNodes().forEach((node) => {
-            const model = node.getModel();
-            if(isFloatImgById(model.id) ){
-              node.toBack();
-            }
+          const model = node.getModel();
+          if (isFloatImgById(model.id) ){
+            node.toBack();
+          }
         });
       }
     },
@@ -199,7 +209,8 @@ export default {
       //   item.toBack();
       // }
       item.toFront();
-      this.sortLayerOrder();
+      //!禁止在拖拽前操作层级逻辑。会导致拖拽的判断不灵敏甚至失效
+      // this.sortLayerOrder();
       this.graph.getEdges().map((item) => {
         // 是否拾取及触发该元素的交互事件。
         item.enableCapture(false);
@@ -254,21 +265,6 @@ export default {
 
       this.updateCurrentHull();
 
-      // console.log('evt',evt.item);
-      // const combo = this.graph.findById(evt.item.getModel().parentId);
-      // console.log(`☢️ ~ nodeDragend ~ combo:`, combo.getContainer().getBBox())
-      // const allChildren = evt.item.getContainer().getChildren();
-
-      // // 遍历item并统计item.getBBox()返回的minX minY maxX maxY的值，找出最大和最小的
-      // let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-      // allChildren.forEach(child => {
-      //   const bbox = child.getBBox();
-      //   minX = Math.min(minX, bbox.minX);
-      //   minY = Math.min(minY, bbox.minY);
-      //   maxX = Math.max(maxX, bbox.maxX);
-      //   maxY = Math.max(maxY, bbox.maxY);
-      // });
-      // console.log('Bounding box stats - minX:', minX, 'minY:', minY, 'maxX:', maxX, 'maxY:', maxY);
 
     },
     nodeClick(evt) {
@@ -293,7 +289,7 @@ export default {
             }
           });
         } else {
-          this.openCurrAlarmDialog(model.resourceId);
+          this.openCurrAlarmDialog(model.resourceId, {model});
         }
       }
     },
@@ -397,7 +393,7 @@ export default {
       }
       if (evt.target.get("name").includes("edge-alarm-")) {
         const model = item.getModel();
-        this.openCurrAlarmDialog(model.resourceId);
+        this.openCurrAlarmDialog(model.resourceId, {model});
       }
     },
     async edgeDblclick(evt) {

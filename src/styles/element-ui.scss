@@ -2099,6 +2099,20 @@ button.el-picker-panel__icon-btn {
   }
 }
 
+.el-popper[x-placement^=right] .popper__arrow {
+  border-right-color: var(--basic-border-color);
+
+  &::after {
+    border-right-color: var(--topo-search-suggestion-bg);
+  }
+}
+.el-popper[x-placement^=left] .popper__arrow {
+  border-left-color: var(--basic-border-color);
+
+  &::after {
+    border-left-color: var(--topo-search-suggestion-bg);
+  }
+}
 .el-popper[x-placement^=top] .popper__arrow {
   border-top-color: var(--basic-border-color);
 

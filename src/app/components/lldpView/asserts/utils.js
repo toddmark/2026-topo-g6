@@ -55,7 +55,7 @@ const nodesToG6 = (serverNodesData, options) => {
       label: label || "",
     };
 
-    if (['node', 'virtualNode'].includes(item.type)) {
+    if (['node', 'virtualNode', 'topo-node'].includes(item.type)) {
       if (config && config.nodeType) {
         node.type = "lldp-" + config.nodeType;
       } else {
@@ -908,6 +908,59 @@ const getPosIndex = (target, edgeShape) => {
   return wantPos;
 }
 
+const formatTextColor = ({ fill, ref }) => {
+  // 工业大屏模式下的文本颜色处理
+  if (ref.mode === "widget") {
+    // 是否匹配主题色，默认true
+    if (ref.matchingThemeColor) {
+      return ref.$$theme === "dark" ? "#ffffff" : "#000000";
+    }
+
+    // 工业大屏用
+    return ref.theme === "dark" ? "#ffffff" : "#000000";
+  }
+
+  // 普通模式下，防止文本颜色与背景色冲突
+  if (ref.config?.backgroundSet.bgImg === "" &&
+      !ref.config?.backgroundSet.usePureColor) {
+    // 阻止底色与主题色相同导致文本看不清
+    if (fill === "#000000" && ref.$$theme === "dark") {
+      return "#ffffff";
+    }
+    if (fill === "#ffffff" && ref.$$theme === "light") {
+      return "#000000";
+    }
+  }
+
+  return fill;
+};
+
+const formatComboCollapsedEdgeColor = (cfg, options) => {
+  let { style, attrs } = cfg;
+  let { AlarmLevel, alarmFilter } = options;
+  const maxLevel = attrs.maxLevel || 0;
+
+  let result = {
+    stroke: "#5dbc50",
+    lineDash: style.lineDash,
+  };
+
+  if (!alarmFilter) {
+    alarmFilter = 1;
+  }
+
+  // 一端离线
+  if (attrs.deviceOff) {
+    result.stroke = "#ec3f3f";
+  }
+
+  if (AlarmLevel[maxLevel]?.color && maxLevel >= alarmFilter) {
+    result.stroke = AlarmLevel[maxLevel]?.color;
+  }
+
+  return result;
+};
+
 const isWholeNetTopo = (name) => {
   return name === 'default_topology';
 }
@@ -999,4 +1052,6 @@ export {
   renderHull,
   getLldpNodeId,
   getLldpEdgeId,
+  formatTextColor,
+  formatComboCollapsedEdgeColor,
 }

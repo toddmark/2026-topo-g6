@@ -65,7 +65,7 @@
               <main class="content">
                 <hite-form-item label="账户" prop="account">
                   <div class="main-table-container">
-                    <div v-if="!ifIpRole" class="a-wrapper">
+                    <div class="a-wrapper">
                       <a
                         @click="dialogTableVisible = true"
                         style="margin-left: 12px; color: #39adff"

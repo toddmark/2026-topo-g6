@@ -1,9 +1,12 @@
 import { getObject } from "@/utils/index";
+import TooltipUtil from "@/utils/tooltipUtil";
 import { shouldInteraction } from "../utils/index";
 
 export default {
   methods: {
-    initTopoEvent() {
+    initTopoEvent(args = {}) {
+      const { showAtFirstTime, showAfterFirstTime } = args;
+
       this.graph.on("viewportchange", (evt) => {
         let matrix = evt.matrix;
         this.topoConfig.zoom = matrix[0];
@@ -16,6 +19,27 @@ export default {
 
       this.graph.on("edge:dblclick", (evt) => {
         this.edgeDblclick(evt);
+      });
+
+      const tooltipUtil = new TooltipUtil({
+        showAtFirstTime,
+        showAfterFirstTime,
+        wait: 100,
+        options: { leading: false, trailing: true },
+      });
+
+      // 鼠标点hover事件
+      this.graph.off("node:mouseenter").on("node:mouseenter", (evt) => {
+        tooltipUtil.handleMouseOver(evt);
+      });
+
+      this.graph.off("node:mouseleave").on("node:mouseleave", (evt) => {
+        tooltipUtil.handleMouseOut(evt);
+        this.toolTipInfo.show = false;
+      });
+
+      this.graph.off("node:mousemove").on("node:mousemove", (evt) => {
+        tooltipUtil.handleMouseMove(evt);
       });
     },
     async nodeDblclick(evt) {

@@ -319,6 +319,7 @@ export default {
     },
     refreshCost() {
       if (this.record.status == "processing") {
+        this.refreshServertime();
         this.cost = this.__formatDuration(
           this.record.startTime,
           this.record.serverTime
@@ -566,7 +567,7 @@ export default {
       }
     },
     "record.name": {
-      handler: debounce(function (val) {
+      handler: function (val) {
         if (this.mode === 'router') {
           const { path } = this.$route;
           this.$updateVisitedView({
@@ -574,7 +575,7 @@ export default {
             subTitle: val,
           });
         }
-      }, 300),
+      },
       immediate: true,
     },
   },

@@ -1,4 +1,5 @@
 import { Decimal } from "decimal.js";
+import { debounce } from "lodash";
 import utils from '@/utils/utils';
 import {
   path2Value,
@@ -8,6 +9,7 @@ import {
   getString,
   toLoginPage,
   getUrlByCode,
+  getPicUrl,
   addVersionOnUrl,
   getArray,
   getObject,
@@ -30,6 +32,7 @@ export default {
   path2Value,
   __getDecimalPlaces: getDecimalPlaces,
   $getUrlByCode: getUrlByCode,
+  $getPicUrl: getPicUrl,
   $addVersionOnUrl: addVersionOnUrl,
   $hiteConfirm(message, title, options) {
     return MessageBox.confirm(message, title, options)
@@ -366,28 +369,38 @@ export default {
       return result;
     });
   },
-  $updateVisitedView(view) {
+  $setVisitedView(view) {
     store.dispatch("tagsView/updateVisitedView", view);
   },
+  $updateVisitedView: debounce(function (view) {
+    store.dispatch("tagsView/updateVisitedView", view);
+  }, 300),
   // 判断是否显示导出按钮（性能管理列表、资源管理列表都在用）
   $isShowExportButton(args = {}) {
-    const currentNode = getObject(args.currentNode);
     const { currentName } = args;
+    const includesParentMetas = ["network", "server"]; // 父类
+    const includesChildMetas = [
+      "bmc",
+      "hubDevice",
+      "snmpDevice",
+      "ipDevice",
+      "macDevice",
+      "unknownSwitch",
+      "switch",
+      "ipDevice",
+    ]; // 子类
+    // 判断是否为父类
+    const isTargetParentMeta = includesParentMetas.some((resourceClass) =>
+      this.__isMeta(currentName, resourceClass)
+    );
+    // 判断是否为子类
+    const isTargetChildMeta = includesChildMetas.includes(currentName);
 
-    if (['network', 'switch', 'ipDevice'].includes(currentName)) {
-      return true
-    } else if (currentNode.level == 2 && ['server', 'webcam', 'plc', 'PhysicalLink'].includes(currentName)) {
-      return true
-    } else if (currentNode.level == 3 && currentNode.parent && ['switch', 'server', 'webcam', 'plc', 'PhysicalLink'].includes(currentNode.parent.data.name)) {
-      return true
-    } else if (
-      ["database", "middleware"].some((resourceClass) =>
-        this.__isMeta(currentName, resourceClass)
-      )
-    ) {
-      return true
+    // 判断是否为父类或子类
+    if (isTargetParentMeta || isTargetChildMeta) {
+      return true;
     }
-    return false
+    return false;
   },
   _findRouterComponentInstance(path, appMain) { // 获取路由对应的vue实例
     if (appMain == null) {
@@ -492,6 +505,34 @@ export default {
       nodeLabel = data[labelProp]
     }
     return nodeLabel != null && nodeLabel != '' && nodeLabel.toUpperCase().trim().indexOf(value.toUpperCase().trim()) !== -1;
+  },
+  $filterTreeNode(args = {}) {
+    // 树组件过滤函数
+    const { value, data, node, labelProp } = args;
+
+    if (!value) return true;
+
+    // 将labelProp统一转为数组形式
+    const props = Array.isArray(labelProp) ? labelProp : [labelProp || "label"];
+    const searchValue = (value || "").toString().trim().toUpperCase();
+
+    // 检查是否有任意一个属性值匹配搜索内容
+    return props.some((prop) => {
+      // 获取节点标签值
+      let nodeValue = "";
+      if (typeof prop === "function") {
+        nodeValue = prop(data);
+      } else if (prop && data) {
+        nodeValue = data[prop];
+      }
+
+      // 检查节点值是否匹配搜索值（不区分大小写）
+      return (
+        nodeValue != null &&
+        nodeValue !== "" &&
+        nodeValue.toString().trim().toUpperCase().includes(searchValue)
+      );
+    });
   },
   $hasPermission(code) {
     const permissions = store.getters.permissions

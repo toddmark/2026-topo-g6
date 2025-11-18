@@ -444,6 +444,7 @@ export default {
         ALARMLEVEL: this.__getTopoAlarmLevel(),
         ref: this,
         nodeName: "lldp-topo-node",
+        isShowAlarmCount: false,
       });
       registryTopoNodeCard({
         labelColor: this.config.labelColor,

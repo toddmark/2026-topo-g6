@@ -72,37 +72,21 @@
                 style="margin-bottom: 24px; position: relative"
                 :error="errorMsg.password"
               >
-                <hite-input
-                  :key="passwordType"
-                  ref="password"
+                <hite-input-password
                   v-model="loginForm.password"
-                  type="text"
-                  :class="[
-                    {
-                      pshide:
-                        passwordType === 'password' &&
-                        loginForm.password != null &&
-                        loginForm.password !== '',
-                    },
-                    'password',
-                  ]"
+                  class="input-password"
+                  ref="passwordIpt"
                   placeholder="密码"
                   name="password"
                   tabindex="2"
                   autocomplete="off"
+                  showMode="hold"
                   @keyup.native="checkCapslock"
                   @blur="capsTooltip = false"
                   @keyup.enter.native="handleLogin"
                 >
                   <svg-icon slot="prefix" icon-class="password" />
-                  <span slot="suffix" class="show-pwd" @click="showPwd">
-                    <svg-icon
-                      :icon-class="
-                        passwordType === 'password' ? 'eye' : 'eye-open'
-                      "
-                    />
-                  </span>
-                </hite-input>
+                </hite-input-password>
               </el-form-item>
             </hite-tooltip>
             <hite-row>
@@ -385,16 +369,6 @@ export default {
     checkCapslock(e) {
       const { key } = e;
       this.capsTooltip = key && key.length === 1 && key >= "A" && key <= "Z";
-    },
-    showPwd() {
-      if (this.passwordType === "password") {
-        this.passwordType = "";
-      } else {
-        this.passwordType = "password";
-      }
-      this.$nextTick(() => {
-        this.$refs.password.focus();
-      });
     },
     handleLogin() {
       this.$refs.loginForm.validate((valid) => {

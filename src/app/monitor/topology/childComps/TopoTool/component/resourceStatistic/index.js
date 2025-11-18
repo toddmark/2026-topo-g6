@@ -1,3 +1,4 @@
+import resourceService from "@/api/cmdb/resourceService";
 import { exportResourceStatisticExcel } from "@/api/topology";
 import { groupBy } from "lodash";
 export default {
@@ -35,7 +36,9 @@ export default {
     },
   },
 
-  mounted() {},
+  mounted() {
+    this.getResourceTree();
+  },
 
   methods: {
     showStatistic({ graph }) {
@@ -184,21 +187,75 @@ export default {
         });
     },
     sortTableData() {
+      // 按照 this.sortTree 里面的顺序，排列 this.tableData 的顺序
+      if (!this.sortTree || !Array.isArray(this.sortTree)) {
+        return;
+      }
+
       this.tableData.sort((a, b) => {
-        const aRoot = a.rootClass || [];
-        const bRoot = b.rootClass || [];
+        // 获取在sortTree中的索引位置
+        const indexA = this.sortTree.indexOf(a.name);
+        const indexB = this.sortTree.indexOf(b.name);
 
-        const aParent = aRoot.length >= 2 ? aRoot[aRoot.length - 2] : '';
-        const bParent = bRoot.length >= 2 ? bRoot[bRoot.length - 2] : '';
-
-        if (aParent === bParent) {
-          const aLast = aRoot.length >= 1 ? aRoot[aRoot.length - 1] : '';
-          const bLast = bRoot.length >= 1 ? bRoot[bRoot.length - 1] : '';
-          return aLast.localeCompare(bLast);
+        // 如果都找不到，则保持原有顺序
+        if (indexA === -1 && indexB === -1) {
+          return 0;
         }
 
-        return aParent.localeCompare(bParent);
+        // 找不到的元素排在后面
+        if (indexA === -1) {
+          return 1;
+        }
+        if (indexB === -1) {
+          return -1;
+        }
+
+        // 按照sortTree中的顺序排序
+        return indexA - indexB;
       });
     },
+
+    getResourceTree() {
+      resourceService.tree().then(res => {
+        if (res.status == 200) {
+          if (res.data != null && res.data.length > 0) {
+            this.sortTree = this.getFlatSortTree(res.data).map(item => item.name);
+          }
+        } else {
+          this.$errorTip(res.message)
+        }
+      }).catch(err => {
+      })
+    },
+
+    getFlatSortTree(testArray) {
+      // 实现扁平化树结构的函数，按照"父节点 -> 子节点"的顺序排列
+      const result = [];
+
+      // 递归处理函数，按父节点优先的顺序遍历
+      const traverseWithParentFirst = (node, parent = null) => {
+        // 先添加父节点
+        result.push({
+          ...node,
+          parent: parent ? parent.name : null
+        });
+
+        // 然后依次处理每个子节点及其子树
+        if (node.children && node.children.length > 0) {
+          node.children.forEach(child => {
+            traverseWithParentFirst(child, node);
+          });
+        }
+      };
+
+      // 遍历根节点数组
+      testArray.forEach(node => {
+        traverseWithParentFirst(node);
+      });
+
+      return result;
+
+
+    }
   }
 }

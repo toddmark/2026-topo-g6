@@ -234,7 +234,7 @@ export default {
       }
 
       const { path } = this.$route;
-      this.$updateVisitedView({
+      this.$setVisitedView({
         path,
         subTitle: "",
       });

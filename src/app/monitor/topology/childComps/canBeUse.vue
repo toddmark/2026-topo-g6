@@ -25,13 +25,10 @@ export default {
       if (!subnet || !subnet.length) {
         return false;
       }
-      let result = true;
-      subnet.forEach(netIp => {
-        result = data.every(item => isIpInSubNet(item.ip, netIp));
-        if (!result) {
-          this.visible = true;
-        }
-      });
+      let result = data.every(item =>
+        subnet.some(netIp => isIpInSubNet(item.ip, netIp))
+      );
+      this.visible = !result
       return result;
     }
   },

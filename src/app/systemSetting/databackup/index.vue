@@ -10,7 +10,7 @@
           >
           <template #headers>
             <hite-button key="set" v-permission="['db:backup:setting']" @click="showCycleDate">设置</hite-button>
-            <hite-button key="backup" v-permission="['db:backup:add']" @click="manualBackup" :loading="manualBackupLoading">手动备份</hite-button>
+            <hite-button key="backup" v-permission="['db:backup:add']" @click="showManualDialog" :loading="manualBackupLoading">手动备份</hite-button>
             <hite-button key="del" v-permission="['db:backup:del']" @click="batchDelBackup">删除</hite-button>
           </template>
           <template v-slot:row="data">
@@ -97,12 +97,34 @@
                 </hite-switch>
               </hite-form-item>
             </hite-col>
+            <hite-col :span="24">
+              <hite-form-item label="备份模式" prop="overall">
+                <hite-radio-group v-model="settingForm.overall" :options="overallOptions" />
+              </hite-form-item>
+            </hite-col>
           </hite-row>
         </hite-form>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeSettingDialog">取消</hite-button>
         <hite-button @click="confirmSetting">保存</hite-button>
+      </div>
+    </hite-dialog>
+    <hite-dialog title="手动备份" :visible.sync="dialogManualVisible" width="600px" @close="closeManualDialog">
+      <div class="dialog-wrapper backup-dialog-wrapper">
+        <hite-form :model="manualForm" label-position="right" label-width="100px" ref="manualForm" class="dialog-form">
+          <hite-row>
+            <hite-col :span="24">
+              <hite-form-item label="备份模式" prop="overall">
+                <hite-radio-group v-model="manualForm.overall" :options="overallOptions" />
+              </hite-form-item>
+            </hite-col>
+          </hite-row>
+        </hite-form>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="default" @click="closeManualDialog">取消</hite-button>
+        <hite-button @click="confirmManual">保存</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="还原提示" :visible.sync="dialogRestoreVisible" width="530px" @close="closeRestoreDialog">

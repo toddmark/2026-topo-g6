@@ -281,6 +281,9 @@
 
     .play-control-header {
       display: flex;
+      // for 1024 768
+      overflow-y: hidden;
+      overflow-x: auto;
 
       .play-control-item {
         display: flex;
@@ -313,7 +316,7 @@
         }
 
         &:nth-child(n + 2) {
-          margin-left: 20px;
+          margin-left: 10px;
         }
       }
     }
@@ -427,13 +430,18 @@
     width: 100%;
     overflow: auto;
   }
+  @media screen and (max-width: 1024px) {
+    .time-scan-container {
+      zoom: 1.33;
+    }
+  }
   .time-scan {
     // min-width: 100%;
   }
   .panel-divider {
     position: relative;
     top: 5px;
-    left: 10px;
+    left: 5px;
   }
 
 }

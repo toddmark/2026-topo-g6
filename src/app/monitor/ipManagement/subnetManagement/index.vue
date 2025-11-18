@@ -40,7 +40,12 @@
             default-expand-all
             :filter-node-method="
               (value, data, node) =>
-                this.$filterNode(value, data, node, 'subnet')
+                this.$filterTreeNode({
+                  value,
+                  data,
+                  node,
+                  labelProp: ['subnet', 'label'],
+                })
             "
             :render-content="renderContent"
             @current-change="nodeClick"

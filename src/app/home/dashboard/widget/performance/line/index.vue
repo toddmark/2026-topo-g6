@@ -12,12 +12,12 @@
           </div>
           <div class="behind-sec">
             <div class="time-selected">
-              <span :class="{active: timeSelected == '24h'}" @click="tableTimeChange(1)">24h</span>
-              <span :class="{active: timeSelected == '3d'}" @click="tableTimeChange(3)">3d</span>
-              <span :class="{active: timeSelected == '7d'}" @click="tableTimeChange(7)">7d</span>
-              <span :class="{active: timeSelected == '30d'}" @click="tableTimeChange(30)">30d</span>
+              <span :class="{active: timeSelected == '24h'}" title="近24小时" @click="tableTimeChange(1)">24h</span>
+              <span :class="{active: timeSelected == '3d'}" title="近3天" @click="tableTimeChange(3)">3d</span>
+              <span :class="{active: timeSelected == '7d'}" title="近7天" @click="tableTimeChange(7)">7d</span>
+              <span :class="{active: timeSelected == '30d'}" title="近30天" @click="tableTimeChange(30)">30d</span>
             </div>
-            <img src="@static/images/widget/wd-performance-line.svg" style="width: 32px; height: 32px; cursor: pointer;"
+            <img src="@static/images/widget/wd-performance-line.svg" title="折线图" style="width: 32px; height: 32px; cursor: pointer;"
                  alt="折线" @click="changeToChart">
           </div>
         </div>
@@ -657,7 +657,7 @@ export default {
                 },
                 myTableLine: {
                   show: true,
-                  title: '表格',
+                  title: '表格面板',
                   icon: 'image://static/images/widget/wd-performance-table.svg',
                   onclick: () => {
                     if (this.lineTableLock) {
@@ -673,6 +673,12 @@ export default {
                     })
                   }
                 }
+              },
+              tooltip: { // 和 option.tooltip 的配置项相同
+                  show: true,
+                  formatter: function (param) {
+                      return param.title; // 自定义的 DOM 结构
+                  },
               }
             },
             tooltip: {

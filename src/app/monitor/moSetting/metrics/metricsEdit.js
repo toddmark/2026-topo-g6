@@ -117,14 +117,14 @@ export default {
   },
   watch: {
     "form.label": {
-      handler: debounce(function (val) {
+      handler: function (val) {
         const { path } = this.$route;
         const metaLabel = this.__getMetaLabel(this.$route.params.selectClass)
         this.$updateVisitedView({
           path,
           subTitle: metaLabel + val,
         });
-      }, 300),
+      },
       immediate: true,
     },
   },

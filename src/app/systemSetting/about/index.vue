@@ -104,7 +104,7 @@
             </div>
           </div>
           <div v-if="form.qrcode" class="content-right">
-            <img class="qr-code" :src="form.qrcode" style="height: 140px; width: 140px;" />
+            <img class="qr-code" :src="$getPicUrl(form.qrcode)" style="height: 140px; width: 140px;" />
           </div>
         </div>
       </div>

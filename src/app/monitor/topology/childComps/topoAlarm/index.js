@@ -312,6 +312,7 @@ export default {
       this.changeTab = true;
       this.activeName = item.index;
       const current = this.tabs.filter((tab) => tab.index == item.index)[0];
+
       this.isBeeper = false;
       this.tableLoaded = false;
       this.current = {
@@ -546,5 +547,11 @@ export default {
     getDragImg() {
       return require(`@static/images/topo/toolbarBtn/drag-${this.$$theme}.svg`);
     },
+    getStyle() {
+      const tabsLength = this.tabs.length;
+      return {
+        height: tabsLength > 1 ?  '255px' : '290px',
+      };
+    }
   },
 };

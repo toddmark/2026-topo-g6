@@ -917,7 +917,7 @@ export default {
       this.closeDialog();
 
       const { path } = this.$route;
-      this.$updateVisitedView({
+      this.$setVisitedView({
         path,
         subTitle: "",
       });

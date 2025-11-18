@@ -385,6 +385,9 @@ export default {
 
           // 计算range-mask右端点相对于容器的位置
           const maskRight = maskRect.right - containerRect.left;
+          console.log(`☢️ ~ renderContainerScroll ~ containerRect.left:`, containerRect.left)
+          console.log(`☢️ ~ renderContainerScroll ~ maskRect.right:`, maskRect.right)
+          console.log(`☢️ ~ renderContainerScroll ~ maskRight:`, maskRight)
 
           // 当range-mask右端靠近屏幕右边200px以内时，调整scrollLeft
           if (maskRight > containerRect.width - 200) {

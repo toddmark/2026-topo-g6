@@ -1,5 +1,5 @@
 <template>
-  <hite-dialog title="链路识别" :visible.sync="visible" width="80%" top="10vh" @close="closeDialog" :loading="true"
+  <hite-dialog title="邻居发现" :visible.sync="visible" width="80%" top="10vh" @close="closeDialog" :loading="true"
     class="link-refresh-dialog">
     <div class="dialog-wrapper link-refresh-content" v-loading="loading">
       <hite-row>

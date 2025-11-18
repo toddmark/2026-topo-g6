@@ -125,7 +125,7 @@
             type="primary"
             @click="showSnapshotData"
             v-if="form.alarmType == 'perf' && snapshotData"
-            >快照数据</hite-button
+            >参考数据</hite-button
           >
           <hite-button
             key="playVideo"
@@ -333,7 +333,7 @@
       </div>
     </hite-dialog>
     <hite-dialog
-      :title="(snapshotData && snapshotData.label + '-') + '快照数据'"
+      :title="(snapshotData && snapshotData.label + '-') + '参考数据'"
       :visible.sync="snapshotDataDialogVisible"
       width="80%"
       @close="closeSnapshotDataDialog"

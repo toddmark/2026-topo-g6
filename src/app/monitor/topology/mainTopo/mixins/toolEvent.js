@@ -22,9 +22,9 @@ export default {
       const graph = this.graph;
       let edges = this.graph.save().edges;
       this.collapseEdges = new CollapseEdge(edges);
-      if (this.config.edgeCollapse) {
-        this.collapseEdges.collapseMultiEdge({ graph });
-      }
+      // if (this.config.edgeCollapse) {
+      //   this.collapseEdges.collapseMultiEdge({ graph });
+      // }
     },
   },
 
@@ -126,8 +126,8 @@ export default {
           floatImageTool(this.graph).enableInteract();
 
           if (this.config.edgeCollapse) {
+            // 只改变collapse状态，不改变其他属性
             this.collapseEdges.unCollapseMultiEdge({ graph: this.graph });
-            topoToolVue.toolConfig.edgeCollapse = false;
           }
           break;
 
@@ -232,13 +232,14 @@ export default {
         case "topoAlarm":
           topoToolVue.toolConfig.topoAlarm = !topoToolVue.toolConfig.topoAlarm;
           if (topoToolVue.toolConfig.topoAlarm) {
-            const isFixed = this.$$hiteConfig.topo.config.topoAlarm.fixed;
-            if (!isFixed) {
-              const width = topoToolVue.$el.getBoundingClientRect().width;
-              this.$nextTick(() => {
-                this.$refs.topoAlarm.$el.style.width = width + "px";
-              });
-            }
+            // 2025.12.3 后删
+            // const isFixed = this.$$hiteConfig.topo.config.topoAlarm.fixed;
+            // if (!isFixed) {
+            //   const width = topoToolVue.$el.getBoundingClientRect().width;
+            //   this.$nextTick(() => {
+            //     this.$refs.topoAlarm.$el.style.width = width + "px";
+            //   });
+            // }
             TopoAlarmTool.show({ self: this });
           } else {
             TopoAlarmTool.hide({ self: this });
@@ -254,7 +255,8 @@ export default {
           const canvasBox = canvas.getCanvasBBox();
           const currentZoom = this.graph.getZoom();
 
-          if (canvasBox.width/currentZoom > 15000 || canvasBox.height/currentZoom > 15000) {
+
+          if (canvasBox.width/currentZoom > 19000 || canvasBox.height/currentZoom > 19000) {
             this.$message.error("图片过大无法导出,请缩减图元距离和大小");
             return;
           }
@@ -269,15 +271,15 @@ export default {
             finalBgcolor = bgColor;
           }
           this.changeLoading(true, "拓扑图导出中...");
-          this.graph.zoomTo(1);
+          this.graph.zoomTo(0.9);
 
 
           setTimeout(() => {
             let title = this.graphTitle.split("__")[0] + "__" + new Date().toLocaleString();
-              this.graph.downloadFullImage(title, "image/png", {
-                backgroundColor: finalBgcolor,
-                padding: [15, 15, 15, 15],
-              });
+            this.graph.downloadFullImage(title, "image/png", {
+              backgroundColor: finalBgcolor,
+              padding: [15, 15, 15, 15],
+            });
             this.graph.zoomTo(currentZoom);
             this.changeLoading(false);
           }, 1000);
@@ -465,7 +467,6 @@ export default {
 
             this.adjust();
           }
-          specialNodes.LockedNodesTool.add();
 
           // 这里应该优化为布局结束后回调 additem, 应该有afterlayout 之类的方法
           setTimeout(() => {
@@ -749,7 +750,7 @@ export default {
 
             textShapes.forEach((text) => {
               const target = text.attr("text");
-              if (target.toString().includes(topoToolVue.searchLabel)) {
+              if (target?.toString().includes(topoToolVue.searchLabel)) {
                 result = true;
               }
             });
@@ -816,6 +817,8 @@ export default {
               this.save(() => {
                 exportPosition(this.currentTopoId);
               });
+            }).catch(() => {
+                exportPosition(this.currentTopoId);
             });
           } else {
             exportPosition(this.currentTopoId);

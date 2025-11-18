@@ -43,7 +43,10 @@
 <style lang="scss" scoped>
 .wrapper {
   padding: 2px 12px 2px 12px;
-  max-height: 700px;
+  height: 700px;
   overflow: auto;
+  .content {
+    height: 100%;
+  }
 }
 </style>

@@ -256,7 +256,7 @@ export default {
         }
 
         const graphTool = new GraphTool(this.graph);
-        graphTool.clearEagleEye();
+        graphTool.clearEagleEye(this.minimap);
 
       } catch (error) {
         console.error("error", error);
@@ -288,7 +288,7 @@ export default {
         });
 
         const graphTool = new GraphTool(this.graph);
-        graphTool.clearEagleEye();
+        graphTool.clearEagleEye(this.minimap);
 
         this.sortLayerOrder();
       }
@@ -397,7 +397,7 @@ export default {
           renderHull(this.graph, [], [], this.config);
         }
         const graphTool = new GraphTool(this.graph);
-        graphTool.clearEagleEye();
+        graphTool.clearEagleEye(this.minimap);
       }
       // 清空网络风暴状态
       if(val.storm_config_change) {
@@ -454,7 +454,7 @@ export default {
           }
         }
         const graphTool = new GraphTool(this.graph);
-        graphTool.clearEagleEye();
+        graphTool.clearEagleEye(this.minimap);
       }
     },
 
@@ -590,7 +590,7 @@ export default {
         });
 
         const graphTool = new GraphTool(this.graph);
-        graphTool.clearEagleEye();
+        graphTool.clearEagleEye(this.minimap);
 
         this.sortLayerOrder();
       }

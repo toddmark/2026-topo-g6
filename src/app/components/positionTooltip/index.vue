@@ -96,7 +96,8 @@ export default {
 </script>
 <style lang="scss">
 .position-tooltip {
-    position: fixed;
-    z-index: 9999;
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none !important;
 }
 </style>

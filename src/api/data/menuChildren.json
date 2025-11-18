@@ -952,17 +952,17 @@
   "timeTask": [{
     "name": "timeTaskAdd",
     "path": "timeTaskAdd",
-    "url": "systemSetting/timeTask/TaskDetail.vue",
+    "url": "systemSetting/timeTask/taskDetail/index.vue",
     "title": "新增定时任务"
   },{
     "name": "timeTaskEdit",
     "path": "timeTaskEdit/:id",
-    "url": "systemSetting/timeTask/TaskDetail.vue",
+    "url": "systemSetting/timeTask/taskDetail/index.vue",
     "title": "编辑定时任务"
   },{
     "name": "timeTaskView",
     "path": "timeTaskView/:id",
-    "url": "systemSetting/timeTask/TaskDetail.vue",
+    "url": "systemSetting/timeTask/taskDetail/index.vue",
     "title": "定时任务详情"
   }],
   "faultAnalyzer": [

@@ -3,6 +3,7 @@ import TopoListLocation from "@/app/monitor/topology/childComps/TopoListLocation
 import metaResource from "@/app/components/meta/resource/index.vue";
 import ResultDialog from "@/app/components/discover/resultDialog/index.vue";
 import ResourceStatistic from "./component/resourceStatistic/index.vue";
+import { layoutWithoutSub } from '../../constant.js';
 
 import utils from "@/utils/utils.js";
 
@@ -100,6 +101,7 @@ export default {
         id: null,
       },
       layoutDoing: false,
+      layoutWithoutSub,
     };
   },
 
@@ -477,7 +479,10 @@ export default {
       this.discovery.visible = false;
       this.discovery.plan.ipRanges = [];
       if (id != null) {
-        this.openResultDialog({ id });
+        // 为了解决Vue在同一个tick中销毁一个组件并创建另一个组件，造成DOM操作冲突。
+        this.$nextTick(() => {
+          this.openResultDialog({ id });
+        });
       }
     },
     openResultDialog({ id }) {

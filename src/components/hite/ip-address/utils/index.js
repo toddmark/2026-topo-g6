@@ -1,5 +1,5 @@
 import { insertString } from "@/utils/index";
-import { KEY_CODE, IPTHRESHOLD } from "./config";
+import { CODE, IPTHRESHOLD } from "./config";
 
 export const isIP6 = (str) => /^IPv6$/i.test(str);
 export const isIP4 = (str) => /^IPv4$/i.test(str);
@@ -71,26 +71,20 @@ export const getCursorPosition = (el) => {
   return cursorPos;
 };
 
-const checkError1 = ({
-  Tab,
-  Space,
-  NumpadDecimal,
-  NumpadComma,
-  keyCode,
-  value,
-}) => [Tab, Space, NumpadDecimal, NumpadComma].includes(keyCode) && value;
+const checkError1 = ({ Tab, Space, NumpadDecimal, NumpadComma, code, value }) =>
+  [Tab, Space, NumpadDecimal, NumpadComma].includes(code) && value;
 
 // NEXT 屏蔽选中时，替换值大于255
 const checkError2 = (newValue) =>
   newValue && (isNaN(newValue) || newValue > IPTHRESHOLD.Max);
 
 // NEXT 当内容为"0"时，屏蔽输入
-const checkError3 = ({ isfilterKeyCodes, isSelected, value }) =>
-  !isfilterKeyCodes && !isSelected && value === "0";
+const checkError3 = ({ isfilterCodes, isSelected, value }) =>
+  !isfilterCodes && !isSelected && value === "0";
 
 // NEXT 当内容加输入的数字大于255时，屏蔽输入
 const checkError4 = ({
-  isfilterKeyCodes,
+  isfilterCodes,
   isSelected,
   value,
   key,
@@ -106,46 +100,39 @@ const checkError4 = ({
 
   // console.log(value, newValue);
 
-  return !isfilterKeyCodes && !isSelected && (newValue < Min || newValue > Max);
+  return !isfilterCodes && !isSelected && (newValue < Min || newValue > Max);
 };
 
 // NEXT 屏蔽非数字键
-const checkError5 = ({
-  key,
-  isfilterKeyCodes,
-  value,
-  ctrlKey,
-  keyCode,
-  KeyV,
-}) => {
-  return isNaN(key) && !isfilterKeyCodes && !(ctrlKey && keyCode === KeyV);
+const checkError5 = ({ key, isfilterCodes, value, ctrlKey, code, KeyV }) => {
+  return isNaN(key) && !isfilterCodes && !(ctrlKey && code === KeyV);
 };
 
 export const isError = ({
   key,
   value,
   isSelected,
-  isfilterKeyCodes,
+  isfilterCodes,
   ctrlKey,
-  keyCode,
+  code,
   newValue,
   cursorPosition,
   Min,
   Max,
 }) => {
-  const { Tab, Space, NumpadDecimal, NumpadComma, KeyV } = KEY_CODE;
+  const { Tab, Space, NumpadDecimal, NumpadComma, KeyV } = CODE;
   const error1 = checkError1({
     Tab,
     Space,
     NumpadDecimal,
     NumpadComma,
-    keyCode,
+    code,
     value,
   });
   const error2 = checkError2(newValue);
-  const error3 = checkError3({ isfilterKeyCodes, isSelected, value });
+  const error3 = checkError3({ isfilterCodes, isSelected, value });
   const error4 = checkError4({
-    isfilterKeyCodes,
+    isfilterCodes,
     isSelected,
     value,
     key,
@@ -155,10 +142,10 @@ export const isError = ({
   });
   const error5 = checkError5({
     key,
-    isfilterKeyCodes,
+    isfilterCodes,
     value,
     ctrlKey,
-    keyCode,
+    code,
     KeyV,
   });
 

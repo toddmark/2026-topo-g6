@@ -34,7 +34,7 @@ export default {
     },
     formProps: {
       type: Object,
-      default: {}
+      default: () => ({}),
     }
   },
   data() {

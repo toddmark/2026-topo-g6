@@ -201,6 +201,16 @@ export function isSystemUpTime({ indicatorName, itemName }) {
   return SYSTEM_UP_TIME === `${indicatorName}.${itemName}`;
 };
 
+export function getPicUrl(code) {
+  code = getString(code).trim();
+
+  if (code != null && code != "") {
+    return code.includes("static") ? code : getUrlByCode(code);
+  }
+}
+
+window.$getPicUrl = getPicUrl;
+
 export function getUrlByCode(code) {
   if (code != null && code != "") {
     return $addVersionOnUrl(`ops/api/v1/icon/download/${code}`);
@@ -712,6 +722,19 @@ export function removeClass(ele, cls) {
 export function removeElement(element) {
   if (element && element.parentNode) {
     element.parentNode.removeChild(element);
+  }
+}
+
+export function sortTime(args = {}) {
+  const { type = "asc", a, b, key = "collectorTime" } = args;
+
+  const aTime = getNumber(a[key]);
+  const bTime = getNumber(b[key]);
+
+  if (type === "asc") {
+    return aTime - bTime;
+  } else {
+    return bTime - aTime;
   }
 }
 

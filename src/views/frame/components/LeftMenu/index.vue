@@ -1,5 +1,5 @@
 <template>
-  <div style="height: 100%; overflow-y: auto; overflow-x: hidden; padding-bottom: 7px;">
+  <div style="height: 96%; overflow-y: auto; overflow-x: hidden; padding-bottom: 7px;">
     <el-menu class="left_menu" :show-timeout="200"
       :default-active="activeName" :collapse="false" ref="leftMenu">
       <template v-for="item in items">

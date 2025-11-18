@@ -14,7 +14,14 @@ const TopoNode = (options, unregister) => {
     return;
   }
 
-  const { labelColor, alarmLevel, ref, noCursor, alarmEffect } = options;
+  const {
+    labelColor,
+    alarmLevel,
+    ref,
+    noCursor,
+    alarmEffect,
+    isShowAlarmCount = true, // 是否显示告警数
+  } = options;
   const AlarmLevel = getObject(options.ALARMLEVEL);
 
   G6.registerNode(
@@ -83,7 +90,7 @@ const TopoNode = (options, unregister) => {
             // img: '/static/images/login.svg',
             // img: '/static/images/health_100.svg',
             // img: '/static/images/clod1.png',
-
+            blend: 'luminosity', // 这种混合模式可以创建灰度效果
           },
           name: 'node-image-shape',
           draggable: true,
@@ -160,7 +167,8 @@ const TopoNode = (options, unregister) => {
                 text,
                 fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
                 fill,
-                fontFamily: "SimHei", //  解决残影
+                // fontFamily: "SimHei", //  解决残影
+                fontFamily: "Microsoft YaHei", //  解决残影
               },
               draggable: true,
               zIndex: 999,
@@ -678,7 +686,7 @@ const TopoNode = (options, unregister) => {
           if (alarmEffect === 'breathe') {
             // alarmLevel > 0 动画闪烁
             this.renderBreathShape(cfg, group);
-          } else {
+          } else if (isShowAlarmCount) {
             // alarmLevel = 0 气泡
 
             if (!width) {

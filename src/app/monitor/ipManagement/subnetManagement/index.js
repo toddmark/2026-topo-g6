@@ -259,7 +259,9 @@ export default {
         }
 
         if (this.filterText) {
-          this.filterTree(this.filterText);
+          this.$nextTick(() => {
+            this.filterTree(this.filterText);
+          });
         }
       });
     },

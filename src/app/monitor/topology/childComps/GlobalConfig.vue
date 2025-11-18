@@ -38,7 +38,7 @@
                   </el-popover>
                 </hite-form-item>
               </hite-col> -->
-              <hite-col :span="12" class="mt10">
+              <hite-col :span="12" class="">
                 <hite-form-item label="文本大小" prop="label">
                   <el-input-number
                     controls-position="right"
@@ -269,7 +269,7 @@ const initForm = {
   lineTextColor: getDefaultColor(),
   // 链路下标
   linkLabelType: [],
-  // 卡片风格
+  // 下标背景
   linkSubTitleBgColor: getLinkSubTitleColor(),
   nodeStyle: "normal",
 };
@@ -311,13 +311,8 @@ export default {
           ...initForm,
           ...this.config,
         };
-        const DefaultColor = ["#000000", "#ffffff"];
-        if (DefaultColor.includes(this.form.labelColor)) {
-          this.form.labelColor = getDefaultColor();
-        }
-        if (DefaultColor.includes(this.form.lineTextColor)) {
-          this.form.lineTextColor = getDefaultColor();
-        }
+
+        this.checkDefaultColor();
 
         if (this.graph) {
           if (this.graph.getNodes().length > 300) {
@@ -513,10 +508,23 @@ export default {
       };
       this.form.labelColor = getDefaultColor();
       this.form.lineTextColor = getDefaultColor();
+      this.form.linkSubTitleBgColor = getLinkSubTitleColor();
     },
 
     getLineShapeImg(value) {
       return require(`@static/images/topo/arrow/${value}.svg`);
+    },
+    checkDefaultColor() {
+      const DefaultColor = ["#000000", "#ffffff"];
+      if (DefaultColor.includes(this.form.labelColor)) {
+        this.form.labelColor = getDefaultColor();
+      }
+      if (DefaultColor.includes(this.form.lineTextColor)) {
+        this.form.lineTextColor = getDefaultColor();
+      }
+      if (DefaultColor.includes(this.form.linkSubTitleBgColor)) {
+        this.form.linkSubTitleBgColor = getLinkSubTitleColor();
+      }
     },
   },
 };

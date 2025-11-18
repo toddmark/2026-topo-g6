@@ -66,7 +66,7 @@
       </el-tooltip>
 
       <!-- 快照 -->
-      <el-tooltip key="snapshot" content="快照" placement="bottom">
+      <el-tooltip key="snapshot" content="截图" placement="bottom">
         <span @click="clickToolItem('snapshot')" class="tools-item">
           <hite-svg-theme :icon="'#icon-kuaizhao'" />
         </span>
@@ -93,7 +93,7 @@
                 'layout-item',
                 {
                   'layout-item-disabled':
-                    item.value === 'dagre' && disabledDagreLayout,
+                    layoutWithoutSub.includes(item.value) && disabledDagreLayout,
                 },
               ]">
                 <span class="icon">
@@ -273,7 +273,7 @@
           </span>
         </el-tooltip>
         <!-- 画线 -->
-        <el-tooltip key="addEdge" content="添加链路" placement="bottom">
+        <el-tooltip key="addEdge" content="添加示意线路" placement="bottom">
           <span @click="clickToolItem('addEdge')" class="tools-item" :class="activeType === 'addEdge' && 'active'">
             <hite-svg-theme icon="#icon-huaxian" />
           </span>
@@ -573,7 +573,7 @@
       <el-autocomplete key="search-auto-topo" ref="searchInput" class="tools-search" :popper-class="'topo-search-suggestion ' +
         (searchOnlyIpOrMacBtn ? 'only-ip-mac' : '')
         " value-key="label" v-model="searchLabel" :fetch-suggestions="querySearch" placeholder="请输入内容"
-        @select="autocompleteSelect" @keydown.native="onEnterInput" @input="checkIfIpOrMac" @focus="searchFocus">
+        @select="autocompleteSelect" @keydown.native="onEnterInput" @input="checkIfIpOrMac" @focus="searchFocus" width="200px">
         <template slot-scope="{ item }">
           <span v-if="item.catogory === 'hidden'" style="display: none"></span>
           <span :title="`${item.label}`" :class="getOptionClass(item.value)" v-else>{{ item.label }}</span>
@@ -610,7 +610,7 @@
         </el-popover>
       </el-tooltip>
 
-      <DiscoveryDialog :plan="discovery.plan" :mode="discovery.mode" :hideMap="discovery.hideMap" v-if="discovery.visible"
+      <DiscoveryDialog title="自动发现" :plan="discovery.plan" :mode="discovery.mode" :hideMap="discovery.hideMap" v-if="discovery.visible"
         :formProps="{
           method: {
             ignore: ['refresh'],
@@ -628,7 +628,7 @@
   </div>
 </template>
 
-<script src="./index.js"></script>
+<script src="./index.js"> </script>
 
 <style lang="scss" scoped>
 .header-tools {
@@ -648,6 +648,12 @@
       border-bottom: 1px solid var(--leftside-body-border-color);
       height: 40px;
       transition: all 0.3s;
+      // for 1024 768
+      @media screen and (width: 1024px) and (height: 768px) {
+        overflow-y: hidden;
+        overflow-x: auto;
+      }
+
 
       &.active {
         padding-left: 60px;
@@ -737,6 +743,9 @@
               margin: 0;
             }
           }
+        }
+        .el-input--mini {
+          width: 300px;
         }
       }
     }

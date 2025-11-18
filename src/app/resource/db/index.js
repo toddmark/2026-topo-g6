@@ -264,9 +264,9 @@ export default {
       const filteredTree = filterTree({
         root: arr,
         ifDeleteEmptyChildren: false,
-        condition: ({ node, level }) => {
-          // 如果该节点被设置为隐藏
-          if (node.settings.hidden) {
+        condition: ({ node, level, parent }) => {
+          // 如果该节点的父节点被设置为隐藏子节点
+          if (parent?.settings?.hidden) {
             return false;
           } else if (
             temp["cmdb:resource:" + node.name + ":view"] ||

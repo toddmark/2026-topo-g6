@@ -1,4 +1,3 @@
-import { debounce } from "lodash";
 import ToolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
 import { getDefaultConfig } from "@/app/components/protocols/utils/config";
 import {
@@ -74,13 +73,13 @@ export default {
   },
   watch: {
     "form.name": {
-      handler: debounce(function (val) {
+      handler: function (val) {
         const { path } = this.$route;
         this.$updateVisitedView({
           path,
           subTitle: val,
         });
-      }, 300),
+      },
       immediate: true,
     },
   },

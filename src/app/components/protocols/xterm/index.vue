@@ -57,16 +57,19 @@ export default {
           // 进入全屏
           this.isFullScreen = true;
           if (eleDiv) {
-            eleDiv.style.height = "95vh";
+            eleDiv.style.height = "92vh";
           }
           setTimeout(() => {
             this.term.focus();
+            if (this.term.element) {
+              this.term.scrollToBottom();
+            }
           }, 1000);
         } else {
           // 退出全屏
           this.isFullScreen = false;
           if (eleDiv) {
-            eleDiv.style.height = "500px";
+            eleDiv.style.height = "550px";
           }
         }
 
@@ -260,6 +263,7 @@ export default {
   position: relative;
   top: 0px;
   left: 0px;
+  padding: 10px;
 }
 
 ::v-deep {
@@ -271,8 +275,8 @@ export default {
 .terminal {
   width: 100%;
   height: 100%;
-  padding: 20px 10px;
-  overflow: auto;
+  // padding: 20px 10px;
+  overflow: hidden; /* 改为hidden，避免出现双重滚动条 */
   /* background: #002833; */
 }
 .ip-tip-title {

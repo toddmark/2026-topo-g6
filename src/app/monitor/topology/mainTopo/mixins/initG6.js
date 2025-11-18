@@ -20,15 +20,20 @@ import { alarmStatistic, getAlarmList } from "@/api/topology";
 import { cloneDeep } from "lodash";
 import GraphTool from "../../g6Class/graph.c.js";
 import NodeTool from "../../g6Class/node.c.js";
+import { isLowResolution } from '@/utils';
+import CollapseEdge from "../../g6Class/edgeClass/collapseEdge.c";
 
 export default {
   data() {
     return {
       currentGraphSize: { width: null, height: null },
+      minimap: null,
     };
   },
 
-  mounted() {},
+  mounted() {
+
+  },
   methods: {
     initG6(options = {}) {
       const { focus, zoom } = options;
@@ -69,7 +74,7 @@ export default {
       const grid = new G6.Grid({
         img: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIwIDBIMVYxSDIwVjBaIiBmaWxsPSIjREZERkRGIiBmaWxsLW9wYWNpdHk9IjAuNSIvPgo8cGF0aCBkPSJNMSAyMEwxIDBMMi4wMjY1NmUtMDYgMEwyLjAyNjU2ZS0wNiAyMEgxWiIgZmlsbD0iI0RGREZERiIgZmlsbC1vcGFjaXR5PSIwLjUiLz4KPC9zdmc+Cg==",
       });
-      const minimap = new G6.Minimap({
+      this.minimap = new G6.Minimap({
         size: [200, 150],
         className: "topo-tools-minimap",
       });
@@ -98,11 +103,12 @@ export default {
         return true;
       };
 
-      const dragNodeShouldStart = (e, targetItem, self) => {
-        // const model = e.item.getModel();
-        // if (isFloatImgById(model.id)) {
-        //   return false;
-        // }
+      // only default mode
+      const dragNodeShouldBegin = (e, targetItem, self) => {
+        const model = e.item.getModel();
+        if (this.mode === "widget") {
+          return false;
+        }
 
         return true;
       };
@@ -215,7 +221,7 @@ export default {
       if (this.mode === "widget") {
         // plugins = [];
       } else {
-        plugins = plugins.concat(minimap);
+        plugins = plugins.concat(this.minimap);
       }
 
       this.graph = new G6.Graph({
@@ -254,12 +260,7 @@ export default {
             },
             {
               type: "drag-node",
-              shouldBegin: () => {
-                if (this.mode === "widget") {
-                  return false;
-                }
-                return true;
-              },
+              shouldBegin: dragNodeShouldBegin,
               shouldUpdate: dragNodeUpdate,
               shouldEnd: dragNodeShouldEnd,
             },
@@ -422,14 +423,14 @@ export default {
           },
           labelCfg: {
             style: {
-              fontFamily: "monospace", //  解决残影
+              fontFamily: "Microsoft YaHei", //  解决残影
             },
           },
         },
         defaultCombo: {
           type: "topo-combo",
-          size: [400, 300], // The minimum size of the Combo
-          padding: [100,100,200,100],
+          size: [300, 200], // The minimum size of the Combo
+          padding: 50,
           style: {
             stroke: "#548fed",
             fill: "#548fed",
@@ -536,6 +537,9 @@ export default {
       }
       // 画布渲染
       graph.render();
+
+      // 低分辨率逻辑处理
+      this.X1024768();
 
       const nodeTool = new NodeTool(this.topoData);
       const nullXNode = nodeTool.getNullXNode();
@@ -648,15 +652,7 @@ export default {
         }
       });
 
-      // 实时告警服务
-      getAlarmList({
-        topologyId: this.currentTopoId,
-        alarmLevel: this.config.alarmLevel,
-        alarmType: this.config.alarmType
-      }).then(res => {
-        const graphTool = new GraphTool(this.graph);
-        graphTool.updateElementAlarmByResourceId(res.data);
-      })
+      this.getCurrentTopoAlarmForRightRing();
 
       // render one part offline node to set line color
       // !这种逻辑破坏了从服务端状态渲染图元的规则，为了应对设备掉线而链路在线的场景
@@ -735,6 +731,28 @@ export default {
       }
       //end 打开告警的图，需要处理高度
     },
+    getCurrentTopoAlarmForRightRing() {
+      // 实时告警服务
+      getAlarmList({
+        topologyId: this.currentTopoId,
+        alarmLevel: this.config.alarmLevel,
+        alarmType: this.config.alarmType
+      }).then(res => {
+        const graphTool = new GraphTool(this.graph);
+        graphTool.updateElementAlarmByResourceId(res.data, {self: this});
+
+        this.handleAggregateEdge();
+      })
+    },
+
+    // 处理获取告警后多链路折叠
+    handleAggregateEdge() {
+      let edges = this.graph.save().edges;
+      this.collapseEdges = new CollapseEdge(edges);
+      if (this.config.edgeCollapse) {
+        this.collapseEdges.collapseMultiEdge({ graph: this.graph });
+      }
+    },
     sortAndUpdateVirtualNode() {
       const readyToSort = [];
       const subnetIds = [];
@@ -799,6 +817,17 @@ export default {
             });
           }
         });
+      }
+    },
+    X1024768() {
+      if (isLowResolution()) {
+        const reftopoContainer = this.$refs.topoContainer;
+        this.$nextTick(() => {
+          if (reftopoContainer) {
+            reftopoContainer.style.zoom = 1.34;
+            reftopoContainer.style.height = '100vh';
+          }
+        })
       }
     },
   },

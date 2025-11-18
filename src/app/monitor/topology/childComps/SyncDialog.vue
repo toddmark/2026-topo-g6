@@ -1,6 +1,6 @@
 <template>
   <div>
-    <hite-dialog title="同步设置" :visible.sync="visible" width="70%" top="10vh" @close="closeSync">
+    <hite-dialog title="同步筛选" :visible.sync="visible" width="70%" top="10vh" @close="closeSync">
       <hite-form :model="form" :rules="rules" label-position="right" label-width="120px" ref="form"
         class="content-form">
         <main class="sync-dialog-content">
@@ -10,7 +10,7 @@
               <el-alert class="top-tip-text" title="提示：通过配置网段和类型范围对自动发现出来的资源进行筛选,符合条件的资源才会同步到当前拓扑图中" type="info"
                 show-icon :closable="false" />
             </div>
-            <hite-form-item label="网段范围">
+            <hite-form-item label="IP范围">
               <hite-ip-range ref="syncIpNetwork" v-model="form.syncIp" :multiple="true" :inputMaxWidth="222"
                 :modes="['subnet', 'range']"></hite-ip-range>
             </hite-form-item>
@@ -18,7 +18,9 @@
           <hite-col :span="24">
             <hite-form-item label="类型范围" prop="resourceClass" key="resourceClass">
               <meta-resource v-model="form.syncResourceClass" :multiple="true" :panelMode="true" checkedChildren
-                class="sync-setting-resource" ignore="Link,Subnet,hubDevice"></meta-resource>
+                class="sync-setting-resource" ignore="Link,Subnet,hubDevice"
+                :hideNumber="true"
+                ></meta-resource>
             </hite-form-item>
           </hite-col>
         </main>
@@ -104,7 +106,7 @@ export default {
 }
 
 .sync-setting-resource {
-  ::v-deep .el-cascader-menu__wrap {
+  .el-cascader-menu__wrap {
     height: 304px;
   }
 }

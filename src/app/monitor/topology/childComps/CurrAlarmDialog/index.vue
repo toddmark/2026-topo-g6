@@ -1,7 +1,7 @@
 <template>
   <div>
     <hite-dialog
-      title="当前告警"
+      :title="title"
       :visible.sync="ipTableVisible"
       width="1200px"
       top="10vh"
@@ -128,7 +128,7 @@ import alarmService from "@/api/monitor/alarmService.js";
 import CurrAlarm from "@/app/home/dashboard/widget/alarm/chart.vue";
 import AlarmLabel from "@/app/components/alarm/label";
 import AlarmDetailDialog from "@/app/components/alarm/detailDialog/index.vue";
-import { getArray } from "@/utils/index";
+import { getArray, param } from "@/utils/index";
 import { deleteAlarm } from "@/app/monitor/alarm/utils/request.js";
 import { getAlarmDetailDialogCfg } from "@/app/home/dashboard/widget/alarm/timeline/utils/config.js";
 import { getTableConfig } from "./utils/config";
@@ -136,17 +136,16 @@ import { queryHistoryList } from "./utils/request";
 
 import { executeAnimation } from "@/app/monitor/topology/g6Assets/utils";
 export default {
-  name: "ResourcePerformanceView",
+  name: "CurrAlarmDialog",
   components: {
     AlarmDetailDialog,
     CurrAlarm,
     AlarmLabel,
   },
 
-  props: {},
-
   data() {
     return {
+      title: "",
       resourceId: null,
       alarmType: null,
       alarmLevel: null,
@@ -177,7 +176,9 @@ export default {
 
   methods: {
     openDialog(resourceId, params = {}) {
+      console.log(`☢️ ~ openDialog ~ params:`, params)
       this.resourceId = resourceId;
+      this.title = params.title || "告警信息";
 
       // 设置告警级别
       let alarmLevel = getArray(params.alarmLevel);
@@ -205,6 +206,11 @@ export default {
         alarmLevel,
         showRecentRecoverInterval: false,
       };
+
+      if (params.title.includes("链路")) {
+        // 链路只有性能告警
+        this.params.alarmType = ["perf"];
+      }
       this.ipTableVisible = true;
     },
     closeIpTableDialog() {
@@ -225,6 +231,7 @@ export default {
       config = JSON.parse(JSON.stringify(config));
       config.alarmStatus = "RECOVER";
       config.alarmType = this.alarmType;
+      config.resourceId = this.resourceId;
 
       if (this.alarmLevel.length > 0) {
         const filters = [
@@ -349,13 +356,6 @@ export default {
     min-height: 150px;
     max-height: 450px;
     overflow: auto;
-  }
-}
-.imported-log-wrapper {
-  ::v-deep {
-    .timelineChart-container .chart-wrapper .chart-head {
-      display: none;
-    }
   }
 }
 </style>

@@ -7,20 +7,37 @@ class CollapseEdge extends EdgeTool {
     this.unCollapseEdge = [];
     this.getParrallelEdge();
   }
-  // 工具栏操作-折叠多链路
+  // 工具栏操作-多链路折叠
   collapseMultiEdge({ graph }) {
+    const mode = graph.getCurrentMode();
+    if (mode !== "default") {
+      return;
+    }
     this.collapseEdges = [];
     this.unCollapseEdge = [];
     Object.keys(this.multiEdges).forEach((key) => {
+      let shouldHide = false;
       // key 包含了 id-to-id 其实是两个端点，后面有用
       const edges = this.multiEdges[key];
       edges.forEach((edge) => {
         const edgeItem = graph.findById(edge.id);
-        if (edgeItem) {
+        const source = graph.findById(edge.source);
+        const target = graph.findById(edge.target);
+        const sourceModel = source.getModel();
+        const targetModel = target.getModel();
+        if (!!sourceModel.comboId || !!targetModel.comboId) {
+          shouldHide = true;
+        } else {
+          shouldHide = false;
+        }
+        if (edgeItem && !shouldHide) {
           graph.hideItem(edgeItem);
           this.unCollapseEdge.push(edgeItem);
         }
       });
+      if (shouldHide) {
+        return;
+      }
 
       // 分离key，基于key的分离结果创建新的链路，该链路的数据，取决于edges里面的alarmCount 和 maxLevel 的最大值
       const [source, target] = key.split("-");
@@ -29,9 +46,6 @@ class CollapseEdge extends EdgeTool {
 
       // 遍历所有边，找出alarmCount和maxLevel的最大值
       edges.forEach((edge) => {
-        if (edge.alarmCount > maxAlarmCount) {
-          maxAlarmCount = edge.alarmCount;
-        }
         if (edge.maxLevel > maxLevel) {
           maxLevel = edge.maxLevel;
         }
@@ -39,7 +53,7 @@ class CollapseEdge extends EdgeTool {
 
       // 合并链路求总共的告警数量
       edges.forEach((edge) => {
-        if (edge.maxLevel === maxLevel) {
+        if (edge.alarmCount) {
           maxAlarmCount += edge.alarmCount;
         }
       })

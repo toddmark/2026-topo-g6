@@ -62,7 +62,7 @@ const TopoCombo = (options, unregister) => {
               ...style,
               fill: "#fff",
               opacity: 1,
-              x: style.width / 2 + 10,
+              x: style.width / 20,
               y: 0,
               r: 10,
               symbol: cfg.collapsed ? expandIcon : collapseIcon,
@@ -100,7 +100,7 @@ const TopoCombo = (options, unregister) => {
           (ele) => ele.get("name") === "combo-marker-shape"
         );
         if (rightHandle) {
-          rightHandle.attr({ stroke: style.fill });
+          rightHandle.attr({ stroke: '#39ADFF'});
         }
 
         this.updateLabelText(cfg, group);
@@ -182,7 +182,7 @@ const TopoCombo = (options, unregister) => {
                 break;
               case "mid-bottom":
                 x = 0;
-                y = style.height / 2;
+                y = style.height / 2 + fontSizeGap;
                 break;
               case "right-top":
                 x = style.width / 2 + textWidth / 2;
@@ -200,7 +200,7 @@ const TopoCombo = (options, unregister) => {
           }
 
           if (labelPos === "inner" && collapsed) {
-            showLabel = false;
+            // showLabel = false;
           }
 
           if (collapsed) {
@@ -211,7 +211,7 @@ const TopoCombo = (options, unregister) => {
 
           labelText.attr({
             opacity: showLabel ? 1 : 0,
-            fill: ref.$$theme === "dark" ? "#fff" : "#000",
+            fill: formatTextColor({fill: cfg.labelCfg.style.fill, ref}),
             x: Math.round(x),
             y: Math.round(y),
             fontSize: Math.round(fontSize),
@@ -234,7 +234,7 @@ const TopoCombo = (options, unregister) => {
             //如果显示折叠图片，那么需要重新计算 collapsedIcon 位置
             // const { width, height } = collapsedIcon.getBBox();
             collapsedIcon.attr({
-              x: -width / 2,
+              x: -width / 2 + 6,
               y: 35 - height,
             });
           }
@@ -292,6 +292,7 @@ const TopoCombo = (options, unregister) => {
                 radius: 3,
                 stroke: "#00B5FF",
               },
+              capture: false,
               name: "combo-selected-rect",
               draggable: true,
             });

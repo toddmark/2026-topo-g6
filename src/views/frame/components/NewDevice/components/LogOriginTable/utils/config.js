@@ -47,6 +47,7 @@ export const getTableConfig = (args = {}) => {
         listKey: "details",
         path: "portName",
         widthFixed: true,
+        tooltipSwitchOpening: false,
       },
     ],
     sort: { column: "updatedTime", order: "desc" },

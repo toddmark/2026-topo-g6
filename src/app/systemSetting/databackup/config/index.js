@@ -142,3 +142,5 @@ export const daysOfMonthMap = list2Map({
   list: daysOfMonthOptions,
   key: "value",
 });
+
+export const overallOptions = [{label: '仅必要数据',value: false},{label: '完整备份', value: true}];

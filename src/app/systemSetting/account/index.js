@@ -431,8 +431,6 @@ export default {
               });
               this.closeResetDialog();
               this.$refs.table.reloadData();
-              // 当密码重置成功时，需要调用 AccountChangeDialog 组件来做提示
-              this.accountChangeVisible = true;
             } else {
               this.$errorTip(res.message);
             }

@@ -59,7 +59,7 @@ export default {
       this.deleteGroup = [];
       this.singleModel = null;
     },
-    virtualNodeDelete() {
+    virtualNodeDelete(event) {
       this.visible = true;
       this.type = 'virtual-node';
       this.isResource = false;
@@ -69,6 +69,17 @@ export default {
       this.type = 'resource-node-delete';
       this.deleteItems = deleteItems;
       this.deleteGroup = deleteGroup;
+
+      // 单个链路删除，且是资源的，直接默认删除资源
+      if (deleteItems.length === 1) {
+        const edge = deleteItems[0];
+        if (edge.getType() === 'edge') {
+          if (edge.getModel().resourceId) {
+            this.checkDeleteResource = true;
+            this.isResource = false;
+          }
+        }
+      }
     },
     singleNodeDelete(model) {
       this.visible = true;
@@ -81,6 +92,12 @@ export default {
         sourceType: 'component',
         callback: () => {
           this.topoRef.save(() => { });
+          if (this.topoRef.$refs.topoTool) {
+            this.topoRef.$refs.topoTool.activeType = '';
+          }
+          if (this.topoRef.$refs.rightAttrBox) {
+            this.topoRef.$refs.rightAttrBox.drawer = false;
+          }
         }
       });
     },
@@ -127,6 +144,7 @@ export default {
       }
 
       this.visible = false;
+      this.init();
     },
     cancel() {
       this.visible = false;

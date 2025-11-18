@@ -114,6 +114,7 @@
               :style="`
               background-color: ${__getAlarmLevelColorValue(item.level)};
               margin-right: 2px;
+              color: ${item.level === 2 ? '#5E4A0A' : '#fff'};
               `"
             >
               {{ item.count > 99 ? 99 : item.count }}
@@ -408,17 +409,12 @@ export default {
 
               item.treeId = `${item.id}-${item.isLeaf}`;
               item.level = level;
-              // if (item.alarmCount?.length > 0) {
-              //   // !告警等级越小，告警等级越高
-              //   const maxLevel = Math.max(
-              //     ...item.alarmCount.map((item) => item.level)
-              //   );
-              //   const maxCount = item.alarmCount.filter(
-              //     (item) => item.level === maxLevel
-              //   )[0];
-              //   item.maxAlarmLevel = maxLevel;
-              //   item.maxAlarmCount = maxCount.count > 99 ? 99 : maxCount.count;
-              // }
+              if (item.alarmCount?.length > 0) {
+                // !告警等级越小，告警等级越高
+                // [ { "count": 61, "level": 3 }, { "count": 9, "level": 5 }, { "count": 15, "level": 4 }, { "count": 2, "level": 1 } ]
+                // item.alarmCount 的格式如上，要求按照 level 降序排序
+                item.alarmCount.sort((a, b) => b.level - a.level);
+              }
 
               if (
                 !window.localStorage.getItem("currentTopoNode") &&
@@ -1018,6 +1014,10 @@ export default {
   // border-right: 1px solid var(--leftside-body-border-color);
   height: calc(100vh - 130px);
   background-color: var(--left-menu-bg);
+
+  @media screen and (max-width: 1024px) {
+    height: calc((100vh - 130px) * 1.45);
+  }
   .search-panel {
     position: relative;
     width: calc(100% - 36px);

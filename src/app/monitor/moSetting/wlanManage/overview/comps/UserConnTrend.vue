@@ -86,6 +86,7 @@ export default {
       let res = null
       let xData = [];
       let XDataValue = [];
+      this.page = [];
       res = await wlanService.wlanAcLinkTrend({
         "beginTime": this.form.beginTime,
         "endTime": this.form.endTime
@@ -147,6 +148,7 @@ export default {
           xAxis: {
             type: 'category',
             data: xData,
+            boundaryGap: false, // 添加此行，使数据从坐标轴两端开始显示
             axisLine: {
               "lineStyle": {
                 "color": this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"

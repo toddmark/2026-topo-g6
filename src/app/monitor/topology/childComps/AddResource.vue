@@ -38,7 +38,7 @@
     </hite-dialog>
 
     <hite-dialog
-      title="添加资源"
+      title="新增资源"
       :visible.sync="visible"
       width="70%"
       top="10vh"

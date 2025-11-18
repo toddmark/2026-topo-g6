@@ -19,7 +19,7 @@ export const getFilterTreeData = (args = {}) => {
   const filteredTree = filterTree({
     root,
     ifDeleteEmptyChildren: false,
-    condition: ({ node, level }) => {
+    condition: ({ node, level, parent }) => {
       // 如果该节点被设置为隐藏
       const isIgnore = ignore.some((item) => {
         return item.toUpperCase() === node.name.toUpperCase();
@@ -29,10 +29,7 @@ export const getFilterTreeData = (args = {}) => {
         return false;
       }
 
-      // 如果该节点被设置为隐藏
-      if (node.settings.hidden) {
-        return false;
-      } else if (
+      if (
         temp["cmdb:resource:" + node.name + ":view"] ||
         vm.$ifLikeAdministrator()
       ) {

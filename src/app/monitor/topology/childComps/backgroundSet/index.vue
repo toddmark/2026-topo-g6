@@ -319,11 +319,12 @@ export default {
 .uploadBg-text-info {
   position: relative;
   top: 2px;
-  color: #8c8c8c;
+  color: var(--basic-font-color);
 }
 
 .selected-list {
   margin-top: 20px;
+  color: var(--basic-font-color);
 }
 </style>
 <style lang="scss">
@@ -336,6 +337,9 @@ export default {
 .background-set-upload-list {
   .el-upload.el-upload--text {
     display: none;
+  }
+  .el-upload-list__item-name {
+    color: var(--basic-font-color);
   }
 }
 </style>

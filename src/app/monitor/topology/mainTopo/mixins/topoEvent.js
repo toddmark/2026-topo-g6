@@ -694,7 +694,9 @@ export default {
       });
 
       graph.on("combo:dragend", (evt) => {
-        this.$refs.topoTool.showSaveTip = true;
+        if (this.$refs.topoTool.showSaveTip) {
+          this.$refs.topoTool.showSaveTip = true;
+        }
         this.unSaveChange = true;
         // this.graph.get('canvas').set('localRefresh', true)
         const { item } = evt;
@@ -788,37 +790,29 @@ export default {
 
     sortLayerOrder(fn) {
       setTimeout(() => {
-        // this.graph.getCombos()?.forEach(item => {
-        //   item.toBack();
-        // })
         if (!this.graph) {
           return;
         }
-        const combosCount = this.graph.getCombos()?.length;
-        if (!this.isDraging && combosCount > 0) {
-          this.graph.updateCombos();
-          // 所谓：功能越多，代码越多; 代码越多，bug越多; bug越多，功能越少。故：功能越多，功能越少
-          // 下面这就是如此。就这样吧，增熵解万物
-          // NMS2-9965 组中有两个设备，这两个设备与组外同一个设备有链路时，点收起组，点击保存，链路会画偏
-          this.graph.getCombos()?.forEach(item => {
-            const model = item.getModel();
-            if (model.collapsed) {
-              this.graph.expandCombo(item);
-              this.graph.collapseCombo(item);
-            }
-          })
-        }
+        // 2025.11.28 以后删除
+        // const combosCount = this.graph.getCombos()?.length;
+        // if (!this.isDraging && combosCount > 0) {
+        //   return;
+        //   this.graph.updateCombos();
+        //   // 所谓：功能越多，代码越多; 代码越多，bug越多; bug越多，功能越少。故：功能越多，功能越少
+        //   // 下面这就是如此。就这样吧，增熵解万物
+        //   // NMS2-9965 组中有两个设备，这两个设备与组外同一个设备有链路时，点收起组，点击保存，链路会画偏
+        //   this.graph.getCombos()?.forEach(item => {
+        //     const model = item.getModel();
+        //     if (model.collapsed) {
+        //       this.graph.expandCombo(item);
+        //       this.graph.collapseCombo(item);
+        //     }
+        //   })
+        // }
+        //end 2025.11.28 以后删除
         if (fn) {
           fn();
         }
-        // this.graph.get('canvas').set('localRefresh', true)
-        // this.graph.getCombos()?.forEach((item) => {
-        //   item.toBack();
-        // });
-
-        // this.graph.getEdges()?.forEach((item) => {
-        //   item.toFront();
-        // });
 
         this.graph.getNodes()?.forEach((item) => {
           const model = item.getModel();

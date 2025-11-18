@@ -45,13 +45,17 @@
           </hite-form-item>
 
           <hite-form-item :label="linkLabelOptions[1].label" iStyle=".">
-            <hite-input
-              :maxlength="50"
-              @blur="updateNodeInfo"
-              :value="form.config.resourceInfo.label"
-              :class="form.resourceId && 'multi-label-input'"
-              readonly
-            ></hite-input>
+            <span
+              @click="toResourcePickerClick"
+            >
+              <hite-input
+                :maxlength="50"
+                @blur="updateNodeInfo"
+                :value="form.config.resourceInfo.label"
+                :class="form.resourceId && 'multi-label-input blue-link'"
+                readonly
+              ></hite-input>
+            </span>
             <hite-checkbox
               class="multi-label-checkbox"
               :value="labelChecked"
@@ -228,9 +232,10 @@
           />
         </hite-form-item>
       </el-collapse-item>
-      <el-collapse-item v-if="form.resourceId" title="资源信息" name="2">
+      <el-collapse-item v-show="false" v-if="form.resourceId" title="资源信息" name="2">
         <hite-form-item label="关联资源" iStyle=".">
           <resource-picker
+            ref="resourcePicker"
             v-model="form.resourceId"
             @change="resourceChange"
             meta="Link"
@@ -679,6 +684,13 @@ export default {
       this.form.showLabel = !this.form.showLabel;
       this.emitUpdateNodeInfo();
     },
+
+    toResourcePickerClick() {
+      const fnToDetail = this.$refs.resourcePicker.toDetail;
+      if (typeof fnToDetail === 'function') {
+        fnToDetail(this.form.config.resourceInfo);
+      }
+    },
   },
 };
 </script>
@@ -705,7 +717,7 @@ export default {
 
 .edge-edit-picker {
   ::v-deep .font-color-outer-wrapper {
-    width: 180px;
+    width: 200px;
     height: 32px;
   }
   ::v-deep .color-eye {

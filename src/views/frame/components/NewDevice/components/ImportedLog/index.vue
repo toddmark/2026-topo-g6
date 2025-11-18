@@ -230,7 +230,7 @@
         top: 50%;
         transform: translate(-50%, -50%);
         width: 300px;
-        background: #fff;
+        background: var(--basic-bg-color);
         border-radius: 8px;
       }
       .loading-icon {

@@ -19,6 +19,9 @@ class EdgeTool {
     ) {
       return getLinkSubTitleColor();
     }
+    if (!edgeModel.config.linkSubTitleBgColor) {
+      return getLinkSubTitleColor();
+    }
     return edgeModel.config?.linkSubTitleBgColor || "#fff";
   }
 
@@ -60,6 +63,32 @@ class EdgeTool {
           "topo-quadratic"
         );
       }
+    });
+  }
+
+  showControlPoints(graph) {
+    graph.getEdges().forEach((edge) => {
+      const { style } = edge.getModel();
+      edge.update({
+        style: {
+          ...style,
+          lineAppendWidth: 16,
+        },
+        hideControlPoints: false,
+      });
+    });
+  }
+
+  hideControlPoints(graph) {
+    graph.getEdges().forEach((edge) => {
+      const { style } = edge.getModel();
+      edge.update({
+        style: {
+          ...style,
+          lineAppendWidth: 0,
+        },
+        hideControlPoints: true,
+      });
     });
   }
 }

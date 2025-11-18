@@ -66,7 +66,7 @@
       </el-tooltip>
 
       <!-- 快照 -->
-      <el-tooltip key="snapshot" content="快照" placement="bottom">
+      <el-tooltip key="snapshot" content="截图" placement="bottom">
         <span @click="clickToolItem('snapshot')" class="tools-item">
           <hite-svg-theme :icon="'#icon-kuaizhao'" />
         </span>
@@ -123,16 +123,7 @@
 
               <div class="help-item">
                 <div class="help-item-img">
-                  <svg-icon icon-class="lldp-loop-block-link" style="width: 60px; height: 20px;" />
-                </div>
-                <div class="help-item-text">
-                  环网阻塞链路
-                </div>
-              </div>
-
-              <div class="help-item">
-                <div class="help-item-img">
-                  <svg-icon icon-class="lldp-loop-block-port" style="width: 60px; height: 20px;" />
+                  <img src="@static/images/topo/help/rBlockPort.svg" alt="" />
                 </div>
                 <div class="help-item-text">
                   阻塞链路与端口

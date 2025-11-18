@@ -150,10 +150,12 @@ export default {
               this.isEdit
             );
           }
-          // 确认后是否自动关闭弹层，默认是
-          if (this.autoCloseAfterConfirm) {
-            this.toggleVisible();
-          }
+          // // 确认后是否自动关闭弹层，默认是
+          // if (this.autoCloseAfterConfirm) {
+          //   if (this.dialogVisible === true) {
+          //     this.toggleVisible();
+          //   }
+          // }
         }
       });
     },

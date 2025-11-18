@@ -1185,46 +1185,64 @@ const formatEdgeLabel = (edgeModel) => {
 const formatEdgeColor = (edgeModel, options) => {
   let { deviceOff, style, workingState, stpStatus, maxLevel, monitorState } =
     edgeModel;
-  let { AlarmLevel, alarmFilter } = options;
+  let { AlarmLevel, alarmFilter, mode } = options;
 
-  let result = {
-    stroke: "#5dbc50",
-    lineDash: style.lineDash,
-  };
+  // 编辑态直接返回绿色
+  if (mode === 'editNode') {
+    return {
+      stroke: "#5dbc50",
+      lineDash: style.lineDash,
+    }
+  }
 
-  //!颜色优先级： 一端离线 = 离线状态 < 告警等级
+  //!颜色优先级： 环网链路阻塞 < 离线状态 = 一端离线 < 告警等级
 
   if (!alarmFilter) {
     alarmFilter = 1;
   }
 
-  // 离线状态
-  if (stpStatus && EdgeTool.isBlockLink(edgeModel)) {
-    // 环网链路阻塞，绿色
-    result.stroke = "#5dbc50";
-    result.lineDash = 4;
-  } else if (workingState?.toUpperCase() === "OFFLINE") {
-    result.stroke = "#EC3F3F"; //red
-    result.lineDash = 1;
-  } else {
-    // result.stroke = "#5dbc50"; // green
-  }
-
-  // 一端离线
-  if (deviceOff) {
-    result.stroke = "#ec3f3f";
-  }
-
-  // 告警等级
+  // 告警等级（最高优先级）
   if (
     AlarmLevel[maxLevel]?.color &&
     maxLevel >= alarmFilter &&
     monitorState !== "0"
   ) {
-    result.stroke = AlarmLevel[maxLevel]?.color;
+    return {
+      stroke: AlarmLevel[maxLevel]?.color,
+      lineDash: style.lineDash,
+    };
   }
 
-  return result;
+  // 一端离线（中等优先级）
+  if (deviceOff) {
+    return {
+      stroke: "#ec3f3f",
+      lineDash: style.lineDash,
+    };
+  }
+
+  // 离线状态（中等优先级）
+  if (workingState?.toUpperCase() === "OFFLINE") {
+    return {
+      stroke: "#EC3F3F", //red
+      lineDash: 1,
+    };
+  }
+
+  // 环网链路阻塞（最低优先级）
+  if (stpStatus && EdgeTool.isBlockLink(edgeModel)) {
+    // 环网链路阻塞，绿色
+    return {
+      stroke: "#5dbc50",
+      lineDash: 4,
+    };
+  }
+
+  // 默认返回绿色
+  return {
+    stroke: "#5dbc50",
+    lineDash: style.lineDash,
+  };
 };
 
 // combo收起时，逻辑链路颜色
@@ -1445,6 +1463,7 @@ const globalConfigApplyElement = (model, config, options = {}) => {
     lineFontSize = 12,
     lineTextColor,
     linkLabelType,
+    linkSubTitleBgColor,
   } = config;
 
   if (model.type.includes("node")) {
@@ -1786,7 +1805,8 @@ const isIpInSubNet = (ip, subnet) => {
 };
 
 const getSpecialNodes = (graph) => {
-  const cacheRemoveNodes = [];
+  const cacheRemoveFloatBgNodes = [];
+  const cacheRemoveLockedNodes = [];
   const cacheRemoveEdges = [];
   const floatBgNodes = graph
     .getNodes()
@@ -1798,20 +1818,21 @@ const getSpecialNodes = (graph) => {
     FloatBgNodesTool: {
       remove() {
         floatBgNodes.forEach((node) => {
-          cacheRemoveNodes.push(node.getModel());
+          cacheRemoveFloatBgNodes.push(node.getModel());
           graph.removeItem(node);
         });
       },
       add() {
-        cacheRemoveNodes.forEach((node) => {
-          graph.addItem("node", node);
+        cacheRemoveFloatBgNodes.forEach((node) => {
+          let addNode = graph.addItem("node", node);
+          addNode.toBack();
         });
       }
     },
     LockedNodesTool: {
       remove() {
         lockedNodes.forEach((node) => {
-          cacheRemoveNodes.push(node.getModel());
+          cacheRemoveLockedNodes.push(node.getModel());
           cacheRemoveEdges.push(
             ...node.getEdges().map((edge) => edge.getModel())
           );
@@ -1821,7 +1842,7 @@ const getSpecialNodes = (graph) => {
       add() {
         // 这里应该优化为布局结束后回调 additem
         setTimeout(() => {
-          cacheRemoveNodes.forEach((node) => {
+          cacheRemoveLockedNodes.forEach((node) => {
             let revertItem = graph.addItem("node", node);
             if (node.config.isLock) {
               revertItem.lock();
