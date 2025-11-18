@@ -188,7 +188,7 @@
             <el-tooltip
               content="删除"
               placement="bottom"
-              v-if="data.isLeaf && data.flag === '1'"
+              v-if="data.isLeaf && data.flag === '1' && data.type !== 'role'"
               v-permission="[`topology:id:${data.id}:del`]"
               :enterable="false"
             >
