@@ -2,7 +2,8 @@ import Vue from "vue";
 import { TOPO_NODE } from "@/app/components/topoBox/utils/constant";
 import store from "@/store/index";
 import { preorderTraversal } from "@/utils/tree";
-import { ACCESS } from "../../ipAccessTag/utils/constant";
+import { ACCESS, NON_ACCESS } from "../../ipAccessTag/utils/constant";
+import { BINDING, UNBINDING } from "../../ipBindingTag/utils/constant";
 
 const BUSSINESS_TYPE = "bussiness_type";
 
@@ -18,7 +19,11 @@ export const getTableConfig = (params = {}) => {
     columns: [
       {
         name: "ip",
-        label: "IP地址", type: "IP", width: 150, dataType: "IP", widthFixed: true,
+        label: "IP地址",
+        type: "IP",
+        width: 150,
+        dataType: "IP",
+        widthFixed: true,
       },
       {
         name: "ipStatus",
@@ -30,12 +35,26 @@ export const getTableConfig = (params = {}) => {
         search: true,
       },
       {
-        name: "accessAndBingding",
-        label: "监控状态",
+        name: "ipAccess",
+        label: "准入",
         type: "template",
-        search: false,
-        sortable: false,
-        width: 150,
+        width: 85,
+        widthFixed: true,
+        options: [
+          { value: ACCESS, label: "准入" },
+          { value: NON_ACCESS, label: "非准入" },
+        ],
+      },
+      {
+        name: "ipBinding",
+        label: "绑定",
+        type: "template",
+        width: 85,
+        widthFixed: true,
+        options: [
+          { value: BINDING, label: "绑定" },
+          { value: UNBINDING, label: "未绑定" },
+        ],
       },
       {
         name: "mac",

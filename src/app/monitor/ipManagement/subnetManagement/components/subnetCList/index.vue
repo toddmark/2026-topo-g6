@@ -11,9 +11,8 @@
           class="ip-allocation"
           key="ipAllocation"
           @click="batchAllocate"
-        >IP分配
-        </hite-button
-        >
+          >IP分配
+        </hite-button>
         <el-dropdown
           class="dropdown-btn"
           key="bindingSwitch"
@@ -45,11 +44,7 @@
           </el-dropdown-menu>
         </el-dropdown>
         <span class="scan-tip-container">
-        <scan-btn
-          v-if="node"
-          :node="node"
-          @start="start"
-        ></scan-btn>
+          <scan-btn v-if="node" :node="node" @start="start"></scan-btn>
         </span>
       </template>
       <template #headers-right>
@@ -97,14 +92,26 @@
           </template>
           <template v-else>-</template>
         </template>
-        <template v-else-if="data.column.name == 'accessAndBingding'">
+        <template v-else-if="data.column.name == 'ipAccess'">
           <div class="tags-container">
-            <ip-access-tag v-if="data.row.ipAccess" key="accessTag" :data="data.row" />
-            <ip-binding-tag v-if="data.row.ipBinding" key="bindingTag" :data="data.row" />
+            <ip-access-tag
+              v-if="data.row.ipAccess"
+              key="accessTag"
+              :data="data.row"
+            />
+          </div>
+        </template>
+        <template v-else-if="data.column.name == 'ipBinding'">
+          <div class="tags-container">
+            <ip-binding-tag
+              v-if="data.row.ipBinding"
+              key="bindingTag"
+              :data="data.row"
+            />
           </div>
         </template>
         <template v-if="data.column.name == 'mac'">
-          <hite-cell-tooltip :value="getDisplayMac({ row: data.row })"/>
+          <hite-cell-tooltip :value="getDisplayMac({ row: data.row })" />
         </template>
         <template v-if="data.column.name == 'resourceLabel'">
           <hite-cell-tooltip
@@ -252,14 +259,14 @@
 
     .btn-group {
       .input-with-select {
-        width: 200px
+        width: 200px;
       }
     }
 
     .scan-progress {
       float: left;
       margin-left: 4px;
-      margin-top: 10px
+      margin-top: 10px;
     }
   }
 }
@@ -320,5 +327,10 @@
   .el-button {
     min-width: 72px;
   }
+}
+
+.tags-container {
+  display: flex;
+  justify-content: center;
 }
 </style>
