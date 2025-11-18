@@ -487,6 +487,9 @@ export default {
             }
           });
 
+          // 更新 combo 的位置
+          this.graph.updateCombos();
+
           // this.$nextTick(() => {
           //   // http://192.168.7.24:8585/browse/NMS2-1390?filter=10306
           //   const saveData = this.graph.save();
