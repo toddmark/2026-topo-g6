@@ -32,6 +32,7 @@ export default {
       form: {
         deleted: false,
       },
+      confirmLoading: false,
     };
   },
   methods: {
@@ -45,6 +46,7 @@ export default {
       let success = false;
       let message = "";
 
+      this.confirmLoading = true;
       // 恢复全部
       if (recoverAll) {
         // 恢复部分
@@ -62,6 +64,8 @@ export default {
         success = result.success;
         message = result.message;
       }
+
+      this.confirmLoading = false;
 
       if (success) {
         this.$success("操作成功");
