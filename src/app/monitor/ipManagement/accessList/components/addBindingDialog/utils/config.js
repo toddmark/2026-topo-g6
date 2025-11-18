@@ -4,7 +4,7 @@
  */
 export const getTableConfig = () => {
   return {
-    height: 500,  // 表格高度
+    propHeight: 500,  // 表格高度
     selectMode: "multi",  // 多选模式
     refresh: {
       topics: "ip_manager_white_list",  // 刷新主题
