@@ -30,7 +30,9 @@
                 </hite-form-item>
                 <div aria-placeholder="placeholder" style="height: 74px"></div>
                 <hite-form-item>
-                  <hite-button type="primary" @click="backup">备份</hite-button>
+                  <hite-button type="primary"
+                    v-permission="['system:data_backup:export']"
+                  @click="backup">备份</hite-button>
                 </hite-form-item>
                 <el-divider></el-divider>
                 <hite-form-item label="状态">
@@ -123,6 +125,7 @@
                     type="primary"
                     @click="clickImport"
                     :disabled="importTimer !== null"
+                    v-permission="['system:data_backup:import']"
                     >导入</hite-button
                   >
                 </hite-form-item>
