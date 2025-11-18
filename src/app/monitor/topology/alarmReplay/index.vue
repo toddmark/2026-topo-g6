@@ -192,6 +192,7 @@
 <script src="./index.js"></script>
 
 <style lang="scss" scoped>
+@import "@/styles/mixin.scss";
 .alarm-replay {
   height: 100%;
   display: flex;
@@ -339,21 +340,11 @@
       margin-left: 8px;
     }
     .create-example-icon {
-      width: 0;
-      height: 0;
-      /* Downward equilateral triangle, side = 10px, height ~= 8.66px */
-      border-width: 10px 5px 0 5px;
-      border-style: solid;
-      border-color: #F84040 transparent  transparent transparent;
+      @include alarm-triangle-icon(down);
       margin-right: 2px;
     }
     .recover-example-icon {
-      width: 0;
-      height: 0;
-      /* Upward equilateral triangle, side = 10px, height ~= 8.66px */
-      border-width: 0 5px 10px 5px;
-      border-style: solid;
-      border-color: transparent transparent #4caf39 transparent;
+      @include alarm-triangle-icon(up);
       margin-right: 2px;
     }
   }
@@ -410,6 +401,35 @@
     // min-width: 100%;
   }
 }
+
+.help-tip-info {
+  color: var(--basic-font-color);
+  margin-left: 15px;
+  font-size: 14px;
+  .icon-alarm {
+    position: relative;
+    .create-icon {
+      position: absolute;
+      top: 6px;
+      @include alarm-triangle-icon(down);
+    }
+  }
+  .icon-recover {
+    position: relative;
+    .recover-icon {
+      position: absolute;
+      bottom: 4px;
+      @include alarm-triangle-icon(up);
+    }
+  }
+  .icon-help {
+    position: relative;
+    top: 5px;
+    width: 25px;
+    height: 25px;
+  }
+}
+
 </style>
 
 <style lang="scss">

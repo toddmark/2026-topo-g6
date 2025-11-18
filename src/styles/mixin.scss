@@ -49,3 +49,23 @@
     border-bottom: $transparent-border-style;
   }
 }
+
+// 抽象出的告警和恢复图标三角形样式
+@mixin alarm-triangle-icon($direction) {
+  width: 0;
+  height: 0;
+
+  @if $direction == down {
+    /* Downward equilateral triangle, side = 10px, height ~= 8.66px */
+    transform: translateX(-5.5px);
+    border-width: 10px 6px 0 6px;
+    border-style: solid;
+    border-color: #F84040 transparent transparent transparent;
+  } @else if $direction == up {
+    /* Upward equilateral triangle, side = 10px, height ~= 8.66px */
+    transform: translateX(-5.5px);
+    border-width: 0 6px 10px 6px;
+    border-style: solid;
+    border-color: transparent transparent #4caf39 transparent;
+  }
+}

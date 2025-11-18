@@ -27,6 +27,8 @@
 </template>
 <script src="./index.js"></script>
 <style lang="scss" scoped>
+@import "@/styles/mixin.scss";
+
 .time-range-slider {
   .timeline {
     position: relative;
@@ -102,14 +104,9 @@
           .create-icon {
             position: absolute;
             top: -12px;
-            left: 50%;
+            left: 1px;
             transform: translateX(-50%);
-            width: 0;
-            height: 0;
-            /* Downward equilateral triangle, side = 10px, height ~= 8.66px */
-            border-width: 10px 5px 0 5px;
-            border-style: solid;
-            border-color: #F84040 transparent  transparent transparent;
+            @include alarm-triangle-icon(down);
           }
         }
         .time-tick-recover {
@@ -117,15 +114,10 @@
           font-size: 20px;
           .recover-icon {
             position: absolute;
-            bottom: -34px;
-            left: 50%;
+            bottom: -30px;
+            left: 1px;
             transform: translateX(-50%);
-            width: 0;
-            height: 0;
-            /* Upward equilateral triangle, side = 10px, height ~= 8.66px */
-            border-width: 0 5px 10px 5px;
-            border-style: solid;
-            border-color: transparent transparent #4caf39 transparent;
+            @include alarm-triangle-icon(up);
           }
         }
       }
