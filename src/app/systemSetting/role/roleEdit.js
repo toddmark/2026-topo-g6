@@ -514,7 +514,7 @@ export default {
 
       this.topoPermission.tableData = tableData;
       // 根据拓扑图顺序处理数据排序
-      this.sortTopoTable();
+      this.sortAndCheckTopoTable();
     },
     initCheckMenu(datas, type) {
       for(let i = 0; i < datas.length; i++) {
@@ -1244,7 +1244,7 @@ export default {
       });
       return filteredData;
     },
-    sortTopoTable(){
+    sortAndCheckTopoTable(){
       const idList = this.topoPermission.tableData.map(item => item.resourceId);
       getByIdList(idList).then(res => {
         // 按照返回顺序排序
@@ -1252,8 +1252,15 @@ export default {
           const sortArr = [];
           res.data.forEach(item => {
             const findItem = this.topoPermission.tableData.find(i => i.resourceId == item.id);
+            if (item.type === 'role') {
+              // 资源限定：拓扑不可取消查看
+              findItem._disabled.view = true;
+              findItem._disabled.update = false;
+            }
             sortArr.push(findItem);
           })
+
+
           this.topoPermission.tableData = sortArr;
         }
       })
