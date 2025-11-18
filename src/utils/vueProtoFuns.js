@@ -555,6 +555,8 @@ export default {
     const ipRange = getArray(store.getters.userInfo.ipRange);
     return ipRange.length > 0
   },
+  // 判断ip是否在ipRange中
+  $includesIpRange: utils.includesIpRange,
   __newFilter({ column, comparison, params, condition, type }) {
     return filterUtils.newFilter({ column, comparison, params, condition, type })
   },
