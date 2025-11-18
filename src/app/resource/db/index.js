@@ -51,7 +51,12 @@ export default {
         ifExcludeResourceClass = true;
       }
 
-      return !ifExcludeResourceClass;
+      return (
+        !ifExcludeResourceClass &&
+        (this.$ifLikeAdministrator() || [
+          `cmdb:resource:${this.current.name}:edit`,
+        ])
+      );
     },
     showImportBtn() {
       let ifIncludeResourceClass = false;
@@ -65,7 +70,12 @@ export default {
         ifIncludeResourceClass = true;
       }
 
-      return ifIncludeResourceClass;
+      return (
+        ifIncludeResourceClass &&
+        (this.$ifLikeAdministrator() || [
+          `cmdb:resource:${this.current.name}:add`,
+        ])
+      );
     },
     showExport() {
       return this.$isShowExportButton({

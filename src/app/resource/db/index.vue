@@ -64,7 +64,7 @@
                   ><i class="iconfont">&#xe6fc;</i></el-button
                 >
                 <el-button
-                  v-if="showImportManagementInfoBtn"
+                  v-permission="showImportManagementInfoBtn"
                   class="icon-button"
                   key="importManagementInfo"
                   title="导入管理信息"
@@ -72,7 +72,7 @@
                   ><i class="iconfont">&#xe6fa;</i></el-button
                 >
                 <upload-excel
-                  v-if="showImportBtn"
+                  v-permission="showImportBtn"
                   class="import-btn icon-button"
                   key="import"
                   :onSuccess="importSuccess"
@@ -321,6 +321,8 @@
         width: 32px;
         height: 32px;
         margin-right: 0;
+        border: 1px solid var(--basic-border-color);
+        background: var(--left-menu-bg);
       }
     }
   }
