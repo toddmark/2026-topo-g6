@@ -1,6 +1,6 @@
 <template>
   <hite-dialog
-    :visible.sync="visible"
+    :visible="visible"
     :title="title"
     width="80%"
     height="80%"
@@ -12,39 +12,7 @@
   </hite-dialog>
 </template>
 
-<script>
-import Topograph from "../topoGraph/index.vue";
-
-export default {
-  name: 'LldpNeighborDiscovery',
-  components: {
-    Topograph
-  },
-  props: {
-    visible: {
-      type: Boolean,
-      default: false
-    },
-    topologyId: {
-      type: [Number, String],
-      default: ''
-    },
-    title: {
-      type: String,
-      default: 'LLDP邻居发现'
-    }
-  },
-  data() {
-    return {
-    }
-  },
-  methods: {
-    handleClose() {
-      this.$emit('update:visible', false)
-    }
-  }
-}
-</script>
+<script src="./index.js"> </script>
 
 <style lang="scss" scoped>
 .lldp-neighbor-discovery-container {

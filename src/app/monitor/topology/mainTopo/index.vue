@@ -106,7 +106,11 @@
     <DeviceControlVue ref="deviceControl" />
     <DeviceRefresh ref="deviceRefresh" @refreshTopo="refreshTopo" />
     <LinkRefresh ref="linkRefresh" @refreshTopo="refreshTopo" :graph="graph" />
-    <NeighborDiscovery v-if="neighborDiscoveryVisible" :visible="neighborDiscoveryVisible" />
+    <NeighborDiscovery
+      v-if="neighborDiscoveryVisible"
+      ref="neighborDiscovery"
+      :visible.sync="neighborDiscoveryVisible"
+    />
     <ResourcePerformanceView ref="resourcePerformanceView" @refreshTopo="refreshTopo" />
     <CurrAlarmDialog ref="currAlarmDialog" />
     <ImportPosition

@@ -228,7 +228,8 @@ async function contextEvent({ mainTopo, type, model, event }) {
       break;
 
     case "deviceLink":
-      mainTopo.$refs.linkRefresh.showDialog([model.resourceId]);
+      mainTopo.neighborDiscoveryVisible = true;
+      // mainTopo.$refs.neighborDiscovery.showDialog([model.resourceId]);
       break;
 
     // case "resourceDelete":
@@ -481,7 +482,8 @@ const getNodes = (mainTopo, event) => {
               const resourceIds = selectedNodes.map(
                 (item) => item.getModel().resourceId
               );
-              mainTopo.$refs.linkRefresh.showDialog(resourceIds);
+              // mainTopo.$refs.linkRefresh.showDialog(resourceIds);
+              mainTopo.neighborDiscoveryVisible = true;
             },
           });
         }
