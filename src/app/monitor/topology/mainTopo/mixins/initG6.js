@@ -1,4 +1,5 @@
 import G6 from "@antv/g6";
+import { defaultComboPadding } from "../../rightAttrBox/utils/constant";
 import registryTopoNode from "../../g6Assets/topoNode";
 import registryTopoNodeCard from "../../g6Assets/topoNodeCard";
 import registryTopoNodeTerminal from "../../g6Assets/topoNodeTerminal";
@@ -421,7 +422,7 @@ export default {
         defaultCombo: {
           type: "topo-combo",
           size: [30, 30],
-          padding: 30,
+          padding: defaultComboPadding,
           style: {
             stroke: "#548fed",
             fill: "#548fed",

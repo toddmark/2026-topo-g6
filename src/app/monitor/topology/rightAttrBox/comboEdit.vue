@@ -153,6 +153,7 @@
 <script>
 import ImgSetting from "@/app/components/imgSetting";
 import resourcePicker from "@/app/components/resource/picker/index.vue";
+import { defaultComboPadding } from "./utils/constant";
 
 export default {
   name: "ComboEdit",
@@ -165,7 +166,7 @@ export default {
       name: ["1", "2", "3", "4"],
       form: {
         label: "",
-        config: { labelPos: "inner", fontSize: 12, padding: 30 },
+        config: { labelPos: "inner", fontSize: 12, padding: defaultComboPadding },
         style: {
           fill: "",
           labelColor: "",
