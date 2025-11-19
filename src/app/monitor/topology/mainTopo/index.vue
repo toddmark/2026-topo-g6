@@ -384,6 +384,7 @@ export default {
       observerUtil: new ResizeObserverUtil(),
       lldpViewVisible: false,
       needToFitview: false,
+      miniMapInstance: null, // G6.Minimap
     };
   },
 
@@ -873,6 +874,16 @@ export default {
       this.getTopologyData(this.currentTopoId, params);
     },
 
+    // 重新渲染拓扑，用当前数据重新渲染，不会请求接口
+    pruneRefreshTopo() {
+      const { config } = this;
+      const currentTopoData = this.graph.save();
+
+      this.graph.data(currentTopoData);
+      this.graph.render();
+      this.initialMoving({ config });
+    },
+
     initialMoving(args = {}) {
       const { focus, zoom, config } = args;
 
@@ -901,6 +912,11 @@ export default {
         this.tempCanvasPos.canvasX = distance[0];
         this.tempCanvasPos.canvasY = distance[1];
       }
+    },
+
+    // 刷新 minimap
+    refreshMinimap() {
+      this.miniMapInstance?.updateCanvas();
     },
 
     lldpView() {
