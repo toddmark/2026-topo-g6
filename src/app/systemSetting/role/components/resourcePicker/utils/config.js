@@ -1,5 +1,7 @@
 export const tableConfig = (() => ({
   selectMode: "multi",
+  height: 600,
+  propHeight: 600,
   columns: [
     {
       name: "label",

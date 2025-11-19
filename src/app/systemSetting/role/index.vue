@@ -66,7 +66,6 @@
             <resource-picker
               v-if="resourceDialogVisible"
               ref="resourcePicker"
-              :read-only="false"
               @update:page="handleResourcePageUpdate"
               :resourceIds="resourceIds"
             />

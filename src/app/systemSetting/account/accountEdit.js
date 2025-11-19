@@ -439,9 +439,8 @@ export default {
       this.multipleSelectionAll = []
       let selectionAll = this.$refs.tableAll.getSelection()
       const result = checkRoleType({ selectionAll, tableRoleSelected: this.form.tableRoleSelected })
-      console.log(`☢️ ~ chooseRoleAll ~ result:`, result)
       if (!result) {
-        this.$message.error("限定角色不能与其他角色共同使用");
+        this.$errorTip("限定角色不能与其他角色共同使用");
         return;
       }
       this.multipleSelectionAll = selectionAll

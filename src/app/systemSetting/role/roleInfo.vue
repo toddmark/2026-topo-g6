@@ -164,11 +164,14 @@
                         ref="resourcetree"
                       >
                       </hite-tree>
-                      <ResourcePicker
-                        v-if="['resource'].includes(this.form.type)"
-                        :resourceIds="resourceIds"
-                        readOnly
-                      />
+
+                      <div class="resource-picker-container">
+                        <ResourcePicker
+                          v-if="['resource'].includes(this.form.type)"
+                          :resourceIds="resourceIds"
+                          readOnly
+                        />
+                      </div>
                     </div>
                     <div class="table-main" v-show="treeType=='topo'">
                       <topo-table
@@ -219,6 +222,14 @@
 
 <style lang="scss">
 .roleInfo-container {
+  .resource-picker-container {
+    height: 600px;
+    ::v-deep {
+      .main-table-container .table-content {
+        overflow: hidden;
+      }
+    }
+  }
   .hite-collapse .el-collapse-item__wrap .el-collapse-item__content {
     padding-bottom: 11px;
     .content {

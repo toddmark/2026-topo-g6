@@ -194,11 +194,13 @@
                         @check="handleCheck"
                       >
                       </hite-tree>
-                      <ResourcePicker
-                        v-if="['resource'].includes(this.form.type)"
-                        @update:page="handlePageUpdate"
-                        :resourceIds="tableDataBackToRole.resourceIds"
-                      />
+                      <div class="resource-picker-container">
+                        <ResourcePicker
+                          v-if="['resource'].includes(this.form.type)"
+                          @update:page="handlePageUpdate"
+                          :resourceIds="tableDataBackToRole.resourceIds"
+                        />
+                      </div>
                     </div>
                     <div class="table-main" v-show="treeType=='topo'">
                       <topo-table
@@ -294,6 +296,14 @@
     padding-left: 4px;
     border-radius: 4px;
     margin-bottom: 4px;
+  }
+  .resource-picker-container {
+    height: 600px;
+    ::v-deep {
+      .main-table-container .table-content {
+        overflow: hidden;
+      }
+    }
   }
 }
 </style>

@@ -41,7 +41,6 @@
 <script>
 import { tableConfig } from "./utils/config";
 import ResourcePickerDialog from "./ResourcePickerDialog.vue";
-import { mount } from "sortablejs";
 import resourceService from '@/api/cmdb/resourceService'
 
 export default {
@@ -84,7 +83,7 @@ export default {
         this.resourceIds.length > 0
       ) {
         // 调用 getResourcePeekById 方法获取数据
-        resourceService.getResourcePeekById(this.resourceIds)
+        resourceService.getResourcePeekById(this.resourceIds.map(item => Number(item)))
           .then((res) => {
             if (res && res.data) {
               this.page = res.data;
@@ -116,7 +115,7 @@ export default {
         return;
       }
 
-      this.$confirm(`确定要删除选中的${selections.length}个资源吗？`, "提示", {
+      this.$hiteConfirm(`确定要删除选中的${selections.length}个资源吗？`, "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
@@ -137,7 +136,7 @@ export default {
     },
 
     deleteResource(row) {
-      this.$confirm(`确定要删除资源"${row.label}"吗？`, "提示", {
+      this.$hiteConfirm(`确定要删除资源"${row.label}"吗？`, "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
@@ -172,7 +171,7 @@ export default {
 
 <style lang="scss" scoped>
 .resource-picker {
-  height: 600px;
+  height: 100%;
   ::v-deep {
     .btn-group-form__keywords {
       display: none;

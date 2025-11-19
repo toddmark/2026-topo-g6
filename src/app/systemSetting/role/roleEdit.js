@@ -882,7 +882,6 @@ export default {
             this.form = res.data ? res.data : {}
             if (this.form.ipRange) {
               this.form.ipRange = this.form.ipRange.split(',');
-              this.tableConfigSelected.selectMode = false;
             }
             if (this.form.type === "resource") {
               this.tableDataBackToRole.resourceIds = res.data.resourceIds.split(',');
