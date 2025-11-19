@@ -106,8 +106,8 @@ export default {
 
       if (!event.item && event.target.isCanvas()) {
         let items = getCanvasMenu(this);
+        items = filterByPermission({ menuItems: items, self: this });
         if (items.length > 0) {
-          items = filterByPermission({ menuItems: items, self: this });
           this.$contextmenu({
             items,
             event,
