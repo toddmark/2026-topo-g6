@@ -113,7 +113,8 @@ function calculateNodePositions(newNodes, existingNodes, options = {}) {
  * @returns {boolean} 是否存在冲突
  */
 function checkPositionConflict(x, y, nodePositions, nodeSize) {
-  const threshold = nodeSize / 2 + 10; // 冲突阈值（节点半径+额外间距）
+  // 进一步增加冲突检测的阈值，确保更安全的间距
+  const threshold = nodeSize * 1.5; // 增加到1.5倍节点大小作为安全距离
 
   return nodePositions.some((pos) => {
     // 计算欧几里得距离
