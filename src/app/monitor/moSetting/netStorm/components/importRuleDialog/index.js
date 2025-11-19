@@ -23,8 +23,8 @@ export default {
       this.$emit("close");
     },
     importFileChanged(file) {
-      // 判断上传的文件是否为zip文件
-      if (file.raw.type === "application/zip") {
+      // 判断上传的文件是否为zip文件，使用后缀名判断
+      if (file.name.endsWith(".zip")) {
         this.uploadZip({ file });
       } else {
         this.parseOtherFile({ file });
