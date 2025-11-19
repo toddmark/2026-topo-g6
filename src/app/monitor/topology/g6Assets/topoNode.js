@@ -707,12 +707,11 @@ const TopoNode = (options, unregister) => {
 
             const fontSize = Math.round(12 * imgScale);
             // r - fontSize而不是r - fontSize / 2，是因为marker的y是0为圆心
-            const y = Math.round(r - fontSize);
 
             group.addShape('text', {
               attrs: {
                 x: width,
-                y,
+                y: 0,
                 textAlign: 'center',
                 textBaseline: 'middle',
                 text: Number(alarmCount) > 99 ? '99+' : alarmCount,
