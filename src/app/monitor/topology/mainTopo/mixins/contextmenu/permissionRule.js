@@ -18,8 +18,15 @@ const needCheckRules = [
   [
     // 创建拓扑图权限检查
     "createTopoGraph",
-    ({ self }) => {
+    ({ metaName, self }) => {
       return PermissionCheck.hasTopoAdd({ self });
+    },
+  ],
+  [
+    // 拓扑发现权限检查
+    "topo-discover",
+    ({ metaName, self }) => {
+      return PermissionCheck.hasDiscovery({metaName, self });
     },
   ],
   [
@@ -76,7 +83,6 @@ const needCheckRules = [
 ];
 
 const filterByPermission = ({ menuItems, self, metaName = "network" }) => {
-  console.log(`☢️ ~ filterByPermission ~ menuItems:`, menuItems)
   return menuItems.filter((item) => {
     const checkFilter = needCheckRules.find(
       (checkItem) => checkItem[0] === item.name

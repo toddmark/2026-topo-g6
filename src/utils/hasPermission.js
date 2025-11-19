@@ -5,6 +5,10 @@ const PermissionCheck = {};
 PermissionCheck.hasDiscovery = ({ metaName, self }) => {
   //权限控制
   const permissions = self.$store.getters.permissions;
+  if (self.isRoleTopo) {
+    return false;
+  }
+
   if (permissions) {
     if (!permissions.includes(`cmdb:resource:${metaName}:discover`)) {
       return false;
@@ -15,6 +19,7 @@ PermissionCheck.hasDiscovery = ({ metaName, self }) => {
   if (includeMetas.includes(metaName)) {
     return true;
   }
+
 
   return (
     !self.__isMeta(metaName, "Link") &&
@@ -34,6 +39,9 @@ PermissionCheck.hasTopoAdd = ({ self }) => {
 
 PermissionCheck.hasResourceAdd = ({ metaName = "network", self }) => {
   const permissions = self.$store.getters.permissions;
+  if (self.isRoleTopo) {
+    return false;
+  }
   if (permissions) {
     return permissions.includes(`cmdb:resource:${metaName}:add`);
   }
