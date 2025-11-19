@@ -28,6 +28,7 @@ import {
 } from "./utils/config";
 import { querySubnetIp } from "./utils/request";
 import { ACCESS } from "../ipAccessTag/utils/constant";
+import { BINDING } from "../ipBindingTag/utils/constant";
 
 export default {
   name: "Checkerboard",
@@ -85,6 +86,7 @@ export default {
       monitorStatusDialogCfg: getMonitorStatusDialogCfg(),
       act: getDefaultConfig(),
       ACCESS,
+      BINDING,
     };
   },
   computed: {

@@ -167,6 +167,23 @@
                       </hite-placeholder>
                     </div>
                     <div class="tooltip-form-item">
+                      <div class="tooltip-form-label">绑定：</div>
+                      <hite-placeholder
+                        :value="item.ipBinding === BINDING ? '是' : '否'"
+                        use-default-slot
+                      >
+                        <div
+                          class="tooltip-form-value"
+                          :class="{
+                            'tooltip-form-value-green': item.ipBinding === BINDING,
+                            'tooltip-form-value-offline': item.ipBinding !== BINDING,
+                          }"
+                        >
+                          {{ item.ipBinding === BINDING ? "是" : "否" }}
+                        </div>
+                      </hite-placeholder>
+                    </div>
+                    <div class="tooltip-form-item">
                       <div class="tooltip-form-label">在线状态：</div>
                       <hite-placeholder
                         :value="getIpStatusValue({ data: item })"
