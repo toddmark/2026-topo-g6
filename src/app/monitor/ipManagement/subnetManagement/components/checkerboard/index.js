@@ -27,6 +27,7 @@ import {
   getIpAllocateDialogConfig,
 } from "./utils/config";
 import { querySubnetIp } from "./utils/request";
+import { ACCESS } from "../ipAccessTag/utils/constant";
 
 export default {
   name: "Checkerboard",
@@ -83,6 +84,7 @@ export default {
       },
       monitorStatusDialogCfg: getMonitorStatusDialogCfg(),
       act: getDefaultConfig(),
+      ACCESS,
     };
   },
   computed: {
@@ -178,9 +180,9 @@ export default {
     },
     getItemWhitelistedClass(item) {
       const itemClass = {};
-      const { ipBinding } = item;
+      const { ipAccess } = item;
 
-      if (ipBinding === 1) {
+      if (ipAccess === ACCESS) {
         itemClass["ip-address-status-item-whitelisted-truely"] = true;
       }
 

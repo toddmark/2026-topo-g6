@@ -152,17 +152,17 @@
                     <div class="tooltip-form-item">
                       <div class="tooltip-form-label">准入：</div>
                       <hite-placeholder
-                        :value="item.ipBinding === 1 ? '是' : '否'"
+                        :value="item.ipAccess === ACCESS ? '是' : '否'"
                         use-default-slot
                       >
                         <div
                           class="tooltip-form-value"
                           :class="{
-                            'tooltip-form-value-green': item.ipBinding === 1,
-                            'tooltip-form-value-offline': item.ipBinding !== 1,
+                            'tooltip-form-value-green': item.ipAccess === ACCESS,
+                            'tooltip-form-value-offline': item.ipAccess !== ACCESS,
                           }"
                         >
-                          {{ item.ipBinding === 1 ? "是" : "否" }}
+                          {{ item.ipAccess === ACCESS ? "是" : "否" }}
                         </div>
                       </hite-placeholder>
                     </div>
