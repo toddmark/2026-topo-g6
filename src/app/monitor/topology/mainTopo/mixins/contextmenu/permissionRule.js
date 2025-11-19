@@ -61,21 +61,22 @@ const needCheckRules = [
     // 连接设备
     "downLinkNode",
     ({ metaName, self }) => {
-      // not resource role be use
+      // attention not resource role be use
       return !PermissionCheck.isResourceRole({ metaName, self });
     },
   ],
   [
-    // 连接设备
+    // 链路识别
     "deviceLink",
     ({ metaName, self }) => {
-      // not resource role be use
+      // attention not resource role be use
       return !PermissionCheck.isResourceRole({ metaName, self });
     },
   ]
 ];
 
 const filterByPermission = ({ menuItems, self, metaName = "network" }) => {
+  console.log(`☢️ ~ filterByPermission ~ menuItems:`, menuItems)
   return menuItems.filter((item) => {
     const checkFilter = needCheckRules.find(
       (checkItem) => checkItem[0] === item.name

@@ -240,7 +240,7 @@
 
       <!-- 添加资源 -->
       <template v-if="isEdit">
-        <el-tooltip v-if="!$isResourceRole() && $$hiteConfig.topo.config.toolbar.showAddResource && !isSubnet" key="addResource"
+        <el-tooltip v-if="!isRoleTopo && $$hiteConfig.topo.config.toolbar.showAddResource && !isSubnet" key="addResource"
           content="添加资源" placement="bottom">
           <span class="tools-item">
             <el-popover placement="bottom-start" trigger="click" :visible-arrow="false">
@@ -253,7 +253,7 @@
           </span>
         </el-tooltip>
 
-        <el-tooltip v-if="!$isResourceRole() && !isSubnet" key="addPhyNode" content="点击添加物理图元" placement="bottom">
+        <el-tooltip v-if="!isRoleTopo && !isSubnet" key="addPhyNode" content="点击添加物理图元" placement="bottom">
           <span @click="clickToolItem('addPhyNode')" class="tools-item">
             <hite-svg-theme icon="#icon-tianjiajiedian" />
           </span>
@@ -357,9 +357,9 @@
       </el-tooltip> -->
 
       <template v-if="isEdit && graph && !isSubnet">
-        <!-- 同步设置 thales版本 -->
         <template v-if="$$hiteConfig.topo.config.toolbar.syncDialog">
-          <el-tooltip v-if="handlePermission()"  key="syncDialog" content="同步设置" placement="bottom">
+          <!-- 同步设置 hite版本 -->
+          <el-tooltip v-if="!isRoleTopo && handlePermission()"  key="syncDialog" content="同步设置" placement="bottom">
             <span @click="clickToolItem('syncDialog')" class="tools-item">
               <hite-svg-theme slot="reference" :icon="{
                 dark: '#icon-tongbushezhi',
@@ -369,7 +369,7 @@
           </el-tooltip>
         </template>
         <template v-else>
-          <!-- 同步设置 hite版本 -->
+          <!-- 同步设置 thales版本 -->
           <el-tooltip key="syncSet" content="同步设置" placement="bottom">
             <span @click="clickToolItem('syncSet')" class="tools-item">
               <el-popover placement="bottom-start" trigger="click" :visible-arrow="false">
@@ -425,7 +425,7 @@
         </span>
       </el-tooltip>
       <!-- 导入 -->
-      <el-tooltip key="import" v-if="!isEdit && !isWholeNetTopo(toolConfig.name) && handlePermission()" content="导入"
+      <el-tooltip key="import" v-if="!isEdit && !isWholeNetTopo(toolConfig.name) && handlePermission() && !isRoleTopo" content="导入"
          placement="bottom">
         <span @click="clickToolItem('importPosition')" class="tools-item">
           <hite-svg-theme icon="#icon-huanyuanweizhi" />
@@ -433,7 +433,7 @@
       </el-tooltip>
 
       <!-- 自动发现 -->
-      <el-tooltip key="find" v-if="graph" content="自动发现" placement="bottom"
+      <el-tooltip key="find" v-if="graph && !isRoleTopo" content="自动发现" placement="bottom"
         v-permission="['monitor:topology:discover']">
         <span @click="clickToolItem('find')" class="tools-item">
           <hite-svg-theme icon="#icon-faxian-tuoputu" />
@@ -441,7 +441,7 @@
       </el-tooltip>
 
       <!-- LLDP -->
-      <el-tooltip v-if="!$isResourceRole() && !$isIpRangeRole() && $$hiteConfig.topo.config.toolbar.lldpView && !isEdit" key="lldpView" content="LLDP视图"
+      <el-tooltip v-if="!isRoleTopo && !$isIpRangeRole() && $$hiteConfig.topo.config.toolbar.lldpView && !isEdit" key="lldpView" content="LLDP视图"
         placement="bottom">
         <span class="tools-item" @click="clickToolItem('lldpView')">
           <hite-svg-theme :icon="'#icon-LLDPshitu'" />

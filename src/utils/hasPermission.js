@@ -41,6 +41,9 @@ PermissionCheck.hasResourceAdd = ({ metaName = "network", self }) => {
 
 PermissionCheck.hasResourceDelete = ({ metaName = "network", self }) => {
   const permissions = self.$store.getters.permissions;
+  if (self.isRoleTopo) {
+    return false;
+  }
   if (permissions) {
     return permissions.includes(`cmdb:resource:${metaName}:del`);
   }
@@ -62,6 +65,9 @@ PermissionCheck.hasCommonTools = ({ metaName = "network", self }) => {
 };
 
 PermissionCheck.isResourceRole = ({ metaName = "network", self }) => {
+  if (self.isRoleTopo) {
+    return true;
+  }
   return self.$isResourceRole();
 };
 

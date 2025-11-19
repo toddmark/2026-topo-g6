@@ -27,6 +27,7 @@ export default {
     isSubnet: false,
     isSaving: false,
     getLeftTree: Function,
+    isRoleTopo: false,
   },
   data() {
     const alarmOptions = this.__getTopoAlarmLevel();
