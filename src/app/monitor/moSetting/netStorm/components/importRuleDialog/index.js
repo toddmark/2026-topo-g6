@@ -48,6 +48,7 @@ export default {
         this.close();
       } else {
         this.$error("导入失败");
+        this.$refs.upload.clearFiles();
       }
     },
     parseOtherFile(args = {}) {
