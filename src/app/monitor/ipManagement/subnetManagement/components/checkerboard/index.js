@@ -178,9 +178,9 @@ export default {
     },
     getItemWhitelistedClass(item) {
       const itemClass = {};
-      const { whitelisted } = item;
+      const { ipBinding } = item;
 
-      if (whitelisted) {
+      if (ipBinding === 1) {
         itemClass["ip-address-status-item-whitelisted-truely"] = true;
       }
 
