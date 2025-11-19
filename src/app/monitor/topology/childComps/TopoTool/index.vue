@@ -483,16 +483,16 @@
                     <span>资源离线状态</span>
                   </div>
                   <div class="item">
-                    <img src="/static/images/topo/help/performance.svg" alt="" />
-                    <span>性能光圈效果</span>
-                  </div>
-                  <div class="item">
                     <img src="/static/images/topo/help/rm.svg" alt="" />
                     <span>环网管理器</span>
                   </div>
                   <div class="item">
                     <img src="/static/images/topo/help/childRm.svg" alt="" />
                     <span>子环网管理器</span>
+                  </div>
+                  <div class="item">
+                    <img src="/static/images/topo/help/performance.svg" alt="" />
+                    <span>组收起状态</span>
                   </div>
                 </div>
                 <div class="col-two">
