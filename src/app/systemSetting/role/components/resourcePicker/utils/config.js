@@ -7,18 +7,21 @@ export const tableConfig = (() => ({
       name: "label",
       label: "资源名称",
       width: 150,
+      sortable: false,
     },
     {
       name: "ip",
       label: "管理IP",
       type: "IP",
       width: 150,
+      sortable: false,
     },
     {
       name: "metaClass",
       label: "资源类型",
       width: 120,
       type: "meta",
+      sortable: false,
     },
     {
       name: "monitorState",
@@ -27,6 +30,7 @@ export const tableConfig = (() => ({
       enum: "monitor_state",
       width: 100,
       widthFixed: true,
+      sortable: false,
     },
     {
       name: "workingState",
@@ -36,11 +40,13 @@ export const tableConfig = (() => ({
       width: 100,
       widthFixed: true,
       search: true,
+      sortable: false,
     },
     {
       name: "description",
       label: "描述",
       width: 200,
+      sortable: false,
     },
   ],
   operation: {
