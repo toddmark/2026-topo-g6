@@ -83,6 +83,7 @@
                   <topo-select
                     v-model="plan.topologyList"
                     @change="changeTopoList"
+                    source="discover"
                   ></topo-select>
                 </hite-form-item>
 

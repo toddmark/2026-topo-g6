@@ -11,6 +11,10 @@ export default {
       type: Array,
       default: () => [],
     },
+    source: {
+      type: String,
+      default: "",
+    }
   },
   data() {
     return {
@@ -38,6 +42,11 @@ export default {
             const { id, isLeaf } = item;
             if (!item.isLeaf && item.children.length === 0) {
               item.disabled = true;
+            }
+            if (this.source === 'discover') {
+              if (item.type ==='role') {
+                item.disabled = true;
+              }
             }
           });
         };
