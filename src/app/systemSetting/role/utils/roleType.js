@@ -31,8 +31,8 @@ const resourceRule = ({
     checkedKeys.push(node.id);
     node.disabled = true;
   } else if (ifUnselected) {
-    const isCheck = tableDataBackToRole.permissionIdList.includes(node.viewId)
-    if (isCheck) {
+    const unSelected = tableDataBackToRole.permissionIdList.includes(node.viewId)
+    if (unSelected) {
       // checkedKeys.push(node.id);
       // 可选未勾选，所以先把默认权限剔除掉
       const index = tableDataBackToRole.permissionIdList.indexOf(node.viewId);
@@ -49,6 +49,7 @@ const resourceRule = ({
       tableDataBackToRole.permissionIdList.splice(index, 1);
     }
   } else {
+      console.log('node',node.title, node);
     node.disabled = true;
   }
 

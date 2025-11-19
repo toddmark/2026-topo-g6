@@ -22,6 +22,7 @@ export const getTableConfig = (args = {}) => {
         width: 80,
         widthFixed: true,
       },
+      { name: "type", label: "权限模板", type: "template", width: 100, widthFixed: true },
       {
         name: "updatedTime",
         label: "更新时间",
