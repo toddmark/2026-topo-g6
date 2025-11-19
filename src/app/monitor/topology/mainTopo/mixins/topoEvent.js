@@ -1,5 +1,6 @@
 import G6 from "@antv/g6";
 import service from "@/api/display/indicator.js";
+import DebounceUtil from "@/utils/lodash/debounceUtil";
 import { lightCable, floatBg, noTipValue } from "../../constant";
 import {
   edgesToServer,
@@ -24,9 +25,14 @@ export default {
         canvasX: "",
         canvasY: "",
       },
+      debounceUtil: new DebounceUtil(),
     };
   },
+  created() {
+    this.debounceUtil.add(this.zoomHandler, 500);
+  },
   beforeDestroy() {
+    this.debounceUtil.remove(this.zoomHandler);
     window.onresize = null;
   },
   methods: {
@@ -760,6 +766,8 @@ export default {
         if (tooltipDom) {
           this.mouseLeaveForTip(tooltipDom);
         }
+
+        this.debounceUtil.call(this.zoomHandler);
       });
 
       window.onresize = () => {
@@ -832,6 +840,10 @@ export default {
         }, 50);
         this.updatingHull = true;
       }
+    },
+    zoomHandler() {
+      // prune refresh topo
+      this.pruneRefreshTopo();
     },
   },
 };
