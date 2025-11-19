@@ -1,6 +1,5 @@
 import { groupBy } from "lodash";
 import { getTopology } from "@/api/topology";
-import DebounceUtil from "@/utils/lodash/debounceUtil";
 import { floatBg, nodeLabelOptions } from "../../constant";
 import { getTopoNodeData } from "../../config";
 import {
@@ -19,15 +18,8 @@ export default {
     return {
       edgeAnchor: null,
       hoverTimer: null,
-      debounceUtil: new DebounceUtil(),
+      viewTimer: null,
     };
-  },
-
-  created() {
-    this.debounceUtil.add(this.zoomHandler, 500);
-  },
-  beforeDestroy() {
-    this.debounceUtil.remove(this.zoomHandler);
   },
   methods: {
     createNode(evt, type, model) {
@@ -513,28 +505,27 @@ export default {
       // this.tempCanvasPos.canvasY = matrix[7];
 
       if (evt.action === "zoom") {
-        this.debounceUtil.call(this.zoomHandler);
+        if (!this.viewTimer) {
+          this.viewTimer = setTimeout(() => {
+            // const nowData = this.graph.save();
+            // this.graph.changeData(nowData);
+            // this.graph.getNodes().forEach(node => {
+              // node.update({});
+            // })
+            this.graph.getEdges().forEach(edge => {
+              edge.update({});
+            })
+            this.viewTimer = null;
+
+            // udpate hull
+            this.updateCurrentHull();
+            // end udpate hull
+
+            clearTimeout(this.viewTimer);
+          }, 500);
+        }
         this.sortLayerOrder();
       }
-    },
-
-    // 处理缩放事件
-    zoomHandler() {
-      // const nowData = this.graph.save();
-      // this.graph.changeData(nowData);
-      // this.graph.getNodes().forEach(node => {
-        // node.update({});
-      // })
-      this.graph.getEdges().forEach(edge => {
-        edge.update({});
-      })
-
-      // udpate hull
-      this.updateCurrentHull();
-      // end udpate hull
-
-      // prune refresh topo
-      this.pruneRefreshTopo();
     },
 
     removeDuplicationResourceWhenSave({ topologySaveData }) {

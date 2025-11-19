@@ -69,7 +69,6 @@ export default {
         size: [200, 150],
         className: "topo-tools-minimap",
       });
-      this.miniMapInstance = minimap;
       // 为了辅助线生效，必须的处理
       // document.getElementsByClassName("app-main")[0].style.background = "none";
 
