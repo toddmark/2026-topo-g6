@@ -22,7 +22,7 @@ const defaultCheckedKeys = [
   "resourceDB",
   "discoveryRecord",
   "healthReports",
-  "tool",
+  // "tool",
   "mib",
   // "knowledge",
   // "kbManagement",
