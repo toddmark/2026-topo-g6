@@ -1,74 +1,137 @@
 import store from "@/store";
 
+// 错误消息常量
+const MESSAGES = {
+  INVALID_BINDING: "Invalid binding or vnode in permission directive",
+  PERMISSION_CHECK_ERROR: "Error checking permission:",
+  ELEMENT_REPLACE_ERROR: "Error replacing element in permission directive:",
+};
+
+/**
+ * 清除组件实例
+ * @param {VNode} vnode - 虚拟节点
+ */
+function clearComponents(vnode) {
+  if (!vnode) return;
+
+  if (vnode.componentInstance) {
+    vnode.componentInstance.$destroy();
+  } else if (Array.isArray(vnode.children)) {
+    vnode.children.forEach((child) => clearComponents(child));
+  }
+}
+
+/**
+ * 检查权限
+ * @param {HTMLElement} el - 指令绑定的元素
+ * @param {Object} binding - 指令的绑定信息
+ * @param {VNode} vnode - 虚拟节点
+ * @returns {boolean} 是否有权限
+ */
 function checkPermission(el, binding, vnode) {
-  // if (
-  //   window.location.href.includes("nop=true") &&
-  //   window.location.href.includes("localhost")
-  // ) {
-  //   return true;
-  // }
+  if (!binding || !vnode) {
+    process.env.NODE_ENV !== "production" &&
+      console.warn(MESSAGES.INVALID_BINDING);
+    return false;
+  }
 
   const { value } = binding;
-  const permissions = store.getters && store.getters.permissions;
-  const ifArray = value && value instanceof Array;
+  const permissions = (store.getters && store.getters.permissions) || [];
+  const isArray = Array.isArray(value);
   let hasPermission = false;
 
-  if (ifArray) {
-    const targetPermissions = value;
-    hasPermission = permissions.some((perm) => {
-      return targetPermissions.includes(perm);
-    });
-  } else {
-    hasPermission = Boolean(value);
+  try {
+    if (isArray && value.length > 0) {
+      hasPermission = value.some((perm) => permissions.includes(perm));
+    } else if (!isArray) {
+      hasPermission = Boolean(value);
+    }
+  } catch (error) {
+    process.env.NODE_ENV !== "production" &&
+      console.error(MESSAGES.PERMISSION_CHECK_ERROR, error);
+    hasPermission = false;
   }
 
   if (!hasPermission) {
-    // 创建一个注释元素
-    const comment = document.createComment(" ");
-    // 设置value值
-    Object.defineProperty(comment, "setAttribute", {
-      value: () => undefined,
-    });
-    // 用注释节点替换 当前页面元素
-    vnode.elm = comment;
-    // 下面作为初始化操作 赋值为空
-    vnode.text = "";
-    vnode.isComment = true;
-    vnode.context = undefined;
-    vnode.tag = undefined;
+    handleNoPermission(el, vnode);
+  }
+
+  return hasPermission;
+}
+
+/**
+ * 处理无权限情况
+ * @param {HTMLElement} el - 指令绑定的元素
+ * @param {VNode} vnode - 虚拟节点
+ */
+function handleNoPermission(el, vnode) {
+  if (!el || !vnode) return;
+
+  // 创建注释节点
+  const comment = document.createComment("permission-removed");
+  Object.defineProperty(comment, "setAttribute", {
+    value: () => undefined,
+    configurable: true,
+  });
+
+  // 更新vnode
+  Object.assign(vnode, {
+    elm: comment,
+    text: " ",
+    isComment: true,
+    context: undefined,
+    tag: undefined,
+  });
+
+  // 清理指令数据
+  if (vnode.data) {
     vnode.data.directives = undefined;
+  }
 
-    // 清除组件
-    clearComponents(vnode);
+  // 清理组件
+  clearComponents(vnode);
 
-    try {
-      const parentNode = el.parentNode;
-      // 判断当前元素是否是文档节点或者是文档碎片节点
-      // ps：由于 NMS2-5184: 操作海斯科设备管控时，较大概率console报错，出现第四个报错后，界面卡死
-      // 添加 parentNode.contains(el) 判断
-      if (parentNode && parentNode.contains(el)) {
-        // 从 DOM 树中删除 node 节点，除非它已经被删除了。
-        parentNode.replaceChild(comment, el);
-      }
-    } catch(err) {
-      console.error(err);
+  // 安全地替换DOM节点
+  try {
+    const parentNode = el.parentNode;
+    if (
+      parentNode &&
+      document.body.contains(parentNode) &&
+      parentNode.contains(el)
+    ) {
+      parentNode.replaceChild(comment, el);
     }
+  } catch (error) {
+    console.error(MESSAGES.ELEMENT_REPLACE_ERROR, error);
   }
 }
 
-function clearComponents(vnode){
-  if(vnode.componentInstance){
-    vnode.componentInstance.$destroy();
-  }else if(vnode.children && vnode.children.length){
-    vnode.children.forEach(child=>clearComponents(child));
-  }
-}
-
+/**
+ * 权限指令
+ * @example
+ * // 单个权限
+ * <button v-permission="'add'">添加</button>
+ *
+ * // 多个权限（满足其一即可）
+ * <button v-permission="['add', 'edit']">编辑</button>
+ *
+ * // 动态权限
+ * <button v-permission="dynamicPermission">动态权限</button>
+ */
 export default {
   inserted(el, binding, vnode) {
     checkPermission(el, binding, vnode);
   },
   update(el, binding, vnode) {
-    checkPermission(el, binding, vnode);
+    // 如果权限值有变化，重新检查
+    if (binding.oldValue !== binding.value) {
+      checkPermission(el, binding, vnode);
+    }
+  },
+  unbind(el, binding, vnode) {
+    // 组件卸载时清理
+    if (vnode && vnode.componentInstance) {
+      vnode.componentInstance.$destroy();
+    }
   },
 };
