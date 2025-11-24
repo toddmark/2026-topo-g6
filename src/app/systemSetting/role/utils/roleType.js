@@ -32,10 +32,12 @@ const resourceRule = ({
     checkedKeys.push(node.id);
     node.disabled = true;
   } else if (ifUnselected) {
-    const isCheck = tableDataBackToRole.permissionIdList.includes(node.viewId)
-    if (isCheck) {
-      console.log('node.viewId',node.id, node.title, node.name);
-      checkedKeys.push(node.id);
+    const unSelected = tableDataBackToRole.permissionIdList.includes(node.viewId)
+    if (unSelected) {
+      // checkedKeys.push(node.id);
+      // 可选未勾选，所以先把默认权限剔除掉
+      const index = tableDataBackToRole.permissionIdList.indexOf(node.viewId);
+      tableDataBackToRole.permissionIdList.splice(index, 1);
     } else {
       node.disabled = false;
     }
