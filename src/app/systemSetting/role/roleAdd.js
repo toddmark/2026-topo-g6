@@ -150,6 +150,7 @@ export default {
       rowPermissionType: 'menu',
       initialData: null,
       refreshMenuTree: true,
+      initMenuTree: false,
       // 权限模板： 存储不同角色的预置权限数据
       roleTypeInitData: {
         // 自定义
@@ -339,6 +340,7 @@ export default {
     },
     getMenuTree() {
 
+      this.initMenuTree = false;
       menuService.queryMenu().then(res => {
         if (res.status == 200) {
           const checkedKeys = [];
@@ -450,6 +452,7 @@ export default {
 
             this.$refs.menutree.setCheckedKeys(checkedKeys);
             this.$nextTick(() => {
+              this.initMenuTree = true;
               this.$refs.menutree.remove(devMenu);
             });
           });
@@ -753,12 +756,117 @@ export default {
     },
     menuCheckChange(data, checks) {
       if(checks) {
-        if(data.viewId && !this.tableDataBackToRole.permissionIdList.includes(data.viewId))
+        if(data.viewId && !this.tableDataBackToRole.permissionIdList.includes(data.viewId)) {
           this.tableDataBackToRole.permissionIdList.push(data.viewId)
+        }
       } else {
-        if(data.viewId && this.tableDataBackToRole.permissionIdList.includes(data.viewId))
+        if(data.viewId && this.tableDataBackToRole.permissionIdList.includes(data.viewId)) {
           this.tableDataBackToRole.permissionIdList.splice(this.tableDataBackToRole.permissionIdList.indexOf(data.viewId), 1)
+        }
       }
+
+      // setCheckedKeys 会触发 menuCheckChange, 所以需要等初始化完成后仅在用户操作下执行后续
+      if (this.initMenuTree) {
+        if (this.form.type ==='resource') {
+          this.resourceRoleSpecialChange(data, checks);
+        }
+      }
+    },
+    resourceRoleSpecialChange(data, checks) {
+      /**
+       * 遍历 menuTreeData 中的树结构，找到 name === 'tool' 的节点， 当checks 为 true 时，将找到的节点 disabled 改为 true,
+       * 同时选中访问凭据菜单 data.name === "visitKey"，并且访问凭据置为只读，
+       * 只读通过disabled 实现，选中通过  $refs.menutree.setCheckedKeys 设置
+       * 当取消勾选工具管理菜单时，访问凭据取消只读
+       */
+
+      // 遍历 menuTreeData 查找 name === 'tool' 的节点
+      const traverse = (nodes) => {
+        if (!nodes || !Array.isArray(nodes)) return null;
+
+        for (const node of nodes) {
+          if (node.name === 'tool') {
+            // 当checks为true时，将tool节点disabled改为true
+            if (checks) {
+              // node.disabled = true;
+
+              // 同时选中访问凭据菜单 data.name === "visitKey"
+              // 并且访问凭据置为只读
+              this.selectAndDisableVisitKey();
+            } else {
+              // 当取消勾选工具管理菜单时，访问凭据取消只读
+              node.disabled = false;
+              this.enableVisitKey();
+            }
+            break;
+          }
+
+          // 递归遍历子节点
+          if (node.children && node.children.length > 0) {
+            traverse(node.children);
+          }
+        }
+      };
+
+      traverse(this.menuTreeData);
+    },
+
+    // 辅助方法：选中并禁用访问凭据菜单
+    selectAndDisableVisitKey() {
+      const traverse = (nodes) => {
+        if (!nodes || !Array.isArray(nodes)) return null;
+
+        for (const node of nodes) {
+          if (node.name === 'visitKey') {
+            // 设置访问凭据菜单为只读（disabled）
+            node.disabled = true;
+
+            // 选中访问凭据菜单
+            if (node.id && this.$refs.menutree) {
+              const checkedKeys = this.$refs.menutree.getCheckedKeys();
+              if (!checkedKeys.includes(node.id)) {
+                checkedKeys.push(node.id);
+                this.$refs.menutree.setCheckedKeys(checkedKeys);
+              }
+            }
+
+            // 如果有viewId，也加入权限列表
+            if (node.viewId && !this.tableDataBackToRole.permissionIdList.includes(node.viewId)) {
+              this.tableDataBackToRole.permissionIdList.push(node.viewId);
+            }
+            break;
+          }
+
+          // 递归遍历子节点
+          if (node.children && node.children.length > 0) {
+            traverse(node.children);
+          }
+        }
+      };
+
+      traverse(this.menuTreeData);
+    },
+
+    // 辅助方法：启用访问凭据菜单（取消只读）
+    enableVisitKey() {
+      const traverse = (nodes) => {
+        if (!nodes || !Array.isArray(nodes)) return null;
+
+        for (const node of nodes) {
+          if (node.name === 'visitKey') {
+            // 取消访问凭据菜单的只读状态
+            node.disabled = false;
+            break;
+          }
+
+          // 递归遍历子节点
+          if (node.children && node.children.length > 0) {
+            traverse(node.children);
+          }
+        }
+      };
+
+      traverse(this.menuTreeData);
     },
     resourceCheckChange(data, checks) {
       if(checks) {
@@ -1191,5 +1299,5 @@ export default {
       }
     }
 
-  },
-};
+  }
+}
