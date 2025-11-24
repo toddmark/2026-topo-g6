@@ -9,6 +9,7 @@ const resourceRule = ({
   checkedKeys,
   defaultUnselectedMenus,
 }) => {
+  console.log('node',node, node.title);
   const children = getArray(node.children);
 
   let ifDefaultChecked = false;
