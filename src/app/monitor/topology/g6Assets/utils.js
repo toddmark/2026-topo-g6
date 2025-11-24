@@ -1857,6 +1857,105 @@ const getSpecialNodes = (graph) => {
   };
 };
 
+const mergeComboEdges = (args = {}) => {
+  const { vm, graph, combo } = args;
+  const comboChildren = combo.getNodes();
+  const comboChildrenIds = comboChildren.map((c) => c.getModel().id);
+  const comboModel = combo.getModel();
+  const { id: comboId } = comboModel;
+
+  // 收起
+  const virtualEdges = combo.getEdges();
+  const allEdges = graph.getEdges();
+  const virtualEdgeObjs = {};
+
+  virtualEdges.forEach((ve) => {
+    const model = ve.getModel();
+    let edges = null;
+    if (model.source == comboId || model.target == comboId) {
+      // 逻辑链路和combo相连
+      if (model.source == comboId) {
+        edges = allEdges.filter((edge) => {
+          return (
+            edge.getModel().toId == model.target &&
+            comboChildrenIds.includes(edge.getModel().fromId + "")
+          );
+        });
+      } else {
+        edges = allEdges.filter((edge) => {
+          return (
+            edge.getModel().fromId == model.source &&
+            comboChildrenIds.includes(edge.getModel().toId + "")
+          );
+        });
+      }
+    } else {
+      edges = allEdges.filter((edge) => {
+        return (
+          edge.getModel().fromId == model.source &&
+          edge.getModel().toId == model.target
+        );
+      });
+    }
+    if (!virtualEdgeObjs[model.source + "#" + model.target]) {
+      virtualEdgeObjs[model.source + "#" + model.target] = {
+        model,
+        edges,
+      };
+    }
+  });
+
+  for (const key of Object.keys(virtualEdgeObjs)) {
+    const edges1 = virtualEdgeObjs[key].edges;
+    const model = virtualEdgeObjs[key].model;
+    const reverseKey = key.split("#")[1] + "#" + key.split("#")[0];
+    const edges2 = virtualEdgeObjs[reverseKey]?.edges || [];
+    const finallEdges = [...edges1, ...edges2];
+    let maxLevel = 0;
+    let alarmCount = 0;
+    finallEdges.forEach((edge) => {
+      const eModel = edge.getModel();
+      if (eModel.maxLevel > maxLevel) {
+        maxLevel = eModel.maxLevel;
+      }
+      alarmCount += eModel.alarmCount;
+    });
+    const sourceNodeModel = graph.findById(model.source).getModel();
+    const targetNodeModel = graph.findById(model.target).getModel();
+
+    let isSoftwareLink = vm.__isMeta(sourceNodeModel.resourceClass, "database");
+    let deviceOff = false;
+    if (
+      !isSoftwareLink &&
+      (sourceNodeModel.workingState?.toUpperCase() === "OFFLINE" ||
+        targetNodeModel.workingState?.toUpperCase() === "OFFLINE") &&
+      alarmCount === 0
+    ) {
+      deviceOff = true;
+    }
+
+    model.attrs = {
+      deviceOff,
+      maxLevel,
+      alarmCount,
+      collapsedEdges: true,
+    };
+  }
+};
+
+const batchMergeComboEdges = (args = {}) => {
+  const { vm, graph, combos = graph.getCombos() } = args;
+
+  combos.forEach((combo) => {
+    const comboModel = combo.getModel();
+    const { collapsed } = comboModel;
+
+    if (collapsed) {
+      mergeComboEdges({ vm, graph, combo });
+    }
+  });
+};
+
 export {
   allNodesIsSyncNode,
   combosToG6,
@@ -1894,4 +1993,6 @@ export {
   updateArrowColor,
   isIpInSubNet,
   getSpecialNodes,
+  batchMergeComboEdges,
+  mergeComboEdges,
 };

@@ -145,7 +145,7 @@ const TopoEdge = (options, unregister) => {
       group.addShape("text", {
         attrs: {
           x: alarmCircle.x,
-          y: alarmCircle.y + 2,
+          y: alarmCircle.y + 1,
           textAlign: "center",
           textBaseline: "middle",
           text: Number(alarmCount) > 99 ? 99 : alarmCount,
