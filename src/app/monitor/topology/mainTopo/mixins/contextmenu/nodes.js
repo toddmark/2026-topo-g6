@@ -613,7 +613,7 @@ const getNodes = (mainTopo, event) => {
     );
   }
   // 权限校验逻辑
-  result = filterByPermission({ menuItems: result, self: mainTopo });
+  // result = filterByPermission({ menuItems: result, self: mainTopo });
   // 权限校验逻辑 end
 
   return result;

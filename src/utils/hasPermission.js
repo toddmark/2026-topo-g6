@@ -57,7 +57,7 @@ PermissionCheck.hasStormAdd = ({ metaName = "network", self }) => {
 PermissionCheck.hasCommonTools = ({ metaName = "network", self }) => {
   const permissions = self.$store.getters.permissions;
   if (permissions) {
-    return permissions.includes("operation:tool:view");
+    return permissions.includes("operation:tool:view") && permissions.includes("resource:credential:view");
   }
 };
 
