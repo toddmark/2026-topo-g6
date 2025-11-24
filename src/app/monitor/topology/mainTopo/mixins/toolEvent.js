@@ -256,7 +256,8 @@ export default {
           const currentZoom = this.graph.getZoom();
 
           if (canvasBox.width/currentZoom > 15000 || canvasBox.height/currentZoom > 15000) {
-            this.$message.error("图片过大无法导出,请缩减图元距离和大小");
+            this.$errorTip("图片过大无法导出,请缩减图元距离和大小");
+            // this.$message.error("图片过大无法导出,请缩减图元距离和大小");
             return;
           }
 
