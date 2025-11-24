@@ -906,11 +906,13 @@ export default {
 
               // 同时选中访问凭据菜单 data.name === "visitKey"
               // 并且访问凭据置为只读
-              this.selectAndDisableVisitKey();
+              this.selectAndDisableVisitKey(data);
             } else {
               // 当取消勾选工具管理菜单时，访问凭据取消只读
-              node.disabled = false;
-              this.enableVisitKey();
+              // node.disabled = false;
+              if (data.name !== 'ciSetting') {
+                this.enableVisitKey();
+              }
             }
             break;
           }
@@ -926,14 +928,17 @@ export default {
     },
 
     // 辅助方法：选中并禁用访问凭据菜单
-    selectAndDisableVisitKey() {
+    selectAndDisableVisitKey(data) {
       const traverse = (nodes) => {
         if (!nodes || !Array.isArray(nodes)) return null;
 
         for (const node of nodes) {
           if (node.name === 'visitKey') {
-            // 设置访问凭据菜单为只读（disabled）
-            node.disabled = true;
+            // 只有当访问凭据菜单被联动选中时，才禁用它
+            // if (data.name !== 'visitKey') {
+              // 设置访问凭据菜单为只读（disabled）
+              node.disabled = true;
+            // }
 
             // 选中访问凭据菜单
             if (node.id && this.$refs.menutree) {
