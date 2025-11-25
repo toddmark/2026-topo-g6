@@ -31,7 +31,7 @@
               <hite-button key="allRecoverBtn" @click="allRecover" v-if="(currTreeId > 0 && currTreeId % 2 == 1) && selectAlarmCount > 0 && $hasPermission('monitor:alarm:recover')">全部恢复</hite-button>
               <hite-button v-if="isSelectHistoryNode" key="batchDelBtn" @click="batchDel">删除</hite-button>
               <hite-button v-if="isSelectHistoryNode" key="delAllBtn" :loading="delBtnLoading" @click="delAll">清空</hite-button>
-              <hite-button v-if="$isDevMode()" key="import" @click="openImportAlarmDialog">导入</hite-button>
+              <hite-button v-if="$isDevMode() && currTreeType === 'storm'" key="import" @click="openImportAlarmDialog">导入</hite-button>
               <hite-button v-if="currTreeType == 'ip'" key="addIpAccess" @click="openAddToWhiteListDialog">加入白名单</hite-button>
             </template>
             <template v-slot:row="data">
