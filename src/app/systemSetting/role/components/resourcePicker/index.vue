@@ -161,7 +161,7 @@ export default {
     handleConfirmSelection(selections) {
       // 处理选中的资源
       this.dialogVisible = false;
-      this.$message.success(`成功添加${selections.length}个资源`);
+      // this.$message.success(`成功添加${selections.length}个资源`);
       this.page.push(...selections);
       this.$emit("update:page", this.page);
     },
