@@ -50,7 +50,7 @@ const resourceRule = ({
       tableDataBackToRole.permissionIdList.splice(index, 1);
     }
   } else {
-      console.log('node',node.title, node);
+      // console.log('node',node.title, node);
     node.disabled = true;
   }
 

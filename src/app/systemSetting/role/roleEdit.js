@@ -1317,12 +1317,13 @@ export default {
       }
     },
     roleTemplateChange(val) {
-      // 资源限定权限
+      // !roleEdit 这里由于禁用并不会执行，就先不按照 roleAdd 同步了
+      // 自定义权限
       if (val === 'custom') {
         this.topoPermission.tableData = this.copyData.topo;
         this.getMenuTree();
       }
-      // 自定义权限
+      // 资源限定权限
       if (val === 'ipRange') {
         this.copyTopoTableData();
         this.getMenuTree();
@@ -1331,11 +1332,14 @@ export default {
     copyTopoTableData() {
       this.copyData.topo = structuredClone(this.topoPermission.tableData);
       // 过滤掉label为"全网拓扑"或符合IP子网格式的数据
-      const filteredData = this.filterTopoTableData();
+      const filteredData = this.filterTopoTableData(structuredClone(this.copyData.topo));
       this.topoPermission.tableData = filteredData;
     },
-    filterTopoTableData() {
-      const filteredData = this.copyData.topo.filter(item => {
+    filterTopoTableData(topoTableData) {
+      if (!topoTableData) {
+        return;
+      }
+      const filteredData = topoTableData.filter(item => {
         // 检查是否为"全网拓扑"
         if (item.label === "全网拓扑") {
           return false;
@@ -1372,8 +1376,7 @@ export default {
             sortArr.push(findItem);
           })
 
-
-          this.topoPermission.tableData = sortArr;
+          this.topoPermission.tableData = this.filterTopoTableData(sortArr);
         }
       })
     },
