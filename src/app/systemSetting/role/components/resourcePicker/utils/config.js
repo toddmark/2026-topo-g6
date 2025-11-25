@@ -65,6 +65,7 @@ export const tableConfig = (() => ({
 
 export const resourceTableConfig = (() => ({
   selectMode: "multi",
+  height: 600,
   columns: [
     {
       name: "label",
