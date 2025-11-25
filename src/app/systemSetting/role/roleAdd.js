@@ -1013,12 +1013,6 @@ export default {
 
           await this.checkRoleType();
 
-          if (this.form.type === 'resource') {
-            // 这里有个隐患是，一旦接口保存失败那此时切换权限模板，权限也不正常了，因为被下面方法修改
-            // 后续如果有此类问题，在接口失败后，直接reload 页面得了。估计这个bug很难发现
-            // this.writePermissionIdList();
-          }
-
           if (this.form.label == "") {
             this.form.label = this.form.name
           }
@@ -1069,40 +1063,6 @@ export default {
           return false
         }
       })
-    },
-
-    async writePermissionIdList() {
-      // 好像这个方法用不到了。因为后端根据resouceIds 做了过滤，前端默认给全部查看权限即可
-      const res = await this.getResourceMetaClass();
-      if (res.data.length === 0) {
-        return;
-      }
-      // 获取不重复的资源类型
-      const metaClassList = new Set(res.data.map(item => item.metaClass));
-      // 资源限定的角色类型，需要以下处理：
-      // 1. 获取 allResourcePermissions 对象下所有的 id
-      // 2. 清空 tableDataBackToRole.permissionIdList 包含的第一步获取的id
-      // 3. 根据 metaClassList 查找 allResourcePermissions 中的 cmdb:resource:{metaclassItem}:view 的 id，
-      // 放入 tableDataBackToRole.permissionIdList 中
-
-      // 1. 获取 allResourcePermissions 对象下所有的 id
-      const allResourcePermissionIds = Object.values(this.allResourcePermissions)
-        .map(permission => permission.id);
-
-      // 2. 清空 tableDataBackToRole.permissionIdList 包含的第一步获取的id
-      this.tableDataBackToRole.permissionIdList = this.tableDataBackToRole.permissionIdList
-        .filter(id => !allResourcePermissionIds.includes(id));
-
-      // 3. 根据 metaClassList 查找 allResourcePermissions 中的 cmdb:resource:{metaclassItem}:view 的 id，
-      // 放入 tableDataBackToRole.permissionIdList 中
-      for (const metaClassItem of metaClassList) {
-        const permissionName = `cmdb:resource:${metaClassItem}:view`;
-        if (this.allResourcePermissions[permissionName]) {
-          this.tableDataBackToRole.permissionIdList.push(
-            this.allResourcePermissions[permissionName].id
-          );
-        }
-      }
     },
 
     getResourceMetaClass() {

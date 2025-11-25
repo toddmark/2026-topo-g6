@@ -30,6 +30,11 @@ const resourceRule = ({
   if (ifDefaultChecked) {
     checkedKeys.push(node.id);
     node.disabled = true;
+    const index = tableDataBackToRole.permissionIdList.indexOf(node.viewId);
+    if (index < 0) {
+      // 默认要求选中的，但不在权限列表，需要放入权限列表中
+      tableDataBackToRole.permissionIdList.push(node.viewId);
+    }
   } else if (ifUnselected) {
     const unSelected = tableDataBackToRole.permissionIdList.includes(node.viewId)
     if (unSelected) {
@@ -54,7 +59,6 @@ const resourceRule = ({
       tableDataBackToRole.permissionIdList.splice(index, 1);
     }
   } else {
-      // console.log('node',node.title, node);
     node.disabled = true;
   }
 
