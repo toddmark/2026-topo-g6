@@ -1254,6 +1254,11 @@ export default {
       const key = type2Key[property];
       const permissionId = row[key];
 
+      if (row._disabled[property]) {
+        // 禁用的权限，不能操作
+        return;
+      }
+
       if (permissionId != null) {
         const index = this.tableDataBackToRole.permissionIdList.indexOf(permissionId);
 
@@ -1368,10 +1373,10 @@ export default {
           const sortArr = [];
           res.data.forEach(item => {
             const findItem = this.topoPermission.tableData.find(i => i.resourceId == item.id);
-            if (item.type === 'role') {
+            if (item.type === 'role' && this.form.name === item.name) {
               // 资源限定：拓扑不可取消查看
               findItem._disabled.view = true;
-              findItem._disabled.update = false;
+              // findItem._disabled.update = false;
             }
             sortArr.push(findItem);
           })
