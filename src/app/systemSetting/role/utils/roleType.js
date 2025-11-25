@@ -41,7 +41,6 @@ const resourceRule = ({
       // checkedKeys.push(node.id);
       // 可选未勾选，所以先把默认权限剔除掉
       const index = tableDataBackToRole.permissionIdList.indexOf(node.viewId);
-      console.log('node',node, node.title, index);
       if (index > 0) {
         checkedKeys.push(node.id);
       } else {
