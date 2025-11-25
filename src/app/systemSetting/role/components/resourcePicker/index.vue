@@ -27,6 +27,18 @@
         ></hite-enum>
       </template>
     </hite-main-table>
+    <div class="main-table-container ">
+      <el-pagination
+        class="pagination"
+        @size-change="handleSizeChange"
+        @current-change="handleCurrentChange"
+        :current-page="pagination.currentPage"
+        :page-sizes="pagination.pageSizes"
+        :page-size="pagination.pageSize"
+        layout="total, sizes, prev, pager, next, jumper"
+        :total="pagination.total">
+      </el-pagination>
+    </div>
 
     <resource-picker-dialog
       :visible.sync="dialogVisible"
@@ -63,6 +75,12 @@ export default {
       dialogVisible: false,
       page: [],
       tableConfig: structuredClone(tableConfig), // 自执行函数在引入时只会执行一次，所以这里copy一份
+      pagination: {
+        currentPage: 1,
+        pageSize: 15,
+        pageSizes: [15, 30, 50, 100],
+        total: 0
+      }
     };
   },
   mounted() {
@@ -86,7 +104,15 @@ export default {
         resourceService.getResourcePeekById(this.resourceIds.map(item => Number(item)))
           .then((res) => {
             if (res && res.data) {
-              this.page = res.data;
+              // 实现分页逻辑
+              const allData = res.data;
+              this.pagination.total = allData.length;
+
+              // 根据当前页和页面大小计算要显示的数据
+              const start = (this.pagination.currentPage - 1) * this.pagination.pageSize;
+              const end = start + this.pagination.pageSize;
+              this.page = allData.slice(start, end);
+
               this.$emit("update:page", this.page, {init: true});
             }
           })
@@ -97,6 +123,7 @@ export default {
       } else {
         // 如果 resourceIds 为空，将 page 设置为空数组
         this.page = [];
+        this.pagination.total = 0;
       }
     },
     queryList(config) {
@@ -165,6 +192,17 @@ export default {
       this.page.push(...selections);
       this.$emit("update:page", this.page);
     },
+
+    handleSizeChange(val) {
+      this.pagination.pageSize = val;
+      this.pagination.currentPage = 1; // 页大小改变时回到第一页
+      this.loadPage();
+    },
+
+    handleCurrentChange(val) {
+      this.pagination.currentPage = val;
+      this.loadPage();
+    }
   },
 };
 </script>
