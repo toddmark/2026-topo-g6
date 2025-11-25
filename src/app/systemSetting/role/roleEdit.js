@@ -1086,7 +1086,12 @@ export default {
       const length = this.multipleSelectionSelected.length;
       for (let i = 0; i < length; i++) {
         let id = this.multipleSelectionSelected[i].id;
-        this.tableAccountSelected = this.tableAccountSelected.filter((item) => item.id != id);
+        const filter = this.tableAccountSelected.filter(item => {
+          // 保留不能删除的条目
+          const result = item.id !== id || item.notDelete;
+          return result;
+        });
+        this.tableAccountSelected = filter;
         this.totalCountSelected = this.totalCountSelected - 1;
       }
       let totalPage = Math.ceil((this.totalCountSelected) / this.pageSizeSelected)
@@ -1101,7 +1106,6 @@ export default {
           tableAccountSelected: this.tableAccountSelected,
           type: this.form.type
         })
-        console.log(`☢️ ~ validate:`, validate)
         if (!validate) {
           this.$hiteConfirm('此操作会删除以下账户的原有的角色绑定，是否继续？', '提示', {
             confirmButtonText: '确定',
