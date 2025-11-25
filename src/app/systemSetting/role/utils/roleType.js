@@ -9,7 +9,6 @@ const resourceRule = ({
   checkedKeys,
   defaultUnselectedMenus,
 }) => {
-  // console.log('node',node, node.title);
   const children = getArray(node.children);
 
   let ifDefaultChecked = false;
@@ -37,7 +36,12 @@ const resourceRule = ({
       // checkedKeys.push(node.id);
       // 可选未勾选，所以先把默认权限剔除掉
       const index = tableDataBackToRole.permissionIdList.indexOf(node.viewId);
-      tableDataBackToRole.permissionIdList.splice(index, 1);
+      console.log('node',node, node.title, index);
+      if (index > 0) {
+        checkedKeys.push(node.id);
+      } else {
+        tableDataBackToRole.permissionIdList.splice(index, 1);
+      }
     } else {
       node.disabled = false;
     }

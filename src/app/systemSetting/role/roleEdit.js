@@ -860,7 +860,7 @@ export default {
         });
       }
 
-      if (this.form.type === "ipRange") {
+      if (["ipRange", 'resource'].includes(this.form.type)) {
         if (data.type === 'group' && data.children.length > 0) {
           const signalNode = data.children.find(item => item.viewId && !item.disabled);
           if (signalNode) {
@@ -933,7 +933,7 @@ export default {
         if (!nodes || !Array.isArray(nodes)) return null;
 
         for (const node of nodes) {
-          if (node.name === 'visitKey') {
+          if (node.name === 'visitKey' && data.name === 'tool') {
             // 只有当访问凭据菜单被联动选中时，才禁用它
             // if (data.name !== 'visitKey') {
               // 设置访问凭据菜单为只读（disabled）
