@@ -1041,7 +1041,7 @@ export default {
           if (params.type === 'resource') {
             console.log('para',params.resourceIds);
             if (params.resourceIds.length ===0) {
-              this.$message.error("权限信息-权限-资源-不能为空")
+              this.$errorTip("权限信息-权限-资源-不能为空")
               return false;
             }
             params.resourceIds = params.resourceIds.join(",");
