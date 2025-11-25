@@ -1016,7 +1016,9 @@ export default {
             return false
           this.tableAccountSelected = []
           for (let i = 0; i < res.data.length; i++) {
-            res.data[i].notDelete = true;
+            if (this.form.type === "ipRange") {
+              res.data[i].notDelete = true;
+            }
             this.tableAccountSelected.push(res.data[i])
           }
           this.totalCountSelected = this.tableAccountSelected.length
