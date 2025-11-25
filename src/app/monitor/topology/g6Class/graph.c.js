@@ -39,6 +39,7 @@ class GraphTool {
         preventOverlap: true,
         kr: 500,
         kg: 1,
+        nodeSize: 40,
       });
       self.$message.success("自动布局完成");
     }, 1000);
