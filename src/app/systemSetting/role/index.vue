@@ -56,7 +56,7 @@
 
         <!-- 添加的资源选择器对话框 -->
         <hite-dialog
-          title="资源选择"
+          title="资源"
           :visible.sync="resourceDialogVisible"
           width="1000px"
           top="10vh"
