@@ -184,7 +184,7 @@
                         <div class="col param-key" style="flex: 1; overflow: hidden; text-overflow: ellipsis;">权限</div>
                       </div>
                       <hite-tree
-                        v-if="['custom','ipRange'].includes(this.form.type)"
+                        v-show="['custom','ipRange'].includes(this.form.type)"
                         key="resource"
                         class="filter-tree resource-tree"
                         :indent="24"
@@ -202,7 +202,7 @@
                       >
                       </hite-tree>
                       <ResourcePicker
-                        v-if="['resource'].includes(this.form.type)"
+                        v-show="['resource'].includes(this.form.type)"
                         @update:page="handlePageUpdate"
                         :resourceIds="tableDataBackToRole.resourceIds"
                       />
