@@ -16,6 +16,7 @@ export const getTableConfig = (args = {}) => {
         name: "ip",  // IP地址字段
         label: "IP地址",
         width: 160,
+        type: "IP",
         widthFixed: true,
       },
       {
