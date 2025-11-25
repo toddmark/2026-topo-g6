@@ -74,7 +74,7 @@ export async function exportExcel(args = {}) {
     }
   }));
 
-  const { showDate, getCellValue } = vm.$refs.table;
+  const { showDate, getCellValue, getCellMetaLabel } = vm.$refs.table;
 
   // 构建数据
   const data = page.map(row => {
@@ -110,9 +110,9 @@ export async function exportExcel(args = {}) {
       } else if (column.type === "organization") {
         const id = row[columnName];
         value = vm.$translateOrganizationName({ id }) || '';
-      }
-      // 处理null/undefined
-      else if (value == null) {
+      } else if (column.type === "meta") {
+        value = getCellMetaLabel(getCellValue(row, column),column.metaTemplate) || '';
+      } else if (value == null) { // // 处理null/undefined
         value = '';
       }
 
