@@ -298,7 +298,7 @@
     margin-bottom: 4px;
   }
   .resource-picker-container {
-    height: 600px;
+    height: 700px;
     ::v-deep {
       .main-table-container .table-content {
         overflow: hidden;

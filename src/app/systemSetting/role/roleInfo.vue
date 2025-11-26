@@ -223,7 +223,7 @@
 <style lang="scss">
 .roleInfo-container {
   .resource-picker-container {
-    height: 600px;
+    height: 700px;
     ::v-deep {
       .main-table-container .table-content {
         overflow: hidden;

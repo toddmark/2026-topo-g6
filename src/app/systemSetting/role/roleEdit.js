@@ -1258,15 +1258,15 @@ export default {
         }
       })
     },
-    handlePageUpdate(newPageData, options) {
+    handlePageUpdate(payload) {
       // 当子组件发出 update:page 事件时，这个方法会被调用
       // 同时，由于使用了 .sync 修饰符，myPageData 会自动更新为新值
-      if (newPageData.length > 0) {
-        const newResourceIds = newPageData.map(item => item.id);
+      if (payload.allPage?.length > 0) {
+        const newResourceIds = payload.allPage.map(item => item.id);
         this.tableDataBackToRole.resourceIds = newResourceIds;
-        if (!options?.init) {
-          this.unsave = true;
-        }
+      }
+      if (!payload?.init) {
+        this.unsave = true;
       }
     }
   },

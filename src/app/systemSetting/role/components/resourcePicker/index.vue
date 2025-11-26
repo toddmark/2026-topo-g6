@@ -27,7 +27,7 @@
         ></hite-enum>
       </template>
     </hite-main-table>
-    <div class="main-table-container ">
+    <div class="main-table-container">
       <el-pagination
         class="pagination"
         @size-change="handleSizeChange"
@@ -36,13 +36,14 @@
         :page-sizes="pagination.pageSizes"
         :page-size="pagination.pageSize"
         layout="total, sizes, prev, pager, next, jumper"
-        :total="pagination.total">
+        :total="pagination.total"
+      >
       </el-pagination>
     </div>
 
     <resource-picker-dialog
       :visible.sync="dialogVisible"
-      :resource-ids="page.map(item => item.id)"
+      :resource-ids="page.map((item) => item.id)"
       @close="dialogVisible = false"
       @cancel="dialogVisible = false"
       @confirm="handleConfirmSelection"
@@ -53,7 +54,7 @@
 <script>
 import { tableConfig } from "./utils/config";
 import ResourcePickerDialog from "./ResourcePickerDialog.vue";
-import resourceService from '@/api/cmdb/resourceService'
+import resourceService from "@/api/cmdb/resourceService";
 
 export default {
   name: "ResourcePicker",
@@ -74,14 +75,24 @@ export default {
     return {
       dialogVisible: false,
       page: [],
+      allPage: [],
       tableConfig: structuredClone(tableConfig), // 自执行函数在引入时只会执行一次，所以这里copy一份
       pagination: {
         currentPage: 1,
         pageSize: 15,
         pageSizes: [15, 30, 50, 100],
-        total: 0
-      }
+        total: 0,
+      },
     };
+  },
+
+  watch: {
+    allPage: {
+      handler(newValue) {
+        this.pagination.total = newValue.length;
+      },
+      deep: true,
+    },
   },
   mounted() {
     // 绑定删除方法到操作配置中
@@ -101,7 +112,8 @@ export default {
         this.resourceIds.length > 0
       ) {
         // 调用 getResourcePeekById 方法获取数据
-        resourceService.getResourcePeekById(this.resourceIds.map(item => Number(item)))
+        resourceService
+          .getResourcePeekById(this.resourceIds.map((item) => Number(item)))
           .then((res) => {
             if (res && res.data) {
               // 实现分页逻辑
@@ -109,11 +121,17 @@ export default {
               this.pagination.total = allData.length;
 
               // 根据当前页和页面大小计算要显示的数据
-              const start = (this.pagination.currentPage - 1) * this.pagination.pageSize;
+              const start =
+                (this.pagination.currentPage - 1) * this.pagination.pageSize;
               const end = start + this.pagination.pageSize;
               this.page = allData.slice(start, end);
+              this.allPage = allData;
 
-              this.$emit("update:page", this.page, {init: true});
+              this.$emit("update:page", {
+                page: this.page,
+                allPage: this.allPage,
+                init: true,
+              });
             }
           })
           .catch((err) => {
@@ -142,18 +160,31 @@ export default {
         return;
       }
 
-      this.$hiteConfirm(`确定要删除选中的${selections.length}个资源吗？`, "提示", {
-        confirmButtonText: "确定",
-        cancelButtonText: "取消",
-        type: "warning",
-      })
+      this.$hiteConfirm(
+        `确定要删除选中的${selections.length}个资源吗？`,
+        "提示",
+        {
+          confirmButtonText: "确定",
+          cancelButtonText: "取消",
+          type: "warning",
+        }
+      )
         .then(() => {
           // 执行删除操作
           // 这里根据实际业务需求实现删除逻辑
           // 获取selections 的row.id，然后提出在this.page 中的数据
-          const selectionIds = selections.map(item => item.id);
-          this.page = this.page.filter(item => !selectionIds.includes(item.id));
-          this.$emit("update:page", this.page);
+          const selectionIds = selections.map((item) => item.id);
+          this.allPage = this.allPage.filter(
+            (item) => !selectionIds.includes(item.id)
+          );
+          const start =
+            (this.pagination.currentPage - 1) * this.pagination.pageSize;
+          const end = start + this.pagination.pageSize;
+          this.page = this.allPage.slice(start, end);
+          if (this.page.length === 0) {
+            this.page = this.allPage.slice(start - 1, end - 1);
+          }
+          this.$emit("update:page", { page: this.page, allPage: this.allPage });
           this.$message.success("删除成功");
         })
         .catch(() => {
@@ -167,14 +198,16 @@ export default {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
-      }).then(() => {
+      })
+        .then(() => {
           // 执行删除单个资源的操作
           // 根据实际业务需求实现
           // 获取row.id 的值，然后在this.page中找出并删除该行数据
-          const index = this.page.findIndex(item => item.id === row.id);
+          const index = this.page.findIndex((item) => item.id === row.id);
           if (index !== -1) {
             this.page.splice(index, 1);
-            this.$emit("update:page", this.page);
+            this.allPage = this.allPage.filter((item) => item.id !== row.id);
+            this.$emit("update:page", { page: this.page, allPage: this.allPage });
             this.$message.success("删除成功");
           } else {
             this.$message.warning("未找到要删除的资源");
@@ -190,26 +223,33 @@ export default {
       this.dialogVisible = false;
       // this.$message.success(`成功添加${selections.length}个资源`);
       this.page.push(...selections);
-      this.$emit("update:page", this.page);
+      this.allPage.push(...selections);
+      this.$emit("update:page", { page: this.page, allPage: this.allPage });
     },
 
     handleSizeChange(val) {
       this.pagination.pageSize = val;
       this.pagination.currentPage = 1; // 页大小改变时回到第一页
-      this.loadPage();
+      const start =
+        (this.pagination.currentPage - 1) * this.pagination.pageSize;
+      const end = start + this.pagination.pageSize;
+      this.page = this.allPage.slice(start, end);
     },
 
     handleCurrentChange(val) {
       this.pagination.currentPage = val;
-      this.loadPage();
-    }
+      const start =
+        (this.pagination.currentPage - 1) * this.pagination.pageSize;
+      const end = start + this.pagination.pageSize;
+      this.page = this.allPage.slice(start, end);
+    },
   },
 };
 </script>
 
 <style lang="scss" scoped>
 .resource-picker {
-  height: 100%;
+  height: 92%;
   ::v-deep {
     .btn-group-form__keywords {
       display: none;

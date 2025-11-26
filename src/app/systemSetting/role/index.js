@@ -106,6 +106,7 @@ export default {
       // 添加资源选择对话框的可见性控制属性
       resourceDialogVisible: false,
       selectedResourcePage: [],
+      allResourcePage: [],
       resourceIds: [],
       currentRow: null,
     };
@@ -291,18 +292,19 @@ export default {
       this.resourceDialogVisible = false;
     },
     // 处理资源选择器页面更新事件
-    handleResourcePageUpdate(page) {
-      this.selectedResourcePage = page;
+    handleResourcePageUpdate(payload) {
+      this.selectedResourcePage = payload.page;
+      this.allResourcePage = payload.allPage;
     },
     // 确认资源选择
     confirmResourceSelection() {
       const params = {
         id: this.currentRow.id,
-        resourceIds: this.selectedResourcePage.map(item => item.id).join(','),
+        resourceIds: this.allResourcePage.map(item => item.id).join(','),
       };
 
       roleService.updateResourceById(params).then(res => {
-        this.$message.success(`已更新 ${this.selectedResourcePage.length} 个资源`);
+        this.$message.success(`已更新 ${this.allResourcePage.length} 个资源`);
       })
       this.closeResourceDialog();
     }

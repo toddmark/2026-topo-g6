@@ -201,11 +201,14 @@
                         @check-change="resourceCheckChange"
                       >
                       </hite-tree>
-                      <ResourcePicker
-                        v-show="['resource'].includes(this.form.type)"
-                        @update:page="handlePageUpdate"
-                        :resourceIds="tableDataBackToRole.resourceIds"
-                      />
+
+                      <div class="resource-picker-container">
+                        <ResourcePicker
+                          v-show="['resource'].includes(this.form.type)"
+                          @update:page="handlePageUpdate"
+                          :resourceIds="tableDataBackToRole.resourceIds"
+                        />
+                      </div>
                     </div>
                     <div class="table-main" v-show="treeType=='topo'">
                       <topo-table
@@ -307,6 +310,14 @@
 
 <style lang="scss">
 .roleAdd-container {
+  .resource-picker-container {
+    height: 700px;
+    ::v-deep {
+      .main-table-container .table-content {
+        overflow: hidden;
+      }
+    }
+  }
   .hite-collapse .el-collapse-item__wrap .el-collapse-item__content {
     padding-bottom: 11px;
     .content {
