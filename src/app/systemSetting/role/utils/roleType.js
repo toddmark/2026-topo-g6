@@ -8,8 +8,8 @@ const resourceRule = ({
   tableDataBackToRole,
   checkedKeys,
   defaultUnselectedMenus,
-  linkageCheck={},
-  operate='',
+  linkageCheck = {},
+  operate = '',
 }) => {
   const children = getArray(node.children);
 
@@ -44,15 +44,13 @@ const resourceRule = ({
       // 可选未勾选，所以先把默认权限剔除掉
       const index = tableDataBackToRole.permissionIdList.indexOf(node.viewId);
       if (index > 0) {
-        linkageCheck[node.name] = node.id;
-        if (operate === 'add') {
-          // 清理冗余权限: 可选未勾选，但是在权限列表中，新建时，需要踢掉
-          tableDataBackToRole.permissionIdList.splice(index, 1);
-        }
         if (operate === 'edit') {
-          // 只有编辑模式中，存在权限列表的需要check，权限列表存取值有问题。roleTemplateChange 没有处理正确的权限列表，原因未知
           checkedKeys.push(node.id);
         }
+        linkageCheck[node.name] = node.id;
+      } else {
+
+        tableDataBackToRole.permissionIdList.splice(index, 1);
       }
     } else {
       node.disabled = false;
@@ -69,10 +67,8 @@ const resourceRule = ({
     node.disabled = true;
   }
 
-  // 当linkageCheck里面既有tool的id，也有visitKey的id时，需要禁用visitKey的node
-  if (linkageCheck.hasOwnProperty('tool') && linkageCheck.hasOwnProperty('visitKey') && node.name === 'visitKey') {
-    node.disabled = true;
-  }
+  // 使用抽象函数处理节点禁用规则
+  applyNodeDisableRules(node, linkageCheck);
 
   if (children.length > 0) {
     node.disabled = children.every((child) => child.disabled);
@@ -86,7 +82,25 @@ const resourceRule = ({
   return devMenu;
 };
 
-const checkResourceRoleChange = ({accountDetailList, tableAccountSelected, type}) => {
+/**
+ * 应用节点禁用规则
+ * @param {Object} node - 当前节点
+ * @param {Object} linkageCheck - 联动检查对象
+ */
+const applyNodeDisableRules = (node, linkageCheck) => {
+  // 当linkageCheck里面既有tool的id，也有visitKey的id时，需要禁用visitKey的node
+  if (linkageCheck.hasOwnProperty('tool') && linkageCheck.hasOwnProperty('visitKey') && node.name === 'visitKey') {
+    node.disabled = true;
+  }
+
+  // 可以在此处添加更多的节点禁用规则
+  // 例如：
+  // if (linkageCheck.hasOwnProperty('someOtherKey') && node.name === 'someNodeName') {
+  //   node.disabled = true;
+  // }
+};
+
+const checkResourceRoleChange = ({ accountDetailList, tableAccountSelected, type }) => {
   // true 不校验，false 触发校验
   if (accountDetailList.length === 0 || tableAccountSelected.length === 0) {
     return true;
@@ -108,15 +122,118 @@ const checkResourceRoleChange = ({accountDetailList, tableAccountSelected, type}
       }
     }
   }
-  if (type === 'resource'){
-    if (accountDetailList.length ===0) {
+  if (type === 'resource') {
+    if (accountDetailList.length === 0) {
       checkResult = false;
     }
   }
   return checkResult;
+}
+const resourceRoleSpecialChange = ({ data, checks, menuTreeData, refMenuTree, permissionIdList }) => {
+  /**
+   * 遍历 menuTreeData 中的树结构，找到 name === 'tool' 的节点， 当checks 为 true 时，将找到的节点 disabled 改为 true,
+   * 同时选中访问凭据菜单 data.name === "visitKey"，并且访问凭据置为只读，
+   * 只读通过disabled 实现，选中通过  $refs.menutree.setCheckedKeys 设置
+   * 当取消勾选工具管理菜单时，访问凭据取消只读
+   */
+
+  // 遍历 menuTreeData 查找 name === 'tool' 的节点
+  const traverse = (nodes) => {
+    if (!nodes || !Array.isArray(nodes)) return null;
+
+    for (const node of nodes) {
+      if (node.name === 'tool') {
+        // 当checks为true时，将tool节点disabled改为true
+        if (checks) {
+          // node.disabled = true;
+
+          // 同时选中访问凭据菜单 data.name === "visitKey"
+          // 并且访问凭据置为只读
+          selectAndDisableVisitKey({ data, menuTreeData, refMenuTree, permissionIdList });
+        } else {
+          // 当取消勾选工具管理菜单时，访问凭据取消只读
+          // node.disabled = false;
+          if (data.name !== 'ciSetting') {
+            enableVisitKey({ menuTreeData });
+          }
+        }
+        break;
+      }
+
+      // 递归遍历子节点
+      if (node.children && node.children.length > 0) {
+        traverse(node.children);
+      }
+    }
+  };
+
+  traverse(menuTreeData);
+};
+
+// 辅助方法：选中并禁用访问凭据菜单
+const selectAndDisableVisitKey = ({ data, menuTreeData, refMenuTree, permissionIdList }) => {
+  const traverse = (nodes) => {
+    if (!nodes || !Array.isArray(nodes)) return null;
+
+    for (const node of nodes) {
+      if (node.name === 'visitKey' && data.name === 'tool') {
+        // 只有当访问凭据菜单被联动选中时，才禁用它
+        // if (data.name !== 'visitKey') {
+        // 设置访问凭据菜单为只读（disabled）
+        node.disabled = true;
+        // }
+
+        // 选中访问凭据菜单
+        if (node.id && refMenuTree) {
+          const checkedKeys = refMenuTree.getCheckedKeys();
+          if (!checkedKeys.includes(node.id)) {
+            checkedKeys.push(node.id);
+            refMenuTree.setCheckedKeys(checkedKeys);
+          }
+        }
+
+        // 如果有viewId，也加入权限列表
+        if (node.viewId && !permissionIdList.includes(node.viewId)) {
+          permissionIdList.push(node.viewId);
+        }
+        break;
+      }
+
+      // 递归遍历子节点
+      if (node.children && node.children.length > 0) {
+        traverse(node.children);
+      }
+    }
+  };
+
+  traverse(menuTreeData);
+};
+
+// 辅助方法：启用访问凭据菜单（取消只读）
+const enableVisitKey = ({ menuTreeData }) => {
+  const traverse = (nodes) => {
+    if (!nodes || !Array.isArray(nodes)) return null;
+
+    for (const node of nodes) {
+      if (node.name === 'visitKey') {
+        // 取消访问凭据菜单的只读状态
+        node.disabled = false;
+        break;
+      }
+
+      // 递归遍历子节点
+      if (node.children && node.children.length > 0) {
+        traverse(node.children);
+      }
+    }
+  };
+
+  traverse(menuTreeData);
 };
 
 export {
   resourceRule,
+  applyNodeDisableRules,
   checkResourceRoleChange,
+  resourceRoleSpecialChange
 }
