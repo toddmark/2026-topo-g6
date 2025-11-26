@@ -1,5 +1,5 @@
 import G6 from "@antv/g6";
-import { getAlignType, executeAnimation, isFloatImgById, Grid, formatEdgeLabel, floatImageTool, TopoAlarmTool, getSpecialNodes } from "../../g6Assets/utils";
+import { getAlignType, executeAnimation, isFloatImgById, Grid, formatEdgeLabel, floatImageTool, TopoAlarmTool, getSpecialNodes, shouldLayoutNodes } from "../../g6Assets/utils";
 import { mode } from "crypto-js";
 import { nodeLabelOptions, linkLabelOptions, floatBg, layoutWithoutSub } from "../../constant";
 import { exportPosition, getTopology, importPosition } from "@/api/topology";
@@ -10,6 +10,7 @@ export default {
     return {
       lastSearchItem: null,
       layoutCount: 0,
+      collapseEdges: null,
       searchLoading: false,
     };
   },
@@ -18,6 +19,15 @@ export default {
 
   watch: {
     graph(val) {
+      this.initCollapseEdges();
+    },
+  },
+
+  methods: {
+    /**
+     * 初始化折叠边功能
+     */
+    initCollapseEdges() {
       const graph = this.graph;
       let edges = this.graph.save().edges;
       this.collapseEdges = new CollapseEdge(edges);
@@ -25,9 +35,7 @@ export default {
         this.collapseEdges.collapseMultiEdge({ graph });
       }
     },
-  },
 
-  methods: {
     /**
      *
      * @param {*} this 拓扑图 mainTopo Vue 实例

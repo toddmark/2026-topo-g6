@@ -890,6 +890,7 @@ export default {
       this.graph.data(currentTopoData);
       this.graph.render();
       this.initialMoving({ config });
+      this.initCollapseEdges();
     },
 
     initialMoving(args = {}) {
