@@ -79,4 +79,11 @@ PermissionCheck.isResourceRole = ({ metaName = "network", self }) => {
   return self.$isResourceRole();
 };
 
+PermissionCheck.hasCredential = ({ metaName = "network", self }) => {
+  const permissions = self.$store.getters.permissions;
+  if (permissions) {
+    return permissions.includes("resource:credential:view");
+  }
+};
+
 export default PermissionCheck;

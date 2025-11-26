@@ -400,9 +400,6 @@ const getNodes = (mainTopo, event) => {
         },
       });
     }
-
-    // showContextMenu();
-    // return result;
   }
 
   // 运行态
@@ -612,9 +609,6 @@ const getNodes = (mainTopo, event) => {
       deleteEventHandle(allSelectedNodes, allSelectedEdges, mainTopo)
     );
   }
-  // 权限校验逻辑
-  // result = filterByPermission({ menuItems: result, self: mainTopo });
-  // 权限校验逻辑 end
 
   return result;
 };
