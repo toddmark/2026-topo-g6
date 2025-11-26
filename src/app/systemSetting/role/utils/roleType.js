@@ -87,9 +87,13 @@ const resourceRule = ({
  * @param {Object} node - 当前节点
  * @param {Object} linkageCheck - 联动检查对象
  */
+const isArraySubset = (arr1, arr2) => {
+  // 判断arr1是否是arr2的子集
+  return arr1.every(element => arr2.includes(element));
+};
 const applyNodeDisableRules = (node, linkageCheck) => {
   // 当linkageCheck里面既有tool的id，也有visitKey的id时，需要禁用visitKey的node
-  if (linkageCheck.hasOwnProperty('tool') && linkageCheck.hasOwnProperty('visitKey') && node.name === 'visitKey') {
+  if (isArraySubset(Object.keys(linkageCheck) ,visitKeyLinkage[1]) && linkageCheck.hasOwnProperty('visitKey') && node.name === 'visitKey') {
     node.disabled = true;
   }
 
@@ -129,6 +133,10 @@ const checkResourceRoleChange = ({ accountDetailList, tableAccountSelected, type
   }
   return checkResult;
 }
+
+//  访问凭据 联动 工具栏，设备管控
+//  [[被联动值],[联动值]]
+const visitKeyLinkage = [['visitKey'], ['tool', 'monitorDevice']];
 const resourceRoleSpecialChange = ({ data, checks, menuTreeData, refMenuTree, permissionIdList }) => {
   /**
    * 遍历 menuTreeData 中的树结构，找到 name === 'tool' 的节点， 当checks 为 true 时，将找到的节点 disabled 改为 true,
@@ -142,7 +150,8 @@ const resourceRoleSpecialChange = ({ data, checks, menuTreeData, refMenuTree, pe
     if (!nodes || !Array.isArray(nodes)) return null;
 
     for (const node of nodes) {
-      if (node.name === 'tool') {
+      // 工具管理，设备管控
+      if (visitKeyLinkage[1].includes(node.name)) {
         // 当checks为true时，将tool节点disabled改为true
         if (checks) {
           // node.disabled = true;
@@ -176,7 +185,7 @@ const selectAndDisableVisitKey = ({ data, menuTreeData, refMenuTree, permissionI
     if (!nodes || !Array.isArray(nodes)) return null;
 
     for (const node of nodes) {
-      if (node.name === 'visitKey' && data.name === 'tool') {
+      if (node.name === 'visitKey' && visitKeyLinkage[1].includes(data.name)) {
         // 只有当访问凭据菜单被联动选中时，才禁用它
         // if (data.name !== 'visitKey') {
         // 设置访问凭据菜单为只读（disabled）
