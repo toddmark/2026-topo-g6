@@ -239,6 +239,10 @@ export default {
             if (column.column != null) {
               value = column.column;
             }
+
+            const includeFilters = getArray(column.includeFilters);
+            const excludeFilters = getArray(column.excludeFilters);
+
             this.search.columns.push({
               value: value,
               type: column.type,
@@ -250,6 +254,8 @@ export default {
               enumMultiple: column.enumMultiple,
               containRoot: column.containRoot,
               advancedSearchable: getAdvancedSearchable({ column }),
+              includeFilters,
+              excludeFilters,
             });
           }
         }
@@ -590,6 +596,23 @@ export default {
       }
     },
 
+    getComparisonOptions(args = {}) {
+      const { filter } = args;
+      const includeFilters = getArray(filter.includeFilters)
+      const excludeFilters = getArray(filter.excludeFilters)
+      const options = getArray(this.__getEnum('system_comparison').options);
+
+      return options.filter(item => {
+        if (includeFilters.length > 0) {
+          return includeFilters.includes(item.value)
+        } else if (excludeFilters.length > 0) {
+          return !excludeFilters.includes(item.value)
+        }
+
+        return true
+      })
+    },
+
     getSystemComparisonIgnore(args = {}) {
       const { filter } = args;
       const ignoreSigns = ["EXIT", "NOT_EXIT"];
@@ -613,6 +636,8 @@ export default {
             this.search.filters[index].enumMultiple = false
             this.search.filters[index].meta = false
             this.search.filters[index].containRoot = col.containRoot
+            this.search.filters[index].includeFilters = col.includeFilters;
+            this.search.filters[index].excludeFilters = col.excludeFilters;
             if (col.isBoolean) {
               this.search.filters[index].isBoolean = true
             } else if (col.meta) {
@@ -624,8 +649,13 @@ export default {
             if (col.enumMultiple) {
               filter.comparison = 'LIKE'
             } else {
-              filter.comparison = 'EQ'
+              const firstOption = this.getComparisonOptions({ filter: this.search.filters[index] })[0];
+
+              if (firstOption) {
+                filter.comparison = firstOption.value
+              }
             }
+
             break
           }
         }

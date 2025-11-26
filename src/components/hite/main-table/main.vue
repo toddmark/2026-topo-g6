@@ -112,7 +112,8 @@
               </div>
               <div v-else>
                 <el-col :span="4">
-                  <hite-select v-model="filter.comparison" :enum="'system_comparison'"
+                  <hite-select v-model="filter.comparison"
+                    :options="getComparisonOptions({ filter })"
                     :ignore="getSystemComparisonIgnore({ filter })"
                     @change="changeCom({ index, filter })" first>
                   </hite-select>
