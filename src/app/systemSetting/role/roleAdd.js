@@ -940,7 +940,6 @@ export default {
 
           const params = structuredClone(this.tableDataBackToRole);
           if (params.type === 'resource') {
-            console.log('para',params.resourceIds);
             if (params.resourceIds.length ===0) {
               this.$errorTip("权限信息-权限-资源-不能为空")
               return false;
@@ -1160,11 +1159,12 @@ export default {
         }
       })
     },
-    handlePageUpdate(newPageData) {
+    handlePageUpdate(paylaod) {
       // 当子组件发出 update:page 事件时，这个方法会被调用
       // 同时，由于使用了 .sync 修饰符，myPageData 会自动更新为新值
-      if (newPageData.length > 0) {
-        const newResourceIds = newPageData.map(item => item.id);
+      if (paylaod.allPage.length > 0) {
+        const allPage = paylaod.allPage;
+        const newResourceIds = allPage.map(item => item.id);
         this.tableDataBackToRole.resourceIds = newResourceIds;
 
         //test
