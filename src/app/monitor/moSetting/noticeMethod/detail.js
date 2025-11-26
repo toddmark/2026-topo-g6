@@ -238,6 +238,7 @@ export default {
             (body, item, index) => {
               body[item.noticeMethod] = item;
 
+              // 0 为桌面通知
               if (index === 0) {
                 accountIds = splitString({ data: item.accountIds }).map((id) =>
                   Number(id)
@@ -341,6 +342,9 @@ export default {
             valid = false;
             this.$warn("请在桌面消息中选择音频文件");
           }
+        } else if (this.__isEmptyStrOrNull(desk.audioType)) {
+          valid = false;
+          this.$warn("请在桌面消息中选择音频类型");
         }
       }
 
