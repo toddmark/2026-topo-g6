@@ -2,17 +2,7 @@
   <div class="topo-graph-container">
     <div class="topo-graph-wrapper">
       <!-- 工具栏 -->
-      <div class="toolbar">
-        <el-button @click="handleRefresh">刷新</el-button>
-        <el-button @click="handleExport">导出</el-button>
-        <el-button @click="handleFullScreen" v-if="!isFullScreen"
-          >全屏</el-button
-        >
-        <el-button @click="handleExitFullScreen" v-else>退出全屏</el-button>
-        <el-button @click="handleZoomIn">放大</el-button>
-        <el-button @click="handleZoomOut">缩小</el-button>
-        <el-button @click="handleReset">重置</el-button>
-      </div>
+      <TopoToolbar />
 
       <!-- 主体内容区域 -->
       <div class="main-content">
@@ -20,7 +10,6 @@
         <div
           ref="topoGraph"
           class="graph-container"
-          :class="{ fullscreen: isFullScreen }"
         >
           <!-- 拓扑图内容将在这里渲染 -->
           <div class="graph-placeholder">拓扑图展示区域</div>
@@ -52,21 +41,25 @@
                       prop="type"
                       label="设备类型"
                     ></el-table-column>
-                    <el-table-column label="操作">
+                    <el-table-column label="操作" width="120">
                       <template slot-scope="scope">
                         <el-button
+                          size="mini"
                           type="text"
                           @click="viewDeviceDetail(scope.row)"
-                          >详情</el-button
+                          >查看详情</el-button
                         >
                       </template>
                     </el-table-column>
                   </el-table>
                 </div>
               </el-tab-pane>
-              <el-tab-pane label="连接信息" name="connections">
+              <el-tab-pane label="连接列表" name="connections">
                 <div class="connection-list">
-                  <el-table :data="connectionList" height="calc(100vh - 200px)">
+                  <el-table
+                    :data="connectionList"
+                    height="calc(100vh - 200px)"
+                  >
                     <el-table-column
                       prop="source"
                       label="源设备"
@@ -75,7 +68,10 @@
                       prop="target"
                       label="目标设备"
                     ></el-table-column>
-                    <el-table-column prop="port" label="端口"></el-table-column>
+                    <el-table-column
+                      prop="port"
+                      label="连接端口"
+                    ></el-table-column>
                     <el-table-column
                       prop="status"
                       label="状态"
@@ -88,16 +84,30 @@
         </div>
       </div>
     </div>
+
+    <!-- 设备详情弹窗 -->
+    <el-dialog
+      :visible.sync="dialogVisible"
+      class="topo-graph-dialog"
+    >
+      <topo-detail v-if="dialogVisible" />
+    </el-dialog>
   </div>
 </template>
 
 <script>
+import TopoToolbar from "./toolbar/index.vue";
+
 export default {
   name: "TopoGraph",
+  components: {
+    TopoToolbar
+  },
   data() {
     return {
       isFullScreen: false,
       drawerExpanded: true,
+      dialogVisible: false,
       activeTab: "devices",
       deviceList: [
         // 示例数据
@@ -123,32 +133,6 @@ export default {
     };
   },
   methods: {
-    handleRefresh() {
-      // 刷新拓扑图逻辑
-      console.log("刷新拓扑图");
-    },
-    handleExport() {
-      // 导出拓扑图逻辑
-      console.log("导出拓扑图");
-    },
-    handleFullScreen() {
-      this.isFullScreen = true;
-    },
-    handleExitFullScreen() {
-      this.isFullScreen = false;
-    },
-    handleZoomIn() {
-      // 放大逻辑
-      console.log("放大");
-    },
-    handleZoomOut() {
-      // 缩小逻辑
-      console.log("缩小");
-    },
-    handleReset() {
-      // 重置视图逻辑
-      console.log("重置");
-    },
     toggleDrawer() {
       this.drawerExpanded = !this.drawerExpanded;
     },
@@ -186,14 +170,6 @@ export default {
   flex-direction: column;
 }
 
-.toolbar {
-  padding: 10px;
-  background-color: #f5f5f5;
-  border-bottom: 1px solid #e0e0e0;
-  display: flex;
-  gap: 10px;
-}
-
 .main-content {
   flex: 1;
   display: flex;
@@ -206,15 +182,6 @@ export default {
   background-color: #fff;
   overflow: hidden;
   position: relative;
-
-  &.fullscreen {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 1000;
-  }
 
   .graph-placeholder {
     display: flex;
@@ -250,20 +217,19 @@ export default {
   transition: background-color 0.3s;
 
   &:hover {
-    background-color: #ccc;
+    background-color: #d0d0d0;
   }
 }
 
 .drawer-content {
   width: 280px;
   background-color: #fff;
-  border-left: 1px solid #e0e0e0;
-  padding: 10px;
+  box-shadow: -2px 0 8px rgba(0, 0, 0, 0.15);
   overflow-y: auto;
 }
 
 .device-list,
 .connection-list {
-  height: calc(100% - 50px);
+  padding: 10px;
 }
 </style>
