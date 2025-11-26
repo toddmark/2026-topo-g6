@@ -299,6 +299,7 @@ export default {
             }
           };
 
+          const linkageCheck = {};
           this.menuTreeData = postOrderTraversal({
             root: res.data,
             cb: ({ node, level, parent }) => {
@@ -316,6 +317,8 @@ export default {
                     tableDataBackToRole: {permissionIdList: this.permissionIdList},
                     checkedKeys,
                     defaultUnselectedMenus: RoleType.Resource.defaultUnselectedMenus,
+                    linkageCheck,
+                    operate: 'edit',
                   });
                   node.disabled = true;
                   break;

@@ -93,7 +93,8 @@ const isArraySubset = (arr1, arr2) => {
 };
 const applyNodeDisableRules = (node, linkageCheck) => {
   // 当linkageCheck里面既有tool的id，也有visitKey的id时，需要禁用visitKey的node
-  if (isArraySubset(Object.keys(linkageCheck) ,visitKeyLinkage[1]) && linkageCheck.hasOwnProperty('visitKey') && node.name === 'visitKey') {
+  const allVisitKeyLinks = [...visitKeyLinkage[1], ...visitKeyLinkage[0]];
+  if (isArraySubset(Object.keys(linkageCheck) , allVisitKeyLinks) && linkageCheck.hasOwnProperty('visitKey') && node.name === 'visitKey') {
     node.disabled = true;
   }
 
@@ -242,7 +243,6 @@ const enableVisitKey = ({ menuTreeData }) => {
 
 export {
   resourceRule,
-  applyNodeDisableRules,
   checkResourceRoleChange,
   resourceRoleSpecialChange
 }
