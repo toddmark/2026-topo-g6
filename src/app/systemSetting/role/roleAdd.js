@@ -18,7 +18,7 @@ import { topo, _deleteId, _updateId, _viewId, type2Key, checkedKeysSet,
   canUseNotCheckResource,
   RoleType
 } from "./utils/constant";
-import { checkResourceRoleChange, resourceRule, resourceRoleSpecialChange } from "./utils/roleType";
+import { checkResourceRoleChange, resourceRule, resourceRoleSpecialChange, validateOnSave } from "./utils/roleType";
 import resourceService from "@/api/cmdb/resourceService";
 
 export default {
@@ -939,12 +939,9 @@ export default {
           //this.tableDataBackToRole["permission"] = [];
 
           const params = structuredClone(this.tableDataBackToRole);
-          if (params.type === 'resource') {
-            if (params.resourceIds.length ===0) {
-              this.$errorTip("权限信息-权限-资源-不能为空")
-              return false;
-            }
-            params.resourceIds = params.resourceIds.join(",");
+          const checkResult = validateOnSave({params, vm: this})
+          if (!checkResult) {
+            return false;
           }
 
           roleService.addRole(params).then(res => {
@@ -1162,13 +1159,11 @@ export default {
     handlePageUpdate(paylaod) {
       // 当子组件发出 update:page 事件时，这个方法会被调用
       // 同时，由于使用了 .sync 修饰符，myPageData 会自动更新为新值
-      if (paylaod.allPage.length > 0) {
-        const allPage = paylaod.allPage;
-        const newResourceIds = allPage.map(item => item.id);
+      if (payload.allPage?.length > 0) {
+        const newResourceIds = payload.allPage.map(item => item.id);
         this.tableDataBackToRole.resourceIds = newResourceIds;
-
-        //test
-        // this.writePermissionIdList();
+      } else {
+        this.tableDataBackToRole.resourceIds = [];
       }
     }
 

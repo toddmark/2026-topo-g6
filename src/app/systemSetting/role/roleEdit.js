@@ -16,7 +16,7 @@ import { topo, _viewId, _updateId, _deleteId, type2Key, checkedKeysSet,
   onlyReadMenuIpRange,
   RoleType
 } from "./utils/constant";
-import { checkResourceRoleChange, resourceRule, resourceRoleSpecialChange } from "./utils/roleType";
+import { checkResourceRoleChange, resourceRule, resourceRoleSpecialChange, validateOnSave } from "./utils/roleType";
 import resourceService from "@/api/cmdb/resourceService";
 
 export default {
@@ -1066,8 +1066,9 @@ export default {
       //this.tableDataBackToRole["permission"] = [];
 
       const params = structuredClone(this.tableDataBackToRole);
-      if (params.type === 'resource') {
-        params.resourceIds = params.resourceIds.join(",");
+      const checkResult = validateOnSave({params, vm: this})
+      if (!checkResult) {
+        return false;
       }
 
       roleService.editRole(params).then(res => {
@@ -1264,6 +1265,8 @@ export default {
       if (payload.allPage?.length > 0) {
         const newResourceIds = payload.allPage.map(item => item.id);
         this.tableDataBackToRole.resourceIds = newResourceIds;
+      } else {
+        this.tableDataBackToRole.resourceIds = [];
       }
       if (!payload?.init) {
         this.unsave = true;

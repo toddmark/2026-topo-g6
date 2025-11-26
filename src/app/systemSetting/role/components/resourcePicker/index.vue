@@ -177,6 +177,7 @@ export default {
           this.allPage = this.allPage.filter(
             (item) => !selectionIds.includes(item.id)
           );
+          this.page = this.page.filter((item) => !selectionIds.includes(item.id));
           this.reCountPage();
           this.$emit("update:page", { page: this.page, allPage: this.allPage });
           this.$message.success("删除成功");

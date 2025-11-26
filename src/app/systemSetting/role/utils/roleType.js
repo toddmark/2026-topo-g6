@@ -241,8 +241,21 @@ const enableVisitKey = ({ menuTreeData }) => {
   traverse(menuTreeData);
 };
 
+const validateOnSave = ({params, vm}) => {
+  let validateResult = true;
+  if (params.type === 'resource') {
+    if (params.resourceIds.length ===0) {
+      vm.$errorTip("权限信息-权限-资源-不能为空")
+      validateResult =  false;
+    }
+    params.resourceIds = params.resourceIds.join(",");
+  }
+  return validateResult;
+}
+
 export {
   resourceRule,
   checkResourceRoleChange,
-  resourceRoleSpecialChange
+  resourceRoleSpecialChange,
+  validateOnSave,
 }
