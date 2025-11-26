@@ -1407,8 +1407,5 @@ export default {
         this.startLocationNode();
       }
     },
-    isRoleTopo() {
-      return getTopoGraphType(this.topoConfig.name) === "roleTopo";
-    }
   },
 };

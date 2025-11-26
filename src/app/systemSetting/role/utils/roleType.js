@@ -8,6 +8,8 @@ const resourceRule = ({
   tableDataBackToRole,
   checkedKeys,
   defaultUnselectedMenus,
+  linkageCheck={},
+  operate='',
 }) => {
   const children = getArray(node.children);
 
@@ -42,9 +44,15 @@ const resourceRule = ({
       // 可选未勾选，所以先把默认权限剔除掉
       const index = tableDataBackToRole.permissionIdList.indexOf(node.viewId);
       if (index > 0) {
-        checkedKeys.push(node.id);
-      } else {
-        tableDataBackToRole.permissionIdList.splice(index, 1);
+        linkageCheck[node.name] = node.id;
+        if (operate === 'add') {
+          // 清理冗余权限: 可选未勾选，但是在权限列表中，新建时，需要踢掉
+          tableDataBackToRole.permissionIdList.splice(index, 1);
+        }
+        if (operate === 'edit') {
+          // 只有编辑模式中，存在权限列表的需要check，权限列表存取值有问题。roleTemplateChange 没有处理正确的权限列表，原因未知
+          checkedKeys.push(node.id);
+        }
       }
     } else {
       node.disabled = false;
@@ -58,6 +66,11 @@ const resourceRule = ({
       tableDataBackToRole.permissionIdList.splice(index, 1);
     }
   } else {
+    node.disabled = true;
+  }
+
+  // 当linkageCheck里面既有tool的id，也有visitKey的id时，需要禁用visitKey的node
+  if (linkageCheck.hasOwnProperty('tool') && linkageCheck.hasOwnProperty('visitKey') && node.name === 'visitKey') {
     node.disabled = true;
   }
 
