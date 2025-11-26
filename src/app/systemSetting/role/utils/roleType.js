@@ -134,9 +134,9 @@ const checkResourceRoleChange = ({ accountDetailList, tableAccountSelected, type
   return checkResult;
 }
 
-//  访问凭据 联动 工具栏，设备管控
+//  [访问凭据] 联动 [工具栏，设备管控, mib]
 //  [[被联动值],[联动值]]
-const visitKeyLinkage = [['visitKey'], ['tool', 'monitorDevice']];
+const visitKeyLinkage = [['visitKey'], ['tool', 'monitorDevice', 'mib']];
 const resourceRoleSpecialChange = ({ data, checks, menuTreeData, refMenuTree, permissionIdList }) => {
   /**
    * 遍历 menuTreeData 中的树结构，找到 name === 'tool' 的节点， 当checks 为 true 时，将找到的节点 disabled 改为 true,
