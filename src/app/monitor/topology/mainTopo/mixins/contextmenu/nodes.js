@@ -432,7 +432,7 @@ const getNodes = (mainTopo, event) => {
           });
         }
 
-        if (!mainTopo.$isIpRangeRole() && !mainTopo.$isResourceRole()) {
+        if (!mainTopo.$isIpRangeRole() && !mainTopo.$isResourceRole() && !mainTopo.isRoleTopo) {
           // 有链路的设备，才能有链路……是的，很抽象
           result.push({
             label: "链路识别",
