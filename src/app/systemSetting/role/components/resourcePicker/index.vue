@@ -177,13 +177,7 @@ export default {
           this.allPage = this.allPage.filter(
             (item) => !selectionIds.includes(item.id)
           );
-          const start =
-            (this.pagination.currentPage - 1) * this.pagination.pageSize;
-          const end = start + this.pagination.pageSize;
-          this.page = this.allPage.slice(start, end);
-          if (this.page.length === 0) {
-            this.page = this.allPage.slice(start - 1, end - 1);
-          }
+          this.reCountPage();
           this.$emit("update:page", { page: this.page, allPage: this.allPage });
           this.$message.success("删除成功");
         })
@@ -207,6 +201,7 @@ export default {
           if (index !== -1) {
             this.page.splice(index, 1);
             this.allPage = this.allPage.filter((item) => item.id !== row.id);
+            this.reCountPage();
             this.$emit("update:page", { page: this.page, allPage: this.allPage });
             this.$message.success("删除成功");
           } else {
@@ -216,6 +211,15 @@ export default {
         .catch(() => {
           // 取消删除
         });
+    },
+
+    reCountPage() {
+      const start =
+        (this.pagination.currentPage - 1) * this.pagination.pageSize;
+      const end = start + this.pagination.pageSize;
+      if (this.page.length === 0 && this.pagination.currentPage > 1) {
+        this.page = this.allPage.slice(start - this.pagination.pageSize, end - this.pagination.pageSize);
+      }
     },
 
     handleConfirmSelection(selections) {
