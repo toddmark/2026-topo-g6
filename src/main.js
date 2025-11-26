@@ -44,8 +44,6 @@ Vue.use(hiteMiniLoadingProgress);
 Vue.use(hiteKeepSize);
 /** dirctive end **/
 
-import "@/utils/checkAutoplaySupport";
-
 Vue.use(Element, {size: "mini", zIndex: 3000});
 Vue.use(Hite);
 Vue.use(Template);

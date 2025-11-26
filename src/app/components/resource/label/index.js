@@ -1,4 +1,5 @@
 import resourceService from "@/api/cmdb/resourceService";
+import { EXIST, DELETED, FORBIDDEN } from "./utils/constant";
 
 export default {
   props: {
@@ -17,7 +18,10 @@ export default {
       label: '',
       resourceClass: '',
       formName: '',
-      isNodeDeleted: false,
+      resourceStatus: EXIST,
+      EXIST,
+      DELETED,
+      FORBIDDEN,
       isUseInDialog: false, // 是否在对话框中
     };
   },
@@ -33,19 +37,28 @@ export default {
   },
   methods: {
     getResourceDetail() {
-      if(this.id != null) {
-        this.isNodeDeleted = false
-        resourceService.getResourceById(this.id).then(res => {
-          if(res.status == 200) {
-            this.label = res.data.label
-            this.resourceClass = res.data.metaClass
-            this.formName = this.__getMetaForm(this.resourceClass, "RESOURCE", "config")
-          } else if(res.status == 404) {
-            this.isNodeDeleted = true
+      if (this.id != null) {
+        resourceService.getResourceById(this.id).then((res) => {
+          if (res.status == 200) {
+            if (res.data) {
+              this.label = res.data.label;
+              this.resourceClass = res.data.metaClass;
+              this.formName = this.__getMetaForm(
+                this.resourceClass,
+                "RESOURCE",
+                "config"
+              );
+              this.resourceStatus = EXIST;
+            } else {
+              this.resourceStatus = FORBIDDEN;
+            }
+          } else if (res.status == 404) {
+            this.resourceStatus = DELETED;
           } else {
-            this.$errorTip(res.message)
+            this.resourceStatus = FORBIDDEN;
+            this.$errorTip(res.message);
           }
-        })
+        });
       }
     },
     async toDetail(item) {

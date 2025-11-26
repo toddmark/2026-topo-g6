@@ -1,15 +1,16 @@
 <template>
-  <span v-if="!isNodeDeleted">
-    <a
-      @click="toDetail"
-      style="color:#18AFFF"
-      v-if="!isUseInDialog"
+  <span>
+    <template v-if="resourceStatus === EXIST">
+      <a @click="toDetail" style="color: #18afff" v-if="!isUseInDialog">
+        {{ label }}
+      </a>
+      <span style="color: var(--basic-font-color)" v-else>{{ label }}</span>
+    </template>
+    <span
+      v-else-if="resourceStatus === DELETED"
+      style="color: var(--basic-font-color)"
+      >已删除</span
     >
-      {{ label }}
-    </a>
-    <span style="color: var(--basic-font-color);" v-else>{{ label }}</span>
   </span>
-  <span style="color: var(--basic-font-color);" v-else>已删除</span>
 </template>
-<script src="./index.js">
-</script>
+<script src="./index.js"></script>

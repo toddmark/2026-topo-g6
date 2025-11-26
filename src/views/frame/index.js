@@ -18,7 +18,11 @@ import ScreenLock from "@/app/components/screenLock/index.vue";
 import BackButton from "./components/BackButton/index.vue";
 import store from '@/store'
 import * as echarts from 'echarts';
-import { setAudioDetectFlag, getAudioDetectFlag } from "@/utils/checkAutoplaySupport";
+import {
+  checkAutoplaySupport,
+  setAudioDetectFlag,
+  getAudioDetectFlag,
+} from "@/utils/checkAutoplaySupport";
 import { getObject, getArray, toLoginPage } from "@/utils/index";
 import { levelOrderTraversal } from "@/utils/tree";
 import { queryDeskChannel } from "./utils/request";
@@ -247,7 +251,7 @@ export default {
         // ableToOpenAudioDialog: 是否配置能够打开声音弹窗
         const { value: ableToOpenAudioDialog } = audioDialogCfg;
         // 浏览器是否支持播放声音
-        const { supportAutoplayAudio } = this.$store.state.app;
+        const { support: supportAutoplayAudio } = await checkAutoplaySupport();
 
         // 能够打开声音弹窗 & 不支持播放声音
         if (ableToOpenAudioDialog && !supportAutoplayAudio) {

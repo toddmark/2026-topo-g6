@@ -1,6 +1,7 @@
 'use strict';
 
 import {cmdbRequest, itsmRequest, passportRequest, monitorRequest, uiServiceRequest} from '@/api/restful-api';
+import { getArray } from '@/utils/index';
 
 /**
  * Checkout of forms
@@ -979,6 +980,122 @@ function isEndIPGreaterThanStartIP({ startIP, endIP }) {
 
   // 检查结束 IP 是否大于起始 IP
   return endIPNumber > startIPNumber;
+}
+
+/**
+ * 将IP地址转换为32位无符号整数
+ * @param {Object} args - 参数对象
+ * @param {string} args.ip - 要转换的IP地址，格式为'xxx.xxx.xxx.xxx'
+ * @returns {number} 转换后的32位无符号整数
+ * @example
+ * // 返回 3232235777
+ * ipToInt({ ip: '192.168.1.1' });
+ */
+function ipToInt(args = {}) {
+  const { ip = "" } = args;
+
+  return (
+    ip.split(".").reduce((acc, octet, index) => {
+      return acc + (parseInt(octet, 10) << (8 * (3 - index)));
+    }, 0) >>> 0
+  ); // 使用无符号右移确保得到无符号32位整数
+}
+
+/**
+ * 检查IP是否在CIDR表示法的网络范围内
+ * @param {Object} args - 参数对象
+ * @param {string} args.ip - 要检查的IP地址
+ * @param {string} args.cidr - CIDR格式的网络地址，如'192.168.1.0/24'
+ * @returns {boolean} 如果IP在CIDR范围内返回true，否则返回false
+ * @example
+ * // 返回 true
+ * isInCIDR({ ip: '192.168.1.5', cidr: '192.168.1.0/24' });
+ */
+function isInCIDR(args = {}) {
+  const { ip = "", cidr = "" } = args;
+
+  const [subnet, prefix] = cidr.split("/");
+  const mask = ~(0xffffffff >>> parseInt(prefix, 10));
+  const network = ipToInt({ ip: subnet }) & mask;
+  return (ipToInt({ ip }) & mask) === network;
+}
+
+/**
+ * 检查IP是否在指定的IP范围内
+ * @param {Object} args - 参数对象
+ * @param {string} args.ip - 要检查的IP地址
+ * @param {string} args.ipRange - IP范围，格式为'startIP-endIP'
+ * @returns {boolean} 如果IP在指定范围内返回true，否则返回false
+ * @example
+ * // 返回 true
+ * isInIPRange({ ip: '192.168.1.50', ipRange: '192.168.1.1-192.168.1.100' });
+ */
+function isInIPRange(args = {}) {
+  const { ip = "", ipRange = "" } = args;
+
+  const [start, end] = ipRange
+    .split("-")
+    .map((ip) => ipToInt({ ip: ip.trim() }));
+  const ipInt = ipToInt({ ip });
+  return ipInt >= start && ipInt <= end;
+}
+
+/**
+ * 批量检查多个IP是否在指定的IP范围内
+ * @param {Object} [args={}] - 参数对象
+ * @param {Array<string>} [args.ips=[]] - 要检查的IP地址数组
+ * @param {Array<string>} [args.ipRanges=[]] - IP范围数组，支持CIDR和范围格式
+ * @param {boolean} [args.defaultValue=false] - 当IP列表为空时的默认返回值
+ * @returns {Object} 返回结果对象
+ * @property {Object} results - IP地址到检查结果的映射
+ * @property {boolean} allInRange - 是否所有IP都在指定范围内
+ * @example
+ * // 返回 { results: { '192.168.1.5': true, '10.0.0.1': false }, allInRange: false }
+ * isIPInRanges({
+ *   ips: ['192.168.1.5', '10.0.0.1'],
+ *   ipRanges: ['192.168.1.0/24', '10.0.0.0-10.0.0.10']
+ * });
+ */
+function isIPInRanges(args = {}) {
+  const { defaultValue = false } = args;
+  const ips = getArray(args.ips);
+  const ipRanges = getArray(args.ipRanges);
+
+  // 如果IP列表为空，直接返回默认结果
+  if (ips.length === 0) {
+    return {
+      results: {},
+      allInRange: defaultValue,
+    };
+  }
+
+  // 使用reduce处理IP列表，统计每个IP的检查结果
+  const { results, allInRange } = ips.reduce(
+    (acc, ip) => {
+      // 检查IP是否在任一范围内
+      const isInRange = ipRanges.some((range) => {
+        if (range.includes("/")) {
+          return isInCIDR({ ip, cidr: range });
+        } else if (range.includes("-")) {
+          return isInIPRange({ ip, ipRange: range });
+        }
+        return ip === range; // 精确匹配
+      });
+
+      // 更新结果
+      acc.results[ip] = isInRange;
+      acc.allInRange = acc.allInRange && isInRange;
+
+      return acc;
+    },
+    { results: {}, allInRange: true }
+  );
+
+  return {
+    results,
+    // 如果IP范围列表为空，则所有IP都不在范围内
+    allInRange: ipRanges.length === 0 ? defaultValue : allInRange,
+  };
 }
 
 /**
@@ -2018,6 +2135,10 @@ export  default {
   isMac,
   parseIp,
   isEndIPGreaterThanStartIP,
+  ipToInt,
+  isInCIDR,
+  isInIPRange,
+  isIPInRanges,
   trimInstanceSystemProperties,
   base64,
   copy,

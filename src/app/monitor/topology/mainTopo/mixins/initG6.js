@@ -13,6 +13,7 @@ import {
   renderHull,
   updateArrowColor,
   TopoAlarmTool,
+  batchMergeComboEdges,
 } from "../../g6Assets/utils";
 
 import alarmService from "@/api/monitor/alarmService";
@@ -730,6 +731,8 @@ export default {
         TopoAlarmTool.hide({ self: this });
       }
       //end 打开告警的图，需要处理高度
+
+      batchMergeComboEdges({ vm: this, graph: this.graph });
     },
     getCurrentTopoAlarmForRightRing() {
       // 实时告警服务
