@@ -315,7 +315,7 @@ export default {
           }
           // this.initCheckMenu(this.resourceTreeData, 'resource')
 
-          this.$refs.resourcetree.setCheckedKeys(checkedKeys);
+          this.$refs.resourcetree?.setCheckedKeys(checkedKeys);
           resolve()
         })
       })
@@ -421,17 +421,11 @@ export default {
             });
 
             this.$nextTick(() => {
-              // document.querySelectorAll('.menu-tree .el-tree-node__content').forEach(item => {
-              //   item.style.marginLeft = item.style.paddingLeft
-              //   item.style.paddingLeft = '0px'
-              // })
-              this.$refs.menutree.setCheckedKeys(checkedKeys);
-              this.$nextTick(() => {
-                this.$refs.menutree.remove(devMenu);
-                this.initMenuTree = true;
-              });
-              resolve()
-            })
+              this.$refs.menutree?.setCheckedKeys(checkedKeys);
+              this.$refs.menutree?.remove(devMenu);
+              this.initMenuTree = true;
+            });
+            resolve()
           } else {
             reject()
             // this.$message.error(res.message);
@@ -909,9 +903,12 @@ export default {
             this.$errorTip(res.message)
           }
         })
-        const p2 = this.loadPageSelected()
-        const p3 = this.getPermissionByRoleId()
-        Promise.allSettled([p1, p2, p3]).then(resolve, reject)
+
+        p1.then(() => {
+          const p2 = this.loadPageSelected()
+          const p3 = this.getPermissionByRoleId()
+          Promise.all([p2, p3]).then(resolve, reject)
+        }).catch(reject)
       })
     },
 
@@ -1260,7 +1257,6 @@ export default {
       })
     },
     handlePageUpdate(payload) {
-      console.log(`☢️ ~ payload:`, payload)
       // 当子组件发出 update:page 事件时，这个方法会被调用
       // 同时，由于使用了 .sync 修饰符，myPageData 会自动更新为新值
       if (payload.allPage?.length > 0) {
