@@ -174,9 +174,14 @@ export default {
           // 这里根据实际业务需求实现删除逻辑
           // 获取selections 的row.id，然后提出在this.page 中的数据
           const selectionIds = selections.map((item) => item.id);
-          this.allPage = this.allPage.filter(
+          const filterAllPage = this.allPage.filter(
             (item) => !selectionIds.includes(item.id)
           );
+          if (filterAllPage.length === 0) {
+            this.$errorTip("至少保留一个资源");
+            return;
+          }
+          this.allPage = filterAllPage;
           this.page = this.page.filter((item) => !selectionIds.includes(item.id));
           this.reCountPage();
           this.$emit("update:page", { page: this.page, allPage: this.allPage });
@@ -189,6 +194,10 @@ export default {
     },
 
     deleteResource(row) {
+      if (this.allPage.length === 1) {
+        this.$errorTip("至少保留一个资源");
+        return;
+      }
       this.$hiteConfirm(`确定要删除资源"${row.label}"吗？`, "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
