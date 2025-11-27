@@ -46,12 +46,15 @@ const resourceRule = ({
       // 可选未勾选，所以先把默认权限剔除掉
       const index = tableDataBackToRole.permissionIdList.indexOf(node.viewId);
       if (index > 0) {
+        if (operate === 'add') {
+          // 删除mib
+          tableDataBackToRole.permissionIdList.splice(index, 1);
+        }
         if (operate === 'edit') {
           checkedKeys.push(node.id);
         }
         linkageCheck[node.name] = node.id;
       } else {
-
         tableDataBackToRole.permissionIdList.splice(index, 1);
       }
     } else {
@@ -96,8 +99,13 @@ const isArraySubset = (arr1, arr2) => {
 const applyNodeDisableRules = (node, linkageCheck) => {
   // 当linkageCheck里面既有tool的id，也有visitKey的id时，需要禁用visitKey的node
   const allVisitKeyLinks = [...visitKeyLinkage[1], ...visitKeyLinkage[0]];
-  if (isArraySubset(Object.keys(linkageCheck) , allVisitKeyLinks) && linkageCheck.hasOwnProperty('visitKey') && node.name === 'visitKey') {
-    node.disabled = true;
+  const linkageCheckKeys = Object.keys(linkageCheck);
+  if (isArraySubset(linkageCheckKeys , allVisitKeyLinks) && linkageCheck.hasOwnProperty('visitKey') && node.name === 'visitKey') {
+    if (linkageCheckKeys.length === 1 && linkageCheck.hasOwnProperty('visitKey')) {
+      // 如果只选中了访问凭据，没有联动命中 啥也不做
+    } else {
+      node.disabled = true;
+    }
   }
 
   // 可以在此处添加更多的节点禁用规则
