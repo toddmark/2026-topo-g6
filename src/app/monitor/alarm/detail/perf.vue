@@ -242,7 +242,7 @@
                       v-if="
                         !isUseInDialog &&
                         form.alarmStatus == 'ALARM' &&
-                        !$isIpRangeRole()
+                        !$isIpRangeRole() && !$isResourceRole()
                       "
                       title="修改告警规则"
                       icon-class="setting"
