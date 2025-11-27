@@ -1257,6 +1257,7 @@ export default {
       })
     },
     handlePageUpdate(payload) {
+      console.log(`☢️ ~ payload:`, payload)
       // 当子组件发出 update:page 事件时，这个方法会被调用
       // 同时，由于使用了 .sync 修饰符，myPageData 会自动更新为新值
       if (payload.allPage?.length > 0) {
