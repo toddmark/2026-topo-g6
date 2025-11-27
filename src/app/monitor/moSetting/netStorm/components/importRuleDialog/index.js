@@ -39,15 +39,15 @@ export default {
 
       this.loading = true;
 
-      const result = await importZip(formData);
+      const { success, message = "导入失败" } = await importZip(formData);
 
       this.loading = false;
 
-      if (result.success) {
+      if (success) {
         this.$success("导入成功");
         this.close();
       } else {
-        this.$error("导入失败");
+        this.$error(message);
         this.$refs.upload.clearFiles();
       }
     },
@@ -78,14 +78,14 @@ export default {
 
       this.cfmBtnLoading = true;
       const newRule = JSON.parse(this.script);
-      const result = await importRule(newRule);
+      const { success, message = "导入失败" } = await importRule(newRule);
       this.cfmBtnLoading = false;
 
-      if (result.success) {
+      if (success) {
         this.$success("导入成功");
         this.close();
       } else {
-        this.$error("导入失败");
+        this.$error(message);
       }
     },
   },
