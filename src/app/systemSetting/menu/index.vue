@@ -378,7 +378,7 @@
                   <hite-form-item label="角色" prop="roleIds">
                     <role-select-table
                       v-if="roleTableLoaded"
-                      v-model="form.roleIds"
+                      :value="form.roleIds"
                       :disabled="isReadonly"
                       @change="roleChangeHandle"
                     />
