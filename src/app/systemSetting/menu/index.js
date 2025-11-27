@@ -163,9 +163,16 @@ export default {
       lastForm: null,
       currentLeftMenu: null,
       roleTypes: [],
+      /**
+       * 关于 data.roleIds 的说明：
+       * roleIds 本应属于 data.form.roleId 的一个字段。但是在 roleChangeHandle 时，发现该字段会被刷新多次，watch form后发现。
+       * 有不明来源会修改 form。导致 roleId 的正确值无法被成功写入。所以需要外部 data.roleIds 存储正确的值。在每次form变化时，强制修正
+       * 这里面有两个坑未解决： 1 roleChangeHandle 的频繁调用 2 form 未知来源的触发
+       */
+      roleIds: []
     }
-
   },
+
   watch: {
     filterText(val) {
       this.$refs.tree.filter(val);
@@ -175,7 +182,14 @@ export default {
         this.form.parameters.tabs = val;
       },
       deep: true
-    }
+    },
+    form: {
+      handler(val) {
+        val.roleIds = this.roleIds;
+        this.form = val
+      },
+      deep: true
+    },
   },
 
   computed: {
@@ -406,6 +420,7 @@ export default {
 
       //浅拷贝
       this.form = data;
+      this.roleIds = data.roleIds;
       if(data.id != null && data.id !== '') {
         this.lastForm = data
       }
@@ -661,7 +676,8 @@ export default {
             // this.$message.error(res.message)
             this.$errorTip(res.message)
         })
-      }).catch(() => {
+      }).catch((error) => {
+        console.error(`☢️ ~ error:`, error);
         this.$message({
           type: 'info',
           message: '已取消操作'
@@ -914,6 +930,9 @@ export default {
     roleChangeHandle(ids, options) {
       if (options.types) {
         this.roleTypes = options.types;
+      }
+      if (options.list) {
+        this.roleIds = options.list.map(item => item.id);
       }
     },
   },
