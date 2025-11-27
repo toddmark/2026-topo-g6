@@ -90,6 +90,10 @@ export default {
     allPage: {
       handler(newValue) {
         this.pagination.total = newValue.length;
+        const start =
+          (this.pagination.currentPage - 1) * this.pagination.pageSize;
+        const end = start + this.pagination.pageSize;
+        this.page = newValue.slice(start, end);
       },
       deep: true,
     },
@@ -236,7 +240,7 @@ export default {
       // 处理选中的资源
       this.dialogVisible = false;
       // this.$message.success(`成功添加${selections.length}个资源`);
-      this.page.push(...selections);
+      // this.page.push(...selections);
       this.allPage.push(...selections);
       this.$emit("update:page", { page: this.page, allPage: this.allPage });
     },

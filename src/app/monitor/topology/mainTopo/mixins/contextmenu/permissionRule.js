@@ -79,6 +79,14 @@ const needCheckRules = [
       // attention not resource role be use
       return !PermissionCheck.isResourceRole({ metaName, self });
     },
+  ],
+  [
+    // 设备管控
+    "deviceControl",
+    ({ metaName, self }) => {
+      // attention not resource role be use
+      return PermissionCheck.hasCredential({ metaName, self });
+    },
   ]
 ];
 

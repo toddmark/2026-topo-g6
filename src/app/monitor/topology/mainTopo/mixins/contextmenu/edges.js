@@ -71,7 +71,8 @@ const getEdgeClickItems = (mainTopo, item) => {
             break;
           case 4:
             // toDetail.call(mainTopo, model.resourceId, model.resourceClass, 3)
-            if (hasPermission("cmdb:resource:PhysicalLink:del", mainTopo.$store.getters.permissions)) {
+            if (hasPermission("cmdb:resource:PhysicalLink:del", mainTopo.$store.getters.permissions)
+              && !mainTopo.isRoleTopo) {
               result.push({
                 label: item.label,
                 onClick: () => {

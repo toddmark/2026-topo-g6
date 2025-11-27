@@ -42,6 +42,10 @@ class CollapseEdge extends EdgeTool {
       })
 
       // 创建新的聚合链路
+      const isExist = graph.findById(`aggregate-${key}`);
+      if (isExist) {
+        return;
+      }
       const aggregateEdge = graph.addItem("edge", {
         id: `aggregate-${key}`,
         config: {
@@ -77,6 +81,11 @@ class CollapseEdge extends EdgeTool {
     this.edges.forEach((edge) => {
       const item = graph.findById(edge.id);
       item?.toBack();
+      console.log('edge',edge.id);
+      if (edge.id.includes('aggregate')) {
+        const edgeItem = graph.findById(edge.id);
+        graph.removeItem(edgeItem);
+      }
     })
   }
 }

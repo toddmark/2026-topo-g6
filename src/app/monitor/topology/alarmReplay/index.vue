@@ -327,7 +327,7 @@
     }
     .content {
       display: flex;
-      margin-left: 4px;
+      margin-left: 14px;
       align-items: center;
     }
     .new-alarm {
