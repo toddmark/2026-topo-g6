@@ -20,6 +20,7 @@
             >
             <!-- <hite-button permission="resource:credential:add" @click="openImport">导入</hite-button> -->
             <el-upload
+              v-if="!$isResourceRole()"
               key="import"
               class="import-btn"
               action="no action"
