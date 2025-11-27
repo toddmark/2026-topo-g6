@@ -160,7 +160,8 @@
       </div>
     </hite-dialog>
 
-    <NetStorm :alarmInfo="alarmInfo" />
+    <!-- 资源限定角色，不要展示netstorm -->
+    <NetStorm v-if="!$isResourceRole()" :alarmInfo="alarmInfo" />
 
     <ResourceFulled />
 
