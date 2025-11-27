@@ -43,7 +43,7 @@
 
     <resource-picker-dialog
       :visible.sync="dialogVisible"
-      :resource-ids="page.map((item) => item.id)"
+      :resource-ids="allPage.map((item) => item.id)"
       @close="dialogVisible = false"
       @cancel="dialogVisible = false"
       @confirm="handleConfirmSelection"
