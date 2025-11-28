@@ -352,7 +352,6 @@ export default {
       const tableData = [];
       let resourceIdMap = {};
 
-      data = data.filter(item => item.label !== "全网拓扑");
 
       data.forEach((node) => {
         const { resourceId } = node;
@@ -412,6 +411,30 @@ export default {
 
       this.topoPermission.tableData = tableData;
     },
+
+    filterTopoTableData(topoTableData) {
+      const filteredData = topoTableData?.filter(item => {
+        // 检查是否为"全网拓扑"
+        if (item.label === "全网拓扑") {
+          return false;
+        }
+        // 检查是否符合IP子网格式 (如: 1.1.1.0/24)
+        const ipSubnetRegex = /^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\/\d{1,2}$/;
+        if (ipSubnetRegex.test(item.label)) {
+          // 进一步验证IP地址的有效性
+          const ipParts = item.label.split('/')[0].split('.');
+          const subnetMask = parseInt(item.label.split('/')[1]);
+          const areValidIPParts = ipParts.every(part => parseInt(part) >= 0 && parseInt(part) <= 255);
+          const isValidSubnetMask = subnetMask >= 0 && subnetMask <= 32;
+          if (areValidIPParts && isValidSubnetMask) {
+            return false;
+          }
+        }
+        return true;
+      });
+      return filteredData;
+    },
+
     initCheckMenu(datas, type) {
       for (let i = 0; i < datas.length; i++) {
         const data = datas[i]

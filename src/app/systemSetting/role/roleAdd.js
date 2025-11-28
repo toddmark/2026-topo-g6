@@ -944,6 +944,14 @@ export default {
             return false;
           }
 
+          this.polyfillTopoPermission({
+            permissionIdList:params.permissionIdList,
+            tableData: this.topoPermission.tableData,
+            allTopoPermissions: this.allTopoPermissions,
+          });
+
+          return;
+
           roleService.addRole(params).then(res => {
             if (res.status === 200) {
               this.$message({
@@ -966,6 +974,16 @@ export default {
           return false
         }
       })
+    },
+    polyfillTopoPermission({ permissionIdList, tableData, allTopoPermissions }) {
+      console.log(`☢️ ~ allTopoPermissions:`, allTopoPermissions)
+      /** permissionIdList 是一个包含数字id 的数组
+       * tableData 的数据结构是[{_viewId: 1, _updateId: 1, _deleteId: 1 }]
+       * 遍历permissionIdList，判断tableData中是否有对应的id
+       * 如果有id存在于 permissionIdList 和 Object.values(allTopoPermissions).map(item => item.id) 中，
+       * 却不存在于 tableData  中，那么删除permissionIdList中的id
+       * */
+
     },
 
     getResourceMetaClass() {
@@ -1070,14 +1088,14 @@ export default {
       // 自定义权限
       if (val === 'custom') {
         // 处理拓扑图树
-        this.topoPermission.tableData = this.roleTypeInitData.custom.topo;
+        this.topoPermission.tableData = this.filterTopoTableData(this.roleTypeInitData.custom.topo);
         // 处理菜单树
         this.getMenuTree();
       }
       // 网段限定权限
       if (val === 'ipRange') {
         // 处理拓扑图树
-        this.topoPermission.tableData = this.roleTypeInitData.ipRange.topo;
+        this.topoPermission.tableData = this.filterTopoTableData(this.roleTypeInitData.ipRange.topo);
         // 处理菜单树
         this.getMenuTree();
       }
@@ -1085,7 +1103,7 @@ export default {
       // 资源限定
       if (val === 'resource') {
         // 处理拓扑图树
-        this.topoPermission.tableData = this.roleTypeInitData.resource.topo;
+        this.topoPermission.tableData = this.filterTopoTableData(this.roleTypeInitData.resource.topo);
         // 处理菜单树
         this.getMenuTree();
       }
@@ -1120,10 +1138,15 @@ export default {
     },
 
     filterTopoTableData(topoTableData) {
-      const filteredData = topoTableData?.filter(item => {
+      if (!topoTableData) {
+        return;
+      }
+      const filteredData = topoTableData.filter(item => {
         // 检查是否为"全网拓扑"
-        if (item.label === "全网拓扑") {
-          return false;
+        if (!['custom'].includes(this.form.type)) {
+          if (item.label === "全网拓扑") {
+            return false;
+          }
         }
         // 检查是否符合IP子网格式 (如: 1.1.1.0/24)
         const ipSubnetRegex = /^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\/\d{1,2}$/;
