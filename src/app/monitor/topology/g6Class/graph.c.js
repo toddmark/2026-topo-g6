@@ -49,13 +49,14 @@ class GraphTool {
         console.log("hasShownComplete")
         // 确保只显示一次完成提示
         if (!hasShownComplete) {
-          console.log("hasShownComplete")
-          // 最终调整视图
-          this.graph.fitView(30);
           hasShownComplete = true;
-          self.$message.success("自动布局完成");
-          self.save(() => {
-          });
+          setTimeout(() => {
+            self.$message.success("自动布局完成");
+            // 最终调整视图
+            this.graph.fitView(40);
+            self.save(() => {
+            });
+          }, 1000);
         }
       }
     });
