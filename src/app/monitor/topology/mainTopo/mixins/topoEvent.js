@@ -843,7 +843,7 @@ export default {
     },
     zoomHandler() {
       // 刷新节点
-      this.refreshNode();
+      this.refreshNodeOnZoom();
     },
   },
 };

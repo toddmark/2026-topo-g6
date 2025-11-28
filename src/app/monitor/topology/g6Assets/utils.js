@@ -1791,6 +1791,16 @@ const getImgScale = (args = {}) => {
   return Math.min(widthScale, heightScale);
 };
 
+// 根据缩放比例判断是否需要显示默认的节点图片
+const needeUseDefaultNodeImg = (args = {}) => {
+  const { zoom, width } = args;
+
+  const isTouch = zoom < 5 / (width || 50);
+  return isTouch;
+};
+
+const nodeDefaultImg = '/static/images/topo/node_default.png';
+
 export {
   allNodesIsSyncNode,
   combosToG6,
@@ -1828,4 +1838,6 @@ export {
   getSpecialNodes,
   getTopoGraphType,
   getImgScale,
+  needeUseDefaultNodeImg,
+  nodeDefaultImg,
 };

@@ -547,10 +547,10 @@ export default {
     return hasAdminRole;
   },
   $isIpRangeRole() {
-    return store.getters.userInfo.ipRange.length > 0
+    return store.getters.userInfo?.ipRange?.length > 0
   },
   $isResourceRole() {
-    return store.getters.userInfo.resource.length > 0
+    return store.getters.userInfo?.resource?.length > 0
   },
   __newFilter({ column, comparison, params, condition, type }) {
     return filterUtils.newFilter({ column, comparison, params, condition, type })
