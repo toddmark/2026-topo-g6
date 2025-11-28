@@ -950,7 +950,6 @@ export default {
             allTopoPermissions: this.allTopoPermissions,
           });
 
-          return;
 
           roleService.addRole(params).then(res => {
             if (res.status === 200) {
@@ -976,7 +975,6 @@ export default {
       })
     },
     polyfillTopoPermission({ permissionIdList, tableData, allTopoPermissions }) {
-      console.log(`☢️ ~ allTopoPermissions:`, allTopoPermissions)
       /** permissionIdList 是一个包含数字id 的数组
        * tableData 的数据结构是[{_viewId: 1, _updateId: 1, _deleteId: 1 }]
        * 遍历permissionIdList，判断tableData中是否有对应的id
@@ -984,6 +982,26 @@ export default {
        * 却不存在于 tableData  中，那么删除permissionIdList中的id
        * */
 
+      // 获取所有拓扑权限的ID列表
+      const allTopoPermissionIds = Object.values(allTopoPermissions).map(item => item.id);
+
+      // 获取tableData中所有的权限ID
+      const tableDataPermissionIds = [];
+      tableData.forEach(item => {
+        if (item._viewId) tableDataPermissionIds.push(item._viewId);
+        if (item._updateId) tableDataPermissionIds.push(item._updateId);
+        if (item._deleteId) tableDataPermissionIds.push(item._deleteId);
+      });
+
+      // 遍历permissionIdList，根据条件删除不需要的ID
+      for (let i = permissionIdList.length - 1; i >= 0; i--) {
+        const id = permissionIdList[i];
+
+        // 如果ID存在于permissionIdList和allTopoPermissionIds中，但不存在于tableDataPermissionIds中，则删除
+        if (allTopoPermissionIds.includes(id) && !tableDataPermissionIds.includes(id)) {
+          permissionIdList.splice(i, 1);
+        }
+      }
     },
 
     getResourceMetaClass() {
