@@ -1372,8 +1372,8 @@ export default {
         type
       );
     },
-    openCurrAlarmDialog(resourceId) {
-      this.$refs.currAlarmDialog.openDialog(resourceId);
+    openCurrAlarmDialog(args = {}) {
+      this.$refs.currAlarmDialog.openDialog(args);
     },
 
     async detectDiscoverySituation() {
