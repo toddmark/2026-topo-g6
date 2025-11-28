@@ -6,7 +6,7 @@ import permissionService from '@/api/permission/permissionService.js';
 import formService from "@/api/form/formService";
 import formDataService from "@/api/form/formDataService.js";
 import rowPermission from "@/api/data/rowPermission.json";
-import { levelOrderTraversal, postOrderTraversal, preorderTraversal, flatTree } from "@/utils/tree";
+import { levelOrderTraversal, postOrderTraversal, preorderTraversal, flatTree, filterTree } from "@/utils/tree";
 import { getArray, param } from "@/utils/index";
 import { getCategoryTree, getByIdList } from "@/api/topology";
 import TopoTable from "./components/topoTable";
@@ -18,6 +18,7 @@ import { topo, _viewId, _updateId, _deleteId, type2Key, checkedKeysSet,
 } from "./utils/constant";
 import { checkResourceRoleChange, resourceRule, resourceRoleSpecialChange, validateOnSave } from "./utils/roleType";
 import resourceService from "@/api/cmdb/resourceService";
+import { filterTreeData } from "./utils/format";
 
 export default {
   name: 'roleEdit',
@@ -419,6 +420,8 @@ export default {
                 }
               },
             });
+
+            this.menuTreeData = filterTreeData({ treeData: this.menuTreeData });
 
             this.$nextTick(() => {
               this.$refs.menutree?.setCheckedKeys(checkedKeys);

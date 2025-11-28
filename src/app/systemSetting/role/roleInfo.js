@@ -15,6 +15,7 @@ import { topo, _viewId, _updateId, _deleteId, type2Key, checkedKeysSet, defaultI
 import { ignoreMenu } from "@/views/frame/constant";
 import { resourceRule } from "./utils/roleType";
 import ResourcePicker from "./components/resourcePicker/index.vue";
+import { filterTreeData } from "./utils/format";
 
 export default {
   name: 'roleInfo',
@@ -330,6 +331,8 @@ export default {
               }
             },
           });
+
+          this.menuTreeData = filterTreeData({ treeData: this.menuTreeData });
 
           this.$nextTick(() => {
             document.querySelectorAll('.menu-tree .el-tree-node__content').forEach(item => {

@@ -1,6 +1,22 @@
 import { getArray, } from "@/utils/index";
 
 
+/**
+ * 资源角色规则处理函数
+ * 用于处理资源限定角色类型的菜单节点规则，包括节点的选中状态、禁用状态等
+ * @param {Object} options - 配置选项
+ * @param {Object} options.node - 当前处理的菜单节点
+ * @param {number} options.level - 节点层级
+ * @param {Object} options.parent - 父级节点
+ * @param {Object} options.devMenu - 开发菜单节点引用
+ * @param {Array<string>} options.defaultKeys - 默认选中的菜单名称列表
+ * @param {Object} options.tableDataBackToRole - 角色数据对象，包含权限ID列表等
+ * @param {Array} options.checkedKeys - 已选中的节点ID列表
+ * @param {Array<string>} options.defaultUnselectedMenus - 默认不选中的菜单名称列表
+ * @param {Object} options.linkageCheck - 联动检查对象，用于记录需要联动处理的节点
+ * @param {string} options.operate - 操作类型，'add'表示新增，'edit'表示编辑
+ * @returns {Object} 更新后的devMenu节点
+ */
 const resourceRule = ({
   node, level, parent,
   devMenu,

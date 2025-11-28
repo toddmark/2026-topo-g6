@@ -20,6 +20,7 @@ import { topo, _deleteId, _updateId, _viewId, type2Key, checkedKeysSet,
 } from "./utils/constant";
 import { checkResourceRoleChange, resourceRule, resourceRoleSpecialChange, validateOnSave } from "./utils/roleType";
 import resourceService from "@/api/cmdb/resourceService";
+import { filterTreeData } from "./utils/format";
 
 export default {
   name: 'roleAdd',
@@ -443,6 +444,10 @@ export default {
               }
             },
           });
+
+          this.menuTreeData = filterTreeData({ treeData: this.menuTreeData });
+
+
           this.refreshMenuTree = true;
 
           this.$nextTick(() => {
