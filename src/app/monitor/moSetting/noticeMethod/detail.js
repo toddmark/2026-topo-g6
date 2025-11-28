@@ -1,4 +1,5 @@
 import { debounce } from "lodash";
+import { mapState, mapActions } from "vuex";
 import noticeMethodService from "@/api/monitor/noticeMethodService";
 import accountService from "@/api/systemSetting/account/accountService";
 import accountGroupService from "@/api/systemSetting/accountGroup/accountGroupService";
@@ -52,6 +53,9 @@ export default {
     };
   },
   computed: {
+    ...mapState({
+      detectNoticeDialogConfig: state => state.app.detectNoticeDialogConfig,
+    }),
     routeName() {
       return this.$route.name || "";
     },
@@ -112,6 +116,10 @@ export default {
     }
   },
   methods: {
+    ...mapActions({
+      openDetectNoticeDialog: "app/openDetectNoticeDialog",
+      closeDetectNoticeDialog: "app/closeDetectNoticeDialog",
+    }),
     // 加载音频文件
     loadAudio() {
       this.audioOptions = [];
@@ -150,6 +158,7 @@ export default {
             voiceEnable: false,
             audioType: this.SPEECH_AUDIO,
             tipEnable: false,
+            systemNotice: false,
             receiverType: 0, //(0：全部，1：自定义)
             noticeMethod: opt.value,
           });
@@ -297,6 +306,14 @@ export default {
       }
 
       this.unsave = true;
+    },
+    handleSystemNoticeChange(val) {
+      if (!val) return;
+
+      // 如果权限不允许，弹出开启声音提示
+      if (Notification.permission !== "granted") {
+        this.openDetectNoticeDialog();
+      }
     },
     handleReceiverTypeChange(value) {
       if (value === 0) {

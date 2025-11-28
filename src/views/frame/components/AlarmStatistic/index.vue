@@ -39,7 +39,7 @@ import alarmService from "@/api/monitor/alarmService";
 import { getObject, getArray, tryParse, getNumber } from "@/utils/index";
 import AlarmLabel from "@/app/components/alarm/label";
 import DebounceUtil from "@/utils/lodash/debounceUtil";
-import { openNotify } from "./utils/index";
+import { openNotify, openNotification } from "./utils/index";
 import { levelMap } from "./utils/config";
 import contextMenuVue from './contextMenu.vue';
 
@@ -83,6 +83,14 @@ export default {
   created() {
     this.refresh();
     this.debounceUtil.add(this.refresh, 1000);
+    // window.showAlartTip = (data) => {
+    //   this.showAlartTip({
+    //     notice_message_6: [
+    //       '{"alarmAudio":"","alarmId":208243,"alarmLabel":"192.168.200.90 192.168.200.90 离线","alarmLevel":"紧急告警","alarmLevelCode":5,"alarmStatus":"RECOVER","alarmTime":1764220510000,"alarmType":"offline","alarmTypeLabel":"离线告警","alarmTypeName":"offline","alarmValue":"[{\\"indicator\\":\\"dev_status\\",\\"dev_status.alive\\":0,\\"indicatorItem\\":\\"alive\\",\\"value\\":0}]","audioType":1,"content":"恢复了：192.168.200.90 192.168.200.90 离线告警，恢复原因：自动恢复","formIp":"192.168.200.90","indicatorLabel":"资源离线","noticeType":"alarm","recoverReason":"自动恢复","recoverTime":1764220525000,"resourceClass":"oracle","resourceId":187,"resourceName":"oracle_192.168.200.90_1521","tipEnable":true,"toIp":"192.168.200.90","voiceEnable":false, "systemNotice": true}',
+    //       // '{"alarmAudio":"","alarmId":208244,"alarmLabel":"192.168.200.90 192.168.200.90 离线","alarmLevel":"紧急告警","alarmLevelCode":5,"alarmStatus":"ALARM","alarmTime":1764220523905,"alarmType":"offline","alarmTypeLabel":"离线告警","alarmTypeName":"offline","alarmValue":"[{\\"indicator\\":\\"dev_status\\",\\"dev_status.alive\\":0,\\"indicatorItem\\":\\"alive\\",\\"value\\":0}]","audioType":1,"content":"触发了：192.168.200.90 192.168.200.90 离线告警。","formIp":"192.168.200.90","indicatorLabel":"资源离线","noticeType":"alarm","resourceClass":"oracle","resourceId":187,"resourceName":"oracle_192.168.200.90_1521","tipEnable":true,"toIp":"192.168.200.90","voiceEnable":false}',
+    //     ],
+    //   });
+    // };
   },
   beforeDestroy() {
     this.debounceUtil.removeAll();
@@ -127,11 +135,19 @@ export default {
         const ifAlarmType = "alarm" === alarmTipConfig.noticeType;
 
         if (ifAlarmType) {
-          let { tipEnable, alarmId } = alarmTipConfig;
+          let { tipEnable, systemNotice, alarmId } = alarmTipConfig;
 
           // 显示告警提示
-          if (tipEnable && !this.__isEmptyStrOrNull(alarmId)) {
-            openNotify({ vm: this, data: alarmTipConfig });
+          if (!this.__isEmptyStrOrNull(alarmId)) {
+            // 界面提示
+            if (tipEnable) {
+              openNotify({ vm: this, data: alarmTipConfig });
+            }
+
+            // 系统提示
+            if (systemNotice) {
+              openNotification({ vm: this, data: alarmTipConfig });
+            }
           }
         }
       });

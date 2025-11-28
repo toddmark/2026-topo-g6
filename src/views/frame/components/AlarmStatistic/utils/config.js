@@ -166,3 +166,47 @@ export const getSyslogContent = ({ vm, data }) => {
     ),
   ]);
 };
+
+export const getAlarmLabelText = (args = {}) => {
+  const { data, title = "告警名称" } = args;
+  const value = data.alarmLabel || "--";
+  return `${title}：${value}`;
+};
+
+export const getAlarmLevelText = (args = {}) => {
+  const { vm, data, title = "告警等级" } = args;
+  const value =
+    vm.__translateByEnum("monitor_detector_level", data.alarmLevelCode) || "--";
+  return `${title}：${value}`;
+};
+
+export const getAlarmTimeText = (args = {}) => {
+  const { data, title = "告警时间" } = args;
+  const value = formatterTime(data.alarmTime) || "--";
+  return `${title}：${value}`;
+};
+
+export const getAlarmTypeText = (args = {}) => {
+  const { vm, data, title = "告警类型" } = args;
+  const value =
+    vm.__translateByEnum("monitor_detector_type", data.alarmType) || "--";
+  return `${title}：${value}`;
+};
+
+export const getTrapLabelText = (args = {}) => {
+  const { data, title = "主题" } = args;
+  const value = data.alarmValue.label || "--";
+  return `${title}：${value}`;
+};
+
+export const getSyslogContentText = (args = {}) => {
+  const { data, title = "日志内容" } = args;
+  const value = data.alarmValue.content || "--";
+  return `${title}：${value}`;
+};
+
+export const getIndicatorLabelText = (args = {}) => {
+  const { data, title = "指标名称" } = args;
+  const value = data.indicatorLabel || "--";
+  return `${title}：${value}`;
+};

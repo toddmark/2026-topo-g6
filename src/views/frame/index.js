@@ -1,4 +1,4 @@
-import { mapState, mapGetters } from "vuex";
+import { mapState, mapGetters, mapActions } from "vuex";
 import {
   Userbar,
   LeftMenu,
@@ -14,11 +14,14 @@ import ResizeMixin from "./mixin/ResizeHandler";
 import Breadcrumb from "@/components/element-admin/Breadcrumb";
 import ScreenLock from "@/app/components/screenLock/index.vue";
 import BackButton from "./components/BackButton/index.vue";
+import DetectDialog from "./components/detectDialog/index.vue";
 import store from '@/store'
 import * as echarts from 'echarts';
-import { setAudioDetectFlag, getAudioDetectFlag } from "@/utils/checkAutoplaySupport";
-import { getObject, getArray, toLoginPage } from "@/utils/index";
-import { levelOrderTraversal } from "@/utils/tree";
+import {
+  checkAutoplaySupport,
+  getDetectAudioFlag,
+} from "@/utils/checkAutoplaySupport";
+import { getObject, toLoginPage } from "@/utils/index";
 import { queryDeskChannel } from "./utils/request";
 import { ignoreMenu } from "./constant";
 
@@ -45,6 +48,7 @@ export default {
     DiscoverLicenseLimit,
     IframeApp,
     BackButton,
+    DetectDialog,
   },
   data() {
     return {
@@ -65,11 +69,6 @@ export default {
       accountChangeVisible: false,
       tokenExpiredVisible: false,
       alarmInfo: {},
-      detectAudioDialogData: {
-        visible: false,
-        resolve: null,
-        reject: null,
-      },
       systemLogoWidth: 38,
       menuChange: false
     }
@@ -86,6 +85,8 @@ export default {
         }
         return systemLogo
       },
+      detectAudioDialogConfig: state => state.app.detectAudioDialogConfig,
+      detectNoticeDialogConfig: state => state.app.detectNoticeDialogConfig,
     }),
     categories() {
       const data = JSON.parse(localStorage.getItem("menu"));
@@ -100,20 +101,6 @@ export default {
         }
       }
       return res;
-    },
-    ifHasKnowledgeMenu() {
-      const menus = getObject(this.$store.state.menus);
-      const data = getArray(menus.data);
-      let ifHasKnowledgeMenu = false;
-      levelOrderTraversal({
-        root: data,
-        cb: ({ node }) => {
-          ifHasKnowledgeMenu = node.name === "knowledge";
-          return ifHasKnowledgeMenu;
-        },
-      });
-
-      return ifHasKnowledgeMenu;
     },
     secMenu() {
       return this.$store.state.menus.childrenMenus || {};
@@ -190,6 +177,12 @@ export default {
     // })
   },
   methods: {
+    ...mapActions({
+      openDetectAudioDialog: "app/openDetectAudioDialog",
+      closeDetectAudioDialog: "app/closeDetectAudioDialog",
+      openDetectNoticeDialog: "app/openDetectNoticeDialog",
+      closeDetectNoticeDialog: "app/closeDetectNoticeDialog",
+    }),
     initLeftMenu() {
       const topRouteName = this.$route?.meta?.routeNames?.[0]
       if (topRouteName) {
@@ -223,7 +216,7 @@ export default {
     // 检查是否需要打开声音提示弹窗
     async checkIfAudioOpen() {
       // 是否打开过弹窗
-      const ifShownDetectAudioDialog = getAudioDetectFlag();
+      const ifShownDetectAudioDialog = getDetectAudioFlag();
       // 打开过弹窗就不用再次打开了
       if (ifShownDetectAudioDialog) return;
 
@@ -243,7 +236,7 @@ export default {
         // ableToOpenAudioDialog: 是否配置能够打开声音弹窗
         const { value: ableToOpenAudioDialog } = audioDialogCfg;
         // 浏览器是否支持播放声音
-        const { supportAutoplayAudio } = this.$store.state.app;
+        const { support: supportAutoplayAudio } = await checkAutoplaySupport();
 
         // 能够打开声音弹窗 & 不支持播放声音
         if (ableToOpenAudioDialog && !supportAutoplayAudio) {
@@ -549,41 +542,6 @@ export default {
     },
     refreshOrgTree() {
       this.$store.dispatch("organization/queryOrganizationTree");
-    },
-    openDetectAudioDialog() {
-      return new Promise((resolve, reject) => {
-        setAudioDetectFlag();
-        this.detectAudioDialogData.visible = true;
-        this.detectAudioDialogData.resolve = resolve;
-        this.detectAudioDialogData.reject = reject;
-      });
-    },
-    closeDetectAudioDialog() {
-      const { resolve } = this.detectAudioDialogData;
-      this.detectAudioDialogData.visible = false;
-      this.detectAudioDialogData.resolve = null;
-      this.detectAudioDialogData.reject = null;
-
-      typeof resolve === "function" && resolve();
-    },
-    toKbPage() {
-      this.closeDetectAudioDialog();
-
-      // to new tab
-      // const { href } = this.$router.resolve({
-      //   path: "/kb/kbManagement"
-      // });
-      // window.open(href, '_blank');
-
-      // this.$toPage({ path: "/kb/kbManagement" })
-
-      // start macro task to waiting for first layout
-      this.$toPage({
-        name: "kbSearchDetail",
-        params: {
-          id: 1,
-        },
-      });
     },
     measureSystemLogoWidth(systemLogo) {
       let image = new Image();

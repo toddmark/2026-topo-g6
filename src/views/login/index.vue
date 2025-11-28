@@ -235,7 +235,8 @@ import accountService from "@/api/systemSetting/account/accountService";
 import crypt from "@/utils/crypt.js";
 import cacheService from "@/api/cacheService.js";
 import aboutService from "@/api/systemSetting/about/aboutService.js";
-import { removeAudioDetectFlag } from "@/utils/checkAutoplaySupport";
+import { removeDetectAudioFlag, removeDetectNoticeFlag } from "@/utils/checkAutoplaySupport";
+import { removeBeenRequestedPermissionFlag } from "@/views/frame/components/AlarmStatistic/utils/systemNoticeFlag.js"
 import { getString } from "@/utils/index.js";
 import utils from "@/utils/utils.js";
 const { trim } = utils;
@@ -406,7 +407,9 @@ export default {
             .then(async (data) => {
               // 登录成功重置lock为隐藏
               this.SET_SHOW_LOCK(false);
-              removeAudioDetectFlag();
+              removeDetectAudioFlag();
+              removeDetectNoticeFlag();
+              removeBeenRequestedPermissionFlag();
               this.loginMsg = null;
               const initMenu = category.init();
               const initCache = cacheService.init();

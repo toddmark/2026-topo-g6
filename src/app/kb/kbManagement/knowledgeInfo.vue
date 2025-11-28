@@ -78,6 +78,40 @@
           img {
             max-width: 100%;
           }
+          li {
+            list-style: unset;
+          }
+          ol {
+            display: block;
+            list-style-type: decimal;
+            padding-inline-start: 40px;
+            unicode-bidi: isolate;
+          }
+
+          :is(dir, menu, ol, ul) ul {
+            list-style-type: circle;
+          }
+          :is(dir, menu, ol, ul) :is(dir, menu, ol, ul) ul {
+            list-style-type: square;
+          }
+          :is(dir, dl, menu, ol, ul) ul {
+            margin-block-start: 0px;
+            margin-block-end: 0px;
+          }
+          ul {
+              display: block;
+              list-style-type: disc;
+              padding-inline-start: 40px;
+              unicode-bidi: isolate;
+          }
+          ::marker, ::before::marker, ::after::marker {
+            unicode-bidi: isolate;
+            font-variant-numeric: tabular-nums;
+            text-transform: none;
+            text-indent: 0px !important;
+            text-align: start !important;
+            text-align-last: auto !important;
+          }
         }
       }
       .el-form-item__content {
