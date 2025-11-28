@@ -28,7 +28,6 @@ const resourceRule = ({
     if (parent) {
       parent.children.splice(parent.children.indexOf(node), 1);
     }
-    return false;
   }
 
   if (ifDefaultChecked) {

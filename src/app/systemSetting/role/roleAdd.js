@@ -944,6 +944,13 @@ export default {
             return false;
           }
 
+          this.polyfillTopoPermission({
+            permissionIdList:params.permissionIdList,
+            tableData: this.topoPermission.tableData,
+            allTopoPermissions: this.allTopoPermissions,
+          });
+
+
           roleService.addRole(params).then(res => {
             if (res.status === 200) {
               this.$message({
@@ -966,6 +973,35 @@ export default {
           return false
         }
       })
+    },
+    polyfillTopoPermission({ permissionIdList, tableData, allTopoPermissions }) {
+      /** permissionIdList 是一个包含数字id 的数组
+       * tableData 的数据结构是[{_viewId: 1, _updateId: 1, _deleteId: 1 }]
+       * 遍历permissionIdList，判断tableData中是否有对应的id
+       * 如果有id存在于 permissionIdList 和 Object.values(allTopoPermissions).map(item => item.id) 中，
+       * 却不存在于 tableData  中，那么删除permissionIdList中的id
+       * */
+
+      // 获取所有拓扑权限的ID列表
+      const allTopoPermissionIds = Object.values(allTopoPermissions).map(item => item.id);
+
+      // 获取tableData中所有的权限ID
+      const tableDataPermissionIds = [];
+      tableData.forEach(item => {
+        if (item._viewId) tableDataPermissionIds.push(item._viewId);
+        if (item._updateId) tableDataPermissionIds.push(item._updateId);
+        if (item._deleteId) tableDataPermissionIds.push(item._deleteId);
+      });
+
+      // 遍历permissionIdList，根据条件删除不需要的ID
+      for (let i = permissionIdList.length - 1; i >= 0; i--) {
+        const id = permissionIdList[i];
+
+        // 如果ID存在于permissionIdList和allTopoPermissionIds中，但不存在于tableDataPermissionIds中，则删除
+        if (allTopoPermissionIds.includes(id) && !tableDataPermissionIds.includes(id)) {
+          permissionIdList.splice(i, 1);
+        }
+      }
     },
 
     getResourceMetaClass() {
@@ -1070,14 +1106,14 @@ export default {
       // 自定义权限
       if (val === 'custom') {
         // 处理拓扑图树
-        this.topoPermission.tableData = this.roleTypeInitData.custom.topo;
+        this.topoPermission.tableData = this.filterTopoTableData(this.roleTypeInitData.custom.topo);
         // 处理菜单树
         this.getMenuTree();
       }
       // 网段限定权限
       if (val === 'ipRange') {
         // 处理拓扑图树
-        this.topoPermission.tableData = this.roleTypeInitData.ipRange.topo;
+        this.topoPermission.tableData = this.filterTopoTableData(this.roleTypeInitData.ipRange.topo);
         // 处理菜单树
         this.getMenuTree();
       }
@@ -1085,7 +1121,7 @@ export default {
       // 资源限定
       if (val === 'resource') {
         // 处理拓扑图树
-        this.topoPermission.tableData = this.roleTypeInitData.resource.topo;
+        this.topoPermission.tableData = this.filterTopoTableData(this.roleTypeInitData.resource.topo);
         // 处理菜单树
         this.getMenuTree();
       }
@@ -1120,10 +1156,15 @@ export default {
     },
 
     filterTopoTableData(topoTableData) {
-      const filteredData = topoTableData?.filter(item => {
+      if (!topoTableData) {
+        return;
+      }
+      const filteredData = topoTableData.filter(item => {
         // 检查是否为"全网拓扑"
-        if (item.label === "全网拓扑") {
-          return false;
+        if (!['custom'].includes(this.form.type)) {
+          if (item.label === "全网拓扑") {
+            return false;
+          }
         }
         // 检查是否符合IP子网格式 (如: 1.1.1.0/24)
         const ipSubnetRegex = /^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\/\d{1,2}$/;

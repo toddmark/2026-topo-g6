@@ -372,7 +372,7 @@ export default {
 
               // 如果是group类型，并且没有子节点，则不显示
               if (isGroup && children.length === 0) {
-                parent.children.splice(parent.children.indexOf(node), 1);
+                parent?.children.splice(parent.children.indexOf(node), 1);
                 return false;
               }
 
@@ -1217,8 +1217,10 @@ export default {
       }
       const filteredData = topoTableData.filter(item => {
         // 检查是否为"全网拓扑"
-        if (item.label === "全网拓扑") {
-          return false;
+        if (!['custom'].includes(this.form.type)) {
+          if (item.label === "全网拓扑") {
+            return false;
+          }
         }
         // 检查是否符合IP子网格式 (如: 1.1.1.0/24)
         const ipSubnetRegex = /^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\/\d{1,2}$/;
