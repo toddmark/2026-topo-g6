@@ -842,8 +842,8 @@ export default {
       }
     },
     zoomHandler() {
-      // prune refresh topo
-      this.pruneRefreshTopo();
+      // 刷新节点
+      this.refreshNode();
     },
   },
 };
