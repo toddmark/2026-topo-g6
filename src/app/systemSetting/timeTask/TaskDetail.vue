@@ -167,7 +167,7 @@
                     <hite-col v-if="dialogForm.type === 'delay'" :span="12">
                       <hite-form-item label="等待时间(秒)" key="waitInSecond" prop="notEmpty">
                         <hite-input-number :min="0" controls-position="right"
-                          v-model="dialogForm.waitInSecond"></hite-input-number>
+                          v-model="dialogForm.waitInSecond" :max="86400"></hite-input-number>
                       </hite-form-item>
                     </hite-col>
 
