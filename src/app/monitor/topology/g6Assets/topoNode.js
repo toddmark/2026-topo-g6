@@ -455,13 +455,16 @@ const TopoNode = (options, unregister) => {
         x = width / 2;
         y = height / 2;
         const circleBg = ['', '#44b2ff', '#f2eb40', '#f88240', '#ac2de9', '#f84040',];
+        // 取宽高里最大值为基准来计算，否则出现极端比利时 circle被挡住
+        const maxSize = Math.max(width, height);
+        const baseR = 0.4 * maxSize;
 
         const back1 = group.addShape('circle', {
           zIndex: -3,
           attrs: {
             x,
             y,
-            r: 20 * width / 50,
+            r: baseR,
             fill: circleBg[maxLevel || 1],
             opacity: 0.5,
           },
@@ -487,15 +490,15 @@ const TopoNode = (options, unregister) => {
             // 先变大、再变小
 
             const diff = ratio <= 0.5 ? ratio : (1 - ratio);
-            let radius = width;
+            let radius = maxSize;
             // 返回这一帧需要变化的参数集，这里只包含了半径
 
             let finalR = Math.round(radius * diff * 2 * zoom);
-            if (finalR < 20 * width / 50) {
-              finalR = 20 * width / 50;
+            if (finalR < baseR) {
+              finalR = baseR;
             }
             return {
-              r: finalR > 50 * width / 50 ? 50 * width / 50 : finalR,
+              r: finalR > maxSize ? maxSize : finalR,
               opacity: 0.5,
             };
           },

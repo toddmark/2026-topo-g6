@@ -1783,12 +1783,12 @@ const getTopoGraphType = (name) => {
 };
 
 const getImgScale = (args = {}) => {
-  const { width, height } = args;
+  const { width, height, method = 'min' } = args;
   // imgScale 比例相对于节点宽度初始值50
   const widthScale = width / 50 || 1;
   const heightScale = height / 50 || 1;
 
-  return Math.min(widthScale, heightScale);
+  return Math[method](widthScale, heightScale);
 };
 
 // 根据缩放比例判断是否需要显示默认的节点图片
