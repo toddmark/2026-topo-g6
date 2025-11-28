@@ -893,6 +893,38 @@ export default {
       this.initCollapseEdges();
     },
 
+    // 只刷新节点
+    refreshNode(args = {}) {
+      if (!this.graph) {
+        return;
+      }
+
+      // isRefreshFloatImg 是否刷新背景
+      const { isRefreshFloatImg = false } = args;
+      const nodes = this.graph.getNodes();
+      nodes.forEach(node => {
+        const model = node.getModel();
+        const { id } = model;
+
+        // 不刷新背景
+        if (!isRefreshFloatImg && isFloatImgById(id)) {
+          return;
+        };
+
+        // 刷新节点
+        this.graph.refreshItem(node);
+        // 如果节点有关联的组合(combo)，也刷新组合
+        if (model.comboId) {
+          const combo = this.graph.findById(model.comboId);
+          if (combo) {
+            this.graph.refreshItem(combo);
+          }
+        }
+      });
+      // 刷新画布
+      this.graph.paint();
+    },
+
     initialMoving(args = {}) {
       const { focus, zoom, config } = args;
 
@@ -1372,8 +1404,8 @@ export default {
         type
       );
     },
-    openCurrAlarmDialog(resourceId) {
-      this.$refs.currAlarmDialog.openDialog(resourceId);
+    openCurrAlarmDialog(args = {}) {
+      this.$refs.currAlarmDialog.openDialog(args);
     },
 
     async detectDiscoverySituation() {

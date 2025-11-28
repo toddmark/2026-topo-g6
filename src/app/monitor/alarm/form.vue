@@ -625,15 +625,6 @@
                             ></hite-select>
                           </hite-form-item>
                         </hite-col>
-                        <hite-col :span="12">
-                          <hite-form-item label="告警驱动">
-                            <hite-select
-                              v-model="trapRuleForm.alarmEvent"
-                              enum="monitor_trap_handler"
-                              placeholder="请选择"
-                            ></hite-select>
-                          </hite-form-item>
-                        </hite-col>
                       </hite-row>
                       <hite-row v-if="trapRuleForm.restoreCustom">
                         <hite-col :span="12">

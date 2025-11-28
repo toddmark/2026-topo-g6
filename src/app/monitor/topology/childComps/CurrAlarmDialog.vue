@@ -18,7 +18,7 @@ import {
   executeAnimation
 } from "@/app/monitor/topology/g6Assets/utils";
 export default {
-  name: "ResourcePerformanceView",
+  name: "CurrAlarmDialog",
   components: {
     CurrAlarm
   },
@@ -44,16 +44,21 @@ export default {
   },
 
   methods: {
-    openDialog( resourceId) {
+    openDialog(args = {}) {
+      const { resourceId, resourceClass } = args;
       this.resourceId = resourceId
       const alarmLevel = this.$store.getters.dictionaryInfo['monitor_detector_level'].options.map(option => parseInt(option.value))
       this.params = {
         resourceId: this.resourceId,
         alarmType: this.$$hiteConfig.topo.config.currAlarmType,
         alarmLevel: alarmLevel,
-        showRecentRecoverInterval: false
+        showRecentRecoverInterval: false,
+        resourceClass,
       }
       this.ipTableVisible = true
+      this.settingData = {
+        frequency: -1
+      }
     },
     closeIpTableDialog() {
       this.resourceId = null

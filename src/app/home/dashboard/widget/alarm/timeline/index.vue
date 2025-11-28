@@ -396,13 +396,30 @@ export default {
     alarmTypes() {
       const enumOptions = this.__getEnum("monitor_detector_type")?.options;
       // 按照 monitor_detector_type 的顺序排序
-      const alarmTypes = getArray(this.settingData.alarmType).sort(
+      let alarmTypes = getArray(this.settingData.alarmType).sort(
         (a, b) =>
           enumOptions.findIndex((option) => option.value === a) -
           enumOptions.findIndex((option) => option.value === b)
       );
+
+      // 去除不支持的告警类型
       const ignoreAlarmTypes = ["offline"];
-      return alarmTypes.filter((type) => !ignoreAlarmTypes.includes(type));
+      const resourceClassList = getArray(this.settingData.resourceClass);
+      // 是否只有链路
+      const isOnlyLinkClass =
+        resourceClassList.length === 1 &&
+        this.__isMeta(resourceClassList[0], "Link");
+
+      // 如果只有链路，去除不支持的告警类型"trap", "syslog", "ip"
+      if (isOnlyLinkClass) {
+        ignoreAlarmTypes.push("trap", "syslog", "ip");
+      }
+
+      alarmTypes = alarmTypes.filter(
+        (type) => !ignoreAlarmTypes.includes(type)
+      );
+
+      return alarmTypes;
     },
   },
   watch: {
