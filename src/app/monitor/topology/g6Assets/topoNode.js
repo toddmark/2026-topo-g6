@@ -1,7 +1,13 @@
 import G6 from "@antv/g6";
 import { getObject } from "@/utils/index";
 import { nodeLabelOptions } from "../constant";
-import { formatUptime, formatTextColor, getImgScale } from "./utils";
+import {
+  formatUptime,
+  formatTextColor,
+  getImgScale,
+  nodeDefaultImg,
+  needeUseDefaultNodeImg,
+} from "./utils";
 
 
 
@@ -55,14 +61,14 @@ const TopoNode = (options, unregister) => {
         this.renderHaloCircie(cfg, group);
 
         const zoomImg = [
-          '/static/images/topo/node_default.png',
+          nodeDefaultImg,
           `${img.includes('/static') ? img : `ops/api/v1/icon/download/${img}`} `
         ];
         let whichImg = zoomImg[1];
         let zoom = null;
         if (ref.config) {
           zoom = ref.config.zoom;
-          if (zoom < 5 / (width || 50)) {
+          if (needeUseDefaultNodeImg({ zoom, width })) {
             whichImg = zoomImg[0];
           } else {
             whichImg = zoomImg[1];

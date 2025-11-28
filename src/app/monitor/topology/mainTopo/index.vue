@@ -203,6 +203,8 @@ import {
   combosToServer,
   combosToG6,
   isFloatImgById,
+  needeUseDefaultNodeImg,
+  nodeDefaultImg,
   isVirtualNode,
   Grid,
   formatEdgeLabel,
@@ -894,7 +896,7 @@ export default {
     },
 
     // 只刷新节点
-    refreshNode(args = {}) {
+    refreshNodeOnZoom(args = {}) {
       if (!this.graph) {
         return;
       }
@@ -904,20 +906,39 @@ export default {
       const nodes = this.graph.getNodes();
       nodes.forEach(node => {
         const model = node.getModel();
-        const { id } = model;
+        const { id, width } = model;
 
         // 不刷新背景
         if (!isRefreshFloatImg && isFloatImgById(id)) {
           return;
         };
 
-        // 刷新节点
-        this.graph.refreshItem(node);
-        // 如果节点有关联的组合(combo)，也刷新组合
-        if (model.comboId) {
-          const combo = this.graph.findById(model.comboId);
-          if (combo) {
-            this.graph.refreshItem(combo);
+        // 获取节点容器组
+        const group = node.getContainer();
+        // 获取节点图片
+        const imageShape = group.find((shape) => shape.cfg.name === 'node-image-shape');
+        const imgSrc = imageShape ? imageShape.attr('img').src : '';
+        const { zoom } = this.config;
+
+        // 有空值 return
+        if ([imgSrc, zoom].some((val) => val == null)) {
+          return;
+        }
+
+        // 是否需要使用默认节点图片渲染
+        const isNeedUseDefaultNodeImg = needeUseDefaultNodeImg({ zoom, width });
+        const isCurrentUsingDefaultImg = imgSrc.includes(nodeDefaultImg);
+
+        // 需要用的 和 当前用的 不相同时，再进行刷新
+        if (isNeedUseDefaultNodeImg !== isCurrentUsingDefaultImg) {
+          // 刷新节点
+          this.graph.refreshItem(node);
+          // 如果节点有关联的组合(combo)，也刷新组合
+          if (model.comboId) {
+            const combo = this.graph.findById(model.comboId);
+            if (combo) {
+              this.graph.refreshItem(combo);
+            }
           }
         }
       });
