@@ -1,7 +1,8 @@
 import { debounce } from "lodash";
+import { mapState, mapActions } from "vuex";
 import noticeMethodService from "@/api/monitor/noticeMethodService";
-import accountService from "@/api/systemSetting/account/accountService";
 import accountGroupService from "@/api/systemSetting/accountGroup/accountGroupService";
+import AccountSelectTable from "@/app/components/account/selectTable/index.vue";
 import { splitString, tryParse, getObject } from "@/utils/index";
 import { getDefaultForm } from "./utils/index";
 import { receiverTypeOptions, audioTypes, CHOOSING_AUDIO } from "./utils/constant";
@@ -14,6 +15,7 @@ const parseParam = (value) => {
 
 export default {
   name: "NoticeMethodInfo",
+  components: { AccountSelectTable },
   data() {
     return {
       form: {},
@@ -40,7 +42,7 @@ export default {
       receiverTypeOptions, // 接收人员选项
       audioTypes, // 音频类型选项
       CHOOSING_AUDIO,
-      accountOptions: [], // 账户下拉选项
+      SPEECH_AUDIO,
       accountGroupOptions: [], // 账户组下拉选项
       audioOptions: []
     };
@@ -94,14 +96,12 @@ export default {
 
     if (this.ifEditMode || this.ifDetailMode) {
       this.queryDetail(this.form.id).then(() => {
-        this.initAccountOpts();
         this.initAccountGroupOpts();
         this.$nextTick(() => {
           this.ifEditMode && this.$watchPropsChange(["form"]);
         });
       });
     } else {
-      this.initAccountOpts();
       this.initAccountGroupOpts();
     }
   },
@@ -153,42 +153,6 @@ export default {
       );
       this.noticeMethodOptMap = noticeMethodOptMap;
       this.noticeTab = this.noticeMethodOptions[0].value;
-    },
-    // 请求账户下拉选项
-    initAccountOpts() {
-      const config = {
-        pageNum: 1,
-        pageSize: 10000,
-        filters: [],
-        order: "",
-        sort: { column: "updatedTime", order: "desc" },
-      };
-
-      accountService.queryAccount(config).then((res) => {
-        if (res.status == 200) {
-          this.accountOptions = res.data.rows.map((item) => {
-            return {
-              label: item.name,
-              value: item.id,
-            };
-          });
-          if(this.form.accountIds && this.form.accountIds.length > 0 ) {
-            console.log('this.form.accountIds:', this.form.accountIds);
-            const deletesIds = this.form.accountIds.filter(id => this.accountOptions.findIndex(option => option.value == id) < 0)
-            if(deletesIds && deletesIds.length > 0) {
-              deletesIds.forEach(id => {
-                this.accountOptions.push({
-                  label: '账户已删除',
-                  value: id,
-                })
-              })
-            }
-          }
-          console.log('this.accountOptions:', this.accountOptions);
-        } else {
-          this.$errorTip(res.message);
-        }
-      });
     },
     // 请求账户组下拉选项
     initAccountGroupOpts() {
@@ -284,6 +248,9 @@ export default {
         this.form.accountGroupIds = [];
         this.form.accountIds = [];
       }
+    },
+    handleAccountChange() {
+      this.$refs.form.validateField("accountIds");
     },
     goback() {
       if (this.unsave) {
