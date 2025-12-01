@@ -520,7 +520,8 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
           if (fromNode) {
             // 拓扑图存在，更新的逻辑
             const model = fromNode.getModel();
-            width = model.width || width;
+            width = getImgScale({width: model.width || width, height: model.height}) * 50;
+
             if (model.type === "topo-node-card") {
               width = width;
             } else {
@@ -571,7 +572,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
           if (toNode) {
             // 拓扑图存在，更新的逻辑
             const model = toNode.getModel();
-            width = model.width || width;
+            width = getImgScale({width: model.width || width, height: model.height}) * 50;
             if (model.type === "topo-node-card") {
               width = width;
             } else {
