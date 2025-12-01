@@ -50,7 +50,7 @@
       :value="bgSetDialogCfg.value"
       @renderBackgroundImg="renderBackgroundImg"
       @renderFloatImg="renderFloatImg"
-      @confirm="closeBgSetDialog"
+      @confirm="confirmBgSetDialog"
       @close="closeBgSetDialog"
     />
     <SizeSetVue
@@ -1082,6 +1082,11 @@ export default {
     openBgSetDialog() {
       this.bgSetDialogCfg.visible = true;
       this.bgSetDialogCfg.value = this.config.backgroundSet;
+    },
+
+    confirmBgSetDialog() {
+      this.unSaveChange = true;
+      this.bgSetDialogCfg = getBgSetDialogCfg();
     },
 
     closeBgSetDialog() {
