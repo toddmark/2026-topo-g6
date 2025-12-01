@@ -23,12 +23,6 @@
         "
         :src="'ops/api/v1/icon/download/' + systemLogo"
       />
-      <svg-icon
-        v-else
-        icon-class="logo"
-        style="width: 44px; height: 45px; vertical-align: middle"
-        class-name="logo"
-      />
       <span class="logo-name">{{ loginName }}</span>
     </div>
     <div class="login-block">
