@@ -30,10 +30,8 @@ export default {
     initCollapseEdges() {
       const graph = this.graph;
       let edges = this.graph.save().edges;
-      if (this.config.edgeCollapse) {
-        this.collapseEdges = new CollapseEdge(edges);
-        this.collapseEdges.collapseMultiEdge({ graph });
-      }
+      this.collapseEdges = new CollapseEdge(edges);
+      this.collapseEdges.collapseMultiEdge({ graph });
     },
 
     /**
