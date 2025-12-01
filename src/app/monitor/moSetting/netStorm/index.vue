@@ -119,6 +119,13 @@ export default {
         operation: {
           actions: [
             {
+              name: "editLevel",
+              label: "设置",
+              icon: "&#xe6f2;",
+              permission: "monitor:netStorm:edit",
+              act: this.showEditLevelDialog,
+            },
+            {
               label: "启用",
               icon: "start",
               act: this.enDisableReportRule,
@@ -146,13 +153,6 @@ export default {
               validate: (row, index) => {
                 return row.enable == false;
               },
-            },
-            {
-              name: "editLevel",
-              label: "修改告警等级",
-              icon: "&#xe6f2;",
-              permission: "monitor:netStorm:edit",
-              act: this.showEditLevelDialog,
             },
             {
               label: "删除",

@@ -85,6 +85,13 @@ export const getTableConfig = (args = {}) => {
       width: 155,
       actions: [
         {
+          name: "editLevel",
+          label: "设置",
+          icon: "&#xe6f2;",
+          permission: "monitor:alarmRule:edit",
+          act: vm.showEditLevelDialog,
+        },
+        {
           label: "启用",
           icon: "start",
           permission: "monitor:alarmRule:enable",
@@ -113,13 +120,6 @@ export const getTableConfig = (args = {}) => {
           validate: (row, index) => {
             return row.enable == false;
           },
-        },
-        {
-          name: "editLevel",
-          label: "修改告警等级",
-          icon: "&#xe6f2;",
-          permission: "monitor:alarmRule:edit",
-          act: vm.showEditLevelDialog,
         },
         {
           name: "copy",
