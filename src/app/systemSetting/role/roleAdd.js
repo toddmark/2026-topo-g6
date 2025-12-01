@@ -172,7 +172,9 @@ export default {
         // more...
       },
       accountDetailList: [],
-
+      menuPermissionType: false,
+      cmdbPermissionType: false,
+      topoPermissionType: false,
     }
   },
   computed: {
@@ -191,6 +193,9 @@ export default {
     ifResourceRole() {
       return this.form.type === "resource";
     },
+    permissionTypeCheck() {
+      return this.menuPermissionType && this.cmdbPermissionType && this.topoPermissionType;
+    }
   },
   created() {
     this.menuRowPermission = rowPermission;
@@ -208,6 +213,7 @@ export default {
             this.allMenuPermissions[item.name] = item
           })
           this.getMenuTree()
+          this.menuPermissionType = true;
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
@@ -220,6 +226,7 @@ export default {
             this.allResourcePermissions[item.name] = item
           })
           this.getResourceTree()
+          this.cmdbPermissionType = true;
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
@@ -274,6 +281,8 @@ export default {
 
           // 为不同角色初始化权限数据
           this.initRolesTypeData({topo: tableData});
+
+          this.topoPermissionType = true;
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)

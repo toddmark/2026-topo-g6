@@ -3,7 +3,7 @@
     <div class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button @click="roleBack">返回</hite-button>
-        <hite-button @click="saveRole">保存</hite-button>
+        <hite-button :disabled="!permissionTypeCheck" @click="saveRole">保存</hite-button>
       </div>
       <div class="main-content">
         <hite-collapse>
