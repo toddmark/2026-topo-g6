@@ -1578,6 +1578,7 @@ export default {
     z-index: 999;
     width: 100%;
     height: 300px;
+    z-index: 1;
   }
 
   .topo-alarm-fixed {

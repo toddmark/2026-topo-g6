@@ -1613,7 +1613,7 @@ const TopoAlarmTool = {
     const graphContainer = self.$refs.topoContainer;
     self.graph.changeSize(
       graphContainer.clientWidth,
-      graphContainer.clientHeight - 300
+      graphContainer.clientHeight - 350
     );
   },
   hide({ self }) {
