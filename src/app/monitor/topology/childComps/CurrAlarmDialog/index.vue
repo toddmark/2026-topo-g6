@@ -208,7 +208,11 @@ export default {
       };
 
       if (params.resourceClass) {
-        this.params.resourceClass = params.resourceClass;
+        if (Array.isArray(params.resourceClass)) {
+          this.params.resourceClass = params.resourceClass;
+        } else {
+          this.params.resourceClass = [params.resourceClass];
+        }
       }
 
       if (params.title.includes("链路")) {
