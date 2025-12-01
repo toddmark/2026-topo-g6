@@ -17,6 +17,7 @@
     "release:time": "sh release.sh",
     "build:dev": "cross-env NODE_ENV=production server=dev config=hite  node build/build.js",
     "build:prod": "cross-env NODE_ENV=production server=test config=hite  node build/build.js",
+    "build:none": "cross-env NODE_ENV=production server=test config=none  node build/build.js",
     "build:thales": "cross-env NODE_ENV=production server=test config=thales  node build/build.js",
     "build:zhjm": "cross-env NODE_ENV=production server=test config=zhjm  node build/build.js",
     "build:wgk": "cross-env NODE_ENV=production server=test config=wgk  node build/build.js",
