@@ -1,0 +1,40 @@
+{
+  "alarmLevelColor": {
+    "1": "alarm-level-hint-color",
+    "2": "alarm-level-general-color",
+    "3": "alarm-level-lurgency-color",
+    "4": "alarm-level-senior-color",
+    "5": "alarm-level-urgency-color"
+  },
+  "alarmLevelBgColor": {
+    "1": "alarm-level-hint-bg-color",
+    "2": "alarm-level-general-bg-color",
+    "3": "alarm-level-lurgency-bg-color",
+    "4": "alarm-level-senior-bg-color",
+    "5": "alarm-level-urgency-bg-color"
+  },
+  "alarmLevelColorValue": {
+    "1": "#2D9EED",
+    "2": "#f1e45d",
+    "3": "#E77913",
+    "4": "#C23AB5",
+    "5": "#EC3F3F"
+  },
+  "alarmLevelBorder": {
+    "0": "alarm-level-normal-bd",
+    "1": "alarm-level-hint-bd",
+    "2": "alarm-level-general-bd",
+    "3": "alarm-level-lurgency-bd",
+    "4": "alarm-level-senior-bd",
+    "5": "alarm-level-urgency-bd"
+  },
+  "alarmRecoverEnsure": "recover",
+  "trap_alarm_validity": -1,
+  "trap_validity": 31,
+  "perfExport": true,
+  "fullExport": false,
+  "fullExportAlarmTypes": [],
+  "trapBackupExport": false,
+  "treeAlarmTypes": ["perf", "storm", "trap", "syslog", "ip"],
+  "userbarAlarm": true
+}

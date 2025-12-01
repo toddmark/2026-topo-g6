@@ -1,0 +1,9 @@
+{
+  "userMessage": true,
+  "helpCenter": true,
+  "loginMode": "inner",
+  "loginUrl": "",
+  "rightTopCornerRing": true,
+  "sysConfig": "hite",
+  "isHideCredPwdSwitch": false
+}
