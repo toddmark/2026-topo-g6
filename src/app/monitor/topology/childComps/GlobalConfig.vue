@@ -9,7 +9,7 @@
               <hite-col :span="12">
                 <hite-form-item label="图元尺寸" prop="label">
                   <el-input-number controls-position="right" v-model="form.nodeSize" @change="updateForm('nodeSize')"
-                    :min="50" :max="200" />
+                    :min="50" :max="500" />
                 </hite-form-item>
               </hite-col>
               <hite-col :span="12">
