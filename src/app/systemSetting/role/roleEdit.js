@@ -992,13 +992,20 @@ export default {
       let selectionSelected = this.$refs.tableSelected.getSelection()
       this.multipleSelectionSelected = selectionSelected
       const length = this.multipleSelectionSelected.length;
+      let validate = false;
       for (let i = 0; i < length; i++) {
         let id = this.multipleSelectionSelected[i].id;
         const filter = this.tableAccountSelected.filter(item => {
           // 保留不能删除的条目
           const result = item.id !== id || item.notDelete;
+          if (item.notDelete) {
+            validate = true;
+          }
           return result;
         });
+        if (validate) {
+          this.$errorTip("网段限定账户不可删除");
+        }
         this.tableAccountSelected = filter;
         this.totalCountSelected = this.totalCountSelected - 1;
       }
