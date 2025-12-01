@@ -844,3 +844,20 @@ export function removeEmoji(str) {
     ""
   );
 }
+
+/**
+ * 比较两个IP地址的大小
+ * @param {string} ipA - 第一个IP地址
+ * @param {string} ipB - 第二个IP地址
+ * @returns {number} - 返回负数表示ipA < ipB，返回0表示相等，返回正数表示ipA > ipB
+ */
+export function compareIp(ipA, ipB) {
+  const aParts = ipA.split('.').map(Number);
+  const bParts = ipB.split('.').map(Number);
+  for (let i = 0; i < 4; i++) {
+    if (aParts[i] !== bParts[i]) {
+      return aParts[i] - bParts[i];
+    }
+  }
+  return 0;
+}

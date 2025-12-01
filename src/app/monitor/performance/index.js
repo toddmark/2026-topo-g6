@@ -21,6 +21,9 @@ export default {
         currentName: this.current,
       });
     },
+    fileName() {
+      return this.__getMetaLabel(this.current);
+    },
   },
   created() {
   },
@@ -37,7 +40,6 @@ export default {
       tableLoaded: false,
       current: "",
       currentNode: null,
-      exportResourceLoading: false,
       searchedModel: null, // 当前搜索的model
       formName: "",
       page: [],
@@ -90,6 +92,56 @@ export default {
     }
   },
   methods: {
+    // Excel导出时的单元格样式回调函数
+    exportExcelGetCellStyle({ columnName, column, value, row }) {
+      // 管理状态列：启用(绿色#339f28)，停用(红色#F84040)
+      if (columnName === 'monitorState' || column.name === 'monitorState') {
+        const fontColor = value === '启用' ? 'FF339F28' : 'FFF84040';
+        return {
+          font: {
+            color: { argb: fontColor },
+            bold: false
+          }
+        };
+      }
+      // 运行状态列：在线(绿色#339f28)，离线(红色#F84040)，未知(灰色#979797)
+      else if (columnName === 'workingState' || column.name === 'workingState') {
+        const fontColor = value === '在线' ? 'FF339F28' :
+                        value === '离线' ? 'FFF84040' : 'FF979797';
+        return {
+          font: {
+            color: { argb: fontColor },
+            bold: false
+          }
+        };
+      }
+      // 可以在这里添加其他列的样式逻辑
+      return null;
+    },
+
+    // Excel导出时的列宽计算回调函数
+    exportExcelGetColumnWidth({ headers, columns }) {
+      const columnWidths = {};
+
+      // 为连续运行时长列设置固定宽度
+      const runtimeColumn = headers.find(h => h.header === '连续运行时长' || h.key === 'runtime');
+      if (runtimeColumn) {
+        columnWidths[runtimeColumn.key] = 20; // 设置固定宽度为20个字符
+      }
+
+      // 可以在这里添加其他列的宽度计算逻辑
+      return columnWidths;
+    },
+
+    // Excel导出时的模板回调函数
+    exportExcelTemplate(args = {}) {
+      const { column, row } = args;
+
+      if (column.name === "hostId") {
+        return row.hostLabel;
+      }
+    },
+
     refreshTree(isInit = false) {
       resourceService.tree("Resource", this.ignore).then(res => {
         if (res.status == 200) {
@@ -280,14 +332,6 @@ export default {
       } else if (action === "stop") {
         this.stop(row);
       }
-    },
-    exportResource() {
-      const config = { metaClass: this.current, ...this.searchedModel }
-
-      this.exportResourceLoading = true;
-      downloadResource(config).finally(() => {
-        this.exportResourceLoading = false;
-      });
     },
     goConfig(row) {
       this.$refs.resourcePerformanceView.openDialog(row.metaClass, row.id, "resource");

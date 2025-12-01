@@ -285,11 +285,11 @@ export default {
               const allResourceIds = elements
                 .filter((item) => !!item.resourceId)
                 .map((item) => item.resourceId);
-              this.openCurrAlarmDialog(allResourceIds.join(","));
+              this.openCurrAlarmDialog({ resourceId: allResourceIds.join(",") });
             }
           });
         } else {
-          this.openCurrAlarmDialog(model.resourceId, {model});
+          this.openCurrAlarmDialog({ resourceId: model.resourceId, model });
         }
       }
     },
@@ -393,7 +393,8 @@ export default {
       }
       if (evt.target.get("name").includes("edge-alarm-")) {
         const model = item.getModel();
-        this.openCurrAlarmDialog(model.resourceId, {model});
+        const { resourceId, resourceClass } = model;
+        this.openCurrAlarmDialog({ resourceId, model });
       }
     },
     async edgeDblclick(evt) {

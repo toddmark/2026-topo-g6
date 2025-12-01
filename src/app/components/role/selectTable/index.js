@@ -63,7 +63,8 @@ export default {
       handler(page) {
         // 更新选中的roleIds
         const roleIds = page.map((item) => item.id);
-        this.emitChange({ roleIds });
+        const types = page.map((item) => item.type);
+        this.emitChange({ roleIds, types });
       },
       deep: true,
     },
@@ -108,11 +109,11 @@ export default {
       this.$refs.table.reloadData();
     },
     emitChange(args = {}) {
-      const { roleIds } = args;
+      const { roleIds, types, list } = args;
 
       // 更新选中的roleIds
       this.innerRoleIds = roleIds;
-      this.$emit("change", this.innerRoleIds);
+      this.$emit("change", this.innerRoleIds, { types, list });
     },
     singleDel(row) {
       this.del({ selection: [row.id] });
@@ -130,7 +131,7 @@ export default {
       this.pager.setList({ list: filterList });
       this.$refs.table.reloadData();
 
-      this.emitChange({ roleIds: filterList.map((item) => item.id) });
+      this.emitChange({ roleIds: filterList.map((item) => item.id), list: this.pager.list });
     },
     openRoleDialog() {
       this.roleDialogConfig.visible = true;
@@ -147,7 +148,7 @@ export default {
       this.pager.pushAfterList({ list: selection });
       this.$refs.table.reloadData();
 
-      this.emitChange({ roleIds: newRolesIds });
+      this.emitChange({ roleIds: newRolesIds, list: this.pager.list });
       this.closeRoleDialog();
     },
   },

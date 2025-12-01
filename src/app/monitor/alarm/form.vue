@@ -148,9 +148,11 @@
             >故障分析</hite-button
           >
           <hite-button key="searchKnowledge" @click="openSearchKbDialog()"
+            v-permission="['knowledge:content:view']"
             >知识查询</hite-button
           >
           <hite-button key="addKnowledge" @click="openAddKbDialog()"
+            v-permission="['knowledge:content:view']"
             >新增知识</hite-button
           >
         </div>
@@ -620,15 +622,6 @@
                               clearable
                               filterable
                               default-first-option
-                            ></hite-select>
-                          </hite-form-item>
-                        </hite-col>
-                        <hite-col :span="12">
-                          <hite-form-item label="告警驱动">
-                            <hite-select
-                              v-model="trapRuleForm.alarmEvent"
-                              enum="monitor_trap_handler"
-                              placeholder="请选择"
                             ></hite-select>
                           </hite-form-item>
                         </hite-col>

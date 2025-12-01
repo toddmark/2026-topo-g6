@@ -39,7 +39,7 @@ export const getMessageTableConfig = ({ vm }) => {
       },
     ],
     operation: {
-      width: 70,
+      width: 80,
       actions: [
         {
           name: "resourceDetail",

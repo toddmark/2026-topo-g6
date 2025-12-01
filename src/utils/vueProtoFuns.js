@@ -14,6 +14,7 @@ import {
   getArray,
   getObject,
 } from "@/utils/index";
+import { preorderTraversal } from "@/utils/tree";
 import filterUtils from "@/utils/filterUtils";
 import formUtils from "@/app/form/service/formUtils";
 import axios from 'axios';
@@ -23,6 +24,7 @@ import server from '@/api/server.js';
 import moment from 'moment';
 import formDataService from "@/api/form/formDataService.js";
 import alarmService from "@/api/monitor/alarmService.js";
+import netStormSetting from "@/api/monitor/netStormSetting.js";
 import MessageBox from '@/components/packages/message-box/index.js';
 import factorJson from "@/app/monitor/moSetting/metrics/factor_1024.json"
 import trapOidJson from "@/app/monitor/trap/trapOidJson.json"
@@ -290,7 +292,24 @@ export default {
       this.$error("读取资源失败", res);
     }
   },
-  async $isAlarmInfoDeleted(args = {}) {
+  async $getAlarmRule(args = {}) {
+    const { id } = args;
+    const result = { success: false, res: null, data: null, message: "" };
+
+    try {
+      const res = await netStormSetting.getInfo(id);
+
+      if (res.status == 200) {
+        result.success = true;
+        result.data = res.data;
+      }
+    } catch (err) {
+      result.message = err.message;
+    }
+
+    return result;
+  },
+  async $getAlarmInfo(args = {}) {
     const { id } = args;
     const result = { success: false, res: null, data: null, message: "" };
 
@@ -309,7 +328,7 @@ export default {
   },
   async $toAlarmDetail(args = {}) {
     const { id } = args;
-    const { success, data, message } = await this.$isAlarmInfoDeleted({ id });
+    const { success, data, message } = await this.$getAlarmInfo({ id });
 
     if (success) {
       if (data) {
@@ -401,6 +420,27 @@ export default {
       return true;
     }
     return false;
+  },
+  $translateOrganizationName(args = {}) {
+    const { id } = args;
+
+    let name = id;
+    const organizationTree = getArray(this.$store.state.organization.organizationTree);
+
+    preorderTraversal({
+      root: organizationTree,
+      cb: ({ node, parentList }) => {
+        const finded = node.id === Number(id);
+
+        if (finded) {
+          name = [...parentList, node].map((item) => item.name).join("/");
+        }
+
+        return finded;
+      },
+    });
+
+    return name;
   },
   _findRouterComponentInstance(path, appMain) { // 获取路由对应的vue实例
     if (appMain == null) {
@@ -554,6 +594,9 @@ export default {
   $isIpRangeRole() {
     const ipRange = getArray(store.getters.userInfo.ipRange);
     return ipRange.length > 0
+  },
+  $isResourceRole() {
+    return store.getters.userInfo?.resource?.length > 0
   },
   // 判断ip是否在ipRange中
   $includesIpRange: utils.includesIpRange,

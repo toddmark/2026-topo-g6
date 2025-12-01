@@ -5,10 +5,17 @@ import { getTreeDataWithCount, getTreeData, getAllKeys } from "./utils/tree";
 import { HISTORY } from "./utils/constant";
 import AlarmLabel from '@/app/components/alarm/label';
 import DebounceUtil from "@/utils/lodash/debounceUtil";
-import { deleteAlarm, deleteAllAlarms } from "./utils/request";
+import { deleteAlarm, deleteAllAlarms, downloadAlarmRow } from "./utils/request";
 import RecoverDialog from "./components/recoverDialog/index.vue";
 import BatchRecoverDialog from "./components/batchRecoverDialog/index.vue";
-import { getRecoverDialogCfg, getBatchRecoverDialogCfg } from "./utils/config";
+import ImportAlarmDialog from "./components/importAlarmDialog/index.vue";
+import AddToWhiteListDialog from "./components/addToWhiteListDialog/index.vue";
+import {
+  getRecoverDialogCfg,
+  getBatchRecoverDialogCfg,
+  getImportAlarmDialogCfg,
+  getAddToWhiteListDialogCfg,
+} from "./utils/config";
 import { getAlarmTypeArray, getAlarmTypeString } from "./utils/index";
 
 export default {
@@ -17,6 +24,8 @@ export default {
     AlarmLabel,
     RecoverDialog,
     BatchRecoverDialog,
+    ImportAlarmDialog,
+    AddToWhiteListDialog,
   },
   data() {
     const { treeData } = getTreeData();
@@ -72,7 +81,7 @@ export default {
             }, hideQuickFilter: true
           }],
         operation: {
-          width: 70,
+          width: 75,
           actions: [
             {
               label: "人工恢复", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", hide: true, validate: (row, index, action) => {
@@ -142,7 +151,7 @@ export default {
           },
         ],
         operation: {
-          width: 70,
+          width: 75,
           actions: [
             {
               label: "人工恢复", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index, action) => {
@@ -197,8 +206,9 @@ export default {
           },
         ],
         operation: {
-          width: 70,
+          width: this.$isDevMode() ? 100 : 75,
           actions: [
+            { label: "下载", icon: "&#xe6fb;", act: this.downloadAlarmRow, permission: this.$isDevMode() },
             {
               label: "人工恢复", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index, action) => {
                 action.hide = this.isSelectHistoryNode;
@@ -244,7 +254,7 @@ export default {
           }, hideQuickFilter: true,},
         ],
         operation:{
-          width: 70,
+          width: 100,
           actions: [
             {
               label: "人工恢复", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index, action) => {
@@ -260,6 +270,13 @@ export default {
               hide: true,
               validate: (row, index) => {
                 return this.isSelectHistoryNode;
+              },
+            },
+            {
+              label: "加入白名单",
+              icon: "&#xe6a1;",
+              act: (row) => {
+                this.openAddToWhiteListDialog({ selection: [row] });
               },
             },
           ]
@@ -366,6 +383,8 @@ export default {
       delBtnLoading: false, // 清空按钮loading
       debounceUtil: new DebounceUtil(),
       defaultExpandedKeys: getAllKeys(),
+      importAlarmDialogCfg: getImportAlarmDialogCfg(),
+      addToWhiteListDialogCfg: getAddToWhiteListDialogCfg(),
     }
 
   },
@@ -542,6 +561,14 @@ export default {
         return "#339F28"
       }
     },
+    async downloadAlarmRow(row) {
+      const { id } = row;
+
+      downloadAlarmRow({ id })
+        .catch((err) => {
+          this.$error("下载失败", err);
+        });
+    },
     popConfirmAlarm({ id }) {
       this.confirmForm.alarmId = id
       this.confirmForm.confirmInfo = ""
@@ -619,6 +646,29 @@ export default {
     },
     recoverDialogSuccess() {
       this.$store.dispatch("app/setAlarmConfirmed", true);
+    },
+    openImportAlarmDialog() {
+      this.importAlarmDialogCfg.visible = true;
+    },
+    closeImportAlarmDialog() {
+      this.importAlarmDialogCfg = getImportAlarmDialogCfg();
+    },
+    openAddToWhiteListDialog(args = {}) {
+      const { selection = this.$refs.table.getSelection() } = args;
+
+      if (selection.length == 0) {
+        this.$message({
+          message: '请至少选择一条记录',
+          type: 'warning'
+        });
+        return
+      }
+
+      this.addToWhiteListDialogCfg.visible = true;
+      this.addToWhiteListDialogCfg.list = JSON.parse(JSON.stringify(selection));
+    },
+    closeAddToWhiteListDialog() {
+      this.addToWhiteListDialogCfg = getAddToWhiteListDialogCfg();
     },
     uploadFile() {
       this.$refs.fileInput.click()

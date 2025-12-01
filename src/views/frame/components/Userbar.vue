@@ -7,6 +7,7 @@
     <el-tooltip content="知识查询" effect="dark" placement="bottom">
       <div
         v-if="$$hiteConfig.global.config.helpCenter"
+        v-permission="['knowledge:content:view']"
         class="search-wrapper"
         @click="searchKb"
       >
@@ -15,7 +16,12 @@
     >
     <new-device v-if="$ifLikeAdministrator()"></new-device>
     <alarm-statistic v-if="$$hiteConfig.alarm.config.userbarAlarm"></alarm-statistic>
-    <user-message v-show="$$hiteConfig.global.config.userMessage && !$isIpRangeRole()"></user-message>
+    <user-message
+      v-show="$$hiteConfig.global.config.userMessage && !$isIpRangeRole()"
+      v-permission="['home:message:view']"
+    >
+
+    </user-message>
     <div class="userbar-right">
       <div class="avatar-wraper" @click="openUserInfoDialog">
         <div class="avater-img">

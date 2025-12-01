@@ -25,13 +25,13 @@
     >
       <el-input placeholder="请选择" readonly :value="labels"> </el-input>
     </el-tooltip>
-
     <topo-tree-dialog
       v-if="topoDialogCfg.visible"
       :visible="topoDialogCfg.visible"
       :default-checked-keys="topoDialogCfg.defaultCheckedKeys"
       @confirm="handleConfirm"
       @close="closeTopoTreeDialog"
+      :source="source"
     />
     <hite-dialog :title="clickItem? clickItem.label: ''" :visible.sync="dialogPreviewVisible" width="932px" @close="dialogPreviewVisible = false">
       <div class="dialog-wrapper">

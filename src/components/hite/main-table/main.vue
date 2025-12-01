@@ -3,7 +3,7 @@
     <template v-if="searchBar">
       <div class="btn-group">
         <!-- add form-item because of NMS2-2748 -->
-        <el-form class="btn-group-form" @submit.native.prevent>
+        <el-form v-if="isShowSearchMode" class="btn-group-form" @submit.native.prevent>
           <el-form-item label="" style="margin-bottom: 0;" key="search.mode">
             <hite-radio-group v-model="search.mode" size="small" class="search-header">
               <hite-radio-button :label="'keywords'">模糊搜索</hite-radio-button>
@@ -26,7 +26,7 @@
         </el-form>
         <div class="split-line" v-if="$slots.headers && ifShowSplitLine"></div>
         <slot name="headers"></slot>
-        <div v-if="search.mode === 'keywords' && quickFilterCondition" class="float-right">
+        <div v-if="isShowSearchMode && search.mode === 'keywords' && quickFilterCondition" class="header-right-filters float-right">
           <el-popover popper-class="float-right-pop" v-model="quickFilterVisible" placement="bottom" width="240">
             <div class="quick-filter-content">
               <div v-for="(item, index) in quickFilterCondition">
@@ -48,7 +48,20 @@
             </hite-button-group>
           </el-popover>
         </div>
-        <slot name="headers-right"></slot>
+        <div class="headers-right">
+          <slot name="headers-right"></slot>
+          <el-button
+            v-if="isShowSnapshot"
+            class="icon-button"
+            key="snapshot"
+            title="快照"
+            :loading="snapshotLoading"
+            @click="snapshot"
+            ><i v-if="!snapshotLoading" class="iconfont"
+              >&#xe70d;</i
+            ></el-button
+          >
+        </div>
       </div>
       <!-- add form-item because of NMS2-2748 -->
       <el-form v-if="search.mode == 'advanced'" @submit.native.prevent>
@@ -99,7 +112,8 @@
               </div>
               <div v-else>
                 <el-col :span="4">
-                  <hite-select v-model="filter.comparison" :enum="'system_comparison'"
+                  <hite-select v-model="filter.comparison"
+                    :options="getComparisonOptions({ filter })"
                     :ignore="getSystemComparisonIgnore({ filter })"
                     @change="changeCom({ index, filter })" first>
                   </hite-select>
@@ -222,23 +236,4 @@
   padding: 16px;
 }
 </style>
-<style lang="scss">
-.main-table-container {
-  .btn-group {
-    .float-right {
-      float: right;
-
-      .el-button {
-        margin-right: 1px;
-      }
-    }
-  }
-}
-
-.float-right-pop {
-  .divider {
-    margin-top: 10px;
-    margin-bottom: 10px;
-  }
-}
-</style>
+<style lang="scss"></style>

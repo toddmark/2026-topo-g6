@@ -97,3 +97,7 @@ export const queryLinkData = async ({ resourceIds, vm }) => {
 
   return result;
 };
+
+export const exportRules = async ({ ruleIds }) => {
+  return stormService.exportRules(ruleIds);
+};

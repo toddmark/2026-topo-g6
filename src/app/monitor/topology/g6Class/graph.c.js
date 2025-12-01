@@ -25,30 +25,43 @@ class GraphTool {
     if (!this.graph) {
       return;
     }
-    const saveData = this.graph.save();
-    const subgraphLayout = new G6.Layout["circular"]({
-      type: "circular",
-      radius: saveData.nodes.length * 10 + 100,
+    // 先停止当前布局
+    this.graph.destroyLayout();
+
+    // 获取图形数据
+    const data = this.graph.save();
+
+    // 获取节点数量
+    const nodeCount = data.nodes?.length || 0;
+
+    // 标记是否已经显示过完成提示
+    let hasShownComplete = false;
+
+    // 使用 dagre 布局作为基础布局
+    this.graph.updateLayout({
+      type: 'dagre',
+      rankdir: 'TB',
+      align: 'UL',
+      ranksep: 100,  // 层级间距
+      nodesep: 80,   // 节点间距
+      controlPoints: true,
+      sortByCombo: false,
+      workerEnabled: true,
+      onLayoutEnd: () => {
+        console.log("hasShownComplete")
+        // 确保只显示一次完成提示
+        if (!hasShownComplete) {
+          hasShownComplete = true;
+          setTimeout(() => {
+            self.$message.success("自动布局完成");
+            // 最终调整视图
+            this.graph.fitView(40);
+            self.save(() => {
+            });
+          }, 1000);
+        }
+      }
     });
-
-    subgraphLayout.init(saveData);
-    subgraphLayout.execute();
-
-    setTimeout(() => {
-      this.graph.destroyLayout();
-      this.graph.updateLayout({
-        type: "forceAtlas2",
-        preventOverlap: true,
-        kr: 500,
-        kg: 1,
-      });
-      self.$message.success("自动布局完成");
-    }, 1000);
-    setTimeout(() => {
-      this.graph.fitView(40);
-      self.save(() => {
-      });
-    }, 1000);
   }
 
   // 根据资源id更新graph 元素

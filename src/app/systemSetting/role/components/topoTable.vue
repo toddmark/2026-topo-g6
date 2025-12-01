@@ -170,6 +170,10 @@ export default {
       }
 
       this.data.forEach((row) => {
+        if (row._disabled[property]) {
+          // 禁用的权限，不能操作
+          return;
+        }
         this.setItemCheck({ row, property, value });
       });
 

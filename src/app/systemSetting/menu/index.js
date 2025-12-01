@@ -41,6 +41,7 @@ export default {
         description: "",
         flag: "",
         children: [],
+        roleIds: [],
       },
       tempForm: {
         id: null,
@@ -162,9 +163,10 @@ export default {
       roleTableLoaded: true,
       lastForm: null,
       currentLeftMenu: null,
+      roleTypes: [],
     }
-
   },
+
   watch: {
     filterText(val) {
       this.$refs.tree.filter(val);
@@ -174,7 +176,7 @@ export default {
         this.form.parameters.tabs = val;
       },
       deep: true
-    }
+    },
   },
 
   computed: {
@@ -625,15 +627,17 @@ export default {
       return new Promise((resolve) =>
         this.$refs.form.validate((valid) => {
           if (valid) {
-            const { form, carouselTabs } = this;
-            valid = validateCarouselTabs({
+            const { form, carouselTabs, roleTypes } = this;
+            const {result, message} = validateCarouselTabs({
               form,
               carouselTabs,
+              roleTypes,
             });
 
-            if (!valid) {
-              this.$warn("请填写轮播标签中的页面内容!");
+            if (!result) {
+              this.$warn(message);
             }
+            valid = result;
           }
           resolve(valid);
         })
@@ -650,6 +654,8 @@ export default {
         type: 'warning'
       }).then(() => {
         this.$refs.imgSetting.confirm();
+          console.log(`☢️ ~ this.treeData:`, this.treeData)
+        return;
         menuService.saveMenu(this.treeData).then(res => {
           if (res.status === 200) {
             this.$success("保存成功");
@@ -658,7 +664,8 @@ export default {
             // this.$message.error(res.message)
             this.$errorTip(res.message)
         })
-      }).catch(() => {
+      }).catch((error) => {
+        console.error(`☢️ ~ error:`, error);
         this.$message({
           type: 'info',
           message: '已取消操作'
@@ -906,6 +913,14 @@ export default {
       if (targetItem) {
         // 如果找到了对应的项，可以在这里处理
         targetItem.disabled = visible;
+      }
+    },
+    roleChangeHandle(ids, options) {
+      if (options.types) {
+        this.roleTypes = options.types;
+      }
+      if (options.list) {
+        this.form.roleIds = options.list.map(item => item.id);
       }
     },
   },

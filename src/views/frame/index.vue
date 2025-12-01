@@ -114,28 +114,22 @@
 
     <account-change-dialog v-model="accountChangeVisible" @logout="toLogout" />
     <token-expired-dialog v-model="tokenExpiredVisible" @confirm="logoutOnTokenExpired" />
-
-    <hite-dialog
-      title="提醒"
-      class="common-dialog detect-audio-dialog"
-      width="30%"
-      :visible.sync="detectAudioDialogData.visible"
+    <DetectDialog
+      v-if="detectAudioDialogConfig.visible"
+      key="detectAudioDialog"
+      show-audio-content
       @close="closeDetectAudioDialog"
-    >
-      <div class="dialog-wrapper">
-        当前浏览器设置未启用多媒体声音自动播放，影响网管系统声音告警通知能力，若需要网管系统支持声音告警方式，请启用浏览器相关设置。<span
-          v-if="ifHasKnowledgeMenu"
-          class="link-to-kb"
-          @click="toKbPage"
-          >点击查看配置详情。</span
-        >
-      </div>
-      <div slot="footer" class="dialog-footer">
-        <hite-button style="min-width: 72px !important;" @click="closeDetectAudioDialog">我知道了</hite-button>
-      </div>
-    </hite-dialog>
+    />
 
-    <NetStorm :alarmInfo="alarmInfo" />
+    <DetectDialog
+      v-if="detectNoticeDialogConfig.visible"
+      key="detectNoticeDialog"
+      show-notice-content
+      @close="closeDetectNoticeDialog"
+    />
+
+    <!-- 资源限定角色，不要展示netstorm -->
+    <NetStorm v-if="!$isResourceRole()" :alarmInfo="alarmInfo" />
 
     <ResourceFulled />
 
@@ -347,19 +341,5 @@
 }
 .iframe-app {
   height: 100vh;
-}
-</style>
-<style lang="scss">
-.detect-audio-dialog {
-  .dialog-wrapper {
-    font-size: 14px;
-    color: var(--basic-font-color);
-    padding: 12px 24px;
-    line-height: 22px;
-    .link-to-kb {
-      color: #39ADFF;
-      cursor: pointer;
-    }
-  }
 }
 </style>

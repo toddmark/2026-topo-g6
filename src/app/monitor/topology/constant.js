@@ -1,4 +1,8 @@
-import { getDefaultColor } from "./g6Assets/utils";
+const getDefaultColor = () => {
+  return window.localStorage.getItem("theme") === "dark"
+    ? "#ffffff"
+    : "#000000";
+};
 import { getNodeLabelOptions, getDefaultTopoNodeData } from "./config.js";
 
 export const alignOptions = [

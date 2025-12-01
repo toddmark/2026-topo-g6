@@ -2,14 +2,15 @@
   <div class="container syslog-setting-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button @click="goback">返回</hite-button>
+        <hite-button key="back" @click="goback">返回</hite-button>
         <hite-button
+          key="save"
           v-show="!ifDetailMode"
           @click="save"
           :disabled="!unsave && !ifAddMode"
           >保存</hite-button
         >
-        <hite-button @click="testEvent">测试</hite-button>
+        <hite-button key="test" @click="testEvent">测试</hite-button>
         <hite-button
           v-if="ifDetailMode && !form.enable"
           key="edit"
@@ -19,9 +20,17 @@
         >
         <hite-button
           v-if="ifEditMode || ifDetailMode"
+          key="add"
           @click="addNewRule"
           permission="monitor:netStorm:add"
           >新增</hite-button
+        >
+        <hite-button
+          v-if="(ifEditMode || ifDetailMode) && $isDevMode()"
+          key="algorithm"
+          permission="monitor:netStorm:edit"
+          @click="openRuleAlgorithmDialog"
+          >定位算法</hite-button
         >
       </div>
       <section class="main-content storm-setting">
@@ -481,6 +490,13 @@
         @beep="listenWebsocket"
       ></hite-beeper>
     </section>
+    <rule-algorithm-dialog
+      v-if="ruleAlgorithmDialogCfg.visible"
+      :visible="ruleAlgorithmDialogCfg.visible"
+      :ruleId="ruleAlgorithmDialogCfg.ruleId"
+      @save-success="updateScript"
+      @close="closeRuleAlgorithmDialog"
+    ></rule-algorithm-dialog>
   </div>
 </template>
 <script src="./netStormAddOrEdit.js"></script>

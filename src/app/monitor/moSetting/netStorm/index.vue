@@ -12,6 +12,15 @@
           <template #headers>
             <hite-button key="add" @click="addClick" permission="monitor:netStorm:add">新增</hite-button>
             <hite-button key="delete" @click="batchDel" permission="monitor:netStorm:del">删除</hite-button>
+            <hite-button key="import" @click="openImportRuleDialog" permission="monitor:netStorm:edit">导入</hite-button>
+            <hite-button key="export" :loading="exporting" @click="exportRules" permission="monitor:netStorm:edit">导出</hite-button>
+            <hite-button
+              v-if="$isDevMode()"
+              key="algorithm"
+              @click="openGlobalAlgorithmDialog"
+              permission="monitor:netStorm:edit"
+              >定位算法</hite-button
+            >
           </template>
           <template v-slot:row="data">
             <span
@@ -38,6 +47,16 @@
       @save="saveAlarmLevel"
       @close="closeEditLevelDialog"
     />
+    <import-rule-dialog
+      v-if="importRuleDialogCfg.visible"
+      :visible="importRuleDialogCfg.visible"
+      @close="closeImportRuleDialog"
+    />
+    <global-algorithm-dialog
+      v-if="globalAlgorithmDialogCfg.visible"
+      :visible="globalAlgorithmDialogCfg.visible"
+      @close="closeGlobalAlgorithmDialog"
+    />
   </div>
 </template>
 
@@ -45,11 +64,17 @@
 import stormService from "@/api/monitor/netStormSetting.js";
 import AlarmLevelDialog from "@/app/components/alarm/levelDialog/index.vue";
 import { getAlarmLevelDialogCfg } from "@/app/components/alarm/levelDialog/utils/config";
+import ImportRuleDialog from "./components/importRuleDialog/index.vue";
+import GlobalAlgorithmDialog from "./components/globalAlgorithmDialog/index.vue";
+import { getImportRuleDialogCfg, getGlobalAlgorithmDialogCfg } from "./utils/config";
+import { exportRules } from "./utils/request";
 
 export default {
   name: "sampling",
   components: {
     AlarmLevelDialog,
+    ImportRuleDialog,
+    GlobalAlgorithmDialog,
   },
   computed: {},
   data() {
@@ -168,7 +193,10 @@ export default {
         sort: { column: "updatedTime", order: "desc" },
       },
       page: [],
+      exporting: false,
       alarmLevelCfg: getAlarmLevelDialogCfg(),
+      importRuleDialogCfg: getImportRuleDialogCfg(),
+      globalAlgorithmDialogCfg: getGlobalAlgorithmDialogCfg(),
     };
   },
   methods: {
@@ -333,6 +361,48 @@ export default {
             message: "已取消操作",
           });
         });
+    },
+
+    openImportRuleDialog() {
+      this.importRuleDialogCfg.visible = true;
+    },
+
+    closeImportRuleDialog() {
+      this.importRuleDialogCfg = getImportRuleDialogCfg();
+    },
+
+    async exportRules() {
+      const selection = this.$refs.table.getSelection();
+
+      if (selection.length === 0) {
+        this.$message({
+          message: "请至少选择一条数据，再进行导出",
+          type: "warning",
+        });
+        return;
+      }
+
+      const ruleIds = selection.map((item) => item.id);
+
+      this.exporting = true;
+      exportRules({ ruleIds })
+        .then((res) => {
+          this.$success("导出成功");
+        })
+        .catch((err) => {
+          this.$error("导出失败", err);
+        })
+        .finally(() => {
+          this.exporting = false;
+        });
+    },
+
+    openGlobalAlgorithmDialog() {
+      this.globalAlgorithmDialogCfg.visible = true;
+    },
+
+    closeGlobalAlgorithmDialog() {
+      this.globalAlgorithmDialogCfg = getGlobalAlgorithmDialogCfg();
     },
 
     showEditLevelDialog(row) {

@@ -2,6 +2,8 @@ import Vue from "vue";
 import { TOPO_NODE } from "@/app/components/topoBox/utils/constant";
 import store from "@/store/index";
 import { preorderTraversal } from "@/utils/tree";
+import { ACCESS, NON_ACCESS } from "../../ipAccessTag/utils/constant";
+import { BINDING, UNBINDING } from "../../ipBindingTag/utils/constant";
 
 const BUSSINESS_TYPE = "bussiness_type";
 
@@ -17,7 +19,11 @@ export const getTableConfig = (params = {}) => {
     columns: [
       {
         name: "ip",
-        label: "IP地址", type: "IP", width: 150, dataType: "IP", widthFixed: true,
+        label: "IP地址",
+        type: "IP",
+        width: 150,
+        dataType: "IP",
+        widthFixed: true,
       },
       {
         name: "ipStatus",
@@ -29,22 +35,31 @@ export const getTableConfig = (params = {}) => {
         search: true,
       },
       {
-        name: "whitelisted",
+        name: "ipAccess",
         label: "准入",
         type: "template",
-        isBoolean: true,
-        width: 70,
-        options: [{ value: true, label: '是' }, { value: false, label: '否' }]
+        width: 85,
+        widthFixed: true,
+        options: [
+          { value: ACCESS, label: "准入" },
+          { value: NON_ACCESS, label: "非准入" },
+        ],
+      },
+      {
+        name: "ipBinding",
+        label: "绑定",
+        type: "template",
+        width: 85,
+        widthFixed: true,
+        options: [
+          { value: BINDING, label: "绑定" },
+          { value: UNBINDING, label: "未绑定" },
+        ],
       },
       {
         name: "mac",
         label: "MAC地址",
-        width: 156,
-        widthFixed: true,
-      },
-      {
-        name: "macManufacturer",
-        label: "MAC厂商",
+        type: "template",
         width: 156,
         widthFixed: true,
       },
@@ -132,7 +147,7 @@ export const getTableConfig = (params = {}) => {
       },
     ],
     operation: {
-      width: 130,
+      width: 150,
       actions: [
         {
           name: "start",
@@ -147,12 +162,64 @@ export const getTableConfig = (params = {}) => {
           act: vm.handleHistoryIconClick,
         },
         {
-          name: "moveOut",
-          label: "准入授权",
-          icon: "&#xe6a1",
+          name: "access",
+          label: "新增准入",
+          icon: "&#xe711",
+          act: vm.singleAccess,
+          hide: true,
+          validate: (row, index, action) => {
+            if (row.ipAccess !== ACCESS) {
+              return true;
+            }
+
+            return false;
+          },
+        },
+        {
+          name: "nonAccess",
+          label: "解除准入",
+          icon: "&#xe713",
+          act: vm.singleNonAccess,
+          hide: true,
+          validate: (row, index, action) => {
+            if (row.ipAccess === ACCESS) {
+              return true;
+            }
+
+            return false;
+          },
+        },
+        {
+          name: "moveIn",
+          label: "新增绑定",
+          icon: "&#xe714",
           act: vm.handleMoveInClick,
-          validate: (row, index) => {
-            return !row.whitelisted && Boolean(row.mac);
+          hide: true,
+          validate: (row, index, action) => {
+            if (!row.ipBinding) {
+              // 如果MAC地址为空，显示绑定按钮，但禁用
+              if (!Boolean(row.mac)) {
+                action.hide = false;
+                return false;
+              }
+              return true;
+            }
+
+            return false;
+          },
+        },
+        {
+          name: "moveOut",
+          label: "解除绑定",
+          icon: "&#xe712",
+          act: vm.singleMoveOut,
+          hide: true,
+          validate: (row, index, action) => {
+            if (row.ipBinding) {
+              return true;
+            }
+
+            return false;
           },
         },
         {

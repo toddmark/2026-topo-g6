@@ -1,4 +1,5 @@
 import G6 from "@antv/g6";
+import { defaultComboPadding } from "../../rightAttrBox/utils/constant";
 import registryTopoNode from "../../g6Assets/topoNode";
 import registryTopoNodeCard from "../../g6Assets/topoNodeCard";
 import registryTopoNodeTerminal from "../../g6Assets/topoNodeTerminal";
@@ -79,6 +80,7 @@ export default {
         size: [200, 150],
         className: "topo-tools-minimap",
       });
+      this.miniMapInstance = minimap;
       // 为了辅助线生效，必须的处理
       // document.getElementsByClassName("app-main")[0].style.background = "none";
 
@@ -430,8 +432,8 @@ export default {
         },
         defaultCombo: {
           type: "topo-combo",
-          size: [300, 200], // The minimum size of the Combo
-          padding: 50,
+          size: [30, 30],
+          padding: defaultComboPadding,
           style: {
             stroke: "#548fed",
             fill: "#548fed",

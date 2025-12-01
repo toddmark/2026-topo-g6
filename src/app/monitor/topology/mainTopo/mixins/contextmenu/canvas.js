@@ -12,8 +12,10 @@ const getCanvasMenu = (mainTopo, event) => {
 
     setTimeout(() => {
       const menuContainer = document.getElementsByClassName("custom-topo-context")[0];
-      menuContainer.style.opacity = 1;
-    }, 100);
+      if (menuContainer) {
+        menuContainer.style.opacity = 1;
+      }
+    }, 100)
   }
 
   // if (mainTopo.isEdit) {

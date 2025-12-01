@@ -22,7 +22,6 @@ export default {
       tableConfig: getTableConfig({ vm: this }),
       page: [],
       addDialogVisible: false,
-      btnLoading: false,
     };
   },
   watch: {
@@ -67,9 +66,9 @@ export default {
       this.addDialogVisible = false;
     },
     start(row) {
-      if (this.btnLoading) return;
+      if (row._startLoading) return;
 
-      this.btnLoading = true;
+      this.$set(row, "_startLoading", true);
 
       const { subnet } = row;
 
@@ -78,6 +77,7 @@ export default {
         .then((res) => {
           if (res.status == 200) {
             this.$success("开启成功");
+            this.reload();
           } else {
             this.$error("开启失败", res);
           }
@@ -86,13 +86,13 @@ export default {
           this.$error("开启失败", err);
         })
         .finally(() => {
-          this.btnLoading = false;
+          row._startLoading = false;
         });
     },
     stop(row) {
-      if (this.btnLoading) return;
+      if (row._stopLoading) return;
 
-      this.btnLoading = true;
+      this.$set(row, "_stopLoading", true);
 
       const { subnet } = row;
 
@@ -101,6 +101,7 @@ export default {
         .then((res) => {
           if (res.status == 200) {
             this.$success("关闭成功");
+            this.reload();
           } else {
             this.$error("关闭失败", res);
           }
@@ -109,7 +110,7 @@ export default {
           this.$error("关闭失败", err);
         })
         .finally(() => {
-          this.btnLoading = false;
+          row._stopLoading = false;
         });
     },
     reload() {

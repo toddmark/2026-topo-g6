@@ -1,175 +1,147 @@
 <template>
   <section>
-    <hite-form
-      label-position="right"
-      label-width="120px"
-      ref="topForm"
-      class="top-form"
-      :rules="checkListRules"
-      :model="checkListForm"
+    <hite-permission-mask
+      value="resource:credential:view"
+      default-text="当前角色无访问凭据的查看权限"
     >
-      <hite-row>
-        <hite-col :span="24">
-          <hite-form-item label="协议类型" key="checkList" prop="checkList">
-            <hite-checkbox-group
-              class="check-list"
-              v-model="checkListForm.checkList"
-              :disabled="!ifModifiableMode"
-              @change="checkListChange"
-            >
-              <el-checkbox
-                v-for="(item, index) in options"
-                :label="item.value"
-                :key="item.value"
-                @change="
-                  (checked) =>
-                    handleCheckboxChange({ checked, protocol: item.value })
-                "
-                >{{ item.label }}</el-checkbox
+      <hite-form
+        label-position="right"
+        label-width="120px"
+        ref="topForm"
+        class="top-form"
+        :rules="checkListRules"
+        :model="checkListForm"
+      >
+        <hite-row>
+          <hite-col :span="24">
+            <hite-form-item label="协议类型" key="checkList" prop="checkList">
+              <hite-checkbox-group
+                class="check-list"
+                v-model="checkListForm.checkList"
+                :disabled="!ifModifiableMode"
+                @change="checkListChange"
               >
-            </hite-checkbox-group>
-          </hite-form-item>
-        </hite-col>
-      </hite-row>
-    </hite-form>
-    <hite-collapse v-model="collapseValue">
-      <hite-collapse-item
-        :key="index"
-        v-for="(item, index) in options"
-        :title="`${item.value} 访问凭据`"
-        :name="item.value"
-        :style="`display: ${showTab(item.value)}`">
-        <main class="content">
-          <hite-form
-            label-position="right"
-            label-width="120px"
-            :ref="'form_' + item.value"
-            class="content-form"
-            :rules="rules"
-            :model="data[item.value]"
-          >
-            <hite-row>
-              <!-- <hite-col :span="24" v-if="data[item.value].id">
-                <hite-form-item label="连接状态" prop="name" key="status">
-                  <div class="cred-status" :class="getStatusCls({ item })">{{
-                    getStatusText({ item })
-                  }}</div>
-                </hite-form-item>
-              </hite-col> -->
-
-              <hite-col :span="12">
-                <hite-form-item label="凭据标识" prop="name" key="name">
-                  <hite-input
-                    v-model="data[item.value].name"
-                    :disabled="true"
-                  ></hite-input>
-                  <div class="show-button">
-                    <hite-button-group>
-                      <el-tooltip
-                        v-if="data[item.value].id"
-                        content="测试"
-                        placement="bottom"
-                      >
-                        <el-button
-                          class="test-btn"
-                          :loading="testLoadingMap[item.value]"
-                          type="text"
-                          @click="
-                            reconnect({
-                              id: mode.id,
-                              credentialId: data[item.value].id,
-                              type: item.value,
-                            })
-                          "
-                          ><i
-                            v-if="!testLoadingMap[item.value]"
-                            class="iconfont"
-                            >&#xe690;</i
-                          ></el-button
-                        >
-                      </el-tooltip>
-                      <el-tooltip content="替换" placement="bottom">
-                        <hite-button
-                          :disabled="!ifModifiableMode"
-                          @click="
-                            changeRule(
-                              data[item.value].protocol || item.value,
-                              data[item.value].id
-                            )
-                          "
-                          icon="&#xe6aa;"
-                        ></hite-button>
-                      </el-tooltip>
-                    </hite-button-group>
-                  </div>
-                </hite-form-item>
-              </hite-col>
-              <hite-col :span="12" v-if="data[item.value].id">
-                <hite-form-item label="标记" prop="flag" key="flag">
-                  <hite-select
-                    v-model="data[item.value].flag"
-                    enum="system_flag"
-                    :disabled="true"
-                  ></hite-select>
-                </hite-form-item>
-              </hite-col>
-              <hite-col :span="12" v-if="data[item.value].id">
-                <hite-form-item
-                  label="资源类型"
-                  prop="resourceClass"
-                  key="resourceClass"
+                <el-checkbox
+                  v-for="(item, index) in options"
+                  :label="item.value"
+                  :key="item.value"
+                  @change="
+                    (checked) =>
+                      handleCheckboxChange({ checked, protocol: item.value })
+                  "
+                  >{{ item.label }}</el-checkbox
                 >
-                  <resource-meta
-                    v-model="data[item.value].resourceClass"
-                    :root="''"
-                    :disabled="true"
-                  ></resource-meta>
-                </hite-form-item>
-              </hite-col>
-              <hite-col :span="12" v-if="data[item.value].id">
-                <hite-form-item label="协议类型" prop="protocol" key="protocol">
-                  <hite-select
-                    v-model="data[item.value].protocol"
-                    enum="monitor_credential_protocol"
-                    :disabled="true"
-                  ></hite-select>
-                </hite-form-item>
-              </hite-col>
-              <template
-                v-if="
-                  isSnmpV3(item) ||
-                  [
-                    'ssh',
-                    'jdbc',
-                    'winrm',
-                    'wmic',
-                    'onvif',
-                    'telnet',
-                    'mongodb',
-                    'http',
-                    'jedis',
-                    'jmx',
-                    'mqtt',
-                    'jdbc',
-                    'ipmi',
-                  ].includes(data[item.value].protocol)
-                "
-              >
+              </hite-checkbox-group>
+            </hite-form-item>
+          </hite-col>
+        </hite-row>
+      </hite-form>
+      <hite-collapse v-model="collapseValue">
+        <hite-collapse-item
+          :key="index"
+          v-for="(item, index) in options"
+          :title="`${item.value} 访问凭据`"
+          :name="item.value"
+          :style="`display: ${showTab(item.value)}`">
+          <main class="content">
+            <hite-form
+              label-position="right"
+              label-width="120px"
+              :ref="'form_' + item.value"
+              class="content-form"
+              :rules="rules"
+              :model="data[item.value]"
+            >
+              <hite-row>
+                <!-- <hite-col :span="24" v-if="data[item.value].id">
+                  <hite-form-item label="连接状态" prop="name" key="status">
+                    <div class="cred-status" :class="getStatusCls({ item })">{{
+                      getStatusText({ item })
+                    }}</div>
+                  </hite-form-item>
+                </hite-col> -->
+
                 <hite-col :span="12">
-                  <hite-form-item
-                    label="用户名"
-                    prop="parameters.username"
-                    key="parameters.username"
-                  >
+                  <hite-form-item label="凭据标识" prop="name" key="name">
                     <hite-input
-                      v-model="data[item.value].parameters.username"
-                      readonly="readonly"
+                      v-model="data[item.value].name"
+                      :disabled="true"
                     ></hite-input>
+                    <div class="show-button">
+                      <hite-button-group>
+                        <el-tooltip
+                          v-if="data[item.value].id"
+                          content="测试"
+                          placement="bottom"
+                        >
+                          <el-button
+                            class="test-btn"
+                            :loading="testLoadingMap[item.value]"
+                            type="text"
+                            @click="
+                              reconnect({
+                                id: mode.id,
+                                credentialId: data[item.value].id,
+                                type: item.value,
+                              })
+                            "
+                            ><i
+                              v-if="!testLoadingMap[item.value]"
+                              class="iconfont"
+                              >&#xe690;</i
+                            ></el-button
+                          >
+                        </el-tooltip>
+                        <el-tooltip content="替换" placement="bottom">
+                          <hite-button
+                            :disabled="!ifModifiableMode"
+                            @click="
+                              changeRule(
+                                data[item.value].protocol || item.value,
+                                data[item.value].id
+                              )
+                            "
+                            icon="&#xe6aa;"
+                          ></hite-button>
+                        </el-tooltip>
+                      </hite-button-group>
+                    </div>
                   </hite-form-item>
                 </hite-col>
-                <hite-col
-                  :span="12"
+                <hite-col :span="12" v-if="data[item.value].id">
+                  <hite-form-item label="标记" prop="flag" key="flag">
+                    <hite-select
+                      v-model="data[item.value].flag"
+                      enum="system_flag"
+                      :disabled="true"
+                    ></hite-select>
+                  </hite-form-item>
+                </hite-col>
+                <hite-col :span="12" v-if="data[item.value].id">
+                  <hite-form-item
+                    label="资源类型"
+                    prop="resourceClass"
+                    key="resourceClass"
+                  >
+                    <resource-meta
+                      v-model="data[item.value].resourceClass"
+                      :root="''"
+                      :disabled="true"
+                    ></resource-meta>
+                  </hite-form-item>
+                </hite-col>
+                <hite-col :span="12" v-if="data[item.value].id">
+                  <hite-form-item label="协议类型" prop="protocol" key="protocol">
+                    <hite-select
+                      v-model="data[item.value].protocol"
+                      enum="monitor_credential_protocol"
+                      :disabled="true"
+                    ></hite-select>
+                  </hite-form-item>
+                </hite-col>
+                <template
                   v-if="
+                    isSnmpV3(item) ||
                     [
                       'ssh',
                       'jdbc',
@@ -187,547 +159,580 @@
                     ].includes(data[item.value].protocol)
                   "
                 >
-                  <hite-form-item
-                    label="密码"
-                    prop="parameters.password"
-                    key="parameters.password"
-                  >
-                    <hite-input-password
-                      v-if="
-                        protocolInputType[`${data[item.value].protocol}Pwd`] ===
-                        'password'
-                      "
-                      v-model="data[item.value].parameters.password"
-                      readonly="readonly"
-                      placeholder=""
-                      :ref="`${data[item.value].protocol}-pwd`"
-                      :always-encrypted="
-                        $$hiteConfig.global.config.isHideCredPwdSwitch
-                      "
-                    ></hite-input-password>
-                    <hite-input
-                      v-else
-                      :type="
-                        protocolInputType[`${data[item.value].protocol}Pwd`]
-                      "
-                      v-model="data[item.value].parameters.password"
-                      readonly="readonly"
-                      placeholder=""
-                      :ref="`${data[item.value].protocol}-pwd`"
-                    ></hite-input>
-                  </hite-form-item>
-                </hite-col>
-
-                <hite-col :span="12" v-else>
-                  <hite-form-item
-                    label="安全级别"
-                    prop="parameters.security"
-                    key="parameters.security"
-                  >
-                    <hite-select
-                      v-model="data[item.value].parameters.security"
-                      :options="[
-                        {
-                          label: 'authNoPriv',
-                          value: 2,
-                        },
-                        {
-                          label: 'authPriv',
-                          value: 3,
-                        },
-                      ]"
-                      :disabled="true"
-                    ></hite-select>
-                  </hite-form-item>
-                </hite-col>
-
-                <hite-col
-                  v-if="
-                    [
-                      'winrm',
-                      'mongodb',
-                      'http',
-                      'jedis',
-                      'jmx',
-                      'mqtt',
-                      'jdbc',
-                    ].includes(data[item.value].protocol)
-                  "
-                  :span="12"
-                >
-                  <hite-form-item
-                    label="端口"
-                    prop="parameters.port"
-                    key="parameters.port"
-                  >
-                    <hite-input
-                      v-model="data[item.value].parameters.port"
-                      readonly="readonly"
-                    ></hite-input>
-                  </hite-form-item>
-                </hite-col>
-              </template>
-
-              <hite-col
-                :span="12"
-                v-if="['jdbc', 'mongodb'].includes(data[item.value].protocol)"
-                key="database"
-              >
-                <hite-form-item
-                  label="数据库"
-                  prop="parameters.database"
-                  key="parameters.database"
-                >
-                  <hite-input
-                    v-model="data[item.value].parameters.database"
-                    maxlength="50"
-                    placeholder=""
-                    readonly="readonly"
-                  />
-                </hite-form-item>
-              </hite-col>
-              <hite-col
-                :span="12"
-                v-if="data[item.value].protocol === 'jdbc'"
-                key="jdbcResource"
-              >
-                <hite-form-item
-                  label="数据库类型"
-                  prop="parameters.resource"
-                  key="parameters.resource"
-                >
-                  <hite-select
-                    v-model="data[item.value].parameters.resource"
-                    enum="credential_jdbc_type"
-                    disabled
-                  ></hite-select>
-                </hite-form-item>
-              </hite-col>
-              <hite-col
-                :span="12"
-                v-if="data[item.value].protocol === 'http'"
-                key="httpResource"
-              >
-                <hite-form-item
-                  label="资源类型"
-                  prop="parameters.resource"
-                  key="parameters.resource"
-                >
-                  <hite-select
-                    v-model="data[item.value].parameters.resource"
-                    enum="credential_http_type"
-                    disabled
-                  ></hite-select>
-                </hite-form-item>
-              </hite-col>
-              <hite-col
-                :span="12"
-                v-if="data[item.value].protocol === 'http'"
-                key="httpResource"
-              >
-                <hite-form-item
-                  label="状态URL"
-                  prop="parameters.location"
-                  key="parameters.location"
-                >
-                  <hite-input
-                    v-model="data[item.value].parameters.location"
-                    readonly="readonly"
-                  ></hite-input>
-                </hite-form-item>
-              </hite-col>
-
-              <template v-if="isSnmpV3(item)">
-                <hite-col :span="12">
-                  <hite-form-item
-                    label="认证协议"
-                    prop="parameters.authType"
-                    key="parameters.authType"
-                  >
-                    <hite-select
-                      v-model="data[item.value].parameters.authType"
-                      :options="[
-                        {
-                          label: 'SHA',
-                          value: 0,
-                        },
-                        {
-                          label: 'MD5',
-                          value: 1,
-                        },
-                        {
-                          label: 'SHA256',
-                          value: 2,
-                        },
-                      ]"
-                      :disabled="true"
-                    ></hite-select>
-                  </hite-form-item>
-                </hite-col>
-                <hite-col :span="12">
-                  <hite-form-item
-                    label="认证密码"
-                    prop="parameters.authPass"
-                    key="parameters.authPass"
-                  >
-                    <hite-input-password
-                      v-if="
-                        protocolInputType[
-                          `${data[item.value].protocol}AuthPass`
-                        ] === 'password'
-                      "
-                      v-model="data[item.value].parameters.authPass"
-                      maxlength="255"
-                      readonly="readonly"
-                      :ref="`${data[item.value].protocol}-authPass`"
-                      :always-encrypted="
-                        $$hiteConfig.global.config.isHideCredPwdSwitch
-                      "
-                    ></hite-input-password>
-                    <hite-input
-                      v-else
-                      v-model="data[item.value].parameters.authPass"
-                      maxlength="255"
-                      readonly="readonly"
-                      :type="
-                        protocolInputType[
-                          `${data[item.value].protocol}AuthPass`
-                        ]
-                      "
-                      :ref="`${data[item.value].protocol}-authPass`"
-                    ></hite-input>
-                  </hite-form-item>
-                </hite-col>
-              </template>
-              <template
-                v-if="
-                  isSnmpV3(item) && data[item.value].parameters.security == 3
-                "
-              >
-                <hite-col :span="12">
-                  <hite-form-item
-                    label="加密协议"
-                    prop="parameters.privType"
-                    key="parameters.privType"
-                  >
-                    <hite-select
-                      v-model="data[item.value].parameters.privType"
-                      :options="[
-                        {
-                          label: 'DES',
-                          value: 0,
-                        },
-                        {
-                          label: 'DESEDE',
-                          value: 1,
-                        },
-                        {
-                          label: 'AES128',
-                          value: 2,
-                        },
-                        {
-                          label: 'AES192',
-                          value: 3,
-                        },
-                        {
-                          label: 'AES256',
-                          value: 4,
-                        },
-                      ]"
-                      :disabled="true"
-                    ></hite-select>
-                  </hite-form-item>
-                </hite-col>
-                <hite-col :span="12">
-                  <hite-form-item
-                    label="加密密码"
-                    prop="parameters.privPass"
-                    key="parameters.privPass"
-                  >
-                    <hite-input-password
-                      v-if="
-                        protocolInputType[
-                          `${data[item.value].protocol}PrivPass`
-                        ] === 'password'
-                      "
-                      v-model="data[item.value].parameters.privPass"
-                      maxlength="255"
-                      readonly="readonly"
-                      :ref="`${data[item.value].protocol}-privPass`"
-                      :always-encrypted="
-                        $$hiteConfig.global.config.isHideCredPwdSwitch
-                      "
-                    ></hite-input-password>
-                    <hite-input
-                      v-else
-                      v-model="data[item.value].parameters.privPass"
-                      maxlength="255"
-                      readonly="readonly"
-                      :type="
-                        protocolInputType[
-                          `${data[item.value].protocol}PrivPass`
-                        ]
-                      "
-                      :ref="`${data[item.value].protocol}-privPass`"
-                    ></hite-input>
-                  </hite-form-item>
-                </hite-col>
-              </template>
-              <template
-                v-if="
-                  ['ssh', 'telnet'].includes(data[item.value].protocol) ||
-                  isSnmpV1OrV2(item) ||
-                  isSnmpV3(item)
-                "
-              >
-                <!-- <hite-col :span="12" v-if="data[item.value].protocol === 'snmp'">
-                    <hite-form-item label="共同体名" prop="parameters.community" key="parameters.community">
+                  <hite-col :span="12">
+                    <hite-form-item
+                      label="用户名"
+                      prop="parameters.username"
+                      key="parameters.username"
+                    >
                       <hite-input
-                        v-model="data[item.value].parameters.community"
-                        maxlength="50" readonly="readonly"
+                        v-model="data[item.value].parameters.username"
+                        readonly="readonly"
                       ></hite-input>
                     </hite-form-item>
-                  </hite-col> -->
-                <hite-col :span="12" v-if="isSnmpV1OrV2(item)">
-                  <hite-form-item
-                    label="读共同体名"
-                    prop="parameters.communityRead"
-                    key="parameters.communityRead"
+                  </hite-col>
+                  <hite-col
+                    :span="12"
+                    v-if="
+                      [
+                        'ssh',
+                        'jdbc',
+                        'winrm',
+                        'wmic',
+                        'onvif',
+                        'telnet',
+                        'mongodb',
+                        'http',
+                        'jedis',
+                        'jmx',
+                        'mqtt',
+                        'jdbc',
+                        'ipmi',
+                      ].includes(data[item.value].protocol)
+                    "
                   >
-                    <hite-input-password
-                      v-if="
-                        protocolInputType[
-                          `${data[item.value].protocol}Read`
-                        ] === 'password'
-                      "
-                      v-model="data[item.value].parameters.communityRead"
-                      maxlength="50"
-                      readonly="readonly"
-                      ref="snmpRef"
-                      :always-encrypted="
-                        $$hiteConfig.global.config.isHideCredPwdSwitch
-                      "
-                    ></hite-input-password>
-                    <hite-input
-                      v-else
-                      :type="
-                        protocolInputType[`${data[item.value].protocol}Read`]
-                      "
-                      v-model="data[item.value].parameters.communityRead"
-                      maxlength="50"
-                      readonly="readonly"
-                      ref="snmpRef"
-                    ></hite-input>
-                  </hite-form-item>
-                </hite-col>
+                    <hite-form-item
+                      label="密码"
+                      prop="parameters.password"
+                      key="parameters.password"
+                    >
+                      <hite-input-password
+                        v-if="
+                          protocolInputType[`${data[item.value].protocol}Pwd`] ===
+                          'password'
+                        "
+                        v-model="data[item.value].parameters.password"
+                        readonly="readonly"
+                        placeholder=""
+                        :ref="`${data[item.value].protocol}-pwd`"
+                        :always-encrypted="
+                          $$hiteConfig.global.config.isHideCredPwdSwitch
+                        "
+                      ></hite-input-password>
+                      <hite-input
+                        v-else
+                        :type="
+                          protocolInputType[`${data[item.value].protocol}Pwd`]
+                        "
+                        v-model="data[item.value].parameters.password"
+                        readonly="readonly"
+                        placeholder=""
+                        :ref="`${data[item.value].protocol}-pwd`"
+                      ></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+
+                  <hite-col :span="12" v-else>
+                    <hite-form-item
+                      label="安全级别"
+                      prop="parameters.security"
+                      key="parameters.security"
+                    >
+                      <hite-select
+                        v-model="data[item.value].parameters.security"
+                        :options="[
+                          {
+                            label: 'authNoPriv',
+                            value: 2,
+                          },
+                          {
+                            label: 'authPriv',
+                            value: 3,
+                          },
+                        ]"
+                        :disabled="true"
+                      ></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+
+                  <hite-col
+                    v-if="
+                      [
+                        'winrm',
+                        'mongodb',
+                        'http',
+                        'jedis',
+                        'jmx',
+                        'mqtt',
+                        'jdbc',
+                      ].includes(data[item.value].protocol)
+                    "
+                    :span="12"
+                  >
+                    <hite-form-item
+                      label="端口"
+                      prop="parameters.port"
+                      key="parameters.port"
+                    >
+                      <hite-input
+                        v-model="data[item.value].parameters.port"
+                        readonly="readonly"
+                      ></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                </template>
+
                 <hite-col
                   :span="12"
-                  v-if="data[item.value].protocol === 'snmp'"
+                  v-if="['jdbc', 'mongodb'].includes(data[item.value].protocol)"
+                  key="database"
                 >
                   <hite-form-item
-                    label="协议版本"
-                    prop="parameters.snmpVersion"
-                    key="parameters.snmpVersion"
+                    label="数据库"
+                    prop="parameters.database"
+                    key="parameters.database"
                   >
-                    <hite-select
-                      v-model="data[item.value].parameters.snmpVersion"
-                      :options="snmp2SnmpVersion"
-                      :disabled="true"
+                    <hite-input
+                      v-model="data[item.value].parameters.database"
+                      maxlength="50"
+                      placeholder=""
+                      readonly="readonly"
                     />
                   </hite-form-item>
                 </hite-col>
-                <hite-col :span="12" v-if="isSnmpV1OrV2(item)">
-                  <hite-form-item
-                    label="写共同体名"
-                    prop="parameters.communityWrite"
-                    key="parameters.communityWrite"
-                  >
-                    <hite-input-password
-                      v-if="
-                        protocolInputType[
-                          `${data[item.value].protocol}Write`
-                        ] === 'password'
-                      "
-                      v-model="data[item.value].parameters.communityWrite"
-                      maxlength="50"
-                      readonly="readonly"
-                      ref="snmpWriteRef"
-                      :always-encrypted="
-                        $$hiteConfig.global.config.isHideCredPwdSwitch
-                      "
-                    ></hite-input-password>
-                    <hite-input
-                      v-else
-                      v-model="data[item.value].parameters.communityWrite"
-                      maxlength="50"
-                      readonly="readonly"
-                      ref="snmpWriteRef"
-                      :type="
-                        protocolInputType[`${data[item.value].protocol}Write`]
-                      "
-                    ></hite-input>
-                  </hite-form-item>
-                </hite-col>
-                <hite-col :span="12">
-                  <hite-form-item
-                    label="端口"
-                    prop="parameters.port"
-                    key="parameters.port"
-                  >
-                    <hite-input
-                      v-model="data[item.value].parameters.port"
-                      readonly="readonly"
-                    ></hite-input>
-                  </hite-form-item>
-                </hite-col>
-
-                <hite-col :span="12">
-                  <hite-form-item
-                    label="特权模式密码"
-                    prop="parameters.enablePassword"
-                    key="parameters.enablePassword"
-                  >
-                    <hite-input-password
-                      v-model="data[item.value].parameters.enablePassword"
-                      placeholder=""
-                      maxlength="255"
-                      readonly="readonly"
-                      :always-encrypted="
-                        $$hiteConfig.global.config.isHideCredPwdSwitch
-                      "
-                    ></hite-input-password>
-                  </hite-form-item>
-                </hite-col>
-              </template>
-
-              <template v-if="data[item.value].protocol === 'opcua'">
-                <hite-col :span="12">
-                  <hite-form-item
-                    label="端口"
-                    prop="parameters.port"
-                    key="parameters.port"
-                  >
-                    <el-input-number
-                      v-model="data[item.value].parameters.port"
-                      :min="1"
-                      :max="8000"
-                      :controls="false"
-                      placeholder=""
-                      disabled
-                      style="width: 100%"
-                    />
-                  </hite-form-item>
-                </hite-col>
-
-                <hite-col :span="12">
-                  <hite-form-item
-                    label="安全策略"
-                    prop="parameters.opcuaSecurityPolicy"
-                    key="parameters.opcuaSecurityPolicy"
-                  >
-                    <hite-select
-                      v-model="data[item.value].parameters.opcuaSecurityPolicy"
-                      :options="opcuaSecurityPolicies"
-                      disabled
-                    ></hite-select>
-                  </hite-form-item>
-                </hite-col>
-
-                <hite-col :span="12">
-                  <hite-form-item
-                    label="消息安全模式"
-                    prop="parameters.opcuaMessageSecurityMode"
-                    key="parameters.opcuaMessageSecurityMode"
-                  >
-                    <hite-select
-                      v-model="
-                        data[item.value].parameters.opcuaMessageSecurityMode
-                      "
-                      :options="opcuaMessageSecurityModes"
-                      disabled
-                    ></hite-select>
-                  </hite-form-item>
-                </hite-col>
-
-                <hite-col :span="12">
-                  <hite-form-item
-                    label="认证方式"
-                    prop="parameters.opcuaAuthType"
-                    key="parameters.opcuaAuthType"
-                  >
-                    <hite-select
-                      v-model="data[item.value].parameters.opcuaAuthType"
-                      :options="opcuaAuthTypes"
-                      disabled
-                    ></hite-select>
-                  </hite-form-item>
-                </hite-col>
-
                 <hite-col
                   :span="12"
-                  v-if="data[item.value].parameters.opcuaAuthType == 2"
+                  v-if="data[item.value].protocol === 'jdbc'"
+                  key="jdbcResource"
                 >
                   <hite-form-item
-                    label="用户名"
-                    prop="parameters.username"
-                    key="parameters.username"
+                    label="数据库类型"
+                    prop="parameters.resource"
+                    key="parameters.resource"
                   >
-                    <hite-input
-                      v-model="data[item.value].parameters.username"
-                      placeholder=""
-                      maxlength="50"
-                      readonly
-                    ></hite-input>
+                    <hite-select
+                      v-model="data[item.value].parameters.resource"
+                      enum="credential_jdbc_type"
+                      disabled
+                    ></hite-select>
                   </hite-form-item>
                 </hite-col>
                 <hite-col
                   :span="12"
-                  v-if="data[item.value].parameters.opcuaAuthType == 2"
+                  v-if="data[item.value].protocol === 'http'"
+                  key="httpResource"
                 >
                   <hite-form-item
-                    label="密码"
-                    prop="parameters.password"
-                    key="parameters.password"
+                    label="资源类型"
+                    prop="parameters.resource"
+                    key="parameters.resource"
                   >
-                    <hite-input-password
-                      v-model="data[item.value].parameters.password"
-                      placeholder=""
-                      maxlength="255"
-                      readonly
-                      :always-encrypted="
-                        $$hiteConfig.global.config.isHideCredPwdSwitch
-                      "
-                    ></hite-input-password>
+                    <hite-select
+                      v-model="data[item.value].parameters.resource"
+                      enum="credential_http_type"
+                      disabled
+                    ></hite-select>
                   </hite-form-item>
                 </hite-col>
-              </template>
-              <hite-col :span="24" v-if="data[item.value].id">
-                <hite-form-item
-                  label="描述"
-                  prop="description"
-                  key="description"
+                <hite-col
+                  :span="12"
+                  v-if="data[item.value].protocol === 'http'"
+                  key="httpResource"
                 >
-                  <hite-input
-                    v-model="data[item.value].description"
-                    type="textarea"
-                    :rows="3"
-                    readonly="readonly"
-                  ></hite-input>
-                </hite-form-item>
-              </hite-col>
-            </hite-row>
-          </hite-form>
-        </main>
-      </hite-collapse-item>
-    </hite-collapse>
+                  <hite-form-item
+                    label="状态URL"
+                    prop="parameters.location"
+                    key="parameters.location"
+                  >
+                    <hite-input
+                      v-model="data[item.value].parameters.location"
+                      readonly="readonly"
+                    ></hite-input>
+                  </hite-form-item>
+                </hite-col>
 
-    <credential-select
-      hidden
-      ref="credentialSelect"
-      :protocol="currentClick.protocol"
-      style="height: 25px; margin-top: -8px"
-      @select="onSelect"
-    ></credential-select>
+                <template v-if="isSnmpV3(item)">
+                  <hite-col :span="12">
+                    <hite-form-item
+                      label="认证协议"
+                      prop="parameters.authType"
+                      key="parameters.authType"
+                    >
+                      <hite-select
+                        v-model="data[item.value].parameters.authType"
+                        :options="[
+                          {
+                            label: 'SHA',
+                            value: 0,
+                          },
+                          {
+                            label: 'MD5',
+                            value: 1,
+                          },
+                          {
+                            label: 'SHA256',
+                            value: 2,
+                          },
+                        ]"
+                        :disabled="true"
+                      ></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item
+                      label="认证密码"
+                      prop="parameters.authPass"
+                      key="parameters.authPass"
+                    >
+                      <hite-input-password
+                        v-if="
+                          protocolInputType[
+                            `${data[item.value].protocol}AuthPass`
+                          ] === 'password'
+                        "
+                        v-model="data[item.value].parameters.authPass"
+                        maxlength="255"
+                        readonly="readonly"
+                        :ref="`${data[item.value].protocol}-authPass`"
+                        :always-encrypted="
+                          $$hiteConfig.global.config.isHideCredPwdSwitch
+                        "
+                      ></hite-input-password>
+                      <hite-input
+                        v-else
+                        v-model="data[item.value].parameters.authPass"
+                        maxlength="255"
+                        readonly="readonly"
+                        :type="
+                          protocolInputType[
+                            `${data[item.value].protocol}AuthPass`
+                          ]
+                        "
+                        :ref="`${data[item.value].protocol}-authPass`"
+                      ></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                </template>
+                <template
+                  v-if="
+                    isSnmpV3(item) && data[item.value].parameters.security == 3
+                  "
+                >
+                  <hite-col :span="12">
+                    <hite-form-item
+                      label="加密协议"
+                      prop="parameters.privType"
+                      key="parameters.privType"
+                    >
+                      <hite-select
+                        v-model="data[item.value].parameters.privType"
+                        :options="[
+                          {
+                            label: 'DES',
+                            value: 0,
+                          },
+                          {
+                            label: 'DESEDE',
+                            value: 1,
+                          },
+                          {
+                            label: 'AES128',
+                            value: 2,
+                          },
+                          {
+                            label: 'AES192',
+                            value: 3,
+                          },
+                          {
+                            label: 'AES256',
+                            value: 4,
+                          },
+                        ]"
+                        :disabled="true"
+                      ></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item
+                      label="加密密码"
+                      prop="parameters.privPass"
+                      key="parameters.privPass"
+                    >
+                      <hite-input-password
+                        v-if="
+                          protocolInputType[
+                            `${data[item.value].protocol}PrivPass`
+                          ] === 'password'
+                        "
+                        v-model="data[item.value].parameters.privPass"
+                        maxlength="255"
+                        readonly="readonly"
+                        :ref="`${data[item.value].protocol}-privPass`"
+                        :always-encrypted="
+                          $$hiteConfig.global.config.isHideCredPwdSwitch
+                        "
+                      ></hite-input-password>
+                      <hite-input
+                        v-else
+                        v-model="data[item.value].parameters.privPass"
+                        maxlength="255"
+                        readonly="readonly"
+                        :type="
+                          protocolInputType[
+                            `${data[item.value].protocol}PrivPass`
+                          ]
+                        "
+                        :ref="`${data[item.value].protocol}-privPass`"
+                      ></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                </template>
+                <template
+                  v-if="
+                    ['ssh', 'telnet'].includes(data[item.value].protocol) ||
+                    isSnmpV1OrV2(item) ||
+                    isSnmpV3(item)
+                  "
+                >
+                  <!-- <hite-col :span="12" v-if="data[item.value].protocol === 'snmp'">
+                      <hite-form-item label="共同体名" prop="parameters.community" key="parameters.community">
+                        <hite-input
+                          v-model="data[item.value].parameters.community"
+                          maxlength="50" readonly="readonly"
+                        ></hite-input>
+                      </hite-form-item>
+                    </hite-col> -->
+                  <hite-col :span="12" v-if="isSnmpV1OrV2(item)">
+                    <hite-form-item
+                      label="读共同体名"
+                      prop="parameters.communityRead"
+                      key="parameters.communityRead"
+                    >
+                      <hite-input-password
+                        v-if="
+                          protocolInputType[
+                            `${data[item.value].protocol}Read`
+                          ] === 'password'
+                        "
+                        v-model="data[item.value].parameters.communityRead"
+                        maxlength="50"
+                        readonly="readonly"
+                        ref="snmpRef"
+                        :always-encrypted="
+                          $$hiteConfig.global.config.isHideCredPwdSwitch
+                        "
+                      ></hite-input-password>
+                      <hite-input
+                        v-else
+                        :type="
+                          protocolInputType[`${data[item.value].protocol}Read`]
+                        "
+                        v-model="data[item.value].parameters.communityRead"
+                        maxlength="50"
+                        readonly="readonly"
+                        ref="snmpRef"
+                      ></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col
+                    :span="12"
+                    v-if="data[item.value].protocol === 'snmp'"
+                  >
+                    <hite-form-item
+                      label="协议版本"
+                      prop="parameters.snmpVersion"
+                      key="parameters.snmpVersion"
+                    >
+                      <hite-select
+                        v-model="data[item.value].parameters.snmpVersion"
+                        :options="snmp2SnmpVersion"
+                        :disabled="true"
+                      />
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12" v-if="isSnmpV1OrV2(item)">
+                    <hite-form-item
+                      label="写共同体名"
+                      prop="parameters.communityWrite"
+                      key="parameters.communityWrite"
+                    >
+                      <hite-input-password
+                        v-if="
+                          protocolInputType[
+                            `${data[item.value].protocol}Write`
+                          ] === 'password'
+                        "
+                        v-model="data[item.value].parameters.communityWrite"
+                        maxlength="50"
+                        readonly="readonly"
+                        ref="snmpWriteRef"
+                        :always-encrypted="
+                          $$hiteConfig.global.config.isHideCredPwdSwitch
+                        "
+                      ></hite-input-password>
+                      <hite-input
+                        v-else
+                        v-model="data[item.value].parameters.communityWrite"
+                        maxlength="50"
+                        readonly="readonly"
+                        ref="snmpWriteRef"
+                        :type="
+                          protocolInputType[`${data[item.value].protocol}Write`]
+                        "
+                      ></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item
+                      label="端口"
+                      prop="parameters.port"
+                      key="parameters.port"
+                    >
+                      <hite-input
+                        v-model="data[item.value].parameters.port"
+                        readonly="readonly"
+                      ></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+
+                  <hite-col :span="12">
+                    <hite-form-item
+                      label="特权模式密码"
+                      prop="parameters.enablePassword"
+                      key="parameters.enablePassword"
+                    >
+                      <hite-input-password
+                        v-model="data[item.value].parameters.enablePassword"
+                        placeholder=""
+                        maxlength="255"
+                        readonly="readonly"
+                        :always-encrypted="
+                          $$hiteConfig.global.config.isHideCredPwdSwitch
+                        "
+                      ></hite-input-password>
+                    </hite-form-item>
+                  </hite-col>
+                </template>
+
+                <template v-if="data[item.value].protocol === 'opcua'">
+                  <hite-col :span="12">
+                    <hite-form-item
+                      label="端口"
+                      prop="parameters.port"
+                      key="parameters.port"
+                    >
+                      <el-input-number
+                        v-model="data[item.value].parameters.port"
+                        :min="1"
+                        :max="8000"
+                        :controls="false"
+                        placeholder=""
+                        disabled
+                        style="width: 100%"
+                      />
+                    </hite-form-item>
+                  </hite-col>
+
+                  <hite-col :span="12">
+                    <hite-form-item
+                      label="安全策略"
+                      prop="parameters.opcuaSecurityPolicy"
+                      key="parameters.opcuaSecurityPolicy"
+                    >
+                      <hite-select
+                        v-model="data[item.value].parameters.opcuaSecurityPolicy"
+                        :options="opcuaSecurityPolicies"
+                        disabled
+                      ></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+
+                  <hite-col :span="12">
+                    <hite-form-item
+                      label="消息安全模式"
+                      prop="parameters.opcuaMessageSecurityMode"
+                      key="parameters.opcuaMessageSecurityMode"
+                    >
+                      <hite-select
+                        v-model="
+                          data[item.value].parameters.opcuaMessageSecurityMode
+                        "
+                        :options="opcuaMessageSecurityModes"
+                        disabled
+                      ></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+
+                  <hite-col :span="12">
+                    <hite-form-item
+                      label="认证方式"
+                      prop="parameters.opcuaAuthType"
+                      key="parameters.opcuaAuthType"
+                    >
+                      <hite-select
+                        v-model="data[item.value].parameters.opcuaAuthType"
+                        :options="opcuaAuthTypes"
+                        disabled
+                      ></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+
+                  <hite-col
+                    :span="12"
+                    v-if="data[item.value].parameters.opcuaAuthType == 2"
+                  >
+                    <hite-form-item
+                      label="用户名"
+                      prop="parameters.username"
+                      key="parameters.username"
+                    >
+                      <hite-input
+                        v-model="data[item.value].parameters.username"
+                        placeholder=""
+                        maxlength="50"
+                        readonly
+                      ></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col
+                    :span="12"
+                    v-if="data[item.value].parameters.opcuaAuthType == 2"
+                  >
+                    <hite-form-item
+                      label="密码"
+                      prop="parameters.password"
+                      key="parameters.password"
+                    >
+                      <hite-input-password
+                        v-model="data[item.value].parameters.password"
+                        placeholder=""
+                        maxlength="255"
+                        readonly
+                        :always-encrypted="
+                          $$hiteConfig.global.config.isHideCredPwdSwitch
+                        "
+                      ></hite-input-password>
+                    </hite-form-item>
+                  </hite-col>
+                </template>
+                <hite-col :span="24" v-if="data[item.value].id">
+                  <hite-form-item
+                    label="描述"
+                    prop="description"
+                    key="description"
+                  >
+                    <hite-input
+                      v-model="data[item.value].description"
+                      type="textarea"
+                      :rows="3"
+                      readonly="readonly"
+                    ></hite-input>
+                  </hite-form-item>
+                </hite-col>
+              </hite-row>
+            </hite-form>
+          </main>
+        </hite-collapse-item>
+      </hite-collapse>
+
+      <credential-select
+        hidden
+        ref="credentialSelect"
+        :protocol="currentClick.protocol"
+        style="height: 25px; margin-top: -8px"
+        @select="onSelect"
+      ></credential-select>
+    </hite-permission-mask>
   </section>
 </template>
 

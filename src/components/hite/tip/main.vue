@@ -42,6 +42,7 @@ export default {
 
     .alert-display-word {
       font-size: 14px;
+      flex: 1;
 
       .urgency {
         color: #f84040;

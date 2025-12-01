@@ -272,6 +272,7 @@
             <a v-for="(action, index) in rowsActions[scope.$index]" :key="index">
               <hite-button :style="index !== 0 ? 'margin-left:8px' : ''" size="mini" type="text" :icon="action.icon"
                 :disabled="action.disabled" :label="action.label" :timeout="action.immediate ? 0 : 1000"
+                :loading="getActionIconLoading({ scope, action })"
                 class="table-action-button"
                 @click="onRowAction(scope.row, scope.$index, action.act, action)"
                 >

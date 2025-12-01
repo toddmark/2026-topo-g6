@@ -207,11 +207,18 @@ export default {
         showRecentRecoverInterval: false,
       };
 
+      if (params.resourceClass) {
+        this.params.resourceClass = params.resourceClass;
+      }
+
       if (params.title.includes("链路")) {
         // 链路只有性能告警
         this.params.alarmType = ["perf"];
       }
       this.ipTableVisible = true;
+      this.settingData = {
+        frequency: -1
+      }
     },
     closeIpTableDialog() {
       this.resourceId = null;

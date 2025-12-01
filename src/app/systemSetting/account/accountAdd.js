@@ -3,6 +3,7 @@ import accountService from "@/api/systemSetting/account/accountService";
 import personService from "@/api/systemSetting/person/personService";
 import { validatePassword, validatePwdExpired } from "@/utils/validate";
 import { timePickerOptions } from "./utils/config";
+import { checkRoleType } from "./utils";
 
 export default {
   name: 'accountAdd',
@@ -88,6 +89,7 @@ export default {
         columns: [{ name: "label", label: "角色", width: 20, type: "router", router: { name: "roleInfo", params: "id" } },
         { name: "description", label: "描述", width: 20, sortable: false },
         { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
+        { name: "type", label: "权限模板", type: "template", width: 100, widthFixed: true },
         { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
         operation: {
           actions: [{ name: "delete", label: "删除", icon: "delete", act: this.roleDel }],
@@ -116,7 +118,15 @@ export default {
         columns: [{ name: "label", label: "角色", width: 20, type: "router", router: { name: "roleInfo", params: "id" } },
         { name: "description", label: "描述", width: 20, sortable: false },
         { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
-        { name: "type", label: "权限模板", type: "template", width: 100, widthFixed: true },
+        { name: "type", label: "权限模板", type: "template", width: 100, widthFixed: true,
+          options: [{
+            value: "custom", label: "自定义"
+          },{
+            value: "ipRange", label: "网段限定"
+          },{
+            value: "resource", label: "资源限定"
+          }]
+        },
         { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
         sort: { column: 'updatedTime', order: 'desc' },
       },
@@ -346,9 +356,9 @@ export default {
     chooseRoleAll() {
       this.multipleSelectionAll = []
       let selectionAll = this.$refs.tableAll.getSelection()
-      const ipRangeArr = selectionAll.filter(item => item.type === 'ipRange');
-      if (ipRangeArr.length > 0 && selectionAll.length > 1) {
-        this.$message.error("网段限定角色不能与其他角色共同使用");
+      const result = checkRoleType({ selectionAll, tableRoleSelected: this.form.tableRoleSelected })
+      if (!result) {
+        this.$errorTip("限定角色不能与其他角色共同使用");
         return;
       }
       this.multipleSelectionAll = selectionAll

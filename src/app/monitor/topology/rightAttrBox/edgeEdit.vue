@@ -354,7 +354,7 @@ export default {
 
   data() {
     return {
-      name: ["1", "2", "3", "4"],
+      name: ["1", "2",],
       shapeOptions: [
         { value: "topo-line", label: "直线" },
         { value: "topo-quadratic", label: "弧线" },

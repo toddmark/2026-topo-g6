@@ -291,9 +291,16 @@ body.light {
   // ip在线字体颜色
   --ip-online-font-color: #4AB83E;
   // ip离线字体颜色
-  --ip-offline-font-color: #4D4A56;
+  --ip-offline-font-color: #F84040;
   // ip未检测字体颜色
   --ip-unknown-font-color: #358BEE;
+
+  --ip-access-tag-bg: rgba(230,255,251,0.3);
+  --ip-access-tag-color: #08979C;
+  --ip-access-tag-border-color: #87E8DE;
+  --ip-binding-tag-bg: rgba(216,228,255,0.3);
+  --ip-binding-tag-color: #425DE2;
+  --ip-binding-tag-border-color: #ADC6FF;
 
   /*
     页面变量名

@@ -201,10 +201,10 @@
                     <hite-col :span="12">
                       <hite-form-item label="界面类型">
                         <hite-select
+                          :disabled="isReadonly && $hasPermission('sso:menu:edit') || form.flag == '0'"
                           v-model="form.type"
                           :enum="'sso_menu_type'"
                           :placeholder="isReadonly ? '' : '请选择'"
-                          :disabled="form.flag == '0'"
                           @change="menuTypeChange"
                         ></hite-select>
                       </hite-form-item>
@@ -378,8 +378,9 @@
                   <hite-form-item label="角色" prop="roleIds">
                     <role-select-table
                       v-if="roleTableLoaded"
-                      v-model="form.roleIds"
+                      :value="form.roleIds"
                       :disabled="isReadonly"
+                      @change="roleChangeHandle"
                     />
                   </hite-form-item>
                 </main>

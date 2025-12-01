@@ -107,13 +107,14 @@
                   <hite-radio-group :disabled="true" v-model="form.type" @change="roleTemplateChange">
                     <el-radio label="custom">自定义</el-radio>
                     <el-radio label="ipRange">网段限定</el-radio>
+                    <el-radio label="resource">资源限定</el-radio>
                   </hite-radio-group>
                 </hite-form-item>
                 <hite-form-item v-if="form.type ==='ipRange'" label="IP网段">
                   <hite-ip-range
                     v-model="form.ipRange"
                     :multiple="true"
-                    :modes="['subnet', 'range']"
+                    :modes="['ip', 'subnet', 'range']"
                     default-mode="subnet"
                     :disabled="true"
                   ></hite-ip-range>
@@ -147,6 +148,7 @@
                     </div>
                     <div class="tree-main" v-show="treeType=='resource'">
                       <hite-tree
+                        v-if="['custom','ipRange'].includes(this.form.type)"
                         key="resource"
                         class="filter-tree resource-tree"
                         :indent="24"
@@ -162,6 +164,14 @@
                         ref="resourcetree"
                       >
                       </hite-tree>
+
+                      <div class="resource-picker-container">
+                        <ResourcePicker
+                          v-if="['resource'].includes(this.form.type)"
+                          :resourceIds="resourceIds"
+                          readOnly
+                        />
+                      </div>
                     </div>
                     <div class="table-main" v-show="treeType=='topo'">
                       <topo-table
@@ -212,6 +222,14 @@
 
 <style lang="scss">
 .roleInfo-container {
+  .resource-picker-container {
+    height: 700px;
+    ::v-deep {
+      .main-table-container .table-content {
+        overflow: hidden;
+      }
+    }
+  }
   .hite-collapse .el-collapse-item__wrap .el-collapse-item__content {
     padding-bottom: 11px;
     .content {

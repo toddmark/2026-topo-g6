@@ -64,6 +64,14 @@
             <hite-collapse-item title="账户信息" name="2">
               <main class="content">
                 <hite-form-item label="账户" prop="account">
+                  <div v-if="ifIpRole" class="ip-range-tip">
+                    <i style="color: #46a0fc;" class="el-icon-info"></i>
+                    当前角色的权限模版为 “网段限定”，则关联的账户无法再绑定其他任何角色
+                  </div>
+                  <div v-if="ifResourceRole" class="ip-range-tip">
+                    <i style="color: #46a0fc;" class="el-icon-info"></i>
+                    资源限定角色绑定的账户，只能绑定一个或者多个资源绑定角色，不可绑定其他类型角色
+                  </div>
                   <div class="main-table-container">
                     <div class="a-wrapper">
                       <a
@@ -128,13 +136,14 @@
                   <hite-radio-group :disabled="true" v-model="form.type" @change="roleTemplateChange">
                     <el-radio label="custom">自定义</el-radio>
                     <el-radio label="ipRange">网段限定</el-radio>
+                    <el-radio label="resource">资源限定</el-radio>
                   </hite-radio-group>
                 </hite-form-item>
-                <hite-form-item v-if="form.type ==='ipRange'" label="IP网段" prop="ipRange">
+                <hite-form-item v-if="ifIpRole" label="IP网段" prop="ipRange">
                   <hite-ip-range
                     v-model="form.ipRange"
                     :multiple="true"
-                    :modes="['subnet', 'range']"
+                    :modes="['ip', 'subnet', 'range']"
                     default-mode="subnet"
                   ></hite-ip-range>
                 </hite-form-item>
@@ -168,6 +177,7 @@
                     </div>
                     <div class="tree-main" v-show="treeType=='resource'">
                       <hite-tree
+                        v-if="['custom','ipRange'].includes(this.form.type)"
                         key="resource"
                         class="filter-tree resource-tree"
                         :indent="24"
@@ -184,6 +194,13 @@
                         @check="handleCheck"
                       >
                       </hite-tree>
+                      <div class="resource-picker-container">
+                        <ResourcePicker
+                          v-if="['resource'].includes(this.form.type)"
+                          @update:page="handlePageUpdate"
+                          :resourceIds="tableDataBackToRole.resourceIds"
+                        />
+                      </div>
                     </div>
                     <div class="table-main" v-show="treeType=='topo'">
                       <topo-table
@@ -272,6 +289,24 @@
 
 <script src="./roleEdit.js">
 </script>
+<style lang="scss" scoped>
+.roleEdit-container {
+  .ip-range-tip {
+    background: rgba(20, 137, 244, 0.1);
+    padding-left: 4px;
+    border-radius: 4px;
+    margin-bottom: 4px;
+  }
+  .resource-picker-container {
+    height: 700px;
+    ::v-deep {
+      .main-table-container .table-content {
+        overflow: hidden;
+      }
+    }
+  }
+}
+</style>
 
 <style lang="scss">
 .roleEdit-container {

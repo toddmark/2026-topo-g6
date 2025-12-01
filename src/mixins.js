@@ -129,7 +129,7 @@ Vue.mixin({
     },
     $$isInIframe() {
       return store.getters.isInIframe;
-    }
+    },
   },
   methods: {
 
@@ -140,6 +140,12 @@ Vue.mixin({
       if (toPageParams) {
         this.__toPage(toPageParams);
       }
+    },
+    $isDevMode() {
+      let user = this.$store.getters.userInfo;
+      const isDevAccount = user.name === "dev";
+      const isDevMode = sessionStorage.getItem("devMode") === "devManager";
+      return isDevAccount || isDevMode;
     },
     openPageWidthParams(args = {}) {
       this.$nextTick(() => {

@@ -1,0 +1,28 @@
+{
+  "topoTree": {
+    "treeWidth": 280
+  },
+  "topoAlarm": {
+    "fixed": false,
+    "show": false,
+    "allAlarm": false
+  },
+  "node": {
+    "tooltip": true,
+    "showHalo": true,
+    "overContextMenu": false,
+    "createStorm": true,
+    "deviceControl": true
+  },
+  "edge": {
+    "tooltip": true,
+    "overContextMenu": false
+  },
+  "toolbar": {
+    "syncDialog": true,
+    "showAddResource":true,
+    "lldpView": true,
+    "alarmCallBack": true
+  },
+  "currAlarmType": ["perf", "trap", "syslog", "ip"]
+}

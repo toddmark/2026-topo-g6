@@ -1,6 +1,7 @@
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 import { getArray } from "@/utils/index";
-import { IfTypeIsDate, getAdvancedSearchable } from "./utils/index";
+import { exportToExcel } from "@/utils/exceljsUtil";
+import { IfTypeIsDate, getAdvancedSearchable, exportExcel } from "./utils/index";
 import { getDatePickerOptions } from "./utils/config";
 
 export default {
@@ -27,6 +28,16 @@ export default {
         return false;
       }
     },
+    // Excel导出时的单元格样式回调函数
+    exportExcelGetCellStyle: {
+      type: Function,
+      default: null
+    },
+    // Excel导出时的列宽计算回调函数
+    exportExcelGetColumnWidth: {
+      type: Function,
+      default: null
+    },
     sortable: {
       type: [Boolean, String],
       default: "custom",
@@ -36,6 +47,10 @@ export default {
       default() {
         return true;
       }
+    },
+    isShowSearchMode: {
+      type: Boolean,
+      default: true,
     },
     immediate: {
       type: Boolean,
@@ -77,6 +92,19 @@ export default {
       // default: "Subnet,device",
       default: ""
     },
+    isShowSnapshot: {
+      type: Boolean,
+      default: false,
+    },
+    fileName: {
+      type: String,
+      default: "",
+    },
+    // Excel导出时的模板回调函数
+    exportExcelTemplate: {
+      type: Function,
+      default: () => (() => {}),
+    },
   },
   data() {
     return {
@@ -94,6 +122,7 @@ export default {
       advancedSearched: false, // 是否进行过高级搜索
       quickFilterVisible: false,
       quickFilterForm: {},
+      snapshotLoading: false,
     }
   },
   computed: {
@@ -214,6 +243,10 @@ export default {
             if (column.column != null) {
               value = column.column;
             }
+
+            const includeFilters = getArray(column.includeFilters);
+            const excludeFilters = getArray(column.excludeFilters);
+
             this.search.columns.push({
               value: value,
               type: column.type,
@@ -226,6 +259,8 @@ export default {
               enumMultiple: column.enumMultiple,
               containRoot: column.containRoot,
               advancedSearchable: getAdvancedSearchable({ column }),
+              includeFilters,
+              excludeFilters,
             });
           }
         }
@@ -521,7 +556,7 @@ export default {
                 originalCondition.condition = "OR";
                 newCondition.condition = "OR";
                 newCondition.comparison = "EQ";
-                console.log('ft',ft);
+
                 newFilters.push(this.__newFilter(originalCondition));
                 if (!this.IfTypeIsDate(ft.type)) {
                   newFilters.push(this.__newFilter(newCondition));
@@ -573,6 +608,23 @@ export default {
       }
     },
 
+    getComparisonOptions(args = {}) {
+      const { filter } = args;
+      const includeFilters = getArray(filter.includeFilters)
+      const excludeFilters = getArray(filter.excludeFilters)
+      const options = getArray(this.__getEnum('system_comparison').options);
+
+      return options.filter(item => {
+        if (includeFilters.length > 0) {
+          return includeFilters.includes(item.value)
+        } else if (excludeFilters.length > 0) {
+          return !excludeFilters.includes(item.value)
+        }
+
+        return true
+      })
+    },
+
     getSystemComparisonIgnore(args = {}) {
       const { filter } = args;
       const ignoreSigns = ["EXIT", "NOT_EXIT"];
@@ -596,6 +648,8 @@ export default {
             this.search.filters[index].enumMultiple = false
             this.search.filters[index].meta = false
             this.search.filters[index].containRoot = col.containRoot
+            this.search.filters[index].includeFilters = col.includeFilters;
+            this.search.filters[index].excludeFilters = col.excludeFilters;
             if (col.isBoolean) {
               this.search.filters[index].isBoolean = true
             } else if (col.meta) {
@@ -607,8 +661,13 @@ export default {
             if (col.enumMultiple) {
               filter.comparison = 'LIKE'
             } else {
-              filter.comparison = 'EQ'
+              const firstOption = this.getComparisonOptions({ filter: this.search.filters[index] })[0];
+
+              if (firstOption) {
+                filter.comparison = firstOption.value
+              }
             }
+
             break
           }
         }
@@ -691,7 +750,23 @@ export default {
     },
     quickFilterChange(val) {
       this.onKeywordSearch();
-    }
+    },
+    async snapshot() {
+      this.snapshotLoading = true;
+      try {
+        await exportExcel({
+          page: this.page,
+          columns: this.config.columns,
+          fileName: this.fileName,
+          vm: this,
+          getCellStyle: this.exportExcelGetCellStyle,
+          getColumnWidth: this.exportExcelGetColumnWidth,
+          exportExcelTemplate: this.exportExcelTemplate,
+        });
+      } finally {
+        this.snapshotLoading = false;
+      }
+    },
   },
   watch: {
     "search.mode": {

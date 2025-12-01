@@ -22,7 +22,7 @@ const defaultCheckedKeys = [
   "resourceDB",
   "discoveryRecord",
   "healthReports",
-  "tool",
+  // "tool",
   "mib",
   // "knowledge",
   // "kbManagement",
@@ -78,4 +78,86 @@ export const defaultIpRangeRoleCheckedKeys = [
   "about",
 ];
 
-export const onlyReadMenu = ["account", "accountGroup", "role", "person", "organization", "dictionary", "menu", "about"]
+export const onlyReadMenuIpRange = [
+  "account",
+  "accountGroup",
+  "role",
+  "person",
+  "organization",
+  "dictionary",
+  "menu",
+  "about"]
+
+export const RoleType = {
+  Resource: {
+    // 默认勾选
+    defaultCheck: [
+      "topology",
+      "performance",
+      "alarm",
+      "trap",
+      "syslog",
+      "resourceDB",
+      "account",
+      "accountGroup",
+      "role",
+      "person",
+      "organization",
+      // "session",
+      // "planDowntime",
+      "dictionary",
+      "menu",
+      // "audit",
+      // "communication",
+      // "ntpSetting",
+      // "platformInfo",
+      // "timeTask",
+      // "timeTaskRecord",
+      // "databackup",
+      // "data_backup",
+      // "dataClean",
+      "about",
+    ],
+    // 菜单操作列不可用
+    disabledMenuAction: [
+      "topology",
+      "performance",
+      "visitKey",
+      "systemSetting",
+      "account",
+      "accountGroup",
+      "role",
+      "person",
+      "organization",
+      "session",
+      "dictionary",
+      "menu",
+      "audit",
+      "communication",
+      "ntpSetting",
+      "platformInfo",
+      "timeTask",
+      "timeTaskRecord",
+      "databackup",
+      "data_backup",
+      "dataClean",
+      "mqttSet",
+      "about",
+    ],
+    // 可用,默认不选中的菜单
+    defaultUnselectedMenus: [
+      "monitorDevice",
+      "visitKey",
+      "tool",
+      "mib",
+      "oidTranslateLib",
+      "trapTranslate",
+      "kb",
+      "knowledge",
+      "kbManagement",
+      "kbType",
+      "kbLabel",
+    ]
+  },
+
+};

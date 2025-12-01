@@ -1,12 +1,14 @@
 <template>
   <el-button v-if="icon && visible" :nativeType="nativeType" type="text" :loading="loading" :disabled="disabled"
     :autofocus="autofocus" @click="handleClick" :circle="circle">
-    <i v-if="icon.startsWith('el-')" :title="label" :class="{ [icon]: true, 'el-icon-disabled': disabled }" class="el-icon"
-      style="width: 16px; height: 16px; font-size: 16px;" :style="{ opacity: disabled ? '0.6' : '1' }" />
-    <i v-else-if="icon.startsWith('&\#x')" :title="label" :class="{ iconfont: true, 'iconfont-disabled': disabled }"
-      style="width: 16px; height: 16px; font-size: 16px;" v-html="icon" :style="{ opacity: disabled ? '0.6' : '1' }" />
-    <svg-icon v-else :title="label" :icon-class="icon" :class="{ 'svg-icon-disabled': disabled }" style="width: 16px; height: 16px"
-      :style="{ opacity: disabled ? '0.6' : '1' }" />
+    <template v-if="!loading">
+      <i v-if="icon.startsWith('el-')" :title="label" :class="{ [icon]: true, 'el-icon-disabled': disabled }" class="el-icon"
+        style="width: 16px; height: 16px; font-size: 16px;" :style="{ opacity: disabled ? '0.6' : '1' }" />
+      <i v-else-if="icon.startsWith('&\#x')" :title="label" :class="{ iconfont: true, 'iconfont-disabled': disabled }"
+        style="width: 16px; height: 16px; font-size: 16px;" v-html="icon" :style="{ opacity: disabled ? '0.6' : '1' }" />
+      <svg-icon v-else :title="label" :icon-class="icon" :class="{ 'svg-icon-disabled': disabled }" style="width: 16px; height: 16px"
+        :style="{ opacity: disabled ? '0.6' : '1' }" />
+    </template>
   </el-button>
   <el-button v-else-if="visible" :type="type" :size="size" :nativeType="nativeType" :loading="loading" :disabled="disabled"
     :plain="plain" :autofocus="autofocus" :round="round" :circle="circle" @click="handleClick"

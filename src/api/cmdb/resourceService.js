@@ -182,6 +182,15 @@ const topoPeek = (elements) => {
   })
 }
 
+const getResourcePeekById = (ids) => {
+  return cmdbRequest({
+    url: '/api/v1/resource/object/peekByIds',
+    method: 'post',
+    data: ids,
+    timeout: 600000
+  })
+}
+
 const getByIp = (data) => {
   return cmdbRequest({
     url: '/api/v1/resource/object/getByIp',
@@ -385,6 +394,7 @@ export default {
   updateStatus,
   updateColumn,
   topoPeek,
+  getResourcePeekById,
   getByIp,
   getByName,
   getByMainIp,
@@ -400,5 +410,5 @@ export default {
   importExcel,
   securityConfig,
   resourceLicenseLimit,
-  searchByIp
+  searchByIp,
 }

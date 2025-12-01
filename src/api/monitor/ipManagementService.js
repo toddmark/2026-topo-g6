@@ -20,6 +20,15 @@ const queryPage = (data) => {
   });
 };
 
+// 获取IP管理全网信息列表, ws topic:ip_scan
+const queryPageExt = (data) => {
+  return cmdbRequest({
+    url: "api/v1/ip/manager/pageExt",
+    method: "post",
+    data,
+  });
+};
+
 // 获取IP管理历史列表, ws topic:ip_scan
 const queryHistoryPage = (data) => {
   return cmdbRequest({
@@ -100,11 +109,29 @@ const addWhiteList = (data) => {
   });
 };
 
+// 从IP告警添加白名单,所有类型IP告警都可
+const addWhiteListFromAlarm = (data) => {
+  return cmdbRequest({
+    url: "api/v1/ip/manager/addWhitelist",
+    method: "post",
+    data,
+  });
+};
+
 // 删除准入名单 ws topic为ip_manager_white_list
 const deleteWhiteList = (ids) => {
   return cmdbRequest({
     url: `api/v1/ip/manager/whiteList/${ids}`,
     method: "delete",
+  });
+};
+
+// 删除准入名单：IP集合，ws topic为ip_manager_white_list
+const deleteWhiteListByIps = (ips) => {
+  return cmdbRequest({
+    url: `api/v1/ip/manager/deleteWhiteList`,
+    method: "delete",
+    data: ips,
   });
 };
 
@@ -315,9 +342,69 @@ const changeSubnetVisible = (args = {}) => {
   });
 };
 
+const queryIpAccessPage = (data) => {
+  return cmdbRequest({
+    url: "api/v1/ip/manager/ipAccess/page",
+    method: "post",
+    data,
+  });
+};
+
+const addIpAccess = (data) => {
+  return cmdbRequest({
+    url: "api/v1/ip/manager/ipAccess",
+    method: "post",
+    data,
+  });
+};
+
+const deleteIpAccess = (ids) => {
+  return cmdbRequest({
+    url: `api/v1/ip/manager/ipAccess/${ids}`,
+    method: "delete",
+  });
+};
+
+const updateWhiteList = (args = {}) => {
+  const { id, whiteList } = args;
+  return cmdbRequest({
+    url: `api/v1/ip/manager/ipAccess/${id}`,
+    method: "post",
+    data: whiteList,
+  });
+};
+
+// 分页查询所有IP范围的白名单
+const pageIpAccessList = (data) => {
+  return cmdbRequest({
+    url: "api/v1/ip/manager/pageIpAccessList",
+    method: "post",
+    data,
+  });
+};
+
+// 全局添加IP准入白名单
+const addIpAccessToAll = (data) => {
+  return cmdbRequest({
+    url: "api/v1/ip/manager/addIpAccess",
+    method: "post",
+    data,
+  });
+};
+
+// 全局删除IP准入白名单
+const deleteIpAccessToAll = (data) => {
+  return cmdbRequest({
+    url: `api/v1/ip/manager/deleteIpAccess`,
+    method: "delete",
+    data,
+  });
+};
+
 export default {
   querySubnet,
   queryPage,
+  queryPageExt,
   queryHistoryPage,
   querySubnetIp,
   queryConfigAlert,
@@ -327,7 +414,9 @@ export default {
   querySwitchPage,
   querySwitchPageAll,
   addWhiteList,
+  addWhiteListFromAlarm,
   deleteWhiteList,
+  deleteWhiteListByIps,
   queryWhiteList,
   downloadIpManager,
   upLinkTopology,
@@ -345,5 +434,12 @@ export default {
   getConfigStatus,
   updateConfigStatus,
   changeSubnetVisible,
+  queryIpAccessPage,
+  addIpAccess,
+  deleteIpAccess,
+  updateWhiteList,
+  pageIpAccessList,
+  addIpAccessToAll,
+  deleteIpAccessToAll,
   // 子网管理 end
 };

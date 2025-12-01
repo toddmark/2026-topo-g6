@@ -241,7 +241,7 @@
 
       <!-- 添加资源 -->
       <template v-if="isEdit">
-        <!-- <el-tooltip v-if="$$hiteConfig.topo.config.toolbar.showAddResource && !isSubnet" key="addResource"
+        <!-- <el-tooltip v-if="!isRoleTopo && $$hiteConfig.topo.config.toolbar.showAddResource && !isSubnet" key="addResource"
           content="添加资源" placement="bottom">
           <span class="tools-item">
             <el-popover placement="bottom-start" trigger="click" :visible-arrow="false">
@@ -254,7 +254,7 @@
           </span>
         </el-tooltip> -->
 
-        <el-tooltip v-if="!isSubnet" key="addPhyNode" content="点击添加物理图元" placement="bottom">
+        <el-tooltip v-if="!isRoleTopo && !isSubnet" key="addPhyNode" content="点击添加物理图元" placement="bottom">
           <span @click="clickToolItem('addPhyNode')" class="tools-item">
             <hite-svg-theme icon="#icon-tianjiajiedian" />
           </span>
@@ -273,7 +273,7 @@
           </span>
         </el-tooltip>
         <!-- 画线 -->
-        <el-tooltip key="addEdge" content="添加示意线路" placement="bottom">
+        <el-tooltip key="addEdge" content="添加示意链路" placement="bottom">
           <span @click="clickToolItem('addEdge')" class="tools-item" :class="activeType === 'addEdge' && 'active'">
             <hite-svg-theme icon="#icon-huaxian" />
           </span>
@@ -358,9 +358,9 @@
       </el-tooltip> -->
 
       <template v-if="isEdit && graph && !isSubnet">
-        <!-- 同步设置 thales版本 -->
         <template v-if="$$hiteConfig.topo.config.toolbar.syncDialog">
-          <el-tooltip v-if="handlePermission()"  key="syncDialog" content="同步设置" placement="bottom">
+          <!-- 同步设置 hite版本 -->
+          <el-tooltip v-if="!isRoleTopo && handlePermission()"  key="syncDialog" content="同步设置" placement="bottom">
             <span @click="clickToolItem('syncDialog')" class="tools-item">
               <hite-svg-theme slot="reference" :icon="{
                 dark: '#icon-tongbushezhi',
@@ -370,7 +370,7 @@
           </el-tooltip>
         </template>
         <template v-else>
-          <!-- 同步设置 hite版本 -->
+          <!-- 同步设置 thales版本 -->
           <el-tooltip key="syncSet" content="同步设置" placement="bottom">
             <span @click="clickToolItem('syncSet')" class="tools-item">
               <el-popover placement="bottom-start" trigger="click" :visible-arrow="false">
@@ -426,7 +426,7 @@
         </span>
       </el-tooltip>
       <!-- 导入 -->
-      <el-tooltip key="import" v-if="!isEdit && !isWholeNetTopo(toolConfig.name) && handlePermission()" content="导入"
+      <el-tooltip key="import" v-if="!isEdit && !isWholeNetTopo(toolConfig.name) && handlePermission() && !isRoleTopo" content="导入"
          placement="bottom">
         <span @click="clickToolItem('importPosition')" class="tools-item">
           <hite-svg-theme icon="#icon-huanyuanweizhi" />
@@ -434,7 +434,7 @@
       </el-tooltip>
 
       <!-- 自动发现 -->
-      <el-tooltip key="find" v-if="graph && !isEdit" content="自动发现" placement="bottom"
+      <el-tooltip key="find" v-if="graph && !isRoleTopo && !isEdit" content="自动发现" placement="bottom"
         v-permission="['monitor:topology:discover']">
         <span @click="clickToolItem('find')" class="tools-item">
           <hite-svg-theme icon="#icon-faxian-tuoputu" />
@@ -442,7 +442,7 @@
       </el-tooltip>
 
       <!-- LLDP -->
-      <el-tooltip v-if="!$isIpRangeRole() && $$hiteConfig.topo.config.toolbar.lldpView && !isEdit" key="lldpView" content="LLDP视图"
+      <el-tooltip v-if="!isRoleTopo && !$isIpRangeRole() && $$hiteConfig.topo.config.toolbar.lldpView && !isEdit" key="lldpView" content="LLDP视图"
         placement="bottom">
         <span class="tools-item" @click="clickToolItem('lldpView')">
           <hite-svg-theme :icon="'#icon-LLDPshitu'" />
@@ -480,20 +480,20 @@
                     <span>告警闪烁效果</span>
                   </div>
                   <div class="item">
-                    <img src="@static/images/topo/help/offline.svg" alt="" />
+                    <img src="/static/images/topo/help/offline.svg" alt="" />
                     <span>资源离线状态</span>
                   </div>
                   <div class="item">
-                    <img src="@static/images/topo/help/performance.svg" alt="" />
-                    <span>性能光圈效果</span>
-                  </div>
-                  <div class="item">
-                    <img src="@static/images/topo/help/rm.svg" alt="" />
+                    <img src="/static/images/topo/help/rm.svg" alt="" />
                     <span>环网管理器</span>
                   </div>
                   <div class="item">
-                    <img src="@static/images/topo/help/childRm.svg" alt="" />
+                    <img src="/static/images/topo/help/childRm.svg" alt="" />
                     <span>子环网管理器</span>
+                  </div>
+                  <div class="item">
+                    <img src="/static/images/topo/help/performance.svg" alt="" />
+                    <span>组收起状态</span>
                   </div>
                 </div>
                 <div class="col-two">
@@ -1008,8 +1008,15 @@
     border: 1px solid var(--topo-search-suggestion-border);
     background: var(--topo-search-suggestion-bg);
 
+    span {
+      display: inline-block;
+      width: 230px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     li {
       color: var(--basic-font-color);
+      text-overflow: unset;
 
       &.highlighted {
         background-color: var(--topo-search-suggestion-border);

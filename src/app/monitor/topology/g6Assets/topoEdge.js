@@ -142,6 +142,12 @@ const TopoEdge = (options, unregister) => {
         });
       }
 
+      let fillColor = 'white';
+      if (maxLevel === 2) {
+        // 黄色特殊定义 http://192.168.7.24:8585/browse/NMS2-10187?filter=10306
+        fillColor = '#5E4A0A';
+      }
+
       group.addShape("text", {
         attrs: {
           x: alarmCircle.x,
@@ -149,7 +155,7 @@ const TopoEdge = (options, unregister) => {
           textAlign: "center",
           textBaseline: "middle",
           text: Number(alarmCount) > 99 ? 99 : alarmCount,
-          fill: "white",
+          fill: fillColor,
           fontSize: 12,
         },
         // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
