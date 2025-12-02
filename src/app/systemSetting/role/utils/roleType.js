@@ -32,7 +32,8 @@ const resourceRule = ({
 
   if (ifDefaultChecked) {
     checkedKeys.push(node.id);
-    node.disabled = true;
+    // 注释代码不要删，因为你不知道哪一天需求会变回去，而且bug会算在你头上。。。
+    // node.disabled = true;
     const index = tableDataBackToRole.permissionIdList.indexOf(node.viewId);
     if (index < 0) {
       // 默认要求选中的，但不在权限列表，需要放入权限列表中
