@@ -31,7 +31,9 @@
                     <el-row>
                       <hite-form-item label="头像">
                         <div class="avater">
-                          <img-setting ref="imgSetting" v-model="form.avatar" :category="'avatar.default'" :system="true">
+                          <img-setting ref="imgSetting" v-model="form.avatar"
+                            :category="'avatar.default'" :autoCommit="true"
+                          >
                             <template #blank>
                               <img src="@/icons/img/avatar-man.png" alt="默认头像" style="height: 100%; width: 100%; border-radius: 8px;" />
                             </template>
