@@ -584,7 +584,6 @@ export default {
                 {
                   data.actions.map(action => (
                     <hite-checkbox
-                      title={JSON.stringify(action)}
                       label={action.id} key={action.id}
                       disabled={action.id == null || action.id == '' || (update && update.id == action.id && create && this.tableDataBackToRole.permissionIdList.includes(create.id))}>{action.label}
                     </hite-checkbox>
