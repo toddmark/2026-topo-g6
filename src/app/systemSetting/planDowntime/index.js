@@ -85,6 +85,7 @@ export default {
               name: "start",
               label: "立即开始",
               icon: "&#xe6d3;",
+              permission: "sso:shutdownPlan:enable",
               act: this.start,
               hide: true,
               validate: (row, index) => {
@@ -95,6 +96,7 @@ export default {
               name: "stop",
               label: "立即结束",
               icon: "&#xe6a5;",
+              permission: "sso:shutdownPlan:enable",
               act: this.stop,
               hide: true,
               validate: (row, index) => {
@@ -105,7 +107,7 @@ export default {
               name: "edit",
               label: "编辑",
               icon: "edit",
-              // permission: "system:planDowntime:edit",
+              permission: "sso:shutdownPlan:edit",
               act: this.editPlanDowntime,
               hide: true,
               validate: (row) => {
