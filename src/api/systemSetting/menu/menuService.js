@@ -18,7 +18,7 @@ const queryMenu = () => {
 }
 const queryAllMenu = () => {
   return ssoRequest({
-    url: '/api/v1/system/getAll',
+    url: '/api/v1/system/menu/getAll',
     method: 'get',
     params: {}
   })
