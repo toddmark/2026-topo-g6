@@ -335,8 +335,31 @@ export default {
           this.getCategoryInfo(selectedId).then(resolve);
           this.$nextTick(() => {
             this.$refs.tree.setCurrentKey(selectedId);
+            this.focusCurrent();
           });
         }
+      });
+    },
+    focusCurrent() {
+      /**
+       * 当调用该方法时，调整$refs.tree 的 scrollTop，使当前选中的节点出现在屏幕中
+       */
+      this.$nextTick(() => {
+        // 获取当前选中的节点
+        const currentNode = this.$refs.tree.getCurrentNode();
+        if (!currentNode) return;
+
+        // 获取树容器元素
+        const treeContainer = this.$refs.tree.$el.querySelector('.el-tree-node');
+        if (!treeContainer) return;
+
+        // 获取选中节点对应的DOM元素
+        const selectedNodeEl = this.$refs.tree.$el.querySelector('.is-current');
+        if (!selectedNodeEl) return;
+        setTimeout(() => {
+          selectedNodeEl.scrollIntoView();
+        },200);
+
       });
     },
     // 检查是否未保存
