@@ -9,6 +9,13 @@ const getCanvasMenu = (mainTopo, event) => {
         mainTopo.$refs.RightMenuDiscoverEntry.visible = true;
       },
     });
+
+    setTimeout(() => {
+      const menuContainer = document.getElementsByClassName("custom-topo-context")[0];
+      if (menuContainer) {
+        menuContainer.style.opacity = 1;
+      }
+    }, 100)
   }
 
   // if (mainTopo.isEdit) {

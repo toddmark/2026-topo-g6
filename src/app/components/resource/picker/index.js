@@ -228,7 +228,10 @@ export default {
               let data = Object.values(this.ids);
               for (let o of data) {
                 if (o.label == null) {
-                  o.label = "已删除";
+                  // 资源限定角色，不展示已删除
+                  if (!this.$isResourceRole()) {
+                    o.label = "已删除";
+                  }
                   o.__deleted = true;
                 }
               }
@@ -248,7 +251,12 @@ export default {
           formDataService.get(this.formName, val).then(res => {
             if (this.recheck == true) {
               if (!res.data.metaClass) {
-                return this.data = { id: val, label: "已删除", __deleted: true };
+                const newData = { id: val, label: "", __deleted: true };
+                // 资源限定角色，不展示已删除
+                if (!this.$isResourceRole()) {
+                  newData.label = "已删除";
+                }
+                return this.data = newData;
               }
               let formName = this.__getMetaForm(res.data.metaClass, "RESOURCE", "config");
               if (this.formName == formName) {
@@ -303,7 +311,12 @@ export default {
         if (data && data.label) {
           this.data = { id: id, deletedTip: "该资源已删除", __deleted: true, ...data };
         } else {
-          this.data = { id: id, label: "已删除", __deleted: true };
+          const newData = { id: id, label: "", __deleted: true };
+          // 资源限定角色，不展示已删除
+          if (!this.$isResourceRole()) {
+            newData.label = "已删除";
+          }
+          this.data = newData;
         }
       } else {
         this.data = {};

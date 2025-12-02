@@ -6,6 +6,76 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "46102060",
+      "name": "新增绑定",
+      "font_class": "xinzengbangding",
+      "unicode": "e714",
+      "unicode_decimal": 59156
+    },
+    {
+      "icon_id": "46102061",
+      "name": "接触绑定",
+      "font_class": "jiechubangding",
+      "unicode": "e712",
+      "unicode_decimal": 59154
+    },
+    {
+      "icon_id": "46102062",
+      "name": "取消准入",
+      "font_class": "quxiaozhunru",
+      "unicode": "e713",
+      "unicode_decimal": 59155
+    },
+    {
+      "icon_id": "46102063",
+      "name": "新增准入",
+      "font_class": "xinzengzhunru",
+      "unicode": "e711",
+      "unicode_decimal": 59153
+    },
+    {
+      "icon_id": "46071701",
+      "name": "Mac厂商翻译",
+      "font_class": "Macchangshangfanyi",
+      "unicode": "e710",
+      "unicode_decimal": 59152
+    },
+    {
+      "icon_id": "46054332",
+      "name": "添加资源",
+      "font_class": "a-Group6339",
+      "unicode": "e70f",
+      "unicode_decimal": 59151
+    },
+    {
+      "icon_id": "45993191",
+      "name": "未关联AP",
+      "font_class": "a-Group119691",
+      "unicode": "e70e",
+      "unicode_decimal": 59150
+    },
+    {
+      "icon_id": "45958179",
+      "name": "快照",
+      "font_class": "kuaizhao1",
+      "unicode": "e70d",
+      "unicode_decimal": 59149
+    },
+    {
+      "icon_id": "45882549",
+      "name": "端口-不显示",
+      "font_class": "duankou-buxianshi1",
+      "unicode": "e70b",
+      "unicode_decimal": 59147
+    },
+    {
+      "icon_id": "45882548",
+      "name": "端口-显示",
+      "font_class": "duankou-xianshi1",
+      "unicode": "e70c",
+      "unicode_decimal": 59148
+    },
+    {
       "icon_id": "45758138",
       "name": "链路展开",
       "font_class": "lianluzhankai",

@@ -834,6 +834,7 @@ const combosToG6 = (serverCombosData, topoConfig) => {
     }
     if (config) {
       combo.collapsed = config.collapsed ? true : false;
+      combo.padding = config.padding;
     }
 
     if (combo.parentId) {
@@ -1956,6 +1957,32 @@ const batchMergeComboEdges = (args = {}) => {
   });
 };
 
+const getTopoGraphType = (name) => {
+  // 角色拓扑图
+  if (name !== 'default_topology' && name !== '') {
+    return 'roleTopo';
+  }
+};
+
+const getImgScale = (args = {}) => {
+  const { width, height, method = 'min' } = args;
+  // imgScale 比例相对于节点宽度初始值50
+  const widthScale = width / 50 || 1;
+  const heightScale = height / 50 || 1;
+
+  return Math[method](widthScale, heightScale);
+};
+
+// 根据缩放比例判断是否需要显示默认的节点图片
+const needeUseDefaultNodeImg = (args = {}) => {
+  const { zoom, width } = args;
+
+  const isTouch = zoom < 5 / (width || 50);
+  return isTouch;
+};
+
+const nodeDefaultImg = '/static/images/topo/node_default.png';
+
 export {
   allNodesIsSyncNode,
   combosToG6,
@@ -1995,4 +2022,8 @@ export {
   getSpecialNodes,
   batchMergeComboEdges,
   mergeComboEdges,
+  getTopoGraphType,
+  getImgScale,
+  needeUseDefaultNodeImg,
+  nodeDefaultImg,
 };

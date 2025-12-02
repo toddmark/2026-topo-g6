@@ -791,6 +791,7 @@ button.el-picker-panel__icon-btn {
     background: var(--headerCellClassName-checkbox__inner-bg);
     border-radius: 2px 2px 2px 2px;
     border: 1px solid var(--basic-border-color);
+    transition: none;
 
     &::after {
       border-color: $checkbox-before-after-color;

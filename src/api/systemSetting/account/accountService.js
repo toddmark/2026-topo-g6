@@ -177,6 +177,16 @@ const checkPassword = (data) => {
   })
 }
 
+//POST /api/v1/sso/account/getRolesByAccountIds 通过账户Id查询角色信息
+const getRolesByAccountIds = (accountIds) => {
+  let query = accountIds.map(item => `ids=${item}`).join('&');
+  return ssoRequest({
+    url: 'api/v1/sso/account/getRolesByAccountIds?' + query,
+    method: 'post',
+    // data: accountIds
+  })
+}
+
 export default {
   queryAccount,
   deleteAccount,
@@ -184,6 +194,7 @@ export default {
   editAccount,
   updateAccountInfo,
   getRolesByAccountId,
+  getRolesByAccountIds,
   queryAccountById,
   getAccountInfo,
   accountStatus,

@@ -2,7 +2,10 @@ import platformService from "@/api/systemSetting/platform/platformService";
 import orgService from '@/api/systemSetting/org/orgService'
 import { isLowResolution, tryParse } from "@/utils/index";
 import Cookies from 'js-cookie';
+import { setDetectAudioFlag, setDetectNoticeFlag } from "@/utils/checkAutoplaySupport";
 import { queryNtpClient, getLockDuration } from "../utils/app/request";
+import { getDetectAudioDialogConfig, getDetectNoticeDialogConfig } from "../utils/config";
+
 
 const state = {
   sidebar: {
@@ -16,6 +19,10 @@ const state = {
   config: null,
   // 右上角搜索dialog
   showHelpCenterDialog: false,
+  // 浏览器声音弹窗
+  detectAudioDialogConfig: getDetectAudioDialogConfig(),
+  // 通知弹窗
+  detectNoticeDialogConfig: getDetectNoticeDialogConfig(),
   // 右上角搜索关键字
   keywordInUserbar: "",
   // 是否在初始时自动搜索
@@ -139,6 +146,12 @@ const mutations = {
   SET_SHOW_HELP_CENTER_DIALOG: (state, showHelpCenterDialog) => {
     state.showHelpCenterDialog = showHelpCenterDialog;
   },
+  SET_DETECT_AUDIO_DIALOG_CONFIG: (state, detectAudioDialogConfig) => {
+    state.detectAudioDialogConfig = detectAudioDialogConfig;
+  },
+  SET_DETECT_NOTICE_DIALOG_CONFIG: (state, detectNoticeDialogConfig) => {
+    state.detectNoticeDialogConfig = detectNoticeDialogConfig;
+  },
   SET_KEYWORD_IN_USERBAR: (state, keywordInUserbar) => {
     state.keywordInUserbar = keywordInUserbar;
   },
@@ -245,6 +258,34 @@ const actions = {
   },
   closeHelpCenterDialog({ commit }) {
     commit('SET_SHOW_HELP_CENTER_DIALOG', false);
+  },
+  openDetectAudioDialog({ commit }, detectAudioDialogConfig) {
+    setDetectAudioFlag();
+    commit("SET_DETECT_AUDIO_DIALOG_CONFIG", {
+      visible: true,
+      ...detectAudioDialogConfig,
+    });
+  },
+  closeDetectAudioDialog({ commit, state }) {
+    const { resolve } = state.detectAudioDialogConfig;
+
+    commit("SET_DETECT_AUDIO_DIALOG_CONFIG", getDetectAudioDialogConfig());
+
+    typeof resolve === "function" && resolve();
+  },
+  openDetectNoticeDialog({ commit }, detectNoticeDialogConfig) {
+    setDetectNoticeFlag();
+    commit("SET_DETECT_NOTICE_DIALOG_CONFIG", {
+      visible: true,
+      ...detectNoticeDialogConfig,
+    });
+  },
+  closeDetectNoticeDialog({ commit, state }) {
+    const { resolve } = state.detectNoticeDialogConfig;
+
+    commit("SET_DETECT_NOTICE_DIALOG_CONFIG", getDetectNoticeDialogConfig());
+
+    typeof resolve === "function" && resolve();
   },
   async requestLockDuration({ commit }) {
     const {

@@ -1,12 +1,18 @@
 import { debounce } from "lodash";
+import { mapState, mapActions } from "vuex";
 import noticeMethodService from "@/api/monitor/noticeMethodService";
 import accountService from "@/api/systemSetting/account/accountService";
 import accountGroupService from "@/api/systemSetting/accountGroup/accountGroupService";
 import { splitString, tryParse, getObject } from "@/utils/index";
 import { getDefaultForm } from "./utils/index";
-import { receiverTypeOptions, audioTypes, CHOOSING_AUDIO } from "./utils/constant";
+import {
+  receiverTypeOptions,
+  audioTypes,
+  CHOOSING_AUDIO,
+  SPEECH_AUDIO,
+} from "./utils/constant";
 import { validateReceiveAccounts } from "./utils/validate";
-const mp3Files = require.context('/static/media/alarm', false, /\.mp3$/i);
+const mp3Files = require.context("/static/media/alarm", false, /\.mp3$/i);
 
 const parseParam = (value) => {
   return value != null && value >= 0 ? parseInt(value) : null;
@@ -40,12 +46,16 @@ export default {
       receiverTypeOptions, // 接收人员选项
       audioTypes, // 音频类型选项
       CHOOSING_AUDIO,
+      SPEECH_AUDIO,
       accountOptions: [], // 账户下拉选项
       accountGroupOptions: [], // 账户组下拉选项
-      audioOptions: []
+      audioOptions: [],
     };
   },
   computed: {
+    ...mapState({
+      detectNoticeDialogConfig: state => state.app.detectNoticeDialogConfig,
+    }),
     routeName() {
       return this.$route.name || "";
     },
@@ -83,7 +93,7 @@ export default {
     },
   },
   created() {
-    this.loadAudio()
+    this.loadAudio();
     const defaultForm = getDefaultForm();
     defaultForm.enable = this.ifAddMode || this.ifDetailMode; // 新增或详情时，默认为true
     defaultForm.id = parseParam(this.$route.params.id);
@@ -106,12 +116,16 @@ export default {
     }
   },
   methods: {
+    ...mapActions({
+      openDetectNoticeDialog: "app/openDetectNoticeDialog",
+      closeDetectNoticeDialog: "app/closeDetectNoticeDialog",
+    }),
     // 加载音频文件
     loadAudio() {
-      this.audioOptions = []
+      this.audioOptions = [];
       for (let src of mp3Files.keys()) {
-        src = src.slice(2)
-        this.audioOptions.push(src)
+        src = src.slice(2);
+        this.audioOptions.push(src);
       }
     },
     // 请求通讯方式枚举值
@@ -142,8 +156,9 @@ export default {
             accountIds: null,
             accountGroupIds: null,
             voiceEnable: false,
-            audioType: this.CHOOSING_AUDIO,
+            audioType: this.SPEECH_AUDIO,
             tipEnable: false,
+            systemNotice: false,
             receiverType: 0, //(0：全部，1：自定义)
             noticeMethod: opt.value,
           });
@@ -172,19 +187,23 @@ export default {
               value: item.id,
             };
           });
-          if(this.form.accountIds && this.form.accountIds.length > 0 ) {
-            console.log('this.form.accountIds:', this.form.accountIds);
-            const deletesIds = this.form.accountIds.filter(id => this.accountOptions.findIndex(option => option.value == id) < 0)
-            if(deletesIds && deletesIds.length > 0) {
-              deletesIds.forEach(id => {
+          if (this.form.accountIds && this.form.accountIds.length > 0) {
+            console.log("this.form.accountIds:", this.form.accountIds);
+            const deletesIds = this.form.accountIds.filter(
+              (id) =>
+                this.accountOptions.findIndex((option) => option.value == id) <
+                0
+            );
+            if (deletesIds && deletesIds.length > 0) {
+              deletesIds.forEach((id) => {
                 this.accountOptions.push({
-                  label: '账户已删除',
+                  label: "账户已删除",
                   value: id,
-                })
-              })
+                });
+              });
             }
           }
-          console.log('this.accountOptions:', this.accountOptions);
+          console.log("this.accountOptions:", this.accountOptions);
         } else {
           this.$errorTip(res.message);
         }
@@ -208,15 +227,23 @@ export default {
               value: item.id,
             };
           });
-          if(this.form.accountGroupIds && this.form.accountGroupIds.length > 0 ) {
-            const deletesIds = this.form.accountGroupIds.filter(id => this.accountGroupOptions.findIndex(option => option.value == id) < 0)
-            if(deletesIds && deletesIds.length > 0) {
-              deletesIds.forEach(id => {
+          if (
+            this.form.accountGroupIds &&
+            this.form.accountGroupIds.length > 0
+          ) {
+            const deletesIds = this.form.accountGroupIds.filter(
+              (id) =>
+                this.accountGroupOptions.findIndex(
+                  (option) => option.value == id
+                ) < 0
+            );
+            if (deletesIds && deletesIds.length > 0) {
+              deletesIds.forEach((id) => {
                 this.accountGroupOptions.push({
-                  label: '账户组已删除',
+                  label: "账户组已删除",
                   value: id,
-                })
-              })
+                });
+              });
             }
           }
         } else {
@@ -238,6 +265,7 @@ export default {
             (body, item, index) => {
               body[item.noticeMethod] = item;
 
+              // 0 为桌面通知
               if (index === 0) {
                 accountIds = splitString({ data: item.accountIds }).map((id) =>
                   Number(id)
@@ -278,6 +306,14 @@ export default {
       }
 
       this.unsave = true;
+    },
+    handleSystemNoticeChange(val) {
+      if (!val) return;
+
+      // 如果权限不允许，弹出开启声音提示
+      if (Notification.permission !== "granted") {
+        this.openDetectNoticeDialog();
+      }
     },
     handleReceiverTypeChange(value) {
       if (value === 0) {
@@ -341,6 +377,9 @@ export default {
             valid = false;
             this.$warn("请在桌面消息中选择音频文件");
           }
+        } else if (this.__isEmptyStrOrNull(desk.audioType)) {
+          valid = false;
+          this.$warn("请在桌面消息中选择音频类型");
         }
       }
 
@@ -420,14 +459,14 @@ export default {
       });
     },
     handleAuditionClick(alarmAudio, optValue) {
-      if(!alarmAudio) {
+      if (!alarmAudio) {
         this.$message({
           message: "请先选择音频文件，再试听！",
           type: "warning",
         });
         return;
       }
-      this.$refs['auditionAudio' + optValue][0].play();
+      this.$refs["auditionAudio" + optValue][0].play();
     },
     handleAudioTypeChange({ optValue }) {
       this.form.body[optValue].alarmAudio = "";

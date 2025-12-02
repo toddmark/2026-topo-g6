@@ -98,7 +98,7 @@ export const getTableConfig = (params = {}) => {
           },
         },
         {
-          name: "stop",
+          name: "delete",
           label: "删除",
           icon: "delete",
           act: vm.singleDel,

@@ -29,7 +29,7 @@ export default {
         columns: [{ name: "name", label: "凭据标识", width: 150, type: "router", router: { name: "visitKeyDetail", params: "name" } },
         { name: "protocol", label: "协议类型", type: "enum", enum: "monitor_credential_protocol", width: 120, widthFixed: true },
         { name: "resourceClass", label: "资源类型", type: "meta", containRoot: true, width: 150, widthFixed: true },
-        { name: "conditions", label: "IP范围", type: "template", width: 250, sortable: false },
+        { name: "conditions", label: "IP范围", type: "template", width: 250, sortable: false, includeFilters: ["LIKE", "NOT_LIKE"] },
         { name: "description", label: "描述", width: 250, sortable: false },
         { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
         { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true },],

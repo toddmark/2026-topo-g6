@@ -41,8 +41,53 @@
               </template>
               <template #headers-right>
                 <el-button
+                  class="icon-button"
+                  key="locate"
+                  title="IP定位"
+                  @click="openIpTableDialog"
+                  ><i class="iconfont">&#xe6f6;</i></el-button
+                >
+                <el-button
+                  v-permission="isShowChangeMetaBtn"
+                  class="icon-button"
+                  key="changeMeta"
+                  title="切换类型"
+                  @click="batchChangeMeta"
+                  ><i class="iconfont">&#xe6bf;</i></el-button
+                >
+                <el-button
+                  v-if="isShowUpdateIconBtn"
+                  class="icon-button"
+                  key="updateIcon"
+                  title="编辑图标"
+                  @click="openBatchUpdateIconDialog"
+                  ><i class="iconfont">&#xe6fc;</i></el-button
+                >
+                <el-button
+                  v-permission="showImportManagementInfoBtn"
+                  class="icon-button"
+                  key="importManagementInfo"
+                  title="导入管理信息"
+                  @click="openImportManagementInfoDialog"
+                  ><i class="iconfont">&#xe6fa;</i></el-button
+                >
+                <upload-excel
+                  v-permission="showImportBtn"
+                  class="import-btn icon-button"
+                  key="import"
+                  :onSuccess="importSuccess"
+                  btnText="导入"
+                >
+                  <el-button
+                    class="import-icon-button"
+                    title="导入"
+                    :loading="importBtnLoading"
+                    ><i v-if="!importBtnLoading" class="iconfont">&#xe6f9;</i></el-button
+                  >
+                </upload-excel>
+                <el-button
                   v-if="showExport"
-                  class="right-icon icon-button"
+                  class="icon-button"
                   key="export"
                   title="导出"
                   :loading="exportResourceLoading"
@@ -50,51 +95,6 @@
                   ><i v-if="!exportResourceLoading" class="iconfont"
                     >&#xe6fb;</i
                   ></el-button
-                >
-                <upload-excel
-                  v-if="showImportBtn"
-                  class="right-icon icon-button import-btn"
-                  key="import"
-                  :onSuccess="importSuccess"
-                  btnText="导入"
-                >
-                  <el-button
-                    class="icon-button"
-                    title="导入"
-                    :loading="importBtnLoading"
-                    ><i v-if="!importBtnLoading" class="iconfont">&#xe6f9;</i></el-button
-                  >
-                </upload-excel>
-                <el-button
-                  v-if="showImportManagementInfoBtn"
-                  class="right-icon icon-button"
-                  key="importManagementInfo"
-                  title="导入管理信息"
-                  @click="openImportManagementInfoDialog"
-                  ><i class="iconfont">&#xe6fa;</i></el-button
-                >
-                <el-button
-                  v-if="isShowUpdateIconBtn"
-                  class="right-icon icon-button"
-                  key="updateIcon"
-                  title="编辑图标"
-                  @click="openBatchUpdateIconDialog"
-                  ><i class="iconfont">&#xe6fc;</i></el-button
-                >
-                <el-button
-                  v-permission="isShowChangeMetaBtn"
-                  class="right-icon icon-button"
-                  key="changeMeta"
-                  title="切换类型"
-                  @click="batchChangeMeta"
-                  ><i class="iconfont">&#xe6bf;</i></el-button
-                >
-                <el-button
-                  class="right-icon icon-button"
-                  key="locate"
-                  title="IP定位"
-                  @click="openIpTableDialog"
-                  ><i class="iconfont">&#xe6f6;</i></el-button
                 >
               </template>
               <template v-slot:row="data">
@@ -315,11 +315,14 @@
   }
 
   .import-btn {
-    margin-right: 4px;
+    display: inline-block;
     ::v-deep {
       .el-button {
         width: 32px;
         height: 32px;
+        margin-right: 0;
+        border: 1px solid var(--basic-border-color);
+        background: var(--left-menu-bg);
       }
     }
   }

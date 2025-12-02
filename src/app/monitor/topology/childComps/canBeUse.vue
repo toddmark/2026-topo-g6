@@ -21,16 +21,20 @@ export default {
   },
 
   methods: {
-    checkIp(data, subnet) {
-      if (!subnet || !subnet.length) {
-        return false;
-      }
-      let result = data.every(item =>
-        subnet.some(netIp => isIpInSubNet(item.ip, netIp))
-      );
-      this.visible = !result
-      return result;
-    }
+    // 判断移到后端处理
+    // checkIp(data, subnet) {
+    //   if (!subnet || !subnet.length) {
+    //     return false;
+    //   }
+    //   let result = true;
+    //   subnet.forEach(netIp => {
+    //     result = data.every(item => isIpInSubNet(item.ip, netIp));
+    //     if (!result) {
+    //       this.visible = true;
+    //     }
+    //   });
+    //   return result;
+    // }
   },
 };
 </script>

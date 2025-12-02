@@ -13,7 +13,7 @@ import {
   nodeLabelOptions,
   linkLabelOptions,
 } from "../../constant.js";
-import { executeAnimation, getDefaultColor, isWholeNetTopo } from "../../g6Assets/utils.js";
+import { executeAnimation, getDefaultColor, getTopoGraphType, isWholeNetTopo } from "../../g6Assets/utils.js";
 import { getByIpOrMac } from "@/api/topology";
 
 const SPECIAL = "~special~";
@@ -28,6 +28,7 @@ export default {
     isSubnet: false,
     isSaving: false,
     getLeftTree: Function,
+    isRoleTopo: false,
   },
   data() {
     const alarmOptions = this.__getTopoAlarmLevel();

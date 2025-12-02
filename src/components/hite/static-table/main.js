@@ -259,6 +259,10 @@ export default {
         this.$message.error("未定义操作");
       }
     },
+    getActionIconLoading(args = {}) {
+      const { scope, action } = args;
+      return scope.row[`_${action.name}Loading`];
+    },
     activeActions(row, index) {
       let res = [];
       for (let raw of this.config.operation.actions) {

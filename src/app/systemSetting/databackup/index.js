@@ -50,8 +50,9 @@ export default {
           }
         ],
         operation: {
-          width: 90,
+          width: 100,
           actions: [
+            {label: "下载", icon: "&#xe6fb;", act: this.download, validate: (row) => row.state === "SUCCEED"},
             {label: "还原", icon: "&#xe652;", act: this.restoreBackup, validate: (row) => row.state === "SUCCEED"},
             {label: "删除", icon: "delete", permission: "db:backup:del", act: this.delBackup}
           ]
@@ -206,6 +207,9 @@ export default {
           message: '已取消操作'
         })
       })
+    },
+    download(row) {
+      backupService.download([row.id])
     },
     restoreBackup() {
       this.dialogRestoreVisible = true

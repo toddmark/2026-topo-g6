@@ -6,15 +6,23 @@ import permissionService from '@/api/permission/permissionService.js';
 import formService from "@/api/form/formService";
 import formDataService from "@/api/form/formDataService.js";
 import rowPermission from "@/api/data/rowPermission.json";
-import { levelOrderTraversal, postOrderTraversal, preorderTraversal, flatTree } from "@/utils/tree";
-import { getArray } from "@/utils/index";
+import { levelOrderTraversal, postOrderTraversal, preorderTraversal, flatTree, filterTree } from "@/utils/tree";
+import { getArray, param } from "@/utils/index";
 import { getCategoryTree, getByIdList } from "@/api/topology";
 import TopoTable from "./components/topoTable";
-import { topo, _viewId, _updateId, _deleteId, type2Key, checkedKeysSet, defaultIpRangeRoleCheckedKeys, onlyReadMenu } from "./utils/constant";
+import ResourcePicker from "./components/resourcePicker/index.vue";
+import { topo, _viewId, _updateId, _deleteId, type2Key, checkedKeysSet,
+  defaultIpRangeRoleCheckedKeys,
+  onlyReadMenuIpRange,
+  RoleType
+} from "./utils/constant";
+import { checkResourceRoleChange, resourceRule, resourceRoleSpecialChange, validateOnSave } from "./utils/roleType";
+import resourceService from "@/api/cmdb/resourceService";
+import { filterTreeData } from "./utils/format";
 
 export default {
   name: 'roleEdit',
-  components: { TopoTable },
+  components: { TopoTable, ResourcePicker },
   data() {
     return {
       form: {
@@ -72,7 +80,12 @@ export default {
         { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
         { name: "updatedTime", label: "更新时间",  type: Date, width: 180, widthFixed: true }],
         operation: {
-          actions: [{ name: "delete", label: "删除", icon: "delete", act: this.accountDel }],
+          actions: [{
+            name: "delete", label: "删除", icon: "delete", act: this.accountDel,
+            validate: (row) => {
+              return !row.notDelete;
+            }
+          }],
           width: 60
         },
         sort: { column: 'updatedTime', order: 'desc' },
@@ -140,10 +153,12 @@ export default {
       resourceLevel: 1,
       menuRowPermission: null,
       rowPermissionType: 'menu',
+      initMenuTree: false,
       copyData: {
         topo: null,
         resource: null,
-      }
+      },
+      accountDetailList: [],
     }
   },
   computed: {
@@ -158,7 +173,10 @@ export default {
     },
     ifIpRole() {
       return this.form.type === "ipRange";
-    }
+    },
+    ifResourceRole() {
+      return this.form.type === "resource";
+    },
   },
   watch: {
     "form.label": {
@@ -178,7 +196,8 @@ export default {
       this.$nextTick(() => {
         this.$watchPropsChange(['form', 'tableAccountSelected', 'tableDataBackToRole'] )
       })
-    })
+    });
+
   },
   methods: {
     getPermissionByRoleId() {
@@ -259,7 +278,7 @@ export default {
                 item.classList.add('active')
               }
             })
-            Promise.allSettled([p1, p2, p3]).then(resolve, reject)
+            Promise.allSettled([p1,p2, p3]).then(resolve, reject)
           } else {
             reject()
             // this.$message.error(res.message);
@@ -290,14 +309,20 @@ export default {
         });
 
         this.$nextTick(() => {
+          // 角色类型为资源时，不显示菜单操作列
+          if (this.form.type === 'resource') {
+            resolve()
+            return;
+          }
           // this.initCheckMenu(this.resourceTreeData, 'resource')
 
-          this.$refs.resourcetree.setCheckedKeys(checkedKeys);
+          this.$refs.resourcetree?.setCheckedKeys(checkedKeys);
           resolve()
         })
       })
     },
     getMenuTree() {
+      this.initMenuTree = false;
       return new Promise((resolve, reject) => {
         menuService.queryMenu().then(res => {
           if (res.status == 200) {
@@ -348,7 +373,7 @@ export default {
 
               // 如果是group类型，并且没有子节点，则不显示
               if (isGroup && children.length === 0) {
-                parent.children.splice(parent.children.indexOf(node), 1);
+                parent?.children.splice(parent.children.indexOf(node), 1);
                 return false;
               }
 
@@ -367,28 +392,43 @@ export default {
               }
             };
 
+            const linkageCheck = {};
             this.menuTreeData = postOrderTraversal({
               root: res.data,
               cb: ({ node, level, parent }) => {
-                if (this.form.type === "ipRange") {
-                  ipRangeRule({ node, level, parent });
-                } else {
-                  normalRule({ node, level, parent });
+                switch(this.form.type) {
+                  case "custom":
+                    normalRule({ node, level, parent });
+                    break;
+                  case "ipRange":
+                    ipRangeRule({ node, level, parent, defaultKeys: defaultIpRangeRoleCheckedKeys });
+                    break;
+                  case "resource":
+                    devMenu = resourceRule({ node, level, parent,
+                      devMenu,
+                      defaultKeys: RoleType.Resource.defaultCheck,
+                      tableDataBackToRole: this.tableDataBackToRole,
+                      checkedKeys,
+                      defaultUnselectedMenus: RoleType.Resource.defaultUnselectedMenus,
+                      linkageCheck,
+                      operate: 'edit',
+                    });
+                    break;
+                  default:
+                    console.error('form.type', this.form.type)
+                    break;
                 }
               },
             });
 
+            this.menuTreeData = filterTreeData({ treeData: this.menuTreeData });
+
             this.$nextTick(() => {
-              // document.querySelectorAll('.menu-tree .el-tree-node__content').forEach(item => {
-              //   item.style.marginLeft = item.style.paddingLeft
-              //   item.style.paddingLeft = '0px'
-              // })
-              this.$refs.menutree.setCheckedKeys(checkedKeys);
-              this.$nextTick(() => {
-                this.$refs.menutree.remove(devMenu);
-              });
-              resolve()
-            })
+              this.$refs.menutree?.setCheckedKeys(checkedKeys);
+              this.$refs.menutree?.remove(devMenu);
+              this.initMenuTree = true;
+            });
+            resolve()
           } else {
             reject()
             // this.$message.error(res.message);
@@ -477,7 +517,7 @@ export default {
 
       this.topoPermission.tableData = tableData;
       // 根据拓扑图顺序处理数据排序
-      this.sortTopoTable();
+      this.sortAndCheckTopoTable();
     },
     initCheckMenu(datas, type) {
       for(let i = 0; i < datas.length; i++) {
@@ -560,6 +600,30 @@ export default {
         }
       }
     },
+    disabledIpRangeMenuContent({data, action}) {
+      if (this.form.type !== 'ipRange') {
+        return;
+      }
+      // 网段限定角色系统管理二级菜单不可用
+      if (onlyReadMenuIpRange.includes(data.name)) {
+        action.id = null;
+      }
+      // 网段限定角色无新增拓扑权限
+      if (data.name === 'topology' && action.name === 'add') {
+        action.id = null;
+      }
+    },
+
+    disabledResourceMenuContent({data, action}) {
+      if (this.form.type !== 'resource') {
+        return;
+      }
+      // 资源限定角色系统管理二级菜单不可用
+      if (RoleType.Resource.disabledMenuAction.includes(data.name)) {
+        action.id = null;
+      }
+
+    },
     loadPageAll(config) {
       accountService.queryAccount({flag:"1",...config}).then(res => {
         if (res.status == 200) {
@@ -582,16 +646,8 @@ export default {
           } else if(['编辑', '修改'].includes(action.label)) {
             update = action
           }
-          if (this.form.type === 'ipRange') {
-            // 网段限定角色系统管理二级菜单不可用
-            if (onlyReadMenu.includes(data.name)) {
-              action.id = null;
-            }
-            // 网段限定角色无新增拓扑权限
-            if (data.name === 'topology' && action.name === 'add') {
-              action.id = null;
-            }
-          }
+          this.disabledIpRangeMenuContent({data, action});
+          this.disabledResourceMenuContent({data, action});
         }
       }
       return (
@@ -804,7 +860,7 @@ export default {
         });
       }
 
-      if (this.form.type === "ipRange") {
+      if (["ipRange", 'resource'].includes(this.form.type)) {
         if (data.type === 'group' && data.children.length > 0) {
           const signalNode = data.children.find(item => item.viewId && !item.disabled);
           if (signalNode) {
@@ -821,6 +877,18 @@ export default {
       }
 
       this.unsave = true;
+
+      // setCheckedKeys 会触发 menuCheckChange, 所以需要等初始化完成后仅在用户操作下执行后续
+      if (this.initMenuTree) {
+        if (this.form.type ==='resource') {
+          resourceRoleSpecialChange({
+            data, checks,
+            menuTreeData: this.menuTreeData,
+            refMenuTree: this.$refs.menutree,
+            permissionIdList: this.tableDataBackToRole.permissionIdList
+          });
+        }
+      }
     },
     getData() {
       return new Promise((resolve, reject) => {
@@ -829,17 +897,21 @@ export default {
             this.form = res.data ? res.data : {}
             if (this.form.ipRange) {
               this.form.ipRange = this.form.ipRange.split(',');
-              this.tableConfigSelected.selectMode = false;
-              this.tableConfigSelected.operation = null;
+            }
+            if (this.form.type === "resource") {
+              this.tableDataBackToRole.resourceIds = res.data.resourceIds.split(',');
             }
           } else {
             // this.$message.error(res.message);
             this.$errorTip(res.message)
           }
         })
-        const p2 = this.loadPageSelected()
-        const p3 = this.getPermissionByRoleId()
-        Promise.allSettled([p1, p2, p3]).then(resolve, reject)
+
+        p1.then(() => {
+          const p2 = this.loadPageSelected()
+          const p3 = this.getPermissionByRoleId()
+          Promise.all([p2, p3]).then(resolve, reject)
+        }).catch(reject)
       })
     },
 
@@ -849,8 +921,12 @@ export default {
           if (res.data == null)
             return false
           this.tableAccountSelected = []
-          for (let i = 0; i < res.data.length; i++)
+          for (let i = 0; i < res.data.length; i++) {
+            if (this.form.type === "ipRange") {
+              res.data[i].notDelete = true;
+            }
             this.tableAccountSelected.push(res.data[i])
+          }
           this.totalCountSelected = this.tableAccountSelected.length
 
         } else {
@@ -918,7 +994,12 @@ export default {
       const length = this.multipleSelectionSelected.length;
       for (let i = 0; i < length; i++) {
         let id = this.multipleSelectionSelected[i].id;
-        this.tableAccountSelected = this.tableAccountSelected.filter((item) => item.id != id);
+        const filter = this.tableAccountSelected.filter(item => {
+          // 保留不能删除的条目
+          const result = item.id !== id || item.notDelete;
+          return result;
+        });
+        this.tableAccountSelected = filter;
         this.totalCountSelected = this.totalCountSelected - 1;
       }
       let totalPage = Math.ceil((this.totalCountSelected) / this.pageSizeSelected)
@@ -926,7 +1007,30 @@ export default {
       this.currentPageSelected = currentPage < 1 ? 1 : currentPage
     },
 
-    saveRole() {
+    checkRoleType() {
+      return new Promise((resolve, reject) => {
+        const validate = checkResourceRoleChange({
+          accountDetailList:this.accountDetailList,
+          tableAccountSelected: this.tableAccountSelected,
+          type: this.form.type
+        })
+        if (!validate) {
+          this.$hiteConfirm('此操作会删除以下账户的原有的角色绑定，是否继续？', '提示', {
+            confirmButtonText: '确定',
+            cancelButtonText: '取消',
+            type: 'warning'
+          }).then(res => {
+            resolve(true);
+          }).catch(() => {
+            reject(false);
+          });
+        } else {
+          resolve(true);
+        }
+      });
+    },
+
+    async saveRole() {
       const ifSelectMenu = this.$refs.menutree.getCheckedKeys(true).length > 0;
       // 如果没有选中菜单
       if (!ifSelectMenu) {
@@ -936,6 +1040,12 @@ export default {
         })
         return false
       }
+      let result = true;
+      if (!result) {
+        return false;
+      }
+
+      await this.checkRoleType();
 
       if (this.form.label == "") {
         this.form.label = this.form.name
@@ -955,7 +1065,13 @@ export default {
       }
       //this.tableDataBackToRole["permission"] = [];
 
-      roleService.editRole(this.tableDataBackToRole).then(res => {
+      const params = structuredClone(this.tableDataBackToRole);
+      const checkResult = validateOnSave({params, vm: this})
+      if (!checkResult) {
+        return false;
+      }
+
+      roleService.editRole(params).then(res => {
         if (res.status === 200) {
           this.$message({
             message: '保存成功',
@@ -974,6 +1090,10 @@ export default {
         }
       })
     },
+    getResourceMetaClass() {
+      return resourceService.getResourcePeekById(this.tableDataBackToRole.resourceIds);
+    },
+
     chooseAccountAll() {
       this.multipleSelectionAll = []
       let selectionAll = this.$refs.tableAll.getSelection()
@@ -989,6 +1109,16 @@ export default {
           this.tableAccountSelected.push(this.multipleSelectionAll[i])
       this.totalCountSelected = this.tableAccountSelected.length;
       this.dialogTableVisible = false
+
+      this.getAccountDetail();
+    },
+    getAccountDetail() {
+      const accountIds = getArray(this.tableAccountSelected, []).map(item => item.id);
+      accountService.getRolesByAccountIds(accountIds).then(res => {
+        if (res.status === 200) {
+          this.accountDetailList = res.data;
+        }
+      })
     },
     handleTopoCheckAllChange(data) {
       this.unsave = true;
@@ -997,6 +1127,11 @@ export default {
       this.unsave = true;
       const key = type2Key[property];
       const permissionId = row[key];
+
+      if (row._disabled[property]) {
+        // 禁用的权限，不能操作
+        return;
+      }
 
       if (permissionId != null) {
         const index = this.tableDataBackToRole.permissionIdList.indexOf(permissionId);
@@ -1061,12 +1196,13 @@ export default {
       }
     },
     roleTemplateChange(val) {
-      // 资源限定权限
+      // !roleEdit 这里由于禁用并不会执行，就先不按照 roleAdd 同步了
+      // 自定义权限
       if (val === 'custom') {
         this.topoPermission.tableData = this.copyData.topo;
         this.getMenuTree();
       }
-      // 自定义权限
+      // 资源限定权限
       if (val === 'ipRange') {
         this.copyTopoTableData();
         this.getMenuTree();
@@ -1075,14 +1211,19 @@ export default {
     copyTopoTableData() {
       this.copyData.topo = structuredClone(this.topoPermission.tableData);
       // 过滤掉label为"全网拓扑"或符合IP子网格式的数据
-      const filteredData = this.filterTopoTableData();
+      const filteredData = this.filterTopoTableData(structuredClone(this.copyData.topo));
       this.topoPermission.tableData = filteredData;
     },
-    filterTopoTableData() {
-      const filteredData = this.copyData.topo.filter(item => {
+    filterTopoTableData(topoTableData) {
+      if (!topoTableData) {
+        return;
+      }
+      const filteredData = topoTableData.filter(item => {
         // 检查是否为"全网拓扑"
-        if (item.label === "全网拓扑") {
-          return false;
+        if (!['custom'].includes(this.form.type)) {
+          if (item.label === "全网拓扑") {
+            return false;
+          }
         }
         // 检查是否符合IP子网格式 (如: 1.1.1.0/24)
         const ipSubnetRegex = /^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\/\d{1,2}$/;
@@ -1100,7 +1241,7 @@ export default {
       });
       return filteredData;
     },
-    sortTopoTable(){
+    sortAndCheckTopoTable(){
       const idList = this.topoPermission.tableData.map(item => item.resourceId);
       getByIdList(idList).then(res => {
         // 按照返回顺序排序
@@ -1108,11 +1249,31 @@ export default {
           const sortArr = [];
           res.data.forEach(item => {
             const findItem = this.topoPermission.tableData.find(i => i.resourceId == item.id);
+            if (item.type === 'role' && this.form.name === item.name) {
+              // 资源限定：拓扑不可取消查看
+              findItem._disabled.view = true;
+              // findItem._disabled.update = false;
+            }
             sortArr.push(findItem);
           })
-          this.topoPermission.tableData = sortArr;
+
+          this.topoPermission.tableData = this.filterTopoTableData(sortArr);
         }
       })
+    },
+    handlePageUpdate(payload) {
+      console.log(`☢️ ~ payload:`, payload)
+      // 当子组件发出 update:page 事件时，这个方法会被调用
+      // 同时，由于使用了 .sync 修饰符，myPageData 会自动更新为新值
+      if (payload.allPage?.length > 0) {
+        const newResourceIds = payload.allPage.map(item => item.id);
+        this.tableDataBackToRole.resourceIds = newResourceIds;
+      } else {
+        this.tableDataBackToRole.resourceIds = [];
+      }
+      if (!payload?.init) {
+        this.unsave = true;
+      }
     }
   },
 };

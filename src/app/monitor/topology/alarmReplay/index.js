@@ -188,6 +188,12 @@ export default {
     repaintTimeline() {
       return this.form.timeRange && this.form.timeRange[0] && !this.formChange;
     },
+    disabledControl() {
+      return !this.form.timeRange
+      || this.form.timeRange[0] === this.form.timeRange[1]
+      || this.alarmLevel.length === 0
+      || this.alarmType.length === 0;
+    }
   },
   methods: {
     addVisiblityListener() {

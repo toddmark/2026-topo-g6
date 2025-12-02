@@ -1,6 +1,7 @@
 import roleService from "@/api/systemSetting/role/roleService";
 import UploadExcel from "@/components/element-admin/UploadExcel/index.vue";
 import ImportDialog from "./components/importDialog/index.vue";
+import ResourcePicker from "./components/resourcePicker/index.vue";
 import {
   getImportDialogConfig,
   label2KeyForImport,
@@ -10,41 +11,104 @@ import {
 import {getArray} from "@/utils";
 import {formatImportList} from "@/app/systemSetting/role/utils/format";
 import {exportRoles, getRolesMap} from "@/app/systemSetting/role/utils/request";
+import resourceService from "@/api/cmdb/resourceService";
 export default {
   name: 'role',
-  components: {UploadExcel,ImportDialog},
+  components: {UploadExcel, ImportDialog, ResourcePicker},
   data() {
     return {
       multipleSelection: [],
       tableConfig: {
         selectMode: "multi",
         refresh: {
-          topics: "role_change"
+          topics: "role_change",
         },
-        columns: [{ name: "label", label: "角色", width: 20, type: "router", router: { name: "roleInfo", params: "id" } },
-        { name: "description", label: "描述", width: 20, sortable: false },
-        { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
-        { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
+        columns: [
+          {
+            name: "label",
+            label: "角色",
+            width: 20,
+            type: "router",
+            router: { name: "roleInfo", params: "id" },
+          },
+          { name: "description", label: "描述", width: 20, sortable: false },
+          {
+            name: "flag",
+            label: "标记",
+            type: "enum",
+            enum: "system_flag",
+            width: 80,
+            widthFixed: true,
+          },
+          {
+            name: "type",
+            label: "权限模板",
+            type: "template",
+            width: 120,
+            widthFixed: true,
+            options: [
+              { label: "自定义", value: "custom" },
+              { label: "网段限定", value: "ipRange" },
+              { label: "资源限定", value: "resource" },
+            ],
+          },
+          {
+            name: "updatedTime",
+            label: "更新时间",
+            type: Date,
+            width: 180,
+            widthFixed: true,
+          },
+        ],
         operation: {
           actions: [
-            { name: "edit", label: "编辑", icon: "edit", permission: "sso:role:edit", act: this.roleEdit, validate: (row, index) => {
+            {
+              name: "edit",
+              label: "编辑",
+              icon: "edit",
+              permission: "sso:role:edit",
+              act: this.roleEdit,
+              validate: (row, index) => {
                 return row.flag == "1";
-              }
+              },
             },
             {
-              name: "del", label: "删除", icon: "delete", permission: "sso:role:del", act: this.roleDel, validate: (row, index) => {
+              name: "del",
+              label: "删除",
+              icon: "delete",
+              permission: "sso:role:del",
+              act: this.roleDel,
+              validate: (row, index) => {
                 return row.flag == "1";
-              }
-            }],
-          width: 100
+              },
+            },
+            {
+              name: "resourceAdd",
+              label: "设置资源",
+              icon: "el-icon-setting",
+              permission: "sso:role:edit",
+              hide: true,
+              act: this.openResourceDialog,
+              validate: (row, index) => {
+                return row.type == "resource";
+              },
+            }
+          ],
+          width: 100,
         },
-        sort: { column: 'updatedTime', order: 'desc' },
+        sort: { column: "updatedTime", order: "desc" },
       },
       page: [],
       currentSearchModel: {},
       exportResourceLoading: false,
       importBtnLoading: false,
       importDialogConfig: getImportDialogConfig(),
+      // 添加资源选择对话框的可见性控制属性
+      resourceDialogVisible: false,
+      selectedResourcePage: [],
+      allResourcePage: [],
+      resourceIds: [],
+      currentRow: null,
     };
   },
   created() {
@@ -206,5 +270,43 @@ export default {
 
       this.exportResourceLoading = false;
     },
+    openResourceDialog(row) {
+      const roleId = row.id;
+      /**
+       * 完成根据 roleId 查找角色详情，调用 roleService.queryRoleById 服务
+       */
+      this.currentRow = row;
+      roleService.queryRoleById(roleId).then(response => {
+        if (response && response.data) {
+          // 将角色详情保存到组件数据中，以便在资源选择对话框中使用
+          this.resourceIds = response.data.resourceIds.split(',') || [];
+          this.resourceDialogVisible = true;
+        }
+      }).catch(error => {
+        console.error('获取角色详情失败:', error);
+        this.$message.error('获取角色详情失败');
+      });
+    },
+    // 添加关闭资源选择对话框的方法
+    closeResourceDialog() {
+      this.resourceDialogVisible = false;
+    },
+    // 处理资源选择器页面更新事件
+    handleResourcePageUpdate(payload) {
+      this.selectedResourcePage = payload.page;
+      this.allResourcePage = payload.allPage;
+    },
+    // 确认资源选择
+    confirmResourceSelection() {
+      const params = {
+        id: this.currentRow.id,
+        resourceIds: this.allResourcePage.map(item => item.id).join(','),
+      };
+
+      roleService.updateResourceById(params).then(res => {
+        this.$message.success(`已更新 ${this.allResourcePage.length} 个资源`);
+      })
+      this.closeResourceDialog();
+    }
   },
 };

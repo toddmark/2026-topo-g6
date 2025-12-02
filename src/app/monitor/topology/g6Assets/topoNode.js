@@ -1,7 +1,13 @@
 import G6 from "@antv/g6";
 import { getObject } from "@/utils/index";
 import { nodeLabelOptions } from "../constant";
-import { formatUptime, formatTextColor } from "./utils";
+import {
+  formatUptime,
+  formatTextColor,
+  getImgScale,
+  nodeDefaultImg,
+  needeUseDefaultNodeImg,
+} from "./utils";
 
 
 
@@ -51,20 +57,25 @@ const TopoNode = (options, unregister) => {
         height = height || 50;
         img = img || 'topology_node_default';
 
+        // imgScale 比例相对于节点宽度初始值50
+        const imgScale = getImgScale({ width, height });
+
+        // 文本位置, bottom, right
+        const { labelPos = "bottom" } = config;
         const mode = ref.graph?.getCurrentMode();
 
 
         this.renderHaloCircie(cfg, group);
 
         const zoomImg = [
-          require("@static/images/topo/node_default.png"),
+          nodeDefaultImg,
           $addVersionOnUrl(`${img.includes('/static') ? img : `ops/api/v1/icon/download/${img}`}`)
         ];
         let whichImg = zoomImg[1];
         let zoom = null;
         if (ref.config) {
           zoom = ref.config.zoom;
-          if (zoom < 5 / (width || 50)) {
+          if (needeUseDefaultNodeImg({ zoom, width })) {
             whichImg = zoomImg[0];
           } else {
             whichImg = zoomImg[1];
@@ -159,10 +170,10 @@ const TopoNode = (options, unregister) => {
             group.addShape('text', {
               attrs: {
                 // ...style,
-                x: width / 2,
-                y: Math.round(height + 16),
+                x: labelPos === 'right' ? width + 8 : width / 2,
+                y: labelPos === 'right' ? height / 2 : Math.round(height + 16),
                 // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
-                textAlign: 'center',
+                textAlign: labelPos === 'right' ? 'left' : 'center',
                 textBaseline: 'middle',
                 text,
                 fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
@@ -179,35 +190,85 @@ const TopoNode = (options, unregister) => {
             const { label: resourceInfoLabel, customLabel, metaClass, ip, mac } = config?.resourceInfo || {};
             let indexHeight = 0;
             const solidOrderLabel = [];
+            const validLabels = [];
+
+            // 先收集所有有效的标签
             nodeLabelOptions.forEach(item => {
               if (config.nodeLabelType.includes(item.value)) {
                 solidOrderLabel.push(item.value);
-              }
-            })
 
+                // 预计算每个标签的文本
+                let labelText = '';
+                switch (item.value) {
+                  case nodeLabelOptions[0].value:
+                    labelText = cfg.config.customLabel || customLabel || '';
+                    break;
+                  case nodeLabelOptions[1].value:
+                    labelText = config.resourceInfo?.label || '';
+                    break;
+                  case nodeLabelOptions[2].value:
+                    labelText = ip || '';
+                    break;
+                  case nodeLabelOptions[3].value:
+                    labelText = mac || cfg.mac || '';
+                    break;
+                }
+
+                if (labelText) {
+                  validLabels.push({
+                    type: item.value,
+                    text: labelText
+                  });
+                }
+              }
+            });
+
+            // 计算右侧标签的起始y坐标
+            let rightStartY = 0;
+            if (labelPos === 'right' && validLabels.length > 0) {
+              const fontSize = config.fontSize || 12; // 12px
+              const lineHeight = fontSize * 1.2; // 12px * 1.2 = 14.4px
+              const totalHeight = (validLabels.length - 1) * lineHeight + fontSize; // (validLabels.length - 1) * 14.4px + 12px
+              rightStartY = (height - totalHeight) / 2; // (height - totalHeight) / 2
+            }
+
+            // 渲染标签
             for (let i = 0; i < solidOrderLabel.length; i++) {
               const whichLabel = solidOrderLabel[i];
 
+              // 获取标签文本
               switch (whichLabel) {
                 case nodeLabelOptions[0].value:
                   label = cfg.config.customLabel || customLabel || "";
                   break;
                 case nodeLabelOptions[1].value:
-                  // resourceName
                   label = config.resourceInfo?.label || "";
                   break;
                 case nodeLabelOptions[2].value:
-                  // ip
                   label = ip || "";
                   break;
                 case nodeLabelOptions[3].value:
-                  // mac
                   label = mac || cfg.mac || '';
                   break;
               }
 
-              if (label) {
-                indexHeight += 16 * (config.fontSize || 12) / 16;
+              if (!label) continue;
+
+              const fontSize = config.fontSize || 12;
+              const lineHeight = fontSize * 1.2;
+
+              // 计算标签在垂直方向上的位置
+              let yPos;
+              if (labelPos === 'right') {
+                // 计算当前标签在有效标签中的索引
+                const validIndex = validLabels.findIndex(item => item.type === whichLabel);
+                if (validIndex === -1) continue;
+
+                yPos = rightStartY + validIndex * lineHeight + fontSize / 2;
+              } else {
+                // 底部显示时保持原有逻辑
+                indexHeight += lineHeight;
+                yPos = Math.round(height + indexHeight - 4);
               }
 
               // 中文字符
@@ -221,15 +282,12 @@ const TopoNode = (options, unregister) => {
 
               group.addShape('text', {
                 attrs: {
-                  // ...style,
-                  x: width / 2,
-                  y: Math.round(height + indexHeight - 4),
-                  // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
-                  textAlign: 'center',
+                  x: labelPos === 'right' ? width + 8 : width / 2,
+                  y: yPos,
+                  textAlign: labelPos === 'right' ? 'left' : 'center',
                   textBaseline: 'middle',
-                  // text: label.length > 10 ? (label.substr(0, ruleStrLen)) : label,
                   text: label,
-                  fontSize:  config.fontSize || 12 || Math.round(width * 12 / 50),
+                  fontSize: fontSize,
                   fill,
                   stroke: fill,
                   lineWidth: 0,
@@ -237,7 +295,7 @@ const TopoNode = (options, unregister) => {
                 },
                 draggable: true,
                 zIndex: 999,
-                name: `node-text-shape-${config.nodeLabelType[i]}`,
+                name: `node-text-shape-${whichLabel}`,
               });
             }
           }
@@ -350,15 +408,17 @@ const TopoNode = (options, unregister) => {
           });
         }
 
+        // RM图元宽高为 28 * 16，根据配置的图片比例缩放
+        const realRMWidth = 28 * imgScale;
+        const realRMHeight = 16 * imgScale;
+
         if (config?.resourceInfo?.isRM) {
-          const realWidth = width / 50 * 28;
-          const realHeight = height / 50 * 16;
           group.addShape('image', {
             attrs: {
-              x: -realWidth / 2,
+              x: -realRMWidth / 2,
               y: 0,
-              width: realWidth,
-              height: realHeight,
+              width: realRMWidth,
+              height: realRMHeight,
               img: require("@static/images/topo/RM.svg"),
             },
             name: 'rm-device-node-image-shape',
@@ -367,11 +427,13 @@ const TopoNode = (options, unregister) => {
         }
 
         if (config?.resourceInfo?.isSRM) {
-          const realWidth = width / 50 * 28;
-          const realHeight = height / 50 * 16;
+          // SRM图片宽高为 28 * 16，根据配置的图片比例缩放
+          const realWidth = 28 * imgScale;
+          const realHeight = 16 * imgScale;
           let y = 0;
+          // 如果存在RM图元，SRM图元需要下移RM图元的高度
           if (config.resourceInfo.isRM) {
-            y += height / 50 * 16;
+            y += realRMHeight;
           }
           group.addShape('image', {
             attrs: {
@@ -400,13 +462,16 @@ const TopoNode = (options, unregister) => {
         x = width / 2;
         y = height / 2;
         const circleBg = ['', '#44b2ff', '#f2eb40', '#f88240', '#ac2de9', '#f84040',];
+        // 取宽高里最大值为基准来计算，否则出现极端比利时 circle被挡住
+        const maxSize = Math.max(width, height);
+        const baseR = 0.4 * maxSize;
 
         const back1 = group.addShape('circle', {
           zIndex: -3,
           attrs: {
             x,
             y,
-            r: 20 * width / 50,
+            r: baseR,
             fill: circleBg[maxLevel || 1],
             opacity: 0.5,
           },
@@ -432,15 +497,15 @@ const TopoNode = (options, unregister) => {
             // 先变大、再变小
 
             const diff = ratio <= 0.5 ? ratio : (1 - ratio);
-            let radius = width;
+            let radius = maxSize;
             // 返回这一帧需要变化的参数集，这里只包含了半径
 
             let finalR = Math.round(radius * diff * 2 * zoom);
-            if (finalR < 20 * width / 50) {
-              finalR = 20 * width / 50;
+            if (finalR < baseR) {
+              finalR = baseR;
             }
             return {
-              r: finalR > 50 * width / 50 ? 50 * width / 50 : finalR,
+              r: finalR > maxSize ? maxSize : finalR,
               opacity: 0.5,
             };
           },
@@ -674,6 +739,8 @@ const TopoNode = (options, unregister) => {
         } = cfg;
 
         const mode = ref.graph?.getCurrentMode();
+        // imgScale 比例相对于节点宽度初始值50
+        const imgScale = getImgScale({ width, height });
 
         // alarmCount = 100;
         // alarmLevel = 2;
@@ -699,11 +766,19 @@ const TopoNode = (options, unregister) => {
               cursor = options.alarmNumCursor
             }
 
+            // 默认宽度是50，默认半径为1/5是10，然后按照比例缩放
+            let r = 10 * imgScale;
+
+            if (Number(alarmCount) > 99) {
+              // 大于99，半径为1/4，50*1/4=12.5
+              r = 12.5 * imgScale;
+            }
+
             group.addShape('marker', {
               attrs: {
                 x: width,
                 y: 0,
-                r: Number(alarmCount) > 99 ? width / 4 : width / 5,
+                r,
                 fill: AlarmLevel[maxLevel]?.color || "#f00",
                 symbol: 'circle',
                 cursor,
@@ -718,15 +793,18 @@ const TopoNode = (options, unregister) => {
               fillColor = '#5E4A0A';
             }
 
+            const fontSize = Math.round(12 * imgScale);
+            // r - fontSize而不是r - fontSize / 2，是因为marker的y是0为圆心
+
             group.addShape('text', {
               attrs: {
                 x: width,
-                y: Math.round(width * 1 / 50),
+                y: 0,
                 textAlign: 'center',
                 textBaseline: 'middle',
                 text: Number(alarmCount) > 99 ? '99+' : alarmCount,
                 fill: fillColor,
-                fontSize: Math.round(width * 12 / 50),
+                fontSize,
                 cursor,
               },
               // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性

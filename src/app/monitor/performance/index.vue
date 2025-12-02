@@ -33,7 +33,20 @@
       <div class="rightsideBody" slot="rightside">
         <section class="right-flexible-wrapper">
           <div class="form-wrapper">
-            <hite-main-table ref="table" v-if="tableLoaded" v-model="tableConfig" :page="page" @load="loadPage" :meta="current" :ignore="ignore">
+            <hite-main-table
+              ref="table"
+              v-if="tableLoaded"
+              v-model="tableConfig"
+              is-show-snapshot
+              :fileName="fileName"
+              :page="page"
+              @load="loadPage"
+              :meta="current"
+              :ignore="ignore"
+              :export-excel-get-cell-style="exportExcelGetCellStyle"
+              :export-excel-get-column-width="exportExcelGetColumnWidth"
+              :export-excel-template="exportExcelTemplate"
+            >
               <template #headers>
                 <template v-if="$hasPermission('monitor:performance:enable')">
                   <hite-button key="batchEnable" @click="batch(true);">启用</hite-button>
@@ -43,18 +56,7 @@
               </template>
               <template #headers-right>
                 <el-button
-                  v-if="showExport"
-                  class="right-icon icon-button"
-                  key="export"
-                  title="导出"
-                  :loading="exportResourceLoading"
-                  @click="exportResource"
-                  ><i v-if="!exportResourceLoading" class="iconfont"
-                    >&#xe6fb;</i
-                  ></el-button
-                >
-                <el-button
-                  class="right-icon icon-button"
+                  class="icon-button"
                   key="locate"
                   title="IP定位"
                   @click="openIpTableDialog"

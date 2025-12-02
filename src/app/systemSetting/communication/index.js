@@ -71,8 +71,8 @@ export default {
         return this.form?.code === "dingTalk";
       },
       isShowAccountFormItem() {
-        // 企业微信不需要输入账户
-        return !this.ifWeChatBot;
+        // 企业微信、钉钉不需要输入账户
+        return !this.ifWeChatBot && !this.ifDingTalk;
       },
       testRules() {
         if (this.ifDingTalk) {

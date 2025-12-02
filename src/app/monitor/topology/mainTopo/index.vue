@@ -3,7 +3,8 @@
     <TopoTool v-show="mode !== 'widget'" ref="topoTool" @emitToolsClick="emitToolsClick" v-bind="$attrs"
       :topoConfig="config" :graph="graph" :currentTopoId="currentTopoId" :alarmLevel="alarmLevel" :loadTopo="loadTopo"
       :isSubnet="isSubnet" :isSaving="isSaving" :getLeftTree="getLeftTree"
-/>
+      :isRoleTopo="isRoleTopo"
+    />
     <!-- !注意，此DOM层级禁止改动，会影响查看态，编辑态。网格，背景色，背景图等功能正常显示 -->
     <vue-ruler-tool :content-layout="{ left: -18, top: -18 }" :is-scale-revise="false" :visible.sync="isEdit"
       :step-length="50" :isHotKey="false" class="no-ruler">
@@ -214,6 +215,8 @@ import {
   combosToServer,
   combosToG6,
   isFloatImgById,
+  needeUseDefaultNodeImg,
+  nodeDefaultImg,
   isVirtualNode,
   Grid,
   formatEdgeLabel,
@@ -351,6 +354,10 @@ export default {
         return false;
       }
     },
+
+    isRoleTopo() {
+      return this.resData.type === 'role';
+    }
   },
   data() {
     return {
@@ -403,6 +410,8 @@ export default {
       lldpViewVisible: false,
       needToFitview: false,
       neighborDiscoveryVisible: false,
+      miniMapInstance: null, // G6.Minimap
+      resData: {},
     };
   },
 
@@ -521,6 +530,7 @@ export default {
           } else {
             this.$refs.errNotice?.close();
           }
+          this.resData = data;
           const initConfig = {};
 
           if (data.config === null) {
@@ -670,7 +680,7 @@ export default {
               });
 
               // handele delete resource
-              data.elements.forEach((element) => {
+              data.elements.forEach((element, i) => {
                 let deleted = false;
                 if (!isVirtualNode(element)) {
                   if (!existedResourceIds.includes(element.resourceId) && element.config?.resourceInfo) {
@@ -687,14 +697,16 @@ export default {
               });
             })
             .finally(() => {
-              if (this.$store.getters.userInfo.ipRange?.length > 0 && data.elements.length > 0) {
-                const subnet = this.$store.getters.userInfo.ipRange;
-                const resultIp = this.$refs.canBeUse.checkIp(data.elements.filter(item => item.ip), subnet);
-                if (!resultIp) {
+              // 是否包含判断权限
+              if (data.authorized) {
+                if (data.authorized.authorized) {
+                  // 隐藏权限控制框
+                  this.$refs.canBeUse.visible = false;
+                } else {
+                  // 显示权限控制框
+                  this.$refs.canBeUse.visible = true;
                   this.changeLoading(false)
                   return;
-                } else {
-                  this.$refs.canBeUse.visible = false;
                 }
               } else {
                 if (this.$refs.canBeUse) {
@@ -895,6 +907,68 @@ export default {
       this.getTopologyData(this.currentTopoId, params);
     },
 
+    // 重新渲染拓扑，用当前数据重新渲染，不会请求接口
+    pruneRefreshTopo() {
+      const { config } = this;
+      const currentTopoData = this.graph.save();
+
+      this.graph.data(currentTopoData);
+      this.graph.render();
+      this.initialMoving({ config });
+      this.initCollapseEdges();
+    },
+
+    // 只刷新节点
+    refreshNodeOnZoom(args = {}) {
+      if (!this.graph) {
+        return;
+      }
+
+      // isRefreshFloatImg 是否刷新背景
+      const { isRefreshFloatImg = false } = args;
+      const nodes = this.graph.getNodes();
+      nodes.forEach(node => {
+        const model = node.getModel();
+        const { id, width } = model;
+
+        // 不刷新背景
+        if (!isRefreshFloatImg && isFloatImgById(id)) {
+          return;
+        };
+
+        // 获取节点容器组
+        const group = node.getContainer();
+        // 获取节点图片
+        const imageShape = group.find((shape) => shape.cfg.name === 'node-image-shape');
+        const imgSrc = imageShape ? imageShape.attr('img').src : '';
+        const { zoom } = this.config;
+
+        // 有空值 return
+        if ([imgSrc, zoom].some((val) => val == null)) {
+          return;
+        }
+
+        // 是否需要使用默认节点图片渲染
+        const isNeedUseDefaultNodeImg = needeUseDefaultNodeImg({ zoom, width });
+        const isCurrentUsingDefaultImg = imgSrc.includes(nodeDefaultImg);
+
+        // 需要用的 和 当前用的 不相同时，再进行刷新
+        if (isNeedUseDefaultNodeImg !== isCurrentUsingDefaultImg) {
+          // 刷新节点
+          this.graph.refreshItem(node);
+          // 如果节点有关联的组合(combo)，也刷新组合
+          if (model.comboId) {
+            const combo = this.graph.findById(model.comboId);
+            if (combo) {
+              this.graph.refreshItem(combo);
+            }
+          }
+        }
+      });
+      // 刷新画布
+      this.graph.paint();
+    },
+
     initialMoving(args = {}) {
       const { focus, zoom, config } = args;
 
@@ -923,6 +997,11 @@ export default {
         this.tempCanvasPos.canvasX = distance[0];
         this.tempCanvasPos.canvasY = distance[1];
       }
+    },
+
+    // 刷新 minimap
+    refreshMinimap() {
+      this.miniMapInstance?.updateCanvas();
     },
 
     lldpView() {
@@ -1365,10 +1444,12 @@ export default {
     openResourcePerformanceDialog(...args) {
       this.$refs.resourcePerformanceView.openDialog(...args);
     },
-    openCurrAlarmDialog(resourceId, options) {
+    openCurrAlarmDialog(args = {}) {
+      const { resourceId, model = {} } = args;
+      const { resourceClass } = model;
       let title = '告警信息';
-      if (options?.model) {
-        if (options.model.resourceClass === "PhysicalLink") {
+      if (model) {
+        if (model.resourceClass === "PhysicalLink") {
           title = '链路告警';
         } else {
           title = '设备告警';
@@ -1378,6 +1459,7 @@ export default {
         alarmLevel: this.alarmLevelToArray(this.config.alarmLevel),
         alarmType: this.config.alarmType,
         title,
+        resourceClass,
       });
     },
 

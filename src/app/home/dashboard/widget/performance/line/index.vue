@@ -71,7 +71,7 @@
 import * as echarts from 'echarts';
 import widgetService from '@/api/home/widget/widgetService.js';
 import utils from '@/utils/utils.js'
-import { timeoutPromise } from "@/utils/index.js";
+import { timeoutPromise, getArray, copyObject, getObject } from "@/utils/index.js";
 import errNotice from "@/app/home/components/err-notice/index.vue"
 import {pageSizes} from '@/app/home/common/index.js'
 import noData from "@/app/home/components/no-data"
@@ -172,9 +172,11 @@ export default {
             return
           }
 
+          const list = this.setStartData({ list: this.form });
+
           // 等待dom渲染完成
           await timeoutPromise();
-          const isHasDecimal = isListHasDecimal({ list: this.form });
+          const isHasDecimal = isListHasDecimal({ list });
           const legendWidth = ((this.$refs.chart?.offsetWidth ||  730) - 400) > 50? (this.$refs.chart?.offsetWidth ||  730) - 400: 50
           let xAxisArr = []
           const yAxisOptions = []
@@ -185,7 +187,7 @@ export default {
           const unitIndxObj = {}
           let unitIndx = 0
           this.itemOptions = []
-          this.form.forEach((item, index) => {
+          list.forEach((item, index) => {
             this.$set(item, 'itemId', index)
             let alias = ''
             if (JSON.parse(item.config).alias != null && JSON.parse(item.config).alias != '') {
@@ -219,7 +221,7 @@ export default {
           })
           this.itemOptions.length > 0 && (this.itemId = this.itemOptions[0].value)
           if (leftYAxisIndexs.length === 0) { // 如果leftYAxisIndexs为空，说明没有指标的单位为%，则取第一个索引放左侧Y轴
-            const unit = this.form[0].unit
+            const unit = list[0].unit
             leftYAxisIndexs.push(0)
             if (unit == null || unit == '') {
               unitIndxObj['no-unit'] = 0
@@ -233,14 +235,14 @@ export default {
               }
             }
 
-            for (let i = 1; i < this.form.length; i++) {
+            for (let i = 1; i < list.length; i++) {
               if (unit == null || unit == '') {
-                if (this.form[i].unit == null || this.form[i].unit == '') {
+                if (list[i].unit == null || list[i].unit == '') {
                   leftYAxisIndexs.push(i)
                   unitIndxObj['no-unit'] = i
                 }
               } else {
-                if (this.form[i].unit == unit) {
+                if (list[i].unit == unit) {
                   leftYAxisIndexs.push(i)
                   unitIndxObj[unit] = i
                 }
@@ -253,7 +255,7 @@ export default {
           let max = 0
           let min = 0
           for (let idx of leftYAxisIndexs) {
-            this.form[idx].data.forEach(d => {
+            list[idx].data.forEach(d => {
               if (max < d.value) {
                 max = d.value
               }
@@ -265,7 +267,7 @@ export default {
           if(min == 0 && max == 0) {
             max = 1
           }
-          const targetUnit = this.__getTargetUnit(Math.max(Math.abs(max), Math.abs(min)), this.form[leftYAxisIndexs[0]].unit, this.form[leftYAxisIndexs[0]].indicatorName, this.form[leftYAxisIndexs[0]].indicatorItemName)
+          const targetUnit = this.__getTargetUnit(Math.max(Math.abs(max), Math.abs(min)), list[leftYAxisIndexs[0]].unit, list[leftYAxisIndexs[0]].indicatorName, list[leftYAxisIndexs[0]].indicatorItemName)
           yAxisOptions.push({
             type: 'value',
             interval: getYAxisInterval({max, min, isHasDecimal}),
@@ -299,16 +301,16 @@ export default {
                 }
                 if(targetUnit) {
                   const fixed = this.__getDecimalPlaces({num: value})
-                  return this.__tFormatTargetUnit({value: value, unit: this.form[leftYAxisIndexs[0]].unit, targetUnit: targetUnit, fixed, indicatorName: this.form[leftYAxisIndexs[0]].indicatorName, itemName: this.form[leftYAxisIndexs[0]].indicatorItemName })
+                  return this.__tFormatTargetUnit({value: value, unit: list[leftYAxisIndexs[0]].unit, targetUnit: targetUnit, fixed, indicatorName: list[leftYAxisIndexs[0]].indicatorName, itemName: list[leftYAxisIndexs[0]].indicatorItemName })
                 } else {
-                  return this.__indicatoItemFormatUnit({value: value, unit: this.form[leftYAxisIndexs[0]].unit, indicatorName: this.form[leftYAxisIndexs[0]].indicatorName, itemName: this.form[leftYAxisIndexs[0]].indicatorItemName})
+                  return this.__indicatoItemFormatUnit({value: value, unit: list[leftYAxisIndexs[0]].unit, indicatorName: list[leftYAxisIndexs[0]].indicatorName, itemName: list[leftYAxisIndexs[0]].indicatorItemName})
                 }
               }
             }
           })
           leftYAxisIndexs.forEach(i => {
-            const lineData = this.form[i].data.map(item => ({
-              value: [item.time, item.value, this.form[i].unit, this.form[i].indicatorName, this.form[i].indicatorItemName],
+            const lineData = list[i].data.map(item => ({
+              value: [item.time, item.value, list[i].unit, list[i].indicatorName, list[i].indicatorItemName],
             }))
             let linearY = -1
             if(lineData.find(ld => ld.value[1] > 0)) {
@@ -316,7 +318,7 @@ export default {
             }
             seriesData.push({
               type: 'line',
-              name: this.form[i].alias,
+              name: list[i].alias,
               symbolSize: (params, data) => {
                 if(params[1] != null && params[1] !== '') {
                   const dataIndex = data.dataIndex
@@ -376,10 +378,10 @@ export default {
             })
           })
 
-          if (this.form.length > leftYAxisIndexs.length) {
+          if (list.length > leftYAxisIndexs.length) {
             let unitMaxObj = {}
             let unitMinObj = {}
-            this.form.forEach((item, index) => {
+            list.forEach((item, index) => {
               if (!leftYAxisIndexs.includes(index)) {
                 if ((item.unit == null || item.unit == '')) { // 没有单位
                   unitMaxObj['no-unit'] = {value: 0}
@@ -431,7 +433,7 @@ export default {
               }
               unitMaxObj[key].targetUnit = this.__getTargetUnit(Math.max(Math.abs(unitMaxObj[key].value), Math.abs(unitMinObj[key].value)), key, unitMaxObj[key].indicatorName, unitMaxObj[key].indicatorItemName)
             }
-            this.form.forEach((item, index) => {
+            list.forEach((item, index) => {
               if (!leftYAxisIndexs.includes(index)) {
                 if ((item.unit == null || item.unit == '')) {
                   if (unitIndxObj['no-unit'] == null) {
@@ -803,7 +805,9 @@ export default {
           if (!this.form || this.form.length === 0) {
             return
           }
-          const isHasDecimal = isListHasDecimal({ list: this.form });
+
+          const list = this.setStartData({ list: this.form });
+          const isHasDecimal = isListHasDecimal({ list: list });
           const legendWidth = ((this.$refs.chart?.offsetWidth ||  730) - 400) > 50? (this.$refs.chart?.offsetWidth ||  730) - 400: 50
           let xAxisArr = []
           const yAxisOptions = []
@@ -814,7 +818,7 @@ export default {
           const unitIndxObj = {}
           let unitIndx = 0
           this.itemOptions = []
-          this.form.forEach((item, index) => {
+          list.forEach((item, index) => {
             this.$set(item, 'itemId', index)
             let alias = ''
             if (JSON.parse(item.config).alias != null && JSON.parse(item.config).alias != '') {
@@ -848,7 +852,7 @@ export default {
           })
           this.itemOptions.length > 0 && (this.itemId = this.itemOptions[0].value)
           if (leftYAxisIndexs.length === 0) { // 如果leftYAxisIndexs为空，说明没有指标的单位为%，则取第一个索引放左侧Y轴
-            const unit = this.form[0].unit
+            const unit = list[0].unit
             leftYAxisIndexs.push(0)
             if (unit == null || unit == '') {
               unitIndxObj['no-unit'] = 0
@@ -862,14 +866,14 @@ export default {
               }
             }
 
-            for (let i = 1; i < this.form.length; i++) {
+            for (let i = 1; i < list.length; i++) {
               if (unit == null || unit == '') {
-                if (this.form[i].unit == null || this.form[i].unit == '') {
+                if (list[i].unit == null || list[i].unit == '') {
                   leftYAxisIndexs.push(i)
                   unitIndxObj['no-unit'] = i
                 }
               } else {
-                if (this.form[i].unit == unit) {
+                if (list[i].unit == unit) {
                   leftYAxisIndexs.push(i)
                   unitIndxObj[unit] = i
                 }
@@ -882,7 +886,7 @@ export default {
           let max = 0
           let min = 0
           for (let idx of leftYAxisIndexs) {
-            this.form[idx].data.forEach(d => {
+            list[idx].data.forEach(d => {
               if (max < d.value) {
                 max = d.value
               }
@@ -895,7 +899,7 @@ export default {
           if(min == 0 && max == 0) {
             max = 1
           }
-          const targetUnit = this.__getTargetUnit(Math.max(Math.abs(max), Math.abs(min)), this.form[leftYAxisIndexs[0]].unit)
+          const targetUnit = this.__getTargetUnit(Math.max(Math.abs(max), Math.abs(min)), list[leftYAxisIndexs[0]].unit)
           yAxisOptions.push({
             type: 'value',
             interval: getYAxisInterval({max, min, isHasDecimal}),
@@ -929,16 +933,16 @@ export default {
                 }
                 if(targetUnit) {
                   const fixed = this.__getDecimalPlaces({num: value})
-                  return this.__tFormatTargetUnit({value: value, unit: this.form[leftYAxisIndexs[0]].unit, targetUnit: targetUnit, fixed, indicatorName: this.form[leftYAxisIndexs[0]].indicatorName, itemName: this.form[leftYAxisIndexs[0]].indicatorItemName})
+                  return this.__tFormatTargetUnit({value: value, unit: list[leftYAxisIndexs[0]].unit, targetUnit: targetUnit, fixed, indicatorName: list[leftYAxisIndexs[0]].indicatorName, itemName: list[leftYAxisIndexs[0]].indicatorItemName})
                 } else {
-                  return this.__indicatoItemFormatUnit({value: value, unit: this.form[leftYAxisIndexs[0]].unit, indicatorName: this.form[leftYAxisIndexs[0]].indicatorName, itemName: this.form[leftYAxisIndexs[0]].indicatorItemName})
+                  return this.__indicatoItemFormatUnit({value: value, unit: list[leftYAxisIndexs[0]].unit, indicatorName: list[leftYAxisIndexs[0]].indicatorName, itemName: list[leftYAxisIndexs[0]].indicatorItemName})
                 }
               }
             }
           })
           leftYAxisIndexs.forEach(i => {
-            const lineData = this.form[i].data.map(im => ({
-              value: [im.time, im.value, this.form[i].unit, this.form[i].indicatorName, this.form[i].indicatorItemName],
+            const lineData = list[i].data.map(im => ({
+              value: [im.time, im.value, list[i].unit, list[i].indicatorName, list[i].indicatorItemName],
             }))
             let linearY = -1
             if(lineData.find(ld => ld.value[1] > 0)) {
@@ -946,7 +950,7 @@ export default {
             }
             seriesData.push({
               type: 'line',
-              name: this.form[i].alias,
+              name: list[i].alias,
               symbolSize: (params, data) => {
                 if(params[1] != null && params[1] !== '') {
                   const dataIndex = data.dataIndex
@@ -1005,10 +1009,10 @@ export default {
               data: lineData,
             })
           })
-          if (this.form.length > leftYAxisIndexs.length) {
+          if (list.length > leftYAxisIndexs.length) {
             let unitMaxObj = {}
             let unitMinObj = {}
-            this.form.forEach((item, index) => {
+            list.forEach((item, index) => {
               if (!leftYAxisIndexs.includes(index)) {
                 if ((item.unit == null || item.unit == '')) {
                   unitMaxObj['no-unit'] = {value: 0}
@@ -1059,7 +1063,7 @@ export default {
               }
               unitMaxObj[key].targetUnit = this.__getTargetUnit(Math.max(Math.abs(unitMaxObj[key].value), Math.abs(unitMinObj[key].value)), key, unitMaxObj[key].indicatorName, unitMaxObj[key].indicatorItemName)
             }
-            this.form.forEach((item, index) => {
+            list.forEach((item, index) => {
               if (!leftYAxisIndexs.includes(index)) {
                 if ((item.unit == null || item.unit == '')) {
                   if (unitIndxObj['no-unit'] == null) {
@@ -1310,6 +1314,23 @@ export default {
           this.$refs.errNotice.open(res.message)
         }
       })
+    },
+    setStartData(args = {}) {
+      const list = copyObject(getArray(args.list));
+      const polyfillList = list.map(item => {
+        const data = getArray(item.data);
+        const firstItemInData = getObject(data[0]);
+        const { time, value } = firstItemInData;
+        const { beginTime } = this;
+
+        if (time && time < beginTime && this.__isNotEmpty(value)) {
+          item.data[0].time = beginTime;
+        }
+
+        return item;
+      })
+
+      return polyfillList;
     },
     changeToChart() {
       if (this.lineTableLock) {

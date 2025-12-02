@@ -3,7 +3,7 @@
     <div class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button @click="roleBack">返回</hite-button>
-        <hite-button @click="saveRole">保存</hite-button>
+        <hite-button :disabled="!permissionTypeCheck" @click="saveRole">保存</hite-button>
       </div>
       <div class="main-content">
         <hite-collapse>
@@ -59,6 +59,14 @@
             <hite-collapse-item title="账户信息" name="2">
               <main class="content">
                 <hite-form-item label="账户" prop="account">
+                  <div v-if="ifIpRole" class="ip-range-tip">
+                    <i style="color: #46a0fc;" class="el-icon-info"></i>
+                    当前角色的权限模版为 “网段限定”，则关联的账户无法再绑定其他任何角色
+                  </div>
+                  <div v-if="ifResourceRole" class="ip-range-tip">
+                    <i style="color: #46a0fc;" class="el-icon-info"></i>
+                    资源限定角色绑定的账户，只能绑定一个或者多个资源绑定角色，不可绑定其他类型角色
+                  </div>
                   <div class="main-table-container">
                     <div class="a-wrapper">
                       <a
@@ -123,13 +131,14 @@
                   <hite-radio-group v-model="form.type" @change="roleTemplateChange">
                     <el-radio label="custom">自定义</el-radio>
                     <el-radio label="ipRange">网段限定</el-radio>
+                    <el-radio label="resource">资源限定</el-radio>
                   </hite-radio-group>
                 </hite-form-item>
                 <hite-form-item v-if="form.type ==='ipRange'" label="IP网段" prop="ipRange">
                   <hite-ip-range
                     v-model="form.ipRange"
                     :multiple="true"
-                    :modes="['subnet', 'range']"
+                    :modes="['ip', 'subnet', 'range']"
                     default-mode="subnet"
                   ></hite-ip-range>
                 </hite-form-item>
@@ -167,11 +176,15 @@
                       </hite-tree>
                     </div>
                     <div class="tree-main" v-show="treeType=='resource'">
-                      <div class="header-title">
+                      <div
+                        class="header-title"
+                        v-if="['custom','ipRange'].includes(this.form.type)"
+                      >
                         <div class="col column-name" :style="'width:' + (176 + (menuLevel - 1) * 24) + 'px;'">资源类型</div>
                         <div class="col param-key" style="flex: 1; overflow: hidden; text-overflow: ellipsis;">权限</div>
                       </div>
                       <hite-tree
+                        v-show="['custom','ipRange'].includes(this.form.type)"
                         key="resource"
                         class="filter-tree resource-tree"
                         :indent="24"
@@ -188,6 +201,14 @@
                         @check-change="resourceCheckChange"
                       >
                       </hite-tree>
+
+                      <div class="resource-picker-container">
+                        <ResourcePicker
+                          v-show="['resource'].includes(this.form.type)"
+                          @update:page="handlePageUpdate"
+                          :resourceIds="tableDataBackToRole.resourceIds"
+                        />
+                      </div>
                     </div>
                     <div class="table-main" v-show="treeType=='topo'">
                       <topo-table
@@ -276,8 +297,27 @@
 <script src="./roleAdd.js">
 </script>
 
+<style lang="scss" scoped>
+.roleAdd-container {
+  .ip-range-tip {
+    background: rgba(20, 137, 244, 0.1);
+    padding-left: 4px;
+    border-radius: 4px;
+    margin-bottom: 4px;
+  }
+}
+</style>
+
 <style lang="scss">
 .roleAdd-container {
+  .resource-picker-container {
+    height: 700px;
+    ::v-deep {
+      .main-table-container .table-content {
+        overflow: hidden;
+      }
+    }
+  }
   .hite-collapse .el-collapse-item__wrap .el-collapse-item__content {
     padding-bottom: 11px;
     .content {

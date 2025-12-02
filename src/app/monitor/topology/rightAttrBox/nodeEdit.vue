@@ -155,36 +155,53 @@
           >
           </img-setting>
         </hite-form-item>
-        <hite-form-item label="图元尺寸" iStyle=".">
+        <hite-form-item label="图元比例" iStyle=".">
+            <hite-radio-group
+              v-model="form.config.aspectRatio"
+              :options="[
+                { value: 'oneToOne', label: '1:1' },
+                { value: 'custom', label: '自定义' },
+              ]"
+              @change="updateNodeInfo()"
+            >
+            </hite-radio-group>
+        </hite-form-item>
+        <hite-form-item v-if="form.config.aspectRatio === 'oneToOne'" label="图元尺寸" iStyle=".">
           <el-input-number
             controls-position="right"
             class="topo-edit-slider"
             v-model="form.width"
             @change="updateNodeInfo('width')"
-            :min="50"
-            :max="200"
+            :min="minNodeWidth"
+            :max="maxNodeWidth"
           />
         </hite-form-item>
-
-        <hite-form-item label="文本颜色" iStyle=".">
-          <hite-color-picker
-            v-model="form.style.text.color"
-            @change="updateNodeInfo"
-            class="node-edit-picker"
-          ></hite-color-picker>
+        <hite-form-item v-else-if="form.config.aspectRatio === 'custom'" label="图元尺寸" iStyle=".">
+          <div class="pos-input">
+            <span class="label">宽</span>
+            <el-input-number
+              v-model="form.width"
+              @change="updateNodeInfo()"
+              label="描述文字"
+              :controls="false"
+              size="mini"
+              :min="minNodeWidth"
+              :max="maxNodeWidth"
+            ></el-input-number>
+          </div>
+          <div class="pos-input">
+            <span class="label">高</span>
+            <el-input-number
+              v-model="form.height"
+              @change="updateNodeInfo()"
+              label="描述文字"
+              :controls="false"
+              size="mini"
+              :min="minNodeHeight"
+              :max="maxNodeHeight"
+            ></el-input-number>
+          </div>
         </hite-form-item>
-
-        <hite-form-item label="文本大小" iStyle=".">
-          <el-input-number
-            controls-position="right"
-            @change="updateNodeInfo('fontSize')"
-            v-model="form.config.fontSize"
-            :min="12"
-            :max="50"
-            class="node-edit-form-text-size"
-          />
-        </hite-form-item>
-
         <hite-form-item label="锁定位置">
           <hite-switch
             v-model="form.config.isLock"
@@ -222,6 +239,37 @@
               :max="9999"
             ></el-input-number>
           </div>
+        </hite-form-item>
+
+        <hite-form-item label="文本颜色" iStyle=".">
+          <hite-color-picker
+            v-model="form.style.text.color"
+            @change="updateNodeInfo"
+            class="node-edit-picker"
+          ></hite-color-picker>
+        </hite-form-item>
+
+        <hite-form-item label="文本大小" iStyle=".">
+          <el-input-number
+            controls-position="right"
+            @change="updateNodeInfo('fontSize')"
+            v-model="form.config.fontSize"
+            :min="12"
+            :max="50"
+            class="node-edit-form-text-size"
+          />
+        </hite-form-item>
+
+        <hite-form-item label="文本位置" iStyle=".">
+          <hite-radio-group
+            v-model="form.config.labelPos"
+            :options="[
+              { value: 'bottom', label: '下' },
+              { value: 'right', label: '右' },
+            ]"
+            @change="updateNodeInfo"
+          >
+          </hite-radio-group>
         </hite-form-item>
 
         <hite-form-item
@@ -456,6 +504,8 @@ const FormInit = {
     fontSize: 12,
     resourceInfo: {},
     customLabel: "",
+    aspectRatio: "oneToOne", // 比例 oneToOne, custom
+    labelPos: "bottom", // 文本位置, bottom, right
   },
   style: {
     text: {
@@ -478,13 +528,13 @@ export default {
     return {
       currentNode:
         JSON.parse(window.localStorage.getItem("currentTopoNode")) || {},
-      name: ["1", "2", "3", "4"],
+      name: ["1", "2",],
       form: {
         label: "",
         img: "",
         showLabel: "",
-        width: 0,
-        height: 0,
+        width: 50,
+        height: 50,
         x: "",
         y: "",
         showHalo: "",
@@ -506,6 +556,10 @@ export default {
         tipInfo: [],
         contextMenuTreeData: [],
       },
+      minNodeWidth: 2,
+      maxNodeWidth: 500,
+      minNodeHeight: 2,
+      maxNodeHeight: 500,
       virtualNodeTreeData: [],
       virtualNodeDefaultCheckedKeys: [],
       virtualNodeDialog: false,
@@ -628,7 +682,7 @@ export default {
     },
 
     updateNodeInfo(type) {
-      if (this.form.width) {
+      if (this.form.width && this.form.config.aspectRatio === "oneToOne") {
         this.form.height = this.form.width;
       }
 
@@ -931,6 +985,7 @@ export default {
     },
 
     isShowHalo() {
+      return false;
       return this.$$hiteConfig.topo.config.node.showHalo
       && this.form.resourceId
       && !['macDevice', 'hubDevice'].includes(this.form.resourceClass)

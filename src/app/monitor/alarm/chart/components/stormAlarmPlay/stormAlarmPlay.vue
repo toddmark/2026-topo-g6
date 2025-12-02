@@ -217,7 +217,16 @@ export default {
             width: 100,
             sortable: true,
             sortMethod: (a, b) => {
-              return Number(a.cpu) - Number(b.cpu);
+              // 处理空值和无效值的情况
+              const valueA = a.cpu === '' || a.cpu === null || a.cpu === undefined ? -Infinity : Number(a.cpu);
+              const valueB = b.cpu === '' || b.cpu === null || b.cpu === undefined ? -Infinity : Number(b.cpu);
+
+              // 确保无效值排在最后
+              if (isNaN(valueA) && isNaN(valueB)) return 0;
+              if (isNaN(valueA)) return 1;
+              if (isNaN(valueB)) return -1;
+
+              return valueA - valueB;
             },
           },
           { name: "portName", label: "端口", width: 150, sortable: true },
@@ -228,7 +237,16 @@ export default {
             width: 100,
             sortable: true,
             sortMethod: (a, b) => {
-              return Number(a.inPkt) - Number(b.inPkt);
+              // 处理空值和无效值的情况
+              const valueA = a.inPkt === '' || a.inPkt === null || a.inPkt === undefined ? -Infinity : Number(a.inPkt);
+              const valueB = b.inPkt === '' || b.inPkt === null || b.inPkt === undefined ? -Infinity : Number(b.inPkt);
+
+              // 确保无效值排在最后
+              if (isNaN(valueA) && isNaN(valueB)) return 0;
+              if (isNaN(valueA)) return 1;
+              if (isNaN(valueB)) return -1;
+
+              return valueA - valueB;
             },
           },
           {
@@ -238,7 +256,16 @@ export default {
             width: 100,
             sortable: true,
             sortMethod: (a, b) => {
-              return Number(a.outPkt) - Number(b.outPkt);
+              // 处理空值和无效值的情况
+              const valueA = a.outPkt === '' || a.outPkt === null || a.outPkt === undefined ? -Infinity : Number(a.outPkt);
+              const valueB = b.outPkt === '' || b.outPkt === null || b.outPkt === undefined ? -Infinity : Number(b.outPkt);
+
+              // 确保无效值排在最后
+              if (isNaN(valueA) && isNaN(valueB)) return 0;
+              if (isNaN(valueA)) return 1;
+              if (isNaN(valueB)) return -1;
+
+              return valueA - valueB;
             },
           },
           {
@@ -248,7 +275,16 @@ export default {
             width: 100,
             sortable: true,
             sortMethod: (a, b) => {
-              return Number(a.outDiscard) - Number(b.outDiscard);
+              // 处理空值和无效值的情况
+              const valueA = a.outDiscard === '' || a.outDiscard === null || a.outDiscard === undefined ? -Infinity : Number(a.outDiscard);
+              const valueB = b.outDiscard === '' || b.outDiscard === null || b.outDiscard === undefined ? -Infinity : Number(b.outDiscard);
+
+              // 确保无效值排在最后
+              if (isNaN(valueA) && isNaN(valueB)) return 0;
+              if (isNaN(valueA)) return 1;
+              if (isNaN(valueB)) return -1;
+
+              return valueA - valueB;
             },
           },
           {
@@ -258,7 +294,16 @@ export default {
             width: 100,
             sortable: true,
             sortMethod: (a, b) => {
-              return Number(a.inDiscard) - Number(b.inDiscard);
+              // 处理空值和无效值的情况
+              const valueA = a.inDiscard === '' || a.inDiscard === null || a.inDiscard === undefined ? -Infinity : Number(a.inDiscard);
+              const valueB = b.inDiscard === '' || b.inDiscard === null || b.inDiscard === undefined ? -Infinity : Number(b.inDiscard);
+
+              // 确保无效值排在最后
+              if (isNaN(valueA) && isNaN(valueB)) return 0;
+              if (isNaN(valueA)) return 1;
+              if (isNaN(valueB)) return -1;
+
+              return valueA - valueB;
             },
           },
           { name: "vlan", label: "vlan", width: 60, sortable: true },

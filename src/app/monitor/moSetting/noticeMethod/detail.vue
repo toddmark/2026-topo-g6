@@ -238,7 +238,7 @@
                               </template>
                               <el-col :span="24" v-if="optValue === 'desk'">
                                 <hite-form-item
-                                  label="告警提示"
+                                  label="界面提示"
                                   label-width="80px"
                                   prop="tipEnable"
                                   key="tipEnable"
@@ -251,6 +251,26 @@
                                     inactive-text="关闭"
                                   >
                                   </hite-switch>
+                                  <div class="switch-desc">提示：通过网管界面右下角弹出告警提示</div>
+                                </hite-form-item>
+                              </el-col>
+                              <el-col :span="24" v-if="optValue === 'desk'">
+                                <hite-form-item
+                                  label="系统提示"
+                                  label-width="80px"
+                                  prop="systemNotice"
+                                  key="systemNotice"
+                                >
+                                  <hite-switch
+                                    v-model="form.body[optValue].systemNotice"
+                                    :active-value="true"
+                                    :inactive-value="false"
+                                    active-text="打开"
+                                    inactive-text="关闭"
+                                    @change="handleSystemNoticeChange"
+                                  >
+                                  </hite-switch>
+                                  <div class="switch-desc">提示：通过操作系统的通知进行告警提示</div>
                                 </hite-form-item>
                               </el-col>
                             </el-row>
@@ -369,6 +389,16 @@
       }
     }
   }
+
+  .switch-desc {
+    display: inline-block;
+    margin-left: 8px;
+    position: relative;
+    top: 1px;
+    height: 32px;
+    line-height: 32px;
+    color: var(--el-radio-button__inner-color);
+  }
 }
 ::v-deep {
   .el-tabs.el-tabs--top {
@@ -386,6 +416,10 @@
     .el-textarea .el-textarea__inner {
       padding: 5px 12px;
     }
+  }
+
+  .el-switch {
+    width: 78px;
   }
 }
 </style>

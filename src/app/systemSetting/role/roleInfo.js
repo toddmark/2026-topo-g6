@@ -9,12 +9,17 @@ import { postOrderTraversal, flatTree } from "@/utils/tree";
 import { getArray } from "@/utils/index";
 import { getCategoryTree } from "@/api/topology";
 import TopoTable from "./components/topoTable";
-import { topo, _viewId, _updateId, _deleteId, type2Key, checkedKeysSet, defaultIpRangeRoleCheckedKeys } from "./utils/constant";
+import { topo, _viewId, _updateId, _deleteId, type2Key, checkedKeysSet, defaultIpRangeRoleCheckedKeys,
+  RoleType
+} from "./utils/constant";
 import { ignoreMenu } from "@/views/frame/constant";
+import { resourceRule } from "./utils/roleType";
+import ResourcePicker from "./components/resourcePicker/index.vue";
+import { filterTreeData } from "./utils/format";
 
 export default {
   name: 'roleInfo',
-  components: { TopoTable },
+  components: { TopoTable, ResourcePicker },
   data() {
     return {
       form: {
@@ -92,7 +97,8 @@ export default {
       menuLevel: 1,
       resourceLevel: 1,
       menuRowPermission: null,
-      rowPermissionType: 'menu'
+      rowPermissionType: 'menu',
+      resourceIds: [],
     }
   },
   watch: {
@@ -211,6 +217,10 @@ export default {
       });
 
       this.$nextTick(() => {
+        // 角色类型为资源时，不显示菜单操作列
+        if (this.form.type === 'resource') {
+          return;
+        }
         // this.initCheckMenu(this.resourceTreeData, 'resource')
         document.querySelectorAll('.resource-tree .el-tree-node__content').forEach(item => {
           item.style.marginLeft = item.style.paddingLeft
@@ -235,7 +245,9 @@ export default {
 
             // 如果是group类型，并且没有子节点，则不显示
             if (isGroup && children.length === 0) {
-              parent.children.splice(parent.children.indexOf(node), 1);
+              if (parent) {
+                parent.children.splice(parent.children.indexOf(node), 1);
+              }
               return false;
             }
 
@@ -290,16 +302,37 @@ export default {
             }
           };
 
+          const linkageCheck = {};
           this.menuTreeData = postOrderTraversal({
             root: res.data,
             cb: ({ node, level, parent }) => {
-              if (this.form.type === "ipRange") {
-                ipRangeRule({ node, level, parent });
-              } else {
-                normalRule({ node, level, parent });
+              switch(this.form.type) {
+                case "custom":
+                  normalRule({ node, level, parent });
+                  break;
+                case "ipRange":
+                  ipRangeRule({ node, level, parent, defaultKeys: defaultIpRangeRoleCheckedKeys });
+                  break;
+                case "resource":
+                  devMenu = resourceRule({ node, level, parent,
+                    devMenu,
+                    defaultKeys: RoleType.Resource.defaultCheck,
+                    tableDataBackToRole: {permissionIdList: this.permissionIdList},
+                    checkedKeys,
+                    defaultUnselectedMenus: RoleType.Resource.defaultUnselectedMenus,
+                    linkageCheck,
+                    operate: 'edit',
+                  });
+                  node.disabled = true;
+                  break;
+                default:
+                  this.$message.error("暂不支持此类型");
+                  break;
               }
             },
           });
+
+          this.menuTreeData = filterTreeData({ treeData: this.menuTreeData });
 
           this.$nextTick(() => {
             document.querySelectorAll('.menu-tree .el-tree-node__content').forEach(item => {
@@ -322,7 +355,6 @@ export default {
       const tableData = [];
       let resourceIdMap = {};
 
-      data = data.filter(item => item.label !== "全网拓扑");
 
       data.forEach((node) => {
         const { resourceId } = node;
@@ -382,6 +414,30 @@ export default {
 
       this.topoPermission.tableData = tableData;
     },
+
+    filterTopoTableData(topoTableData) {
+      const filteredData = topoTableData?.filter(item => {
+        // 检查是否为"全网拓扑"
+        if (item.label === "全网拓扑") {
+          return false;
+        }
+        // 检查是否符合IP子网格式 (如: 1.1.1.0/24)
+        const ipSubnetRegex = /^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\/\d{1,2}$/;
+        if (ipSubnetRegex.test(item.label)) {
+          // 进一步验证IP地址的有效性
+          const ipParts = item.label.split('/')[0].split('.');
+          const subnetMask = parseInt(item.label.split('/')[1]);
+          const areValidIPParts = ipParts.every(part => parseInt(part) >= 0 && parseInt(part) <= 255);
+          const isValidSubnetMask = subnetMask >= 0 && subnetMask <= 32;
+          if (areValidIPParts && isValidSubnetMask) {
+            return false;
+          }
+        }
+        return true;
+      });
+      return filteredData;
+    },
+
     initCheckMenu(datas, type) {
       for (let i = 0; i < datas.length; i++) {
         const data = datas[i]
@@ -568,9 +624,11 @@ export default {
       roleService.queryRoleById(this.$route.params.id).then(res => {
         if (res.status === 200) {
           this.form = res.data ? res.data : {}
-          console.log(`☢️ ~ this.form.ipRange:`, this.form.ipRange)
           if (this.form.ipRange) {
             this.form.ipRange = this.form.ipRange.split(',');
+          }
+          if (this.form.type === "resource") {
+            this.resourceIds = res.data.resourceIds.split(',');
           }
         } else {
           // this.$message.error(res.message);

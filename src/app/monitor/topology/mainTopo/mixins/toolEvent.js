@@ -19,6 +19,15 @@ export default {
 
   watch: {
     graph(val) {
+      this.initCollapseEdges();
+    },
+  },
+
+  methods: {
+    /**
+     * 初始化折叠边功能
+     */
+    initCollapseEdges() {
       const graph = this.graph;
       let edges = this.graph.save().edges;
       this.collapseEdges = new CollapseEdge(edges);
@@ -26,9 +35,7 @@ export default {
       //   this.collapseEdges.collapseMultiEdge({ graph });
       // }
     },
-  },
 
-  methods: {
     /**
      *
      * @param {*} this 拓扑图 mainTopo Vue 实例
@@ -257,7 +264,7 @@ export default {
 
 
           if (canvasBox.width/currentZoom > 19000 || canvasBox.height/currentZoom > 19000) {
-            this.$message.error("图片过大无法导出,请缩减图元距离和大小");
+            this.$errorTip("图片过大无法导出,请缩减图元距离和大小");
             return;
           }
 
@@ -493,6 +500,9 @@ export default {
               this.graph.updateItem(item.node, item.model);
             }
           });
+
+          // 更新 combo 的位置
+          this.graph.updateCombos();
 
           // this.$nextTick(() => {
           //   // http://192.168.7.24:8585/browse/NMS2-1390?filter=10306

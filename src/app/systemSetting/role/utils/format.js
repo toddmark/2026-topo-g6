@@ -1,5 +1,6 @@
 import { getArray, getString } from "@/utils/index";
 import utils from "@/utils/utils";
+import { ignoreMenu } from "@/views/frame/constant";
 const { uuid } = utils;
 
 const validateRequired = ({ role }) => {
@@ -66,4 +67,26 @@ export const formatImportList = ({ list, label2Key, rolesMap }) => {
   }, []);
 
   return { formatedList };
+};
+
+export const filterTreeData = ({ treeData }) => {
+  // treeData 是一棵树，过滤掉name属于 ignoreMenu 的节点
+  if (!treeData || !Array.isArray(treeData)) {
+    return [];
+  }
+
+  return treeData.filter(node => {
+    // 如果当前节点的name在忽略列表中，则过滤掉该节点
+    if (ignoreMenu.includes(node.name)) {
+      return false;
+    }
+
+    // 递归处理子节点
+    if (node.children && node.children.length > 0) {
+      node.children = filterTreeData({ treeData: node.children });
+    }
+
+    // 保留该节点
+    return true;
+  });
 };

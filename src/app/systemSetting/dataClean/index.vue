@@ -1,6 +1,6 @@
 <template>
   <div class="container dataclean-container">
-    <hite-button class="dataclean-btn" :disabled="!unsave" @click="saveDays" :loading="saveLoading">保存</hite-button>
+    <hite-button class="dataclean-btn" v-permission="['data:clean:save']" :disabled="!unsave" @click="saveDays" :loading="saveLoading">保存</hite-button>
 <!--    <hite-button class="dataclean-btn" :disabled="unsave" @click="manualClean" :loading="cleanLoading">马上执行清理</hite-button>-->
     <hite-tip key="tip" style="display: inline-block; margin-left: 10px">
       <span>

@@ -16,6 +16,7 @@ export default class MonacoDiffUtil {
     const { container, options = {} } = params;
     const defaultEditorOptions = getEditorOptions();
 
+    this.language = options.language || this.language;
     // Hover on each property to see its docs!
     this.editor = monaco.editor.create(container, {
       language: this.language,

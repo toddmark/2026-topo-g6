@@ -39,3 +39,7 @@ export const deleteAllAlarms = async ({ alarmType }) => {
 
   return result;
 };
+
+export const downloadAlarmRow = async ({ id }) => {
+  return alarmService.downloadAlarmRow({ id });
+};

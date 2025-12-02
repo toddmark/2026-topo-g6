@@ -128,6 +128,21 @@ const downloadBackupFile = (id) => {
   });
 };
 
+//下载备份文件
+const download = (id) => {
+  const href = window.location.origin + server.getServer().ops + "/api/v1/database/backup/export/" + id;
+  console.info(href)
+  const a = document.createElement("a");
+  a.href = href;
+  a.target = "_blank"; // 新窗口打开，避免当前页面跳转
+  a.download = ""; // 让浏览器自动处理文件名
+  const urlWithToken = new URL(href);
+  urlWithToken.searchParams.set("token", getToken());
+  a.href = urlWithToken.toString();
+  a.click();
+  return Promise.resolve(); // 立即返回，不等待下载完成
+};
+
 export default {
   queryBackupList,
   deleteBackup,
@@ -141,4 +156,5 @@ export default {
   getLastBackupItem,
   backupStart,
   downloadBackupFile,
+  download
 }
