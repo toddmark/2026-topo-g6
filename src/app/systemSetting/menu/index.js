@@ -654,8 +654,6 @@ export default {
         type: 'warning'
       }).then(() => {
         this.$refs.imgSetting.confirm();
-          console.log(`☢️ ~ this.treeData:`, this.treeData)
-        return;
         menuService.saveMenu(this.treeData).then(res => {
           if (res.status === 200) {
             this.$success("保存成功");
@@ -665,7 +663,6 @@ export default {
             this.$errorTip(res.message)
         })
       }).catch((error) => {
-        console.error(`☢️ ~ error:`, error);
         this.$message({
           type: 'info',
           message: '已取消操作'
