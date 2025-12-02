@@ -16,8 +16,16 @@ const queryMenu = () => {
     params: {}
   })
 }
+const queryAllMenu = () => {
+  return ssoRequest({
+    url: '/api/v1/system/getAll',
+    method: 'get',
+    params: {}
+  })
+}
 
 export default {
   queryMenu,
+  queryAllMenu,
   saveMenu,
 }

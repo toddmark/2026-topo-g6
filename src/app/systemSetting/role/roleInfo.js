@@ -230,7 +230,7 @@ export default {
       })
     },
     getMenuTree() {
-      menuService.queryMenu().then(res => {
+      menuService.queryAllMenu().then(res => {
         if (res.status == 200) {
           const checkedKeys = [];
           let devMenu = null;
