@@ -732,7 +732,8 @@ export default {
               },
               textStyle: {
                 color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626"
-              }
+              },
+              filterMode: "none",
             }],
             grid: {
               left: 20,
