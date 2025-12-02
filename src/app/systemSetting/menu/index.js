@@ -442,7 +442,7 @@ export default {
               // 查找leafId 是否在 this.carouselTopoTree 中
               const found = this.findInTree(this.carouselTopoTree, leafId);
               // 仅处理 topo 的逻辑
-              if (!found && type === 'topo') {
+              if (!found && this.form.type === 'topo') {
                 // 如果未找到，可能需要处理无效的leafId
                 delete item.value;
               }
