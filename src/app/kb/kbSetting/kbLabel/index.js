@@ -335,12 +335,12 @@ export default {
           this.getCategoryInfo(selectedId).then(resolve);
           this.$nextTick(() => {
             this.$refs.tree.setCurrentKey(selectedId);
-            this.focusCurrent();
+            this.focusCurrent({selectedId});
           });
         }
       });
     },
-    focusCurrent() {
+    focusCurrent({selectedId}) {
       /**
        * 当调用该方法时，调整$refs.tree 的 scrollTop，使当前选中的节点出现在屏幕中
        */
@@ -358,6 +358,7 @@ export default {
         if (!selectedNodeEl) return;
         setTimeout(() => {
           selectedNodeEl.scrollIntoView();
+          this.editForm.id = selectedId;
         },200);
 
       });
