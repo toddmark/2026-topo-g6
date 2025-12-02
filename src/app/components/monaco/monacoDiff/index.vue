@@ -57,6 +57,9 @@
     border-left: 1px solid var(--basic-border-color);
     border-top: 1px solid var(--basic-border-color);
     border-bottom: 1px solid var(--basic-border-color);
+    .diffOverview .diffViewport {
+      display: none;
+    }
   }
   .monaco-diff-editor.side-by-side .editor.modified {
     box-shadow: -4px 0px 6px 0px rgba(0, 0, 0, 0.04);
