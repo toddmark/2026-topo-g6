@@ -32,7 +32,7 @@
                       <hite-checkbox-group-enum
                         v-model="form.alarmType"
                         enum="monitor_detector_type"
-                        :ignore="['offline']"
+                        :ignore="['offline', 'storm']"
                         class="alarmType-checkbox-group"
                       />
                     </hite-form-item>

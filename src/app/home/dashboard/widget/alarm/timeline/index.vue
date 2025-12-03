@@ -403,7 +403,7 @@ export default {
       );
 
       // 去除不支持的告警类型
-      const ignoreAlarmTypes = ["offline"];
+      const ignoreAlarmTypes = ["offline", "storm"];
       const resourceClassList = getArray(this.settingData.resourceClass);
       // 是否只有链路
       const isOnlyLinkClass =
