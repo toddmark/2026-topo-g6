@@ -287,13 +287,17 @@ export const registerBehavior = (args = {}) => {
 
       // 初始化目标组合数组
       this.targetCombos = [];
+      // 初始化目标节点数组
+      this.targets = [];
 
       // 获取所有选中的组合
-      const combos = graph.findAllByState("combo", this.selectedState);
+      const selectedCombos = graph.findAllByState("combo", this.selectedState);
+      // 获取所有选中的节点
+      const selectedNodes = graph.findAllByState("node", this.selectedState);
       const currentComboId = item.get("id");
 
       // 过滤出当前拖拽的组合
-      const dragCombos = combos.filter((combo) => {
+      const dragCombos = selectedCombos.filter((combo) => {
         const comboId = combo.get("id");
         return currentComboId === comboId;
       });
@@ -303,7 +307,15 @@ export const registerBehavior = (args = {}) => {
       if (dragCombos.length === 0) {
         this.targetCombos.push(item);
       } else {
-        this.targetCombos = combos;
+        // 如果多选，则拖拽所有选中的未锁定节点
+        selectedNodes.forEach((node) => {
+          const locked = node.hasLocked();
+          if (!locked) {
+            this.targets.push(node);
+          }
+        });
+
+        this.targetCombos = selectedCombos;
       }
 
       // 记录拖拽前的位置，用于回滚
@@ -411,6 +423,17 @@ export const registerBehavior = (args = {}) => {
         // 更新所有目标组合的位置
         forEach(this.targetCombos, (item) => {
           this.updateCombo(item, evt);
+        });
+
+        // 直接更新节点位置
+        const parentComboMap = {};
+        this.targets.forEach((target) => {
+          this.update(target, evt);
+          // 记录父组合，用于后续更新
+          const parentComboId = target.getModel().comboId;
+          if (parentComboId) {
+            parentComboMap[parentComboId] = this.graph.findById(parentComboId);
+          }
         });
 
         // 如果只改变组合大小，则更新父组合
@@ -552,11 +575,14 @@ export const registerBehavior = (args = {}) => {
       this.targetCombos = [];
 
       // 获取所有选中的节点
-      const nodes = graph.findAllByState("node", this.selectedState);
+      const selectedNodes = graph.findAllByState("node", this.selectedState);
+      // 获取所有选中的组合
+      const selectedCombos = graph.findAllByState("combo", this.selectedState);
       const currentNodeId = item.get("id");
+      const allSelected = [...selectedNodes, ...selectedCombos];
 
       // 检查当前拖动的节点是否在选中的节点中
-      const dragNodes = nodes.filter((node) => {
+      const dragNodes = selectedNodes.filter((node) => {
         const nodeId = node.get("id");
         return currentNodeId === nodeId;
       });
@@ -565,13 +591,17 @@ export const registerBehavior = (args = {}) => {
       if (dragNodes.length === 0) {
         // 如果当前节点未选中，则只拖拽当前节点
         this.targets.push(item);
-      } else if (nodes.length > 1) {
+      } else if (allSelected.length > 1) {
         // 如果多选，则拖拽所有选中的未锁定节点
-        nodes.forEach((node) => {
+        selectedNodes.forEach((node) => {
           const locked = node.hasLocked();
           if (!locked) {
             this.targets.push(node);
           }
+        });
+
+        selectedCombos.forEach((combo) => {
+          this.targetCombos.push(combo);
         });
       } else {
         // 否则只拖拽当前节点
@@ -655,6 +685,11 @@ export const registerBehavior = (args = {}) => {
           if (parentComboId) {
             parentComboMap[parentComboId] = this.graph.findById(parentComboId);
           }
+        });
+
+        // 更新所有目标组合的位置
+        forEach(this.targetCombos, (item) => {
+          this.updateCombo(item, evt);
         });
 
         // 如果只改变组合大小，则更新父组合
@@ -1021,13 +1056,8 @@ export const registerBehavior = (args = {}) => {
     },
 
     /**
-     *
-     * @param item 当前正在拖动的元素
-     * @param evt
-     */
-    /**
      * 更新单个项目的位置
-     * @param {G6.Node|G6.Combo} item - 要更新的项目
+     * @param {G6.Node|G6.Combo} item - 当前正在拖动的元素
      * @param {Object} evt - 事件对象
      * @param {boolean} [restore=false] - 是否恢复到原始位置
      */
@@ -1266,7 +1296,7 @@ export const registerBehavior = (args = {}) => {
       this.endComparison = true;
 
       // 结束拖拽
-      this.end(droppedCombo, evt);
+      this.endCombo(droppedCombo, evt);
     },
 
     /**
