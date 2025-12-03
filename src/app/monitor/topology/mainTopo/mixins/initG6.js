@@ -289,6 +289,11 @@ export default {
                 }
               },
               shouldEnd: (e, targetItem, self) => {
+                if (!targetItem) {
+                  // 拖动的是节点
+                  return true;
+                }
+
                 const targetCombos = getArray(self.targetCombos);
 
                 // 如果当前拖动的是combo
@@ -339,6 +344,11 @@ export default {
                 }
               },
               shouldEnd: (e, targetItem, self) => {
+                if (!targetItem) {
+                  // 拖动的是节点
+                  return true;
+                }
+
                 const targetCombos = getArray(self.targetCombos);
 
                 // 如果当前拖动的是combo
