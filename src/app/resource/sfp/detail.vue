@@ -89,6 +89,7 @@
                               <hite-input-number
                                 v-model="form[scope.row[scope.column.name]]"
                                 :max="99999"
+                                :min="-99999"
                                 :controls="false"
                                 :placeholder="iptPlaceholder"
                               />
@@ -121,6 +122,7 @@
                               <hite-input-number
                                 v-model="form[scope.row[scope.column.name]]"
                                 :max="99999"
+                                :min="-99999"
                                 :controls="false"
                                 :placeholder="iptPlaceholder"
                               />
