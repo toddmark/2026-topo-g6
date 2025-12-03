@@ -243,9 +243,6 @@ export default {
               type: "zoom-canvas",
               enableOptimize: this.topoData.nodes.length > 50,
               shouldBegin: () => {
-                if (this.mode === "widget") {
-                  return false;
-                }
                 return true;
               },
             },
@@ -253,9 +250,6 @@ export default {
               type: "drag-canvas",
               enableOptimize: this.topoData.nodes.length > 50,
               shouldBegin: () => {
-                if (this.mode === "widget") {
-                  return false;
-                }
                 return true;
               },
             },
