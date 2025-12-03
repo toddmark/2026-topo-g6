@@ -654,8 +654,6 @@ export default {
         type: 'warning'
       }).then(() => {
         this.$refs.imgSetting.confirm();
-          console.log(`☢️ ~ this.treeData:`, this.treeData)
-        return;
         menuService.saveMenu(this.treeData).then(res => {
           if (res.status === 200) {
             this.$success("保存成功");
