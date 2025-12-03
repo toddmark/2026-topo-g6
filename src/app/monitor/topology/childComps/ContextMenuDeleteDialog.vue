@@ -3,7 +3,7 @@
     <!-- -->
     <div class="content">
       <div class="icon-line">
-        <svg-icon class="icon-left" icon-class="a-Group2894"></svg-icon>
+        <!-- <svg-icon class="icon-left" icon-class="a-Group2894"></svg-icon> -->
         <span class="info"> 是否确认删除所选图元？ </span>
       </div>
       <p v-if="isResource" class="tip">
@@ -164,6 +164,7 @@ export default {
 
   .icon-line {
     display: flex;
+    margin-left: 40px;
   }
 
   .icon-left {
