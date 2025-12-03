@@ -27,7 +27,7 @@
 import resourceService from "@/api/cmdb/resourceService";
 
 export default {
-  name: 'DeleteDialog',
+  name: 'ContextMenuDeleteDialog',
   props: {
     topoRef: {
       type: Object,

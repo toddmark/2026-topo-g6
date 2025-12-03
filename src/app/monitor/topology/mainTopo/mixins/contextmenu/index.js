@@ -73,7 +73,7 @@ export default {
 
 
         if (type === 'combo') {
-          const combos = getComboClickItems(this, event.item);
+          const combos = getComboClickItems(this, event);
           items = items.concat(combos);
         }
 

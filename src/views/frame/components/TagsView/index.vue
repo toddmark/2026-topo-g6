@@ -35,34 +35,33 @@
       </div>
 
       <template  v-for="[path, item] in visitedViewsGroup">
-
-      <div v-if="item && item.length > 1" class="tag-group tab-item-container" :data-path="path">
-        <el-dropdown  @command="handleCommand" :show-timeout="0">
-          <el-button class="tag-group-btn">
-            <span :class="$route.path.includes(path) && 'active'" class="tag-group-title">
-              <i class="el-icon-folder"></i>
-              {{ item[0].title }}{{ `(${item.length})` }}
-              <i class="title-arrow iconfont" title="关闭" @click="handleCloseGroup(path)">&#xe62f;</i>
-            </span>
-          </el-button>
-          <el-dropdown-menu class="tag-group-dropmenu" slot="dropdown">
-            <el-dropdown-item :key="view.path" v-for="(view, index) in item" :class="isActive(view.path) && 'active'"
-              :command="view">
-              <span>{{ view.title }}{{ view.subTitle ? `-${view.subTitle}` : '' }}</span>
-              <span class="tab-group-item-btn" v-if="isActive(view.path)" @click.stop="
-                refresh(view, { groupType: path, path: view.path, index, action: 'refresh' })
-                ">
-                <i class="icon-item iconfont" title="刷新">&#xe61d;</i>
+        <div v-if="item && item.length > 1" class="tag-group tab-item-container" :data-path="path">
+          <el-dropdown  @command="handleCommand" :show-timeout="0">
+            <el-button class="tag-group-btn">
+              <span :class="$route.path.includes(path) && 'active'" class="tag-group-title">
+                <i class="el-icon-folder"></i>
+                {{ item[0].title }}{{ `(${item.length})` }}
+                <i class="title-arrow iconfont" title="关闭" @click="handleCloseGroup(path)">&#xe62f;</i>
               </span>
-              <span v-if="!isActive(view.path)" class="tab-group-item-btn" @click.stop="
-                refresh(view, { groupType: path, path: view.path, index, action: 'delete' })
-                ">
-                <i class="icon-item iconfont" title="关闭">&#xe62f;</i>
-              </span>
-            </el-dropdown-item>
-          </el-dropdown-menu>
-        </el-dropdown>
-      </div>
+            </el-button>
+            <el-dropdown-menu class="tag-group-dropmenu" slot="dropdown">
+              <el-dropdown-item :key="view.path" v-for="(view, index) in item" :class="isActive(view.path) && 'active'"
+                :command="view">
+                <span>{{ view.title }}{{ view.subTitle ? `-${view.subTitle}` : '' }}</span>
+                <span class="tab-group-item-btn" v-if="isActive(view.path)" @click.stop="
+                  refresh(view, { groupType: path, path: view.path, index, action: 'refresh' })
+                  ">
+                  <i class="icon-item iconfont" title="刷新">&#xe61d;</i>
+                </span>
+                <span v-if="!isActive(view.path)" class="tab-group-item-btn" @click.stop="
+                  refresh(view, { groupType: path, path: view.path, index, action: 'delete' })
+                  ">
+                  <i class="icon-item iconfont" title="关闭">&#xe62f;</i>
+                </span>
+              </el-dropdown-item>
+            </el-dropdown-menu>
+          </el-dropdown>
+        </div>
       </template>
     </vuedraggable>
     <!-- <div class="switch-btn next-btn" :class="{ inactive: leftDisabled }" v-show="showSwitch" @click="moveLeft">
