@@ -254,8 +254,18 @@
                 filters = []
                 filterMethod = this.filterMethod
                 set.forEach(s => {
+                  const dict = columnInfos?.find(d => d.name === metricsItem.name)
+                  const options = this.$store.getters.dictionaryInfo[dict.dict]?.options;
+                  let newText = s;
+                  if (options != null) {
+                    options.forEach(o => {
+                      if (o.value == s) {
+                        newText = o.label
+                      }
+                    })
+                  }
                   filters.push({
-                    text: s,
+                    text: newText,
                     value: s
                   })
                 })
