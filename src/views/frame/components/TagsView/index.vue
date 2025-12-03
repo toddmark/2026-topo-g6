@@ -34,8 +34,10 @@
         </div>
       </div>
 
-      <div class="tag-group tab-item-container" :data-path="path" v-for="[path, item] in visitedViewsGroup">
-        <el-dropdown v-if="item && item.length > 1" @command="handleCommand" :show-timeout="0">
+      <template  v-for="[path, item] in visitedViewsGroup">
+
+      <div v-if="item && item.length > 1" class="tag-group tab-item-container" :data-path="path">
+        <el-dropdown  @command="handleCommand" :show-timeout="0">
           <el-button class="tag-group-btn">
             <span :class="$route.path.includes(path) && 'active'" class="tag-group-title">
               <i class="el-icon-folder"></i>
@@ -61,6 +63,7 @@
           </el-dropdown-menu>
         </el-dropdown>
       </div>
+      </template>
     </vuedraggable>
     <!-- <div class="switch-btn next-btn" :class="{ inactive: leftDisabled }" v-show="showSwitch" @click="moveLeft">
       <i class="switch-icon el-icon-arrow-right"></i>
