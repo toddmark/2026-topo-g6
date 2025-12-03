@@ -30,3 +30,53 @@ export const createHostToSoftwareEdge = ({ sourceNode, targetNode, self }) => {
 
   return edge;
 };
+
+export const getDefaultTableConfig = () => {
+  return {
+    selectMode: "multi",
+    // propHeight: "70vh",
+    // refresh: {
+    //   topics: ""
+    // },
+    columns: [
+      {
+        name: "label",
+        label: "资源名称",
+        width: 120,
+      },
+      {
+        name: "ip",
+        label: "管理IP",
+        type: "IP",
+        width: 150,
+        widthFixed: true,
+      },
+      {
+        name: "metaClass",
+        label: "资源类型",
+        width: 80,
+        type: "meta",
+      },
+      {
+        name: "monitorState",
+        label: "管理状态",
+        width: 120,
+        type: "template",
+        enum: "monitor_state",
+      },
+      {
+        name: "workingState",
+        label: "运行状态",
+        width: 120,
+        type: "template",
+        enum: "monitor_working_state",
+      },
+      {
+        name: "description",
+        label: "描述",
+        width: 120,
+      },
+    ],
+    sort: { column: "updatedTime", order: "desc" },
+  };
+};

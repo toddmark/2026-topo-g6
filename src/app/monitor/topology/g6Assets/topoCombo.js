@@ -103,6 +103,9 @@ const TopoCombo = (options, unregister) => {
 
     },
 
+    // 更新 Combo 中文本 label 的位置和样式
+    // cfg: 包含显示/隐藏、折叠状态以及 label 相关配置（labelDir/labelPos/fontSize 等）
+    // group: 当前 Combo 对应的图形分组，用于查找 text-shape
     updateLabelText(cfg, group) {
       const style = this.getShapeStyle(cfg);
       let { showLabel, config, collapsed, } = cfg;
@@ -112,10 +115,13 @@ const TopoCombo = (options, unregister) => {
       let x = 0;
       let y = 0;
 
+      // 根据字体大小适配垂直方向上的偏移，使上下边距视觉更均衡
       const fontSizeGap = fontSize / 12 * 18;
 
       if (labelText) {
+        // 获取 label 文本本身的宽高，用于计算不同对齐方式下的坐标
         const { height: textHeight, width: textWidth } = labelText.getBBox();
+        // label 在 Combo 内部时，根据 labelDir 进行九宫格位置计算
         if (labelPos === 'inner') {
           switch (labelDir) {
             case "left-top":
@@ -156,6 +162,7 @@ const TopoCombo = (options, unregister) => {
               break;
           }
         }
+        // label 在 Combo 外部时，根据 labelDir 决定在矩形四周的具体位置
         if (labelPos === 'outer') {
           switch (labelDir) {
             case "left-top":
@@ -176,6 +183,7 @@ const TopoCombo = (options, unregister) => {
               break;
             case "mid-bottom":
               x = 0;
+              // 向下偏移一个 fontSizeGap，使文本完全落在矩形下方，避免与图元重合
               y = style.height / 2;
               break;
             case "right-top":
@@ -193,17 +201,20 @@ const TopoCombo = (options, unregister) => {
           }
         }
 
+        // 折叠时若 label 在内部，则隐藏文本，避免与折叠图标重叠
         if (labelPos === 'inner' && collapsed) {
           showLabel = false;
         }
 
+        // 折叠时优先展示替代图标，label 统一放在替代图标下方
         if (collapsed) {
           let { img, width, height } = cfg.collapsedSubstituteIcon;
           x = 0;
-          y = Math.round(width / 2);
+          y = height / 2 + fontSizeGap;
         }
 
 
+        // 实际更新文本图形的可见性、颜色及位置等样式
         labelText.attr({
           'opacity': showLabel ? 1 : 0,
           fill: formatTextColor({fill: cfg.labelCfg.style.fill, ref}),

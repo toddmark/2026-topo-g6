@@ -7,67 +7,16 @@ import alarmService from "@/api/monitor/alarmService";
 import { getHubLink } from "@/api/topology/index";
 import { drawHubPath, handleHubPath } from "./hubPathAlgorithm";
 import { createHostToSoftwareEdge } from "./utils";
+import { queryTableConfig } from "./request";
 
 export default {
   name: "AddPhyNode",
   props: ["topoConfig", "createNode", "graph"],
   data() {
     return {
+      loading: false,
       visible: false,
-      tableConfig: {
-        selectMode: "multi",
-        height: 600,
-        // propHeight: "70vh",
-        // refresh: {
-        //   topics: ""
-        // },
-        columns: [
-          {
-            name: "label",
-            label: "资源名称",
-            width: 120,
-          },
-          {
-            name: "ip",
-            label: "管理IP",
-            type: "IP",
-            width: 150,
-            widthFixed: true,
-          },
-          {
-            name: "metaClass",
-            label: "资源类型",
-            width: 80,
-            type: "meta",
-          },
-          {
-            name: "monitorState",
-            label: "管理状态",
-            width: 120,
-            type: "template",
-            enum: "monitor_state",
-          },
-          {
-            name: "workingState",
-            label: "运行状态",
-            width: 120,
-            type: "template",
-            enum: "monitor_working_state",
-          },
-          {
-            name: "description",
-            label: "描述",
-            width: 120,
-          },
-        ],
-        operation: {
-          width: 60,
-          actions: [
-            // { name: "del", label: "删除", icon: "delete", act: this.delSyslog },
-          ],
-        },
-        sort: { column: "updatedTime", order: "desc" },
-      },
+      tableConfig: null,
       page: [],
       addNewHost: [],
       addNewSoftware: [],
@@ -78,7 +27,9 @@ export default {
 
   watch: {
     visible(newVal) {
-      if (!newVal) {
+      if (newVal) {
+        this.queryTableConfig();
+      } else if (!newVal) {
         this.page = [];
         this.tableConfig.pageNum = 1;
       }
@@ -100,6 +51,20 @@ export default {
           this.$errorTip(res.message);
         }
       });
+    },
+
+    async queryTableConfig() {
+      this.loading = true;
+
+      const { success, tableConfig, message } = await queryTableConfig();
+
+      this.loading = false;
+
+      this.tableConfig = tableConfig;
+
+      if (!success) {
+        this.$errorTip(message);
+      }
     },
 
     /**

@@ -45,9 +45,9 @@ export const getTableConfig = (args = {}) => {
       width: 80, // 操作列宽度
       actions: [
         {
-          label: "删除",
-          icon: "delete",
-          act: vm.singleDel, // 删除操作
+          label: "移出",
+          icon: "&#xe691",
+          act: vm.singleDel,  // 移出操作
         },
       ],
     },
