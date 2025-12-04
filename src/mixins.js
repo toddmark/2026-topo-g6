@@ -458,7 +458,7 @@ Vue.mixin({
           const tip = [`${type}失败 ${data.fail} 条`];
 
           if (data.message) {
-            tip.push(`失败原因：[${data.message}`);
+            tip.push(`失败原因：【${data.message}】`);
           }
 
           this.$errorTip(tip.join("。"));
@@ -474,7 +474,7 @@ Vue.mixin({
           ];
 
           if (data.message) {
-            tip.push(`失败原因：[${data.message}`);
+            tip.push(`失败原因：【${data.message}】`);
           }
 
           this.$errorTip(tip.join("。"));
@@ -493,7 +493,7 @@ Vue.mixin({
       if (data.success == 0) {
         if (data.fail > 0) {
           this.$showResults({
-            msgs: [`${type}失败 ${data.fail} 条。失败原因：[${data.message}]`],
+            msgs: [`${type}失败 ${data.fail} 条。失败原因：【${data.message}】`],
             ...resultParams,
           });
         } else {
@@ -508,7 +508,7 @@ Vue.mixin({
         } else {
           this.$showResults({
             msgs: [
-              `${type}完成, 成功 ${data.success} 条, 失败 ${data.fail} 条。失败原因: [${data.message}]`,
+              `${type}完成, 成功 ${data.success} 条, 失败 ${data.fail} 条。失败原因：【${data.message}】`,
             ],
             ...resultParams,
           });
@@ -526,7 +526,7 @@ Vue.mixin({
       if (data.success == 0) {
         if (data.fail > 0) {
           this.$errorTip(
-            "删除失败 " + data.fail + " 条 。失败原因: [" + data.message + "]"
+            "删除失败 " + data.fail + " 条 。失败原因：【" + data.message + "】"
           );
         } else {
           this.$success("删除成功");
@@ -540,9 +540,9 @@ Vue.mixin({
               data.success +
               " 条, 失败 " +
               data.fail +
-              " 条。失败原因: [" +
+              " 条。失败原因：【" +
               data.message +
-              "]"
+              "】"
           );
         }
       }
