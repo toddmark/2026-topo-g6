@@ -30,8 +30,8 @@ const resourceRule = ({
     }
   }
 
+  const index = tableDataBackToRole.permissionIdList.indexOf(node.viewId);
   if (ifDefaultChecked) {
-    const index = tableDataBackToRole.permissionIdList.indexOf(node.viewId);
     // 处理默认选中的节点
     if (operate === 'add') {
       // 添加操作时，直接将节点加入选中列表
@@ -67,10 +67,15 @@ const resourceRule = ({
       node.disabled = false;
     }
   } else {
+    if (operate === 'add') {
+      if (index >= 0) {
+        tableDataBackToRole.permissionIdList.splice(index, 1);
+      }
+    }
     node.disabled = true;
   }
 
-  // 使用抽象函数处理节点禁用规则
+  // 节点联动的交互规则，具体见函数
   applyNodeDisableRules(node, linkageCheck);
 
   if (children.length > 0) {
