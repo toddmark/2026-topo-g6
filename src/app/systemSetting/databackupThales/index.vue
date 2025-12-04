@@ -164,18 +164,31 @@
 import backupService from "@/api/systemSetting/database/backupService.js";
 import { error } from "shelljs";
 const watchOptions = (newVal, oldVal) => {
-  // 选中拓扑图是选中资源的充分不必要条件
-  if (!newVal.includes("resource")) {
+  if (!newVal.includes("resource") || !newVal.includes("role")) {
     if (oldVal.includes("topology")) {
       if (newVal.includes("topology")) {
         newVal.splice(newVal.indexOf("topology"), 1);
       }
-      if (newVal.includes("topology")) {
-        newVal.push("resource");
+      if (newVal.includes("role")) {
+        newVal.splice(newVal.indexOf("role"), 1);
       }
     }
+    // 当选中拓扑图时，自动选中资源和角色
     if (newVal.includes("topology")) {
       newVal.push("resource");
+      newVal.push("role");
+    }
+  }
+  // 当选中账户时，自动选中资源和拓扑图角色
+  if (newVal.includes('account')) {
+    if (!newVal.includes('resource')) {
+      newVal.push('resource')
+    }
+    if (!newVal.includes('topology')) {
+      newVal.push('topology')
+    }
+    if (!newVal.includes('role')) {
+      newVal.push('role')
     }
   }
   return newVal;
