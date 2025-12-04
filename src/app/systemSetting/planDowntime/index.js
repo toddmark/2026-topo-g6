@@ -253,10 +253,7 @@ export default {
 
           planDowntimeService.deleteShutdownPlan(ids).then((res) => {
             if (res.status === 200) {
-              this.$message({
-                message: "删除成功",
-                type: "success",
-              });
+              this.$batchInfo(res);
             } else {
               this.$errorTip("删除失败:" + res.message);
             }
