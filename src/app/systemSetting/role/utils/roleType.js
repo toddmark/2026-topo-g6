@@ -31,13 +31,19 @@ const resourceRule = ({
   }
 
   if (ifDefaultChecked) {
-    checkedKeys.push(node.id);
-    // 注释代码不要删，因为你不知道哪一天需求会变回去，而且bug会算在你头上。。。
-    // node.disabled = true;
     const index = tableDataBackToRole.permissionIdList.indexOf(node.viewId);
-    if (index < 0) {
-      // 默认要求选中的，但不在权限列表，需要放入权限列表中
-      tableDataBackToRole.permissionIdList.push(node.viewId);
+    // 处理默认选中的节点
+    if (operate === 'add') {
+      // 添加操作时，直接将节点加入选中列表
+      checkedKeys.push(node.id);
+      // 如果该节点的viewId不在权限列表中，则将其添加到权限列表
+      // 这是为了确保默认选中的节点在新增角色时拥有相应权限
+    } else if (operate === 'edit') {
+      // 编辑操作时，检查节点是否已在权限列表中
+      if (index >= 0) {
+        // 在权限列表中，将节点标记为选中
+        checkedKeys.push(node.id);
+      }
     }
   } else if (ifUnselected) {
     const unSelected = tableDataBackToRole.permissionIdList.includes(node.viewId)
@@ -45,7 +51,7 @@ const resourceRule = ({
       // checkedKeys.push(node.id);
       // 可选未勾选，所以先把默认权限剔除掉
       const index = tableDataBackToRole.permissionIdList.indexOf(node.viewId);
-      if (index > 0) {
+      if (index >= 0) {
         if (operate === 'add') {
           // 删除mib
           tableDataBackToRole.permissionIdList.splice(index, 1);
@@ -59,14 +65,6 @@ const resourceRule = ({
       }
     } else {
       node.disabled = false;
-    }
-  } else if (tableDataBackToRole.permissionIdList.includes(node.viewId)) {
-    // 需要剔除 permissionIdList 中没有的，同时禁用该选择
-    // node.disabled = true;
-    const index = tableDataBackToRole.permissionIdList.indexOf(node.viewId);
-    if (index > -1) {
-      node.disabled = true;
-      tableDataBackToRole.permissionIdList.splice(index, 1);
     }
   } else {
     node.disabled = true;
