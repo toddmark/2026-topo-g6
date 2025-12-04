@@ -526,7 +526,7 @@ Vue.mixin({
       if (data.success == 0) {
         if (data.fail > 0) {
           this.$errorTip(
-            "删除失败 " + data.fail + " 条 。失败原因：【" + data.message + "】"
+            "删除失败 " + data.fail + " 条 。失败原因: [" + data.message + "]"
           );
         } else {
           this.$success("删除成功");
@@ -540,9 +540,9 @@ Vue.mixin({
               data.success +
               " 条, 失败 " +
               data.fail +
-              " 条。失败原因：【" +
+              " 条。失败原因: [" +
               data.message +
-              "】"
+              "]"
           );
         }
       }

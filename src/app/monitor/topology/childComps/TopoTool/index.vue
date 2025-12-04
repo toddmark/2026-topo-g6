@@ -822,7 +822,12 @@
 <style lang="scss">
 .statistic-table.el-table {
   background-color: var(--basic-bg-color);
-
+  &::before {
+    background-color: var(--leftside-body-border-color);
+  }
+  &.el-table--border {
+    border: 1px solid var(--leftside-body-border-color);
+  }
   .table-header {
     background-color: var(--basic-bg-color);
 
