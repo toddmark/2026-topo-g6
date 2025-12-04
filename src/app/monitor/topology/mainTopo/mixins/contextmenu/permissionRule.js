@@ -30,8 +30,8 @@ const needCheckRules = [
     },
   ],
   [
-    // 删除资源权限检查
-    "resourceDelete",
+    // 删除资源权限检查 类型为 resourceDelete 的是后端字段，已废弃，改为前端控制 topoDelete
+    "topoDelete",
     ({ metaName, self }) => {
       return PermissionCheck.hasResourceDelete({ metaName, self });
     },

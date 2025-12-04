@@ -379,6 +379,7 @@ function showContextMenu(menuList, model, mainTopo, event) {
   // 统一入口 权限校验逻辑
   if (model) {
     result = filterByPermission({ menuItems: result, self: mainTopo });
+    console.log(`☢️ ~ showContextMenu ~ result:`, result)
   }
   // 权限校验逻辑 end
 

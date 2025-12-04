@@ -510,13 +510,10 @@ export default {
         order: "",
         sort: { column: "finishedTime", order: "desc" },
       };
-      this.getRecordList(this.filter);
-
     },
     getRecordList(config) {
       this.loading = true;
       if (config.filters?.length === 0) {
-        console.log(`☢️ ~ getRecordList ~ config:`, config)
         config.filters = this.filter.filters;
       }
       timeTaskService.getTaskRecordPage(config).then((res) => {
