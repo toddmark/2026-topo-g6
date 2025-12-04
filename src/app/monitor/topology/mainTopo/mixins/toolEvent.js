@@ -814,7 +814,7 @@ export default {
             this.$hiteConfirm("导出前有未保存的位置变化，是否保存?", "提示", {
               confirmButtonText: "保存",
               cancelButtonText: "不保存",
-              type: "info",
+              type: "warning",
             }).then(() => {
               this.save(() => {
                 exportPosition(this.currentTopoId);
