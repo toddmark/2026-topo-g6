@@ -164,21 +164,29 @@
 import backupService from "@/api/systemSetting/database/backupService.js";
 import { error } from "shelljs";
 const watchOptions = (newVal, oldVal) => {
-  // 选中拓扑图是选中资源的充分不必要条件
-  if (!newVal.includes("resource")) {
-    if (oldVal.includes("topology")) {
-      if (newVal.includes("topology")) {
-        newVal.splice(newVal.indexOf("topology"), 1);
-      }
-      if (newVal.includes("topology")) {
-        newVal.push("resource");
-      }
-    }
-    if (newVal.includes("topology")) {
-      newVal.push("resource");
-    }
+  // 创建新数组副本以避免直接修改原数组
+  let updatedVal = [...newVal];
+
+  // 选中了topology，那么必须同时选中resource和role
+  if (updatedVal.includes("topology") && !updatedVal.includes("resource") && !updatedVal.includes("role")) {
+    updatedVal.push("resource");
+    updatedVal.push("role");
   }
-  return newVal;
+
+  // 使用Set去重，确保选项唯一性
+  const uniqueValues = [...new Set(updatedVal)];
+
+  // 检查是否有实际变化，避免不必要的更新
+  const hasChanged = uniqueValues.length !== newVal.length ||
+    uniqueValues.some((val, index) => val !== newVal[index]);
+
+  // 只有在确实发生变化时才返回新数组
+  if (hasChanged) {
+    return uniqueValues;
+  }
+
+  // 如果没有变化，返回null表示不需要更新
+  return null;
 };
 
 export default {
@@ -190,11 +198,19 @@ export default {
     },
   },
   watch: {
-    "backupForm.checkOptions": (newVal, oldVal) => {
-      return watchOptions(newVal, oldVal);
+    "backupForm.checkOptions": function(newVal, oldVal) {
+      const result = watchOptions(newVal, oldVal);
+      if (result !== null) {
+        // 使用$set确保响应式更新
+        this.$set(this.backupForm, 'checkOptions', result);
+      }
     },
-    "backupForm.importCheckOptions": (newVal, oldVal) => {
-      return watchOptions(newVal, oldVal);
+    "backupForm.importCheckOptions": function(newVal, oldVal) {
+      const result = watchOptions(newVal, oldVal);
+      if (result !== null) {
+        // 使用$set确保响应式更新
+        this.$set(this.backupForm, 'importCheckOptions', result);
+      }
     },
   },
   data() {
