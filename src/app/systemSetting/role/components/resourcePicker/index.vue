@@ -37,6 +37,7 @@
         :page-size="pagination.pageSize"
         layout="total, sizes, prev, pager, next, jumper"
         :total="pagination.total"
+        popper-class="select_bottom"
       >
       </el-pagination>
     </div>
