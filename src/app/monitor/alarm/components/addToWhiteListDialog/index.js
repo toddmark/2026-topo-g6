@@ -45,7 +45,7 @@ export default {
       this.cfmBtnLoading = false;
 
       if (success) {
-        this.$success("绑定成功");
+        this.$success("操作成功");
 
         this.close();
       } else {
