@@ -15,7 +15,12 @@
       </div></el-tooltip
     >
     <new-device v-if="$ifLikeAdministrator()"></new-device>
-    <alarm-statistic v-if="$$hiteConfig.alarm.config.userbarAlarm"></alarm-statistic>
+    <alarm-statistic
+      v-if="
+        $$hiteConfig.alarm.config.userbarAlarm &&
+        $hasPermission('monitor:alarm:view')
+      "
+    ></alarm-statistic>
     <user-message
       v-show="$$hiteConfig.global.config.userMessage && !$isIpRangeRole()"
       v-permission="['home:message:view']"
