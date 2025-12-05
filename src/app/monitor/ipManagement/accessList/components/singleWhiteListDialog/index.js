@@ -155,6 +155,11 @@ export default {
         return;
       }
 
+      this.$deleteInfo({
+        fail: 0,
+        success: selection.length,
+      });
+
       this.data.whiteList = newWhiteList;  // 更新本地白名单数据
 
       this.$refs.table.loadPage();  // 刷新表格
