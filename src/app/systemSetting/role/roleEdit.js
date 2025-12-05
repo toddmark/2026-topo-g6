@@ -16,7 +16,7 @@ import { topo, _viewId, _updateId, _deleteId, type2Key, checkedKeysSet,
   onlyReadMenuIpRange,
   RoleType
 } from "./utils/constant";
-import { checkResourceRoleChange, resourceRule, resourceRoleSpecialChange, validateOnSave } from "./utils/roleType";
+import { checkResourceRoleChange, resourceRule, resourceRoleSpecialChange, validateOnSave, applyNodeDisableRules } from "./utils/roleType";
 import resourceService from "@/api/cmdb/resourceService";
 
 export default {
@@ -419,6 +419,10 @@ export default {
                 }
               },
             });
+
+            if (this.form.type === 'resource') {
+              applyNodeDisableRules({menuTreeData: this.menuTreeData, linkageCheck})
+            }
 
             this.$nextTick(() => {
               this.$refs.menutree?.setCheckedKeys(checkedKeys);
@@ -880,6 +884,7 @@ export default {
         if (this.form.type ==='resource') {
           resourceRoleSpecialChange({
             data, checks,
+            checkedKeys,
             menuTreeData: this.menuTreeData,
             refMenuTree: this.$refs.menutree,
             permissionIdList: this.tableDataBackToRole.permissionIdList
@@ -1259,7 +1264,6 @@ export default {
       })
     },
     handlePageUpdate(payload) {
-      console.log(`☢️ ~ payload:`, payload)
       // 当子组件发出 update:page 事件时，这个方法会被调用
       // 同时，由于使用了 .sync 修饰符，myPageData 会自动更新为新值
       if (payload.allPage?.length > 0) {
