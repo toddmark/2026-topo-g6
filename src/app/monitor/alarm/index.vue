@@ -54,7 +54,7 @@
                 <hite-cell-tooltip
                   v-if="data.row.alarmType === 'trap'"
                   :value="data.row.resourceLabel"
-                  is-link
+                  :is-link="$hasPermission('monitor:performance:view')"
                   @click="() => handleTrapResourceClick(data)"
                 />
                 <hite-cell-tooltip

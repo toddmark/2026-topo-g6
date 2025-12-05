@@ -31,8 +31,25 @@
             <hite-row>
               <hite-col :span="12">
                 <hite-form-item label="资源名称" prop="resourceId">
-                  <hite-input v-model="form.resourceLabel" :readonly="true" :class="{'router-input': form.resourceLabel && !this.isUseInDialog}" @click.native="toPerformanceDetail" v-if="!__isMeta(form.resourceClass, 'database') && !__isMeta(form.resourceClass, 'middleware') && !__isMeta(form.resourceClass, 'device')"></hite-input>
-                  <hite-input v-model="form.resourceLabel" :readonly="true" v-else></hite-input>
+                  <hite-input
+                    v-if="
+                      !__isMeta(form.resourceClass, 'database') &&
+                      !__isMeta(form.resourceClass, 'middleware') &&
+                      !__isMeta(form.resourceClass, 'device') &&
+                      $hasPermission('monitor:performance:view')
+                    "
+                    v-model="form.resourceLabel"
+                    :readonly="true"
+                    :class="{
+                      'router-input': form.resourceLabel && !this.isUseInDialog,
+                    }"
+                    @click.native="toPerformanceDetail"
+                  ></hite-input>
+                  <hite-input
+                    v-model="form.resourceLabel"
+                    :readonly="true"
+                    v-else
+                  ></hite-input>
                 </hite-form-item>
               </hite-col>
               <hite-col :span="12">
