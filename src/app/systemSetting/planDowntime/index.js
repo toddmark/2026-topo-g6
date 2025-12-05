@@ -119,7 +119,7 @@ export default {
               name: "del",
               label: "删除",
               icon: "delete",
-              permission: "sso:shutdownPlan:edit",
+              permission: "sso:shutdownPlan:del",
               act: this.deleteSinglePlanDowntime,
               hide: true,
               validate: (row) => {
