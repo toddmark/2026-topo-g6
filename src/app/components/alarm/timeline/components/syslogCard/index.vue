@@ -22,7 +22,7 @@
           <div class="value">
             <hite-cell-tooltip
               :value="data.alarmLabel"
-              is-link
+              :is-link="$hasPermission('monitor:alarm:view')"
               @click="toAlarmDetail({ data })"
             />
           </div>
