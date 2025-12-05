@@ -240,6 +240,18 @@ export default {
     AlarmLabel,
   },
   data() {
+    const alarmLabelcolumn = {
+      name: "alarmLabel",
+      label: "告警名称",
+      width: 600,
+      widthFixed: true,
+    };
+
+    if (this.$hasPermission("monitor:alarm:view")) {
+      alarmLabelcolumn.type = "router";
+      alarmLabelcolumn.router = { name: "alarmDetail", params: "id" };
+    }
+
     return {
       tabs: [],
       activeName: "0",
@@ -259,14 +271,7 @@ export default {
           }
         },
         columns: [
-          {
-            name: "alarmLabel",
-            label: "告警名称",
-            width: 600,
-            type: "router",
-            router: { name: "alarmDetail", params: "id" },
-            widthFixed: true,
-          },
+          alarmLabelcolumn,
           {
             name: "alarmLevel",
             label: "告警等级",
