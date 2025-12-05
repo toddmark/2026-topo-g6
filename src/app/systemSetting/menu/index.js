@@ -365,7 +365,7 @@ export default {
       return true
     },
     getData() {
-      return menuService.queryMenu().then(res => {
+      return menuService.queryAllMenu().then(res => {
         if (res.status == 200) {
           this.treeData = handleFilterData({
             root: res.data,
