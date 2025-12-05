@@ -279,7 +279,7 @@
         </el-tooltip>
 
         <!-- 删除 -->
-        <el-tooltip key="delete" content="删除" placement="bottom">
+        <el-tooltip v-if="!isRoleTopo" key="delete" content="删除" placement="bottom">
           <span @click="clickToolItem('delete')" class="tools-item">
             <hite-svg-theme :icon="'#icon-shanchu'" />
           </span>
