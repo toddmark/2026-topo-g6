@@ -164,32 +164,46 @@
 import backupService from "@/api/systemSetting/database/backupService.js";
 import { error } from "shelljs";
 const watchOptions = (newVal, oldVal) => {
-  console.log(`☢️ ~ watchOptions ~ newVal, oldVal:`, newVal, oldVal)
-  // 创建新数组副本以避免直接修改原数组
-  let updatedVal = [...newVal];
-
-  /**
-   * 完成以下规则:
-   * 1. 当newVal中有 topology，那么updatedVal必须有resource和role, 当newVal没有topology而oldVal有时，updatedVal必须移除resource
-   * 2. 当newVal中有 role，那么updatedVal必须有resource和topology, 当newVal没有role而oldVal有时，updatedVal必须移除resource和topology
-   * 3. 当newVal中有 account，那么updatedVal必须有resource和role和topology,当newVal没有account而oldVal有时，updatedVal必须移除resource和role和topology
-   */
-
-
-  // 使用Set去重，确保选项唯一性
-  const uniqueValues = [...new Set(updatedVal)];
-
-  // 检查是否有实际变化，避免不必要的更新
-  const hasChanged = uniqueValues.length !== oldVal.length ||
-    uniqueValues.some((val, index) => val !== oldVal[index]);
-
-  // 只有在确实发生变化时才返回新数组
-  if (hasChanged) {
-    return uniqueValues;
+  // 取消资源或者角色时，如果选中了拓扑图，那么也要取消，角色同理
+  if (!newVal.includes("resource") || !newVal.includes("role")) {
+    if (oldVal.includes("topology")) {
+      if (newVal.includes("topology")) {
+        newVal.splice(newVal.indexOf("topology"), 1);
+      }
+    }
+    if (oldVal.includes("role")) {
+      if (newVal.includes("role")) {
+        newVal.splice(newVal.indexOf("role"), 1);
+      }
+    }
+    // 当选中拓扑图时，自动选中资源和角色
+    if (newVal.includes("topology")) {
+      newVal.push("resource");
+      newVal.push("role");
+    }
   }
-
-  // 如果没有变化，返回null表示不需要更新
-  return null;
+  // 当选中角色时，自动选中资源和拓扑图
+  if (newVal.includes('role')) {
+    if (!newVal.includes("resource")) {
+      newVal.push("resource");
+    }
+    if (!newVal.includes("topology")) {
+      newVal.push("topology");
+    }
+  }
+  // 当选中账户时，自动选中资源和拓扑图角色
+  if (newVal.includes('account')) {
+    if (!newVal.includes('resource')) {
+      newVal.push('resource')
+    }
+    if (!newVal.includes('topology')) {
+      newVal.push('topology')
+    }
+    if (!newVal.includes('role')) {
+      newVal.push('role')
+    }
+  }
+  return newVal;
 };
 
 export default {
@@ -201,19 +215,11 @@ export default {
     },
   },
   watch: {
-    "backupForm.checkOptions": function(newVal, oldVal) {
-      const result = watchOptions(newVal, oldVal);
-      if (result !== null) {
-        // 使用$set确保响应式更新
-        this.$set(this.backupForm, 'checkOptions', result);
-      }
+    "backupForm.checkOptions": (newVal, oldVal) => {
+      return watchOptions(newVal, oldVal);
     },
-    "backupForm.importCheckOptions": function(newVal, oldVal) {
-      const result = watchOptions(newVal, oldVal);
-      if (result !== null) {
-        // 使用$set确保响应式更新
-        this.$set(this.backupForm, 'importCheckOptions', result);
-      }
+    "backupForm.importCheckOptions": (newVal, oldVal) => {
+      return watchOptions(newVal, oldVal);
     },
   },
   data() {
@@ -290,6 +296,8 @@ export default {
         .then((res) => {
           if (res.status === 200) {
             this.$message.success("备份成功");
+          } else {
+            this.$errorTip(res.message);
           }
         });
     },
@@ -378,6 +386,8 @@ export default {
                 clearInterval(this.importTimer);
               }
             }, 1000);
+          } else {
+            this.$errorTip(res.message);
           }
         });
     },

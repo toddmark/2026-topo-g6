@@ -1,11 +1,6 @@
 import { getArray, } from "@/utils/index";
 
 
-/**
- *
- * @param {*} param0
- * @returns
- */
 const resourceRule = ({
   node, level, parent,
   devMenu,
@@ -80,6 +75,8 @@ const resourceRule = ({
     node.disabled = true;
   }
 
+  // 节点联动的交互规则，具体见函数
+  applyNodeDisableRules(node, linkageCheck);
 
   if (children.length > 0) {
     node.disabled = children.every((child) => child.disabled);
@@ -93,39 +90,32 @@ const resourceRule = ({
   return devMenu;
 };
 
-const isArraySubset = (arr1, arr2) => {
-  // 判断arr1是否是arr2的子集
-  return arr1.every(element => arr2.includes(element));
-};
 /**
  * 应用节点禁用规则
  * @param {Object} node - 当前节点
  * @param {Object} linkageCheck - 联动检查对象
  */
-const applyNodeDisableRules = ({menuTreeData, linkageCheck}) => {
+const isArraySubset = (arr1, arr2) => {
+  // 判断arr1是否是arr2的子集
+  return arr1.every(element => arr2.includes(element));
+};
+const applyNodeDisableRules = (node, linkageCheck) => {
   // 当linkageCheck里面既有tool的id，也有visitKey的id时，需要禁用visitKey的node
   const allVisitKeyLinks = [...visitKeyLinkage[1], ...visitKeyLinkage[0]];
   const linkageCheckKeys = Object.keys(linkageCheck);
-  if (isArraySubset(linkageCheckKeys , allVisitKeyLinks) && linkageCheck.hasOwnProperty('visitKey')) {
-    //访问凭据联动 说明有联动关联，选中了1个以上的值
-    if (linkageCheckKeys.length > 1 && linkageCheckKeys.includes(visitKeyLinkage[0][0])) {
-      // 找到树结构menuTreeData中，找到visitKey的node，设置为只读
-      const traverse = (nodes) => {
-        if (!nodes || !Array.isArray(nodes)) return;
-        for (const node of nodes) {
-          if (node.name === 'visitKey') {
-            node.disabled = true;
-            break;
-          }
-          if (node.children && node.children.length > 0) {
-            traverse(node.children);
-          }
-        }
-      };
-      traverse(menuTreeData);
+  if (isArraySubset(linkageCheckKeys , allVisitKeyLinks) && linkageCheck.hasOwnProperty('visitKey') && node.name === 'visitKey') {
+    if (linkageCheckKeys.length === 1 && linkageCheck.hasOwnProperty('visitKey')) {
+      // 如果只选中了访问凭据，没有联动命中 啥也不做
+    } else {
+      node.disabled = true;
     }
   }
 
+  // 可以在此处添加更多的节点禁用规则
+  // 例如：
+  // if (linkageCheck.hasOwnProperty('someOtherKey') && node.name === 'someNodeName') {
+  //   node.disabled = true;
+  // }
 };
 
 const checkResourceRoleChange = ({ accountDetailList, tableAccountSelected, type }) => {
@@ -161,7 +151,7 @@ const checkResourceRoleChange = ({ accountDetailList, tableAccountSelected, type
 //  [访问凭据] 联动 [工具栏，设备管控, mib]
 //  [[被联动值],[联动值]]
 const visitKeyLinkage = [['visitKey'], ['tool', 'monitorDevice', 'mib']];
-const resourceRoleSpecialChange = ({ data, checks, checkedKeys, menuTreeData, refMenuTree, permissionIdList }) => {
+const resourceRoleSpecialChange = ({ data, checks, menuTreeData, refMenuTree, permissionIdList }) => {
   /**
    * 遍历 menuTreeData 中的树结构，找到 name === 'tool' 的节点， 当checks 为 true 时，将找到的节点 disabled 改为 true,
    * 同时选中访问凭据菜单 data.name === "visitKey"，并且访问凭据置为只读，
@@ -169,33 +159,12 @@ const resourceRoleSpecialChange = ({ data, checks, checkedKeys, menuTreeData, re
    * 当取消勾选工具管理菜单时，访问凭据取消只读
    */
 
-  // checkedKeys 存储了当前选中的id，id在menutreeData中，这是一个树结构，通过item.id 进行匹配，需要找到所有在checkedKeys中的节点的name
-  const checkedNames = [];
-  // 遍历 menuTreeData 查找所有在 checkedKeys 中的节点名称
-  const traverseGetName = (nodes) => {
-    if (!nodes || !Array.isArray(nodes)) return;
-
-    for (const node of nodes) {
-      // 如果节点的id在checkedKeys中，则将其name添加到checkedNames数组中
-      if (checkedKeys.includes(node.id)) {
-        checkedNames.push(node.name);
-      }
-
-      // 递归遍历子节点
-      if (node.children && node.children.length > 0) {
-        traverseGetName(node.children);
-      }
-    }
-  };
-
-  traverseGetName(menuTreeData);
-
-  // 遍历 menuTreeData 查找 name === '工具管理，设备管控, mib' 的节点
+  // 遍历 menuTreeData 查找 name === 'tool' 的节点
   const traverse = (nodes) => {
     if (!nodes || !Array.isArray(nodes)) return null;
 
     for (const node of nodes) {
-      // 工具管理，设备管控, mib
+      // 工具管理，设备管控
       if (visitKeyLinkage[1].includes(node.name)) {
         // 当checks为true时，将tool节点disabled改为true
         if (checks) {
@@ -207,7 +176,9 @@ const resourceRoleSpecialChange = ({ data, checks, checkedKeys, menuTreeData, re
         } else {
           // 当取消勾选工具管理菜单时，访问凭据取消只读
           // node.disabled = false;
-          enableVisitKey({ menuTreeData, checkedNames });
+          if (data.name !== 'ciSetting') {
+            enableVisitKey({ menuTreeData });
+          }
         }
         break;
       }
@@ -262,17 +233,7 @@ const selectAndDisableVisitKey = ({ data, menuTreeData, refMenuTree, permissionI
 };
 
 // 辅助方法：启用访问凭据菜单（取消只读）
-const enableVisitKey = ({ menuTreeData, checkedNames }) => {
-  // 添加一个判断条件，如果checkedNames中有visitKeyLinkage[0],
-  // 且checkedNames中有至少一项在visitKeyLinkage[1],那么不去enableVisitKey
-  const hasVisitKey = checkedNames.includes(visitKeyLinkage[0][0]);
-  const hasLinkedItem = visitKeyLinkage[1].some(item => checkedNames.includes(item));
-
-  // 只有当checkedNames中不同时包含visitKey和联动项时，才启用visitKey
-  if (hasVisitKey && hasLinkedItem) {
-    return;
-  }
-
+const enableVisitKey = ({ menuTreeData }) => {
   const traverse = (nodes) => {
     if (!nodes || !Array.isArray(nodes)) return null;
 
@@ -310,5 +271,4 @@ export {
   checkResourceRoleChange,
   resourceRoleSpecialChange,
   validateOnSave,
-  applyNodeDisableRules,
 }
