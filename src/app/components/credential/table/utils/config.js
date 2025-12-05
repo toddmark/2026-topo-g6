@@ -1,17 +1,22 @@
 export const getTableConfig = (params = {}) => {
   const { vm, ifShowSelection } = params;
+  const nameColumn = {
+    name: "name",
+    label: "凭据标识",
+    width: 100,
+    sortable: false,
+  };
+
+  if (vm.$hasPermission("resource:credential:view")) {
+    nameColumn.type = "router";
+    nameColumn.router = { name: "visitKeyDetail", params: "name" };
+  }
+
   const tableConfig = {
     selectMode: ifShowSelection ? "multi" : false,
     height: 500,
     columns: [
-      {
-        name: "name",
-        label: "凭据标识",
-        width: 100,
-        type: "router",
-        router: { name: "visitKeyDetail", params: "name" },
-        sortable: false,
-      },
+      nameColumn,
       {
         name: "protocol",
         label: "协议类型",
