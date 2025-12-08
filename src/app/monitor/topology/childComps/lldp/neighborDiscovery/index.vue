@@ -7,7 +7,10 @@
     @close="handleClose"
   >
     <div class="lldp-neighbor-discovery-container">
-      <Topograph />
+        <Topograph />
+      </div>
+    <div slot="footer" class="dialog-footer">
+      <hite-button @click="handleClose">关闭</hite-button>
     </div>
   </hite-dialog>
 </template>

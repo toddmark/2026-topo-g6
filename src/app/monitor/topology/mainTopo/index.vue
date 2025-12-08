@@ -111,6 +111,7 @@
       v-if="neighborDiscoveryVisible"
       ref="neighborDiscovery"
       :visible.sync="neighborDiscoveryVisible"
+      :graph="graph"
     />
     <ResourcePerformanceView ref="resourcePerformanceView" @refreshTopo="refreshTopo" />
     <CurrAlarmDialog ref="currAlarmDialog" />
