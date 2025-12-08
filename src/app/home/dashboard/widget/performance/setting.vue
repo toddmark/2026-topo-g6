@@ -45,26 +45,26 @@
                   </hite-col>
                 </hite-row>
                 <hite-row>
-                  <hite-col :span="12">
-                    <hite-form-item label="时间范围" prop="timeRange">
-                      <hite-select v-model="form.timeRange" :options="timeRangeOptions" @change="timeRangeChange"></hite-select>
-                    </hite-form-item>
-                  </hite-col>
-                  <hite-col :span="12" v-if="form.timeRange === 'custom'">
-                    <div class="no-label-item">
-                      <el-date-picker
-                        v-model="form.dateTimeRange"
-                        type="datetimerange"
-                        range-separator="至"
-                        start-placeholder="开始日期"
-                        end-placeholder="结束日期"
-                        :picker-options="pickerOptions"
-                        :default-time="['00:00:00', '00:00:00']"
-                        format="yyyy-MM-dd HH:mm:ss"
-                        >
-                      </el-date-picker>
-                    </div>
-                  </hite-col>
+                  <hite-form-item label="时间范围" prop="timeRange">
+                    <hite-col :span="12">
+                        <hite-select v-model="form.timeRange" :options="timeRangeOptions" @change="timeRangeChange"></hite-select>
+                    </hite-col>
+                    <hite-col :span="12" v-if="form.timeRange === 'custom'">
+                      <div class="no-label-item">
+                        <el-date-picker
+                          v-model="form.dateTimeRange"
+                          type="datetimerange"
+                          range-separator="至"
+                          start-placeholder="开始日期"
+                          end-placeholder="结束日期"
+                          :picker-options="pickerOptions"
+                          :default-time="['00:00:00', '00:00:00']"
+                          format="yyyy-MM-dd HH:mm:ss"
+                          >
+                        </el-date-picker>
+                      </div>
+                    </hite-col>
+                  </hite-form-item>
                   <hite-col :span="12" v-if="form.timeRange === 'few'">
                     <div class="no-label-item">
                       <div class="input-number-item">
@@ -74,7 +74,7 @@
                     </div>
                   </hite-col>
                 </hite-row>
-              </main> 
+              </main>
             </hite-collapse-item>
           </hite-collapse>
         </hite-form>

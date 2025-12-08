@@ -7,6 +7,7 @@ export const createHostToSoftwareEdge = ({ sourceNode, targetNode, self }) => {
       arrow: "topo-line",
       isVirtualEdge: true,
       disableLineDash: true,
+      lineLinkType: "hostToSoftware",
     },
     source: "",
     target: "",

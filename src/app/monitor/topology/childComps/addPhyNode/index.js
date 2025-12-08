@@ -443,7 +443,20 @@ export default {
       });
     },
 
+    clearHostToSoftwareLink() {
+      // 清理拓扑图中 model.config.lineLinkType === 'hostToSoftware' 的线路
+      const edges = this.graph.getEdges();
+      edges.forEach(edge => {
+        const model = edge.getModel();
+        if (model.config && model.config.lineLinkType === 'hostToSoftware') {
+          setTimeout(() => {
+            this.graph.removeItem(edge);
+          },0)
+        }
+      });
+    },
     createHostToSoftwareLink(options) {
+      console.log(`☢️ ~ createHostToSoftwareLink ~ options:`, options)
       try {
         // *该方法创建的均为示意链路，表示主机与软件之间的关联关系
         // *无需考虑重复划线。因为基于新建图元的处理且该链路不做存储
@@ -476,6 +489,25 @@ export default {
               let needToHide = false;
               const sourceModel = sourceNode.getModel();
               const targetModel = targetNode.getModel();
+
+              // 新增逻辑：如果节点在一侧折叠的分组中，连线指向分组而不是节点
+              let actualSourceNode = sourceNode;
+              let actualTargetNode = targetNode;
+
+              if (sourceModel.parentId) {
+                const sourceCombo = this.graph.findById(sourceModel.parentId);
+                if (sourceCombo && sourceCombo.getModel().collapsed) {
+                  actualSourceNode = sourceCombo;
+                }
+              }
+
+              if (targetModel.parentId) {
+                const targetCombo = this.graph.findById(targetModel.parentId);
+                if (targetCombo && targetCombo.getModel().collapsed) {
+                  actualTargetNode = targetCombo;
+                }
+              }
+
               if (sourceModel.parentId && targetModel.parentId) {
                 const sourceCombo = this.graph.findById(sourceModel.parentId);
                 const targetCombo = this.graph.findById(targetModel.parentId);
@@ -483,11 +515,13 @@ export default {
                   needToHide = true;
                 }
               }
+
               const edge = createHostToSoftwareEdge({
-                sourceNode,
-                targetNode,
+                sourceNode: actualSourceNode,
+                targetNode: actualTargetNode,
                 self: this,
               });
+              console.log(`☢️ ~ createHostToSoftwareLink ~ edge:`, edge)
               // 如果画的线已经存在，那么不画
               let ifExist = allEdges.find(
                 (item) => item.source === edge.source && item.target === edge.target,

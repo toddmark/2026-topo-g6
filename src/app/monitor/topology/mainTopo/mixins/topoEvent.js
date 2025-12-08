@@ -596,8 +596,11 @@ export default {
           // }, 0)
 
           if (collapsed) {
+            this.$refs.addPhyNode?.clearHostToSoftwareLink();
             mergeComboEdges({ vm: this, graph: this.graph, combo: item });
           } else {
+            this.$refs.addPhyNode?.clearHostToSoftwareLink();
+            this.$refs.addPhyNode?.createHostToSoftwareLink({ event: "initG6" });
             this.sortLayerOrder();
           }
         }

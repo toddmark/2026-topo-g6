@@ -101,6 +101,7 @@ export default {
 
     .el-alert__title {
       color: var(--basic-font-color);
+      font-size: 14px;
     }
   }
 }

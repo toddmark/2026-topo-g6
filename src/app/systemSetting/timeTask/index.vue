@@ -51,7 +51,6 @@
       title="执行记录"
       :visible.sync="dialogRecord"
       width="1000px"
-      height="80%"
       @close="closeRecord"
     >
       <div class="dialog-wrapper">
@@ -62,6 +61,7 @@
             :page="recordPage"
             :searchBar="false"
             v-loading="loading"
+            @load="getRecordList"
           >
             <template #headers>
               <hite-button
@@ -277,6 +277,7 @@ export default {
       dialogRecord: false,
       filter: null,
       recordTableConfig: {
+        propHeight: 500,
         selectMode: this.searchBar ? "multi" : false,
         refresh: {
           topics: "task_record",
@@ -509,9 +510,13 @@ export default {
         order: "",
         sort: { column: "finishedTime", order: "desc" },
       };
-
+    },
+    getRecordList(config) {
       this.loading = true;
-      timeTaskService.getTaskRecordPage(this.filter).then((res) => {
+      if (config.filters?.length === 0) {
+        config.filters = this.filter.filters;
+      }
+      timeTaskService.getTaskRecordPage(config).then((res) => {
         this.loading = false;
         if (res.status === 200) {
           this.recordPage = res.data.rows;

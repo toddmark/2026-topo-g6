@@ -49,6 +49,7 @@ export default {
       showIndicatorItem: null,
       targetUnit: '',
       splitSign: ":::",
+      dictionaryCache: {},
     }
   },
   computed: {
@@ -76,6 +77,7 @@ export default {
     },
   },
   created() {
+    this.dictionaryCache = this.$store.getters.dictionaryInfo
     const defaultIndicator = this.settingData.orderItem.split('#')[0]
     const defaultIndicatorItem = this.settingData.orderItem.split('#')[1]
     this.showIndicatorItem = this.settingData.showItemsArray.find(item => item.indicatorName == defaultIndicator && item.name == defaultIndicatorItem)
@@ -342,4 +344,5 @@ export default {
 
   }
 }
+
 </style>

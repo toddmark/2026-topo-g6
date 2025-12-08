@@ -111,6 +111,10 @@ export default {
   computed: {
     unSelectedIndicatorItemsPage() {
       return this.indicatorItemsPage.filter(item => {
+        console.log('item',item.dict);
+        if (["link_status"].includes(item.dict)) {
+          return false;
+        }
         if(!this.form.selIndicatorItemsPage || this.form.selIndicatorItemsPage.length == 0) {
           return true
         } else {

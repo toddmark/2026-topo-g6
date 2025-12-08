@@ -5,6 +5,7 @@ import registryTopoNodeCard from "../../g6Assets/topoNodeCard";
 import registryTopoNodeTerminal from "../../g6Assets/topoNodeTerminal";
 import registryTopoCombo from "../../g6Assets/topoCombo";
 import registryTopoEdge from "../../g6Assets/topoEdge";
+import { registerBehavior } from "../../g6Assets/topoBehavior";
 // import registryLayoutTree from "../../g6Assets/layout/tree";
 import tooltip from "../../g6Assets/tooltip";
 import {
@@ -22,7 +23,7 @@ import { alarmStatistic, getAlarmList } from "@/api/topology";
 import { cloneDeep } from "lodash";
 import GraphTool from "../../g6Class/graph.c.js";
 import NodeTool from "../../g6Class/node.c.js";
-import { isLowResolution } from '@/utils';
+import { isLowResolution, getArray } from '@/utils';
 import CollapseEdge from "../../g6Class/edgeClass/collapseEdge.c";
 
 export default {
@@ -70,6 +71,8 @@ export default {
         ALARMLEVEL: this.__getTopoAlarmLevel(),
         ref: this,
       });
+
+      registerBehavior();
 
       // registryLayoutTree();
 
@@ -240,9 +243,6 @@ export default {
               type: "zoom-canvas",
               enableOptimize: this.topoData.nodes.length > 50,
               shouldBegin: () => {
-                if (this.mode === "widget") {
-                  return false;
-                }
                 return true;
               },
             },
@@ -250,9 +250,6 @@ export default {
               type: "drag-canvas",
               enableOptimize: this.topoData.nodes.length > 50,
               shouldBegin: () => {
-                if (this.mode === "widget") {
-                  return false;
-                }
                 return true;
               },
             },
@@ -260,12 +257,6 @@ export default {
               type: this.mode !== 'widget' ? "brush-select" : "",
               includeCombos: true,
               shouldUpdate: brushSelectShouldUpdate,
-            },
-            {
-              type: "drag-node",
-              shouldBegin: dragNodeShouldBegin,
-              shouldUpdate: dragNodeUpdate,
-              shouldEnd: dragNodeShouldEnd,
             },
             {
               type: "click-select",
@@ -281,12 +272,37 @@ export default {
             },
             // "drag-combo",
             {
-              type: "drag-combo",
-              shouldUpdate: (e, targetItem) => {
-                return dragComboShouldUpdate(e, targetItem, this);
+              type: "drag-selected-items",
+              shouldBegin: dragNodeShouldBegin,
+              shouldUpdate: (e, targetItem, self) => {
+                if (!targetItem) {
+                  return true;
+                }
+
+                // 判断是node还是combo
+                const type = targetItem?.getType();
+
+                if (type === "node") {
+                  return dragNodeUpdate(e, targetItem, self);
+                } else if (type === "combo") {
+                  return dragComboShouldUpdate(e, targetItem, self);
+                }
               },
-              shouldEnd: (e, targetItem) => {
-                return dragComboShouldEnd(e, targetItem, this);
+              shouldEnd: (e, targetItem, self) => {
+                if (!targetItem) {
+                  // 拖动的是节点
+                  return true;
+                }
+
+                const targetCombos = getArray(self.targetCombos);
+
+                // 如果当前拖动的是combo
+                if (targetCombos.length > 0) {
+                  return dragComboShouldEnd(e, targetItem, self);
+                } else {
+                  // 拖动的是节点
+                  return dragNodeShouldEnd(e, targetItem, self);
+                }
               },
             },
             // "collapse-expand-combo",
@@ -306,23 +322,42 @@ export default {
               shouldUpdate: brushSelectShouldUpdate,
             },
             {
-              type: "drag-node",
-              shouldUpdate: dragNodeUpdate,
-              shouldEnd: dragNodeShouldEnd,
-            },
-            {
               type: "click-select",
               multiple: true,
               trigger: "ctrl",
             },
             // "drag-combo",
             {
-              type: "drag-combo",
-              shouldUpdate: (e, targetItem) => {
-                return dragComboShouldUpdate(e, targetItem, this);
+              type: "drag-selected-items",
+              shouldUpdate: (e, targetItem, self) => {
+                if (!targetItem) {
+                  return true;
+                }
+
+                // 判断是node还是combo
+                const type = targetItem?.getType();
+
+                if (type === "node") {
+                  return dragNodeUpdate(e, targetItem, self);
+                } else if (type === "combo") {
+                  return dragComboShouldUpdate(e, targetItem, self);
+                }
               },
-              shouldEnd: (e, targetItem) => {
-                return dragComboShouldEnd(e, targetItem, this);
+              shouldEnd: (e, targetItem, self) => {
+                if (!targetItem) {
+                  // 拖动的是节点
+                  return true;
+                }
+
+                const targetCombos = getArray(self.targetCombos);
+
+                // 如果当前拖动的是combo
+                if (targetCombos.length > 0) {
+                  return dragComboShouldEnd(e, targetItem, self);
+                } else {
+                  // 拖动的是节点
+                  return dragNodeShouldEnd(e, targetItem, self);
+                }
               },
             },
             // "collapse-expand-combo",

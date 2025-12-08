@@ -3,15 +3,15 @@
     <!-- -->
     <div class="content">
       <div class="icon-line">
-        <svg-icon class="icon-left" icon-class="a-Group2894"></svg-icon>
-        <span class="info"> 是否确认删除？ </span>
+        <!-- <svg-icon class="icon-left" icon-class="a-Group2894"></svg-icon> -->
+        <span class="info"> 是否确认删除所选图元？ </span>
       </div>
       <p v-if="isResource" class="tip">
         <hite-checkbox v-model="checkDeleteResource" class="tip-checkbox" />
         <span class="tip-p">
-          同时删除资源
+          同时彻底删除资源
         </span>
-        <div v-if="checkDeleteResource" class="bottom-tip">
+        <div class="bottom-tip">
           <i class="el-icon-info" style="color: #4297ec;"></i>&ensp;彻底删除所选资源且相关的实时告警会自动恢复
         </div>
       </p>
@@ -27,7 +27,7 @@
 import resourceService from "@/api/cmdb/resourceService";
 
 export default {
-  name: 'DeleteDialog',
+  name: 'ContextMenuDeleteDialog',
   props: {
     topoRef: {
       type: Object,
@@ -159,11 +159,12 @@ export default {
 <style lang="scss" scoped>
 .content {
   padding: 20px 40px;
-  font-size: 16px;
+  font-size: 14px;
   color: var(--basic-font-color);
 
   .icon-line {
     display: flex;
+    margin-left: 40px;
   }
 
   .icon-left {
@@ -182,15 +183,9 @@ export default {
     display: flex;
   }
 
-  .tip-checkbox {
-    ::v-deep .el-checkbox__inner {
-      zoom: 1.5;
-    }
-  }
-
   .tip-p {
     display: inline-block;
-    margin-left: 10px;
+    margin-left: 5px;
     width: 290px;
   }
 

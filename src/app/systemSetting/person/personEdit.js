@@ -160,7 +160,10 @@ export default {
     },
     personAdd() {
       this.$toPage({
-        name: 'personAdd'
+        name: 'personAdd',
+        params: {
+          departmentId: this.form.departmentId
+        }
       });
     },
     openDepartmentDialog() {
