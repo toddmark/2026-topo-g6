@@ -452,7 +452,13 @@ const getNodes = (mainTopo, event) => {
       }
 
       const notRefresh = ["macDevice", "hubDevice"];
-      if (physicsNodes.some(item => !notRefresh.includes(item.getModel().resourceClass))) {
+      // 检查 physicsNodes 数组中是否存在至少一个节点，该节点的 resourceClass 不在 notRefresh 数组中。
+      const hasRefreshableNodes = physicsNodes.some(
+        (item) => !notRefresh.includes(item.getModel().resourceClass)
+      );
+
+      // 只有当存在可刷新的设备节点且用户非资源角色权限时，才会添加"设备刷新"菜单项
+      if (hasRefreshableNodes && !mainTopo.$isResourceRole()) {
 
         // NMS2-9627 拓扑图框选多个设备后，右键，描述应该为设备刷新
         result.push({
