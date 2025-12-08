@@ -2,12 +2,15 @@
   <div class="topo-graph-container">
     <div class="topo-graph-wrapper">
       <!-- 工具栏 -->
-      <TopoToolbar />
+      <TopoToolbar
+        :lldp-graph="getLldpGraph()"
+        :topoCanvasRef="$refs.topoCanvas"
+      />
 
       <!-- 主体内容区域 -->
       <div class="main-content">
         <!-- 拓扑图展示区域 - 使用封装后的组件 -->
-        <TopoCanvas ref="topoGraph" />
+        <TopoCanvas ref="topoCanvas" />
 
         <!-- 可折叠的右侧列表抽屉 - 使用封装后的组件 -->
         <TopoDrawer

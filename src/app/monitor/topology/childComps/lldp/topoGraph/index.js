@@ -4,19 +4,19 @@ import TopoCanvas from "./canvas/index.vue";
 
 export default {
   name: "TopoGraph",
+  props: {
+  },
+  inject: {
+    graph: { default: null },
+    topologyId: { default: '' }
+  },
   components: {
     TopoToolbar,
     TopoDrawer,
     TopoCanvas
   },
-  inject: {
-    graph: { default: null }
-  },
-  props: {
-  },
   data() {
     return {
-      isFullScreen: false,
       drawerExpanded: false,
       dialogVisible: false,
       deviceList: [
@@ -49,6 +49,10 @@ export default {
     viewDeviceDetail(device) {
       // 查看设备详情
       console.log("查看设备详情:", device);
+    },
+    getLldpGraph() {
+      // 通过ref获取TopoCanvas组件中的lldpGraph对象
+      return this.$refs.topoCanvas?.lldpGraph;
     },
   },
 };

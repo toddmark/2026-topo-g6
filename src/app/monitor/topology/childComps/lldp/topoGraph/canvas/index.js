@@ -63,9 +63,8 @@ export default {
                 return true;
               },
             },
-            {
-              type: "drag-node",
-            }
+            "drag-node",
+            "brush-select",
           ],
         },
         defaultNode: {
@@ -159,6 +158,9 @@ export default {
       });
       this.lldpGraph.data(this.topoData);
       this.lldpGraph.render();
+      this.lldpGraph.on("afteranimate", (evt) => {
+        this.lldpGraph.fitView(20, false, true);
+      });
     },
 
     getComputedTopoData(graph) {
@@ -170,6 +172,14 @@ export default {
 
       // 调用抽象的计算规则方法
       return filterTopoDataBySelection(graph);
+    },
+    fullscreen() {
+      const mountedDom = document.getElementById("lldpGraph");
+      mountedDom.requestFullscreen();
+      setTimeout(() => {
+        const body = document.body;
+        this.lldpGraph.changeSize(body.clientWidth, body.clientHeight);
+      }, 100);
     }
   }
 };

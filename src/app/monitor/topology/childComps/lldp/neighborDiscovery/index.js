@@ -25,17 +25,18 @@ export default {
       }
     },
   },
+  provide() {
+    return {
+      graph: this.graph,
+      topologyId: this.topologyId
+    }
+  },
   data() {
     return {
       renderData: {
         nodes: [],
         edges: []
       }
-    }
-  },
-  provide() {
-    return {
-      graph: this.graph
     }
   },
   watch: {

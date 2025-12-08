@@ -13,7 +13,6 @@
   width: 100%;
   height: 600px;
   flex: 1;
-  background-color: #fff;
   overflow: hidden;
   position: relative;
 
@@ -24,6 +23,7 @@
     height: 100%;
     color: #999;
     font-size: 18px;
+    background-color: var(--basic-bg-color);
   }
   ::v-deep {
     .lldp-topo-tools-minimap {
@@ -32,6 +32,7 @@
       right: 10px;
       border: 1px solid #e2e2e2;
       background: var(--basic-bg-color);
+      display: none;
     }
   }
 }

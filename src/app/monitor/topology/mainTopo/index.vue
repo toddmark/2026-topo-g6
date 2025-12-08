@@ -112,6 +112,7 @@
       ref="neighborDiscovery"
       :visible.sync="neighborDiscoveryVisible"
       :graph="graph"
+      :topologyId="currentTopoId"
     />
     <ResourcePerformanceView ref="resourcePerformanceView" @refreshTopo="refreshTopo" />
     <CurrAlarmDialog ref="currAlarmDialog" />
