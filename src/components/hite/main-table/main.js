@@ -550,9 +550,9 @@ export default {
                   newFilters.push(this.__newFilter(newCondition));
                 }
                 console.log(newFilters)
-                config.filters.push(this.__andFilters(config.filters, { filters: newFilters, condition: "AND" }));
+                let newObj2 = { filters: newFilters, condition: "AND" };
+                config.filters.push(JSON.parse(JSON.stringify(newObj2)));
               } else {
-                console.log(config.filters)
                 config.filters.push(JSON.parse(JSON.stringify(newobj)));
               }
             }
