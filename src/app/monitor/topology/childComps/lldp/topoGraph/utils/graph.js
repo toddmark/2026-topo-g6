@@ -1,11 +1,33 @@
+// 通用函数：剔除节点和边中的alarmCount属性
+const removeAlarmCount = (topoData) => {
+  // 处理节点，剔除alarmCount属性
+  const processedNodes = topoData.nodes.map(node => {
+    const newNode = { ...node };
+    delete newNode.alarmCount;
+    return newNode;
+  });
+
+  // 处理边，剔除alarmCount属性
+  const processedEdges = topoData.edges.map(edge => {
+    const newEdge = { ...edge };
+    delete newEdge.alarmCount;
+    return newEdge;
+  });
+
+  return { nodes: processedNodes, edges: processedEdges };
+};
+
 // 抽象的计算规则方法，用于处理拓扑数据筛选
 const filterTopoDataBySelection = (graph) => {
   // 获取所有选中的节点
   const selectedNodes = graph.findAllByState("node", "selected");
+  // 获取完整拓扑数据
+  const fullTopoData = graph.save();
 
-  // 如果没有选中的节点，返回完整拓扑图
+  // 如果没有选中的节点，返回处理后的完整拓扑图（剔除alarmCount属性）
   if (selectedNodes.length === 0) {
-    return graph.save();
+    const processedData = removeAlarmCount(fullTopoData);
+    return structuredClone(processedData);
   }
 
   // 收集所有需要保留的节点ID
@@ -25,8 +47,6 @@ const filterTopoDataBySelection = (graph) => {
     });
   });
 
-  // 获取完整拓扑数据
-  const fullTopoData = graph.save();
 
   // 筛选需要保留的节点
   const filteredNodes = fullTopoData.nodes.filter((node) =>
@@ -38,11 +58,12 @@ const filterTopoDataBySelection = (graph) => {
     return nodeIds.has(edge.source) && nodeIds.has(edge.target);
   });
 
-  // 返回筛选后的拓扑数据
-  return {
-    nodes: filteredNodes,
-    edges: filteredEdges,
-  };
+  // 构建筛选后的拓扑数据
+  const filteredData = { nodes: filteredNodes, edges: filteredEdges };
+
+  // 剔除alarmCount属性并返回
+  const processedData = removeAlarmCount(filteredData);
+  return structuredClone(processedData);
 };
 
 export { filterTopoDataBySelection };

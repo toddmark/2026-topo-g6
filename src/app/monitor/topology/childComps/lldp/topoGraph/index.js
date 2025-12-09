@@ -52,7 +52,8 @@ export default {
     },
     getLldpGraph() {
       // 通过ref获取TopoCanvas组件中的lldpGraph对象
-      return this.$refs.topoCanvas?.lldpGraph;
+      // 确保每次都返回最新的实例，避免dialog重新打开后使用已销毁的实例
+      return this.$refs?.topoCanvas?.lldpGraph;
     },
   },
 };

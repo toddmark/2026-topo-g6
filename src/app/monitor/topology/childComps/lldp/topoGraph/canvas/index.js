@@ -16,10 +16,24 @@ export default {
   computed: {
     topoData() {
       return this.getComputedTopoData(this.graph);
+    },
+    getLldpGraph() {
+      // 返回当前lldpGraph实例，确保每次获取的都是最新的
+      return this.lldpGraph;
     }
   },
   mounted() {
     this.initGraph();
+  },
+  beforeDestroy() {
+    if (this.lldpGraph) {
+      this.lldpGraph.destroy();
+      this.lldpGraph = null;
+    }
+    if (this.minimap) {
+      this.minimap.destroy();
+      this.minimap = null;
+    }
   },
   methods: {
     getParentSize() {
@@ -30,8 +44,8 @@ export default {
       }
     },
     initGraph() {
-      this.lldpGraph = this.graph;
-      if (!this.lldpGraph) {
+      // 确保每次都创建新的graph实例，避免使用已销毁的实例
+      if (!this.graph) {
         return;
       }
       const adjustSize = this.getParentSize();
@@ -40,6 +54,7 @@ export default {
         className: "lldp-topo-tools-minimap",
       });
       let plugins = [this.minimap];
+      // 创建新的G6.Graph实例
       this.lldpGraph = new G6.Graph({
         container: "lldpGraph", // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
         width: adjustSize.width, // Number，必须，图的宽度
@@ -158,6 +173,7 @@ export default {
       });
       this.lldpGraph.data(this.topoData);
       this.lldpGraph.render();
+      this.lldpGraph.fitView(50);
       this.lldpGraph.on("afteranimate", (evt) => {
         this.lldpGraph.fitView(20, false, true);
       });

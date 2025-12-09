@@ -6,14 +6,18 @@ import { getAlignType, getSpecialNodes, shouldLayoutNodes } from "@/app/monitor/
 export default {
   name: "TopoToolbar",
   props: {
-    lldpGraph: {
+    parentVm: {
       type: Object,
       default: null,
-    },
-    topoCanvasRef: {
-      type: Object,
-      default: null,
-    },
+    }
+  },
+  watch: {},
+
+  computed: {
+    lldpGraph() {
+      // 确保topoCanvasRef存在且getLldpGraph方法可用
+      return this.parentVm.$refs.topoCanvas?.getLldpGraph || null;
+    }
   },
   inject: {
     topologyId: { default: '' }
@@ -36,7 +40,9 @@ export default {
   },
   methods: {
     clickToolItem(keyword) {
+      // 确保lldpGraph存在且有效
       if (!this.lldpGraph) {
+        console.warn('TopoToolbar: lldpGraph is not valid', this.lldpGraph);
         return;
       }
 
@@ -69,7 +75,7 @@ export default {
           break;
 
         case "fullscreen":
-          this.topoCanvasRef.fullscreen();
+          this.parentVm.$refs.topoCanvas.fullscreen();
           break;
 
         case "eagleEye":
