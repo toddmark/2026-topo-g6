@@ -17,7 +17,7 @@ export default {
   },
   data() {
     return {
-      drawerExpanded: false,
+      drawerExpanded: true,
       dialogVisible: false,
       deviceList: [
         // 示例数据

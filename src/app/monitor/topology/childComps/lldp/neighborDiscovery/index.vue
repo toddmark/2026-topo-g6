@@ -2,7 +2,7 @@
   <hite-dialog
     :visible="visible"
     :title="title"
-    width="80%"
+    width="70%"
     height="80%"
     @close="handleClose"
   >

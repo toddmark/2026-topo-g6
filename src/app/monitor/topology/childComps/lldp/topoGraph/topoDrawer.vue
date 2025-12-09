@@ -1,43 +1,55 @@
 <template>
   <!-- 可折叠的右侧列表抽屉 -->
-  <div
-    class="drawer-container"
-    :class="{ 'drawer-expanded': drawerExpanded }"
-  >
-    <div class="drawer-toggle" @click="toggleDrawer">
-      <i
-        :class="
-          drawerExpanded ? 'el-icon-arrow-right' : 'el-icon-arrow-left'
-        "
-      ></i>
+  <div class="drawer-container" :class="{ 'drawer-expanded': drawerExpanded }">
+    <div class="drawer-toggle">
+      <svg-icon
+        :icon-class="switchIcon"
+        :key="switchIcon"
+        style="width: 10px; height: 120px; margin-left: -10px"
+        @click="toggleDrawer"
+      />
     </div>
     <div class="drawer-content" v-if="drawerExpanded">
+      <drawer-list></drawer-list>
     </div>
   </div>
 </template>
 
 <script>
+import DrawerList from './drawerList/index.vue';
+
 export default {
-  name: 'TopoDrawer',
+  name: "TopoDrawer",
+  components: {
+    DrawerList
+  },
   props: {
     drawerExpanded: {
       type: Boolean,
-      default: true
+      default: true,
     },
     deviceList: {
       type: Array,
-      default: () => []
+      default: () => [],
     },
     connectionList: {
       type: Array,
-      default: () => []
-    }
+      default: () => [],
+    },
+  },
+  computed: {
+    switchIcon() {
+      return (
+        (this.drawerExpanded ? "to-left" : "to-right") +
+        (this.$$theme === "light" ? "-light" : "-dark")
+      );
+    },
   },
   methods: {
     toggleDrawer() {
-      this.$emit('toggle-drawer');
-    }
-  }
+      this.$emit("toggle-drawer");
+    },
+  },
 };
 </script>
 
@@ -51,27 +63,22 @@ export default {
   z-index: 100;
   display: flex;
 
-  &.drawer-expanded {
-    width: 300px;
-  }
 }
 
 .drawer-toggle {
+  rotate: 180deg;
   width: 20px;
-  background-color: #e0e0e0;
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
   transition: background-color 0.3s;
-
-  &:hover {
-    background-color: #d0d0d0;
+  svg {
+    cursor: pointer;
   }
 }
 
 .drawer-content {
-  width: 280px;
+  width: 500px;
   background-color: #fff;
   box-shadow: -2px 0 8px rgba(0, 0, 0, 0.15);
   overflow-y: auto;
