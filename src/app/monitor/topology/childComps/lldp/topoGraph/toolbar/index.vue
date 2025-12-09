@@ -97,52 +97,8 @@
         <span class="tools-item">
           <el-popover placement="bottom-start" v-model="helpVisible">
             <div class="help-lldp">
-              <div class="help-item">
-                <div class="help-item-img">
-                  <svg-icon
-                    icon-class="lldp-add-link"
-                    style="width: 60px; height: 20px"
-                  />
-                </div>
-                <div class="help-item-text">待添加链路</div>
-              </div>
-
-              <div class="help-item">
-                <div class="help-item-img">
-                  <svg-icon
-                    icon-class="lldp-question-link"
-                    style="width: 60px; height: 14px"
-                  />
-                </div>
-                <div class="help-item-text">待变更链路</div>
-              </div>
-
-              <div class="help-item">
-                <div class="help-item-img">
-                  <img src="@static/images/topo/help/rBlockPort.svg" alt="" />
-                </div>
-                <div class="help-item-text">阻塞链路与端口</div>
-              </div>
-
-              <div class="help-item">
-                <div class="help-item-img" style="height: 40px">
-                  <svg-icon
-                    icon-class="lldp-unknown-equipment"
-                    style="width: 40px; height: 40px"
-                  />
-                </div>
-                <div class="help-item-text">未监控设备</div>
-              </div>
-
-              <div class="help-item">
-                <div class="help-item-img">
-                  <svg-icon
-                    icon-class="lldp-lldp-num"
-                    style="width: 31px; height: 20px"
-                  />
-                </div>
-                <div class="help-item-text">LLDP条目数</div>
-              </div>
+              <!-- 自定义插槽 -->
+              <slot name="help-slot"></slot>
             </div>
             <hite-svg-theme slot="reference" icon="#icon-a-ziyuan1" />
           </el-popover>
@@ -332,6 +288,54 @@
     .el-cascader-menu {
       .el-cascader-node {
         background-color: var(--basic-bg-color);
+      }
+    }
+  }
+}
+.help-lldp {
+  padding: 0;
+  width: 300px;
+}
+.help-container {
+  padding: 10px;
+  padding-bottom: 0;
+
+  .help-item-title {
+    padding-left: 10px;
+    border-left: 2px solid #1890FF;
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--basic-font-color);
+    margin-bottom: 10px;
+  }
+
+  .help-item-desc {
+    font-size: 14px;
+    color: var(--basic-font-color);
+    margin-bottom: 5px;
+    line-height: 1.5;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #D9D9D9;
+  }
+
+  .img-container {
+    padding-top: 10px;
+    .list-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 10px;
+
+      .help-item-img {
+        width: 32px;
+        height: 32px;
+        margin-right: 10px;
+        margin-top: 2px;
+      }
+
+      .help-item-text {
+        font-size: 14px;
+        color: var(--basic-font-color);
+        line-height: 1.5;
       }
     }
   }

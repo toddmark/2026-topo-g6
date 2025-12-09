@@ -214,10 +214,11 @@ async function contextEvent({ mainTopo, type, model, event }) {
 
     // 连接设备
     case "downLinkNode":
-      const { resourceId: id } = model;
-      mainTopo.downLinkConfig.id = id;
-      mainTopo.downLinkConfig.visible = true;
-      mainTopo.downLinkConfig.model = model;
+      // const { resourceId: id } = model;
+      // mainTopo.downLinkConfig.id = id;
+      // mainTopo.downLinkConfig.visible = true;
+      // mainTopo.downLinkConfig.model = model;
+      mainTopo.interconnectionDeviceVisible = true;
       break;
 
     case "deviceControl":

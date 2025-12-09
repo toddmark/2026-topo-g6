@@ -114,6 +114,13 @@
       :graph="graph"
       :topologyId="currentTopoId"
     />
+    <InterconnectionDevice
+      v-if="interconnectionDeviceVisible"
+      ref="interconnectionDevice"
+      :visible.sync="interconnectionDeviceVisible"
+      :graph="graph"
+      :topologyId="currentTopoId"
+    />
     <ResourcePerformanceView ref="resourcePerformanceView" @refreshTopo="refreshTopo" />
     <CurrAlarmDialog ref="currAlarmDialog" />
     <ImportPosition
@@ -178,6 +185,7 @@ import DeviceControlVue from "@/app/components/DeviceControl/index.vue";
 import DeviceRefresh from "../childComps/deviceRefresh/index.vue";
 import LinkRefresh from "../childComps/linkRefresh/index.vue";
 import NeighborDiscovery from "../childComps/lldp/neighborDiscovery/index.vue";
+import InterconnectionDevice from "../childComps/lldp/interconnectionDevice/index.vue";
 
 
 import CurrAlarmDialog from "../childComps/CurrAlarmDialog/index.vue";
@@ -336,6 +344,7 @@ export default {
     DeviceRefresh,
     LinkRefresh,
     NeighborDiscovery,
+    InterconnectionDevice,
     SyncDialog,
     GlobalConfigVue,
     LldpViewVue,
@@ -412,6 +421,7 @@ export default {
       lldpViewVisible: false,
       needToFitview: false,
       neighborDiscoveryVisible: false,
+      interconnectionDeviceVisible: false,
       miniMapInstance: null, // G6.Minimap
       resData: {},
     };

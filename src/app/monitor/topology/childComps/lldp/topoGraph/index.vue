@@ -4,7 +4,12 @@
       <!-- 工具栏 -->
       <TopoToolbar
         :parentVm="this"
-      />
+      >
+        <!-- 传递插槽内容给 TopoToolbar -->
+        <template #help-slot>
+          <slot name="help-slot"></slot>
+        </template>
+      </TopoToolbar>
 
       <!-- 主体内容区域 -->
       <div class="main-content">

@@ -1,9 +1,11 @@
 import Topograph from "../topoGraph/index.vue";
+import HelpSolt from './partial/helpSolt.vue'
 
 export default {
   name: 'LldpNeighborDiscovery',
   components: {
-    Topograph
+    Topograph,
+    HelpSolt
   },
   props: {
     visible: {
