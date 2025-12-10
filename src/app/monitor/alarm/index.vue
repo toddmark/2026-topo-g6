@@ -206,7 +206,7 @@
     />
     <hite-dialog
       class="common-dialog"
-      title="告警延迟"
+      title="延迟告警"
       :visible.sync="dialogDelayAlarmVisible"
       width="80%"
       @close="closeDelayAlarmDialog"
