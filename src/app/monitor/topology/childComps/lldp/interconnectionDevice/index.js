@@ -2,7 +2,7 @@ import Topograph from "../topoGraph/index.vue";
 import HelpSolt from './partial/helpSolt.vue'
 
 export default {
-  name: 'LldpInterconnectionDevice',
+  name: 'LLdpInterconnectionDevice',
   components: {
     Topograph,
     HelpSolt

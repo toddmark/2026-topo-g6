@@ -212,12 +212,8 @@ async function contextEvent({ mainTopo, type, model, event }) {
       mainTopo.sqlConfig = sqlNewConfig;
       break;
 
-    // 连接设备
+    // 互联设备
     case "downLinkNode":
-      // const { resourceId: id } = model;
-      // mainTopo.downLinkConfig.id = id;
-      // mainTopo.downLinkConfig.visible = true;
-      // mainTopo.downLinkConfig.model = model;
       mainTopo.interconnectionDeviceVisible = true;
       break;
 
@@ -229,7 +225,7 @@ async function contextEvent({ mainTopo, type, model, event }) {
       mainTopo.$refs.deviceRefresh.showDialog(model);
       break;
 
-    // 链路识别
+    // 邻居发现
     case "deviceLink":
       mainTopo.neighborDiscoveryVisible = true;
       // mainTopo.$refs.neighborDiscovery.showDialog([model.resourceId]);
@@ -381,7 +377,6 @@ function showContextMenu(menuList, model, mainTopo, event) {
   // 统一入口 权限校验逻辑
   if (model) {
     result = filterByPermission({ menuItems: result, self: mainTopo });
-    console.log(`☢️ ~ showContextMenu ~ result:`, result)
   }
   // 权限校验逻辑 end
 
@@ -471,21 +466,21 @@ const getNodes = (mainTopo, event) => {
           });
         }
 
+        // 仅在非 IP 段角色、非资源角色且非角色拓扑时才显示“邻居发现”菜单
         if (!mainTopo.$isIpRangeRole() && !mainTopo.$isResourceRole() && !mainTopo.isRoleTopo) {
-          // 有链路的设备，才能有链路……是的，很抽象
           result.push({
             label: "邻居发现",
+            name: "neighbor-discovery",
             onClick: () => {
-              // get topo selected
-              const selectedNodes = mainTopo.graph.findAllByState(
-                "node",
-                "selected"
-              );
-              const resourceIds = selectedNodes.map(
-                (item) => item.getModel().resourceId
-              );
-              // mainTopo.$refs.linkRefresh.showDialog(resourceIds);
               mainTopo.neighborDiscoveryVisible = true;
+            },
+          });
+
+          result.push({
+            label: "互联设备",
+            name: "interconnect-device",
+            onClick: () => {
+              mainTopo.interconnectionDeviceVisible = true;
             },
           });
         }

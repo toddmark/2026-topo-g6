@@ -1,17 +1,21 @@
 import G6 from "@antv/g6";
 import { defaultComboPadding } from "@/app/monitor/topology/rightAttrBox/utils/constant";
 import { filterTopoDataBySelection } from "../utils/graph";
+import { globalConfigApplyElement } from "@/app/monitor/topology/g6Assets/utils";
+import { getTopoNodeData } from "@/app/monitor/topology/config";
+import { calculateNodePositions } from "@/app/monitor/topology/g6Class/utils/node.c.util";
 // !无需注册节点，因为该组件的使用场景一定时在已经注册过的节点上使用
 
 export default {
-  name: 'TopoCanvas',
+  name: "TopoCanvas",
   inject: {
-    graph: { default: null }
+    graph: { default: null },
+    topoConfig: { default: () => {} },
   },
   data() {
     return {
-      lldpGraph: null
-    }
+      lldpGraph: null,
+    };
   },
   computed: {
     topoData() {
@@ -20,7 +24,7 @@ export default {
     getLldpGraph() {
       // 返回当前lldpGraph实例，确保每次获取的都是最新的
       return this.lldpGraph;
-    }
+    },
   },
   mounted() {
     this.initGraph();
@@ -37,11 +41,11 @@ export default {
   },
   methods: {
     getParentSize() {
-      const parent = this.$refs.topoGraph;
+      const parent = this.$refs.graphContainer;
       return {
         width: parent.clientWidth,
-        height: parent.clientHeight
-      }
+        height: parent.clientHeight,
+      };
     },
     initGraph() {
       // 确保每次都创建新的graph实例，避免使用已销毁的实例
@@ -173,7 +177,8 @@ export default {
       });
       this.lldpGraph.data(this.topoData);
       this.lldpGraph.render();
-      this.lldpGraph.fitView(50);
+      this.lldpGraph.zoomTo(1);
+      this.lldpGraph.fitCenter();
       this.lldpGraph.on("afteranimate", (evt) => {
         this.lldpGraph.fitView(20, false, true);
       });
@@ -196,6 +201,56 @@ export default {
         const body = document.body;
         this.lldpGraph.changeSize(body.clientWidth, body.clientHeight);
       }, 100);
-    }
-  }
+    },
+    addElement({ elements, topologyId }) {
+      if (!elements || elements.length === 0) {
+        return;
+      }
+      const viewPortCenterPoint = this.lldpGraph.getViewPortCenterPoint();
+      const existingNodes = this.lldpGraph
+        .getNodes()
+        .map((item) => item.getModel());
+      const newElements = [];
+      elements = this.__washResourceIcon(elements);
+      elements.forEach((item) => {
+        const formatModel = {
+          resourceId: item.id,
+          ip: item.ip,
+          label: item.label,
+          metaClass: item.metaClass,
+          monitorStatus: item.monitorStatus,
+          img: item.icon,
+          config: {
+            resourceInfo: {
+              ip: item.ip,
+              label: item.label,
+            }
+          }
+        };
+        let model = getTopoNodeData({nodeParams :formatModel});
+        model = globalConfigApplyElement(model, this.topoConfig);
+        newElements.push(model);
+        this.lldpGraph.addItem("node", model);
+      });
+
+      const newPos = calculateNodePositions(newElements, existingNodes, {
+        startX: viewPortCenterPoint.x,
+        startY: viewPortCenterPoint.y,
+        spacing: 160,
+        nodeSize: 100,
+        rowHeight: 100,
+      });
+      console.log(`☢️ ~ newPos:`, newPos)
+
+      newPos.forEach((node) => {
+        const existNode = this.lldpGraph.findById(node.id);
+        if (existNode) {
+          existNode.update({
+            x: node.x,
+            y: node.y,
+          });
+        }
+      });
+    },
+  },
 };

@@ -22,7 +22,6 @@
           :device-list="deviceList"
           :connection-list="connectionList"
           @toggle-drawer="toggleDrawer"
-          @view-device-detail="viewDeviceDetail"
         />
       </div>
     </div>

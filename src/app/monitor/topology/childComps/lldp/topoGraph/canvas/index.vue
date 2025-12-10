@@ -1,6 +1,6 @@
 <template>
   <!-- 拓扑图展示区域 -->
-  <div ref="topoGraph" class="graph-container">
+  <div ref="graphContainer" class="graph-container">
     <!-- 拓扑图内容将在这里渲染 -->
     <div class="graph-placeholder" id="lldpGraph"></div>
   </div>

@@ -1,59 +1,98 @@
+import deviceLinkService from "@/api/monitor/deviceLinkService";
 import Topograph from "../topoGraph/index.vue";
-import HelpSolt from './partial/helpSolt.vue'
+import HelpSolt from "./partial/helpSolt.vue";
+import { handleServerData } from "../topoGraph/utils/lldpData.js";
 
 export default {
-  name: 'LldpNeighborDiscovery',
+  name: "LldpNeighborDiscovery",
   components: {
     Topograph,
-    HelpSolt
+    HelpSolt,
   },
   props: {
     visible: {
       type: Boolean,
-      default: false
+      default: false,
     },
     topologyId: {
       type: [Number, String],
-      default: ''
+      default: "",
     },
     title: {
       type: String,
-      default: 'LLDP邻居发现'
+      default: "LLDP邻居发现",
     },
     graph: {
       type: Object,
       default: () => {
-        return null
-      }
+        return null;
+      },
+    },
+    topoConfig: {
+      type: Object,
+      default: () => {
+        return {};
+      },
     },
   },
   provide() {
     return {
       graph: this.graph,
-      topologyId: this.topologyId
-    }
+      topologyId: this.topologyId,
+      topoConfig: this.topoConfig,
+    };
   },
   data() {
     return {
-      renderData: {
-        nodes: [],
-        edges: []
-      }
-    }
+      resData: null,
+      loading: true,
+    };
   },
-  watch: {
-  },
+  watch: {},
   mounted() {
-    this.showDialog();
+    this.initData();
   },
   computed: {
+    resourceIds() {
+      if (!this.graph) return [];
+      const nodes = this.graph.getNodes();
+      if (!nodes || !nodes.length) return [];
+      const resourceIds = nodes
+        .map((node) => {
+          const model = node.getModel();
+          // 根据 G6 图节点的数据结构提取 resourceId
+          return model.resourceId || model.id;
+        })
+        .filter((id) => id !== undefined && id !== null);
+      // 去重
+      return [...new Set(resourceIds)];
+    },
+    topoCanvas() {
+      return this.$refs.topoGraph.$refs.topoCanvas;
+    },
   },
   methods: {
     handleClose() {
-      this.$emit('update:visible', false)
+      this.$emit("update:visible", false);
     },
-    showDialog() {
-      // 无需手动保存topoData，现在通过计算属性自动获取
+    initData() {
+      deviceLinkService
+        .deviceLinkLLdp(this.resourceIds.join(","), this.topologyId)
+        .then((res) => {
+          this.loading = false;
+          if (res.status === 200) {
+            this.resData = res.data;
+            const result = handleServerData({
+              resourceIds: this.resourceIds,
+              data: structuredClone(this.resData),
+            });
+            this.topoCanvas.addElement({
+              elements: structuredClone(result.nodes),
+              topologyId: this.topologyId,
+            });
+          }
+
+        });
     },
-  }
-}
+  },
+};

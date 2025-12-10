@@ -383,3 +383,11 @@ export const getAlarmList = (params) => {
     data: params
   })
 }
+// 监控中心--拓扑图 新增节点
+export const insertElement = (params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/topology/insertElement',
+    method: 'POST',
+    data: params
+  })
+}

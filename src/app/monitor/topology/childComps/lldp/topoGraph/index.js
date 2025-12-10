@@ -17,7 +17,7 @@ export default {
   },
   data() {
     return {
-      drawerExpanded: true,
+      drawerExpanded: false,
       dialogVisible: false,
       deviceList: [
         // 示例数据
@@ -45,10 +45,6 @@ export default {
   methods: {
     toggleDrawer() {
       this.drawerExpanded = !this.drawerExpanded;
-    },
-    viewDeviceDetail(device) {
-      // 查看设备详情
-      console.log("查看设备详情:", device);
     },
     getLldpGraph() {
       // 通过ref获取TopoCanvas组件中的lldpGraph对象

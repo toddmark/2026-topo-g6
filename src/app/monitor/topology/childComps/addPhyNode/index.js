@@ -456,7 +456,6 @@ export default {
       });
     },
     createHostToSoftwareLink(options) {
-      console.log(`☢️ ~ createHostToSoftwareLink ~ options:`, options)
       try {
         // *该方法创建的均为示意链路，表示主机与软件之间的关联关系
         // *无需考虑重复划线。因为基于新建图元的处理且该链路不做存储
@@ -521,7 +520,6 @@ export default {
                 targetNode: actualTargetNode,
                 self: this,
               });
-              console.log(`☢️ ~ createHostToSoftwareLink ~ edge:`, edge)
               // 如果画的线已经存在，那么不画
               let ifExist = allEdges.find(
                 (item) => item.source === edge.source && item.target === edge.target,

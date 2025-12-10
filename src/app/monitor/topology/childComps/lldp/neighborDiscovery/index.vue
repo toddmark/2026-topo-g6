@@ -6,21 +6,21 @@
     height="80%"
     @close="handleClose"
   >
-    <div class="lldp-neighbor-discovery-container">
-        <Topograph>
-          <!-- 传递自定义内容到 TopoToolbar 的快捷帮助部分 -->
-          <template #help-slot>
-            <HelpSolt />
-          </template>
-        </Topograph>
-      </div>
+    <div class="lldp-neighbor-discovery-container" v-loading="loading">
+      <Topograph ref="topoGraph">
+        <!-- 传递自定义内容到 TopoToolbar 的快捷帮助部分 -->
+        <template #help-slot>
+          <HelpSolt />
+        </template>
+      </Topograph>
+    </div>
     <div slot="footer" class="dialog-footer">
       <hite-button @click="handleClose">关闭</hite-button>
     </div>
   </hite-dialog>
 </template>
 
-<script src="./index.js"> </script>
+<script src="./index.js"></script>
 
 <style lang="scss" scoped>
 .lldp-neighbor-discovery-container {

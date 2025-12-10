@@ -113,6 +113,7 @@
       :visible.sync="neighborDiscoveryVisible"
       :graph="graph"
       :topologyId="currentTopoId"
+      :topoConfig="config"
     />
     <InterconnectionDevice
       v-if="interconnectionDeviceVisible"
@@ -120,6 +121,7 @@
       :visible.sync="interconnectionDeviceVisible"
       :graph="graph"
       :topologyId="currentTopoId"
+      :topoConfig="config"
     />
     <ResourcePerformanceView ref="resourcePerformanceView" @refreshTopo="refreshTopo" />
     <CurrAlarmDialog ref="currAlarmDialog" />
