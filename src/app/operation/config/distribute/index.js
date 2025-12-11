@@ -102,4 +102,9 @@ export default {
       this.$toResourceDetail({ id, metaClass });
     },
   },
+  computed: {
+    hasResourceViewPermission() {
+      return this.$store.state.user.userInfo.permissions.includes('resource:resource:view');
+    }
+  },
 };

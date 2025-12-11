@@ -25,11 +25,16 @@
           </template>
           <template slot-scope="scope" slot="row">
             <span v-if="scope.column.name === 'label'">
-              <hite-cell-tooltip
-                :value="scope.row.label"
-                is-link
-                @click="toResourceDetail(scope)"
-              />
+              <template v-if="hasResourceViewPermission">
+                <hite-cell-tooltip
+                  :value="scope.row.label"
+                  is-link
+                  @click="toResourceDetail(scope)"
+                />
+              </template>
+              <template v-else>
+                {{ scope.row.label }}
+              </template>
             </span>
 
             <detail-btn
