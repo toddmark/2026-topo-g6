@@ -1,6 +1,7 @@
 import userService from '@/api/userService'
 import { getToken, setToken, removeToken } from '@/utils/auth'
 import websocket from "@/utils/websocket.js";
+import { toLoginPage } from "@/utils/index";
 
 let loadingCount = false;
 
@@ -78,6 +79,9 @@ const actions = {
 
         if (!data) {
           reject('Verification failed, please Login again.')
+          dispatch('userLogout').then(() => {
+            toLoginPage();
+          });
         }
 
         const { roles, name, avatar, permissions } = data
