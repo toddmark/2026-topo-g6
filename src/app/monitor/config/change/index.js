@@ -11,6 +11,11 @@ import {
 export default {
   name: "ConfigChanging",
   components: { MonacoDiffShot },
+  computed: {
+    hasResourceViewPermission() {
+      return this.$store.state.user.userInfo.permissions.includes('resource:resource:view');
+    }
+  },
   data() {
     return {
       exportingCfg: getExportingCfg(),

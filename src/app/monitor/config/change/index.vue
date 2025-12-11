@@ -25,13 +25,18 @@
           </template>
           <template slot-scope="scope" slot="row">
             <span v-if="scope.column.name == 'resourceLabel'">
-              <a
-                v-if="__isNotEmpty(scope.row.resourceLabel)"
-                style="color: #18afff"
-                @click="() => handleResourceClick(scope)"
-              >
-                {{ scope.row.resourceLabel }}
-              </a>
+              <template v-if="hasResourceViewPermission">
+                <a
+                  v-if="__isNotEmpty(scope.row.resourceLabel)"
+                  style="color: #18afff"
+                  @click="() => handleResourceClick(scope)"
+                >
+                  {{ scope.row.resourceLabel }}
+                </a>
+              </template>
+              <template v-else>
+                <span>{{ scope.row.resourceLabel }}</span>
+              </template>
               <span v-else>--</span>
             </span>
           </template>

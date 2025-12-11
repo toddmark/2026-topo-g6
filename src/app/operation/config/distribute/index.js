@@ -26,6 +26,11 @@ export default {
       exportMonacoDiffShot: this.exportMonacoDiffShot,
     };
   },
+  computed: {
+    hasResourceViewPermission() {
+      return this.$store.state.user.userInfo.permissions.includes('resource:resource:view');
+    }
+  },
   data() {
     return {
       tableConfig: getIndexTableConfig({ vm: this }),
@@ -101,10 +106,5 @@ export default {
       const { resourceId: id, metaClass } = row;
       this.$toResourceDetail({ id, metaClass });
     },
-  },
-  computed: {
-    hasResourceViewPermission() {
-      return this.$store.state.user.userInfo.permissions.includes('resource:resource:view');
-    }
   },
 };
