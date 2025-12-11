@@ -344,7 +344,7 @@ export default {
     allowDrop(draggingNode, dropNode, type) {
       if (this.$isResourceRole(draggingNode.data.name)) {
         return false;
-      };
+      }
       if (this.$isIpRangeRole()) {
         return false;
       }
@@ -374,6 +374,9 @@ export default {
       }
       getCategoryTree().then((res) => {
         if (res.data.length > 0) {
+          // 定义外部变量用于存储第一个叶子节点
+          let initCurrentNode = null;
+
           const resortTree = (branch, parentId, level) => {
             level++;
             branch.forEach((item, index) => {
@@ -384,6 +387,12 @@ export default {
 
               item.treeId = `${item.id}-${item.isLeaf}`;
               item.level = level;
+
+              // 找到第一个叶子节点并赋值给initCurrentNode
+              if (isLeaf && !initCurrentNode) {
+                initCurrentNode = item;
+              }
+
               if (item.alarmCount?.length > 0) {
                 // !告警等级越小，告警等级越高
                 const maxLevel = Math.max(
@@ -398,25 +407,17 @@ export default {
 
               if (
                 !window.localStorage.getItem("currentTopoNode") &&
-                item.flag === "0" &&
-                item.name !== "subnet" // 系统预置
+                item.name !== "subnet"
               ) {
-                window.localStorage.setItem(
-                  "currentTopoNode",
-                  JSON.stringify({
-                    id: item.id,
-                    isLeaf: item.isLeaf,
-                    parentId: item.parentId,
-                    sort: item.sort,
-                    label: item.label,
-                    name: item.name,
-                  })
-                );
+                // 系统预置
+                if (item.flag === "0") {
+                  this.setDefaultCurrentNode(item);
+                } else {
+                  if (initCurrentNode) {
+                    this.setDefaultCurrentNode(initCurrentNode)
+                  }
+                }
 
-                this.currentNode = {
-                  ...item,
-                };
-                this.$emit("changeCurrentTopo", { id: item.id });
               }
             });
           };
@@ -441,21 +442,29 @@ export default {
             return item;
           });
           // !特殊处理子网 end
+
           // 角色限定空文件夹不展示
           if (this.$isIpRangeRole() || this.$isResourceRole()) {
             // 过滤掉空的文件夹节点（没有子节点的非叶子节点）
             const filterEmptyFolders = (nodes) => {
-              return nodes.filter(item => {
+              return nodes.filter((item) => {
                 // 如果是拓扑图（叶子节点），保留
                 if (item.isLeaf) {
                   return true;
                 }
                 // 如果是文件夹但没有子节点，过滤掉
-                else if (!item.isLeaf && (!item.children || item.children.length === 0)) {
+                else if (
+                  !item.isLeaf &&
+                  (!item.children || item.children.length === 0)
+                ) {
                   return false;
                 }
                 // 如果是文件夹且有子节点，递归处理子节点并保留
-                else if (!item.isLeaf && item.children && item.children.length > 0) {
+                else if (
+                  !item.isLeaf &&
+                  item.children &&
+                  item.children.length > 0
+                ) {
                   item.children = filterEmptyFolders(item.children);
                   // 如果处理后子节点为空，则过滤掉该文件夹
                   return item.children.length > 0;
@@ -539,7 +548,7 @@ export default {
           editTopology(paramsTreeNode).then((res) => {
             if (res.status !== 200) {
               this.$errorTip(res.message);
-            }else {
+            } else {
               this.$success(res.message);
             }
             this.getCategoryTree();
@@ -635,7 +644,10 @@ export default {
                         item.getAttribute("data-treeid") === `${res.data}-true`
                     );
                     if (findNewTreeNodeDom.length > 0) {
-                      findNewTreeNodeDom[0].scrollIntoView({block: "end", inline: "nearest"});
+                      findNewTreeNodeDom[0].scrollIntoView({
+                        block: "end",
+                        inline: "nearest",
+                      });
                     }
                   }
                 }, 100);
@@ -852,6 +864,25 @@ export default {
           `${this.currentNode.id}-${this.currentNode.isLeaf}`
         );
       }
+    },
+
+    // 设置默认当前节点
+    setDefaultCurrentNode(item) {
+      window.localStorage.setItem(
+        "currentTopoNode",
+        JSON.stringify({
+          id: item.id,
+          isLeaf: item.isLeaf,
+          parentId: item.parentId,
+          sort: item.sort,
+          label: item.label,
+          name: item.name,
+        })
+      );
+      this.currentNode = {
+        ...item,
+      };
+      this.$emit("changeCurrentTopo", { id: item.id });
     },
 
     nodeDrop(draggingNode, lastNode, type, event) {
