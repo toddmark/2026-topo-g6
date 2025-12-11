@@ -267,15 +267,15 @@ export default {
                       } else if (redArr.includes(value)) {
                         valueDom.innerHTML = `<span class="red-value">${value}</span>`;
                       } else {
-                        valueDom.innerHTML = value;
+                        valueDom.textContent = value;
                       }
                     } else {
                       if (res.data[name]?.toString()?.includes("bit/s")) {
                         // unit convert
                         const size = formatBytes(res.data[name]);
-                        valueDom.innerHTML = size + "/s";
+                        valueDom.textContent = size + "/s";
                       } else {
-                        valueDom.innerHTML = res.data[name] || "--";
+                        valueDom.textContent = res.data[name] || "--";
                       }
                     }
                     if (["fromId", "toId"].includes(name)) {
