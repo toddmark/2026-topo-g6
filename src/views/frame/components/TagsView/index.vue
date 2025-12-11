@@ -755,7 +755,7 @@ export default {
       if (tagsWrapper) {
         const tagsList = Array.from(tagsWrapper.children);
         let isInGroupTag = groupViews.some(item => val.path.includes(item));
-        const needToMove = tagsList.find(item => {
+        const currentTag = tagsList.find(item => {
           // 是否是分组tag
           if (isInGroupTag) {
             //优先找分组tag，找不到再找单页
@@ -771,13 +771,12 @@ export default {
         })
 
         // 找到需要移动的节点
-        if (needToMove) {
-          let readyToGo = !this.isElementInViewport(needToMove);
+        if (currentTag) {
+          let readyToGo = !this.isElementInViewport(currentTag);
           const container = document.querySelector('.tags-view-container');
           const dragWrapper = document.querySelector('.drag-wrapper');
           if (readyToGo) {
-            // tagsWrapper.insertBefore(needToMove, tagsWrapper.firstChild);
-            const moveBox = needToMove.getBoundingClientRect();
+            const moveBox = currentTag.getBoundingClientRect();
             //获得了moveBox 的x位置，发现它超出window.innerWidth，那么需要向左移动到小于window.innerWidth的值，就停止
             if (container && dragWrapper) {
               const containerRect = container.getBoundingClientRect();
@@ -795,7 +794,7 @@ export default {
               // 如果元素在可视区域右侧被遮挡
               if (moveBox.right > containerRect.right) {
                 const distance = moveBox.right - containerRect.right;
-                translateX -= distance + 80; // 留10px边距
+                translateX -= distance + moveBox.width + 10; // 留10px边距
               } else if (moveBox.left < containerRect.left) {
                 // 如果元素在可视区域左侧被遮挡
                 const distance = containerRect.left - moveBox.left;
@@ -888,14 +887,25 @@ export default {
       if (activeTab?.parentElement) {
         const tabItem = activeTab.parentElement;
         const tabItemBox = tabItem.getBoundingClientRect();
+
+        // 如果当前标签的左边界在容器可视区域左侧之外，则向右平移，使其露出 50px 边距
         if (tabItemBox.left < containerRect.left) {
           translateX += containerRect.left - tabItemBox.left; // 留50px边距
+          dragWrapper.style.transform = `translateX(${translateX}px)`;
+          return;
+        } else if (tabItemBox.right > containerRect.right) {
+          // 如果当前标签的右边界在容器可视区域右侧之外，则向左平移，使其露出 50px 边距
+          const moreBtnWidth = 70;
+          translateX -= tabItemBox.right - containerRect.right + moreBtnWidth; // 留50px边距
           dragWrapper.style.transform = `translateX(${translateX}px)`;
           return;
         }
       }
 
-      // 每次移动完都检查 moveBox 的父元素的最后一个子元素如果该子元素在屏幕中，且右边离最右边还有50像素以上距离，那么移动父元素，让最后一个子元素贴到右边
+      // start abis 点击完最后一个子元素如果是当前选中的元素，有可能让右侧有大量留白，
+      // 下面的过程用来处理留白场景
+      // 每次移动完都检查 moveBox 的父元素的最后一个子元素如果该子元素在屏幕中，
+      // 且右边离最右边还有50像素以上距离，那么移动父元素，让最后一个子元素贴到右边
       const lastChild = dragWrapper.lastElementChild;
       if (lastChild) {
         const lastChildRect = lastChild.getBoundingClientRect();
@@ -909,6 +919,7 @@ export default {
           dragWrapper.style.transform = `translateX(${translateX}px)`;
         }
       }
+      // end abis
     }
 
   },
