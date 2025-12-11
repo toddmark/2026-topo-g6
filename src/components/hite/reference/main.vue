@@ -8,16 +8,23 @@
       <span>
         <template v-if="getItems.length > 0">
           <div class="tag-item" v-for="item in getItems" :key="item[paramKey]">
-            <span :title="item[paramLabel]" :class="valid(item)? 'tag-item-text':'tag-item-text-wrong'" @click="clickItem($event, item)">{{
-              item[paramLabel]
-            }}</span>
-            <span
-              class="close-tag"
-              v-if="!readonly && closable"
-              @click="deleteTag($event, item)"
-            >
-              <i class="el-input__icon el-icon-circle-close"></i>
-            </span>
+            <template v-if="checkPermission(item, paramLabel)">
+              <span :title="item[paramLabel]" :class="valid(item)? 'tag-item-text':'tag-item-text-wrong'" @click="clickItem($event, item)">{{
+                item[paramLabel]
+              }}</span>
+              <span
+                class="close-tag"
+                v-if="!readonly && closable"
+                @click="deleteTag($event, item)"
+              >
+                <i class="el-input__icon el-icon-circle-close"></i>
+              </span>
+            </template>
+            <template v-else>
+              <span :title="item[paramLabel]" class="tag-item-text-no-link">{{
+                item[paramLabel]
+              }}</span>
+            </template>
           </div>
         </template>
       </span>
@@ -37,6 +44,7 @@
 </template>
 
 <script>
+
 export default {
   name: "HiteReference",
   inheritAttrs: false,
@@ -216,7 +224,18 @@ export default {
         return this.validate(item);
       }
       return true;
-    }
+    },
+    checkPermission(item, paramLabel){
+      const userPermission = this.$store.state.user.userInfo.permissions;
+      let valid = true;
+      // 当 item 的 metaClass 不为空时，才需要校验资源查看权限
+      if (item.metaClass != null && item.metaClass != ""){
+        // 资源管理详情菜单
+        const viewPermission = `resource:resource:view`
+        return userPermission.includes(viewPermission);
+      }
+      return valid;
+    },
   },
 };
 </script>
