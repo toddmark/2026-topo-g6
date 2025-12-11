@@ -1,21 +1,20 @@
 export const getManagementTableConfig = (params = {}) => {
   const { vm } = params;
-
+  const ruleLabelColumn = {
+    name: "ruleLabel",
+    label: "规则名称",
+    search: false,
+    sortable: false,
+  }
+  if (vm.$hasPermission("monitor:alarm:view")) {
+    ruleLabelColumn.type = "router";
+    ruleLabelColumn.router = { name: "alarmDetail", params: "id" };
+  }
   return {
     selectMode: "multi",
     filters: [],
     columns: [
-      {
-        name: "ruleLabel",
-        label: "规则名称",
-        search: false,
-        type: "router",
-        router: {
-          name: "configBackupTasksDetail",
-          params: [{ paramKey: "id", key: "ruleId" }],
-        },
-        sortable: false,
-      },
+      ruleLabelColumn,
       {
         name: "resourceLabel",
         label: "资源名称",
