@@ -9,8 +9,8 @@
           @load="loadPage"
         >
           <template #headers>
-            <hite-button key="add" @click="addPlanDowntime"> 新增 </hite-button>
-            <hite-button key="delete" @click="deletePlanDowntime">
+            <hite-button v-permission="['sso:shutdownPlan:add']" key="add" @click="addPlanDowntime"> 新增 </hite-button>
+            <hite-button v-permission="['sso:shutdownPlan:del']" key="delete" @click="deletePlanDowntime">
               删除
             </hite-button>
           </template>

@@ -164,18 +164,43 @@
 import backupService from "@/api/systemSetting/database/backupService.js";
 import { error } from "shelljs";
 const watchOptions = (newVal, oldVal) => {
-  // 选中拓扑图是选中资源的充分不必要条件
-  if (!newVal.includes("resource")) {
+  // 取消资源或者角色时，如果选中了拓扑图，那么也要取消，角色同理
+  if (!newVal.includes("resource") || !newVal.includes("role")) {
     if (oldVal.includes("topology")) {
       if (newVal.includes("topology")) {
         newVal.splice(newVal.indexOf("topology"), 1);
       }
-      if (newVal.includes("topology")) {
-        newVal.push("resource");
+    }
+    if (oldVal.includes("role")) {
+      if (newVal.includes("role")) {
+        newVal.splice(newVal.indexOf("role"), 1);
       }
     }
+    // 当选中拓扑图时，自动选中资源和角色
     if (newVal.includes("topology")) {
       newVal.push("resource");
+      newVal.push("role");
+    }
+  }
+  // 当选中角色时，自动选中资源和拓扑图
+  if (newVal.includes('role')) {
+    if (!newVal.includes("resource")) {
+      newVal.push("resource");
+    }
+    if (!newVal.includes("topology")) {
+      newVal.push("topology");
+    }
+  }
+  // 当选中账户时，自动选中资源和拓扑图角色
+  if (newVal.includes('account')) {
+    if (!newVal.includes('resource')) {
+      newVal.push('resource')
+    }
+    if (!newVal.includes('topology')) {
+      newVal.push('topology')
+    }
+    if (!newVal.includes('role')) {
+      newVal.push('role')
     }
   }
   return newVal;
@@ -271,6 +296,8 @@ export default {
         .then((res) => {
           if (res.status === 200) {
             this.$message.success("备份成功");
+          } else {
+            this.$errorTip(res.message);
           }
         });
     },
@@ -359,6 +386,8 @@ export default {
                 clearInterval(this.importTimer);
               }
             }, 1000);
+          } else {
+            this.$errorTip(res.message);
           }
         });
     },

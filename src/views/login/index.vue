@@ -458,7 +458,7 @@ export default {
                 this.errorMsg.password = errObj.msg;
               } else if (errObj.code === 3002 || errObj.code === 3003) {
                 const msg = getString(errObj?.msg).trim();
-                this.$showResults({ title: "提示", msgs: ["账户锁定"] });
+                this.$showResults({ title: "提示", msgs: [msg || "账户锁定"] });
               } else if (
                 errObj.code === 5000 ||
                 errObj.code === 5001 ||

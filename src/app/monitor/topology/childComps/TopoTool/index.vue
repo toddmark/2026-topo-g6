@@ -279,7 +279,7 @@
         </el-tooltip>
 
         <!-- 删除 -->
-        <el-tooltip key="delete" content="删除" placement="bottom">
+        <el-tooltip v-if="!isRoleTopo" key="delete" content="删除" placement="bottom">
           <span @click="clickToolItem('delete')" class="tools-item">
             <hite-svg-theme :icon="'#icon-shanchu'" />
           </span>
@@ -822,7 +822,12 @@
 <style lang="scss">
 .statistic-table.el-table {
   background-color: var(--basic-bg-color);
-
+  &::before {
+    background-color: var(--leftside-body-border-color);
+  }
+  &.el-table--border {
+    border: 1px solid var(--leftside-body-border-color);
+  }
   .table-header {
     background-color: var(--basic-bg-color);
 

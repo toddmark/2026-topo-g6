@@ -21,6 +21,7 @@ import { topo, _deleteId, _updateId, _viewId, type2Key, checkedKeysSet,
 import { checkResourceRoleChange, resourceRule, resourceRoleSpecialChange, validateOnSave } from "./utils/roleType";
 import resourceService from "@/api/cmdb/resourceService";
 import { filterTreeData } from "./utils/format";
+import { ignoreMenu } from "@/views/frame/constant";
 
 export default {
   name: 'roleAdd',
@@ -429,6 +430,11 @@ export default {
           this.menuTreeData = postOrderTraversal({
             root: res.data,
             cb: ({ node, level, parent }) => {
+              // '工业大屏模板'
+              if (ignoreMenu.includes(node.name) ) {
+                parent.children.splice(parent.children.indexOf(node), 1);
+                return false;
+              }
               switch(this.form.type) {
                 case "custom":
                   normalRule({ node, level, parent });
@@ -598,7 +604,6 @@ export default {
                 {
                   data.actions.map(action => (
                     <hite-checkbox
-                      title={JSON.stringify(action)}
                       label={action.id} key={action.id}
                       disabled={action.id == null || action.id == '' || (update && update.id == action.id && create && this.tableDataBackToRole.permissionIdList.includes(create.id))}>{action.label}
                     </hite-checkbox>

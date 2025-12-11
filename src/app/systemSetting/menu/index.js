@@ -365,7 +365,7 @@ export default {
       return true
     },
     getData() {
-      return menuService.queryMenu().then(res => {
+      return menuService.queryAllMenu().then(res => {
         if (res.status == 200) {
           this.treeData = handleFilterData({
             root: res.data,
@@ -442,7 +442,7 @@ export default {
               // 查找leafId 是否在 this.carouselTopoTree 中
               const found = this.findInTree(this.carouselTopoTree, leafId);
               // 仅处理 topo 的逻辑
-              if (!found && type === 'topo') {
+              if (!found && this.form.type === 'topo') {
                 // 如果未找到，可能需要处理无效的leafId
                 delete item.value;
               }
@@ -654,8 +654,6 @@ export default {
         type: 'warning'
       }).then(() => {
         this.$refs.imgSetting.confirm();
-          console.log(`☢️ ~ this.treeData:`, this.treeData)
-        return;
         menuService.saveMenu(this.treeData).then(res => {
           if (res.status === 200) {
             this.$success("保存成功");
@@ -665,7 +663,6 @@ export default {
             this.$errorTip(res.message)
         })
       }).catch((error) => {
-        console.error(`☢️ ~ error:`, error);
         this.$message({
           type: 'info',
           message: '已取消操作'

@@ -96,7 +96,7 @@ export default {
         this.$message.warning("请先选择资源");
         return;
       }
-
+      this.resourcePage = [];
       this.$emit("confirm", selections);
     },
 

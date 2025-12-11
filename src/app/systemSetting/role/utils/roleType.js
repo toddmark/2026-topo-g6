@@ -46,13 +46,20 @@ const resourceRule = ({
     }
   }
 
+  const index = tableDataBackToRole.permissionIdList.indexOf(node.viewId);
   if (ifDefaultChecked) {
-    checkedKeys.push(node.id);
-    node.disabled = true;
-    const index = tableDataBackToRole.permissionIdList.indexOf(node.viewId);
-    if (index < 0) {
-      // 默认要求选中的，但不在权限列表，需要放入权限列表中
-      tableDataBackToRole.permissionIdList.push(node.viewId);
+    // 处理默认选中的节点
+    if (operate === 'add') {
+      // 添加操作时，直接将节点加入选中列表
+      checkedKeys.push(node.id);
+      // 如果该节点的viewId不在权限列表中，则将其添加到权限列表
+      // 这是为了确保默认选中的节点在新增角色时拥有相应权限
+    } else if (operate === 'edit') {
+      // 编辑操作时，检查节点是否已在权限列表中
+      if (index >= 0) {
+        // 在权限列表中，将节点标记为选中
+        checkedKeys.push(node.id);
+      }
     }
   } else if (ifUnselected) {
     const unSelected = tableDataBackToRole.permissionIdList.includes(node.viewId)
@@ -60,7 +67,7 @@ const resourceRule = ({
       // checkedKeys.push(node.id);
       // 可选未勾选，所以先把默认权限剔除掉
       const index = tableDataBackToRole.permissionIdList.indexOf(node.viewId);
-      if (index > 0) {
+      if (index >= 0) {
         if (operate === 'add') {
           // 删除mib
           tableDataBackToRole.permissionIdList.splice(index, 1);
@@ -75,20 +82,15 @@ const resourceRule = ({
     } else {
       node.disabled = false;
     }
-  } else if (tableDataBackToRole.permissionIdList.includes(node.viewId)) {
-    // 需要剔除 permissionIdList 中没有的，同时禁用该选择
-    // node.disabled = true;
-    const index = tableDataBackToRole.permissionIdList.indexOf(node.viewId);
-    if (index > -1) {
-      node.disabled = true;
-      tableDataBackToRole.permissionIdList.splice(index, 1);
-    }
   } else {
+    if (operate === 'add') {
+      if (index >= 0) {
+        tableDataBackToRole.permissionIdList.splice(index, 1);
+      }
+    }
     node.disabled = true;
   }
 
-  // 使用抽象函数处理节点禁用规则
-  applyNodeDisableRules(node, linkageCheck);
 
   if (children.length > 0) {
     node.disabled = children.every((child) => child.disabled);
@@ -102,32 +104,39 @@ const resourceRule = ({
   return devMenu;
 };
 
+const isArraySubset = (arr1, arr2) => {
+  // 判断arr1是否是arr2的子集
+  return arr1.every(element => arr2.includes(element));
+};
 /**
  * 应用节点禁用规则
  * @param {Object} node - 当前节点
  * @param {Object} linkageCheck - 联动检查对象
  */
-const isArraySubset = (arr1, arr2) => {
-  // 判断arr1是否是arr2的子集
-  return arr1.every(element => arr2.includes(element));
-};
-const applyNodeDisableRules = (node, linkageCheck) => {
+const applyNodeDisableRules = ({menuTreeData, linkageCheck}) => {
   // 当linkageCheck里面既有tool的id，也有visitKey的id时，需要禁用visitKey的node
   const allVisitKeyLinks = [...visitKeyLinkage[1], ...visitKeyLinkage[0]];
   const linkageCheckKeys = Object.keys(linkageCheck);
-  if (isArraySubset(linkageCheckKeys , allVisitKeyLinks) && linkageCheck.hasOwnProperty('visitKey') && node.name === 'visitKey') {
-    if (linkageCheckKeys.length === 1 && linkageCheck.hasOwnProperty('visitKey')) {
-      // 如果只选中了访问凭据，没有联动命中 啥也不做
-    } else {
-      node.disabled = true;
+  if (isArraySubset(linkageCheckKeys , allVisitKeyLinks) && linkageCheck.hasOwnProperty('visitKey')) {
+    //访问凭据联动 说明有联动关联，选中了1个以上的值
+    if (linkageCheckKeys.length > 1 && linkageCheckKeys.includes(visitKeyLinkage[0][0])) {
+      // 找到树结构menuTreeData中，找到visitKey的node，设置为只读
+      const traverse = (nodes) => {
+        if (!nodes || !Array.isArray(nodes)) return;
+        for (const node of nodes) {
+          if (node.name === 'visitKey') {
+            node.disabled = true;
+            break;
+          }
+          if (node.children && node.children.length > 0) {
+            traverse(node.children);
+          }
+        }
+      };
+      traverse(menuTreeData);
     }
   }
 
-  // 可以在此处添加更多的节点禁用规则
-  // 例如：
-  // if (linkageCheck.hasOwnProperty('someOtherKey') && node.name === 'someNodeName') {
-  //   node.disabled = true;
-  // }
 };
 
 const checkResourceRoleChange = ({ accountDetailList, tableAccountSelected, type }) => {
@@ -163,7 +172,7 @@ const checkResourceRoleChange = ({ accountDetailList, tableAccountSelected, type
 //  [访问凭据] 联动 [工具栏，设备管控, mib]
 //  [[被联动值],[联动值]]
 const visitKeyLinkage = [['visitKey'], ['tool', 'monitorDevice', 'mib']];
-const resourceRoleSpecialChange = ({ data, checks, menuTreeData, refMenuTree, permissionIdList }) => {
+const resourceRoleSpecialChange = ({ data, checks, checkedKeys, menuTreeData, refMenuTree, permissionIdList }) => {
   /**
    * 遍历 menuTreeData 中的树结构，找到 name === 'tool' 的节点， 当checks 为 true 时，将找到的节点 disabled 改为 true,
    * 同时选中访问凭据菜单 data.name === "visitKey"，并且访问凭据置为只读，
@@ -171,12 +180,33 @@ const resourceRoleSpecialChange = ({ data, checks, menuTreeData, refMenuTree, pe
    * 当取消勾选工具管理菜单时，访问凭据取消只读
    */
 
-  // 遍历 menuTreeData 查找 name === 'tool' 的节点
+  // checkedKeys 存储了当前选中的id，id在menutreeData中，这是一个树结构，通过item.id 进行匹配，需要找到所有在checkedKeys中的节点的name
+  const checkedNames = [];
+  // 遍历 menuTreeData 查找所有在 checkedKeys 中的节点名称
+  const traverseGetName = (nodes) => {
+    if (!nodes || !Array.isArray(nodes)) return;
+
+    for (const node of nodes) {
+      // 如果节点的id在checkedKeys中，则将其name添加到checkedNames数组中
+      if (checkedKeys.includes(node.id)) {
+        checkedNames.push(node.name);
+      }
+
+      // 递归遍历子节点
+      if (node.children && node.children.length > 0) {
+        traverseGetName(node.children);
+      }
+    }
+  };
+
+  traverseGetName(menuTreeData);
+
+  // 遍历 menuTreeData 查找 name === '工具管理，设备管控, mib' 的节点
   const traverse = (nodes) => {
     if (!nodes || !Array.isArray(nodes)) return null;
 
     for (const node of nodes) {
-      // 工具管理，设备管控
+      // 工具管理，设备管控, mib
       if (visitKeyLinkage[1].includes(node.name)) {
         // 当checks为true时，将tool节点disabled改为true
         if (checks) {
@@ -188,9 +218,7 @@ const resourceRoleSpecialChange = ({ data, checks, menuTreeData, refMenuTree, pe
         } else {
           // 当取消勾选工具管理菜单时，访问凭据取消只读
           // node.disabled = false;
-          if (data.name !== 'ciSetting') {
-            enableVisitKey({ menuTreeData });
-          }
+          enableVisitKey({ menuTreeData, checkedNames });
         }
         break;
       }
@@ -245,7 +273,17 @@ const selectAndDisableVisitKey = ({ data, menuTreeData, refMenuTree, permissionI
 };
 
 // 辅助方法：启用访问凭据菜单（取消只读）
-const enableVisitKey = ({ menuTreeData }) => {
+const enableVisitKey = ({ menuTreeData, checkedNames }) => {
+  // 添加一个判断条件，如果checkedNames中有visitKeyLinkage[0],
+  // 且checkedNames中有至少一项在visitKeyLinkage[1],那么不去enableVisitKey
+  const hasVisitKey = checkedNames.includes(visitKeyLinkage[0][0]);
+  const hasLinkedItem = visitKeyLinkage[1].some(item => checkedNames.includes(item));
+
+  // 只有当checkedNames中不同时包含visitKey和联动项时，才启用visitKey
+  if (hasVisitKey && hasLinkedItem) {
+    return;
+  }
+
   const traverse = (nodes) => {
     if (!nodes || !Array.isArray(nodes)) return null;
 
@@ -283,4 +321,5 @@ export {
   checkResourceRoleChange,
   resourceRoleSpecialChange,
   validateOnSave,
+  applyNodeDisableRules,
 }
