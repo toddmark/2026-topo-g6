@@ -355,6 +355,7 @@ export default {
             // this.listenTest = true
             this.testResult = []
             this.testResultTable = []
+            this.$success('开始采集');
             this.toolExecutor.connect({
               samplingId: this.testForm.appId,
               type: "snmp",
