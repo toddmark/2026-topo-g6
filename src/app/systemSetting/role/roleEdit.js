@@ -19,6 +19,7 @@ import { topo, _viewId, _updateId, _deleteId, type2Key, checkedKeysSet,
 import { checkResourceRoleChange, resourceRule, resourceRoleSpecialChange, validateOnSave, applyNodeDisableRules } from "./utils/roleType";
 import resourceService from "@/api/cmdb/resourceService";
 import { filterTreeData } from "./utils/format";
+import { ignoreMenu } from "@/views/frame/constant";
 
 export default {
   name: 'roleEdit',
@@ -396,6 +397,11 @@ export default {
             this.menuTreeData = postOrderTraversal({
               root: res.data,
               cb: ({ node, level, parent }) => {
+                // '工业大屏模板'
+                if (ignoreMenu.includes(node.name)) {
+                  parent.children.splice(parent.children.indexOf(node), 1);
+                  return false;
+                }
                 switch(this.form.type) {
                   case "custom":
                     normalRule({ node, level, parent });
