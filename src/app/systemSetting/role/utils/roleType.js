@@ -199,6 +199,8 @@ const resourceRoleSpecialChange = ({ data, checks, checkedKeys, menuTreeData, re
       if (visitKeyLinkage[1].includes(node.name)) {
         // 当checks为true时，将tool节点disabled改为true
         if (checks) {
+          console.log("🌈 checks", checks);
+
           // node.disabled = true;
 
           // 同时选中访问凭据菜单 data.name === "visitKey"
