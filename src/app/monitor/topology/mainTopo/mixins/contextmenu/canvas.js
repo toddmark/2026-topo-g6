@@ -10,6 +10,14 @@ const getCanvasMenu = (mainTopo, event) => {
       },
     });
 
+    result.push({
+      label: "邻居发现",
+      name: "neighbor-discover",
+      onClick: () => {
+        mainTopo.neighborDiscoveryVisible = true;
+      },
+    });
+
     setTimeout(() => {
       const menuContainer = document.getElementsByClassName("custom-topo-context")[0];
       if (menuContainer) {
@@ -35,14 +43,6 @@ const getCanvasMenu = (mainTopo, event) => {
     name: "resourceAdd",
     onClick: () => {
       mainTopo.$refs.addResource.selectMetaAdd.visible = true;
-    },
-  });
-
-  result.push({
-    label: "邻居发现",
-    name: "neighbor-discover",
-    onClick: () => {
-      mainTopo.neighborDiscoveryVisible = true;
     },
   });
 

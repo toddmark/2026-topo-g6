@@ -429,7 +429,6 @@ export default {
               });
 
               const handleParrallelEdge = new EdgeTool(this.topoData.edges);
-              handleParrallelEdge.getParrallelEdge();
               handleParrallelEdge.setEdgeToParalle();
               // 数据初始化
               this.graph.data(this.topoData);

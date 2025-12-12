@@ -634,8 +634,6 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
 
     // edge.alarmCount = Math.floor(Math.random() * 99) + 1;
     // edge.maxLevel = Math.floor(Math.random() * 5) + 1;
-
-
     result.push(edge);
   });
 

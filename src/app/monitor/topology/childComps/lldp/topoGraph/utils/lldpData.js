@@ -34,9 +34,12 @@ const handleServerData = ({resourceIds, data}) => {
       });
 
       // 将匹配的节点添加到结果中
-      if (unmatchedNodes.length) {
-        result.nodes.push(...unmatchedNodes);
-      }
+      unmatchedNodes.forEach(node => {
+        const exists = result.nodes.some(n => String(n.id) === String(node.id));
+        if (!exists || !node.id) {
+          result.nodes.push(node);
+        }
+      });
     }
   });
 
@@ -51,9 +54,13 @@ const handleServerData = ({resourceIds, data}) => {
       });
 
       // 将匹配的链接添加到结果中
-      if (unmatchedLinks.length) {
-        result.links.push(...unmatchedLinks);
-      }
+      unmatchedLinks.forEach(link => {
+        const exists = result.links.some(l => String(l.id) === String(link.id));
+        // id 不存在是新资源
+        if (!exists || !link.id) {
+          result.links.push(link);
+        }
+      });
     }
   });
   console.log("🚀 需要绘制的原始数据", result);

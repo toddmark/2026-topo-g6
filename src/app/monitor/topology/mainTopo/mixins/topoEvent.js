@@ -334,7 +334,7 @@ export default {
       }
 
       const handleParrallelEdge = new EdgeTool(edges);
-      const edgesCollect = handleParrallelEdge.getParrallelEdge();
+      const edgesCollect = handleParrallelEdge.edgesCollect;
       handleParrallelEdge.setEdgeToParalle();
 
       Object.keys(edgesCollect).forEach((item) => {
