@@ -54,7 +54,7 @@ export default {
       if (!model || !model._data) {
         return;
       }
-      deviceLinkService.fastLink({links: [model._data]}).then(res => {
+      deviceLinkService.fastLink([model._data]).then(res => {
         if (res && res.status === 200) {
           this.$message.success('添加成功');
         }
