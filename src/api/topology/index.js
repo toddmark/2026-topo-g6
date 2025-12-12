@@ -248,6 +248,43 @@ export const exportLLDPView = (id) => {
   })
 }
 
+// 导出设备链路
+export const exportDeviceLink = (params) => {
+  return new Promise((resovle, reject) => {
+    let href = server.getServer().monitor + '/api/v1/deviceLink/export'
+    let xhr = new XMLHttpRequest()
+    xhr.open('post', href, true)
+    xhr.setRequestHeader("token", getToken())
+    xhr.setRequestHeader("Content-Type", "application/json")
+    xhr.responseType = 'blob'
+    xhr.timeout = 30000
+    xhr.onload = function (e) {
+      if (this.status == 200) {
+        let fileName = null
+        let contentDisposition = xhr.getResponseHeader('Content-disposition')
+        if (contentDisposition) {
+          fileName = window.decodeURI(contentDisposition.split('=')[1], 'UTF-8')
+          if (fileName.indexOf(';') >= 0)
+            fileName = fileName.substring(0, fileName.indexOf(';'))
+        }
+        let blob = this.response
+        let a = document.createElement('a')
+        let url = URL.createObjectURL(blob)
+        a.href = url
+        a.target = "_blank"
+        fileName && (a.download = fileName)
+        a.click()
+        window.URL.revokeObjectURL(url)
+        resovle()
+      } else {
+        reject()
+      }
+    }
+    //发送请求
+    xhr.send(JSON.stringify(params || {}))
+  })
+}
+
 // 子网LLDP视图
 export const getLLDPView = (id) => {
   return monitorRequest({

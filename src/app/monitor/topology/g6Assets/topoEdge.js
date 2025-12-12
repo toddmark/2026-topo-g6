@@ -684,6 +684,47 @@ const TopoEdge = (options, unregister) => {
     }
   }
 
+  function  handleAddLLdpBtnInAfterDraw(cfg, { group }) {
+    if (cfg.lldpState === 'add') {
+      const shape = group.get("children")[0];
+      const circleRadius = 10; // 圆圈半径
+      const centerPoint = shape.getPoint(0.5);
+
+      if (shape && shape.getPoint) {
+        // 绘制绿色圆圈
+        group.addShape('circle', {
+          attrs: {
+            x: centerPoint.x,
+            y: centerPoint.y - 1,  // 1px 加号在垂直高度的偏移
+            r: circleRadius,
+            fill: "#52c41a", // 绿色
+            cursor: 'pointer',
+            lineWidth: 2,
+          },
+          name: 'lldp-add-edge-circle-shape',
+          draggable: true,
+        });
+
+        // 绘制白色加号
+        group.addShape('text', {
+          attrs: {
+            x: centerPoint.x,
+            y: centerPoint.y,
+            text: '+',
+            fontSize: 20,
+            textAlign: 'center',
+            textBaseline: 'middle',
+            fill: "#ffffff", // 白色
+            fontWeight: 'bold',
+            cursor: 'pointer',
+          },
+          name: 'lldp-add-edge-plus-shape',
+          draggable: true,
+        });
+      }
+    }
+  }
+
   function afterDraw(cfg, group) {
     let {
       config,
@@ -745,6 +786,9 @@ const TopoEdge = (options, unregister) => {
 
     // 处理风暴激活状态
     handleStormActiveInAfterDraw(cfg, { group });
+
+    // 绘制lldp添加按钮
+    handleAddLLdpBtnInAfterDraw(cfg, { group });
 
     // toBack 非常重要 @antv/g6-pc/es/behavior/create-edge.js 130 行，
     // 因为groupByTypes = false,创建边的时候，需要将边放在最底部

@@ -18,7 +18,7 @@ export default {
     },
     title: {
       type: String,
-      default: 'LLDP互联设备'
+      default: '互联设备'
     },
     graph: {
       type: Object,

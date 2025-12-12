@@ -108,3 +108,19 @@ export const getTopoNodeData = (args = {}) => {
     return getDefaultTopoNodeData(args);
   }
 };
+
+export const getTopoLineData = (args = {}) => {
+  const { lineParams = {} } = args;
+  return {
+    type: "topo-line",
+    id: getDefaultId(),
+    style: {
+      stroke: "#66bc57",
+    },
+    config: {
+      lineType: "topo-line",
+      ...lineParams.config,
+    },
+    ...lineParams,
+  };
+};

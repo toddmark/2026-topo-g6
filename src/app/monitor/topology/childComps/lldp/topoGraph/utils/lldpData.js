@@ -29,7 +29,7 @@ const handleServerData = ({resourceIds, data}) => {
       // 遍历设备的nodeList，找出不在resourceIds中的节点
       const unmatchedNodes = device.nodeList.filter(node => {
         // 假设节点的ID属性是resourceId或id，需要根据实际数据结构调整
-        const nodeId = String(node.resourceId || node.id);
+        const nodeId = String(node.id);
         return !stringResourceIds.includes(nodeId);
       });
 
@@ -40,6 +40,23 @@ const handleServerData = ({resourceIds, data}) => {
     }
   });
 
+  // 遍历data中的每个设备项，处理linkList
+  Object.values(data).forEach(device => {
+    if (device.linkList && device.linkList.length) {
+      // 遍历设备的linkList，找出不在resourceIds中的链接
+      const unmatchedLinks = device.linkList.filter(link => {
+        // 假设链接的source和target属性是resourceId或id，需要根据实际数据结构调整
+        const linkId = String(link.id);
+        return !stringResourceIds.includes(linkId);
+      });
+
+      // 将匹配的链接添加到结果中
+      if (unmatchedLinks.length) {
+        result.links.push(...unmatchedLinks);
+      }
+    }
+  });
+  console.log("🚀 需要绘制的原始数据", result);
   return result;
 };
 

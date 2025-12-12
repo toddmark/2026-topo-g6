@@ -7,6 +7,8 @@ class EdgeTool {
     this.edgesCollectKeys = [];
     this.options = options || {};
     this.multiEdges = {};
+
+    this.getParrallelEdge();
   }
 
   static isBlockLink(edge) {

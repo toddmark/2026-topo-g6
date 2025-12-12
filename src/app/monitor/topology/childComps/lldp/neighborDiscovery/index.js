@@ -20,7 +20,7 @@ export default {
     },
     title: {
       type: String,
-      default: "LLDP邻居发现",
+      default: "邻居发现",
     },
     graph: {
       type: Object,
@@ -56,7 +56,10 @@ export default {
     resourceIds() {
       if (!this.graph) return [];
       const nodes = this.graph.getNodes();
+      const edges = this.graph.getEdges();
       if (!nodes || !nodes.length) return [];
+      if (!edges || !edges.length) return [];
+
       const resourceIds = nodes
         .map((node) => {
           const model = node.getModel();
@@ -64,6 +67,14 @@ export default {
           return model.resourceId || model.id;
         })
         .filter((id) => id !== undefined && id !== null);
+        // 提取边的resourceId
+      const edgeResourceIds = edges
+        .map((edge) => {
+          const model = edge.getModel();
+          return model.resourceId;
+        }).filter((id) => id !== undefined && id !== null);
+      // 合并节点ID和边的source和target
+      resourceIds.push(...edgeResourceIds);
       // 去重
       return [...new Set(resourceIds)];
     },
@@ -82,14 +93,26 @@ export default {
           this.loading = false;
           if (res.status === 200) {
             this.resData = res.data;
+
             const result = handleServerData({
               resourceIds: this.resourceIds,
               data: structuredClone(this.resData),
             });
-            this.topoCanvas.addElement({
-              elements: structuredClone(result.nodes),
-              topologyId: this.topologyId,
-            });
+
+            if (result.nodes && result.nodes.length) {
+              this.topoCanvas.addElement({
+                elements: structuredClone(result.nodes),
+                topologyId: this.topologyId,
+              });
+            }
+
+            if (result.links && result.links.length) {
+              this.topoCanvas.addLine({
+                elements: structuredClone(result.links),
+                topologyId: this.topologyId,
+              });
+            }
+
           }
 
         });

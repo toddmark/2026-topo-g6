@@ -1,5 +1,5 @@
 import G6 from '@antv/g6';
-import { exportLLDPView } from "@/api/topology";
+import { exportDeviceLink } from "@/api/topology";
 import { alignOptions, layoutOptions, layoutWithoutSub } from "@/app/monitor/topology/constant";
 import { getAlignType, getSpecialNodes, shouldLayoutNodes } from "@/app/monitor/topology/g6Assets/utils";
 
@@ -50,7 +50,9 @@ export default {
         case "exportLldpData":
           this.$emit("export");
           this.topoToolLoading = true;
-          exportLLDPView(this.topologyId).finally(() => {
+          exportDeviceLink({
+            nodes: this.lldpGraph.save().nodes.filter(item => !item.resourceId)
+          }).finally(() => {
             this.topoToolLoading = false;
           });
           break;

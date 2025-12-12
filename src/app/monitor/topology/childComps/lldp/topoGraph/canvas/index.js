@@ -2,15 +2,18 @@ import G6 from "@antv/g6";
 import { defaultComboPadding } from "@/app/monitor/topology/rightAttrBox/utils/constant";
 import { filterTopoDataBySelection } from "../utils/graph";
 import { globalConfigApplyElement } from "@/app/monitor/topology/g6Assets/utils";
-import { getTopoNodeData } from "@/app/monitor/topology/config";
+import { getTopoNodeData, getTopoLineData } from "@/app/monitor/topology/config";
 import { calculateNodePositions } from "@/app/monitor/topology/g6Class/utils/node.c.util";
-// !无需注册节点，因为该组件的使用场景一定时在已经注册过的节点上使用
+import eventMixin from "./event";
+import EdgeTool from "@/app/monitor/topology/g6Class/edgeClass/edge.c";
 
 export default {
   name: "TopoCanvas",
+  mixins: [eventMixin],
   inject: {
     graph: { default: null },
     topoConfig: { default: () => {} },
+    topologyId: { default: "" },
   },
   data() {
     return {
@@ -84,6 +87,7 @@ export default {
             },
             "drag-node",
             "brush-select",
+            "click-select",
           ],
         },
         defaultNode: {
@@ -179,9 +183,8 @@ export default {
       this.lldpGraph.render();
       this.lldpGraph.zoomTo(1);
       this.lldpGraph.fitCenter();
-      this.lldpGraph.on("afteranimate", (evt) => {
-        this.lldpGraph.fitView(20, false, true);
-      });
+      // 初始化事件监听
+      this.initEventListeners();
     },
 
     getComputedTopoData(graph) {
@@ -214,6 +217,8 @@ export default {
       elements = this.__washResourceIcon(elements);
       elements.forEach((item) => {
         const formatModel = {
+          _data: item,
+          lldpState: 'add',
           resourceId: item.id,
           ip: item.ip,
           label: item.label,
@@ -224,10 +229,10 @@ export default {
             resourceInfo: {
               ip: item.ip,
               label: item.label,
-            }
-          }
+            },
+          },
         };
-        let model = getTopoNodeData({nodeParams :formatModel});
+        let model = getTopoNodeData({ nodeParams: formatModel });
         model = globalConfigApplyElement(model, this.topoConfig);
         newElements.push(model);
         this.lldpGraph.addItem("node", model);
@@ -236,11 +241,10 @@ export default {
       const newPos = calculateNodePositions(newElements, existingNodes, {
         startX: viewPortCenterPoint.x,
         startY: viewPortCenterPoint.y,
-        spacing: 160,
+        spacing: 150,
         nodeSize: 100,
         rowHeight: 100,
       });
-      console.log(`☢️ ~ newPos:`, newPos)
 
       newPos.forEach((node) => {
         const existNode = this.lldpGraph.findById(node.id);
@@ -251,6 +255,51 @@ export default {
           });
         }
       });
+    },
+
+    addLine({ elements, topologyId }) {
+      if (!elements || elements.length === 0) {
+        return;
+      }
+      elements.forEach((item) => {
+        // console.log("🤖 item", item);
+        const formatModel = {
+          _data: item,
+          lldpState: 'add',
+          source: item.source,
+          target: item.target,
+        };
+        if (item.fromId) {
+          const sourceNode = this.lldpGraph.find('node', (node) => {
+            return node.getModel().resourceId == item.fromId
+          })
+          if (sourceNode) {
+            formatModel.source = sourceNode.getModel().id;
+          }
+        }
+        if (item.toId) {
+          const targetNode = this.lldpGraph.find('node', (node) => {
+            return node.getModel().resourceId == item.toId
+          })
+          if (targetNode) {
+            formatModel.target = targetNode.getModel().id;
+          }
+        }
+        let model = getTopoLineData({ lineParams: formatModel });
+        model = globalConfigApplyElement(model, this.topoConfig);
+
+        this.lldpGraph.addItem("edge", model);
+      });
+      const edges = this.lldpGraph.getEdges().map((item) => item.getModel());
+      const handleParrallelEdge = new EdgeTool(edges);
+      // const edgesCollect = handleParrallelEdge.getParrallelEdge();
+      handleParrallelEdge.setEdgeToParalle();
+      // 数据已经更新，刷新视图
+      this.lldpGraph.getEdges().map((item) => {
+        item.update({});
+      });
+
+      this.lldpGraph.fitView(20);
     },
   },
 };

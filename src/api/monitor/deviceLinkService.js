@@ -29,10 +29,11 @@ const LLdpInterconnectionDevice = (ids, topologyId) => {
 }
 
 // 拓扑连线
-const fastLink = () => {
+const fastLink = (params) => {
   return monitorRequest({
     url: '/api/v1/deviceLink/realTime/fastLink',
     method: 'post',
+    data: params
   })
 }
 

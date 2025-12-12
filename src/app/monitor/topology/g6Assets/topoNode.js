@@ -448,6 +448,11 @@ const TopoNode = (options, unregister) => {
           });
         }
 
+        // 绘制LLDP添加按钮
+        if (cfg.lldpState === 'add') {
+          this.renderLLDPAddButton(cfg, group, width, height);
+        }
+
         return keyShape;
       },
 
@@ -611,6 +616,53 @@ const TopoNode = (options, unregister) => {
 
         }
 
+      },
+
+      /**
+       * 渲染LLDP添加按钮
+       * @param {Object} cfg - 节点配置项
+       *   @property {string} id - 节点ID
+       *   @property {string} lldpState - LLDP状态
+       * @param {G6.Group} group - G6图形分组
+       * @param {number} width - 节点宽度
+       * @param {number} height - 节点高度
+       */
+      renderLLDPAddButton(cfg, group, width, height) {
+        // 图元右下角绘制绿色圆圈带白色加号
+        const circleRadius = 10; // 圆圈半径
+        const circleX = width + 5; // 圆圈中心x坐标（图元右侧）
+        const circleY = height / 2; // 圆圈中心y坐标（图元底部）
+
+        // 绘制绿色圆圈
+        group.addShape('circle', {
+          attrs: {
+            x: circleX,
+            y: circleY - 1,  // 1px 加号在垂直高度的偏移
+            r: circleRadius,
+            fill: "#52c41a", // 绿色
+            cursor: 'pointer',
+            lineWidth: 2,
+          },
+          name: 'lldp-add-node-circle-shape',
+          draggable: true,
+        });
+
+        // 绘制白色加号
+        group.addShape('text', {
+          attrs: {
+            x: circleX,
+            y: circleY,
+            text: '+',
+            fontSize: 20,
+            textAlign: 'center',
+            textBaseline: 'middle',
+            fill: "#ffffff", // 白色
+            fontWeight: 'bold',
+            cursor: 'pointer',
+          },
+          name: 'lldp-add-node-plus-shape',
+          draggable: true,
+        });
       },
 
       /**
