@@ -37,7 +37,11 @@ export default {
             this.rule.healthReportStyle.forEach(item => item.enable = false);
           }
         } else {
-          this.$errorTip(res.message)
+          if (res.status === 404) {
+            this.$errorTip("规则不存在")
+          } else {
+            this.$errorTip(res.message)
+          }
         }
       })
     },

@@ -375,7 +375,9 @@ export default {
       this.topoRef.sortLayerOrder();
 
       this.topoRef.$refs?.topoTool.getTopoSearchResult();
-
+      if (this.topoRef.$refs?.topoTool) {
+        this.topoRef.$refs.topoTool.showSaveTip = true;
+      }
       this.closeDialog();
     },
 
