@@ -57,7 +57,6 @@ class EdgeTool {
 
   // 设置满足条件的多链路边为组曲线
   setEdgeToParalle() {
-    console.log("🍪 this.edgesCollectKeys", this.edgesCollect);
     this.edgesCollectKeys.forEach((item) => {
       if (this.edgesCollect[item].length > 1) {
         G6.Util.processParallelEdges(

@@ -112,9 +112,7 @@ export default {
                 topologyId: this.topologyId,
               });
             }
-
           }
-
         });
     },
   },

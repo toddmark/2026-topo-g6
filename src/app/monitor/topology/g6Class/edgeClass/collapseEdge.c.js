@@ -1,5 +1,6 @@
 import EdgeTool from "./edge.c";
 
+// 多链路折叠工具类
 class CollapseEdge extends EdgeTool {
   constructor(edges, options) {
     super(edges, options);

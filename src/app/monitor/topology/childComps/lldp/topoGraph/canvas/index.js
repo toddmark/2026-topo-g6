@@ -263,6 +263,11 @@ export default {
       }
       elements.forEach((item) => {
         // console.log("🤖 item", item);
+        // 跳过本次循环，进入下一次
+        if (item.linkCurrent === 'change') {
+          // change 代表已经存在，不需要新增链路
+          return;
+        }
         const formatModel = {
           _data: item,
           lldpState: 'add',
@@ -292,7 +297,6 @@ export default {
       });
       const edges = this.lldpGraph.getEdges().map((item) => item.getModel());
       const handleParrallelEdge = new EdgeTool(edges);
-      // const edgesCollect = handleParrallelEdge.getParrallelEdge();
       handleParrallelEdge.setEdgeToParalle();
       // 数据已经更新，刷新视图
       this.lldpGraph.getEdges().map((item) => {
