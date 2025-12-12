@@ -202,6 +202,7 @@ export default {
         let txt = this.term.getSelection();
         let timestamp = Date.parse(new Date());
         this.downloadTXT(timestamp, txt);
+        this.term.clearSelection();
       }
     },
     // 导出txt方法
