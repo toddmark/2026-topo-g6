@@ -5,7 +5,7 @@
       :visible.sync="config.visible"
       :title="config.tool.label"
       width="1000px"
-      top="9vh"
+      top="20vh"
       @close="closeTool"
     >
       <div class="protocols-tools-content">
