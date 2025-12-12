@@ -15,6 +15,8 @@
             <template #headers>
               <hite-button key="add" @click="addAlarmRule" permission="monitor:alarmRule:add">新增</hite-button>
               <hite-button key="delete" @click="batchDelAlarmRule" permission="monitor:alarmRule:del">删除</hite-button>
+              <hite-button key="batchEnable" @click="batchEnable" permission="monitor:alarmRule:enable">批量启用</hite-button>
+              <hite-button key="batchDisable" @click="batchDisable" permission="monitor:alarmRule:enable">批量停用</hite-button>
             </template>
             <template v-slot:row="data">
               <alarm-label v-if="data.column.name === 'level'" :value="data.row.level"></alarm-label>

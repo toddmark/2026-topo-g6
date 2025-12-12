@@ -88,7 +88,7 @@ export const getTableConfig = (args = {}) => {
           label: "启用",
           icon: "start",
           permission: "monitor:alarmRule:enable",
-          act: vm.enDisableAlarmRule,
+          act: (row) => vm.enDisableAlarmRule({ rows: [row], enable: true }),
           hide: true,
           validate: (row, index) => {
             return row.enable == false;
@@ -98,7 +98,7 @@ export const getTableConfig = (args = {}) => {
           label: "停用",
           icon: "stop",
           permission: "monitor:alarmRule:enable",
-          act: vm.enDisableAlarmRule,
+          act: (row) => vm.enDisableAlarmRule({ rows: [row], enable: false }),
           hide: true,
           validate: (row, index) => {
             return row.enable == true;

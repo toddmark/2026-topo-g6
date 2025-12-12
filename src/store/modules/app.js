@@ -226,8 +226,8 @@ const actions = {
       systemAuthorization: "Copyright © 2023-2033 上海海得控制系统股份有限公司 All Rights Reserved.",
     };
     return new Promise((resolve, reject) => {
-      // orgService.getPlatformInfo().then(response => {
-      platformService.getPlatformInfo().then(response => {
+      orgService.getSystemInfo().then(response => {
+      // platformService.getPlatformInfo().then(response => {
         const { data } = response
 
         if (!data) {
