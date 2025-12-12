@@ -6,7 +6,7 @@
         <div class="title">流量趋势</div>
       </div>
       <div class="widget-item-body">
-        <div class="barChart-container">
+        <div class="barChart-container" v-loading="loading">
           <div class="item-selected">
             <span :class="{ 'show-me': !showTable, 'hide': showTable }" class="unit">Kbps</span>
             <div class="item-wrapper">
@@ -41,6 +41,7 @@ export default {
   mixins: [onThemeChanged],
   data() {
     return {
+      loading: true,
       myChart: null,
       options: null,
       showIndicatorItem: 24,
@@ -87,6 +88,8 @@ export default {
       let res = null
       let xData = [];
       let XDataValue = [];
+      // 每次初始化前清空page数组，避免内存溢出
+      this.page = [];
       res = await wlanService.wlanAcIfstream({
         "beginTime": this.form.beginTime,
         "endTime": this.form.endTime
@@ -198,6 +201,7 @@ export default {
         }
         setTimeout(() => {
           this.myChart.setOption(this.options, true)
+          this.loading = false;
         }, 100)
       }
     },
@@ -206,6 +210,7 @@ export default {
     },
 
     itemChange(value) {
+      this.loading = true;
       if (value === 24) {
         const times = new Date()
         this.form.beginTime = times.getTime() - 86400000

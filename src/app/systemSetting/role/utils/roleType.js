@@ -53,7 +53,9 @@ const resourceRule = ({
       // 添加操作时，直接将节点加入选中列表
       checkedKeys.push(node.id);
       // 如果该节点的viewId不在权限列表中，则将其添加到权限列表
-      // 这是为了确保默认选中的节点在新增角色时拥有相应权限
+      if (index < 0) {
+        tableDataBackToRole.permissionIdList.push(node.viewId);
+      }
     } else if (operate === 'edit') {
       // 编辑操作时，检查节点是否已在权限列表中
       if (index >= 0) {
@@ -210,6 +212,8 @@ const resourceRoleSpecialChange = ({ data, checks, checkedKeys, menuTreeData, re
       if (visitKeyLinkage[1].includes(node.name)) {
         // 当checks为true时，将tool节点disabled改为true
         if (checks) {
+          console.log("🌈 checks", checks);
+
           // node.disabled = true;
 
           // 同时选中访问凭据菜单 data.name === "visitKey"

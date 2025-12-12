@@ -777,7 +777,8 @@ export default {
       }
       this.vmodel = null
     },
-    menuCheckChange(data, checks) {
+    menuCheckChange(data, { checkedKeys }) {
+      const checks = checkedKeys.includes(data.id);
       if(checks) {
         if(data.viewId && !this.tableDataBackToRole.permissionIdList.includes(data.viewId)) {
           this.tableDataBackToRole.permissionIdList.push(data.viewId)
@@ -793,6 +794,7 @@ export default {
         if (this.form.type ==='resource') {
           resourceRoleSpecialChange({
             data, checks,
+            checkedKeys,
             menuTreeData: this.menuTreeData,
             refMenuTree: this.$refs.menutree,
             permissionIdList: this.tableDataBackToRole.permissionIdList
