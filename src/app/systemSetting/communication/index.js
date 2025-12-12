@@ -36,6 +36,9 @@ export default {
 
         },
         commonTestRules: {
+          title: [
+            { required: true, message: '不能为空', trigger: 'blur' }
+          ],
           receiver: [
             { required: true, message: '不能为空', trigger: 'blur' }
           ],
