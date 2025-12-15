@@ -208,6 +208,11 @@ export default {
 
           outerSelf.amendTooltipPos(model, options);
 
+          // http://192.168.7.24:8585/browse/NMS2-11427
+          if(params.includes('label') && !params.includes('aliasLabel')) {
+            params.push('aliasLabel')
+          }
+
           service.getData(resourceId, params).then((res) => {
             if (!tooltipDom.firstElementChild) {
               return;
@@ -278,6 +283,8 @@ export default {
                         valueDom.textContent = res.data[name] || "--";
                       }
                     }
+
+                    // 将 fromId/toId 对应的 resourceId 反显为节点名称
                     if (["fromId", "toId"].includes(name)) {
                       const node = self.graph.getNodes().filter((item) => {
                         return item.getModel().resourceId === res.data[name];
@@ -285,6 +292,14 @@ export default {
                       if (node.length > 0) {
                         valueDom.innerHTML =
                           node[0].getModel().config.resourceInfo.label || "--";
+                      }
+                    }
+                    // 优先使用别名作为标签展示，若别名不存在则回退到原始标签或占位符
+                    if (name === 'label') {
+                      if (res.data.aliasLabel) {
+                        valueDom.innerHTML = res.data.aliasLabel;
+                      } else {
+                        valueDom.innerHTML = res.data.label || "--";
                       }
                     }
                     if (valueDom.innerHTML === "") {
