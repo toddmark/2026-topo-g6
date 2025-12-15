@@ -24,6 +24,7 @@
                       :label="item.value"
                       :key="item.value"
                       :disabled="item.disabled"
+                      @change="handleCheckChange(item.value, $event, backupForm.checkOptions)"
                       >{{ item.label }}
                     </el-checkbox>
                   </el-checkbox-group>
@@ -163,48 +164,7 @@
 <script>
 import backupService from "@/api/systemSetting/database/backupService.js";
 import { error } from "shelljs";
-const watchOptions = (newVal, oldVal) => {
-  // 取消资源或者角色时，如果选中了拓扑图，那么也要取消，角色同理
-  if (!newVal.includes("resource") || !newVal.includes("role")) {
-    if (oldVal.includes("topology")) {
-      if (newVal.includes("topology")) {
-        newVal.splice(newVal.indexOf("topology"), 1);
-      }
-    }
-    if (oldVal.includes("role")) {
-      if (newVal.includes("role")) {
-        newVal.splice(newVal.indexOf("role"), 1);
-      }
-    }
-    // 当选中拓扑图时，自动选中资源和角色
-    if (newVal.includes("topology")) {
-      newVal.push("resource");
-      newVal.push("role");
-    }
-  }
-  // 当选中角色时，自动选中资源和拓扑图
-  if (newVal.includes('role')) {
-    if (!newVal.includes("resource")) {
-      newVal.push("resource");
-    }
-    if (!newVal.includes("topology")) {
-      newVal.push("topology");
-    }
-  }
-  // 当选中账户时，自动选中资源和拓扑图角色
-  if (newVal.includes('account')) {
-    if (!newVal.includes('resource')) {
-      newVal.push('resource')
-    }
-    if (!newVal.includes('topology')) {
-      newVal.push('topology')
-    }
-    if (!newVal.includes('role')) {
-      newVal.push('role')
-    }
-  }
-  return newVal;
-};
+import { checkRule } from "./utils";
 
 export default {
   name: "HportalThalesIndex",
@@ -215,12 +175,6 @@ export default {
     },
   },
   watch: {
-    "backupForm.checkOptions": (newVal, oldVal) => {
-      return watchOptions(newVal, oldVal);
-    },
-    "backupForm.importCheckOptions": (newVal, oldVal) => {
-      return watchOptions(newVal, oldVal);
-    },
   },
   data() {
     return {
@@ -228,8 +182,8 @@ export default {
         // { value: "1", label: "访问凭据", disabled: true },
         // { value: "resource", label: "资源" },
         // { value: "topology", label: "拓扑图" },
-        // { value: "role", label: "账户" },
-        // { value: "account", label: "角色" },
+        // { value: "role", label: "角色" },
+        // { value: "account", label: "账户" },
       ],
       backupForm: {
         checkOptions: [],
@@ -420,6 +374,9 @@ export default {
         this.importTimer = null;
         this.$message.error("导入失败!");
       }
+    },
+    handleCheckChange(value, e, data) {
+      this.backupForm.checkOptions = checkRule(value, e, data);
     },
   },
 };
