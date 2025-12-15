@@ -131,7 +131,7 @@ const applyNodeDisableRules = ({menuTreeData, linkageCheck}) => {
 };
 
 const checkResourceRoleChange = ({ accountDetailList, tableAccountSelected, type }) => {
-  // true 不校验，false 触发校验
+  // true 不校验或通过校验，false 校验不通过
   if (accountDetailList.length === 0 || tableAccountSelected.length === 0) {
     return true;
   }
