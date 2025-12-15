@@ -199,17 +199,31 @@
         <!-- 告警设置 -->
         <el-tooltip key="alarmLevel" content="告警设置" placement="bottom">
           <span class="tools-item">
-            <el-popover placement="bottom-start" trigger="click" @show="rePaintSlider">
+            <el-popover
+              placement="bottom-start"
+              trigger="click"
+              @show="rePaintSlider"
+              @hide="handleAlarmLevelPoperHide"
+            >
               <div class="topo-tools-align-type-style">
                 <span> 告警效果： </span>
                 <hite-radio-group v-model="alarmLevelRadio" @change="alarmLevelChange">
                   <hite-radio :label="0">气泡</hite-radio>
                   <hite-radio :label="1">动画闪烁</hite-radio>
                 </hite-radio-group>
-                <el-slider ref="alarmLevelSlider" class="alarmLevelStyle" v-show="alarmLevelRadio !== 0"
-                  :format-tooltip="formatTooltip" v-model="alarmLevelSlider" :step="1" :min="1"
-                  :max="Object.keys(__getTopoAlarmLevel()).length" @input="alarmLevelChange"
-                  :show-tooltip="showAlarmSliderTip">
+                <el-slider
+                  ref="alarmLevelSlider"
+                  class="alarmLevelStyle"
+                  v-show="alarmLevelRadio !== 0"
+                  :format-tooltip="formatTooltip"
+                  v-model="alarmLevelSlider"
+                  :step="1"
+                  :min="1"
+                  :max="Object.keys(__getTopoAlarmLevel()).length"
+                  @input="alarmLevelChange"
+                  :show-tooltip="showAlarmSliderTip"
+                  :tooltip-class="alarmLevelSliderTooltipCls"
+                >
                 </el-slider>
               </div>
               <hite-svg-theme v-if="alarmLevelRadio === 1" slot="reference" :icon="'#icon-gaojingxiaoguo'" />

@@ -101,6 +101,7 @@ export default {
         id: null,
       },
       layoutDoing: false,
+      alarmLevelSliderTooltipCls: `alarm-level-slider-tooltip-${utils.uuid()}`,
     };
   },
 
@@ -395,6 +396,16 @@ export default {
       );
 
       return filterVal ? filterVal.text : "-";
+    },
+
+    handleAlarmLevelPoperHide() {
+      const alarmLevelTipDom = document.querySelector(`.${this.alarmLevelSliderTooltipCls}`);
+
+      if (!alarmLevelTipDom) {
+        return;
+      }
+
+      alarmLevelTipDom.style.display = "none";
     },
 
     alarmLevelChange(val) {
