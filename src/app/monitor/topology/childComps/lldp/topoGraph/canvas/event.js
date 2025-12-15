@@ -24,9 +24,10 @@ export default {
     },
 
     // 处理添加图元业务
-    handleAddElement(model) {
+    async handleAddElement(node, options={showSuccess: true}) {
+      const model = node.getModel();
       if (!model || !model.resourceId || model.resourceId < 0) {
-        return;
+        return Promise.resolve(false);
       }
 
       // 准备添加图元的数据
@@ -41,43 +42,79 @@ export default {
         delete elementData.id;
       }
 
-      // 调用API添加图元
-      insertElement(elementData).then(res => {
+      try {
+        // 调用API添加图元
+        const res = await insertElement(elementData);
         if (res && res.status === 200) {
-          this.$message.success('添加成功');
+          if (options.showSuccess) {
+            this.$message.success('添加成功');
+          }
+          delete model.lldpState;
+          node.update({
+            ...model
+          });
+          return Promise.resolve(true);
         }
-      });
+        return Promise.resolve(false);
+      } catch (error) {
+        this.$message.error('添加失败');
+        return Promise.resolve(false);
+      }
     },
 
     // 处理添加LLDP边事件
-    handleAddLine(model) {
+    async handleAddLine(edge) {
+      const model = edge.getModel();
       if (!model || !model._data) {
         return;
       }
+      const source = edge.getSource();
+      const sourceModel = source.getModel();
+
+      const target = edge.getTarget();
+      const targetModel = target.getModel();
+
+      // 如果两端纳管，一端不在图中
+      if (sourceModel.resourceId > 0 && targetModel.resourceId > 0) {
+        let addElement = null;
+        if (sourceModel.lldpState === 'add') {
+          addElement = source;
+        } else if (targetModel.lldpState === 'add') {
+          addElement = target;
+        }
+
+        if (addElement) {
+          await this.handleAddElement(addElement, {showSuccess: false});
+        }
+      }
+
+      // 如果只有一端纳管且在图中，另一端未纳管
       deviceLinkService.fastLink([model._data]).then(res => {
         if (res && res.status === 200) {
           this.$message.success('添加成功');
+          delete model.lldpState;
+          edge.update({
+            ...model
+          });
         }
       })
     },
 
     // 节点点击事件处理
-    handleNodeClick(evt) {
+    async handleNodeClick(evt) {
       const node = evt.item;
-      const model = node.getModel();
       if (evt.target.get('name').includes('lldp-add')) {
         // 调用封装的添加图元函数
-        this.handleAddElement(model);
+        await this.handleAddElement(node);
       }
     },
 
     // 边点击事件处理
-    handleEdgeClick(evt) {
+    async handleEdgeClick(evt) {
       const edge = evt.item;
-      const model = edge.getModel();
       if (evt.target.get('name').includes('lldp-add')) {
         // 调用添加LLDP边事件处理函数
-        this.handleAddLine(model);
+        await this.handleAddLine(edge);
       }
     },
 
