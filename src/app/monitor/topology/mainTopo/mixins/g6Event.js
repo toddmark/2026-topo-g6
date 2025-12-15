@@ -372,7 +372,7 @@ export default {
       if (evt.target.get("name").includes("edge-alarm-")) {
         const model = item.getModel();
         const { resourceId, resourceClass } = model;
-        this.openCurrAlarmDialog({ resourceId, resourceClass: [resourceClass] });
+        this.openCurrAlarmDialog({ resourceId, metaList: [resourceClass] });
       }
     },
     async edgeDblclick(evt) {

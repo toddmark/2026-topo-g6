@@ -44,10 +44,11 @@ const getEdgeClickItems = (mainTopo, item) => {
           case 1:
             // 实时告警
             // toDetail.call(mainTopo, model.resourceId, null, 1)
+            const { resourceId, resourceClass } = model;
             result.push({
               label: item.label,
               onClick: () => {
-                mainTopo.openCurrAlarmDialog({ resourceId: model.resourceId });
+                mainTopo.openCurrAlarmDialog({ resourceId, metaList: [resourceClass] });
               },
             });
             break;

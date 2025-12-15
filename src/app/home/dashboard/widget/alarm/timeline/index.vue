@@ -404,11 +404,11 @@ export default {
 
       // 去除不支持的告警类型
       const ignoreAlarmTypes = ["offline"];
-      const resourceClassList = getArray(this.settingData.resourceClass);
+      const metaList = getArray(this.settingData.metaList);
       // 是否只有链路
       const isOnlyLinkClass =
-        resourceClassList.length === 1 &&
-        this.__isMeta(resourceClassList[0], "Link");
+        metaList.length === 1 &&
+        this.__isMeta(metaList[0], "Link");
 
       // 如果只有链路，去除不支持的告警类型"trap", "syslog", "ip"
       if (isOnlyLinkClass) {
@@ -451,7 +451,7 @@ export default {
         resourceClass: this.settingData.resourceClass != null && this.settingData.resourceClass.length > 0 ? this.settingData.resourceClass.join(',') : null,
         resourceId: this.settingData.resourceId != null && this.settingData.resourceId.length > 0 ? this.settingData.resourceId.join(',') : null,
         alarmLevel: this.currLevelArr && this.currLevelArr.length > 0 ? this.currLevelArr.join(',') : (this.settingData.showRecentRecoverInterval ? this.settingData.alarmLevel.join(',') + ',0' : this.settingData.alarmLevel.join(',')),
-        alarmType: this.currTypeArr && this.currTypeArr.length > 0 ? this.currTypeArr.join(',') : this.alarmType,
+        alarmType: this.currTypeArr && this.currTypeArr.length > 0 ? this.currTypeArr.join(',') : this.alarmTypes.join(","),
         recentRecoverInterval: this.settingData.showRecentRecoverInterval ? -this.settingData.recentRecoverInterval : null,
         config: this.settingData,
       }).then(res => {
@@ -714,7 +714,7 @@ export default {
       const queryParams = {
         source: 'timeline',
         resourceClass: this.settingData.resourceClass != null && this.settingData.resourceClass.length > 0 ? this.settingData.resourceClass.join(',') : null,
-        alarmType: this.currTypeArr && this.currTypeArr.length > 0 ? this.currTypeArr.join(',') : this.alarmType,
+        alarmType: this.currTypeArr && this.currTypeArr.length > 0 ? this.currTypeArr.join(',') : this.alarmTypes.join(","),
         resourceId: this.settingData.resourceId != null && this.settingData.resourceId.length > 0 ? this.settingData.resourceId.join(',') : -1,
         detectorId: -1,
       }

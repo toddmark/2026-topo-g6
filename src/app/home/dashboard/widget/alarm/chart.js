@@ -40,6 +40,9 @@ export default {
       if(this.params.showRecentRecoverInterval != null && this.params.showRecentRecoverInterval != '') {
         this.settingData.showRecentRecoverInterval = this.params.showRecentRecoverInterval
       }
+      if(this.params.metaList != null && this.params.metaList != '') {
+        this.settingData.metaList = this.params.metaList
+      }
     }
   },
   computed: {
