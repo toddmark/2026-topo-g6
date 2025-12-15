@@ -243,7 +243,10 @@ export default {
     },
     // 确认添加
     confirmAdd() {
-      if (this.ipMode === BATCH) {
+      const isIpMode = this._mode === "ip";
+      const isIpBatchMode = this.ipMode === BATCH;
+
+      if (isIpMode && isIpBatchMode) {
         this.confirmBatchAdd();
       } else {
         this.confirmCommonAdd();
