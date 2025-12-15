@@ -24,7 +24,7 @@
                       :label="item.value"
                       :key="item.value"
                       :disabled="item.disabled"
-                      @change="handleCheckChange(item.value, $event, backupForm.checkOptions)"
+                      @change="handleCheckBackUpChange(item.value, $event, backupForm.checkOptions)"
                       >{{ item.label }}
                     </el-checkbox>
                   </el-checkbox-group>
@@ -106,6 +106,7 @@
                       :label="item.value"
                       :key="item.value"
                       :disabled="item.disabled"
+                      @change="handleCheckImportChange(item.value, $event, backupForm.importCheckOptions)"
                       >{{ item.label }}
                     </el-checkbox>
                   </el-checkbox-group>
@@ -375,8 +376,11 @@ export default {
         this.$message.error("导入失败!");
       }
     },
-    handleCheckChange(value, e, data) {
+    handleCheckBackUpChange(value, e, data) {
       this.backupForm.checkOptions = checkRule(value, e, data);
+    },
+    handleCheckImportChange(value, e, data) {
+      this.backupForm.importCheckOptions = checkRule(value, e, data);
     },
   },
 };
