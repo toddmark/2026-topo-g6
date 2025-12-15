@@ -1201,6 +1201,10 @@ export default {
     },
     $validate() {
       return new Promise(resolve => {
+        if (!this.$refs.topForm) {
+          return resolve(true);
+        }
+
         this.$refs.topForm.validate(valid => {
           if(!valid) {
             resolve(false)
