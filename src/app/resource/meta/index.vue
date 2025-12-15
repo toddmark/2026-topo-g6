@@ -106,7 +106,7 @@
                     <el-tab-pane label="属性" name="properties" class="left-tab-pane">
                       <div class="right-tab-content">
                         <hite-collapse>
-                          <template v-for="(source, index) in __getMetaBloods(meta.name)">
+                          <template v-for="(source, index) in sourceList">
                             <hite-collapse-item :title="resourceList[source] && resourceList[source].label" :name="index + ''" :key="source"
                               v-if="source == meta.name || (propertiesValues[source] && propertiesValues[source].length > 0)">
                               <main class="content">

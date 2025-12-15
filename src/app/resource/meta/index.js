@@ -501,7 +501,9 @@ export default {
             } else {
               Reflect.deleteProperty(this.propForm, 'meta')
             }
-            this.propertiesValues[this.meta.name].push(this.propForm)
+
+            const newList = [ ...this.propertiesValues[this.meta.name], this.propForm ];
+            this.$set(this.propertiesValues, this.meta.name, newList);
           }
           if(this.propForm.label === '') {
             this.propForm.label = this.propForm.name
@@ -743,6 +745,9 @@ export default {
     },
     isAbstraction() {
       return this.meta.abstraction === "1";
+    },
+    sourceList() {
+      return this.__getMetaBloods(this.meta.name);
     },
   }
 };
