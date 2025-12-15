@@ -52,6 +52,7 @@
                         v-model="form.label"
                         placeholder="请输入"
                         :readonly="ifDetailMode"
+                        :maxlength="50"
                       ></hite-input>
                     </hite-form-item>
                   </hite-col>
