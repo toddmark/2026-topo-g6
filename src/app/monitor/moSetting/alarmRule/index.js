@@ -180,7 +180,7 @@ export default {
 
       if (isSelectAlreadyEnable) {
         return this.$message({
-          message: "请至少选择停用状态的记录，再批量启用",
+          message: "批量启用只能选择停用状态的规则",
           type: "warning",
         });
       }
@@ -208,7 +208,7 @@ export default {
 
       if (isSelectAlreadyDisable) {
         return this.$message({
-          message: "请至少选择启用状态的记录，再批量停用",
+          message: "批量停用只能选择启用状态的规则",
           type: "warning",
         });
       }
