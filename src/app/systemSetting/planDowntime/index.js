@@ -195,7 +195,7 @@ export default {
      * @param {Object} row - 要删除的行数据
      */
     deleteSinglePlanDowntime(row) {
-      this.$hiteConfirm("确认删除该计划停机时间吗?", "提示", {
+      this.$hiteConfirm("确认删除吗?", "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
