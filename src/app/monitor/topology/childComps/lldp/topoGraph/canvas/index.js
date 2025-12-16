@@ -274,7 +274,6 @@ export default {
       }
       elements.forEach((item) => {
         // console.log("🤖 item", item);
-        // 跳过本次循环，进入下一次
         if (item.linkCurrent === 'change') {
           // change 代表已经存在，不需要新增链路
           const edge = this.lldpGraph.find('edge', (edge) => {
@@ -286,6 +285,7 @@ export default {
               lldpState: LLDP_STATE.CHANGE_LINK,
             })
           }
+          // 跳过本次循环，进入下一次
           return;
         }
         const formatModel = {
@@ -294,13 +294,18 @@ export default {
           source: item.source,
           target: item.target,
         };
+
         if (item.fromId) {
           const sourceNode = this.lldpGraph.find('node', (node) => {
             return node.getModel().resourceId == item.fromId
           })
+
           if (sourceNode) {
             formatModel.source = sourceNode.getModel().id;
             this.changeLLDPState({model: sourceNode.getModel(), formatModel});
+          } else {
+            // 说明该关系链路的端点不在此 lldp 拓扑 中，过滤该链路
+            return;
           }
         }
         if (item.toId) {
@@ -310,6 +315,9 @@ export default {
           if (targetNode) {
             formatModel.target = targetNode.getModel().id;
             this.changeLLDPState({model: targetNode.getModel(), formatModel});
+          } else {
+            // 说明该关系链路的端点不在此 lldp 拓扑 中，过滤该链路
+            return;
           }
         }
         let model = getTopoLineData({ lineParams: formatModel });

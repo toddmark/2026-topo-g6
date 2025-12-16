@@ -99,6 +99,8 @@ const getDrawerList = ({ nodes, edges }) => {
   // 找出链路 lldpState 状态为  add 和 change 的链路
   const filteredEdges = edges.filter((link) => isLLDPLink(link));
   filteredEdges.forEach((link) => {
+    console.log("🚨 link", link);
+
     const sourceModel = nodes.find((node) => node.id === link.source);
     const targetModel = nodes.find((node) => node.id === link.target);
 
@@ -109,15 +111,18 @@ const getDrawerList = ({ nodes, edges }) => {
       startResource: sourceModel.label,
       startIp: sourceModel.ip,
       startModel: sourceModel.resourceClass,
-      startMac: sourceModel.mac,
+      startMac: link._data?.fromMac,
+      startManufacturer: link._data?.fromManufacturer,
       startOldPort: link.sourcePort,
       startNewPort: link._data?.fromPortAbbr,
       endResource: targetModel.label,
       endIp: targetModel.ip,
       endModel: targetModel.resourceClass,
-      endMac: targetModel.mac,
+      endMac: link._data?.toMac,
+      endManufacturer: link._data?.toManufacturer,
       endOldPort: link.targetPort,
       endNewPort: link._data?.toPortAbbr,
+      _data: link._data || null,
     });
   });
   return drawerList;

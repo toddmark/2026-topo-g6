@@ -7,7 +7,9 @@
     @close="handleClose"
   >
     <div class="lldp-neighbor-discovery-container" v-loading="loading">
-      <Topograph ref="topoGraph">
+      <Topograph ref="topoGraph"
+        @changeLoading="handleChangeLoading"
+      >
         <!-- 传递自定义内容到 TopoToolbar 的快捷帮助部分 -->
         <template #help-slot>
           <HelpSolt />

@@ -10,7 +10,7 @@
       />
     </div>
     <div class="drawer-content" v-if="drawerExpanded">
-      <drawer-list :drawerList="drawerList"></drawer-list>
+      <drawer-list :drawerList="drawerList" @changeLoading="$emit('changeLoading', $event)"></drawer-list>
     </div>
   </div>
 </template>

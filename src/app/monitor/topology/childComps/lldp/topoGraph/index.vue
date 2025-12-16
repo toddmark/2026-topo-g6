@@ -22,6 +22,7 @@
           :parentVm="this"
           :drawer-expanded="drawerExpanded"
           @toggle-drawer="toggleDrawer"
+          @changeLoading="$emit('changeLoading', $event)"
         />
       </div>
     </div>

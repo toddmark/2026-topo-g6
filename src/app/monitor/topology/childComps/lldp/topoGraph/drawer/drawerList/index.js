@@ -1,5 +1,6 @@
 import { watch } from "vue";
 import { LLDP_STATE } from "../../utils/constant";
+import deviceLinkService from "@/api/monitor/deviceLinkService";
 
 export default {
   name: "DrawerList",
@@ -41,6 +42,25 @@ export default {
     handleTranslateCheck(val) {
       this.tableData.forEach(item => {
         item.translateChecked = val;
+      });
+    },
+    handleAddClick() {
+      this.$emit('changeLoading', true);
+      console.log('handleAddClick', this.tableData);
+      const params = [];
+      this.tableData.forEach(item => {
+        if (item.checked) {
+          params.push(item._data);
+        }
+      });
+      deviceLinkService.fastLink(params).then(res => {
+        if (res.success) {
+          this.$message({
+            message: '添加成功',
+            type: 'success'
+          });
+        }
+        this.$emit('changeLoading', false);
       });
     }
   }

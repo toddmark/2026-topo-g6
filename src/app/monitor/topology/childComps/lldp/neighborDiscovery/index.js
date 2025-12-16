@@ -145,5 +145,8 @@ export default {
           }
         });
     },
+    handleChangeLoading(val) {
+      this.loading = val;
+    },
   },
 };

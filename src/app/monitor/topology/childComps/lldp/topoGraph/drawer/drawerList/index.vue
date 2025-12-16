@@ -7,7 +7,7 @@
           v-model="allChecked"
           @change="handleCheckAll"
         ></el-checkbox>
-        <hite-button>入库</hite-button>
+        <hite-button @click="handleAddClick">入库</hite-button>
         <hite-button style="margin-left: 0px;">链路变更</hite-button>
       </div>
       <div class="header-item">
@@ -63,11 +63,11 @@
                 <span class="info-label">IP地址：</span>
                 <span class="info-value">{{ item.startIp }}</span>
               </div>
-              <div class="info-item">
+              <div v-if="infoMode === 'full'" class="info-item">
                 <span class="info-label">型号：</span>
                 <span class="info-value">{{ item.startModel }}</span>
               </div>
-              <div class="info-item">
+              <div v-if="infoMode === 'full'" class="info-item">
                 <span class="info-label">MAC地址：</span>
                 <span class="info-value">{{ item.startMac }}</span>
               </div>
@@ -99,11 +99,11 @@
                 <span class="info-label">IP地址：</span>
                 <span class="info-value">{{ item.endIp }}</span>
               </div>
-              <div class="info-item">
+              <div v-if="infoMode === 'full'" class="info-item">
                 <span class="info-label">型号：</span>
                 <span class="info-value">{{ item.endModel }}</span>
               </div>
-              <div class="info-item">
+              <div v-if="infoMode === 'full'" class="info-item">
                 <span class="info-label">MAC地址：</span>
                 <span class="info-value">{{ item.endMac }}</span>
               </div>
