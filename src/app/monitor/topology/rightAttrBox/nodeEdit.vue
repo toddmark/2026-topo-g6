@@ -217,7 +217,7 @@
               label="描述文字"
               :controls="false"
               size="mini"
-              :disabled="form.config.isLock"
+              :disabled="isParentLock || form.config.isLock"
               :min="-9999"
               :max="9999"
             ></el-input-number>
@@ -230,7 +230,7 @@
               label="描述文字"
               :controls="false"
               size="mini"
-              :disabled="form.config.isLock"
+              :disabled="isParentLock || form.config.isLock"
               :min="-9999"
               :max="9999"
             ></el-input-number>
@@ -580,6 +580,17 @@ export default {
       } else {
         //! form.resourceClass, 有默认值. 这里不会走到，只是以防万一
         return ["topology.node"];
+      }
+    },
+    // 父combo是否锁定
+    isParentLock() {
+      const combo = this.$attrs.graph.findById(this.form.comboId);
+
+      if (combo) {
+        const comboModel = combo.getModel();
+        if (comboModel.config.isLock) {
+          return true;
+        }
       }
     },
   },
