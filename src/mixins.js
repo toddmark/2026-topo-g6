@@ -1,5 +1,6 @@
 import Vue from "vue";
 import { mapState } from "vuex";
+import DebounceUtil from "@/utils/lodash/debounceUtil";
 import {
   getOpenPageParams,
   bindFromRouteToNextPageVnode,
@@ -55,6 +56,7 @@ Vue.mixin({
       unwatchList: [],
       unwatchMap: new Map(),
       unsaveObj: {},
+      debounceUtil: new DebounceUtil(),
     };
   },
   computed: {
@@ -667,8 +669,22 @@ Vue.mixin({
       });
       return id;
     },
+    $addDebounce() {
+      this.debounceUtil.add(this.$warn, 200);
+    },
+    $clearDebounce() {
+      if (this.debounceUtil) {
+        this.debounceUtil.removeAll();
+        this.debounceUtil = null;
+      }
+    },
+  },
+  created() {
+    this.$addDebounce();
   },
   beforeDestroy() {
+    this.$clearDebounce();
+
     if (this.unwatchList && this.unwatchList.length > 0) {
       this.unwatchList.forEach((unwatch) => unwatch());
     }
