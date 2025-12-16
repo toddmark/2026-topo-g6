@@ -3,6 +3,7 @@ import modelService from "@/api/monitor/modelService.js";
 import ResourceModel from "@/app/components/resource-model/index.vue";
 import ResourceTree from '@/app/components/resource/tree';
 import metaResource from "@/app/components/meta/resource/index.vue";
+import { download, upload } from "./utils/request";
 
 export default {
   name: 'devicePanel',
@@ -29,7 +30,8 @@ export default {
           actions: [
             { name: "edit", label: "编辑", icon: "edit", isPermission: 'false', act: this.goEdit },
             { name: "copy", label: "复制", icon: "&#xe67e;", isPermission: 'false', act: this.popCopy },
-            { name: "del", label: "删除", icon: "delete", isPermission: 'false', act: this.del, 
+            { name: "download", label: "下载", icon: "&#xe6fb;", isPermission: 'false', act: this.download },
+            { name: "del", label: "删除", icon: "delete", isPermission: 'false', act: this.del,
               validate: (row, index) => { return row.flag == "1"; }
             }
           ]
@@ -57,6 +59,7 @@ export default {
       },
       resourceClassOptions: [],
       nodeName: null,
+      loading: false,
     }
   },
   methods: {
@@ -252,6 +255,35 @@ export default {
       this.nodeName = data.name
       this.config.resourceClass = data.name
       this.$refs.table.reloadData();
-    }
+    },
+    async download(row) {
+      const { id } = row;
+
+      download({ id })
+        .catch((err) => {
+          this.$error("下载失败", err);
+        });
+    },
+    async upload(args = {}) {
+      const { file } = args;
+      // 调用上传接口
+      const formData = new FormData();
+      formData.append("file", file);
+
+      this.loading = true;
+
+      const { success, message = "导入失败" } = await upload(formData);
+
+      this.loading = false;
+
+      if (success) {
+        this.$success("导入成功");
+        this.$refs.table.reloadData();
+      } else {
+        this.$error(message);
+      }
+
+      this.$refs.uploadButton.clearFiles();
+    },
   },
 };

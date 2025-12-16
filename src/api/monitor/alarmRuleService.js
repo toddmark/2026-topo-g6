@@ -45,10 +45,11 @@ const updateAlarmLevel = (params) => {
   })
 }
 
-const enDisableAlarmRule = (id) => {
+const enDisableAlarmRule = (data) => {
   return monitorRequest({
-    url: 'api/v1/monitor/detector/enable/' + id,
+    url: 'api/v1/monitor/detector/enableBatch',
     method: 'put',
+    data,
   })
 }
 

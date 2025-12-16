@@ -165,6 +165,62 @@ export default {
         })
       })
     },
+    async batchEnable() {
+      const selection = this.$refs.table.getSelection();
+
+      if (selection.length == 0) {
+        return this.$message({
+          message: "请至少选择一条记录，再批量启用",
+          type: "warning",
+        });
+      }
+
+      // 判断是否存在启用状态的数据，如果存在提示需要选择禁用状态的数据
+      const isSelectAlreadyEnable = selection.some((item) => item.enable == 1);
+
+      if (isSelectAlreadyEnable) {
+        return this.$message({
+          message: "批量启用只能选择停用状态的规则",
+          type: "warning",
+        });
+      }
+
+      const { action } = await this.$commonHiteConfirm({
+        text: "确认启用吗?",
+      });
+
+      if (action === "cancel") return;
+
+      this.enDisableAlarmRule({ rows: selection, enable: true });
+    },
+    async batchDisable() {
+      const selection = this.$refs.table.getSelection();
+
+      if (selection.length == 0) {
+        return this.$message({
+          message: "请至少选择一条记录，再批量停用",
+          type: "warning",
+        });
+      }
+
+      // 判断是否存在停用状态的数据，如果存在提示需要选择禁用状态的数据
+      const isSelectAlreadyDisable = selection.some((item) => item.enable == 0);
+
+      if (isSelectAlreadyDisable) {
+        return this.$message({
+          message: "批量停用只能选择启用状态的规则",
+          type: "warning",
+        });
+      }
+
+      const { action } = await this.$commonHiteConfirm({
+        text: "确认停用吗?",
+      });
+
+      if (action === "cancel") return;
+
+      this.enDisableAlarmRule({ rows: selection, enable: false });
+    },
     alarmRuleEdit({id}) {
       this.$toPage({
         name: 'alarmRuleEdit',
@@ -208,16 +264,21 @@ export default {
         })
       })
     },
-    enDisableAlarmRule(row) {
-      alarmRuleService.enDisableAlarmRule(row.id).then(res => {
+    enDisableAlarmRule(args = {}) {
+      const { rows, enable } = args;
+      const title = enable ? "启用" : "停用";
+      const ids = rows.map(row => row.id);
+      const reqData = { enable, ids };
+
+      alarmRuleService.enDisableAlarmRule(reqData).then(res => {
         if(res.status === 200) {
           this.$message({
-            message: row.enable == 1? '停用成功': '启用成功',
+            message: `${title}成功`,
             type: 'success'
           });
           this.$refs.table.reloadData();
         } else {
-          this.$errorTip((row.enable == 1? '停用失败：': '启用失败：') + res.message);
+          this.$errorTip(`${title}失败：` + res.message);
         }
       })
     },

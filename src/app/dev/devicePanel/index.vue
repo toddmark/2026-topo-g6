@@ -4,8 +4,14 @@
       <div class="main-content">
         <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="loadPage">
           <template #headers>
-            <hite-button @click="goAdd">新增</hite-button>
-            <hite-button @click="batchDel">删除</hite-button>
+            <hite-button key="add" @click="goAdd">新增</hite-button>
+            <hite-button key="delete" @click="batchDel">删除</hite-button>
+            <hite-upload-button
+              ref="uploadButton"
+              :buttonProps="{ loading }"
+              :uploadProps="{ accept: '.zip' }"
+              @change="upload"
+            />
           </template>
         </hite-main-table>
       </div>
@@ -40,8 +46,8 @@
     </hite-dialog>
   </div>
 </template>
-  
+
 <script src="./index.js"></script>
-  
+
 <style lang="scss">
 </style>
