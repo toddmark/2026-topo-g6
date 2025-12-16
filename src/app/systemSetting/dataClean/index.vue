@@ -49,6 +49,11 @@
                   <hite-input-number v-model="config.ipScanRecordKeepDays" :min=1 :max="99999999" :step=1 :controls="false"/>
                 </hite-form-item>
               </hite-col>
+              <hite-col :span="12">
+                <hite-form-item label="MQTT转发记录保存天数" prop="mqttForwardingKeepDays">
+                  <hite-input-number v-model="config.mqttForwardingKeepDays" :min=1 :max="99999999" :step=1 :controls="false"/>
+                </hite-form-item>
+              </hite-col>
             </hite-row>
           </main>
         </hite-collapse-item>
