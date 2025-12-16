@@ -178,7 +178,7 @@ export default {
         const model = e.item.getModel();
         const { config } = model;
         if (config.isLock) {
-          this.debounceUtil.call(this.$warn, "当前组已锁定，不能拖动");
+          this.messageDebounceUtil.call(this.$warn, "当前组已锁定，不能拖动");
           return false;
         } else {
           return true;

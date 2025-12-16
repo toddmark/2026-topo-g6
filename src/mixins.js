@@ -56,7 +56,7 @@ Vue.mixin({
       unwatchList: [],
       unwatchMap: new Map(),
       unsaveObj: {},
-      debounceUtil: new DebounceUtil(),
+      messageDebounceUtil: new DebounceUtil(),
     };
   },
   computed: {
@@ -670,12 +670,12 @@ Vue.mixin({
       return id;
     },
     $addDebounce() {
-      this.debounceUtil.add(this.$warn, 200);
+      this.messageDebounceUtil.add(this.$warn, 200);
     },
     $clearDebounce() {
-      if (this.debounceUtil) {
-        this.debounceUtil.removeAll();
-        this.debounceUtil = null;
+      if (this.messageDebounceUtil) {
+        this.messageDebounceUtil.removeAll();
+        this.messageDebounceUtil = null;
       }
     },
   },
