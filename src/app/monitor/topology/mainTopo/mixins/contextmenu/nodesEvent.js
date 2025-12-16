@@ -6,7 +6,7 @@ import {
 } from "@/api/topology";
 
 import resourceService from "@/api/cmdb/resourceService";
-import { isFloatImgById } from "../../../g6Assets/utils";
+import { isFloatImgById, isTerminalNode } from "../../../g6Assets/utils";
 
 
 const createTopoGraph = (self) => {
@@ -34,7 +34,13 @@ const createTopoGraph = (self) => {
           // !一定要先去获取用户数据，因为要更新拓扑权限
           self.$store.dispatch("user/getUserInfo").finally(() => {
             // *2. 保存数据
-            const allSelectedNodes = self.graph.findAllByState("node", "selected").filter(item => !isFloatImgById(item.getModel().id));
+            const allSelectedNodes = self.graph
+              .findAllByState("node", "selected")
+              .filter((item) => {
+                const model = item.getModel();
+                // 过滤掉浮动背景和终端定位节点
+                return !isFloatImgById(model.id) && !isTerminalNode(model);
+              });
             const getAllEdge = [];
             allSelectedNodes.forEach(item => {
               const edgesOnNode = item.getEdges();
