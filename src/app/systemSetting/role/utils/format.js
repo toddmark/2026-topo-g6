@@ -69,6 +69,20 @@ export const formatImportList = ({ list, label2Key, rolesMap }) => {
   return { formatedList };
 };
 
+export const updatePermissionIdListByCheckedTree = ({
+  checkedNodes,
+  permissionIdList,
+}) => {
+  checkedNodes.forEach((checkedNode) => {
+    if (
+      checkedNode.viewId &&
+      !permissionIdList.includes(checkedNode.viewId)
+    ) {
+      permissionIdList.push(checkedNode.viewId);
+    }
+  });
+};
+
 export const filterTreeData = ({ treeData }) => {
   // treeData 是一棵树，过滤掉name属于 ignoreMenu 的节点
   if (!treeData || !Array.isArray(treeData)) {

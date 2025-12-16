@@ -7,7 +7,7 @@ import formService from "@/api/form/formService";
 import formDataService from "@/api/form/formDataService.js";
 import { getCategoryTree, getByIdList } from "@/api/topology";
 import rowPermission from "@/api/data/rowPermission.json";
-import { postOrderTraversal, preorderTraversal, flatTree } from "@/utils/tree";
+import { postOrderTraversal, preorderTraversal, flatTree, levelOrderTraversal } from "@/utils/tree";
 import { getArray, requestFullScreen } from "@/utils/index";
 import TopoTable from "./components/topoTable";
 import ResourcePicker from "./components/resourcePicker/index.vue";
@@ -22,6 +22,7 @@ import { checkResourceRoleChange, resourceRule, resourceRoleSpecialChange, valid
 import resourceService from "@/api/cmdb/resourceService";
 import { filterTreeData } from "./utils/format";
 import { ignoreMenu } from "@/views/frame/constant";
+import { updatePermissionIdListByCheckedTree } from "./utils/format";
 
 export default {
   name: 'roleAdd',
@@ -347,6 +348,10 @@ export default {
         })
 
         this.$refs.resourcetree.setCheckedKeys(checkedKeys);
+        updatePermissionIdListByCheckedTree({
+          checkedNodes: this.$refs.resourcetree.getCheckedNodes(),
+          permissionIdList: this.tableDataBackToRole.permissionIdList
+        });
       })
     },
     getMenuTree() {
@@ -371,6 +376,7 @@ export default {
             if (ifDefaultChecked) {
               node.disabled = true;
               checkedKeys.push(node.id);
+
             } else if (this.tableDataBackToRole.permissionIdList.includes(node.viewId)) {
               // 此处跟编辑的逻辑是不同的。该场景仅处理在新建时，从网段限定切换到自定义时，需要同步 permissionIdList 的情况
               // 因为 menuCheckChange 会在切换角色时触发， 触发后会把数据剔除掉的场景，会遗漏网段限定勾选而自定义不勾选的情况,
@@ -474,6 +480,11 @@ export default {
               });
 
             this.$refs.menutree.setCheckedKeys(checkedKeys);
+            updatePermissionIdListByCheckedTree({
+              checkedNodes: this.$refs.menutree.getCheckedNodes(),
+              permissionIdList: this.tableDataBackToRole.permissionIdList
+            });
+
             this.$nextTick(() => {
               this.initMenuTree = true;
               this.$refs.menutree.remove(devMenu);
@@ -777,19 +788,31 @@ export default {
       }
       this.vmodel = null
     },
-    menuCheckChange(data, { checkedKeys }) {
+    handleCheck(data, { checkedKeys }) {
+
       const checks = checkedKeys.includes(data.id);
+      const selectedDataList = [];
+      levelOrderTraversal({
+        root: data,
+        cb({ node }) {
+          if (!node.disabled) {
+            selectedDataList.push(node);
+          }
+        },
+      });
+
       if(checks) {
-        if(data.viewId && !this.tableDataBackToRole.permissionIdList.includes(data.viewId)) {
-          this.tableDataBackToRole.permissionIdList.push(data.viewId)
-        }
+        selectedDataList.forEach((nodeData) => {
+          if(nodeData.viewId && !this.tableDataBackToRole.permissionIdList.includes(nodeData.viewId))
+            this.tableDataBackToRole.permissionIdList.push(nodeData.viewId)
+        });
       } else {
-        if(data.viewId && this.tableDataBackToRole.permissionIdList.includes(data.viewId)) {
-          this.tableDataBackToRole.permissionIdList.splice(this.tableDataBackToRole.permissionIdList.indexOf(data.viewId), 1)
-        }
+        selectedDataList.forEach((nodeData) => {
+          if(nodeData.viewId && this.tableDataBackToRole.permissionIdList.includes(nodeData.viewId))
+            this.tableDataBackToRole.permissionIdList.splice(this.tableDataBackToRole.permissionIdList.indexOf(nodeData.viewId), 1)
+        });
       }
 
-      // setCheckedKeys 会触发 menuCheckChange, 所以需要等初始化完成后仅在用户操作下执行后续
       if (this.initMenuTree) {
         if (this.form.type ==='resource') {
           resourceRoleSpecialChange({
@@ -800,15 +823,6 @@ export default {
             permissionIdList: this.tableDataBackToRole.permissionIdList
           });
         }
-      }
-    },
-    resourceCheckChange(data, checks) {
-      if(checks) {
-        if(data.viewId && !this.tableDataBackToRole.permissionIdList.includes(data.viewId))
-          this.tableDataBackToRole.permissionIdList.push(data.viewId)
-      } else {
-        if(data.viewId && this.tableDataBackToRole.permissionIdList.includes(data.viewId))
-          this.tableDataBackToRole.permissionIdList.splice(this.tableDataBackToRole.permissionIdList.indexOf(data.viewId), 1)
       }
     },
     loadPageAll(config) {
@@ -971,6 +985,7 @@ export default {
             allTopoPermissions: this.allTopoPermissions,
           });
 
+          console.log('params',params.permissionIdList);
 
           roleService.addRole(params).then(res => {
             if (res.status === 200) {

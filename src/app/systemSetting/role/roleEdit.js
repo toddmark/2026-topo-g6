@@ -886,7 +886,6 @@ export default {
 
       this.unsave = true;
 
-      // setCheckedKeys 会触发 menuCheckChange, 所以需要等初始化完成后仅在用户操作下执行后续
       if (this.initMenuTree) {
         if (this.form.type ==='resource') {
           resourceRoleSpecialChange({

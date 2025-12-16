@@ -3,7 +3,7 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button
-          v-permission="['system:ntpSetting:update']"
+          v-permission="['system:ntpSetting:edit']"
           :loading="saving"
           :disabled="!unsave"
           @click="save"
