@@ -35,9 +35,9 @@
         <div class="table-row first-row">
           <div class="left-content">
             <el-checkbox v-model="item.checked"></el-checkbox>
-            <el-tag class="device-add">新增设备</el-tag>
-            <el-tag class="link-add">新增链路</el-tag>
-            <el-tag class="link-change">链路变更</el-tag>
+            <el-tag v-if="item.lldpState === LLDP_STATE.ADD_DEVICE" class="device-add">新增设备</el-tag>
+            <el-tag v-if="item.lldpState === LLDP_STATE.ADD_LINK" class="link-add">新增链路</el-tag>
+            <el-tag v-if="item.lldpState === LLDP_STATE.CHANGE_LINK" class="link-change">链路变更</el-tag>
           </div>
           <div class="right-content">
             <el-button type="text" size="small">
@@ -71,21 +71,29 @@
                 <span class="info-label">MAC地址：</span>
                 <span class="info-value">{{ item.startMac }}</span>
               </div>
-              <div class="info-item">
-                <span class="info-label">原端口：</span>
-                <span class="info-value">{{ item.startOldPort }}</span>
-              </div>
-              <div class="info-item">
-                <span class="info-label">新端口：</span>
-                <span class="info-value">{{ item.startNewPort }}</span>
-              </div>
+              <template v-if="item.lldpState === LLDP_STATE.CHANGE_LINK">
+                <div class="info-item">
+                  <span class="info-label">原端口：</span>
+                  <span class="info-value">{{ item.startOldPort }}</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">新端口：</span>
+                  <span class="info-value">{{ item.startNewPort }}</span>
+                </div>
+              </template>
+              <template v-else>
+                <div class="info-item">
+                  <span class="info-label">端口：</span>
+                  <span class="info-value">{{ item.startNewPort }}</span>
+                </div>
+              </template>
             </div>
 
             <!-- 第二列：终点资源信息 -->
             <div class="info-column">
               <div class="info-item">
-                <span class="info-label">终点资源：</span>
-                <span class="info-value">{{ item.endResource }}</span>
+                <span class="info-label">终点资源</span>
+                <!-- <span class="info-value">{{ item.endResource }}</span> -->
               </div>
               <div class="info-item">
                 <span class="info-label">IP地址：</span>
@@ -99,14 +107,22 @@
                 <span class="info-label">MAC地址：</span>
                 <span class="info-value">{{ item.endMac }}</span>
               </div>
-              <div class="info-item">
-                <span class="info-label">原端口：</span>
-                <span class="info-value">{{ item.endOldPort }}</span>
-              </div>
-              <div class="info-item">
-                <span class="info-label">新端口：</span>
-                <span class="info-value">{{ item.endNewPort }}</span>
-              </div>
+              <template v-if="item.lldpState === LLDP_STATE.CHANGE_LINK">
+                <div class="info-item">
+                  <span class="info-label">原端口：</span>
+                  <span class="info-value">{{ item.endOldPort }}</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">新端口：</span>
+                  <span class="info-value">{{ item.endNewPort }}</span>
+                </div>
+              </template>
+              <template v-else>
+                <div class="info-item">
+                  <span class="info-label">端口：</span>
+                  <span class="info-value">{{ item.endNewPort }}</span>
+                </div>
+              </template>
             </div>
           </div>
         </div>
@@ -157,7 +173,7 @@
     background-color: #2D9F99;
   }
   .link-add {
-    background-color: #2D9F99;
+    background-color: #3E80D2;
   }
   .link-change {
     background-color: #5F6C86;

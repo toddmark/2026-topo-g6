@@ -10,6 +10,8 @@ import {
   formatTextColor,
 } from "./utils";
 import EdgeTool from "../g6Class/edgeClass/edge.c";
+import { LLDP_STATE } from "../childComps/lldp/topoGraph/utils/constant";
+import { isLLDPLink } from "../childComps/lldp/topoGraph/utils/lldpData";
 
 
 
@@ -685,7 +687,9 @@ const TopoEdge = (options, unregister) => {
   }
 
   function  handleAddLLdpBtnInAfterDraw(cfg, { group }) {
-    if (cfg.lldpState === 'add') {
+
+    const isExist = isLLDPLink(cfg);
+    if (isExist) {
       const shape = group.get("children")[0];
       const circleRadius = 10; // 圆圈半径
       const centerPoint = shape.getPoint(0.5);

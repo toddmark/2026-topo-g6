@@ -18,9 +18,9 @@
 
         <!-- 可折叠的右侧列表抽屉 - 使用封装后的组件 -->
         <TopoDrawer
+          ref="topoDrawer"
+          :parentVm="this"
           :drawer-expanded="drawerExpanded"
-          :device-list="deviceList"
-          :connection-list="connectionList"
           @toggle-drawer="toggleDrawer"
         />
       </div>

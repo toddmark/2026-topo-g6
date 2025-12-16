@@ -449,7 +449,7 @@ const TopoNode = (options, unregister) => {
         }
 
         // 绘制LLDP添加按钮
-        if (cfg.lldpState === 'add' && cfg.metaClass) {
+        if (['add-device'].includes(cfg.lldpState) && cfg.resourceClass) {
           this.renderLLDPAddButton(cfg, group, width, height);
         }
 

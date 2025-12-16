@@ -1,5 +1,6 @@
 import deviceLinkService from "@/api/monitor/deviceLinkService";
-import { insertElement } from "@/api/topology";
+import { insertElements } from "@/api/topology";
+import { LLDP_STATE } from "../utils/constant";
 
 // 拓扑图事件处理mixin
 export default {
@@ -44,7 +45,7 @@ export default {
 
       try {
         // 调用API添加图元
-        const res = await insertElement(elementData);
+        const res = await insertElements([elementData]);
         if (res && res.status === 200) {
           if (options.showSuccess) {
             this.$message.success('添加成功');
@@ -74,12 +75,12 @@ export default {
       const target = edge.getTarget();
       const targetModel = target.getModel();
 
-      // 如果两端纳管，一端不在图中
+      // 如果两端纳管，一端不在图中, 则需要先添加图元，再添加边
       if (sourceModel.resourceId > 0 && targetModel.resourceId > 0) {
         let addElement = null;
-        if (sourceModel.lldpState === 'add') {
+        if (sourceModel.lldpState === LLDP_STATE.ADD_DEVICE) {
           addElement = source;
-        } else if (targetModel.lldpState === 'add') {
+        } else if (targetModel.lldpState === LLDP_STATE.ADD_DEVICE) {
           addElement = target;
         }
 
@@ -88,7 +89,7 @@ export default {
         }
       }
 
-      // 如果只有一端纳管且在图中，另一端未纳管
+      // 如果只有一端纳管且在图中,另一端未纳管,则直接添加边,节点走拓扑图ws更新逻辑
       deviceLinkService.fastLink([model._data]).then(res => {
         if (res && res.status === 200) {
           this.$message.success('添加成功');

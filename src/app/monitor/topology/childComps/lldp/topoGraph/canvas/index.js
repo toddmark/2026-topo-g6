@@ -6,6 +6,7 @@ import { getTopoNodeData, getTopoLineData } from "@/app/monitor/topology/config"
 import { calculateNodePositions } from "@/app/monitor/topology/g6Class/utils/node.c.util";
 import eventMixin from "./event";
 import EdgeTool from "@/app/monitor/topology/g6Class/edgeClass/edge.c";
+import { LLDP_STATE } from "../utils/constant";
 
 export default {
   name: "TopoCanvas",
@@ -180,6 +181,7 @@ export default {
         plugins,
       });
       this.lldpGraph.data(this.topoData);
+
       this.lldpGraph.render();
       this.lldpGraph.zoomTo(1);
       this.lldpGraph.fitCenter();
@@ -218,10 +220,11 @@ export default {
       elements.forEach((item) => {
         const formatModel = {
           _data: item,
-          lldpState: 'add',
+          lldpState: LLDP_STATE.ADD_DEVICE,
           resourceId: item.id,
           ip: item.ip,
           label: item.label,
+          resourceClass: item.metaClass,
           metaClass: item.metaClass,
           monitorStatus: item.monitorStatus,
           img: item.icon,
@@ -235,6 +238,7 @@ export default {
         let model = getTopoNodeData({ nodeParams: formatModel });
         model = globalConfigApplyElement(model, this.topoConfig);
         newElements.push(model);
+
         this.lldpGraph.addItem("node", model);
       });
 
@@ -257,6 +261,13 @@ export default {
       });
     },
 
+    changeLLDPState({model, formatModel}) {
+      if (!model.resourceClass) {
+        formatModel.lldpState = LLDP_STATE.ADD_DEVICE;
+      }
+      return formatModel;
+    },
+
     addLine({ elements, topologyId }) {
       if (!elements || elements.length === 0) {
         return;
@@ -266,11 +277,20 @@ export default {
         // 跳过本次循环，进入下一次
         if (item.linkCurrent === 'change') {
           // change 代表已经存在，不需要新增链路
+          const edge = this.lldpGraph.find('edge', (edge) => {
+            return edge.getModel().resourceId == item.id
+          })
+          // 链路存在于 gra 中，但不一定存在于 lldpGraph 中
+          if (edge) {
+            edge.update({
+              lldpState: LLDP_STATE.CHANGE_LINK,
+            })
+          }
           return;
         }
         const formatModel = {
           _data: item,
-          lldpState: 'add',
+          lldpState: item.linkCurrent,
           source: item.source,
           target: item.target,
         };
@@ -280,6 +300,7 @@ export default {
           })
           if (sourceNode) {
             formatModel.source = sourceNode.getModel().id;
+            this.changeLLDPState({model: sourceNode.getModel(), formatModel});
           }
         }
         if (item.toId) {
@@ -288,12 +309,14 @@ export default {
           })
           if (targetNode) {
             formatModel.target = targetNode.getModel().id;
+            this.changeLLDPState({model: targetNode.getModel(), formatModel});
           }
         }
         let model = getTopoLineData({ lineParams: formatModel });
         model = globalConfigApplyElement(model, this.topoConfig);
 
         this.lldpGraph.addItem("edge", model);
+
       });
       const edges = this.lldpGraph.getEdges().map((item) => item.getModel());
       const handleParrallelEdge = new EdgeTool(edges);

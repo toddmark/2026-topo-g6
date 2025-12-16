@@ -47,7 +47,6 @@ const filterTopoDataBySelection = (graph) => {
     });
   });
 
-
   // 筛选需要保留的节点
   const filteredNodes = fullTopoData.nodes.filter((node) =>
     nodeIds.has(node.id)
@@ -63,6 +62,7 @@ const filterTopoDataBySelection = (graph) => {
 
   // 剔除alarmCount属性并返回
   const processedData = removeAlarmCount(filteredData);
+
   return structuredClone(processedData);
 };
 

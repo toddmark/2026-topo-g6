@@ -1,3 +1,5 @@
+import { LLDP_STATE } from "./constant";
+
 const mock = {
   904: {
     ip: "192.168.200.32",
@@ -12,8 +14,8 @@ const mock = {
 };
 
 // 找出数据中图元和链路新增和变更的信息
-function filterNewData({ resourceIds, currentResult, currentItem, type }) {
-  if (type === 'link' && !currentItem.id) {
+function filterNewData({ allResourceIds, currentResult, currentItem, type }) {
+  if (type === "link" && !currentItem.id) {
     return true;
   }
 
@@ -25,8 +27,8 @@ function filterNewData({ resourceIds, currentResult, currentItem, type }) {
     return false;
   }
 
-  // 2. 检查当前项是否在resourceIds中存在
-  const isInResourceIds = resourceIds.includes(currentItem.id);
+  // 2. 检查当前项是否在allResourceIds中存在
+  const isInResourceIds = allResourceIds.includes(currentItem.id);
   if (isInResourceIds) {
     // 在resourceIds中存在，且linkCurrent为'change'，返回true
     return currentItem.linkCurrent === "change";
@@ -39,11 +41,11 @@ function filterNewData({ resourceIds, currentResult, currentItem, type }) {
 // 分析lldp 数据，各不同结果的数据做标记为后续处理
 // resourceIds: 当前已存在的资源ID数组，用于过滤已匹配节点
 // data: 服务端返回的lldp拓扑数据，包含各设备及其nodeList
-const handleServerData = ({ resourceIds, data }) => {
-  if (!data || !resourceIds || !resourceIds.length) return [];
+const handleServerData = ({ allResourceIds, data }) => {
+  if (!data || !allResourceIds || !allResourceIds.length) return [];
 
   // 确保resourceIds是字符串数组，方便比较
-  const stringResourceIds = resourceIds.map((id) => String(id));
+  const stringResourceIds = allResourceIds.map((id) => String(id));
 
   const result = { nodes: [], links: [] };
 
@@ -54,10 +56,10 @@ const handleServerData = ({ resourceIds, data }) => {
       const unmatchedNodes = device.nodeList.filter((node) => {
         // 假设节点的ID属性是resourceId或id，需要根据实际数据结构调整
         return filterNewData({
-          resourceIds,
+          allResourceIds,
           currentResult: result.nodes,
           currentItem: node,
-          type: 'node',
+          type: "node",
         });
       });
 
@@ -74,10 +76,10 @@ const handleServerData = ({ resourceIds, data }) => {
       // 遍历设备的linkList，找出不在resourceIds中的链接
       const unmatchedLinks = device.linkList.filter((link) => {
         return filterNewData({
-          resourceIds,
+          allResourceIds,
           currentResult: result.links,
           currentItem: link,
-          type: 'link',
+          type: "link",
         });
       });
 
@@ -87,8 +89,47 @@ const handleServerData = ({ resourceIds, data }) => {
       });
     }
   });
-  console.log("🚀 发生变化的数据", result);
+  console.info("🚀 发生变化的数据", result);
   return result;
 };
 
-export { handleServerData };
+const getDrawerList = ({ nodes, edges }) => {
+
+  const drawerList = [];
+  // 找出链路 lldpState 状态为  add 和 change 的链路
+  const filteredEdges = edges.filter((link) => isLLDPLink(link));
+  filteredEdges.forEach((link) => {
+    const sourceModel = nodes.find((node) => node.id === link.source);
+    const targetModel = nodes.find((node) => node.id === link.target);
+
+    drawerList.push({
+      id: link.id,
+      checked: false,
+      lldpState: link.lldpState,
+      startResource: sourceModel.label,
+      startIp: sourceModel.ip,
+      startModel: sourceModel.resourceClass,
+      startMac: sourceModel.mac,
+      startOldPort: link.sourcePort,
+      startNewPort: link._data?.fromPortAbbr,
+      endResource: targetModel.label,
+      endIp: targetModel.ip,
+      endModel: targetModel.resourceClass,
+      endMac: targetModel.mac,
+      endOldPort: link.targetPort,
+      endNewPort: link._data?.toPortAbbr,
+    });
+  });
+  return drawerList;
+};
+
+const isLLDPLink = (model) => {
+  return [
+    LLDP_STATE.ADD_DEVICE,
+    LLDP_STATE.ADD_LINK,
+    LLDP_STATE.CHANGE_LINK,
+    // LLDP_STATE.EXIST_LINK,
+  ].includes(model.lldpState);
+}
+
+export { handleServerData, getDrawerList, isLLDPLink };

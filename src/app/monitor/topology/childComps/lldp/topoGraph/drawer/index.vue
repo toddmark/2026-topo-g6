@@ -10,48 +10,12 @@
       />
     </div>
     <div class="drawer-content" v-if="drawerExpanded">
-      <drawer-list></drawer-list>
+      <drawer-list :drawerList="drawerList"></drawer-list>
     </div>
   </div>
 </template>
 
-<script>
-import DrawerList from './drawerList/index.vue';
-
-export default {
-  name: "TopoDrawer",
-  components: {
-    DrawerList
-  },
-  props: {
-    drawerExpanded: {
-      type: Boolean,
-      default: true,
-    },
-    deviceList: {
-      type: Array,
-      default: () => [],
-    },
-    connectionList: {
-      type: Array,
-      default: () => [],
-    },
-  },
-  computed: {
-    switchIcon() {
-      return (
-        (this.drawerExpanded ? "to-left" : "to-right") +
-        (this.$$theme === "light" ? "-light" : "-dark")
-      );
-    },
-  },
-  methods: {
-    toggleDrawer() {
-      this.$emit("toggle-drawer");
-    },
-  },
-};
-</script>
+<script src="./index.js"> </script>
 
 <style lang="scss" scoped>
 .drawer-container {
