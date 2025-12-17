@@ -575,8 +575,12 @@
         " value-key="label" v-model="searchLabel" :fetch-suggestions="querySearch" placeholder="请输入内容"
         @select="autocompleteSelect" @keydown.native="onEnterInput" @input="checkIfIpOrMac" @focus="searchFocus" width="200px">
         <template slot-scope="{ item }">
-          <span v-if="item.catogory === 'hidden'" style="display: none"></span>
-          <span :title="`${item.label}`" :class="getOptionClass(item.value)" v-else>{{ item.label }}</span>
+          <span v-if="item.catogory === 'hidden'"  style="display: none"></span>
+          <span v-else :title="`${item.label}`" :class="getOptionClass(item.value)">
+            {{ item.label }}
+            <i class="metaClass-label" v-if="item.resourceInfo && item.resourceInfo.metaClass"
+            >{{ __getMetaLabel(item.resourceInfo.metaClass) }}</i>
+          </span>
         </template>
         <div slot="append" class="search-append">
           <div class="button-item" @click="autocompleteSearch">
@@ -1009,14 +1013,22 @@
     background: var(--topo-search-suggestion-bg);
 
     span {
-      display: inline-block;
+      display: flex;
+      padding-right: 5px;
       width: 230px;
       overflow: hidden;
       text-overflow: ellipsis;
+      justify-content: space-between;
+      .metaClass-label {
+        font-size: 12px;
+        color: #8c8c8c;
+        font-style: normal;
+      }
     }
     li {
       color: var(--basic-font-color);
       text-overflow: unset;
+      height: 34px;
 
       &.highlighted {
         background-color: var(--topo-search-suggestion-border);

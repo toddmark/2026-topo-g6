@@ -558,6 +558,7 @@ export default {
               if (label) {
                 nodesOptions[index].options.push({
                   category: nodesOptions[index].name,
+                  resourceInfo: config.resourceInfo,
                   label,
                   value: this.specialId(
                     nodeLabelOptions[index].value.substring(0, 4),

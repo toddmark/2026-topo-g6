@@ -8,7 +8,7 @@
           @change="handleCheckAll"
         ></el-checkbox>
         <hite-button @click="handleAddClick">入库</hite-button>
-        <hite-button style="margin-left: 0px;">链路变更</hite-button>
+        <hite-button @click="handleAddClick" style="margin-left: 0px">链路变更</hite-button>
       </div>
       <div class="header-item">
         <span
@@ -22,7 +22,7 @@
         <hite-select
           v-model="infoMode"
           placeholder="信息展示模式"
-          style="width: 120px; margin-left: 10px;"
+          style="width: 120px; margin-left: 10px"
         >
           <el-option label="完整信息" value="full"></el-option>
           <el-option label="简约信息" value="simple"></el-option>
@@ -35,16 +35,34 @@
         <div class="table-row first-row">
           <div class="left-content">
             <el-checkbox v-model="item.checked"></el-checkbox>
-            <el-tag v-if="item.lldpState === LLDP_STATE.ADD_DEVICE" class="device-add">新增设备</el-tag>
-            <el-tag v-if="item.lldpState === LLDP_STATE.ADD_LINK" class="link-add">新增链路</el-tag>
-            <el-tag v-if="item.lldpState === LLDP_STATE.CHANGE_LINK" class="link-change">链路变更</el-tag>
+            <el-tag
+              v-if="item.lldpState === LLDP_STATE.ADD_DEVICE"
+              class="device-add"
+              >新增设备</el-tag
+            >
+            <el-tag
+              v-if="item.lldpState === LLDP_STATE.ADD_LINK"
+              class="link-add"
+              >新增链路</el-tag
+            >
+            <el-tag
+              v-if="item.lldpState === LLDP_STATE.CHANGE_LINK"
+              class="link-change"
+              >链路变更</el-tag
+            >
           </div>
           <div class="right-content">
             <el-button type="text" size="small">
-              <i class="el-icon-edit"></i>
+              <!-- 定位 -->
+              <span class="ope-icon" @click="handleLocateClick(item)">
+                <i class="iconfont">&#xe6f6;</i>
+              </span>
             </el-button>
             <el-button type="text" size="small">
-              <i class="el-icon-delete"></i>
+              <!-- 入库 -->
+              <span class="ope-icon" @click="handleAddClick(item)">
+                <i class="iconfont">&#xe65c;</i>
+              </span>
             </el-button>
           </div>
         </div>
@@ -56,7 +74,17 @@
             <!-- 第一列：起点资源信息 -->
             <div class="info-column">
               <div class="info-item">
-                <span class="info-label">起点资源</span>
+                <span class="info-label info-header">
+                  起点资源
+                  <span
+                    v-if="
+                      item.lldpState === LLDP_STATE.ADD_DEVICE &&
+                      item._data.fromId < 0
+                    "
+                    class="new-device"
+                    >(新设备)</span
+                  >
+                </span>
                 <!-- <span class="info-value">{{ item.startResource }}</span> -->
               </div>
               <div class="info-item">
@@ -92,7 +120,18 @@
             <!-- 第二列：终点资源信息 -->
             <div class="info-column">
               <div class="info-item">
-                <span class="info-label">终点资源</span>
+                <span class="info-label info-header">
+                  终点资源
+                  <span
+                    v-if="
+                      item.lldpState === LLDP_STATE.ADD_DEVICE &&
+                      item._data.toId < 0
+                    "
+                    class="new-device"
+                  >
+                    (新设备)
+                  </span>
+                </span>
                 <!-- <span class="info-value">{{ item.endResource }}</span> -->
               </div>
               <div class="info-item">
@@ -143,6 +182,7 @@
 }
 
 .table-item {
+  background-color: #f7f8f8;
   margin-bottom: 10px;
   border: 1px solid #e4e7ed;
   border-radius: 4px;
@@ -162,7 +202,9 @@
 .left-content {
   display: flex;
   align-items: center;
-  .device-add, .link-add, .link-change {
+  .device-add,
+  .link-add,
+  .link-change {
     margin-right: 10px;
     color: var(--basic-bg-color);
     width: 60px;
@@ -170,13 +212,13 @@
     border-radius: 2px;
   }
   .device-add {
-    background-color: #2D9F99;
+    background-color: #2d9f99;
   }
   .link-add {
-    background-color: #3E80D2;
+    background-color: #3e80d2;
   }
   .link-change {
-    background-color: #5F6C86;
+    background-color: #5f6c86;
   }
 }
 
@@ -191,6 +233,12 @@
 
 .right-content .el-button {
   margin-left: 10px;
+  padding: 2px 0;
+  .ope-icon {
+    .iconfont {
+      font-size: 18px;
+    }
+  }
 }
 
 .second-row {
@@ -231,6 +279,12 @@
   font-weight: 500;
   color: #606266;
   font-weight: bold;
+  &.info-header {
+    width: 100%;
+    .new-device {
+      color: #2d9f99;
+    }
+  }
 }
 
 .info-value {

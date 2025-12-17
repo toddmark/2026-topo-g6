@@ -44,15 +44,18 @@ export default {
         item.translateChecked = val;
       });
     },
-    handleAddClick() {
+    handleAddClick(item = null) {
       this.$emit('changeLoading', true);
-      console.log('handleAddClick', this.tableData);
       const params = [];
-      this.tableData.forEach(item => {
-        if (item.checked) {
-          params.push(item._data);
-        }
-      });
+      if (item && item.id) {
+        params.push(item._data);
+      } else {
+        this.tableData.forEach(item => {
+          if (item.checked) {
+            params.push(item._data);
+          }
+        });
+      }
       deviceLinkService.fastLink(params).then(res => {
         if (res.success) {
           this.$message({

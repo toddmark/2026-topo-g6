@@ -283,6 +283,7 @@ export default {
           if (edge) {
             edge.update({
               lldpState: LLDP_STATE.CHANGE_LINK,
+              _data: item,
             })
           }
           // 跳过本次循环，进入下一次
