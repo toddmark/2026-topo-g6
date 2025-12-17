@@ -51,7 +51,9 @@ export default {
                 this.graph.setItemState(event.item, "selected", true);
                 this.delete({
                   callback: () => {
-                    this.save();
+                    this.save(() => {
+                      this.$message.success("删除成功");
+                    });
                   },
                 });
               },
