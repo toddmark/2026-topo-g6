@@ -576,8 +576,8 @@
         @select="autocompleteSelect" @keydown.native="onEnterInput" @input="checkIfIpOrMac" @focus="searchFocus" width="200px">
         <template slot-scope="{ item }">
           <span v-if="item.catogory === 'hidden'"  style="display: none"></span>
-          <span v-else :title="`${item.label}`" :class="getOptionClass(item.value)">
-            {{ item.label }}
+          <span class="label" v-else :title="`${item.label}`" :class="getOptionClass(item.value)">
+            <span class="label-text">{{ item.label }}</span>
             <i class="metaClass-label" v-if="item.resourceInfo && item.resourceInfo.metaClass"
             >{{ __getMetaLabel(item.resourceInfo.metaClass) }}</i>
           </span>
@@ -1012,17 +1012,25 @@
     border: 1px solid var(--topo-search-suggestion-border);
     background: var(--topo-search-suggestion-bg);
 
-    span {
+    .label {
       display: flex;
       padding-right: 5px;
       width: 230px;
       overflow: hidden;
       text-overflow: ellipsis;
       justify-content: space-between;
+      .label-text {
+        max-width: 150px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
       .metaClass-label {
         font-size: 12px;
         color: #8c8c8c;
         font-style: normal;
+        max-width: 80px;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
     }
     li {
