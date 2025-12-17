@@ -1,16 +1,27 @@
 <template>
-  <hite-dialog title="工业大屏设置" :visible.sync="visible" :append-to-body="false" width="60%" top="10vh"
-    @close="closeDialog">
-    <hite-form :model="form" label-position="right" label-width="200px" ref="form" class="widescreen-form"
-      v-loading="loading">
+  <hite-dialog
+    title="工业大屏设置"
+    :visible.sync="visible"
+    :append-to-body="true"
+    width="60%"
+    top="10vh"
+    @close="closeDialog"
+  >
+    <hite-form
+      :model="form"
+      label-position="right"
+      label-width="200px"
+      ref="form"
+      class="widescreen-form"
+      v-loading="loading"
+    >
       <hite-row>
         <hite-col :span="12">
           <hite-form-item label="标题" prop="period">
             <hite-input v-model="form.title" />
           </hite-form-item>
         </hite-col>
-        <hite-col :span="12">
-        </hite-col>
+        <hite-col :span="12"> </hite-col>
       </hite-row>
     </hite-form>
     <div slot="footer" class="dialog-footer">
@@ -45,13 +56,13 @@ export default {
     return {
       visible: false,
       form: {
-        title: ""
+        title: "",
       },
       loading: false,
     };
   },
 
-  mounted() { },
+  mounted() {},
 
   methods: {
     hasSubnetAuth() {
