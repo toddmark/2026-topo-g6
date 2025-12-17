@@ -69,6 +69,7 @@ export const deleteIpAccessToAll = async (args = {}) => {
     result.res = res;
     result.message = res.message;
   } catch (err) {
+    result.success = false;
     result.message = err.message;
   }
 

@@ -105,10 +105,10 @@ export default {
       });
 
       if (!success) {
-        return this.$errorTip("删除失败: " + message);
+        return this.$errorTip("移出失败: " + message);
       }
 
-      this.$deleteInfo(data);
+      this.$deleteInfo({...data, label: "移出" });
       this.reloadData();  // 刷新表格
       this.emitRefresh();  // 通知父组件刷新
     },
