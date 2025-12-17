@@ -596,7 +596,9 @@ const TopoEdge = (options, unregister) => {
       if ((fromPortAbbr || fromPortName) && showPort && !needHideText) {
         const {portRect: fromPortRect} = portLabelTextRenderInAfterDraw(cfg, {
           group, config, style, result,
-          point: fromPoint, text: fromPortAbbr || fromPortName, name: 'fromPortName'
+          point: fromPoint,
+          text: fromPortAbbr || fromPortName,
+          name: 'fromPortName'
         });
         const fromPortTextRectSize = fromPortRect.getBBox();
 
@@ -614,7 +616,9 @@ const TopoEdge = (options, unregister) => {
         const toPoint = shape.getPoint(1 - pointValue);
         const {portRect: toPortRect} = portLabelTextRenderInAfterDraw(cfg, {
           group, config, style, result,
-          point: toPoint, text: toPortAbbr || toPortName, name: 'toPortName'
+          point: toPoint,
+          text: toPortAbbr || toPortName,
+          name: 'toPortName'
         });
 
         const toPortTextRectSize = toPortRect.getBBox();

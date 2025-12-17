@@ -60,6 +60,17 @@
       </el-tooltip>
 
       <!-- 快照 -->
+      <el-tooltip key="showport" content="端口" placement="bottom">
+        <span @click="clickToolItem('showport')" class="tools-item">
+          <hite-svg-theme
+            v-if="toolConfig.showPort"
+            :icon="'#icon-duankou-xianshi'"
+          />
+          <hite-svg-theme v-else :icon="'#icon-duankou-buxianshi'" />
+        </span>
+      </el-tooltip>
+
+      <!-- 快照 -->
       <el-tooltip key="snapshot" content="截图" placement="bottom">
         <span @click="clickToolItem('snapshot')" class="tools-item">
           <hite-svg-theme :icon="'#icon-kuaizhao'" />
@@ -104,6 +115,50 @@
           </el-popover>
         </span>
       </el-tooltip>
+
+      <el-autocomplete
+        key="search-auto-topo"
+        ref="searchInput"
+        class="tools-search"
+        :popper-class="'topo-search-lldp-suggestion'"
+        value-key="label"
+        v-model="searchLabel"
+        :fetch-suggestions="querySearch"
+        placeholder="请输入内容"
+        @select="autocompleteSelect"
+        @keydown.native="onEnterInput"
+        @focus="searchFocus"
+        width="200px"
+      >
+        <template slot-scope="{ item }">
+          <span v-if="item.catogory === 'hidden'" style="display: none"></span>
+          <span
+            class="label"
+            v-else
+            :title="`${item.label}`"
+            :class="getOptionClass(item.value)"
+          >
+            <span class="label-text">{{ item.label }}</span>
+            <!-- <i
+              class="metaClass-label"
+              v-if="item.resourceInfo && item.resourceInfo.metaClass"
+              >{{ __getMetaLabel(item.resourceInfo.metaClass) }}</i
+            > -->
+          </span>
+        </template>
+        <div slot="append" class="search-append">
+          <div class="button-item" @click="autocompleteSearch">
+            <el-tooltip content="查询" placement="bottom">
+              <hite-button icon="el-icon-search"></hite-button>
+            </el-tooltip>
+          </div>
+          <!-- <div class="button-item" @click="clickToolItem('ip-location')">
+            <el-tooltip content="IP定位" placement="bottom">
+              <hite-button icon="&#xe6b3;"></hite-button>
+            </el-tooltip>
+          </div> -->
+        </div>
+      </el-autocomplete>
     </div>
   </div>
 </template>
@@ -115,17 +170,18 @@
   position: relative;
 
   .lldp-tools-panel {
+    display: flex;
+    padding-left: 15px;
     width: 100%;
     height: 40px;
     background: var(--left-menu-bg);
     border-bottom: 1px solid var(--leftside-body-border-color);
-    text-align: center;
+    text-align: left;
     line-height: 40px;
     user-select: none;
   }
 
   .tools {
-
     &-item {
       display: inline-block;
       margin-left: 2px;
@@ -302,7 +358,7 @@
 
   .help-item-title {
     padding-left: 10px;
-    border-left: 2px solid #1890FF;
+    border-left: 2px solid #1890ff;
     font-size: 16px;
     font-weight: bold;
     color: var(--basic-font-color);
@@ -315,7 +371,7 @@
     margin-bottom: 5px;
     line-height: 1.5;
     padding-bottom: 15px;
-    border-bottom: 1px solid #D9D9D9;
+    border-bottom: 1px solid #d9d9d9;
   }
 
   .img-container {
@@ -337,6 +393,118 @@
         color: var(--basic-font-color);
         line-height: 1.5;
       }
+    }
+  }
+}
+.topo-search-lldp-suggestion {
+
+  .type-labelName,
+  .type-resourceName,
+  .type-manageIP,
+  .type-MACaddress {
+    margin-top: 28px;
+    position: relative;
+    overflow: visible;
+
+    &::before {
+      pointer-events: none;
+      display: block;
+      position: absolute;
+      top: -25px;
+      font-size: 14px;
+      color: var(--basic-font-color);
+      border-top: 1px solid #e0e3ea;
+      opacity: 0.7;
+      width: 80%;
+      line-height: 30px;
+    }
+  }
+
+  .type-labelName {
+    &::before {
+      content: "图元名称";
+    }
+  }
+
+  .type-resourceName {
+    &::before {
+      content: "资源名称";
+    }
+  }
+
+  .type-manageIP {
+    &::before {
+      content: "管理IP";
+    }
+  }
+
+  .type-MACaddress {
+    &::before {
+      content: "MAC地址";
+    }
+  }
+
+  .location-div {
+    height: 33px;
+    padding: 0 20px;
+    border-top: 1px solid #e0e3ea;
+    line-height: 32px;
+
+    .location-span {
+      font-size: 14px;
+      line-height: 32px;
+      color: #18afff;
+      cursor: pointer;
+    }
+  }
+
+  &.el-autocomplete-suggestion {
+    border: 1px solid var(--topo-search-suggestion-border);
+    background: var(--topo-search-suggestion-bg);
+
+    .label {
+      display: flex;
+      padding-right: 5px;
+      width: 230px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      justify-content: space-between;
+      .label-text {
+        max-width: 150px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .metaClass-label {
+        font-size: 12px;
+        color: #8c8c8c;
+        font-style: normal;
+        max-width: 80px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+    li {
+      color: var(--basic-font-color);
+      text-overflow: unset;
+      height: 34px;
+
+      &.highlighted {
+        background-color: var(--topo-search-suggestion-border);
+      }
+
+      &:hover {
+        background-color: var(--topo-search-hover-bg);
+      }
+    }
+  }
+
+  &.only-ip-mac {
+    .el-scrollbar {
+      display: none;
+    }
+
+    .location-div {
+      border-top: 0 none;
     }
   }
 }

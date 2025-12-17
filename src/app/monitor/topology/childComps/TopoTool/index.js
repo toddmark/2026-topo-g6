@@ -254,6 +254,7 @@ export default {
       // 回调参数的数组为空，Autocomplete的下拉框就不展示了。为了显示ip定位按钮，得填充一项，渲染时隐藏就行了
       if (
         (!result || result.length === 0) &&
+
         (this.searchLabelIsIp || this.searchLabelIsMac)
       ) {
         result.push({
@@ -271,6 +272,7 @@ export default {
     },
 
     renderGroupTitle(result) {
+
       if (!result || result.length === 0) {
         return;
       }

@@ -99,8 +99,6 @@ const getDrawerList = ({ nodes, edges }) => {
   // 找出链路 lldpState 状态为  add 和 change 的链路
   const filteredEdges = edges.filter((link) => isLLDPLink(link));
   filteredEdges.forEach((link) => {
-    console.log("🚨 link", link);
-
     const sourceModel = nodes.find((node) => node.id === link.source);
     const targetModel = nodes.find((node) => node.id === link.target);
 

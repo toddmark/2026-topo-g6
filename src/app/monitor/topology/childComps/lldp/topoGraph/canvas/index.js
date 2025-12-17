@@ -2,7 +2,10 @@ import G6 from "@antv/g6";
 import { defaultComboPadding } from "@/app/monitor/topology/rightAttrBox/utils/constant";
 import { filterTopoDataBySelection } from "../utils/graph";
 import { globalConfigApplyElement } from "@/app/monitor/topology/g6Assets/utils";
-import { getTopoNodeData, getTopoLineData } from "@/app/monitor/topology/config";
+import {
+  getTopoNodeData,
+  getTopoLineData,
+} from "@/app/monitor/topology/config";
 import { calculateNodePositions } from "@/app/monitor/topology/g6Class/utils/node.c.util";
 import eventMixin from "./event";
 import EdgeTool from "@/app/monitor/topology/g6Class/edgeClass/edge.c";
@@ -261,11 +264,35 @@ export default {
       });
     },
 
-    changeLLDPState({model, formatModel}) {
+    changeLLDPState({ model, formatModel }) {
       if (!model.resourceClass) {
         formatModel.lldpState = LLDP_STATE.ADD_DEVICE;
       }
       return formatModel;
+    },
+
+    /**
+     * 处理拓扑线数据
+     * @param {Object} formatModel - 格式化后的模型
+     * @param {Object} item - 原始数据项
+     * @returns {Object} 处理后的拓扑线模型
+     */
+    processTopoLineData({ formatModel, item }) {
+      let model = getTopoLineData({ lineParams: formatModel });
+      model = globalConfigApplyElement(model, this.topoConfig);
+      if (!model.config?.linkLabelType?.includes("port")) {
+        model.config.linkLabelType.push("port");
+      }
+      if (!model.config.resourceInfo) {
+        model.config.resourceInfo = {
+          fromPortAbbr: item.fromPortAbbr,
+          toPortAbbr: item.toPortAbbr,
+        };
+      } else {
+        model.config.resourceInfo.fromPortAbbr = item.fromPortAbbr;
+        model.config.resourceInfo.toPortAbbr = item.toPortAbbr;
+      }
+      return model;
     },
 
     addLine({ elements, topologyId }) {
@@ -274,17 +301,17 @@ export default {
       }
       elements.forEach((item) => {
         // console.log("🤖 item", item);
-        if (item.linkCurrent === 'change') {
+        if (item.linkCurrent === "change") {
           // change 代表已经存在，不需要新增链路
-          const edge = this.lldpGraph.find('edge', (edge) => {
-            return edge.getModel().resourceId == item.id
-          })
-          // 链路存在于 gra 中，但不一定存在于 lldpGraph 中
+          const edge = this.lldpGraph.find("edge", (edge) => {
+            return edge.getModel().resourceId == item.id;
+          });
+          // 链路存在于 graph 中，但不一定存在于 lldpGraph 中
           if (edge) {
             edge.update({
               lldpState: LLDP_STATE.CHANGE_LINK,
               _data: item,
-            })
+            });
           }
           // 跳过本次循环，进入下一次
           return;
@@ -297,35 +324,33 @@ export default {
         };
 
         if (item.fromId) {
-          const sourceNode = this.lldpGraph.find('node', (node) => {
-            return node.getModel().resourceId == item.fromId
-          })
+          const sourceNode = this.lldpGraph.find("node", (node) => {
+            return node.getModel().resourceId == item.fromId;
+          });
 
           if (sourceNode) {
             formatModel.source = sourceNode.getModel().id;
-            this.changeLLDPState({model: sourceNode.getModel(), formatModel});
+            this.changeLLDPState({ model: sourceNode.getModel(), formatModel });
           } else {
             // 说明该关系链路的端点不在此 lldp 拓扑 中，过滤该链路
             return;
           }
         }
         if (item.toId) {
-          const targetNode = this.lldpGraph.find('node', (node) => {
-            return node.getModel().resourceId == item.toId
-          })
+          const targetNode = this.lldpGraph.find("node", (node) => {
+            return node.getModel().resourceId == item.toId;
+          });
           if (targetNode) {
             formatModel.target = targetNode.getModel().id;
-            this.changeLLDPState({model: targetNode.getModel(), formatModel});
+            this.changeLLDPState({ model: targetNode.getModel(), formatModel });
           } else {
             // 说明该关系链路的端点不在此 lldp 拓扑 中，过滤该链路
             return;
           }
         }
-        let model = getTopoLineData({ lineParams: formatModel });
-        model = globalConfigApplyElement(model, this.topoConfig);
+        const model = this.processTopoLineData({ formatModel, item });
 
         this.lldpGraph.addItem("edge", model);
-
       });
       const edges = this.lldpGraph.getEdges().map((item) => item.getModel());
       const handleParrallelEdge = new EdgeTool(edges);
