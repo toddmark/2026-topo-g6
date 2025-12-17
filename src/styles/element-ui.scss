@@ -1922,6 +1922,7 @@ button.el-picker-panel__icon-btn {
     .el-cascader__search-input {
       background: var(--select-el-input__inner-readonly-bg);
       margin-left: 14px;
+      color: var(--basic-font-color);
       &::placeholder {
         font-size: 14px;
       }
@@ -1939,6 +1940,15 @@ button.el-picker-panel__icon-btn {
         background-color: var(--el-cascader-tag-close-icon-bg-color);
         color: var(--el-cascader-tag-close-icon-font-color);
         top: 0px;
+      }
+    }
+  }
+  .el-cascader__suggestion-panel {
+    .el-cascader__suggestion-list {
+      color: var(--basic-font-color);
+      .el-cascader__suggestion-item:hover,
+      .el-cascader__suggestion-item:focus {
+        background-color: var(--select-dropdown__item-hover-bg);
       }
     }
   }
