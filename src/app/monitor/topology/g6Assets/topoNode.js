@@ -373,12 +373,13 @@ const TopoNode = (options, unregister) => {
             draggable: true,
           });
 
+          const iconSize = 25 * imgScale;
           group.addShape('image', {
             attrs: {
-              x: (width - width / 50 * 25) / 2,
-              y: (height - width / 50 * 25) / 2,
-              width: width / 50 * 25,
-              height: width / 50 * 25,
+              x: (width - iconSize) / 2,
+              y: (height - iconSize) / 2,
+              width: iconSize,
+              height: iconSize,
               img: '/static/images/topo/offline.svg',
             },
             name: 'offline-node-image-shape',
