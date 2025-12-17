@@ -22,7 +22,7 @@
       element-loading-text=" "
       element-loading-spinner=" "
     >
-      <hite-button type="default" @click="close">关闭</hite-button>
+      <hite-button @click="close">关闭</hite-button>
     </span>
   </hite-dialog>
 </template>
